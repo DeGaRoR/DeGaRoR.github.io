@@ -25099,7 +25099,7 @@
     // (_cage_ui.js sliceRun, CAGE_UI.slicing()), the aeroplane in the scene is half old, half new: no new frame is drawn
     // (nor the shed's shadow passes), the canvas keeps the last whole aeroplane and the main thread is the interface's
     // between slices; the last slice's frame shows the new one. Off: window.FLYDIY_RELHOLD = false
-    const relHold = inGarage && !introAt && window.FLYDIY_RELHOLD !== false && !!(window.CAGE_UI && (window.CAGE_UI.holdPicture ? window.CAGE_UI.holdPicture() : (window.CAGE_UI.slicing && window.CAGE_UI.slicing())));   // (the ghost keeps it drawn: no hold)
+    const relHold = inGarage && !introAt && window.FLYDIY_RELHOLD !== false && !!(window.CAGE_UI && (window.CAGE_UI.holdPicture ? window.CAGE_UI.holdPicture() : window.CAGE_UI.held ? window.CAGE_UI.held() : (window.CAGE_UI.slicing && window.CAGE_UI.slicing())));   // (the ghost keeps it drawn: no hold)
     const shedSh = inShed && !studioOn && !relHold && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
     // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again

@@ -1867,7 +1867,9 @@ function sliceRun(S, now) {
   if (!plan) { sliceCancel(); return; }
   const t0 = geNow();
   geBegin(); GE.path = 'release slice';
-  const Lg = !last && name ? CH.layers.find(l => l.name === name) : null;
+  // (a flush - the press, a gate - finishes every slice in this one task: no frame sees the half-built aeroplane, so no ghost is
+  // cloned for it; PRECISE's Lab knob, the node page's clock carried past the hold-still by the clones at the press)
+  const Lg = !last && name && !now ? CH.layers.find(l => l.name === name) : null;
   if (last) ghostEnd(S); else if (Lg) ghostBefore(S, Lg);       // WS-554 D: the ghost (above); the tail sees every group shown
   else if (S.ghost && S.ghost.parent) S.ghost.parent.remove(S.ghost);
   try { for (const _ of releaseSteps(S.built, plan, last ? 'last' : 'mid', last ? S.all : null)) { /* this task */ } if (last) eyeAfterBuild(); }
@@ -1883,10 +1885,12 @@ function sliceFlush() { const S = SLICE; let k = 0; const cap = 2 * ((window.CAG
 function releaseFlushAll() { releaseFlush(); sliceFlush(); }
 // WS-554 D: the slices left, at once, when one of them is a layer others read (not one of R5's detail layers) - a drag
 // starting now must not preview over a half-built aeroplane (buildSteps, the slider's press)
-function sliceFlushHeld() {
+function sliceStructLeft() {
   const S = SLICE, CH = window.CAGE_CHAIN;
-  if (!S || S.done || !CH || !CH.DEFERS) return false;
-  if (!S.left.some(n => !CH.DEFERS.has(n))) return false;
+  return !!(S && !S.done && CH && CH.DEFERS && S.left.some(n => !CH.DEFERS.has(n)));
+}
+function sliceFlushHeld() {
+  if (!sliceStructLeft()) return false;
   sliceFlush(); return true;
 }
 let BUSY_EL = null;
@@ -7091,7 +7095,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done), holdPicture: () => !!(SLICE && !SLICE.done && (SLICE.noGhost || ghostOff())) /* WS-554 D: app.js holds the garage picture only without the ghost */,
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done), held: sliceStructLeft, holdPicture: () => sliceStructLeft() && !!(SLICE.noGhost || ghostOff()) /* WS-554 D: app.js holds the garage picture only without the ghost */,
     ghost: () => (SLICE && SLICE.ghost ? SLICE.ghost.children.length : 0), repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
