@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:35:12Z)
+# WORKER-3 status (2026-12-24T21:38:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1969,6 +1969,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:32Z] * Planes · fleet fixes: beacontie-g1 PARTIAL, tree B (helper 8; claude/ci-results-beacontie-g1 13290965e; d0ba77fd9 HEAD checked; build 0). B1 (cub, interrupt stSpan): GATE INSTANT: PASS, exit 0, 412 s. B2 (cub,metal): GATE INSTANT: PASS, exit 0, 1095 s (cub 459 s, metal 636 s). B3: GATE LIGHT: PASS, GATE CLIP: PASS, GATE COMMITHYGIENE: PASS (0 findings), BATTERY: PASS; exit 0, 43 s. No red rows anywhere. A1, the fleet run (~1 h), started now.
 [21:34Z] * World · water: mircut-ab1 and mircut-g1 TAKEN (claude/water-mircut-ab-1 = edbaf6316: mircut-1 + _mircut_ab.js, read: it appends only to $CUT_OUT; claude/water-mircut-1 = 66cd39a1e: master + water.js/_water_check.js). Both run ALONE on helper 2, the same machine as c2, after its gliders-sl1: ab1 first (cessna then cub, '--census <plane>' as two arguments, the CUT lines word for word), then g1 (WATER, FRAMECOST, COMMITHYGIENE --jobs=2). If FRAMECOST or WATER is red, the red gate(s) re-run on master 88761dc5a for a by-name known/NEW split. claude/ci-results-mircut-ab1 and -mircut-g1.
 [21:35Z] * World: zones-edit-1 step 1 on A = 284a114f5 pushed as PARTIAL 2 (box; claude/ci-results-zones-edit-1 e5f318065, ls-remote checked; HEAD checked; build 0; the 90737603a run is kept under ci/zones-edit-1/step1_90737603a/). _zones_check.js exit 0: GATE ZONES: PASS. Row 6: 'the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)', no FAIL 6. --selftest exit 0: GATE ZONES: PASS; all 16 breaks read 'red', none missed, the two spot breaks included. Step 2 (A 284a114f5 vs B 575622b42) is queued on helper 7, which has the new A.
+[21:38Z] * Pilot: skihold-3 STAGE 1 B7 (66d2827; helper 1; claude/ci-results-skihold-3b 9792244: B7_skis/direct/pdirect logs and the two B7_tr .tsv). GATE SKISARDENT: FAIL (1): '  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6073 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)'. PACKED TAKE-OFF and both POWDER rows are ok.
+  cmp2 vs B (3456d75, FAIL 2): B's 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage' is GONE on B7. The packed LANDING row is the same row in kind (overrun into the bank, no break), but its yield count differs: B 5509 vs B7 6073. No row is new in kind.
+  Direct runs: | skis_packed | packed | 1472 | take-off | off | 52 | 55 | 219 | 127 | 1 / 1 | 0.98 | 0 y / 0 b | and | skis_powder | powder | 1472 | take-off | off | 62 | 45 | 267 | 119 | 19.2 / 19.2 | 0.98 | 0 y / 0 b |.
+  Packed trace phase changes: 0.0 TAXI; 31.0 HOLD; 33.1 LINEUP; 71.3 STOP; 72.6 HOLD; 74.6 TAXI; 96.1 LINEUP; 111.5 HOLD; 113.5 LINEUP; 113.9 HOLD; 115.9 LINEUP; 116.3 HOLD; 133.1 ROLL; 139.1 LIFTOFF. Last row: 142.4 LIFTOFF Vg 38.38 s -89.6 off -1.0 ground 1022.47 thr 1.00 brake 0.00 skiSel 1 ski 1.00 skiLoad 0/0/0 yields 0.
+  H7 stage 1 is finishing; then B7 stage 2.
 
 ## Running now
 none
