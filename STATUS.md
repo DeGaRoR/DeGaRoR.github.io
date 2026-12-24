@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T16:32:25Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.75 1.53 1.55
+- State: ALIVE. Updated: 2026-12-24T17:44:49Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.36 1.95 2.19
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
@@ -86,6 +86,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-cube-1 (fly helper) -> claude/ci-results-pl-cube-1: DONE. 4 PASS, 1 FAIL: ROUNDTRIP (5). PROGRAMS SKIPPED-BROWSER. The base pl-cube-2 follows on the helper.
 - reds-fullbr-5 (* A0 REDS) -> claude/ci-results-reds-fullbr-5: STOPPED 16:31Z after line 16 of 17, as A0 REDS asked (c6ff5cd98 obsolete; the rest dropped). 75 PASS / 8 FAIL / 0 NO VERDICT, 7 SKIPPED (6 browser, BENCHTIME timing). FAIL: PLANELISTS, DMGTYRE (5), DMGDAMP (4), DESIGNCHECK, SKISARDENT (2), ALTIPORT (3 shards), DESTTO (1 shard), ARCHETYPES (3). All 7 DERIVED aeroplanes PASS. Line 17 (CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP) was not run. reds-fullbr-1b was dropped before it started.
 - pl-road-9 (fly helper) -> claude/ci-results-pl-road-9: DONE. ROADLOD, PAVEMENT and PAVEXACT PASS (ROADLOD 8a, pl-road-6's red, is green); FRAMECOST FAIL (15), the known master rows word for word: no branch-only red.
 - pl-matonce-2 (fly helper) -> claude/ci-results-pl-matonce-2: DONE. 7 PASS, all green. So pl-matonce-1 has no red of its own; only MATONCE has no verdict (no "GATE " prefix).
