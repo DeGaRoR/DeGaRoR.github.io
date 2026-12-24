@@ -1,0 +1,22 @@
+job reds-fullbr-5, WORKER-10
+ref c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (git rev-parse HEAD: c6ff5cd984a9740ffb00f384d63034bfb78b96f5)
+list: claude/reds-full-jobs b870d6f99 fullbr/; start 2026-12-24T12:26:50Z; nproc 4; node v22.24.0
+commands run, in order, from flyDiy/ (the list's lines; browser and timing ids taken out of their --only lists, see skipped.txt):
+     1	node tools/build.js   # the tip is NOT built (its sources are newer than its core): build here, testing only, NEVER commit the build
+     2	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+     3	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE,FLAPS
+     4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+     5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,DMGLOOK,GEOPARITY,LIVERY10
+     6	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROLLSND
+     7	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
+     8	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+     9	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+    10	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT
+    11	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+    12	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES
+    13	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+    14	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+    15	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+    16	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
+    17	for n in 10 54 6 23 57 105 111; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 7 of 46; a row per aeroplane in summary.txt
+    18	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP   # registered since 22 Dec
