@@ -1,1 +1,7 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[16bd96f0b171e112ff0876d13f185ff30c969091] CABIN-1 on brutus-1: merge planes-cabin-1-1 (5612afd65) onto claude/a0-brutus-1 1201015b9
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[d280d419710f093a1ba4de5b683d328813fbb783] CABIN-1 on brutus-1: GATE STOL's 7 cards + the floats build and GATE REALBAND's pc6 / pc6f / dc3r W&B figures re-taken on the merged tree (WORKER-7 planes-cabin-r3)
+running 'bash' '/tmp/reds-bis/step.sh'
