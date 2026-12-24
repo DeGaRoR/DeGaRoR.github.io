@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T01:59:49Z) - steps run one at a time
+DONE
 JOB ws554b-g6 (from * Planes · fleet fixes). ref aaf921ff3bfaea4a9fb576d1dba729c1e66717d0 (claude/planes-ws554b-2), HEAD checked; built in my tree only (build d818d1613457, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac --nopose --specdiff (from flyDiy/tools)
@@ -37,7 +37,14 @@ GATE INSTANTREL: PASS
   gearRetFrac  (no visible slider)
 
 === STEP 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GEAR,RETRACT,COWL,PANELGEAR,GEARFALL,GARAGEBUGS,COMMITHYGIENE (from flyDiy)
-    2026-12-24T01:59:21Z -> running exit 
+    2026-12-24T01:59:21Z -> 2026-12-24T02:16:13Z exit 0
 --- GATE line(s):
+GATE GEARFALL: PASS
+GATE GARAGEBUGS: PASS
+GATE PANELGEAR: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE GEAR: PASS
+GATE RETRACT: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
