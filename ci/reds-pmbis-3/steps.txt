@@ -6,3 +6,4 @@ f1cb81f9e exit 0 | 2026-11-15 train L40d: merge origin/claude/ready/real-canon
 cc4a9ef69 exit 0 | 2026-11-23 train L40K: merge origin/claude/ready/deform-composite-fibre
 e194dd69a exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/user-fixes-1121-2
 2ec561921 exit 0 | 2026-11-23 train L40K: the water-ballast material declares its owner (GATE PROGRAMS 7)
+1a223f427 exit 1 | 2026-11-23 PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json rebuilt on the two fixes

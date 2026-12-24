@@ -17,3 +17,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [1a223f427045b9b7d7067a6fc80e3241602305b5] PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json rebuilt on the two fixes
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c] PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+running 'bash' '/tmp/reds-bis/step.sh'
