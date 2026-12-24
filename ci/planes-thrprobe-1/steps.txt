@@ -1,0 +1,5 @@
+build exit 0
+R1 exit 1
+R2 exit 1
+R3 exit 0
+R4 exit 0

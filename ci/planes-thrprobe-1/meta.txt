@@ -1,0 +1,6 @@
+SHA c2b9751fb82d1cce5386c69e411b264b6eb069cf (claude/planes-camelthr-probe = brutus 9516e068a + the probe), HEAD checked; node tools/build.js (not committed)
+runs (in flyDiy/): R1 THR_DEBUG=1 node tools/_realband_check.js --selftest --jobs=2 ; R2 THR_DEBUG=1 THR_CAP=8 (same) ; R3 THR_DEBUG=1 node tools/_crewskin_check.js --selftest ; R4 THR_DEBUG=1 THR_CAP=8 (same) ; fallback: THR_DEBUG=1 node -e "require('./tools/_load_build.js').loadBuild('<camel|cub card>')"
+HEAD c2b9751fb82d1cce5386c69e411b264b6eb069cf
+start 2026-12-24T08:31:02Z
+exit 0 end 2026-12-24T08:47:10Z
+nproc 4, node v22.24.0; R1/R2 beside reds-bfc-th's last FRAMECOST step

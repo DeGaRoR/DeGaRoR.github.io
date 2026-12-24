@@ -1,1 +1,18 @@
-RUNNING - planes-thrprobe-1 (from * Planes), started 08:30:45Z by [CLOUD] WORKER-9
+DONE - planes-thrprobe-1 (from * Planes), c2b9751fb (claude/planes-camelthr-probe), built (build bd4380e11628), run by [CLOUD] WORKER-9.
+R1 exit 1: GATE REALBAND: FAIL
+R2 exit 1: GATE REALBAND: FAIL
+R3 exit 0: GATE CREWSKIN: PASS
+R4 exit 0: GATE CREWSKIN: PASS
+
+THRDBG NEVER PRINTS: 0 THRDBG lines in R1-R4 (stdout+stderr merged in each log), and 0 in BOTH fallbacks (F_camel_2026-10.log, F_cub_2026-09-20_corrected.log: THR_DEBUG=1 node -e "require('./tools/_load_build.js').loadBuild(...)", exit 0, no output at all). So there is no shift_mm to report.
+What WORKER-9 saw (not tested further):
+- the built tools/flight_core.js has no THRDBG in it: _cage_crew.js is not in the bundle; it is loaded beside it (_load_build.js:146-147 takes it out of _scene_headless's EXCLUDE list);
+- _load_build.js reads its spec on stdin (line 140, fs.readFileSync(0)): that is its CHILD side, so loadBuild works through a child process, and a child's stderr may not come back. Its spawn lines:
+    109:  const { spawnSync } = require('child_process');
+    110:  const r = spawnSync(process.execPath, ['--max-old-space-size=4096', __filename, '--child'],
+- the probe sits inside 'if (plated && (A.wallIn || A.wallAt))', so it prints only for a plated quadrant with a wall reader.
+
+REALBAND's camelm lines (R1 and R2 identical):
+  FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+R2 (THR_CAP=8) camelm lines differ from R1: no
+Other REALBAND FAIL rows (R1):
