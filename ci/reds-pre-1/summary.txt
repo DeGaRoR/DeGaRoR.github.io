@@ -3,7 +3,7 @@ DONE reds-pre-1 on 6c900227b: END 1; PASS 1 / FAIL 5 / NO VERDICT 14 (of 20)
 run exactly as the job said: NO build, per the job. 14 gates threw before any GATE line: "STALE CORE: /workspace/wt-rp/flyDiy/tools/flight_core.js was built from other sources (body-sha256 296e0f0e76d814d3, its src/core now 617659acd0e922f4) - run `node tools/build.js` first" (tools/_core_fresh.js:26). The ref's own diff vs its parent c361a101f touches only plane_lists.json, _joinparity_check.js and a fixture move, so the stale core is the parent's (brutus-1 tip) as checked out here.
 NO VERDICT gates (STALE CORE throw, no GATE line): PLANELISTS, BOATLAB, TAILSKIN, STICKERFIT, COCKPITCTL, JOIN, TIPROW, JOINPARITY, ENGINEDIALS, ENGUNITS, MISSIONFEAS, CANDIDATES, GENFUEL
 NO VERDICT gates (killed / exit code null): OPENORDER
-DERIVED: FAIL from its shards' GATE lines, but 2 of its 18 shards ended (exit code null) with no GATE line (DERIVED's row in the closing table: 1800.0 s).
+DERIVED: FAIL from its shards' GATE lines; 2 of its 18 shards (6/18 and 8/18) ended "[spawn error] ETIMEDOUT after 1800000 ms" / (exit code null) with no GATE line. OPENORDER shard 0/4 ended (exit code null) at 879.5 s, matching the dmesg OOM kill.
 
 == every gate (its own GATE line) ==
 PLANELISTS: NO VERDICT  (no GATE line: (exit code 1))
@@ -57,5 +57,5 @@ GENFUEL: NO VERDICT  (no GATE line: (exit code 1); (exit code 1))
   FAIL 6 cold AND warm: a second launch with the cache kept
 
 == lone re-runs (--jobs=1, labelled; run.txt stays the original) ==
-rerun_OPENORDER.txt: pending
+rerun_OPENORDER.txt: NO VERDICT: "[spawn error] ETIMEDOUT after 1800000 ms" / (exit code null), after 5 "PASS ... the same after ..." rows and no GATE verdict line (its first line "GATE OPENORDER: 40 rows" is a count, not a verdict). Rerun once, still nothing = NO VERDICT.
 rerun_DERIVED.txt: pending
