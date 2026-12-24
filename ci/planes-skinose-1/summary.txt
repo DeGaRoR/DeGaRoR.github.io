@@ -1,4 +1,23 @@
-RUNNING planes-skinose-1 (raw outputs; digest at DONE)
+DONE planes-skinose-1 (* Planes for * Deform): Z = e3848d64a1cbc54881415a11b3e9864f6bde1763 (claude/a0-brutus-1 tip), fresh detached worktree, HEAD checked, built, uncommitted.
+Probes _scratch_pc6mac.js, _scratch_skistance.js, _geargap.js from d1603e111, untracked. pc6_skis.json edited in the working copy only (re-serialized by python json, indent 1: A's diff is whitespace only), restored after (git status clean).
+Flights WITHOUT ALTI-UPRUN (the tree as is). All 12 runs exit 0.
+
+VARIANTS
+ A = as is: spec.fuel {"litres":492,"tank":"wing"}, energy null
+ B = spec.fuel {"litres":144,"tank":"wing"}
+ C = spec.fuel {"litres":144,"tank":"nose"}, spec.energy.vessels [{"bay":"nose","capacity":45,...}]  (the mac probe's header still prints 'wing' for C)
+
+TABLE (loaded; cg % MAC from _scratch_pc6mac 'as loaded' and its aft-most W&B corner; stance from _scratch_skistance 'loaded full')
+| V | fuel L | mass kg | cg % MAC | aft-most corner | cgX | mainX | twShare | noseOver | packed LAND | packed T/O | powder LAND | powder T/O |
+| A | 492 | 1849.7 | 37.1 | 48.0 (full cabin, reserves) | 1.220 | -0.005 | 0.165 | 37.2 | NOT FLOWN: STOPPED t 3 (strip-too-short) | off 90 m, 61 kt, 15 m at 286 m, 0/0 | NOT FLOWN: STOPPED t 3 | TAXI, OVER a tail member broke (tail clr 0.01 at s 83) |
+| B | 144 | 1472.2 | 35.8 | 47.6 | 1.217 | 0.033 | 0.159 | 38.4 | ROLLOUT, first yield 3.36 m/s at s 207.5 (tail clr 0.17), OVER broke up: the fuselage parted (TPB off the core) | TAXI (t 150), 0/0 | STOPPED (3-pt), td 32 m in, roll 80 m, 42 kt, 35 m left, 0/0 | TAXI, 62 y / 0 b (tail clr 0.02 at s 69) |
+| C | 144 | 1472.2 | 29.9 | 46.6 | 1.115 | 0.046 | 0.144 | 35.7 | ROLLOUT, first yield 5.27 m/s at s 196.7 (tail clr 0.18), OVER broke up: the fuselage parted (TPB off the core) | TAXI, 0/0 | STOPPED (3-pt), td 30 m in, roll 81 m, 42 kt, 36 m left, 0/0 | off 62 m, 35 kt, 15 m at 298 m, 118 m left, 0/0 |
+
+NOTES
+- B's 144 L gives 1472 kg, not the 1569 kg of genSpecAtFuel(144) on the 492 L card (planes-skistance-1): editing the card's litres also changes what the build carries.
+- C moves the CG 6 % MAC forward (35.8 -> 29.9) and the tail share 0.159 -> 0.144 at the same mass; the powder take-off then gets off (62 m), but the packed landing still breaks up in ROLLOUT past the strip.
+
+RAW OUTPUTS (per variant: mac, stance, ski verdict/table lines)
 
 ######## A
 --- mac
