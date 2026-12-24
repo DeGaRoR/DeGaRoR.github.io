@@ -1,0 +1,4 @@
+job ring-ab-1 (A0 Integration for * Perf Lead, urgent brutus-1 blocker check); nproc 4; is-shallow false; start 2026-12-24T15:16:56Z
+per arm: git worktree add (detached) at the SHA; tools/_ring_ab.js copied from ab4276dfa (untracked, never committed); from flyDiy/: node tools/build.js (uncommitted); node --max-old-space-size=4096 tools/_ring_ab.js '<query>'
+WORKER-4 was running skichain-1 z's _skis_ardent.js --trace (pid 31137, 0.9 GB): it is PAUSED (SIGSTOP) for this whole job so the arms' wall-clock timings run alone on the machine, and resumed (SIGCONT) after
+paused pid 31137 at 2026-12-24T15:16:56Z
