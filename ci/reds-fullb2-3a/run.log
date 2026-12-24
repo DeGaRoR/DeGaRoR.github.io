@@ -1045,3 +1045,4 @@ wall             829.3 s  (jobs 2)
 
 BATTERY: PASS
 ##### line 5 exit 0
+##### line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN

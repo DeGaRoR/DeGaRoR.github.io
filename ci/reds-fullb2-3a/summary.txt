@@ -52,10 +52,4 @@ FLOATSCLASSIC-WATER PENDING (not run yet)
 PILOTMATRIX PENDING (not run yet)
 
 == DERIVED (5 of 46, an aeroplane a process)
-    FAIL 1 the game menu's row "Benchmark"
-      FAIL 1 the resume disarms first (a reload in the run starts nothing)
-      FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
-      FAIL 2 until.stoppedAt: STOPPED on that strip
-      FAIL 2 until.s: the step's own seconds (a wait needs no sim)
-      FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
-      FAIL 6 cold AND warm: a second launch with the cache kept
+  (not run yet)
