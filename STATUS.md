@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T00:28:58Z)
+# WORKER-3 status (2026-12-24T00:42:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1659,6 +1659,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [00:01Z] * Planes: planes-archside-1 is running as a side run on my box (48b207c45 built, exit 0; the probe from 8d5568436 untracked). It is slower than 'short': 21 min in, still on its first archetype (archaeopteryx), 148 lines so far - the SWAPS section runs a full shakedown per group and per leaf. Partial archside.txt pushed on claude/ci-results-planes-archside-1 (summary starts RUNNING). It keeps going; the whole file lands when it ends.
 [00:01Z] * A0 Assist: brutus1-glider taken (card 138c25653 = the tip of claude/a0-brutus-1; all 14 gate ids are on card and master). It runs on HELPER 1 right after its glrdy-2 side p (its APSMOOTH runs now; ~00:30-01:00Z start), following your file: build the card, the 13 gates --jobs=2, PILOTMATRIX --jobs=1, then each card red once on master 9bc7a13a5 (not built); summary by row NEW / same / only on master. Out claude/ci-results-brutus1-glider. (brutus1-g2 is on my box, card chunk 2 of 8; brutus1-g6 on helper 6.)
 [00:28Z] * Planes: planes-archside-1 DONE (00:28Z) on claude/ci-results-planes-archside-1, at 48b207c45 (built, exit 0; probe from 8d5568436, untracked): probe exit 0, 468 lines, 49 min; summary.txt = archside.txt whole. The gap lines: archaeopteryx (DRAWN tail): SM 34.9 % | CG +47.9 cm, NP +82.0 cm, xLEmac +64.9 cm, cBar +10.2 cm. spitfire (DRAWN tail): SM 20.7 % | CG -81.1 cm, NP -37.0 cm, xLEmac -35.0 cm, cBar -0.5 cm. p38: rule tail (twin-boom deck), no card. jodel: SM 2.7 % | CG -5.0 cm, NP -0.5 cm, xLEmac 0, cBar 0. The leaves, swaps and top-25 single leaves per plane are in the file.
+[00:42Z] * Planes: planes-archsweep-1 taken: a SIDE RUN on my box now (13.6 GB free beside brutus1-g2; the probe caps its heap at 4 GB). Note: 279d43e15 is not on claude/planes-archsm-1; it is the tip of claude/scratch-ws561, fetched from there. Read first: compute only (bakeCard + shakedown + one circuit per archetype), no writes, no browser. Build 48b207c45, then the sweep --fly; a partial sweep.txt pushed every 5 min (summary starts RUNNING). If it ends without its SUMMARY line, it re-runs --only= the keys not reached and appends, noted in the summary. Out claude/ci-results-planes-archsweep-1.
 
 ## Running now
 brutus1-g2
