@@ -118,7 +118,20 @@ const GEN_CERT = {
             C1: 0.012, nwMin: 0, lift: 2 / 3, oneFloat: 0.75 },      // 23.527 / 23.529 / 23.535
 };
 // the landing, ground and water cases (genCertify's names): the airframe takes them at GEN_CERT.landK
-const GEN_CERT_LAND = /^(drop|bow|taxiRough|g[A-Z]|w[A-Z])/;
+// THE ROLL-OUT OVER A BUMP (A0 25 Dec, Deform; GEN_RULES.certBump, 0 = off). The Archaeopteryx's pod (beam 44, seam 'opening')
+// kinked rolling out on the derelict 02/20 at 6 m/s, gPeak 1.8 (Game, gliders-prG); the only ground case was taxiRough, 8 m/s
+// over a 4-cm swell, which the gear's legs and springs take on every other build. A MONOWHEEL has no leg: the wheel sits in
+// the pod and its bump goes straight into the pod's frame. The ground as it is (Game's gliders-strip2, the world along 02/20's
+// axis): the swell is milder than taxiRough's (rms 2.3 cm, lambda ~17 m); what a roll-out meets is the DISCRETE rise, 10 cm in
+// 1 m on the centre line (slope 0.15). So: a one-minus-cosine bump across the runway, h high, len long (max slope pi h / len =
+// 0.157), met throttle closed at certBump x the touchdown speed (the drops' Vso), every member's peak to `after` s past it.
+// OURS, stated as ours: no paragraph of CS-22 or FAR 23 names a field or a bump; the numbers are the bumpiest strip we ship.
+// A landing case (the airframe behind the gear at landK). Monowheels only (gear.mono, or a sailplane): every other build's
+// certificate and key are what they were, to the bit
+const GEN_CERT_BUMP = { h: 0.10, len: 2.0, after: 2.0 };
+const genCertBumpK = def => { const S = def && def.spec, k = typeof GEN_RULES !== 'undefined' ? +GEN_RULES.certBump || 0 : 0;
+  return k > 0 && S && ((S.gear && S.gear.mono === true) || S.category === 'sailplane') ? k : 0; };
+const GEN_CERT_LAND = /^(drop|bow|taxiRough|bumpRoll|g[A-Z]|w[A-Z])/;
 // the controls flown (genCertFlownCtl): a member's larger peak certifies it both ways
 const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // G1895 (DMG-TUNE): THE FLOOR OUTSIDE THE WING. GEN_CERT.kappa (0.1) is the floor D2a's census sized ON THE WING: from 0.2
@@ -195,6 +208,7 @@ function genCertKey(def) {
     for (const b of def.beams) mix(b.a + ',' + b.b + ',' + b.k + ',' + (b.kTrue || '') + ',' + (b.cls || ''));
   }
   mix(':' + def.nodes.length + ':' + def.beams.length);
+  { const kb = genCertBumpK(def); if (kb) mix('bump' + kb + JSON.stringify(GEN_CERT_BUMP)); }   // (the roll-out bump, monowheels, when on)
   return h.toString(16);
 }
 
@@ -1041,6 +1055,33 @@ function genCertGroundLoads(def, nTD) {
 // operation" - the regulation names no field, so the field is GEN_CERT.rough, a stated assumption): a taxi at
 // GEN_CERT.rough.V over two crossed trains of bumps, the throttle on the speed, the rudder on the heading, the real
 // sim under the probe. A world of its own (the ground, no water, no trees: makeWorld is seconds; this is nothing)
+// the roll-out over GEN_CERT_BUMP at V (throttle closed, the heading held on the rudder as genCertTaxi): settled on flat
+// ground, rolled 0.6 s, the bump laid across the path ahead of the foremost node, every member's peak to `after` s past it
+function genCertBump(def, V) {
+  const Bp = GEN_CERT_BUMP; let x0 = 0, z0 = 0, fx = 1, fz = 0, s0 = 1e9;
+  const W = { terrainH: (x, z) => { const s = (x - x0) * fx + (z - z0) * fz - s0; return s > 0 && s < Bp.len ? 0.5 * Bp.h * (1 - CORE_MATH.cos(2 * Math.PI * s / Bp.len)) : 0; },
+              waterH: () => -1e9, trees: [], treesNear: (x, z, q) => { q.length = 0; return q; } };
+  const d2 = Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true, damageProbe: true }) });
+  const sim = makeSim(d2, W); sim.reset(0);
+  for (let f = 0; f < 120; f++) genCertStep(sim);
+  const xa = sim.axes()[0], hl = Math.hypot(xa[0], xa[2]) || 1; fx = -xa[0] / hl; fz = -xa[2] / hl; const h0 = Math.atan2(fz, fx);
+  let lead = -1e9; const cg = sim.cgPos(); x0 = cg[0]; z0 = cg[2];
+  for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - x0) * fx + (sim.p[i * 3 + 2] - z0) * fz; if (s > lead) lead = s; }
+  for (let i = 0; i < sim.n; i++) { sim.v[i * 3] = V * fx; sim.v[i * 3 + 2] = V * fz; }
+  s0 = lead + 0.6 * V;
+  const P = sim.damagePeak(); P.t.fill(0); P.c.fill(0);
+  const N = Math.round((0.6 + Bp.len / V + Bp.after) * 60);
+  for (let f = 0; f < N; f++) {
+    sim.ctl.thr = 0;
+    const xA = sim.axes()[0]; let dh = Math.atan2(-xA[2], -xA[0]) - h0; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
+    sim.ctl.dr = Math.max(-1, Math.min(1, 3 * dh));
+    genCertStep(sim); genCertTap(sim, f);
+  }
+  const nb = def.beams.length, t = new Float64Array(nb), cc = new Float64Array(nb);
+  for (let bi = 0; bi < nb; bi++) { const b = sim.beams[bi];
+    t[bi] = Number.isFinite(b.fyP) ? P.t[bi] * b.fyP : 0; cc[bi] = Number.isFinite(b.fcP) ? P.c[bi] * b.fcP : 0; }
+  return { t, c: cc };
+}
 function genCertTaxi(def) {
   const R = GEN_CERT.rough, k1 = 2 * Math.PI / R.lam, k2 = 2 * Math.PI / (0.43 * R.lam);
   const W = { terrainH: (x, z) => R.A * CORE_MATH.sin(k1 * x + 0.7) * CORE_MATH.cos(0.8 * k1 * z) + 0.5 * R.A * CORE_MATH.sin(k2 * (0.6 * x + 0.8 * z)),
@@ -1433,7 +1474,8 @@ function* genCertifySteps(def, opt) {
     // the one-float landing at the cap's 3.05)
     GD.push(['drop473', { fwd: Vso }]);
     for (const [nm, o] of GD) { tap(nm); const r = genCertDrop(def, nm === 'drop473' ? genCertSink(def) : sink, opt.world, o, settled, dropN); cases[nm] = { t: r.t, c: r.c }; lap(nm); yield nm; }
-    if (!FLt) { tap('taxiRough'); cases.taxiRough = genCertTaxi(def); lap('taxiRough'); yield 'taxiRough'; }
+    if (!FLt) { tap('taxiRough'); cases.taxiRough = genCertTaxi(def); lap('taxiRough'); yield 'taxiRough';
+      const kb = genCertBumpK(def); if (kb) { tap('bumpRoll'); cases.bumpRoll = genCertBump(def, Math.max(2, kb * Vso)); lap('bumpRoll'); yield 'bumpRoll'; } }
     else { tap('wWeave'); const ww = genCertWaterWeave(def, opt.world); if (ww) cases.wWeave = ww; lap('wWeave'); yield 'wWeave'; }
     ground = genCertGroundLoads(def, drop ? drop.nz : 0);
     for (const [nm, F] of ground) put(nm, genCertForces(flight, genCertRelieve(def, F)));
@@ -1686,6 +1728,8 @@ function genSizeSig(beams, spec, cat) {
   // (the build flies unsized and says so), never flown silently. A solver change that does not bump PHYSICS_V is still
   // invisible here, as it is to the certificate store: PHYSICS_V is the handle, bump it when the loads move
   mix(':cert' + GEN_CERT_V + JSON.stringify(GEN_CERT) + ':phys' + (typeof PHYSICS_V !== 'undefined' ? PHYSICS_V : ''));
+  { const kb = typeof GEN_RULES !== 'undefined' ? +GEN_RULES.certBump || 0 : 0;   // (the roll-out bump, monowheels, when on: as genCertBumpK)
+    if (kb > 0 && ((spec && spec.gear && spec.gear.mono === true) || cat === 'sailplane')) mix(':bump' + kb + JSON.stringify(GEN_CERT_BUMP)); }
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }

@@ -4385,6 +4385,9 @@ const GEN_RULES = {
   // ...a tie shorter than this (m) is not made (MEASURING, Deform 23 Dec: the LS4's fin sits ON the ring - its ties 0.12-0.17 m
   // of stiff glass - and its elevator cases stop converging; 0 = every tie)
   tailRootFrameMinL: 0,
+  // THE ROLL-OUT OVER A BUMP (A0 25 Dec, Deform; 66_gen_cert GEN_CERT_BUMP): the certificate's monowheel case met at certBump x
+  // the touchdown speed; 0 = no such case, every certificate as before to the bit (MEASURING: the two gliders cut both ways)
+  certBump: 0,
   sparRear:    0.65,   // rear spar. A two-spar wing is 15/65 because that is
                        // where the spars go — NOT, as it was, wherever the
                        // cabin frames happen to be. That coupling is exactly
