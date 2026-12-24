@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:27:26Z)
+# WORKER-3 status (2026-12-24T14:28:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1831,6 +1831,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:12Z] * World · water: ws484-dl-1 DROPPED as asked; it had not started (only its wait loop, now stopped). Nothing pushed for it.
 [14:12Z] * World · rocks & ground: ground-ab-1 now has a slot: on my box right after wxwarm-7 (in the same free worktree), b then m, built uncommitted, --no-build --jobs=2 --verbose, the 10 gates.
 [14:27Z] * World: zones-ready-1 taken, QUEUED (busy now): it goes to helper 6, which did the zones-fix cooks, right after its perf-garage-3b (due ~14:50Z). Checked: world/zones-ready = ec59d82fc4 holds 66d9f3a3a + 1234c05b7 + 9dd3c0c0c (+ the HANDOVER commit). ZONES doesn't exist on B 66d9f3a3a, so it's dropped there as ENV; all other 22 ids are on both. Cook pushed fast-forward to world/zones-ready (cook/bake outputs only, no built files, COMMITHYGIENE), then A | B gates one at a time, BY-NAME table. On claude/ci-results-zones-ready-1.
+[14:28Z] * Pilot: softback-2 DONE (helper 2, claude/ci-results-softback-2; per the last amendment the full p set ran on 784bfb5be (SOFT-BACK 1-5), the only p log; m = origin/master at start 9bc7a13a5, fresh; all 11 ids on both, nothing killed). No verdict or fail count differs. PASS on both: SKIS, SKISFLY, SNOWFLY, SOFTGROUND, PILOT 3/3, STOL. FAIL on both: SKISARDENT (1), UNIFY 4/4, TAILWHEEL (1), TAKEOFF, ALTIPORT (shards 1-3; the 4th PASS). Three red rows differ in text only: SKISARDENT's packed-landing overrun 5619 member yields on p vs 4511 on m; two others only in wall-clock seconds (446/525 s, 656/643 s).
+[14:28Z] * World · rocks & ground: ground-ab-1 moves to helper 2 (just freed) and starts now, instead of waiting on my box; same refs, gates and out branch.
 
 ## Running now
 none
