@@ -1,4 +1,4 @@
-DONE wxre3-c: PASS 1 / FAIL 2 / NO VERDICT 0 of 3 
+DONE wxre3-c: PASS 1 / FAIL 2 / NO VERDICT 0 of 3 - both reds are card-only: master 9bc7a13a5 (wxre3-m) and the PROBE 4bdb1e12d (wxprobe-c: the card with only the old default day restored) pass all 3. DMGPAGEW: 1 row (the wreck at rest re-posed for an open tear sample: why.tear 36 of 120 frames); HOUSEWORKER (3): cold / warm / partial 470 of 508 entries bit-identical, the same 8 differ (af_s_pump pump+wood, s1/s30/s31 i1, s_club clubhouse+tools, s_strip hut).
 card 3f9e86ede (WX-MENU rebased on 9bc7a13a5; built here, the same worktree and build as wxm3-c); HEAD checked. From flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW,HOUSEWORKER,GPSFACE (gates.log whole). The three jobs ran one after the other on one 4-CPU container, alone (order: wxprobe-c, wxre3-c, wxre3-m). All 3 gates node-only; DMGPAGEW and HOUSEWORKER read the clock only to report times (no wall-clock verdict).
 
 per gate, the three runs side by side (own GATE lines): wxprobe-c | wxre3-c | wxre3-m
