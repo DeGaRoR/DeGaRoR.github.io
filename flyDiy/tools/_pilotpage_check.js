@@ -8,7 +8,7 @@
 //
 //   node tools/_pilotpage_check.js            -> "GATE PILOTPAGE: PASS|FAIL (n)"
 //   --only=cub_expert,rufus_student   --keep (the run's files kept: casts, samples, reports)   --out=<dir>
-//   --selftest   the day row's negatives (no flight): a different day and a page with no day are red
+//   --selftest   the day row's negatives (no flight): a different day, the same day at another start time (utc) and a page with no day are red
 //
 // A GPU job on a QUIET box (the page's legs at the user's dilation): boxlock.sh take gpu <who> "TIMED-free ..."
 // first. Run when 43_pilot / 39b_servos / 38_nav / src/core change (A0, 18 Oct); ~30 min for the default list.
@@ -104,8 +104,19 @@ function sameDay(pageLegs, tw) {
   let nj = null; try { nj = JSON.parse(fs.readFileSync(tw.out, 'utf8')); } catch (e) {}
   const w = nj && nj.world;
   if (!w) return { ok: false, why: 'no twin world read' };
-  const a = JSON.stringify(st.day), b = JSON.stringify(w.day), c = JSON.stringify(st.weather ?? null), d = JSON.stringify(w.weather ?? null);
+  // START AGAINST START (the box run, 23 Dec: the row was red on its own read - the twin's world.day is written at its END,
+  // utc 4493.2 against the page's start 3798.2, the 695 s it flew). The twin's start is its utc less rate x its sim time
+  // (the last leg's tEnd); that must be the page's within 1 s, and every other field of the day JSON-equal
+  const simT = Math.max(0, ...((nj.legs || []).map(l => +l.tEnd || 0)));
+  const dayNoUtc = d => { if (!d || typeof d !== 'object') return d; const o = Object.assign({}, d); delete o.utc; return o; };
+  const a = JSON.stringify(dayNoUtc(st.day)), b = JSON.stringify(dayNoUtc(w.day)), c = JSON.stringify(st.weather ?? null), d = JSON.stringify(w.weather ?? null);
   if (a !== b) return { ok: false, why: 'the page ' + a + ', the twin ' + b };
+  const uP = st.day && st.day.utc, uT = w.day && w.day.utc;
+  if (uP != null || uT != null) {
+    const u0 = Number.isFinite(uT) ? uT - (w.day.rate ?? 1) * simT : NaN;
+    if (!Number.isFinite(uP) || !Number.isFinite(u0) || Math.abs(u0 - uP) > 1)
+      return { ok: false, why: 'the start time: the page utc ' + uP + ', the twin ' + (Number.isFinite(u0) ? u0.toFixed(1) : uT) + ' (its end ' + uT + ' less ' + simT.toFixed(1) + ' s flown)' };
+  }
   if (c !== d) return { ok: false, why: 'the weather: the page ' + c + ', the twin ' + d };
   return { ok: true };
 }
@@ -121,10 +132,14 @@ if (argv.includes('--selftest')) {
   // the day row's negatives, no flight: the same day is ok; a different day (the node game's own, as before) and a page
   // that recorded none are red
   const day8 = { name: 'Standard · light breeze 8 kt', wind: { kts: 8, dirDeg: 250 } }, day1 = { name: 'game', wind: { kts: 1, dirDeg: 131 } };
-  const tw = d => { const f = path.join(OUT, 'tw_' + Math.random().toString(36).slice(2) + '.json'); fs.writeFileSync(f, JSON.stringify({ world: { day: d, weather: null } })); return { out: f }; };
+  const tw = (d, tEnd) => { const f = path.join(OUT, 'tw_' + Math.random().toString(36).slice(2) + '.json'); fs.writeFileSync(f, JSON.stringify({ legs: tEnd != null ? [{ tStart: 0, tEnd }] : [], world: { day: d, weather: null } })); return { out: f }; };
+  const atU = (d, utc) => Object.assign({}, d, { utc, rate: 1 });
   const cases = [['the same day', sameDay({ start: { day: day8, weather: null } }, tw(day8)).ok === true],
                  ['another day is red', sameDay({ start: { day: day8, weather: null } }, tw(day1)).ok === false],
-                 ['no page day is red', sameDay({ start: { day: null, weather: null } }, tw(day8)).ok === false]];
+                 ['no page day is red', sameDay({ start: { day: null, weather: null } }, tw(day8)).ok === false],
+                 // the box's own numbers: the page starts at 3798.2, the twin ends at 4493.2 after 694.9 s flown
+                 ['the same start, read at the twin\'s end, is ok', sameDay({ start: { day: atU(day8, 3798.24), weather: null } }, tw(atU(day8, 4493.16), 694.92)).ok === true],
+                 ['the same day, a different utc is red', sameDay({ start: { day: atU(day8, 3798.24), weather: null } }, tw(atU(day8, 5093.16), 694.92)).ok === false]];
   for (const [k, ok] of cases) log((ok ? '  ok   ' : '  FAIL ') + k);
   try { fs.rmSync(OUT, { recursive: true, force: true }); } catch (e) {}
   const good = cases.every(c => c[1]);
