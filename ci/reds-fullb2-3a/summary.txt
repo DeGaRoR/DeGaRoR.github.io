@@ -1,4 +1,4 @@
-PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 5/14 done)
+PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 6/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -33,10 +33,19 @@ PROCURE PASS
 RODROW PASS
 JOIN PASS
 ENGINELESS PASS
-SOAR PENDING (not run yet)
-CONTACT PENDING (not run yet)
-ENGUNITS PENDING (not run yet)
-PLAN PENDING (not run yet)
+SOAR PASS
+CONTACT FAIL (GATE CONTACT: FAIL)
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+ENGUNITS FAIL (GATE ENGUNITS: FAIL (3))
+    FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+    FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 419 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+    FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+PLAN PASS
 STRIPINC PENDING (not run yet)
 BETA PENDING (not run yet)
 ROUNDTRIP PENDING (not run yet)
@@ -52,4 +61,19 @@ FLOATSCLASSIC-WATER PENDING (not run yet)
 PILOTMATRIX PENDING (not run yet)
 
 == DERIVED (5 of 46, an aeroplane a process)
-  (not run yet)
+    FAIL 1 the game menu's row "Benchmark"
+      FAIL 1 the resume disarms first (a reload in the run starts nothing)
+      FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+      FAIL 2 until.stoppedAt: STOPPED on that strip
+      FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+      FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+      FAIL 6 cold AND warm: a second launch with the cache kept
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+    FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+    FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 419 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+    FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
