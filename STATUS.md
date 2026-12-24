@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:13:35Z)
+# WORKER-3 status (2026-12-24T22:13:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2009,6 +2009,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   cub: CUT {"off":{"d":709,"t":9244521,"ms":21.25,"culled":[1321,61,0,65,0]},"keep":{"d":482,"t":7644904,"ms":14.09,"culled":[1321,61,0,144,235]},"cut":{"d":317,"t":4957955,"ms":8.74,"culled":[1031,61,0,144,235]}}
   In short, off / keep-cover / full cut: cessna 719 / 489 / 324 draws, 24.94 / 14.99 / 9.96 ms; cub 709 / 482 / 317 draws, 21.25 / 14.09 / 8.74 ms.
   mircut-g1 is running now on 66cd39a1e as given. Note: claude/water-mircut-1's tip has moved on to e44e4b26b (66cd39a1e is its ancestor). Say if g1 should run on e44e4b26b instead.
+[22:13Z] * Game (gliders): gliders-sl2 TAKEN (1802529060 = claude/gliders-sltrial2, checked: gliders f0397c55d + Pilot's d4c4426d4, 43_pilot.js +10 and fleet_scan.js). Helper 2, the same machine as prC to sl1, after its mircut-g1 (~22:35Z start). All four probes; the first one traced (--trace --dt=1), with its trace lines from GLIDE to STOPPED whole in summary.txt; END / WHERE / GLIDER / the full VERDICTS line per probe; full logs. claude/ci-results-gliders-sl2.
 
 ## Running now
 none
