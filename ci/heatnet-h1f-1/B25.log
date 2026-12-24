@@ -20,3 +20,78 @@
 [run_gates] 2/12 jobs done · running POSEHIDDEN 270 s, ROOMMERGE 71 s
 [run_gates] 2/12 jobs done · running POSEHIDDEN 300 s, ROOMMERGE 101 s
 [run_gates] 2/12 jobs done · running POSEHIDDEN 330 s, ROOMMERGE 131 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 360 s, ROOMMERGE 161 s
+[run_gates] 2/12 jobs done · running POSEHIDDEN 390 s, ROOMMERGE 191 s
+[run_gates] 3/12 jobs done · running POSEHIDDEN 420 s, PANELGEAR 11 s
+[run_gates] 3/12 jobs done · running POSEHIDDEN 450 s, PANELGEAR 41 s
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 45077 ms plain, 4699 ms now
+GATE PANELGEAR: PASS
+=== SHEDSHADOW ===
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+=== ROOMMERGE ===
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== HANGARVIEW ===
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== GARAGEVIEW ===
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== WALKSKIP ===
+  ok   8  the page's own check agrees: 252 stops, 6510 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+[run_gates] 6/12 jobs done · running POSEHIDDEN 480 s, HINGE 14 s
+[run_gates] 6/12 jobs done · running POSEHIDDEN 510 s, HINGE 44 s
+[run_gates] 7/12 jobs done · running POSEHIDDEN 540 s, CLIP 28 s
+[run_gates] 11/12 jobs done · running POSEHIDDEN 570 s
+[run_gates] 11/12 jobs done · running POSEHIDDEN 600 s
+[run_gates] 11/12 jobs done · running POSEHIDDEN 630 s
+=== POSEHIDDEN ===
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
+=== CLIP ===
+  wall 27260 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CAGEFIT ===
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== FRAMES ===
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+
+──────── summary ────────
+PANELGEAR PASS    49.9 s
+SHEDSHADOW PASS   198.7 s
+ROOMMERGE PASS   210.0 s
+HANGARVIEW PASS     0.1 s
+GARAGEVIEW PASS     7.0 s
+WALKSKIP  PASS   300.7 s
+POSEHIDDEN PASS   651.3 s
+HINGE     PASS    46.7 s
+CLIP      PASS    28.7 s
+WINGSPLIT PASS     1.1 s
+CAGEFIT   PASS     0.1 s
+FRAMES    PASS     9.6 s
+total           1503.9 s
+wall             952.0 s  (jobs 2)
+
+BATTERY: PASS
+### B25 END 2026-12-24T03:01:31Z rc=0
