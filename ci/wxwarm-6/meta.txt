@@ -1,0 +1,10 @@
+job: wxwarm-6
+sha: 1ecd0440e0aa26ded345f951ad0a0da07197e7ae (git rev-parse HEAD in a fresh detached worktree; is-shallow false)
+start UTC: 2026-12-24T14:19:14Z
+end UTC: 2026-12-24T14:22:28Z
+nproc: 4; memory: 15 GB
+command, from flyDiy/: node tools/build.js > ../ci/wxwarm-6/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --only=HONESTY,MICRO --jobs=2 --verbose > ../ci/wxwarm-6/run.log 2>&1; echo "END $?" >> ../ci/wxwarm-6/run.log
+build: never committed
+
+dmesg OOM kills during the run:
+(end of kill list; total kill lines in dmesg since boot: 16)
