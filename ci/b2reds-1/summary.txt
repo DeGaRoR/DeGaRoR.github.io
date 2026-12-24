@@ -15,6 +15,9 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   base: DESTTO NEEDS a rerun (no GATE line / exit code null / OOM in its section)
   base: TAXICLEAR NEEDS a rerun (no GATE line / exit code null / OOM in its section)
   base: TAILWHEEL NEEDS a rerun (no GATE line / exit code null / OOM in its section)
+  bat: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
+  BASE batch 1: WS109,ALTIPORT,UNIFY (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.60 1.62 1.92 2/151 14149
+  base: run CUT by its own timeout 6300 s at 20/27 shards (ROUTE/1, ROUTE/2 running); 2 verdicts: TAKEOFF FAIL, RADIALDIV FAIL (2); the other 9 NO VERDICT (not reached/not finished, no crash) -> batches b1-b3, same flags
 
 == 11 gates: GATE lines, R | BASE
   WS109        not run  |  NO VERDICT: (no GATE line)
