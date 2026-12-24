@@ -91,3 +91,41 @@ GATE TOW: PASS
 ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 16.7: burn 347 m, downwind 116 m, base 73 m, final 60 m; landed on the runway, 942 m in (428 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1294 m left (completed)
 GATE TOW: PASS
 [run_gates] 11/12 jobs done · running TRAILER 81 s
+[run_gates] 11/12 jobs done · running TRAILER 111 s
+[run_gates] 11/12 jobs done · running TRAILER 141 s
+[run_gates] 11/12 jobs done · running TRAILER 171 s
+[run_gates] 11/12 jobs done · running TRAILER 201 s
+[run_gates] 11/12 jobs done · running TRAILER 231 s
+[run_gates] 11/12 jobs done · running TRAILER 261 s
+[run_gates] 11/12 jobs done · running TRAILER 291 s
+=== TRAILER ===
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 347 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 233 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 3220 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 85 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 86 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 32 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+
+──────── summary ────────
+RODROW    PASS   469.9 s
+ULTRALIGHT PASS   691.2 s
+ENGINELESS PASS    34.4 s
+WATERTANK PASS    48.0 s
+SAILPLANE PASS    52.8 s
+TOW       FAIL   460.7 s  [3 shards]
+TRAILER   PASS   312.5 s
+WINCH     PASS   292.5 s
+DEFAULT   PASS     8.1 s
+BATTPLACE PASS    27.0 s
+total           2397.1 s
+wall            1703.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## EXIT CODE 1 at 2026-12-24T10:13:00Z
