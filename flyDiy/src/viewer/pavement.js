@@ -155,7 +155,7 @@ const PAVEMENT = (() => {
   const CUT_LIVE = /[?&]pavcuts=live(?:&|$)/.test(CUTQ), CUT = { value: [cutOf('exit') ? 1 : 0, cutOf('lean') ? 1 : 0] };   // (the uniform's value; read by the program under ?pavcuts=live alone)
   const CUTS_GLSL = CUT_LIVE ? 'uniform vec2 uPavCut;\n#define PV_EXIT_IN 1\n#define PV_EXIT (uPavCut.x > 0.5)\n#define PV_LEAN (uPavCut.y > 0.5)'
     : '#define PV_EXIT_IN ' + CUT.value[0] + '\n#define PV_EXIT ' + !!CUT.value[0] + '\n#define PV_LEAN ' + !!CUT.value[1];
-  const HEXC = { value: /[?&]pavhexcut=0(?:&|$)/.test(CUTQ) ? 0 : 0.01 };   // HEX-CUT (pvTile): the share under which a tile corner is not read; live: PAVEMENT.hexCut(v)
+  const HEXC = { value: (m => m ? Math.max(0, Math.min(0.5, +m[1])) : 0.01)(/[?&]pavhexcut=([0-9.]+)(?:&|$)/.exec(CUTQ)) };   // (WS-579 24 Dec: ?pavhexcut=<v> any share, a measurement; 0 as before)   // HEX-CUT (pvTile): the share under which a tile corner is not read; live: PAVEMENT.hexCut(v)
   const cutsKey = () => CUT_LIVE ? ':cuts-live' : (CUT.value[0] ? ':exit' : '') + (CUT.value[1] ? ':lean' : '');
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
