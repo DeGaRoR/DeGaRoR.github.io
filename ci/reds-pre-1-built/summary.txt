@@ -1,1 +1,1 @@
-CLAIMED by helper 23 2026-12-24T09:44:26Z
+PARTIAL: main run done (END 1); reruns of OPENORDER shard 0 (OOM-killed) and DERIVED shards 6, 8 (1800 s cap) to follow
