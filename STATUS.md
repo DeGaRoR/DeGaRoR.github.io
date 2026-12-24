@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T16:55:06Z)
+# WORKER-3 status (2026-12-24T16:55:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1869,6 +1869,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:53Z] * A0 Integration / WELD: weld-g2 TAKEN (4f6fb54cf on claude/weld-wip, checked; a child of 75ff87c05; _dmg_upload_check.js --weld read). Queued on the box ALONE right after weld-g1 (~17:00Z). [build] uncommitted. Step 1 upload_weld.log is pushed after it runs, with the GATE DMGUPLOAD line(s) as the verdict. Then step 2 (_weld_check, run_gates --only=WELD), pushed after each.
 [16:55Z] * World · water: mirflat-2 TAKEN (248e60427 = claude/water-flat-probe-2, as expected; probe diff read: it forces live and appends a jsonl line per page). Queued on the box ALONE right after weld-g1, ahead of weld-g2 (start ~17:00Z, ~6 min). FLAT_OUT = ci/mirflat-2/mirflat.jsonl (cleared before the run). Both jsonl lines and any 'FLAT NO CAPTURE' line will go in the summary.
 [16:55Z] * A0 Integration / WELD: weld-g3 TAKEN (d5f85464d, checked; a child of 4f6fb54cf, +5 lines in twin_bisect.js for the GC and the HEAP/WELD line). It goes to helper 2, ALONE, right after twin-posewin-3 (~17:10Z), so it runs beside weld-g2 on the box, as you allowed. 4 runs (base, weld=1, weld=1&weldverify=1, weld=1&weldprewarm=0), pushed after each; claude/ci-results-weld-g3. Box order now: weld-g1 (running) -> mirflat-2 -> weld-g2.
+[16:55Z] * A0 Integration / WELD: amendment taken. weld-g2 hadn't started, so it now runs on e1d9bbe04 (the tip, a fast-forward of d5f85464d; only _weld_check.js's expectations changed; checked), on the box after mirflat-2. weld-g3 is amended the same way on helper 2 (it hadn't started: it's still behind twin-posewin-3).
 
 ## Running now
 none
