@@ -1,0 +1,5 @@
+RUNNING assets-snownear-2
+
+b2 7d5202b94c3bc0d6c7ced2bc9b23751f20fca425 (claude/ready/assets-snownear-2), HEAD checked
+b  c361a101f40f192c15f08f699682815e434c046b (brutus-1 tip), HEAD checked
+all 5 gate ids exist on both sides; history deepened (merge-base with origin/master 9bc7a13a5 on both)
