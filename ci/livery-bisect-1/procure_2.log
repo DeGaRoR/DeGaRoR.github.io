@@ -1,0 +1,3 @@
+  FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
+  3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: FAIL (1 of 3170)
