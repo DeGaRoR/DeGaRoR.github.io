@@ -1,0 +1,30 @@
+===== arm 3 2026-12-24T18:26:14Z: (cd flyDiy) node tools/_grp_bounds.js gfx=gamer --build builds/twin_v2.json --rollout
+nodes with geometry: 348
+{"size":19.723354595905217,"dims":[0.1,0.1,19.7],"type":"Mesh","name":"","mat":"","chain":"Mesh","culled":false,"visible":true,"n":2604,"inst":null,"owner":"aircraft / lights / reflector cup and socket"}
+{"size":19.697243280291236,"dims":[0.1,0,19.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":1920,"inst":null,"owner":["aircraft / skin / surface (steelTube) + scuff"]}
+{"size":19.69024645433451,"dims":[2.7,1.2,19.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":49170,"inst":null,"owner":["aircraft / skin / surface (alclad) + scuff"]}
+{"size":19.69024645433451,"dims":[2.1,1,19.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":16338,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":18.74247490320973,"dims":[8.2,3.8,18.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":84372,"inst":null,"owner":["aircraft / skin / surface (steelTube) + scuff"]}
+{"size":15.140131415254423,"dims":[9.8,3.3,15.1],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":13536,"inst":null,"owner":["aircraft / skin / surface (bareAlu) + scuff"]}
+{"size":13.786216995246772,"dims":[2.2,2.2,13.8],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Group > Mesh","culled":false,"visible":true,"n":7344,"inst":null,"owner":["aircraft / skin / surface (bareAlu) + scuff"]}
+{"size":13.729157593595863,"dims":[2.1,2.1,13.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Group > Mesh","culled":false,"visible":true,"n":3672,"inst":null,"owner":["aircraft / skin / surface (trim) + scuff"]}
+{"size":13.727701033641928,"dims":[2.2,2.1,13.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Group > Mesh","culled":false,"visible":true,"n":1896,"inst":null,"owner":["aircraft / skin / surface (steelTube) + scuff"]}
+{"size":13.67552444027436,"dims":[13.7,3.6,1.8],"type":"SkinnedMesh","name":"craftShadowFold","mat":"craftShadowFold","chain":"craftShadowFold","culled":true,"visible":true,"n":212994,"inst":null,"owner":"aircraft / shadow fold / depth"}
+{"size":13.67552444027436,"dims":[13.7,3.6,1.8],"type":"SkinnedMesh","name":"craftShadowFold","mat":"craftShadowFold","chain":"craftShadowFold","culled":true,"visible":true,"n":181227,"inst":null,"owner":"aircraft / shadow fold / depth"}
+{"size":13.675498781700119,"dims":[13.7,3.6,1.8],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":49440,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":13.661064604058753,"dims":[13.7,3.4,1.8],"type":"Mesh","name":"","mat":"","chain":"Mesh","culled":false,"visible":true,"n":99141,"inst":null,"owner":"aircraft / skin / cabin liner (alclad)"}
+{"size":13.574619103989713,"dims":[13.6,2.2,1.6],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":14592,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":12.564000722424648,"dims":[12.6,5.9,6.7],"type":"SkinnedMesh","name":"craftShadowFold","mat":"craftShadowFold","chain":"craftShadowFold","culled":true,"visible":true,"n":1249737,"inst":null,"owner":"aircraft / shadow fold / depth"}
+{"size":11.58422311447036,"dims":[11.6,1.9,1.8],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":9852,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":11.045813392569045,"dims":[11,1.9,1.5],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":10752,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":10.916385570950103,"dims":[10.9,3.3,1.8],"type":"Mesh","name":"craftStill","mat":"","chain":"craftStill","culled":false,"visible":true,"n":131016,"inst":null,"owner":"aircraft / skin / cabin liner (bareAlu)"}
+{"size":6.707524766625781,"dims":[6.7,2.6,1.6],"type":"Mesh","name":"cabinFar","mat":"cabinFar","chain":"cabinFar","culled":true,"visible":false,"n":54852,"inst":null,"owner":"aircraft / instrument panel / gauge faces"}
+{"size":6.651084570120687,"dims":[1.1,0.2,6.7],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":3456,"inst":null,"owner":["aircraft / skin / structure (alclad) + scuff"]}
+{"size":6.4789963750943205,"dims":[6.5,1.9,1.6],"type":"Mesh","name":"","mat":"","chain":"Mesh","culled":false,"visible":true,"n":16176,"inst":null,"owner":"aircraft / skin / cabin liner (bareAlu)"}
+{"size":6.463210614456502,"dims":[6.5,1.6,1.8],"type":"Mesh","name":"","mat":"aeroskin:scuff","chain":"Mesh","culled":false,"visible":true,"n":156588,"inst":null,"owner":["aircraft / skin / surface (bareAlu) + scuff"]}
+{"size":6.423734483670559,"dims":[6.4,0.8,1.5],"type":"Mesh","name":"","mat":"","chain":"Mesh","culled":false,"visible":true,"n":10788,"inst":null,"owner":"aircraft / skin / cabin liner (ply)"}
+{"size":6.182686247054115,"dims":[6.2,1.4,1.8],"type":"Mesh","name":"craftStill","mat":"","chain":"craftStill","culled":false,"visible":true,"n":25845,"inst":null,"owner":"aircraft / skin / cabin liner (leatherDark)"}
+{"size":6.140363937581893,"dims":[1.6,1,6.1],"type":"Mesh","name":"","mat":"","chain":"Mesh","culled":false,"visible":true,"n":33744,"inst":null,"owner":"aircraft / model / body groups"}
+group box (setFromObject): 17.4 x 17.3 x 19.7
+group box without the nodes over 50 m: 15.1 x 6.9 x 19.7
+===== EXIT 0 2026-12-24T18:33:17Z

@@ -1,0 +1,5 @@
+HEAD 31114ef1a8ee24ead8e152cbdab7ad3d376e054b checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+arm 3: the Twin Otter v2 card = flyDiy/tools/perf/twinotter/v2.json on claude/twinotter-perf-wip at 522d44cca42f1c9869cf23a482281fd74c471d7c (name "Twin Otter v2"; the file twin_bisect.js reads as V2; no file named Twin_Otter_v2 / twin_v2 is on that branch), copied to builds/twin_v2.json (uncommitted)
+arm 1 exit: ===== EXIT 0 2026-12-24T18:20:41Z
+arm 2 exit: ===== EXIT 0 2026-12-24T18:26:14Z
+arm 3 exit: ===== EXIT 0 2026-12-24T18:33:17Z
