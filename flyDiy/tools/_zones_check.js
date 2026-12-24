@@ -248,7 +248,7 @@ function editRoundTrip() {
   const Zs = PG.zonesOf(ed.record(), 'car_park').filter(z => z.id !== nid && /^z/.test(z.id) && (z.shape === 'round' || z.shape === 'rect'));
   const mv = Zs[0], dl = Zs[1];
   if (!ok(mv && dl, 'the island has no two editable car parks to move and delete')) return out;
-  press(mv.id, '+ add a spot'); const s0 = zone(mv.id).spots[0], d = [6, -4];
+  press(mv.id, '+ add a spot'); const s0 = Object.assign({}, zone(mv.id).spots[0]), d = [6, -4];   // (a copy: the drag moves the record's own spot)
   drag(mv.id, mv.shape === 'round' ? 'rc' : 'qc', mv.centre[0] + d[0], mv.centre[1] + d[1]);
   const s1 = zone(mv.id).spots[0];
   ok(Math.hypot(s1.x - s0.x - d[0], s1.z - s0.z - d[1]) < 0.02, mv.id + ': its spot did not go with its centre');
@@ -273,7 +273,7 @@ function editRoundTrip() {
     const S = PG.unwrap(fs.readFileSync(fixF, 'utf8')).rec, SZ = PG.zonesOf(S), n = SZ.find(z => z.id === nid), m = SZ.find(z => z.id === mv.id);
     ok(n && n.name === 'Round-trip test park' && n.type === 'car_park' && Math.abs(n.r - 14) < 0.01 && Math.hypot(n.centre[0] - C1[0], n.centre[1] - C1[1]) < 0.01, 'the shipped record has not the new car park as edited');
     ok(n && n.spots.length === 2 && n.spots[0].kind === 'car' && n.spots[1].kind === 'plane' && Math.hypot(n.spots[0].x - SP0[0], n.spots[0].z - SP0[1]) < 0.01, 'the shipped car park\'s spots are not the edited ones');
-    ok(m && Math.hypot(m.centre[0] - mv.centre[0] - d[0], m.centre[1] - mv.centre[1] - d[1]) < 0.02 && m.spots.length === 1, mv.id + ' is not shipped moved, with its spot');
+    ok(m && Math.hypot(m.centre[0] - mv.centre[0] - d[0], m.centre[1] - mv.centre[1] - d[1]) < 0.02 && m.spots.length === 1 && Math.hypot(m.spots[0].x - s0.x - d[0], m.spots[0].z - s0.z - d[1]) < 0.02, mv.id + ' is not shipped moved, with its spot moved with it');
     ok(!SZ.some(z => z.id === dl.id), dl.id + ' is still shipped');
     const car = VI.viCarParks(S, {}).find(p => p.id === 'park:' + nid);
     ok(car && car.name === 'Round-trip test park' && car.lot && Array.isArray(car.lot.spots) && car.lot.spots.length === 2, 'the car does not list the new car park with its spots (' + JSON.stringify(car || null).slice(0, 160) + ')');
