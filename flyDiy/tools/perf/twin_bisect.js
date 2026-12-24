@@ -252,6 +252,31 @@ async function pageRun() {
     { const ac = ownRows.filter(o => o.weld); console.log('   AIRCRAFT WELD: verts ' + ac.reduce((q, o) => q + o.verts, 0) + ', unique by all attributes ' + ac.reduce((q, o) => q + o.weld.all, 0) + ', by pos+nrm+uv ' + ac.reduce((q, o) => q + o.weld.pnu, 0) + ', by pos ' + ac.reduce((q, o) => q + o.weld.p, 0) + '; tris ' + ac.reduce((q, o) => q + o.tris, 0) + ', geo MB ' + r2(ac.reduce((q, o) => q + o.geoKB, 0) / 1024)); }
     console.log('   OWNERS TOTAL: draws ' + ownRows.reduce((s, o) => s + o.draws, 0) + ', tris ' + ownRows.reduce((s, o) => s + o.tris, 0) + ', geo MB ' + r2(ownRows.reduce((s, o) => s + o.geoKB, 0) / 1024));
     console.log('   BUFFER UPLOADS a frame (median): ' + row.bufCalls + ' calls, ' + row.bufKB + ' KB; attributes updated on the census frame, by owner: ' + row.updates.slice(0, 20).map(u => u.k + ' ' + u.kb + ' KB (' + u.n + ': ' + u.attrs + ')').join(' | '));
+    // --posewin (24 Dec, Perf Lead's review): the pose tolerance's windows on this page, 300 frames each - the autopilot
+    // flying (as measured above), the same with ?posetol=0's switch live (FLYDIY_POSE_TOL = 0), then BY HAND (manual, the
+    // stick and the rudder moved a little every frame: a hand's noise) with the link-only pose, and without it
+    // (FLYDIY_POSE_LINKONLY = false). Each: the share of frames skipped / link-only / fully posed, the buffer bytes a frame.
+    if (argv.includes('--posewin') && W.POSE_TOL) {
+      const S = W.POSE_TOL.S, FP = W.FLIGHT_PROBE, I = FP && FP.input && FP.input();
+      const win = async (lab, set, hand) => {
+        set(); const s0 = Object.assign({}, S), b0 = P.rec.snapshot(); let k = 0;
+        for (let i = 0; i < 300; i++) {
+          if (hand && I && I.setAxis) { k++; I.setAxis('pitch', 0.06 * Math.sin(k * 0.37) + 0.03 * (Math.random() - 0.5)); I.setAxis('roll', 0.05 * Math.sin(k * 0.23) + 0.03 * (Math.random() - 0.5)); I.setAxis('yaw', 0.04 * Math.sin(k * 0.11)); }
+          await P.frames(1);
+        }
+        const b1 = P.rec.snapshot(), sumK = (o, re) => Object.entries(o).filter(([q]) => re.test(q)).reduce((x, [, n]) => x + n, 0);
+        const fr = S.frames - s0.frames, sk = S.skipped - s0.skipped, lo = (S.linkOnly || 0) - (s0.linkOnly || 0);
+        console.log('   POSEWIN ' + lab + ': frames ' + fr + ' | skipped ' + r2(sk / Math.max(1, fr)) + ' | link-only ' + r2(lo / Math.max(1, fr)) + ' | full ' + r2((fr - sk - lo) / Math.max(1, fr)) +
+          ' | max skipped px ' + r2(S.maxSkipPx) + ' | tol mm ' + r2(S.tol * 1000) + ' | buffer KB a frame ' + Math.round((sumK(b1.bytes, /^buffer(Sub)?Data$/) - sumK(b0.bytes, /^buffer(Sub)?Data$/)) / 300 / 1024) + ' | cam ' + (W.FLYDIY_CAM_MODE || ''));
+      };
+      await win('AP, tolerance on', () => { W.FLYDIY_POSE_TOL = undefined; W.FLYDIY_POSE_LINKONLY = undefined; }, false);
+      await win('AP, posetol=0', () => { W.FLYDIY_POSE_TOL = 0; }, false);
+      try { FP.setManual(true, 'rig'); } catch (e) { console.log('   POSEWIN setManual: ' + e.message); }
+      await win('HAND, tolerance + link-only', () => { W.FLYDIY_POSE_TOL = undefined; W.FLYDIY_POSE_LINKONLY = undefined; }, true);
+      await win('HAND, tolerance, no link-only', () => { W.FLYDIY_POSE_LINKONLY = false; }, true);
+      await win('HAND, posetol=0', () => { W.FLYDIY_POSE_TOL = 0; W.FLYDIY_POSE_LINKONLY = undefined; }, true);
+      W.FLYDIY_POSE_TOL = undefined;
+    }
     if (P.errors.length) console.log('   errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 500));
     fs.writeFileSync(path.join(OUT, 'page_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(row, null, 1));
     try { P.close && P.close(); } catch (e) {}
