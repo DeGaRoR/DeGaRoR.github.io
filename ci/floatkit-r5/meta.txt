@@ -1,0 +1,4 @@
+REF: HEAD 2c3e4fda04b26bf3b0b28ead5ce6b920caf62586 checked; build exit 0 09:31:56 (wt; never committed)
+B: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763 checked, built at 09:21 for r4 (wtfix; never committed)
+ref_gates exit 1
+efx exit 1
