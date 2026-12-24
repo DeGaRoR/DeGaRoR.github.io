@@ -73,6 +73,13 @@ const r = spawnSync(process.execPath, args, { stdio: 'inherit' });
 // (plane_shot wrote <tmp>/stock_<slug>.json with { stock: <the name> })
 const IDX = path.join(OUT, 'index.json');
 const index = { what: 'flydiy-' + FIELD, v: 1, baked: new Date().toISOString().slice(0, 10), view: VIEW, [FIELD]: KEYS && fs.existsSync(IDX) ? JSON.parse(fs.readFileSync(IDX, 'utf8'))[FIELD] : {} };
+// BAKED-FROM (BETA-CONTENT, 24 Dec; A0's Brutus-2 wave 1: GATE BETA counted 37 pictures stale after WS-553 Part A, a one-key
+// layoutV insert that does not change the drawing - a byte-identical re-bake leaves git nothing to date, so the date rule stays
+// red): index.from { key: { file, blob } } names the card file a list: picture was drawn from and its content (git hash-object)
+// at the bake. GATE BETA counts a picture current when that blob is the card file's own now, whatever the dates say.
+const OLD_FROM = (() => { try { return JSON.parse(fs.readFileSync(IDX, 'utf8')).from || {}; } catch (e) { return {}; } })();
+index.from = {};
+const blobOf = f => { try { return String(spawnSync('git', ['hash-object', '--', f], { cwd: ROOT, encoding: 'utf8' }).stdout || '').trim(); } catch (e) { return ''; } };
 // a whole bake redraws stock / cand / design only: the arch: and list: rows (--plus / --keys pictures) it did not draw this
 // time carry over from the index on disk - else the prune below would drop them
 // ...and (FRAME-DRAWN 22 Nov: a whole bake dropped the buggy's and the roadster's thumbs - the cars' list, not the pool, names
@@ -95,6 +102,7 @@ for (const png of fs.readdirSync(tmp).filter(f => f.endsWith(SUFFIX)).sort()) {
     file = index[FIELD][key] || base + '.webp';
     drawnLists.add(listKey);
     if (key !== listKey && !index[FIELD][listKey]) index[FIELD][listKey] = file;
+    const blob = blobOf(row.file); if (blob) index.from[key] = { file: row.file, blob };   // (BAKED-FROM)
   }
   else if (/^design_/.test(base) && designs[base.slice(7)]) { key = 'design:' + base.slice(7); file = base + '.webp'; }
   else if (/^arch_/.test(base)) {
@@ -129,6 +137,8 @@ const py = path.join(tmp, '_resize.py'), jf = path.join(tmp, '_jobs.json');
 fs.writeFileSync(py, 'import sys, json\nfrom PIL import Image\nfor a, b in json.load(open(sys.argv[1])):\n    Image.open(a).convert("RGB").resize((' + SIZE.join(', ') + '), Image.LANCZOS).save(b, "WEBP", quality=86, method=6)\n    print("' + (HERO ? 'hero' : 'thumb') + '", b)\n');
 fs.writeFileSync(jf, JSON.stringify(jobs));
 const p = jobs.length ? spawnSync('python', ['-I', py, jf], { stdio: 'inherit' }) : { status: 1 };
+// (BAKED-FROM) the records of the pictures not redrawn this time stay, while their key is still in the index
+for (const k in OLD_FROM) if (!(k in index.from) && index[FIELD][k]) index.from[k] = OLD_FROM[k];
 if (p.status === 0) fs.writeFileSync(IDX, JSON.stringify(index, null, 1) + '\n');
 // THE PRUNE (MASTER-GREEN, 8 Nov): a whole bake (no --keys, no --only) that wrote its index deletes the folder's pictures
 // the index no longer names (a plane gone from the pool) - GATE MEDIA's rule, each baker prunes what it owns
