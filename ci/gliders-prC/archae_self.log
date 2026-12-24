@@ -1,0 +1,25 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 44451 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.103 m above the ground; wheels on ground 2; pitch -4.0 deg
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+  10.2 PHASE LIFTOFF agl 1 V 12.9 water 5.0 kg
+  17.3 PHASE CLIMB agl 11 V 15.7 water 5.0 kg
+  81.0 PHASE CROSSWIND agl 143 V 17.8 water 5.0 kg
+ 103.7 PHASE DOWNWIND agl 197 V 15.6 water 5.0 kg
+ 291.9 PHASE BASE agl 110 V 18.1 water 5.0 kg
+ 312.5 PHASE FINAL agl 182 V 16.3 water 5.0 kg
+ 439.8 PHASE GOAROUND agl 24 V 14.7 water 5.0 kg
+ 510.0 PHASE CROSSWIND agl 152 V 15.2 water 5.0 kg
+        at w23 along 919.4 m, across 58.2 m (half-width 2.5)
+ 518.2 BREAK x1 (total 1) agl 173.9 V 16.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":520.244083372557,"seam":"fitting","grp":5,"how":"kink"}
+ 518.2 CRASHED: a tail member broke at 520.2500000392249
+END archae self: phase CROSSWIND, outcome null; at w23 (921 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND
+WHERE w23 along 919.4 m, across 58.2 m (half-width 2.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":17.3,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":327.2,"code":"slip","note":"high on energy on the short final (+2.0 m at idle) — slipping it down"},{"t":331.8,"code":"slope-power","note":"the elevator cannot hold the nose on the slope - power on to regain it"},{"t":332.8,"code":"vref-raised","note":"the elevator cannot hold 15.2 m/s at this power — flying the approach faster"},{"t":439.9,"code":"go-around","note":"unstabilised approach at 12 m: high 6 m on the slope (attempt 1)"}]
+GLIDER null
