@@ -1,0 +1,3 @@
+job: reds-fullbr-2
+sha: c6ff5cd984a9740ffb00f384d63034bfb78b96f5
+out: claude/ci-results-reds-fullbr-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
