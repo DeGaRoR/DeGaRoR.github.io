@@ -5535,12 +5535,17 @@
     S.cm = cm;
     if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
     if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
-    // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the box of
-    // everything under the group taken back into its frame). A sphere round the origin put a chase eye behind the tail
+    // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the skin's
+    // rows). A sphere round the origin put a chase eye behind the tail
     // 'inside' a long-winged aeroplane (the Twin Otter's 19.7 m span) and held the floor for ever
     let B = model._poseBox;
     if (B === undefined) {
-      try { model.grp.updateWorldMatrix(true, true); POSE_M.copy(model.grp.matrixWorld).invert(); B = new THREE.Box3().setFromObject(model.grp).applyMatrix4(POSE_M); if (B.isEmpty()) B = null; } catch (er) { B = null; }
+      // (the SKIN's own rows, already in the group's frame - poseModel writes them there: the rigs, the moving surfaces, the
+      // struts. Not setFromObject(grp): something under the group spans ~700 m - the node census, R 349 m - and put every eye
+      // 'inside')
+      try { B = new THREE.Box3(); const add = a => { if (!a || !a.length) return; for (let i = 0; i + 2 < a.length; i += 3) { POSE_V.set(a[i], a[i + 1], a[i + 2]); B.expandByPoint(POSE_V); } };
+        for (const L of [model.rigs, model.moving, model.strutRigs, model.surfParts]) if (L) for (const r of L) add(r && r.posAttr && r.posAttr.array);
+        if (B.isEmpty()) B = null; } catch (er) { B = null; }
       model._poseBox = B; model._poseR = B ? B.getSize(POSE_V).length() / 2 : 1e9;
     }
     const R = model._poseR;
