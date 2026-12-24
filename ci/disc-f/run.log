@@ -1,0 +1,8 @@
+sha: e656fe5aeb7d503a2aa24fffac407ba54853888a
+step1 exit=0
+step2 exit=0
+step3 w5 on exit=0
+step3 w5 off exit=0
+step3 w8 on exit=0
+step3 w8 off exit=0
+STEP3DONE
