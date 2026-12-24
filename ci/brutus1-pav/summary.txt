@@ -1,0 +1,29 @@
+IN PROGRESS brutus1-pav
+card = eb1e680a2fd1bdc8c16e9486fec0492eb4371383 (built here), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). Verdict = each gate's own GATE line; no GATE line = NO VERDICT (re-run once alone); ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
+
+==== card: every gate / shard (its own GATE line) ====
+MICRO         | PENDING | 
+PAVEMENT      | PENDING | 
+WORLDRENDER   | PASS | GATE WORLDRENDER: PASS
+ROADLOD       | PENDING | 
+PROGRAMS      | FAIL | GATE PROGRAMS: FAIL (1)
+ROUNDTRIP     | PENDING | 
+COMMITHYGIENE | PENDING | 
+
+==== master: every GATE line (card reds only) ====
+(none run)
+
+==== card vs master BY ROW, per red gate ====
+(card not done)
+
+==== ROUNDTRIP roll-out MB rows ====
+-- card --
+(none found)
+-- master --
+(none found)
+
+==== times ====
+START 2026-12-24T00:41:51Z
+CARD HEAD checked
+BUILD exit=0 2026-12-24T00:41:54Z
+CARD START 2026-12-24T00:41:54Z

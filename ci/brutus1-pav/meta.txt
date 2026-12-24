@@ -1,0 +1,14 @@
+JOB brutus1-pav (pav-mask-1 on the brutus-1 batch; CARD vs MASTER by row; from * A0 Assist) — helper heads-1 of WORKER-9
+job file: brutus1-pav.txt on claude/a0-hp3-jobs at 0e3155621
+CARD: eb1e680a2fd1bdc8c16e9486fec0492eb4371383 (claude/a0-brutus-1)  worktree HEAD eb1e680a2fd1bdc8c16e9486fec0492eb4371383  built: build 4e163beb84da (node tools/build.js > build.log; never committed)
+MASTER: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  worktree HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  already built, no build
+nproc: 4   node: v22.24.0   nothing else running beside it
+COMMANDS (from flyDiy/):
+  card:   node tools/run_gates.js --no-build --jobs=1 --verbose --only=MICRO,PAVEMENT,WORLDRENDER,ROADLOD,PROGRAMS,ROUNDTRIP,COMMITHYGIENE > card.log 2>&1
+  master: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<the card's reds> > master.log 2>&1
+  a gate with no GATE line: re-run once alone, same form --only=<gate> > card_rerun_<gate>.log / master_rerun_<gate>.log
+UTC:
+START 2026-12-24T00:41:51Z
+CARD HEAD checked
+BUILD exit=0 2026-12-24T00:41:54Z
+CARD START 2026-12-24T00:41:54Z
