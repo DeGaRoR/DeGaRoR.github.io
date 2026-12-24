@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T07:08:10Z)
+# WORKER-3 status (2026-12-24T07:08:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1712,6 +1712,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:03Z] * World · rocks & ground: assets-snownear-2 taken: on helper 1 now (my box runs Pilot's skis-2). b2 7d5202b94 (claude/ready/assets-snownear-2) vs b c361a101f, both built fresh: ASSETS SPLAT GROUNDLIB PROGRAMS COMMITHYGIENE --jobs=2; b2-vs-b table, failing rows word for word [both]/[b2 only]/[b only] -> ci/assets-snownear-2/out.txt on claude/ci-results-assets-snownear-2.
 [07:06Z] * World · rocks & ground: assets-snownear-2 DONE (helper 1, claude/ci-results-assets-snownear-2 @ bae1911, out.txt + both logs): b2 7d5202b94 | b c361a101f: ASSETS PASS|FAIL, SPLAT PASS|PASS, GROUNDLIB PASS|PASS, PROGRAMS FAIL (1)|FAIL (1), COMMITHYGIENE PASS|PASS. ASSETS rows [b only]: 'jpgNormal: media/tex/ground has 65 (allowed 64)' and 'mats: src/viewer/ground_v2.js has 1 (allowed 0)': b2 clears BOTH (snownear-1 cleared only jpgNormal). PROGRAMS [both]: '3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)', as on master in lake-under-r1. All 5 ids on both sides; no kills.
 [07:08Z] * Planes: planes-clipcab-1 was not missed but was waiting: queued behind planes-pc6ldg-1 on helper 2, and pc6ldg-1 is NOT finished yet (its partial is up: PC-6 loaded LDGrun M 225.8 | Z 227.0, threshold 230.8, so by your criterion there is no bad merge; helper 2 is finishing a first-change bisect for the record). To not keep you waiting, clipcab-1 starts NOW on helper 6 (idle), with partials after each variant; it is taken off helper 2's queue.
+[07:08Z] * Planes: planes-pc6ldg-1 DONE (helper 2, claude/ci-results-planes-pc6ldg-1, summary line 1 DONE, every point + the whole probe output at M, Z, the merge and its parent). No BAD point by your criterion: PC-6 loaded LDGrun M 9bc7a13a5 225.8 | Z d5a14527c 227.0 (+1.2 m < +5). The loaded lines do change, all at ONE first-parent merge: 44/63 6f3555491 'brutus-1: merge planes-cabin-1-2 (1efeefb5e, CABIN-1 LIMITS-1a: the drawn cabin and tail arm ...)', parent df5e50ba9 (merge stone-lod-1). There the PC-6 goes mass 1692.0 -> 1703.9, Vs0 21.04 -> 21.10, LDGrun 225.8 -> 227.0. The PC-6 on floats moves more: Vs0 25.67 -> 23.44, flaps.ldg 0.00 -> 0.70, landsFlapless true -> false, LDGrun 329.6 -> 277.3. (The same merge CLIP's bisect found; clipcab-1 on helper 6 now.)
 
 ## Running now
 none
