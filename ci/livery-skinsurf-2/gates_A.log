@@ -1,0 +1,1266 @@
+[run_gates] 0/31 jobs done · running WINCH 30 s, PARKED 30 s, PHONEFX 30 s
+[run_gates] 0/31 jobs done · running WINCH 60 s, PARKED 60 s, PHONEFX 60 s
+[run_gates] 0/31 jobs done · running WINCH 90 s, PARKED 90 s, PHONEFX 90 s
+[run_gates] 0/31 jobs done · running WINCH 120 s, PARKED 120 s, PHONEFX 120 s
+[run_gates] 1/31 jobs done · running WINCH 150 s, PARKED 150 s, TRAILER 27 s
+[run_gates] 1/31 jobs done · running WINCH 180 s, PARKED 180 s, TRAILER 57 s
+[run_gates] 1/31 jobs done · running WINCH 210 s, PARKED 210 s, TRAILER 87 s
+[run_gates] 2/31 jobs done · running PARKED 240 s, TRAILER 117 s, TAILSKIN 12 s
+[run_gates] 2/31 jobs done · running PARKED 270 s, TRAILER 147 s, TAILSKIN 42 s
+[run_gates] 2/31 jobs done · running PARKED 300 s, TRAILER 177 s, TAILSKIN 72 s
+[run_gates] 2/31 jobs done · running PARKED 330 s, TRAILER 207 s, TAILSKIN 102 s
+[run_gates] 2/31 jobs done · running PARKED 360 s, TRAILER 237 s, TAILSKIN 132 s
+[run_gates] 3/31 jobs done · running PARKED 390 s, TAILSKIN 162 s, BENCH 5 s
+[run_gates] 3/31 jobs done · running PARKED 420 s, TAILSKIN 192 s, BENCH 35 s
+[run_gates] 4/31 jobs done · running PARKED 450 s, TAILSKIN 222 s, LIVERYSTICKERS 7 s
+[run_gates] 5/31 jobs done · running PARKED 480 s, TAILSKIN 252 s, WINGSTRUCT 28 s
+[run_gates] 6/31 jobs done · running PARKED 510 s, WINGSTRUCT 58 s, LIVERYSET 17 s
+[run_gates] 6/31 jobs done · running PARKED 540 s, WINGSTRUCT 88 s, LIVERYSET 47 s
+[run_gates] 8/31 jobs done · running PARKED 570 s, LIVERYSET 77 s, ASSETS 13 s
+[run_gates] 11/31 jobs done · running PARKED 600 s, LIVERYSET 107 s, PODEDITOR 12 s
+[run_gates] 11/31 jobs done · running PARKED 630 s, LIVERYSET 137 s, PODEDITOR 42 s
+[run_gates] 13/31 jobs done · running LIVERYSET 167 s, PODEDITOR 72 s, ATMO 1 s
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== RAIN ===
+ok    1a rain 0, missing, negative or NaN: 0 everywhere, every type  (worst 0)
+  ok    1b the map takes no rain: its bytes are a function of (seed, cover, type) alone
+  ok    2a cuh (fair-weather cumulus) never rains  (max A 0)
+  ok    2a ac (altocumulus) never rains  (max A 0)
+  ok    2b st rains under its whole sheet: A = 0.6 x coverage  (err 3.6e-8, 60 % of the map wet)
+  ok    2b sc rains under its whole sheet: A = 0.8 x coverage  (err 4.8e-8, 60 % of the map wet)
+  ok    2b as rains under its whole sheet: A = 1 x coverage  (err 0.0e+0, 60 % of the map wet)
+  ok    2c cu rains only in the dense, tall columns: none at coverage x height <= 0.45, full at >= 0.85  (414 full texels)
+  ok    2c cb rains only in the dense, tall columns: none at coverage x height <= 0.3, full at >= 0.7  (627 full texels)
+  ok    2d a cumulonimbus rains over more of the map than a cumulus at the same cover  (22 % vs 11 %)
+  ok    3a the A channel stays in [0, 1] for every type, cover 0 / 0.3 / 1  (0 outside)
+  ok    3b no cloud, no rain (cover 0)
+  ok    4 the mean rate is d.rain x the mean potential (rain 0.25 / 0.5 / 1)  (0.0421 / 0.0841 / 0.1683 of 0.1683)
+  ok    5a below the base the rain is read up-wind by wind x (base - h) / vFall  (at 400 m: 0.5005 = the base column 0.5005, 1052 m of slant)
+  ok    5b at the base, or with no wind: no shift
+  ok    5c above the deck none; inside it the potential
+  ok    5d the deck's drift moves the rain with the cloud
+  ok    6a CLOUDS.rainAt: a dry day returns 0 before any map is read
+  ok    6b it reads the drawn decks (the fitted maps, their drifts); the cloud pass off: the day's rain, uniform
+  ok    6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+  ok    7a the boxes' offsets stay in [0, L) at any clock and eye; the field falls vFall a second  (0 out, 6.500 m/s)
+  ok    7b the drops: full 18 000 / 3 boxes, lean 4 000 / 2, half rain half, a dry eye or the off tier none  (18000 / 4000 / 9000 / 0 / 0)
+  ok    7c the density: the local rain; in the cockpit at speed down to cockpitK (the windscreen carries the rest), parked whole
+  ok    7d the program: no texture, no sampler; made by MATLIB (GLSL3, the drops from gl_InstanceID)
+  ok    7e each streak: cut in the cabin box and under a roof, clamped in the world and on screen, at least minPx wide
+  ok    7g the streaks take the log-depth chunks (after the final gl_Position) and declare their GLSL3 output
+  ok    7h the streak quads are drawn DOUBLE-SIDED: their winding follows the streak on screen (a falling drop winds clockwise - FrontSide culled every one, 17 Nov)
+  ok    7f the program is made on a day that rains (since 21 Nov: ahead of the shower, linked off the frame - 12), never on a dry day or under ?rain=0; synced each frame out of the shed
+  ok    8a the rain block carries every numeric LOOK key (13)  (missing:  extra: )
+  ok    8b it is saved in THE LOOK, applied on import / reset, listed in the changes, and mounted in air & map
+  ok    9a uRain.x 0 (a dry day, ?rain=0, the tier off) or the dome / the sky fit (gPix 0): no segment - the early return and the decks as before
+  ok    9b the shafts read only the decks' weather map (no new sampler, no noise)
+  ok    9c the extinction is the game's own law (07d: R = 12 rain^1.5 mm/h, 0.25 R^0.63 per km)
+  ok    9d the shafts slant: read up-wind by the fall from each base, the wind at the base / vFall (the CPU rainAt's law)
+  ok    9e the uniform: the day's rain, 0 under ?rain=0 or the tier off; 4 steps on the lean tier
+  ok    9f the shafts' four dials are in the world editor's rain block and THE LOOK
+  ok    10a the drops are cells in the glass program, gated by the wetness (0 = dry: skipped), no texture, no sampler
+  ok    10b the flow: the airflow (craft +y, aft) blended with gravity by airspeed, projected on the pane
+  ok    10c the glass shades them; the page sets the wetness (rises in rain, dries after), the airspeed and gravity each frame; ?rain=0 keeps the glass dry
+  ok    11a how overcast a deck is: 0 below cover 0.70, full from 0.90 (RAIN 15, the user's look 23 Nov), x the dial (S.overcast, 1); the deck's cover rides uDriftA.z
+  ok    11b an overcast's base stays solid (the erosion fades) and it is lit by the light diffused down through the deck above (RAIN 13: 1 / (1 + 0.75 tau (1 - g)), g 0.85)
+  ok    11c the dial is in the world editor's rain block and THE LOOK
+  ok    11d the overcast's light is neutral and its law reads right: a 300 m stratus passes 0.787, a 4 km storm 0.217 of the light on its top
+  ok    11g under a full deck the air is lit by the deck: the haze before the cloud and the rain veil take its diffused neutral light, not the clear sky's blue (RAIN 13b)
+  ok    11e on a full deck the haze is taken at the deck's entry, not kilometres inside it (the opaque storm deck read blue, 18:05 shoot); a fair sky keeps the mean distance
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 10 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (904 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.3 s on at 26.8 m/s (1.11 VRot), 182 m down; off the bunks 16.1 s, 228 m up; the car stopped 504 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 14.297 ms on the runway, 11.583 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 15.5 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.198 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 398 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 274 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 3373 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 106 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 81 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 32 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 174 m up at 23.8 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 217 m, downwind 175 m, base 111 m, final 78 m; landed on the runway, 0.6 m off the centreline, sink 0.47 m/s, 1035 m left (completed)
+ok   PERF      the glider's frame 3.602 ms without the line, 4.561 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 1729 m from the usual line-up (station 1771), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (1729 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (1729 m, its length from the usual line-up): lift-off 4.1 s, the climb at 24.0-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 454 m, 69 s; the line 3.14 kN at most (weak link 4.4), the drum 28.0 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (184 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+PASS the render scale is the laptop preset's (laptop 0.5; the user's 10 Dec) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+=== PROGRAMS ===
+GATE PROGRAMS
+  ok   1 the first frame links nothing the compile step did not (22 programs warmed)
+  ok   1 CONTROL: the old warm-up (RGBA packing, per side, no lights) leaves the shadow pass its own programs to link  (8 depth programs on the first frame)
+  ok   1 a point light's shadow (distance programs) is warmed too
+  ok   1 a caster switched off by distance (userData.mayCast) has its depth program warmed: its shadow coming on links nothing (0; CONTROL without the flag: 1)
+  ok   1 the warm-up's stand-ins leave the casters where they are (11 stand-ins; none of the casters' listeners fired)
+  ok   2 two boots key the same programs  (22 programs)
+  ok   2 two boots link the same sources  (22 links)
+  ok   2 no program key or source carries a uuid
+  ok   2 no customProgramCacheKey in src/viewer reads a uuid, an id, a clock or a counter
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  ok   3 a recentre of the rock map re-links nothing  (0 links)
+  ok   3 a kept PMREMGenerator bakes again on no link; a new one after a dispose links again (three's rule the kept one avoids)  (2 / 0 / 2 links)
+  ok   3 bakeHangarEnv keeps its generators (envGen), none made or disposed per bake
+  ok   4 aa_resolve, post_fx and clouds publish warmList()
+  ok   4 the roll-out's compile step warms the depth variants in the lit scene and every listed pass
+  ok   4 the shed's boot compile warms its depth variants and the passes (compileDepthVariants(hangarScene))
+  ok   4 PMREM warms before the placeholder draw; room and shadow programs warm before the cube bake
+  ok   4 probeLightPadding is found beside probeCompileDress (the dress calls it)
+  ok   4 probe compile uses cube visibility/layers and restores every field even on failure
+  ok   4 CUBE-LEAN is the default (LAB.cubeLean = !LABQ('cubelean=0')); ?cubelean=0 turns it off
+  ok   4 CUBE-LEAN skips the subjects only for the cube target, not with "craft in probe", not for the frame, not with ?cubelean=0  ([4,0,0,0])
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+  ok   5 pattern overlay rebuilds retain their warmed programs  (3 / 3 / 3 / 3)
+  ok   5 the phone's bare field (WS-391) asks for no ribbon and links nothing  (0 links)
+  ok   5 control: releasing every pattern holder makes the same programs link again  (3)
+  ok   6a every gl.linkProgram has a row, numbered as the recorder numbers its link events  (11 rows, 11 links)
+  ok   6a every row is a three.js program (type, name, key) and every live three.js program has its row  (11 live programs)
+  ok   6a a row's fingerprint and sizes are those of the very source its link compiled
+  ok   6b the inline form (userData.progOwner in the constructor) and PROGRAMS.own() both name the material's programs
+  ok   6b a clone is its source's (Material.copy carries userData)
+  ok   6b a material with two owners gives its program both
+  ok   6b two materials on ONE program: both owners, and the census counts 2 holders under 2 names (three writes the first one's name into the source)  (crate / barrel)
+  ok   6b an undeclared material's programs are UNOWNED, and counted  (1 unowned: MeshPhongMaterial)
+  ok   6b the shadow pass's depth programs are owned by the casters they are warmed for  (4 depth programs: shadow pass / depth <- town / houses / walls)
+  ok   6a each row says how it was made (compile) and into which target
+  ok   6a the variant is readable: the #defines of three's prefix  (HAS_NORMAL SHADOWMAP_TYPE_PCF STANDARD USE_FOG USE_REVERSED_DEPTH_BUFFER USE_SHADOWMAP ... (11))
+  ok   6a the variant carries the body's axes too: light and shadow counts, tone mapping, output transfer, OPAQUE  (LIGHTS=1.0.0.1 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6a every lit program has its light counts; a depth program (drawn into a shadow map) has no tone mapping; every text was read when the table was asked  (11 texts read)
+  ok   6a the log has one prog event a program (owner, fingerprint, step) joined to its link event by number
+  ok   6f the first frame links nothing more; each program it draws with has its first draw logged, none before it was ready  (9 drawn of 11)
+  ok   6c declared or not: the same program keys and the same sources (the owner is in neither)  (11 programs)
+  ok   6c no owner string in any key or source
+  ok   6d a program first made by a frame is LATE: made in a render, owned, with the object that drew it  (render world/pier/lamp)
+  ok   6d a late program nobody declared is unowned, and the row still says which object drew it  (world/pier/stray)
+  ok   6d a depth program the warm-up missed is named as the shadow pass's (made in the shadow pass)  (0 late depth)
+  ok   6e a link the driver finishes after 3 polls: last seen pending and first seen ready are the times three asked  (1030 / 1040)
+  ok   6e with the registry the context is asked exactly what it is asked without it (no status poll, no getError added)  ({"linkProgram":7,"getProgramParameter":28,"poll":28})
+  ok   6e a progready event a program: ms since its link, the last pending time, how it was seen
+  ok   6e awaiting(t): the programs submitted and not yet seen ready at t
+  ok   6f a program a draw WAITED on is flagged with the ms, its readiness ended by that status query, and the recorder's linkwait event names it  (9 held draws, 40 ms each)
+  ok   6h a program's FIRST USE has its cost: from three's first status query of it to the switch (here the 40 ms its link held the draw)  (9 first uses, 40 ms)
+  ok   6h the frame's new GPU data is an event: the buffers created, their ms and KB (the calls themselves unchanged)  ({"at":"loop","tex":[2,0,0.5,0],"buf":[4,8,1],"sub":[0,0],"mip":[0,0],"geo":0,"texNew":0})
+  ok   6h the next frame, which makes nothing new, logs no program and no GPU-data event
+  ok   6i ?recup=1 wraps the three needsUpdate setters (BufferAttribute, InterleavedBuffer, Texture)  ([true,true,true])
+  ok   6i the scenes kept for the naming are the 64 drawn most RECENTLY (70 bakes kept alive, then two more: the last drawn first, the oldest bake dropped)  (64 kept)
+  ok   6i the wrapped setters still do three's own work (the versions move as before)  (96 / 96)
+  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:298","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:298","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+  ok   6i an attribute marked once is counted once  (1)
+  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+  ok   6i an object no scene holds still says who marked it (the caller of the setter, at its first mark) and what it is  (Object.run@_progid_check.js:235 < Object.<anonymous>@_program_check.js:298 | 64x64 data | 24 x 3 Float32)
+  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:298","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:298","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+  ok   6i ?recup=1 never walks a scene during the frames
+  ok   6i ?recup=2: an object gone from the scene before the table is asked keeps the owner a walk gave it, in both tables  (terrain / island ground / splat @world/shortlived)
+  ok   6i ... and each walk is an event with its ms (the diagnostic's own spike, named as such by the ledger)  (2 walks)
+  ok   6i without the switch the setters are three's own and no table exists
+  ok   6i the saved log carries the table (null without the switch)
+  ok   6a three point lights that cast nothing read LIGHTS=1.3.0.0 / SHADOWS=1.0.0 (the text indexes pointLightShadows[ 2 ] in its unrolled loop: that is not a count)  (LIGHTS=1.3.0.0 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6j a frame whose work reached 50 ms logs its laps once (the frame's start, then each lap's slot in order); the shorter frames log none  (1 events, 4 laps)
+  ok   6j each lap carries the time it ended: the mirror's window is [start, +30], the render's the 31 ms after it  (30 / 31)
+  ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
+  ok   6j by default the census keeps one frame in 256 (none of three)
+  ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.090 ms a program (62 KB of GLSL, 1.4 ns a char); 2 owner look-ups; warm + 200 frames: on 108 ms, off 84 ms, lite 88 ms)
+  ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
+  ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (390 sites in 93 files)
+  ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (381 declared, 9 tagged)
+  ok   7 every owner reads feature / system / variant, its feature one of the table's (24)
+  ok   7 the sites declared by a tag (a comment: the owner is set where the scanner cannot follow) stay few, and are listed  (viewer/flown_bake.js:851, viewer/flown_bake.js:852, viewer/hangar.js:1786, viewer/parked.js:1423, viewer/parked.js:1424, viewer/shader_warm.js:94, viewer/shader_warm.js:94, viewer/workshop.js:131, tools/_hangar_gen.js:305)
+  ok   7 no file puts progOwner into a cache key, a material name or a shader
+  ok   9a the scan finds the game's Worker sites (src/ and the shipped tools)  (11 sites in 10 files)
+  ok   9a every Worker is made with a name (new Worker(url, { name: 'feature / system / what' }))  (garage / bench / checks and the performance sheet | terrain / flown ground / bake | town / houses / texture array pack | town / houses / builder | ui / map / paper edge | fleet / parked aircraft / decimate | terrain / rock bias / island bake | terrain / rock ring / chunks | terrain / rock ring / map tiles  | aircraft / flight physics / sim host | garage / readouts / energy and balance)
+  ok   9a every worker's name begins with one of the table's features
+  ok   9b the page's Worker is wrapped, on the same prototype
+  ok   9b new Worker() gives the page's own worker object, made with the very arguments of the site (one argument stays one)
+  ok   9b a message is passed on untouched: the same object, the same transfer list, the same return
+  ok   9b the site's handler is still its own: read back as set, called once a reply with the worker as this, its return kept
+  ok   9b terminate() reaches the worker each time it is called
+  ok   9b the header lists the workers by name (a site without a name reads UNNAMED), without the buckets  (town / houses / builder | UNNAMED)
+  ok   9b a worker's row: made, first sent, last reply, ended; sent, received, the most requests out, the main thread's ms in its handler  ({"n":1,"name":"town / houses / builder","t":1000,"end":5100,"sent":2,"received":2,"handlerMs":20,"handlerMaxMs":20,"open":0,"maxOpen":2,"firstSent":1000,"lastReply":5000,"cut":false,"bucketMs":250})
+  ok   9b its traffic in 250 ms buckets: [bucket, sent, received, handler ms, still out]  ([4,2,0,0,2,6,0,1,20,1,20,0,1,0,0])
+  ok   9b a worker that never spoke has an empty row
+  ok   9b made and ended are events (ended once, however often terminate is called)
+  ok   9b a reply whose handler held the main thread 16 ms or more is an event, by the worker's name (the quick one is not)  ([[1600,"wkmsg",20,"town / houses / builder"]])
+  ok   9b a handler set to null is null on the worker
+  ok   9b ?recwk=0 leaves the page's Worker untouched, and the log says null
+  ok   9b ?rec=0 leaves the page's Worker untouched, and the log says null
+  ok   9c a step that ends with the reply of a worker it had a request out to: bound by that worker, by name  (it ended with a reply of town / houses / builder (a request out for 8 of its 8 s; replies are timed to 250 ms))
+  ok   9c a worker in constant traffic is at every step's end: it is listed, never named as the bound  (main thread busy 0 s of 4; no program awaited; network not recorded; workers: aircraft / flight physics / sim host (a request out 4 s, 16 replies, constant traffic))
+  ok   9c a step no worker was out for says so  (main thread busy 0 s of 3; no program awaited; network not recorded; no worker had a request out)
+  ok   9c the timeline has a lane a worker and the slow reply handler among the named tasks  (worker 01: town / houses / builder | worker 02: aircraft / flight physics / sim host)
+  ok   9c a log without the table still says "workers not recorded", and proves nothing
+  ok   10a without the switch: no table, no chain  (30 queries for 40 frames (the whole frame's, 3 frames in 4))
+  ok   10a without the switch a frame opens at most one query  (30)
+  ok   10b the chain never nests a query (each ends before the next begins)  (268 queries begun)
+  ok   10b one frame in 4 is timed pass by pass and its row is kept  (16 frames, labels: world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each pass gets the GPU time spent between its boundaries (the mirror 6, the clouds' march 2, the scene pass 14 with the shadow maps' 3 apart, overlay 1.5, resolve 4, post 0.5)  (world 0.4, scene 0, hud 0, mirror 6, render 0, shadow 3, other 0.35, clouds march 2, scene pass 14, clouds overlay 1.5, aa resolve 4, post 0.5)
+  ok   10b the laps without a mark are their slot's (world 0.4, other 0.1 + 0.25, scene and hud 0); a slot that never had a segment is not a column  (world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each segment keeps the draw calls of the render that returned in it
+  ok   10b the passes sum to the frame (31.75)  (31.75)
+  ok   10b the header counts them, and the whole-frame coverage does not drop (a pass frame's gpu is its sum)  ({"every":4,"frames":16,"lost":0,"disjoint":0,"segMax":14,"lostBy":[0,0,0,0,0,0,0]} coverage 0.95)
+  ok   10d tools/gpu_passes.js: the passes by median, the largest first, their sum beside the whole frame's  (scene pass 14, mirror 6, aa resolve 4, shadow 3, clouds march 2, clouds overlay 1.5, post 0.5, world 0.4, other 0.35, scene 0, hud 0, render 0)
+  ok   10d its text names the passes
+  ok   10c another module's timer on a pass frame spoils that frame (counted: lost, rogue), the chain is closed first  (lost 1, rogue 1, nested 0)
+  ok   10c no row of a spoiled frame is kept
+  ok   10c the lost frame says why (lostBy.foreign)  ({"segments":0,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":1})
+  ok   10e seventy renders under the post mark lose no frame (the shadow map's wrapper splits a segment only inside the scene pass and the unmarked laps)  (lost 0, kept 9, the most segments in a frame 14 of 128)
+  ok   10e those renders add no segment, and the cap is far above a frame's count  (14 of 128)
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: FAIL (1)
+(exit code 1)
+=== MEDIA ===
+the official planes: 47 rows with a file, each with its thumb, hero and fiche asked
+  the named chunks: 3 (index.html: career_core.80d05e70.js, handbook.77c5e16d.js, route_draw.551be74d.js · dev.html: none), each on disk and tracked by git
+  media/audio/music: 58 files, 127.19 MB
+  media/audio/sfx: 70 files, 10.76 MB
+  media/audio/voice: 353 files, 12.15 MB
+  media/blueprints/chinook2s.cec14f3e.png: 1 files, 0.20 MB
+  media/chars/adam.67a9f56a.json: 1 files, 0.01 MB
+  media/chars/david.3628450d.json: 1 files, 0.01 MB
+  media/chars/elizabeth.b98259f7.json: 1 files, 0.01 MB
+  media/chars/james.be11fc43.json: 1 files, 0.01 MB
+  media/chars/jody.626857c5.json: 1 files, 0.01 MB
+  media/chars/kate.ec3f11ad.json: 1 files, 0.01 MB
+  media/chars/leonard.5ae347bb.json: 1 files, 0.01 MB
+  media/chars/martha.82baf12d.json: 1 files, 0.01 MB
+  media/chars/pete.5c18bb9e.json: 1 files, 0.01 MB
+  media/city/jolene: 14 files, 0.70 MB
+  media/fiches/cand_B-ITES.json: 7 files, 0.15 MB
+  media/fiches/cand_Twin_busher_floats_4b.json: 7 files, 0.28 MB
+  media/fiches/cand_build_v8_pusher_2026-09-11.json: 7 files, 0.22 MB
+  media/fiches/cand_camel_2026-10.json: 7 files, 0.29 MB
+  media/fiches/cand_dc3_2026-10.json: 7 files, 0.20 MB
+  media/fiches/cand_flydiy-build_4_.json: 7 files, 0.16 MB
+  media/fiches/cand_ls4_2026-11.json: 7 files, 0.10 MB
+  media/fiches/cand_mosquito.json: 7 files, 0.19 MB
+  media/fiches/cand_pawnee_1_.json: 7 files, 0.19 MB
+  media/fiches/cand_pc6_drafting_2026-11-11.json: 7 files, 0.23 MB
+  media/fiches/cand_pc6_floats_2026-11-13.json: 7 files, 0.28 MB
+  media/fiches/cand_stearman_2026-10.json: 7 files, 0.33 MB
+  media/fiches/cand_stol_cub_showcase.json: 7 files, 0.21 MB
+  media/fiches/cand_tigermoth_2026-10.json: 7 files, 0.35 MB
+  media/fiches/cand_ugly_bi.json: 7 files, 0.28 MB
+  media/fiches/design_c172f: 7 files, 0.25 MB
+  media/fiches/design_cub: 7 files, 0.22 MB
+  media/fiches/design_jodel: 7 files, 0.22 MB
+  media/fiches/design_twinf: 7 files, 0.21 MB
+  media/fiches/index.json: 1 files, 0.23 MB
+  media/fiches/list_102: 7 files, 0.19 MB
+  media/fiches/list_103: 7 files, 0.33 MB
+  media/fiches/list_104: 7 files, 0.17 MB
+  media/fiches/list_105: 7 files, 0.21 MB
+  media/fiches/list_106: 7 files, 0.24 MB
+  media/fiches/list_107: 7 files, 0.21 MB
+  media/fiches/list_108: 7 files, 0.17 MB
+  media/fiches/list_109: 7 files, 0.24 MB
+  media/fiches/list_110: 7 files, 0.19 MB
+  media/fiches/list_111: 7 files, 0.18 MB
+  media/fiches/list_113: 7 files, 0.23 MB
+  media/fiches/list_123: 7 files, 0.26 MB
+  media/fiches/list_124: 7 files, 0.25 MB
+  media/fiches/list_125: 7 files, 0.24 MB
+  media/fiches/list_126: 7 files, 0.24 MB
+  media/fiches/list_25: 7 files, 0.27 MB
+  media/fiches/list_26: 6 files, 0.19 MB
+  media/fiches/list_38: 7 files, 0.18 MB
+  media/fiches/list_40: 7 files, 0.21 MB
+  media/fiches/list_41: 7 files, 0.24 MB
+  media/fiches/list_47: 7 files, 0.21 MB
+  media/fiches/list_50: 7 files, 0.20 MB
+  media/fiches/list_53: 7 files, 0.23 MB
+  media/fiches/list_54: 7 files, 0.24 MB
+  media/fiches/list_56: 7 files, 0.22 MB
+  media/fiches/list_61: 7 files, 0.17 MB
+  media/fiches/list_7: 7 files, 0.21 MB
+  media/fiches/list_8: 7 files, 0.23 MB
+  media/fiches/list_85: 7 files, 0.14 MB
+  media/fiches/references.json: 1 files, 0.03 MB
+  media/fiches/stock_chinook: 7 files, 0.23 MB
+  media/fonts/OFL-alfaslabone.txt: 1 files, 0.00 MB
+  media/fonts/OFL-barlowcondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-greatvibes.txt: 1 files, 0.00 MB
+  media/fonts/OFL-jost.txt: 1 files, 0.00 MB
+  media/fonts/OFL-lobstertwo.txt: 1 files, 0.00 MB
+  media/fonts/OFL-sairacondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-stardosstencil.txt: 1 files, 0.00 MB
+  media/fonts/alfa-slab-one-400.25afe043.woff: 1 files, 0.04 MB
+  media/fonts/barlow-condensed-600-italic.c8d60bac.woff2: 1 files, 0.02 MB
+  media/fonts/barlow-condensed-600.85df76c1.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700-italic.fb39eb17.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700.67219bf2.woff2: 1 files, 0.01 MB
+  media/fonts/great-vibes-400.7644eb75.woff2: 1 files, 0.03 MB
+  media/fonts/jost-500-italic.50c88745.woff2: 1 files, 0.01 MB
+  media/fonts/jost-500.77d6fb38.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700-italic.e8c84b83.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700.ba69a796.woff2: 1 files, 0.01 MB
+  media/fonts/lobster-two-400-italic.6b95c5b6.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-400.1a128147.woff: 1 files, 0.09 MB
+  media/fonts/lobster-two-700-italic.356b1a2d.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-700.809cc3a9.woff: 1 files, 0.09 MB
+  media/fonts/saira-condensed-700.144b04aa.woff: 1 files, 0.04 MB
+  media/fonts/stardos-stencil-400.0aada258.woff: 1 files, 0.02 MB
+  media/fonts/stardos-stencil-700.fe037887.woff: 1 files, 0.02 MB
+  media/garage_view/jolene_cabin: 18 files, 23.50 MB
+  media/garage_view/jolene_home: 20 files, 25.38 MB
+  media/geo/airframe: 2 files, 0.65 MB
+  media/geo/animal_lod: 10 files, 0.12 MB
+  media/geo/animals: 12 files, 1.36 MB
+  media/geo/cabin: 1 files, 0.33 MB
+  media/geo/camp: 4 files, 0.10 MB
+  media/geo/camp_lod: 6 files, 0.07 MB
+  media/geo/cars: 8 files, 0.22 MB
+  media/geo/cars_lod: 5 files, 0.10 MB
+  media/geo/chars: 27 files, 18.41 MB
+  media/geo/infra: 15 files, 0.21 MB
+  media/geo/loads: 14 files, 1.01 MB
+  media/geo/loads_lod: 26 files, 0.40 MB
+  media/geo/models: 13 files, 9.74 MB
+  media/geo/panelhw: 9 files, 0.22 MB
+  media/geo/pier: 101 files, 10.07 MB
+  media/geo/pier_lod: 202 files, 4.55 MB
+  media/geo/props: 46 files, 6.74 MB
+  media/geo/props_lod: 76 files, 2.54 MB
+  media/geo/scenery: 17 files, 3.29 MB
+  media/geo/scenery_lod: 21 files, 1.21 MB
+  media/geo/totems: 18 files, 1.51 MB
+  media/geo/trees: 40 files, 7.69 MB
+  media/handbook/body_j_m.webp: 1 files, 0.01 MB
+  media/handbook/body_j_y.webp: 1 files, 0.03 MB
+  media/handbook/body_keel_y.webp: 1 files, 0.03 MB
+  media/handbook/body_kr_y.webp: 1 files, 0.03 MB
+  media/handbook/body_nb_m.webp: 1 files, 0.01 MB
+  media/handbook/body_nb_y.webp: 1 files, 0.03 MB
+  media/handbook/body_noseL_m.webp: 1 files, 0.01 MB
+  media/handbook/body_noseL_y.webp: 1 files, 0.03 MB
+  media/handbook/body_p2t_m.webp: 1 files, 0.01 MB
+  media/handbook/body_p2t_y.webp: 1 files, 0.03 MB
+  media/handbook/body_pax2_m.webp: 1 files, 0.01 MB
+  media/handbook/body_pax2_y.webp: 1 files, 0.03 MB
+  media/handbook/body_paxB_m.webp: 1 files, 0.01 MB
+  media/handbook/body_paxB_y.webp: 1 files, 0.03 MB
+  media/handbook/body_pbt_m.webp: 1 files, 0.01 MB
+  media/handbook/body_pbt_y.webp: 1 files, 0.03 MB
+  media/handbook/body_waist_y.webp: 1 files, 0.03 MB
+  media/handbook/body_wlow_y.webp: 1 files, 0.03 MB
+  media/handbook/c172_side.webp: 1 files, 0.04 MB
+  media/handbook/c172_side_fwd.webp: 1 files, 0.04 MB
+  media/handbook/cub_front0.webp: 1 files, 0.02 MB
+  media/handbook/cub_front6.webp: 1 files, 0.03 MB
+  media/handbook/cub_front_body.webp: 1 files, 0.03 MB
+  media/handbook/cub_front_wingL.webp: 1 files, 0.01 MB
+  media/handbook/cub_front_wingR.webp: 1 files, 0.01 MB
+  media/handbook/cub_inlet_big.webp: 1 files, 0.01 MB
+  media/handbook/cub_inlet_small.webp: 1 files, 0.01 MB
+  media/handbook/cub_side.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_aft.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_body.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_fin.webp: 1 files, 0.01 MB
+  media/handbook/cub_side_floats.webp: 1 files, 0.05 MB
+  media/handbook/cub_side_nofin.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_short.webp: 1 files, 0.04 MB
+  media/handbook/cub_side_wing.webp: 1 files, 0.01 MB
+  media/handbook/cub_top.webp: 1 files, 0.03 MB
+  media/handbook/finA_broad_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_rounded_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_straight_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_swept_y.webp: 1 files, 0.02 MB
+  media/handbook/finA_tall_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_h13_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_hg35_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_j_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_le3_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_mD2_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_mU2_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_sh3_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_sw25_y.webp: 1 files, 0.02 MB
+  media/handbook/finS_tip5_y.webp: 1 files, 0.02 MB
+  media/handbook/nose_exit_big.webp: 1 files, 0.03 MB
+  media/handbook/nose_exit_small.webp: 1 files, 0.03 MB
+  media/heroes/arch_c172.webp: 1 files, 0.01 MB
+  media/heroes/arch_camel.webp: 1 files, 0.01 MB
+  media/heroes/arch_chinook.webp: 1 files, 0.01 MB
+  media/heroes/arch_cub.webp: 1 files, 0.01 MB
+  media/heroes/arch_jodel.webp: 1 files, 0.01 MB
+  media/heroes/arch_pushPull.webp: 1 files, 0.01 MB
+  media/heroes/arch_skymaster.webp: 1 files, 0.01 MB
+  media/heroes/arch_spitfire.webp: 1 files, 0.01 MB
+  media/heroes/arch_stearman.webp: 1 files, 0.02 MB
+  media/heroes/arch_tigermoth.webp: 1 files, 0.02 MB
+  media/heroes/cand_B-ITES.webp: 1 files, 0.01 MB
+  media/heroes/cand_Twin_busher_floats_4b.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_camel_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_carbon_cub_ss.webp: 1 files, 0.01 MB
+  media/heroes/cand_cub_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_dc3_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_electric_trainer.webp: 1 files, 0.01 MB
+  media/heroes/cand_flydiy-build_4_.webp: 1 files, 0.01 MB
+  media/heroes/cand_ls4_2026-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_mosquito.webp: 1 files, 0.01 MB
+  media/heroes/cand_pa18_floats_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_pawnee_1_.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_floats_2026-11-13.webp: 1 files, 0.02 MB
+  media/heroes/cand_ruckus_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_ruckus_std_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_stearman_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_stol_cub_showcase.webp: 1 files, 0.01 MB
+  media/heroes/cand_superpetrel_V4_2.webp: 1 files, 0.01 MB
+  media/heroes/cand_tigermoth_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_ugly_bi.webp: 1 files, 0.02 MB
+  media/heroes/design_c172f.webp: 1 files, 0.01 MB
+  media/heroes/design_jodel.webp: 1 files, 0.01 MB
+  media/heroes/design_twinf.webp: 1 files, 0.01 MB
+  media/heroes/index.json: 1 files, 0.00 MB
+  media/heroes/list_1.webp: 1 files, 0.01 MB
+  media/heroes/list_102.webp: 1 files, 0.01 MB
+  media/heroes/list_103.webp: 1 files, 0.02 MB
+  media/heroes/list_104.webp: 1 files, 0.01 MB
+  media/heroes/list_105.webp: 1 files, 0.01 MB
+  media/heroes/list_106.webp: 1 files, 0.01 MB
+  media/heroes/list_107.webp: 1 files, 0.01 MB
+  media/heroes/list_108.webp: 1 files, 0.01 MB
+  media/heroes/list_109.webp: 1 files, 0.01 MB
+  media/heroes/list_110.webp: 1 files, 0.01 MB
+  media/heroes/list_111.webp: 1 files, 0.01 MB
+  media/heroes/list_113.webp: 1 files, 0.01 MB
+  media/heroes/list_123.webp: 1 files, 0.01 MB
+  media/heroes/list_124.webp: 1 files, 0.01 MB
+  media/heroes/list_125.webp: 1 files, 0.01 MB
+  media/heroes/list_126.webp: 1 files, 0.01 MB
+  media/heroes/list_25.webp: 1 files, 0.01 MB
+  media/heroes/list_26.webp: 1 files, 0.01 MB
+  media/heroes/list_38.webp: 1 files, 0.01 MB
+  media/heroes/list_39.webp: 1 files, 0.01 MB
+  media/heroes/list_41.webp: 1 files, 0.01 MB
+  media/heroes/list_47.webp: 1 files, 0.01 MB
+  media/heroes/list_48.webp: 1 files, 0.01 MB
+  media/heroes/list_49.webp: 1 files, 0.01 MB
+  media/heroes/list_5.webp: 1 files, 0.01 MB
+  media/heroes/list_50.webp: 1 files, 0.01 MB
+  media/heroes/list_53.webp: 1 files, 0.01 MB
+  media/heroes/list_54.webp: 1 files, 0.01 MB
+  media/heroes/list_56.webp: 1 files, 0.01 MB
+  media/heroes/list_61.webp: 1 files, 0.01 MB
+  media/heroes/list_7.webp: 1 files, 0.01 MB
+  media/heroes/list_8.webp: 1 files, 0.01 MB
+  media/heroes/list_85.webp: 1 files, 0.01 MB
+  media/heroes/list_90.webp: 1 files, 0.01 MB
+  media/heroes/stock_cessna-172.webp: 1 files, 0.01 MB
+  media/heroes/stock_chinook.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel-D112.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel.webp: 1 files, 0.01 MB
+  media/heroes/stock_piper-cub.webp: 1 files, 0.01 MB
+  media/heroes/stock_sailplane.webp: 1 files, 0.01 MB
+  media/map/jolene_art.1b6f317e.jpg: 1 files, 0.89 MB
+  media/map/jolene_map.fcdb6b74.png: 1 files, 0.68 MB
+  media/map/jolene_proj.6f35b1fc.json: 1 files, 0.13 MB
+  media/parked/arch_c172.eb65b78d.gz.bin: 1 files, 3.75 MB
+  media/parked/arch_cub.004962d8.gz.bin: 1 files, 3.79 MB
+  media/parked/arch_jodel.0ffd134c.gz.bin: 1 files, 3.44 MB
+  media/people/BG-Tim_512.2715a336.webp: 1 files, 0.07 MB
+  media/people/BG-local-man_512.d32bac64.webp: 1 files, 0.07 MB
+  media/people/BG-local-woman_512.8e1c9941.webp: 1 files, 0.07 MB
+  media/people/BG-pilot-amateur_512.a6f4f559.webp: 1 files, 0.05 MB
+  media/people/BG-pilot-bush_512.7f1cc5ef.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-normal_512.14d995f5.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-rookie_512.63a27c63.webp: 1 files, 0.07 MB
+  media/people/BG-tourist-indoorsy_512.a4858dc0.webp: 1 files, 0.06 MB
+  media/people/BG-tourist-normal_512.78f43099.webp: 1 files, 0.08 MB
+  media/people/BG-worker_512.d0bf287b.webp: 1 files, 0.07 MB
+  media/people/adam_128.584464c9.webp: 1 files, 0.01 MB
+  media/people/adam_256.d94f3b8a.webp: 1 files, 0.02 MB
+  media/people/adam_512.32e313af.webp: 1 files, 0.05 MB
+  media/people/brian_128.5922e5fb.webp: 1 files, 0.00 MB
+  media/people/brian_256.25309439.webp: 1 files, 0.01 MB
+  media/people/brian_512.49a7cce0.webp: 1 files, 0.03 MB
+  media/people/bryce_128.6930d44a.webp: 1 files, 0.01 MB
+  media/people/bryce_256.daa2314d.webp: 1 files, 0.02 MB
+  media/people/bryce_512.55b84aff.webp: 1 files, 0.05 MB
+  media/people/david_128.3c4b0f05.webp: 1 files, 0.00 MB
+  media/people/david_256.8714862f.webp: 1 files, 0.01 MB
+  media/people/david_512.39cf4231.webp: 1 files, 0.03 MB
+  media/people/elizabeth_128.5b66b5b5.webp: 1 files, 0.01 MB
+  media/people/elizabeth_256.31ff8a5b.webp: 1 files, 0.02 MB
+  media/people/elizabeth_512.544e510f.webp: 1 files, 0.06 MB
+  media/people/james_128.93923ec7.webp: 1 files, 0.01 MB
+  media/people/james_256.e5fa7d63.webp: 1 files, 0.01 MB
+  media/people/james_512.65e27d0d.webp: 1 files, 0.03 MB
+  media/people/jody_128.0d6d856a.webp: 1 files, 0.01 MB
+  media/people/jody_256.c36e4810.webp: 1 files, 0.02 MB
+  media/people/jody_512.4396816b.webp: 1 files, 0.04 MB
+  media/people/kate_128.a80874c0.webp: 1 files, 0.01 MB
+  media/people/kate_256.27937e85.webp: 1 files, 0.02 MB
+  media/people/kate_512.24d61fbe.webp: 1 files, 0.06 MB
+  media/people/leonard_128.7e898136.webp: 1 files, 0.00 MB
+  media/people/leonard_256.45b46aa2.webp: 1 files, 0.01 MB
+  media/people/leonard_512.4da17cfc.webp: 1 files, 0.03 MB
+  media/people/martha_128.ff0d5745.webp: 1 files, 0.01 MB
+  media/people/martha_256.577fa73b.webp: 1 files, 0.01 MB
+  media/people/martha_512.50ef2cdf.webp: 1 files, 0.04 MB
+  media/people/megan_128.604d5860.webp: 1 files, 0.01 MB
+  media/people/megan_256.6d0263b5.webp: 1 files, 0.01 MB
+  media/people/megan_512.2fe97fbf.webp: 1 files, 0.04 MB
+  media/people/pete_128.703b3256.webp: 1 files, 0.01 MB
+  media/people/pete_256.4727dee7.webp: 1 files, 0.02 MB
+  media/people/pete_512.e30178a4.webp: 1 files, 0.06 MB
+  media/people/remy_128.656b3883.webp: 1 files, 0.00 MB
+  media/people/remy_256.bc804d84.webp: 1 files, 0.01 MB
+  media/people/remy_512.029254fc.webp: 1 files, 0.05 MB
+  media/people/sophie_128.09bcddcd.webp: 1 files, 0.01 MB
+  media/people/sophie_256.205de36a.webp: 1 files, 0.02 MB
+  media/people/sophie_512.78520191.webp: 1 files, 0.06 MB
+  media/people/stig_128.1143636f.webp: 1 files, 0.01 MB
+  media/people/stig_256.67ae682d.webp: 1 files, 0.01 MB
+  media/people/stig_512.bbf70577.webp: 1 files, 0.04 MB
+  media/people/tim_128.e79b7778.webp: 1 files, 0.01 MB
+  media/people/tim_256.82f39c2e.webp: 1 files, 0.02 MB
+  media/people/tim_512.eab43459.webp: 1 files, 0.06 MB
+  media/scenery/jolene: 1 files, 0.00 MB
+  media/tex/animals: 20 files, 1.76 MB
+  media/tex/cabin: 2 files, 0.20 MB
+  media/tex/camp: 12 files, 2.77 MB
+  media/tex/cars: 13 files, 2.44 MB
+  media/tex/chars: 79 files, 45.13 MB
+  media/tex/crack: 2 files, 0.75 MB
+  media/tex/dust: 2 files, 0.16 MB
+  media/tex/floor: 3 files, 0.79 MB
+  media/tex/flowers: 21 files, 5.55 MB
+  media/tex/ground: 412 files, 153.36 MB
+  media/tex/house: 99 files, 10.67 MB
+  media/tex/ktx2: 845 files, 199.54 MB
+  media/tex/loads: 43 files, 2.47 MB
+  media/tex/models: 25 files, 2.58 MB
+  media/tex/panel: 1 files, 1.31 MB
+  media/tex/panelhw: 3 files, 0.08 MB
+  media/tex/pier: 317 files, 23.19 MB
+  media/tex/props: 204 files, 12.35 MB
+  media/tex/scenery: 35 files, 12.12 MB
+  media/tex/shots: 10 files, 2.25 MB
+  media/tex/signs: 17 files, 5.47 MB
+  media/tex/skin: 9 files, 0.87 MB
+  media/tex/totems: 6 files, 1.91 MB
+  media/tex/trees: 168 files, 41.72 MB
+  media/tex/vessel: 9 files, 0.67 MB
+  media/tex/walls: 23 files, 6.28 MB
+  media/tex/wood: 4 files, 0.15 MB
+  media/thumbs/arch_c172.webp: 1 files, 0.00 MB
+  media/thumbs/arch_camel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/arch_cub.webp: 1 files, 0.00 MB
+  media/thumbs/arch_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_pushPull.webp: 1 files, 0.00 MB
+  media/thumbs/arch_skymaster.webp: 1 files, 0.00 MB
+  media/thumbs/arch_spitfire.webp: 1 files, 0.00 MB
+  media/thumbs/arch_stearman.webp: 1 files, 0.00 MB
+  media/thumbs/arch_tigermoth.webp: 1 files, 0.00 MB
+  media/thumbs/cand_B-ITES.webp: 1 files, 0.00 MB
+  media/thumbs/cand_Twin_busher_floats_4b.webp: 1 files, 0.00 MB
+  media/thumbs/cand_buggy_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_camel_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_carbon_cub_ss.webp: 1 files, 0.00 MB
+  media/thumbs/cand_cub_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_dc3_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_electric_trainer.webp: 1 files, 0.00 MB
+  media/thumbs/cand_flydiy-build_4_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ls4_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_mosquito.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pa18_floats_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pawnee_1_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_floats_2026-11-13.webp: 1 files, 0.00 MB
+  media/thumbs/cand_roadster_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_std_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stearman_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stol_cub_showcase.webp: 1 files, 0.00 MB
+  media/thumbs/cand_superpetrel_V4_2.webp: 1 files, 0.00 MB
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_123.webp: 1 files, 0.00 MB
+  media/thumbs/list_124.webp: 1 files, 0.00 MB
+  media/thumbs/list_125.webp: 1 files, 0.00 MB
+  media/thumbs/list_126.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_56.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 938 files, 159.82 MB
+  5185 references from 121 manifests, 5185 files in media/ · index.html 21.52 MiB, 7.24 MiB gzipped (budget 7.5), +603.8 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22562586 B (22033.8 KB, 7415.1 KB gzipped) · the career core career_core.80d05e70.js 688.9 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+  FAIL index.html grew 0.59 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.80d05e70.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+(exit code 1)
+=== ASSETS ===
+1947 images under media/ (10 in assets/, not gated), census 23096 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    168 JPEG normal maps (allowed 167)
+  MATS      171 'new THREE.*Material' sites in 35 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (23.4 s)
+  FAIL jpgNormal: media/tex/ground has 65 (allowed 64) - a normal map stored as JPEG: media_lib's `normal` role writes WebP
+  FAIL mats: src/viewer/ground_v2.js has 1 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+GATE ASSETS: FAIL
+(exit code 1)
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3-alike (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Pawnee (pawnee (1).json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   sailPlane (sailPlane.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Skymaster (skymaster_2026-12-21.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Beaver (beaver_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 20 (blue_plane_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   The Bee (the_bee_2026-12-21.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Baron (baron_2026-12-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  MEMBER: 47 cards, 194 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 60 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 60 sections: every section right
+cessna: base #d2d6da -> #2255cc over 59 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+[run_gates] 19/31 jobs done · running LIVERYSET 197 s, PODEDITOR 102 s, LIVERY 16 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+[run_gates] 23/31 jobs done · running LIVERYSET 227 s, LIVERYFRAME 20 s, EDBUGS 2 s
+[run_gates] 25/31 jobs done · running LIVERYSET 257 s, LIVERYFRAME 50 s, DESIGN 18 s
+=== LIVERYFRAME ===
+the Chinook: the old flown frame put the livery up to 4 mm along and 158 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Carbon Cub SS: the old flown frame put the livery up to 5 mm along and 170 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 77 ok, 0 failed
+GATE LIVERYFRAME: PASS
+[run_gates] 30/31 jobs done · running LIVERYSET 287 s
+[run_gates] 30/31 jobs done · running LIVERYSET 317 s
+[run_gates] 30/31 jobs done · running LIVERYSET 347 s
+[run_gates] 30/31 jobs done · running LIVERYSET 377 s
+[run_gates] 30/31 jobs done · running LIVERYSET 407 s
+[run_gates] 30/31 jobs done · running LIVERYSET 437 s
+[run_gates] 30/31 jobs done · running LIVERYSET 467 s
+[run_gates] 30/31 jobs done · running LIVERYSET 497 s
+[run_gates] 30/31 jobs done · running LIVERYSET 527 s
+[run_gates] 30/31 jobs done · running LIVERYSET 557 s
+[run_gates] 30/31 jobs done · running LIVERYSET 588 s
+[run_gates] 30/31 jobs done · running LIVERYSET 618 s
+[run_gates] 30/31 jobs done · running LIVERYSET 648 s
+[run_gates] 30/31 jobs done · running LIVERYSET 678 s
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 17 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 81 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== LIVERYSTROKE ===
+livery stroke: 105 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 11)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1784 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cw_scoop2On cw_scoop2Rev cw_scoop2Z cw_scoop2Y cw_scoop2Depth cw_scoop2Len cw_scoop2W cw_scoop2H cw_scoop2Hold cw_scoop2TaperH cw_scoop2TaperW cw_scoop2Sq cw_scoop2Ap cw_scoop2Follow cw_scoop2Rake cw_scoop2LipH cw_scoop2LipDepth cw_scoop2Duct
+  FAIL selecting the root does not show every row the editor renders — 1766 vs 1784
+GATE PARTS: FAIL
+(exit code 1)
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (2104ea6d9bfd): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (57 s)
+  11 arch:c172: 321930 tris under the Cub, 321930 under the metal Cessna; geometry c8b8910a084a2251 / c8b8910a084a2251, atlas a230b51e1aaa6a41 / a230b51e1aaa6a41 (49 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10869 / 10869, y 59164 / 59164, z 23277 / 23277; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas 01250576158eb010 / 1473a226dfcd7a0d
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== MUDCOAT ===
+(6 s)
+GATE MUDCOAT: PASS
+=== GFXLOOK ===
+(16 ms)
+GATE GFXLOOK: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (112 s)
+GATE PODEDITOR: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+ATMO      PASS     1.7 s
+RAIN      PASS     0.4 s
+TRAILER   PASS   262.2 s
+WINCH     PASS   228.1 s
+PHONEFX   PASS   123.6 s
+PROGRAMS  FAIL     6.0 s
+MEDIA     FAIL     1.9 s
+ASSETS    FAIL    23.4 s
+SKINMAT   PASS     4.9 s
+TAILSKIN  PASS   265.2 s
+LIVERYREACH PASS     0.1 s
+LIVERY    PASS    34.0 s
+LIVERYFRAME PASS    64.3 s
+LIVERYSET PASS   680.1 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     8.6 s
+LIVERYSTROKE PASS     2.5 s
+LIVERY10  PASS     6.3 s
+WEATHER   PASS     9.8 s
+EDBUGS    PASS     3.3 s
+BENCH     PASS    58.1 s
+PARTS     FAIL    11.0 s
+DESIGN    PASS    19.6 s
+PARKED    PASS   659.7 s
+FLOWNBAKE PASS     0.2 s
+MUDCOAT   PASS     5.8 s
+GFXLOOK   PASS     0.0 s
+FLOATLETTERS PASS     0.0 s
+WINGSTRUCT PASS    98.4 s
+PODEDITOR PASS   111.7 s
+PANEL     PASS     1.3 s
+total           2692.4 s
+wall            1173.3 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

@@ -1,0 +1,47 @@
+  selftest a layer section parent cycle       CAUGHT
+  selftest a layer chain ending nowhere       CAUGHT
+  selftest a layer finish that does not exist CAUGHT
+  selftest a construction row nothing consults CAUGHT
+  selftest a dial the join forgets            CAUGHT
+  selftest a section with no role             CAUGHT
+  selftest a tile of 20 m                     CAUGHT
+  selftest metalness 0.9 on a painted finish  CAUGHT
+  selftest a pure white base                  CAUGHT
+  selftest an interpolated shader block       CAUGHT
+  selftest a define back on the skin material CAUGHT
+  selftest a r132 API                         CAUGHT
+  selftest a non-POT sheet                    CAUGHT
+  selftest two identical skins                CAUGHT
+  selftest a rivet in a fabric skin           CAUGHT
+  selftest overlapping rivet heads            CAUGHT
+  selftest a 2 m frame pitch                  CAUGHT
+  selftest a grammar the tables disagree on   CAUGHT
+  selftest fewer drawn frames than built bays CAUGHT
+  selftest a doubled rib list                 CAUGHT
+  selftest a 0.05 m rib pitch                 CAUGHT
+  selftest a pool key with no fieldM          CAUGHT
+  selftest a 0.9 m tail rib pitch             CAUGHT
+  selftest a backtick in a GLSL block         CAUGHT
+  selftest a layer material with no finish    CAUGHT
+  selftest a finish row for a material the layer dropped CAUGHT
+  selftest a blade material that fell off the end of the map CAUGHT
+  selftest a hook that ignores the weathering module CAUGHT
+  selftest a G70 streak that came back        CAUGHT
+  selftest a glass that bakes the years       CAUGHT
+  selftest a sunburst fanned in page pixels   CAUGHT
+  selftest a transparent stop at rgba(0,0,0,0) CAUGHT
+  selftest ENG_SEC naming an undeclared section      CAUGHT
+  selftest ENG_SEC naming a part nothing builds      CAUGHT
+  selftest a declared engine section no part maps to CAUGHT
+  selftest the hardware table answering before the sectionCAUGHT
+  selftest an ink that cannot inherit the trim       CAUGHT
+  selftest a baker that ignores its outline          CAUGHT
+  selftest a projection row wired without the reframeCAUGHT
+  selftest a reframe that converts by arithmetic     CAUGHT
+  selftest a pane with no multiplier on the macros   CAUGHT
+  selftest wear left out of the glass pool key       CAUGHT
+  selftest wear folded into the reflection           CAUGHT
+  selftest a pane that cannot opt out of the years   CAUGHT
+  selftest a strip that opens a comment inside a string (G2786)CAUGHT
+  sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
