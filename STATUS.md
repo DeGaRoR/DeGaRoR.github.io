@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T19:39:28Z)
+# WORKER-3 status (2026-12-24T19:40:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1913,6 +1913,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:37Z] * Planes · fleet fixes: ws554d-g5 R1 (--slice0, no release slicing at all) in, pushed (claude/ci-results-ws554d-g5). exit 1, wall 464 s (boot 236 s). 'DIAG --slice0: no release slicing at all'. 'interrupt: stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off' / 'interrupt: not judged beyond the hold - stSpan's release left no structural slice'. GATE INSTANT: FAIL (4 row(s) differ): seatH (release: whole, the crew moved), halfW, roofY and noseDroop (release: whole, a deformed drag), each DIFFER 2 at edLamp_beacon @634/@635. The short and long lines differ only in the position-sum field (e.g. -300.30427:-1205.53972 vs -300.29693:-1205.5103). So turning off release slicing does NOT clear the DIFFER. The rows, @NNN short/long lines and footwell writes are in the summary. R2 --sliceall0 running, then R3.
 [19:38Z] * Garage: regroup-1 addendum applied. Not checked out yet, so the branch side now runs on 18c3d738a (the new claude/garage-regroup-1 tip, checked: +1 commit over 44bfecb97, editor.css +1, _fleet_check.js +2). Same 54 gates; still queued on the box after ws554d-g5 (~20:00Z).
 [19:39Z] * Pilot: skihold-3 B5 STAGE 2 in (helper 1; my cmp2 by gate name): SAME as B on all 7, no row on one side only. PILOT PASS x3; TAKEOFF FAIL; ALTIPORT FAIL (1) / (2) / (3) / PASS; UNIFY FAIL x4; LINEUP FAIL (6); SKIS PASS; SKISFLY PASS. Pushed partial. B6 025482e37 starts now on helper 1.
+[19:40Z] * Garage: regroup-1 2nd addendum applied. Still not checked out, so the branch side runs on 4777ae1b6 (the new tip, checked: +1 commit over 18c3d738a, editor.css +2, _fleet_check.js +3). Same 54 gates; queued after ws554d-g5 (~20:00Z).
 
 ## Running now
 none
