@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T06:42:37Z (UTC)
+- updated: 2026-12-24T06:43:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-24T06:42:37Z openfus1-gates-b finished
+- running: openfus1-gates-b-oomretry (alone, after openfus)
+- last progress: 2026-12-24T06:43:02Z openfus1-gates-b-oomretry starts (alone)
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
