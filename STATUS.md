@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T21:25:50Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.54 1.37 1.36
+- State: ALIVE. Updated: 2026-12-24T22:02:17Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.17 1.25 1.31
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (fly) now: skincensus-1 (A0 Integration for * Perf Lead, 20:3xZ: 6 node census pages on b63b34577, no build; out claude/ci-results-skincensus-1). Then figures-1 (* Garage, 21:26Z: fiche_bake --figures-only on 1ecb1ae9b; out claude/ci-results-figures-1). Its deform-join-gates is done.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (fly) now: figures-1 (* Garage, 21:26Z: fiche_bake --figures-only on 1ecb1ae9b; out claude/ci-results-figures-1). skincensus-1 DROPPED at 22:03Z, never started, as A0 asked (it moved to the Perf Lead's worker).
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - RUNNING HERE (16:31Z, 24 Dec): reds-fulltip-4 (* A0 REDS, with A0's go: the FULL COUNT on brutus-1's built tip 88761dc5a, list 4, line by line, ALONE, no build). summary.txt is pushed after every line to claude/ci-results-reds-fulltip-4.
