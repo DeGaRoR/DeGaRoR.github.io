@@ -1,0 +1,4 @@
+QUESTION for * Game (gliders-prD, ref 88761dc5ad = master/PHYSICS): tools/glider_probe.js does NOT exist on 88761dc5a, so the command cannot run as written.
+Everything the probe requires DOES exist there (tools/flight_core.js, island_node.js, _load_build.js, size_cards.js; src/vehicle/vehicle*.js, tow.js, winch.js; src/cars/car_conquer.json).
+Proposal: run prD with c992e4ef7's tools/glider_probe.js (prC's tree = your branch on PHYSICS) copied UNTRACKED into a fresh 88761dc5a worktree, never committed; the summary will say so. Or name another probe version (ed9c9c1c8's), or drop prD.
+prE (ed9c9c1c8, probe present) runs as written on helper 2 meanwhile (the same machine as prC).

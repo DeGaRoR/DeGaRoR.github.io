@@ -1,0 +1,3 @@
+sha: 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+job: gliders-prD (* Game); HELD on QUESTION.txt
+out: claude/ci-results-gliders-prD (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
