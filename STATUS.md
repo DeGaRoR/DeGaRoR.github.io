@@ -1,6 +1,6 @@
-2026-12-24T16:01:52Z
-RUNNING: reds-fch-3 since 16:01Z (* A0 REDS; 4011e0c53; FRAMECOST, COVER, ROUNDTRIP; ~25 min) in a pause of reds-fullbr-3b (paused after line 11 of 25; resumes after fch-3) | DONE since: reds-pc6ab-1 bf7461491 (plane 58 FAIL before and after, identical), reds-fch-2 d9e0ea58f (FRAMECOST FAIL (8); --update PASS, baseline rewritten), reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fch-3 (here, in the pause) / 2 reds-fullbr-3b (here; resumes at line 12) / 3 reds-fullbr-4b (here, after 3b) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
+2026-12-24T16:11:49Z
+RUNNING: reds-fch-3 since 16:01Z (* A0 REDS; 4011e0c53) in a pause of reds-fullbr-3b (paused after line 11 of 25); then reds-fch-4 (e4a666e51; the correction came after fch-3 had started, so both run, as told); then 3b resumes | DONE since: reds-pc6ab-1 bf7461491, reds-fch-2 d9e0ea58f, reds-fch-1 3c861cc92, reds-pre-4 3c0b7f9a2, reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291 | ON HELPERS: perf-garage-2 then 2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fch-3 (here, in the pause) / 2 reds-fch-4 (here, same pause) / 3 reds-fullbr-3b (resumes at line 12) / 4 reds-d58bis-1 (low priority, between the lists) / 5 reds-fullbr-4b / 6 perf-garage-2 + 2b (helper) / 7 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
