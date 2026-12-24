@@ -1,0 +1,378 @@
+[run_gates] 0/11 jobs done · running GARAGERES 30 s, RETRACT 30 s
+[run_gates] 0/11 jobs done · running GARAGERES 60 s, RETRACT 60 s
+[run_gates] 0/11 jobs done · running GARAGERES 90 s, RETRACT 90 s
+[run_gates] 0/11 jobs done · running GARAGERES 120 s, RETRACT 120 s
+[run_gates] 1/11 jobs done · running RETRACT 150 s, MISSIONFEAS 4 s
+[run_gates] 1/11 jobs done · running RETRACT 180 s, MISSIONFEAS 34 s
+[run_gates] 1/11 jobs done · running RETRACT 210 s, MISSIONFEAS 64 s
+[run_gates] 1/11 jobs done · running RETRACT 240 s, MISSIONFEAS 94 s
+[run_gates] 1/11 jobs done · running RETRACT 270 s, MISSIONFEAS 124 s
+[run_gates] 1/11 jobs done · running RETRACT 300 s, MISSIONFEAS 154 s
+[run_gates] 1/11 jobs done · running RETRACT 330 s, MISSIONFEAS 184 s
+[run_gates] 1/11 jobs done · running RETRACT 360 s, MISSIONFEAS 214 s
+[run_gates] 1/11 jobs done · running RETRACT 390 s, MISSIONFEAS 244 s
+[run_gates] 1/11 jobs done · running RETRACT 420 s, MISSIONFEAS 274 s
+[run_gates] 1/11 jobs done · running RETRACT 450 s, MISSIONFEAS 304 s
+[run_gates] 1/11 jobs done · running RETRACT 480 s, MISSIONFEAS 334 s
+[run_gates] 1/11 jobs done · running RETRACT 510 s, MISSIONFEAS 364 s
+[run_gates] 1/11 jobs done · running RETRACT 541 s, MISSIONFEAS 394 s
+[run_gates] 2/11 jobs done · running RETRACT 571 s, ULTRALIGHT 13 s
+[run_gates] 2/11 jobs done · running RETRACT 601 s, ULTRALIGHT 43 s
+[run_gates] 2/11 jobs done · running RETRACT 631 s, ULTRALIGHT 73 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 103 s, HANDLE 27 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 133 s, HANDLE 57 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 163 s, HANDLE 87 s
+[run_gates] 3/11 jobs done · running ULTRALIGHT 193 s, HANDLE 117 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 223 s, LIGHTWING 11 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 253 s, LIGHTWING 41 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 283 s, LIGHTWING 71 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 313 s, LIGHTWING 101 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 343 s, LIGHTWING 131 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 373 s, LIGHTWING 161 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 403 s, LIGHTWING 191 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 433 s, LIGHTWING 221 s
+[run_gates] 4/11 jobs done · running ULTRALIGHT 463 s, LIGHTWING 252 s
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.7028135666666666,"onUs":0.7876312000000003,"deltaUs":0.0848176333333337,"off":[0.6212378666666666,0.6807986666666666,0.7028135666666666,0.7536183000000003,0.7954027666666666],"on":[0.741050833333334,0.748885633333333,0.7876312000000003,0.7905193333333329,1.0710007999999998]}
+GATE SCENEDETAIL: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+[run_gates] 8/11 jobs done · running ULTRALIGHT 493 s
+[run_gates] 8/11 jobs done · running ULTRALIGHT 524 s
+[run_gates] 8/11 jobs done · running ULTRALIGHT 554 s
+[run_gates] 8/11 jobs done · running ULTRALIGHT 584 s
+[run_gates] 8/11 jobs done · running ULTRALIGHT 614 s
+[run_gates] 8/11 jobs done · running ULTRALIGHT 644 s
+[run_gates] 9/11 jobs done · running GAUGECULL 18 s
+[run_gates] 9/11 jobs done · running GAUGECULL 48 s
+[run_gates] 9/11 jobs done · running GAUGECULL 78 s
+[run_gates] 9/11 jobs done · running GAUGECULL 108 s
+[run_gates] 9/11 jobs done · running GAUGECULL 138 s
+[run_gates] 9/11 jobs done · running GAUGECULL 168 s
+[run_gates] 9/11 jobs done · running GAUGECULL 198 s
+[run_gates] 9/11 jobs done · running GAUGECULL 228 s
+[run_gates] 9/11 jobs done · running GAUGECULL 258 s
+[run_gates] 9/11 jobs done · running GAUGECULL 288 s
+[run_gates] 9/11 jobs done · running GAUGECULL 318 s
+[run_gates] 9/11 jobs done · running GAUGECULL 348 s
+[run_gates] 9/11 jobs done · running GAUGECULL 378 s
+[run_gates] 9/11 jobs done · running GAUGECULL 408 s
+[run_gates] 9/11 jobs done · running GAUGECULL 438 s
+[run_gates] 9/11 jobs done · running GAUGECULL 468 s
+[run_gates] 9/11 jobs done · running GAUGECULL 498 s
+[run_gates] 9/11 jobs done · running GAUGECULL 528 s
+[run_gates] 9/11 jobs done · running GAUGECULL 558 s
+[run_gates] 9/11 jobs done · running GAUGECULL 588 s
+[run_gates] 9/11 jobs done · running GAUGECULL 618 s
+[run_gates] 9/11 jobs done · running GAUGECULL 648 s
+[run_gates] 9/11 jobs done · running GAUGECULL 678 s
+[run_gates] 9/11 jobs done · running GAUGECULL 708 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 29 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 59 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 89 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 119 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 149 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 179 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 209 s
+[run_gates] 10/11 jobs done · running RECDIVERGE 239 s
+=== RECDIVERGE ===
+kicked node {"node":28,"tag":"TPB","t":0}; the recorder on; events flight, diverged
+PASS 1 ENDING: the flight ended "sim-diverged" (sim-diverged)
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"09dedb4c","chars":23082,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":538.9794086610918,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 525 kg) on the D-tube wing (30.25 kg): BROKE AT 4.49 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 819 kg) on the D-tube wing (30.92 kg): BROKE AT 2.59 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 2536 kg) on the D-tube wing (44.82 kg): BROKE AT 0.02 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.49 g, c172 2.59 g, caravan 0.02 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3631 kN/m against the moulded carbon's 6836 (x0.53)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (49.98 kg) holds 11.08 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 462 kg) on the soft shell parked: 19 broken by 0.20 s (26323 yields); on its own construction 0 broken
+  ok   E c172 (W0 708 kg) on the soft shell parked: 4 broken by 1.40 s (52637 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 550 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.05 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: FAIL (1)
+(exit code 1)
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+PASS the laptop preset (0 Phone) carries the user's 50 % (USER 10 Dec; the GFX scale 0.5)
+PASS the garage keeps its resolution at boot, on the preset's own 50 % (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution at boot, the player's 50 % picked (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.67 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67 on custom, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.85 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.85 on custom, buffer 300x150)
+PASS Fly rolls out (the flight)
+PASS the flight draws at the picked scale (the player's 0.85) (draw scale 0.85, the GFX scale 0.85 on custom, buffer 255x128)
+PASS the flight draws at the picked scale after the player picked 0.5 in flight (draw scale 0.5, the GFX scale 0.5 on laptop, buffer 150x75)
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 955 / OFF 996, shadow 283 / 283; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 964 / 964 draws; hidden on it 0 (were 30); 5 frames main 985 / 985
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 956 / OFF 1015, shadow 286 / 286; hidden 42 groups (59 meshes); worst hidden 1.37 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 286 / 286
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.373 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1012 / 1012 draws; hidden on it 0 (were 42); 5 frames main 1023.2 / 1023.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== RETRACT ===
+18 STOWED, STILL DRAWN
+  ok   a retracted gear keeps drawing: no visibility written off the gear's position (the units, the mechanism's parts)  (the old hide line goes red: true)
+1 THE SPEC
+  ok   a tricycle keeps its retract, defaults 6 s / hydraulic / free fall  ({"time":6,"act":"hydraulic","emerg":"freefall"})
+  ok   the cycle clamped to 20 s; an electric gear cranks down
+  ok   a taildragger keeps it (its mains; the tailwheel stays down)
+  ok   floats drop it
+  ok   amphibious floats keep the retract and their wheels' record  ({"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.34,"nose":0.75}})
+  ok   floats without the wheels' record drop the retract
+  ok   the amphibian's refs are its four wheels (mains on the steps, tw / tw2 the bows)  (AXLEL,AXLER)
+  ok   a float build keeps its step keels and no third wheel
+  ok   the amphibian system's weight is read - on the four axles  (229.7 kg heavier, 189.6 on the axles)
+  ok   the retraction flies the drawn lift and the wheels' own drag; the bows steer as a nose wheel  ({"time":12,"act":"hydraulic","emerg":"pump","cdA":0.25007999999999997,"frac":1,"lift":{"mains":0.34,"nose":0.75}})
+  ok   the amphibian has a gear handle (the dash lever, the key)
+  ok   a fixed build: no params.retract, no sim gear, no ctl.gear
+2 THE BILL
+  ok   a retracting gear wears no fairings (the fixture's spats dropped)  (none/none)
+  ok   the kit weighs 20-60 kg on this 1-t aeroplane  (39.9 kg)
+  ok   and it is billed on the gear row  (37.6 of 39.9)
+  ok   it costs GEN_PRICES.retract  (4215)
+  ok   params.retract.cdA is the gear's drag area  (0.226)
+3 THE SQUAT SWITCH
+  ok   the handle up on the ground holds the gear down  (pos 1)
+4 THE CIRCUIT
+    phases ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED
+  ok   flown to a stop  (STOPPED)
+  ok   the gear went up over 15 m  (31.7 m)
+  ok   in the cycle's 6 s  (5.87 s)
+  ok   down and locked at the flare
+  ok   landed on its wheels  (sink 1.16 prop false)
+5 THE DRAG
+  ok   the downwind flown at the same held speed and height, gear up and down  (up 37.38 / down 37.38 m/s, 305 / 305 m)
+  ok   the gear up takes less thrust to hold it: the gear drag area, 1/2 rho V^2 cdA (+-50 %)  (down 1028 N, up 835 N: 193 N saved, 188 N predicted)
+6 THE GEAR-UP LANDING
+    phases ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > STOPPED  verdicts gear-forgotten,out-of-energy,gear-up-landing
+  ok   no NaN
+  ok   the approach was forgotten (the die: seed 17 < 0.05)
+  ok   no wheel touchdown
+  ok   the propeller struck
+  ok   the belly scraped (the scar)  (118345)
+  ok   the slide ends: STOPPED, 'gear-up-landing'  (STOPPED)
+7 THE POWER AND THE EMERGENCY
+  ok   no power: the handle down moves nothing in 8 s  (pos 0)
+  ok   the free fall: down and locked in 4 s  (3.93 s)
+8 THE FORGETFUL PERSON
+  ok   the die: seed 17 forgets, 1935 does not
+  ok   seed 1935: lowered, landed on its wheels
+  ok   the expert never forgets
+9 THE HORN
+  ok   gear up, throttle back: the warning
+  ok   gear up, the landing flap: the warning
+  ok   gear up, cruise power: none
+  ok   gear down: none
+  ok   on the ground: none
+  ok   a fixed build: none
+  ok   the selector up on the ground: the warning
+  ok   the selector down on the ground: none
+  ok   an amphibian, gear up on the approach: no horn (the advisory)
+  ok   the horn's law is the core's gearWarnOf (the dash's red lamp) over 240 states  ()
+  ok   the horn sounds intermittently on the stall voice  (on/off)
+10 THE FOLD (G1)
+  ok   inward: the port wheel goes inboard and up  (0.08,-0.53,0.95)
+  ok   the starboard mirrors it
+  ok   the nose goes aft
+  ok   the lift is measured  (0.70 / 0.57 m)
+  ok   outward: the wheel goes outboard
+  ok   aft-flat: aft, the wheel's axis upright (it lies flat)  (0.03,-1.00,-0.06)
+  ok   two axes: two turns
+  ok   custom (fore-aft, the trimmed angle) is the inward preset  (trim -1 deg)
+  ok   the fraction 0.6 stops part way (less lift)  (0.25 < 0.70)
+  ok   the preview: down is untouched, 0.5 turns the unit
+  ok   the join writes the fraction and the lift  ({"time":6,"act":"hydraulic","frac":0.6,"lift":{"mains":0.2529,"nose":0.2655}})
+  ok   the certificate: a fixed gear's rows and the preview count as absent  (s1R | gearRetract,gearRetT,gearFold,s1R)
+11 DOES IT FIT (G2)
+  ok   the T-tail tourer as born: the mains meet and stow out of the body  (the right main, up, is not inside: 22 mm out of the body | the right main rises 226 mm into the cabin floor)
+  ok   and the rows to turn go red (the half track, the fold, the leg)  (gearFold,gm1Ax,gm1Ang,gm2Ax,gm2Ang,gmTwist,s1R,s1Drop)
+  ok   the fit is quick enough for a slider  (89.2 ms)
+  ok   a wider track at a partial fold fits: nothing red
+  ok   the mains forward: the folded wheel crosses the front spar (s1Z red)  (the right main crosses the front spar, up)
+  ok   the nose turned too far: into the cabin floor (its turn and the floor red)  (the right main rises 226 mm into the cabin floor)
+  ok   a fixed gear: no fit, nothing red
+12 THE RESERVATION (G3)
+  ok   a well per unit, round its stowed wheel  (R 75 L, L 75 L, T 36 L)
+  ok   a tank at a well meets it (a body box turned, a wing side box); one 2 m away does not
+  ok   the join writes the wells into the spec  (R 70.483 L body, L 70.483 L body, T 35.862 L body)
+  ok   the mains' wells take their litres from the under-floor bay  (313.9 -> 177.3 L)
+  ok   a wider track: the wells take theirs from the wing root  (347.5 -> 318.3 L)
+  ok   no retraction, no wells (clampSpec drops them)
+  ok   a fixed build's bays are untouched
+13 THE WELLS CUT (G4)
+  ok   as born: two cuts, the mains' merged and the nose's, convex CCW outlines  (R+L 50 pts, T 38 pts)
+  ok   every axle position inside the body lies inside its well's outline  (6 inside, 0 out)
+  ok   the knife: one closed loop per well  (1 loop, 98 pts, 0 open | 1 loop, 62 pts, 0 open)
+  ok   the well: walls and a fitted ceiling (its height map), up to the cut's top (section wheelWell)  (2545 faces)
+  ok   the well is empty: the skin under it cut, the frames and liners under its ceiling carved  (433 faces before, 0 after)
+  ok   the measured sheet is never cut (the knife cut a copy; the sheet's vertices keep their places)
+  ok   box: a rounded rectangle per cut, the exact hull inside it
+  ok   box: the knife cuts it as cleanly
+  ok   a 3.2 m track: the nose's well alone (the mains go into the wing)
+  ok   a fraction 0.6: the mains go nowhere into the body (the nose's slot alone)  (T)
+  ok   a fixed gear: no cut
+  ok   the preview position does not move the cut
+14 THE MECHANISM (GM1)
+  ok   the nose leg turns on a trunnion inside the body  (122 mm inside the skin)
+  ok   the mains turn on trunnions inside the wing, between its skins  (pin -0.419 between -0.467 and -0.369)
+  ok   a retracting gear is three oleo legs, and flies as an oleo  (suspension oleo)
+  ok   no fitting is bolted into a well (the aerial and the drain moved clear)  (fuelDrain z 2.79, staticDrain z 1.78, xpdrAerial z 0.53)
+  ok   the mount: a wing too thin for the trunnion turns the mains' station red, as born it has room  (the mains' trunnion has 71 mm of wing depth (it needs 80))
+15 THE ACTUATION (GM2/GM3)
+  ok   each unit has its brace (two links) and its actuator (body and rod)  (28 parts)
+  ok   the brace links keep their lengths over the whole fold  (3.9e-16)
+  ok   every actuator holds its stroke (extended <= 2 x closed - 60 mm; the barrel holds the rod)  (L 0.367-0.618 m, T 0.244-0.397 m)
+  ok   down, every part stands where it was drawn (the pose is the identity)
+  ok   the rest slot: the nose leg leaves the skin, gear down, inside its well (the trunnion slots in)  (at z 2.578)
+  ok   the one kinematics is the core's (gearMechPose, gearFoldPose)
+16 THE WING'S WELLS (G5)
+  ok   a 3.2 m track: the wing has the mains' wells (the body the nose's alone)  (R, L, T)
+  ok   the wing's skin is cut from below: closed loops, walls and a ceiling (wheelWell)  (2 skin mesh(es), 7 loops, 1.42 m2 of well)
+  ok   the rest slot: the main leg leaves the wing's skin, gear down, inside its well  (at x 1.505)
+  ok   a wing well stays closed under the upper skin (a unit thicker than the wing pokes through: the fit says so)  (0 cells over)
+  ok   as born, the centre section is carved out of the mains' well (the bars through the wheels)  (54 faces in the well before, 0 after)
+17 THE DOORS (G6)
+  ok   a well door turns about its hinge edge's TANGENT at the edge's middle - climbing with the skin, the edge on it  (B0_1 -4.5 deg, 7 mm (level 10); B0_2 4.2 deg, 8 mm (level 18); W0_1 4.1 deg, 1 mm (level 4); W0_2 0.0 deg, 0 mm (level 0); W1_1 4.1 deg, 37 mm (level 37); W1_2 -4.0 deg, 10 mm (level 6))
+  ok   exact: a leg door on each unit (the skin it covers stowed) and well doors for the rest  (T_legB0 B0_1 B0_2 R_legW0 W0_1 W0_2 L_legW1 W1_1 W1_2)
+  ok   up, every door lies flush on the skin it was cut from (its outer face)  (0 mm at the most)
+  ok   P2: every door is a slab - its outer face, a chamfered edge and side wall (seam-shaded), a back face  (9 of 9)
+  ok   a well door swings open (down) as the gear travels  (0.028 m lower)
+  ok   box: simple doors - two split along the well, or one; no leg door  (6 with two, 3 with one)
+  ok   no leg door: the well doors stay open with the gear down, and shut only when it is up  (6 of 6 well doors)
+  ok   doors off: an open well
+  ok   every door is a part of the one kinematics (the flight poses it)
+18 THE CATALINA (P2 v3)
+  ok   the motion is in the hull's section (about fore-aft axes: no aft swing, no tuck)  (0.000 mm off the plane)
+  ok   the leg stays near upright, the wheel upright in its fore-aft plane  (leg 9.7 deg at the most)
+  ok   the side strut is longest gear down (locked straight) and folds - never stretched  (0.0 mm)
+  ok   up and in: the wheel rises and comes in against the side  (up 0.69 m, in 0.19 m)
+  ok   it rises first (the jack lifts it, it comes in last - "a tendency to fall into the well")  (half way: 92 % of the rise, 30 % of the way in)
+  ok   the V-strut's jack and the side strut are parts of the one kinematics
+  ok   a lower wing over the Catalina mains: a small mechanism - the head and the jack stay under it, the oleo telescopes the rest, the wheel tucks under it, nothing crosses it  (head -0.001, jack -0.256 under the cap 0.003 m; head lifts 0.398, oleo 0.296 m)
+  ok   a wing too low for the rise reddens the fit, and says how much higher it must be  (the right main: the wing over it leaves 401 mm to rise (the head 48, the oleo 353) - tucked under it, the wheel needs the wing 167 mm higher (or a shorter leg))
+  ok   the folding knee is a fold of its own (the Catalina's kept beside it)
+  ok   the leg stays upright; the wheel translates on a quarter circle - up and in by the arm's length  (a 0.478 m: up 0.478, in 0.478)
+  ok   stowed: the wheel centred on the side line in its round recess; the arm, the leg and the piston behind the skin  (2 round recesses; the right main rises 64 mm into the cabin floor; the left main rises 64 mm into the cabin floor; the nose wheel rises 62 mm into the cabin floor)
+  ok   a little piston at the arm's pivot: on the arm's horn, from a fitting higher up and inboard on the fuselage, a short stroke  (horn 90 mm; fitting 360 mm over the pivot; stroke 109 mm)
+  ok   a narrow slot over each round recess, where the leg passes the side on its way up - one keyhole opening (the walls between them dropped)  (2 slots, up to y -0.132, -0.132 m)
+  ok   full doors: the wheel wholly inside; up, the leg's door and the foot's door lie flush in the side; down, the leg's door clears the ground; the foot's door swings out as the gear travels  (flush within 7.0 mm (356 points); door 39 mm over the tyre's foot; at mid travel the foot door hangs 74 mm under where it shuts)
+  ok   a full door on the hull: the whole keyhole, hinged along the cut's top, swung 90 deg up and out - out under the wing while the gear travels and stands down; a wing too low for it is red  (shut 629 mm tall; open, out 629 mm from its hinge, never over it (curved as the hull: 180 mm deep); 88 mm under the wing; low wing: the left main's door, swung up, stands 16 mm into the wing over it (lower the cut's top: a narrower track, or raise the wing))
+  ok   the rigid L: one 90 deg turn about the pivot on the side - the arm stood up along it, the leg level, the tyre FLAT with its mid-plane on the lower wing's underside  (arm 0.382, leg 0.681; tyre centre -0 mm off the underside)
+  ok   its recess: one exact ROUND cut in the lower wing each side, no doors; the piston from inside the hull to the corner (a slot where it passes the side), a real stroke  (2 wing cuts, length / width 1.00, 1.00; piston 1.69:1, stroke 328 mm; mains green)
+  ok   the round recess cuts itself into the LOWER plane's skin (a closed well there), never the upper's  (wells: lower 1, upper 0)
+  ok   a track too wide for the lower wing (the arm eats the leg) is red, with how much higher the wing must be  (the right main: the lower wing is 376 mm too low for the leg to clear the tyre (raise it - w2Dy - or narrow the track))
+  ok   one ROUND opening in each side - the stowed wheel's, which it closes; the leg stays outside, the links pass the wall at their fittings  (2 side wells, length / height 1.01, 1.01)
+19 THE AMPHIBIAN FLOATS (§8.25)
+  ok   the catalogue: each model's published tyres (5.00x5 14 in, 8.50x10 25.3 in), single or dual mains
+  ok   the 2350 wears its own gear  (Wipline 2350 5.00x5 / 2.50x4)
+  ok   the main wheel just aft of the step (every guide's 3-view)  (228 mm aft)
+  ok   the nose wheel at the bow, ahead of it gear down; the main swings up  (nose 51 mm ahead of the bow; main up 209 mm)
+  ok   stowed, the nose wheel is the bow's dock bumper ("retracts into the float nose")  (-31 mm from the bow tip)
+  ok   EDO style: the nose leg anchored at the bottom of the float's front (not the tip), the wheel swung up to the bow tip, in front  (anchor 297 mm aft of the tip, 249 mm under the stowed wheel; wheel -31 mm from it)
+  ok   stowed, both noses at the black cap's height, through its slot  (Wipline 33 mm, EDO 32 mm off its middle)
+  ok   EDO style: the leg lands raked forward, between 45 degrees and level  (34.8 deg)
+  ok   gear down the keel stands 0.8 of the main wheel's radius over the ground at the step (Wipaire's C-206 and Husky 3-views)  (142 mm)
+  ok   an open wheel well cut in each float (no door); what Wipaire does not publish is named as assumed  (the stowed main tyre (5.00x5) shows 91 mm under the keel: the hull is too shallow to take it flush)
+  ok   params carry the fraction
+  ok   a partial gear up: the thrust to hold the downwind between down and fully up  (1028 > 912 > 835 N)
+20 THE NACELLE WELL (WELL-CLAMP)
+  ok   the DA62-alike, the mains forward into the engine nacelles: a nacelle well cut  (2 cuts)
+  ok   every nacelle well cell stands at least 15 mm under the skin over it (the cells off the centre line too)  (480 cells (256 off the centre line), 0 closer; the least room 15.0 mm)
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (411 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+INTROSTATE PASS     0.0 s
+SCENEDETAIL PASS     0.4 s
+STEADY20  PASS     0.1 s
+RECDIVERGE PASS   262.1 s
+LIGHTWING PASS   254.3 s
+ULTRALIGHT FAIL   655.9 s
+GARAGERES PASS   146.0 s
+GAUGECULL PASS   709.2 s
+HANDLE    PASS   135.4 s
+RETRACT   PASS   634.0 s
+MISSIONFEAS FAIL   411.4 s
+total           3208.8 s
+wall            2184.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
