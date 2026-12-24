@@ -663,7 +663,9 @@ const PAVEMENT = (() => {
   // 4th, 8th, 16th station and row, the unrefined form's own always kept) whose HEIGHT ERROR - measured off the vertices as the strip is
   // stood - is under `px` pixels at the piece's distance from the eye. Two pieces on different grids share the finer one's
   // vertices along their edge (a fan), so no seam opens. The wheels read terrainH, never a mesh. ?stripnear=0 = before.
-  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), trim: !(typeof location !== 'undefined' && /[?&]stripreach=0(?:&|$)/.test(location.search || '')), px: 0.35, CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
+  const STRIPNEAR = { on: !(typeof location !== 'undefined' && /[?&]stripnear=0(?:&|$)/.test(location.search || '')), trim: !(typeof location !== 'undefined' && /[?&]stripreach=0(?:&|$)/.test(location.search || '')), px: (m => m ? Math.max(0.05, +m[1]) : 0.35)(typeof location !== 'undefined' && /[?&]stripnearpx=([0-9.]+)(?:&|$)/.exec(location.search || '')), CH: 64, LV: 5, hyst: 0.2, room: 900000, min: 60000, tris: 0, composed: 0, ms: 0 };
+  // (WS-579, 24 Dec: ?stripnearpx=<px> a MEASUREMENT / look candidate for the user's Plateau 30 - the height error a piece may show, in pixels, before
+  // a finer grid is drawn; 0.35 the default. A coarser strip lattice where its relief cannot be told, the strip on the 1060's low view)
   if (typeof window !== 'undefined') window.FLYDIY_STRIPNEAR = STRIPNEAR;
   // g: a refined strip (stripGeometry's grid, its arrays still here); o: its options. null when it is small or a station is not there
   function stripNear(THREE, g, o) {
