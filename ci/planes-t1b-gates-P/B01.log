@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,TAXICLEAR,SLOPE,SPAWNSEAT,SIMWORKER-START,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING
+start 2026-12-24T09:02:24Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
+[run_gates] 0/13 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 300 s
+[run_gates] 1/13 jobs done · running LIGHTWING 19 s, HUB 19 s
+[run_gates] 2/13 jobs done · running LIGHTWING 49 s, NACELLE 19 s
+[run_gates] 2/13 jobs done · running LIGHTWING 79 s, NACELLE 49 s
+[run_gates] 3/13 jobs done · running LIGHTWING 109 s, LEAVES 10 s
+[run_gates] 4/13 jobs done · running LIGHTWING 139 s, TAXICLEAR/0 28 s
+[run_gates] 4/13 jobs done · running LIGHTWING 169 s, TAXICLEAR/0 58 s
+[run_gates] 4/13 jobs done · running LIGHTWING 199 s, TAXICLEAR/0 88 s
+[run_gates] 4/13 jobs done · running LIGHTWING 229 s, TAXICLEAR/0 118 s
+[run_gates] 4/13 jobs done · running LIGHTWING 259 s, TAXICLEAR/0 148 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 178 s, TAXICLEAR/1 7 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 208 s, TAXICLEAR/1 38 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 238 s, TAXICLEAR/1 68 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 268 s, TAXICLEAR/1 98 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 298 s, TAXICLEAR/1 128 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 328 s, TAXICLEAR/1 158 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 358 s, TAXICLEAR/1 188 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 388 s, TAXICLEAR/1 218 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 248 s, TAXICLEAR/2 10 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 278 s, TAXICLEAR/2 40 s
