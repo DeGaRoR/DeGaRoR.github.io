@@ -1,7 +1,23 @@
-RUNNING planes-pc6ldg-1
-M = 9bc7a13a5 (master), Z = d5a14527c (brutus tip as written); both HEADs checked, built, probe from 431737b67 copied in untracked.
-PC-6 loaded LDGrun: M 225.8, Z 227.0. BAD threshold = M + 5 = 230.8. Z is NOT bad (227.0 <= 230.8): by the job's criterion there is no first bad merge.
-The loaded lines DO differ (PC-6 mass 1692.0 -> 1703.9, Vs0 21.04 -> 21.10, LDGrun 225.8 -> 227.0; floats: mass 2101.0 -> 2116.7, Vs0 25.67 -> 23.44, flaps.ldg 0.00 -> 0.70, landsFlapless true -> false, LDGrun 329.6 -> 277.3). A secondary bisect for the first change follows.
+DONE planes-pc6ldg-1: no BAD point. The PC-6's loaded LDGrun is 225.8 at M and 227.0 at Z (+1.2 m, under the +5 m threshold of 230.8). The loaded lines first change at first-parent merge 44/63 6f3555491 (planes-cabin-1-2); that merge alone accounts for the whole M-to-Z difference on the loaded lines.
+M = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master), Z = d5a14527c86f5a36d5caa855ecf99d10605bf8b4 (brutus tip as written); both HEADs checked, each built in a fresh worktree, uncommitted. Probe = 431737b67:flyDiy/tools/_scratch_pc6sheet.js, copied in untracked.
+
+== BISECT (git log --first-parent 9bc7a13a5..d5a14527c, 63 merges, oldest = 1). Note: merge 1's first parent is a6ee96595 (an older master), not 9bc7a13a5.
+BAD rule: PC-6 loaded LDGrun > M + 5 = 230.8 m. Z = 227.0 m, so Z is not BAD and no merge can be the first bad one.
+Secondary bisect (extra, for information): the first merge whose loaded lines differ from M's (PC-6 and floats judged separately; both land on the same merge).
+Every point tried (index/63, sha, PC-6 loaded mass, PC-6 loaded LDGrun, floats loaded LDGrun, loaded lines vs M):
+  1/63 c4a7fe190  mass 1692.0  PC-6 LDGrun 225.8  floats LDGrun 329.6  (same as M)
+  31/63 a08c64eaf  mass 1692.0  PC-6 LDGrun 225.8  floats LDGrun 329.6  (same as M)
+  47/63 5f7a51cb3  mass 1703.9  PC-6 LDGrun 227.0  floats LDGrun 277.3  (differ from M)
+  39/63 f1be70032  mass 1692.0  PC-6 LDGrun 225.8  floats LDGrun 329.6  (same as M)
+  43/63 df5e50ba9  mass 1692.0  PC-6 LDGrun 225.8  floats LDGrun 329.6  (same as M)
+  45/63 97d4274d0  mass 1703.9  PC-6 LDGrun 227.0  floats LDGrun 277.3  (differ from M)
+  44/63 6f3555491  mass 1703.9  PC-6 LDGrun 227.0  floats LDGrun 277.3  (differ from M)
+  63/63 d5a14527c  mass 1703.9  PC-6 LDGrun 227.0  floats LDGrun 277.3  (differ from M) = Z
+  (A first bisect pass was discarded: it split the probe's lines on '|', which the probe's own output contains. The points above are from the corrected pass and their outputs are in points/.)
+
+First merge where the loaded lines change: 6f35554915a9ba88fa7156eb83de3ab207616972
+  subject: brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces cabin-1-1)
+  parent (first-parent, merge 43/63): df5e50ba969b87d2500f7e4d505e6557bae449c3 brutus-1: merge stone-lod-1 (14d3da637)
 
 ##### M output, whole
 === builds/candidates/pc6_drafting_2026-11-11.json
@@ -20,3 +36,25 @@ exit 0
   raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
   loaded   mass 2116.7 empty ? fuelL 492 | Vs 25.75 Vs0 23.44 VsFlap 23.44 VsFlapAP ? flaps.ldg 0.70 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 277.3 TORun 170.0 | wing S 30.31
 exit 0
+
+##### Probe output at 6f3555491 (first change), whole
+HEAD 6f35554915a9ba88fa7156eb83de3ab207616972
+=== builds/candidates/pc6_drafting_2026-11-11.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 1703.9 empty ? fuelL 492 | Vs 23.07 Vs0 21.10 VsFlap 21.10 VsFlapAP ? flaps.ldg 0.65 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 227.0 TORun 126.0 | wing S 30.31
+=== builds/candidates/pc6_floats_2026-11-13.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 2116.7 empty ? fuelL 492 | Vs 25.75 Vs0 23.44 VsFlap 23.44 VsFlapAP ? flaps.ldg 0.70 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 277.3 TORun 170.0 | wing S 30.31
+exit 0
+
+##### Probe output at its parent df5e50ba9, whole
+HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3
+=== builds/candidates/pc6_drafting_2026-11-11.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 1692.0 empty ? fuelL 492 | Vs 23.01 Vs0 21.04 VsFlap 21.04 VsFlapAP ? flaps.ldg 0.65 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 225.8 TORun 120.0 | wing S 30.31
+=== builds/candidates/pc6_floats_2026-11-13.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 2101.0 empty ? fuelL 492 | Vs 25.67 Vs0 25.67 VsFlap 26.46 VsFlapAP ? flaps.ldg 0.00 landsFlapless true | aStop ? brakeMax 0.30 | LDGrun 329.6 TORun 168.0 | wing S 30.31
+exit 0
+
+PLANESPC6LDG1 DONE

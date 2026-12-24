@@ -1,0 +1,8 @@
+HEAD a08c64eaf9f75377e129e2198746bacbb0771692
+=== builds/candidates/pc6_drafting_2026-11-11.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 1692.0 empty ? fuelL 492 | Vs 23.01 Vs0 21.04 VsFlap 21.04 VsFlapAP ? flaps.ldg 0.65 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 225.8 TORun 120.0 | wing S 30.31
+=== builds/candidates/pc6_floats_2026-11-13.json
+  raw      mass 1109.4 empty ? fuelL 492 | Vs 21.77 Vs0 19.05 VsFlap 19.05 VsFlapAP ? flaps.ldg 0.80 landsFlapless false | aStop ? brakeMax 0.30 | LDGrun 187.3 TORun 515.0 | wing S 26.60
+  loaded   mass 2101.0 empty ? fuelL 492 | Vs 25.67 Vs0 25.67 VsFlap 26.46 VsFlapAP ? flaps.ldg 0.00 landsFlapless true | aStop ? brakeMax 0.30 | LDGrun 329.6 TORun 168.0 | wing S 30.31
+exit 0
