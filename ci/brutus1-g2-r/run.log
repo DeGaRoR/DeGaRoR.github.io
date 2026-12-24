@@ -12,3 +12,30 @@ GATE PAVEXACT - build b340fa917953; old: polygon bound false, height reuse false
   the polygon queries (old / new): {"checks":0,"rejected":0,"exact":4868200,"enabled":false} / {"checks":4868162,"rejected":2183706,"exact":2684494,"enabled":true}
   heap peak in the world step, MB (old -> new): JS heap 737 -> 860, during the strips 737 -> 860, typed arrays 2922 -> 2938
 GATE PAVEXACT: PASS
+=== COMPSTEPS ===
+GATE COMPSTEPS - build b340fa917953; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+   pavement             56     1972037     2085736   247fe3262bed18e1   247fe3262bed18e1
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965652     2159316   52688666fbffe013   52688666fbffe013
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e2f75b4512c0be4c, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 4f1e60d510fe5e2b, 3095x3920 48529600 782babf5679def1c)
+4. REPORT (node ms): inline, the one task 7916.8 ms | in steps: 572 steps, 7288 ms in all, the longest 213 ms (a station), 84 over 20 ms, 11 over 50 ms
+   by label (n, sum, longest): a station 6 / 918 / 213 | a site 153 / 1360 / 189 | the roads 1 / 179 / 179 | the swap 1 / 127 / 127 | the shelves 1 / 90 / 90 | plots 186 / 1510 / 49 | a wood 209 / 3012 / 36 | the overlay 1 / 17 / 17 | the built links 7 / 46 / 13 | the renderer (make) 1 / 13 / 13 | the runways 1 / 10 / 10 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+PAVEXACT  PASS   419.0 s
+COMPSTEPS PASS   400.4 s
+total            819.4 s
+
+BATTERY: PASS

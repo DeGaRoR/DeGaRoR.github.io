@@ -1,2 +1,2 @@
 PAVEXACT PASS
-COMPSTEPS NO VERDICT (no GATE line in log: still running)
+COMPSTEPS PASS
