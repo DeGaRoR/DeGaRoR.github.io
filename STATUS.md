@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T19:29:36Z)
+# WORKER-3 status (2026-12-24T19:32:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1909,6 +1909,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:23Z] * Pilot: skihold-3 H6 11e9e77f9 (master + SKI-HOLD 1-6) SKISARDENT in, EARLY WORD: FAIL (2) vs M FAIL (1). H6 only: 'FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage'; the other FAIL row is M's own (packed landing, 4511 yields). Powder TO ok: 'off in 63 m (118 m of the strip left), 15 m over the lift-off point at 256 m'. So ski-hold 6 breaks the packed take-off on MASTER too (H5 had it at 50 m). The traced directs are running now (~10 min) and I'll post the packed phase-change line. B6 on helper 1 after B5's stage 2.
 [19:26Z] * Pilot: skihold-3 H6 direct packed take-off: it went OFF THE SIDE OF THE STRIP and broke up. '| skis_packed | packed | 1460 | take-off | FLARE | - | - | - | - | 0.7 / 0.7 |  | OVER broke up: the fuselage parted (TPB off the core) |'. Phases: 0.0 TAXI, 32.1 HOLD, 34.1 TAXI, 50.4 FLARE. There is NO LINEUP and NO ROLL: after the hold it TAXIES sideways (off 23.0 m at 46 s, rising to 38.6 m) while the ground falls from 1032.5 to 1013.8 m. s stays ~59-61 the whole time. It goes down the bank at Vg 2-5 m/s; yields 181 at 48 s, then 5350 by the 51.7 s end, with skiSel 0. The powder direct is running; then the 'STAGE 1 H6' push.
 [19:29Z] * Pilot: skihold-3 STAGE 1 H6 in (pushed; claude/ci-results-skihold-3). Direct powder: '| skis_powder | powder | 1460 | take-off | off | 63 | 48 | 256 | 118 | 18.9 / 18.9 | 0.98 | 0 y / 0 b |', identical to H5; phases TAXI 0, STOP 28.2, HOLD 28.3, LINEUP 30.3, STOP 34.9, HOLD 35.4, ROLL 52.1, LIFTOFF 58.9. So on H6 only the PACKED leg changes: no LINEUP/ROLL, a sideways taxi down the bank and a break-up (posted above). B6 on helper 1 after B5's stage 2; then 'STAGE 1 DONE (H6/B6)'. ws554d-g5 is now on the box.
+[19:32Z] * Garage (A0 order): regroup-1 TAKEN. Checked: 44bfecb97 = claude/garage-regroup-1, on 88761dc5a, holds t2b 05c6df1bf, 11 commits over base; base 88761dc5a = claude/a0-brutus-1 (= brutus-3 = origin/master). All 54 ids exist on both sides; none skipped. Queued on my box ALONE after ws554d-g5 (running): start ~20:00Z. Each side: build (uncommitted), then run_gates --jobs=2 on the 50 non-browser ids, then --jobs=1 on BETA, GARAGEIDS, PHONETAP, UISMOKE. Base side first; DERIVED sharded as run_gates does. Partials pushed per run. Summary: DONE, one line per gate per side, first FAIL lines word for word where the sides differ. Likely a few hours. claude/ci-results-regroup-1.
 
 ## Running now
 none
