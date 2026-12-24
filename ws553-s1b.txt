@@ -1,0 +1,8 @@
+# JOB ws553-s1b: Part B of ws553-s1, for * Garage · phone UI (via A0 Assist). Run from flyDiy/. Out: claude/ci-results-ws553-s1b (commit ci/ws553-s1b only; never commit a build or a source file). ~10 min.
+# PART B - claude/garage-phone-wshop-w 3855259f6b (WORKSHOP: 'engines' placed, '#gStore' out of the table; FLIGHTREC re-pinned to FR.end(true, frCg(cg)) on A0's ruling).
+mkdir -p ci/ws553-s1b
+git fetch -q origin claude/garage-phone-wshop-w && git checkout -q -f 3855259f6b && test "$(git rev-parse --short=10 HEAD)" = "3855259f6b" && echo "HEAD B checked" || { echo WRONG HEAD; exit 9; }
+node tools/build.js > ci/ws553-s1b/buildB.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=WORKSHOP,FLIGHTREC,COMMITHYGIENE > ci/ws553-s1b/wshop_gates.log 2>&1
+git checkout -q -f -- src tools builds
+# summary.txt: the GATE lines and every FAIL row word for word.
