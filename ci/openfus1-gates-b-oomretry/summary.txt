@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b-oomretry
+RUNNING openfus1-gates-b-oomretry: batch 1 of 3 since 2026-12-24T06:43:32Z
 STRIPINC (not run yet)
 STRIPWORKER (not run yet)
 INSTANT (not run yet)
