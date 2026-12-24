@@ -3,3 +3,7 @@ ref a1b056900e9554a736d78241fe359a2e9482b064 (claude/garage-settle-probe; built 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T01:18:30Z
 NOTE: (1) _settle_cost.js > cost.txt, then (2) BAKE_SETTLE=1 run_gates > settle2.log, back to back. LOAD WARNING: this worker's stone-core-a (run_gates --jobs=2, a long node battery for * World) runs on the same machine during both steps, so millisecond costs carry that neighbour's load.
+S1-fetch: 2026-12-24T01:18:34Z -> 2026-12-24T01:18:53Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin a1b056900e9554a736d78241fe359a2e9482b064 && (git worktree remove --force /workspace/wt-settle-b 2>/dev/null; git worktree add -q --detach /workspace/wt-settle-b a1b056900e9554a736d78241fe359a2e9482b064)
+S2-head: 2026-12-24T01:18:53Z -> 2026-12-24T01:18:53Z exit 0: test "$(git rev-parse HEAD)" = "a1b056900e9554a736d78241fe359a2e9482b064" && echo "HEAD a1b056900e9554a736d78241fe359a2e9482b064, checked" || { echo WRONG HEAD; exit 9; }
+HEAD a1b056900e9554a736d78241fe359a2e9482b064, checked
+S3-build: 2026-12-24T01:18:53Z -> 2026-12-24T01:18:56Z exit 0: node flyDiy/tools/build.js
