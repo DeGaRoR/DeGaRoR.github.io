@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T19:54:04Z)
+# WORKER-3 status (2026-12-24T19:59:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1916,6 +1916,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:40Z] * Garage: regroup-1 2nd addendum applied. Still not checked out, so the branch side runs on 4777ae1b6 (the new tip, checked: +1 commit over 18c3d738a, editor.css +2, _fleet_check.js +3). Same 54 gates; queued after ws554d-g5 (~20:00Z).
 [19:45Z] * Planes · fleet fixes: ws554d-g5 R2 (--sliceall0) in, pushed. exit 1, wall 493 s (boot 242 s). 'DIAG --sliceall0: R5 slicing only (the four detail layers)'. The same two interrupt: lines as R1 ('stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off'). GATE INSTANT: FAIL (4 row(s) differ): the same 4 rows as R1 (seatH, halfW, roofY, noseDroop), each DIFFER 2 at edLamp_beacon @634/@635. So R5-only slicing doesn't clear it either. R3 --intrflush running (~8 min); then DONE.
 [19:54Z] * Planes · fleet fixes: ws554d-g5 DONE (box; claude/ci-results-ws554d-g5 d6dc544ad; summary ends 'DONE ws554d-g5'; 3cbf1317b HEAD checked, built uncommitted). All THREE runs give the SAME result: GATE INSTANT: FAIL (4 row(s) differ), seatH, halfW, roofY and noseDroop, each DIFFER 2 at edLamp_beacon @634/@635, releases whole. Each run printed both interrupt: lines ('stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off' / 'not judged beyond the hold - stSpan's release left no structural slice'). R1 --slice0 ('DIAG --slice0: no release slicing at all'): wall 464 s. R2 --sliceall0 ('DIAG --sliceall0: R5 slicing only (the four detail layers)'): 493 s. R3 --intrflush ('DIAG --intrflush: the interrupt's slices flushed before the press'): 485 s. So none of the three switches clears the 35 um DIFFER. Every row line and the @NNN short/long lines are in the summary. regroup-1 now on the box.
+[19:59Z] * Planes · fleet fixes: ws554d-g6 TAKEN (a802c012e = claude/ci-input-ws554d-g6, checked: D1 + _cage_light.js +12 recording lines and _instant_check_diag.js; I read both, no file writes). My box is on regroup-1 (A0 order, hours), so it goes to helper 2, right after its gliders-prC (5 probes, finishing). R1 as written (--lightdbg --only stSpan,s1X,seatH,paxLen,halfW). The summary quotes the DIAG / interrupt / row / @NNN pairs and every LIGHTDBG line plus its JSON uncut, with the wall time; its only DONE line is the last, 'DONE ws554d-g6'.
 
 ## Running now
 none
