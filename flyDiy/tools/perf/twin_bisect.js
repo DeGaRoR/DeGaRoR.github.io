@@ -14,13 +14,14 @@
 //                 page frame and of renderer.render (node's JS, a ceiling, no driver), draws and triangles by pass, the
 //                 programs, the texture uploads a frame (calls, bytes) and the V8 profile's busiest files
 //   node tools/perf/twin_bisect.js --mode core|page [--variants v1,v2,v1+WIN,...|all] [--steps 900] [--frames 240]
-//        [--preset laptop] [--out dir]
+//        [--preset laptop] [--phone] [--query k=v] [--out dir]
 // GROUPS: WIN LIV COCK PAX WING PROP PIL (the pillars' widths) SHAPE (the rest of the cage's shape, fuselage, gear).
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = path.join(__dirname, '..'), ROOT = path.join(T, '..');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
 const MODE = opt('mode', 'core'), STEPS = +opt('steps', 900), FRAMES = +opt('frames', 240), PRESET = opt('preset', 'laptop');
+const PHONE = argv.includes('--phone'), QX = opt('query', '');   // --phone: the phone profile (?profile=phone: its preset laptop, its own options, 630x1167 like the user's)
 const OUT = path.resolve(opt('out', path.join(ROOT, '..', '_twin_out')));
 const ms = () => Number(process.hrtime.bigint()) / 1e6;
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; };
@@ -112,8 +113,8 @@ async function pageRun() {
   const rows = [];
   for (const v of VARS) {
     const t0 = ms(), rec = { on: false, t: 0, n: 0 }; let R = null;
-    const P = await openPage({ quiet: true, storage: { 'flydiy.wip': JSON.stringify(variant(v)) }, query: 'gfx=' + PRESET, width: 630, height: 561, hooks: {
-      afterScript(name, P) { const W = P.win; if (name === 'src/viewer/gfx_settings.js' && W.GFX) W.GFX.set('preset', PRESET); },
+    const P = await openPage({ quiet: true, storage: { 'flydiy.wip': JSON.stringify(variant(v)) }, query: PHONE ? 'profile=phone' + (QX ? '&' + QX : '') : 'gfx=' + PRESET + (QX ? '&' + QX : ''), width: 630, height: PHONE ? 1167 : 561, hooks: {
+      afterScript(name, P) { const W = P.win; if (!PHONE && name === 'src/viewer/gfx_settings.js' && W.GFX) W.GFX.set('preset', PRESET); },
       beforeScript(name, P) { if (name !== 'src/viewer/app.js') return;
         Object.defineProperty(P.win, 'FLYDIY_RENDERER', { configurable: true, get: () => R, set: x => { R = x; if (!x || x.__tb) return; x.__tb = true; const r0 = x.render;
           x.render = function __timedRender(a, b) { if (!rec.on) return r0.call(this, a, b); const t = ms(); try { return r0.call(this, a, b); } finally { rec.t += ms() - t; rec.n++; } }; } }); } } });
@@ -138,6 +139,20 @@ async function pageRun() {
     }
     rec.on = false;
     const prof = (await post('Profiler.stop')).profile;
+    // THE OWNER CENSUS (one frame): every draw by its material's owner - draws, triangles drawn, the geometry's vertices,
+    // its bytes (attributes + index, counted once a geometry), indexed or not, and its attributes' names (the vertex format)
+    const own = {}; { const rb = R.renderBufferDirect, seen = new Set();
+      R.renderBufferDirect = function (cam, fog, geo, m, o, grp) {
+        const k = [].concat((m && m.userData && m.userData.progOwner) || (o && o.userData && o.userData.censusOwner) || (m && m.type) || '?')[0];
+        const e = own[k] || (own[k] = { draws: 0, tris: 0, verts: 0, geoKB: 0, nonIdx: 0, attrs: new Set(), side: new Set() });
+        e.draws++; e.side.add(m && m.side);
+        try { const idx = geo.index, pos = geo.attributes.position, n = grp ? grp.count : (idx ? idx.count : pos.count), inst = o && o.isInstancedMesh ? o.count : 1;
+          e.tris += Math.floor(Math.min(n, idx ? idx.count : pos.count) / 3) * inst;
+          if (!seen.has(geo)) { seen.add(geo); e.verts += pos.count; if (!idx) e.nonIdx++; let b = idx ? idx.array.byteLength : 0;
+            for (const an in geo.attributes) { const a = geo.attributes[an]; b += (a.array ? a.array.byteLength : 0); e.attrs.add(an + (a.itemSize ? a.itemSize : '')); } e.geoKB += b / 1024; } } catch (er) {}
+        return rb.apply(this, arguments); };
+      await P.frames(1); R.renderBufferDirect = rb; }
+    const ownRows = Object.entries(own).sort((a, b) => b[1].tris - a[1].tris).map(([k, e]) => ({ k, draws: e.draws, tris: e.tris, verts: e.verts, geoKB: Math.round(e.geoKB), nonIdx: e.nonIdx, side: [...e.side].join('/'), attrs: [...e.attrs].join(',') }));
     // the profile by file (self time), and the top functions
     const byFile = {}, byFn = {}; { const nodes = new Map(prof.nodes.map(n => [n.id, n])); const dts = prof.timeDeltas;
       for (let i = 0; i < prof.samples.length; i++) { const n = nodes.get(prof.samples[i]), cf = n.callFrame, f = (cf.url || '(v8)').replace(/^.*flyDiy[\\/]/, '').split('?')[0], dt = (dts[i + 1] || dts[i]) / 1000;
@@ -150,12 +165,15 @@ async function pageRun() {
       tris: Object.fromEntries(Object.entries(tpass).map(([k, a]) => [k, med(a)])), programs: progs, texUpFrames: up.filter(x => x > 0).length, texUpCalls: up.reduce((s, x) => s + x, 0), texUpMB: r2(upB.reduce((s, x) => s + x, 0) / 1048576),
       bootS: Math.round((tg - t0) / 1000), rollS: Math.round((tr - tg) / 1000), errors: P.errors.length, simInfo,
       files: Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, x]) => [k, r2(x / FRAMES)]),
-      fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]) };
+      fns: Object.entries(byFn).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, x]) => [k, r2(x / FRAMES)]), owners: ownRows };
     rows.push(row);
-    console.log('PAGE ' + v + ' (' + PRESET + '): frame ' + row.frameMed + ' ms (p90 ' + row.frameP90 + '), render ' + row.renderMed + ' | draws ' + JSON.stringify(row.draws) + ' | tris ' + JSON.stringify(row.tris) +
+    console.log('PAGE ' + v + ' (' + (PHONE ? 'phone profile, ' + (W.GFX && W.GFX.get ? W.GFX.get('preset') + ' scale ' + W.GFX.get('scale') : '?') : PRESET) + '): frame ' + row.frameMed + ' ms (p90 ' + row.frameP90 + '), render ' + row.renderMed + ' | draws ' + JSON.stringify(row.draws) + ' | tris ' + JSON.stringify(row.tris) +
       ' | programs ' + progs + ' | tex uploads: ' + row.texUpCalls + ' calls on ' + row.texUpFrames + '/' + FRAMES + ' frames, ' + row.texUpMB + ' MB | boot ' + row.bootS + ' s, roll-out ' + row.rollS + ' s, page errors ' + row.errors);
     console.log('   by file (ms a frame): ' + row.files.map(([k, x]) => k + ' ' + x).join(' | '));
     console.log('   by function: ' + row.fns.map(([k, x]) => x + ' ' + k).join(' | '));
+    console.log('   OWNERS (draws | tris | verts | geo KB | non-indexed geos | side | attributes):');
+    for (const o of ownRows.slice(0, 30)) console.log('     ' + String(o.draws).padStart(4) + String(o.tris).padStart(8) + String(o.verts).padStart(8) + String(o.geoKB).padStart(7) + String(o.nonIdx).padStart(4) + '  ' + o.side.padEnd(5) + ' ' + o.k + '  [' + o.attrs + ']');
+    console.log('   OWNERS TOTAL: draws ' + ownRows.reduce((s, o) => s + o.draws, 0) + ', tris ' + ownRows.reduce((s, o) => s + o.tris, 0) + ', geo MB ' + r2(ownRows.reduce((s, o) => s + o.geoKB, 0) / 1024));
     if (P.errors.length) console.log('   errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 500));
     fs.writeFileSync(path.join(OUT, 'page_' + v.replace(/[+]/g, 'P').replace(/-/g, 'M') + '.json'), JSON.stringify(row, null, 1));
     try { P.close && P.close(); } catch (e) {}
