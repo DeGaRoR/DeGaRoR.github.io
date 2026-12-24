@@ -34,3 +34,7 @@ z worktree rev-parse 2e829027c8ae1bfdfd7e059f017ef4cd87a6942d
 z build exit 0
 z roll exit 0 end 2026-12-24T14:33:23Z
 z SKISARDENT exit 1 end 2026-12-24T14:51:54Z
+  resumed pid 31137 at 2026-12-24T17:01:32Z after pp-gates-1
+z direct exit 0 end 2026-12-24T17:19:01Z
+z tracked changes (the build, never committed): 7
+kernel kills during the reruns and z: 0
