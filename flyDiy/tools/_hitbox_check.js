@@ -27,7 +27,8 @@
 //       d  THE TAXI PAST (the node side): the Cub and the stock build, each settled on the flat by its own solver,
 //          rolled rigid past a parked capture on a parallel heading, 1 cm a step - the first whose drawn wing reaches
 //          out at the tip node's own height (the Cub past the Cub; the stock build's tips ride over the Cub's, so past
-//          the 172): with the wingtip's track 10 cm clear of that drawn wing the new shape reports NO contact (the old
+//          the 172; when none is in its band, the parked wing NEAREST its height, stood up or down to meet it - a
+//          re-subject since the archetypes retired): with the wingtip's track 10 cm clear of that drawn wing the new shape reports NO contact (the old
 //          raster's count printed: the user's bug); 1 cm into the drawn wing the new shape reports contact
 //       e  THE COST: the shape's build per key against the old path (the L1 mesh's vertex walk and its 0.5 m raster),
 //          and the bytes it keeps
@@ -290,11 +291,22 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
       // node's own height (+-2 cm) - the stock build's tips ride over the Cub's and through the 172's. That reach, to
       // the parked aeroplane's LEFT (-z), is where the meshes first touch; it stands to the right, same heading, and
       // slides past from 15 m ahead to 15 m behind
-      let PK2 = null, reach = 0;
+      let PK2 = null, reach = 0, dy = 0;
       for (const q of PARKS) { let r = 0; const A = q.wp; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - ty) < 0.02) r = Math.max(r, -A[i + 2]); if (r > 1) { PK2 = q; reach = r; break; } }
-      if (!check(!!PK2, B.name + ' d: its wingtip node rides at ' + f3(ty) + ' m, in a parked wing\'s band', PK2 ? PK2.key + '\'s drawn wing reaches ' + f3(reach) + ' m out at that height' : 'none')) continue;
+      // RE-SUBJECT, not a pin (ARCHETYPES RETIRED, 24 Dec; agreed with * Garage): the stock build's tip crossed arch:c172's
+      // wing, GEN_DEFAULT's own geometry at its own height; that capture is gone with the archetypes, and the default
+      // list's 172 (list:50, the REAL-FIGURES 172R) carries its wing at another height. When no parked wing is in the
+      // tip's band, the parked wing NEAREST the tip's height is the subject, the parked aeroplane stood dy higher (its
+      // ground's y0) so that band meets the tip - the same two rows, as strict: 10 cm clear = no contact, 1 cm in = contact,
+      // read off the drawn mesh
+      if (!PK2) {
+        let yb = null, qb = null;
+        for (const q of PARKS) { const A = q.wp; for (let i = 0; i < A.length; i += 3) if (-A[i + 2] > 1 && (yb === null || Math.abs(A[i + 1] - ty) < Math.abs(yb - ty))) { yb = A[i + 1]; qb = q; } }
+        if (qb) { let r = 0; const A = qb.wp; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - yb) < 0.02) r = Math.max(r, -A[i + 2]); if (r > 1) { PK2 = qb; reach = r; dy = ty - yb; } }
+      }
+      if (!check(!!PK2, B.name + ' d: its wingtip node rides at ' + f3(ty) + ' m, in a parked wing\'s band', PK2 ? PK2.key + '\'s drawn wing reaches ' + f3(reach) + ' m out at that height' + (dy ? ' (that band stood ' + f3(dy) + ' m up to meet the tip: the nearest parked wing)' : '') : 'none')) continue;
       const hits = (shape, gap) => {
-        const c = Math.cos(yaw), s = Math.sin(yaw), off = lat + gap + reach, rec = { x: 0, z: 0, yaw, y0: strip.elev, c, s, shape }, o = [0, 0, 0];
+        const c = Math.cos(yaw), s = Math.sin(yaw), off = lat + gap + reach, rec = { x: 0, z: 0, yaw, y0: strip.elev + dy, c, s, shape }, o = [0, 0, 0];
         let n = 0;
         for (let t = -15; t <= 15; t += 0.01) {
           rec.x = rgt[0] * off + h[0] * t; rec.z = rgt[1] * off + h[1] * t;
