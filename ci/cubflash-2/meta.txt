@@ -1,0 +1,7 @@
+job cubflash-2 (from * Livery: 12 node gates on claude/cubflash-wip ffd706396 (base not re-run: cubflash-1's base 12 PASS))
+ref ffd7063964028856c1ad5fb66973927217324da3  worktree /workspace/wt-cubflash-2 (built there only, never committed)
+start 2026-12-24T20:47:11Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/cubflash-2 && cd flyDiy && node tools/build.js > ../ci/cubflash-2/build.log 2>&1 && GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERYSTROKE,LIVERY,LIVERY10,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYFRAME,STICKERFIT,LIVERYREACH,TAILSKIN,COMMITHYGIENE > ../ci/cubflash-2/gates.log 2>&1
+W8: built, then GATES_CORE=1 run_gates --no-build --jobs=2 --verbose --only=<the 12>. Base 88761dc5a not re-run on the sender's word (cubflash-1's base: all 12 PASS). Beside the tail of the livery-defmap-gates battery.
+end 2026-12-24T20:56:57Z

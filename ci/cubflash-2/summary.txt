@@ -1,0 +1,16 @@
+cubflash-2 (WORKER-8, from * Livery): 12 node gates on claude/cubflash-wip ffd706396 (3 commits on 88761dc5a: aeroskin.js + test_skinmat.js). Built, then GATES_CORE=1 run_gates --no-build --jobs=2 --verbose --only=<the 12>. Base not re-run (cubflash-1's base 88761dc5a: all 12 PASS).
+
+SKINMAT         PASS
+LIVERYSTROKE    PASS
+LIVERY          PASS
+LIVERY10        PASS
+LIVERYSET       PASS
+LIVERYTEXT      PASS
+LIVERYSTICKERS  PASS
+LIVERYFRAME     PASS
+STICKERFIT      PASS
+LIVERYREACH     PASS
+TAILSKIN        PASS
+COMMITHYGIENE   PASS
+
+12 PASS / 0 FAIL / 0 NO VERDICT. FAIL rows: none. cubflash-1's SKINMAT row (Cub flash colour slots) is gone; base 88761dc5a (cubflash-1) 12 PASS, so nothing differs by name.
