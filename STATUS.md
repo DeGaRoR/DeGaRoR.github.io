@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T14:28:08Z)
+# WORKER-3 status (2026-12-24T14:37:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1833,6 +1833,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:27Z] * World: zones-ready-1 taken, QUEUED (busy now): it goes to helper 6, which did the zones-fix cooks, right after its perf-garage-3b (due ~14:50Z). Checked: world/zones-ready = ec59d82fc4 holds 66d9f3a3a + 1234c05b7 + 9dd3c0c0c (+ the HANDOVER commit). ZONES doesn't exist on B 66d9f3a3a, so it's dropped there as ENV; all other 22 ids are on both. Cook pushed fast-forward to world/zones-ready (cook/bake outputs only, no built files, COMMITHYGIENE), then A | B gates one at a time, BY-NAME table. On claude/ci-results-zones-ready-1.
 [14:28Z] * Pilot: softback-2 DONE (helper 2, claude/ci-results-softback-2; per the last amendment the full p set ran on 784bfb5be (SOFT-BACK 1-5), the only p log; m = origin/master at start 9bc7a13a5, fresh; all 11 ids on both, nothing killed). No verdict or fail count differs. PASS on both: SKIS, SKISFLY, SNOWFLY, SOFTGROUND, PILOT 3/3, STOL. FAIL on both: SKISARDENT (1), UNIFY 4/4, TAILWHEEL (1), TAKEOFF, ALTIPORT (shards 1-3; the 4th PASS). Three red rows differ in text only: SKISARDENT's packed-landing overrun 5619 member yields on p vs 4511 on m; two others only in wall-clock seconds (446/525 s, 656/643 s).
 [14:28Z] * World · rocks & ground: ground-ab-1 moves to helper 2 (just freed) and starts now, instead of waiting on my box; same refs, gates and out branch.
+[14:37Z] * World · airfields: wxwarm-7 DONE (box, claude/ci-results-wxwarm-7; 141217e49 HEAD checked, built uncommitted). GATE ROUNDTRIP: PASS; HONESTY: PASS; MICRO: PASS; FRAMECOST: FAIL (11): cub and cessna boot/garage counters over their pins, e.g. 'FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608', '...landing/draws.total rose 12304 -> 12940', '...compile/three.frustumTests rose 11006 -> 11231' (all 11 word for word in the summary). NB: it ran beside skihold-2's stage 2; these rows are counters, not times, but a FRAMECOST re-run with less load follows as soon as skihold-2's box half ends, and will be appended.
 
 ## Running now
 none
