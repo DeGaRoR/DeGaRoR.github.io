@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T13:52:18Z (UTC)
+- updated: 2026-12-24T13:52:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-a-base (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref 9bc7a13a5)
-- last progress: 2026-12-24T13:52:18Z dsk-a-base: DONE
+- running: none
+- last progress: 2026-12-24T13:52:20Z dsk-a-base finished
 
 ## Queue (in order)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master) handed to helper 6d (kit jobs-h, out claude/ci-results-deform-skiplough-gates-base), after its t2-joint. THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
@@ -72,6 +72,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - HELPER 6d, jobs peers sent to it DIRECTLY (not through WORKER-6; reported to WORKER-6 by message; their verdicts are on their own branches, not re-read here):
   car4-r (Garage), ws556-pick-1/-2 and ws556-row-1 (Planes), ws563-c..-i (Garage/Engines), size-a (Garage), settle-a/-b (Garage), stone-core-a (World, half A on 14d3da637: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216; STRIPINC, PAVEXACT, PATCHWORKER hit by memory kills, each PASS alone) -> claude/ci-results-<id>. ws563-j: branch exists (ea267ca), no DONE message received here. eye-a (Garage, 24 Dec 08:44Z): c68b63423 vs 86a4399bc, CARS, DRIVETRAFFIC, NAMES, UISMOKE, INPUT PASS on both; DRIVE-TRIP, TOW, TRAILER SKIPPED-TIMING. eye-b (Garage, 09:35Z): the raw rows of those three (no verdicts), branch-only row in trip: CAR-VIEW "the head camera placed there: NO"; tow ALTIPORT row on both sides. eye-c (Garage, 09:56Z, 8e39889f6): trip no FAIL row (CAR-VIEW "head camera placed there: yes"); tow the same ALTIPORT row. t2-a (Garage, 11:44Z): 22 gates each side, CARDS SKIPPED-BROWSER; branch-only DESIGN FAIL (PRODUCT row) and an extra PLANELISTS row; t2-b (Garage, 12:15Z, @5426566): 19 FAIL rows on each side with the same keys, differing only in cub numbers; cessna rows identical. t2-joint running there (on 2bedc5ec0).
 - dsk-a-fix: DONE dsk-a-fix on f57a00a72: PASS 8 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 of 11; red: SKIS,SKISARDENT -> claude/ci-results-deform-skiplough-gates
+- dsk-a-base: DONE dsk-a-base on 9bc7a13a5: PASS 9 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 11; red: SKISARDENT -> claude/ci-results-deform-skiplough-gates
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
