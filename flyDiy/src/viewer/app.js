@@ -18598,8 +18598,8 @@
         let ticks = 0;
         const tick = () => {
           const t0 = performance.now();
-          let r; try { r = WF.prewarm(cg, { budgetMs: gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
-          const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks });   // WSLICE (WS-380)
+          let r; const RB = (window.__RING = window.__RING || { ticks: 0, ms: 0, max: 0, bud: (/[?&]ringbud=(\d+)/.exec(location.search || '') || [])[1] | 0 }); try { r = WF.prewarm(cg, { budgetMs: RB.bud || gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
+          const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks }); RB.ticks++; RB.ms += tms; if (tms > RB.max) RB.max = tms;   // RINGPROBE (Perf Lead 24 Dec, a probe branch)   // WSLICE (WS-380)
           geoFlush();   // G1230
           const doneN = (r.base || 0) + (r.fill || 0), want = doneN + (r.queued || 0);
           BOOT.phase('ring', 'growing the forest ' + doneN + ' / ' + Math.max(want, 1), want ? doneN / want : 0);
