@@ -1,0 +1,372 @@
+===== D06 2026-12-24T07:01:58Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=STAGES,PHONETAP,DMGGEAR,DMGDETERMINISM,AFB0220,TAKEOFF
+[run_gates] 0/6 jobs done · running DMGGEAR 30 s
+[run_gates] 0/6 jobs done · running DMGGEAR 60 s
+[run_gates] 0/6 jobs done · running DMGGEAR 90 s
+[run_gates] 0/6 jobs done · running DMGGEAR 120 s
+[run_gates] 0/6 jobs done · running DMGGEAR 150 s
+[run_gates] 0/6 jobs done · running DMGGEAR 180 s
+[run_gates] 0/6 jobs done · running DMGGEAR 210 s
+[run_gates] 0/6 jobs done · running DMGGEAR 240 s
+[run_gates] 0/6 jobs done · running DMGGEAR 270 s
+[run_gates] 0/6 jobs done · running DMGGEAR 300 s
+[run_gates] 0/6 jobs done · running DMGGEAR 330 s
+[run_gates] 0/6 jobs done · running DMGGEAR 360 s
+[run_gates] 0/6 jobs done · running DMGGEAR 390 s
+[run_gates] 0/6 jobs done · running DMGGEAR 420 s
+[run_gates] 0/6 jobs done · running DMGGEAR 450 s
+[run_gates] 0/6 jobs done · running DMGGEAR 480 s
+[run_gates] 0/6 jobs done · running DMGGEAR 510 s
+[run_gates] 0/6 jobs done · running DMGGEAR 541 s
+[run_gates] 0/6 jobs done · running DMGGEAR 571 s
+[run_gates] 0/6 jobs done · running DMGGEAR 601 s
+[run_gates] 0/6 jobs done · running DMGGEAR 631 s
+[run_gates] 0/6 jobs done · running DMGGEAR 661 s
+[run_gates] 0/6 jobs done · running DMGGEAR 691 s
+[run_gates] 0/6 jobs done · running DMGGEAR 721 s
+[run_gates] 0/6 jobs done · running DMGGEAR 751 s
+[run_gates] 0/6 jobs done · running DMGGEAR 781 s
+[run_gates] 0/6 jobs done · running DMGGEAR 811 s
+[run_gates] 0/6 jobs done · running DMGGEAR 841 s
+[run_gates] 0/6 jobs done · running DMGGEAR 871 s
+[run_gates] 0/6 jobs done · running DMGGEAR 901 s
+[run_gates] 0/6 jobs done · running DMGGEAR 931 s
+[run_gates] 0/6 jobs done · running DMGGEAR 961 s
+[run_gates] 0/6 jobs done · running DMGGEAR 991 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1021 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1051 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1081 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1111 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1141 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1171 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1201 s
+[run_gates] 0/6 jobs done · running DMGGEAR 1231 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 3 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 33 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 63 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 93 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 123 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 153 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 183 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 213 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 243 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 273 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 303 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 333 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 363 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 393 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 423 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 454 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 484 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 514 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 544 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 574 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 604 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 634 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 664 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 694 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 724 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 754 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 784 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 814 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 844 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 874 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 904 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 934 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 964 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 994 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 1024 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 1054 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 1084 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 1114 s
+[run_gates] 1/6 jobs done · running DMGDETERMINISM 1144 s
+[run_gates] 2/6 jobs done · running AFB0220 29 s, TAKEOFF 29 s
+[run_gates] 2/6 jobs done · running AFB0220 59 s, TAKEOFF 59 s
+[run_gates] 2/6 jobs done · running AFB0220 89 s, TAKEOFF 89 s
+[run_gates] 2/6 jobs done · running AFB0220 119 s, TAKEOFF 119 s
+[run_gates] 2/6 jobs done · running AFB0220 149 s, TAKEOFF 149 s
+[run_gates] 2/6 jobs done · running AFB0220 180 s, TAKEOFF 180 s
+[run_gates] 2/6 jobs done · running AFB0220 210 s, TAKEOFF 210 s
+[run_gates] 2/6 jobs done · running AFB0220 240 s, TAKEOFF 240 s
+[run_gates] 3/6 jobs done · running TAKEOFF 270 s, STAGES 11 s
+[run_gates] 3/6 jobs done · running TAKEOFF 300 s, STAGES 41 s
+[run_gates] 3/6 jobs done · running TAKEOFF 330 s, STAGES 71 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 18.0 s CPU, 17.8 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== PHONETAP ===
+[0.7s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[0.7s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.3s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.3s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+PHONETAP {"size":[375,812],"dpr":2,"builds":[{"build":"builds/cessna172r_2026-11-08.json","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},{"build":"default","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}],"fails":["builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"],"secs":1.3}
+GATE PHONETAP: FAIL (2)
+(exit code 1)
+=== DMGGEAR ===
+(1258 s, 6 builds; on the certificate, 66_gen_cert.js)
+Cub:
+1. the bracket (taildragger, bungee)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.04 of a member's length); limits 1.39-7.84 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.84-6.78 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.09 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-TPT, kink) - set 0 gear / 18 airframe, broken 15 / 2, the first group tw:gear, 1.95 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S0TR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.39 (gear AXLER-S0TR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.29 (S1BL-S2TL), the gear 0.53 (AXLER-S0TR)
+  ok    a taxi on grass at 8 m/s: 0.23 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.28 (gear TW-TPT, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.26 (gear AXLER-S0BR, compression)
+  ok    the circuit (null, 340 s): 0.23 (gear AXLER-S0BR, compression, ROLL)
+  ok    a crosswind circuit (2.88 m/s across, 0.2 V_S0) (null, 340 s): 0.23 (gear AXLEL-S0BL, compression, ROLL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s, the base's staging): groups none, the lowest wingtip -0.02 m (struck) - the wheels slide
+  ok    the ground loop (15 m/s, swung 30 deg at 180 deg/s): a main gear folds (gearL:gear), the low wing strikes (at 4.43 s); the groups in order gearL:gear > wing0L:strut; a wing member broke
+Jodel:
+1. the bracket (taildragger, oleo)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 of a member's length); limits 1.36-9.99 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.81-11.34 kN
+  ok    the drop at its FAR 23.473 limit sink (2.18 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.84 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear yields, nothing breaks, the airframe takes no set - set 2 gear / 0 airframe, broken 0 / 0, 2.43 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (AXLEL-AXLER, ragged) - set 2 gear / 1 airframe, broken 9 / 2, the first group gearR:gear, 1.55 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.32 (gear AXLER-S0BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.44 (gear TW-TPT, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.18 m/s (the gear's own limit case): the airframe 0.27 (WB-S0TR), the gear 0.63 (TW-TPT)
+  ok    a taxi on grass at 8 m/s: 0.14 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear AXLEL-S0TL, tension)
+  ok    a taxi on the rough field at 12 m/s: 0.45 (gear AXLER-S0TR, tension)
+  ok    the circuit (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+  ok    a crosswind circuit (3.43 m/s across, 0.2 V_S0) (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s): groups none, the lowest wingtip 0.97 m - on flat grass the wheels slide (friction-limited side load)
+metal Cessna:
+1. the bracket (tricycle, spring)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.15 / 0.06 of a member's length); limits 3.11-26.31 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 4.13-21.11 kN
+  ok    the drop at its FAR 23.473 limit sink (2.56 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 2.13 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.60 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-MNTBL, kink) - set 4 gear / 1 airframe, broken 6 / 0, the first group tw:gear, 2.57 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S2BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.40 (gear AXLER-S2BR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.56 m/s (the gear's own limit case): the airframe 0.39 (WF-WF), the gear 0.60 (AXLER-S2BR)
+  ok    a taxi on grass at 8 m/s: 0.26 (gear TW-S1BL, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear TW-MNTBL, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.48 (gear AXLEL-S1BR, compression)
+  ok    the circuit (null, 340 s): 0.25 (gear TW-S1BL, compression, ROLL)
+  ok    a crosswind circuit (4.37 m/s across, 0.2 V_S0) (null, 340 s): 0.31 (tail VX-TPB, compression, ROLL)
+3. §7.4's gear rows
+  ok    the porpoise (nose-first at 25 m/s, 5 deg down, the bounces at 3 / 4 / 5 / 6 m/s): the nose gear collapses on bounce 3 (the third since GEAR-FALLS, the ruling of 4 Nov: its first strut kinked lets the leg go; the fourth from G2365, accepted by name 8 Oct, was that kink with the leg left standing) - 1: whole; 2: whole; 3: tw:gear; the prop strikes; a gear member broke
+Cessna floats:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 12.80-92.89 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 10.10-101.67 kN
+  ok    the drop at its FAR 23.473 limit sink (2.49 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.66 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.74 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.44 (wing WR-WR, tension)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.48 (wing WR-WR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.49 m/s (the gear's own limit case): the airframe 0.59 (WR-WR), the gear 0.46 (FLD-S1BR)
+  ok    a taxi on the water at 4 m/s: 0.14 (tail HTL-S6BL, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.14 (gear FLD-S1BL, compression)
+  ok    the circuit (null, 340 s): 0.29 (wing WB-WF, tension, FINAL)
+  ok    a crosswind circuit (4.96 m/s across, 0.2 V_S0) (null, 340 s): 0.27 (wing WB-WF, tension, FINAL)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 89.2 km/h, 4.96 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S1BL, root-twist); then floatR:strut, wing0L:root; broke up: the fuselage parted (TPB off the core)
+twin floatplane:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 2.78-36.00 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.39-17.31 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.96 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.36 (HB-HB), the gear 0.33 (FLD-S2TR)
+  ok    a taxi on the water at 4 m/s: 0.10 (gear FLD-S1TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.15 (gear FLD-S1TL, compression)
+  ok    the circuit (null, 340 s): 0.25 (tail HB-HB, compression, CLIMB)
+  OPEN  a crosswind circuit (2.82 m/s across) - the twin skips, owner DMG-RECAL2: 0.25 (tail HB-HB, compression, LIFTOFF)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 50.8 km/h, 2.82 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    SEVERE for the twin: the 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 water load, past its ultimate): the airframe holds - the boom root at 0.96 of its limit (DMGCLUSTERS) since G2640 drew the fin where it is - no group off, at most a float's own member (FLD-FLD gear tension at 2.57 s, 1 broken, groups none)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S2TL, tension); then floatR:strut, wing0R:root, wing0L:root, engR:mount; broke up: the fuselage parted (TPB off the core)
+Super Petrel:
+1. the bracket (tricycle, oleo)
+  ok    35 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 / 0.06 of a member's length); limits 1.68-8.05 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.23-58.63 kN
+  ok    the drop at its FAR 23.473 limit sink (2.27 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.56 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.76 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.58 (tail VF-S4TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  ok    a taxi on the water at 4 m/s: 0.24 (tail HTR-S6TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.33 (tail HTR-S6TR, compression)
+  ok    the circuit (null, 340 s): 0.41 (tail HTR-S6TR, compression, ROLL)
+  ok    a crosswind circuit (4.14 m/s across, 0.2 V_S0) (null, 340 s): 0.59 (tail HTR-S6TR, compression, ROLL)
+3. §7.4's gear rows
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+THE HEADROOM TABLE (the worst member over its certified yield; the 23.473 row: the airframe):
+  Cub             td 1.0 0.30 | td 1.5 0.39 | td 23.473 0.29 | taxi on grass at 8 m/s 0.23 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.28 | taxi on the rough field at 12 m/s 0.26 | circuit 0.23 | crosswind circuit 0.23
+  Jodel           td 1.0 0.32 | td 1.5 0.44 | td 23.473 0.27 | taxi on grass at 8 m/s 0.14 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.45 | circuit 0.17 | crosswind circuit 0.17
+  metal Cessna    td 1.0 0.30 | td 1.5 0.40 | td 23.473 0.39 | taxi on grass at 8 m/s 0.26 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.48 | circuit 0.25 | crosswind circuit 0.31
+  Cessna floats   td 1.0 0.44 | td 1.5 0.48 | td 23.473 0.59 | taxi on the water at 4 m/s 0.14 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.14 | circuit 0.29 | crosswind circuit 0.27
+  twin floatplane td 1.0 0.78 | td 1.5 1.06 | td 23.473 0.36 | taxi on the water at 4 m/s 0.10 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.15 | circuit 0.25 | crosswind circuit (OPEN) 0.25
+  Super Petrel    td 1.0 0.58 | td 1.5 0.69 | td 23.473 0.91 | taxi on the water at 4 m/s 0.24 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.33 | circuit 0.41 | crosswind circuit 0.59
+  80/86 checks
+OPEN (split out of the gate until their owner lands; not counted):
+  the twin on floats, its crosswind water circuit: 0.25 (owner DMG-RECAL2, opened 2026-10-07 at 2.00)
+GATE DMGGEAR: FAIL
+(exit code 1)
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 04c15257bd9f9bf0)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan 5817fc31e472844ad25f1d5f, ignition 5817fc31e472844ad25f1d5f
+  ok    jodel: the certificate under turbofan 57a2a8c73d22422016ed1e44, ignition 57a2a8c73d22422016ed1e44
+  ok    metal: the certificate under turbofan 3e04840d08c2e22d3c0aec9e, ignition 3e04840d08c2e22d3c0aec9e
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.5 J, one hash bcea26cb3899473d under 3 tier sets
+  ok    cub/trunk0/on: 103 broken, 26349.5 J, one hash e98a055d9b5078ac under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13700.3 J, one hash d465c0968e95d505 under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash ab0a43ffebdf2175 under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash 5f553beb754fecab under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 131 broken, 12262.3 J, one hash 698de62e2f5cdd9f under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4533.2 J, one hash 1b4accb78be3acdf under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 8886fabe0c7c5d04 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash b159f7f3474e6ea2 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 116 broken, 39210.2 J, one hash 2789b85a9583bb38 under 6 tier sets
+  ok    metal/trunk25/on: 36 broken, 19037.2 J, one hash 8d43ef740da205ed under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 6f0af92a5db5ebd1 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash 5ea0bd04ebaa0bbc under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline 698de62e2f5cdd9f = the library's 698de62e2f5cdd9f
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+  REPORT  the BUILTINS, Chromium 159.0.8154.112 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  27/47 checks, 1145 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== AFB0220 ===
+1. the splice
+  ok   the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: the shipped files are the part, byte for byte)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   the clean concrete core is 3.05-4.97 m across (3-5 m, the user's) at 340 stations, a paved polygon (its crisp chipped edge)
+  ok   the rest of the old band crumbles: 48 dirt segments 19.7-20.3 m across inside the 15 m band (its torn edge over the band's own)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 22 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.7 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 14 contacts, the CG to 47.9 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 3224 contacts, the aeroplane slews round it, the CG 3.6 m past its line - as a prop alone 14 contacts and 7.9 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 6.6 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG 0.33 m across, 52 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 279 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+[run_gates] 5/6 jobs done · running STAGES 101 s
+[run_gates] 5/6 jobs done · running STAGES 131 s
+[run_gates] 5/6 jobs done · running STAGES 161 s
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 165 s
+GATE STAGES: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   330.4 s
+PHONETAP  FAIL     1.3 s
+DMGGEAR   FAIL  1258.1 s
+DMGDETERMINISM FAIL  1144.8 s
+AFB0220   PASS   258.4 s
+STAGES    PASS   164.8 s
+total           3157.8 s
+wall            2826.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T07:49:04Z
