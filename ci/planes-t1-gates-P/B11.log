@@ -1,0 +1,31 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES
+start 2026-12-24T07:06:36Z HEAD 22eac83fcc7cb575103a73cd5c08d740e198dda9
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 30 s, ARCHETYPES/1 30 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 60 s, ARCHETYPES/1 60 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 90 s, ARCHETYPES/1 90 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 120 s, ARCHETYPES/1 120 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 150 s, ARCHETYPES/1 150 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 180 s, ARCHETYPES/1 180 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 210 s, ARCHETYPES/1 210 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 240 s, ARCHETYPES/1 240 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 270 s, ARCHETYPES/1 270 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 300 s, ARCHETYPES/1 300 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 330 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 360 s, ARCHETYPES/1 360 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 390 s, ARCHETYPES/1 390 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 420 s, ARCHETYPES/1 420 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 450 s, ARCHETYPES/1 450 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 480 s, ARCHETYPES/1 480 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 511 s, ARCHETYPES/1 511 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 541 s, ARCHETYPES/1 541 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/0 571 s, ARCHETYPES/2 15 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/0 601 s, ARCHETYPES/2 45 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/0 631 s, ARCHETYPES/2 75 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 105 s, ARCHETYPES/3 24 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 135 s, ARCHETYPES/3 54 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 165 s, ARCHETYPES/3 84 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 195 s, ARCHETYPES/3 114 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 225 s, ARCHETYPES/3 144 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 255 s, ARCHETYPES/3 174 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 285 s, ARCHETYPES/3 204 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 315 s, ARCHETYPES/3 234 s
