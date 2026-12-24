@@ -1,0 +1,21 @@
+DONE brutus1-fix1: card 9 gates (10 jobs: GARAGEIDS 2 shards): 8 PASS, 1 FAIL, 0 NO VERDICT. NEW rows 3 (ANGLEDLEG); no master side possible (see below).
+Card ad46a4256 (claude/a0-brutus-1), build 99f19dd59fd8. Each GATE line:
+  GATE SKIN: PASS
+  GATE GEARFALL: PASS
+  GATE SKINMAT: PASS
+  GATE LIVERY: PASS
+  GATE CREWSKIN: PASS
+  GATE GARAGEIDS: PASS
+  GATE GARAGEIDS: PASS
+  GATE GEAR: PASS
+  GATE PARTS: PASS
+  GATE ANGLEDLEG: FAIL
+
+BY ROW, the card's red gate:
+  ANGLEDLEG: MASTER CANNOT RUN IT. Master 9bc7a13a5 has no ANGLEDLEG gate: 'run_gates: unknown gate id(s) in --only: ANGLEDLEG', and tools/_angledleg_check.js is not on master (master.log). So every row is card-only by construction. Each row is the gate's own comparison against master's pins:
+    NEW: FAIL the cub joins and draws its gear as on master  (spec d0649d7756ed (pin d92d1422205a), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+    NEW: FAIL the c172r joins and draws its gear as on master  (spec 8e47fb840772 (pin c2871a28a89f), gear 2f48ef863f1c (pin 2f48ef863f1c))
+    NEW: FAIL the c172r-retract joins and draws its gear as on master  (spec ab9c567c41a5 (pin 4243cc8915e8), gear 6c9ace20333a (pin 6c9ace20333a))
+  Read: in all 3 rows the spec hash moved off its pin while the gear hash equals its pin.
+
+SKINMAT, PARTS (A0's two fixes) PASS on the card, with SKIN, CREWSKIN, GEAR, GEARFALL, GARAGEIDS (2/2), LIVERY.

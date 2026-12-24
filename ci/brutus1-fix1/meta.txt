@@ -1,0 +1,10 @@
+CARD ad46a4256614e5ab8e5d3c78162bb8141cb9b5f5 (claude/a0-brutus-1), HEAD checked; node tools/build.js (build 99f19dd59fd8, exit 0; not committed)
+card cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PARTS,SKINMAT,SKIN,CREWSKIN,ANGLEDLEG,GEAR,GEARFALL,GARAGEIDS,LIVERY > card.log
+HEAD ad46a4256614e5ab8e5d3c78162bb8141cb9b5f5
+start 2026-12-23T23:50:11Z
+exit 0 end 2026-12-24T00:29:28Z
+MASTER 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built), HEAD checked: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ANGLEDLEG > master.log (refused: unknown gate id)
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+start 2026-12-24T00:30:03Z
+exit 0 end 2026-12-24T00:30:03Z
+nproc 4, node v22.24.0. For its first ~10 min the card run shared the box with pavmask3-c (--jobs=1).
