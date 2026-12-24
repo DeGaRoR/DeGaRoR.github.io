@@ -2037,6 +2037,26 @@ function standPadOf(r, E, pr, elev, T1, covered) {
   const hdg = Math.atan2(E.d[0], E.d[1]) * 180 / Math.PI;   // the ramp's 0 = +z, 90 = +x, rising along the strip's d
   return { id: r.id + ':standpad', kind: 'ramp', poly, level: +level.toFixed(3), slope: +slope.toFixed(5), hdg: +hdg.toFixed(3), falloff: fall, abs: true, derived: true };
 }
+// ZONES-FLAT (WS-541): a stand's LEAD-IN, standPadOf's rectangle whether or not a pad is built there - from the strip's edge to
+// the stand's far side across, the pad's length along, centred on the stand (the premises frame); null without a stand
+function standLeadIn(r, E) {
+  const st = r.stand, P = st && st.pad;
+  if (!st || !isFinite(+st.x) || !isFinite(+st.z)) return null;
+  const custom = P && typeof P === 'object';
+  const W2 = (custom && +P.w > 0 ? +P.w : STAND_PAD.w) / 2, L2 = (custom && +P.l > 0 ? +P.l : STAND_PAD.l) / 2;
+  const du = +st.x - E.end0[0], dv = +st.z - E.end0[1];
+  const u = du * E.d[0] + dv * E.d[1], v = du * E.n[0] + dv * E.n[1], sg = v >= 0 ? 1 : -1;
+  const v0 = sg * r.wid / 2, v1 = v + sg * W2, uA = u - L2, uB = u + L2;
+  const at = (a, b) => [E.end0[0] + E.d[0] * a + E.n[0] * b, E.end0[1] + E.d[1] * a + E.n[1] * b];
+  return [at(uA, v0), at(uB, v0), at(uB, v1), at(uA, v1)];
+}
+// the points of a convex quad every `step` m (its corners' bilinear grid, ends included)
+function polyGrid(Q, step) {
+  const nu = Math.max(1, Math.ceil(Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]) / step)), nv = Math.max(1, Math.ceil(Math.hypot(Q[3][0] - Q[0][0], Q[3][1] - Q[0][1]) / step)), out = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const a = i / nu, b = j / nv;
+    out.push([(1 - a) * (1 - b) * Q[0][0] + a * (1 - b) * Q[1][0] + a * b * Q[2][0] + (1 - a) * b * Q[3][0], (1 - a) * (1 - b) * Q[0][1] + a * (1 - b) * Q[1][1] + a * b * Q[2][1] + (1 - a) * b * Q[3][1]]); }
+  return out;
+}
 // (v1.33) a stage's `sock: false` / `ties: false` onto the aerodrome (render_world's windsock, 25_airfield fleetSpots);
 // absent - the record never says it - the aerodrome is untouched
 function stageAero(a, r) {
@@ -3234,7 +3254,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // (it goes in BEFORE the strip's grade - the grade applies after it, so the strip keeps its own heights inside its width)
     { const covered = (x0, z0, x1, z1) => mods.slice(0, nAuth).some(Q => Q.bbox && x1 >= Q.bbox.x0 && x0 <= Q.bbox.x1 && z1 >= Q.bbox.z0 && z0 <= Q.bbox.z1);
       const pd = r.site && r.site.stand ? standPadOf(r, E, pr, elev, T1, covered) : null; const PM = pd ? makeModifier(pd, F.y0) : null;
-      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; } }
+      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; }
+      // ZONES-FLAT (WS-541, 24 Dec): a stand OUTSIDE its strip's graded box (a zone's patch beside a narrow strip: w18, w24) walks
+      // to the strip over its LEAD-IN - standPadOf's own rectangle, the strip's edge to the stand's far side. siteOnFlat counts
+      // that ground as flat only where it IS graded: the pad built there, or its grade measured at or under STAND_PAD.grade
+      // (every 3 m). No ground is made here, the pad rule is unchanged (A0 24 Dec: "lead-in only where the ground is already
+      // graded"); a stand beside steep ground the pad stepped aside from stays off the flat, as before
+      if (r.site && r.site.stand && !inPoly(runwayBox(r, fall), +r.stand.x, +r.stand.z)) {
+        const lead = standLeadIn(r, E), A = aerodromes[aerodromes.length - 1];
+        let level = !!pd;
+        if (!level && lead) { const B = STAND_PAD.base / 2, gr = (x, z) => Math.hypot((T1(x + B, z) - T1(x - B, z)) / (2 * B), (T1(x, z + B) - T1(x, z - B)) / (2 * B));
+          level = true; for (const q of polyGrid(lead, 3)) if (gr(q[0], q[1]) > STAND_PAD.grade) { level = false; break; } }
+        if (level && lead && A && typeof A.flat === 'function') { const f0 = A.flat, W = lead.map(q => F.toWorld(q[0], q[1])); A.flat = (x, z) => f0(x, z) || inPoly(W, x, z); r.site.leadFlat = true; } } }
     // G710: THE PARKED AEROPLANES the way out must clear (25_airfield.js gpClearWay): every `aircraft`
     // object within 400 m of the stand or a taxi point, in the world (x, z, and `ry` = rotation.y, the
     // record's yaw plus the frame's - render_premises' own placement), its key naming the footprint
