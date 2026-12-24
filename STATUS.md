@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T00:35:04Z (UTC)
+- updated: 2026-12-24T00:35:06Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: labback-4 (* Pilot (a copy of labback-3, which W4 had not started); ref 487066681)
-- last progress: 2026-12-24T00:35:04Z labback-4: DONE
+- running: none
+- last progress: 2026-12-24T00:35:06Z labback-4 finished
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
@@ -71,6 +71,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - dc3v3-pics (A0 Integration, the DC-3 v3 card branch with its pictures; a7ba2a271; side lane): DONE 21:1xZ. PASS 2 (PLANELISTS, PLANEFICHE) / FAIL 1 / SKIPPED 1 (BETA: browser) of 4. MEDIA FAIL: 'src/viewer/fiche_physics.js references media/fiches/list_56/physics.json, which is not on disk — bake and commit went out of step' -> claude/ci-results-dc3v3-pics
 - skis2-g1: DONE skis2-g1 on ecd0b6e00: PASS 7 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 of 13; red: SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109 -> claude/ci-results-skis2-g1
 - skis2-g1 (A0 Integration, fork A0-SKIS; claude/a0-skis-2 ecd0b6e00, built; side lane, one side): DONE 23:3xZ. PASS 7 (SKISFLY, SNOWFLY, SKISEL, SKIS, INPUT, COMMITHYGIENE, BUILT) / FAIL 5 / SKIPPED 1 (PILOT: timing) of 13. Red: SKISARDENT (3 rows; the first reads 'the skis down at the touchdown (), undefined m in at undefined m/s, run undefined m, stopped with null m left', so the run printed no numbers), NINESTRIPS (shard 4: 'stol w16 8/70 a: it stands on the strip or at its stand (183 of 176 m)'), ALTIPORT (4/4 shards), UNIFY (4/4, 5 rows), WS109 (shard 1, 6 rows incl. c172:HOME:student rejected-takeoff). Every row word for word on the branch -> claude/ci-results-skis2-g1
+- labback-4: DONE labback-4 on 487066681: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 of 10; red: LINEUP,TAXICLEAR,TOUR,ALTIPORT,UNIFY -> claude/ci-results-labback-4
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
