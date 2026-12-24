@@ -2,7 +2,7 @@ L01 DMGHULL                PASS
 L01 GEN                    PASS / PASS / PASS / PASS
 L01 GARAGEIDS              PASS  | alone again --jobs=1: PASS
 L01 DMGWALL                PASS
-L01 IMPSHARE               FAIL
+L01 IMPSHARE               FAIL  | alone later --jobs=1: PASS
 L01 GLIDE                  PASS / PASS / PASS / PASS
 L01 DMGCLUSTERS            FAIL
 L01 DMGPLOUGH              PASS
