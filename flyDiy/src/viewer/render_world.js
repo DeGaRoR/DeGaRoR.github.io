@@ -4400,6 +4400,60 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               'float lakeA = smoothstep(-3.0, 1.0, (texture2D(uGPackA, (vWL.xz - uGGrid.xy) / uGGrid.zw).a * 255.0 - 128.0) * 4.0); if (lakeA <= 0.0) discard;')   // G424: the lake field is the packed A's alpha
             .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ndiffuseColor.a *= lakeA;');
         };
+        // ---- LAKE-UNDER (Plateau 30, A0 24 Dec; ON by default since the 1060 A/B, ?lakeunder=0 turns it off): THE GROUND UNDER AN OPAQUE LAKE
+        // IS NOT SHADED. World-rocks' shading count (?gcount, w15 low on Retro) found every ground pixel shaded about once, but a
+        // fifth of the screen was the lakebed - shaded in full, then covered by the lake. The water never reads what is behind it
+        // (no depth or colour copy; its cover is its own: a = 1 - exp(-opa wD wPath) from the lake FIELD, wD = min(lakeK f, lakeCap),
+        // and every other term - the Fresnel, the wet bed, the foam - only adds cover), so where that cover is within 1/1024 of 1 a
+        // depth-only copy of the surface is drawn before the ground (PAVE-UNDER's rule): the bed there fails the depth test, the
+        // lake passes it (the copy pushed a few depth units back), and the lake writes its own depth over it as it always did -
+        // what follows reads the same depth. A field cell is copied when the four texel centres round it (the bytes the shader
+        // filters, lakeR = uGPackA's alpha) all hold f >= fNeed: bilinear, every point inside is then as deep. Rows of cells merge
+        // into one quad. The picture differs by at most (1 - cover) of the bed's colour, 1/1024: a few pixels may round one step.
+        // Off while the planar mirror captures, while a hull keeps the water out (WS-181) or a body lies under the surface (the
+        // window over it shows the bed), and with the water's kill switch.
+        const lakeUnder = (lakesMesh, quads) => {
+          if (typeof location !== 'undefined' && /[?&]lakeunder=0(?:&|$)/.test(location.search || '')) return null;   // (1060 Retro, w15 low: ground 7.39 / 8.02 -> 6.24 / 6.29 ms; diffs at the load floor)
+          if (typeof MATLIB === 'undefined' || !WSH.PRESETS || !WSH.PRESETS.lake || !WSH.S) return null;
+          const G = ISLA.grid, opa = WSH.PRESETS.lake.opa, K = WSH.S.lakeK, cap = WSH.S.lakeCap, eps = 1 / 1024;
+          const dNeed = Math.log(1 / eps) / opa;   // the column's metres for that cover at normal incidence (wPath >= 1)
+          if (!(opa > 0) || !(K > 0) || dNeed > cap) { console.log('lake-under: none (the column caps at ' + cap + ' m, ' + dNeed.toFixed(2) + ' m needed)'); return null; }
+          const bT = 128 + Math.ceil(dNeed / K / 4 - 1e-9);   // the field's byte: (b - 128) x 4 m >= dNeed / lakeK
+          const pos = [], idx = [], X = i => G.x0 + (i + 0.5) * G.cell, Z = j => G.z0 + (j + 0.5) * G.cell;
+          const deep = (i, j) => i >= 0 && j >= 0 && i < G.w && j < G.h && lakeR[j * G.w + i] >= bT;
+          let cells = 0;
+          for (const q of quads) {
+            // the cells whose corners (texel centres) lie inside the lake's drawn quad
+            const i0 = Math.ceil((q.x0 - G.x0) / G.cell - 0.5), i1 = Math.floor((q.x1 - G.x0) / G.cell - 0.5);
+            const j0 = Math.ceil((q.z0 - G.z0) / G.cell - 0.5), j1 = Math.floor((q.z1 - G.z0) / G.cell - 0.5);
+            for (let j = j0; j < j1; j++) {
+              let run = -1;
+              for (let i = i0; i <= i1; i++) {
+                const ok = i < i1 && deep(i, j) && deep(i + 1, j) && deep(i, j + 1) && deep(i + 1, j + 1);
+                if (ok) { cells++; if (run < 0) run = i; continue; }
+                if (run >= 0) { const v = pos.length / 3, xa = X(run), xb = X(i), za = Z(j), zb = Z(j + 1);
+                  pos.push(xa, q.y, za, xb, q.y, za, xb, q.y, zb, xa, q.y, zb); idx.push(v, v + 3, v + 2, v, v + 2, v + 1); run = -1; }   // (wound to face up)
+              }
+            }
+          }
+          if (!idx.length) { console.log('lake-under: no lake cell deep enough (' + dNeed.toFixed(2) + ' m)'); return null; }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+          g.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1)); g.computeBoundingSphere();
+          const rev = !!(renderer && renderer.capabilities && renderer.capabilities.reversedDepthBuffer);
+          // (three negates the factor under the reversed buffer, not the units: both pushed AWAY from the eye here)
+          const mat = MATLIB.make(THREE, 'basic', { colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: rev ? -4 : 4 }, 'water / lakes / depth under the opaque water');   // pre-ok: colorWrite false, depth only
+          const um = new THREE.Mesh(g, mat); um.name = 'lakes:under'; um.renderOrder = -0.9; um.castShadow = um.receiveShadow = false; um.matrixAutoUpdate = false; um.raycast = () => {};
+          const full = idx.length, LU = { on: true, mesh: um, cells, quads: idx.length / 6, dNeed, byte: bT };   // (on: the live A/B in one load - the pixel diff)
+          if (typeof window !== 'undefined') window.LAKE_UNDER = LU;
+          um.onBeforeRender = () => {
+            const U = WSH.uniforms, M = WSH.mirror;
+            const off = !LU.on || !WSH.S.on || (M && M.capturing) || !U || !(U.uWSdfOn && U.uWSdfOn.value > 0.5) || (U.uWDryG && U.uWDryG.value.z > 0.5) || (U.uWSubN && U.uWSubN.value > 0.5);   // (no field: the lake's column is its preset's 4 m, not opaque)
+            g.setDrawRange(0, off ? 0 : full);
+          };
+          lakesMesh.add(um);   // (the lakes' child: hidden with them, gone with them)
+          console.log('lake-under: ' + cells + ' cells in ' + idx.length / 6 + ' quads (column >= ' + dNeed.toFixed(2) + ' m, field byte >= ' + bT + ')');
+          return um;
+        };
         let n = 0, seaSkipped = 0;
         const lakeGeos = [];   // PERF 2026-09-23: every lake's quad, in world space, merged into ONE mesh below
         // A "LAKE" THAT IS THE SEA (G434.1, the user: "the water still shows the light blue polygons
@@ -4476,6 +4530,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           mg.setIndex(new THREE.BufferAttribute(idx, 1)); mg.computeBoundingSphere();
           const m = new THREE.Mesh(mg, lakeMat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'lakes'; scene.add(m);
           if (typeof WATER !== 'undefined' && WATER.watch) { WATER.watch(m, renderer, 'lakes'); if (WATER.setLakeMesh) WATER.setLakeMesh(m, lakeQuads); }   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
+          if (WSH && lakeR) lakeUnder(m, lakeQuads);
         }
         console.log('island lakes: ' + n + ' surfaces, one quad each in one mesh, the field cuts the edge; ' + seaSkipped + ' on the coast left to the sea, ' + filled + ' filled by the premises');
       }
