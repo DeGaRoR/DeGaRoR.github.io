@@ -158,6 +158,33 @@ const PAVEMENT = (() => {
     try { if (typeof window !== 'undefined') window.FLYDIY_PAVFBMT = { ms: Date.now() - t0, N, B }; } catch (e) {}
     return (FBMT_U = { value: tx });
   };
+  // ?pavfold4=1 (WS-579 PAV-FOLD4, 24 Dec, A0: a LOOK candidate for the user's Plateau 30 - the 'keep the patches' arm, never a default): the soft
+  // surface's four noise terms that depend on uvS ALONE baked whole into one RGBA8 table and read ONCE (section 4b): R the second
+  // ground's mx (fbm 22 x 9 m + noise 3 x 1.6 m), G the coarse patches' cx without its aE (fbm 11 x 4.5 + noise 1.4 x 0.8), B the tufts'
+  // mask (noise 1.4 + noise 5), A the wheel band's grain (noise 3) - 10 pvNoise and 2 pvFbm (16 noises) for one read. A 128 m tile,
+  // 1024 x 1024 (8 texels a metre); each scale rounded to a whole number of cells across the tile (22 -> 21.3, 1.4 -> 1.41 ...) so it
+  // wraps; another layout of the same kind of noise. Baked on the CPU from lattice tables (a shipped one: on the GPU, like the rocks')
+  const PAV_FOLD4 = typeof location !== 'undefined' && /[?&]pavfold4=1(?:&|$)/.test(location.search || '');
+  let FOLD4_U = null;
+  const fold4Tex = THREE => {
+    if (FOLD4_U) return FOLD4_U;
+    const N = 1024, P = 128, d = new Uint8Array(N * N * 4), t0 = Date.now(); let seed = 101;
+    const lat = (px, pz) => { const a = new Float32Array(px * pz); let s = (0x9e3779b9 ^ (seed++ * 0x85ebca6b)) | 0; for (let i = 0; i < a.length; i++) { s = (s + 0x6d2b79f5) | 0; let z = Math.imul(s ^ (s >>> 15), 1 | s); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; a[i] = (((z ^ (z >>> 14)) >>> 0) & 65535) / 65535; } return { px, pz, a }; };
+    const cells = sc => Math.max(1, Math.round(P / sc));
+    const nz = (sx, sz) => lat(cells(sx), cells(sz)), fb = (sx, sz) => [nz(sx, sz), lat(cells(sx) * 2, cells(sz) * 2), lat(cells(sx) * 4, cells(sz) * 4)];
+    const ev = (L, tu, tv) => { const x = tu * L.px, y = tv * L.pz, ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      const i0 = ix % L.px, j0 = iy % L.pz, i1 = (i0 + 1) % L.px, j1 = (j0 + 1) % L.pz, a = L.a, h00 = a[j0 * L.px + i0], h10 = a[j0 * L.px + i1], h01 = a[j1 * L.px + i0], h11 = a[j1 * L.px + i1];
+      return (h00 + (h10 - h00) * fx) + ((h01 + (h11 - h01) * fx) - (h00 + (h10 - h00) * fx)) * fy; };
+    const evF = (F3, tu, tv) => ev(F3[0], tu, tv) * 0.5 + ev(F3[1], tu, tv) * 0.3 + ev(F3[2], tu, tv) * 0.2;
+    const R1 = fb(22, 9), R2 = nz(3, 1.6), G1 = fb(11, 4.5), G2 = nz(1.4, 0.8), B1 = nz(1.4, 1.4), B2 = nz(5, 5), A1 = nz(3, 3), q = v => Math.max(0, Math.min(255, Math.round(v * 255)));
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const tu = (x + 0.5) / N, tv = (y + 0.5) / N, k = (y * N + x) * 4;
+      d[k] = q(evF(R1, tu, tv) * 0.75 + ev(R2, tu, tv) * 0.25); d[k + 1] = q(evF(G1, tu, tv) * 0.7 + ev(G2, tu, tv) * 0.3);
+      d[k + 2] = q(ev(B1, tu, tv) * 0.6 + ev(B2, tu, tv) * 0.4); d[k + 3] = q(ev(A1, tu, tv)); }
+    const tx = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.UnsignedByteType);
+    tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.generateMipmaps = false; tx.flipY = false; tx.name = 'pavement:fold4'; tx.needsUpdate = true;
+    try { if (typeof window !== 'undefined') window.FLYDIY_PAVFOLD4 = { ms: Date.now() - t0, N, P }; } catch (e) {}
+    return (FOLD4_U = { value: tx });
+  };
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAV-MASK (WS-579, 23 Dec; ON BY DEFAULT since the 1060 A/B (A0 24 Dec: exact, cheap) - w15 taxi ~0.9 ms, low ~1.4 ms, the strip's
   // pixels as two control loads differ; ?pavmask=0 is the A/B, the shipped text byte for byte). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
@@ -2503,6 +2530,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (GLSL.common.split(n0).length !== 2) throw new Error('PAV-HASH t: pvNoise moved');
     GLSL.common = GLSL.common.replace(n0, 'uniform highp sampler2D uPvHashT;\nfloat pvNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return textureLod(uPvHashT, (i + f + 0.5) / 1024.0, 0.0).r; }   // PAV-HASH t\n');
   }
+  if (PAV_FOLD4) {   // PAV-FOLD4: the soft surface's uvS-only terms, one read (the read where mx was: in scope down to the tufts)
+    const F4 = [['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'vec4 pvF4 = textureLod(uPvFold4, uvS * 0.0078125, 0.0); float mx = pvF4.r;   // PAV-FOLD4', 1],
+      ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = pvF4.g + aE * 0.1;   // PAV-FOLD4', 1],
+      ['0.25 * pvNoise(uvS / 3.0))', '0.25 * pvF4.a)', 2],
+      ['pvNoise(uvS / 1.4 + 23.0) * 0.6 + pvNoise(uvS / 5.0 + 3.0) * 0.4', 'pvF4.b', 1]];
+    for (const [a, b, n] of F4) { if (GLSL.map.split(a).length !== n + 1) throw new Error('PAV-FOLD4: moved: ' + a.slice(0, 40)); GLSL.map = GLSL.map.split(a).join(b); }
+    GLSL.common = 'uniform highp sampler2D uPvFold4;\n' + GLSL.common;
+  }
   if (PAV_FBMT) {   // PAV-FBMT: pvFbm one read of the baked table
     const d = 'float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }\n';
     if (GLSL.common.split(d).length !== 2) throw new Error('PAV-FBMT: pvFbm moved');
@@ -3050,8 +3085,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.userData.pavTable = true;
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     if (PAV_FBMT) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FBMT)
+    if (PAV_FOLD4) m.uniforms.uPvFold4 = fold4Tex(THREE);   // (PAV-FOLD4)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_FBMT ? ':fbmt' : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_FBMT ? ':fbmt' : '') + (PAV_FOLD4 ? ':fold4' : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3334,8 +3370,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     }
     if (PAV_HASHT) m.uniforms.uPvHashT = hashTex(THREE);   // (PAV-HASH t)
     if (PAV_FBMT) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FBMT)
+    if (PAV_FOLD4) m.uniforms.uPvFold4 = fold4Tex(THREE);   // (PAV-FOLD4)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_FBMT ? ':fbmt' : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (PROF_N ? ':prof' + (PROF_ROAD ? 'r' : '') + PROF_N : '') + (PAV_TOP ? ':top' + PAV_TOP : '') + (PAV_LITE ? ':lite' + PAV_LITE : '') + (PAV_FAR ? ':far' + PAV_FAR : '') + (PAV_FOLD ? ':fold' : '') + (HASH_M ? ':hash' + HASH_M[1] : '') + (PAV_FBMT ? ':fbmt' : '') + (PAV_FOLD4 ? ':fold4' : '') + (PAV_TAP ? ':tap' + PAV_TAP : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
