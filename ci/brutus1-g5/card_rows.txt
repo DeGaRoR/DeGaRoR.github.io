@@ -79,3 +79,9 @@ L09 GEOPARITY              PASS
 L09 STORY                  PASS
 L09 NAMES                  PASS
 L09 IDLEPROP               PASS
+L10 GENPAIRS               PASS
+L10 WINGSMITH              PASS
+L10 TECH                   PASS
+L10 REFLOCK                PASS
+L10 PLANETHUMB             PASS
+L10 PLANEFICHE             PASS
