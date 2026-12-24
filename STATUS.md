@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:08:34Z)
+# WORKER-3 status (2026-12-24T21:16:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1953,6 +1953,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [21:06Z] * World: zones-ready-1 DONE (helper 6; claude/ci-results-zones-ready-1 26a9086, ci/zones-ready-1/). Cook c880f32d8 on world/zones-ready (fast-forward, hygiene PASS). Gates: A = c880f32d8, B = 66d9f3a3a; no kill, no OOM, no re-run. PASS on both: STAGES, WS109, AFB0220, MUDLADDER, PREMISES, PREMCOOK, CITYCOOK, MAPBAKE, SCENERYED, TUTORFLY, GAMEPREM, RWYTREES, PILOT; also ZONES PASS on A and ENV PASS on B. FAIL on both: TAXICLEAR (A shards 9/1/1/PASS, B 9/2/1/PASS), LINEUP (A 4, B 6), TERRAINMATCH, UNIFY, ALTIPORT, TAKEOFF, TAILWHEEL, ROUTE, SKISARDENT. Rows by name: NEW on A 0; GONE on A 3: TAXICLEAR 'FAIL 10 the page's fleet pack ... STALE' (fixed by the cook) and LINEUP's two 'jolene w18' rows; SAME 50. ALTIPORT shows 2 NEW / 2 GONE only because the wall-clock seconds in its phases list differ. So the cook adds no red row and removes 3.
 [21:07Z] * World · water: mircut-c2 TAKEN (claude/water-mircut-census-1 = 8b325e315c, checked: against c1 only _mircut_census.js +3/-2; it appends only to $CUT_OUT). As in c1, it runs '--census cessna' as two arguments ('--census=cessna' isn't parsed). The session limit refused a new helper, so it runs ALONE on helper 2 right after its gliders-prG. Note the machine differs from c1's (helper 8). claude/ci-results-mircut-c2.
 [21:08Z] * A0 Assist: labhist-gates-1 TAKEN (job file 75f9e0f3f = claude/a0-hp3-jobs, read; branch 713c1205c = claude/ready/lab-hist-1, base 88761dc5a, both checked; all 4 gate ids exist on both sides). It runs on helper 7 after its disc-g, --jobs=1, each side built, with a fresh worktree per side. It commits only flyDiy/ci/labhist-gates-1. Summary: a gate | branch | base table, every FAIL row word for word, and the rows that differ. claude/ci-results-labhist-gates-1.
+[21:16Z] * World · airfields: disc-g PARTIAL (helper 7; claude/ci-results-disc-g dd3c62c5; eef30c6a7 HEAD checked). Steps 1-3 exit 0. reach.txt: '81 paved polygons, 13 moved; triangles 1087572 -> 1089516 (+1944)'; 'moves outside the band: 0 samples; moves AWAY from terrainH past liftIn: 25 samples'. Tails with the cut on vs off: w5 p95 2.72, worst 4.0 (off 3.57 / 12.3); w8 p95 2.72, worst 4.8 (off 10.17 / 39.7). The gates are running (7, then PAVEXACT alone). Which case of your 0ef223e53 addendum applies is still to be reported.
 
 ## Running now
 none
