@@ -1,0 +1,5 @@
+pl-fast-g4 INTERIM at 05:29:07 UTC: still running, not a verdict
+== EDITFASTEQ per-plane lines so far ==
+== SHARD lines so far ==
+== GATE lines so far ==
+GATE EDITFAST: PASS

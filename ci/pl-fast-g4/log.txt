@@ -1,0 +1,8 @@
+tools/flight_core.js (5228.3 KB), index.html (21230.3 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 93c7f4dce451 (496 named inputs), 2014 ms
+=== EDITFAST ===
+ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
+  ok   1b the roll-out lays the flight screen out as the garage is left
+  ok   1c the panels flLayout places sit in #ui, and the shed hides #ui (body.mode-ws #ui visibility:hidden)
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
