@@ -1,4 +1,4 @@
-RUNNING zones-full-1-ma: 1 of 2 lines in (M05, M06); so far master PASS 1 / FAIL 4 / NV 0
+DONE zones-full-1-ma: master PASS 2 / FAIL 8 / NV 0
 zones-full-1-ma: ref master 153f9bd52628759ed74b64d65c74163074b49a4d, built here (never committed); master lines M05, M06 of zones-full-1 from flyDiy/ (lines.txt; logs L05.log = M05, L06.log = M06; M01-M04 are not this share)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -7,11 +7,11 @@ L05 ENGCONFIG      FAIL
 L05 BOOTLIFT       FAIL (1)
 L05 CLOUDSOFT      PASS
 L05 DMGDAMP        FAIL (4)
-L06 DMGTYRE        not run yet
-L06 WS109          not run yet
-L06 CONTACT        not run yet
-L06 DESIGNSIM      not run yet
-L06 RADIALDIV      not run yet
+L06 DMGTYRE        FAIL (5)
+L06 WS109          PASS / PASS / PASS / PASS
+L06 CONTACT        FAIL
+L06 DESIGNSIM      FAIL
+L06 RADIALDIV      FAIL (3)
 
 == L05.log: ===== LINE L05 2026-12-24T06:02:22Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ENGCONFIG,BOOTLIFT,CLOUDSOFT,DMGDAMP -> ===== EXIT 1 2026-12-24T06:54:48Z
   UNIFY FAIL rows, word for word:
@@ -35,5 +35,27 @@ L06 RADIALDIV      not run yet
       FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
       FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
       FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+== L06.log: ===== LINE L06 2026-12-24T06:55:00Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGTYRE,WS109,CONTACT,DESIGNSIM,RADIALDIV -> ===== EXIT 1 2026-12-24T07:25:41Z
+  DMGTYRE FAIL rows, word for word:
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  CONTACT FAIL rows, word for word:
+        FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+        FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+        FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+        FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+        FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+        FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+        FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)
+  RADIALDIV FAIL rows, word for word:
+      FAIL mosquito: FLIGHT airborne inside 300 s
+        FAIL mosquito_1: FLIGHT airborne inside 300 s
+        FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
 
 SKIP rows, per log:

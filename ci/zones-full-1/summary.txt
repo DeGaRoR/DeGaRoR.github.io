@@ -1,6 +1,7 @@
-RUNNING zones-full-1: all 22 lines + DERIVED 0-17 in on world/zones c383342fa; master side (153f9bd52): 36 also red on master / 6 branch only / 12 not in yet, of 54 reds
+RUNNING zones-full-1: all 22 lines + DERIVED 0-17 in on world/zones c383342fa; master side (153f9bd52): 45 also red on master / 9 branch only / 0 not in yet, of 54 reds
 branch: WORKER-2 L01-L08 + DERIVED 0-8 (here), HELPER-A L09-L12 + reruns (a, a2), HELPER-D L13-L22 (d); master 153f9bd52628759ed74b64d65c74163074b49a4d (built, never committed): WORKER-2 (master/), HELPER-A (-ma), HELPER-D (-dm). The parts' own summaries are in parts/ (heads below). FRAMECOST red on the branch is box-only (frame cost on this CPU box): not rerun on master. Verdicts from GATE lines only.
 part counts: WORKER-2 L01-L08 PASS 143 / FAIL 18 / NV 3 before reruns (STRIPINC, PARKED PASS alone; RWYTREES PASS by its shard; UISMOKE-PHONEFLY NO VERDICT: THROW both times); HELPER-A L09-L12 PASS 81 / FAIL 11 / NV 0; HELPER-D L13-L22 PASS 220 / FAIL 23 / NV 0; DERIVED 0-16 PASS, 17 FAIL
+notes: ROUNDTRIP's branch FAIL (2) is its two pages dying with exit null in the L16 batch (memory beside heavy gates?), so the branch run says little; master alone FAIL (5) (roll-out step/link and buffer-upload rows). The DERIVED master check is by plane (card and master cut shards differently). IMPSHARE and CLOUDSOFT: their branch reds were page timeouts; their alone reruns on the branch are with HELPER-A (zones-full-1-ab)
 
 === the reds of L01-L12 and their master side ===
 ARCHETYPES        L01      branch: PASS / PASS / FAIL (3) / FAIL (1) | master: PASS / PASS / FAIL (3) / FAIL (1)  => also red on master
@@ -18,16 +19,16 @@ WINGFLEX          L06      branch: FAIL (3) | master: FAIL (3)  => also red on m
 ENGCONFIG         L06      branch: FAIL | master: FAIL (HELPER-A, -ma)  => also red on master
 UNIFY             L07      branch: FAIL / FAIL / FAIL / FAIL | master: FAIL / FAIL / FAIL / FAIL (HELPER-A, -ma)  => also red on master
 BOOTLIFT          L07      branch: FAIL (1) | master: FAIL (1) (HELPER-A, -ma)  => also red on master
-CONTACT           L07      branch: FAIL | master: -  => master not run yet
-DESIGNSIM         L07      branch: FAIL | master: -  => master not run yet
-DMGTYRE           L08      branch: FAIL (5) | master: -  => master not run yet
-WS109             L08      branch: FAIL (1) / PASS / PASS / PASS | master: -  => master not run yet
+CONTACT           L07      branch: FAIL | master: FAIL (HELPER-A, -ma)  => also red on master
+DESIGNSIM         L07      branch: FAIL | master: FAIL (HELPER-A, -ma)  => also red on master
+DMGTYRE           L08      branch: FAIL (5) | master: FAIL (5) (HELPER-A, -ma)  => also red on master
+WS109             L08      branch: FAIL (1) / PASS / PASS / PASS | master: PASS / PASS / PASS / PASS (HELPER-A, -ma)  => branch only (master PASS)
 DESTTO            L09 (A)  branch: PASS / FAIL / PASS | master: PASS / FAIL / PASS  => also red on master
 MISSIONFEAS       L09 (A)  branch: FAIL (2) | master: FAIL (2)  => also red on master
 TREECRASH         L10 (A)  branch: PASS / FAIL / FAIL | master: PASS / FAIL / FAIL  => also red on master
 IMPSHARE          L10 (A)  branch: FAIL (page call over 150 s) | master: PASS (alone)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
 CLOUDSOFT         L11 (A)  branch: FAIL (page call over 150 s) | master: PASS (HELPER-A, -ma)  => branch red was a page timeout; master PASS (to rerun alone on the branch)
-RADIALDIV         L11 (A)  branch: FAIL (3) | master: -  => master not run yet
+RADIALDIV         L11 (A)  branch: FAIL (3) | master: FAIL (3) (HELPER-A, -ma)  => also red on master
 DMGDAMP           L11 (A)  branch: FAIL (4) | master: FAIL (4) (HELPER-A, -ma)  => also red on master
 ALTIPORT          L12 (A)  branch: FAIL (2) / FAIL (2) / FAIL (4) / PASS | master: FAIL (2) / FAIL (2) / FAIL (4) / PASS  => also red on master
 DMGCLUSTERS       L12 (A)  branch: FAIL | master: FAIL  => also red on master
@@ -52,12 +53,12 @@ SKISARDENT       branch FAIL | master FAIL  (also red on master)   [branch L19: 
 ROUTE            branch FAIL | master FAIL  (also red on master)   [branch L20: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL] [master D05: GATE ROUTE: PASS / GATE ROUTE: FAIL / GATE ROUTE: FAIL]
 SCENERYED        branch FAIL | master PASS  (branch only)   [branch L20: GATE SCENERYED: FAIL (1)] [master D05: GATE SCENERYED: PASS]
 TUTORFLY         branch FAIL | master PASS  (branch only)   [branch L20: GATE TUTORFLY: FAIL] [master D05: GATE TUTORFLY: PASS]
-STAGES           branch FAIL | master NOT RUN  (not run yet)   [branch L20: GATE STAGES: FAIL (185)] [master D06: ]
-PHONETAP         branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE PHONETAP: FAIL (2)] [master D06: ]
-DMGGEAR          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGGEAR: FAIL] [master D06: ]
-DMGDETERMINISM   branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE DMGDETERMINISM: FAIL] [master D06: ]
-AFB0220          branch FAIL | master NOT RUN  (not run yet)   [branch L21: GATE AFB0220: FAIL (3 of 40)] [master D06: ]
-TAKEOFF          branch FAIL | master NOT RUN  (not run yet)   [branch L22: GATE TAKEOFF: FAIL] [master D06: ]
+STAGES           branch FAIL | master PASS  (branch only)   [branch L20: GATE STAGES: FAIL (185)] [master D06: GATE STAGES: PASS]
+PHONETAP         branch FAIL | master FAIL  (also red on master)   [branch L21: GATE PHONETAP: FAIL (2)] [master D06: GATE PHONETAP: FAIL (2)]
+DMGGEAR          branch FAIL | master FAIL  (also red on master)   [branch L21: GATE DMGGEAR: FAIL] [master D06: GATE DMGGEAR: FAIL]
+DMGDETERMINISM   branch FAIL | master FAIL  (also red on master)   [branch L21: GATE DMGDETERMINISM: FAIL] [master D06: GATE DMGDETERMINISM: FAIL]
+AFB0220          branch FAIL | master PASS  (branch only)   [branch L21: GATE AFB0220: FAIL (3 of 40)] [master D06: GATE AFB0220: PASS]
+TAKEOFF          branch FAIL | master FAIL  (also red on master)   [branch L22: GATE TAKEOFF: FAIL] [master D06: GATE TAKEOFF: FAIL]
 
 === DERIVED ===
 DERIVED shard 0/18  PASS  (exit 0)
@@ -69,14 +70,14 @@ DERIVED shard 5/18  PASS  (exit 0)
 DERIVED shard 6/18  PASS  (exit 0)
 DERIVED shard 7/18  PASS  (exit 0)
 DERIVED shard 8/18  PASS  (exit 0)
-DERIVED shard 17 (list:106 Spitfire (WIP), AEROSKIN_SURF 0 vs 1): master by plane: not run yet
+DERIVED shard 17 (list:106 Spitfire (WIP), AEROSKIN_SURF 0 vs 1): master by plane: FAIL
 
 === part heads ===
 zones-full-1-a 52b303cd1fc8ae2923dc05cffd9e7635086c1f1c
 zones-full-1-a2 f98c1f957c84e37c567e61c467cc016842087035
 zones-full-1-d 584b1ca5af6265c0483f34616bc9ea7cea13942d
-zones-full-1-dm 02db234f59e445ff74cad1607df6e6030221d2e9
-zones-full-1-ma e10a47992e7bc90d43c46b44e0f9b78a677d3fd0
+zones-full-1-dm 92f1150a78cc31a1b591406bcfbc60f4e2dfafef
+zones-full-1-ma 158c2c4db8d5cf36a103e283563fcff69eab06cc
 
 === WORKER-2 L01-L08 detail (as before) ===
 RUNNING zones-full-1: 8 of 22 lines in (DERIVED by shard and the master side of the reds after)

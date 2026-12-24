@@ -15,3 +15,4 @@ L07: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; start 2026-12-23T20
 L07: end 2026-12-23T22:09:00Z
 L08: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; start 2026-12-23T22:09:12Z
 L08: end 2026-12-23T22:39:03Z
+branch rebuilt for the alone reruns: exit 0 2026-12-24T07:07:42Z (never committed)
