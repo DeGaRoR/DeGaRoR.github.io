@@ -1,4 +1,4 @@
-RUNNING reds-fulltip-1: 42 PASS / 2 FAIL / 1 NO VERDICT / 4 SKIPPED-BROWSER / 68 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 5 of 24
+RUNNING reds-fulltip-1: 55 PASS / 3 FAIL / 0 NO VERDICT / 4 SKIPPED-BROWSER / 55 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 6 of 24
 
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -49,20 +49,20 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   WEIGHT             | PASS            | PASS
   MATLIB             | PASS            | PASS
   ENGDRAWN           | PASS            | PASS
-  METKIT             | PENDING         | 
-  HINGE              | PENDING         | 
-  LIVERYFRAME        | PENDING         | 
-  HULL               | PENDING         | 
-  COVER              | PENDING         | 
-  DASH               | PENDING         | 
-  FLIGHTQ            | PENDING         | 
-  BIPLANE            | PENDING         | 
-  VILLAGE            | PENDING         | 
-  AUDIOENG           | PENDING         | 
-  DMGINTEGRITY       | PENDING         | 
-  DMGWRECK           | PENDING         | 
-  TAILSKIN           | PENDING         | 
-  DMGFLOATTO         | PENDING         | 
+  METKIT             | PASS            | PASS
+  HINGE              | PASS            | PASS
+  LIVERYFRAME        | PASS            | PASS
+  HULL               | PASS            | PASS
+  COVER              | PASS            | PASS
+  DASH               | PASS            | PASS
+  FLIGHTQ            | FAIL            | FAIL (1)
+  BIPLANE            | PASS            | PASS
+  VILLAGE            | PASS            | PASS
+  AUDIOENG           | PASS            | PASS
+  DMGINTEGRITY       | PASS            | PASS
+  DMGWRECK           | PASS            | PASS
+  TAILSKIN           | PASS            | PASS
+  DMGFLOATTO         | PASS            | PASS
   GE                 | PENDING         | 
   AUDIO              | PENDING         | 
   DMGHULL            | PENDING         | 
@@ -110,7 +110,7 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   ATMOS              | PENDING         | 
   SNAPSHOTS          | PENDING         | 
   GFX                | PENDING         | 
-  ATMO               | NO VERDICT      | no GATE line
+  ATMO               | PENDING         | 
   GLLOSS             | PENDING         | 
   SHEETWORKER        | PENDING         | 
   GARAGEBUGS         | SKIPPED-BROWSER | spawns tools/plane_shot.js, which launches Chrome
@@ -130,3 +130,5 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
    FAIL index.html grew 0.61 MiB over e7cf9ef6 against the 0.3 MiB one build may add — something heavy moved inside the artifact
 -- NODUMMY (FAIL)
    FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+-- FLIGHTQ (FAIL (1))
+   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
