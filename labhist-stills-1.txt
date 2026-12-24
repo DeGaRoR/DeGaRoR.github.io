@@ -1,0 +1,12 @@
+# JOB labhist-stills-1: phone stills (headless Chromium/SwiftShader) for * Garage · phone UI via A0 Assist (Brutus-3 History ask, for the user). Out: claude/ci-results-labhist-stills-1 (commit flyDiy/ci/labhist-stills-1 only: the stills + logs; never a build or a source file). ~30-45 min.
+# SIDE A = claude/garage-labhist-wip f28351fd23 (sources only: BUILD it). SIDE B = master 88761dc5ad (built; build anyway, it's cheap).
+# 1. git fetch -q origin claude/garage-labhist-wip master && git checkout -q -f f28351fd23 && test "$(git rev-parse --short=10 HEAD)" = "f28351fd23" || exit 9
+#    O=$PWD/flyDiy/ci/labhist-stills-1; mkdir -p $O; cp flyDiy/ci/labhist-wip/edits_history.txt flyDiy/ci/labhist-wip/edits_parts.txt /tmp/   (keep the two edit files for side B)
+#    cd flyDiy && node tools/build.js > $O/A_build.log 2>&1
+#    A1: node tools/phone_still.js --out $O/after_history --q 'day=2026-06-21T17:00' --js "$(cat /tmp/edits_history.txt)" > $O/A1.log 2>&1
+#    A2: node tools/phone_still.js --out $O/after_parts   --q 'day=2026-06-21T17:00' --js "$(cat /tmp/edits_parts.txt)"   > $O/A2.log 2>&1
+#    cd ..; move $O aside; git checkout -q -f -- .
+# 2. git checkout -q -f 88761dc5ad && test "$(git rev-parse --short=10 HEAD)" = "88761dc5ad" || exit 9; restore $O
+#    cd flyDiy && node tools/build.js > $O/B_build.log 2>&1
+#    B1: node tools/phone_still.js --out $O/before_parts --q 'day=2026-06-21T17:00' --js "$(cat /tmp/edits_parts.txt)" > $O/B1.log 2>&1
+# summary.txt: per run, the stills' file names (portrait + landscape) and its PHONE_STILL json line word for word; any error line.
