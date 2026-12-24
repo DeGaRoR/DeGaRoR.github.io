@@ -1,0 +1,8 @@
+--set 9.bullS=2,9.vP=20  (tree 1efa9f78485ea2c166b491158c42d829f9519371)
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 20
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":17,"t":1.2,"aMean":9.889,"muEff":1.008,"bands":[{"from":18.3,"to":14.6,"a":5.93},{"from":14.6,"to":9.2,"a":12.164}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.3}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 17 | 1.2 | 9.889 (1.008) | 0.12 | 18.3->14.6: 5.93; 14.6->9.2: 12.164 | 0 | true |

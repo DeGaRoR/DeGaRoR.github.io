@@ -1,0 +1,14 @@
+--set 9.bullS=1.5  (tree 1efa9f78485ea2c166b491158c42d829f9519371)
+SET GROUND_SOFT[9].bullS = 1.5
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":608,"to":{"d":null,"ph":"ROLL"},"sheetTORun":88,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":2.9,"a":0.11,"loadPct":68,"soleN":490,"soleG":0.082,"ploughN":843,"ploughG":0.141,"sinkCm":7.2},{"band":"5-10","V":6.7,"a":0.07,"loadPct":57,"soleN":406,"soleG":0.068,"ploughN":666,"ploughG":0.111,"sinkCm":4},{"band":"10-15","V":10.1,"a":0.01,"loadPct":48,"soleN":343,"soleG":0.057,"ploughN":587,"ploughG":0.098,"sinkCm":2.8}]}
+  DRAG cub_powder (mass 608 kg, mu 0.12)
+    0-5     V 2.9 a 0.11 m/s2 | skis carry 68 % | sole 490 N (0.082 g) | plough 843 N (0.141 g) | sink 7.2 cm
+    5-10    V 6.7 a 0.07 m/s2 | skis carry 57 % | sole 406 N (0.068 g) | plough 666 N (0.111 g) | sink 4 cm
+    10-15   V 10.1 a 0.01 m/s2 | skis carry 48 % | sole 343 N (0.057 g) | plough 587 N (0.098 g) | sink 2.8 cm
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| cub_powder_to | 608 | none: ROLL moved - | - | - | 88 | 0.12 |  |
