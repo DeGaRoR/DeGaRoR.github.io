@@ -1,6 +1,6 @@
-RUNNING t2-c: batch 1 of 1 since 2026-12-24T13:44:26Z
+DONE t2-c on 6aaa85a84: 1 commands run (exit codes below)
 G1 exit 0: cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --only=NEWPLANE,FLEET,UISMOKE,BOOT,STORY,DEFAULT,PLANELISTS,CANDIDATES,DESIGN,INPUT --jobs=2 --verbose > /workspace/worker6/t2-c-files/gates.log 2>&1; echo "RUN exit $? end $(date -u +%FT%TZ)"
    RUN start 2026-12-24T13:44:30Z HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5
    RUN exit 1 end 2026-12-24T13:49:17Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
-files: ./ (7 files, from /workspace/worker6/t2-c-files)
+files: ./ (8 files, from /workspace/worker6/t2-c-files)
