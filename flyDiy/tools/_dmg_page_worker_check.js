@@ -47,8 +47,17 @@ async function child() {
   const { openPage } = require('./_page_node.js');
   const R = { fault, t: {}, errors: [], frames: 0 };
   const t0 = Date.now();
-  const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, CUB), 'utf8') };
-  const P = await openPage({ quiet: true, storage, query: 'simw=1&damage=1', workers: /sim_host\.js/ });
+  // THE GATE'S OWN DAY (WS-549, 24 Dec; A0: 'DMGPAGEW may set its own day/wind explicitly, with the reason written in the gate'):
+  // the crash and the 7 s lying were tuned on the boot's day as it stood until the weather menu (17:00, 1 kt from 131, cu 25 %,
+  // 22 C, 1018 hPa, a 1900 m mixed column). The menu made the boot's day the user's showcase evening (20:30, calm, 16 C, a 100 m
+  // column): the same crash then lies another way and is still moving in row 7's last 2 s, so FRESH tear samples (asked by a
+  // wreck in motion, app.js: never one held) re-posed it - 36 of 120 frames, 0 of 132 samples still open (wxre-c / wxre3-c; the
+  // card with only the old boot day restored passed, wxprobe-c). The rows test the damage path, not the weather: the gate now
+  // names its day - the hour on the link, the air as a player's saved weather (a pref with no instant: day_clock.js read / bind)
+  const GATE_DAY = { cloudCover: 0.25, cloudType: 'cu', cloudUpper: null, wind: { kts: 1, dirDeg: 131, gust: 0, refH: 10 }, oatC: 22, qnhPa: 101800, dewC: 8,
+    diurnalC: 8, lapse: 'mixed', mixH: 1900, inversion: { dT: 3, thick: 200 }, turbidity: 2.8 };
+  const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, CUB), 'utf8'), 'flydiy.day.v3': JSON.stringify(GATE_DAY) };
+  const P = await openPage({ quiet: true, storage, query: 'simw=1&damage=1&day=2026-06-21T17:00', workers: /sim_host\.js/ });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   R.t.garage = Date.now() - t0;

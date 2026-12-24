@@ -23,9 +23,9 @@ THR = [int(t) for t in opt('thr', '12,32').split(',')]
 os.makedirs(OUT, exist_ok=True)
 rows = []
 for f in sorted(os.listdir(D)):
-    m = re.match(r'^' + re.escape(A) + r'_(.+)\.jpg$', f)
+    m = re.match(r'^' + re.escape(A) + r'_(.+)\.(?:jpg|png)$', f)
     if not m: continue
-    g = os.path.join(D, B + '_' + m.group(1) + '.jpg')
+    g = os.path.join(D, B + '_' + m.group(1) + f[-4:])
     if not os.path.exists(g): continue
     ia, ib = Image.open(os.path.join(D, f)).convert('RGB'), Image.open(g).convert('RGB')
     if ia.size != ib.size: ib = ib.resize(ia.size)

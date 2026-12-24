@@ -110,7 +110,11 @@ const GROUND_FIELDS = (() => {
       7:  { tex: ['mud', 'grassRock', 'rockyA'], scale: [3, 15.04, 90], far: ['grassRock', 'rockyA', null], farScale: [15, 90, 0], mix: [30, 3, 0.05, -0.25], vary: [10, 0.18, 25], para: 0.2, wet: 0.32, poolScale: 3 },   // the user, 2026-09-21: the scrub IS the muskeg - mud with pools (the procedure ported from 3), the moor's sets under a cloud mask, 100 trees/ha   // the user, 2026-09-21: the bush was a lawn (grass + lush); the moor instead
       // THE FOREST FLOOR NEAR THE EYE (the user, 3 Nov 2026, on GROUND-LOOK G2611): 17.5 m on all three forest floors - forest (8), old forest (13) and the town's (16) - near set A of the aerial floor itself, the aerial set stays at 81 m (same photograph, so the near -> far fade carries no colour change). Tune in F8 > types > detail sets A.
       8:  { tex: ['forestAir', 'mud', null],   scale: [17.5, 3, 0],   far: ['forestAir', null, null],           farScale: [81, 0, 0],   mix: [20, 3, -0.3, 0],     vary: [6, 0.15, 30], para: 0.3 },   // the user, 2026-09-21: the forest ground is aerial rock 04
-      9:  { tex: ['snowAir', null, null],      scale: [81, 0, 0],   far: [null, null, null],                  farScale: [0, 0, 0],    mix: [30, 1, 0, 0],       vary: [0, 0.04, 40], para: 0.2 },
+      // SNOW NEAR THE EYE (WS-488, the user 22 Dec: 'the snow textures are really low resolution and lacking detail, especially compared to the
+      // rest'): snow was ONE set near and far - snowAir, the 80 m aerial at 16 cm a texel at the wheels - where every other type has a near set at
+      // 1.5-17.5 m. The forest floor's recipe: a close-up set near (snowNear, Poly Haven snow_01, the wind crust, 2.5 m), the aerial the far tier
+      // at 81 m (no new shader path: near pixels read one set as before, the 100-400 m band two as grass and forest do)
+      9:  { tex: ['snowNear', null, null],     scale: [2.5, 0, 0],  far: ['snowAir', null, null],             farScale: [81, 0, 0],   mix: [30, 1, 0, 0],       vary: [0, 0.04, 40], para: 0.2 },   // (vary back to the aerial's 0.04: at 0.07 the 40 m cells showed as light/dark squares on the white peaks, 1060 stills 23 Dec)
       10: { tex: ['dirt', 'coastA', 'beach'], scale: [1.5, 19.94, 29.98], far: ['dirt', null, null], farScale: [11.5, 0, 0], mix: [20, 1, 0, 0], vary: [2, 0.06, 10], para: 0.2 },
       11: { tex: ['coastA', 'rocksG', 'coastSand'], scale: [19.94, 2, 15.2], far: ['coastA', null, 'coastSand'], farScale: [19.94, 0, 15.2], mix: [14, 3, -0.2, -0.3], vary: [3, 0.08, 15], para: 0.6 },   // the rocky beach (TERRAIN FOLLOW-UP 4, 2026-09-21): the dark foreshore aerial (coast_land_rocks_01) with pale rock chunks (rocksG) in it and the green-tufted upper shore (coast_sand_rocks_02) a third of the band - four recipes judged straight down at -4414,-4936 (bench/coast/try_4.png); `pebble` (Gravel022, pale) left the code. A NEGATIVE bias A|B favours A
       12: { tex: ['rocksB', null, null], scale: [51.5, 90.5, 0], far: ['rocksB', null, null], farScale: [120, 0, 0], mix: [44, 2.3, -0.2, -0.2], vary: [2, 0.48, 71], para: 1 },
@@ -140,7 +144,8 @@ const GROUND_FIELDS = (() => {
     knobs: {
       cliffLo: 32, cliffHi: 42, oldLo: 14, oldHi: 20, denseLo: 1, denseHi: 2.5,   // the derived codes: rock -> cliff by slope (deg), forest -> old / scrub -> dense by canopy (m)
       splatWobble: 9, splatBlend: 3, beachRot: 90, triK: 8,
-      detailFrom: 150, detailTo: 900, macroFrom: 800, macroTo: 6000, macroMix: 0.85, macroNear: 0.5, macroLum: 0.55, albedoNorm: 1, macroExp: 2.2,   // macroLum (2026-09-21): how much of the IMAGERY'S brightness the near ground keeps (see splat_ground sSplat)   // macroExp is the BENCH's (its light); the game's macro is the lit stack: 1
+      detailFrom: 150, detailTo: 900, macroFrom: 800, macroTo: 6000, macroMix: 0.85, macroNear: 0.5, macroLum: 0.55, albedoNorm: 1, macroExp: 2.2, snowDetail: 0.8,   // WS-488: the far snow keeps 80 % of its texel's own detail under the flat stack colour (0 = as before)
+        // macroLum (2026-09-21): how much of the IMAGERY'S brightness the near ground keeps (see splat_ground sSplat)   // macroExp is the BENCH's (its light); the game's macro is the lit stack: 1
       hDepth: 0.02, seamDepth: 0.34, hexOn: 1, hexN: 2, hexRot: 180, nrmK: 3, specK: 0.6,
       sheen: 1,   // the GAME's lever on the sets' roughness (the near ring is a Standard material, 2026-09-21): 1 = the sets' own, 0 = matte (specK is the bench's Blinn strength)
       pudCell: 0, pudCover: 0.32, pudEdge: 0.01, pudSlope: 3, lakeEdge: 1,
@@ -193,7 +198,7 @@ const GROUND_FIELDS = (() => {
     // grass ... on the forest floor texture, the brightest areas are rock, the darkest are grass"): how far the
     // set's DARK texels are recoloured - at constant value - toward the open ground's measured grass. 0 = the
     // photograph alone, 1 = the open grass's colour on every dark texel. 0.6 is "not perfectly, but better".
-    grade: { forestAir: { gain: '#bfbfbf', sat: 1, grass: 0 }, dry: { gain: '#b3b3a6', sat: 1, gloss: 0.5 }, snowAir: { gain: '#ffffff', sat: 0.6 }, rockyB: { gain: '#ffffff', sat: 0.6 }, cliff: { gain: '#b8b8b8', sat: 0, gloss: 1, grass: 0.64, hue: 2, contrast: 2, selHue: 0, selWidth: 0, selShift: 0, selSat: 1, selLight: 1, selSoft: 0.5 },
+    grade: { forestAir: { gain: '#bfbfbf', sat: 1, grass: 0 }, dry: { gain: '#b3b3a6', sat: 1, gloss: 0.5 }, snowAir: { gain: '#ffffff', sat: 0.6 }, snowNear: { gain: '#ffffff', sat: 0.6 }, rockyB: { gain: '#ffffff', sat: 0.6 }, cliff: { gain: '#b8b8b8', sat: 0, gloss: 1, grass: 0.64, hue: 2, contrast: 2, selHue: 0, selWidth: 0, selShift: 0, selSat: 1, selLight: 1, selSoft: 0.5 },
              // THE LAWN GRASSES TURNED YELLOW (the user, 2026-09-21: "golf grass ... should be more yellow, like all the other textures"): grass's mean sat at hue 72,
              // lush's at 88 (blue-green) against the moor's 40-48; the gain pulls the green channel down - grass to hue ~45 at value 0.39, lush to ~50 at 0.29
              grass: { gain: '#ffc8a0', sat: 0.75, gloss: 0.3 }, lush: { gain: '#ffb890', sat: 0.7, gloss: 0.35 }, dirt: { gain: '#ffffff', sat: 1, gloss: 0.5 },
@@ -214,6 +219,7 @@ const GROUND_FIELDS = (() => {
       // under ~50 deg, +v DOWNHILL: the joint network with its T-junctions) and the face (cliffs: sheets, flutes, streaks).
       // Drawn by splat_ground's sTrond on the rock codes (6, 12) when the rock dial is on (?rocks=0 off)
       ['trondSlab', 16.0], ['trondFace', 24.0],
+      ['snowNear', 2.0],   // snow near the eye (WS-488): Poly Haven snow_01, CC0 (Rob Tuytel), 2.0 m - appended, a set's index is its layer
     ],
   };
   // ---- PER TERRAIN-TYPE CODE: the ground's arguments to the fields ---------

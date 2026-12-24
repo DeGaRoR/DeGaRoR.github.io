@@ -690,8 +690,12 @@ function splitRings() {
 // 14 THE ALPINE ROCKS (MOUNTAIN-VEG, the user 22 Nov: "a lot more rocks in the alpine section ... rocks are a bit like trees" and "not to
 // land very easily on mountain tops"): a mix's forest.rockUp [h0, h1, k] multiplies its rocks above the band (and fades the exposed rule);
 // the rocks' own ring registers each landed cell's big rocks as ONE trunk-law hit set (world.treeHits) and drops it with the cell;
-// ?alprocks=0 = neither; the runs ask ?alprocks=1 / =0 outright, so the check holds whichever default a branch ships (the lab: off)
-function alpRing(height, off) {
+// the runs ask ?alprocks=1 / =0 outright, so the check holds whichever default a branch ships (the lab: off).
+// WS-279 (13 Dec, the user's "important", train 5): THE ROCKS ARE SOLID IN THE ORDINARY GAME - a rock standing 0.30 m or more out of the
+// ground is a hit set with or without ?alprocks (which keeps only the alpine multiplication); a low one (its top under 0.30 m) is not;
+// and with the premises there, no rock's FOOTPRINT reaches a stand pad (17 m), its way out (6.5 m each side) or a pavement
+function alpRing(height, off, o) {
+  o = o || {};
   const B = boot(), { THREE, ctx } = B;
   ctx.location = { search: off ? '?alprocks=0' : '?alprocks=1' };   // (MOUNTAIN-VEG 23 Nov: the lab's default is OFF unless ?alprocks=1 - the 'on' runs ask for it, as a player of the lab would)
   // (L40U, A0 1 Dec: green-6 moved 29_obstacles' box footprint onto CORE_MATH (the deterministic trig), defined in 00_registry -
@@ -701,29 +705,52 @@ function alpRing(height, off) {
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const cols = [{ name: 'rocks', kind: 'rock', place: {} }];
   const built = new Map();
-  const treeList = () => cols.map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, 1.2, 0.5], h: 1.2 } }));
-  const treeBuild = (T, key) => { if (built.has(key)) return built.get(key); const g = new THREE.BoxGeometry(1, 1.2, 1); g.translate(0, 0.6, 0);
+  const RH = o.h || 1.2;   // the model's height (14b: a 0.2 m one stays under the law at any size)
+  const treeList = () => cols.map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, RH, 0.5], h: RH } }));
+  const treeBuild = (T, key) => { if (built.has(key)) return built.get(key); const g = new THREE.BoxGeometry(1, RH, 1); g.translate(0, RH / 2, 0);
     const b = { parts: [{ geo: g, mat: new THREE.MeshStandardMaterial({ map: t }) }] }; built.set(key, b); return b; };
   ctx.TREE_PACK = { collections: cols };
   const mix = { species: { rocks: { proportion: 1, exposed: 0.85 } }, forest: { cover: 1, reach: 220, rocks: 20, rockUp: [700, 950, 1.5] } };
   const BIO = { mixAt: () => 'mix', mixOf: () => mix, knobs: () => ({}), edgeOn: false };
   const TH = require('vm').runInContext('TREE_HITS.make()', ctx);   // (a top-level const: visible to the context's scripts, not as ctx's own property)
   const world = { terrainH: () => height, waterH: () => -10, island: null, treeHits: TH };
+  if (o.premises) world.premises = o.premises;
   const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, height + 3, 0); camera.lookAt(0, height, 40); camera.updateMatrixWorld();
   B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const R = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null, layer: 'rocks',
     biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
   R.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0, maxCells: 1e5, rockSplit: 0.1, reach: 120 }); for (let i = 0; i < 4; i++) R.update();
-  let n = 0; R.root.traverse(m => { if (m.isInstancedMesh && m.userData.coverKind === 'rock') n += m.userData.n === undefined ? m.count : m.userData.n; });
-  const sets = TH.keys().filter(k => /^alprocks:/.test(k)).length, cyl = TH.count, alp = R.alp;
-  R.replant(); const after = TH.keys().filter(k => /^alprocks:/.test(k)).length;
-  return { n, sets, cyl, after, alp };
+  let n = 0; const at = [], M4 = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), SC = new THREE.Vector3();
+  R.root.traverse(m => { if (m.isInstancedMesh && m.userData.coverKind === 'rock') { const k = m.userData.n === undefined ? m.count : m.userData.n; n += k;
+    for (let i = 0; i < k; i++) { m.getMatrixAt(i, M4); M4.decompose(P, Q, SC); at.push([P.x, P.z, Math.max(SC.x, SC.z)]); } } });
+  const sets = TH.keys().filter(k => /^rocks0?:/.test(k)).length, cyl = TH.count, alp = R.alp;
+  R.replant(); const after = TH.keys().filter(k => /^rocks0?:/.test(k)).length;
+  return { n, sets, cyl, after, alp, at };
 }
 { let lo = null, hi = null, off = null;
   try { lo = alpRing(0); hi = alpRing(1000); off = alpRing(1000, true); } catch (e) { ok(false, '14 the alpine rocks plant', (e && e.message || String(e)).slice(0, 200)); }
-  if (lo && hi && off) ok(hi.n > 2.5 * lo.n && off.n < 1.2 * lo.n && hi.sets > 0 && hi.cyl > hi.n * 0.5 && hi.after === 0 && off.sets === 0 && hi.alp === true && off.alp === false,
-    '14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither',
-    'rocks low ' + lo.n + ' / high ' + hi.n + ' / high off ' + off.n + '; hit sets ' + hi.sets + ' (' + hi.cyl + ' cylinders), after replant ' + hi.after + ', off ' + off.sets); }
+  if (lo && hi && off) ok(hi.n > 2.5 * lo.n && off.n < 1.2 * lo.n && hi.sets > 0 && hi.cyl > hi.n * 0.5 && hi.after === 0 && off.sets > 0 && off.cyl > off.n * 0.5 && hi.alp === true && off.alp === false,
+    '14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more); each landed cell’s rocks are ONE hit set dropped with the cell, WS-279: with or without ?alprocks',
+    'rocks low ' + lo.n + ' / high ' + hi.n + ' / high off ' + off.n + '; hit sets ' + hi.sets + ' (' + hi.cyl + ' cylinders), after replant ' + hi.after + ', off ' + off.sets + ' (' + off.cyl + ' cylinders)'); }
+// 14b WS-279: a rock whose top stands under 0.30 m (a 0.2 m model buried 0.45: at most 0.2 x 1.42 (sizeVar) x 1.3 (the near
+// cells' grow) x 0.55 = 0.20 m out; a 0.4 m one reached 0.41 m and 17 of its 169 rocks were rightly solid) is no obstacle; the ones above are
+{ let low = null; try { low = alpRing(1000, true, { h: 0.2 }); } catch (e) { ok(false, '14b the low rocks plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (low) ok(low.n > 0 && low.sets === 0 && low.cyl === 0, '14b WS-279: a rock standing under 0.30 m out of the ground is no obstacle', 'rocks ' + low.n + ', hit sets ' + low.sets + ', cylinders ' + low.cyl); }
+// 14c WS-279 (rock_census.js --strips, 13 Dec: ~10 rocks on w3's stand pad, 2 on its way out, 2 over a road): with the premises there,
+// no rock's footprint (half its widest extent x its scale: 0.5 m x s here) reaches the stand's 17 m, its way out's 6.5 m or a pavement
+// (pavedNear with that reach); the rocks elsewhere stand as they did
+{ const ST = { x: 20, z: 30 }, WAY = [[60, 30], [60, -40]], PZ = -60;
+  const prem = { runways: [{ site: { stand: ST, taxiOut: WAY } }], pavedNear: (x, z, m) => Math.abs(z - PZ) < 4 + m ? { d: 4 - Math.abs(z - PZ), id: 'r1', kind: 'road', cls: 'paved' } : null };
+  const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz; let t = ((x - a[0]) * dx + (z - a[1]) * dz) / L2; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
+  let free = null, kept = null; try { free = alpRing(0, true); kept = alpRing(0, true, { premises: prem }); } catch (e) { ok(false, '14c the rocks plant with premises', (e && e.message || String(e)).slice(0, 200)); }
+  if (free && kept) {
+    const L = [[ST.x, ST.z]].concat(WAY);
+    const bad = k => { const R = 0.5 * k[2]; if (Math.hypot(k[0] - ST.x, k[1] - ST.z) < 17 + R) return 'stand'; for (let q = 1; q < L.length; q++) if (segD(k[0], k[1], L[q - 1], L[q]) < 6.5 + R) return 'way';
+      return Math.abs(k[1] - PZ) < 4 + R ? 'paved' : null; };
+    const was = free.at.filter(bad).length, now = kept.at.filter(bad);
+    ok(was > 0 && now.length === 0 && kept.n === free.n - was && kept.sets > 0,
+      '14c WS-279: no rock’s footprint on the stand pad, its way out or a pavement; every other rock where it was',
+      'rocks ' + free.n + ' -> ' + kept.n + ', in the way before ' + was + ', after ' + now.length + (now.length ? ' (' + now.slice(0, 3).map(k => bad(k) + ' ' + k[0].toFixed(1) + ',' + k[1].toFixed(1)).join('; ') + ')' : '')); } }
 // 15 WS-117 (the user 29 Nov: the ferns, the lake borders and the new bushes "do not respond well to terraforming of the runways"
 // and "do not get effectively excluded from polygons with vegetation exclusion"): ctx.vegOut(x, z) - the 'no trees' polygons, the
 // renderer's premTreeEx - keeps the bushes (the edge band's and the rows'), the shaped bushes' cards and the fern (reed_marsh) out,

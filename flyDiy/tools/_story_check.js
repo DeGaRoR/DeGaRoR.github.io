@@ -782,7 +782,11 @@ async function tutorRun() {
   const t1 = TU.T1, roll = t1[t1.length - 1];
   ok(roll.wait === 'flying' && roll.allow === 'rollout', 'T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)', ids('T1'));
   const t2 = TU.T2, w2 = t2.map(s => s.wait).filter(Boolean).join();
-  ok(w2 === 'inHangar,storeOpen,clientOnStand,starterInside' && t2[0].free && t2[0].allow === 'shed' && /parked outside/.test(t2.map(s => s.say).join(' ')) && /INSIDE/.test(t2.map(s => s.say).join(' ')) && !t2[t2.length - 1].wait && t2[t2.length - 1].ack,
+  // WS-551 STORAGE PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the
+  // swap goes through the Load screen and the INSIDE step is out while parked; the storage row below is kept for un-parking
+  if (M.STORY_STORAGE_PARKED) ok(w2 === 'inHangar,loadOpen,clientOnStand' && t2[0].free && t2[0].allow === 'shed' && /parked outside/.test(t2.map(s => s.say).join(' ')) && /Open Load/.test(t2.map(s => s.say).join(' ')) && !t2.some(s => s.id === 'park') && !/Storage/.test(t2.map(s => s.say).join(' ')) && !t2[t2.length - 1].wait && t2[t2.length - 1].ack,
+     'T2 with STORAGE PARKED (WS-551): the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Load, the swap through the Load screen, the OK (no Storage word, no INSIDE step)', ids('T2'));
+  else ok(w2 === 'inHangar,storeOpen,clientOnStand,starterInside' && t2[0].free && t2[0].allow === 'shed' && /parked outside/.test(t2.map(s => s.say).join(' ')) && /INSIDE/.test(t2.map(s => s.say).join(' ')) && !t2[t2.length - 1].wait && t2[t2.length - 1].ack,
      'T2 (v2: THE SWAP), the WWII arrival: the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Storage, the swap, the ultralight into a visible slot, the OK that ends the swap', ids('T2'));
   ok(Array.isArray(TU.T3) && TU.T3.some(s => s.id === 'list'), 'T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)', ids('T3'));
   // TUTORIAL v2: no hire any more (no route): T6 is the one job, no tutor steps
@@ -894,6 +898,22 @@ async function tutorRun() {
   press('tnext'); e = tim();
   ok(/parked outside/.test(e.innerHTML), 'the new contract: the Cub parked outside');
   press('tnext'); e = tim();
+  if (M.STORY_STORAGE_PARKED) {
+  // WS-551 STORAGE PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the
+  // swap through the Load screen, then the OK - the career still runs to its end (A0 23 Dec)
+  ok(/Open Load/.test(e.innerHTML) && /the aeroplane’s name/.test(e.innerHTML) && X.lock().allow === '#fbName, #gLoad' && !held(tgt('#fbName')) && !held(tgt('#gLoad')) && held(tgt('#gSave')) && held(tgt('#gStore')) && held(tgt('#bGo')),
+    'STORAGE PARKED (WS-551): Load - the name menu and its Load the only controls');
+  const fl = P.mkEl('div'); fl.id = 'flWrap'; fl.hidden = false;
+  e = tim();
+  const tile = '#flWrap .flTile[data-k="mine:Client Cub"]', peek = '#flWrap .flPeekActs[data-k="mine:Client Cub"] [data-a="load"]';
+  ok(/Tap the Cub/.test(e.innerHTML) && X.lock().allow.includes(tile) && X.lock().allow.includes(peek) && /\[data-a="fiche"\]/.test(X.lock().deny || ''),
+     "Load open: the swap - the Cub's tile and its Load allowed (not its fiche, its more menu or the close)", X.lock().allow);
+  ok(!held(tgt(tile)) && !held(tgt(peek)) && held(tgt(tile, '#flWrap [data-a="fiche"]')) && held(tgt('#flWrap .flClose')) && held(tgt('#flWrap .flTile[data-k="mine:Rufus"]')),
+     "the Cub's tile and its Load work; its fiche, the close and another aeroplane's tile do not");
+  P.standSet('Client Cub'); fl.hidden = true;
+  e = tim();
+  ok(/the swap/i.test(e.innerHTML) && />OK</.test(e.innerHTML), "the Cub loaded onto the stand: Tim's last T2 words end the swap, with an OK (no INSIDE step while storage is parked)");
+  } else {
   ok(/Open Storage/.test(e.innerHTML) && /the aeroplane’s name/.test(e.innerHTML) && X.lock().allow === '#fbName, #gStore' && !held(tgt('#fbName')) && !held(tgt('#gStore')) && held(tgt('#gSave')) && held(tgt('#bGo')),
     'Storage: the name menu and its Storage button the only controls (#gStore sits in the hidden #edShelf)');
   const store = P.mkEl('div'); store.id = 'hsStore'; store.hidden = false;
@@ -917,6 +937,7 @@ async function tutorRun() {
   P.set(mv.doc);
   e = tim();
   ok(/the swap/i.test(e.innerHTML) && />OK</.test(e.innerHTML), "Rufus inside: Tim's last T2 words end the swap (v2), with an OK");
+  }
   press('tnext'); e = tim();
   ok(/what the client wants/.test(e.innerHTML) && /stTimRows/.test(e.innerHTML), "OK: the swap done, T3 (the build): Tim's words carry the client's checklist", e.className);
   // TUTORIAL v2 THE EXACT BUILD: one step per row, waiting on the plane on the stand, its row lit; the five rows done -> certify

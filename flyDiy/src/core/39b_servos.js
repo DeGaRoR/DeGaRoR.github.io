@@ -57,6 +57,10 @@ const SERVO_GAINS = {
   deMin: -0.30, deMax: 0.35, deWater: 0.70,
   // roll / yaw in the air
   hdgP: 0.7, hdgD: 0.9, bankLim: 0.30, bankSlew: 0.18,
+  // STALL-GUARD (the Archaeopteryx, 23 Dec): the measured angle of attack against the wing's stall (S.aq = alpha / aStall, body
+  // angles, set by the pilot while it is high enough to need it, else 0): past aqBank the bank command comes down (to aqBankMin of
+  // itself at aqZero), past aqPitch the attitude asked is held under the one flown by aqPitchK x the excess (the nose comes down)
+  aqBank: 0.75, aqZero: 0.95, aqBankMin: 0.15, aqPitch: 0.80, aqPitchK: 3.0,
   rollP: 2.0, rollD: 2.0, daMax: 0.30,
   betaK: 0.3, yawDampK: 0.6, yawRateK: 0.8, ariK: 0.35, drAirMax: 0.25,
   // G2080: THE BALL CENTRED - the slip integrated into a standing rudder (the right boot a pilot holds on a climb
@@ -187,7 +191,7 @@ function makeServos(sim, def, opts) {
     th: 0, ph: 0, q: 0, p: 0, pG: 0, e: 0, eA: 0, eR: 0, eRslow: 0, eAR: 0, eARslow: 0,
     beta: 0, V: 0, Vg: 0, vy: 0, onG: 0, accF: 0, vsSlow: 0, out: null,
     // the servos' memory a phase may set
-    thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
+    aq: 0, aSt: 0, thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
     IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
     dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
@@ -281,6 +285,10 @@ function makeServos(sim, def, opts) {
   };
   S.holdPitch = (thC) => {
     const dt = S.dt, th = S.th;
+    // STALL-GUARD: past aqPitch of the stall AoA the attitude asked never stands over the one flown (the Archaeopteryx's climb-out
+    // turn at 1.37 Vs held its climb by the nose: pitch 6 -> 9 deg, the elevator on its 0.35 stop, the wing at 135 % of its
+    // stall AoA, the low wing dropped -19 -> -55 deg in a second, a tail brace broke at 1.5 g)
+    if (S.aq > G.aqPitch && S.aSt > 0) thC = Math.min(thC, th - G.aqPitchK * (S.aq - G.aqPitch) * S.aSt);
     if (!holdWas) S.thCA = th;                // (re-)engage from the current attitude
     holdActive = true;
     const sl = g('pitchCmdSlew') * dt;
@@ -340,6 +348,8 @@ function makeServos(sim, def, opts) {
   // ---- roll / yaw -------------------------------------------------------------
   // the roll servo alone: a bank command in, the aileron and the yaw damper out
   S.rollTo = (phC) => {
+    // STALL-GUARD: near the stall the bank asked comes down (a wing near its stall in a turn drops: the slower inner wing goes first)
+    if (S.aq > G.aqBank) { const cap = Math.abs(phC) * clamp((G.aqZero - S.aq) / (G.aqZero - G.aqBank), G.aqBankMin, 1); phC = clamp(phC, -cap, cap); }
     const bs = g('bankSlew') * S.dt;
     S.phCA += clamp(phC - S.phCA, -bs, bs);
     c.da = clamp(g('rollP') * (S.phCA - S.ph) - g('rollD') * S.p, -G.daMax, G.daMax);

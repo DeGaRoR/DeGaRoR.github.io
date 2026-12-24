@@ -336,16 +336,26 @@ ok(NAMES[0] === 'continental A-65' && NAMES[17] === 'lycoming O-320' && NAMES[18
     // `arch` is the TYPE row in the trunk (G195 §6): picking a layout
     // re-leads the catalogue rather than editing the engine, so it is
     // neither an installation row nor one of the geometry rows below.
-    const extra = [...shown].filter(k => !INSTALL.has(k) && k !== 'arch');
+    // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
+    // the gearbox ratio and the maximum rpm show on a catalogue piston engine too, at its own figures (_cage_eng.js
+    // catRowOf) - those two, and nothing else beside the installation rows
+    const ENG_ROWS = new Set(['gearRatio', 'rpmMax']);
+    const extra = [...shown].filter(k => !INSTALL.has(k) && k !== 'arch' && !ENG_ROWS.has(k));
     ok(extra.length === 0,
-       'a catalogue engine shows installation rows and nothing else' +
+       'a catalogue engine shows installation rows and nothing else (but the gearbox ratio and the maximum rpm)' +
        (extra.length ? ' — ' + extra.join(', ') : ''));
+    ok([...ENG_ROWS].every(k => shown.has(k)),
+       'a catalogue piston engine shows its gearbox ratio and its maximum rpm (ENGINE ROWS, 21 Dec)' +
+       ' — shown: ' + [...ENG_ROWS].filter(k => shown.has(k)).join(', '));
     for (const k of ['exStyle', 'exDrop', 'exOut', 'exAim', 'exOutX', 'exOutY',
                      'exOutZ', 'radX', 'radY', 'radZ', 'radW', 'radH', 'radD',
                      'airbox', 'airStyle', 'genOn', 'mags', 'leads', 'leadR',
                      'starter', 'oilFilter', 'battOn', 'ecuOn',
                      'mount', 'mountGap', 'fuelX', 'thrY'])
       ok(shown.has(k), `a catalogue 912 keeps '${k}'`);
+    // (heads-4, the user 23 Dec: the cylinder plates in the normal menu) a flat catalogue engine offers its plate rows
+    for (const k of ['coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews'])
+      ok(shown.has(k), `a catalogue 912 offers its cylinder plate row '${k}'`);
     // (d) and the block is not on offer
     for (const k of ['bore', 'stroke', 'cyl', 'rpm', 'finN', 'finR', 'rodPos',
                      'twoStroke', 'liquid', 'geared', 'blower', 'boost',

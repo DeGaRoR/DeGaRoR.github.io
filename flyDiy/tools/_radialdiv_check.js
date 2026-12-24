@@ -12,7 +12,8 @@
 //   node tools/_radialdiv_check.js            -> "GATE RADIALDIV: PASS|FAIL"
 //   node tools/_radialdiv_check.js --show     -> the numbers per build
 //   node tools/_radialdiv_check.js --selftest -> negative verification: the dampers put back as built (the old rule)
-//                                               must turn the REST and CONSTRUCTION rows red
+//                                               must turn the REST and CONSTRUCTION rows red; a rudder held through
+//                                               the Cub's hands-off must turn its HANDS OFF row red
 //
 // WHAT IT ASSERTS, per build:
 //   CONSTRUCTION  the flown network inside the integrator's margin: (omega dt)^2 + 2 gamma dt <= GEN_NET_MAX (3.0) at
@@ -22,7 +23,9 @@
 //                 idle (no turn on the spot)
 //   FLIGHT        from HOME's stand to Tamgas Hill (w3), the game's pilot, through the take-off to 60 s after the
 //                 lift-off: finite, never 'sim-diverged', airborne inside 300 s
-//   HANDS OFF     then 20 s with the stick and the rudder centred (elevator and throttle where the pilot left them):
+//   HANDS OFF     from a TRIMMED LEVEL CRUISE (the test card V = VCruise, 4 s steady level at it - PILOT-REDS 23 Dec, its
+//                 own row), then 20 s with the hands off and the trims kept (the 4 s trim means of the elevator, the
+//                 ailerons, the rudder and the throttle, as input.js seed() keeps them):
 //                 finite, the heading moved under HO_TURN (15) deg, released wings level and steady (the Cub flown the same
 //                 way: -4.1 deg; the Mosquitos -1.5; a standard-rate circle is 60)
 // The validated builds' bit-identity under the fix is GEN's / PILOT's business and the HANDOVER's table.
@@ -57,6 +60,7 @@ const BUILDS = {
   lazair:     { file: 'tools/fixtures/test_copies/lazair_user_2026-11-24.json', fly: false, airframe: true },
 };
 const NET_MAX = 3.0, REST_STRAIN = 0.05, REST_TURN = 5, HO_TURN = 15, AIR_BY = 300;
+const TRIM_S = 4, TRIM_VS = 0.1, TRIM_DV = 0.3, TRIM_T = 60, TRIM_WAIT = 300;
 const D = 180 / Math.PI;
 const jolene = () => IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 const bankOf = sim => { const [, yU, zR] = sim.axes(); return Math.atan2(zR[1], yU[1]) * D; };
@@ -104,9 +108,11 @@ function rest(def, thr, airframe) {
   }
   return { turn: +(turn * D).toFixed(2), smax: +smax.toFixed(4) };
 }
+let MUT_DR = 0;
 function flight(def) {
   const W = jolene(), A = id => W.aerodromes.find(x => x.id === id), sim = start(def, W, A('HOME'), false);
   const ap = C.makePilot(sim, def, W, {}); ap.departFrom(A('HOME'), A('w3'), C.siteOf('HOME'));
+  const VC = def.params.ap.VCruise; ap.setCard({ V: VC });    // (the test card: the cruise flown at the model's own speed - TRIM below)
   const R = { phases: [] }; let last = null, lof = null, s;
   for (s = 0; s < (AIR_BY + 70) * 60; s++) {
     ap.update(1 / 60); sim.step(1 / 60);
@@ -119,19 +125,45 @@ function flight(def) {
   R.lof = lof == null ? null : +(lof / 60).toFixed(1); R.t = +(s / 60).toFixed(1);
   R.alt = +sim.cgPos()[1].toFixed(0);
   if (lof != null && R.nan == null && !R.outcome) {
-    // the pilot flies on until it is wings level and its heading steady (|bank| < 2 deg, |yaw rate| < 0.3 deg/s for 3 s,
-    // at most 120 s) - a release in the middle of a turn measures the turn, not the aeroplane
-    let hp = nose(sim), calm = 0, k = 0;
-    for (; k < 120 * 60 && calm < 180; k++) {
+    // PILOT-REDS (23 Dec, A0's order via the Pilot coordinator; REDS' DESIGNSIM d556aeec9): THE HANDS-OFF FLIGHT BEGINS
+    // FROM A TRIMMED LEVEL CRUISE. The release was 'the first 3 s wings level after the climb-out's 60 s': until 4 Nov that
+    // was a cruise, then PILOT-1's circuit of the rules (192baadaf, G3914, train L31c) made the leg after the climb-out the
+    // circuit's - pattern speed, still climbing or settling (the Cub at 25 m/s against its 31.3 VCruise) - and the row
+    // measured a set-up the physics never changed (DESIGNSIM from a trimmed cruise: the Cub's spiral 0.0504 /s vs 0.0457
+    // predicted, the Mosquito stable). Now the pilot has the test card (V = VCruise, set at the start: 43_pilot flies the
+    // DOWNWIND at the cruise speed and the circuit height when a card is set) and the release waits for the trim: every
+    // sample of TRIM_S (4 s) level (|vs| < TRIM_VS), at the card's speed (EAS within TRIM_DV of VCruise), wings level
+    // (|bank| < 2 deg) and the heading steady (|yaw rate| < 0.3 deg/s), inside TRIM_T of the DOWNWIND's start (the leg
+    // reached inside TRIM_WAIT of the climb-out's end). Never reached: its own named FAIL row, never a silent pass
+    let hp = nose(sim), calm = 0, k = 0, kd = null, last = null; const hist = [];
+    for (; k < TRIM_WAIT * 60 && calm < TRIM_S * 60 && (kd == null || k - kd < TRIM_T * 60); k++) {
       ap.update(1 / 60); sim.step(1 / 60);
       if (!finite(sim)) { R.nan = +((s + k) / 60).toFixed(2); return R; }
+      if (kd == null && ap.phase === 'DOWNWIND') kd = k;
+      hist.push({ de: sim.ctl.de || 0, da: sim.ctl.da || 0, dr: sim.ctl.dr || 0, thr: sim.ctl.thr || 0 }); if (hist.length > TRIM_S * 60) hist.shift();
       const h = nose(sim), r = Math.abs(wrap(h - hp)) * 60 * D; hp = h;
-      calm = (Math.abs(bankOf(sim)) < 2 && r < 0.3) ? calm + 1 : 0;
+      const o = sim.out || {}, dv = (o.V > 0 ? o.V : 0) * (o.easK || 1) - VC, vs = sim.cgVel()[1], bk = bankOf(sim);
+      last = { ph: ap.phase, vs: +vs.toFixed(2), dv: +dv.toFixed(2), bank: +bk.toFixed(1), yaw: +r.toFixed(2) };
+      calm = (kd != null && Math.abs(vs) < TRIM_VS && Math.abs(dv) < TRIM_DV && Math.abs(bk) < 2 && r < 0.3) ? calm + 1 : 0;
     }
-    R.steady = calm >= 180;
-    const de = sim.ctl.de, thr = sim.ctl.thr; let turn = 0;
+    R.trimmed = calm >= TRIM_S * 60; R.trimT = kd == null ? null : +((k - kd) / 60).toFixed(1); R.trimAt = last; R.VC = VC;
+    if (!R.trimmed) return R;
+    // PILOT-REDS (23 Dec, A0's call (1) via the Pilot coordinator): HANDS OFF IS THE HANDS LET GO, THE TRIMS KEPT. The user's
+    // question is the aeroplane's spiral stability ("mosquito turns in circle for no obvious reasons"): what it does released
+    // from a trimmed state. DESIGNSIM (REDS d556aeec9) defines that release as every control held at its 4 s trim mean. And
+    // the GAME keeps those trims for the player: src/viewer/input.js seed() (G2480 / WS-162), when the hand takes over in
+    // the air, carries the autopilot's elevator, rudder and aileron as the player's trims (trim = de, trimR = -dr within
+    // +-0.30, trimA = da within +-0.20), and with the hands off the surfaces sit there. Centring the rudder and the ailerons
+    // let go of trims no player loses: the Mosquito, trimmed at 50.4 m/s (dr -0.046 against the radial's torque), turned
+    // -60.9 deg in 20 s with all centred and -4.5 deg with the trims held. So the 20 s hold the trim means of de / da / dr /
+    // thr over the trim's 4 s, clamped as seed() clamps them
+    const mean = q => hist.reduce((a, h) => a + h[q], 0) / Math.max(1, hist.length);
+    const cl = (v, m) => Math.max(-m, Math.min(m, v));
+    const TR = { de: cl(mean('de'), 0.5), da: cl(mean('da'), 0.20), dr: cl(mean('dr'), 0.30), thr: mean('thr') };
+    R.trim = { de: +TR.de.toFixed(3), da: +TR.da.toFixed(3), dr: +TR.dr.toFixed(3), thr: +TR.thr.toFixed(3) };
+    let turn = 0;
     for (let q = 0; q < 20 * 60; q++) {
-      Object.assign(sim.ctl, { de, thr, da: 0, dr: 0 });
+      Object.assign(sim.ctl, { de: TR.de, thr: TR.thr, da: TR.da, dr: TR.dr + MUT_DR });   // (MUT_DR: the selftest's rudder on top of the trim, 0 in the gate)
       sim.step(1 / 60);
       if (!finite(sim)) { R.hoNaN = +(q / 60).toFixed(2); break; }
       const h = nose(sim); turn += wrap(h - hp); hp = h;
@@ -164,6 +196,9 @@ function run(asBuilt, rows) {
     check(F.outcome == null, key + ': FLIGHT not ended by the pilot or the sim', F.outcome);
     check(F.lof != null && F.lof <= AIR_BY, key + ': FLIGHT airborne inside ' + AIR_BY + ' s', F.lof);
     check(F.lof == null || F.t - F.lof >= 59.9, key + ': FLIGHT 60 s after the lift-off', F.lof != null ? (F.t - F.lof).toFixed(1) + ' s' : null);
+    if (F.lof != null && F.nan == null && F.outcome == null)
+      check(F.trimmed, key + ': HANDS OFF from a trimmed level cruise - ' + TRIM_S + ' s steady at VCruise ' + (F.VC != null ? F.VC.toFixed(1) : '-') + ' m/s inside ' + TRIM_T + ' s of the DOWNWIND',
+        F.trimmed ? 'after ' + F.trimT + ' s' : 'never (' + (F.trimT == null ? 'no DOWNWIND in ' + TRIM_WAIT + ' s' : F.trimT + ' s') + ', last ' + JSON.stringify(F.trimAt) + ')');
     if (F.hoTurn != null || F.hoNaN != null) {
       check(F.hoNaN == null, key + ': HANDS OFF finite', F.hoNaN);
       check(F.hoTurn != null && Math.abs(F.hoTurn) < HO_TURN, key + ': HANDS OFF 20 s, the heading moved under ' + HO_TURN + ' deg', F.hoTurn);
@@ -177,6 +212,11 @@ if (SELF) {
   const f = run(true, Object.keys(BUILDS).filter(k => !BUILDS[k].ref));
   const want = Object.keys(BUILDS).filter(k => !BUILDS[k].ref).map(k => [k + ': CONSTRUCTION', k + ': REST']);   // (the Cub has nothing cut)
   const missed = want.filter(([a, b]) => !f.some(x => x.startsWith(a)) || !f.some(x => x.startsWith(b)));
+  // (PILOT-REDS, A0's order) a REAL DIVERGENCE STILL FAILS: the Cub released from its trimmed cruise with 0.15 of rudder
+  // on top of its trim through the 20 s (a yaw the aeroplane does not damp out) - the HANDS OFF heading row must go red
+  MUT_DR = 0.15; const fm = run(false, ['cub']); MUT_DR = 0;
+  if (!fm.some(x => x.startsWith('cub: HANDS OFF 20 s'))) missed.push(['cub: HANDS OFF 20 s', 'a held rudder released from the trim']);
+  if (SHOW) for (const x of fm) console.log('  (red, as it must: the mutant) ' + x);
   if (SHOW) for (const x of f) console.log('  (red, as it must) ' + x);
   console.log('GATE RADIALDIV selftest: ' + (missed.length ? 'MISSED ' + JSON.stringify(missed) : 'CAUGHT (' + f.length + ' reds on the old rule)'));
   process.exit(missed.length ? 1 : 0);

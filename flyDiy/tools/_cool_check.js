@@ -62,6 +62,15 @@ console.log('FACING (genCoolOpen on a hand-made resolved spec)');
   const r0 = C.genCoolOpen(pp, 0), r1 = C.genCoolOpen(pp, 1);
   ok(r3(r0.inA) === 0.06 && r3(r1.inA) === r3(0.5 * (0.02 + 0.03 + 0.004 + 0.012)),
      'a push-pull: the nose as a tractor (' + r3(r0.inA) + '), the rear engine through its own turned scoop and the turned shell, at its unit\'s size (' + r3(r1.inA) + ')');
+  // ENGUNITS E1: a rear engine with its own cowl is cooled by that cowl's openings, one whose own choice is no cowl is bare;
+  // the front engine's are the aeroplane's either way
+  const own = Object.assign({}, pp, { cooling: Object.assign({}, pp.cooling, { units: [{ aft: 0, k: 1, turned: 0 },
+    { aft: 1, k: 1, turned: 0, own: { face: 0.03, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0.04, exit: 0, gills: 0 } }] }) });
+  const o0 = C.genCoolOpen(own, 0), o1 = C.genCoolOpen(own, 1);
+  ok(r3(o0.inA) === 0.06 && r3(o1.inA) === 0.04 && r3(o1.outA) === 0.03, 'an engine with its own cowl: its own openings (' + r3(o1.inA) + ' in, ' + r3(o1.outA) + ' out), the other engine\'s as they were');
+  const bare = Object.assign({}, pp, { cooling: Object.assign({}, pp.cooling, { headsAll: 0.2, headsOut: 0.01, units: [{ aft: 0, k: 1, turned: 0 }, { aft: 1, k: 1, turned: 0, bare: 1 }] }) });
+  const b0 = C.genCoolOpen(bare, 0), b1 = C.genCoolOpen(bare, 1);
+  ok(b0.kind === 'measured' && b1.kind === 'bare' && r3(b1.bareA) === 0.2, 'an engine whose own choice is no cowl: bare, all its heads in the wind, the other cowled');
   const tr = O(Object.assign({}, base, { cooling: Object.assign({}, base.cooling, { scoopRev: 1 }) }));
   ok(r3(tr.inA) === 0.05, 'a tractor with its scoop turned round: it faces aft (' + r3(tr.inA) + ')');
   ok(O(Object.assign({}, base, { cage: { cowlOn: 0 } })).kind === 'bare', 'no cowl: bare');
@@ -319,6 +328,37 @@ console.log('THE NEEDLE (the oil temperature now, display only)');
   ok(C.genCoolOilC(RUF.def.spec, { air: ISA, h: 0, pFrac: 0.75, Veas: 30 }).oilC < 100, 'list:7 Rufus (bare): a normal reading');
   const ck = require('fs').readFileSync(path.join(ROOT, 'src/viewer/cockpit.js'), 'utf8');
   ok(/genCoolOilC\(CK\.coolS/.test(ck), 'the cockpit\'s needle reads it');
+}
+
+// WS-563 (* Engines · heat, filed by A0 23 Dec): THE LOAD DOOR. A headless consumer bakes many cards in one process
+// (heat_real.js, heat_impact.js, the perf study); the drawing layers keep their module state across builds as in the
+// page, so a card baked after another engine's card had its engine-preset starter fire on the difference and its engine
+// preset's cowl drawn over its own rows - the DC-3-alike after the Baron measured its two NACA cowls' face at 0.023 m2 (no
+// lobes, the preset's lid) for its own 0.472. A card bake is a LOAD (_bake_joined -> sceneBuild opts.load -> PAGE.load,
+// as the editor's file doors): the card's face is its own whatever was baked before it.
+console.log('THE LOAD DOOR (WS-563: a card baked after another engine\'s card measures its own cowl)');
+{
+  const BJ = require('./_bake_joined.js');
+  const rd = f => { const j = JSON.parse(require('fs').readFileSync(path.join(ROOT, f), 'utf8')); return j.spec || j; };
+  // (the other engine's card: the C172-alike archetype, its O-360 preset - a committed card; the cloud has no builds/player/)
+  const { D: DS } = BJ.loadPanel(), A172 = DS.ARCHETYPES.find(x => x.key === 'c172');
+  const OTHER = DS.designBake(A172.sel, A172.over), DC3 = rd('builds/candidates/dc3_2026-10.json');
+  const faceOf = r => (r.spec.cooling || {}).face;
+  const ap = r => { const L = r.W.COWL_GEN.apertureList(); return L.length ? L[0].w : 0; };
+  BJ.bakeJoined(OTHER);
+  const a = BJ.bakeJoined(DC3), fa = faceOf(a), wa = ap(a), lobes = a.W.COWL_GEN.P.lobeN, lid = a.W.COWL_GEN.P.lidR;
+  const b = BJ.bakeJoined(DC3), fb = faceOf(b);
+  // the open annulus of its NACA cowl: the face's aperture (cw_apW 0.4007, round) less the spinner (cw_spinR 0.101)
+  const annulus = Math.PI * (0.4007 * 0.4007 - 0.101 * 0.101);
+  ok(fa === fb && Math.abs(fa - annulus) < 0.01 * annulus && Math.abs(wa - 0.4007) < 1e-6 && lobes === 14 && Math.abs(lid - 0.17) < 1e-9,
+     'list:12 DC-3-alike baked after the C172-alike: its NACA cowl\'s face ' + fa + ' m2 = baked again ' + fb + ' = its open annulus ' + r3(annulus) +
+     ' (aperture ' + wa + ', its own 14 lobes and lid ' + lid + ', not the R-1830 preset\'s)');
+  // the old door (a second build as a slider drag) on the same two cards: the row above would see it
+  BJ.bakeJoined(OTHER, { slider: true });
+  const s = BJ.bakeJoined(DC3, { slider: true }), fs0 = faceOf(s);
+  ok(Math.abs(fs0 - fa) > 0.05 * fa, 'the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face ' + fs0 + ' m2 against its own ' + fa + ' - the row above tells them apart');
+  const again = BJ.bakeJoined(OTHER), back = BJ.bakeJoined(DC3);
+  ok(faceOf(back) === fa && faceOf(again) > 0, 'the load door after the old one: the DC-3-alike reads ' + faceOf(back) + ' again (nothing is left behind)');
 }
 console.log(`GATE COOL: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);

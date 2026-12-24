@@ -188,15 +188,16 @@
   // (html.phone, both pages). Nothing of the full game is removed: it is hidden where the Workshop stands. Every key the Workshop
   // can show is in a 'keep' or a 'hide' list - GATE WORKSHOP is red on a new menu row, camera or graphics page placed in neither
   P.WORKSHOP = {
-    menu: { hide: ['contracts', 'map', 'controls', 'dest', 'skipTut', 'dev', 'trailer', 'perfbench'],
+    menu: { hide: ['contracts', 'map', 'controls', 'dest', 'skipTut', 'dev', 'trailer', 'perfbench',
+                   'engines'],   // (ENGUNITS E2's lever per engine, a hand control: the Workshop flies on the autopilot only)
             keep: ['resume', 'shed', 'graphics', 'sound', 'cards', 'main', 'testflight', 'restart', 'camera', 'display', 'log', 'updcheck',
                    'updclean', 'fullscreen', 'gCamera', 'gDisplay', 'gNight', 'gLegend', 'gStudio', 'drive'] },
     cam: { hide: ['tower', 'free'], keep: ['chase', 'cockpit', 'orbit', 'wing'] },   // (the user 22 Dec: the view icon stays - behind / inside)
     gfxPage: { hide: ['ground', 'trees', 'grass', 'plants', 'sky', 'water', 'town'], keep: ['display', 'effects', 'colour', 'ui'] },
     gfxRow: { hide: ['drawDist', 'cabinOut'], keep: [] },
     // the screen's own controls, by selector (why: what it would do, and why not here)
-    dom: [['#gStore', 'storage: inside / outside / long-term places, and a fly that goes to the world'],
-          ['#edHangar', 'the hangar switch: where the planes stand'],
+    // (#gStore, storage, left the table with its button: WS-551 parked storage and took the button out of body.html)
+    dom: [['#edHangar', 'the hangar switch: where the planes stand'],
           ['#edTabWear', 'Wear: the simple material the Workshop draws has no weathering'],
           ['[data-q="time"]', 'the time of day: the studio and the test field have none'],
           ['#flRouteB', 'Route: there is no other strip'], ['#flCondB', 'Conditions: the test field is one fair day'],

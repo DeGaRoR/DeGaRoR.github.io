@@ -191,6 +191,23 @@
     "diff"
    ]
   },
+  "snowNear": {
+   "src": {
+    "diff": [
+     "assets/splat/snowNear/diff_512.jpg"
+    ],
+    "nor": [
+     "assets/splat/snowNear/nor_gl_512.jpg"
+    ],
+    "rough": [
+     "assets/splat/snowNear/rough_512.jpg"
+    ],
+    "height": [
+     "assets/splat/snowNear/height_512.jpg"
+    ]
+   },
+   "cook": true
+  },
   "snowAir": {
    "src": {
     "diff": [
@@ -1355,6 +1372,16 @@
      0.1429,
      0.1262,
      0.0909
+    ]
+   },
+   {
+    "key": "snowNear",
+    "set": "snowNear",
+    "metres": 2.0,
+    "mean": [
+     0.4879,
+     0.4728,
+     0.4657
     ]
    }
   ],

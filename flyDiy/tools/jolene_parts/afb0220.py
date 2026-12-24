@@ -23,8 +23,8 @@
 #                                        (u 330 .. 1330) - Pilot-vetted
 #   gap            -8.25 .. -7.5         0.75 m of graded ground (two strips' boxes must not overlap: issues())
 #   CENTRAL BAND   -7.5 .. +7.5          w2 itself, 15 m of the old concrete (fieldPatch: wid 45 -> 15, falloff 60 -> 8),
-#                                        crumbled to dirt but a CLEAN CORE 3-5 m down the middle (the user's choice, 13 Nov)
-#   playground     +7.5 .. ~55           a soft-mud floor, heaved slabs, wrecks, the blowdown, the pond
+#                                        in its own worn look, edge to edge (WS-389, 19 Dec 2026: no pieces laid over it)
+#   playground     +7.5 .. ~55           a soft-mud floor, wrecks, the blowdown, the pond
 #   west scrub     42 .. 58              (overlapping the playground's outer edge: the fence line stands in it)
 #   west forest    58 .. 100
 # Nothing over 0.5 m tall stands inside |v| < 18 (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare); the
@@ -86,16 +86,6 @@ def blob(u, v, ru, rv, s, n=14, rough=0.28, rot=0.0):
     return pts
 
 
-def rect(u, v, lu, lv, rot=0.0):
-    """a rectangle lu (along) x lv (across) round (u, v), turned `rot` off the strip's grid"""
-    c, s = math.cos(rot), math.sin(rot)
-    out = []
-    for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        du, dv = a * lu / 2, b * lv / 2
-        out.append(list(P(u + du * c - dv * s, v + du * s + dv * c)))
-    return out
-
-
 def area(i, poly, **props):
     return {'id': PREFIX + 'a_' + i, 'poly': poly, 'props': props}
 
@@ -149,42 +139,11 @@ WOOD = {'mode': 'new', 'density': 190, 'under': 3, 'cover': 1, 'species': dict({
 
 AREAS, OBJ = [], []
 
-# ---- 1. THE GROUND: the old band crumbled into dirt, a clean concrete core, mud on the sides --------------------------
-# THE USER (13 Nov ~19:00 via A0, choosing this variant): "the CLEAN concrete part narrower: between 3 and 5 metres, so you
-# can put the wheels, not much more. The rest of the old band crumbles into dirt/moss with the gradual transitions", and MUD
-# from SNOW-MUD (claude/snow-mud-surfaces: looks 'mud' firm / 'softmud' soft) on the sides.
-# HOW: w2 stays the 15 m strip of old concrete (its record, its aerodrome, its contracts and gear rules unchanged) and is
-# dressed in three layers over it:
-#   CRUMBLE  one dirt polygon over the whole old band (|v| <= ~9, its outer edge wandering out over the sides' mud): a soft
-#            look, its torn edge ~8 m (PAVE_SIDE_SOFT) - the band's own straight edge never shows
-#   CORE     the clean concrete on top, a 'worn' polygon down the centreline whose half width wanders 1.5..2.5 m (3-5 m across,
-#            GATE AFB0220 holds it): a paved polygon's edge is the crisp chipped one (edgeChip), so the core keeps its width
-#            where a soft edge's noise would close it - the wheels' strip
-#   REMNANTS broken slabs of the old concrete showing through the dirt either side of the core (small 'worn' polygons, off
-#            the grid): the band does not end at the core's edge, it breaks up toward the sides
-# The paved polygons feel PAVED and the crumble GRAVEL (a look's surface, its z over the strip's): the wheels feel the core
-CORE_HW = lambda u: 2.0 + wob(u / 260, 120, 0.5)          # 1.5 .. 2.5 m: the core 3..5 m across
-# SEGMENTS, NOT ONE LONG POLYGON: pavement.js polyGeometry lays a WORLD-axis 2 m grid over a polygon's whole bounding box and
-# draws every cell of it - a 1.7 km polygon lying diagonal (02/20 runs at 23 deg off north) is a 720 x 1560 m box, ~570 k
-# triangles, nearly all outside it (GATE TERRAINMATCH's HOME count went 1.43 M -> 5.4 M). So both are cut every 36 m (two of the
-# concrete's 18 m slabs: the core's segment ends read as its joints), overlapping 4 m so the crumble's torn ends never leave a gap
-SEG, LAP = 36.0, 4.0
-def segs(u0, u1):
-    n = int(math.ceil((u1 - u0) / SEG))
-    return [(u0 + (u1 - u0) * k / n - (LAP / 2 if k else 0), u0 + (u1 - u0) * (k + 1) / n + (LAP / 2 if k + 1 < n else 0)) for k in range(n)]
-for k, (a0, a1) in enumerate(segs(2, LEN - 60)):
-    AREAS.append(area('crumble%d' % k, band_poly(a0, a1, lambda u: -10.0 + wob(u / 170, 121, 0.2), lambda u: 10.0 + wob(u / 190, 122, 0.2), step=6),
-                      draw={'look': 'dirt', 'band': 0.5, 'z': 2, 'yaw': HDG}))
-for k, (a0, a1) in enumerate(segs(0, LEN - 40)):
-    AREAS.append(area('core%d' % k, band_poly(a0, a1, lambda u: -CORE_HW(u), lambda u: CORE_HW(u), step=6),
-                      draw={'look': 'worn', 'band': 0, 'z': 3, 'yaw': HDG}))
-for k in range(26):
-    u = 40 + k * 63 + h01(k, 130) * 40
-    if u > LEN - 70: break
-    side = 1 if h01(k, 131) < 0.5 else -1
-    v = side * (3.4 + 3.6 * h01(k, 132))                    # either side of the core, inside the old band
-    lu, lv = 2.5 + 5.0 * h01(k, 133), 1.8 + 2.4 * h01(k, 134)
-    AREAS.append(area('remnant%d' % k, rect(u, v, lu, lv, (h01(k, 135) - 0.5) * 0.5), draw={'look': 'worn', 'band': 0, 'z': 3, 'yaw': round(HDG + (h01(k, 135) - 0.5) * 0.5, 4)}))
+# ---- 1. THE GROUND: the strip's own worn concrete, mud on the sides ----------------------------------------------------
+# WS-389 (the user 19 Dec 2026: "Redo 02/20 anyways, so we can rule that out"; of the field: "That strip has been build not using
+# the editor, so it may have exotic setup that is costly"): 02/20 is drawn as the user's own strips are, ONE runway in the 'worn'
+# look from its record. The 130 hand-cut pavement pieces laid over and beside it on 13 Nov are gone: the crumble (48 dirt
+# segments), the clean core (48 worn), the remnants (26) and the heaved slabs (8, each with its own step in the ground).
 # THE SIDES, MUD: the west playground's floor soft mud (the wheels go in: a crash playground's ground) from the old band's edge
 # out to 18-30 m; the east verges where the lane is not firm mud - stopping 60 m short of the lane's ends, whose overruns are
 # the ground as it lies (GATE TERRAINMATCH: a mud polygon over the lane's falloff crease drew 5.2 mm off at p95)
@@ -194,15 +153,6 @@ AREAS.append(area('east_verge_n', band_poly(40, LANE_U0 - 60, lambda u: -21.0 + 
                   draw={'set': 'mud', 'fade': 5, 'z': 1}, wheels={'surface': 11}))
 AREAS.append(area('east_verge_s', band_poly(LANE_U1 + 60, 1660, lambda u: -22.0 + wob(u / 130, 10, 4.0), lambda u: -7.0 + wob(u / 95, 11, 1.0)),
                   draw={'set': 'mud', 'fade': 5, 'z': 1}, wheels={'surface': 11}))
-
-# ---- 2. THE HEAVED SLABS: frost has lifted the old concrete in blocks (u 330-430, v 14-34) --------------------------
-# Each a `raise` of 0.25-0.55 m with a 0.4 m feather - a step in the ground itself, which the wheels and the gear's
-# damage meet as they meet any ground - wearing the cracked concrete, turned off the strip's grid as the frost left it.
-for k, (u, v, lu, lv, dh, rot) in enumerate([(338, 16, 6.0, 5.0, 0.30, 0.10), (346, 23, 5.5, 5.0, 0.45, -0.18), (358, 17, 6.0, 4.5, 0.25, 0.22),
-                                             (371, 30, 5.0, 5.5, 0.55, 0.30), (384, 21, 6.0, 5.0, 0.35, -0.08), (397, 27, 5.5, 4.5, 0.50, 0.15),
-                                             (412, 18, 6.0, 5.0, 0.28, -0.25), (424, 32, 5.0, 5.0, 0.40, 0.05)]):
-    AREAS.append(area('slab%d' % k, rect(u, v, lu, lv, rot), terraform={'kind': 'raise', 'dh': dh, 'falloff': 0.4, 'abs': False, 'order': 0},
-                      draw={'look': 'worn', 'band': 0, 'z': 3, 'yaw': round(HDG + rot, 4)}))
 
 # ---- 3. THE SIDE TRACKS (the satellite view's): dirt paths off the strip into the scrub, a clearing at each end -----
 for k, (u, rc) in enumerate([(640, 11.0), (1120, 9.0)]):
@@ -305,9 +255,11 @@ RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE
             'micro': {'chaos': 0.55, 'seed': 20}}]
 
 # ---- 8. w2 ITSELF (the user's entry): applied by the splice as a fieldPatch, never a part entry ---------------------
+# the border stones out to 25 m (pav.stoneW) and thinning out (stoneThin 2), the band itself - the mown grass - left at 1.5 m: the user 20 Dec, having seen the rebuilt strip - "new runway
+# 2/20 looking good enough. The 'border' or 'the band' should be set to 25 meters, so the rocks disperse more naturally around the runway"
 W2_PATCH = {'wid': BAND_W, 'band': 1.5, 'falloff': 8,
             # the old concrete at its worst: cracks everywhere, moss over it, patched, the paint nearly gone, damp
-            'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6},
+            'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6, 'stoneW': 25, 'stoneThin': 2},
             # THE BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: 02/20 two dots = chaos 0.4)
             # the user's AFB (39) save (12 Dec): rougher, with puddles - chaos 0.4 -> 0.6, ruts 0, puddles 0.7
             'micro': {'chaos': 0.6, 'seed': 2, 'ruts': 0, 'puddles': 0.7},

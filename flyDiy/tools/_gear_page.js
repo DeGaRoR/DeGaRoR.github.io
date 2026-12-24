@@ -60,6 +60,13 @@ const DEF = {
   // up the leg, the axle ahead of the fitting, the static deflection at gross (the strut's charge), the leg's fairing
   // chord, the fitting round the body. Every row is ABSENT AT ITS DEFAULT (_cage_gen CAGE_DEFAULT_ABSENT): no saved
   // build gains a key
+  // ANGLED-LEG (WS-482, the user 22 Dec: "This angled leg should be considered the leg and be a new option in the leg
+  // types, with settings for the length of both section before and after the angle. Then the whole assembly moves"):
+  // the mains' leg 5 - an inner section from the root on the body's side out to a bend, an outer section from the bend
+  // down to the axle, one rigid piece; the angle between them and the inner section's lean from level; the outer
+  // section's suspension (0 a telescopic oleo inside it - the one kind for now; the retract week's blade and rotating
+  // kinds slot in here, WS-483). Every row ABSENT AT ITS DEFAULT (_cage_gen CAGE_DEFAULT_ABSENT, the core's GEN_LEVER_ROW_OFF)
+  agIn: 0.40, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0,
   lvArm: 0.400, lvAng: 62, lvComp: 12, lvTop: 0.72, lvReach: 0.45, lvStat: 0.070, lvLegW: 0.090, lvRootAng: 80, lvBoot: 0, lvJoint: 0,
   // the tailwheel assembly
   twR: 0.10, twSpringLen: 0.52, twSpringDrop: 0.30, twSpringW: 0.052,
@@ -132,6 +139,16 @@ const LEG_ROWS = {
     ['lvBoot', 'leg fairing shape', 0, 2, 1, ['trailing (Wilga)', 'tapered', 'flared']],
     ['lvJoint', 'leg fairing root', 0, 2, 1, ['plain', 'fitted to the body, riveted strip', 'fitted to the body, no strip']],   // (the user, 10 Nov: "trailing should be the default")
   ],
+  // ANGLED-LEG (WS-482, the mains only: the third wheel's row stops at 3): the sections' lengths and their angle SET the
+  // wheel's place - the half track follows (the station's s1X is written by the gear layer), the drop stays the ride height
+  5: [
+    ['agIn', 'inner section (root to bend)', 0.05, 1.20, 0.001],
+    ['agOut', 'outer section (bend to axle)', 0.10, 1.50, 0.001],
+    ['agBend', 'angle between the sections (90 an L)', 60, 170, 0.5],
+    ['agTilt', 'inner section lean (deg above level)', -30, 45, 0.5],
+    // (agSusp, the outer section's suspension, is a field with one kind - the oleo - and no row until the retract week
+    // gives it a second kind, WS-483: a one-value slider is no control)
+  ],
   3: [
     ['twSpringLen', 'spring length', 0.20, 1.00, 0.01],
     // DC3-EDITABLE: a spring tip a little above its fitting (the DC-3's -0.025), a long castor's drop and trail (its 0.42)
@@ -161,7 +178,7 @@ for (const rows of Object.values(LEG_ROWS))
 for (let i = 1; i <= 2; i++)
   for (const k of LEG_KEYS) DEF['s' + i + '_' + k] = DEF[k];
 
-const LEGS = ['beam', 'link', 'oleo', 'tailwheel', 'trailing-link (Wilga type)'];   // (WILGA-GEAR: 4, the mains' row only)
+const LEGS = ['beam', 'link', 'oleo', 'tailwheel', 'trailing-link (Wilga type)', 'angled leg (bent, one piece)'];   // (WILGA-GEAR: 4, ANGLED-LEG: 5, the mains' row only)
 // G3575 (DC3-2, the user 26 Oct: "do the swivelling tailwheel ... if no one uses castor, you may ... replace it with your full
 // swivel mechanics"): 'castor' was the picture's only (every third wheel flew linked); its slot is now the FULL SWIVEL
 // wheel, the one of the three the physics reads (_cage_join gear.twSwivel) - no saved build carried it

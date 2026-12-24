@@ -48,7 +48,11 @@ const KTX2 = (() => {
   const dim = (w, sk) => ((sk === undefined ? skip() : sk) && w >= SKIP_MIN ? w >> 1 : w);
   const EXTS = ['EXT_texture_compression_bptc', 'WEBGL_compressed_texture_s3tc', 'WEBGL_compressed_texture_astc', 'WEBGL_compressed_texture_etc'];
   let loader = null, pending = null;
+  // the families that have twins only where the memory savings are on (PERF-MEM, MEM_TRIAL('tex')): the prop loader asks the table for every picture, so a new family would
+  // go live by its rows alone
+  const TRIAL = ['animals'];
   function off(family) {
+    if (family && TRIAL.includes(family) && !(typeof MEM_TRIAL === 'function' && MEM_TRIAL('tex'))) return 'the memory savings are off (?mem=tex)';
     if (typeof window === 'undefined') return 'no window';
     const q = (typeof location !== 'undefined' && location.search) || '';
     if (/[?&]ktx2=0(?:&|$)/.test(q)) return 'ktx2=0';
@@ -111,8 +115,8 @@ const KTX2 = (() => {
   // url; the bytes are transferred to a worker, so a second parse of the same fetch would find them gone). A failure is
   // not kept: the next ask tries again.
   const LOADS = new Map();
-  function load(url, family) {
-    const sk = skip(), key = sk ? url + '|skip' : url;   // (G1230: a budget changed in flight transcodes anew at its own size)
+  function load(url, family, sk0) {   // (sk0: the caller's own skip - PERF-MEM's swaps keep the picture's size on every preset)
+    const sk = sk0 !== undefined ? sk0 : TRIAL.includes(family) ? 0 : skip(), key = sk ? url + '|skip' : url;   // (G1230: a budget changed in flight transcodes anew at its own size)
     let p = LOADS.get(key);
     if (p) return p;
     p = (typeof ASSET_FETCH === 'function' ? ASSET_FETCH(url) : Promise.reject(new Error('ktx2: no ASSET_FETCH'))).then(b => parse(b, family, sk));
@@ -123,3 +127,57 @@ const KTX2 = (() => {
   return { off, parse, load, ready, skip, dim, stats: () => Object.assign({}, stats, { off: off() }), _stats: stats };
 })();
 if (typeof window !== 'undefined') window.KTX2 = KTX2;
+
+// PERF-MEM (19 Dec 2026; MEM_TRIAL('tex'), assets.js: by the preset, ?mem= the rig): THE BUILDINGS', THE SHEDS' AND THE TREES' SOLID PICTURES, COMPRESSED.
+// Ten loaders make `new THREE.Texture(img)` and say needsUpdate when the picture lands; those pictures sit raw on the
+// card (4 bytes a texel, 5.6 MB for a 1024). One place instead of ten: the needsUpdate door itself. A texture whose image is
+// a shipped picture with a twin in a family of FAMS goes on as it always did - the raw picture is there at once, so no bake
+// and no first frame ever meets an empty one - and when the twin has been transcoded (the workers) the texture is swapped
+// to it: the same object, the raw copy freed. Most are swapped before they are drawn and never go up raw at all.
+// - flipY: these textures keep three's default (the picture is turned over as it goes up), which a compressed one cannot:
+//   their twins are encoded turned over ('|f' in the table, tools/ktx2_twins.js).
+// - the picture stays reachable for who reads its texels (the town's stacks, the mean colours): TEX_IMAGE(t).
+// - ONE COPY A PICTURE: every generator makes its own texture of the same Image, and three keeps one copy a SOURCE: the
+//   textures of one picture share one (twin or raw). Same wrap, filter and anisotropy = one copy on the card.
+// A twin that fails leaves the raw picture. ?mem=share: the sharing alone.
+function TEX_IMAGE(t) { return (t && t.userData && t.userData.rawImage) || (t && t.image) || null; }
+if (typeof window !== 'undefined') window.TEX_IMAGE = TEX_IMAGE;
+(() => {
+  if (typeof window === 'undefined' || typeof THREE === 'undefined' || !THREE.Texture || !THREE.Source || typeof MEM_TRIAL !== 'function' || typeof HTMLImageElement === 'undefined') return;
+  const FAMS = ['house', 'walls', 'floor', 'trees', 'animals'];
+  const P = THREE.Texture.prototype, D = Object.getOwnPropertyDescriptor(P, 'needsUpdate');
+  const S = { swapped: 0, wereRaw: 0, waiting: 0, failed: 0, shared: 0, savedMB: 0, off: null, raw: {} };   // (raw: the pictures of 512 and over that stay raw, MB a piece)
+  window.KTX2.mem = S;
+  const RAW = new WeakMap(), TWIN = new Map(), MB = (w, h) => w * h * 16 / 3 / 1e6;
+  const twinOf = t => {
+    const src = t.image.currentSrc || t.image.src || '', i = src.indexOf('media/tex/'); if (i < 0 || typeof KTX2_TWINS !== 'function') return null;
+    const rel = src.slice(i).split(/[?#]/)[0], f = t.flipY ? '|f' : '';
+    for (const k of t.colorSpace === THREE.SRGBColorSpace ? ['color'] : ['normal', 'data']) { const r = KTX2_TWINS(rel, k + f); if (r && FAMS.includes(r.fam)) return r; }
+    return null;
+  };
+  const raw = t => {   // the texture's own way, on the picture's one source
+    const s = RAW.get(t.image);
+    if (s && s !== t.source) { t.source = s; t.version++; S.shared++; } else { RAW.set(t.image, t.source); D.set.call(t, true); }
+  };
+  Object.defineProperty(P, 'needsUpdate', { configurable: true, enumerable: D.enumerable, get: D.get, set(v) {
+    const img = this.image;
+    if (v !== true || !(img instanceof HTMLImageElement) || !img.naturalWidth || (this.mipmaps && this.mipmaps.length)) return D.set.call(this, v);
+    const twins = MEM_TRIAL('tex'); if (!twins && !MEM_TRIAL('share')) return D.set.call(this, v);   // (by the preset, known once gfx_settings.js ran)
+    raw(this);
+    if (!twins || this.userData.twinAsked) return;
+    const tw = twinOf(this), why = tw ? KTX2.off(tw.fam) : null;
+    if (!tw || why) { if (why) S.off = why; if (Math.max(img.naturalWidth, img.naturalHeight) >= 512) S.raw[(img.currentSrc || img.src).split('/').slice(-2).join('/') + (this.flipY ? '|f' : '')] = +MB(img.naturalWidth, img.naturalHeight).toFixed(1); return; }
+    this.userData.twinAsked = true; S.waiting++;
+    const B = window.BOOT; if (B && B.expect) B.expect('propTex', 1);
+    const done = () => { S.waiting--; if (B && B.landed) B.landed('propTex', true); };
+    KTX2.load(tw.url, tw.fam, 0).then(r => {
+      if (this.image !== img) return done();   // (its owner gave it another picture meanwhile)
+      let s = TWIN.get(tw.url); if (!s) { s = new THREE.Source({ width: r.width, height: r.height }); s.needsUpdate = true; TWIN.set(tw.url, s); S.savedMB += MB(r.width, r.height) * 0.75; } else S.shared++;
+      this.dispose();   // the raw copy, if it went up (three counts who wears it)
+      this.userData.rawImage = img; this.userData.ktx2 = tw.url;
+      this.source = s; this.isCompressedTexture = true; this.mipmaps = r.mipmaps; this.format = r.format; this.type = r.type;
+      this.generateMipmaps = false; this.minFilter = r.mipmaps.length > 1 ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+      this.version++; S.swapped++; done();
+    }).catch(() => { S.failed++; done(); });
+  } });
+})();

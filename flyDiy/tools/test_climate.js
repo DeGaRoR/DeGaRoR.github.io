@@ -758,9 +758,17 @@ console.log('14. the sources');
   // at all - measured, gated (section 9 above) and dead to a player, with a preset
   // LABELLED "light breeze" that set no breeze. These are the physics the chantier exists
   // for; if a rich term gains a spec key it gains a row here in the same commit.
-  for (const k of ['terrain', 'thermals', 'breeze', 'gust']) {
-    yes(wu.indexOf('setWind({ ' + k + ':') >= 0,
-        'the WEATHER panel can set ' + k + ' - a declared term with no control is unreachable');
+  // WX-MENU (23 Dec): the panel's rows are one table (WEATHER_UI.SLIDERS) written through one patch (patchOf), so the
+  // control is proved by moving it: some row, set off its default, must change that wind term in the day's patch
+  {
+    const vmW = require('vm'), boxW = { console };
+    vmW.createContext(boxW); vmW.runInContext(wu, boxW);
+    const WU = boxW.WEATHER_UI;
+    for (const k of ['terrain', 'thermals', 'breeze', 'gust']) {
+      const base = WU.patchOf({}, 0).wind || {};
+      const row = (WU.SLIDERS || []).find(r => r.hi != null && ((WU.patchOf({ [r.k]: r.hi }, 0).wind || {})[k] || 0) !== (base[k] || 0));
+      yes(!!row, 'the WEATHER panel can set ' + k + (row ? ' (row ' + row.label + ')' : '') + ' - a declared term with no control is unreachable');
+    }
   }
   const dc = vw('day_clock.js');
   yes(/weatherFromUrl/.test(dc) && /wind=/.test(dc) && /storm=/.test(dc), 'day_clock.js parses ?wind= and ?storm=');

@@ -251,6 +251,9 @@ const SHAPES = [
   // T2.2: the drawn windows' panes exist only when a row draws (the knife
   // runs in cageSheet, so this shape goes through the sheet itself below)
   ['drawn windows', { paxWinN: 2, win2N: 1, win2Z: -0.9, win2Y: 0.3 }, 'sheet'],
+  // WS-006: the round body (G3510) with an open pilot pit (G3511) - its front section is a zone of its own ('front'),
+  // and the open pit's coaming / decking sections exist only here
+  ['round body, open pit', { aeroNose: 1, cpOpen: 1 }],
 ];
 // THE BUILD IS THE EDITOR'S BUILD, subdivision included. _cage_ui.js
 // SUBDIVIDES FIRST and runs the crease passes on the refined mesh, and that
@@ -738,7 +741,25 @@ function checkNoDeadEnds(P) {
   ok = check(DISC.size > 20, 'too few discriminators to be a real sweep',
              String(DISC.size)) && ok;
 
-  const doors = [], dead = [];
+  // ENGUNITS E2: A SWITCH A BUTTON TURNS. The engine list is opened by "Add an engine" (_cage_parts.js unitAdd), not by a row,
+  // and left by an engine tile (unitsClear): both are done here, on this plane, and only a key they really move is excused.
+  // unitKind / unitCount are no switches but what a unit's panel is told of its unit (unitP): no row, never saved
+  const byButton = (() => {
+    const on = new Set(), A = Object.assign({}, PLANE);
+    if (!P.unitAdd || !P.unitsClear || !P.unitP) return on;
+    // ...and only while the panel has the button (REDS, 20 Dec; P.editorSrc: the selftest's planted panel without it)
+    const ed = P.editorSrc != null ? P.editorSrc : require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'editor.js'), 'utf8');
+    if (!/^\s*btn\('edUnitAdd', [^\n]*PT\.unitAdd\(P,/m.test(ed)) return on;
+    const n = P.engUnitsOf(A).length;
+    P.unitAdd(A, { semi: 5, R: 0.9, half: 0.5 });
+    if (+A.engFree === 2 && P.engUnitsOf(A).length === n + 1) {
+      const V = P.unitP(A, P.engUnitsOf(A)[n].n), B = P.unitsClear(Object.assign({}, A));
+      if (!+B.engFree) on.add('engFree');
+      for (const k of ['unitKind', 'unitCount']) if (V[k] != null && A[k] === undefined && !PANELROWS.has(k)) on.add(k);
+    }
+    return on;
+  })();
+  const doors = [], dead = [], BRAKE_CTL_PENDING = new Set(['brkCtl', 'brkLine']);
   for (const expert of [false, true]) {
     for (const S of DISC) {
       // G2760: a ruled (HIDDEN) row is no switch at all; and with expert rows
@@ -746,6 +767,11 @@ function checkNoDeadEnds(P) {
       // is reached by the expert pill, which is always on the panel — the
       // expert pass below holds it to both traps like any other switch
       if (isHiddenRow(S) || (!expert && isExpertRow(S))) continue;
+      // WS-240 option b (A0 7 Dec: "no brake control on master doing nothing"): the brake CONTROL and LINE rows wait for
+      // the core (GEAR_PAGE.brakeModel(): GEN_BRAKES.sailplane.ctl) - withheld on purpose, not a dead end. They became
+      // discriminators when the cockpit's hand brake / park rows (WS-494/497, 22 Dec) read GEAR_GEN.brakeModel(P), which
+      // reads both keys. Only while the gear page withholds them: once the core lands, both traps hold them again
+      if (BRAKE_CTL_PENDING.has(S) && W.GEAR_PAGE && W.GEAR_PAGE.brakeModel && !W.GEAR_PAGE.brakeModel()) continue;
       if (reach(S, PLANE, expert)) {
         for (let v = 0; v <= 3; v++) {
           const St = Object.assign({}, PLANE); St[S] = v;
@@ -761,7 +787,7 @@ function checkNoDeadEnds(P) {
             if (reach(S, St, expert)) rescued = true;
           }
         }
-        if (!rescued) dead.push(S);
+        if (!rescued && !byButton.has(S)) dead.push(S);
       }
     }
   }
@@ -983,6 +1009,9 @@ if (process.argv.includes('--selftest')) {
         P.partByKey.fuselage.sections.filter(x => x !== 'body');
       P.partByKey.joints.sections = P.partByKey.joints.sections.concat('body');
       return fn(P, checkZones); }],
+    ['the "Add engine" button gone from the panel',
+     fn => fn(Object.assign({}, PARTS, { editorSrc: require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'editor.js'), 'utf8')
+       .replace(/^\s*btn\('edUnitAdd'.*$/m, '') }), checkNoDeadEnds)],
   ];
   let bad = 0;
   for (const [name, run] of cases) {

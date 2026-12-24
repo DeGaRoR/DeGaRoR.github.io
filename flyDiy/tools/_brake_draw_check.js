@@ -217,9 +217,16 @@ function cageChecks() {
       const U = units[u] || (units[u] = { mats: new Map(), tris: 0, meshes: [] });
       U.mats.set(o.material, (U.mats.get(o.material) || 0) + 1); U.tris += triOf(o); U.meshes.push(o); });
     const pedOf = o => { let a = o; while (a && a !== crew) { if (/^edCtl_pedal/.test(a.name)) return a.name; a = a.parent; } return null; };
+    // WS-494 (the user 22 Dec, the cockpit study: a control only with its counterpart): THE PARKING BRAKE KNOB comes WITH
+    // the brakes now (before it hung under every dash, braked or not), so the build without brakes lacks its three
+    // meshes (the bracket in its shift group, the rod and the T under edCtl_brake). It is counted apart: the cabin's
+    // other brake parts still go in the cabin's own bags (crewStatic, unchanged rule), and the knob is checked below
+    const parkOf = o => { for (let a = o; a && a !== crew; a = a.parent) if (a.name === 'edCtl_brake') return true;
+      return !!(o.parent && o.parent.children.some(c => c.name === 'edCtl_brake')); };
+    let crewPark = 0, crewParkTris = 0;
     if (crew) crew.traverse(o => { if (!o.isMesh) return; const t = triOf(o); crewTris += t; const p = pedOf(o);
-      if (p) { const C = crewMove[p] || (crewMove[p] = { n: 0, tris: 0 }); C.n++; C.tris += t; } else crewStatic++; });
-    return { r, units, crewMove, crewStatic, crewTris, errors: r.errors };
+      if (p) { const C = crewMove[p] || (crewMove[p] = { n: 0, tris: 0 }); C.n++; C.tris += t; } else if (parkOf(o)) { crewPark++; crewParkTris += t; } else crewStatic++; });
+    return { r, units, crewMove, crewStatic, crewPark, crewParkTris, crewTris, errors: r.errors };
   };
   for (const [label, file, over, ctl, kind] of CARDS) {
     // (through the load door, as the game loads the card: GATE JOINPARITY "no tool flies a validated build raw")
@@ -265,7 +272,10 @@ function cageChecks() {
     const pedSame = peds.every(p => pedA[p] && pedA[p].n === pedB[p].n && pedA[p].tris === pedB[p].tris);
     // (a crew build makes its materials afresh: its draws are counted, its meshes - each bag one mesh, one material)
     check(A.crewStatic === B.crewStatic, `${label}: the cabin's brake parts in the cabin's own bags (${A.crewStatic} static meshes, ${B.crewStatic} without brakes: no new draw)`);
-    const grew = A.crewTris - B.crewTris;
+    const parkA = !!(W.CAGE_CREW_PARK && W.CAGE_CREW_PARK(A.r.P)), parkB = !!(W.CAGE_CREW_PARK && W.CAGE_CREW_PARK(B.r.P));
+    check(W.CAGE_CREW_PARK && parkA === (kind !== 'sail') && !parkB && A.crewPark === (parkA ? 3 : 0) && B.crewPark === 0,
+      `${label}: the parking brake knob with the brakes only (WS-494: ${A.crewPark} meshes braked, ${B.crewPark} without brakes)`);
+    const grew = (A.crewTris - A.crewParkTris) - (B.crewTris - B.crewParkTris);   // (the knob apart, as before WS-494 when both had it)
     if (ctl === 'toe') check(pedGrow, `${label}: toe brakes - a master cylinder on each of ${peds.length} pedals, the pedals' meshes unchanged in number (` + peds.map(p => p.slice(6) + ' ' + (pedA[p] ? pedA[p].n + '/' + pedA[p].tris : '-') + ' vs ' + pedB[p].n + '/' + pedB[p].tris).join(', ') + ')');
     else if (ctl === 'sail') check(pedSame && grew > 60, `${label}: the airbrake handle's link to the wheel's drum (${grew} triangles), the pedals untouched`);
     else check(pedSame && grew > 150, `${label}: ${ctl} brake${ctl === 'heel' ? 's' : ' lever'} in the cabin (${grew} triangles), the pedals untouched`);

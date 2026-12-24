@@ -60,7 +60,8 @@ function makeDom() {
 async function flow(fleetSrc) {
   const bad = [], t = (ok, what) => { if (!ok) bad.push(what); };
   const doc = makeDom(), store = new Map(), winOn = {};
-  const calls = { hold: [], fleet: 0, load: [], sell: [], del: [], home: [], buy: [], listed: [], cand: [], show: [], veh: [] };
+  let extra = [], unsavedNow = false;
+  const calls = { drawOpen: [], hold: [], fleet: 0, load: [], sell: [], del: [], home: [], buy: [], listed: [], cand: [], show: [], veh: [] };
   let sellAnswer = { ok: false, why: 'not today: the market is shut' };
   const MODEL = () => ({ stand: 'Cub', storage: true, bring: [{ slot: 'Sandy', name: 'Sandy', price: 5000, text: '5 000 $', thumb: 'mine:Sandy' }],
     rows: [
@@ -82,10 +83,10 @@ async function flow(fleetSrc) {
     FLYDIY_UI_HOLD: on => calls.hold.push(on),
     PLANE_THUMB: { get: k => (k === 'design:cub' || k === 'mine:Cub' ? 'media/thumbs/' + k.replace(':', '_') + '.webp' : null), hero: k => (k === 'design:cub' ? 'media/heroes/design_cub.webp' : null) },
     PLANE_FICHE: { names: () => Promise.resolve(['Cub']) },
-    FICHE_BOARD: { show: k => calls.show.push(k) },
+    FICHE_BOARD: { show: k => calls.show.push(k), drawOpen: k => calls.drawOpen.push(k) },
     NEW_PLANE: { shapeWhy: k => (k === 'spitfire' ? 'elliptic wing not in this build' : null) },
     GARAGE_SPEC: {
-      fleet: () => { calls.fleet++; return MODEL(); },
+      fleet: () => { calls.fleet++; const m = MODEL(); m.rows = m.rows.concat(extra); return m; }, unsaved: () => unsavedNow,
       fleetDo: { load: n => calls.load.push(n), sell: n => { calls.sell.push(n); return sellAnswer; }, del: n => { calls.del.push(n); return { ok: true }; },
                  home: n => calls.home.push(n), buyIn: n => { calls.buy.push(n); return { ok: true }; }, candidate: c => calls.cand.push(c.file) },
       planeLists: () => Promise.resolve(LISTS), candidates: () => Promise.resolve(CANDS),
@@ -189,6 +190,43 @@ async function flow(fleetSrc) {
   const nListed = calls.listed.length;
   F._act('veh:builds/candidates/roadster_2026-11.json', 'load'); await settle();
   t(calls.listed.length === nListed && calls.veh.join() === 'builds/candidates/roadster_2026-11.json', 'a vehicle loads through the garage (openVehicle)');
+  // ---- WS-550: a certified plane with no fiche on this device: a live Fiche that loads it and draws; over unsaved work it asks
+  extra = [{ slot: 'Pipit', name: 'Pipit', reg: 'F-PIPT', cur: false, meta: '', place: { text: 'in HOME', kind: 'in', aero: 'HOME', wear: 0 }, away: false, broken: false, cert: 'certified', flights: 0, hours: 0, flown: '', sale: null, home: false, thumb: 'mine:Pipit', liveries: 0 }];
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  t(!/data-a="fiche"[^>]*disabled/.test(tile('mine:Pipit')) && /data-a="fiche"[^>]*disabled[^>]*No airworthiness certificate/.test(tile('mine:Roadster')) && /data-a="fiche"[^>]*disabled[^>]*Changed since its certificate/.test(tile('mine:Jodel'))
+    && /data-a="fiche"[^>]*disabled[^>]*Broken, grounded/.test(tile('mine:Twin')), 'WS-550 Fiche: live on a certified plane with no fiche here; greyed with its reason without a certificate, changed since it, or grounded');
+  unsavedNow = false; const nl0 = calls.load.length;
+  F._act('mine:Pipit', 'fiche'); await settle();
+  t(calls.load.slice(nl0).join() === 'Pipit' && calls.drawOpen.join() === 'Pipit' && !F.isOpen(), 'WS-550 its Fiche loads it (once) and opens the drawing board, the screen closed');
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  unsavedNow = true; const nl1 = calls.load.length;
+  F._act('mine:Pipit', 'fiche'); await tick();
+  t(F._state().ask && /replaces the changes to “Cub” since its last save/.test(F._state().ask.text) && /Draw now<\/button>/.test(tile('mine:Pipit')) && calls.load.length === nl1 && calls.drawOpen.length === 1, 'WS-550 over unsaved work on the stand it asks first; nothing loaded, nothing drawn');
+  F._act('mine:Pipit', 'no');
+  t(!F._state().ask && calls.load.length === nl1 && calls.drawOpen.length === 1, 'WS-550 Cancel: nothing loaded, nothing drawn');
+  F._act('mine:Pipit', 'fiche'); F._act('mine:Pipit', 'yes'); await settle();
+  t(calls.load.slice(nl1).join() === 'Pipit' && calls.drawOpen.length === 2, 'WS-550 Draw now: loaded and drawn');
+  // ...and THE LOAD ITSELF (A0, 23 Dec: "losing a build silently is a bug"): the same question, Cancel / Load now
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  unsavedNow = true; const nl2 = calls.load.length;
+  F._act('mine:Pipit', 'load'); await tick();
+  t(F._state().ask && /^Loading “Pipit” replaces the changes to “Cub” since its last save/.test(F._state().ask.text) && /Load now<\/button>/.test(tile('mine:Pipit')) && calls.load.length === nl2, 'NO BUILD LOST: Load over unsaved work asks first, nothing loaded');
+  F._act('mine:Pipit', 'no');
+  t(!F._state().ask && calls.load.length === nl2, 'NO BUILD LOST: Cancel loads nothing');
+  F._act('mine:Pipit', 'load'); F._act('mine:Pipit', 'yes'); await settle();
+  t(calls.load.slice(nl2).join() === 'Pipit', 'NO BUILD LOST: Load now loads it, once');
+  F.open({ tab: 'all' }); await tick(); await tick();
+  const nli = calls.listed.length; F._act('list:6', 'load'); await tick();
+  t(F._state().ask && /^Loading “Twin busher floats 4b” replaces/.test(F._state().ask.text) && calls.listed.length === nli, 'NO BUILD LOST: a list row asks the same');
+  F._act('list:6', 'no');
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  F._act('mine:Jodel', 'load'); await tick();
+  t(F._state().ask && /Fly from there\? That replaces the changes to “Cub”/.test(F._state().ask.text), 'NO BUILD LOST: the away question says it too, one question');
+  F._act('mine:Jodel', 'no');
+  unsavedNow = false; const nl3 = calls.load.length;
+  F._act('mine:Pipit', 'load'); await settle();
+  t(calls.load.slice(nl3).join() === 'Pipit' && !F._state().ask, 'NO BUILD LOST: nothing unsaved, no question - Load loads at once');
+  extra = []; unsavedNow = false;
   // Escape
   F.open(); await tick();
   for (const f of winOn.keydown || []) f({ key: 'Escape', stopPropagation() {}, preventDefault() {} });
@@ -204,6 +242,8 @@ async function flow(fleetSrc) {
   if (SELF) {
     const red = async (what, src, fn) => { const r = src ? await flow(src) : fn(); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
     await red('the render not held', S.fleet.replace('    hold(true);\n', '\n'));
+    await red('a load over unsaved work without asking', S.fleet.replace('    if (!standUnsaved()) return go();\n', '    return go();\n'));
+    await red('WS-550 a certified plane without a fiche greyed', S.fleet.replace("r.cert === 'certified' && !r.away ? r.slot : null", "false ? r.slot : null"));
     await red('Load away without asking', S.fleet.replace('if (t.r.away) return askOn(', 'if (false) return askOn('));
     await red('Sell without asking', S.fleet.replace("else if (a === 'sell') askOn(t,", "else if (a === 'sell') (() => result(t, GS().fleetDo.sell(t.r.slot)))(t,"));
     await red('no spinner before the load', S.fleet.replace('    if (typeof requestAnimationFrame === \'function\') requestAnimationFrame(() => requestAnimationFrame(go)); else go();', '    fn(); busy = false; sp.hidden = true; close();'));

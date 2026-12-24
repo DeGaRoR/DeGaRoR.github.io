@@ -30,6 +30,10 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const GROUP = { field: 'Fields', water: 'Water', trailer: 'Launches', push: 'Launches', cartow: 'Launches', winch: 'Launches', place: 'Places' };
   const GROUP_ORDER = ['Fields', 'Water', 'Launches', 'Places'];
+  // (a car's places carry their category - the user 23 Dec: "Categorize the car possible locations because it becomes a lot" -
+  //  drive_mode.js's order, after the aeroplane's groups)
+  const groupOf = x => x.group || GROUP[x.mode] || 'Fields';
+  const groupOrder = L => { const ord = GROUP_ORDER.concat((window.DRIVE_MODE && window.DRIVE_MODE.CAT_ORDER) || []); for (const x of L) if (!ord.includes(groupOf(x))) ord.push(groupOf(x)); return ord; };
   const LOG = { opens: 0, goes: 0, refused: 0, labels: 0 };
   const st = { el: null, pill: null, open: false, tab: 'from', starts: null, dests: null, pick: null, to: null, surprise: null, msg: '', busy: false, kind: null };
 
@@ -195,8 +199,8 @@
     let from = '<div class="scCol scFrom">';
     if (!st.starts) from += '<div class="scWait">Reading the starts…</div>';
     else {
-      for (const g of GROUP_ORDER) {
-        const L = st.starts.filter(x => (GROUP[x.mode] || 'Fields') === g);
+      for (const g of groupOrder(st.starts)) {
+        const L = st.starts.filter(x => groupOf(x) === g);
         if (!L.length) continue;
         from += '<div class="scGh">' + esc(g) + '</div>' + L.map(x => optHtml(x, x.id === st.pick, 'start')).join('');
       }
@@ -207,7 +211,9 @@
     if (!st.dests) to += '<div class="scWait">' + (st.pick ? 'Reading the destinations…' : 'Pick a start first.') + '</div>';
     else {
       if (st.kind === 'car') to += optHtml({ id: SURPRISE, label: 'Surprise me', sub: st.surprise ? 'this time: ' + st.surprise.label : 'a place the roads reach', ok: !!st.surprise, why: 'no road from here reaches another place' }, st.to === SURPRISE, 'to');
-      to += st.dests.map(d => optHtml(d, d.id === st.to, 'to')).join('');
+      const top = st.dests.filter(d => !d.group), grp = st.dests.filter(d => d.group);
+      to += top.map(d => optHtml(d, d.id === st.to, 'to')).join('');
+      for (const g of groupOrder(grp)) { const L = grp.filter(d => d.group === g); if (L.length) to += '<div class="scGh">' + esc(g) + '</div>' + L.map(d => optHtml(d, d.id === st.to, 'to')).join(''); }
     }
     to += '</div>';
     const sOpt = (st.starts || []).find(x => x.id === st.pick), dOpt = st.to === SURPRISE ? st.surprise : (st.dests || []).find(d => d.id === st.to);

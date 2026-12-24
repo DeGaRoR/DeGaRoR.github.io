@@ -98,6 +98,11 @@ function fromSpec(sy) {
   { const bp = s.battPlace, o = {};
     if (bp && typeof bp === 'object') for (const k of BATT_KEYS) if (typeof bp[k] === 'number' && isFinite(bp[k])) o[k] = bp[k];
     if (Object.keys(o).length) SY.battPlace = o; else delete SY.battPlace; }
+  // WS-553: the v2 layout rules - in the spec only at 2 (new builds, a card re-laid out); absent = the rules it was
+  // laid out with, byte for byte
+  if (s.layoutV === 2) SY.layoutV = 2; else delete SY.layoutV;
+  // ...and a new build's compass-free tier (written at its birth only: every older card keeps its compass)
+  if (s.noCompass === true) SY.noCompass = true; else delete SY.noCompass;
   seeded = true;
   if (panelBody) renderPanel();
 }
@@ -346,6 +351,15 @@ function commit() {
   // during the editor's build, not on a spec update — the tanks relayout
   // themselves, a dial is part of the cage's own post chain)
   if (window.CAGE_UI && window.CAGE_UI.build) try { window.CAGE_UI.build(); } catch (e) {}
+  // WS-553 (the noRoom fix): the update above carried no `noRoom` (toSpecRaw), so the aeroplane stood billed with the
+  // PREVIOUS layout's - a dial that just stopped fitting weighed and drew amps until the next sync. The dash has now
+  // been laid out from this fit: when what it could not hold differs from what the spec carries, the spec is told
+  // (one more update, only on such a change; an empty list over none writes nothing, so a build keeps its bytes)
+  try {
+    const nr = noRoom(), g = G.get && G.get();
+    const had = g && g.systems && Array.isArray(g.systems.noRoom) ? g.systems.noRoom : [];
+    if (nr.slice().sort().join('|') !== had.slice().sort().join('|')) G.update({ systems: { noRoom: nr } });
+  } catch (e) { console.error('instruments (noRoom):', e); }
 }
 // an edit to the list, the electrics or the radios makes the fit CUSTOM with
 // every field explicit — the tier is a preset, not a live rule; a tier pick
@@ -463,6 +477,19 @@ function renderPanel() {
   select(B, 'side', 'which side of the dash the flight instruments are built in front of',
     C.SIDES.map(k => [k, k]), R.side,
     v => { SY.side = v; renderPanel(); commit(); });
+  // WS-553: RE-LAY OUT WITH THE NEW RULES - a card laid out before them keeps its dash until asked (the user's own
+  // saves are never moved by an update); the press writes layoutV 2 and moves things only: what is fitted, and so the
+  // mass, stays (A0, 23 Dec - the compass too: untick it below)
+  if (SY.layoutV !== 2) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'wide';
+    b.textContent = 're-lay out the dash with the new rules';
+    b.title = 'the screens first, then the switches in small groups along the bottom (the flaps by the pilot\'s hand), ' +
+      'then the dials: the flight group before the pilot, the engine and the radios on the passenger\'s side; a wide ' +
+      'board in two clusters. Nothing is added or taken off';
+    b.onclick = () => { SY.layoutV = 2; renderPanel(); commit(); };
+    B.appendChild(b);
+  }
   // ---- the looks (G371): what the hardware is made of, no bill ------------
   const looks = fold(B, 'looks', true);
   select(looks, 'dial bezels', 'the clamp ring round every dial: moulded black plastic, or alloy ' +
@@ -480,7 +507,7 @@ function renderPanel() {
   // ---- the dials -----------------------------------------------------------
   const dials = fold(B, 'dials · ' + RB.items.length + ' fitted', true);
   const fitted = new Set(RB.items);
-  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items));
+  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items).filter(k => !(SY.noCompass === true && k === 'compass')));   // (WS-553: a new build's tier carries no compass)
   const dropped = {};
   for (const d of RB.dropped) dropped[d.key] = d.why;
   for (const k of Object.keys(C.INSTR)) {
@@ -1489,6 +1516,41 @@ function knobAt(parent, x, y, z, key, v) {
   g.rotation.z = clockRad(-135 + 270 * (v || 0));   // the editor's pose
   return g;
 }
+// ENGUNITS E3: THE ENGINE SELECTOR - a ridged knob with a pointer over one position an engine, -135 to +135 degrees, engine 1
+// first. Its numbers are silk-screened on the plate as strokes (no canvas, no tape, nothing that changes in flight: the
+// simplified cabin refreshes only the parts of kind 'gauge', and this knob is one); past ten engines every second one
+const SEL_SPAN = 270;
+const engSelCount = P => { const PT = window.CAGE_PARTS; return P && +P.engOn && PT && PT.engineCount ? PT.engineCount(P) : 0; };
+const engSelOf = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'panel:engineCount', engSelCount) : engSelCount(P); };
+const SEG7 = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+function digitsInto(bag, str, cx, cy, h) {
+  const K = KIT(), w = h * 0.55, t = h * 0.085, adv = w + h * 0.3, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+  [...str].forEach((ch, i) => {
+    const x = cx - (i - (str.length - 1) / 2) * adv;                 // (cage +x is the pilot's left: the text runs toward -x)
+    const L = x + w / 2, R = x - w / 2;
+    const S = { a: [x, cy + h / 2, 1], g: [x, cy, 1], d: [x, cy - h / 2, 1], f: [L, cy + h / 4, 0], b: [R, cy + h / 4, 0], e: [L, cy - h / 4, 0], c: [R, cy - h / 4, 0] };
+    for (const s of SEG7[+ch]) { const q = S[s]; K.boxIn(bag, [q[0], q[1], -0.0003], q[2] ? [w / 2 + t, t, 0.0003] : [t, h / 4 + t, 0.0003], X, Y, Z); }
+  });
+}
+function selectorAt(parent, n, pitch) {
+  const K = KIT(), ink = K.Bag(), step = SEL_SPAN / (n - 1), rT = 0.0115, rN = Math.max(0.0145, Math.min(0.0165, (pitch || 0.04) - 0.0115));
+  for (let i = 0; i < n; i++) {
+    const a = clockRad(-SEL_SPAN / 2 + step * i), rd = [-Math.sin(a), Math.cos(a), 0], tg = [Math.cos(a), Math.sin(a), 0];
+    K.boxIn(ink, [rd[0] * rT, rd[1] * rT, -0.0003], [0.0008, 0.0003, 0.0003], rd, tg, [0, 0, 1]);
+    if (n <= 10 || i % 2 === 0) digitsInto(ink, String(i + 1), rd[0] * rN, rd[1] * rN, n <= 10 ? 0.0028 : 0.0022);
+  }
+  ink.mesh(parent, matFor('needle'));
+  const g = gaugeAt(parent, 'edGauge_engSel', [0, 0, -0.0005], [0, 0, 1], 'engSel', 'engSel', { k: step * Math.PI / 180, sgn: 1 });
+  const body = K.Bag(), p = K.Bag();
+  K.sweep(body, [[0, 0, 0], [0, 0, -0.0105], [0, 0, -0.012]],
+    t => ridgedSect(0.0085 - 0.0015 * Math.min(1, t / 0.875) - (t > 0.9 ? 0.0012 : 0), 14, 0.045, 42), true, [0, 1, 0]);
+  body.mesh(g, matFor('knob'));
+  K.boxIn(p, [0, 0.0040, -0.0122], [0.0007, 0.0030, 0.0004], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  K.boxIn(p, [0, 0.0076, -0.0062], [0.0007, 0.0004, 0.0055], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  p.mesh(g, matFor('needle'));
+  g.rotation.z = clockRad(-SEL_SPAN / 2);                            // the editor's pose: engine 1
+  return g;
+}
 // the button's cap: the light layer's cup material (an emissive the flight
 // drives per switch through its lamp records), keyed by the switch
 // (G311, the user: "the lit buttons should only be lit in the on position,
@@ -1931,8 +1993,10 @@ function gpsFace(R) {
 function gpsScreens(R) {
   const f = gpsFace(R);
   if (!f) return [];
-  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, f), Object.assign({ k: 'gps2', line: 'centre' }, f)];
-  return [Object.assign({ k: 'gps', cradle: R.avionics.gps === 'portable', line: R.avionics.gpsSide === 'copilot' ? 'copilot' : 'pilot' }, f)];
+  const kd = SY.layoutV === 2 ? { kind: R.avionics.gps } : {};   // (v2 reads the kind: a navigator's side, a glass PFD's)
+  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, kd, f), Object.assign({ k: 'gps2', line: 'centre' }, kd, f)];
+  return [Object.assign({ k: 'gps', cradle: R.avionics.gps === 'portable', line: R.avionics.gpsSide === 'copilot' ? 'copilot' : 'pilot' },
+                       SY.layoutV === 2 ? { kind: R.avionics.gps } : {}, f)];
 }
 // the screen's material is the moving map's own (src/viewer/gps_face.js: FLYDIY_GPS.material(), one instance the
 // shed, the flight and a parked aeroplane share); a page without it (the bench) gets a dark glass in its place
@@ -2150,8 +2214,13 @@ function build(parent, A, P, pilotX) {
     // G2802 / G2803: the breaker row and the GPS unit, placed in what the dials and switches left free
     breakers: (R.breakers || []).map(b => b.key),
     screens: gpsScreens(R),
+    // ENGUNITS E3: the engine selector, above four engines only (the key absent on every other build). Off the unit list, as a
+    // derived read: the crew's levers' rule (_cage_crew.js leverPlan)
+    ...(engSelOf(P) > 4 ? { engSel: engSelOf(P) } : {}),
     // GEAR-LEVER: the selector and its lamps, a retracting gear's only (the key absent on every other build)
     ...(gearLeverOf(P) ? { gearLever: gearLeverOf(P) } : {}),
+    // WS-553: the v2 rules (GPS, then the controls in groups, then the dials; the pilot's and the passenger's sides)
+    ...(SY.layoutV === 2 ? { layoutV: 2 } : {}),
   });
   // WEIGHT STUDY (the user, 13 Nov: no dashboard, the gauges in glider size on a small mount): THE INSTRUMENT POD
   // (cage instPod, the dash off): the fitted dials in ONE ROW of 57 mm faces (GEN_INSTR_POD.d) centred on the pilot's
@@ -2488,7 +2557,8 @@ function build(parent, A, P, pilotX) {
     let xA = null;
     for (let i = 0; i <= 80 && xA === null; i++) { const x = -L.xLim + hwA + 0.01 + i * (2 * L.xLim - 2 * hwA - 0.02) / 80; if (clear(x)) xA = x; }
     if (xA === null) xA = -0.55 * L.xLim;
-    const ag = standOn(xA, yA, 0.03);
+    // WS-497: the box's own place, offsets from that spot (skiX / skiY, ABSENT at 0)
+    const ag = standOn(xA + ((P && +P.skiX) || 0), yA + ((P && +P.skiY) || 0), 0.03);
     ag.name = 'edSwitch_ski';                          // the shed's click finds it (G305)
     skiAddonAt(ag);
   }
@@ -2502,6 +2572,7 @@ function build(parent, A, P, pilotX) {
       const m = sb.mesh(sg, 'edGauge_ao'); if (m) m.renderOrder = 2;
     }
     if (s.kind === 'key') keyAt(sg, 0, 0, 0, 'both');
+    else if (s.kind === 'select') selectorAt(sg, s.n, s.pitch);   // E3
     else if (s.kind === 'flap') flapAt(sg, 0, 0, 0);
     else if (s.kind === 'rocker') rockerAt(sg, 0, 0, 0, s.k, +P[{ alt: 'swAlt', avionics: 'swAvionics' }[s.k] || 'swMaster'] > 0.5);
     else if (s.kind === 'toggle') toggleAt(sg, 0, 0, 0, s.k, +P['li_' + s.k] > 0.5);
@@ -2562,8 +2633,30 @@ function build(parent, A, P, pilotX) {
   }
   // ---- GEAR-LEVER: the gear selector and its lamps (L.gear: placed by PANEL_GEN.placeGear, on the plate always)
   if (L.gear) {
-    const gg = standOn(L.gear.x, L.gear.y, 0.03);
-    gg.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    // WS-497 (the user 22 Dec: "all inside controls have basic options for moving"): the selector's own place, offsets
+    // from the layout's (gearLX / gearLY, ABSENT at 0; the layout's keep-outs are the default's, a moved one is the user's)
+    const gs = standOn(L.gear.x + ((P && +P.gearLX) || 0), L.gear.y + ((P && +P.gearLY) || 0), 0.03);
+    gs.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    let gg = gs;
+    // WS-495: A FULL PLATE'S SELECTOR, in its add-on box under the plate's lower edge (PANEL_GEN.placeGearUnder): the
+    // flange on the plate's foot with three pan heads, the box's top, cheeks and bottom, its face 30 mm out toward the
+    // pilot carrying the gate, the lever and the lamps exactly as the plate would (the same unit, the same law)
+    const U = L.gear.under;
+    if (U) {
+      const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], T = 0.0015;
+      const xc = (U.x0 + U.x1) / 2, hw = (U.x1 - U.x0) / 2, yc = -0.003 - U.h / 2;
+      const ub = K.Bag(), us = K.Bag();
+      K.boxIn(ub, [xc, 0.5 * U.fl - 0.002, -0.0022], [hw, 0.5 * U.fl, T / 2], X, Y, Z);              // the flange
+      for (const sx of [-0.6 * hw, 0, 0.6 * hw]) K.revolve(us, [xc + sx, U.fl - 0.008, -0.003], [0, 0, -1], [[0.0033, 0], [0.0031, 0.0010], [0.0015, 0.0019], [0, 0.0020]], 12, true);
+      K.boxIn(ub, [xc, -0.0015, -U.d / 2 - 0.001], [hw, T / 2, U.d / 2 + 0.001], X, Y, Z);           // the top
+      K.boxIn(ub, [xc, -0.003 - U.h, -U.d / 2], [hw, T / 2, U.d / 2], X, Y, Z);                      // the bottom
+      for (const sx of [-1, 1]) K.boxIn(ub, [xc + sx * (hw - T / 2), yc, -U.d / 2], [T / 2, U.h / 2 + 0.0015, U.d / 2], X, Y, Z);   // the cheeks
+      K.boxIn(ub, [xc, yc, -U.d], [hw, U.h / 2, T / 2], X, Y, Z);                                    // the face
+      ub.mesh(gs, matFor('barrel')); us.mesh(gs, matFor('screw'));
+      gg = new THREE.Group();
+      gg.position.set(0, yc, -U.d - T / 2);
+      gs.add(gg);
+    }
     {
       const sb = UVBag(aoMaterial());
       aoDiscInto(sb, 0, 0, 0, 0.024);

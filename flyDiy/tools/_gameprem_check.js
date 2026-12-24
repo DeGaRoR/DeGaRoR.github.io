@@ -643,7 +643,9 @@ function run(mut) {
     ok(/slotsChanged\(/.test(saveB), 'page: save / save as tell the player document');
     const delB = G.slice(G.indexOf('const forgetSlot = n =>'), G.indexOf('const forgetSlot = n =>') + 600);   // (FLEET: the Fleet tile's Delete and Sell end here)
     ok(/slotsChanged\(/.test(delB), 'page: delete tells the player document');
-    const impB = G.slice(G.indexOf('const readFile = f =>'), G.indexOf('const readFile = f =>') + 900);
+    // (the whole of readFile, to the file control's listener: CARD CONTRACT's import note grew it past a fixed 900 chars)
+    const impA = G.indexOf('const readFile = f =>'), impZ = G.indexOf("fileIn.addEventListener('change'", impA);
+    const impB = G.slice(impA, impZ > impA ? impZ : impA + 900);
     ok(/slotsChanged\(/.test(impB), 'page: import tells the player document');
     ok(/playerFootOfDef\(/.test(fnBody(A, 'playerSlotsChanged')) && /playerFootOfDef\(/.test(fnBody(A, 'playerFlightStart')),
        'page: the footprint is measured at save and at roll-out');

@@ -57,6 +57,7 @@
 //     --half                     = --cut side (the old cutaway; its default views stay side,top)
 //     --w 1400                   picture width, px
 //     --marks fittings|corners|reg   rings on the placed fittings / a quad window's corners / the registration's box
+//     --idle t                   the crew at the idle clip's moment t s, as the shed's ticker poses it (default: dressed)
 //     --de -1..1                 the elevator / stabilator at that share of its travel (+ nose up; STABILATOR)
 //     --gear 0..1                a retractable gear's position (RETRACT G1: 1 down, 0 up) - the editor's own preview row
 //                                (gearPos): the gear layer folds each unit by its chain, as the flown aeroplane does; the
@@ -149,6 +150,12 @@ if (opt('de', null) != null) {
     pa.needsUpdate = true; if (na) na.needsUpdate = true;
   });
 }
+// --idle t (FLY-POSE, 23 Dec): the crew at the idle clip's moment t (seconds; each seat's own phase on top), as the shed's
+// ticker poses it - without it the crew stands in its dressed pose (headless has no ticker), which is what the flight's
+// capture takes since FLY-POSE
+if (opt('idle', null) != null) { const C = S.W.CAGE_CHAR;
+  if (C && C.animLoad && C.idleAt) { await C.animLoad('sitidle'); console.log('the idle clip at ' + opt('idle', 0) + ' s: ' + C.idleAt(+opt('idle', 0)) + ' crew posed'); }
+  else console.log('--idle: no CAGE_CHAR.idleAt here'); }
 const A = !PARTS && S.W.AEROSKIN;
 
 // ---- the triangles, world metres, with a colour --------------------------------------------------------------

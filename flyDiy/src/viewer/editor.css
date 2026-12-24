@@ -613,6 +613,9 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
 :is(#wsUI, #edView, #gmPage, #edPopCard) .r input[type=range]::-webkit-slider-thumb { -webkit-appearance:none;
   appearance:none; width:11px; height:11px; margin-top:-4px; border-radius:50%;
   background:var(--ed-acc); border:none; }
+/* WS-554 E: Shift held on a mouse drag = x0.1 - the knob amber, as the phone's fine knob (phone.css .phFine) */
+:is(#wsUI, #edView, #gmPage, #edPopCard) .r.edFine input[type=range]::-webkit-slider-thumb { background:#e6a15a; }
+:is(#wsUI, #edView, #gmPage, #edPopCard) .r.edFine input[type=range]::-moz-range-thumb { background:#e6a15a; }
 
 :is(#wsUI, #edView, #gmPage, #edPopCard) .r input[type=range]::-moz-range-track { height:3px; border-radius:2px;
   background:var(--ed-track); }
@@ -880,6 +883,14 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
 #edFleet #edShelf #gTestFly[hidden] { display:none; }
 
 #edFleet #edShelf #gImport { margin-top:5px; padding-top:12px;
+  border-top:1px solid var(--ed-hair); border-radius:0; }
+
+/* WS-551 (the user 23 Dec: "have icons where appropriate, like for new"): each verb's glyph in a fixed column, the
+   word after it; the fiche closes the menu under its own hairline, like the file doors' */
+#edFleet #edShelf .gIco { display:inline-block; width:16px; margin-right:8px; text-align:center;
+  font-weight:400; letter-spacing:0; color:var(--ed-acc, #d9a441); }
+#edFleet #edShelf button:disabled .gIco { color:inherit; }
+#edFleet #edShelf #gFiche { margin-top:5px; padding-top:12px;
   border-top:1px solid var(--ed-hair); border-radius:0; }
 
 #edFleet #edShelf button:hover {
@@ -2475,3 +2486,24 @@ body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHea
 #edWrap .r > input.v:focus { border-bottom-color:var(--ed-acc) !important; outline:none; }
 #edWrap .r.outRange > span.k, #edWrap .r.outRange > input.v { color:var(--ed-warn) !important; }
 #edWrap .r.outRange { box-shadow:inset 2px 0 0 var(--ed-warn); }
+
+/* the engines' panels (editor.js CAGE_ENGUNIT_PANEL): a label, then the switch, the list or the button */
+.edUR { display:flex; align-items:center; gap:10px; padding:5px 0; min-height:28px; }
+.edUR > .edUK { flex:0 0 46%; font:var(--ed-t-row, inherit); }
+.edUR > select { flex:1 1 0; min-width:0; }
+.edUR.wide { flex-wrap:wrap; gap:4px 10px; }
+.edUR.wide > .edUK, .edUR.wide > select { flex:1 0 100%; }
+.edUR > .edUnitBtn { flex:0 0 auto; }
+.edUR > .edUV { opacity:.75; }
+/* (the garage's switch, 30 x 16: the one every row has) */
+.edUR > input[type=checkbox] { -webkit-appearance:none; appearance:none; flex:none; width:30px; height:16px; margin:0; border-radius:9px;
+  background:var(--ed-off); border:1px solid var(--ed-off-bd); position:relative; cursor:pointer; transition:background .12s ease; }
+.edUR > input[type=checkbox]::after { content:''; position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%;
+  background:var(--ed-panel); transition:left .12s ease; }
+.edUR > input[type=checkbox]:checked { background:var(--ed-acc); border-color:var(--ed-acc); }
+.edUR > input[type=checkbox]:checked::after { left:16px; }
+.edUnitBtn { flex:0 0 auto; }
+.edUR > input[type=checkbox] { margin:0; }
+.edUR > .edUV { opacity:.75; }
+.edUnitBtn { padding:.45em .8em; cursor:pointer; }
+.edUnitAct { display:flex; gap:.5em; margin:.8em 0 .4em; }

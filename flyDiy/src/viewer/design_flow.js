@@ -118,9 +118,9 @@ const DESIGN_PART = {
   // G2820: the STOL wing (G2821: 'wingPanel' merged into 'wings' by G2760)
   wgSlat: ['wings'], wgVG: ['wings'], wgFence: ['wings'],
   wgCuff: ['wings'], wgDroop: ['wingCtl', 'wings'], wgFowlerGrow: ['wingCtl', 'wings'],
-  engFamily: ['power', 'engine'],
-  engMount: ['engine', 'power', 'cowl'], engCount: ['power', 'engine'],
-  prop: ['prop', 'power'],
+  engFamily: ['engine'],
+  engMount: ['power'], engCount: ['power'],   // (the presets are the Powerplant's: the user, 20 Dec)
+  prop: ['prop'],
   empennage: ['tail', 'fin', 'stab'],
   finArch: ['tail', 'fin', 'stab'],
   gearLayout: ['gear', 'mains', 'third'], retract: ['gear'],
@@ -182,10 +182,13 @@ function prevOfPatch(patch, node) {
 // know the keys in advance and takes the WHOLE panel instead
 function doApply(label, writes, rowKey, after) {
   const cu = CU();
-  const prevCage = after ? Object.assign({}, cu.P) : {};
+  // (ENGUNITS E2: an engine tile over engines placed one by one replaces them; the undo brings the whole list back)
+  const list = !!(writes.cage && 'engMount' in writes.cage && +cu.P.engFree && window.CAGE_PARTS);
+  const prevCage = after || list ? Object.assign({}, cu.P) : {};
   for (const k in writes.cage) prevCage[k] = cu.P[k];
   const prevSpec = Object.keys(writes.spec || {}).length
     ? prevOfPatch(writes.spec, curSpec()) : null;
+  if (list) window.CAGE_PARTS.unitsClear(cu.P);
   Object.assign(cu.P, writes.cage);
   if (after) { try { after(); } catch (e) { console.error('tile after:', e); } }
   cu.syncSliders(); cu.build();
@@ -618,6 +621,10 @@ function bakeBirth(sel, over) { return D().designBake(sel, over); }
 function birthApply(arch) {
   try {
     const spec = bakeBirth(arch.sel, arch.over);
+    // WS-553: A NEW AEROPLANE LAYS ITS DASH OUT WITH THE V2 RULES (the screens, then the controls in groups, then the
+    // dials) AND ITS TIER CARRIES NO COMPASS (noCompass: the user, "sticks out too much"; tick it back in the dials).
+    // Written here, at the app's birth only: GATE ARCHETYPES composes through designBake and keeps its cards' bytes
+    spec.systems = Object.assign({}, spec.systems || {}, { layoutV: 2, noCompass: true });
     // A BIRTH IS THE ONE LOAD THAT WANTS THE COWL FIT (2026-09-05): the cowl
     // starter is silent on a load, so the card asks once through the cowl
     // layer's door — answered only for a STYLED architecture (radial, turbine)

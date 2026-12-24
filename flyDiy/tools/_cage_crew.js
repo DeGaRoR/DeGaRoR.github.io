@@ -72,6 +72,7 @@ const MFALL = {
   hide:    lam(0x3a2a1f),
   ptt:     lam(0xc0302a),
   brk:     lam(0x2f6fd0),      // AIRBRAKES: the sailplane's blue handle
+  tow:     lam(0xe2b41c),      // WS-496: the tow release's yellow knob
   ball:    lam(0x1c1e22),      // a throttle's ball
   tread:   lam(0x202227),      // a pedal's rubber
   plateAl: lam(0xd0d4d8),      // a pedal's plate: the dash's own metal
@@ -182,6 +183,11 @@ function crewFlapsFitted(P) {
   return fit(P.wgFlapType) || (+P.w2On > 0 && fit(P.w2FlapType));
 }
 if (typeof window !== 'undefined') window.CAGE_FLAPS_FITTED = crewFlapsFitted;
+// WS-497: the garage rows' 'when' - a hand-lever brake drawn, the parking brake knob drawn
+if (typeof window !== 'undefined') window.CAGE_CREW_HBRAKE = P => { const BK = crewBrake(P || {}); return !!(BK && BK.ctl === 2 && BK.kind !== 'sail'); };
+if (typeof window !== 'undefined') window.CAGE_CREW_PARK = P => crewParkKnob(P || {});
+// WS-496: which of the options' pull knobs this build carries (the controls rows' 'when'; crewPulls is hoisted)
+if (typeof window !== 'undefined') window.CAGE_CREW_PULLS = P => crewPulls(P || {}).map(r => r[0]);
 function buildSeat(parent, A, P, sx, zBack, sbs, SP, pl) {
   const g = seatGeom(A, P, sx, zBack, sbs, SP);
   const gSeat = Object.assign({}, g);                            // CABIN-FAR: the seat's own numbers, before the builder reads them
@@ -226,8 +232,36 @@ if (typeof window !== 'undefined')
 function ctlShift(g, P, kx, ky, kz) {
   const s = new THREE.Group();
   s.position.set(P[kx] || 0, P[ky] || 0, P[kz] || 0);
+  s.userData.poseKeys = [kx, ky, kz];    // WS-554 A: the drag tick sets this group where the row says (_cage_ui.js poseTick)
   g.add(s);
   return s;
+}
+// WS-497 (the user 22 Dec: "all inside controls have basic options for moving and scaling"): A CONTROL'S OWN MOVE AND
+// SIZE, round whatever its builder draws - the offsets (+x the pilot's left, +y up, +z forward) and a size about the
+// foot of what it drew (its box's bottom centre), each row ABSENT at its default: at 0 / 1 the builder draws straight
+// into the parent, exactly as before (no group, no key). The join takes the moving parts' pivots and vertices off
+// matrixWorld, so a moved or sized lever still turns about its own pin in flight
+function ctlWrap(parent, P, rows, fn) {
+  const v = k => (k && P[k] != null && isFinite(+P[k]) ? +P[k] : null);
+  const ox = v(rows.x) || 0, oy = v(rows.y) || 0, oz = v(rows.z) || 0, k0 = v(rows.s);
+  const k = k0 != null && k0 > 0 ? k0 : 1;
+  if (!ox && !oy && !oz && k === 1) return fn(parent);
+  const s = new THREE.Group();
+  s.name = 'edCtlFit';
+  parent.add(s);
+  const r = fn(s);
+  if (k !== 1) {
+    s.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(s);
+    if (!b.isEmpty()) {
+      b.applyMatrix4(new THREE.Matrix4().copy(s.matrixWorld).invert());
+      const a = [(b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2];
+      s.scale.setScalar(k);
+      s.position.set(a[0] * (1 - k), a[1] * (1 - k), a[2] * (1 - k));
+    }
+  }
+  s.position.x += ox; s.position.y += oy; s.position.z += oz;
+  return r;
 }
 // G240: A CONTROL THAT ANSWERS. The stick, the yoke and the pedals were
 // drawn and dead — the one part of the control run at the pilot's end, and
@@ -243,6 +277,21 @@ function ctlShift(g, P, kx, ky, kz) {
 // group and re-runs solveGripJob against the grip where it now is. What
 // stays baked (the passengers) keeps G210.2's frozen pose.
 let CTL_MOVING = [], LIVE_CREW = [];
+// WS-493: THE STATIC CONTROLS THE HAND TAKES - a control drawn into the cabin's own bags (no part, no new draw: the hand
+// brake lever, WS-241) gets a SPOT, an empty Object3D at its grip in the frame its meshes are in; the join carries each
+// spot's point and key, and the flight puts an unseen pick pad there (app.js). { key, obj }
+let CTL_SPOTS = [];
+function spotAt(parent, key, p) {
+  const o = new THREE.Object3D();
+  o.position.set(p[0], p[1], p[2]);
+  o.name = 'edSpot_' + key;
+  parent.add(o);
+  CTL_SPOTS.push({ key, obj: o });
+  return o;
+}
+// WS-554 A: each seated occupant's grips, re-solvable where the controls now stand (a pose row's drag tick: the build's own
+// solver on the build's own jobs, the dress after it; the fists' and soles' fits wait for the release's build)
+let REGRIP = [];
 // a throttle lever's full travel (rad, forward from the drawn idle) and a
 // push-pull rod's, as a fraction of its length
 // (the wall and quadrant levers are DRAWN leaning ~45 deg forward already,
@@ -670,7 +719,11 @@ function buildPedals(g, A, P, sx, hb) {
     K.bolt(pl0, [xb, yA + rA + 0.0055, zA], [0, -1, 0], 0.003, 0.012);                                 // the pinch bolt
   }
   // WS-241: the pilot's hand-lever brake in these bags (static, the same materials: no new draw)
-  if (hb && !hb.done) hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, { cast: cast0, frame: steel0, plated: pl0 });
+  if (hb && !hb.done) {
+    const B = { cast: cast0, frame: steel0, plated: pl0 };
+    hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, B);
+    if (hb.done && B.grip) spotAt(g, 'hbrake', B.grip);     // WS-493: its grip, a pick for the flight
+  }
   steel0.mesh(g, M.frame); cast0.mesh(g, M.cast);            // (the plated bag closes after the cables)
   // ---- EACH PEDAL: G240, a pedal swings on the axle. Both hang off one
   // bar, so pushing one sends the other back — the two take the same drive
@@ -854,8 +907,30 @@ function buildPedals(g, A, P, sx, hb) {
 // a twin: wing nacelles (engMount 3) with the engine on - two throttle levers
 // ENGINE-CONFIGS-2 (G3494): ONE LEVER AN ENGINE - the push-pull's two (4), the three's three (5), the four's four (6),
 // each on its own engine's drive (thr0..thr3, makeLinkage's own keys); the first two stay the twin's, the rest follow
-const engLevers = P => (P && +P.engOn) ? ({ 3: 2, 4: 2, 5: 3, 6: 4 })[Math.round(+P.engMount || 0)] || 1 : 1;
+// ENGUNITS E3: the count is the UNIT LIST's (_cage_parts.js engineCount: the tandem's two are two levers now), never the
+// mount's. Above four engines: ONE LEVER A SIDE on the linkage's thrL / thrR (50_model_codec.js engSideLevers), one lever
+// when a side has no engine. A unit off the centreline is a mirrored one, or one that says its side
+// THE LEVERS STAND AS THE ENGINES DO, the leftmost lever the leftmost engine's (a pair is held starboard first: on the dash and
+// the wall its two levers were crossed; a three reads left, nose, right). The answer is one word, the levers' engines from the
+// left ('10' a twin, '201' a three, 'LR' the sides, '1' one lever), read as a DERIVED read (_cage_chain.js): the list reads the
+// nacelles' stations and pylons too, and a drag of those rebuilds the crew only when the number of levers moves
+const leverPlan = P => {
+  const PT = window.CAGE_PARTS;
+  if (!P || !+P.engOn || !PT || !PT.engUnitsOf) return '1';
+  const U = PT.engUnitsOf(P), n = U.reduce((k, u) => k + PT.unitEngines(u), 0);
+  if (n < 2) return '1';
+  if (n > 4) return U.some(u => u.mirror || +u.side < 0) && U.some(u => u.mirror || +u.side > 0) ? 'LR' : '1';
+  // (the frame's order: the nose first, then unit by unit, a pair starboard then port)
+  const lat = [];
+  for (const u of U.filter(u => u.kind === 'nose').concat(U.filter(u => u.kind !== 'nose'))) for (let k = 0, m = PT.unitEngines(u) / (u.mirror ? 2 : 1); k < m; k++)
+    { const at = 1 + (u.at ? +u.at[Math.min(k, u.at.length - 1)] || 0 : 0); lat.push(...(u.mirror ? [-at, at] : [0])); }
+  return lat.map((z, i) => [z, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(q => q[1]).join('');
+};
+const leverCode = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'crew:engineLevers', leverPlan) : leverPlan(P); };
+const engLevers = P => leverCode(P).length;
 const twinEngines = P => engLevers(P) > 1;
+// (...the levers a builder made, [name, drive, dx], each on its engine's drive by where it stands: cage +x is the pilot's left)
+const onEngines = (P, list) => { const c = leverCode(P); if (c.length > 1) list.slice().sort((a, b) => b[2] - a[2]).forEach((l, i) => { l[1] = 'thr' + c[i]; }); return list; };
 const moreLevers = (P, dxOf) => { const o = []; for (let i = 2; i < engLevers(P); i++) o.push(['edCtl_throttle' + (i + 1), 'thr' + i, dxOf(i)]); return o; };
 function buildThrottleWall(g0, A, P, sx, onFace, at) {
   const g = ctlShift(g0, P, 'thrX', 'thrY', 'thrZ');
@@ -867,8 +942,34 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // — or ON THE SHOULDER'S FACE (G344, ctlThr 4): the cage pass measured the
   // leg's inboard face at this station and handed it over; the quadrant
   // plate seats on it and the lever clears the top leg by construction
-  const wx = onFace != null ? onFace
+  const plated = onFace == null && !(at && at.noPlate);
+  // the quadrant's nine stops round the lever's arc: (dy, dz) from the pivot, 0.13 m out
+  const stops = [];
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 8) * THR_ARC * 1.15 - 0.05;
+    const d = _nrm3([0, Math.cos(a) * 0.11 - Math.sin(a) * 0.105, Math.sin(a) * 0.11 + Math.cos(a) * 0.105]);
+    stops.push([d[1] * 0.13, d[2] * 0.13]);
+  }
+  let wx = onFace != null ? onFace
     : A.wallAt ? A.wallAt(sx >= 0 ? 1 : -1, yT, zT) : (sx >= 0 ? 1 : -1) * Math.max(0.2, A.halfW * 0.90);
+  // THE QUADRANT SEATED UNDER ITS WHOLE FOOTPRINT (WS-299 follow-up, 22 Dec: the Cub's stops stood 3-5 mm out through
+  // the left door's skin, one plate corner 4 mm, crew_cut/poke.py on the corrected Cub card). The wall was
+  // read once, at the plate's centre; the door steps 4 mm in under the stops, which reach 2.4 cm above the plate's top
+  // edge and stand 1 mm proud of its face. Read the innermost wall (the exact A.wallIn, else wallAt) at the plate's
+  // corners and at every stop; where that is inboard of the centre's reading, seat the plate so the stops' faces sit
+  // 1 mm inside it. A quadrant that cleared its wall is not moved (bit-exact).
+  if (plated && (A.wallIn || A.wallAt)) {
+    const sd = wx > 0 ? 1 : -1;
+    const foot = [[0, 0], [-0.065, -0.10], [-0.065, 0.10], [0.045, -0.10], [0.045, 0.10], [0.065, -0.06], [0.065, 0.06]]
+      .concat(stops.map(([dy, dz]) => [dy - 0.01, dz - 0.04]));
+    let m = Infinity;
+    for (const [dy, dz] of foot) for (const f of [A.wallIn, A.wallAt]) {
+      if (!f) continue;
+      const w = f(sd, yT + dy, zT + dz);
+      if (w != null && Math.abs(w) > 0.02) m = Math.min(m, Math.abs(w));
+    }
+    if (isFinite(m) && m - 0.002 < Math.abs(wx)) wx = sd * (m - 0.002);
+  }
   const inb = wx > 0 ? -1 : 1;               // inboard direction
   const piv = [wx + inb * 0.03, yT - 0.01, zT - 0.04];
   // THE QUADRANT (session 4e): a cast plate on the wall with the lever's
@@ -876,14 +977,9 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   const KW = window.GEAR_KIT;
   if (KW) {
     const q = KW.Bag(), slot = KW.Bag(), fr = KW.Bag();
-    if (onFace == null && !(at && at.noPlate)) {
+    if (plated) {
       KW.sweep(q, [[wx, yT, zT], [wx + inb * 0.008, yT, zT]], () => [[-0.10, -0.065], [0.10, -0.065], [0.10, 0.045], [0.06, 0.065], [-0.06, 0.065], [-0.10, 0.045]], true, [0, 1, 0]);
-      for (let i = 0; i < 9; i++) {
-        const a = (i / 8) * THR_ARC * 1.15 - 0.05;
-        const d = [0, Math.cos(a) * 0.11 - Math.sin(a) * 0.105, Math.sin(a) * 0.11 + Math.cos(a) * 0.105];
-        const pp = _off3([wx + inb * 0.004, piv[1], piv[2]], _nrm3(d), 0.13);
-        boxAt(g, M.dark, pp, [0.010, 0.012, 0.012]);
-      }
+      for (const [dy, dz] of stops) boxAt(g, M.dark, [wx + inb * 0.004, piv[1] + dy, piv[2] + dz], [0.010, 0.012, 0.012]);
     } else {
       // G374: ON THE SHOULDER'S LEG there is no cast plate and no stops — a
       // plated flange 40 mm across, 4 mm proud, screwed to the leg at four
@@ -917,7 +1013,7 @@ function buildThrottleWall(g0, A, P, sx, onFace, at) {
   // holds the first; a single engine keeps the one lever on 'thr'
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.028]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => inb * 0.028 * i));
+  levers.push(...moreLevers(P, i => inb * 0.028 * i)); onEngines(P, levers);
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {
     const pv = [piv[0] + dx, piv[1], piv[2]];
@@ -1016,7 +1112,7 @@ function buildThrottleDash(g0, A, P, sx) {
   // (twinEngines / thr0, thr1); a single engine keeps its one rod on 'thr'
   const inb = sx >= 0 ? -1 : 1;
   const rods = twinEngines(P) ? [['edCtl_throttle', 'thr0', 0], ['edCtl_throttle2', 'thr1', inb * 0.056]] : [['edCtl_throttle', 'thr', 0]];
-  rods.push(...moreLevers(P, i => inb * 0.056 * i));
+  rods.push(...moreLevers(P, i => inb * 0.056 * i)); onEngines(P, rods);
   let first = null;
   for (const [nm, drv, dx] of rods) {
     const xR = xT + dx;
@@ -1076,10 +1172,48 @@ function buildThrottleDash(g0, A, P, sx) {
 // seat across the cabin there is nowhere for it to stand — a single or
 // tandem cockpit gets the THROTTLE QUADRANT ALONE, on its own pedestal
 // off the floor. `box` says which case this is.
-function buildConsole(g0, A, P, cx, withQuadrant, box) {
-  const z0 = A.zBack + 0.04, z1 = Math.min(A.zDash - 0.02, z0 + 0.85);
-  const h = 0.26;
+// WS-497 (the user 22 Dec: "the central console is useless as it is, require sizing"): THE BOX'S SIZE. conFit 1 sizes
+// it to the cabin - its width the gap between the two front seats' inner edges less 3 cm a side (12-45 cm), its top
+// 55 % of the way from the squab up to the dash's lip, its length from the seat back to 2 cm short of the dash; conW /
+// conH / conL (metres) set each outright, conZ moves it fore and aft. Every row ABSENT at 0: the 21 x 26 cm box of
+// before, byte for byte. The size is left on the anchor (A.console) for the controls that stand on its top
+function consoleDims(A, P, seats) {
+  const W0 = 0.21, z00 = A.zBack + 0.04, L0 = Math.min(A.zDash - 0.02, z00 + 0.85) - z00, H0 = 0.26;
+  const fit = !!Math.round(+P.conFit || 0);
+  let w = W0, h = H0, z0 = z00, L = L0, gap = null;
+  if (fit) {
+    const pl = (seats || []).find(s2 => s2.pilot), fr = pl ? (seats || []).filter(s2 => s2 !== pl && Math.abs(s2.zBack - pl.zBack) < 0.15 && Math.sign(s2.x || 0) !== Math.sign(pl.x || 0)) : [];
+    const inner = s2 => Math.abs(+s2.x || 0) - (+s2.hw || 0.23);
+    if (pl && fr.length) { gap = inner(pl) + inner(fr[0]); w = Math.max(0.12, Math.min(0.45, gap - 0.06)); }
+    const zm = (z00 + z00 + L0) / 2, yF = A.floorAt(zm), squab = pl && isFinite(pl.panY) ? pl.panY : yF + 0.30;
+    if (A.dashLip != null && isFinite(A.dashLip)) h = Math.max(0.10, Math.min(0.60, squab + 0.55 * (A.dashLip - squab) - yF));
+    z0 = pl && isFinite(pl.zBack) ? pl.zBack : A.zBack;
+    L = Math.max(0.20, (A.zDash - 0.02) - z0);
+  }
+  if (+P.conW > 0) w = +P.conW;
+  if (+P.conH > 0) h = +P.conH;
+  if (+P.conL > 0) L = +P.conL;
+  z0 += +P.conZ || 0;
+  const sized = fit || +P.conW > 0 || +P.conH > 0 || +P.conL > 0 || !!(+P.conZ);
+  if (!sized) return { w: W0, h: H0, z0: z00, z1: Math.min(A.zDash - 0.02, z00 + 0.85), sized };   // (the old numbers, exactly)
+  // (A0 22 Dec: fitted between seats that nearly touch - a gap under 15 cm - the box would be a useless strip in the
+  //  cushions: the fit leaves it OFF; a width set outright still draws it)
+  const off = fit && gap != null && gap < 0.15 && !(+P.conW > 0);
+  return { w, h, z0, z1: z0 + L, sized, gap, off };
+}
+function buildConsole(g0, A, P, cx, withQuadrant, box, seats) {
+  const CD = consoleDims(A, P, seats);
+  const z0 = CD.z0, z1 = CD.z1;
+  const h = CD.h;
   const yF = A.floorAt((z0 + z1) / 2);
+  // (the shell's half width and its insets, from the width: at 21 cm exactly the old 0.105 / 0.085 / 0.078 / 0.075 / 0.095)
+  // (unsized: the old constants themselves, not a sum that rounds a bit off them)
+  const chw = CD.sized ? CD.w / 2 : 0.105, i1 = CD.sized ? chw - 0.020 : 0.085, i2 = CD.sized ? chw - 0.027 : 0.078,
+        i3 = CD.sized ? chw - 0.030 : 0.075, i4 = CD.sized ? chw - 0.010 : 0.095, i3b = CD.sized ? i3 - 0.015 : 0.060;
+  const zTop = CD.sized ? Math.min(0.20, 0.25 * (z1 - z0)) : 0.20;
+  A.conGap = CD.gap != null ? CD.gap : null;              // (the seats' gap the fit read, for the gate)
+  if (CD.off) box = false;                                // (fitted between seats with no room: no box, the quadrant floats as without one)
+  if (box) A.console = { cx, y: yF + h + 0.004, z0, z1, hw: chw };
   if (box) {
     const KC = window.GEAR_KIT;
     if (KC) {
@@ -1090,22 +1224,22 @@ function buildConsole(g0, A, P, cx, withQuadrant, box) {
       // along each shoulder
       const shell = KC.Bag(), top = KC.Bag(), pad = KC.Bag(), trim = KC.Bag();
       KC.sweep(shell, [[cx, yF, z0], [cx, yF, z1]],
-        () => [[-0.105, 0], [0.105, 0], [0.105, h - 0.030], [0.085, h], [-0.085, h], [-0.105, h - 0.030]], true, [0, 1, 0]);
-      KC.sweep(top, [[cx, yF + h + 0.002, z0 + 0.20], [cx, yF + h + 0.002, z1 - 0.03]],
-        () => [[-0.078, -0.002], [0.078, -0.002], [0.078, 0.002], [-0.078, 0.002]], true, [0, 1, 0]);
-      KC.sweep(pad, [[cx, yF + h + 0.002, z0 + 0.02], [cx, yF + h + 0.002, z0 + 0.19]],
-        () => [[-0.075, 0], [0.075, 0], [0.075, 0.030], [0.060, 0.038], [-0.060, 0.038], [-0.075, 0.030]], true, [0, 1, 0]);
+        () => [[-chw, 0], [chw, 0], [chw, h - 0.030], [i1, h], [-i1, h], [-chw, h - 0.030]], true, [0, 1, 0]);
+      KC.sweep(top, [[cx, yF + h + 0.002, z0 + zTop], [cx, yF + h + 0.002, z1 - 0.03]],
+        () => [[-i2, -0.002], [i2, -0.002], [i2, 0.002], [-i2, 0.002]], true, [0, 1, 0]);
+      KC.sweep(pad, [[cx, yF + h + 0.002, z0 + 0.02], [cx, yF + h + 0.002, z0 + (CD.sized ? zTop - 0.01 : 0.19)]],
+        () => [[-i3, 0], [i3, 0], [i3, 0.030], [i3b, 0.038], [-i3b, 0.038], [-i3, 0.030]], true, [0, 1, 0]);
       for (const sd of [-1, 1])
-        KC.sweep(trim, [[cx + sd * 0.095, yF + h - 0.015, z0], [cx + sd * 0.095, yF + h - 0.015, z1]], () => KC.secRound(0.004, 8), true);
+        KC.sweep(trim, [[cx + sd * i4, yF + h - 0.015, z0], [cx + sd * i4, yF + h - 0.015, z1]], () => KC.secRound(0.004, 8), true);
       shell.mesh(g0, M.console); top.mesh(g0, M.plateAl); pad.mesh(g0, M.hide); trim.mesh(g0, M.plated);
     } else {
-      boxAt(g0, M.console, [cx, yF + h / 2, (z0 + z1) / 2], [0.19, h, z1 - z0]);
-      boxAt(g0, M.dark, [cx, yF + h + 0.012, (z0 + z1) / 2], [0.16, 0.024, (z1 - z0) * 0.9]);
+      boxAt(g0, M.console, [cx, yF + h / 2, (z0 + z1) / 2], [CD.sized ? 2 * chw - 0.02 : 0.19, h, z1 - z0]);
+      boxAt(g0, M.dark, [cx, yF + h + 0.012, (z0 + z1) / 2], [CD.sized ? 2 * chw - 0.05 : 0.16, 0.024, (z1 - z0) * 0.9]);
     }
   }
   if (!withQuadrant) return null;
   const g = ctlShift(g0, P, 'thrX', 'thrY', 'thrZ');
-  const zQ = z0 + 0.30;
+  const zQ = CD.sized ? Math.min(z0 + 0.30, z1 - 0.09) : z0 + 0.30;
   // NO PEDESTAL (user 2026-08-19): without the console the quadrant and
   // its small box simply float — the mounting is not the point here
   const yQ = box ? yF + h + 0.02 : A.floorAt(zQ) + 0.30;
@@ -1127,7 +1261,7 @@ function buildConsole(g0, A, P, cx, withQuadrant, box) {
   // drive (the wall lever's rule); the boss is one across the box either way
   const twin = twinEngines(P);
   const levers = twin ? [['edCtl_throttle', 'thr0', -0.012], ['edCtl_throttle2', 'thr1', 0.012]] : [['edCtl_throttle', 'thr', 0]];
-  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034));   // (the three's and the four's, outside the pair)
+  levers.push(...moreLevers(P, i => i === 2 ? -0.034 : 0.034)); onEngines(P, levers);   // (the three's and the four's, outside the pair)
   const hw = twin ? 0.009 : 0.012;
   let gT = null, K = null;
   for (const [nm, drv, dx] of levers) {
@@ -1183,9 +1317,18 @@ function buildFlapLever(g0, A, P, sx, seat, sbs) {
   // rows move its default spot; the height follows the floor at the new
   // station (a sloped keel), and the base plate stays inside the wall
   let x = (sbs ? 0 : sx - Math.sign(sx || 1) * 0.30) + (+P.flapX || 0);
-  const z = (seat ? seat.szc : A.zBack + 0.20) + 0.30 + (+P.flapZ || 0);
-  const y0 = A.floorAt(z) + 0.004;
-  if (A.wallAt) {
+  let z = (seat ? seat.szc : A.zBack + 0.20) + 0.30 + (+P.flapZ || 0);
+  let y0 = A.floorAt(z) + 0.004;
+  // WS-497: ON THE CONSOLE (flapCon 1, a side-by-side cabin with its box): its top, on the centre line, the fore / aft
+  // row along it (ABSENT at 0: the floor, as before)
+  const onCon = !!Math.round(+P.flapCon || 0) && A.console;
+  if (onCon) {
+    const C = A.console;
+    x = C.cx + (+P.flapX || 0);
+    z = Math.max(C.z0 + 0.06, Math.min(C.z1 - 0.06, (seat ? seat.szc : C.z0 + 0.20) + 0.30 + (+P.flapZ || 0)));
+    y0 = C.y;
+  }
+  if (A.wallAt && !onCon) {
     const w = Math.abs(A.wallAt(Math.sign(x || 1), y0 + 0.05, z) || 0) - 0.05;
     if (w > 0.05) x = Math.max(-w, Math.min(w, x));
   }
@@ -1414,6 +1557,22 @@ function crewBrake(P) {
   const B = GG.brakeModel(P);
   return B.on && B.kind !== 'car' ? B : null;
 }
+// WS-494: THE PARKING BRAKE KNOB'S COUNTERPART - brakes on the mains (brakeModel on: the mains have wheels and
+// brakes), not the sailplane's drum; without the gear module (the bench) the knob stays, as it always did
+function crewParkKnob(P) {
+  const GG = typeof window !== 'undefined' && window.GEAR_GEN;
+  if (!GG || !GG.brakeModel) return true;
+  const B = GG.brakeModel(P);
+  return !!(B.on && B.kind !== 'sail');
+}
+// WS-494: THE FUEL SELECTOR'S COUNTERPART - fuel: the game's spec (GARAGE_SPEC) says what the energy is; a battery pack
+// has no fuel valve (the pack's POWER key is its switch). No spec (the bench): fuel, as before
+function crewBattery() {
+  try {
+    const S = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get();
+    return !!(S && S.energy && S.energy.kind === 'battery');
+  } catch (e) { return false; }
+}
 // THE HAND BRAKE LEVER (brkCtl 2 on a powered build: the Jodel's, a Champ's - both mains together, no differential): a
 // cast quadrant on the floor - between the seats on a side-by-side, else at the pilot's left by the wall - its pawl
 // sector, the lever leaning forward at rest with its grip and the release button, a horn under the pivot and its cable
@@ -1426,6 +1585,7 @@ function buildHandBrake(g0, A, P, pilot, sbs) {
   const B = { cast: K.Bag(), frame: K.Bag(), plated: K.Bag() };
   if (!drawHandBrake(A, P, pilot, sbs, B)) return null;
   B.cast.mesh(g0, M.cast); B.frame.mesh(g0, M.frame); B.plated.mesh(g0, M.plated);
+  if (B.grip) spotAt(g0, 'hbrake', B.grip);                 // WS-493: its grip, a pick for the flight
   return { obj: null, label: 'hand brake' };
 }
 function drawHandBrake(A, P, pilot, sbs, B) {
@@ -1440,7 +1600,17 @@ function drawHandBrake(A, P, pilot, sbs, B) {
     const w = Math.min(wOf(A.floorAt(z) + 0.05), wOf(A.floorAt(z) + 0.15)) - 0.035;
     if (w > 0.05 && Math.abs(x) > w) x = sd * w;
   }
-  const yF = liftOut(A, x, A.floorAt(z), z, 0.02);
+  let yF = liftOut(A, x, A.floorAt(z), z, 0.02);
+  // WS-497: the lever's own place - on the console's top (hbCon 1, where there is a box), and the three offsets (hbX /
+  // hbY / hbZ: +x the pilot's left, +y up, +z forward), each ABSENT at 0: where it always stood
+  let zz = z;
+  if (Math.round(+P.hbCon || 0) && A.console) { x = A.console.cx; yF = A.console.y; zz = Math.max(A.console.z0 + 0.06, Math.min(A.console.z1 - 0.06, z)); }
+  x += +P.hbX || 0; yF += +P.hbY || 0; zz += +P.hbZ || 0;
+  return drawHandBrakeAt(A, P, B, x, yF, zz);
+}
+function drawHandBrakeAt(A, P, B, x, yF, z) {
+  const K = window.GEAR_KIT;
+  const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
   const { cast, frame, plated } = B;
   K.boxIn(cast, [x, yF + 0.004, z], [0.017, 0.004, 0.048], X, Y, Z);                                  // its foot
   for (const s of [-1, 1]) K.boxIn(cast, [x + s * 0.0095, yF + 0.032, z], [0.0025, 0.028, 0.032], X, Y, Z);   // the cheeks
@@ -1456,6 +1626,7 @@ function drawHandBrake(A, P, pilot, sbs, B) {
   K.revolve(plated, K.add(piv, K.mul(dir, Lh - 0.088)), dir, [[0.0095, 0], [0.0115, 0.010], [0.0115, 0.080],
                                                                [0.0085, 0.088], [0, 0.088]], 14);     // its grip
   K.revolve(plated, K.add(tip, K.mul(dir, -0.002)), dir, [[0.0055, 0], [0.0055, 0.008], [0, 0.009]], 10);   // the release
+  B.grip = K.add(piv, K.mul(dir, Lh - 0.044));                                                         // (WS-493: the grip's middle)
   const horn = [x, piv[1] - 0.022, piv[2] + 0.010];
   K.lug(frame, horn, X, [0, -1, 0.4], 0.0042, 0.004, 0.020);
   const onFire = A.zFire != null && A.zFire > z + 0.10, zE = onFire ? A.zFire - 0.008 : z + 0.45;
@@ -1470,14 +1641,20 @@ function drawHandBrake(A, P, pilot, sbs, B) {
 // THE BRAKE: a pull knob under the dash on the pilot's left — a bracket
 // hanging off the box, a bushing, the rod and a T handle; it slides aft.
 function buildBrakeKnob(gRoot, A, P, sx) {
+  return buildPullKnob(gRoot, A, P, sx, PULL_PARK);
+}
+// WS-496: THE PULL KNOB, the parking brake's own drawing made a kind: its rows (an offset each), its station's distance
+// to the pilot's right, its part's name, drive and the T's material (the parking brake: exactly as it always was)
+const PULL_PARK = { rows: ['parkX', 'parkY', 'parkZ'], dx: 0.09, name: 'edCtl_brake', drive: 'brake', mat: 'knob', label: 'brake' };
+function buildPullKnob(gRoot, A, P, sx, o) {
   const K = window.GEAR_KIT;
   if (!K || A.dashLip == null || A.dashAftZ == null) return null;
   // G2791: its own place, an offset from the dash seat below (the trim
   // wheel's idiom; 0 = where it has always been)
-  const g0 = ctlShift(gRoot, P, 'parkX', 'parkY', 'parkZ');
+  const g0 = ctlShift(gRoot, P, o.rows[0], o.rows[1], o.rows[2]);
   // G373: 9 cm to the pilot's RIGHT (cage −x) of the pedalier lamp's station
   // (the pilot's x), not 19 cm outboard — the dash's centre on a single seat
-  const x = sx - 0.09;
+  const x = sx - o.dx;
   // UNDER THE DASH, ON ITS LOWER EDGE - ALWAYS (CABIN-CRAFT, the user 2 Nov: "I fear we still have the issue of the
   // handbrake placing itself in a ridiculous way. That thing always goes below the dash, attached to its lower edge").
   // The G373 net (the lowest `dash` vertex within 6 cm of x, 0-6 cm forward of the dash's aft-most point) still found
@@ -1500,13 +1677,44 @@ function buildBrakeKnob(gRoot, A, P, sx) {
     () => [[0, -0.024], [0, 0.024], [-0.052, 0.024], [-0.052, -0.024]], true, [0, 1, 0]);          // the hanging plate (u up, v lateral)
   K.revolve(brk, [x, y, zB - 0.023], [0, 0, -1], [[0.009, 0], [0.009, 0.006], [0.006, 0.008], [0, 0.008]], 16, false);   // the bushing
   brk.mesh(g0, M.cast);
-  const gB = movingAt(g0, 'edCtl_brake', [x, y, zB - 0.023], [0, 0, 1], 'brake', 0, 0,
-                      { slide: [0, 0, -0.035], slideDrive: 'brake', slideSgn: 1 });
+  const gB = movingAt(g0, o.name, [x, y, zB - 0.023], [0, 0, 1], o.drive, 0, 0,
+                      { slide: [0, 0, -0.035], slideDrive: o.drive, slideSgn: 1 });
   const rod = K.Bag(), tee = K.Bag();
   K.revolve(rod, [0, 0, 0.010], [0, 0, -1], [[0.004, 0], [0.004, 0.050]], 12, true);
   K.revolve(tee, [-0.020, 0, -0.040], [1, 0, 0], [[0.006, 0], [0.007, 0.003], [0.007, 0.037], [0.006, 0.040], [0, 0.040]], 14, true);
-  rod.mesh(gB, M.plated); tee.mesh(gB, M.knob);
-  return { obj: gB, label: 'brake' };
+  rod.mesh(gB, M.plated); tee.mesh(gB, M[o.mat] || M.knob);
+  return { obj: gB, label: o.label };
+}
+// WS-496 (the user 22 Dec: "all options requiring inside controls are modeled"): THE OPTIONS' OWN HANDLES - each a pull
+// knob under the dash's lower edge, drawn ONLY with its option, a row of them to the parking brake's right (6.5 cm a
+// station), each with its own three offset rows (ABSENT at 0: where the row puts it). The water rudders' (floats; blue,
+// pulled = DOWN), the tailwheel lock's (a lockable tailwheel; black, pulled = OUT), the water dump's (water tanks; blue,
+// pulled = OPEN), the gear's emergency extension (a retracting gear; red, pulled = blown down), the tow release (a tow
+// hook; yellow). The click is the key's step (cockpit.js); the knob slides on its own reading (the linkage)
+const PULLS = [
+  ['wrud',    'wrDown',  'brk',  'water rudders',            (P, S) => +P.gearFloats > 0],
+  ['twlock',  'twFree',  'knob', 'tailwheel lock',           (P, S) => !!(S && S.gear && (S.gear.twMode === 'lock' || (S.gear.twSwivel === true && S.gear.twMode == null)))],
+  ['dump',    'dump',    'brk',  'water dump',               (P, S) => !!(S && S.water && Array.isArray(S.water.vessels) && S.water.vessels.some(v => +v.capacity > 0))],
+  ['gearEmg', 'gearEmg', 'ptt',  'gear emergency extension', P => (window.CAGE_GEAR_RETRACTABLE ? !!window.CAGE_GEAR_RETRACTABLE(P) : !!(+P.gearRetract && !+P.gearFloats))],
+  ['tow',     'tow',     'tow',  'tow release',              (P, S) => !!((S && S.gear && (S.gear.towHook === 'nose' || S.gear.towHook === 'cg')) || Math.round(+P.towHook || 0) > 0)],
+];
+function crewPulls(P) {
+  let S = null;
+  try { S = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get(); } catch (e) {}
+  return PULLS.filter(r => { try { return !!r[4](P, S); } catch (e) { return false; } });
+}
+// (their stations: 6.5 cm apart, the parking brake's right first, then its left, then further out each side - only where
+//  the plate's outline reaches (A.face.xMax), so a narrow sailplane panel never hangs one off its end; no outline: in order)
+const PULL_DX = [0.155, -0.09, -0.155, 0.22, -0.22, 0.285, -0.285, 0.35, -0.35];
+function buildPulls(gRoot, A, P, sx) {
+  const out = [], rows = crewPulls(P);
+  const onPlate = dx => !A.face || !isFinite(A.face.xMax) || Math.abs(sx - dx) <= A.face.xMax - 0.03;   // (the bracket's half width, 24 mm, and a little)
+  const slots = PULL_DX.filter(onPlate).concat(PULL_DX.filter(dx => !onPlate(dx)));
+  rows.forEach((r, i) => {
+    const k = r[0];
+    out.push(buildPullKnob(gRoot, A, P, sx, { rows: [k + 'X', k + 'Y', k + 'Z'], dx: slots[i], name: 'edCtl_' + k, drive: r[1], mat: r[2], label: r[3] }));
+  });
+  return out;
 }
 // THE SHOULDER'S FACE at a station (G375): the cage pass's stations for
 // the side, the door's chain or the fixed one, interpolated at z — the flat
@@ -3512,7 +3720,9 @@ function holesSet(list) {
 
 PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   CTL_MOVING = [];                     // G240: this build's moving controls
+  CTL_SPOTS = [];                      // WS-493: ...and the static ones the hand takes
   LIVE_CREW = [];                      // live crew: this build's skeletons
+  REGRIP = [];                         // WS-554 A: this build's occupants' grips
   if (window.CAGE_CHAR && window.CAGE_CHAR.clearAnims) window.CAGE_CHAR.clearAnims();
   if (group) {
     // a character's skinned geometry is SHARED across builds (_cage_char.js
@@ -3614,6 +3824,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   // through the pilot's lap. A console throttle without the box floats on
   // its own small mount, which buildConsole has handled since 2026-08-19.
   const boxWanted = sbs && !!(+P.consoleOn);
+  A.console = null; A.conGap = null;                    // WS-497: the box's top, for the controls that stand on it
   let consoleThr = null;
   if (boxWanted || thrMode === 2) {
     // sbs: between the seats. Otherwise on the throttle-hand side —
@@ -3623,7 +3834,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     const cog = new THREE.Group();
     cog.name = 'edConsole';                              // G113: named
     group.add(cog);
-    consoleThr = buildConsole(cog, A, P, cx, thrMode === 2, boxWanted);
+    consoleThr = buildConsole(cog, A, P, cx, thrMode === 2, boxWanted, seats);
   }
   const tg = new THREE.Group();
   tg.name = 'edCtl';                                     // G113: named
@@ -3680,14 +3891,20 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   try {
     // WS-030 (the user's register, re-reported 24 Nov: "do not generate or show the flap lever when no flaps are
     // installed"): no lever on a wing with no flaps (either plane's)
-    if (Math.round(+P.flapCtl || 0) !== 1 && crewFlapsFitted(P)) buildFlapLever(tg, A, P, pilot.x, pilot, sbs);   // G335: else the panel's switch
+    // (WS-497: its height and size rows round it - flapY / flapS)
+    if (Math.round(+P.flapCtl || 0) !== 1 && crewFlapsFitted(P)) ctlWrap(tg, P, { y: 'flapY', s: 'flapS' }, g => buildFlapLever(g, A, P, pilot.x, pilot, sbs));   // G335: else the panel's switch
     // AIRBRAKES: the blue handle (a build with brakes only) - with no throttle, on the left wall, in the free hand
-    const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
+    const abH = ctlWrap(tg, P, { x: 'abrX', y: 'abrY', z: 'abrZ', s: 'abrS' }, g => buildAirbrakeHandle(g, A, P, pilot.x, pilot, !thr));   // (WS-497: its place and size)
     if (!thr && abH) st1.thr = abH;
-    buildBrakeKnob(tg, A, P, pilot.x);
+    // WS-494 (the user 22 Dec: "all inside controls appear when their counterpart is selected only"): the parking brake
+    // knob only where the mains have brakes to hold - none on a pure hull or plain floats (no wheels: brakeModel off),
+    // none on the sailplane's drum (the blue handle's end of travel is its brake); no gear module (the bench): as before
+    if (crewParkKnob(P)) ctlWrap(tg, P, { s: 'parkS' }, g => buildBrakeKnob(g, A, P, pilot.x));   // (WS-497: parkS, its size)
     if (!hbReq.done) buildHandBrake(tg, A, P, pilot, sbs);   // WS-241: a hand-lever brake's lever (brkCtl 2), when no pedals took it
-    buildFuelSelector(tg, A, P, pilot.x, pilot);
-    buildTrimWheel(tg, A, P, pilot.x, pilot);
+    // WS-494: no fuel selector on a battery build (its OFF stopped the motor: a fuel valve on an electric aeroplane)
+    if (!crewBattery()) ctlWrap(tg, P, { s: 'fselS' }, g => buildFuelSelector(g, A, P, pilot.x, pilot));   // (WS-497: fselS)
+    buildPulls(tg, A, P, pilot.x);                            // WS-496: the options' own handles, each only with its option
+    ctlWrap(tg, P, { s: 'trimS' }, g => buildTrimWheel(g, A, P, pilot.x, pilot));   // (WS-497: trimS)
     buildShoulderFurniture(tg, A, P, mesh, pilot);          // G375: the door levers, the jacks, the intercom
   } catch (e) { console.warn('controls (G318):', e); }
 
@@ -4173,6 +4390,10 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // THE BODY AS POSED (G3700): the click, the selection outline's pick and
     // the tank's crew clearance read the character's own skinned vertices
     if (occ.char && window.CAGE_CHAR.pickBody) window.CAGE_CHAR.pickBody(occ.char);
+    REGRIP.push(() => {                // WS-554 A
+      for (const j of jobs) solveGripJob(occ, j, ctx);
+      if (occ.char && window.CAGE_CHAR && window.CAGE_CHAR.dress) window.CAGE_CHAR.dress(occ.char, occ, fistOpts(P, occ));
+    });
     return markLive(occ, CH, role, idx, s, jobs, ctx, job);
   };
   // THE ANCHORS GO OUT WITH IT (G96). The lighting layer needs exactly what
@@ -4188,9 +4409,12 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // for the join. Filled as they are drawn, so a station without a stick
     // publishes nothing rather than a part with no geometry.
     moving: CTL_MOVING,
+    // WS-493: the static controls' grips (the hand brake lever), for the join: { key, obj }
+    spots: CTL_SPOTS,
     // LIVE CREW: the occupants that fly as skeletons (see markLive), and the
     // solver the flown side runs on them — the editor's own, not a copy
     live: LIVE_CREW,
+    regrip: REGRIP,                    // WS-554 A: the occupants' grips, solved again where the controls stand
     ik: { bareRig, solveGripJob, anchorWorld, CHAINS },
     // G180: `section` (0 the cockpit, n the n-th bay behind it) and `filled`
     // ride out with each seat — the join reads the capacity, the occupancy

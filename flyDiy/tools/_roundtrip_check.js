@@ -332,8 +332,10 @@ async function childSetup() {
   const onPage = new Set([].concat(...G.screen.pages().map(c => c.rows)).map(k => k === 'waterDetail' ? 'water' : k));
   out.gfxMissing = G.OPTIONS.filter(o => !onPage.has(o.k)).map(o => o.label);
   // Two names on the panel are an option's name and not its row: SCREEN's live 'frame rate' figure (flLive) and the
-  // clock's 'clouds' heading over the door to the CLOUDS section. Those two may stand, outside the GRAPHICS item only
-  const gfxItem = R.census('graphics').rows, NAMESAKES = ['frame rate', 'clouds'];
+  // clock's 'clouds' heading over the door to the CLOUDS section. Those two may stand, outside the GRAPHICS item only.
+  // WX-MENU (the user's weather revamp, 23 Dec; merged in brutus-1): the weather's own 'rain' slider (weather_ui.js FIELDS, the day's rain
+  // 0-100 %, group 'visibility') is a third: it sets the weather, not the drawing of rain (the graphics option 'rain' stays on its page)
+  const gfxItem = R.census('graphics').rows, NAMESAKES = ['frame rate', 'clouds', 'rain'];
   out.door.item = gfxItem.indexOf(DOOR) >= 0;
   out.optOnPanel = noReload.concat(reload).filter(l => gfxItem.indexOf(l) >= 0 || (sc.rows.indexOf(l) >= 0 && NAMESAKES.indexOf(l) < 0));
   out.reloadPresent = ['world', 'storage'].filter(l => sc.rows.indexOf(l) >= 0);
@@ -492,7 +494,7 @@ async function main() {
       ok(!S.missingInRail.sections.length && !S.missingInRail.rows.length && !S.missingInRail.pills.length, 'ONE REGISTRY: every section, row and pill of the setup screen is the rail\'s', JSON.stringify(S.missingInRail));
       ok(S.door.row && S.door.pill && S.door.item && !S.gfxMissing.length && !S.optOnPanel.length, 'GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)', 'door ' + JSON.stringify(S.door) + '; on no page ' + (S.gfxMissing.join(', ') || 'none') + '; still on the panel ' + (S.optOnPanel.join(', ') || 'none'));
       ok(!S.reloadPresent.length && S.screenOpen && S.reloadSeen > 0 && !S.reloadLive.length, 'nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)', 'on the panel ' + (S.reloadPresent.join(', ') || 'none') + '; the screen open ' + S.screenOpen + '; ' + S.reloadSeen + ' reloading choices, live ' + (S.reloadLive.join(', ') || 'none'));
-      const want = { fly: ['route', 'drawn', 'start', 'engines', 'controls'], view: ['camera', 'instruments', 'map', 'trace', 'screen'], sky: ['night', 'weather'], graphics: ['graphics'], audio: ['sound'] };   // train 30: SOUND's rail section
+      const want = { fly: ['route', 'drawn', 'start', 'engines', 'controls'], view: ['camera', 'instruments', 'map', 'trace', 'screen'], sky: ['weather', 'night'], graphics: ['graphics'], audio: ['sound'] };   // train 30: SOUND's rail section; WX-MENU (23 Dec, the user's revamp): SKY & WORLD opens on the weather (presets, time, wind, air, clouds, visibility), the night after
       ok(JSON.stringify(S.items) === JSON.stringify(Object.entries(want).map(([k, secs]) => ({ k, secs }))), 'the setup screen\'s sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS', JSON.stringify(S.items));
       ok(!S.touchBefore.touched && S.touched && S.holdLogged, 'a touch on the setup screen holds the auto-start', 'before ' + JSON.stringify(S.touchBefore) + ', hold logged ' + S.holdLogged);
       ok(!S.touchBefore.pulse && S.touchAfter && S.touchAfter.pulse && S.after60.pulse, 'G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)', 'before ' + JSON.stringify(S.touchBefore) + ', after ' + JSON.stringify(S.touchAfter) + ', 60 frames on ' + JSON.stringify(S.after60));

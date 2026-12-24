@@ -59,6 +59,29 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
+  // PAV-PASS (WS-579, 23 Dec; the 1060 at Plateau, w15 15 ms; ON BY DEFAULT, USER 23 Dec: "yes reshuffle the grass tracks"; ?pavpass=0 the A/B; the 1060
+  // retro MSAA4: the strip 19.0 -> 15.7 ms): a soft strip's 16 passes' hashes (8 a pass) made ONCE per strip on
+  // the CPU (pack) and read from its row in the table, where the shader made them per pixel (up to ~128 sin() a pixel in the passes' loop).
+  // The CPU's sin is not the GPU's (nor one GPU's another's), so the passes' layout reshuffles once - the same rules, the tracks elsewhere -
+  // and is then the same on every card; with it the passes are known on the CPU (the mesh trim). ?pavpass=0: the program text as it was,
+  // byte for byte. The table only (?pave=old keeps its per-pixel hashes)
+  // PAV-ZERO (WS-579, 23 Dec): ?pavzero=1 - a pixel whose final alpha is exactly 0 leaves (discard) where its alpha is set, before the
+  // lights (the sun's shadow taps, the environment) and the blend into every MSAA sample. Exact: the material blends normally, not
+  // premultiplied, so a 0 alpha changed neither the colour nor the alpha under it. At w15 72 % of the strip's pixels end at 0 (Perf Lead, 23 Dec), and
+  // MSAA doubled the strip's cost there (9.6 ms AA off, 19.3 ms MSAA4). Not under a debug view (it draws alpha 1). Off (the default): the text as it was
+  const ZERO_ON = typeof location !== 'undefined' && /[?&]pavzero=1(?:&|$)/.test(location.search || '');
+  // PAV-CEIL (WS-579, 23 Dec; a measurement, never a look): ?pavceil=1 - every grass pixel leaves where the early exit leaves. What is left of a
+  // grass strip's cost is its rasterising and the work before the exit: the most an exact mesh trim could ever save. Set at load (its own
+  // program key): the pavtest modes recompile live, and that stalled the 1060's page out of the world (Perf Lead's z7, 23 Dec)
+  const CEIL_ON = typeof location !== 'undefined' && /[?&]pavceil=1(?:&|$)/.test(location.search || '');
+  const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
+  // PAV-MASK (WS-579, 23 Dec; ON BY DEFAULT since the 1060 A/B (A0 24 Dec: exact, cheap) - w15 taxi ~0.9 ms, low ~1.4 ms, the strip's
+  // pixels as two control loads differ; ?pavmask=0 is the A/B, the shipped text byte for byte). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
+  // VISIT (every pass read and reach-tested), ~0 the drawing of the few that reach the pixel. With the hashes on the CPU (PAV-PASS) the reach is
+  // known per strip: across the strip's v (32 bins over halfW + 6 m each side) a 16-bit mask of the passes whose LEAN reach can touch the bin -
+  // the shader's own test (centre clamped +-0.66, +- half-track + 1.01), widened 1 cm, a turning pass in every bin. A pixel skips a pass whose
+  // bit is clear before reading it; the passes left still run the LEAN test, so the pixels are the same by construction (GATE MICRO 9h). At load
+  const MASK_ON = PASS_ON && !(typeof location !== 'undefined' && /[?&]pavmask=0(?:&|$)/.test(location.search || ''));
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
@@ -168,6 +191,11 @@ const PAVEMENT = (() => {
     // before it tears off into the island's ground - DRAWING ONLY: the strip keeps its declared width for the wheels, the
     // autopilot, the trees and the grass; -1 = out to the declared edge (today's). Absent: every strip draws as it did
     rutBand: 0, bareSide: -1,
+    // stoneW, stoneThin (WS-389, the user 20 Dec of 02/20: its border at 25 m "so the rocks disperse more naturally around the runway"): a
+    // STRIP's border stones (render_world standRocks). stoneW how far out they lie (m), apart from the band - the band is also the mown
+    // grass and the shoulder's mesh, and those stay; 0 / absent: the band's width. stoneThin 0 / absent: more of them outward, to the end;
+    // above 0 fewer outward, a stone kept by (1 - d / reach) ^ stoneThin - all at the edge, none at the end. A strip's own rows (`pav`)
+    stoneW: 0, stoneThin: 0,
     roadLane: 3.5, wheelPolish: 0.5,
     // THE BAND MEETS THE ISLAND (2026-09-23, the user on an aerial of Jolene: "there is a huge
     // difference in light and color between the runway sides and the surrounding terrain ... the
@@ -324,7 +352,7 @@ const PAVEMENT = (() => {
   ];
   // THE PER-ENTRY KNOBS: the handful a strip or a road may own (contract v1.16 `pav`); the rest is the
   // material's character, the premises' (rec.pavement) or the module's
-  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide'];   // (WS-113: the last two a soft strip's)
+  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneW', 'stoneThin'];   // (WS-113: rutBand, bareSide a soft strip's; WS-389: stoneW, stoneThin a strip's)
   // rutLaw(halfW, rutBand): WS-113's band law, the shader's pvRutLaw and 26b's laneLaw line for line - k the squeeze across (a band
   // narrower than today's), a the dilation (each side: the lanes' peaks spread into a plateau that wide), half the band's half-width
   // drawn (the bare sides start there). rutBand 0 / absent: k 1, a 0, half today's (the fleet's mean half-track + the lanes' spread)
@@ -434,6 +462,15 @@ const PAVEMENT = (() => {
   // (G2115: `tl` > 0 - a translucent pavement's - the patch drops tl from the edge in, by the same law: no pre-sink, no deep one)
   const sinkAt = (dE, d0, dPre, tl) => tl > 0 ? tl * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE)
     : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE), isFinite(d0) ? SINK.S * ss01(d0, d0 + SINK.ramp, dE) : 0);   // G1001: pre first
+  // (POTHOLE-GROUND, WS-389, 20 Dec 2026) UNDER A BUMPY STRIP (26b) the near level sits lower: its vertices stand 2 m apart, 9 cm under the
+  // ground at their own points, and a pothole or a lump's foot between two of them lies deeper than that - the ground showed through the
+  // strip's own bumps (231 points of Jolene's opaque bumpy strips, to 9.5 cm; 02/20's 68). From PIT.in m inside the edge the patch drops PIT.more
+  // further over 1.5 m, and the deep sink starts PIT.margin m past the opaque line, not a whole cell's diagonal. Measured on every strip
+  // (tools/ground_drawn.js's meshes): 20 points left, none on 02/20, and beside the edge no point lower than the edge's own law allows (GATE TERRAINMATCH 3).
+  // A matched grass or snow strip shows the ground on purpose (opaqueDepth Infinity): not lowered
+  const PIT = { more: 0.06, in: 0.5, margin: 0.6 };
+  const sinkBumpy = (dE, d0, dPre) => !isFinite(d0) ? 0 : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE) + PIT.more * ss01(PIT.in, PIT.in + 1.5, dE),
+    SINK.S * ss01(d0 + PIT.margin, d0 + PIT.margin + SINK.ramp, dE));
   const liftK = (dE, d0) => 1 - ss01(0, SINK.liftIn, dE);   // G1001: d0 no longer delays it (kept in the signature)
   // a builder's lift at a vertex: o.sinkD0 (the caller's opaqueDepth) says the ground under it is sunk
   // G2115 (TERRAIN-MATCH): and o.liftAt(x, z) (liftOver below), when given, takes the lift off where the vertex lies on ANOTHER
@@ -689,6 +726,72 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336, 16 Dec 2026) ----------------
+  // The border (the shoulder and the fade, outside the edge) followed the TRUE ground at its vertices, but the ground that
+  // is SEEN is the premises' patch: flat triangles on a 2 m lattice (render_premises PL.res[0], the diagonal (i + 1, j) -
+  // (i, j + 1)). Where a flat verge meets a steep bank, a triangle spans the hollow corner and stands over the border: on
+  // Jolene's hill roads the ground cut through the road's uphill side in steps, to 26 cm. So the border is raised onto
+  // that lattice: never under it at a vertex, then at the samples between (the chord over a crest), the second by SIDE.cap at
+  // most. The edge and the paved width do not move, and neither do the wheels' ground and the triangles' count. The lattice is
+  // read at the true ground, over the patch's own (it is tucked and dropped from it): on the safe side, and no patch is
+  // needed here, so the page and the house worker build the same bytes. Only over a premises' patch (o.sinkD0), and not
+  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk). Where the border's own vertices show an
+  // even slope (SIDE.flat: no bend over 3 cm, along or across, here or a station either way) the lattice cannot pass the lift: no
+  // ground is read there, which is most of a road
+  const SIDE = { grid: 2, over: 0.01, cap: 0.5, capAll: 1.0, flat: 0.03 };   // (capAll: the two passes together - a 45 deg bank on the 2 m lattice needs more than cap 0.5 (GATE PAVEMENT 1b, sidecap-2), the sea's 5-9 m climbs none of it)
+  function sideOver(pos, U, V, nU, halfW, o) {
+    const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
+    const h = (i, j) => { const k = i > -16384 && i < 16384 && j > -16384 && j < 16384 ? (i + 16384) * 32768 + j + 16384 : -1 - (i * 1048576 + j);   // (a small integer key: 30 bits for 32 km either way at 2 m)
+      let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
+    // the last cell asked (a triangle's ten samples and its neighbour's fall in one or two cells): its corners kept, the far one only once asked
+    let ci = NaN, cj = NaN, c00 = 0, c10 = 0, c01 = 0, c11 = NaN;
+    const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
+      if (i !== ci || j !== cj) { ci = i; cj = j; c10 = h(i + 1, j); c01 = h(i, j + 1); c00 = NaN; c11 = NaN; }
+      if (u + w <= 1) { if (c00 !== c00) c00 = h(i, j); return c00 * (1 - u - w) + c10 * u + c01 * w; }
+      if (c11 !== c11) c11 = h(i + 1, j + 1); return c11 * (u + w - 1) + c10 * (1 - w) + c01 * (1 - u); };
+    const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
+    const bent = new Uint8Array(nU * 2), bend = new Uint8Array(nU * 2);
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) {
+      const j0 = side ? e1 : 0, j1 = side ? nV - 1 : e0; let m = 0;   // (not the paved side's rows: the lift falls there)
+      for (let j = j0; j <= j1 && m <= SIDE.flat; j++) {
+        if (j > j0 && j < j1) { const t = (V[j] - V[j - 1]) / (V[j + 1] - V[j - 1]); m = Math.max(m, Math.abs(Y(i, j) - Y(i, j - 1) * (1 - t) - Y(i, j + 1) * t)); }
+        if (i > 0 && i < nU - 1) { const a = U[S(i - 1)], b = U[S(i + 1)], t = (U[S(i)] - a) / (b - a || 1); m = Math.max(m, Math.abs(Y(i, j) - Y(i - 1, j) * (1 - t) - Y(i + 1, j) * t)); }
+      }
+      if (m > SIDE.flat) bend[i * 2 + side] = 1;
+    }
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
+    const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
+    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.capAll)
+    for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
+      if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
+      // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
+      // (the true ground the seabed, -5 m) climbed 5-9 m to the drawn shore: mk_r_graveyard 8.9 m, r5 6.6 m - 1,723 vertices over 0.5 m of 3.1 M)
+      const y = Math.min(at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over, pos[k * 3 + 1] + SIDE.cap);
+      if (y > pos[k * 3 + 1] && free(k)) { got[k] = y - pos[k * 3 + 1]; pos[k * 3 + 1] = y; }
+    }
+    // between the vertices: each border triangle at its edges' quarters and its inside
+    const up = new Float32Array(nU * nV), tri = (a, b, c) => {
+      const ja = out[a % nV], jb = out[b % nV], jc = out[c % nV]; let fa = ja ? 1 : 0, fb = jb ? 1 : 0, fc = jc ? 1 : 0, asked = false;
+      const xa = pos[a * 3], ya = pos[a * 3 + 1], za = pos[a * 3 + 2], xb = pos[b * 3], yb = pos[b * 3 + 1], zb = pos[b * 3 + 2], xc = pos[c * 3], yc = pos[c * 3 + 1], zc = pos[c * 3 + 2];   // (read once: the same values, ten samples)
+      for (const W of SIDE_AT) {
+        const w0 = W[0], w1 = W[1], w2 = W[2];
+        let f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        const x = w0 * xa + w1 * xb + w2 * xc, z = w0 * za + w1 * zb + w2 * zc;
+        const d = at(x, z) + SIDE.over - (w0 * ya + w1 * yb + w2 * yc); if (d <= 0) continue;
+        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue; }
+        const r = Math.min(SIDE.cap, d / f);
+        if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
+      }
+    };
+    for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
+      if (!out[j] && !out[j + 1]) continue;
+      { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
+      const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
+    }
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.capAll - got[k]);
+  }
+  const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
+
   // ---- the attributes: road --------------------------------------------------
   // A ribbon along a polyRoad (27_premises.js: arclength s, at(t) -> { p, tg, n }), u = arclength,
   // v across on n (the right-hand side), dEdge = w/2 - |v| (exact on the straights; a mitred corner
@@ -730,6 +833,7 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
@@ -2269,6 +2373,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   { float pvS = uSpec.x * smoothstep(0.85, 0.45, roughnessFactor); reflectedLight.directSpecular *= pvS; reflectedLight.indirectSpecular *= pvS; }`;
   GLSL.debug = `
   if (uPavDbg > 0.5) gl_FragColor = vec4(gPavDbg, 1.0);`;
+  if (CEIL_ON) {
+    const k = '    if (out0) { diffuseColor = vec4(0.0);';
+    if (GLSL.map.split(k).length !== 2) throw new Error('PAV-CEIL: the exit line moved');
+    GLSL.map = GLSL.map.replace(k, '    if (out0 || grassy) { diffuseColor = vec4(0.0);');   // PAV-CEIL: every grass pixel leaves here
+  }
+  if (ZERO_ON) {
+    const k = '    diffuseColor.rgb = col; diffuseColor.a = gPavA;\n';
+    if (GLSL.map.split(k).length !== 2) throw new Error('PAV-ZERO: the alpha line moved');
+    GLSL.map = GLSL.map.replace(k, k + '    if (gPavA <= 0.0 && uPavDbg < 0.5) discard;   // PAV-ZERO: nothing to blend - no lights, no samples\n');
+  }
   if (!MICRO_SHADER_ON) {
     const block = 'if (uMicro2.w > 0.5 && !grassy)';
     if (GLSL.map.split(block).length !== 2) throw new Error('Pavement micro diagnostic: source boundary changed');
@@ -2300,10 +2414,62 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (WAY_ON) PV_VEC.push('uMicroWay');
   if (STATIC_ON) PV_VEC.push('uMicroStatic');
   const PV = { K: PV_VEC.length, N: PV_VEC.length + 1, G: PV_VEC.length + 2 };
-  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.W = PV.MK + NMARK;
+  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.E = PV.MK + NMARK; PV.W = PV.E + 1; PV.P = PV.W; if (PASS_ON) PV.W += 32;   // (PV.E .x: the part's shoulder width, POINTS36)   // (+ PAV-PASS: 16 passes x 2 texels, after the shoulder row)
+  PV.M = PV.W; if (MASK_ON) PV.W += 8;   // (PAV-MASK: 32 bins x a 16-bit mask, 4 a texel; after the pass rows)
   // ?pave=old: every pavement its own material and mesh, as shipped before G925 (the A/B); default: the table
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
+  // ---- POINTS36 (World, 16 Dec 2026; the plan: flydiy-notes PAVEMENT-MEMORY-RETRO.md, step 1) -----------------------
+  // OFF BY DEFAULT until it is measured (A0, 19 Dec): ?pav36=1 turns it on.
+  // A table pavement's point is 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
+  // shoulder's keep), normal 12, aPavId 4. With ?pav36=1 it is 36, and the shader reads the same values:
+  //   position  3 x float     as it was: the drawn surface is the wheels', to the bit
+  //   aPav      2 x float     u, v as they were
+  //   aPavT     4 x int16     [the tangent's angle / PI, the shoulder's keep, dEdge / P36.D, the row's number / 32767]
+  //   normal    4 x int16     x, y, z, 0 (four: a 3 x int16 attribute has no native form on D3D11, ANGLE would widen it)
+  // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
+  // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
+  // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
+  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767,
+    // the shoulder's width out of the row's table ONCE A POINT, in the vertex shader (the table's own value, the same on every point of a
+    // part): fetched a pixel it cost 0.9 ms of the GPU at Perf Lead's 'low' view (Gamer 5K, 3080, 21 Dec: near pavement filling the frame).
+    // ?pav36vs=0 = the fetch a pixel, the A/B
+    vs: !(typeof location !== 'undefined' && /[?&]pav36vs=0(?:&|$)/.test(location.search || '')) };
+  const i16 = v => Math.round(Math.max(-1, Math.min(1, v)) * P36.N);
+  const norm16 = N => { const n = N.length / 3, a = new Int16Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = i16(N[i * 3]); a[i * 4 + 1] = i16(N[i * 3 + 1]); a[i * 4 + 2] = i16(N[i * 3 + 2]); } return a; };
+  // the row's number on every point of a part, and the attributes the table does not carry dropped
+  function tagRow(THREE, g, row) {
+    const A = g.attributes, n = A.position.count;
+    if (A.aPavK) g.deleteAttribute('aPavK'); if (A.uv) g.deleteAttribute('uv');
+    if (!P36.on) { g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(row), 1)); return g; }
+    const pv = A.aPav.array, pt = A.aPavT.array, uv = new Float32Array(n * 2), t = new Int16Array(n * 4);
+    let tx = NaN, tz = NaN, an = 0;   // (a part's neighbours share a tangent: one atan2 a station)
+    for (let i = 0; i < n; i++) {
+      uv[i * 2] = pv[i * 4]; uv[i * 2 + 1] = pv[i * 4 + 1];
+      if (pt[i * 3] !== tx || pt[i * 3 + 2] !== tz) { tx = pt[i * 3]; tz = pt[i * 3 + 2]; an = i16(Math.atan2(tz, tx) / Math.PI); }
+      t[i * 4] = an; t[i * 4 + 1] = i16(pt[i * 3 + 1]); t[i * 4 + 2] = i16(pv[i * 4 + 2] / P36.D); t[i * 4 + 3] = row;
+    }
+    g.setAttribute('aPav', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('aPavT', new THREE.BufferAttribute(t, 4, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(norm16(A.normal.array), 4, true));
+    return g;
+  }
+  // the same point read back, whichever kind the geometry holds (the roads' far index, the probes, the gates)
+  function point(g) {
+    const A = g.attributes, p = A.aPav.array, t = A.aPavT.array, id = A.aPavId, N = A.normal ? A.normal.array : null;
+    if (A.aPav.itemSize === 4) return { wide: true, u: i => p[i * 4], v: i => p[i * 4 + 1], d: i => p[i * 4 + 2], keep: i => t[i * 3 + 1], tx: i => t[i * 3], tz: i => t[i * 3 + 2], row: i => id ? id.getX(i) : -1, n: i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]] };
+    return { wide: false, u: i => p[i * 2], v: i => p[i * 2 + 1], d: i => t[i * 4 + 2] / P36.N * P36.D, keep: i => t[i * 4 + 1] / P36.N, tx: i => Math.cos(t[i * 4] / P36.N * Math.PI), tz: i => Math.sin(t[i * 4] / P36.N * Math.PI), row: i => t[i * 4 + 3], n: i => [N[i * 4] / P36.N, N[i * 4 + 1] / P36.N, N[i * 4 + 2] / P36.N] };
+  }
+  // does it wear the table's row? (either kind)
+  const hasRow = g => !!(g.attributes.aPavId || (g.attributes.aPav && g.attributes.aPav.itemSize === 2 && g.attributes.aPavT));
+  // a strip moved (the soil's rung re-drapes a bumpy one): its normals again. Never computeVertexNormals on 16-bit normals - three
+  // sums the faces' areas in the attribute itself, where they would be cut at 1
+  function renormal(THREE, g) {
+    const N = g.attributes.normal;
+    if (!N || N.itemSize === 3) { g.computeVertexNormals(); return; }
+    const w = new THREE.BufferGeometry(); w.setAttribute('position', g.attributes.position); w.setIndex(g.index); w.computeVertexNormals();
+    N.array.set(norm16(w.attributes.normal.array)); N.needsUpdate = true;
+  }
   let GLSLT = null;
   function tableGLSL() {
     const cachedNoise = noiseActive();
@@ -2319,6 +2485,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const rep = (s, a, b) => { if (s.indexOf(a) < 0) { miss.push(a.slice(0, 80)); return s; } return s.split(a).join(b); };
     T.vertex = rep(rep(GLSL.vertex, 'attribute vec4 aPavK;', 'attribute float aPavId;'), 'varying vec4 vPavK;', 'flat varying float vPavId;');
     T.vertexBody = rep(GLSL.vertexBody, 'vPavK = aPavK;', 'vPavId = aPavId;');
+    if (P36.on) {   // POINTS36: the same varyings, out of the 36-byte point
+      T.vertex = rep(T.vertex, 'attribute vec4 aPav; attribute float aPavId; attribute vec3 aPavT;', 'attribute vec2 aPav; attribute vec4 aPavT;' + (P36.vs ? ' uniform highp sampler2D uPavT;' : ''));
+      T.vertexBody = rep(T.vertexBody, 'vPav = aPav;', P36.vs ? `vPav = vec4(aPav, aPavT.z * ${P36.D}, texelFetch(uPavT, ivec2(${PV.E}, int(floor(aPavT.w * ${P36.N}.0 + 0.5))), 0).x);` : `vPav = vec4(aPav, aPavT.z * ${P36.D}, 0.0);`);
+      T.vertexBody = rep(T.vertexBody, 'vPavId = aPavId;', `vPavId = floor(aPavT.w * ${P36.N}.0 + 0.5);`);
+      T.vertexBody = rep(T.vertexBody, 'vec4(aPavT.x, 0.0, aPavT.z, 0.0)', 'vec4(cos(aPavT.x * 3.14159265359), 0.0, sin(aPavT.x * 3.14159265359), 0.0)');
+    }
     let c = cachedNoise ? PAVEMENT_NOISE_CACHE.patch(GLSL.common) : GLSL.common;
     if (cachedNoise) c = c.replace('\nuniform vec4 uMicroCache;', '');
     if (cachedFields) c = PAVEMENT_FIELD_CACHE.common(c,{bytes:FIELD_BYTE}).replace('\nuniform vec4 uMicroField;', '');
@@ -2360,8 +2532,21 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     T.common = c;
     T.map = rep(GLSL.map, 'float cls = floor(vPavK.x + 0.5), seed = floor(vPavK.y * 37.0 + 0.5) / 37.0, halfW = vPavK.z, halfL = vPavK.w;',
       `pvLoad(); vec4 pvK = PVT(${PV.K});   // G925: the row (the table), cls/seed/halfW/halfL exact per part\n    float cls = floor(pvK.x + 0.5), seed = floor(pvK.y * 37.0 + 0.5) / 37.0, halfW = pvK.z, halfL = pvK.w;`);
+    if (P36.on && !P36.vs) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
+    if (MASK_ON) {   // PAV-MASK: the pixel's bin's mask, once, before the loop; a clear bit skips the pass before its read (LEAN only)
+      T.map = rep(T.map, '        vec3 RL = pvRutLaw(halfW);   // (WS-113: (1, 0, today\'s) unless the strip sets its rut band)\n', `        vec3 RL = pvRutLaw(halfW);   // (WS-113: (1, 0, today's) unless the strip sets its rut band)\n        int pvMask = 65535; { float vb = halfW + 6.0; if (abs(v) < vb) { int b = int(clamp(floor((v + vb) / (2.0 * vb) * 32.0), 0.0, 31.0)); vec4 mt = PVT(${PV.M} + b / 4); int j = b - (b / 4) * 4; pvMask = int((j == 0 ? mt.x : (j == 1 ? mt.y : (j == 2 ? mt.z : mt.w))) + 0.5); } }   // PAV-MASK\n`);
+      T.map = rep(T.map, '          if (fk >= uRoad.x) continue;\n', '          if (fk >= uRoad.x) continue;\n          if (PV_LEAN && ((pvMask >> int(fk)) & 1) == 0) continue;   // PAV-MASK: this pass cannot reach the bin\n');
+    }
+    if (PASS_ON) {   // PAV-PASS: the pass's eight hashes from the row (pack, passHashes) - the same values in the same places, made once
+      T.map = rep(T.map, '          vec4 h = vec4(pvHash(vec2(fk, sd + 1.0)), pvHash(vec2(fk + 0.37, sd + 2.0)), pvHash(vec2(fk + 0.61, sd + 3.0)), 0.0);\n'
+        + '          vec4 h2 = vec4(0.0, 0.0, pvHash(vec2(fk + 0.71, sd + 7.0)), 0.0);\n'
+        + '          if (!PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));\n'
+        + '          if (!PV_LEAN || h.z < 0.3) { h.w = pvHash(vec2(fk + 0.13, sd + 4.0)); h2.x = pvHash(vec2(fk + 0.83, sd + 5.0)); h2.y = pvHash(vec2(fk + 0.29, sd + 6.0)); }   // (LEAN: a turning pass\'s alone)\n',
+        `          vec4 h = PVT(${PV.P} + 2 * int(fk)), h2 = PVT(${PV.P} + 2 * int(fk) + 1);   // PAV-PASS: the row's\n`);
+      T.map = rep(T.map, '          if (PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));\n', '');
+    }
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
     T.miss = miss;
     if (miss.length) console.error('pavement: the table shader lost ' + miss.length + ' anchor(s) - ' + miss.join(' | '));
@@ -2635,6 +2820,33 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // uniform objects an old material held, so applyOne / setKeep / the library's re-point write them unchanged and
   // pack() copies them into the row
   const TAB = { data: null, tex: null, cap: 0, used: 0, free: [], mat: null, parts: new Set(), uploads: 0 };
+  // PAV-PASS: the passes' loop's hashes for a strip's seed, in its order: per pass h = (fk, fk .37, fk .61, fk .13) on sd + 1..4 and
+  // h2 = (fk .83, fk .29, fk .71, fk .47) on sd + 5..8 - the shader's pvHash formula on the CPU (sd = the shader's seed x 37, an integer)
+  const passH = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  // PAV-MASK: the bins' masks for a strip (seed, halfW, its rut band uTile2.w, its pass count) - the loop's LEAN reach line for line, on the
+  // row's own float32 hashes; a bin gets a pass whose [lo, hi] meets it widened by 1 cm; a turning pass (h.z < 0.3) gets every bin
+  const PV_FLEET_JS = [[0.89, 0.10], [0.98, 0.09], [1.27, 0.085]];
+  function passMask(seed, halfW, rutBand, n) {
+    const H = passHashes(seed), RL = rutLaw(halfW, rutBand), vb = halfW + 6, bw = 2 * vb / 32, out = new Float32Array(32), E = 0.01;
+    const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+    for (let fk = 0; fk < 16 && fk < n; fk++) {
+      const k = fk * 8, hx = H[k], hy = H[k + 1], hz = H[k + 2], h2z = H[k + 6];
+      const Fl = PV_FLEET_JS[h2z < 0.3 ? 0 : (h2z < 0.5 ? 1 : 2)], ht = Fl[0];
+      let lim = Math.max(halfW - ht - Fl[1] - 0.5, 0); if (rutBand > 0) lim = Math.min(lim, Math.max(RL.half - ht - Fl[1], 0));
+      const cb = (hx - 0.5) * (halfW * (hy < 0.7 ? 0.35 : 0.8) / RL.k + 2 * RL.a);
+      const lo = clamp(cb - 0.66, -lim, lim) - ht - 1.01 - E, hi = clamp(cb + 0.66, -lim, lim) + ht + 1.01 + E;
+      for (let b = 0; b < 32; b++) { const b0 = -vb + b * bw, b1 = b0 + bw;
+        if (hz < 0.3 || (hi >= b0 && lo <= b1)) out[b] += 1 << fk; }
+    }
+    return out;
+  }
+  function passHashes(seed) {
+    const sd = Math.floor((seed || 0) * 37 + 0.5), out = new Float32Array(128);
+    for (let fk = 0; fk < 16; fk++) { const k = fk * 8;
+      out[k] = passH(fk, sd + 1); out[k + 1] = passH(fk + 0.37, sd + 2); out[k + 2] = passH(fk + 0.61, sd + 3); out[k + 3] = passH(fk + 0.13, sd + 4);
+      out[k + 4] = passH(fk + 0.83, sd + 5); out[k + 5] = passH(fk + 0.29, sd + 6); out[k + 6] = passH(fk + 0.71, sd + 7); out[k + 7] = passH(fk + 0.47, sd + 8); }
+    return out;
+  }
   function tabGrow(THREE, cap) {
     const data = new Float32Array(PV.W * cap * 4);
     if (TAB.data) data.set(TAB.data);
@@ -2662,10 +2874,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const d = TAB.data, o = P.row * PV.W * 4, U = P.uniforms;
     const put = (i, v) => { const k = o + i * 4; d[k] = v.x; d[k + 1] = v.y; d[k + 2] = v.z; d[k + 3] = v.w; };
     for (let i = 0; i < PV_VEC.length; i++) put(i, U[PV_VEC[i]].value);
-    d.set(P.pk, o + PV.K * 4);
+    d.set(P.pk, o + PV.K * 4); d[o + PV.E * 4] = P.shW;
     const n = o + PV.N * 4; d[n] = U.uMarkN.value; d[n + 1] = U.uSegN.value; d[n + 2] = U.uKeepN.value;
     { let hw = 0; for (let i = 0; i < U.uSegN.value; i++) hw = Math.max(hw, Math.fround(U.uSegK.value[i].x) * 0.5); d[n + 3] = hw; }   // the widest segment's half-width (the segments' early out)
     for (let i = 0; i < 8; i++) { put(PV.G + i, U.uGrade.value[i]); put(PV.T + i, U.uTint.value[i]); }
+    if (PASS_ON) d.set(passHashes(P.pk[1]), o + PV.P * 4);   // PAV-PASS: the 16 passes' hashes
+    if (MASK_ON) d.set(passMask(P.pk[1], P.pk[2], U.uTile2.value.w, U.uRoad.value.x), o + PV.M * 4);   // PAV-MASK
     for (let i = 0; i < NKEEP; i++) { put(PV.KA + i, U.uKeepA.value[i]); put(PV.KB + i, U.uKeepB.value[i]); }
     for (let i = 0; i < NSEG; i++) { put(PV.S + i, U.uSeg.value[i]); put(PV.SK + i, U.uSegK.value[i]); }
     for (let i = 0; i < NMARK; i++) { put(PV.MR + i, U.uMarkR.value[i]); put(PV.MK + i, U.uMarkK.value[i]); }
@@ -2682,7 +2896,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -2702,7 +2916,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (!MODE.table || !THREE.DataTexture || THREE.FloatType === undefined) return null;
     if (WARM) return WARM;
     const g = new THREE.BufferGeometry();
-    for (const [k, n] of [['position', 3], ['normal', 3], ['aPav', 4], ['aPavT', 3], ['aPavId', 1]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * n), n));
+    for (const [k, n] of [['position', 3], ['normal', 3], ['aPav', 4], ['aPavT', 3]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * n), n));
+    tagRow(THREE, g, 0);   // (the attributes as make() leaves them)
     const m = new THREE.Mesh(g, tableMat(THREE));
     m.name = 'pavement:warm'; m.receiveShadow = true; m.renderOrder = 3; m.frustumCulled = false;
     return (WARM = m);
@@ -2793,9 +3008,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       s = s.replace(k, 'gPavA = min(gPavA, uSide.z);   // PAVTEST t2: the interior at the side band\'s alpha\n    ' + k);
     }
     if (PT.mode === 't8') {
-      const a = '    float u = vPav.x, v = vPav.y, dE = vPav.z, shW = vPav.w;', k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
+      const a = 'dE = vPav.z, shW', k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
       if (s.indexOf(a) < 0 || s.indexOf(k) < 0) { console.error('PAVTEST t8: the dE / alpha lines were not found - NOT applied'); return src; }
-      s = s.replace(a, '    float u = vPav.x, v = vPav.y, dE = min(vPav.z, -0.3), shW = vPav.w;   // PAVTEST t8: every pixel a band pixel')
+      s = s.replace(a, 'dE = min(vPav.z, -0.3), shW')   // (every pixel a band pixel)
            .replace(k, 'gPavA = 1.0;   // PAVTEST t8: full alpha\n    ' + k);
     }
     if (PT.mode === 't5') {
@@ -2905,7 +3120,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function make(THREE, o) {
     const lib = o.lib, cls = o.cls || 'concrete';
     const table = MODE.table && o.geo && lib && lib === SHARED && o.geo.attributes && o.geo.attributes.aPavK && THREE.DataTexture && THREE.FloatType !== undefined;
-    const m = table ? { isPavPart: true, uniforms: null, userData: {}, row: -1, pk: null } : pavMat(THREE);
+    const m = table ? { isPavPart: true, uniforms: null, userData: {}, row: -1, pk: null, shW: 0 } : pavMat(THREE);
     const v4 = () => ({ value: new THREE.Vector4() });
     const marks = (CLASS_DEF[cls].marks ? o.marks : null) || { rects: [], segs: [] };
     const mR = [], mK = [];
@@ -2929,8 +3144,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (o.band !== undefined && o.band !== null) m.userData.pavBand = +o.band;
     if (table) {
       // THE ROW: cls, seed, halfW, halfL off the geometry's aPavK (constant over a part), the row id on every vertex
-      const g = o.geo, K = g.attributes.aPavK, n = g.attributes.position.count;
-      m.pk = new Float32Array([K.getX(0), K.getY(0), K.getZ(0), K.getW(0)]);
+      const g = o.geo, K = g.attributes.aPavK;
+      m.pk = new Float32Array([K.getX(0), K.getY(0), K.getZ(0), K.getW(0)]); m.shW = g.attributes.aPav.array[3];
       if (NOISE_ON && typeof PAVEMENT_NOISE_CACHE !== 'undefined') {
         if (!noiseCache) noiseCache = PAVEMENT_NOISE_CACHE.create(THREE, NOISE_U);
         const q = m.userData.pavMicro;
@@ -2952,8 +3167,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         if (q && q[7] > .5 && cls !== 'grass' && cls !== 'concrete' && cls !== 'asphalt') m.uniforms.uMicroStatic.value.fromArray(staticCache.register(q[0], m.pk[3] * 2, m.pk[2], q[5]));
       }
       m.row = rowAlloc(THREE);
-      g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(m.row), 1));
-      g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
+      tagRow(THREE, g, m.row);   // (the row on every point, POINTS36)
       g.userData.pavRow = m;
       if (o.under !== undefined && o.under !== null && isFinite(o.under)) m.under = { d0: o.under, from: Math.max(SINK.liftIn, o.under + 0.3), a: +o.fadeA > 0 ? +o.fadeA : -Infinity, b: +o.fadeB || 0, len: 2 * m.pk[3] };   // PAVE-UNDER
       if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -2963,7 +3177,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3052,7 +3266,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function* mergeSteps(THREE, parts, o, out) {
     o = o || {};
     const C = o.cell || BATCH.cell, ZG = BATCH.zoneGrid;
-    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i })).filter(p => p.g && p.g.index && p.g.attributes.position)
+    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i, key: p.key || null })).filter(p => p.g && p.g.index && p.g.attributes.position)
       .sort((a, b) => a.order - b.order || a.i - b.i);
     if (!list.length) return out;
     const names = Object.keys(list[0].g.attributes).sort(), sig = g => Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize).join();
@@ -3151,9 +3365,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       for (const k of names) { const A = list[0].g.attributes[k]; arrays[k] = new A.array.constructor(nV * A.itemSize); }
       const index = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
       let vo = 0, io = 0, order = Infinity;
-      const rows = [], grids = [];
+      const rows = [], grids = [], where = [];
       for (const e of cl) {
         const G = e.p.g;
+        // (WS-369) where each part's vertices start, for the border laid later (sideApply): a whole road grid's slots are known from its rows
+        { const q = G.userData.pav, whole = !!(q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6 && e.verts.length === q.rows * q.cols);
+          where.push({ key: e.p.key, vo, n: e.verts.length, rows: whole ? q.rows : 0 }); }
         // ROAD-FAR-LOD: a whole road part is a grid (rows across, cols along) - where its triangles start, for roadLod below
         { const q = G.userData.pav; if (q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6) grids.push({ at: io, rows: q.rows, cols: q.cols }); }
         for (const k of names) { const A = G.attributes[k], s = A.itemSize, src = A.array, dst = arrays[k]; let w = vo * s;
@@ -3184,7 +3401,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
             yield 'pavement:sphere'; }
           g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), Math.sqrt(r2));
         } }
-      g.userData.pavRows = rows; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
+      g.userData.pavRows = rows; g.userData.pavParts = where; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
       g.userData.pav = { kind: 'merged', parts: new Set(cl.map(e => e.p.i)).size, verts: nV, tris: nI / 3 };
       out.push({ geo: g, order, parts: g.userData.pav.parts });
       yield 'pavement:merge';
@@ -3192,6 +3409,38 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- WS-369 (A0 22 Dec 2026): THE BORDER LAID LATER ----------------------------------------------------------
+  // The border rule (sideOver) costs the page 3-4.5 s of waiting for the roads (the card, 22 Dec: 10.8 s without, 13.9-15.3 s with).
+  // So the roads are built WITHOUT it for the first frame, and the house worker builds each again WITH it once the player flies,
+  // at its lowest priority; only the heights and the normals come back (the rule moves heights alone: the same vertices, the same
+  // triangles), copied into the drawn geometry a few thousand vertices a frame. sideSlot: the slot of a whole road grid's vertex v
+  // in a merged geometry - mergeSteps copies a part's vertices in their first use (a, b, a+1, a+1, b, b+1 a quad): the first two
+  // stations interleaved, then in order; slotOf its inverse. sideApply: slots [q0, q1) of the part at vo (mapped: merged; else the
+  // road's own geometry, slot = vertex). The bytes are a side-on build's (GATE PAVEMENT 1c)
+  const SIDELATE = { budget: 24576 };   // vertices a frame (24 bytes each: 3 heights' floats and 3 normals' uploaded)
+  const sideSlot = (q, nV) => q < 2 * nV ? (q & 1 ? nV + (q >> 1) : q >> 1) : q;
+  const sideSlotOf = (v, nV) => v < nV ? 2 * v : v < 2 * nV ? 2 * (v - nV) + 1 : v;
+  // st (optional): the lift seen, { max (m), n1 (vertices raised over 1 cm), n5 (over 5 cm) } - what the player may see move
+  function sideApply(P, N, vo, nV, y, nrm, q0, q1, mapped, st) {
+    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3;
+      if (st) { const L = y[v] - P[d + 1]; if (L > st.max) st.max = L; if (L > 0.01) { st.n1++; if (L > 0.05) st.n5++; } }
+      P[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; }
+  }
+  // the part's x, z at three vertices against the worker's (xz: v 0, the middle, the last): a part that is not where it is thought stays as it is
+  function sideCheck(P, vo, nV, n, xz, mapped) {
+    const vs = [0, n >> 1, n - 1];
+    for (let k = 0; k < 3; k++) { const q = mapped ? sideSlotOf(vs[k], nV) : vs[k], d = (vo + q) * 3; if (P[d] !== xz[k * 2] || P[d + 2] !== xz[k * 2 + 1]) return false; }
+    return true;
+  }
+  // the worker's answer from a side-on build: heights, normals, the three x, z (house_worker.js pave, m.side)
+  function sidePack(g) {
+    const P = g.attributes.position.array, n = P.length / 3, y = new Float32Array(n), xz = new Float32Array(6);
+    for (let v = 0; v < n; v++) y[v] = P[v * 3 + 1];
+    [0, n >> 1, n - 1].forEach((v, k) => { xz[k * 2] = P[v * 3]; xz[k * 2 + 1] = P[v * 3 + 2]; });
+    const nrm = g.attributes.normal.array;
+    return { r: { n, y, nrm, xz }, tr: [y.buffer, nrm.buffer] };
+  }
+
   // ---- PAVE-UNDER (A0, the user 20 Dec 2026: "clear next priority, the 30 FPS comfortable at home"): THE GROUND UNDER A SOLID
   // PAVEMENT IS NOT SHADED -----------------------------------------------------------------------------------------
   // The pavement is transparent (its sides fade) and writes no depth, so the ground - the dearest pixels of the frame - was shaded
@@ -3206,14 +3455,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   UNDER.set = b => { UNDER.on = !!b; for (const m of UNDER.meshes) { if (!m.parent) UNDER.meshes.delete(m); else m.visible = UNDER.on; } return UNDER.on; };
   // the copy of g's solid inside: of(v) -> { d0, from, a, b } of a vertex's pavement (d0 the depth it is solid from, `from` the least
   // depth copied, a / b the road's faded ends in metres, len its length) or null for none
-  function* underSteps(THREE, g, of) {
+  function* underSteps(THREE, g, of, src) {
     const A = g.attributes.aPav, P = g.attributes.position, I = g.index && g.index.array; if (!A || !P || !I || !P.array || !A.array) return null;
     const pa = A.array, pp = P.array, map = new Int32Array(P.count).fill(-1), pos = [], idx = [];
     const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = pa[v * 4 + 2], u = pa[v * 4];
       if (!Q || !(dE >= Q.from) || u < Q.a || (Q.b > 0 && u > Q.len - Q.b)) return (map[v] = -2);
       map[v] = pos.length / 3; pos.push(pp[v * 3], pp[v * 3 + 1] - UNDER.share * sinkAt(dE, Q.d0), pp[v * 3 + 2]); return map[v]; };
     for (let t = 0; t < I.length; t += 3) {
-      const a = take(I[t]), b = take(I[t + 1]), c = take(I[t + 2]); if (a >= 0 && b >= 0 && c >= 0) idx.push(a, b, c);
+      const a = take(I[t]), b = take(I[t + 1]), c = take(I[t + 2]); if (a >= 0 && b >= 0 && c >= 0) { idx.push(a, b, c); if (src) src.push(t / 3); }
       if (t && t % (UNDER.slice * 3) === 0) yield 'pavement:under';
     }
     if (!idx.length) return null;
@@ -3241,7 +3490,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function* underMerged(THREE, mesh) {
     const g = mesh.geometry, rows = g.userData.pavRows, id = g.attributes.aPavId; if (!UNDER.on || !rows || !id) return null;
     const by = new Map(); for (const R of rows) if (R.under) by.set(R.row, R.under); if (!by.size) return null;
-    const ia = id.array; return underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(ia[v]) || null));
+    const ia = id.array, src = ROADLOD_BY_G.has(g) ? [] : null, m = underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(ia[v]) || null, src));
+    if (m && src) roadCullUnderLink(g, m, m.geometry, src);   // ROAD-CULL: the road's under copy is cut with it
+    return m;
   }
   // ---- ROAD-FAR-LOD (A0, the user 10 Dec: "our runways are super laggy"): THE FAR ROADS' COARSE ROWS -----------
   // Jolene's roads are ONE merged mesh (the 25 km island road's box meets every other's): 4.2 M triangles, ~40 rows across
@@ -3257,24 +3508,142 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // from the ground, 300 m and 1 km up, HOME and a town, clean twice) passes at 450 m x k (A0 13 Dec: run 2 read the right LOD
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
-  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
+    cull: { on: roadCullOn(),   // ?roadcull=0 or sessionStorage 'flydiy.roadcull' = '0': off (the old layout, every far chunk). Mode 'zero' by default (k14, the 1060's interleaved pans, 22 Dec: compose p50 0.5 / p90 1.0 / max 2.2 ms against compact's 1.7 / 2.5 / 3.2, pan p95 49 against 55 (off 60), uploads 1/6)
+    margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'zero', pitchPad: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, h: -1, dn: 0, ex: 0, ez: 0,
+    cut: 0, kept: 0, live: 0, ucut: 0, fb: 0, fbU: 0, laySent: 0, uSent: 0, draws: {} } };   // ROAD-CULL (roadLodTick). The rigs' counters: cut / kept far triangles of the last compose, live = the triangles drawn (kept far + near), ucut = the under copy's triangles cut, fb / fbU = draws a camera the cut was not composed for took on the fallback (the uncut layout; the under copy's own index), laySent = indices sent to the uncut layout since the load, uSent = to the under copy's cut (ROAD-CULL-6), draws = per camera kind ('road:main', 'road:main:fb', 'road:<camera name or type>:fb', 'under:...'): { n draws, tris triangles drawn } - a rig reads its deltas   // room: indices kept free for the near part; sent: indices sent since the load
+  function roadCullOn() {
+    try { if (typeof location !== 'undefined' && /[?&]roadcull=0(?:&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('flydiy.roadcull') === '0') return false; } catch (e) {}
+    return true;
+  }
+  const ROADLOD_BY_G = new WeakMap();   // the merged geometry -> its L (underMerged links the under copy to it)
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
-  function roadLod(THREE, g) {
+  // mesh (ROAD-CULL): the mesh that draws g - its draws are guarded (roadCullHook): a camera the cut was not composed for draws the uncut layout
+  function roadLod(THREE, g, mesh) {
     if (!g.userData.pavGrids || !g.index) return null;
-    const L = { THREE, g, fullAttr: g.index, full: null, far: null, ch: null, attr: null, on: false, x: 0, y: 0, z: 0 };
-    ROADLOD.set.add(L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    const L = { THREE, g, fullAttr: g.index, full: null, far: null, ch: null, attr: null, lb: 0, on: false, x: 0, y: 0, z: 0, cam: null, cut: 0, W: Math.PI, yaw: 0, ex: 0, ez: 0, under: null, lay: null, layW: 0, layLive: 0, layBase: 0, prU: roadLodPrimeOn(), live: 0 };
+    ROADLOD.set.add(L); ROADLOD_BY_G.set(g, L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    if (mesh) roadCullHook(mesh, L.g, { L, tag: 'road', ctr: 'fb', active: () => !!L.attr && L.g.index === L.attr, live: () => L.live,
+      fall: () => L.lay ? [L.lay, L.layBase, L.layW, L.layLive] : [L.fullAttr, 0, Infinity, L.fullAttr.count / 3] });   // (no lay: never while a cut stands - roadLaySync runs on every cut compose)
     return L;
+  }
+  // ROAD-CULL-6 (Perf Lead 23 Dec: GATE ROUNDTRIP's "the first 40 frames after roll-out 1 upload under 16 MB of buffers" - bufferData only,
+  // i.e. a GL buffer MADE in flight - read Cub 37 / Cessna 44 on roadcull-5 against master's 14 / 22). roadcull-3 made the uncut layout
+  // (L.lay) and the under copy's cut index as new attributes at the first cut compose; roadcull-4 primed the road's own index as [full |
+  // the layout's room] (2N) - but a layout bigger than that room (F + n > N: any road group mostly near, the merge's small meshes round
+  // HOME) still took a buffer of its own, F + max(room, 1.5 n) = 2.4 MB or more each, and the layout is drawn ONLY by a camera the cut was
+  // not composed for: its first draw, the one that makes it on the card, was rollanim's fallback on the roll-out's first frame. THE
+  // LAYOUT NOW SHARES THE CUT'S BUFFER: L.attr = [the cut (0 .. lb) | the uncut layout (lb ..)], made at the compose where master made its
+  // one layout buffer, and drawn by the main camera from that frame on (the cut half) - so whatever camera draws it first sends both halves
+  // in the same bufferData master's layout was sent in, and a fallback only moves the draw range (never a new buffer, never a whole send).
+  // The road's own index is the mesh's as on master (no 2N copy: -4 bytes x N held). The under copy is still primed: [its own index | its
+  // cut copy] in its mesh's own index, which every draw of the copy (any camera, the load's) sends. ROADLOD.prime: true / false forces the
+  // copy's priming (the gate's stubs), null = the cut on and the gfx row's LOD on (pavlod coarse, or auto with ROADLOD.auto finite)
+  function roadLodPrimeOn() {
+    if (ROADLOD.prime === true || ROADLOD.prime === false) return ROADLOD.prime;
+    if (!ROADLOD.cull.on) return false;
+    try { const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null, pm = G ? G.pavlod : null;
+      return pm === 'coarse' || (pm === 'auto' && isFinite(ROADLOD.auto)); } catch (e) { return false; }
+  }
+  // THE RANGES (ROAD-CULL-6): a compose ADDS its ranges, it never clears them. three r186 sends an attribute's ranges on its next draw and
+  // clears them then (and onUploadCallback below clears them after a first draw, which sends the whole buffer and keeps the ranges); a
+  // compose that cleared them (-5's L.attr / lay / copy) dropped what an earlier compose had written and no draw had sent yet - a mesh out
+  // of the frustum, the layout drawn only by a fallback: a stale index on the card (a hole or a ghost), or, the version moved with no range
+  // left, the whole buffer sent again. Past 64 ranges they fold into one span (a mesh hidden for long)
+  function roadRange(A, s, n) {
+    if (!(n > 0) || !A.addUpdateRange) return;
+    const R = A.updateRanges; if (R && R.length >= 64) { let a = s, b = s + n; for (const r of R) { if (r.start < a) a = r.start; if (r.start + r.count > b) b = r.start + r.count; } A.clearUpdateRanges(); A.addUpdateRange(a, b - a); return; }
+    A.addUpdateRange(s, n);
+  }
+  function roadIdx(L, n) {   // n: a length, or the array itself
+    const A = new L.THREE.BufferAttribute(typeof n === 'number' ? new Uint32Array(n) : n, 1); if (L.THREE.DynamicDrawUsage) A.setUsage(L.THREE.DynamicDrawUsage);
+    const cb = A.onUploadCallback; A.onUploadCallback = function () { if (this.clearUpdateRanges) this.clearUpdateRanges(); if (cb) cb.apply(this, arguments); };
+    return A;
+  }
+  // ---- ROAD-CULL's GUARD (airfields' review, 23 Dec): the culled index is SHARED by every render of the frame, and a far chunk out of
+  // the wedge has no triangle in it. So each draw of the road mesh (and of its under copy) asks: is this camera the one the cut was
+  // composed for (identity), and can it, from its own matrices (matrixWorld + projectionMatrix, a jitter or a view offset included), see
+  // nothing the cut took out? If not - another camera (the garage view's capCam, worldWarmDraw's clone, rollanim's, a paused photo
+  // mode's moved main camera, an orthographic one, a borrowed main camera aimed elsewhere) - that ONE draw takes the UNCUT LAYOUT
+  // (roadLaySync: master's own 450 m layout, a third index on the card, sent only when a chunk comes or leaves near, as master sent it)
+  // with its own draw range: exactly what master gave every camera, so a foreign camera costs what it did on master and only the cut is
+  // new. The culled one is back after the draw (onAfterRender). three r186 reads geometry.index and drawRange between onBeforeRender and
+  // onAfterRender (renderObject). Nothing is uploaded on a fallback; C.fb / C.fbU count them, C.draws by camera kind. The under copy (no
+  // LOD on master) falls back to its own index. The full-resolution index stays where master used it: the LOD off ('full').
+  // M: { L, tag, ctr, active() - the LOD's index in place, live() - its triangles, fall() -> [attr, start, count, triangles] }. Every draw
+  // while active is counted in ROADLOD.cull.draws by camera kind ('main' = the camera the cut was composed for; else its name or type)
+  function roadCullHook(mesh, g, M) {
+    const pb = mesh.onBeforeRender, pa = mesh.onAfterRender, keys = new WeakMap(); let sw = null;
+    // the counter's keys made once per camera (no string built a draw): main / main:fb, and the camera's own name or type / :fb
+    const keysOf = cam => { let K = cam && keys.get(cam); if (K) return K; const nm = (cam && (cam.name || cam.type)) || 'none';
+      K = { m: M.tag + ':main', mf: M.tag + ':main:fb', o: M.tag + ':' + nm, of: M.tag + ':' + nm + ':fb' }; if (cam) keys.set(cam, K); return K; };
+    mesh.onBeforeRender = function (r, s, cam) {
+      pb.apply(this, arguments); sw = null; if (!M.active()) return;
+      const ok = roadCullSafe(M.L, cam), C = ROADLOD.cull, K = keysOf(cam), mine = !!cam && cam === M.L.cam;
+      const k = mine ? (ok ? K.m : K.mf) : (ok ? K.o : K.of), e = C.draws[k] || (C.draws[k] = { n: 0, tris: 0 });
+      if (ok) { e.n++; e.tris += M.live(); return; }
+      const f = M.fall(); sw = [g.index, g.drawRange.start, g.drawRange.count]; g.index = f[0]; g.drawRange.start = f[1]; g.drawRange.count = f[2]; e.n++; e.tris += f[3]; C[M.ctr]++;
+    };
+    mesh.onAfterRender = function () { if (sw) { g.index = sw[0]; g.drawRange.start = sw[1]; g.drawRange.count = sw[2]; sw = null; } pa.apply(this, arguments); };
+  }
+  // the camera's view for the cut: its heading (yaw, the bearing atan2(x, z) of its view direction), its pitch down (dn) and the half-span
+  // of the horizontal bearings its frustum covers, read off the corners of its OWN projection (zoom, aspect, a view offset, a roll, a jitter
+  // all in it), tilted by `tilt` about the horizontal axis across the heading (the compose's nod margin). half = PI when the frustum holds
+  // the nadir or the zenith (then every bearing is in view). A great-circle edge between two corners that passes no pole spans the
+  // bearings between theirs, so the corners bound the span
+  const RCV = { yaw: 0, dn: 0, half: 0 }, RC_NDC = [-1, -1, 1, -1, 1, 1, -1, 1], RC_C = new Float64Array(12);
+  function roadCullView(cam, tilt, out) {
+    const m = cam.matrixWorld.elements, pi = cam.projectionMatrixInverse && cam.projectionMatrixInverse.elements;
+    let fx = -m[8], fy = -m[9], fz = -m[10]; const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+    const yaw = Math.atan2(fx, fz); out.yaw = yaw; out.dn = Math.asin(Math.max(-1, Math.min(1, -fy)));
+    const ax = Math.cos(yaw), az = -Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
+    let sx = 0, sy = 0, sz = 0;
+    for (let i = 0; i < 4; i++) {
+      const nx = RC_NDC[2 * i], ny = RC_NDC[2 * i + 1]; let px, py, pz;
+      if (pi) { const w = pi[3] * nx + pi[7] * ny + pi[15]; px = (pi[0] * nx + pi[4] * ny + pi[12]) / w; py = (pi[1] * nx + pi[5] * ny + pi[13]) / w; pz = (pi[2] * nx + pi[6] * ny + pi[14]) / w; }   // (NDC z = 0: finite under any far plane)
+      else { const ty = Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1); px = nx * ty * cam.aspect; py = ny * ty; pz = -1; }
+      let x = m[0] * px + m[4] * py + m[8] * pz, y = m[1] * px + m[5] * py + m[9] * pz, z = m[2] * px + m[6] * py + m[10] * pz;
+      if (tilt) { const d = ax * x + az * z, cx = -az * y, cy = az * x - ax * z, cz = ax * y;   // Rodrigues about a = (ax, 0, az)
+        x = x * ct + cx * st + ax * d * (1 - ct); y = y * ct + cy * st; z = z * ct + cz * st + az * d * (1 - ct); }
+      const l = Math.hypot(x, y, z) || 1; RC_C[3 * i] = x / l; RC_C[3 * i + 1] = y / l; RC_C[3 * i + 2] = z / l; sx += x / l; sy += y / l; sz += z / l;
+    }
+    // a pole inside the frustum: on the inner side of each of the four planes (corner i, corner i+1, the eye) as the frustum's centre is
+    for (const py of [-1, 1]) {
+      let inside = true;
+      for (let i = 0; i < 4 && inside; i++) { const a = 3 * i, b = 3 * ((i + 1) % 4);
+        const nx = RC_C[a + 1] * RC_C[b + 2] - RC_C[a + 2] * RC_C[b + 1], ny = RC_C[a + 2] * RC_C[b] - RC_C[a] * RC_C[b + 2], nz = RC_C[a] * RC_C[b + 1] - RC_C[a + 1] * RC_C[b];
+        const sc = nx * sx + ny * sy + nz * sz; if (ny * py * Math.sign(sc) < -1e-9) inside = false; }
+      if (inside) { out.half = Math.PI; return out; }
+    }
+    let half = 0;
+    for (let i = 0; i < 4; i++) { const x = RC_C[3 * i], z = RC_C[3 * i + 2]; if (Math.hypot(x, z) < 1e-9) { out.half = Math.PI; return out; }
+      let a = Math.abs(Math.atan2(x, z) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; if (a > half) half = a; }
+    out.half = Math.min(Math.PI, half); return out;
+  }
+  // may `cam` draw L's culled index? Yes when nothing was cut; else only the camera the cut was composed for (identity), perspective,
+  // within 0.95 keepR of the compose's eye (d), and every bearing its frustum spans (v.half round its heading), moved by up to asin(d / keepR)
+  // for the eye's offset (a cut chunk lies keepR or more from that eye), inside the wedge the cut kept (L.W round L.yaw). Exact: a jitter
+  // or a small turn passes, a 180-deg snap that no compose followed does not
+  const RCS = { yaw: 0, dn: 0, half: 0 };
+  function roadCullSafe(L, cam) {
+    if (!(L.cut > 0)) return true;
+    if (!cam || cam !== L.cam || !cam.isPerspectiveCamera || !cam.matrixWorld) return false;
+    const v = roadCullView(cam, 0, RCS); if (!(v.half < Math.PI)) return false;
+    const m = cam.matrixWorld.elements, kR = ROADLOD.cull.keepR, d = Math.hypot(m[12] - L.ex, m[14] - L.ez); if (!(d < 0.95 * kR)) return false;
+    let dy = Math.abs(v.yaw - L.yaw); if (dy > Math.PI) dy = 2 * Math.PI - dy;
+    return v.half + dy + Math.asin(d / kR) <= L.W;
   }
   function roadLodBuild(L) {
     const g = L.g, G = g.userData.pavGrids;
-    const I = L.fullAttr.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
+    const I = L.fullAttr.array, P = g.attributes.position.array, A = point(g), ch = [], far = [];
     for (const q of G) {
       const m = q.rows - 1, n = q.cols - 1;
       // the vertex at station i, row j, read off the quads (a, b, a+1, a+1, b, b+1: i the station, b the next one)
       const at = (i, j) => { const ii = Math.min(i, n - 1), jj = Math.min(j, m - 1), k = q.at + (ii * m + jj) * 6; return I[k + (i > ii ? (j > jj ? 5 : 1) : (j > jj ? 2 : 0))]; };
-      const keep = [0], d = []; for (let j = 0; j <= m; j++) d.push(A[at(0, j) * 4 + 2]);   // dEdge per row
-      const v = j => A[at(0, j) * 4 + 1];
+      const keep = [0], d = []; for (let j = 0; j <= m; j++) d.push(A.d(at(0, j)));   // dEdge per row
+      const v = j => A.v(at(0, j));
       const pin = new Set([m]); for (const s of [-1, 1]) for (const t of [0, SINK.liftIn]) { let b = -1, e = 0.05; for (let j = 0; j <= m; j++) if (Math.sign(v(j)) === s && Math.abs(d[j] - t) < e) { b = j; e = Math.abs(d[j] - t); } if (b >= 0) pin.add(b); }
       for (let j = 0; j <= m; j++) if (Math.abs(v(j)) < 1e-4) pin.add(j);
       for (let j = 1; j <= m; j++) if (pin.has(j) || v(j + 1 > m ? m : j + 1) - v(keep[keep.length - 1]) > ROADLOD.GAP) keep.push(j);
@@ -3289,8 +3658,64 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     L.full = I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;
     return L;
   }
+  // THE UNDER COPY (airfields' review point 2): the depth-only copy under the solid parts of a road (underMerged) is its own mesh with
+  // its own index, its triangles in the source's order (underSteps records each one's source triangle, src). A chunk's under triangles
+  // are one run of it (c.u0..c.u1); a chunk out of the wedge has its run zeroed in the under copy's culled index, a chunk back in has
+  // it back from the copy's own index (U.full, never rewritten: the guard's fallback) - only the runs that changed are sent. on = false
+  // (no cut): the copy's own index again
+  function roadCullUnder(L, on) {
+    const U = L.under; if (!U) return;
+    // (ROAD-CULL-4, primed: U.base > 0, ONE buffer [its own index | the cut copy]; no cut = the first half drawn, the copy kept as it is - its
+    // flags still say which runs it holds zeroed - so a cut again sends only what changed, never a new buffer)
+    if (!on || !(L.cut > 0)) { if (U.base) { U.cutOn = false; U.g.setDrawRange(0, U.fullN); } else { if (U.g.index !== U.full) U.g.setIndex(U.full); U.attr = null; } C_ucut(0); U.live = (U.fullN || U.full.count) / 3; return; }
+    if (!U.mapped && L.ch) { const S = U.src, lb = t => { let a = 0, b = S.length; while (a < b) { const h = (a + b) >> 1; if (S[h] < t) a = h + 1; else b = h; } return a; };
+      for (const c of L.ch) { c.u0 = lb(c.s / 3) * 3; c.u1 = lb(c.e / 3) * 3; if (U.base) c.uo = false; } U.mapped = true; }
+    const all = !U.attr, B0 = U.base || 0, F = B0 ? U.full.array.subarray(0, U.fullN) : U.full.array;
+    if (all) { U.attr = roadIdx(L, F.slice()); for (const c of L.ch) c.uo = false; }   // (not primed: ?roadcull=0 at the load, or the LOD turned on later from the menu)
+    const O = B0 ? U.attr.array.subarray(B0) : U.attr.array;   // (ROAD-CULL-6: ranges added, never cleared here - roadRange)
+    let a0 = -1, a1 = -1, sent = 0, cut = 0;
+    const run = () => { if (a1 > a0) { if (!all) roadRange(U.attr, B0 + a0, a1 - a0); sent += a1 - a0; } };
+    for (const c of L.ch) { const o = !!c.o && c.u1 > c.u0; if (o) cut += c.u1 - c.u0; if (o === c.uo) continue; c.uo = o;
+      if (o) O.fill(0, c.u0, c.u1); else O.set(F.subarray(c.u0, c.u1), c.u0);
+      if (c.u0 === a1) a1 = c.u1; else { run(); a0 = c.u0; a1 = c.u1; } }
+    run(); if (sent || all) U.attr.needsUpdate = true; ROADLOD.cull.uSent += sent;
+    if (B0) { U.cutOn = true; U.g.setDrawRange(B0, U.fullN); } else if (U.g.index !== U.attr) U.g.setIndex(U.attr);
+    C_ucut(cut / 3); U.live = (F.length - cut) / 3;
+  }
+  function C_ucut(n) { const C = ROADLOD.cull; if (C) C.ucut = n; }
+  // underMerged's copy of a ROADLOD road: linked, and its draws guarded as the road's
+  function roadCullUnderLink(g, m, G, src) {
+    const L = ROADLOD_BY_G.get(g); if (!L || !m || !G || !src || g.index !== L.fullAttr) return null;
+    const U = { m, g: G, full: G.index, attr: null, src: Uint32Array.from(src), mapped: false, live: G.index.count / 3, base: 0, fullN: 0, cutOn: false }; L.under = U;
+    if (L.prU) {   // ROAD-CULL-4/6: primed -> [its own index | the cut copy, equal to it] as the copy's own index, drawn on the first half, so its first draw (the load's) sends both
+      const s = G.index.array, N = s.length, B = roadIdx(L, 2 * N); B.array.set(s, 0); B.array.set(s, N); G.setIndex(B); G.setDrawRange(0, N); U.full = U.attr = B; U.base = U.fullN = N; }
+    roadCullHook(m, G, { L, tag: 'under', ctr: 'fbU', active: () => U.base ? U.cutOn : !!U.attr && U.g.index === U.attr, live: () => U.live, fall: () => [U.full, 0, U.fullN || Infinity, (U.fullN || U.full.count) / 3] });
+    return U;
+  }
+  // THE UNCUT LAYOUT (airfields' review, 23 Dec: the fallback is what master gave every camera, never the full-resolution index): master's
+  // 450 m layout - every chunk's far triangles in their own place, a near chunk's place zeroed, the near chunks' full triangles after F -
+  // kept in the SECOND half of the cut's own buffer (ROAD-CULL-6: L.attr = [the cut | the layout], L.lb where the layout starts; the
+  // zero cut and the layout are both F + n long, so both halves are sized as master sized its one). Composed with the cut, by master's
+  // own rule: only the chunks that came or left near are sent (merged runs) and the near part after them; a pure turn changes no near
+  // state and sends NOTHING here (GATE ROADLOD 8l). A camera the cut was not composed for draws it, the same buffer with its own draw
+  // range (L.layBase, L.layW); L.layLive its triangles. all: L.attr was just made - written whole, sent whole with it on its first draw
+  function roadLaySync(L, all) {
+    const F = L.far.length, C = ROADLOD.cull, A = L.attr, base = L.lb, Y = A.array.subarray(base); let live = 0;
+    for (const c of L.ch) live += c.n ? c.e - c.s : c.f1 - c.f0;
+    if (all) { Y.set(L.far); for (const c of L.ch) c.ly = false; }
+    let a0 = -1, a1 = -1, sent = 0, flip = !!all;
+    const run = () => { if (a1 > a0) { if (!all) roadRange(A, base + a0, a1 - a0); sent += a1 - a0; } };
+    for (const c of L.ch) { const v = !!c.n; if (v === c.ly) continue; c.ly = v; flip = true;
+      if (v) Y.fill(0, c.f0, c.f1); else Y.set(L.far.subarray(c.f0, c.f1), c.f0);
+      if (c.f0 === a1) a1 = c.f1; else { run(); a0 = c.f0; a1 = c.f1; } }
+    run();
+    if (flip) { let w = F; for (const c of L.ch) if (c.n) { Y.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all) roadRange(A, base + F, w - F); sent += w - F; L.layW = w; }
+    if (all) sent = L.layW;
+    if (sent && !all) A.needsUpdate = true;
+    L.lay = A; L.layBase = base; L.layLive = live / 3; L.layLast = sent; C.laySent += sent;
+  }
   let roadLodT = -1e9, roadLodF = 0;
-  function roadLodTick(eye, on, dist) {
+  function roadLodTick(eye, on, dist, cam) {
     if (!ROADLOD.set.size) return;
     // (THE USER 13 Dec, via A0: "seem to look ok, do it" - run 3c's picture, the far dirt tracks thinner past 450 m, against run 3d's
     // 2.2-2.5 ms of GPU on the 3080 at 5K: ROADLOD.auto = 450, the roads coarse past 450 m x the view's factor under 'auto' on every
@@ -3299,21 +3724,103 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // OFF ('full', or 'auto' while ROADLOD.auto is Infinity): the full index back where it was composed, and nothing else - no clock
     // read, no throttle (FRAMECOST, Assist 13 Dec: a performance.now() a frame moved the node census's virtual clock and slid a
     // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
-    if (!on) { for (const L of ROADLOD.set) if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } return; }
+    if (!on) { for (const L of ROADLOD.set) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } L.cut = 0; roadCullUnder(L, false); } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
-    roadLodF++; if (roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
+    // ROAD-CULL (Perf Lead 22 Dec, WS-298): the far index held EVERY road of the island - on the 1060 at Plateau w15 (Retro, 1920x1080,
+    // eye ~375 m) 1.85 M of the frame's 7.3 M triangles were roads, and 1.76 M of them (95 %) outside the view, mostly 4-16 km off: one
+    // merged mesh, so three.js can cull none of it. With `cam`, a far chunk stays only inside a WEDGE of bearings round the camera's
+    // heading - the bearings the view's corners span + ROADLOD.cull.margin, by the chunk's own angular radius (below) - or within keepR;
+    // the near chunks (< D) always. A pitch never cuts more: looking down only widens the wedge, to all of it at the nadir. The other cameras: the lakes' mirror
+    // leaves road:merged out (water.js MIR_FLAT), the roads cast no shadow, the one CubeCamera (app.js) sees 100 m - inside the near ring.
+    // The heading and the pitch are read EVERY frame: a turn (or a pitch) past cull.turn composes at once (a snap to the view behind included), before the frame draws.
+    // The index is then COMPACT (the kept far chunks, then the near ones), sent whole up to its end. cull.on = false: the old layout.
+    const C = ROADLOD.cull, useC = !!(C && C.on && cam && cam.isPerspectiveCamera);
+    // THE WEDGE BY THE FRUSTUM'S OWN CORNERS (k14, the 1060's ground views: the first cut kept a 'nadir disc' of depth x tan(pitch + field +
+    // margin) - from a strip on high ground over valley roads that kept half the island). The bearings the view spans are those of its
+    // corners (roadCullView, off the camera's own projection: a roll, a portrait phone, a zoom, a look UP as well as down - airfields'
+    // review 23 Dec: the first form clamped the pitch at level, a look up 45 deg had its top corners past the wedge). The wedge = the widest
+    // span of the view as it is and nodded cull.pitchPad up and down, + margin; PI (nothing cut) once the view holds the nadir or the zenith.
+    // A compose is due at once, whatever the throttle, on a turn or a pitch past cull.turn, a change of the view's span (a zoom), or the eye
+    // 'move' metres (horizontal) off the compose's - so the guard's distance term (asin(d / keepR)) stays inside the margin at any speed.
+    let yaw = 0, half = Math.PI, h0 = Math.PI, dn = 0, turned = false, ex = 0, ez = 0;
+    if (useC) {
+      cam.updateMatrixWorld(); const m = cam.matrixWorld.elements; ex = m[12]; ez = m[14];
+      const v = roadCullView(cam, 0, RCV); yaw = v.yaw; dn = v.dn; h0 = v.half;
+      let dy = Math.abs(yaw - C.yaw); if (dy > Math.PI) dy = 2 * Math.PI - dy;
+      turned = !(dy <= C.turn) || !(Math.abs(dn - C.dn) <= C.turn) || Math.abs(h0 - C.h) > 0.02 || !(Math.hypot(ex - C.ex, ez - C.ez) < ROADLOD.move);
+      if (turned) { let w = h0; if (w < Math.PI) w = Math.max(w, roadCullView(cam, C.pitchPad, RCV).half); if (w < Math.PI) w = Math.max(w, roadCullView(cam, -C.pitchPad, RCV).half);
+        half = w < Math.PI ? Math.min(Math.PI, w + C.margin) : Math.PI; }
+    }
+    roadLodF++; if (!turned && roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
+    if (useC) { if (turned) { C.yaw = yaw; C.half = half; C.dn = dn; C.h = h0; C.ex = ex; C.ez = ez; } else { yaw = C.yaw; half = C.half; ex = C.ex; ez = C.ez; } }
     for (const L of ROADLOD.set) {
       if (!L.far) roadLodBuild(L);
-      if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      const mode = useC ? 'cull-' + (C.mode === 'zero' ? 'zero' : 'compact') : 'layout';
+      const swap = L.mode !== mode; if (swap) { L.mode = mode; L.attr = null; for (const c of L.ch) c.n = undefined; }   // a switch of mode composes at once
+      if (L.on && !swap && !moved && !turned && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      if (useC) {
+        L.x = eye.x; L.y = eye.y; L.z = eye.z;
+        let n = 0, k = 0, cut = 0;
+        // near: by the eye as before; the wedge: bearings from the camera's own place (ex, ez: the guard reads the same)
+        for (const c of L.ch) {
+          c.n = Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z) - c.r < D;
+          if (c.n) { n += c.e - c.s; c.o = false; continue; }
+          const dx = c.x - ex, dz = c.z - ez, h = Math.hypot(dx, dz); let keep = half >= Math.PI || h <= c.r + C.keepR;
+          if (!keep) { let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; keep = a <= half + Math.asin(Math.min(1, c.r / h)); }
+          c.o = !keep; if (keep) k += c.f1 - c.f0; else cut += c.f1 - c.f0;
+        }
+        C.cut = cut / 3; C.kept = k / 3; C.live = (k + n) / 3; ROADLOD.culled = C.cut;
+        L.cam = cam; L.cut = cut / 3; L.W = half; L.yaw = yaw; L.ex = ex; L.ez = ez;
+        roadCullUnder(L, true); L.live = (k + n) / 3;   // (the uncut layout: roadLaySync, once L.attr stands - it lives in its second half)
+        if (C.mode === 'zero') {
+          // ZERO: the old layout kept (every chunk's far triangles in their own place, on the card), a chunk near OR out of the wedge has its
+          // place zeroed; a turn sends only the chunks that changed state (the wedge's two edges), in merged runs, and the near part only
+          // when a chunk came or left near. Cheap to compose; the zeroed places still cost an index fetch each on the card
+          // (ROAD-CULL-6: [the cut | the uncut layout], each half F + max(room, 1.5 n) as master's one layout buffer, but never past F + N - the
+          // near part is never more than the whole road (n <= N), so a small mesh holds no 2.4 MB room it can never use and never grows)
+          const F = L.far.length, all = !L.attr || L.lb < F + n || L.attr.array.length - L.lb < F + n, sent0 = ROADLOD.sent;
+          if (all) { const H = F + Math.min(L.full.length, Math.max(ROADLOD.room, Math.ceil(n * 1.5))); L.attr = roadIdx(L, 2 * H); L.lb = H; L.attr.array.set(L.far); }
+          roadLaySync(L, all);
+          const O = L.attr.array;
+          let a0 = -1, a1 = -1, nearCh = all;
+          const run = () => { if (a1 > a0 && !all) roadRange(L.attr, a0, a1 - a0); if (a1 > a0) ROADLOD.sent += a1 - a0; };
+          for (const c of L.ch) {
+            const st = c.n ? 1 : c.o ? 2 : 0; if (!all && st === c.st) continue;
+            if ((c.st === 1) !== (st === 1)) nearCh = true; c.st = st;
+            if (st) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0);
+            if (c.f0 === a1) a1 = c.f1; else { run(); a0 = c.f0; a1 = c.f1; }
+          }
+          run();
+          if (nearCh) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all) roadRange(L.attr, F, w - F); ROADLOD.sent += w - F; L.w = w; }
+          if (all) ROADLOD.sent += L.w;
+          if (ROADLOD.sent > sent0 || all) { L.attr.needsUpdate = true; ROADLOD.composed++; }
+          if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+          ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3;
+          if (ROADLOD.timing) { const t = performance.now() - now; ROADLOD.ms = Math.max(ROADLOD.ms, t); (ROADLOD.hist || (ROADLOD.hist = [])).push([+t.toFixed(2), ROADLOD.sent - sent0]); }
+          continue;
+        }
+        const allC = !L.attr || L.lb < k + n || L.attr.array.length - L.lb < L.far.length + n;   // (ROAD-CULL-6: [the compact cut | the uncut layout])
+        if (allC) { const F = L.far.length, N = L.full.length, H = Math.min(F + N, Math.max(ROADLOD.room, Math.ceil((k + n) * 2))); L.attr = roadIdx(L, H + F + Math.min(N, Math.max(ROADLOD.room, Math.ceil(n * 1.5)))); L.lb = H; }
+        roadLaySync(L, allC);
+        const O = L.attr.array; let w = 0;
+        for (const c of L.ch) if (!c.n && !c.o) { O.set(L.far.subarray(c.f0, c.f1), w); w += c.f1 - c.f0; }
+        for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; }
+        roadRange(L.attr, 0, w); ROADLOD.sent += w;
+        L.w = w; L.attr.needsUpdate = true; ROADLOD.composed++;
+        if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+        ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3;
+        if (ROADLOD.timing) { const t = performance.now() - now; ROADLOD.ms = Math.max(ROADLOD.ms, t); (ROADLOD.hist || (ROADLOD.hist = [])).push([+t.toFixed(2), w]); }
+        continue;
+      }
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
       // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
       // (the far roads, ~10 MB, stay on the card), and nothing at all when no chunk changed side
-      L.x = eye.x; L.y = eye.y; L.z = eye.z;
+      L.x = eye.x; L.y = eye.y; L.z = eye.z; L.cut = 0; roadCullUnder(L, false);
       const flip = []; let n = 0;
-      for (const c of L.ch) { const v = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < D; if (v !== c.n) { c.n = v; flip.push(c); } if (v) n += c.e - c.s; }
+      let lv = 0; for (const c of L.ch) { const v = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < D; if (v !== c.n) { c.n = v; flip.push(c); } if (v) n += c.e - c.s; lv += v ? c.e - c.s : c.f1 - c.f0; } L.live = lv / 3;
       const F = L.far.length, all = !L.attr || L.attr.array.length < F + n;
-      if (all) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); L.attr.array.set(L.far); }
-      const O = L.attr.array, send = (at, k) => { if (!all && k && L.attr.addUpdateRange) L.attr.addUpdateRange(at, k); ROADLOD.sent += k; };
+      if (all) { L.attr = roadIdx(L, F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))); L.lb = 0; L.lay = null; L.attr.array.set(L.far); }
+      const O = L.attr.array, send = (at, k) => { if (!all && k) roadRange(L.attr, at, k); ROADLOD.sent += k; };
       for (const c of all ? L.ch : flip) { if (c.n) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0); if (!all) send(c.f0, c.f1 - c.f0); }
       if (all || flip.length) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } L.w = w; send(F, w - F); L.attr.needsUpdate = true; ROADLOD.composed++; }
       if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
@@ -3323,7 +3830,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
@@ -3335,6 +3842,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
+    P36, tagRow, point, hasRow, renormal,   // POINTS36
     setSoilWet, WET, cuts, CUT, CUTS_DEF, CUTS_GLSL, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, DETAIL_CUT, detail, detailText, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();

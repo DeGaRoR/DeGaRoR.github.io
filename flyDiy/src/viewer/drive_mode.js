@@ -29,6 +29,8 @@
     on: false, paused: false, name: "Conquer '89 pickup", chaseDist: 10, to: null, from: null, ms: 0,
   };
   let THREE_ = null, scene_ = null, world_ = null, sheet = null, def = null, car = null, G = null, D = null, rig = null, rep = null;
+  let recPhase = null;   // B.1: the last phase the flight log was told
+  const hand = { gear: 1, t: 0 }, handIn = { acc: 0, brk: 0, steer: 0 };   // PLAYER DRIVING: the gear the hands chose, the hands
   let stockSheet = null, carCtx = null;   // the Conquer pickup's sheet (fetched once); the car in use (useCar)
   let start = null, odo = 0, last = null, track = [], hudSaved = null;
   const $ = id => document.getElementById(id);
@@ -245,20 +247,29 @@
       town: { id: TOWN.id, site: TOWN.site, name: (typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town' }, from: st ? [st.x, st.z] : null,
       sites: CAR_SITES, landOnly: true });
     if (!I) throw new Error('no roads in this world (the premises carry the road graph)');
-    LG.world = world; LG.G = vehRoadGraph(I.spec);
+    LG.world = world; LG.G = vehRoadGraph(I.spec); LG.G.zones = !!I.zones;
     return LG.G;
   }
-  // [{ id, name, x, y, z, what }] - a car's places (no runway ends: those are the tow's and the trailer's)
+  // A CAR'S DESTINATION (WS-541, the user 23 Dec: "the parking areas will give the location their names"): once the record
+  // carries * World's zones, the car_park zones alone (vehicle_island.js viCarParks: each its own place, named by it); before,
+  // every stop but the runway ends (the tow's and the trailer's). Its group (the user: "Categorize the car possible locations
+  // because it becomes a lot"): the zone's category, else by what it is
+  const CAT_OF = { field: 'Airfields', town: 'Town & shops', site: 'Landmarks', car: 'Landmarks', park: 'Landmarks', runway: 'Runway ends' };
+  const CAT_ORDER = (typeof VI_ZONE_CATS !== 'undefined' ? VI_ZONE_CATS : ['Airfields', 'Town & shops', 'Harbour & water', 'Utilities', 'Landmarks']).concat(['Runway ends']);
+  DM.CAT_ORDER = CAT_ORDER;
+  const carDest = (G1, p) => p.kind === 'stop' && p.what !== 'runway' && (!G1.zones || p.zone);
+  const catOf = p => p.cat || CAT_OF[p.what] || 'Landmarks';
+  // [{ id, name, x, y, z, what, cat }]
   DM.placeList = function (world) {
     const G1 = listGraph(world);
-    return Object.values(G1.places).filter(p => p.kind === 'stop' && p.what !== 'runway').sort((a, b) => a.name.localeCompare(b.name))
-      .map(p => ({ id: p.id, name: p.name, x: p.x, y: world.terrainH(p.x, p.z), z: p.z, what: p.what }));
+    return Object.values(G1.places).filter(p => carDest(G1, p)).sort((a, b) => a.name.localeCompare(b.name))
+      .map(p => ({ id: p.id, name: p.name, x: p.x, y: world.terrainH(p.x, p.z), z: p.z, what: p.what, cat: catOf(p) }));
   };
   // the place ids a car standing at `id` can drive to (either way it faces: two passes, as the To picker's)
   DM.reachFrom = function (world, id) {
     const G1 = listGraph(world), P = G1.places[id]; if (!P) return new Set();
     const L = vehGraphLocate(G1, P.x, P.z, 0), A = vehDijkstra(G1, L.ahead, null), B = vehDijkstra(G1, L.behind, null), out = new Set();
-    for (const q of Object.values(G1.places)) if (q.kind === 'stop' && q.what !== 'runway' && q.id !== id && (A.dist[q.node] < Infinity || B.dist[q.node] < Infinity)) out.add(q.id);
+    for (const q of Object.values(G1.places)) if (carDest(G1, q) && q.id !== id && (A.dist[q.node] < Infinity || B.dist[q.node] < Infinity)) out.add(q.id);
     return out;
   };
 
@@ -275,13 +286,13 @@
       sites: CAR_SITES, landOnly: true });
     if (!I) throw new Error('no roads in this world (the premises carry the road graph)');
     rep = I.report;
-    G = vehRoadGraph(I.spec);
+    G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     DM.graphMs = performance.now() - t0;
     start = placeNear(at[0], at[2], 1e9);
     if (!start) throw new Error('no place on the roads');
     car = makeVehicle(def, world_);
     if (!rig) rig = buildRig(); if (!rig.g.parent) scene_.add(rig.g);
-    DM.on = true; DM.paused = false;
+    DM.on = true; DM.paused = false; DM.manual = false;
     // (CAR, 13 Nov: with no To asked and no town at this budget the car waits at its start for the player's pick - it
     // drove to its own stand, round the block, before)
     const to0 = ctx.to && G.places[ctx.to] ? ctx.to : (G.places[TOWN.id] ? TOWN.id : null);
@@ -291,20 +302,28 @@
     return true;
   };
   // (the car stands facing the way its route leaves: a trip sets off without a U-turn - vehFaceToward)
+  // (WS-533, the user 22 Dec: "there is no awareness of other AI traffic") the AI traffic round the van, from the premises
+  // renderer (render_premises.js trafficNear); and the van is the traffic's guest - the cars behind it follow it, the ones it
+  // meets in their lane stop for it
+  const premR = () => { const P = world_ && world_.premises; return P && P.trafficNear ? P : null; };
+  const trafficNear = (x, z, r) => { const P = premR(); return P ? P.trafficNear(x, z, r) : null; };
+  const guest = () => { if (!DM.on || !car) return null; const q = car.refPoint(), h = car.heading(); return { x: q[0], z: q[2], hx: Math.cos(h), hz: Math.sin(h), v: car.out.u, L: def.foot.front + def.foot.rear, W: 2 * def.foot.half }; };
   function place(P, to) {
+    { const R = premR(); if (R && R.trafficGuest) R.trafficGuest(guest); }
     const h0 = Math.atan2(P.dz, P.dx);
     car.place(P.x, P.z, to ? vehFaceToward(G, P.x, P.z, h0, to) : h0);
     for (let i = 0; i < 30; i++) car.step(1 / 60);
-    D = makeDriver(car, G, { vCruise: 25, aLatWide: 3 });   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, 2.2 in every bend; the tight corners keep 2.2)
+    D = makeDriver(car, G, { vCruise: 25, aLatWide: 3, lane: window.PREMISES_GEN, traffic: trafficNear });   // (WS-531: in the right-hand lane, the traffic's own rule)   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, 2.2 in every bend; the tight corners keep 2.2)
     odo = 0; last = car.refPoint(); track = [[last[0], last[2]]];
     DM.from = P.id; DM.to = null;
     poseRig();
   }
   DM.liveryRoot = () => DM.on && carCtx && carCtx.liveryRoot;
   DM.leave = function () {
+    { const R = premR(); if (R && R.trafficGuest) R.trafficGuest(null); }   // (WS-533: the van leaves the traffic)
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
     rig = carCtx = sheet = def = car = D = null;
-    DM.on = false; DM.paused = false; DM.loop = null;
+    DM.on = false; DM.paused = false; DM.manual = false; DM.loop = null;
     hudRestore();
   };
   DM.restart = function () { const to = DM.to; place(start, to); DM.setDest(to); };
@@ -326,10 +345,10 @@
     try { const p = car.refPoint(), Lc = vehGraphLocate(G, p[0], p[2], car.heading()), D1 = vehDijkstra(G, Lc.ahead, null), D2 = vehDijkstra(G, Lc.behind, null); reach = n => D1.dist[n] < Infinity || D2.dist[n] < Infinity; } catch (e) {}
     // (a car's list: the fields' stands, the town, the car's own places - the runway ends only while a tow is on: those are
     //  the tow's and the trailer's; the user, 13 Nov: "the list of reachable destinations differs for a car")
-    const L = Object.values(G.places).filter(p => p.kind === 'stop' && (p.what !== 'runway' || (DM.tow && DM.tow.active))).sort((a, b) => a.name.localeCompare(b.name))
-      .map(p => (!reach || reach(p.node) ? { id: p.id, label: p.name, ok: true } : { id: p.id, label: p.name + ' - no drivable road there', ok: false }));
+    const L = Object.values(G.places).filter(p => carDest(G, p) || (p.kind === 'stop' && p.what === 'runway' && DM.tow && DM.tow.active)).sort((a, b) => a.name.localeCompare(b.name))
+      .map(p => (!reach || reach(p.node) ? { id: p.id, label: p.name, ok: true, group: catOf(p) } : { id: p.id, label: p.name + ' - no drivable road there', ok: false, group: catOf(p) }));
     if (!G.places[TOWN.id] && window.FLYDIY_TOWN && !window.FLYDIY_TOWN.all)
-      L.push({ id: TOWN.id, label: ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town') + ' - not built at this graphics budget', ok: false });
+      L.push({ id: TOWN.id, label: ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town') + ' - not built at this graphics budget', ok: false, group: 'Town & shops' });
     return L;
   };
 
@@ -338,12 +357,14 @@
     if (!DM.on || !car) return;
     if (!DM.paused && !window.FLYDIY_HELD) {
       const t = performance.now();
-      for (let k = 0; k < (steps | 0); k++) { D.step(1 / 60); car.step(1 / 60); }
+      for (let k = 0; k < (steps | 0); k++) { if (DM.manual) vehHand(hand, handIn.acc, handIn.brk, handIn.steer, car.out.u, 1 / 60, car.ctl); else D.step(1 / 60); car.step(1 / 60); }   // (the player's hands, or the driver)
       DM.ms += ((performance.now() - t) - DM.ms) * 0.05;
       const q = car.refPoint(); odo += Math.hypot(q[0] - last[0], q[2] - last[2]); last = q;
       const L = track[track.length - 1]; if (Math.hypot(q[0] - L[0], q[2] - L[1]) > 15) track.push([q[0], q[2]]);
       // (a LOOP - the start chooser's "out and back": arrived at the turning place, the start is the next To, once)
       if (DM.loop && D.phase === 'ARRIVED' && DM.to !== DM.loop.back) { const back = DM.loop.back; DM.loop = null; DM.setDest(back); }
+      // B.1: the driver's phase changes, as 'drive' events in the flight log (a bug mark then reads what the car was doing)
+      if (D.phase !== recPhase) { recPhase = D.phase; const FR = window.FLIGHT_REC; if (FR && FR.event && !FR.off) try { FR.event('drive', null, { phase: D.phase, to: DM.to || null, odo: Math.round(odo) }); } catch (e) {} }
     }
     poseRig();
   };
@@ -353,6 +374,19 @@
     return { meshes: n, wheels: rig.wheels.length, inScene: !!rig.g.parent, at: [e[12], e[13], e[14]].map(v => +v.toFixed(2)), target: DM.target().map(v => +v.toFixed(2)), cg: def && def.cg, garageCar: !!carCtx }; };
   DM.tailAxis = () => { const f = car.axes().fwd; return [-f[0], -f[1], -f[2]]; };
   DM.upAxis = () => [0, 1, 0];
+  // B.1 (the user 23 Dec, the car as a plane: the shared UI) THE DRIVER'S EYE, for the cockpit view: the sheet's own
+  // cameras.driver_eye (the Conquer's, measured off its model), else ESTIMATED off the drawing - mid-wheelbase, 0.42 m under the
+  // roof (the Conquer's measured eye: 0.42 under its 1.87), left of the middle by a third of the half-width, at most 0.36 m (a
+  // left-hand drive: +z is right). In the sheet's frame (+x forward), with the body's matrix that takes it into the world.
+  DM.EYE_K = { mid: 0.5, under: 0.42, side: 0.35, sideMax: 0.36 };
+  DM.eyeOf = sh => {
+    const C = (sh.estimates && sh.estimates.cameras) || sh.cameras;
+    if (C && C.driver_eye) return { p: C.driver_eye.slice(), est: false };
+    const xs = Object.values(sh.wheels).map(w => w.centre[0]), xR = Math.min(...xs), xF = Math.max(...xs), K = DM.EYE_K;
+    const half = (sh.box.hi[2] - sh.box.lo[2]) / 2;
+    return { p: [xR + K.mid * (xF - xR), sh.box.hi[1] - K.under, -Math.min(K.sideMax, K.side * half)], est: true };
+  };
+  DM.eyeLoc = () => { if (!rig || !sheet || !car) return null; const e = DM.eyeOf(sheet); return { p: e.p, f: [1, 0, 0], M: rig.g.matrix, est: e.est }; };
 
   // ---- THE WORDS: the status line (the TAXI card's way), the phase, the distance to go ----
   function legLeft() {
@@ -367,6 +401,7 @@
   DM.words = function () {
     const ph = D ? D.phase : 'IDLE', to = placeName(DM.to), left = legLeft(), M = D && D.man;
     const km = v => (v >= 1000 ? (v / 1000).toFixed(1) + ' km' : Math.round(v) + ' m');
+    if (DM.manual) return { phase: 'YOU DRIVE', line: 'you have the wheel: the stick or the arrows steer, forward goes, back brakes (held at a stop: reverse) - the autopilot key gives it back', left };
     if (ph === 'DRIVE' && D.leg && D.leg.then === 'manoeuvre' && M) return { phase: 'DRIVING', line: 'driving to a U-turn at ' + (M.apron && G.turns && G.turns[M.apron] ? G.turns[M.apron].name : 'the apron') + ' (' + M.plan.family + ') - ' + (left != null ? km(left) : '') + ', then ' + to, left };
     if (ph === 'DRIVE') return { phase: 'DRIVING', line: 'following the road to ' + to + (left != null ? ' - ' + km(left) + ' to go' : ''), left };
     if (ph === 'MANOEUVRE' && M) return { phase: 'U-TURN', line: 'U-turn (' + M.plan.family + '): move ' + (D.manI + 1) + ' of ' + M.paths.length + (M.paths[D.manI] && M.paths[D.manI].dir < 0 ? ', reversing' : ', forward') + ' - then ' + to, left: null };
@@ -404,7 +439,7 @@
     set('phName', W.phase);
     set('phNext', W.line);
     set('phPlan', DM.trip() + (DM.paused || window.FLYDIY_HELD ? ' · paused' : ''));
-    const rail = $('rail'); if (rail) rail.classList.toggle('held', W.phase !== 'DRIVING' && W.phase !== 'U-TURN');
+    const rail = $('rail'); if (rail) rail.classList.toggle('held', W.phase !== 'DRIVING' && W.phase !== 'U-TURN' && W.phase !== 'YOU DRIVE');
   };
 
   // ---- THE MINIMAP: the road ahead (the leg's line, the U-turn's moves), the way come, the To ----
@@ -449,7 +484,7 @@
     if (!G) {
       const I = vehIslandFromWorld(world_, { siteOf: typeof siteOf === 'function' ? siteOf : null, fieldName: typeof fieldName === 'function' ? fieldName : null, town: null, from: [cg[0], cg[2]] });
       if (!I) throw new Error('no roads in this world');
-      rep = I.report; G = vehRoadGraph(I.spec);
+      rep = I.report; G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     }
     // the runway the glider stands on, and its end AHEAD of the nose: the car's destination
     const xA = sim.axes()[0], fx = -xA[0], fz = -xA[2], fl = Math.hypot(fx, fz) || 1, dx = fx / fl, dz = fz / fl;
@@ -496,7 +531,7 @@
     if (!G) {
       const I = vehIslandFromWorld(world_, { siteOf: typeof siteOf === 'function' ? siteOf : null, fieldName: typeof fieldName === 'function' ? fieldName : null, town: null, from: [cg0[0], cg0[2]] });
       if (!I) throw new Error('no roads in this world');
-      rep = I.report; G = vehRoadGraph(I.spec);
+      rep = I.report; G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     }
     // the runway: HOME's (Jolene AFB 13/31 - the user's choice, 12 Nov: "no grass strip"), its end nearest the aeroplane;
     // an island without one, the nearest runway end; the far end the car's destination
@@ -590,6 +625,24 @@
   };
   // the graph's report (the joins made vehicle-side, the spans rebuilt): the console and the dev's handle
   DM.report = () => rep;
+  // PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car, so it can be driven ... Only if easy, with the simple
+  // driving model"): app.js hands the flight controls in every frame (DM.hands: the throttle lever or the stick forward = go, the
+  // brakes or the stick back = brake / reverse, the stick's roll and the pedals = steer); a hand on them takes the car from the
+  // driver (as a hand on the yoke takes the aeroplane), the autopilot key gives it back - the driver plans again from where it is
+  DM.manual = false;
+  DM.hands = (acc, brk, steer) => { handIn.acc = acc; handIn.brk = brk; handIn.steer = steer; };
+  DM.setManual = (on, why) => {
+    on = !!on; if (!DM.on || !car || on === DM.manual) return DM.manual;
+    DM.manual = on;
+    if (on) { hand.gear = car.ctl.gear < 0 ? -1 : 1; hand.t = 0; }
+    else { car.ctl.gear = car.ctl.gear < 0 && car.out.u < -0.5 ? -1 : 1; if (DM.to) DM.setDest(DM.to); }
+    const FR = window.FLIGHT_REC; if (FR && FR.event && !FR.off) try { FR.event('drive', null, { manual: on, why: why || null }); } catch (e) {}
+    return on;
+  };
+  // B.1 (the user 23 Dec, the car shares the plane's log): THE DRIVE IN THE FLIGHT LOG - app.js's recorder hook writes the car's
+  // place, speed, heading and hands into the frame's row while driving (the aeroplane stands parked: its own would say nothing)
+  DM.rec = () => { if (!DM.on || !car || !D) return null; const o = car.out, c = car.ctl;
+    return { pos: car.refPoint(), V: o.V, hdg: o.hdg, phase: D.phase || '', thr: c.thr, brake: c.brake, steer: c.steer, car: DM.name, from: DM.from || null, to: DM.to || null }; };
   DM.car = () => car;
   DM.driver = () => D;
 })();

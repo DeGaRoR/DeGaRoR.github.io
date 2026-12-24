@@ -37,6 +37,14 @@
 //     R4 (request lists) a default boot never requests it; the door's first demand does (once); an ARMED route stored:
 //        requested and run BEFORE app.js (its setter sees ROUTE_DRAW_UI), the route armed on the pilot; OFFLINE, that
 //        armed boot again with its network blocked: from sw.js's cache
+//   HANDBOOK-5: THE BUILDER'S HANDBOOK (src/viewer/handbook/: the kit, the chapters, boot_hb.js -> handbook.<h8>.js, asked
+//   for by the page's hb_loader.js with an async tag; never while the lessons are hidden - GATE HANDBOOK's browser rows):
+//     H1 ONE handbook.<h8>.js, its own sha, = the header + MANIFEST.viewer.handbook's files verbatim, in order
+//     H2 index.html inlines none of it, inlines hb_loader.js and names this build's file; dev.html tags each source and
+//        not the loader
+//     H3 sw.js: HB_KEEP this build's name; an install fetches nothing for it; the page's word caches it; cache-first;
+//        another build's not answered, swept on activate
+//     H4 (request lists) the default boot requests it ONCE, by an async tag, and has no page error
 //   --no-browser: the static half alone. Verdict contract: one final `GATE LAZY: PASS|FAIL`, exit code to match.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), os = require('os'), net = require('net'), http = require('http');
@@ -146,6 +154,24 @@ ok(rchunk.includes(rsrc) && rchunk.length - rsrc.length < 600, RNAME + ' = src/v
   ok(/if \(tags\[i\]\.hasAttribute\('data-routedraw'\) && !route\) continue;/.test(dev), 'dev.html\'s promote: data-routedraw only under FLYDIY_ROUTE_WANT()');
 }
 
+// ---- H1 / H2 the handbook's file (HANDBOOK-5) -------------------------------------------------------------------------
+const HNAMES = B.handbookNames(ROOT);
+ok(HNAMES.length === 1, 'one handbook.<h8>.js beside the page (' + (HNAMES.join(', ') || 'none') + ')');
+const HNAME = HNAMES[0] || '';
+{
+  const hchunk = HNAME ? read(HNAME) : '', hsrc = B.MANIFEST.viewer.handbook.map(f => read('src/viewer/' + f));
+  ok(!!HNAME && sha8(hchunk) === HNAME.slice(9, 17), HNAME + ': named by its own sha256 (' + sha8(hchunk) + ')');
+  // HANDBOOK-6: + its sheet (MANIFEST.viewer.hbStyle) as a string, put into the page ahead of the code
+  const hcss = B.MANIFEST.viewer.hbStyle ? JSON.stringify(read('src/viewer/' + B.MANIFEST.viewer.hbStyle)).replace(/</g, '\\u003c') : '';
+  ok(hchunk.includes(hsrc.join('\n')) && hchunk.includes(hcss) && hchunk.indexOf(hcss) < hchunk.indexOf(hsrc[0]) && hchunk.length - hsrc.join('\n').length - hcss.length < 1400,
+    HNAME + ' = handbook.css (first) and the ' + hsrc.length + ' handbook files verbatim, in MANIFEST.viewer.handbook\'s order, under its header (' + KB(hchunk.length) + ')');
+  const sigs = ['window.HANDBOOK = HANDBOOK;', 'G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])', 'A SCREEN ALREADY UP (HANDBOOK-5', '@keyframes hbFade', '.hb-stage'];
+  ok(!sigs.some(x => html.includes(x)), 'index.html inlines none of the handbook, its sheet neither (' + sigs.join(' | ') + ')');
+  const loader = read('src/viewer/' + B.MANIFEST.viewer.hbLoader);
+  ok(html.includes('window.FLYDIY_HB_SRC = ' + JSON.stringify(HNAME) + ';\n' + loader), 'index.html inlines hb_loader.js, with this build\'s ' + HNAME + ' named ahead of it');
+  ok(B.MANIFEST.viewer.handbook.every(f => dev.includes('<script src="src/viewer/' + f + '?v=')) && !dev.includes('FLYDIY_HB_SRC'), 'dev.html tags each handbook source and carries no loader');
+}
+
 // ---- 6 sw.js in a vm -------------------------------------------------------------------------------------------------
 (async () => {
   const swSrc = read('sw.js');
@@ -214,6 +240,27 @@ ok(rchunk.includes(rsrc) && rchunk.length - rsrc.length < 600, RNAME + ' = src/v
       f.store.set(rold, {}); f.store.set(SCOPE + 'media/tex/x.jpg', {});
       await f.fire('activate', {});
       ok(!f.store.has(rold) && f.store.has(rcur) && f.store.has(SCOPE + 'media/tex/x.jpg'), 'activate sweeps a superseded route_draw and keeps this build\'s (and media/)');
+    }
+    // H3 (HANDBOOK-5): the handbook's file, the same rules
+    {
+      ok(new RegExp('const HB_KEEP = \\["' + HNAME.replace(/\./g, '\\.') + '"\\];').test(swSrc), 'sw.js lists this build\'s ' + HNAME + ' (HB_KEEP)');
+      const hcur = SCOPE + HNAME, hold = SCOPE + 'handbook.00000000.js';
+      const e = runSw([SCOPE + 'index.html']);
+      await e.fire('install', {});
+      ok(!e.store.has(hcur) && !e.net.includes(hcur), 'install: ' + HNAME + ' not fetched (the page asks for it)');
+      await e.fire('message', { data: { flydiy: 'handbook', src: HNAME } });
+      ok(e.store.has(hcur), 'the page\'s word (the handbook ran): ' + HNAME + ' cached');
+      const n1 = e.net.length;
+      const q1 = await e.fire('fetch', { request: { method: 'GET', url: hcur, headers: { get: () => null } } });
+      ok(!!q1 && e.net.length === n1, 'a fetch of it is answered from the cache (no network)');
+      const f = runSw([]);
+      const q2 = await f.fire('fetch', { request: { method: 'GET', url: hcur, headers: { get: () => null } } });
+      ok(!!q2 && f.store.has(hcur) && f.net.length === 1, 'a fetch of it uncached: from the network, cached on the way through');
+      const q3 = await f.fire('fetch', { request: { method: 'GET', url: hold, headers: { get: () => null } } });
+      ok(q3 === null, 'another build\'s handbook is not this worker\'s to answer');
+      f.store.set(hold, {}); f.store.set(SCOPE + 'media/tex/x.jpg', {});
+      await f.fire('activate', {});
+      ok(!f.store.has(hold) && f.store.has(hcur) && f.store.has(SCOPE + 'media/tex/x.jpg'), 'activate sweeps a superseded handbook and keeps this build\'s (and media/)');
     }
     const d = runSw([]);
     const r4 = await d.fire('fetch', { request: { method: 'GET', url: SCOPE + 'src/viewer/app.js', headers: { get: () => null } } });
@@ -296,6 +343,10 @@ async function requestLists() {
       const dem = await r.page.evaluate(() => window.ROUTE_DRAW.ready().then(() => ({ loaded: window.ROUTE_DRAW.loaded(), ran: window.FLYDIY_ROUTE_RAN }), e => ({ err: String(e && e.message) }))).catch(e => ({ err: String(e) }));
       const rhit2 = r.reqs.filter(q => q.url.endsWith('/' + RNAME));
       ok(dem.loaded && dem.ran === RNAME && rhit2.length === 1, 'default: the door\'s first demand (ROUTE_DRAW.ready) fetched ' + RNAME + ' once and ran it' + (dem.err ? ' - ' + dem.err : ''));
+      // H4 (HANDBOOK-5): the handbook's file, once, by an async tag
+      const hhit = r.reqs.filter(q => q.url.endsWith('/' + HNAME) && !q.sw);
+      const tag = await r.page.evaluate(n => { const t = [...document.scripts].find(x => x.src && x.src.endsWith('/' + n)); return t ? { async: t.async, ran: !!(window.BOOT && window.BOOT.hb && !window.BOOT.hb.stub) } : null; }, HNAME).catch(() => null);
+      ok(hhit.length === 1 && tag && tag.async && tag.ran, 'default: ' + HNAME + ' requested once, by an async tag, and run (' + hhit.length + ' requests, ' + JSON.stringify(tag) + ')');
       r.off(); await ctx.close();
     }
     // 8 the three flags

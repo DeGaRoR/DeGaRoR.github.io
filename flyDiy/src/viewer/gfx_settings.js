@@ -27,6 +27,8 @@
 (function () {
   'use strict';
   const W = (typeof window !== 'undefined') ? window : null;
+  // the light experience's name, as the player reads it (profile.js EXP, the one place; the user 22 Dec: no "phone" for it)
+  const LAB = (W && W.PROFILE && W.PROFILE.EXP && W.PROFILE.EXP.phone) || 'the light experience';
   if (!W) return;
   const KEY = 'flydiy.gfx';
   // (G3240 NAMES) the town's shown name is the names table's (src/core/01_names.js, in the BOOT block); a sandbox without it says 'the town'
@@ -313,10 +315,10 @@
     // once a load (aeroskin.js aeroPlaneMat: the hooks' source is the program key), so a change RELOADS the page;
     // ?planemat= a rig over the row. auto = as before: the full skin on a PC, the phone's lite tier on the phone
     { k: 'planeMat', label: 'aircraft detail', free: true, reload: true, def: 'auto', steps: [
-        { v: 'auto', label: 'auto', why: 'full on a computer, simple on the phone (as before) - RELOADS the page' },
+        { v: 'auto', label: 'auto', why: 'full in the full game, simple in ' + LAB + ' (as before) - RELOADS the page' },
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
-        { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
-        { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+        { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (' + LAB + ': 109 -> 60 ms) - RELOADS the page' },
+        { v: 'simple', label: 'simple', why: LAB + '’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
     // CABIN-FAR (WS-299, the user 15 Dec: "it gets a graphics option"): cabin_far.js, live, no reload; ?cabinfar= a rig over the row
     { k: 'cabinOut', label: 'cabin from outside', free: true, def: 'simple', steps: [
         { v: 'simple', label: 'simple', why: 'outside the cockpit view the instruments are one picture on the dash, the seats are simpler and only the stick or yoke, the pedals and the throttle move' },
@@ -335,6 +337,13 @@
         { v: '1536', label: '1536', why: 'between the two: ~0.5 GB more graphics memory than 1024 - RELOADS the page' },
         { v: '2048', label: '2048', why: 'the sharpest far trees: ~1.1 GB more graphics memory than 1024, the same speed - RELOADS the page' },
         { v: '512', label: '512', why: 'the far trees from 512 px cards: the least graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
+    // MEM-PRESETS (the user via A0, 20 Dec: "get Retro and Laptop well under 3 GB of graphics memory", their yes the same evening, and
+    // "options go in the menu"): the graphics-memory savings (assets.js MEM_TRIAL) - Retro on the 3080, after the tour, 3.5 -> 2.6 GB.
+    // auto: on for laptop (potato) and retro (MEM_OF); the player's pick wins; ?mem= rigs over the row
+    { k: 'litePics', label: 'lighter pictures', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'on with the laptop and retro presets, off with the others - RELOADS the page' },
+        { v: 'on',   label: 'on', why: 'the pictures on buildings, trunks, rocks and sheds kept compressed, and the fine ground of an airfield only near you: close to 1 GB less graphics memory, made to look the same - RELOADS the page' },
+        { v: 'off',  label: 'off', why: 'every picture as it was made: the most graphics memory - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -373,6 +382,10 @@
     { k: 'ctlstrip', label: 'controls strip', free: true, def: 'on', steps: [
         { v: 'on',  label: 'on', why: 'the stick, the rudder, the toe brakes, the throttle, the flaps and the gear at the bottom of the screen - amber while the autopilot flies, white by hand (the default)' },
         { v: 'off', label: 'off', why: 'no strip: the controls are read on the panel alone' } ] },
+    // HANDBOOK-4 (the user, 20 Dec): the lessons on the loading screens, kept in flydiy.hb.off (handbook/boot_hb.js reads it before this file runs)
+    { k: 'lessons', label: 'lessons while loading', free: true, def: 'on', steps: [
+        { v: 'on',  label: 'on', why: 'a short lesson on how an aeroplane works over the loading picture' },
+        { v: 'off', label: 'off', why: 'the loading pictures alone, with the full progress' } ] },
     // THE WATER (H6, G460): the one material's two tiers
     { k: 'water', label: 'water', steps: [
         { v: 'simple', label: 'simple', why: 'the swell’s shading and the sun’s glitter; no ripple tile, no lifted surface, no foam' },
@@ -489,7 +502,9 @@
     //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
     //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
     // (high again - the user, 19 Dec: "gamer goes to high": +4.3 ms of card at 1440p on a 3080 over medium, three places at home)
-    gamer:   Object.assign({ ground: 'far1',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid80',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (medium again - the user, 23 Dec: "yes switch gamer to medium": no difference seen in the high|medium stills at taxi, 300 m and low on the 3080
+    //  and the 1060; the card's ground at 300 m on the 1060 89.5 -> 20.4 ms, frame 124 -> 56 ms. High stays in the menu)
+    gamer:   Object.assign({ ground: 'v2c',      scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid80',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -577,7 +592,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 20, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 21, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (21: gamer's ground back to medium; 20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -669,6 +684,9 @@
       if (v && !(v.pv >= 19)) { if (v.preset === 'gamer') v.ground = PRESETS.gamer.ground; v.pv = 19; }
       // pv 19 -> 20 (VEG-FAR, the user 20 Dec): a player ON gamer had 'near trees' as the default, not a pick - takes its lighter edge once
       if (v && !(v.pv >= 20)) { if (v.preset === 'gamer') v.bands = PRESETS.gamer.bands; v.pv = 20; }
+      // pv 20 -> 21 (the user, 23 Dec: "yes switch gamer to medium"): a player ON gamer had high as the default, not a pick (picking another
+      // ground there made the mix custom) - takes medium once; a custom mix keeps its ground
+      if (v && !(v.pv >= 21)) { if (v.preset === 'gamer') v.ground = PRESETS.gamer.ground; v.pv = 21; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -705,6 +723,8 @@
               for (const o of OPTIONS) if (o.k in own && o.steps.some(t => t.v === own[o.k])) S[o.k] = own[o.k];
               S.fpsOwn = own.fpsOwn === true; S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
             } } } catch (e) {}
+    // HANDBOOK-4: the loading screen's own button may have changed it before this file ran, so its key is the one that counts
+    try { S.lessons = W.localStorage.getItem('flydiy.hb.off') === '1' ? 'off' : 'on'; } catch (e) {}
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
@@ -720,6 +740,13 @@
   const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.pavdetail === 'auto' || !S.pavdetail ? (PAVD_OF[S.preset] || PAVD_OF[S.build] || 'min') : S.pavdetail; };
   let BOOT_PAVD = 'min';
+  // MEM-PRESETS (the user via A0, 20 Dec: "get Retro and Laptop well under 3 GB of graphics memory"): the presets whose load takes the
+  // graphics-memory savings (assets.js MEM_TRIAL: the unused albedo, shared indices, compressed pictures, the 2 m ground level only near
+  // the eye). A preset's change waits for the next load, like the bumps and the roads; the row's
+  // own change reloads. A custom mix follows its build
+  const MEM_OF = { potato: true, retro: true };
+  const memRung = () => S.litePics === 'on' || S.litePics !== 'off' && !!(MEM_OF[S.preset] || !PRESETS[S.preset] && MEM_OF[S.build]);
+  let BOOT_MEM = false;   // set right after load(), like BOOT_PAVD
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -911,6 +938,7 @@
     if (W.GUARDRAIL && applied.rails !== S.rails) { W.GUARDRAIL.setOn(S.rails !== 'off'); applied.rails = S.rails; }
     if (W.POWERLINE && applied.poles !== S.poles) { W.POWERLINE.setOn(S.poles !== 'off'); applied.poles = S.poles; }
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
+    if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
@@ -960,6 +988,8 @@
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
     if (ks.includes('bumps') && bumpsRung() !== BOOT_BUMPS && W.location && !/[?&]bumps=/.test(W.location.search || '')) { W.location.reload(); return; }
+    // MEM-PRESETS: the pictures were loaded with BOOT_MEM (never under a ?mem= rig)
+    if (ks.includes('litePics') && memRung() !== BOOT_MEM && W.location && !/[?&]mem=/.test(W.location.search || '')) { W.location.reload(); return; }
     // PAVE-MIN: the pavement's program was compiled with BOOT_PAVD (never under a ?pavdetail= rig)
     if (ks.includes('pavdetail') && pavRung() !== BOOT_PAVD && W.location) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
@@ -1019,7 +1049,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
@@ -1027,7 +1057,7 @@
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
     // CONTROLS-STRIP (the user 16 Nov): the eighth fold - what the screen shows over the flight, not the picture's
-    { k: 'ui', label: 'interface', sub: 'what the screen shows over the flight', rows: ['ctlstrip'] },
+    { k: 'ui', label: 'interface', sub: 'what the screen shows over the flight', rows: ['ctlstrip', 'lessons'] },
   ];
   const OPT = {}; for (const o of OPTIONS) OPT[o.k] = o;
 
@@ -1289,7 +1319,7 @@
   const SCREEN = [
     // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
     // rows, so it is four pages of nine rows at most; GATE GFX holds the count
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut', 'litePics'] },
     { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
     { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
@@ -1299,7 +1329,7 @@
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
-    { k: 'ui',      label: 'Interface', rows: ['ctlstrip'] } ];
+    { k: 'ui',      label: 'Interface', rows: ['ctlstrip', 'lessons'] } ];
   // an option the pages above do not name (a new row, e.g. World's cover sliders) goes on the page of its menu group, never nowhere
   const GROUP_PAGE = { perf: 'display', light: 'sky', terrain: 'ground', water: 'water', sky: 'sky', post: 'effects', town: 'town', ui: 'ui' };
   const pages = () => { const named = new Set([].concat(...SCREEN.map(c => c.rows)).concat(['mirror'])), out = SCREEN.map(c => ({ k: c.k, label: c.label, rows: c.rows.slice() }));
@@ -1548,6 +1578,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
   load();
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
+  BOOT_MEM = memRung();   // MEM-PRESETS: fixed for this load
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -1558,6 +1589,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
+    mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply

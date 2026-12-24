@@ -261,6 +261,83 @@
     "petrel42 typ.sm 1.3106 -> 2.03316",
     "petrel42 mtow.sm 12.2234 -> 13.0578"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "reason": "WS-558: the sailplane monowheel replaces the 250 kg ultralight wheel (s1Ul 0); retract now allowed on any monowheel (the LS4 alone: empty +6.07 kg, its gear members 0.3 -> full section)",
+   "core": "1500e9041e7aee3e",
+   "moved": [
+    "ls4"
+   ],
+   "figures": [
+    "ls4 empty 231.706 -> 237.774",
+    "ls4 min.mass 471.706 -> 477.774",
+    "ls4 typ.mass 481.706 -> 487.774",
+    "ls4 min.cgMAC 26.611 -> 29.0637",
+    "ls4 typ.cgMAC 24.7638 -> 27.1892",
+    "ls4 mtow.cgMAC 20.7637 -> 23.5778",
+    "ls4 min.sm 34.2046 -> 31.7607",
+    "ls4 typ.sm 36.4072 -> 33.9853",
+    "ls4 mtow.sm 41.9079 -> 38.8669"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "reason": "DC3-V3 (the user 22 Dec: \"update the DC3 with the last one I uploaded\" + \"Keep the NC number\"): row 12's card replaced by the user's DC3 v3 (wing and engines 0.24 m forward, 23 seats, 4,028 L in the wings, the tail arm 0.46 m shorter); dc3r ONLY re-taken, on hp-test-3b's core (86206e6c4 merged; real_check dc3r --quick on a cloud worker, twice, identical). Lands after hp-test-3b: this row wins over reds-45-1's dc3r stamp",
+   "core": "0db1318ab11277d6",
+   "moved": [
+    "dc3r"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "reason": "CABIN-1 (LIMITS-1a) re-taken on brutus-1 7dd1884f5 + cabin-1 (claude/planes-cabin-1-3): the drawn cabin and tail arm flown; DC-3 fin area and height stay red as on master",
+   "core": "4b34c3499dfc9112",
+   "moved": [
+    "pc6",
+    "pc6f",
+    "dc3r"
+   ],
+   "figures": [
+    "pc6 empty 1178.39 -> 1190.34",
+    "pc6 height 3.66367 -> 3.6232",
+    "pc6 min.mass 1346.79 -> 1358.74",
+    "pc6 min.cgMAC 35.9274 -> 37.4249",
+    "pc6 min.sm 13.5807 -> 12.2225",
+    "pc6 typ.mass 1455.19 -> 1467.14",
+    "pc6 typ.cgMAC 35.577 -> 36.9667",
+    "pc6 typ.sm 14.1579 -> 12.905",
+    "pc6 mtow.cgMAC 34.9463 -> 35.8518",
+    "pc6 mtow.sm 20.3488 -> 19.465",
+    "pc6f empty 1587.37 -> 1603.06",
+    "pc6f min.mass 1755.77 -> 1771.46",
+    "pc6f min.cgMAC 23.5782 -> 26.3956",
+    "pc6f min.sm 27.2147 -> 24.5753",
+    "pc6f typ.mass 1864.17 -> 1879.86",
+    "pc6f typ.cgMAC 24.0227 -> 26.674",
+    "pc6f typ.sm 27.0042 -> 24.5301",
+    "pc6f mtow.cgMAC 33.3173 -> 35.2652",
+    "pc6f mtow.sm 21.0299 -> 19.1977",
+    "dc3r empty 7799.46 -> 7889.45",
+    "dc3r min.mass 8594.5 -> 8684.49",
+    "dc3r min.cgMAC 55.629 -> 57.223",
+    "dc3r min.sm 12.4919 -> 11.0479",
+    "dc3r typ.mass 9329.54 -> 9419.53",
+    "dc3r typ.cgMAC 54.6256 -> 56.1048",
+    "dc3r typ.sm 13.5933 -> 12.3029",
+    "dc3r mtow.cgMAC 58.8867 -> 60.1865"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "reason": "CABIN-1 on brutus-1 (claude/planes-cabin-1-3): the DC-3's MTOW static margin re-taken with its other W&B figures (it was missing from planes-cabin-r3's --only list); the drawn cabin flown",
+   "core": "4b34c3499dfc9112",
+   "moved": [
+    "dc3r"
+   ],
+   "figures": [
+    "dc3r mtow.sm 7.39453 -> 6.25998"
+   ]
   }
  ],
  "planes": {
@@ -325,11 +402,11 @@
   "pc6": {
    "stamp": {
     "file": "builds/candidates/pc6_drafting_2026-11-11.json",
-    "blob": "c5557d3fd061e36cbeefb6bc86421f18ec7a71f1",
-    "core": "3fce445188586285"
+    "blob": "7fec3f5d048b4ff1ee7aedf0f56d8addc100e96d",
+    "core": "4b34c3499dfc9112"
    },
    "facts": {
-    "empty": 1178.39,
+    "empty": 1190.34,
     "fuelKg": 393.6
    },
    "dims": {
@@ -339,33 +416,33 @@
     "cRoot": 1.91,
     "cTip": 1.91,
     "hSpan": 5.14269,
-    "height": 3.66367,
+    "height": 3.6232,
     "length": 10.83,
     "span": 15.94,
     "track": 3
    },
    "cases": {
     "min": {
-     "mass": 1346.79,
+     "mass": 1358.74,
      "Vs": 73.3613,
      "V75": 262.259,
      "Vmax": 290.922,
      "roc": 16.6648,
      "LD": 11.8185,
      "TOgrass": 52,
-     "cgMAC": 35.9274,
-     "sm": 13.5807
+     "cgMAC": 37.4249,
+     "sm": 12.2225
     },
     "typ": {
-     "mass": 1455.19,
+     "mass": 1467.14,
      "Vs": 76.2565,
      "V75": 261.837,
      "Vmax": 290.63,
      "roc": 15.2785,
      "LD": 11.8185,
      "TOgrass": 59,
-     "cgMAC": 35.577,
-     "sm": 14.1579
+     "cgMAC": 36.9667,
+     "sm": 12.905
     },
     "mtow": {
      "mass": 2800,
@@ -375,8 +452,8 @@
      "roc": 6.56527,
      "LD": 11.8185,
      "TOgrass": 267,
-     "cgMAC": 34.9463,
-     "sm": 20.3488
+     "cgMAC": 35.8518,
+     "sm": 19.465
     }
    }
   },
@@ -499,11 +576,11 @@
   "pc6f": {
    "stamp": {
     "file": "builds/candidates/pc6_floats_2026-11-13.json",
-    "blob": "8a3952d24f1ba9bf58f978a01c0b4f206af88534",
-    "core": "3fce445188586285"
+    "blob": "b68e9023b7f2dca609c0ca78facd5f9de14bcde7",
+    "core": "4b34c3499dfc9112"
    },
    "facts": {
-    "empty": 1587.37,
+    "empty": 1603.06,
     "fuelKg": 393.6
    },
    "dims": {
@@ -520,26 +597,26 @@
    },
    "cases": {
     "min": {
-     "mass": 1755.77,
+     "mass": 1771.46,
      "Vs": 83.9897,
      "V75": 238.247,
      "Vmax": 265.513,
      "roc": 11.6177,
      "LD": 10.4583,
      "TOgrass": 95,
-     "cgMAC": 23.5782,
-     "sm": 27.2147
+     "cgMAC": 26.3956,
+     "sm": 24.5753
     },
     "typ": {
-     "mass": 1864.17,
+     "mass": 1879.86,
      "Vs": 86.5436,
      "V75": 237.634,
      "Vmax": 265.09,
      "roc": 10.7888,
      "LD": 10.4583,
      "TOgrass": 102,
-     "cgMAC": 24.0227,
-     "sm": 27.0042
+     "cgMAC": 26.674,
+     "sm": 24.5301
     },
     "mtow": {
      "mass": 2800,
@@ -549,8 +626,8 @@
      "roc": 6.07233,
      "LD": 10.4583,
      "TOgrass": 187,
-     "cgMAC": 33.3173,
-     "sm": 21.0299
+     "cgMAC": 35.2652,
+     "sm": 19.1977
     }
    }
   },
@@ -789,58 +866,58 @@
   "dc3r": {
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
-    "blob": "4d2aa98203f3a264574246e7323672e2a0e3fa29",
-    "core": "ea7daad8996024c8"
+    "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8",
+    "core": "4b34c3499dfc9112"
    },
    "facts": {
-    "empty": 7418.53,
-    "fuelKg": 2239.2
+    "empty": 7889.45,
+    "fuelKg": 2900.16
    },
    "dims": {
     "S": 97.1352,
     "Sh": 18.662,
-    "Sv": 9.00269,
+    "Sv": 8.99984,
     "cRoot": 4.63,
     "cTip": 1.4,
     "hSpan": 8.01753,
-    "height": 5.63658,
-    "length": 19.96,
+    "height": 5.48791,
+    "length": 19.5,
     "span": 29,
     "track": 5.64
    },
    "cases": {
     "min": {
-     "mass": 8048.33,
-     "Vs": 104.888,
-     "V75": 315.187,
-     "Vmax": 350.167,
-     "roc": 11.9019,
-     "LD": 14.4836,
-     "TOgrass": 173,
-     "cgMAC": 52.5202,
-     "sm": 15.0439
+     "mass": 8684.49,
+     "Vs": 108.488,
+     "V75": 317.739,
+     "Vmax": 353.28,
+     "roc": 11.0456,
+     "LD": 14.6824,
+     "TOgrass": 208,
+     "cgMAC": 57.223,
+     "sm": 11.0479
     },
     "typ": {
-     "mass": 8618.13,
-     "Vs": 108.537,
-     "V75": 314.438,
-     "Vmax": 349.676,
-     "roc": 10.9453,
-     "LD": 14.4836,
-     "TOgrass": 187,
-     "cgMAC": 51.856,
-     "sm": 14.7649
+     "mass": 9419.53,
+     "Vs": 113.032,
+     "V75": 316.648,
+     "Vmax": 352.564,
+     "roc": 9.96016,
+     "LD": 14.6824,
+     "TOgrass": 229,
+     "cgMAC": 56.1048,
+     "sm": 12.3029
     },
     "mtow": {
      "mass": 11431,
-     "Vs": 125.001,
-     "V75": 309.477,
-     "Vmax": 346.435,
-     "roc": 7.49491,
-     "LD": 14.4836,
-     "TOgrass": 359,
-     "cgMAC": 51.519,
-     "sm": 14.5441
+     "Vs": 125.116,
+     "V75": 312.755,
+     "Vmax": 349.993,
+     "roc": 7.54929,
+     "LD": 14.6824,
+     "TOgrass": 345,
+     "cgMAC": 60.1865,
+     "sm": 6.25998
     }
    }
   },
@@ -1079,11 +1156,11 @@
   "ls4": {
    "stamp": {
     "file": "builds/candidates/ls4_2026-11.json",
-    "blob": "8bda7c769a6dfc21c50700d1daef0ad09560f333",
-    "core": "3fce445188586285"
+    "blob": "7a39b2efecbab6d3d3548d059b972bee150eeb26",
+    "core": "1500e9041e7aee3e"
    },
    "facts": {
-    "empty": 231.706,
+    "empty": 237.774,
     "fuelKg": 0
    },
    "dims": {
@@ -1100,26 +1177,26 @@
    },
    "cases": {
     "min": {
-     "mass": 471.706,
+     "mass": 477.774,
      "Vs": 76.5164,
      "V75": null,
      "Vmax": null,
      "roc": 0,
      "LD": 34.719,
      "TOgrass": 1957,
-     "cgMAC": 26.611,
-     "sm": 34.2046
+     "cgMAC": 29.0637,
+     "sm": 31.7607
     },
     "typ": {
-     "mass": 481.706,
+     "mass": 487.774,
      "Vs": 77.3233,
      "V75": null,
      "Vmax": null,
      "roc": 0,
      "LD": 34.719,
      "TOgrass": 1999,
-     "cgMAC": 24.7638,
-     "sm": 36.4072
+     "cgMAC": 27.1892,
+     "sm": 33.9853
     },
     "mtow": {
      "mass": 525,
@@ -1129,8 +1206,8 @@
      "roc": 0,
      "LD": 34.719,
      "TOgrass": 2179,
-     "cgMAC": 20.7637,
-     "sm": 41.9079
+     "cgMAC": 23.5778,
+     "sm": 38.8669
     }
    }
   },

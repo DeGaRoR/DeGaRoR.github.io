@@ -408,7 +408,26 @@ console.log('THE THREAD');
   const kills = (APP.match(/killLoadRun\(\)/g) || []).length;
   ok(/function killLoadRun\(\)[^]*?\.kill\(\)/.test(APP) && kills >= 4 && /w\.terminate\(\)/.test(rd('src/viewer/bench_worker.js')), 'the rig\'s thread is killed at every way out (' + kills + ' sites), with terminate()');
   ok(/const LOAD_TIP_CAP = 15;/.test(src) && /ok = !broke && !bent/.test(src) && !/ok: st\.verdict === 'HELD'/.test(src), 'the certificate fails on a break-up or the tip cap, never on the yield proxy');
-  ok(/warn: overYield/.test(src) && /yield proxy/.test(src), 'the proxy is reported as a warning, named for what it is');
+  // (RE-PINNED 21 Dec - WING-WORDS, the user: "the worst member 449 % of the yield proxy does not mean anything to me" /
+  //  "It reaches 80 % of required rigidity. Changing for composite gives 110 %, passing": the proxy is off the plaque - it
+  //  never decided anything - and the two numbers that decide are said as a share of what is required, 100 % passing)
+  ok(!/yield proxy/.test(src) && !/reported, not failed/.test(src) && typeof BE.benchLoadWords === 'function', 'WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test');
+  {
+    const bent = BE.benchLoadVerdict({ verdict: 'HELD — over yield', limitPct: 19.2, ultPct: 26.9, ultYield: 503, worstCls: 'wing', ult: 5.7, tipCap: 15 });
+    ok(!bent.ok && bent.verdict === 'NOT STIFF ENOUGH — 56 %' && /The wing reaches 56 % of the stiffness it needs: it must be 1\.8 times stiffer/.test(bent.why)
+       && /Stiffness: 56 % of what it needs \(the tip bends 26\.9 % of the half-wing at 5\.7 g; 15 % at most\)/.test(bent.note) && !bent.warn,
+       'WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)');
+    const brk = BE.benchLoadVerdict({ verdict: 'BROKE UP', limitPct: 6.4, ultPct: 9.4, ult: 5.7, tipCap: 15, breakAt: 4.2,
+      breakFirst: { how: 'tension', cls: 'fus', part: 'the left engine mount' } });
+    ok(!brk.ok && brk.verdict === 'BROKE UP' && brk.why === 'It broke at 4.2 g, 74 % of the 5.7 g it must hold: the left engine mount let go first'
+       && /Stiffness: 160 % of what it needs/.test(brk.note), 'WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first');
+    const col = BE.benchLoadVerdict({ verdict: 'BROKE UP', limitPct: 19.2, ultPct: 26.9, ult: 5.7, tipCap: 15, breakAt: 3.1, breakFirst: { how: 'collapse', cls: 'wing', bi: -1 } });
+    ok(/^It broke at 3\.1 g, 54 % of the 5\.7 g it must hold: the whole wing gave way, bent past 15 % of the half-wing; The wing reaches 56 %/.test(col.why),
+       'WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it');
+    const held = BE.benchLoadVerdict({ verdict: 'HELD — over yield', limitPct: 3.5, ultPct: 5.2, ultYield: 106, ult: 5.7, tipCap: 15 });
+    ok(held.ok && held.verdict === 'HELD' && held.note === 'Stiffness: 288 % of what it needs (the tip bends 5.2 % of the half-wing at 5.7 g; 15 % at most) · Strength: holds the 5.7 g it must'
+       && !held.warn && held.advise === true, 'WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently');
+  }
   const fix = src.match(/fix: ok \? '' : '([^']*)'\s*\+ '([^']*)'/);
   ok(fix && /fixation|construction|span/.test(fix[1] + fix[2]) && !/deeper spar|second bay/.test(src), 'the fix line names rows that exist (fixation, construction, span), not a deeper spar');
   ok(BW.BENCH_LOAD_LEVERS.every(L => /^(fixation|construction|span)$/.test(L.row)) && BW.BENCH_LOAD_LEVERS.length === 4
@@ -418,7 +437,11 @@ console.log('THE THREAD');
   const vs2 = BW.benchLoadVariants({ wings: [{ span: 9 }], fuselage: { material: 'alloy' }, bracing: { type: 'strut' } }, { genSurfKey: () => 'alloy' });
   ok(vs2.map(v => v.id).join(',') === 'carbon,span', 'a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)');
   ok(vs.length && /measuring what would help/.test(src) && /loadAdvise/.test(src) && /loadAdvise: cb => startLoadAdvise\(cb\)/.test(APP), 'the advisor runs after the verdict through the bridge, line by line');
-  ok(BE.benchLeverLine && /lift struts \(fixation\): tip 4\.1 % · 54 % of yield/.test(BE.benchLeverLine({ label: 'lift struts', row: 'fixation', ultPct: 4.09, ultYield: 54.2, verdict: 'HELD' })), 'a lever line names the row and the tip it buys');
+  // (RE-PINNED 21 Dec - WING-WORDS: a lever line is the share of what is required it buys, 100 % passes)
+  ok(BE.benchLeverLine && BE.benchLeverLine({ label: 'lift struts', row: 'fixation', ultPct: 4.09, ultYield: 54.2, verdict: 'HELD' }) === 'lift struts (fixation): 367 % of the stiffness it needs, passes'
+     && BE.benchLeverLine({ label: 'aluminium', row: 'construction', ultPct: 17.2, verdict: 'HELD' }) === 'aluminium (construction): 87 % of the stiffness it needs'
+     && BE.benchLeverLine({ label: 'span', row: 'span', ultPct: 9, verdict: 'BROKE UP', breakAt: 2.3 }) === 'span (span): broke at about 2.3 g, about 40 % of the 5.7 g it must hold',
+     'a lever line names the row and the share of what is required it buys (WING-WORDS)');
   // the flight card is flown
   const fl = BE.BENCH_TESTS.filter(t => t.id === 'flight')[0], xw = BE.BENCH_TESTS.filter(t => t.id === 'xwind')[0];
   ok(fl && fl.kind === 'flown' && fl.needs.join() === 'testFlight' && typeof fl.judge === 'function', 'the test flight is a flown card: it hands off to the game');
@@ -451,12 +474,12 @@ console.log('THE THREAD');
   const base = () => ({ verdict: 'FLIES A CIRCUIT', ok: true, design: { verdict: 'pass', rows: [{ id: 'ctl.rudder', value: 20 }] } });
   const lr = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'HELD', limitPct: 1.2, ultPct: 3.4, ultYield: 60, done: true }), densAlt: () => null }, base());
   const ll = lr.lines.filter(l => l.id === 'load')[0];
-  ok(lr.ok && ll && ll.ok && ll.verdict === 'HELD' && /3\.40 %/.test(ll.note) && lr.load && lr.load.static === true,
+  ok(lr.ok && ll && ll.ok && ll.verdict === 'HELD' && /the tip bends 3\.4 % of the half-wing/.test(ll.note)   /* (RE-PINNED 21 Dec, WING-WORDS: the bend said in the stiffness line) */ && lr.load && lr.load.static === true,
      "the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)");
   const lb = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'BROKE UP', ultPct: 20, done: true }), densAlt: () => null }, base());
   ok(!lb.ok && lb.verdict === 'FLIES, BUT THE WING FAILS' && /let go/.test(lb.why), 'a member that lets go still fails the bench check, its why said');
   const lt = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'HELD', ultPct: 18, done: true }), densAlt: () => null }, base());
-  ok(!lt.ok && /bent 18\.0 %/.test(lt.lines[0].verdict), 'a tip past the 15 % cap at ultimate fails it, as the wing loading did');
+  ok(!lt.ok && /NOT STIFF ENOUGH — 83 %/.test(lt.lines[0].verdict)   /* (RE-PINNED 21 Dec, WING-WORDS: 18 % bent = 83 % of the stiffness it needs) */, 'a tip past the 15 % cap at ultimate fails it, as the wing loading did');
   const lx = lr.lines.filter(l => l.id === 'xwind')[0], ld2 = lr.lines.filter(l => l.id === 'dalt')[0];
   ok(lx && lx.advisory && ld2 && ld2.advisory && lr.ok, 'the crosswind and the hot day are said (advisory): they never withhold the certificate');
   const hb = BE.benchHydroLine(base(), { verdict: 'STUCK AT THE HUMP', ok: false, why: 'the hump', fix: 'more thrust' });

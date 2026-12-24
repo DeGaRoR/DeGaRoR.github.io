@@ -1,4 +1,4 @@
-// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build 533a9e61ffbf.
+// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build 9a046efa875a.
 // The media cache: cache-first for media/ (content-hashed, immutable), nothing else.
 // The world payloads and mesh bins this build asks for; anything else under
 // media/world/ or media/geo/ is swept on activate (a superseded world is ~35 MB,

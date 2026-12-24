@@ -100,7 +100,7 @@ function run(cid) {
       SB.poseCage(R, P.rest, sim.p, R.g.pos, pos, NF, [0, -1, 0], null, X(R)); if (tearOn && SB.tear(R, R.g.pos, R.w)) { tornNew = true; R.tornNew = true; } note(i, 'tear'); });
     if (ISL > 0 && SB.islands && !(sim.t - islT < 0.25) && recs.some(R => R.tornNew)) { islT = sim.t;
       recs.forEach((R, i) => { if (!R.tornNew) return; R.tornNew = false; if (SB.islands(R, ISL)) note(i, 'island'); }); }
-    for (const e of E) if (e.on) SB.wallFollow(e, E);
+    for (const e of E) if (e.on) { SB.wallFollow(e, E); if (SB.wallFold) SB.wallFold(e, E, NF, evd); }   // (DMGWALL: as app.js brkCage)
   }
   const Dm = sim.damage(), up = sim.axes()[1];
   const brokenNames = D.br.map(b => { const bm = def.beams[b]; return tag(bm.a) + '-' + tag(bm.b); });

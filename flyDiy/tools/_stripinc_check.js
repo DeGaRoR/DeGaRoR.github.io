@@ -49,7 +49,8 @@ const bad = [];
       const g = o.geometry; if (!g) return;
       // (aPavId is the pavement table's ROW NUMBER - allocated in build order, so it differs between two repaints of the same
       //  strip; the row's CONTENT is its material's uniforms, hashed in its place)
-      for (const k of Object.keys(g.attributes).sort()) { if (k === 'aPavId') { const rc = rowContent(g.userData && g.userData.pavRow); h.update('row:' + rc.sum); ln.row = rc.keys; continue; }
+      for (const k of Object.keys(g.attributes).sort()) { if (k === 'aPavId' || (k === 'aPavT' && g.attributes[k].itemSize === 4)) { if (k === 'aPavT') { const t = g.attributes[k].array; if (t && t.length) { const c = t.slice(); for (let i = 3; i < c.length; i += 4) c[i] = 0; h.update(Buffer.from(c.buffer, c.byteOffset, c.byteLength)); ln.aPavT = c.length + ':' + hx(Buffer.from(c.buffer, c.byteOffset, c.byteLength)); } }   // (POINTS36: the row is aPavT's fourth number, left out of the hash)
+        const rc = rowContent(g.userData && g.userData.pavRow); h.update('row:' + rc.sum); ln.row = rc.keys; continue; }
         const ar = g.attributes[k].array; h.update(k); if (ar && ar.buffer) { const b = Buffer.from(ar.buffer, ar.byteOffset, ar.byteLength); h.update(b); ln[k] = ar.length + ':' + hx(b); } else { h.update(':freed'); ln[k] = 'freed'; } }
       if (g.index && g.index.array) { const ar = g.index.array; h.update(Buffer.from(ar.buffer, ar.byteOffset, ar.byteLength)); } };
     let n = 0, all = 0;

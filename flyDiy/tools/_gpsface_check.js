@@ -642,7 +642,7 @@ if (process.argv.includes('--dash')) {
   let gps2Mesh = 0, gps2Mat = null;
   r.scene.traverse(o => { if (o.name === 'edGauge_gps2') { gps2Mesh++; gps2Mat = o.material && o.material.userData && o.material.userData.panelSet; } });
   process.stdout.write(JSON.stringify({ L: { dials: L.dials, switches: L.switches, screens: L.screens, breakers: L.breakers, extraOverflow: L.extraOverflow,
-    overflow: L.overflow, yTop: L.yTop, yBot: L.yBot, xLim: L.xLim }, pilotX: args && args.o.side === 'centre' ? 0 : (args && args.o.pilotX) || 0,
+    overflow: L.overflow, yTop: L.yTop, yBot: L.yBot, xLim: L.xLim, v2: L.v2 || null, v2fallback: !!L.v2fallback }, pilotX: args && args.o.side === 'centre' ? 0 : (args && args.o.pilotX) || 0,
     noRoom: sys.noRoom || [], billed: { items: RB.items, avionics: RB.avionics, breakers: RB.breakers.map(b => b.key), dropped: RB.dropped },
     joined: { rows: RJ.rows.map(q => q.key), avionics: RJ.avionics, items: RJ.items },
     moving: mv, gpsMesh, gpsMat, unit, gk, pw, gk2, gps2Mesh, gps2Mat, joinedRows: RJ.rows.filter(q => /^gps:/.test(q.key)), errors: r.errors.length }) + '\n');
@@ -659,7 +659,17 @@ for (const [name, file, gps, want, onLine, allDials] of PANELS) {
   check(where === want, tag + ': the GPS ' + (want === 'none' ? 'finds no room and is named' : 'stands ' + (want === 'plate' ? 'on the plate' : 'in its glareshield cradle')), where);
   if (want === 'none') check(L.extraOverflow.includes('gps') && D.gpsMesh === 0, tag + ': named in extraOverflow, nothing drawn');
   else check(D.gpsMesh === 1 && D.gpsMat === 'gps', tag + ': one screen, on the GPS\'s own material (the join\'s `gps` bucket)', D.gpsMesh + ' ' + D.gpsMat);
-  if (S && onLine) check(Math.abs(S.cx - D.pilotX) <= 0.0026, tag + ': the screen in front of the pilot (on the pilot\'s line)', S.cx.toFixed(3) + ' / ' + D.pilotX.toFixed(3));
+  // THE USER, 23 Dec ~11:50: "PFD in front of the pilot, MFD in front of co pilot" - it replaces the 25 Oct "GPS in front
+  // of the pilot" for the MFD / navigator role. On a card laid out by v2 (WS-553) with a seat beside the pilot, a NAVIGATOR
+  // (portable / panel) stands in front of the co-pilot: within 0.30 m of his line, on his side. A display (glass / flat /
+  // a pair's PFD) stays on the pilot's line; a one-seat or tandem panel has no co-pilot, so its one GPS is the pilot's,
+  // in front of him - as does every v1 card (its layout is today's)
+  const twoSeatV2 = !!(L.v2 && !L.v2fallback && Math.abs(D.pilotX) > 0.10);
+  const navCo = twoSeatV2 && /^(portable|panel)$/.test(gps.split(':')[0]);
+  if (S && onLine && navCo) {
+    const xCo = -D.pilotX;
+    check(Math.abs(S.cx - xCo) <= 0.30 && S.cx * D.pilotX < 0, tag + ': (v2, the user 23 Dec) the navigator in front of the co-pilot, within 0.30 m of his line', S.cx.toFixed(3) + ' / ' + xCo.toFixed(3));
+  } else if (S && onLine) check(Math.abs(S.cx - D.pilotX) <= 0.0026, tag + ': the screen in front of the pilot (on the pilot\'s line)', S.cx.toFixed(3) + ' / ' + D.pilotX.toFixed(3));
   // G2812: THE UNIT AS ITS FACE - the housing w along x and h along y (it was drawn on its side), the screen inside it
   // at its size, four softkeys on the face and off the glass (each a `gpskey` gauge: a press slide, its own pad), the
   // dual knob only where the catalogue fits one

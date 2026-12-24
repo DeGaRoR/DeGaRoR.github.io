@@ -12,8 +12,13 @@
 //            the alternator off to the same minute
 //   TANKS    the vessels' litres and kilograms are their _res records, the bay genBayResolve's
 //   MODEL    the counts, the mass, the propeller are buildGen's
-//   DRAW     fitFrame recovers a known offset (and the side view's tilt) from a synthetic picture of the nodes; the four
-//            pages in both themes are one <svg> each, with no NaN / undefined / Infinity in them
+//   PERF     (WS-547, 66d genPerfCharts, the Performance page) tools/_perf_probe.js's sweep (REAL-FIGURES' airframe
+//            reading) on a fresh sim ballasted to the design gross: every level-flight row's drag and thrust, Vy and its
+//            climb (the largest excess power), the top speed (levelSpeedAt), the rows at the second height (the same
+//            EAS flown true, sim.thrustAt there), the table's sea level and second height its marks, the service
+//            ceiling where the best climb is 0.508 m/s, the engine's operating points genShaftRpm / genEngineRpm's
+//   DRAW     fitFrame recovers a known offset (and the side view's tilt) from a synthetic picture of the nodes; every
+//            page (Performance included) in both themes are one <svg> each, with no NaN / undefined / Infinity in them
 // Run: node tools/_physpages_check.js [--selftest]   (one final `GATE PHYSPAGES: PASS|FAIL`; the planes in parallel children)
 'use strict';
 const path = require('path'), fs = require('fs'), { spawn } = require('child_process');
@@ -107,6 +112,46 @@ function child(k) {
       const E = (S.engAt || []).filter(Boolean), off = E.map((e, i) => [-0.2 - 0.01 * i, 0.03]), M2 = C.genFicheModel(def, { propOff: off });
       ok(M.prop.discs.length === E.length && M.prop.discs.every((q, i) => near(q[0], E[i].x, 2e-3) && near(q[1], E[i].y, 2e-3) && q[3] === 0)
          && M2.prop.discs.every((q, i) => near(q[0], E[i].x + off[i][0], 2e-3) && near(q[1], E[i].y + off[i][1], 2e-3) && q[3] === 1), 'MODEL propeller discs at the flange, or at the drawn hub given'); }
+  }
+  // ---- PERF (WS-547): the performance charts against _perf_probe's sweep, on a fresh sim at the design gross -------------
+  {
+    const PB = require(path.join(T, '_perf_probe.js')), Pf = D.perf;
+    ok(Pf && Pf.sl && Pf.sl.length > 10, 'PERF no performance data');
+    if (Pf && Pf.sl && Pf.sl.length) {
+      // (a FRESH build of the same spec: the LOAD and DESTROY sections above ran their rigs on `def`, and a member that
+      // yielded there stays yielded on it - the page was worked out on the build before them)
+      const def2 = C.buildGen(JSON.parse(JSON.stringify(spec)));
+      const sim = C.makeSim(def2, null); sim.reset(0);
+      const gross = def2.parts && def2.parts.designGross > sim.totalM ? def2.parts.designGross : sim.totalM;
+      PB.ballast(sim, gross - sim.totalM);
+      // (the sweep on the def's OWN stall speed, as the page flies it: marks.Vs is that speed ROUNDED to the millimetre, and a
+      // grid stepped off the rounded one drifts up to 4 x its error by 4 Vs - past the rows' 1 mm/s; ws547-2/3 C172 and twin)
+      const g2 = def2.params.gen || {}, VsDef = g2.VsMeas || g2.Vs || 15;
+      const W = sim.totalM * 9.81, M = Pf.marks, rows = PB.sweepAt(def2, sim, W, VsDef);
+      ok(near(M.Vs, VsDef, 1e-3), 'PERF the marked stall speed ' + M.Vs + ' vs the def\'s ' + VsDef);
+      ok(near(Pf.kg, sim.totalM, 0.06), 'PERF weight ' + Pf.kg + ' vs ' + sim.totalM);
+      ok(rows.length === Pf.sl.length, 'PERF rows ' + Pf.sl.length + ' vs the sweep ' + rows.length);
+      const bad = Pf.sl.filter((r, i) => !rows[i] || !near(r[0], rows[i].V, 1e-3) || !near(r[4], rows[i].drag, 0.06) || !near(r[5], rows[i].T1, 0.06) ||
+                                       !near(r[3], rows[i].excess, 2e-3) || !near(r[1], rows[i].drag * rows[i].V / 1000, 2e-3));
+      ok(!bad.length, 'PERF ' + bad.length + ' level-flight rows differ from the sweep (drag, thrust, power, climb)');
+      if (Pf.kind === 'powered') {
+        const best = rows.reduce((b, r) => (r.excess > b.excess ? r : b), rows[0]), vm = PB.levelSpeedAt(rows, 1);
+        ok(near(M.Vy, best.V, 1e-3) && near(M.roc, best.excess, 1e-3), 'PERF Vy ' + M.Vy + ' / ' + M.roc + ' vs the sweep ' + best.V + ' / ' + best.excess);
+        ok(vm == null ? M.Vmax == null : near(M.Vmax, vm, 1e-3), 'PERF top speed ' + M.Vmax + ' vs levelSpeedAt ' + vm);
+        // the second height: the same EAS rows flown true, the thrust there
+        const A = sim.probeAir().air, rt = Math.sqrt(A.sigma(Pf.altM));
+        const badA = Pf.alt.filter((r, i) => !near(r[0], rows[i].V / rt, 1e-3) || !near(r[4], rows[i].drag, 0.06) || !near(r[5], sim.thrustAt(rows[i].V / rt, 1, Pf.altM), 0.06));
+        ok(!badA.length, 'PERF ' + badA.length + ' rows at ' + Pf.altM + ' m differ (true speed, drag, thrust there)');
+        const t0 = Pf.table.find(r => r.h === 0), tA = Pf.table.find(r => r.h === Pf.altM);
+        ok(t0 && near(t0.Vmax, M.Vmax, 1e-3) && near(t0.roc, M.roc, 1e-3) && (!tA || (near(tA.Vmax, M.VmaxAlt, 1e-3) && near(tA.roc, M.rocAlt, 1e-3))), 'PERF the table is not its marks');
+        const rocAt = h => { const k = Math.sqrt(A.sigma(h)); return Math.max(...rows.map(r => (sim.thrustAt(r.V / k, 1, h) - r.drag) * r.V / k / W)); };
+        if (Pf.ceil.service > 0) ok(Math.abs(rocAt(Pf.ceil.service) - 0.508) < 0.01, 'PERF service ceiling ' + Pf.ceil.service + ' m climbs ' + rocAt(Pf.ceil.service));
+        const E = Pf.engine, EN = C.genPerfEngine(def2);
+        if (E && E.ops && E.ops.static) { const n = C.genEngineRpm(EN, C.genShaftRpm(EN, def2.params.prop, 1, 0, 1, 1, true));
+          ok(near(E.ops.static.rpm, n, 0.6), 'PERF standing rpm ' + E.ops.static.rpm + ' vs genShaftRpm ' + n); }
+        notes.push('perf Vy ' + (M.Vy * 3.6).toFixed(0) + ' km/h ' + M.roc.toFixed(2) + ' m/s, top ' + (M.Vmax * 3.6).toFixed(0) + ' km/h, ceiling ' + Pf.ceil.service + ' m');
+      }
+    }
   }
   // ---- DRAW: the fit, and the pages in both themes ------------------------------------------------------------------------
   {

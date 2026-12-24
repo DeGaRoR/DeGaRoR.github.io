@@ -13,6 +13,9 @@
 <div id="boot" data-set="garage" role="status" aria-live="polite">
   <div id="bootShots"><!--__SHOTS_SLOT__--></div>
   <div id="bootVeil"></div>
+  <!-- BUILDERS-HANDBOOK-1: the builder's handbook - one chapter a screen, its picker bottom right (handbook/boot_hb.js
+       fills it; handbook.css lays it out and keeps the progress to one line while it shows) -->
+  <div id="bootHb" hidden></div>
   <div id="bootPanel">
     <span id="bootBrand">__GAME_NAME__</span>
     <div id="bootPhase">opening the shed</div>
@@ -278,6 +281,7 @@
       <div class="csToe"><i><b id="csToeL"></b></i><i><b id="csToeR"></b></i></div>
     </div>
     <div class="csCol"><div class="csBar"><b id="csThr"></b></div><span class="csLab">THR</span><span class="csNum" id="csThrT">0 %</span></div>
+    <div id="csEng" hidden></div>
     <div class="csCol"><div class="csBar csFlapBar"><b id="csFlap"></b></div><span class="csLab">FLAP</span><span class="csNum" id="csFlapT">UP</span></div>
     <div class="csCol" id="csGearC" hidden><i class="csLamp" id="csGear"></i><span class="csLab">GEAR</span><span class="csNum" id="csGearT">DOWN</span></div>
   </div>
@@ -602,28 +606,30 @@
              menu's line's own ask (phoneFlyAsk) where the profile flies to the test field -->
         <button id="gTestFly" type="button" hidden
                 title="Take this aeroplane to the test field">test flight</button>
-        <button id="gSave"  title="Save over this aeroplane">save</button>
-        <button id="gSaveAs" title="Save as a new aeroplane">save as</button>
+        <!-- WS-551 (the user 23 Dec: "Put new at first and have icons where appropriate, like for new" ... "And add fiche at
+             the bottom"): new first, an icon on each verb (aria-hidden: the word is the name), the fiche last -->
         <button id="gNew"
-                title="Start a new aeroplane — pick an archetype">✚ new</button>
-        <!-- NEW FROM REF (the user 22 Nov): the drafting table - match a real aeroplane to its blueprints (was the start menu's row) -->
-        <button id="gNewRef"
-                title="Start a new aeroplane from a real one's blueprints — the drafting table">✚ new from ref</button>
+                title="Start a new aeroplane — pick an archetype"><span class="gIco" aria-hidden="true">✚</span>new</button>
+        <!-- NEW FROM REF: PARKED (WS-551, the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole
+             functionality, it did not work well"). The button is gone; ref_wizard.js stays in the tree behind REF_WIZARD_PARKED. -->
         <button id="gLoad"
-                title="Your saved aeroplanes and the stock designs">load</button>
-        <!-- G2690 (HANGAR-STORAGE): where your aeroplanes are kept - the floor, inside, outside, long-term; fly any
-             shown one from where it stands (storage_ui.js) -->
-        <button id="gStore"
-                title="Where your aeroplanes are kept: inside, outside, long-term - and fly one from where it stands">storage</button>
+                title="Your saved aeroplanes and the stock designs"><span class="gIco" aria-hidden="true">☰</span>load</button>
+        <button id="gSave"  title="Save over this aeroplane"><span class="gIco" aria-hidden="true">✓</span>save</button>
+        <button id="gSaveAs" title="Save as a new aeroplane"><span class="gIco" aria-hidden="true">✎</span>save as</button>
+        <!-- STORAGE: PARKED (WS-551, the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all").
+             The button (#gStore, G2690 HANGAR-STORAGE) is gone; storage_ui.js stays behind STORAGE_PARKED; the game's own
+             hangar placement (the core's playerMove) is untouched -->
         <button id="gImport"
-                title="Open an aeroplane from a .json file">import</button>
+                title="Open an aeroplane from a .json file"><span class="gIco" aria-hidden="true">↥</span>import</button>
         <button id="gExport"
                 title="Download the aeroplane on the stand as a .json file"
-                >export</button>
-        <!-- CANDIDATE OFFICIAL (the user, 2 Nov): every saved aeroplane in this browser, one .json file -->
-        <button id="gExportAll"
-                title="Download every aeroplane saved in this browser as one .json file"
-                >export all</button>
+                ><span class="gIco" aria-hidden="true">↧</span>export</button>
+        <!-- EXPORT ALL: PARKED (WS-551, the same words): the button (#gExportAll, CANDIDATE OFFICIAL 2 Nov) is gone;
+             garage.js keeps exportAllFile -->
+        <!-- FICHE (WS-551): the fiche of the aeroplane on the stand, full screen (fiche_board.js FICHE_BOARD.drawOpen, WS-550); greyed,
+             its reason in the title, while it has none -->
+        <button id="gFiche" disabled
+                title="The fiche of the aeroplane on the stand"><span class="gIco" aria-hidden="true">▤</span>fiche</button>
       </div>
       <input id="gFile" type="file" accept="application/json,.json" hidden>
     </div>

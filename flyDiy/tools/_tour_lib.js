@@ -228,6 +228,7 @@ function flyTour(C, W, def, order, opt) {
     H = gameHost(C, W, def, a0, A(order[1]), o.game);
     sim = H.sim; def = H.def;
   } else {
+    { const CT = require(path.join(__dirname, '_cert.js')); if (CT.wantCert(o)) CT.attachCert(C, def); }   // WS-548: the certificate, as the game stamps it (opt-in)
     sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     const st0 = C.siteOf(a0.id) && C.siteOf(a0.id).stand;
     if (st0) C.placeAtStand(sim, a0, st0); else C.placeAtAerodrome(sim, a0);
@@ -280,6 +281,12 @@ function gameDay(C) {
   ctx.DAY_CLOCK.bind(w);
   return JSON.parse(JSON.stringify(w.day.spec()));
 }
+// was this host flown on the game's own day? Read from DAY_CLOCK (gameDay), never a number here: the default day is the user's
+// and it moves (8 kt / 250 deg until 4f176f1f8, 4 Dec; 1 kt / 131 deg since). A calm or a doctored day (g.day) is not it
+function onGameDay(C, game) {
+  const w = game && game.day && game.day.wind, d = gameDay(C).wind;
+  return !!(w && d && ['kts', 'dirDeg', 'gust'].every(k => w[k] === d[k]));
+}
 function gameHost(C, W, def, from, to, g) {
   const SH = require(SH_PATH);
   const spec = def.spec;
@@ -297,6 +304,10 @@ function gameHost(C, W, def, from, to, g) {
     pilot: { kind: 'auto', shakedown: shake, nav: g.nav !== false, profile: g.profile || undefined }, withV: false, day: day || null,
     damage: g.damage !== undefined ? !!g.damage : !!(def.params && def.params.damage) }, W);
   if (!day) H.dayTick = () => {};
+  // WS-548 (Deform, 23 Dec): the certificate on the flight, as the game stamps it (tools/_cert.js) - without it every member
+  //   held its bare material limit for the whole flight, and the breaks were not the game's
+  //   (the page's host stamps it on the live sim when the bench worker answers: sim_host 'cert' -> sim.certStamp)
+  { const CT = require(path.join(__dirname, '_cert.js')), Cc = H.def && CT.wantCert(g) && CT.attachCert(C, H.def); if (Cc && typeof H.sim.certStamp === 'function') H.sim.certStamp(Cc); }   // (opt-in)
   H.game = { day, shake: !!shake, stand: stand ? { x: r1(stand.x), z: r1(stand.z) } : null, mass: r1(H.sim.totalM), fuel: H.sim.fuel ? r1(H.sim.fuel.litres) : null,
              damage: typeof globalThis.FLYDIY_DAMAGE === 'boolean' ? globalThis.FLYDIY_DAMAGE : null };
   return H;
@@ -362,4 +373,4 @@ function mdTable(R) {
   }
   return rows.join('\n');
 }
-module.exports = { mdTable, BUILDS, ORDERS, defOf, fmtLeg, tourWorld, flyLeg, flyTour, stripFrame, GROUND, gameDay, gameHost };
+module.exports = { mdTable, BUILDS, ORDERS, defOf, fmtLeg, tourWorld, flyLeg, flyTour, stripFrame, GROUND, gameDay, onGameDay, gameHost };

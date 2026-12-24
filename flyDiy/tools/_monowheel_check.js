@@ -9,7 +9,10 @@
 //   node tools/_monowheel_check.js --show     -> every probe's record
 //
 // A. THE SPEC: gear.mono is a flag on a wheeled gear (taildragger / tricycle) - kept there, gone on floats or a hull and
-//    when false; a monowheel drops the retraction and the trailing link (both are built per side). The wingtip skid
+//    when false; a monowheel drops the trailing link (built per side) and KEEPS its retraction (WS-558, A0 23 Dec: the
+//    sailplane's own kit, one wheel up into the belly - GEN_RULES.ulGear.retractKg, the same kit the ultralight
+//    monowheel always had; before, only an ultralight wheel could retract, so the LS4 card rode the 250 kg wheel to
+//    get its retraction and broke it on every grass roll-out with the certificate on). The wingtip skid
 //    (wings[0].tipSkid) clamps to GEN_TIP_SKID.h, goes when 0, never rides the second plane. A two-wheel build carries
 //    neither key (its spec and def are what they were).
 // B. THE FRAME: one axle node ('AXLEC') on the centreline, refs.mains holding it once, no degenerate member, one wheel
@@ -95,7 +98,7 @@ function probe(args) {
     const fl = cs({ type: 'floats', mono: true }), off = cs({ type: 'taildragger', mono: false });
     ok(td.mono === true && tr.mono === true && !('mono' in fl) && !('mono' in off),
        `A mono kept on a taildragger and a tricycle (${td.mono}, ${tr.mono}), gone on floats and when false`);
-    ok(!tr.retract && tr.suspension !== 'lever', `A a monowheel drops the retraction and the trailing link (retract ${!!tr.retract}, ${tr.suspension})`);
+    ok(!!tr.retract && tr.suspension !== 'lever', `A a monowheel keeps its retraction (one kit, WS-558) and drops the trailing link (retract ${!!tr.retract}, ${tr.suspension})`);
     const wk = h => { const x = JSON.parse(JSON.stringify(C.GEN_DEFAULT)); x.wings[0].tipSkid = h; return C.clampSpec(x).wings[0].tipSkid; };
     ok(wk(0.5) === C.GEN_TIP_SKID.h[1] && wk(0.001) === C.GEN_TIP_SKID.h[0] && wk(0) === undefined && wk('x') === undefined,
        `A the tip skid clamps (0.5 -> ${wk(0.5)}, 0.001 -> ${wk(0.001)}) and goes when 0 or not a number`);
