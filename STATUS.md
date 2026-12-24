@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T21:14:00Z (UTC)
+- updated: 2026-12-24T22:12:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fulltip-1 HERE alone (L16 of 24); reds-fullb2-1 queued (7f's container refused: org container limit; else HERE next); heatnet-h1f-1 master on 7c
-- last progress: 21:14Z 7f blocked by org container limit
+- running job: reds-fulltip-1 HERE alone (L18 of 24, DERIVED); NEXT HERE: reds-fullb2-1a (auto-start); SKIPPED-BROWSER: DMGGLASS, FLOATDUP, IMPSHARE, GARAGEBUGS; heatnet-h1f-1 master on 7c
+- last progress: 22:12Z reds-fullb2-1 dropped; 1a queued here
 - queue: 
 
 ## With helpers / alongside
@@ -13,7 +13,8 @@
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
 - heatnet-h1f-1 master side: 7c M01-M02 done, its drive7 runs M03-M06 on its own; WORKER-7 did WATERDAMP + M05 HERE (ROUNDTRIP NO VERDICT, 2 OOM kills; rerun pending), M02/M04 stopped (7c covers them). Combined summary when 7c is DONE.
 - reds-fulltip-1 (* A0 REDS, A0's go; brutus-1 tip 88761dc5a, list fulltip/reds-fulltip-1.txt, 24 lines, one lane): HERE since 16:33Z. SKIPPED-BROWSER (node-only runner): DMGGLASS (playwright), FLOATDUP (spawns Chrome), IMPSHARE (page_rig), GARAGEBUGS (plane_shot.js -> Chrome); all other 113 ids + DERIVED x10 run as listed.
-- reds-fullb2-1 (* A0 REDS, landing; brutus-2 3d854a84c, 25 lines): sent to WORKER-7f 20:55Z but its container is refused ("Too many tasks at once", org_container_limit); queued there. If 7f has not started when reds-fulltip-1 ends HERE, WORKER-7 runs it HERE next (runner bundle on the out branch).
+- reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
+- reds-fullb2-1a (* A0 REDS, A0 priority; brutus-2 3d854a84c, list fullb2/reds-fullb2-1a.txt @ 832337700, 14 lines, 57 gates + DERIVED x5): QUEUED HERE, starts automatically when reds-fulltip-1 ends (chain.sh); SKIPPED-BROWSER: DMGGLASS, FLOATDUP, IMPSHARE
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
