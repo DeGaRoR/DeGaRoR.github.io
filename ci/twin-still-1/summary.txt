@@ -1,0 +1,10 @@
+DONE twin-still-1: TWIN_BISECT_OK
+
+HEAD ad30e253f86dab4084177a9867a3e2c5cddd52c3 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+twin_bisect --mode still exit 0 15:49:36
+
+-- the STILL lines
+STILL v1: 136 nodes; frames ground 297 / air 1503 | frame-to-frame largest node move (mm) ground p50 5.82 p90 19.4, air p50 0.82 p90 3.9
+STILL v2: 114 nodes; frames ground 405 / air 1395 | frame-to-frame largest node move (mm) ground p50 2.57 p90 11.26, air p50 0.34 p90 1.11
+STILL cub_2026-09-20_corrected.json: 97 nodes; frames ground 450 / air 1350 | frame-to-frame largest node move (mm) ground p50 0.52 p90 3.92, air p50 0 p90 0.09
+STILL cessna172r_2026-11-08.json: 117 nodes; frames ground 641 / air 1159 | frame-to-frame largest node move (mm) ground p50 0.06 p90 1.7, air p50 0.02 p90 0.14

@@ -1,0 +1,15 @@
+GROUPS WIN(12) LIVPAT(74) LIVTXT(8) LIVREG(12) LIVSEC(2) COCK(17) PAX(3) WING(14) PROP(3) PIL(2) SHAPE(33)
+  SHAPE = cage.pilotLen cage.tailRoofY cage.tailKeelY cage.wsRun cage.wsBaseBow cage.wsCeilBow cage.crNoseCap cage.botRound cage.noseCrown cage.noseDroop cage.cowlEase cage.cowlBulge cage.boomMidOn cage.boomMidPinch cage.crSillNose cage.ringCowl2W cage.frNoseTopW cage.frWinBotY cage.frWinWaistW cage.frPostBotY cage.frCabBotY cage.frPaxProfile cage.frPaxBulgeH cage.s1Z cage.s2Z cage.noseDome cage.boomMidPinchW cage.noseBotRound cage.noseTopRound fuselage gear controls.elevator controls.rudder
+STILL v1: 136 nodes; frames ground 297 / air 1503 | frame-to-frame largest node move (mm) ground p50 5.82 p90 19.4, air p50 0.82 p90 3.9
+   re-posed, GROUND: 0.3 mm 100 %, 1 mm 95 %, 2 mm 84 %, 3 mm 76 %, 5 mm 63 %, 10 mm 43 %
+   re-posed, AIR:    0.3 mm 81 %, 1 mm 55 %, 2 mm 39 %, 3 mm 30 %, 5 mm 19 %, 10 mm 9 %
+STILL v2: 114 nodes; frames ground 405 / air 1395 | frame-to-frame largest node move (mm) ground p50 2.57 p90 11.26, air p50 0.34 p90 1.11
+   re-posed, GROUND: 0.3 mm 100 %, 1 mm 85 %, 2 mm 65 %, 3 mm 53 %, 5 mm 38 %, 10 mm 20 %
+   re-posed, AIR:    0.3 mm 61 %, 1 mm 26 %, 2 mm 14 %, 3 mm 9 %, 5 mm 5 %, 10 mm 2 %
+STILL cub_2026-09-20_corrected.json: 97 nodes; frames ground 450 / air 1350 | frame-to-frame largest node move (mm) ground p50 0.52 p90 3.92, air p50 0 p90 0.09
+   re-posed, GROUND: 0.3 mm 82 %, 1 mm 43 %, 2 mm 28 %, 3 mm 21 %, 5 mm 14 %, 10 mm 7 %
+   re-posed, AIR:    0.3 mm 6 %, 1 mm 2 %, 2 mm 1 %, 3 mm 0 %, 5 mm 0 %, 10 mm 0 %
+STILL cessna172r_2026-11-08.json: 117 nodes; frames ground 641 / air 1159 | frame-to-frame largest node move (mm) ground p50 0.06 p90 1.7, air p50 0.02 p90 0.14
+   re-posed, GROUND: 0.3 mm 39 %, 1 mm 21 %, 2 mm 14 %, 3 mm 10 %, 5 mm 6 %, 10 mm 3 %
+   re-posed, AIR:    0.3 mm 12 %, 1 mm 4 %, 2 mm 2 %, 3 mm 1 %, 5 mm 0 %, 10 mm 0 %
+TWIN_BISECT_OK
