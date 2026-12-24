@@ -1,0 +1,5 @@
+job: deform-skiplough6
+sha: f71c79080c7dd607ce38aee3b2b75d1ff620dd46
+tree: f71c79080c7dd607ce38aee3b2b75d1ff620dd46 (claude/deform-skiplough-chain + SOFT-BACK 4; the update)
+superseded: e6efd50d0 (3 of 5 runs, kept under out/superseded_e6efd50d0/)
+out: claude/ci-results-deform-skiplough6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

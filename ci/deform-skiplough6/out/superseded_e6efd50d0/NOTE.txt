@@ -1,0 +1,1 @@
+NOTE: to_5.log here (9.bullS=2,9.lat=0.15) was a run of the old script still going when the worktree moved to f71c79080c; stopped by hand, INVALID (mixed tree). to_4 finished on e6efd50d0 before the move.

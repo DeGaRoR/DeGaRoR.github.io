@@ -1,0 +1,8 @@
+HEAD f71c79080c7dd607ce38aee3b2b75d1ff620dd46
+build exit 0
+a_1.log [9.bullS=0] exit 0 11:06:36
+a_2.log [9.bullS=1] exit 0 11:07:04
+a_3.log [9.bullS=2] exit 0 11:07:33
+b_1.log [9.bullS=2,9.latPl=0] exit 0 11:07:43
+b_2.log [9.bullS=2,9.lat=0.6] exit 0 11:07:53
+b_3.log [9.bullS=2,9.lat=0.15] exit 0 11:08:02

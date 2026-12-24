@@ -1,0 +1,16 @@
+--set 9.bullS=2,9.lat=0.15
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].lat = 0.15
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":143.8,"t":16.3,"V":18},"sheetTORun":88,"muTable":[0.12,0.24],"says":[],"drag":[{"band":"0-5","V":3,"a":1.53,"loadPct":73,"soleN":524,"soleG":0.088,"ploughN":558,"ploughG":0.093,"sinkCm":12.5,"pitchDeg":11.2,"netFN":0,"elev":0.7,"dr":0.42,"betaDeg":0.4,"perPct":[29,34,9]},{"band":"5-10","V":7.6,"a":1.17,"loadPct":55,"soleN":398,"soleG":0.067,"ploughN":731,"ploughG":0.122,"sinkCm":8.3,"pitchDeg":11.1,"netFN":0,"elev":0.7,"dr":0.36,"betaDeg":0.7,"perPct":[20,27,8]},{"band":"10-15","V":12.3,"a":1.28,"loadPct":26,"soleN":187,"soleG":0.031,"ploughN":584,"ploughG":0.098,"sinkCm":5.7,"pitchDeg":11.1,"netFN":0,"elev":0.7,"dr":0.22,"betaDeg":0.8,"perPct":[7,13,6]},{"band":"15-20","V":16.4,"a":0.9,"loadPct":1,"soleN":9,"soleG":0.001,"ploughN":39,"ploughG":0.007,"sinkCm":1.2,"pitchDeg":18.2,"netFN":0,"elev":0.44,"dr":0.4,"betaDeg":6.1,"perPct":[0,0,1]}]}
+  DRAG cub_powder (mass 609 kg, mu 0.12)
+    0-5     V 3 a 1.53 m/s2 | skis carry 73 % | sole 524 N (0.088 g) | plough 558 N (0.093 g) | sink 12.5 cm | pitch 11.2 deg | elev 0.7 | |rudder| 0.42 | |track-heading| 0.4 deg | prop netF 0 N | per ski % 29/34/9
+    5-10    V 7.6 a 1.17 m/s2 | skis carry 55 % | sole 398 N (0.067 g) | plough 731 N (0.122 g) | sink 8.3 cm | pitch 11.1 deg | elev 0.7 | |rudder| 0.36 | |track-heading| 0.7 deg | prop netF 0 N | per ski % 20/27/8
+    10-15   V 12.3 a 1.28 m/s2 | skis carry 26 % | sole 187 N (0.031 g) | plough 584 N (0.098 g) | sink 5.7 cm | pitch 11.1 deg | elev 0.7 | |rudder| 0.22 | |track-heading| 0.8 deg | prop netF 0 N | per ski % 7/13/6
+    15-20   V 16.4 a 0.9 m/s2 | skis carry 1 % | sole 9 N (0.001 g) | plough 39 N (0.007 g) | sink 1.2 cm | pitch 18.2 deg | elev 0.44 | |rudder| 0.4 | |track-heading| 6.1 deg | prop netF 0 N | per ski % 0/0/1
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| cub_powder_to | 609 | 143.8 | 16.3 | 18 | 88 | 0.12 |  |
