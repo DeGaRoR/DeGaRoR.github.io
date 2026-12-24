@@ -161,3 +161,15 @@ total            167.8 s
 BATTERY: PASS
 
 ##### G3 exit 0 (2026-12-24T12:30:19Z)
+
+##### G4 (2026-12-24T12:30:27Z): cd /workspace/wt-dsk-a-fix && cd flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SKISEL
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKISEL    PASS   759.7 s
+total            759.7 s
+
+BATTERY: PASS
+
+##### G4 exit 0 (2026-12-24T12:43:07Z)
