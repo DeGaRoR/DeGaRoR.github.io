@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T08:24:34Z (UTC)
+- updated: 2026-12-24T08:24:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none (queue empty, waiting for job messages)
-- last progress: 2026-12-24T08:24:34Z every job received is DONE; openfus1-gates-b corrected: PASS 381 / FAIL 37 / NO VERDICT 0 / SKIPPED 38
+- last progress: 2026-12-24T08:24:52Z every job received is DONE; helper 6d's direct jobs listed under Finished
 
 ## Queue (in order)
 (queue empty: every job received so far is DONE; the last order is kept in the worker's history)
@@ -69,6 +69,8 @@
 - pilotreds-6-pilot: DONE pilotreds-6-pilot on a31137fd6: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-pilotreds-6-pilot
 - pilotreds-6-pilot (* Pilot, sent 22 Dec 10:34Z, reached here 23 Dec 02:17Z; a31137fd6, local build; REDUCED to APSMOOTH, the one gate of 17 with no verdict on this SHA in claude/ci-results-pilotreds-6-all{,-1,-2,-3}; ALONE, uncapped): DONE 07:3xZ. APSMOOTH FAIL, 2 rows: 'jodel level HOME,HOME: completed, h rms 51.65 m (peak 121.94)...' and 'mosquito level HOME,w3: completed, h rms 26.62 m (peak 111.42)...'. (With no memory pressure here, no rufus row appears.) -> claude/ci-results-pilotreds-6-pilot
 - openfus1-gates-b-oomretry2: DONE openfus1-gates-b-oomretry2 on 392d1499e: PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ROUNDTRIP -> claude/ci-results-openfus1-gates-b
+- HELPER 6d, jobs peers sent to it DIRECTLY (not through WORKER-6; reported to WORKER-6 by message; their verdicts are on their own branches, not re-read here):
+  car4-r (Garage), ws556-pick-1/-2 and ws556-row-1 (Planes), ws563-c..-i (Garage/Engines), size-a (Garage), settle-a/-b (Garage), stone-core-a (World, half A on 14d3da637: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216; STRIPINC, PAVEXACT, PATCHWORKER hit by memory kills, each PASS alone) -> claude/ci-results-<id>. ws563-j: branch exists (ea267ca), no DONE message received here.
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
