@@ -1,1 +1,43 @@
-QUEUED - perf-garage-4 (from * A0 Assist) handed by [CLOUD] WORKER-9 at 21:44:28Z to its helper roster-cards, next after labw-gates-3. GARAGEBUGS-PAGE, GARAGETAPS, PHONETAP will be SKIPPED-BROWSER; the other 18 run on both sides.
+PARTIAL (2026-12-24T22:20:43Z) - steps run one at a time
+JOB perf-garage-4 (from * A0 Assist via WORKER-9, LANDING; no ready pushed), run by WORKER-9's helper.
+CARD claude/perf-garage-2 46f3f1d9303fa199cd70ba808e6f24fc65ee5fa5 (build ee65cb6085aa); BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada); each in its own fresh worktree, HEAD checked, built there only (never committed); one side after the other; nproc 4, node v22.24.0.
+Run 2 used an untracked copy of run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000' (tools/_run_gates_long.js, deleted after), as WORKER-9 asked.
+Browser check (gate file + the tools it spawns): GARAGEBUGS-PAGE (plane_shot.js), GARAGETAPS, PHONETAP (page_rig.js) = SKIPPED-BROWSER; GARAGEBUGS runs as --only=node; the other 17 show no browser.
+
+card step pg_card_node: node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE (from pc/flyDiy)
+    2026-12-24T22:19:57Z -> running exit 
+card step pg_card_heavy: pending
+card step pg_card_irel: pending
+
+base step pg_base_node: pending
+base step pg_base_heavy: pending
+base step pg_base_irel: pending
+
+gate           | card                                         | base                                        
+MATONCE        | pending/not in log                           | pending/not in log                          
+PROGRAMS       | pending/not in log                           | pending/not in log                          
+GARAGEFIRST    | pending/not in log                           | pending/not in log                          
+GARAGEBUGS     | pending/not in log                           | pending/not in log                          
+EDBUGS         | pending/not in log                           | pending/not in log                          
+POSEHIDDEN     | pending/not in log                           | pending/not in log                          
+ROOMMERGE      | pending/not in log                           | pending/not in log                          
+COMMITHYGIENE  | pending/not in log                           | pending/not in log                          
+FRAMECOST      | pending/not in log                           | pending/not in log                          
+ROUNDTRIP      | pending/not in log                           | pending/not in log                          
+INSTANT        | pending/not in log                           | pending/not in log                          
+SHEDSHADOW     | pending/not in log                           | pending/not in log                          
+HANGARVIEW     | pending/not in log                           | pending/not in log                          
+UISMOKE        | pending/not in log                           | pending/not in log                          
+UISMOKE-PHONE  | pending/not in log                           | pending/not in log                          
+PHONEBENCH     | pending/not in log                           | pending/not in log                          
+PLANETHUMB     | pending/not in log                           | pending/not in log                          
+INSTANTREL     | pending/not in log                           | pending/not in log                          
+GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
+GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
+PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
+
+=== every FAIL/red row on card (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
+
+=== every FAIL/red row on base (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
