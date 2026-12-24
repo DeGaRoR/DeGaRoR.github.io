@@ -18131,6 +18131,33 @@
     const g = lightStandIns(has ? sg : craftLightsWant(), S);
     if (g.children.length && g.parent !== S) { S.add(g); if (MAT1.held === S) g.updateMatrixWorld(true); }   // (MATONCE: added after the frame's walk)
   }
+  // (SLICED LATE LINKS 5, ?lightlog=1, a measure): every change of the light set three counts in the shed / the world, with what
+  // decides it (lever 2's stand-ins, the craft's place, the cage's lamps) - the re-key at the boot's end names itself
+  if (LABQ('lightlog=1') && typeof window !== 'undefined') {
+    const LL = LAB.lightLog = [], last = new Map();
+    const cnt = S => { let p = 0, sp = 0, d = 0, h = 0; S.traverseVisible(o => { if (!o.isLight || !(o.layers.mask & 1)) return;
+      if (o.isPointLight) p++; else if (o.isSpotLight) sp++; else if (o.isDirectionalLight) d++; else if (o.isHemisphereLight) h++; }); return p + ',' + sp + ',' + d + ',' + h; };
+    const det = S => { try {
+      const g = LSI.by.get(S), cp = craft && craft.parent;
+      return { sig: LSI.sig, si: g ? (g.parent === S ? 'in' : g.parent ? 'elsewhere' : 'out') + '/' + (g.parent ? (g.visible ? 'shown' : 'hidden') : '-') + '/' + g.userData.sig : 'none',
+        craft: cp ? (cp === S ? 'here' : cp === scene ? 'world' : cp === garageScene() ? 'shed' : (cp.name || cp.type)) : 'none',
+        grp: model && model.grp ? (model.grp.visible ? 'shown' : 'hidden') + (craftLightsDrawnIn(S) ? '/drawn' : '/not-drawn') : 'no model',
+        cage: cageLampsIn(S).join(','), inGarage: !!inGarage,
+        boot: typeof BOOT !== 'undefined' ? (BOOT.state || '') : '' };
+    } catch (e) { return { err: String(e && e.message) }; } };
+    const tick = () => {
+      try {
+        const gs = typeof garageScene === 'function' ? garageScene() : null;
+        for (const [nm, S] of [['shed', gs], ['world', scene !== gs ? scene : null]]) {
+          if (!S || !S.traverseVisible) continue;
+          const c = cnt(S); if (last.get(nm) === c) continue;
+          last.set(nm, c); if (LL.length < 400) LL.push([Math.round(performance.now()), nm, c, det(S)]);
+        }
+      } catch (e) {}
+      setTimeout(tick, 100);
+    };
+    setTimeout(tick, 100);
+  }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
   // lights it can see), the editor's cage down; everything as it was before the call returns
@@ -25837,11 +25864,14 @@
             for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { const st = one(o, m, narrowed); grp.add(st); added.push([st, reps[i + k]]); } catch (e) {} }
             i += n;
             if (RG) {
-              try { renderer.compile(grp, cam, sc); } catch (e) {}
+              let cErr = false;
+              try { renderer.compile(grp, cam, sc); } catch (e) { cErr = true; if (LAB.bg) { LAB.bg.warmCompileErr = (LAB.bg.warmCompileErr || 0) + 1; LAB.bg.warmCompileMsg = String(e && e.message).slice(0, 120); } }
               const late = performance.now() - RG0 > 30000;
               for (const [st, r] of added) {
-                const mt = Array.isArray(st.material) ? st.material[0] : st.material, pr = mt && renderer.properties.get(mt).currentProgram;
-                if (pr && typeof pr.isReady === 'function' && !pr.isReady()) {
+                const mats = Array.isArray(st.material) ? st.material : [st.material];
+                // (step 5: no program, a not-ready one, or a group whose compile threw = not drawn now)
+                const unready = cErr || mats.some(mt => { const pr = mt && renderer.properties.get(mt).currentProgram; return !pr || (typeof pr.isReady === 'function' && !pr.isReady()); });
+                if (unready) {
                   grp.remove(st);
                   if (late) { if (LAB.bg) LAB.bg.warmDropped = (LAB.bg.warmDropped || 0) + 1; }
                   else { reps.push(r); if (LAB.bg) LAB.bg.warmDeferred = (LAB.bg.warmDeferred || 0) + 1; }
@@ -25849,9 +25879,11 @@
               }
               if (!grp.children.length) { rgWait = true; break; }   // (none ready: the next slice a frame later)
             }
+            const born0 = RG && renderer.info.programs ? renderer.info.programs.length : -1;
             try { renderer.render(sc, cam); drawn += grp.children.length; }
             catch (e) { console.warn('warm draw:', e && e.message); }
-            finally { for (const [g, r] of narrowed) { g.drawRange.start = r[0]; g.drawRange.count = r[1]; } grp.clear(); }
+            finally { for (const [g, r] of narrowed) { g.drawRange.start = r[0]; g.drawRange.count = r[1]; } grp.clear();
+              if (born0 >= 0 && LAB.bg && renderer.info.programs.length > born0) LAB.bg.warmBorn = (LAB.bg.warmBorn || 0) + renderer.info.programs.length - born0; }
             const dt = performance.now() - t1;
             G = Math.max(1, Math.min(GMAX, Math.round(G * (dt > 1 ? 20 / dt : 2))));
           }
