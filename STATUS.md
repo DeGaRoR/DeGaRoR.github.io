@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T07:32:51Z (UTC)
+- updated: 2026-12-24T07:41:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 07:32Z steps 4; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+- last progress: 07:41Z steps 4; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
 - queue: 1. livery-skinsurf-2 (from * Livery; jobs/livery_skinsurf_2.sh @ d9aff3a0a, A a3afe4d99, 31 node gates + SKINMAT --selftest): RUNNING ON HELPER session_01RorUqGk9w8urMmDoVeHLQq (sent 07:2xZ); DMGGLASS = SKIPPED-BROWSER.
 
 ## Finished jobs
