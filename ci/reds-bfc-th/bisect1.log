@@ -5,3 +5,9 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [9cb61420d54f55417102a212c413a66c1fe2afb1] brutus-1: merge ws547-1 (5417de930); 90_node_exports.js export lists unioned
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[d19d345262468df5ea2b6129cbfccc3b42a66dd1] brutus-1: merge r60-smooth-2 (88b4d9a83)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[9102a55eab85e2aac6a91c37b20f2e2dc9bbc022] brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT block kept
+running 'bash' '/tmp/reds-bis/step.sh'
