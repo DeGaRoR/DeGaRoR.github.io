@@ -21,3 +21,9 @@ EXIT branch census cub 0
 EXIT branch census cessna 0
 
 ##### G1 exit 0 (2026-12-24T11:59:25Z)
+
+##### G2 (2026-12-24T11:59:33Z): cd /workspace/wt-t2-b && git checkout -f -q fd1af7502cf651051f9069f0218d74db209d7205 && echo "BASE HEAD $(git rev-parse HEAD)" && cd flyDiy && node tools/build.js > /workspace/worker6/t2-b-files/base-build.log 2>&1; echo "BASE build exit $?"
+BASE HEAD fd1af7502cf651051f9069f0218d74db209d7205
+BASE build exit 0
+
+##### G2 exit 0 (2026-12-24T11:59:37Z)
