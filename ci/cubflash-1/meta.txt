@@ -1,0 +1,7 @@
+job cubflash-1 (from * Livery: 12 node gates, card claude/cubflash-wip 274518b01 vs base 88761dc5a)
+ref 274518b01db49c16dff0b75d5414f0dd23d32136  worktree /workspace/wt-cubflash-1 (built there only, never committed)
+start 2026-12-24T20:11:56Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/cubflash-1 && cd flyDiy && node tools/build.js > ../ci/cubflash-1/build_card.log 2>&1 && GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERYSTROKE,LIVERY,LIVERY10,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYFRAME,STICKERFIT,LIVERYREACH,TAILSKIN,COMMITHYGIENE > ../ci/cubflash-1/gates_card.log 2>&1; cd .. && git -c advice.detachedHead=false checkout -q -f 88761dc5ad6603124e130cdbaa07d5c7babbafe1 && git clean -fdq flyDiy && test "$(git rev-parse HEAD)" = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 && cd flyDiy && node tools/build.js > ../ci/cubflash-1/build_base.log 2>&1 && GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKINMAT,LIVERYSTROKE,LIVERY,LIVERY10,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYFRAME,STICKERFIT,LIVERYREACH,TAILSKIN,COMMITHYGIENE > ../ci/cubflash-1/gates_base.log 2>&1
+W8: card 274518b01 then base 88761dc5a, one after the other in one worktree (ci/ is untracked, kept across the forced checkout); build, then GATES_CORE=1 run_gates --no-build --jobs=2 --verbose --only=<the 12> on each (--verbose: full rows for passing gates too). Ran beside the tail of the livery-defmap-gates battery.
+end 2026-12-24T20:36:20Z

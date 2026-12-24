@@ -1,0 +1,24 @@
+cubflash-1 (WORKER-8, from * Livery): 12 node gates, card claude/cubflash-wip 274518b01 (one source commit on 88761dc5a: aeroskin.js +58, test_skinmat.js +45) vs base 88761dc5a. Each tree built, then GATES_CORE=1 run_gates --no-build --jobs=2 --verbose --only=<the 12>.
+
+GATE            CARD   BASE  
+SKINMAT         FAIL   PASS  
+LIVERYSTROKE    PASS   PASS  
+LIVERY          PASS   PASS  
+LIVERY10        PASS   PASS  
+LIVERYSET       PASS   PASS  
+LIVERYTEXT      PASS   PASS  
+LIVERYSTICKERS  PASS   PASS  
+LIVERYFRAME     PASS   PASS  
+STICKERFIT      PASS   PASS  
+LIVERYREACH     PASS   PASS  
+TAILSKIN        PASS   PASS  
+COMMITHYGIENE   PASS   PASS  
+
+card: 11 PASS / 1 FAIL / 0 NO VERDICT; base: 12 PASS / 0 FAIL / 0 NO VERDICT.
+
+FAIL rows, word for word:
+  card SKINMAT:
+      FAIL kit: a pattern does not name its colour slots — the panel would show unlabelled wells, or hide a colour the draw actually reads — Cub flash
+  base: none.
+
+Comparison by name: SKINMAT's one row is CARD-ONLY (base passes SKINMAT whole) - the new 'Cub flash' kit pattern does not name its colour slots. Every other gate PASS on both.
