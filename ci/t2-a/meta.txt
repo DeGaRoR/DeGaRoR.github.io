@@ -1,0 +1,5 @@
+job t2-a from * Garage (retire t2, two sides)
+ref 2b9035f356335f514c8f78b77257e4c10ce0bebb (claude/garage-retire-t2; base claude/ready/planes-retire-t1-1 fd1af7502c; built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T11:17:49Z
+NOTE: Garage's run_gates line on each side, with --verbose added (full output for passing gates too, so each gate's FULL log can be cut out of the run log into gates/<side>/<ID>.log). CARDS is NOT run: SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome; this worker is node only). Side switch: git checkout -f to the base (drops only this disposable worktree's built files), then build.
