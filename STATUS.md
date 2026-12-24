@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T07:16:36Z (UTC)
+- updated: 2026-12-24T07:59:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b B39 HERE; planes-t1-gates on 7f/7e; heatnet-h1f-1 first half on 7c
-- last progress: 07:16Z planes-brutusreds-3 DONE 8/8
+- running job: heatnet-h1f-1-b master side (10 FAIL gates on 30bc6dbc9) HERE; planes-t1-gates B on 7e (P DONE on 7f); heatnet-h1f-1 on 7c (asked to stop after B36, then master side 1-28)
+- last progress: 07:59Z heatnet-h1f-1-b card side DONE 171/10
 - queue: 
 
 ## With helpers / alongside
