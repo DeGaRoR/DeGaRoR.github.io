@@ -1,12 +1,13 @@
-PARTIAL (2026-12-24T22:20:43Z) - steps run one at a time
+PARTIAL (2026-12-24T22:36:42Z) - steps run one at a time
 JOB perf-garage-4 (from * A0 Assist via WORKER-9, LANDING; no ready pushed), run by WORKER-9's helper.
 CARD claude/perf-garage-2 46f3f1d9303fa199cd70ba808e6f24fc65ee5fa5 (build ee65cb6085aa); BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada); each in its own fresh worktree, HEAD checked, built there only (never committed); one side after the other; nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000' (tools/_run_gates_long.js, deleted after), as WORKER-9 asked.
 Browser check (gate file + the tools it spawns): GARAGEBUGS-PAGE (plane_shot.js), GARAGETAPS, PHONETAP (page_rig.js) = SKIPPED-BROWSER; GARAGEBUGS runs as --only=node; the other 17 show no browser.
 
 card step pg_card_node: node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE (from pc/flyDiy)
-    2026-12-24T22:19:57Z -> running exit 
-card step pg_card_heavy: pending
+    2026-12-24T22:19:57Z -> 2026-12-24T22:29:50Z exit 1
+card step pg_card_heavy: node tools/_run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONEBENCH,PLANETHUMB (from pc/flyDiy)
+    2026-12-24T22:29:50Z -> running exit 
 card step pg_card_irel: pending
 
 base step pg_base_node: pending
@@ -14,22 +15,22 @@ base step pg_base_heavy: pending
 base step pg_base_irel: pending
 
 gate           | card                                         | base                                        
-MATONCE        | pending/not in log                           | pending/not in log                          
-PROGRAMS       | pending/not in log                           | pending/not in log                          
-GARAGEFIRST    | pending/not in log                           | pending/not in log                          
-GARAGEBUGS     | pending/not in log                           | pending/not in log                          
-EDBUGS         | pending/not in log                           | pending/not in log                          
-POSEHIDDEN     | pending/not in log                           | pending/not in log                          
-ROOMMERGE      | pending/not in log                           | pending/not in log                          
-COMMITHYGIENE  | pending/not in log                           | pending/not in log                          
-FRAMECOST      | pending/not in log                           | pending/not in log                          
+MATONCE        | PASS                                         | pending/not in log                          
+PROGRAMS       | FAIL (1)                                     | pending/not in log                          
+GARAGEFIRST    | PASS                                         | pending/not in log                          
+GARAGEBUGS     | PASS                                         | pending/not in log                          
+EDBUGS         | PASS                                         | pending/not in log                          
+POSEHIDDEN     | PASS                                         | pending/not in log                          
+ROOMMERGE      | PASS                                         | pending/not in log                          
+COMMITHYGIENE  | PASS                                         | pending/not in log                          
+FRAMECOST      | FAIL (17)                                    | pending/not in log                          
 ROUNDTRIP      | pending/not in log                           | pending/not in log                          
 INSTANT        | pending/not in log                           | pending/not in log                          
 SHEDSHADOW     | pending/not in log                           | pending/not in log                          
 HANGARVIEW     | pending/not in log                           | pending/not in log                          
-UISMOKE        | pending/not in log                           | pending/not in log                          
-UISMOKE-PHONE  | pending/not in log                           | pending/not in log                          
-PHONEBENCH     | pending/not in log                           | pending/not in log                          
+UISMOKE        | PASS                                         | pending/not in log                          
+UISMOKE-PHONE  | PASS                                         | pending/not in log                          
+PHONEBENCH     | PASS                                         | pending/not in log                          
 PLANETHUMB     | pending/not in log                           | pending/not in log                          
 INSTANTREL     | pending/not in log                           | pending/not in log                          
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -37,7 +38,24 @@ GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER
 PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 
 === every FAIL/red row on card (word for word; DIFFER rows with their @N short:/long: lines):
-  (none)
+  [PROGRAMS]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  [FRAMECOST]   FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST]   FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  [FRAMECOST]   FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  [FRAMECOST]   FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  [FRAMECOST]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  [FRAMECOST]   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  [FRAMECOST]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  [FRAMECOST]   FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST]   FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  [FRAMECOST]   FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  [FRAMECOST]   FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 === every FAIL/red row on base (word for word; DIFFER rows with their @N short:/long: lines):
   (none)
