@@ -1,4 +1,5 @@
-DONE brutus1-g2: card 70/18/0, NEW rows 18 (SKISARDENT, UNIFY, APSMOOTH, FLIGHTREC, PAVEXACT, COMPSTEPS, SKINMAT, ENERGY, LINEUP, ENGCONFIG, PLANELISTS)
+DONE brutus1-g2: card 72/16/0, NEW rows 16 (SKISARDENT, UNIFY, APSMOOTH, FLIGHTREC, SKINMAT, ENERGY, LINEUP, ENGCONFIG, PLANELISTS) - after the alone re-run of PAVEXACT + COMPSTEPS (both PASS, brutus1-g2-r)
+(first line before the re-run: DONE brutus1-g2: card 70/18/0, NEW rows 18 (SKISARDENT, UNIFY, APSMOOTH, FLIGHTREC, PAVEXACT, COMPSTEPS, SKINMAT, ENERGY, LINEUP, ENGCONFIG, PLANELISTS))
 (plus 9 card rows whose check also fails on master with other numbers or detail: "same check, other detail"; NEW = the check text, before its "  (" detail, is not red on master)
 
 card P/F/NV = PASS / FAIL / NO VERDICT of 88 gates (a sharded gate is red if any shard line is not PASS). Red on the card: ARCHETYPES, SKISARDENT, TREECRASH, UNIFY, ALTIPORT, APSMOOTH, WINGFLEX, ROUTE, FLIGHTREC, TAKEOFF, PAVEXACT, COMPSTEPS, SKINMAT, ENERGY, LINEUP, TERRAINMATCH, ENGCONFIG, PLANELISTS.
@@ -121,3 +122,6 @@ Rows compared word for word after the leading spaces and a trailing "(N s)" are 
   NEW (card only): FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
 
 Notes: card df5e50ba9 (built, uncommitted), 8 chunks card_01..08.txt + card.txt; master 9bc7a13a5 (built, uncommitted): master.log (16 gates) + master2.log (ARCHETYPES, ALTIPORT). My first red filter read only each gate's last shard line and missed ARCHETYPES and ALTIPORT; master2.log is that fix. POSEBACK is PASS (its title line starts 'GATE POSEBACK:' and fooled the first count). FETCHQUIET is not on master and PASS on the card. PAVEXACT's NEW row 'the old child: exit null' and COMPSTEPS's 'the inline child: exit null' are child processes with no exit code inside gates that themselves printed FAIL: possibly a kill; worth a re-run alone before reading them as code.
+
+
+RE-RUN (A0 default 3, 05:38-05:52Z, claude/ci-results-brutus1-g2-r): PAVEXACT and COMPSTEPS alone (--jobs=1) on the card df5e50ba9: GATE PAVEXACT: PASS, GATE COMPSTEPS: PASS. Their "exit null" child rows in the card run were not code: the card counts them PASS now.
