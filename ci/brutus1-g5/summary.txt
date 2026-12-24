@@ -101,3 +101,21 @@ DERIVED shard 6/18  FAIL
     FAIL list:27 Ultralight twin on floats
 DERIVED shard 7/18  PASS
 DERIVED shard 8/18  PASS
+
+=== the card red DERIVED planes on master 9bc7a13a5 (by list number) ===
+DERIVED on master (master_DERIVED_planes.log)  PASS
+    == list:27 Ultralight twin on floats  derived reads on: none
+    list:27 Ultralight twin on floats: ok
+    == list:58 PC-6 on Wiplines  derived reads on: none
+    list:58 PC-6 on Wiplines: ok
+
+=== card reds on master 9bc7a13a5 ===
+DMGCLUSTERS            card: FAIL | master: (not run on master)
+ENGUNITS               card: FAIL (3) | master: (not run on master)
+ROUNDTRIP              card: FAIL (4) | master: (not run on master)
+FLIGHTQ                card: FAIL (1) | master: (not run on master)
+NODUMMY                card: FAIL | master: (not run on master)
+SKIS                   card: FAIL (3) | master: (not run on master)
+FRAMECOST              card: FAIL (23) | master: (not run on master)
+DMGPAGEW               card: FAIL | master: (not run on master)
+TANKTAIL               card: FAIL | master: (not run on master)
