@@ -1,0 +1,17 @@
+zones-ready-1 (HELPER 6 of WORKER-3)
+
+STEP 1 COOK on world/zones-ready ec59d82fc4a5cdc7d1ba06f0b3c5d41f4603d98a (fresh worktree, local branch tracking origin/world/zones-ready, HEAD checked)
+  EXIT 0: node tools/build.js
+  EXIT 0: node tools/premises_cook.js --island jolene
+  EXIT 0: node tools/city_cook.js
+  EXIT 0: node tools/fleet_spots.js --cook
+  EXIT 0: node tools/map_bake.js
+  EXIT 0: python3 tools/afb0220_splice.py --check   ("AFB0220 SPLICE: the shipped files are the part, byte for byte" - not STALE, no splice)
+  staged (git diff --cached --stat, see staged.txt):
+    media/map: jolene_map.32580de7.png => jolene_map.7f643925.png, jolene_proj.8d588cfa.json => jolene_proj.ca271b8a.json
+    media/world/jolene/premises: D r_41_m23.84ba1d27.bin, A r_41_m23.a5c3d43b.bin, D r_42_m23.328f728f.bin, A r_42_m23.e7aa5e43.bin
+    src/core/city_packs.json (4), src/core/premises_packs.json (38), src/viewer/fleet_spots_pack.js (2), src/viewer/map_pack.js (2)
+    10 files changed, 26 insertions(+), 26 deletions(-)
+  COOK COMMIT c880f32d88e1c3262fa364e21f28b5cf03e66d40 "zones-ready-1 cook (WORKER-3)"
+  COMMITHYGIENE: GATE COMMITHYGIENE: PASS
+  pushed fast-forward ec59d82fc..c880f32d8 -> world/zones-ready (no force)

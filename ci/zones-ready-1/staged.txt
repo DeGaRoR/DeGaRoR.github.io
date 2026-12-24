@@ -1,0 +1,21 @@
+ ...ne_map.32580de7.png => jolene_map.7f643925.png} | Bin 718149 -> 718147 bytes
+ ...roj.8d588cfa.json => jolene_proj.ca271b8a.json} |   6 ++--
+ .../world/jolene/premises/r_41_m23.84ba1d27.bin    | Bin 53594 -> 0 bytes
+ .../world/jolene/premises/r_41_m23.a5c3d43b.bin    | Bin 0 -> 53512 bytes
+ .../world/jolene/premises/r_42_m23.328f728f.bin    | Bin 291152 -> 0 bytes
+ .../world/jolene/premises/r_42_m23.e7aa5e43.bin    | Bin 0 -> 252191 bytes
+ flyDiy/src/core/city_packs.json                    |   4 +--
+ flyDiy/src/core/premises_packs.json                |  38 ++++++++++-----------
+ flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
+ flyDiy/src/viewer/map_pack.js                      |   2 +-
+ 10 files changed, 26 insertions(+), 26 deletions(-)
+R068	flyDiy/media/map/jolene_map.32580de7.png	flyDiy/media/map/jolene_map.7f643925.png
+R099	flyDiy/media/map/jolene_proj.8d588cfa.json	flyDiy/media/map/jolene_proj.ca271b8a.json
+D	flyDiy/media/world/jolene/premises/r_41_m23.84ba1d27.bin
+A	flyDiy/media/world/jolene/premises/r_41_m23.a5c3d43b.bin
+D	flyDiy/media/world/jolene/premises/r_42_m23.328f728f.bin
+A	flyDiy/media/world/jolene/premises/r_42_m23.e7aa5e43.bin
+M	flyDiy/src/core/city_packs.json
+M	flyDiy/src/core/premises_packs.json
+M	flyDiy/src/viewer/fleet_spots_pack.js
+M	flyDiy/src/viewer/map_pack.js
