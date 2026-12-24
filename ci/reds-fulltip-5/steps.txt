@@ -31,3 +31,5 @@ line 15 start 21:55:01Z: for n in 10 54 6 23 57 105 111 58; do echo "## DERIVED 
 line 15 exit 0 23:03:14Z
 line 16 start 23:03:16Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP   # registered since 22 Dec
 line 16 exit 0 23:05:51Z
+line 17 start 23:05:54Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+line 17 exit 1 23:19:48Z

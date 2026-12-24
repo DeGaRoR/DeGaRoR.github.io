@@ -1,4 +1,4 @@
-IN PROGRESS (17 of 20 lines done) - PASS 83 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
+IN PROGRESS (18 of 20 lines done) - PASS 85 / FAIL 9 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1, NOT built)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -120,3 +120,8 @@ CARDFUZZ         PASS
 FETCHQUIET       PASS
 LABEND           PASS
 WORKSHOP         PASS
+PILOT            PASS
+DMGCOMPOSITE     PASS
+ENGCONFIG        FAIL   | GATE ENGCONFIG: FAIL
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
