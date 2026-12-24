@@ -1,0 +1,2 @@
+982eae392 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | brutus-1: merge planes-thrplate-1 (0685954b4) => GOOD
+    first break: none
