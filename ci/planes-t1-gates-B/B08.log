@@ -1,0 +1,8 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=INTERIORCUT,BUGBATCH,COMMITHYGIENE,NACLAG,GEOPARITY,WINGROWS,DESIGNCHECK,DESIGNSIM,PROPCLEAR,SPECFIX,AIDS
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T05:46:53Z
+[run_gates] 0/11 jobs done · running DESIGNSIM 30 s, PROPCLEAR 30 s
+[run_gates] 0/11 jobs done · running DESIGNSIM 60 s, PROPCLEAR 60 s
+[run_gates] 0/11 jobs done · running DESIGNSIM 90 s, PROPCLEAR 90 s
+[run_gates] 1/11 jobs done · running PROPCLEAR 120 s, DESIGNCHECK 29 s
+[run_gates] 1/11 jobs done · running PROPCLEAR 150 s, DESIGNCHECK 59 s
