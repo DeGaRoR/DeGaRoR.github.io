@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T03:22:37Z (UTC)
+- updated: 2026-12-24T03:22:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: stallg-g1-apsmooth (* Pilot (stallg-g1's retry: APSMOOTH was CUT at run_gates' 1800 s per-gate limit, NO VERDICT); ref 0db2cf568)
-- last progress: 2026-12-24T03:22:37Z stallg-g1-apsmooth: DONE
+- running: none
+- last progress: 2026-12-24T03:22:39Z stallg-g1-apsmooth finished
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
@@ -75,6 +75,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - labback-4 (* Pilot, a copy of labback-3 that W4 had not started; 487066681; side lane, one side): DONE 00:3xZ. PASS 4 (LABEND, ONEWAYLAND, BUILT, COMMITHYGIENE) / FAIL 5 / SKIPPED 1 (TESTFIELD: timing) of 10. Red: LINEUP (6 rows; 'jolene w17: no drop and no bounce after the first second - 0.39 m/s'), TAXICLEAR (3/4 shards, 11 rows), TOUR (3/4), ALTIPORT (3/4), UNIFY (4/4, 5 rows). Every row word for word on the branch -> claude/ci-results-labback-4
 - stallg-g1: DONE stallg-g1 on 0db2cf568: PASS 1 / FAIL 6 / NO VERDICT 1 / SKIPPED 2 of 10; red: PILOTMATRIX,APSMOOTH,TOUR,ROUTE,FLIGHTQ,ALTIPORT,DESIGNSIM -> claude/ci-results-stallg-g1
 - stallg-g1 (* Pilot, the autopilot's AoA stall guard; 0db2cf568, local build; side lane beside openfus): DONE 02:4xZ. PASS 1 (WS109, 4/4 shards) / FAIL 6 / NO VERDICT 1 / SKIPPED 2 (PILOT, TAKEOFF: timing) of 10. Red: PILOTMATRIX (6 regressed, e.g. 'REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04'), TOUR (3/4), ROUTE (2/3: 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min'), FLIGHTQ ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'), ALTIPORT (3/4), DESIGNSIM ('cub: predicted spiral root 0.0457 /s, flown 0.0953 /s'). APSMOOTH: NO VERDICT, CUT at run_gates' own 1800 s per-gate limit; RETRY queued once (alone, --jobs=1, uncapped) as stallg-g1-apsmooth, to the same branch. Master twin: not run here (Pilot: 'today's master battery') -> claude/ci-results-stallg-g1
+- stallg-g1-apsmooth: DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-stallg-g1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
