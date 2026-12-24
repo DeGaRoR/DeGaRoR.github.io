@@ -44,3 +44,26 @@ GATE RETRACT: PASS
 [run_gates] 2/15 jobs done · running STORESPOT 864 s, HITBOX 235 s
 [run_gates] 2/15 jobs done · running STORESPOT 894 s, HITBOX 265 s
 [run_gates] 2/15 jobs done · running STORESPOT 924 s, HITBOX 295 s
+[run_gates] 2/15 jobs done · running STORESPOT 954 s, HITBOX 325 s
+[run_gates] 2/15 jobs done · running STORESPOT 984 s, HITBOX 355 s
+[run_gates] 2/15 jobs done · running STORESPOT 1014 s, HITBOX 385 s
+[run_gates] 2/15 jobs done · running STORESPOT 1044 s, HITBOX 415 s
+[run_gates] 2/15 jobs done · running STORESPOT 1074 s, HITBOX 445 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 26 s, PETRELTRIM 22 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 56 s, PETRELTRIM 52 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 86 s, PETRELTRIM 82 s
+[run_gates] 4/15 jobs done · running PHYSPAGES 116 s, PETRELTRIM 112 s
+[run_gates] 5/15 jobs done · running PHYSPAGES 146 s, DESIGN 7 s
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+[run_gates] 7/15 jobs done · running NEWPLANE 14 s, NEWPLANE-BUILDS 14 s
+[run_gates] 7/15 jobs done · running NEWPLANE 44 s, NEWPLANE-BUILDS 44 s
+[run_gates] 7/15 jobs done · running NEWPLANE 74 s, NEWPLANE-BUILDS 74 s
+=== NEWPLANE ===
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  71 ok, 0 failed, 85.1 s
+GATE NEWPLANE: PASS
+[run_gates] 9/15 jobs done · running NEWPLANE-BUILDS 104 s
+[run_gates] 9/15 jobs done · running NEWPLANE-BUILDS 134 s

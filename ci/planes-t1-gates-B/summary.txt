@@ -1,4 +1,4 @@
-RUNNING  so far: 47 PASS / 14 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 49 PASS / 14 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -249,8 +249,8 @@ ARCHETYPES: shard 0/4 GATE ARCHETYPES: PASS; shard 1/4 GATE ARCHETYPES: PASS; sh
         FAIL   LS4-alike: the circuit completes — capsized
 COOL: GATE COOL: PASS   [PASS, B10]
 RETRACT: GATE RETRACT: PASS   [PASS, B10]
-DESIGN: (running - B10)
-NEWPLANE: (running - B10)
+DESIGN: GATE DESIGN: PASS   [PASS, B10]
+NEWPLANE: GATE NEWPLANE: PASS   [PASS, B10]
 NEWPLANE-BUILDS: (running - B10)
 WIRES: (running - B10)
 HITBOX: (running - B10)
