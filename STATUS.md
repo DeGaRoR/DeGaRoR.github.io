@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T00:34:59Z (UTC)
+- updated: 2026-12-24T00:35:04Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: labback-4 (* Pilot (a copy of labback-3, which W4 had not started); ref 487066681)
-- last progress: 2026-12-24T00:34:59Z labback-4: batch 1 done
+- last progress: 2026-12-24T00:35:04Z labback-4: DONE
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
