@@ -1,1 +1,35 @@
-QUEUED on the box: after weld-g4 (~18:25Z), alone (FRAMECOST).
+DONE mirflat-g2 (14f1f43ff = claude/water-mirror-cost-1, HEAD checked, built uncommitted; box ALONE 18:22-18:29Z; exit 1). WATER FAIL (1) | PROGRAMS FAIL (1) | FRAMECOST FAIL (9) | COMMITHYGIENE PASS. Wall 394.7 s (jobs 2).
+
+WATER: the branch's OWN new row fails (the other WATER rows pass), word for word:
+FAIL mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)
+
+FRAMECOST FAIL (9): the SAME 9 rows as the base 2e09b516a in twin-crew-gates-1 (my cmp2 by gate name: rows on both 9, none only here): KNOWN (base too).
+PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)', the row seen in earlier runs (a0-190a, a0-lights-1 logs; perf-garage-3b called it master's own red): KNOWN.
+
+== GATE lines and FAIL rows:
+GATE PROGRAMS
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+GATE PROGRAMS: FAIL (1)
+GATE FRAMECOST
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+GATE FRAMECOST: FAIL (9)
+GATE COMMITHYGIENE: PASS
+FAIL mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (14 nodes, same order) and lists m1 G1 m5 Lt LOD m9 (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)
+GATE WATER: FAIL (1)
+──────── summary ────────
+PROGRAMS  FAIL     5.4 s
+FRAMECOST FAIL   376.3 s
+COMMITHYGIENE PASS    13.1 s
+WATER     FAIL     8.5 s
+total            403.3 s
+wall             394.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
