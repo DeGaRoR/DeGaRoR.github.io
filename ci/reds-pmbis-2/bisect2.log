@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [b518653d3428041dfb0582e0ad2034e46b9f0e4e] REAL-CANON: merge claude/real-perennial (L40a) under the stack - the canon layer re-writes its REALBAND baseline
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[533ff10eeefb1bf4a334e4054b7aadce309031a0] REAL-CANON 2/5 STRUT-OPTIONS: the lift strut's section (profiled / round tube) and its jury strut
+running 'bash' '/tmp/reds-bis/step.sh'
