@@ -2871,7 +2871,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const GV20 = { v2: 'v2s0', v2b: 'v2s1', v2c: 'v2s2' }[typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().ground : ''] || null;
       if (HOSTB) yield 'island ground: the sets';
       SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20, farLight: typeof window !== 'undefined' && !!window.GFX && !!window.GFX.get && window.GFX.get().ground === 'far1' }) : null;
-      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - ?v2noise=1 only, GROUND_V2.NOISE)
+      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - the vary's by default, the mask's only with ?v2notri=0, GROUND_V2.NOISE)
       if (SPL && typeof GROUND_V2 !== 'undefined' && GROUND_V2.noiseBake) GROUND_V2.noiseBake(renderer, SPL.uniforms, typeof GROUND_FIELDS !== 'undefined' ? GROUND_FIELDS : null);
       // THE FINE RING (TERRAIN FOLLOW-UP 2, 2026-09-22): `side` says what a material does at the disc
       // of fine tiles round the eye - the near ring (-1) DISCARDS its fragments inside the disc's
