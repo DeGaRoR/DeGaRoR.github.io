@@ -1,0 +1,11 @@
+origin/master 9bc7a13a5 (fetched at job start)
+job: brutus1-g2-r
+ref: df5e50ba969b87d2500f7e4d505e6557bae449c3
+sha: df5e50ba969b87d2500f7e4d505e6557bae449c3
+start: 2026-12-24T05:38:22Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PAVEXACT,COMPSTEPS
+out: claude/ci-results-brutus1-g2-r (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

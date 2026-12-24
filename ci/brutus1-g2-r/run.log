@@ -1,0 +1,14 @@
+=== PAVEXACT ===
+GATE PAVEXACT - build b340fa917953; old: polygon bound false, height reuse false | new: true, true
+  family           meshes    vertices   triangles   digest old         digest new
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+  pavement             56     1972037     2085736   247fe3262bed18e1   247fe3262bed18e1
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965652     2159316   52688666fbffe013   52688666fbffe013
+  the world step by family, node ms (old -> new): strips 32896 -> 34990, patch 24588 -> 24317, roads 21958 -> 24182, paved 5237 -> 5030, other 18798 -> 18088
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":4868200,"enabled":false} / {"checks":4868162,"rejected":2183706,"exact":2684494,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 737 -> 860, during the strips 737 -> 860, typed arrays 2922 -> 2938
+GATE PAVEXACT: PASS
