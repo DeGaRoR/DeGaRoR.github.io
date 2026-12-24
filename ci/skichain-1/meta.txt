@@ -18,3 +18,9 @@ y roll exit 0 end 2026-12-24T11:58:56Z
 y SKISARDENT exit 1 end 2026-12-24T12:16:42Z
 y direct exit 124 end 2026-12-24T13:16:42Z
 y tracked changes (the build, never committed): 7
+kernel kills during this job: 0
+13:17Z x: the direct run was cut by WORKER-4's 3600 s wrapper; the cases without both legs in x_direct.log rerun alone, uncapped: node tools/_skis_ardent.js --case skis_powder --trace <x>_tr > <x>_direct_skis_powder.log
+x worktree rev-parse c5b57a2cd405c8ce707d6bdbbafb11a3671c183d
+x build_rerun exit 0
+x direct_skis_powder exit 0 end 2026-12-24T13:35:13Z
+x tracked changes (the build, never committed): 7
