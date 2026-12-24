@@ -56,3 +56,53 @@ row	file	name	raw.litres	raw.vessels	raw.vesselL	load.litres	load.vessels	load.v
 91	tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json	Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)	212	1	212	212	1	212	152.6	0.720	212	1.000	?
 62	tools/fixtures/test_copies/_bench_fixture_build.json	Test copy: bench fixture	45	1	45	45	1	45	32.4	0.720	45	1.000	?
 64	tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json	Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)	45	1	28	45	1	28	20.2	0.720	28	1.000	?
+65	tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json	Test copy: four-engine starter	90	1	90	90	1	90	64.8	0.720	90	1.000	?
+66	tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json	Test copy: push-pull starter	46	1	46	46	1	46	33.1	0.720	46	1.000	?
+67	tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json	Test copy: trimotor starter	54	1	54	54	1	54	38.9	0.720	54	1.000	?
+69	tools/fixtures/test_copies/build_v9_stock_2026-09-15.json	Test copy: stock, v9 (Sep)	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+70	tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json	Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)	28	1	28	28	1	28	20.2	0.720	28	1.000	?
+72	tools/fixtures/test_copies/dc3_2026-10.json	Test copy: DC-3, Oct study	3110	2	3110	3110	2	3110	2239.2	0.720	3110	1.000	?
+73	tools/fixtures/test_copies/dc3_study_2026-10-23.json	Test copy: DC-3 study	1200	2	1200	1200	2	1200	864.0	0.720	1200	1.000	?
+74	tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json	Test copy: DC-3 study, full size	2000	2	2000	2000	2	2000	1440.0	0.720	2000	1.000	?
+75	tools/fixtures/test_copies/mosquito.json	Test copy: Mosquito repro	124	1	124	124	1	124	89.3	0.720	124	1.000	?
+76	tools/fixtures/test_copies/mosquito_1.json	Test copy: Mosquito repro 1	124	1	124	124	1	124	89.3	0.720	124	1.000	?
+77	tools/fixtures/test_copies/mosquito_2.json	Test copy: Mosquito repro 2	124	1	124	124	1	124	89.3	0.720	124	1.000	?
+78	tools/fixtures/test_copies/mosquito_3.json	Test copy: Mosquito repro 3	63	1	63	63	1	63	45.4	0.720	63	1.000	?
+79	tools/fixtures/test_copies/rufus_2026-10-18.json	Test copy: Rufus as found (Oct 18)	16	1	16	16	1	16	11.5	0.720	16	1.000	?
+80	tools/fixtures/test_copies/rufus_2026-10-18_certified.json	Test copy: Rufus repro (before its certificate)	16	1	16	16	1	16	11.5	0.720	16	1.000	?
+81	tools/fixtures/test_copies/spitfire_wip_2026-10.json	Test copy: Spitfire WIP card	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+83	tools/fixtures/test_copies/tigermoth_2026-10.json	Test copy: Tiger Moth, earlier card	87	1	87	87	1	87	62.6	0.720	87	1.000	?
+88	tools/fixtures/test_copies/superpetrel_V4_1.json	Test copy: Super Petrel V4.1, the test set	72	1	72	72	1	72	51.8	0.720	72	1.000	?
+89	tools/fixtures/test_copies/ruckus_struts_2026-11-10.json	Test copy: Ruckus, round struts and jury	19	1	19	19	1	19	13.7	0.720	19	1.000	?
+84	tools/fixtures/test_copies/garage_lag_cub_wip.json	Test copy: Cub, garage-lag save	29	1	29	29	1	29	20.9	0.720	29	1.000	?
+97	builds/candidates/ls4_2026-11.json	LS4-alike	0	0	0	0	0	0	0.0	0.720	0	?	?
+98	tools/fixtures/test_copies/cessna172_stol_kit.json	Test copy: light metal Cessna with the STOL kit	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+99	tools/fixtures/test_copies/cessna172r_stol_kit.json	Test copy: Cessna 172 with the STOL kit	212	1	212	212	1	212	152.6	0.720	212	1.000	?
+100	tools/fixtures/test_copies/lazair_user_2026-11-24.json	Test copy: the user's Lazair (Nov 24)	20	1	20	20	1	20	14.4	0.720	20	1.000	?
+101	tools/fixtures/test_copies/minimax_derived_2026-11-24.json	Test copy: the user's Minimax (Nov 24)	22	1	22	22	1	22	15.8	0.720	22	1.000	?
+102	builds/player/beaver_2026-12-04.json	Beaver	45	1	45	45	1	45	32.4	0.720	45	1.000	?
+103	builds/player/christen_eagle_2026-12-04.json	Christen Eagle	90	1	90	90	1	90	64.8	0.720	90	1.000	?
+104	builds/player/lazair_2026-12-04.json	Lazair	20	1	20	20	1	20	14.4	0.720	20	1.000	?
+105	builds/player/minimax_2026-12-04.json	Mini-Max	22	1	22	22	1	22	15.8	0.720	22	1.000	?
+106	builds/player/spitfire_wip_2026-12-04.json	Spitfire (WIP)	319	1	319	319	1	319	229.7	0.720	319	1.000	?
+107	builds/player/chinook_stol_2026-12-04.json	Chinook STOL	54	1	54	47	1	47	33.8	0.720	47	1.000	?
+108	builds/player/garage_touring_prototype_2026-12-04.json	Garage Touring Prototype	22	1	22	21	1	21	15.1	0.720	21	1.000	?
+109	builds/player/pa28_cherokee_2026-12-04.json	PA-28 Cherokee	65	1	65	65	1	65	46.8	0.720	65	1.000	?
+110	builds/player/pipistrel_starter_2026-12-04.json	Pipistrel Starter	0	1	2	0	1	2	0.0	0.720	0	0.000	?
+111	builds/player/risen_2026-12-04.json	Risen	75	1	75	75	1	75	54.0	0.720	75	1.000	?
+112	builds/chinook_2026-09-21_corrected.json	Test copy: Chinook reference	38	1	38	38	1	38	27.4	0.720	38	1.000	?
+113	builds/cessna_stol_2026-12-07.json	Cessna STOL	212	1	212	212	1	212	152.6	0.720	212	1.000	?
+114	builds/boatlab/aftBlade.json	Boat lab: Aft blade pusher	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+115	builds/boatlab/seawind.json	Boat lab: Fin tractor on tip floats	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+116	builds/boatlab/pylonTractor.json	Boat lab: Pylon tractor	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+117	builds/boatlab/be103.json	Boat lab: Twin on the hull	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+118	builds/boatlab/tandem.json	Boat lab: Tandem pylon push-pull	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+119	builds/boatlab/rodBoat.json	Boat lab: Rod boat	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+120	builds/boatlab/twoStep.json	Boat lab: Two-step hull	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+121	builds/boatlab/fourBare.json	Boat lab: Four bare engines	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+122	builds/boatlab/pushAft.json	Boat lab: Twin-boom pusher	25	1	25	25	1	25	18.0	0.720	25	1.000	?
+123	builds/player/blue_plane_2026-12-20.json	Dart 20	115	1	115	115	1	115	82.8	0.720	115	1.000	?
+124	builds/player/blue_plane_4_2026-12-20.json	Dart 40	143	2	143	143	2	143	103.0	0.720	143	1.000	?
+125	builds/player/the_bee_2026-12-21.json	The Bee	31	1	31	31	1	31	22.3	0.720	31	1.000	?
+126	builds/player/baron_2026-12-20.json	Baron	148	1	148	148	1	148	106.6	0.720	148	1.000	?
+x	tools/fixtures/test_copies/pc6_skis.json	test copy	1257	0	0	144	1	144	115.2	0.800	144	1.000	?

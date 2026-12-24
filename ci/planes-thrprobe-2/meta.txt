@@ -3,12 +3,15 @@ A HEAD 1adc6d415a8039beccfef02d23688835b43a414b want 1adc6d415a8039beccfef02d236
 build exit 0
 realband exit 0 09:06:25Z
 crewskin exit 1 09:06:55Z
+fleetfuel exit 0 09:34:52Z
 B HEAD 87668bbeded3e229ce186b9f21508554094df0ff want 87668bbeded3e229ce186b9f21508554094df0ff 08:52:29Z
 build exit 0
 realband exit 1 09:06:24Z
 crewskin exit 0 09:06:53Z
+fleetfuel exit 0 09:35:12Z
 C HEAD c7c7475e3ae9fc64b33b92e21ea4440a71be53b5 want c7c7475e3ae9fc64b33b92e21ea4440a71be53b5 08:52:29Z
 build exit 0
 realband exit 1 09:06:30Z
 crewskin exit 0 09:06:59Z
+fleetfuel exit 0 09:35:07Z
 nproc 4, node v22.24.0; the three trees side by side

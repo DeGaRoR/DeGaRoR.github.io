@@ -1,4 +1,4 @@
-RUNNING (all asked values in; the fleet probe finishing its other rows) - planes-thrprobe-2 (from * Planes), run by [CLOUD] WORKER-9. Three trees side by side, each in a fresh detached worktree, HEAD checked, built (not committed). From flyDiy/: node tools/_realband_check.js --selftest --jobs=2 ; node tools/_crewskin_check.js --selftest ; node tools/_scratch_fleetfuel.js (be6eae4a1's, untracked).
+DONE - planes-thrprobe-2 (from * Planes), run by [CLOUD] WORKER-9. Three trees side by side, each in a fresh detached worktree, HEAD checked, built (not committed). From flyDiy/: node tools/_realband_check.js --selftest --jobs=2 ; node tools/_crewskin_check.js --selftest ; node tools/_scratch_fleetfuel.js (be6eae4a1's, untracked).
 
 == A 1adc6d415 (claude/planes-thrprobe-a, quadrant seating OFF)
 REALBAND: GATE REALBAND: PASS
