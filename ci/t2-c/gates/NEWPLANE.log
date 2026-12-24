@@ -1,0 +1,81 @@
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     the NEW button: its screen is the default list (the Fleet, open({ design: true })), the chooser itself shut, nothing built
+  ok     the design door opens the chooser at its first choice
+  ok     back from the first choice returns to the NEW screen (the list), nothing built
+  ok     the empty stand's offer page: Design a new aeroplane and the list's door - nothing else, no random-choices tile (Design a new aeroplane | Pick from the default list)
+  ok     no candidate, official, shape or "-alike" tile on it
+  ok     its list door: the chooser closed, the NEW screen (the list) opened, nothing built or loaded here
+  ok     the shape door (openShape / shapeWhy) left with the archetypes
+  ok     no Fleet (a bench): the start page is the design door alone
+  ok     a plane of yours on the offer wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (13.4 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20811 (NEWPLANE_SEED=20811 replays it)
+  ok     random 20811#0: composed and built (lsa pushPull inline biplane tail, empty 539 kg)
+  ok     random 20811#1: composed and built (n23 twin inline low floats, empty 599 kg)
+  ok     random 20811#2: composed and built (sail pusher electric mid floats, empty 339 kg)
+  ok     random 20811#3: composed and built (ulm pusher electric biplane floats, empty 506 kg)
+  ok     random 20811#4: composed and built (eab pushPull electric mid floats, empty 384 kg)
+  71 ok, 0 failed, 45.8 s
+GATE NEWPLANE: PASS

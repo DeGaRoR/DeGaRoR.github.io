@@ -4,3 +4,26 @@ G1 exit 0: cd flyDiy && echo "RUN start $(date -u +%FT%TZ) HEAD $(git rev-parse 
    RUN exit 1 end 2026-12-24T13:49:17Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
 files: ./ (8 files, from /workspace/worker6/t2-c-files)
+
+==== GARAGE SUMMARY (t2-c on 6aaa85a84, the corrected tip) ====
+RUN start 2026-12-24T13:44:30Z HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5
+RUN exit 1 end 2026-12-24T13:49:17Z
+NOT RUN: CARDS SKIPPED-BROWSER (headless Chrome; node-only worker). Full log of each gate: gates/<ID>.log (run with --verbose added).
+
+---- GATES (10 run) ----
+-- every gate's verdict line (GATE <ID>: ..., from its own log) --
+GATE INPUT: PASS
+GATE DEFAULT: PASS
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE PLANELISTS: FAIL
+GATE DESIGN: FAIL
+GATE NEWPLANE: PASS
+GATE FLEET: PASS
+GATE STORY: PASS
+GATE CANDIDATES: PASS
+-- every line starting "FAIL" or "  FAIL", per gate log, word for word --
+[DESIGN]
+  FAIL PRODUCT: the game names no archetype (ARCHETYPES / TEST_PLANES / archInactive / 'arch:') in its code - 481 files — src/core/parked_packs.json: "arch:c172": { | src/core/parked_packs.json: "arch:cub": { | src/core/parked_packs.json: "arch:jodel": { | src/viewer/parked.js: const TRIO_KEYS = ['arch:cub', 'arch:c172', 'arch:jodel']; | src/viewer/parked.js: if (D && D.ARCHETYPES) for (const a of D.ARCHETYPES) | src/viewer/parked.js: if (!(D.archInactive && D.archInactive(a))) out.push(['arch:' + a.key, 'archetype · ' + a.name]); | src/viewer/parked.js: const a = D && D.ARCHETYPES && D.ARCHETYPES.find(q => q.key === name); | src/viewer/parked.js: (key.lastIndexOf('arch:', 0) === 0 || key.lastIndexOf('stock:', 0) === 0)); | src/viewer/parked.js: if (COOK.all || COOK.allDone || !cookable('arch:')) return;
+[PLANELISTS]
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
