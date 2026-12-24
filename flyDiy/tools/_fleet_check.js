@@ -73,7 +73,7 @@ async function flow(fleetSrc) {
   const LISTS = [{ n: 6, list: 'original', name: 'Twin busher floats 4b', reg: 'F-FORE', file: 'builds/candidates/Twin_busher_floats_4b.json', thumb: 'cand:Twin_busher_floats_4b.json' },
                  { n: 1, list: 'reproduction', name: 'Piper Cub', reg: 'F-BCUB', file: 'builds/cub.json', thumb: 'design:cub' },
                  { n: 7, list: 'story', name: 'Rufus', reg: 'N47RF', file: 'builds/rufus.json' },
-                 { n: 55, list: 'wip', name: 'Spitfire', shape: 'spitfire' }];
+                 { n: 52, list: 'wip', name: 'Floats draft', reg: 'F-HCSF', file: 'builds/floats.json', rides: 'claude/cessna-final' }];
   const CANDS = [{ file: 'c.json', name: 'Cand C', note: 'a note', tip: 't' }];
   const FICHES = { 'design:cub': { name: 'Piper Cub', data: { seats: 2, gear: 'taildragger', dims: { span: 10.7 }, specs: { engine: 'Continental A-65', empty: 354.8, TORun: 157 } } }, 'list:7': { name: 'Rufus', data: {} } };
   const W = {
@@ -159,14 +159,17 @@ async function flow(fleetSrc) {
   F._query('');
   // ---- All planes ----
   F._tab('all'); await tick(); await tick();
-  t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Spitfire,Cand C', "All planes in the list's class order, the candidates last: " + names());
+  t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Floats draft,Cand C', "All planes in the list's class order, the candidates last: " + names());
   const H = F._html();
   t(H.indexOf('>Reproductions<') >= 0 && H.indexOf('>Reproductions<') < H.indexOf('>Story<') && H.indexOf('>Originals<') < H.indexOf('Candidates: built here, not yet certified'), 'the class headings, in order');
   t(/#1</.test(tile('list:1')) && /F-BCUB/.test(tile('list:1')) && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')), 'a list tile: its number, its registration, its picture');
   t(!calls.listed.length && !calls.cand.length, 'nothing loaded before Load');
-  t(/flBlocked/.test(tile('list:55')) && /No card yet - a shape only, not openable/.test(tile('list:55')) && /data-a="load" disabled/.test(tile('list:55')), 'a shape row (no card since the archetypes retired, 24 Dec): greyed, its reason on the tile, no Load');
-  F._act('list:55', 'load'); await settle();
-  t(!calls.listed.length && F.isOpen(), 'a blocked shape row loads nothing');
+  // (the shape row that stood here, 55 Spitfire, was deleted - the user 24 Dec: "delete 55, 32 and 37, and keep 52"); a row
+  // whose file rides an unlanded branch (WS-498, the dev's list: 52) is greyed, its branch named, no Load
+  t(/flBlocked/.test(tile('list:52')) && /Waits on branch claude\/cessna-final: its file has not landed/.test(tile('list:52')) && /data-a="load" disabled/.test(tile('list:52')), 'a row riding a branch: greyed, its branch on the tile, no Load');
+  t(!/shape only/.test(F._html()), 'no shape row greyed any more (the last one deleted)');
+  F._act('list:52', 'load'); await settle();
+  t(!calls.listed.length && F.isOpen(), 'a blocked row loads nothing');
   F._act('list:1', 'fiche'); F._act('list:7', 'fiche');
   t(calls.show.slice(-2).join() === 'design:cub,list:7', "Fiche opens FICHE_BOARD with the list's key (the picture key, else list:N): " + calls.show.slice(-2).join());
   t(/data-a="fiche"[^>]*disabled/.test(tile('cand:c.json')), 'no baked fiche: the button is disabled');
@@ -238,7 +241,7 @@ async function flow(fleetSrc) {
     t(F._state().mode === 'new' && F._state().tab === 'all' && F._state().ui.tab === tabBefore, 'the NEW screen: the default list (tab all), the remembered tab untouched');
     t(wrap().querySelector('.flTitle').textContent === 'NEW AEROPLANE' && wrap().querySelector('.flSeg').hidden === true, 'the NEW screen: titled NEW AEROPLANE, no tabs');
     t(iD >= 0 && iD < HN.indexOf('data-k="list:1"') && /Design a new aeroplane/.test(HN) && /data-a="design"/.test(HN), 'its first tile is the design door, the list after it');
-    t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Spitfire,Cand C' && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')) && /data-a="load"/.test(tile('list:1')) && /data-a="fiche"/.test(tile('list:1')),
+    t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Floats draft,Cand C' && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')) && /data-a="load"/.test(tile('list:1')) && /data-a="fiche"/.test(tile('list:1')),
       'the whole default list drawn on it directly: pictures, Load and Fiche - no button to a list');
     const nl = calls.listed.length; F._act('list:1', 'load'); await settle();
     t(calls.listed.slice(nl).join() === '1' && !F.isOpen(), 'a Load on the NEW screen loads that plane (openListed), the screen closes');

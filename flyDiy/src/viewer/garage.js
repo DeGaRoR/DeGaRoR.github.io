@@ -847,11 +847,9 @@ function garageInit(api) {
     }
     return vehP;
   };
-  const SHAPE_WHY = 'no card yet - a shape only, not openable';   // (the Fleet greys such a row with the same words)
   const openListed = p => {
-    // a SHAPE ROW (list:55 Spitfire: `shape`, no file) has no door since the archetypes retired (the user 24 Dec: "only new
-    // plane, or pick a plane from the default list"): it stays in the list greyed (PLANE LIST: ONLY ADD) and says why
-    if (p.shape) { alert(p.name + ': ' + SHAPE_WHY); return; }
+    // (the last SHAPE ROW, 55 Spitfire - no card - was deleted with the archetypes, the user 24 Dec: "delete 55, 32 and 37,
+    // and keep 52"; GATE PLANELISTS refuses a shape row)
     if (p.stock) { loadStock(p.stock); return; }
     if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
     // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file RIDES
