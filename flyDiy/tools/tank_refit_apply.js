@@ -3,7 +3,7 @@
 //
 // Reads tools/tank_refit.js's table (--in) and the bay probe's deck-form
 // estimates (--deck: { key: { bay: { fuel } } }, from tank_bay_probe --json),
-// and rewrites the STOCK_TANKS table in tools/_cage_design.js:
+// and rewrites the STOCK_TANKS table in tools/_test_planes.js:
 //   a refitted body vessel SHIPS when its capacity meets the design's, or
 //   reaches within 15 % of what a deck-following tank could hold in that bay
 //   (new >= min(design, deck) / 1.15) - A0's split of the user's ruling
@@ -21,7 +21,7 @@ const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const T = __dirname;
-const FILE = path.join(T, '_cage_design.js');
+const FILE = path.join(T, '_test_planes.js');   // (the archetypes retired: the table moved with the test planes, T2)
 const table = JSON.parse(fs.readFileSync(opt('in'), 'utf8'));
 // --hold key[=reason],... (G1155): the reason is the report's, e.g. 'pittsAlike=flight'
 const HOLD = {};

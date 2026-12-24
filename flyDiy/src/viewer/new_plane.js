@@ -8,7 +8,7 @@
 //   1 CHOOSING COSTS NOTHING. A tile click writes one value into `choices` and redraws this panel's own DOM. No spec,
 //     no build, no shakedown, no GARAGE_SPEC call; the garage's render loop is HELD behind the opaque panel
 //     (window.FLYDIY_UI_HOLD, app.js) for as long as the panel is up.
-//   2 ONE BUILD, AT THE END. "Generate" composes the spec (NEW_PLANE_GEN.bake - the archetypes' own recipe), arms the
+//   2 ONE BUILD, AT THE END. "Generate" composes the spec (NEW_PLANE_GEN.bake - designBake, the one recipe), arms the
 //     cowl layer's birth preset, and hands the spec to GARAGE_SPEC.set: the one door a new design has ever entered by.
 //     Behind a spinner, with a yield first so the spinner paints (the user's rule: spinner + yield, never a freeze).
 //   3 A CLEAN HAND-OVER. The panel closes, the hold is released and the editor is put on its normal STRUCTURE view
@@ -23,30 +23,10 @@
 const NG = () => window.NEW_PLANE_GEN;
 const D = () => window.CAGE_DESIGN;
 const GS = () => window.GARAGE_SPEC;
-// THE REAL PLANES BEHIND THE SHAPES (PLANE-LIST Q5, the user 10 Nov: "yes"): for the 8 types that have a real plane (Cub, Jodel,
-// C172, Chinook, Tiger Moth, Stearman, Camel, the Twin-582 floatplane) the chooser's "-alike" tile opens THAT plane - its list
-// row's `alike` names the archetype - instead of a second shape; the other shapes stay starting points. The rows are the
-// garage's (GARAGE_SPEC.planeLists, async): the tile takes the plane's name and picture when they answer, and a press before
-// that waits for them. No lists (an old garage): every shape is today's
-let realMap = null;
-function loadReal() {
-  const g0 = GS();
-  realMap = null;
-  if (!g0 || typeof g0.planeLists !== 'function' || typeof g0.openListed !== 'function') { realMap = {}; return Promise.resolve(realMap); }
-  let pr; try { pr = Promise.resolve(g0.planeLists()); } catch (e) { pr = Promise.resolve([]); }
-  return pr.then(l => { const m = {}; for (const p of l || []) if (p && p.alike && p.file) m[p.alike] = p; return (realMap = m); }, () => (realMap = {}));
-}
-function realTile(b, a, real, shapeDoor) {
-  const go = m => { const p = m[a.key]; if (p) withSpinner(() => { LOG.generated++; GS().openListed(p); }); else shapeDoor(); };
-  b.addEventListener('click', () => { if (realMap) go(realMap); else real.then(m => { if (isOpen() && page === 'start') go(m); }); });
-  real.then(m => {
-    const p = m[a.key];
-    if (!p || !isOpen()) return;
-    b.dataset.real = String(p.n); b.title = '';
-    b.innerHTML = '<b>' + esc(p.name) + '</b><small>the real plane</small>';
-    { const tk = p.thumb || (p.n != null ? 'list:' + p.n : null); if (tk) { b.dataset.thumb = tk; npThumb(b); } }   // (THUMBS-KEY: the row's own baked key)
-  });
-}
+// THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
+// list. Nothing in between."): the start page offers Design a new aeroplane (+ Surprise me, random choices for the same
+// generator) and Pick from the default list (the Fleet's every-plane list). The shed's designs, the candidate pools, the
+// authored recreations, the "-alike" tiles and the door that built a shape row left with the archetypes.
 
 function svgFor(icon) {
   if (!icon) return '<svg viewBox="0 0 64 40" aria-hidden="true"></svg>';
@@ -218,7 +198,7 @@ function renderOffer(body) {
 }
 
 function renderStart(body) {
-  const g = NG(), d = D();
+  const g = NG();
   if (offer) renderOffer(body);
   let warn = '';
   try { warn = GS().name() ? '' : 'generating replaces the unsaved build on the stand'; } catch (e) {}
@@ -239,7 +219,7 @@ function renderStart(body) {
   big('Surprise me', 'a random set of working choices - you see them before anything is built', () => {
     choices = g.randomChoices((Date.now() ^ (Math.random() * 1e9)) >>> 0); page = 'summary'; render(); });
   body.appendChild(row);
-  // THE DEFAULT LIST (ARCHETYPES RETIRED, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
+  // THE DEFAULT LIST (the archetypes retired, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
   // Nothing in between."): the second entry opens the Fleet's list of every plane (fleet_screen.js, its 'all' tab: the
   // default list, each row its picture, Load and Fiche) - no shed designs, candidate pools or recreations here
   body.insertAdjacentHTML('beforeend', '<div class="npSecH">or a ready-made one</div>');
@@ -356,36 +336,7 @@ function generate() {
     }
   });
 }
-function generateCard(a) {
-  withSpinner(() => {
-    const spec = D().designBake(a.sel, a.over);
-    LOG.generated++; LOG.lastSpec = spec;
-    if (window.CAGE_COWL_FIT_NEXT) window.CAGE_COWL_FIT_NEXT();
-    GS().set(spec);
-  });
-}
 
-// THE SHAPE DOOR (PLANE-LIST Q5 + Game's FLEET, 13 Nov): a shape row (list:55 Spitfire, list:56 Skymaster) built from its archetype,
-// the authored recreations' one build - with the panel's spinner when the panel is up, else directly (GARAGE_SPEC.set, the one door
-// a design enters by). Returns null when built, else the reason it is not (blocked, or not in this build)
-// (shapeWhy: the same answer as a pure query, nothing built - the FLEET greys a shape row's tile with it)
-function shapeWhy(key) {
-  const d = D(), a = ((d && d.ARCHETYPES) || []).find(x => x.key === key);
-  if (!a) return 'not in this build';
-  return (d.archInactive ? d.archInactive(a) : null) || null;
-}
-function openShape(key) {
-  const why = shapeWhy(key);
-  if (why) return why;
-  const d = D(), a = d.ARCHETYPES.find(x => x.key === key);
-  if (isOpen()) { generateCard(a); return null; }
-  const spec = d.designBake(a.sel, a.over);
-  LOG.generated++; LOG.lastSpec = spec;
-  if (window.CAGE_COWL_FIT_NEXT) window.CAGE_COWL_FIT_NEXT();
-  GS().set(spec);
-  return null;
-}
-
-window.NEW_PLANE = { open, close, isOpen, LOG, openShape, shapeWhy, _state: () => ({ page, stepI, choices: Object.assign({}, choices), busy }),
+window.NEW_PLANE = { open, close, isOpen, LOG, _state: () => ({ page, stepI, choices: Object.assign({}, choices), busy }),
                      _pick: pick, _next: next, _skip: skip, _back: back };
 })();

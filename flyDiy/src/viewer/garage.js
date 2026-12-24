@@ -847,9 +847,11 @@ function garageInit(api) {
     }
     return vehP;
   };
+  const SHAPE_WHY = 'no card yet - a shape only, not openable';   // (the Fleet greys such a row with the same words)
   const openListed = p => {
-    // a SHAPE ROW (list:55 Spitfire, list:56 Skymaster: `shape`, no file) is built from its chooser shape (new_plane.js openShape)
-    if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
+    // a SHAPE ROW (list:55 Spitfire: `shape`, no file) has no door since the archetypes retired (the user 24 Dec: "only new
+    // plane, or pick a plane from the default list"): it stays in the list greyed (PLANE LIST: ONLY ADD) and says why
+    if (p.shape) { alert(p.name + ': ' + SHAPE_WHY); return; }
     if (p.stock) { loadStock(p.stock); return; }
     if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
     // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file RIDES
@@ -922,7 +924,7 @@ function garageInit(api) {
   // FIRST LOAD = THE PLANE LIST'S CUB (3 Dec, the user: "on first load, what's loading in the garage? Should be the Cub";
   // then "The wrong Cub is loaded by default, we need the exact one from the plane list"): a FIRST load (no working build
   // saved on this device) stands THE canon Piper Cub - the plane list's row 1 (F-BCUB), through the list's own door
-  // (openListed: the load card, the join), in the beta AND the game. G770's Cub archetype stays the synchronous boot default
+  // (openListed: the load card, the join), in the beta AND the game. G770's boot default (the same card, inlined by build.js) stands
   // (and the core's GEN_DEFAULT the rigs' and gates'), shown until the file lands. A saved working build always wins. Not on
   // a rig (webdriver / headless, or an ?intro=0 rig address): their own build is imported over a fresh profile - unless the
   // address asks for it (?firstcub=1, GATE BETA's). window.GARAGE_FIRST_CUB: the row and file it opened
@@ -1925,6 +1927,19 @@ function garageInit(api) {
       // design is a cage and nothing else; `whole` fills the rest), as a copy.
       stockSpec: n => { const st = stockByName(n);
                         return st ? JSON.parse(JSON.stringify(whole(st.spec))) : null; },
+      // THE DEFAULT LIST'S ROW n, the same way (the archetypes retired, 24 Dec: * World's parked 'list:<n>' keys, the world
+      // editor's menu, parked_cook.js): a Promise of the WHOLE spec openListed would load - the raw list's row with a file
+      // (not riding a branch, not deleted), its file fetched and unwrapped, the row's `over` laid on, `whole` - as a copy,
+      // or null. It opens nothing: no loadSpec, no editor seed, no drawing
+      listSpec: n => { planeLists();
+                       return listsP.then(l => {
+                         const p = (l || []).find(q => q && q.n === +n && q.file && !q.rides && !q.deleted);
+                         if (!p || typeof fetch !== 'function') return null;
+                         return fetch(p.file.split('/').map(encodeURIComponent).join('/')).then(r => (r.ok ? r.text() : null)).then(t => {
+                           if (!t) return null;
+                           const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]);
+                           return JSON.parse(JSON.stringify(whole(g.spec))); });
+                       }).catch(() => null); },
       // PREM-S2 (G2230, GQ7): ...WEARING ITS OUTSIDE WEAR (the airframe stationed outside chalks with the flown hours:
       // playerWearSpec's copy, `finish.weather` raised, quantised - visual only), so a parked prop signed by its
       // finish shows it; `{ bare: true }` is the saved spec as it was saved
