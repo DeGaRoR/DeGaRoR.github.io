@@ -1,4 +1,4 @@
-RUNNING
+DONE
 REDS FULL TIP 3 (job reds-fulltip-3) on 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, its brutus-1 (built) commit), NO build (the core as committed); list fulltip/reds-fulltip-3.txt
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
@@ -175,3 +175,5 @@ FAIL rows, word for word (per gate):
   (no line starting FAIL in its block; see the log)
 
 counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 104 / FAIL 10 / NO VERDICT 0
+
+REDS FULL TIP 3 DONE  PASS 104 / FAIL 10 / NO VERDICT 0
