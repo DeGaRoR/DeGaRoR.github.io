@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T21:24:52Z
+2026-12-24T21:28:33Z
 RUNNING: t2-joint-2 since 20:06Z (* Garage with * World)
-QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates / 532 jobs incl. page gates, est ~13.6 h; 10/532 at 21:52Z helper clock) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) / 5 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 6 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 7 WORKER-4 next (if helpers still not started): deform-sz2core M (~13.6 h), then phys-stabtie-1 / 8 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2)
+QUEUE PLACES: 1 WORKER-4: t2-joint-2 (* Garage with * World: 29 gates + UISMOKE, branch 187143573 vs base fd1af7502, built) since 19:47Z / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates / 3 jobs incl. page gates, est ~13.6 h; 10/532 at 21:52Z helper clock) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: flr-b2 (Pilot: BASE 3456d75df vs F 77c44c164, 10 gates --jobs=2, then APSMOOTH --jobs=1 on both) then b3trio-1 (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) / 6 helper 23: deform-sz2core M (4d0145d13 full core --jobs=2, built) / 7 helper 26: phys-stabtie-1 (A0 Assist: 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, built) / 8 WORKER-4 next (if helpers still not started): deform-sz2core M (~13.6 h), then phys-stabtie-1 / 9 WORKER-4 then: gliders-mw1 (* Game: MONOWHEEL,TAILWHEEL at b66be60a2)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- wxwarm-5 DONE (helper 20, efcf66840): f1d8edc79 END 1: FRAMECOST FAIL (11), ROUNDTRIP PASS, MICRO PASS; the 11 rows are all among stone-park-1 m's 17 (brutus 6a2fe4595); fcmaster-1 running 14:12Z
 - fcmaster-1 DONE (helper 20, ab7eec109): master 9bc7a13a5 FRAMECOST FAIL (15), END 1. vs wxwarm-5's 11: red on both 9 by name (values differ), only on wxwarm-5: cub+cessna compile/three.frustumTests (11006 -> 11231), only on master: 6 (firstFrame draws/frustum x2 planes, cessna landing gl.calls, cessna restore updateMatrixWorld)
 - planes-dc3fl-1 DONE (helper 8, c4710e11b): DC-3 on EDO 78-28000 A df5e50ba9 vs B 6f3555491: cabin keys, tail hX/vX/Sh, body L identical; tail arm 10.667 -> 10.590; mass 13057.6 -> 13129.1; CG x 4.628 -> 4.705; SM 0.157 -> 0.138; step-CG 0.642 / 0.641; fusCdAAft 2.799 -> 3.548 (+27 %), body vol +7.6 %, swet/drag.body +5.3 %. Traces same to 20 s (on the step ~29.6 kt), then B accelerates slower (20-30 s 0.281 vs 0.181 m/s2), A lifts off 54.08 s 76.3 kt, B top 46.8 kt, pilot rejects at 42.6 s. B: FLOATSCLASSIC PASS, -WATER FAIL (NO lift-off in 75 s)
 - wxwarm-6 DONE (helper 20, 285eb5c89): 1ecd0440e HONESTY PASS, MICRO PASS, END 0
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - flr-b2 PART 1 DONE (helper 20, 8710f4de6, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; same verdicts; PILOTMATRIX F 'FAIL (3 regressed)' vs BASE 'FAIL (6 regressed)'; APSMOOTH part 2 running
 - 21:21Z neither claimed (sz2core M; phys-stabtie-1); both asked again. Fallback after t2-joint-2: M, then phys-stabtie-1, then gliders-mw1 on WORKER-4. F partial pushed f848ea94e
 - deform-sz2core F: the core tier with no --only is 481 gates / 532 jobs, INCLUDING page gates (Deform's note said node-only; the literal command wins, noted), est ~13.6 h per side; 2 OOM kills so far (node 9.6 GB, chrome renderer 5.4 GB) -> uncapped reruns at the end
+- b3trio-1 (* Pilot ~21:30Z): P side only, A 2ae6f0be1 (7 gates), C 670f59780 (10), B 3fc6b50ed (7 + _ws109_check.js --selftest); queued on helper 20 after flr-b2
