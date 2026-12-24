@@ -48,6 +48,7 @@ const path = require('path');
 // CHINOOK, PA18, C172M, MODEL, CTRL, XCTY/2/3/4/5 — went with the fiches.)
 const GATES = [
   { id: 'COVERIDLE', file: '_coveridle_check.js', tier: 'core' },
+  { id: 'EDITFAST', file: '_editfast_check.js', tier: 'core' },   // EDIT-FAST (23 Dec): no flight-screen layout in the shed; the station buckets in place, switchable, self-checking
   { id: 'NIGHTVISIBILITY', file: '_nightvisibility_check.js', tier: 'core' },
   { id: 'NIGHTEXPOSURE', file: '_nightexposure_check.js', tier: 'core' },
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
@@ -876,6 +877,7 @@ const GATES = [
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
   // among them (a row that turns the sit: the Cub's tank, the limbs) - _instant_rel_check.js
   // (A0, 23 Nov: 1 405 s alone was the battery's longest chunk - one aeroplane a shard: the DC-3 ~7 min, the Petrel ~13, the Cub ~4)
+  { id: 'EDITFASTEQ', file: '_editfast_eq_check.js', tier: 'full', shards: 4, shardAlone: true, wall: 1500 },   // EDIT-FAST (23 Dec): the station buckets answer as the full walks, bit for bit, on 40 sliders of each of four aeroplanes (--all: every slider); shardAlone (24 Dec): one aeroplane a shard, each with its own timeout - the four in one --jobs=1 process were cut at 1800 s (DC-3 alone ~1130 s)
   { id: 'INSTANTREL', file: '_instant_rel_check.js', tier: 'full', shards: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 12.2 min after reds-17 a core run for a narrow check; the nightly --all runs it
   // PERF-SLIDERS: A DERIVED READ GIVES THE AEROPLANE THE RAW READ GAVE (CAGE_CHAIN.derived: the dash's gear selector asks
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
