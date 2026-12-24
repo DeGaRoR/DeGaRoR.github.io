@@ -36,3 +36,34 @@ tail w5 on : w5 stand (TERRAIN MATCH row): n 1168 p95 2.72 worst 4.0
 tail w5 off: w5 stand (TERRAIN MATCH row): n 1168 p95 3.57 worst 12.3
 tail w8 on : w8 stand (TERRAIN MATCH row): n 1155 p95 2.72 worst 4.8
 tail w8 off: w8 stand (TERRAIN MATCH row): n 1155 p95 10.17 worst 39.7
+
+=== ADDENDUM: TERRAINMATCH on 0ef223e53ca938e84970afcda25e0c7e9cd85a3e (eef30c6a + RIG SPEC check) ===
+GATE TERRAINMATCH: FAIL
+
+FAIL rows:
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+
+Against the eef30c6a run: the 16 FAIL rows are word for word the same; no FAIL row is new or gone.
+New rows (all ok):
+  ok   ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+  ok   render_premises polySpec: its keys read  (cls seed shoulderW lift res yaw sinkD0 refine local liftCut)
+  ok   tools/ground_drawn.js: polyGeometry gets every key of the game's polySpec (liftCut included)  (cls seed shoulderW heightAt lift res yaw sinkD0 liftAt refine local liftCut)
+  ok   tools/ground_drawn.js: its liftCut is the record's park flag, as the game's
+  ok   tools/ground_surface.js: polyGeometry gets every key of the game's polySpec (liftCut included)  (cls seed shoulderW heightAt lift res yaw sinkD0 liftCut; skipped by RIG_SKIP: refine local)
+  ok   tools/ground_surface.js: its liftCut is the record's park flag, as the game's
+  ok   the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (14 parks: zp_w5~d zp_w6~d zp_w8~d zp_w9~d zp_w12~d zp_w13~d zp_w14~d zp_w15~d zp_w16~d zp_w17~d zp_w18~d zp_w21~d zp_w23~d zp_w24~d)

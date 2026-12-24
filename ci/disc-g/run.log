@@ -10,3 +10,4 @@ step4 exit=1
 step5 exit=0
 ALLDONE
 note: step4 exit=1 is TERRAINMATCH's FAIL verdict (all 7 gates printed GATE lines), not a crash
+addendum: fresh worktree at 0ef223e53ca938e84970afcda25e0c7e9cd85a3e; build exit=0; TERRAINMATCH --jobs=1 exit=1 (FAIL verdict) -> terrainmatch_0ef223.log

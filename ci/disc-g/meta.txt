@@ -1,1 +1,2 @@
 sha: eef30c6a7c41954629bdf05f180ba30f62963034
+addendum sha: 0ef223e53ca938e84970afcda25e0c7e9cd85a3e (TERRAINMATCH only, terrainmatch_0ef223.log)
