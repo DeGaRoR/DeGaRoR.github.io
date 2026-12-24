@@ -1,0 +1,8 @@
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  FAIL index.html grew 0.59 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.80d05e70.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL jpgNormal: media/tex/ground has 65 (allowed 64) - a normal map stored as JPEG: media_lib's `normal` role writes WebP
+  FAIL mats: src/viewer/ground_v2.js has 1 (allowed 0) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cw_scoop2On cw_scoop2Rev cw_scoop2Z cw_scoop2Y cw_scoop2Depth cw_scoop2Len cw_scoop2W cw_scoop2H cw_scoop2Hold cw_scoop2TaperH cw_scoop2TaperW cw_scoop2Sq cw_scoop2Ap cw_scoop2Follow cw_scoop2Rake cw_scoop2LipH cw_scoop2LipDepth cw_scoop2Duct
+  FAIL selecting the root does not show every row the editor renders — 1766 vs 1784
