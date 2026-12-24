@@ -1,4 +1,18 @@
-RUNNING: 2 of 13 lines done; so far PASS 0 / FAIL 0 / NO VERDICT 0
+RUNNING: 3 of 13 lines done; so far PASS 14 / FAIL 0 / NO VERDICT 0
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
+EDBUGS | line 3 | GATE EDBUGS: PASS
+BUGPILL | line 3 | GATE BUGPILL: PASS
+SKINMAT | line 3 | GATE SKINMAT: PASS
+TIPROW | line 3 | GATE TIPROW: PASS
+FARSLOTS | line 3 | GATE FARSLOTS: PASS
+FIT | line 3 | GATE FIT: PASS
+DRYHULL | line 3 | GATE DRYHULL: PASS
+DRAFTING | line 3 | GATE DRAFTING: PASS
+SPITFIX | line 3 | GATE SPITFIX: PASS
+IDLEPROP | line 3 | GATE IDLEPROP: PASS
+NAMES | line 3 | GATE NAMES: PASS
+WORLD | line 3 | GATE WORLD: PASS
+INTROSTATE | line 3 | GATE INTROSTATE: PASS
+EVENWAIT | line 3 | GATE EVENWAIT: PASS
