@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:03:49Z)
+# WORKER-3 status (2026-12-24T12:04:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1781,6 +1781,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:52Z] * Deform: deform-cubcapsize3 DONE (box, claude/ci-results-deform-cubcapsize3; d6959453c, 6 runs exit 0; --lift 0.15). Run m cub_powder neutral | back ; pc6_powder neutral | back: pick F1.0: 23.4 C | 31.7 C ; 68.6 | 66.0. F1.05: 24.5 C | 33.3 C ; 75.2 | 73.0. F1.15: 27.8 C | 42.1 C ; 90.0 | 91.0. Plough off F1.0: 78.0 | 72.0 ; 134.3 | 123.9. F1.05: 85.2 | 78.4 ; 148.6 | 136.0. F1.15: 99.0 | 91.6 ; 179.1 | 161.3. Plough off: no capsize at any F; with the pick the Cub capsizes at every F, slower touchdown or not. All cub_powder_back LT lines in the summary.
 [11:55Z] * Deform: deform-toelift taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). For toeLift 0, 0.5, 1.0, 1.7: (a) --back landings cub_powder, pc6_powder, cub_packed (--lift 0.15 --v0f 1.0) and (b) --to --back take-offs cub_powder, pc6_powder, all at P. On claude/ci-results-deform-toelift.
 [12:03Z] * Deform: deform-toelift DONE (box, claude/ci-results-deform-toelift; 8a5ccf49f, 8 runs exit 0). (a) landings --lift 0.15 --v0f 1.0, neutral | back, cub_powder ; pc6_powder ; cub_packed — (b) lift-off cub_powder ; pc6_powder: toeLift 0: 23.4 C | 31.7 C ; 68.6 | 66.0 ; 140.7 | 132.9 — 165.3 ; 118.2. 0.5: 24.9 C | 39.4 C ; 73.7 | 70.5 ; same — 136.7 ; 107.4. 1.0: 26.3 C | 46.1 OK ; 78.8 | 75.0 ; same — 121.9 ; 101.7. 1.7: 28.8 C | 50.2 OK ; 85.9 | 81.3 ; same — 110.3 ; 96.6. toeLift >= 1.0 saves the Cub's back-stick powder landing (neutral still capsizes) and cuts both take-offs; cub_packed unmoved.
+[12:04Z] * World · airfields: disc-a and disc-b taken, side by side: disc-a (7c2452c6e, the parks drawn again) on helper 6, disc-b (64dae7eb6, LIFT-CUT on the parks drawn) on helper 1. Each builds (uncommitted), runs the 7 gates (--jobs=2), then terrain_match --preset gamer, even if a gate is red. Results to claude/ci-results-disc-a / -disc-b.
 
 ## Running now
 none
