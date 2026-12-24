@@ -6339,7 +6339,10 @@ function makePilot(sim, def, world, opts) {
         }
         if (onG > 0) {
           go('ROLLOUT'); bounceT = 0; bounceOn = false;
-          SV.gHand = Number.isFinite(c.dr) ? c.dr : 0;   // FLARE-RISE 5: the air's rudder, handed to the ground's heading law (39b groundSteer)
+          // FLARE-RISE 5: the decrab's rudder - the crosswind's - handed to the ground's heading law (39b groundSteer). Only the
+          // decrab's: any other rudder at the touch holds no wind (flare-2's WS109 4, the Expert Jodel's hop into Mountainside's
+          // 31 % on the push's power: whatever rudder the hop held, handed on, tipped it into a 37 deg swing and a park 78 m short)
+          if (AF.lat === 'DECRAB' && Number.isFinite(c.dr)) SV.gHand = c.dr;
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
