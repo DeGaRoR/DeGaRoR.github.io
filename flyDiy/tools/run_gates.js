@@ -1066,6 +1066,10 @@ const GATES = [
   // the fetch path and the Blob's glue; the transport, the pose age and the dilation printed; G1365: the page's freeze
   // HOLDS the flight (60 s on a fake clock, 1.5 s on the real thread) and it goes on from there; ~60 s
   { id: 'SIMWORKER', file: '_simworker_check.js', tier: 'core', wall: 70 },
+  // PHYS2-SNAP (Perf Lead 23 Dec): the pilot's paths (ap.intent's air path and taxi path) go to the page once - sim_host.js sends
+  // SIM_HOST_SAME while the pilot holds the object it sent, sim_view.js puts its copy back; every snapshot of the Cub's and the
+  // DC-3's circuits, a taxi, a reset and a new view: the view's ap.intent equals the full copy as cloned (same keys, order, numbers by Object.is); ~2 min
+  { id: 'SNAPSAME', file: '_snapsame_check.js', tier: 'core', wall: 90 },
   // G2920 (GARAGE-SHEET): the performance sheet (genShakedown) on bench_worker.js's thread - the Blob's source in a real
   // thread answers the main thread's sheet TO THE BIT for the validated five + the metal Cessna + two synthetic builds
   // (and the design strip's ledger sheet); sheet_link.js on a fake clock (a 10-tick drag runs ONE sheet, a newer

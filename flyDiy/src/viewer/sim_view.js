@@ -39,6 +39,10 @@
 // ============================================================
 
 const SIM_VIEW_LEVERS = ['thr', 'de', 'da', 'dr', 'brake', 'flap'];
+// PHYS2-SNAP (sim_host.js SIM_HOST_SAME, the same string - GATE SNAPSAME reads both): a pilot's path the host sent before stands
+// in its place in ap.intent; the view puts its copy of the last one back (the key keeps its place)
+const SIM_VIEW_SAME = 'sim:same';
+const SIM_VIEW_SAME_KEYS = ['path', 'taxi'];
 
 function simViewDefSig(def) {
   const a = new Float64Array(def.nodes.length * 4);
@@ -139,6 +143,7 @@ function simViewWetCarry(W0, W1) {
 function makeSimView(def, opts) {
   const R = opts.ready, S = R.slots, n = def.nodes.length, N3 = n * 3;
   const post = opts.post || (() => false);
+  const heldPath = { path: null, taxi: null };   // PHYS2-SNAP: the last copy of each of the intent's paths the host sent
   const now = opts.now || (() => performance.timeOrigin + performance.now());
   // G1100 (POSE-SMOOTH): THE RING AND ITS DELAY. The page drew T - 1 step between the TWO newest snapshots, T mapped to
   // sim time through the moment the newest was PUBLISHED. On the box (tools/eye_judder.js, the Cub at 60 fps) the drawn
@@ -347,6 +352,11 @@ function makeSimView(def, opts) {
       // frames) is carried onto the newer record of the same group, so an entry's splash is never dropped
       view.wet = simViewWetCarry(view.wet, M.wet || null);
       if (M.apNew) view.ap = {};             // G820 (C1c): a new pilot (Fly on, the skip) - no field of the last one kept
+      const IT = M.ap && M.ap.intent;        // PHYS2-SNAP: the intent's paths the host sent before, put back
+      if (IT && typeof IT === 'object') for (const k of SIM_VIEW_SAME_KEYS) {
+        const x = IT[k];
+        if (x === SIM_VIEW_SAME) IT[k] = heldPath[k]; else if (x !== null && typeof x === 'object') heldPath[k] = x;
+      }
       if (M.ap) for (const k of Object.keys(M.ap)) view.ap[k] = M.ap[k];
       if (M.ctl) {
         for (const k of SIM_VIEW_LEVERS) if (!(ctlPatch && k in ctlPatch) && M.ctl[k] !== undefined) lever[k] = M.ctl[k];
@@ -419,4 +429,4 @@ function makeSimView(def, opts) {
 }
 
 if (typeof window !== 'undefined') window.SIM_VIEW = { make: makeSimView, defSig: simViewDefSig, dmgState: simViewDmgState, dmgApply: simViewDmgApply };
-if (typeof module !== 'undefined' && module.exports) module.exports = { makeSimView, simViewWetCarry, simViewDefSig, SIM_VIEW_LEVERS, simViewDmgState, simViewDmgApply };
+if (typeof module !== 'undefined' && module.exports) module.exports = { SIM_VIEW_SAME, SIM_VIEW_SAME_KEYS, makeSimView, simViewWetCarry, simViewDefSig, SIM_VIEW_LEVERS, simViewDmgState, simViewDmgApply };

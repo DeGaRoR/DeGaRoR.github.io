@@ -350,7 +350,8 @@ const SIM_LINK = (() => {
       const m = { cmd: 'init', spec: S.genSpec ? JSON.parse(JSON.stringify(S.genSpec)) : null, place,
                   pilot: { kind: S.pilotChoice || 'auto', profile: S.pilotProfile || undefined, shakedown: shake, nav: true }, withV: true, day: world.day ? world.day.spec() : null, ground: world.groundForce || null, ladder: typeof GROUND_WX !== 'undefined' ? GROUND_WX.ladder() : null,
                   damage: typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : null,   // G1898: the page's ?damage
-                  aeroStep: typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : null };   // AEROSTEP: the page's dev ?aerostep
+                  aeroStep: typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : null,   // AEROSTEP: the page's dev ?aerostep
+                  phys2: typeof FLYDIY_PHYS2 === 'boolean' ? FLYDIY_PHYS2 : null };         // PHYS2: the page's ?phys2=0 (the A/B)
       // G2400 (FREIGHT-STRAP): the load the page's sim carries (sim.setFreight at the roll-out), flown there too; absent
       // with none (the init message as it always was)
       { const frl = typeof S.sim.freight === 'function' ? S.sim.freight() : null; if (frl) { m.freight = frl; flight.freight = frl; } }
@@ -748,7 +749,8 @@ const SIM_LINK = (() => {
     }
     const api = {
       frame, idle, warm, shed, prewarm, leg, dest, route, perf, card, place, accept,
-      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch } : null,
+      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch,
+                                                                   phys2: flight.ready && typeof flight.ready.phys2 === 'boolean' ? flight.ready.phys2 : null } : null,   // PHYS2: the worker's own word (the A/B's check)
                                            view: flight && flight.view ? flight.view.state() : null,
                                            ring: flight && flight.view && flight.view.delay ? flight.view.delay() : null }),   // G1100: the view's ring and delay
       live: () => !!(flight && flight.live),
