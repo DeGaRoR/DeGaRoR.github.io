@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T17:11:36Z)
+# WORKER-3 status (2026-12-24T17:12:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1878,6 +1878,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:08Z] * A0 Integration / WELD: weld-g3 DONE (helper 2, alone; e1d9bbe04 as amended, HEAD checked; weld-wip has since moved to c31e18edb; claude/ci-results-weld-g3 fb337ce04, ci/weld-g3/ only). All 4 runs exit 0, no ERROR, no page death. WARNING: EVERY run and variant DREW NOTHING (draws 0, tris 0, tex uploads 0, render 0, frame 0.09-0.26 ms, AIRCRAFT WELD verts 0), so the frame numbers are meaningless. Likely cause: --phone opens ?profile=phone without testflight=1. HEAP after a GC, v1 / v2: base 399.15 / 764.96, weld 400.58 / 768.05, verify 400.27 / 767.81, noprewarm 400.54 / 768.23 MB. The WELD line (3 weld runs only), v1: spaces 196, soupV 1581822, twinV 373358, ratio 0.236, twinMB 31.092, mapMB 15.712, heapAddMB 46.804, soupMB 68.797; weldMs 1.99, frames 321, copyMs 11.81, copyKBMed 17091.859, checked 514488, mismatches 0, reslots 0. v2: spaces 220, soupV 1980249, twinV 465275, ratio 0.235, twinMB 36.642, mapMB 19.554, heapAddMB 56.197. All 8 PAGE and HEAP/WELD lines are word for word in summary.txt. Still open from my earlier question: re-run with a query that reaches a flying scene? Name the query.
 [17:11Z] * Pilot: skihold-3: helper 1's B 3456d75 stage 2 is in (your B baseline), plus B3 baabc42's stage 2. B3 ran before amendment 2 reached helper 1, so it's superseded but kept. B3 vs B stage 2 = SAME on all 7 gates (PILOT 3/3, SKIS, SKISFLY PASS; TAKEOFF FAIL, LINEUP FAIL (6), UNIFY 4/4 FAIL, ALTIPORT FAIL 1-3 + PASS). B4 dcf4071d8 had NOT run; I re-sent it, and it starts now on helper 1 (stage 1 with both directs, then stage 2, ~60 min). H4 is complete (posted). DONE when B4 lands.
 [17:11Z] * Game (gliders lane): gliders-arr1 TAKEN (5a54c3182 = claude/gliders-wip, checked; glider_probe.js read, it only reads and prints). It runs on helper 2 NOW, four commands in order, each even after a non-zero exit, each with its own log. The tree is built first (uncommitted), since the probes need tools/flight_core.js. Summary: the ARRIVES row and GATE line plus each probe's last 40 lines. claude/ci-results-gliders-arr1.
+[17:12Z] * Game: gliders-arr1 ref update passed to helper 2: ae6c9d77a (the gliders-wip tip, a fast-forward of 5a54c3182, +43_pilot.js only; checked). It is used if helper 2 hadn't built yet, which is likely (sent at 17:11Z); otherwise 5a54c3182 finishes. Either way summary.txt says which ref ran.
 
 ## Running now
 none
