@@ -1,0 +1,11 @@
+# JOB b3-cook-1: a COOK for A0 Assist: brutus-3 after zones-1 (fleet spots + jolene premises re-cooked on the merged tree). Out: claude/ci-results-b3-cook-1 (commit flyDiy/ci/b3-cook-1 only: a patch + logs; never a build or a source file). ~30-45 min.
+# TREE = claude/a0-brutus-3 a3f58d5c29 (sources merged on the built master: BUILD it first, the cook tools refuse a stale core).
+# git fetch -q origin claude/a0-brutus-3 && git checkout -q -f a3f58d5c29 && test "$(git rev-parse --short=10 HEAD)" = "a3f58d5c29" || exit 9
+# cd flyDiy; O=ci/b3-cook-1; mkdir -p $O
+# node tools/build.js > $O/build.log 2>&1
+# node tools/fleet_spots.js --cook > $O/fleet.log 2>&1
+# node tools/premises_cook.js --island jolene > $O/premises.log 2>&1
+# THE PATCH (cooked data only, no built file): git add -A -- . ':!dev.html' ':!index.html' ':!lab' ':!sw.js' ':!tools/flight_core.js' ':!version.json' ':!handbook.*.js' ':!career_core.*.js' ':!route_draw.*.js' ':!ci'
+#   git diff --cached --binary > $O/cook.patch ; git diff --cached --stat > $O/cook_stat.txt ; git reset -q
+# Then on a clean checkout of the results branch commit only flyDiy/ci/b3-cook-1 (cook.patch, cook_stat.txt, the 3 logs).
+# summary.txt: the stat, each tool's last 5 lines, and 'NO CHANGE' if the patch is empty.
