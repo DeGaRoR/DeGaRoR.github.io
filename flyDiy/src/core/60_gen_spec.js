@@ -4768,7 +4768,17 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
 //      step 7  (2026-12-22, AEROSTEP) the air's forces every 3rd substep (30_solver substep), held between: every build's
 //              flight moves a little (the structure still steps at its own bound) - a certificate of 10 is not this solver's
-const PHYSICS_V = 11;
+//  12  2026-12-25, THE PHYSICS RELEASE (A0's yes, 25 Dec): WS-516 the nose leg damped on the mass it carries (30_solver: every
+//      tricycle's roll and its certificate's drop cases); the certificate's new cases and solver (GEN_CERT_V 9: the line search
+//      and continuation, the tail gust cases 23.425 / 23.443, the tow-hook cases, the held tails); WS-524 the composite wing's
+//      shear billed as its skin (the carbon / glass builds' mass); WS-524 / WS-585 the sizing (spec.sizing, GEN_SIZE_V 3 names
+//      this number); WS-448 the fin's keel tab flown where it is drawn (Planes, lands on this bump). Every certificate key moves
+//      (GEN_CERT_V did already); a stored plaque is HELD and said 'measured under an older version' (bench f3 has no version),
+//      a factory certificate stays (procureP1Matches reads every past version); the story's Rufus is re-stamped once, at the end
+// THE RULE (A0 25 Dec): ANY CHANGE TO THE SOLVER OR THE CONTACTS (30_solver, the ground / water / gear contact, the
+// integrator) THAT MOVES A FLIGHT OR A CERTIFICATE BUMPS THIS NUMBER, in its own named commit with the list of what it
+// touches: the certificate store and the sizing stamp (66_gen_cert genCertKey / genSizeSig) can see no other sign of it
+const PHYSICS_V = 12;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
