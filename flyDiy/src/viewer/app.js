@@ -8177,7 +8177,14 @@
   function damageRekey() {
     if (!model || !craft || model.gen) return null;
     const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
-    return Promise.resolve(running).catch(() => {}).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
+    return Promise.resolve(running).catch(() => {}).then(() => { model.crashPre = null; return damageLinks(craftInWorldNow); });
+  }
+  // THE DAMAGE'S ONE PRELINK PATH (ROW 14 + WS-484, 24 Dec, DMGSKINGPU): the scuff's awake programs, then the crash's own (their keys
+  // follow its awake source). The roll-out runs it (compileCraftLinks); the settings screen in flight runs the SAME path again
+  // (damageRekey, model.crashPre cleared first) - no other site links the crash's programs
+  function damageLinks(inW) {
+    return Promise.resolve().then(() => scuffPrelink(inW))
+      .then(() => crashPrelink(inW));
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
@@ -17858,8 +17865,7 @@
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000, 'craft')
       // (?latelinks=1: not at all - a measure; ?latelinks=bg: not under the boot's screen but behind the garage - lateBgArm)
       .then(() => { if (LAB.lateLinks) { LAB.lateSkipped++; return true; } if (LAB.lateBg && !lateBgRevealed()) { LAB.lateSkipped++; lateBgArm(); return true; } return false; })
-      .then(late => late ? null : Promise.resolve().then(() => scuffPrelink(inW))
-        .then(() => crashPrelink(inW)))   // ROW 14: the crash's own programs, after the scuff's (their keys follow its awake source)
+      .then(late => late ? null : damageLinks(inW))   // ROW 14: the scuff's awake programs, then the crash's own (damageLinks)
       .then(() => compileCraftShed());
   }
   // the craft's programs STARTED, not awaited: the one loading's 'spec' fires it (the model it flies is built there); the
