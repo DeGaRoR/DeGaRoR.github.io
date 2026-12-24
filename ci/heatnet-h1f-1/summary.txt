@@ -3,8 +3,8 @@ RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engine
 COUNTS: PASS 435, FAIL 46, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == card vs master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (committed build, worktree wtm, HEAD checked), every card FAIL gate, same flags (--no-build --jobs=2)
-   row tags: NEW = on the card only; same = same row on master (word for word); same~ = same row, only numbers differ; only on master = red on master, not on the card
-   rows: 0 NEW, 164 same, 2 same~, 1 only on master; gates: same 11 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE); NEW+same 1 (TOW)
+   row tags: NEW = on the card only; same = same row on master (word for word); same~ = same row, only numbers or hashes differ; only on master = red on master, not on the card
+   rows: 11 NEW, 280 same, 6 same~, 3 only on master; gates: same 40 (TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE UISMOKE-PHONEFLY BOOTLIFT TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST REALREFS CONTACT TERRAINMATCH INSTANT DERIVED DESIGNCHECK DESIGNSIM JOINPARITY OPENORDER ARCHETYPES PILOTMATRIX APSMOOTH OBSTACLE MICRO MISSIONFEAS WINGFLEX ENGCONFIG); same +only-on-master 2 (TOW ROUNDTRIP); NEW (master PASS) 4 (SKIS PARTS ENGUNITS WATERDAMP)
 TAKEOFF            gate: same                       card FAIL (B05) | master FAIL (M01) GATE TAKEOFF: FAIL
       same            FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 RADIALDIV          gate: same                       card FAIL (B05) | master FAIL (M01) GATE RADIALDIV: FAIL (3)
@@ -181,43 +181,176 @@ ROUTE              gate: same                       card FAIL (B08) | master FAI
       same            shard 1/3: FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
       same            shard 2/3: FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       same            shard 2/3: FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
-TOW                gate: NEW+same                   card FAIL (B08) | master FAIL (M01) shard 0/3: GATE TOW: FAIL | shard 1/3: GATE TOW: PASS | shard 2/3: GATE TOW: PASS
+TOW                gate: same +only-on-master       card FAIL (B08) | master FAIL (M01) shard 0/3: GATE TOW: FAIL | shard 1/3: GATE TOW: PASS | shard 2/3: GATE TOW: PASS
       same            shard 0/3: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
       only on master  shard 0/3: FAIL PERF     the glider's frame 3.752 ms without the line, 6.088 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
-UISMOKE-PHONEFLY   card FAIL (B09) | master: NOT RUN YET
-BOOTLIFT           card FAIL (B10) | master: NOT RUN YET
-TREECRASH          card FAIL (B11) | master: NOT RUN YET
-DMGGEAR            card FAIL (B12) | master: NOT RUN YET
-SKIS               card FAIL (B12) | master: NOT RUN YET
-SKISARDENT         card FAIL (B12) | master: NOT RUN YET
-DMGCLUSTERS        card FAIL (B13) | master: NOT RUN YET
-DMGSETTLE          card FAIL (B13) | master: NOT RUN YET
-DMGWALL            card FAIL (B14) | master: NOT RUN YET
-DMGDAMP            card FAIL (B14) | master: NOT RUN YET
-DMGTYRE            card FAIL (B14) | master: NOT RUN YET
-DMGSCAR            card FAIL (B15) | master: NOT RUN YET
-FRAMECOST          card FAIL (B16) | master: NOT RUN YET
-ROUNDTRIP          card FAIL (R-ROUNDTRIP) | master: NOT RUN YET
-REALREFS           card FAIL (B18) | master: NOT RUN YET
-CONTACT            card FAIL (B18) | master: NOT RUN YET
-TERRAINMATCH       card FAIL (B18) | master: NOT RUN YET
-INSTANT            card FAIL (B22) | master: NOT RUN YET
-DERIVED            card FAIL (B24) | master: NOT RUN YET
-DESIGNCHECK        card FAIL (B27) | master: NOT RUN YET
-DESIGNSIM          card FAIL (B27) | master: NOT RUN YET
-JOINPARITY         card FAIL (B27) | master: NOT RUN YET
-OPENORDER          card FAIL (B27) | master: NOT RUN YET
-PARTS              card FAIL (B30) | master: NOT RUN YET
-ENGUNITS           card FAIL (B30) | master: NOT RUN YET
-ARCHETYPES         card FAIL (B31) | master: NOT RUN YET
-PILOTMATRIX        card FAIL (B31) | master: NOT RUN YET
-APSMOOTH           card FAIL (B31) | master: NOT RUN YET
-OBSTACLE           card FAIL (B34) | master: NOT RUN YET
-WATERDAMP          card FAIL (B36) | master: NOT RUN YET
-MICRO              card FAIL (B36) | master: NOT RUN YET
-MISSIONFEAS        card FAIL (B39) | master: NOT RUN YET
-WINGFLEX           card FAIL (B43) | master: NOT RUN YET
-ENGCONFIG          card FAIL (B43) | master: NOT RUN YET
+UISMOKE-PHONEFLY   gate: same                       card FAIL (B09) | master FAIL (M02) GATE UISMOKE: FAIL
+      same            Error: the phone test flight is not on the test field (flat true)
+BOOTLIFT           gate: same                       card FAIL (B10) | master FAIL (M02) GATE BOOTLIFT: FAIL (1)
+      same            FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+TREECRASH          gate: same                       card FAIL (B11) | master FAIL (M02) shard 0/3: GATE TREECRASH: PASS | shard 1/3: GATE TREECRASH: FAIL | shard 2/3: GATE TREECRASH: FAIL
+      same            shard 1/3: FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90
+      same            shard 1/3: FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+      same            shard 2/3: FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+DMGGEAR            gate: same                       card FAIL (B12) | master FAIL (M02) GATE DMGGEAR: FAIL
+      same            FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      same            FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      same            FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      same            FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      same            FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      same            FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+SKIS               gate: NEW (master PASS)          card FAIL (B12) | master PASS (M02) GATE SKIS: PASS
+      NEW             FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      NEW             FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      NEW             FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 0772f3fabc28, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+      NEW             FAIL bugReports/cessnaFloatsWOrks.json: def 81b8e686ae71, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+      NEW             FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def cbf5b643abce, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      NEW             FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+      NEW             FAIL builds/candidates/carbon_cub_ss.json: def 7ef1a38a5b71, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+SKISARDENT         gate: same                       card FAIL (B12) | master FAIL (M02) GATE SKISARDENT: FAIL (1)
+      same            FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+DMGCLUSTERS        gate: same                       card FAIL (B13) | master FAIL (M02) GATE DMGCLUSTERS: FAIL
+      same            FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      same            FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      same            FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0
+DMGSETTLE          gate: same                       card FAIL (B13) | master FAIL (M02) GATE DMGSETTLE: FAIL
+      same            FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      same            FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+DMGWALL            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGWALL: FAIL
+      same            FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+      same            FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+DMGDAMP            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGDAMP: FAIL (4)
+      same            FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      same            FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      same            FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      same            FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE            gate: same                       card FAIL (B14) | master FAIL (M02) GATE DMGTYRE: FAIL (5)
+      same            FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      same            FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      same            FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      same            FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      same            FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGSCAR            gate: same                       card FAIL (B15) | master FAIL (M02) GATE DMGSCAR: FAIL (2 of 111)
+      same            FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      same            FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+FRAMECOST          gate: same                       card FAIL (B16) | master FAIL (M05) GATE FRAMECOST: FAIL (15)
+      same            FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      same            FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      same            FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      same            FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      same            FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      same            FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      same            FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      same            FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      same            FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      same            FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      same            FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      same            FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      same            FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      same            FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      same            FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+ROUNDTRIP          gate: same +only-on-master       card FAIL (R-ROUNDTRIP) | master FAIL (MR-ROUNDTRIP, alone --jobs=1; first run M05: FAIL) GATE ROUNDTRIP: FAIL (5)
+      same            FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      same            FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      same            FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      same            FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      same            FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+      only on master  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      only on master  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+REALREFS           gate: same                       card FAIL (B18) | master FAIL (M05) GATE REALREFS: FAIL
+      same            FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+CONTACT            gate: same                       card FAIL (B18) | master FAIL (M05) GATE CONTACT: FAIL
+      same            FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      same            FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      same            FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      same            FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      same            FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      same            FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      same            FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+TERRAINMATCH       gate: same                       card FAIL (B18) | master FAIL (M05) GATE TERRAINMATCH: FAIL
+      same            FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      same            FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      same            FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      same            FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      same            FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      same            FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      same            FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      same            FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      same            FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      same            FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      same            FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      same            FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      same            FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      same            FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      same            FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+INSTANT            gate: same                       card FAIL (B22) | master FAIL (M03) GATE INSTANT: FAIL (4 row(s) differ)
+      same~           halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 8ba25fda4586368b vs 2cd0a1ae4a5baa20  (noise 324)  release: whole (a deformed drag)  (11.0 s)
+      same~           roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.4 s)
+      same~           noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.8 s)
+      same~           dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(
+      same            4 row(s) differ
+DERIVED            gate: same                       card FAIL (B24) | master FAIL (M04) shard 0/18: GATE DERIVED: PASS | shard 1/18: GATE DERIVED: PASS | shard 2/18: GATE DERIVED: PASS | shard 3/18: GATE DERIVED: PASS | shard 4/18: GATE DERIVED: PASS | shard 5/18: GATE DERIVED: PASS | shard 6/18: GATE DERIVED: PASS | shard 7/18: GATE DERIVED: PASS | shard 8/18: GATE DERIVED: PASS | shard 9/18: GATE DERIVED: PASS | shard 10/18: GATE DERIVED: PASS | shard 11/18: GATE DERIVED: PASS | shard 12/18: GATE DERIVED: PASS | shard 13/18: GATE DERIVED: PASS | shard 14/18: GATE DERIVED: PASS | shard 15/18: GATE DERIVED: PASS | shard 16/18: GATE DERIVED: PASS | shard 17/18: GATE DERIVED: FAIL
+      same            shard 17/18: FAIL list:106 Spitfire (WIP)
+DESIGNCHECK        gate: same                       card FAIL (B27) | master FAIL (M05) GATE DESIGNCHECK: FAIL
+      same            VALIDATED - no FAIL row
+      same            FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+      same            DESIGNCHECK: 31/32 ok, 1 FAIL
+DESIGNSIM          gate: same                       card FAIL (B27) | master FAIL (M05) GATE DESIGNSIM: FAIL
+      same            FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+      same            FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)
+      same            DESIGNCHECK: 0/2 ok, 2 FAIL
+JOINPARITY         gate: same                       card FAIL (B27) | master FAIL (M05) GATE JOINPARITY: 3 FAIL
+      same            (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+      same            FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      same            FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+      same            FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+OPENORDER          gate: same                       card FAIL (B27) | master FAIL (M05) shard 0/4: GATE OPENORDER: FAIL (2) | shard 1/4: GATE OPENORDER: FAIL (3) | shard 2/4: GATE OPENORDER: FAIL (1) | shard 3/4: GATE OPENORDER: FAIL (2)
+      same            shard 0/4: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      same            shard 0/4: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+      same            shard 1/4: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      same            shard 1/4: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+      same            shard 1/4: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+      same            shard 2/4: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+      same            shard 3/4: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+      same            shard 3/4: FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+PARTS              gate: NEW (master PASS)          card FAIL (B30) | master PASS (M05) GATE PARTS: PASS
+      NEW             FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+      NEW             FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+ENGUNITS           gate: NEW (master PASS)          card FAIL (B30) | master PASS (M05) GATE ENGUNITS: PASS
+      NEW             FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 406 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
+ARCHETYPES         gate: same                       card FAIL (B31) | master FAIL (M06) shard 0/4: GATE ARCHETYPES: PASS | shard 1/4: GATE ARCHETYPES: PASS | shard 2/4: GATE ARCHETYPES: FAIL (3) | shard 3/4: GATE ARCHETYPES: FAIL (1)
+      same            shard 2/4: FAIL   Caravan-alike: the circuit completes — null
+      same            shard 2/4: FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      same            shard 2/4: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+      same            shard 3/4: FAIL   LS4-alike: the circuit completes — capsized
+PILOTMATRIX        gate: same                       card FAIL (B31) | master FAIL (M06) GATE PILOTMATRIX: FAIL (6 regressed)
+APSMOOTH           gate: same                       card FAIL (B31) | master FAIL (M06) GATE APSMOOTH: FAIL
+      same            FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+      same            FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+      same            FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+      same            FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+      same            FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+OBSTACLE           gate: same                       card FAIL (B34) | master FAIL (M06) GATE OBSTACLE: FAIL
+      same            FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+WATERDAMP          gate: NEW (master PASS)          card FAIL (B36) | master PASS (M06) GATE WATERDAMP: PASS
+      NEW             FAIL the user's Cub: no runaway cost - the median frame sinking 5.31 ms within 2 x the floating ditch's 2.25 ms
+MICRO              gate: same                       card FAIL (B36) | master FAIL (M06) GATE MICRO: FAIL
+      same            FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w
+MISSIONFEAS        gate: same                       card FAIL (B39) | master FAIL (M06) GATE MISSIONFEAS: FAIL (2)
+      same            FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      same            FAIL 3d ...and stops on the stand  (913.4 m)
+WINGFLEX           gate: same                       card FAIL (B43) | master FAIL (M06) GATE WINGFLEX: FAIL (3)
+      same            FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+      same            FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+      same            FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+ENGCONFIG          gate: same                       card FAIL (B43) | master FAIL (M06) GATE ENGCONFIG: FAIL
+      same            FAIL  quad level: never wings-level on the downwind
+      same            FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      same            FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      same            FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+      same            FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+      same            FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+      same            FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
