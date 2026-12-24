@@ -1,0 +1,5 @@
+  builds/player/the_bee_2026-12-21.json | half tanks as loaded     | taildragger m 403 | cgX 0.714 mainX 0.405 twX 2.895 | cg-mains 0.309 tw-cg 2.181 twShare 0.124 | noseOver 18.6
+  builds/player/the_bee_2026-12-21.json | solo · full fuel         | taildragger m 414 | cgX 0.714 mainX 0.391 twX 2.881 | cg-mains 0.323 tw-cg 2.167 twShare 0.130 | noseOver 19.6
+  builds/player/the_bee_2026-12-21.json | solo · reserves          | taildragger m 395 | cgX 0.711 mainX 0.412 twX 2.902 | cg-mains 0.299 tw-cg 2.191 twShare 0.120 | noseOver 17.8
+  builds/player/the_bee_2026-12-21.json | full cabin · full fuel   | taildragger m 414 | cgX 0.714 mainX 0.391 twX 2.881 | cg-mains 0.323 tw-cg 2.167 twShare 0.130 | noseOver 19.6
+  builds/player/the_bee_2026-12-21.json | full cabin · reserves    | taildragger m 395 | cgX 0.711 mainX 0.412 twX 2.902 | cg-mains 0.299 tw-cg 2.191 twShare 0.120 | noseOver 17.8

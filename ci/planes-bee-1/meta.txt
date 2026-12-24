@@ -1,0 +1,10 @@
+job planes-bee-1
+ref dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 -> dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+start 2026-12-24T04:47:06Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-bee-1
+cmd:
+W=$PWD; O=$W/ci/planes-bee-1; mkdir -p $O; echo "RUNNING planes-bee-1 (started $(date -u +%T)): dd53e7cda built (never committed); pilot_trace default + --world jolene, then _geargap.js from 991ae3bd0 (never committed)" > $O/summary.txt; echo "LINE 1/1 start $(date -u +%T): dd53e7cda fresh detached worktree, HEAD checked, build.js (never committed); from flyDiy/: (a) pilot_trace.js the_bee, (b) the same --world jolene, each also once more with --csv for the 0.1 s trace; (c) _geargap.js from 991ae3bd0 (never committed)"; test "$(git rev-parse HEAD)" = "dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; cd flyDiy && node tools/build.js > $O/build.log 2>&1; echo "build exit $?"; F=builds/player/the_bee_2026-12-21.json; node tools/pilot_trace.js $F > $O/trace_a.log 2>&1; echo "(a) exit $?: $(grep -E '^\s+\S+ at [0-9.]+ s \(' $O/trace_a.log | tail -1)"; node tools/pilot_trace.js $F --csv $O/trace_a.csv > $O/trace_a_csv.log 2>&1; echo "(a) csv exit $?"; node tools/pilot_trace.js $F --world jolene > $O/trace_b.log 2>&1; echo "(b) exit $?: $(grep -E '^\s+\S+ at [0-9.]+ s \(' $O/trace_b.log | tail -1)"; node tools/pilot_trace.js $F --world jolene --csv $O/trace_b.csv > $O/trace_b_csv.log 2>&1; echo "(b) csv exit $?"; git show 991ae3bd0:flyDiy/tools/_geargap.js > tools/_geargap.js && node tools/_geargap.js --file=$F > $O/geargap.log 2>&1; echo "(c) exit $?"; cd $W; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 = the job's ref dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+end 2026-12-24T04:51:11Z
