@@ -1,0 +1,10 @@
+# JOB brutus1-ungf: brutus-1 with planes-genfuel-4 reverted (A0 24 Dec), card vs master BY ROW, for A0 Assist. Run from flyDiy/. Out: claude/ci-results-brutus1-ungf (commit ci/brutus1-ungf only; never commit a build or a source file). ~60-90 min.
+# CARD = claude/a0-brutus-1 9516e068ac; MASTER = 9bc7a13a5c (built as committed).
+git fetch -q origin claude/a0-brutus-1 && git checkout -q -f 9516e068ac && test "$(git rev-parse --short=10 HEAD)" = "9516e068ac" && echo "HEAD card checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/brutus1-ungf; node tools/build.js > ci/brutus1-ungf/build_card.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKISARDENT,SKIS,ENERGY,ENGCONFIG,ANGLEDLEG,JOINPARITY,PROCURE,REALBAND,CONTRACTS,FREIGHT,SNAPSHOTS,POD,TOW,COMMITHYGIENE > ci/brutus1-ungf/card.log 2>&1
+git checkout -q -f -- src tools builds index.html dev.html sw.js version.json 2>/dev/null
+# MASTER side: the card's red gates only, same command with --only=<those>.
+git checkout -q -f 9bc7a13a5c && test "$(git rev-parse --short=10 HEAD)" = "9bc7a13a5c" && echo "HEAD master checked" || { echo WRONG HEAD; exit 9; }
+# (run the card's red gates here into ci/brutus1-ungf/master.log, --no-build --jobs=2 --verbose)
+# summary.txt: card P/F per gate; for each card red gate, every FAIL row word for word marked NEW (not on master) or same; for SKISARDENT also each leg's "build", "mass", "fuelL" from its JSON lines on both sides.
