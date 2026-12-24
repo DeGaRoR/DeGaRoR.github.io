@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T16:03:02Z (UTC)
+- updated: 2026-12-24T16:13:50Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (deform-sizedgates2 F here, small jobs beside it); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -44,10 +44,14 @@
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
-- planes-c337stance-1 (from * Planes; 686eb8353; the game's stance of the c337 card at 3 loadings, table.js check/compare c337, the manual's CG range in the game frame) -> claude/ci-results-planes-c337stance-1
 - planes-freight-2 (from * Planes; 100f99541 = brutus 88761dc5a + the c172f FREIGHT_CARDS line: FREIGHT measuring, SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE; and snapshots.js --write on master 9bc7a13a5, moved fields) -> claude/ci-results-planes-freight-2
 
 ## Finished
+- planes-c337stance-1 (from * Planes; 686eb8353 built; HERE 16:05-16:52Z): DONE.
+  - YES, it sits on its tail booms: at HOME (makeWorld, reset, stance(), 600 steps) every loading pitches +17.5 deg, the nose wheel 0.55 m up, resting on the mains + BMLI/BMLO/BMRI/BMRO (~3-4 % of the weight, computed). Flat to 600 steps: 5 of 6 the same; 'as loaded' stays on 3 wheels at 5.2 deg. _geargap's 150-step reading is mid-rotation.
+  - Rest-pose CG is 0.17-0.28 m AHEAD of the mains, but table.js check has the nose wheel's bottom 0.543 m below the drawing (-1.776 vs -1.233), which props the nose high.
+  - Game x = table a - 1.799: the manual's CG range is 1.466-1.682 (2800 lb) / 1.537-1.677 (4400 lb) in the game frame, mains 1.962. The card's CG is 1.684-1.790: at or aft of the manual's aft limit by 0.4-11 cm.
+  - 'table.js check c337' / 'compare c337' as written THREW (ENOENT): ran check on the card file and compare on refs/c337.json --keys c172. out: claude/ci-results-planes-c337stance-1
 - disc-e (from * World · airfields; 644b09348 built; HERE 14:17-16:02Z): DONE. reach.txt and tm_gamer.txt whole; no .bin files. Gates: 7 PASS (PAVEXACT PASS when run truly alone, after two OOM kills of its 7 GB children = NO VERDICT), TERRAINMATCH FAIL (strip p95 6.3-76.9 mm vs <= 5; wheel ground -20.1 mm; over-runs 50.6 m inside the patch; patch+pavement counts above master d1a754b94's), PREMISES SKIPPED-TIMING (an 8 s wall-clock check). out: claude/ci-results-disc-e
 - planes-snapwrite-2 (from * Planes; c6ff5cd98 built; HERE 15:34-15:50Z): DONE.
   - snapshots.js --write exit 0; the SNAPSHOTS-OF stamp is unchanged (the build files didn't move).
