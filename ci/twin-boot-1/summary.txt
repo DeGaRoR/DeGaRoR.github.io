@@ -1,1 +1,26 @@
-QUEUED on the box: starts alone when skihold-3's box half ends (boot timings want nothing beside them).
+DONE twin-boot-1: 8 BOOT lines (4 runs x v2,v1), no ERROR, no timeout, no OOM; every run exit 0
+Run order: 1 crewtex=1, 2r none, 3r crewtex=1, 4r none. Runs 2-4 first attempt never started (MODULE_NOT_FOUND, my runner's push step changed cwd); re-run at once as 2r-4r in the same order, each from the worktree root (cwd logged).
+The push hook did not block, so no hygiene override was used.
+
+== crewtex=1 (the old behaviour)
+-- run 1 (1st of 4)
+BOOT v2 crewtex=1: to BOOT gone 31.06 s | CAGE_UI.build x2 = 2780+2378 ms | char fetches 12 (12.34 MB): ch20.704853cc.gz.bin ch22.b61d157a.gz.bin ch01.7d846d5b.gz.bin Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 Ch22_1001_Diffuse.51a0df95.ktx2 Ch22_1001_Normal_ng.e5ab4a7f.ktx2 Ch22_1002_Diffuse.04dc8606.ktx2 Ch22_1002_Normal.048cc566.ktx2 Ch01_1001_Diffuse.627e3537.ktx2 Ch01_1001_Normal_ng.38950a7f.ktx2 anim_sitidle.d843fb53.gz.bin | KTX2 chars 8: Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 Ch22_1001_Diffuse.51a0df95.ktx2 Ch22_1001_Normal_ng.e5ab4a7f.ktx2 Ch22_1002_Diffuse.04dc8606.ktx2 Ch22_1002_Normal.048cc566.ktx2 Ch01_1001_Diffuse.627e3537.ktx2 Ch01_1001_Normal_ng.38950a7f.ktx2 | gedit: 1 ms [] ; 1 ms [] | PROFILE.flight true
+BOOT v1 crewtex=1: to BOOT gone 28.24 s | CAGE_UI.build x2 = 2634+2236 ms | char fetches 4 (3.66 MB): ch20.704853cc.gz.bin Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 anim_sitidle.d843fb53.gz.bin | KTX2 chars 2: Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
+-- run 3r (3rd of 4)
+BOOT v2 crewtex=1: to BOOT gone 32.44 s | CAGE_UI.build x2 = 2805+2485 ms | char fetches 12 (12.34 MB): ch20.704853cc.gz.bin ch22.b61d157a.gz.bin ch01.7d846d5b.gz.bin Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 Ch22_1001_Diffuse.51a0df95.ktx2 Ch22_1001_Normal_ng.e5ab4a7f.ktx2 Ch22_1002_Diffuse.04dc8606.ktx2 Ch22_1002_Normal.048cc566.ktx2 Ch01_1001_Diffuse.627e3537.ktx2 Ch01_1001_Normal_ng.38950a7f.ktx2 anim_sitidle.d843fb53.gz.bin | KTX2 chars 8: Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 Ch22_1001_Diffuse.51a0df95.ktx2 Ch22_1001_Normal_ng.e5ab4a7f.ktx2 Ch22_1002_Diffuse.04dc8606.ktx2 Ch22_1002_Normal.048cc566.ktx2 Ch01_1001_Diffuse.627e3537.ktx2 Ch01_1001_Normal_ng.38950a7f.ktx2 | gedit: 1 ms [] ; 1 ms [] | PROFILE.flight true
+BOOT v1 crewtex=1: to BOOT gone 24.83 s | CAGE_UI.build x2 = 1916+1707 ms | char fetches 4 (3.66 MB): ch20.704853cc.gz.bin Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 anim_sitidle.d843fb53.gz.bin | KTX2 chars 2: Ch20_1001_Diffuse.68f44cb0.ktx2 Ch20_1001_Normal_ng.e58c020f.ktx2 | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
+
+== none (the fix)
+-- run 2r (2nd of 4)
+BOOT v2 (base): to BOOT gone 30.15 s | CAGE_UI.build x2 = 2564+2279 ms | char fetches 4 (5.15 MB): ch20.704853cc.gz.bin ch22.b61d157a.gz.bin ch01.7d846d5b.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 1 ms [] | PROFILE.flight true
+BOOT v1 (base): to BOOT gone 23.62 s | CAGE_UI.build x2 = 1807+1527 ms | char fetches 2 (1.72 MB): ch20.704853cc.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
+-- run 4r (4th of 4)
+BOOT v2 (base): to BOOT gone 27.6 s | CAGE_UI.build x2 = 2434+1854 ms | char fetches 4 (5.15 MB): ch20.704853cc.gz.bin ch22.b61d157a.gz.bin ch01.7d846d5b.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 1 ms [] | PROFILE.flight true
+BOOT v1 (base): to BOOT gone 22.59 s | CAGE_UI.build x2 = 1838+1570 ms | char fetches 2 (1.72 MB): ch20.704853cc.gz.bin anim_sitidle.d843fb53.gz.bin | KTX2 chars 0:  | gedit: 1 ms [] ; 0 ms [] | PROFILE.flight true
+
+== 'to BOOT gone' seconds per variant: crewtex=1 runs 1, 3r vs none runs 2r, 4r
+v2: crewtex=1 31.06, 32.44 (mean 31.75) | none 30.15, 27.6 (mean 28.88) | none - crewtex = -2.88 s
+v1: crewtex=1 28.24, 24.83 (mean 26.54) | none 23.62, 22.59 (mean 23.11) | none - crewtex = -3.43 s
+char fetches: v2 12 (12.34 MB) -> 4 (5.15 MB); v1 4 (3.66 MB) -> 2 (1.72 MB). KTX2 chars: v2 8 -> 0, v1 2 -> 0 (see lines).
+Caveat: run 1 was the first boot after the build (cold caches); v1 in run 1 (28.24) is much slower than v1 in run 3r (24.83).
+TWINBOOT1 DONE

@@ -1,3 +1,4 @@
 sha: ec535b630574bb647259f11519992b8f65f2f5cb (claude/twinotter-perf-wip), HEAD ec535b630574bb647259f11519992b8f65f2f5cb checked; fresh detached worktree; node only, alone in the container (4 cpu, 15 GB)
 build exit 0 16:28:21
 runs 2-4 first attempt: MODULE_NOT_FOUND (helper cwd bug), re-run as 2r-4r in the same order
+build: exit 0. Push hook: did not block (no override).
