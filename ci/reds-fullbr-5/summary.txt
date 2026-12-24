@@ -104,7 +104,7 @@ ARCHETYPES FAIL  | GATE ARCHETYPES: PASS ; GATE ARCHETYPES: PASS ; GATE ARCHETYP
     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 WS087 PASS  | GATE WS087: PASS
 RECDIVERGE PASS  | GATE RECDIVERGE: PASS
-SKISEL pending (line 14)
+SKISEL PASS  | GATE SKISEL: PASS
 DERIVED (7 aeroplanes) pending
 CARDFUZZ pending (line 17)
 FETCHQUIET pending (line 17)
@@ -120,4 +120,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   TUTORFLY SKIPPED-BROWSER
   PILOTPAGE SKIPPED-BROWSER
 
-counts so far: PASS 67 / FAIL 8 / NO VERDICT 0 / SKIPPED 7
+counts so far: PASS 68 / FAIL 8 / NO VERDICT 0 / SKIPPED 7
