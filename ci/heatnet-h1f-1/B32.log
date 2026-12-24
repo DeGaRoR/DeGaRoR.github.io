@@ -1,0 +1,1 @@
+### B32 2026-12-24T07:22:35Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT
