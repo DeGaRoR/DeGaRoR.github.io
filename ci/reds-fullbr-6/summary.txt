@@ -1,0 +1,4 @@
+reds-fullbr-6 on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
+lines done: 1 of 20
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 0 / FAIL 0 / NO VERDICT 0
+
