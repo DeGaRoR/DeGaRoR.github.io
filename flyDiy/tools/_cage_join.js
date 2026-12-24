@@ -1081,6 +1081,7 @@ function cageJoinSpec(P, M, T) {
   // PHYSICS-AUDIT step 2 (2026-11-21): the tailplane's bracing, stated in both states (null at "by its skin": the merge
   // takes it off, the normaliser deletes it)
   if (P.stBrace != null) tl.brace = [null, 'wires', 'none'][Math.round(+P.stBrace)] || null;
+  if (+P.stTieK > 1) tl.tieK = +Math.min(10, +P.stTieK).toFixed(2); else delete tl.tieK;   // WS-557: the stab tip ties' stiffness
   // STABILATOR (1 Dec): the all-moving tailplane and its travel, stated in both states (null when off: the merge takes
   // a stale one off, the normaliser deletes it - 60_gen_spec GEN_STABILATOR)
   const allMove = !!Math.round(+P.stAllMove || 0);

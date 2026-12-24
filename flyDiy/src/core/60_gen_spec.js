@@ -3872,7 +3872,7 @@ function genFilletLeft(S, w) {
   if (!(r > 0) || (w && w.position === 'parasol')) return 1;
   return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
 }
-const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
+const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, stTieK: 1, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1, wgLaminar: 0,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, s2LaunchWheel: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
@@ -6693,6 +6693,8 @@ function clampSpec(spec) {
   // else, null included, is deleted: absent is the default
   if (S.bracing.wireSection !== 'streamline') delete S.bracing.wireSection;
   if (S.tail && S.tail.brace !== 'wires' && S.tail.brace !== 'none') delete S.tail.brace;
+  // WS-557: the stab's tip ties' stiffness (x1..10), absent at 1 (61_gen_frame TIEK)
+  if (S.tail && +S.tail.tieK > 1) S.tail.tieK = genClamp(+S.tail.tieK, 1, 10); else if (S.tail) delete S.tail.tieK;
   // STABILATOR (1 Dec): tail.ctl 'stabilator' and its travel (degrees, GEN_STABILATOR's ranges); anything else, null
   // included, is deleted with its travel: absent is the elevator every build before had
   if (S.tail && S.tail.ctl === 'stabilator') {
