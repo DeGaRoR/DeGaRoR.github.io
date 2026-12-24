@@ -7,3 +7,226 @@ G2 exit 0: cd flyDiy && echo "RUN B (BAKE_SETTLE=1) start $(date -u +%FT%TZ) $(d
    RUN B (BAKE_SETTLE=1) exit 1 end 2026-12-24T01:07:18Z 1798074438
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
 files: ./ (10 files, from /workspace/worker6/settle-a-files)
+
+==== GARAGE SUMMARY (settle-a) ====
+LOAD WARNING: stone-core-a (a 193-gate --jobs=2 battery for World) ran in the same container for the whole of RUN A and RUN B, and the kernel OOM-killed 3 of its node processes (about 7 GB each) during RUN A (at 23:48:37, 23:51:56 and 23:54:49Z, from dmesg). So A and B are NOT a clean timing pair; compare times with care.
+
+---- RUN A (plain): plain.log ----
+RUN A (plain) start 2026-12-23T23:02:11Z 1798066931
+RUN A (plain) exit 1 end 2026-12-24T00:09:00Z 1798070940
+wall time: 4009 s
+-- GATE lines --
+GATE STOL: PASS
+GATE STRIPSURF: PASS
+GATE LINEUP: FAIL (6)
+GATE MONOWHEEL: PASS
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE RODROW: PASS
+GATE ULTRALIGHT: PASS
+GATE ENGINELESS: PASS
+GATE WATERTANK: PASS
+GATE SAILPLANE: PASS
+GATE DEFAULT: PASS
+GATE WEIGHT: PASS
+GATE DRAG: PASS
+GATE BATTPLACE: PASS
+GATE PILLAR: PASS
+GATE INTERIORCUT: PASS
+GATE BUGBATCH: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+GATE GEOPARITY: PASS
+GATE DESIGNCHECK: FAIL
+GATE DESIGNSIM: PASS
+GATE SPECFIX: PASS
+GATE JOINPARITY: 2 FAIL
+GATE AIDS: PASS
+GATE COOL: PASS
+GATE RETRACT: PASS
+GATE PETRELTRIM: PASS
+GATE STORESPOT: PASS
+GATE POD: PASS
+GATE TANKMOUNT: PASS
+GATE DASH: PASS
+GATE GPSFACE: PASS
+-- run_gates per-gate timing table --
+STOL      PASS   406.7 s
+STRIPSURF PASS    18.6 s
+LINEUP    FAIL   411.3 s
+MONOWHEEL PASS   261.3 s
+HUB       PASS    25.8 s
+NACELLE   PASS    87.6 s
+LIGHTWING PASS   231.3 s
+RODROW    PASS   404.4 s
+ULTRALIGHT PASS   757.8 s
+ENGINELESS PASS    40.1 s
+WATERTANK PASS    46.8 s
+SAILPLANE PASS    42.7 s
+DEFAULT   PASS     7.6 s
+WEIGHT    PASS    55.3 s
+DRAG      PASS    24.3 s
+BATTPLACE PASS    29.2 s
+PILLAR    PASS   168.3 s
+INTERIORCUT PASS    35.6 s
+BUGBATCH  PASS    66.1 s
+NACLAG    PASS   118.1 s
+GEOPARITY PASS    51.3 s
+DESIGNCHECK FAIL   180.6 s
+DESIGNSIM PASS   103.3 s
+SPECFIX   PASS   183.2 s
+JOINPARITY FAIL   202.3 s
+AIDS      PASS    73.4 s
+COOL      PASS   190.0 s
+RETRACT   PASS   745.3 s
+PETRELTRIM PASS   115.2 s
+STORESPOT PASS   863.7 s
+POD       PASS   223.1 s
+TANKMOUNT PASS   505.2 s
+DASH      PASS   124.7 s
+GPSFACE   PASS   460.3 s
+
+---- RUN B (BAKE_SETTLE=1): settle.log ----
+RUN B (BAKE_SETTLE=1) start 2026-12-24T00:09:08Z 1798070948
+RUN B (BAKE_SETTLE=1) exit 1 end 2026-12-24T01:07:18Z 1798074438
+wall time: 3490 s
+-- GATE lines --
+GATE STOL: PASS
+GATE STRIPSURF: PASS
+GATE LINEUP: FAIL (6)
+GATE MONOWHEEL: PASS
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE RODROW: PASS
+GATE ULTRALIGHT: PASS
+GATE ENGINELESS: PASS
+GATE WATERTANK: PASS
+GATE SAILPLANE: PASS
+GATE DEFAULT: PASS
+GATE WEIGHT: PASS
+GATE DRAG: PASS
+GATE BATTPLACE: PASS
+GATE PILLAR: PASS
+GATE INTERIORCUT: PASS
+GATE BUGBATCH: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: FAIL
+GATE GEOPARITY: PASS
+GATE DESIGNCHECK: FAIL
+GATE DESIGNSIM: PASS
+GATE SPECFIX: PASS
+GATE JOINPARITY: 2 FAIL
+GATE AIDS: PASS
+GATE COOL: PASS
+GATE RETRACT: PASS
+GATE PETRELTRIM: PASS
+GATE STORESPOT: PASS
+GATE POD: PASS
+GATE TANKMOUNT: PASS
+GATE DASH: PASS
+GATE GPSFACE: FAIL
+-- run_gates per-gate timing table --
+STOL      PASS   345.1 s
+STRIPSURF PASS    20.5 s
+LINEUP    FAIL   455.4 s
+MONOWHEEL PASS   203.7 s
+HUB       PASS    15.1 s
+NACELLE   PASS    33.9 s
+LIGHTWING PASS   244.7 s
+RODROW    PASS   371.9 s
+ULTRALIGHT PASS   235.2 s
+ENGINELESS PASS    25.1 s
+WATERTANK PASS    47.4 s
+SAILPLANE PASS    22.7 s
+DEFAULT   PASS     8.4 s
+WEIGHT    PASS    60.1 s
+DRAG      PASS    35.5 s
+BATTPLACE PASS    34.0 s
+PILLAR    PASS   103.4 s
+INTERIORCUT PASS     5.5 s
+BUGBATCH  PASS    10.3 s
+NACLAG    FAIL   163.2 s
+GEOPARITY PASS    89.1 s
+DESIGNCHECK FAIL   192.2 s
+DESIGNSIM PASS    95.8 s
+SPECFIX   PASS   209.6 s
+JOINPARITY FAIL    60.6 s
+AIDS      PASS    93.2 s
+COOL      PASS    66.0 s
+RETRACT   PASS   593.3 s
+PETRELTRIM PASS    75.7 s
+STORESPOT PASS   965.4 s
+POD       PASS   208.3 s
+TANKMOUNT PASS   738.2 s
+DASH      PASS    90.5 s
+GPSFACE   FAIL   690.4 s
+-- SETTLE-COUNT lines --
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 11 extra builds 11
+SETTLE-COUNT bakes 6 extra builds 6
+SETTLE-COUNT bakes 3 extra builds 3
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 17 extra builds 19
+SETTLE-COUNT bakes 13 extra builds 14
+SETTLE-COUNT bakes 2 extra builds 2
+SETTLE-COUNT bakes 47 extra builds 48
+SETTLE-COUNT bakes 14 extra builds 15
+SETTLE-COUNT bakes 5 extra builds 5
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 1 extra builds 1
+SETTLE-COUNT bakes 5 extra builds 6
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 6 extra builds 6
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+SETTLE-COUNT bakes 0 extra builds 0
+
+VERDICT DIFFERENCES A vs B (gate-own lines): NACLAG and GPSFACE PASS in A and FAIL in B. LINEUP FAIL (6), DESIGNCHECK FAIL and JOINPARITY "2 FAIL" are red in both runs. The line "GATE NACLAG (G2880): ..." is a check note, not a verdict.
+
+-- every FAIL row word for word --
+[plain.log]
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+[settle.log]
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  FAIL   savannah -> da62: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   jodel -> twinBush: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   da62 -> p38: the second card's wing-mounted units were placed again in its own build - placed again [], readers ["cowl","eng"]
+  FAIL   CAUGHT: CAGE_WING_EARLY.publish stood down, the DA62-alike after the Savannah-alike stands on the old wing (the lag reproduced) - NOT CAUGHT: no difference
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 32.31 / 0.31 bytes
