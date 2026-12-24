@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T12:24:48Z (UTC)
+- updated: 2026-12-24T12:24:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-a-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T12:24:48Z dsk-a-fix: batch 2 starts
+- running: dsk-a-fix (deform-skiplough-gates part A on FIX f57a00a72)
+- last progress: 2026-12-24T12:24:57Z deform-skiplough-gates started: A-fix running; B-base sent to helper 6d
 
 ## Queue (in order)
-(queue empty: every job received so far is DONE; the last order is kept in the worker's history)
+RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master) handed to helper 6d (kit jobs-h, out claude/ci-results-deform-skiplough-gates-base), after its t2-joint. Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -126,3 +126,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 15:26Z a0-cut4-1 PAUSED at its L08 (started here 15:2xZ, after 6e did not pick it up): * Pilot's release reds pilot-bs-b bsC/bsD (2 x ~10 min) run first. Then a0-cut4-1 RESUMES from L08 (START=8, the same worktree, HEAD checked again). L08's cut log is kept as L08-cut-by-pause.log, and no verdict is taken from it. pilot-bs-b bs3/bs4 had already finished when Pilot's amendment came; their results are kept on the branch.
 - 03:31Z MEMORY: the kernel killed processes for lack of memory twice (~02:5xZ and ~03:30Z) while APSMOOTH's ~0.8 GB probes ran beside openfus's 4-5 GB gates (ROUNDTRIP, CABINFAR); at 02:5xZ three orphan probes of a stopped run (pilotreds-6-pilot) added to it. They were killed. From now on APSMOOTH does not run beside openfus: pilotreds-6-pilot runs ALONE after openfus ends (after-openfus.sh). openfus's batch 11 will be checked for a gate cut by it.
 - 03:58Z openfus1-gates-b batch 12: STRIPWORKER's two page children were SIGKILLed by the kernel for lack of memory (spawnSync has no timeout in _stripworker_check.js:310; the gate kills nothing), next to STRIPINC (5 GB) and PATCHWORKER (4.3 GB) at --jobs=2. Its 'GATE STRIPWORKER: FAIL' comes from 'CHILD load/near ended: exit code null, signal SIGKILL', not from any check row. RETRY once, alone, --jobs=1, after openfus ends (A0's default 3), with any other gate hit the same way.
+- 12:24Z note: kit commit f38b12b carries a wrong Claude-Session line (the helper's session id, not this one). It is not rewritten, since force-push is forbidden.
