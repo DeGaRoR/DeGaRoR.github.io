@@ -701,6 +701,14 @@
     // never reached the graphics menu: the GTX 660 loaded on gamer and drew nothing). The player's later choice still wins
     // G1460: the software rung starts on potato when nothing was chosen (no saved choice, no ?gfx=, no welcome pick)
     if (SOFT && !saved && !/[?&]gfx=/.test((W.location && W.location.search) || '') && !(W.WELCOME && W.WELCOME.pick)) { Object.assign(S, PRESETS.potato); S.preset = 'potato'; S.build = 'potato'; if (!S.fpsOwn) S.fps = FPS_OF('potato'); }
+    // PRESET-PICK (Perf Lead 24 Dec, the user's rule of 9 Dec: "the preset auto-picked to match the card"): nothing saved, no ?gfx=,
+    // no welcome pick, and a player's browser (not a rig, not localhost: their benches and gates start on DEFAULT as ever) -
+    // the card's own suggestion (welcome.js decide), never DEFAULT's gamer. Not saved: the next pick or the menu decides. The
+    // phone profile's preset (below) still wins; WS-455: the full game's lightest rung is 1 Laptop (potato)
+    try { const WD = W.WELCOME && W.WELCOME.decision; let sg = WD && WD.suggest;
+          if (!SOFT && !saved && sg && !W.WELCOME.RIG && !W.WELCOME.pick && !/^localhost/.test(WD.why || '') && !/[?&]gfx=/.test((W.location && W.location.search) || '')) {
+            if (sg === 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) sg = 'potato';
+            if (PRESETS[sg] && S.preset !== sg) { Object.assign(S, PRESETS[sg]); S.preset = sg; S.build = sg; if (!S.fpsOwn) S.fps = FPS_OF(sg); } } } catch (e) {}
     try { const q = /[?&]gfx=([a-z]+)/.exec((W.location && W.location.search) || ''); const want = q && q[1];
           if (want && PRESETS[want] && (S.preset !== want || S.build !== want)) { Object.assign(S, PRESETS[want]); S.preset = want; S.build = want; if (!S.fpsOwn) S.fps = FPS_OF(want); save(); } } catch (e) {}
     // G1210 (WELCOME): the welcome screen's pick (or the device gate's "try anyway": potato), taken the same way - it ran

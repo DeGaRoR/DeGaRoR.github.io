@@ -539,6 +539,34 @@ console.log('GATE GFX');
   const wq = makeWindow({}); wq.WELCOME = { pick: 'potato', RIG: false }; wq.location = { search: '?gfx=retro' };
   vm.runInNewContext(gsrc, Object.assign({ window: wq, setInterval: () => 0, clearInterval: () => {} }, wq));
   ok(wq.GFX.get().preset === 'retro', '?gfx= wins over a pick (' + wq.GFX.get().preset + ')');
+  // PRESET-PICK (Perf Lead 24 Dec, A0's go for the user's rule of 9 Dec: "the preset auto-picked to match the card"). THE CARD -> PRESET
+  // TABLE (the welcome's suggestion on a first visit, 8 GB of memory): GTX 1060 3GB / 1660 Ti -> retro, HD 620 -> laptop (taken as
+  // 1 Laptop = potato by the full game, WS-455), Iris Xe / GTX 600-900 -> potato, RTX 3060 -> current, RTX 3080 -> gamer
+  { const T = [['ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'retro'],
+      ['ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 Ti (0x00002191) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'retro'],
+      ['ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'laptop'], ['Intel(R) Iris(R) Xe Graphics', 'potato'],
+      ['NVIDIA GeForce GTX 970/PCIe/SSE2', 'potato'], ['ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'current'],
+      ['ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'gamer']];
+    const got = T.map(([g]) => D(desk(g)).suggest), want = T.map(r => r[1]);
+    ok(got.join() === want.join(), 'PRESET-PICK: the card -> preset table, as the welcome suggests it (1060 3GB, 1660 Ti, HD 620, Iris Xe, GTX 970, RTX 3060, RTX 3080)', got.join(' '));
+    // an OLD SAVE (before the welcome: no record of this card) above the card's suggestion shows the welcome once, the saved
+    // preset a button away; at or below it, or a custom mix, is adopted as before
+    const g1060 = T[0][0], sv = p => ({ 'flydiy.gfx': JSON.stringify({ preset: p, pv: 21 }) });
+    const up = D(desk(g1060), sv('gamer')), eq = D(desk(g1060), sv('retro')), lo = D(desk(g1060), sv('potato')), mix = D(desk(g1060), sv('custom')), big = D(desk(T[6][0]), sv('gamer'));
+    const seen = D(desk(g1060), Object.assign(sv('gamer'), { 'flydiy.welcome': JSON.stringify({ gpu: WL.cleanGpu(g1060), preset: 'gamer' }) }));
+    ok(up.screen === 'welcome' && up.saved === 'gamer' && up.suggest === 'retro' && !up.adopt && eq.adopt && eq.screen === 'none' && lo.adopt && mix.adopt && big.adopt && big.screen === 'none' && seen.screen === 'none',
+      'PRESET-PICK: a pre-welcome save of gamer on a 1060 shows the welcome once (retro suggested, gamer kept a click away); retro, potato, a custom mix, a 3080 on gamer and a card already seen are adopted / kept as before',
+      [up.screen, up.saved, eq.screen, lo.screen, mix.screen, big.screen, seen.screen].join(' '));
+    // ...and NOTHING chosen at all (no save, no pick, no ?gfx=) on a player's browser starts on the suggestion, not DEFAULT's gamer;
+    // a rig and localhost keep DEFAULT (the benches and gates); the full game's laptop suggestion is 1 Laptop (potato)
+    const run = (wel, search) => { const w = makeWindow({}); w.WELCOME = wel; if (search) w.location = { search };
+      vm.runInNewContext(gsrc, Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w)); return w.GFX.get().preset; };
+    const seenWhy = 'this card was seen (retro)';
+    const r = [run({ pick: null, RIG: false, decision: { suggest: 'retro', why: seenWhy } }), run({ pick: null, RIG: true, decision: { suggest: 'retro', why: 'a rig' } }),
+      run({ pick: null, RIG: false, decision: { suggest: 'retro', why: 'localhost (a rig or a dev server)' } }), run({ pick: null, RIG: false, decision: { suggest: 'laptop', why: seenWhy } }),
+      run({ pick: null, RIG: false, decision: { suggest: 'retro', why: '?gfx= chose the preset' } }, '?gfx=current'), run({ pick: 'current', RIG: false, decision: { suggest: 'retro', why: seenWhy } })];
+    ok(r.join() === ['retro', G0.get().preset, G0.get().preset, 'potato', 'current', 'current'].join(),
+      "PRESET-PICK: no choice anywhere starts on the card's suggestion (retro; laptop -> 1 Laptop); a rig and localhost keep the default (" + G0.get().preset + '); ?gfx= and a pick win', r.join(' ')); }
   ok(typeof wp.WELCOME.recheck === 'function' && typeof wp.GFX.screen.open === 'function',
     'hardware detection and the full graphics panel share the welcome settings path');
   // the page: the welcome's block right after boot.js's, ahead of the vendor; the island loader waits on it
