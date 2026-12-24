@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T18:58:27Z (UTC)
+- updated: 2026-12-24T20:14:09Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -56,9 +56,9 @@
 - gliders-gates2 B39-B51 (nine63-d never started them): HERE after reds-fulltip-5, unless nine63-d wakes first -> claude/ci-results-gliders-gates2-c
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
-- disc-f (from * World · airfields; e656fe5ae; liftcut dumps/cmp, terrain_match, _stand_tail w5/w8 on/off, 7 gates, PAVEXACT alone) -> claude/ci-results-disc-f
 
 ## Finished
+- disc-f (from * World · airfields): DROPPED at World's word (moved to WORKER-3); never started here, no branch pushed.
 - planes-c337nose-1 (from * Planes): DROPPED at Planes' word (the user cancelled all C337 work), never started, nothing pushed.
 - planes-freight-2 (from * Planes; HERE 16:13-16:34Z): DONE.
   - 1) 100f99541 built, FREIGHT measuring (FLYDIY_FREIGHT_NOCACHE=1, 'cards measured'), SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE: all PASS.
