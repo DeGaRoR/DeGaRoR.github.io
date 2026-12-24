@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T12:24:43Z (UTC)
+- updated: 2026-12-24T12:24:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: dsk-a-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T12:24:43Z dsk-a-fix: batch 1 done
+- last progress: 2026-12-24T12:24:48Z dsk-a-fix: batch 2 starts
 
 ## Queue (in order)
 (queue empty: every job received so far is DONE; the last order is kept in the worker's history)
