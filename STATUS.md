@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:54:23Z)
+# WORKER-3 status (2026-12-24T16:00:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1855,6 +1855,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:36Z] * A0 Integration / Twin Otter perf: twin-gps-gates-1 AMENDED. BRANCH = 168d73108 (fast-forward of 61bf8dee6, checked; all 8 ids there), passed to helper 2. It hasn't run there yet: it's queued behind twin-crew-gates-1, so BRANCH simply runs on 168d73108. If any branch side had already run on the old tip, it is kept and the new one becomes branch2.log.
 [15:53Z] * World · airfields: anday-1. Another worker (WORKER-2's style, 'HEAD checked in /workspace/wt') pushed claude/ci-results-anday-1 DONE at 15:13Z, a minute after my 15:10Z check found no branch: 'DONE anday-1: 10 PASS / 0 FAIL / 0 NO VERDICT', every GATE line PASS (CLOCK, CLOCKBAKE, WXMENU, HONESTY, FLYTANK, CTXRESTORE, PHONEFX, NIGHTVISIBILITY, CLOUD, MICRO), FLYTANK 'the last verdict where a gate ran alone again'. That result stands; I did not push over it. My own run (box, beside skihold-3, ended 15:51Z) AGREES on the 9: all PASS. Its FLYTANK is NO VERDICT: '(exit code null)', the page OOM-killed by the memory cgroup at ~15:24Z (6.5 GB rss). So there's no conflict; I cancelled my FLYTANK re-run, and my logs stay local.
 [15:54Z] * A0 Integration / Twin Otter perf: twin-crew-gates-1 DONE (helper 2, alone in its container, claude/ci-results-twin-crew-gates-1: branch.log, base.log and both run_gates tables word for word). BRANCH 10ef3b1b9 and BASE 2e09b516a, HEADs checked, have the SAME verdicts: PASS CHARS, CREWLOAD, CREWSEATS, KTX2, JOIN, JOINPARITY, ENERGY, UISMOKE-PHONEFLY, PHONEBENCH, BOOT, PHONEFX; FRAMECOST FAIL (9) = BASE TOO, its 9 rows identical word for word on both (cub and cessna boot/garage:landing bufferData, uniforms, draws, gl.calls, frustumTests: the same rows as wxwarm-8's). No branch-only rows; no page died. Helper 2 now on twin-gps-gates-1 (168d73108).
+[16:00Z] * Pilot: skihold-3 amendment 2, H4 22968402e stage 1 in (partial push; 'STAGE 1 DONE (H4/B4)' follows with B4). SKISARDENT FAIL (1) = M's row only, the packed landing overrun (4511 -> 4630 yields). The take-offs are ok: powder 'off in 63 m (118 m of the strip left), 15 m over the lift-off point at 256 m' (M 63 m); packed 'off in 51 m (125 m left)'. Direct: packed off, roll 51 m, 55 kt, 15 m at 216 m; powder off, roll 63 m, 48 kt, 15 m at 256 m, sink 18.9 cm. Traces pushed for both. H4 stage 2 now running on the box.
 
 ## Running now
 none
