@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 15:21Z
+# WORKER-2 status, 2026-12-24 15:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -982,6 +982,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:17 wingfence-g2 DONE (claude/ci-results-wingfence-g2): the Twin Otter's def REPEATS run to run (br1 = br2 and ba1 = ba2, byte for byte); branch vs base differs only on the Twin Otter (beams A/c/k ~2e-6 relative; mass 3801.1467 vs 3801.1565 kg, ~10 g); Cessna STOL and the Bee identical. floatkit-r7 DONE (49df32b78): COMMITHYGIENE PASS, FLOATKIT PASS, the four SAME as r6's
 - 15:20 wingfence-g3 DONE (a7c88ead9): the Twin Otter's loadBuild spec, branch vs base, differs in 4 paths only: engines[0..1].x 1.01703 vs 1.01535 and .y 2.06008 vs 2.05989 (the engines placed off the drawn wing). It ran beside rg-gates-1 for 1 min while only TREEWALK was running (FRAMECOST not yet started)
 - 15:21 twin-pose-gates-1 moved to the NEW tip 9ca7c21f4 (ff of 6a81dc17e, + the link-only pose) before it ran (so branch.log is on 9ca7c21f4; no branch2 needed); NEW twin-posewin-1 (10fcee2d8, --posewin v2,v1) queued after it, before twin-weld-1. Queue: rg-gates-1 (running) > twin-still-1 > twin-pose-gates-1 branch, base > twin-posewin-1 > twin-weld-1 > b2reds-1 BASE, R, PM
+- 15:23 wingfence-g4 (* Planes · fleet fixes: new input 88d9edf18 = the fence tip 537c28495 + the g2 files; spec and probe2 branch vs base, 5 branch gates, the wbox join probe if the spec still differs) queued after twin-still-1 (its step 3 runs gates, so not beside rg-gates-1's FRAMECOST). Note: FLYDIY_JOIN_PROBE's answer comes back as loadBuild(...).probe, so the one-liner is run printing r.probe
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
