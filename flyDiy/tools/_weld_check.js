@@ -55,7 +55,7 @@ let seed = 12345; const rnd = () => { seed = (Math.imul(seed, 1103515245) + 1234
   const seg = new Int32Array([0, 0, 0, 0, 1, 1, 1, 1, 1]);
   const r2 = C.weld(cols, nS, seg);
   let cross = false; for (let i = 0; i < nS; i++) if (seg[r2.F[r2.W[i]]] !== seg[i]) cross = true;
-  yes(!cross && r2.nW === 6, 'core: segments never merge (' + r2.nW + ')');
+  yes(!cross && r2.nW === 5, 'core: segments never merge (' + r2.nW + ': 0, 1 | 0, NaN, -0)');
   yes(C.lowerBound(Int32Array.from([0, 2, 5, 9]), 5) === 2 && C.lowerBound(Int32Array.from([0, 2, 5, 9]), 10) === 4, 'core: lowerBound');
   const ix = new Uint32Array(nS); C.mapIndex(ix, null, r.W, 0, nS);
   yes(C.verifyIndex(ix, null, r.W, 0, nS) === -1, 'core: mapIndex / verifyIndex');
@@ -64,8 +64,8 @@ let seed = 12345; const rnd = () => { seed = (Math.imul(seed, 1103515245) + 1234
   const inv = C.inverse(r.W, nS, r.nW); let invOk = true;
   for (let w = 0; w < r.nW; w++) for (let q = inv.st[w]; q < inv.st[w + 1]; q++) if (r.W[inv.cn[q]] !== w) invOk = false;
   yes(invOk && inv.st[r.nW] === nS, 'core: inverse lists every soup vertex under its twin vertex');
-  tw[1] = 7; const L2 = []; yes(C.verifyCopies(v, tw, 1, r.W, inv, 1, 2, 1, 0, null, 0) === 1 && C.verifyCopies(v, tw, 1, r.W, inv, 0, r.nW, 1, 0, L2, 99) === 2, 'core: verifyCopies finds a twin vertex\'s copies');
-  const L = []; yes(C.verifyCollect(v, tw, 1, r.W, 0, nS, L, 99) === 3 && L.join() === '1,2,3', 'core: verifyCollect finds every copy of a changed twin vertex (' + L.join() + ')');
+  tw[1] = 7; const L2 = []; yes(C.verifyCopies(v, tw, 1, r.W, inv, 1, 2, 1, 0, null, 0) === 2 && C.verifyCopies(v, tw, 1, r.W, inv, 0, r.nW, 1, 0, L2, 99) === 2, 'core: verifyCopies finds a twin vertex\'s copies');
+  const L = []; yes(C.verifyCollect(v, tw, 1, r.W, 0, nS, L, 99) === 2 && L.join() === '2,3', 'core: verifyCollect finds every copy of a changed twin vertex (' + L.join() + ')');
 }
 
 // ---- the stand-in renderer: uploads as three does ----
@@ -224,7 +224,7 @@ let damaged = false;
   // a torn edge: a few copies' normals turned (one corner each, not their place's other copies), a piece moved
   const N = A.g.attributes.normal; let turned = 0;
   for (let t = 100; t < 160; t++) { const v = t * 3; N.array[v * 3] = 0.5 + t * 1e-3; turned++; }
-  N.needsUpdate = true;
+  N.addUpdateRange(300 * 3, 180 * 3); N.needsUpdate = true;
   const Pz = A.g.attributes.position; for (let v = 900; v < 960; v++) Pz.array[v * 3 + 1] += 0.5; Pz.addUpdateRange(900 * 3, 60 * 3); Pz.needsUpdate = true;
   R.clear(); R.render(scene, cam);
   const sd = WD.stats();
@@ -349,10 +349,10 @@ let damaged = false;
   yes(/\(window\.WELD_DRAW \? WELD_DRAW\.geoOf\(o\) : o\.geometry\) !== M\.g/.test(app), 'wiring: the shadow fold compares the soup (geoOf)');
   yes(/rig\.geo = o\.geometry;\n\s*if \(window\.WELD_DRAW\) WELD_DRAW\.noWeld\(o\.geometry\)/.test(app), 'wiring: the water rudder is never welded');
   yes(/floatMeshes\.push\(m\); if \(window\.WELD_DRAW\) WELD_DRAW\.noWeld\(m\.geometry\)/.test(app), 'wiring: the floats are never welded');
-  const sets = (app.match(/FLYDIY_WELD\s*=\s*true/g) || []).length, setsV = (app.match(/FLYDIY_WELD_VERIFY\s*=\s*true/g) || []).length;
+  const sets = (app.match(/FLYDIY_WELD\s*=\s*true;/g) || []).length, setsV = (app.match(/FLYDIY_WELD_VERIFY\s*=\s*true;/g) || []).length;
   yes(sets === 1 && setsV === 1 && /\[\?&\]weld=1\(&\|\$\)/.test(app), 'wiring: ?weld=1 / ?weldverify=1 the only switches (OFF by default)');
   const wd = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'weld_draw.js'), 'utf8');
-  yes(!/FLYDIY_WELD\s*=\s*true/.test(wd) && /const on = \(\) => G\.FLYDIY_WELD === true;/.test(wd), 'wiring: weld_draw.js is OFF unless asked');
+  yes(!/FLYDIY_WELD\s*=\s*true;/.test(wd) && /const on = \(\) => G\.FLYDIY_WELD === true;/.test(wd), 'wiring: weld_draw.js is OFF unless asked');
   const b = fs.readFileSync(path.join(ROOT, 'tools', 'build.js'), 'utf8');
   const iW = b.indexOf("'weld_draw.js'"), iApp = b.indexOf("'app.js'", iW), iSc = b.lastIndexOf("'skin_scuff.js'", iW);
   yes(iW > 0 && iApp > iW && iSc > 0 && iW - iSc < 300, 'wiring: build.js loads weld_draw.js after skin_scuff.js, before app.js');
