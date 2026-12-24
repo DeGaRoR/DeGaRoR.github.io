@@ -34,6 +34,12 @@ var DAY_CLOCK = (function () {
     oatC: 16, qnhPa: 102100, dewC: 7, diurnalC: null, lapse: 'mixed', mixH: 100,
     inversion: null, storm: null, plan: null, fogHold: null, fogWhere: null, rain: null, auroraKp: null,
   };
+  // ANALYTIC-DAY (A0 24 Dec, brutus-1 - the Lab test flight's sky blown white under the showcase evening's low sun): the ANALYTIC
+  // worlds (?world=none, the test field: the Lab's and the phone's test flight, the phone garage) boot at a DAY hour on the game's date
+  // unless the URL sets the day, and the conditions' showcase row says that hour. Their day is not saved: an hour set there never
+  // becomes the island's. The analytic worlds' own low-sun sky is its own item
+  const ANALYTIC_HOURS = 17;
+  const analytic = () => !!W && (W.FLYDIY_WORLD === 'none' || W.FLYDIY_WORLD === 'testfield');
   const RATES = [0, 1, 10, 60, 600];
   const PRESETS = ['dawn', 'morning', 'noon', 'afternoon', 'golden', 'sunset', 'dusk', 'night'];
   let world = null, day = null, sinceSave = 0;
@@ -63,7 +69,7 @@ var DAY_CLOCK = (function () {
   // (G2650) in the career the instant is the document's: the pref keeps the sandbox's own date / hour / rate
   // (written back as they were) and the career's instant goes to the page (careerHook.put)
   const fin = (v, w) => (typeof jsonFinite === 'function' ? jsonFinite(v, w) : JSON.stringify(v));
-  const save = () => { if (!day) return; try { const sp = day.spec(), keep = careerHook ? (read() || {}) : null;
+  const save = () => { if (!day || (analytic() && !careerHook)) return; try { const sp = day.spec(), keep = careerHook ? (read() || {}) : null;
     if (careerHook) try { careerHook.put({ date: day.date, utc: day.utc }); } catch (e) {}
     const j = fin({ date: keep ? keep.date : day.date, utc: keep ? keep.utc : Math.round(day.utc), rate: keep ? keep.rate : day.rate,
     // (WEATHER-SEASON) the DECLARED decks, never the getters: under the career's plan those are the plan's, and the pref
@@ -172,6 +178,10 @@ var DAY_CLOCK = (function () {
       else w.setDay({ cloudSeed: GAME_DAY.cloudSeed, turbidity: GAME_DAY.turbidity });   // not player-saved: the game's air and sky seed always
       if (url) { if (url.preset) api.preset(url.preset); else w.setDay(url); }
       else if (pref && pref.date) w.setDay({ date: pref.date, utc: pref.utc, rate: pref.rate != null ? pref.rate : 1 });
+      if (!url && analytic()) {   // ANALYTIC-DAY: a day hour, and the showcase row says it
+        w.setDay({ date: GAME_DAY.date, localHours: ANALYTIC_HOURS, rate: 1 });
+        try { const o = document.querySelector('#selCond option[value="showcase"]'); if (o) o.textContent = o.textContent.replace(/\bevening\b/, 'afternoon').replace(/\b\d\d:\d\d\b/, String(ANALYTIC_HOURS).padStart(2, '0') + ':00'); } catch (e) {}
+      }
       // the saved weather comes back with the day (a ?cloud= on the URL, below, wins over it)
       if (pref && pref.cloudCover != null) w.setDay({ cloudCover: pref.cloudCover, cloudType: pref.cloudType || 'cu', cloudUpper: Array.isArray(pref.cloudUpper) ? pref.cloudUpper : null });
       // ...and so does the WEATHER (CLIMATE K2): the wind, the air, the column, a front. Only the
