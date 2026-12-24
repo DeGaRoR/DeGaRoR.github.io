@@ -1,0 +1,24 @@
+job: stone-park-1 (both sides)   helper 9   out: claude/ci-results-stone-park-1 (claim f6345a7e9 "CLAIMED by helper 9 2026-12-24T10:31:16Z", from origin/master)
+b = 72ec917643f05f9f02bed4605baada40809ddb6e (claude/stone-park-1)   git rev-parse HEAD: 72ec917643f05f9f02bed4605baada40809ddb6e   is-shallow: false
+m = 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d (claude/a0-brutus-1 tip, b's parent: git log -1 --format=%P b = 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d)   git rev-parse HEAD: 6a2fe45951a7ed533ad0e9cdeb2afb8655f4739d   is-shallow: false
+trees: two detached worktrees of one fresh full-history clone (git clone --filter=blob:none). Builds never committed. Sides run one after the other (b then m), alone, detached.
+UTC and exits (also times.txt):
+  b build start 2026-12-24T10:33:10Z
+  b build end 2026-12-24T10:33:13Z exit 0
+  b gates start 2026-12-24T10:33:13Z
+  b gates end 2026-12-24T10:43:02Z exit 1
+  b framecost start 2026-12-24T10:43:05Z
+  b framecost end 2026-12-24T10:47:22Z exit 1
+  m build start 2026-12-24T10:47:24Z
+  m build end 2026-12-24T10:47:26Z exit 0
+  m gates start 2026-12-24T10:47:26Z
+  m gates end 2026-12-24T10:57:00Z exit 1
+  m framecost start 2026-12-24T10:57:03Z
+  m framecost end 2026-12-24T11:01:26Z exit 1
+commands, per side x in b, m (from flyDiy/):
+  node tools/build.js > ../ci/stone-park-1/x_build.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MATLIB,ROCKDARK,ROCKS,ROCKMAP,COVER,WORLDRENDER,MATONCE,STRIPINC,PROGRAMS,BOOT,COMMITHYGIENE > ../ci/stone-park-1/x_gates.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > ../ci/stone-park-1/x_framecost.log 2>&1
+Every gate printed its GATE line on both sides, so no reruns (no run_gates_long.js made). CHROME not set; no gate reported it missing.
+dmesg kills during the job (new lines matching "killed process|out of memory", diff before/after): none
+nproc: 4   node -v: v22.24.0
