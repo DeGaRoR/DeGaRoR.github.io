@@ -1,0 +1,47 @@
+{
+ "mode": "phone",
+ "size": [
+  390,
+  844
+ ],
+ "dpr": 3,
+ "errors": [],
+ "t": {
+  "garage": 22.3,
+  "total": 45.2
+ },
+ "wire": {
+  "world": 0,
+  "all": 29572174,
+  "n": 154
+ },
+ "heap": {
+  "garage": 288.5,
+  "peak": 299.6
+ },
+ "checks": {},
+ "profile": "phone",
+ "htmlPhone": true,
+ "steps": [
+  "treeBins",
+  "aircraft",
+  "garage",
+  "editor",
+  "seed",
+  "snapshot",
+  "spec",
+  "restore",
+  "compile",
+  "firstFrame",
+  "recheck"
+ ],
+ "world": "none",
+ "simWorker": false,
+ "preset": "laptop",
+ "soft": true,
+ "phoneRows": 1375,
+ "stills": [
+  "/workspace/lh_out/before_parts_portrait.jpg",
+  "/workspace/lh_out/before_parts_landscape.jpg"
+ ]
+}
