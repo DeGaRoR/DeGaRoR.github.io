@@ -57,7 +57,7 @@ No gate on either side had a no-verdict marker (no ETIMEDOUT / exit null / SIGKI
       master's row: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
       i.e. pushpull and trimotor DIFFERS are on both; 'four: DIFFERS from the saved file' is NEW on the card (master: 'four: the saved file is the bake').
 
-NEW rows count: 10 (SKIS 5, SKISARDENT 1, REALBAND 1, FREIGHT 1, ENGCONFIG 1 changed row [four DIFFERS], plus 0 for TOW). Master-only rows: none.
+NEW rows count: 9 (SKIS 5, SKISARDENT 1, REALBAND 1, FREIGHT 1, ENGCONFIG 1 changed row [four DIFFERS], plus 0 for TOW). Master-only rows: none.
 
 == SKISARDENT legs (build / mass / fuelL) ==
   card:
