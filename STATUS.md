@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T01:50:47Z)
+# WORKER-3 status (2026-12-24T02:41:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1668,6 +1668,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:43Z] * Planes: planes-archsweep-1 DONE (01:43Z) on claude/ci-results-planes-archsweep-1, v3 (6724474fa) at 48b207c45 (built, exit 0): sweep exit 0 in 56 min, one run (no re-run needed), 35 archetype lines; sweep_v2.txt kept beside it; summary.txt = sweep.txt whole. Its SUMMARY: archetypes 32 | pre-join negative: archaeopteryx. JOINED negative (FAIL under the margin row): caravan -0.3, floatplane -2.3, pusherPod -12.5, vtail -9.3, da62 -2.1, twinBush -18.1. JOINED under +5 % (WARN): camel 0.2, jodel 3.0, mw5 0.3. JOINED circuit RED: pittsAlike caravan mw5 ls4 da62 twinBush skymaster. ERRORS: none.
 [01:50Z] * World · rocks & ground: stone-core-b through CHUNK 7 of 9 (helper 2, 01:36Z): 172 of 216 gates have a verdict; red so far: BENCHTIME DERIVED DESIGNCHECK GARAGETAPS MICRO NOCONES OBSTACLE TREESHEETS . Two chunks left (~02:40Z); the [both]/[branch only] marks are due in the final summary.
 [01:50Z] * A0 Assist: brutus1-g6 (helper 6) is alive but slow: card chunk 1 of 8 still running (14 of 21 runner jobs at 01:18Z; FLYTANK, SOFTGPU, DMGWIND, PILOT ... in it). brutus1-glider (helper 1): its 13-gate card run is going; nothing pushed yet. brutus1-g2 (box): the master step runs (16 gates; ARCHETYPES + ALTIPORT follow as part 2).
+[02:41Z] * Planes: planes-geargap-1 taken, a SIDE RUN on my box now. dd53e7cda (claude/a0-brutus-1) built, exit 0. Note: 991ae3bd0 is the tip of claude/reds-ws576-2 (fetched from there). _geargap.js read first: compute only (a settled stance per corner, no writes). 56 cards: the 40 official rows + 16 more plane_lists rows (reproduction/story/original/wip/boatlab, not hidden, file present). Per card: (a) --file, (b) the raw .spec through a temp json --spec, (c) gear.x straight from the raw spec and from loadBuild(file).spec; about 25 s a card, so ~25 min. Table + the three lists in summary.txt (RUNNING first), raw rows in geargap.json, on claude/ci-results-planes-geargap-1. First rows: Cub gear.x 0.375 -> 0.375, half tanks raw twShare 0.095 / loaded 0.098; Jodel 0.204 -> 0.204.
 
 ## Running now
 brutus1-g2
