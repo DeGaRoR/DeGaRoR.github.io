@@ -1,0 +1,2 @@
+--- SKISARDENT: H5 FAIL (1) | M FAIL (1)  [SAME]
+    rows on both: 1

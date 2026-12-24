@@ -5,3 +5,5 @@ B: 3456d75dfa3e7c6987a6fc70384617450e12619c (brutus-1 tip, new baseline, run) an
 out: claude/ci-results-skihold-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 H4: 22968402ed76599ef2125b71f441c61376f3e4df (claude/pilot-skihold-1, SKI-HOLD 1-4) on the box, vs skihold-2 M logs (Pilot amendment 2; H3 stage 2 stopped at 15:33:37)
 B4: dcf4071d88f5ef459ec5a2be273d3a53025f48d7 (claude/pilot-skihold3-b2) on helper 1, vs B 3456d75df
+H5: 9f97e5edc757102670e82dd57bb45d232892e9d4 (master + SKI-HOLD 1-5) on the box, stage 1 only, vs M (Pilot amendment 3)
+B5: a72f7159382fa10d0b0078fd1d2f589b3d7b155f (3456d75df + SKI-HOLD 1-5) on helper 1, both stages, vs B
