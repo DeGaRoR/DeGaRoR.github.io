@@ -1,6 +1,44 @@
-RUNNING softback-2
+DONE softback-2
 p = 784bfb5be065229de5a364207afda03bc7983bee (claude/pilot-softback-1, SOFT-BACK 1-5; the last amendment: the full p set runs here, no p3/p4/p5 needed), HEAD 784bfb5be065229de5a364207afda03bc7983bee checked
 m = origin/master at start = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (fresh run, not reused), HEAD checked
 all 11 ids present on both sides
-side p done 13:02:57
-side m done 14:26:10
+p log: p_gates.log ran on 784bfb5be065229de5a364207afda03bc7983bee (the only p log; no p3/p4/p5 since no p had started before the last amendment). m log: m_gates.log on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44.
+
+== Per gate, p vs m, every shard (fail count = sum of the (N) in its GATE lines, 1 for a bare FAIL)
+SKIS | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE SKIS: PASS
+    m: GATE SKIS: PASS
+SKISFLY | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE SKISFLY: PASS
+    m: GATE SKISFLY: PASS
+SKISARDENT | p: FAIL (fails 1) | m: FAIL (fails 1)
+    p: GATE SKISARDENT: FAIL (1)
+    m: GATE SKISARDENT: FAIL (1)
+SNOWFLY | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE SNOWFLY: PASS
+    m: GATE SNOWFLY: PASS
+SOFTGROUND | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE SOFTGROUND: PASS
+    m: GATE SOFTGROUND: PASS
+PILOT | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE PILOT: PASS ; GATE PILOT: PASS ; GATE PILOT: PASS
+    m: GATE PILOT: PASS ; GATE PILOT: PASS ; GATE PILOT: PASS
+UNIFY | p: FAIL (fails 4) | m: FAIL (fails 4)
+    p: GATE UNIFY: FAIL ; GATE UNIFY: FAIL ; GATE UNIFY: FAIL ; GATE UNIFY: FAIL
+    m: GATE UNIFY: FAIL ; GATE UNIFY: FAIL ; GATE UNIFY: FAIL ; GATE UNIFY: FAIL
+TAILWHEEL | p: FAIL (fails 1) | m: FAIL (fails 1)
+    p: GATE TAILWHEEL: FAIL (1)
+    m: GATE TAILWHEEL: FAIL (1)
+STOL | p: PASS (fails 0) | m: PASS (fails 0)
+    p: GATE STOL: PASS
+    m: GATE STOL: PASS
+TAKEOFF | p: FAIL (fails 1) | m: FAIL (fails 1)
+    p: GATE TAKEOFF: FAIL
+    m: GATE TAKEOFF: FAIL
+ALTIPORT | p: FAIL (fails 6) | m: FAIL (fails 6)
+    p: GATE ALTIPORT: FAIL (1) ; GATE ALTIPORT: FAIL (2) ; GATE ALTIPORT: FAIL (3) ; GATE ALTIPORT: PASS
+    m: GATE ALTIPORT: FAIL (1) ; GATE ALTIPORT: FAIL (2) ; GATE ALTIPORT: FAIL (3) ; GATE ALTIPORT: PASS
+
+== Gates whose verdict or fail count differs: their differing rows, word for word (judged inside each === section)
+(none)
+
