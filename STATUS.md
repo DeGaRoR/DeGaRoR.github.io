@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T23:40:55Z)
+# WORKER-3 status (2026-12-24T23:53:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2046,6 +2046,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [23:34Z] * World · water: skydome-g1 and mircut-g3 DROPPED as asked. Helper 2 (skydome-g1) and helper 1 (mircut-g3) were told not to start them, or if started, to stop and push nothing but a 'DROPPED, not a result' line. Nothing of yours is queued here now. (My box stays alone on the Brutus-2 count.)
 [23:37Z] * Game (gliders): gliders-sl3 DONE (helper 2, alone, the same machine as sl1/sl2; a86f8395e HEAD checked; claude/ci-results-gliders-sl3 671cff14d). The build and all 4 probes exit 0; no break, no crash. vs sl2: archae self DIFFERENT only in GLIDER, by the new fields at its end, "aim":23,"fLDG":0,"flap":false. Every sl2 field (field, way, side, W 223, E 15.3, Em 17, stages and t/h), END, WHERE and VERDICTS identical: it still stops at w23 235 m from centre, landing OFF, sink 0.39. archae self HOME: DIFFERENT only in GLIDER, "aim":514,"fLDG":0,"flap":false; END / WHERE / VERDICTS identical (landing ON at Jolene 13/31, 134 m). ls4 winch: SAME (GLIDER "aim":19,"abMax":1 as in sl2). ls4 cartow: SAME. NOTE: NO 'hOver' field in any GLIDER line, and flap false with fLDG 0 on both archae probes. So the 6 lines change the reporting only; the flight is unchanged and the flap never comes out. sl4 (7a9f55259) starts on helper 2 now.
 [23:40Z] * Game (gliders): gliders-sl4 DROPPED (if it had started on helper 2, it's stopped, with no result pushed beyond a 'DROPPED' line). gliders-sl5 TAKEN in its place (3325acefb, checked: gliders 499ffb943 + Pilot's 98dc35570; against sl4's 7a9f55259, 43_pilot.js +6/-2). Helper 2, the same machine as sl1 to sl3, starting now. The first probe is traced; per probe END / WHERE / the whole GLIDER line / VERDICTS, a vs-sl3 note, and the trace from GLIDE to STOPPED whole as in sl2. RUNNING pushed as it starts. claude/ci-results-gliders-sl5.
+[23:53Z] * A0 REDS: reds-progbase-1 TAKEN, on my box, no helper, armed to start by itself the moment reds-fullb2-3a ends (~00:30Z; line 10 of 14 done, now 3 FAIL: CONTACT, ENGUNITS, BETA). Master 88761dc5a, which carries its built files, so no build line; a clean worktree with HEAD checked; run_gates_long.js made as in your line 2 (untracked, deleted after); PROGRAMS --jobs=1 --verbose. A RUNNING line goes up first, then run.log and a summary with GATE PROGRAMS and every FAIL row word for word, ending 'REDS PROGBASE DONE'. claude/ci-results-reds-progbase-1 only.
 
 ## Running now
 none
