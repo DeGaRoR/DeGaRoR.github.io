@@ -1,1 +1,10 @@
-PARTIAL reds-pmbis-2: stage 1 first bad f1cb81f9e50613b172ed1f3b4072be8f40c36945 (2026-11-15 train L40d: merge origin/claude/ready/real-canon); its first parent 85ec4c227 (merge ready/pilot-gonogo) probes good. Stage 2, inside the merge, running since ~23:50Z.
+DONE reds-pmbis-2: first bad f1cb81f9e50613b172ed1f3b4072be8f40c36945 2026-11-15 "train L40d: merge origin/claude/ready/real-canon" (stage 2: 28ff894f7cfd842feab8c9c676a31bd14df4ce1e 2026-11-12 "REAL-CANON 4/5 PETREL-LS: the Super Petrel V4.2 (the maker's LS drawings) - its garage rows and the tail's truss rules"), END 0.
+REGRESSED rows that moved at that step (its parent f9818c3b2 "REAL-CANON 3/5 RUCKUS pieces" probes PASS, with no REGRESSED row):
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 7.7
+  GATE PILOTMATRIX: FAIL (3 regressed)
+So 28ff894f7 brings 3 of the 6. The other 3 on master (BAD end 30bc6dbc9: cub:HOME:x2 verdict true -> warn; cub:HOME:x4 swing 15 -> 27.4; cub:HOME:calm:hamfist sink 0.82 -> 2.04; and hamfist swing at 8.2, not 7.7) came later. This bisect does not place them: it looked for the first commit with ANY "REGRESSED cub:HOME" line.
+28ff894f7 changes 84 files (+352/-79), among them tools/_cage_gen.js, _cage_page5.js, _cage_fin.js, _cage_stab.js, _cage_join.js, _cage_parts.js, _cowl_gen.js.
+Stage 1 (first-parent 3e2602e8f..30bc6dbc9) and stage 2 (inside the merge, 85ec4c227..f1cb81f9e): every step is in steps.txt; the probe logs are probe_<sha>.log; bisect1_log.txt / bisect2_log.txt for git bisect replay.
+Run: ref 2d6f3f109f87acdda452397276a526778772724e, STEP_CUT=3600, the job's literal command, in a fresh worktree on WORKER-10's box, 18:57:12Z (23 Dec) - 02:59:25Z (24 Dec). Two light jobs (v2-noisetex-1/-2, pl-ft2-1/-2) ran beside it at times; no step came near its cut (the longest was ~25 min).

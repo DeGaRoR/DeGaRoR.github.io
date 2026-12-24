@@ -9,3 +9,6 @@ stage 1 first bad: f1cb81f9e50613b172ed1f3b4072be8f40c36945 2026-11-15 train L40
 == stage 2: inside the merge, 85ec4c2276ac7341a407f30b46a7ddd117d235cc..f1cb81f9e50613b172ed1f3b4072be8f40c36945
 Bisecting: 40 revisions left to test after this (roughly 6 steps)
 [fca7b642b0c988b6916afb7313628555c52fb109] REAL-CANON: merge claude/elec-systems 0c3c1bd24 (ELEC-SYSTEMS, the harness by cable runs) - one PHYSICS_V 9 for both
+stage 2 first bad: 28ff894f7cfd842feab8c9c676a31bd14df4ce1e 2026-11-12 REAL-CANON 4/5 PETREL-LS: the Super Petrel V4.2 (the maker's LS drawings) - its garage rows and the tail's truss rules
+done 2026-12-24T02:59:25Z
+END 0
