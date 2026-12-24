@@ -95,7 +95,7 @@ ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 POSEHIDDEN PASS  | GATE POSEHIDDEN: PASS
 PARKED PASS  | GATE PARKED: PASS
-SKIP-AMPHIB pending (line 12)
+SKIP-AMPHIB PASS  | GATE SKIP-AMPHIB: PASS
 HOUSEWORKER pending (line 13)
 STRIPWORKER pending (line 14)
 SIMWORKER-PLACE pending (line 15)
@@ -134,4 +134,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   HBPHONE SKIPPED-BROWSER
   DMGDETERMINISM SKIPPED-BROWSER
 
-counts so far: PASS 66 / FAIL 5 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 67 / FAIL 5 / NO VERDICT 0 / SKIPPED 9
