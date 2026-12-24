@@ -3,3 +3,7 @@ ref 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BASE master 9bc7a13a5 ([build]: bu
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T13:07:29Z
 NOTE: Part A as sent: run_gates --only=<11 snow/mud ids> --jobs=1 --verbose. Here each gate is run on its own command (one after the other, still --jobs=1, nothing else running on the machine) so progress is pushed after each one. SKISEL was SIGKILLed last time, so it runs alone with the whole 15 GB box. tools/run_gates_long.js is run_gates.js with run_gates' own per-gate time cap raised to 3 h ('job.gate.timeout || 1800_000' -> 10800_000; made in the worktree, never committed; no gate file is touched), so that no gate is CUT by the runner. SNOWMUDFX is SKIPPED-TIMING (node-only worker).
+S1-fetch: 2026-12-24T13:07:34Z -> 2026-12-24T13:07:48Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 && (git worktree remove --force /workspace/wt-dsk-a-base 2>/dev/null; git worktree add -q --detach /workspace/wt-dsk-a-base 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
+S2-head: 2026-12-24T13:07:48Z -> 2026-12-24T13:07:48Z exit 0: test "$(git rev-parse HEAD)" = "9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44" && echo "HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, checked
+S3-build: 2026-12-24T13:07:48Z -> 2026-12-24T13:07:50Z exit 0: node flyDiy/tools/build.js
