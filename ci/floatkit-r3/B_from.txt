@@ -1,1 +1,1 @@
-B side by HELPER-A (claude/ci-results-floatkit-r3-b 008a86cb1), merged here
+B side by HELPER-A (claude/ci-results-floatkit-r3-b 6d248c38b), merged here
