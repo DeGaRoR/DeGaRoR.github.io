@@ -1,0 +1,8 @@
+ref: ca43f895e6323c8bd39e0456fd24f9b6adeb0863
+UTC start: 2026-12-24T11:59:28Z
+UTC end: 2026-12-24T12:05:18Z
+nproc: 4
+node -v: v22.24.0
+commands (from /tmp/wt-wxbase-3):
+  cd flyDiy && node tools/build.js > ../ci/wxbase-3/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=FRAMECOST --jobs=1 > ../ci/wxbase-3/gates.log 2>&1; echo "exit $?" > /tmp/wxbase-3_exit
+exit file (/tmp/wxbase-3_exit): exit 1
