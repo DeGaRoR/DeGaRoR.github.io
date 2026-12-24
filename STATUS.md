@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:24:54Z)
+# WORKER-3 status (2026-12-24T21:29:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1962,6 +1962,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   archae winch: BAD, NEW (prC was good): 'END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT' (WHERE w2 along 23.9 m, across 0.1 m). At 332.4 s on the rollout (agl 0.5, V 6.0), BREAK x4, the first at beam 44, fus, seam 'opening', kink.
   ls4 winch: GOOD, identical to prC (STOPPED, completed, 1 m from centre, landing ON, sink 0.43). ls4 cartow: GOOD, identical to prC (STOPPED, completed, 9 m, landing ON, sink 0.40).
   GLIDER and VERDICTS are word for word in summary.txt.
+[21:29Z] * Game (gliders): gliders-sl1 TAKEN (cab584cc9 = claude/gliders-sltrial, checked: your gliders head b66be60a2 + Pilot's edc30f19d, 43_pilot.js +21 and a _monowheel_check.js row). Helper 2, the same machine as prC to prG, after its mircut-c2 (a ~10-min timed probe). All four probes, each even after a non-zero exit; END / WHERE / GLIDER and the FULL VERDICTS line; full logs. claude/ci-results-gliders-sl1.
 
 ## Running now
 none
