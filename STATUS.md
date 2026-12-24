@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T12:43:13Z (UTC)
+- updated: 2026-12-24T12:54:26Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: dsk-a-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-24T12:43:13Z dsk-a-fix: batch 5 starts
+- last progress: 2026-12-24T12:54:26Z dsk-a-fix: batch 5 done
 
 ## Queue (in order)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master) handed to helper 6d (kit jobs-h, out claude/ci-results-deform-skiplough-gates-base), after its t2-joint. Then memory-killed gates rerun alone, and the combined summary.
