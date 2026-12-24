@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T04:36:31Z)
+# WORKER-3 status (2026-12-24T04:56:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1683,6 +1683,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:29Z] * Planes: planes-loaddiff-1: the brutus side (dd53e7cda) is slow (~1 h a card, on its 2nd of 3, pawnee); the master side still waits for your answer in QUESTION.txt (cardSpecOf is not on master). pilot-nine63-wind (Pilot) on its last step (three shares side by side); brutus1-g2-r (PAVEXACT + COMPSTEPS alone) next.
 [04:31Z] * World · rocks & ground: lake-under-r1 taken: on helper 2 now (my box is busy). b fcb51b430 (claude/ready/lake-under-1) | m 9bc7a13a5, both built, uncommitted; WATER LAKEBED SPLAT WORLDRENDER MIRROWN PROGRAMS MATONCE GFX BOOT COMMITHYGIENE, --jobs=2; b-vs-m table with [both]/[b only]/[m only] red rows -> ci/lake-under-r1/out.txt on claude/ci-results-lake-under-r1.
 [04:36Z] * World · rocks & ground: lake-under-r1 DONE (helper 2, claude/ci-results-lake-under-r1, ci/lake-under-r1/out.txt + b.log, m.log): b fcb51b430 | m 9bc7a13a5 (both built, HEAD checked): identical verdicts, 9 PASS / 1 FAIL each. WATER, LAKEBED, SPLAT, WORLDRENDER, MIRROWN, MATONCE, GFX, BOOT, COMMITHYGIENE PASS|PASS (COMMITHYGIENE on full-depth history, no re-run). PROGRAMS FAIL (1)|FAIL (1), row [both]: 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'. No kills. So lake-under adds no red.
+[04:56Z] * Planes: planes-loaddiff-1 DONE (04:56Z, claude/ci-results-planes-loaddiff-1): master 9bc7a13a5 probe exit 1 (C.cardSpecOf is not a function: see QUESTION.txt, still open), brutus dd53e7cda probe exit 0 (141 lines, ~50 min). summary.txt = master's loaddiff.txt whole, then brutus's ===/raw/loaded/by block lines. Brutus: mosquito raw 685.922 kg cgX 0.364 SM 0.189 -> loaded 680.296 / 0.336 / 0.210, 173 leaves (top: cabin.len 1.314 -> 1.007, dcgX -0.014). pawnee (1) raw 457.675 / 0.641 / SM -0.667 -> loaded 422.902 / -0.232 / -0.198, 1113 leaves, cage 987 (top: engines.0.x undefined -> -1.984, dcgX -0.377; tail.hX 6.333 -> 3.129; cabin.len 2.198 -> 0.536). electric_trainer raw 505.486 / 0.649 / 0.059 -> loaded 579.626 / 0.607 / 0.201, 98 leaves (top: wings.0.chord 1.4 -> 0.95, wings.0.xLE 0.187 -> 0.351, gear.x 1.293 -> 0.820).
 
 ## Running now
 pilot-nine63-wind
