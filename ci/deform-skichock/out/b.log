@@ -1,0 +1,19 @@
+SET SKI_RULES.chock = true
+SKIROLL {"case":"pc6_packed_up8","grade":0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":66.5,"t":10.2,"aMean":3.774,"muEff":0.385,"bands":[{"from":22.4,"to":17.9,"a":536.249},{"from":17.9,"to":11.2,"a":1.568},{"from":11.2,"to":4.5,"a":1.294}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0.5,"capsized":false,"maxPitchDeg":10.4}
+SKIROLL {"case":"cub_packed_up8","grade":0.08,"surf":"packed","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":40.6,"t":7.7,"aMean":4.13,"muEff":0.421,"bands":[{"from":18.3,"to":14.6,"a":432.047},{"from":14.6,"to":9.2,"a":1.849},{"from":9.2,"to":3.7,"a":1.414}],"sheetLDGrun":134,"muTable":[0.04,0.08],"maxSinkCm":0.4,"capsized":false,"maxPitchDeg":15.2}
+SKIROLL {"case":"pc6_packed_down8","grade":-0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":75.1,"t":8.6,"aMean":3.345,"muEff":0.341,"bands":[{"from":22.4,"to":17.9,"a":3.417},{"from":17.9,"to":11.2,"a":4.205},{"from":11.2,"to":4.5,"a":2.215}],"sheetLDGrun":195,"muTable":[0.04,0.08],"maxSinkCm":0,"capsized":false,"maxPitchDeg":35}
+SKIROLL {"case":"pc6_packed_up8_parked","grade":0.08,"slid60s":0,"Vend":0}
+SKIROLL {"case":"cub_packed_up8_parked","grade":0.08,"slid60s":0,"Vend":0}
+SKIROLL {"case":"pc6_packed_down8_parked","grade":-0.08,"slid60s":0.02,"Vend":0}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| pc6_packed_up8 | 1460 | 22.41 | 66.5 | 10.2 | 3.774 (0.385) | 0.04 | 22.4->17.9: 536.249; 17.9->11.2: 1.568; 11.2->4.5: 1.294 | 0.5 | false |
+| cub_packed_up8 | 609 | 18.31 | 40.6 | 7.7 | 4.13 (0.421) | 0.04 | 18.3->14.6: 432.047; 14.6->9.2: 1.849; 9.2->3.7: 1.414 | 0.4 | false |
+| pc6_packed_down8 | 1460 | 22.41 | 75.1 | 8.6 | 3.345 (0.341) | 0.04 | 22.4->17.9: 3.417; 17.9->11.2: 4.205; 11.2->4.5: 2.215 | 0 | false |
+
+| parked | grade | slid in 60 s m | V at the end m/s |
+|---|---|---|---|
+| pc6_packed_up8_parked | 0.08 | 0 | 0 |
+| cub_packed_up8_parked | 0.08 | 0 | 0 |
+| pc6_packed_down8_parked | -0.08 | 0.02 | 0 |
