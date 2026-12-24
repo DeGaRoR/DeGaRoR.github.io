@@ -1,2 +1,17 @@
 ### B43 2026-12-24T10:24:34Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS
 [run_gates] 0/14 jobs done · running WINGFLEX 30 s, LINKFLEX 30 s
+[run_gates] 0/14 jobs done · running WINGFLEX 60 s, LINKFLEX 60 s
+[run_gates] 0/14 jobs done · running WINGFLEX 90 s, LINKFLEX 90 s
+[run_gates] 0/14 jobs done · running WINGFLEX 120 s, LINKFLEX 120 s
+[run_gates] 0/14 jobs done · running WINGFLEX 150 s, LINKFLEX 150 s
+[run_gates] 0/14 jobs done · running WINGFLEX 180 s, LINKFLEX 180 s
+[run_gates] 0/14 jobs done · running WINGFLEX 210 s, LINKFLEX 210 s
+[run_gates] 0/14 jobs done · running WINGFLEX 240 s, LINKFLEX 240 s
+[run_gates] 0/14 jobs done · running WINGFLEX 270 s, LINKFLEX 270 s
+[run_gates] 0/14 jobs done · running WINGFLEX 300 s, LINKFLEX 300 s
+[run_gates] 0/14 jobs done · running WINGFLEX 330 s, LINKFLEX 330 s
+[run_gates] 0/14 jobs done · running WINGFLEX 360 s, LINKFLEX 360 s
+[run_gates] 2/14 jobs done · running AUDIOENG 23 s, FLEX/0 3 s
+[run_gates] 2/14 jobs done · running AUDIOENG 53 s, FLEX/0 33 s
+[run_gates] 2/14 jobs done · running AUDIOENG 83 s, FLEX/0 63 s
+[run_gates] 2/14 jobs done · running AUDIOENG 113 s, FLEX/0 93 s
