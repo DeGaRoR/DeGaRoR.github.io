@@ -843,5 +843,8 @@ function flatMaterial(key, mi) {
 const RACER = 'ch20';
 window.CAGE_CHAR = { CHAIN, RACER, list: () => REG().order.map(k => REG().chars[k]),
   rig, load, ready, instance, dress, dispose, flatMaterial, fistAt, hollowAt, soleAt, pickBody,
-  animLoad, animate, animStep, clearAnims, unanimate, anims: () => ANIMS().order.slice() };
+  animLoad, animate, animStep, clearAnims, unanimate, anims: () => ANIMS().order.slice(),
+  // GATE INSTANTPICK (23 Dec): every live instance stood at one moment of its clip - the editor's ticker steps them at the
+  // page's clock, so two fingerprints of the same build caught the crew at two breaths; a check stands them at t first
+  animAll: t => { let n = 0; for (const inst of LIVE) if (animStep(inst, t)) n++; return n; } };
 })();

@@ -44,8 +44,11 @@ const STAND_MAX = +opt('stand-max', 8);
 // THE BEACONS' MIRRORS TURN WITH THE CLOCK (_cage_light.js driveRotor: the angle is the time's, set at each draw), not with
 // the build: before each fingerprint every liRotor_ group is stood at its rest angle, the same for every way (the proof on
 // master: the Cub's beacon mirror the only object off, on 7 rows of 30, at whatever angle the clock had reached)
+// ...AND THE CREW AT ONE BREATH (23 Dec, pl-edit-pa3: 9 of the Cub's 30 rows read 60-100 % of their positions as noise -
+// the crew's idle clip stepped at the page's clock, _cage_char.js tick): every live character stood at t = 0 of its clip too
 const FREEZE = `(() => { const S = window.CAGE_SCENE; if (!S) return 0; let n = 0;
   S.traverse(o => { if (o.name && o.name.indexOf('liRotor_') === 0) { o.rotation.set(0, 0, 0); n++; } });
+  const C = window.CAGE_CHAR; if (C && C.animAll) n += C.animAll(0);
   if (n) S.updateMatrixWorld(true); return n; })()`;
 const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'lever', 'lightSw', 'dial'];
 const log = s => console.log('  ' + s);
