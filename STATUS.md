@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T07:59:48Z (UTC)
+- updated: 2026-12-24T08:59:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b master side (10 FAIL gates on 30bc6dbc9) HERE; planes-t1-gates B on 7e (P DONE on 7f); heatnet-h1f-1 on 7c (asked to stop after B36, then master side 1-28)
-- last progress: 07:59Z heatnet-h1f-1-b card side DONE 171/10
+- running job: heatnet-h1f-1-b master side HERE; planes-t1b-gates (landing) P on 7f / B on 7e; heatnet-h1f-1 on 7c
+- last progress: 08:59Z planes-t1-gates DONE (0 verdicts differ); planes-t1b-gates dispatched
 - queue: 
 
 ## With helpers / alongside
@@ -15,7 +15,7 @@
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
-- planes-t1-gates (* Planes, P 22eac83fc / B 9bc7a13a5, 83 gates + 2 selftests): P on WORKER-7f (out -P), B on WORKER-7e (out -B), sent 02:04Z; combined here at the end; out claude/ci-results-planes-t1-gates
+- planes-t1b-gates (* Planes, landing for brutus-1; P fd1af7502 on 7f, B 9516e068a on 7e; 43 gates): since 08:59Z
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -88,6 +88,7 @@
 - rset2 (* World · airfields, WS-579; HERE 04:59Z-05:00Z): DONE ROADLOD FAIL (5) (8k, 10b, 11a, 11c, 11d); out claude/ci-results-rset2
 - rtfix1 (* World · airfields; HERE 06:18Z-06:49Z, alone, cap raised): DONE ROUNDTRIP FAIL (4) (first 40 frames link 3/0/0; the world not at rest at the stand; each twice), HOUSEWORKER PASS; out claude/ci-results-rtfix1
 - planes-brutusreds-3 (* Planes; HERE 07:09Z-07:16Z): DONE 8/8 PASS (ANGLEDLEG, COWL, JOINPARITY, PARTS, ENERGY, CARDDRAG, GAMEPREM, COMMITHYGIENE, run directly); out claude/ci-results-planes-brutusreds-3
+- planes-t1-gates (* Planes; P on 7f, B on 7e, combined HERE): DONE P 65/16, B 65/16, same verdicts on all 81, no one-side FAIL line, PASS figures identical (COMMITHYGIENE merge-base note only); ARCHETYPES selftest FAIL(1) both, DESIGN selftest THROW both; out claude/ci-results-planes-t1-gates
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
