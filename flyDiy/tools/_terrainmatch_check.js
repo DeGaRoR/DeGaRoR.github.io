@@ -168,6 +168,35 @@ const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 
   ok(/refine: nearRunway\(rd\.pts\)/.test(RP) && /refine: RS\.cls !== 'grass' && nearRunway\(pp\.poly\)/.test(RP) && PAV.REFINE.roadV === false, 'render_premises: an aerodrome\'s roads (along) and its opaque aprons refine - the town\'s, the harbour\'s and the grass ones do not (a grass one\'s cells round a strip alone, below)');
   // (EASTPOINT, 15 Dec) the grass cells round a strip, split one by one (pavement.js localSplit; render_premises stripBoxes)
   ok(/local: stripBoxes\(pp\.poly, RS\.cls\)/.test(RP) && /if \(cls !== 'grass'/.test(RP), '...but a grass one\'s cells round a strip split where they stray from their law (polySpec local: the strip\'s box, its over-runs, 6 m beside)');
+  // RIG SPEC = GAME SPEC (World 24 Dec, after disc-f: LIFT-CUT's park flag was in render_premises' polySpec and in neither node rig,
+  // so the rigs drew every apron uncut while this gate passed): every key polySpec hands polyGeometry is handed by the rigs too -
+  // tools/ground_drawn.js (this gate's sites, the probes) and tools/ground_surface.js (CONTACT's survey). The values may differ
+  // (seed, the rig's own heightAt); a key may be missing only by a line of RIG_SKIP with its reason. And the record marks parks.
+  {
+    const keysOf = (src, at) => { const i0 = src.indexOf(at); if (i0 < 0) return null; let k = src.indexOf('{', i0 + at.length - 1), d = 0, q = null, prev = '', tok = '';
+      const out = new Set(); for (; k < src.length; k++) { const c = src[k];
+        if (q) { if (c === '\\') k++; else if (c === q) q = null; continue; }
+        if (c === '/' && src[k + 1] === '/') { k = src.indexOf('\n', k); continue; }
+        if (c === "'" || c === '"' || c === '`') { q = c; prev = c; continue; }
+        if ('({['.includes(c)) { d++; prev = c; tok = ''; continue; }
+        if (')}]'.includes(c)) { if (--d === 0) return out; prev = c; tok = ''; continue; }
+        if (/[\w$]/.test(c)) { if (!tok) tok = { s: k, after: prev }; tok.e = k + 1; continue; }
+        if (/\s/.test(c)) continue;
+        if (c === ':' && d === 1 && tok && (tok.after === '{' || tok.after === ',')) out.add(src.slice(tok.s, tok.e));
+        prev = c; tok = ''; }
+      return out; };
+    const GDs = fs.readFileSync(path.join(T, 'ground_drawn.js'), 'utf8'), GSs = fs.readFileSync(path.join(T, 'ground_surface.js'), 'utf8');
+    const game = keysOf(RP, 'const polySpec = (pp, RS) => ({');
+    const RIG_SKIP = { 'ground_surface.js': { refine: 'CONTACT\'s survey predates REFINE / localSplit (G2115, EASTPOINT): its aprons unrefined, as they were', local: 'the same' } };
+    ok(game && game.size >= 9 && game.has('liftCut') && game.has('sinkD0') && game.has('refine'), 'render_premises polySpec: its keys read', game ? [...game].join(' ') : 'not found');
+    for (const [name, src] of [['ground_drawn.js', GDs], ['ground_surface.js', GSs]]) {
+      const rig = keysOf(src, 'PAV.polyGeometry(THREE, {'), skip = RIG_SKIP[name] || {};
+      const miss = game && rig ? [...game].filter(k => !rig.has(k) && !skip[k]) : ['(not read)'];
+      ok(rig && miss.length === 0, `tools/${name}: polyGeometry gets every key of the game's polySpec (liftCut included)`, miss.length ? 'missing ' + miss.join(' ') : [...rig].join(' ') + (Object.keys(skip).length ? '; skipped by RIG_SKIP: ' + Object.keys(skip).join(' ') : ''));
+      ok(/liftCut: !!pp\.park/.test(src), `tools/${name}: its liftCut is the record's park flag, as the game's`); }
+    const parks = (O.pavePolys || []).filter(p => p.park);
+    ok(parks.length > 0 && /liftCut: !!pp\.park/.test(RP), 'the record marks the plane parks (27_premises park: a plane_park zone\'s draw) and the game cuts only those', parks.length + ' parks: ' + parks.map(p => p.id).join(' '));
+  }
   {
     const hL = (x, z) => 3 * Math.sin(x / 9) * Math.cos(z / 7) + 0.4 * Math.sin(x / 2.3) + 0.02 * x, box = [45, 35, Math.cos(0.4), Math.sin(0.4), 30, 9];
     const base = { poly: [[0, 0], [90, 10], [80, 70], [20, 60]], cls: 'grass', seed: 3, shoulderW: 7, heightAt: hL, lift: 0.08, res: 2, yaw: 0.3, sinkD0: Infinity };
