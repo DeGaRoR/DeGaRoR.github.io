@@ -4826,7 +4826,15 @@ function makePilot(sim, def, world, opts) {
           // floatplane 780 m off its lane — the water has its own laws
           const onWaterNow = !!sim.hydro || from0.surface === 4;
           const row = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(from0.surface)]) || null;
-          const soft = !onWaterNow && !!row && row[0] >= 0.10;
+          // SOFT-BACK 2 (Deform's skiplough-1, 24 Dec): A DEEP LAYER IS A SOFT FIELD, whatever it rolls at. Powder's row rolls at
+          // 0.025 (the ski planes), so the Cub on skis departed 'normal', raised its tail at VTailUp and the plough at the sole
+          // pitched it onto its ski tips: 77 % of its weight on the skis, 0.01-0.3 m/s^2 under 10 m/s, no lift-off in 300 m+.
+          // Powder, wet snow and soft mud (GROUND_SOFT's zMax >= 0.15: the layer a ski or a tyre sinks into) are flown as every
+          // ski and bush pilot flies them: the stick back from the first metre, the tail low, off early into ground effect
+          // (the layer UNDER the aeroplane: a strip's painted class may be a lawn under the snow the world laid on it)
+          const sUnder = world && typeof world.surface === 'function' ? world.surface(cg[0], cg[2]) : surfNow(from0.surface);
+          const sRow = typeof GROUND_SOFT !== 'undefined' ? (GROUND_SOFT[sUnder] || GROUND_SOFT[surfNow(from0.surface)]) : null;
+          const soft = !onWaterNow && ((!!row && row[0] >= 0.10) || (!!sRow && (sRow.zMax || 0) >= 0.15));
           const runNeed = sheetOf() && sheetOf().TORun ? sheetOf().TORun : null;
           const short = !onWaterNow && runNeed != null && (from0.len || 1100) < 2.0 * runNeed;   // an accelerate-stop wants about two runs
           // STOL-PILOT: a STOL sheet departs short from every land strip that is not soft (the brakes held to full power, the
