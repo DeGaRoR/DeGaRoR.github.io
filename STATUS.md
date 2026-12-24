@@ -1,6 +1,6 @@
-2026-12-24T00:36:31Z
-RUNNING: brutus1-ws554 since 00:04Z (A0 Assist; card c188bbbbe): card done - 7 gates PASS; INSTANT and INSTANTREL shard 0 OOM-killed at 00:12:46Z (NO VERDICT so far; rerun alone on the card later); master 9bc7a13a5 running INSTANT | gliders-size4 (USER-ASKED, 27e61a802, sym maps, 10 flights) since 00:26Z beside it | NEXT: reds-fctm-1 (* A0 REDS, FRAMECOST at 3 commits) ALONE right after those two (a frame-cost gate: nothing beside it) | DONE since: gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
-QUEUE PLACES: 1 brutus1-ws554 master side (here) / 2 gliders-size4 (here) / 3 reds-fctm-1 (here, alone) / 4 brutus1-ws554 card reruns INSTANT, INSTANTREL alone (here) / 5 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 6 gliders-gates1 (helper) / 7 gliders-gates1m (helper)
+2026-12-24T00:52:04Z
+RUNNING: brutus1-ws554 card reruns since 00:52Z (INSTANT, then INSTANTREL, each alone as a gate; partial pushed 6534c2080: 7 PASS on the card, INSTANT PASS on master) | gliders-size4 (USER-ASKED, 27e61a802, sym maps, 10 flights; 3 done) beside it | NEXT: reds-fctm-1 (* A0 REDS) ALONE after both | DONE since: gliders-size3 d037651d8, ws553-a16 cdb724d47, reds-ws582-3 f10b6a0bb, brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
+QUEUE PLACES: 1 brutus1-ws554 card reruns (here) / 2 gliders-size4 (here) / 3 reds-fctm-1 (here, alone) / 4 cards-a4 rerun DERIVED then OPENORDER (here, alone) / 5 gliders-gates1 (helper) / 6 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
