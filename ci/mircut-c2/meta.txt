@@ -1,0 +1,1 @@
+sha: 8b325e315cb79c68bcf3e316d48c1ca158b72283 (claude/water-mircut-census-1), HEAD 8b325e315cb79c68bcf3e316d48c1ca158b72283 checked; fresh detached worktree; alone in the container (no other node process). Command uses '--census cessna' as TWO arguments (per WORKER-3's change; '--census=cessna' is not parsed). 25-min timeout.
