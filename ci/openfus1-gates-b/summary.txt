@@ -140,13 +140,13 @@ DMGSKINGPU PASS
 DMGPAGEW PASS
 DMGWRECK PASS
 DMGWALL FAIL | FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %) (+1 more FAIL rows in G9.log)
-DMGLOOK (not run yet)
-DMGHEAL (not run yet)
-DMGDAMP (not run yet)
-DMGTYRE (not run yet)
-DMGFABRIC (not run yet)
-DMGCOMPOSITE (not run yet)
-DMGSCAR (not run yet)
+DMGLOOK FAIL | FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.29 ms over 26 events (measure 2.5 ms once); stations {"whole":3,"unparted":6,"station":57}
+DMGHEAL PASS
+DMGDAMP FAIL | FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069) (+3 more FAIL rows in G10.log)
+DMGTYRE FAIL | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m) (+4 more FAIL rows in G10.log)
+DMGFABRIC PASS
+DMGCOMPOSITE PASS
+DMGSCAR FAIL | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar (+1 more FAIL rows in G10.log)
 DMGOCCUPANT (not run yet)
 GFX (not run yet)
 BACKGUARD (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 124 / FAIL 15 / NO VERDICT 0 / SKIPPED 38 / not run yet 279 of 456
+totals: PASS 127 / FAIL 19 / NO VERDICT 0 / SKIPPED 38 / not run yet 272 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -563,3 +563,23 @@ totals: PASS 124 / FAIL 15 / NO VERDICT 0 / SKIPPED 38 / not run yet 279 of 456
    GATE DMGWALL: FAIL
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+--- DMGLOOK: FAIL
+   GATE DMGLOOK: FAIL
+    FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.29 ms over 26 events (measure 2.5 ms once); stations {"whole":3,"unparted":6,"station":57}
+--- DMGDAMP: FAIL
+   GATE DMGDAMP: FAIL (4)
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+--- DMGTYRE: FAIL
+   GATE DMGTYRE: FAIL (5)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+--- DMGSCAR: FAIL
+   GATE DMGSCAR: FAIL (2 of 111)
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
