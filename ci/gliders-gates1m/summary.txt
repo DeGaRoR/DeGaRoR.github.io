@@ -133,378 +133,378 @@ SEATS  GATE SEATS: PASS
 TREES  GATE TREES: PASS
 TREEHIT  GATE TREEHIT: PASS
 TREECRASH  GATE TREECRASH: PASS | GATE TREECRASH: FAIL | GATE TREECRASH: FAIL
-DMGMEMBERS  not run yet
-DMGCERT  not run yet
-DMGGEAR  not run yet
-GEARFALL  not run yet
-WILGAGEAR  not run yet
-SKIS  not run yet
-SKISFLY  not run yet
-SKISARDENT  not run yet
-BATTPLACE  not run yet
-SKISEL  not run yet
-DMGCERTCOST  not run yet
-WORKSHOP  not run yet
-EXPERIENCE  not run yet
-CERTPACE  not run yet
-DMGWIND  not run yet
-DMGNOSE  not run yet
-DMGFALL  not run yet
-DMGCLUSTERS  not run yet
-DMGINST  not run yet
-DMGFPS  not run yet
-DMGINTEGRITY  not run yet
-DMGSKIN  not run yet
-DMGUPLOAD  not run yet
-DMGCRASHUI  not run yet
-DMGSETTLE  not run yet
-DMGDRIVE  not run yet
-DMGNOSEOVER  not run yet
-DMGSKINGPU  not run yet
-DMGPAGEW  not run yet
-DMGWRECK  not run yet
-DMGWALL  not run yet
-DMGLOOK  not run yet
-DMGHEAL  not run yet
-DMGDAMP  not run yet
-DMGHULL  not run yet
-DMGPLOUGH  not run yet
-DMGTYRE  not run yet
-DMGFLOATTO  not run yet
-DMGFABRIC  not run yet
-DMGCOMPOSITE  not run yet
-DMGSCAR  not run yet
-DMGGLASS  not run yet
-DMGOCCUPANT  not run yet
-DMGDETERMINISM  not run yet
-DMGSCUFF  not run yet
-GFX  not run yet
-BACKGUARD  not run yet
-PROGRAMS  not run yet
-CUTFOLD  not run yet
-COVER  not run yet
-COVERGROW  not run yet
-COVERBLOCKS  not run yet
-WORLDRAIL  not run yet
-TREEPACKJS  not run yet
-GRASSSIDES  not run yet
-GREENGRASS  not run yet
-LAWN  not run yet
-FRAMECOST  not run yet
-CABINFAR  not run yet
-GAUGECULL  not run yet
-ROUNDTRIP  not run yet
-HOUSEWORKER  not run yet
-PAVEXACT  not run yet
-STRIPWORKER  not run yet
-ROADLOD  not run yet
-SMALLFAR  not run yet
-STRIPINC  not run yet
-PATCHWORKER  not run yet
-COMPSTEPS  not run yet
-GARAGEFIRST  not run yet
-STAND  not run yet
-ROLLANIM  not run yet
-ROLLSND  not run yet
-PWA  not run yet
-WINGSMITH  not run yet
-UPDATE  not run yet
-UILAYER  not run yet
-CARDS  not run yet
-PLANETHUMB  not run yet
-PLANELISTS  not run yet
-BOATLAB  not run yet
-REALREFS  not run yet
-REALBAND  not run yet
-CARDDRAG  not run yet
-FLOATDUP  not run yet
-FADES  not run yet
-CONTACT  not run yet
-TERRAINMATCH  not run yet
-SHADOWSKY  not run yet
-LOOKS  not run yet
-RWYKIT  not run yet
-RWYLIGHTS  not run yet
-LAKEBED  not run yet
-MEDIA  not run yet
-ASSETS  not run yet
-MATLIB  not run yet
-GEO  not run yet
-SPLAT  not run yet
-GROUNDLIB  not run yet
-KTX2  not run yet
-BUILD  not run yet
-SKINMAT  not run yet
-TAILSKIN  not run yet
-LIVERYREACH  not run yet
-LIVERY  not run yet
-LIVERYFRAME  not run yet
-STICKERFIT  not run yet
-LIVERYSET  not run yet
-LIVERYTEXT  not run yet
-LIVERYSTICKERS  not run yet
-LIVERYSTROKE  not run yet
-LIVERY10  not run yet
-WEATHER  not run yet
-SURF  not run yet
-LIGHT  not run yet
-CABINLAMP  not run yet
-EDBUGS  not run yet
-GARAGEBUGS  not run yet
-GARAGEBUGS-PAGE  not run yet
-BETA  not run yet
-HISTORY  not run yet
-PRECISE  not run yet
-BUGPILL  not run yet
-GARAGETAPS  not run yet
-REFLOCK  not run yet
-FIT  not run yet
-HANDLE  not run yet
-PILLAR  not run yet
-FITMANUAL  not run yet
-RAYINDEX  not run yet
-INSTANT  not run yet
-INSTANTREL  not run yet
-DERIVED  not run yet
-PANELGEAR  not run yet
-SHEDSHADOW  not run yet
-ROOMMERGE  not run yet
-HANGARVIEW  not run yet
-GARAGEVIEW  not run yet
-WALKSKIP  not run yet
-POSEHIDDEN  not run yet
-HINGE  not run yet
-CLIP  not run yet
-WINGSPLIT  not run yet
-CAGEFIT  not run yet
-FRAMES  not run yet
-KNIFE  not run yet
-INTERIORCUT  not run yet
-BUGBATCH  not run yet
-DRAFTING  not run yet
-QSPARITY  not run yet
-QSCUT  not run yet
-WORKBENCH  not run yet
-COMMITHYGIENE  not run yet
-QUADWIN  not run yet
-FIN  not run yet
-COWL  not run yet
-NACLAG  not run yet
-ENGMESH  not run yet
-JOIN  not run yet
-GEOPARITY  not run yet
-WINGROWS  not run yet
-TIPROW  not run yet
-DESIGNCHECK  not run yet
-DESIGNSIM  not run yet
-PROPCLEAR  not run yet
-SPECFIX  not run yet
-JOINPARITY  not run yet
-OPENORDER  not run yet
-CREWLOAD  not run yet
-CREWSEATS  not run yet
-CREWSYM  not run yet
-ENGINE  not run yet
-ENGID  not run yet
-ENGINEDIALS  not run yet
-STARTER  not run yet
-FLOATKIT  not run yet
-SAVE  not run yet
-BENCH  not run yet
-BENCHTIME  not run yet
-BENCHREPORT  not run yet
-CGBAND  not run yet
-AIDS  not run yet
-COOL  not run yet
-SIMWORKER  not run yet
-SHEETWORKER  not run yet
-POSEBACK  not run yet
-SIMDIVERGE  not run yet
-SIMWORKER-PAGE  not run yet
-APHONEST  not run yet
-WS087  not run yet
-WS109  not run yet
-PILOTPAGE  not run yet
-SIMWORKER-EDGES  not run yet
-SIMWORKER-PLACE  not run yet
-SIMWORKER-FLOAT  not run yet
-SKIP-AMPHIB  not run yet
-GEAR  not run yet
-BRAKEDRAW  not run yet
-RETRACT  not run yet
-HOUSE  not run yet
-LODS  not run yet
-VILLAGE  not run yet
-BAY  not run yet
-BEACON  not run yet
-PARTS  not run yet
-ENGUNITS  not run yet
-SHOULDER  not run yet
-DESIGN  not run yet
-SPITFIX  not run yet
-NEWPLANE  not run yet
-FLEET  not run yet
-STARTCHOOSER  not run yet
-NEWPLANE-BUILDS  not run yet
-ARCHETYPES  not run yet
-PILOTMATRIX  not run yet
-APSMOOTH  not run yet
-VIEW  not run yet
-STRUT  not run yet
-STRUTOPT  not run yet
-WIRES  not run yet
-PROPFIT  not run yet
-IDLEPROP  not run yet
-DRAGROWS  not run yet
-REF  not run yet
-BLUEPRINT  not run yet
-REFBLOCK  not run yet
-SITE  not run yet
-HONESTY  not run yet
-PREMISES  not run yet
-BLDLIGHT  not run yet
-PARKING  not run yet
-FENCES  not run yet
-ROCKS  not run yet
-WATERRAMP  not run yet
-PIERS  not run yet
-SCENERYED  not run yet
-PATCHFAR  not run yet
-GROUNDBOX  not run yet
-PREMRASTER  not run yet
-PREMCOOK  not run yet
-COOKRETRY  not run yet
-TARR  not run yet
-BC7  not run yet
-TOWNKIT  not run yet
-KITHOST  not run yet
-CITYHOST  not run yet
-METKIT  not run yet
-CITYCOOK  not run yet
-PARKED  not run yet
-FLOWNBAKE  not run yet
-OBSTACLE  not run yet
-HITBOX  not run yet
-HYDRODYN  not run yet
-WATER  not run yet
-DRYHULL  not run yet
-DUST  not run yet
-SNOWMUDFX  not run yet
-SINKVIS  not run yet
-MUDCOAT  not run yet
-DEPOSITCOST  not run yet
-MIRROWN  not run yet
-HULLOVER  not run yet
-MUDDEPOSIT  not run yet
-GFXLOOK  not run yet
-MUDFLY  not run yet
-SNOWFLY  not run yet
-WHEELSIZE  not run yet
-ROUGHWHEEL  not run yet
-MUDLADDER  not run yet
-WATERDAMP  not run yet
-WETFX  not run yet
-WETFX-PAGE  not run yet
-PAVEMENT  not run yet
-MICRO  not run yet
-AFB0220  not run yet
-RWYTREES  not run yet
-COVERBOOT  not run yet
-ROCKMAP  not run yet
-ROCKDARK  not run yet
-IMPHOLD  not run yet
-NOCONES  not run yet
-TREESHEETS  not run yet
-IMPSHARE  not run yet
-LIFE  not run yet
-FLOATS  not run yet
-WIPLINE  not run yet
-HULL  not run yet
-FLOATSCLASSIC  not run yet
-PETRELTRIM  not run yet
-FLOATLETTERS  not run yet
-PLANEFICHE  not run yet
-PHYSPAGES  not run yet
-WINGSTRUCT  not run yet
-FLOATSCLASSIC-WATER  not run yet
-SEAPLANE  not run yet
-HYDROTRIM  not run yet
-PLAYER  not run yet
-GAMEPREM  not run yet
-WS156  not run yet
-STORAGE  not run yet
-STORESPOT  not run yet
-STOREDRAW  not run yet
-ACCEPT  not run yet
-POD  not run yet
-PODEDITOR  not run yet
-DMGPOD  not run yet
-CONTRACTS  not run yet
-MISSIONS  not run yet
-PERFBENCH  not run yet
-PROJECTS  not run yet
-STORYPACK  not run yet
-TUTORWALK  not run yet
-TUTORFLY  not run yet
-MISSIONFEAS  not run yet
-MISSIONPROPS  not run yet
-MISSIONLIVE  not run yet
-STAGES  not run yet
-STORY  not run yet
-TUTORLOCK  not run yet
-CANDIDATES  not run yet
-CERTGATES  not run yet
-NAMES  not run yet
-ROUTES  not run yet
-TECH  not run yet
-ECON  not run yet
-PRICE  not run yet
-WEARTAB  not run yet
-WEARPRICE  not run yet
-PROCURE  not run yet
-SNAPSHOTS  not run yet
-FREIGHT  not run yet
-PILOTS  not run yet
-NODUMMY  not run yet
-HANGAR  not run yet
-DERELICT  not run yet
-ENERGYBASE  not run yet
-ENERGY  not run yet
-TANKTAIL  not run yet
-TANKMOUNT  not run yet
-TANKBAYS  not run yet
-RPM  not run yet
-ENGTORQUE  not run yet
-HEADING  not run yet
-PANEL  not run yet
-DASH  not run yet
-ELEC  not run yet
-GPSFACE  not run yet
-WORLD  not run yet
-HYDRO  not run yet
-BIOME  not run yet
-SETTLE  not run yet
-AERO  not run yet
-HOTHIGH  not run yet
-SOAR  not run yet
-SOFTGPU  not run yet
-PAGERIG  not run yet
-FLEX  not run yet
-LOAD  not run yet
-WINGFLEX  not run yet
-LINKFLEX  not run yet
-MOUNT  not run yet
-ENGCONFIG  not run yet
-ENGDRAWN  not run yet
-AUDIOENG  not run yet
-OBSTFRAME  not run yet
-SCENES  not run yet
-STRIPGROUND  not run yet
-GENPAIRS  not run yet
-BUILT  not run yet
-LAZY  not run yet
+DMGMEMBERS  GATE DMGMEMBERS: PASS
+DMGCERT  GATE DMGCERT: PASS
+DMGGEAR  GATE DMGGEAR: FAIL
+GEARFALL  GATE GEARFALL: PASS
+WILGAGEAR  GATE WILGAGEAR: PASS
+SKIS  GATE SKIS: PASS
+SKISFLY  GATE SKISFLY: PASS
+SKISARDENT  GATE SKISARDENT: FAIL (1)
+BATTPLACE  GATE BATTPLACE: PASS
+SKISEL  GATE SKISEL: PASS
+DMGCERTCOST  GATE DMGCERTCOST: PASS
+WORKSHOP  GATE WORKSHOP: PASS
+EXPERIENCE  GATE EXPERIENCE: PASS
+CERTPACE  GATE CERTPACE: PASS
+DMGWIND  GATE DMGWIND: PASS
+DMGNOSE  GATE DMGNOSE: PASS
+DMGFALL  GATE DMGFALL: PASS
+DMGCLUSTERS  GATE DMGCLUSTERS: FAIL
+DMGINST  GATE DMGINST: PASS
+DMGFPS  GATE DMGFPS: PASS
+DMGINTEGRITY  GATE DMGINTEGRITY: PASS
+DMGSKIN  GATE DMGSKIN: PASS
+DMGUPLOAD  GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS
+DMGCRASHUI  GATE DMGCRASHUI: PASS
+DMGSETTLE  GATE DMGSETTLE: FAIL
+DMGDRIVE  GATE DMGDRIVE: PASS
+DMGNOSEOVER  GATE DMGNOSEOVER: PASS
+DMGSKINGPU  GATE DMGSKINGPU: PASS
+DMGPAGEW  GATE DMGPAGEW: PASS
+DMGWRECK  GATE DMGWRECK: PASS
+DMGWALL  GATE DMGWALL: FAIL
+DMGLOOK  GATE DMGLOOK: PASS
+DMGHEAL  GATE DMGHEAL: PASS
+DMGDAMP  GATE DMGDAMP: FAIL (4)
+DMGHULL  GATE DMGHULL: PASS
+DMGPLOUGH  GATE DMGPLOUGH: PASS
+DMGTYRE  GATE DMGTYRE: FAIL (5)
+DMGFLOATTO  GATE DMGFLOATTO: PASS
+DMGFABRIC  GATE DMGFABRIC: PASS
+DMGCOMPOSITE  GATE DMGCOMPOSITE: PASS
+DMGSCAR  GATE DMGSCAR: FAIL (2 of 111)
+DMGGLASS  GATE DMGGLASS: PASS
+DMGOCCUPANT  GATE DMGOCCUPANT: PASS
+DMGDETERMINISM  GATE DMGDETERMINISM: FAIL
+DMGSCUFF  GATE DMGSCUFF: PASS
+GFX  GATE GFX: PASS
+BACKGUARD  GATE BACKGUARD: PASS
+PROGRAMS  GATE PROGRAMS: PASS
+CUTFOLD  GATE CUTFOLD: PASS
+COVER  GATE COVER: PASS
+COVERGROW  GATE COVERGROW: PASS
+COVERBLOCKS  GATE COVERBLOCKS: PASS
+WORLDRAIL  GATE WORLDRAIL: PASS
+TREEPACKJS  GATE TREEPACKJS: PASS
+GRASSSIDES  GATE GRASSSIDES: PASS
+GREENGRASS  GATE GREENGRASS: PASS
+LAWN  GATE LAWN: PASS
+FRAMECOST  GATE FRAMECOST: FAIL (15)
+CABINFAR  GATE CABINFAR: PASS
+GAUGECULL  GATE GAUGECULL: PASS
+ROUNDTRIP  GATE ROUNDTRIP: FAIL (1)
+HOUSEWORKER  GATE HOUSEWORKER: PASS
+PAVEXACT  GATE PAVEXACT: PASS
+STRIPWORKER  GATE STRIPWORKER: PASS
+ROADLOD  GATE ROADLOD: PASS
+SMALLFAR  GATE SMALLFAR: PASS
+STRIPINC  NO VERDICT ((exit code null))
+PATCHWORKER  GATE PATCHWORKER: PASS
+COMPSTEPS  GATE COMPSTEPS: PASS
+GARAGEFIRST  GATE GARAGEFIRST: PASS
+STAND  GATE STAND: PASS
+ROLLANIM  GATE ROLLANIM: PASS
+ROLLSND  GATE ROLLSND: PASS
+PWA  GATE PWA: PASS
+WINGSMITH  GATE WINGSMITH: PASS
+UPDATE  GATE UPDATE: PASS
+UILAYER  GATE UILAYER: PASS
+CARDS  GATE CARDS: PASS
+PLANETHUMB  GATE PLANETHUMB: PASS
+PLANELISTS  GATE PLANELISTS: PASS
+BOATLAB  GATE BOATLAB: PASS
+REALREFS  GATE REALREFS: FAIL
+REALBAND  GATE REALBAND: PASS
+CARDDRAG  GATE CARDDRAG: PASS
+FLOATDUP  GATE FLOATDUP: PASS
+FADES  GATE FADES: PASS
+CONTACT  GATE CONTACT: FAIL
+TERRAINMATCH  GATE TERRAINMATCH: FAIL
+SHADOWSKY  GATE SHADOWSKY: PASS
+LOOKS  GATE LOOKS: PASS
+RWYKIT  GATE RWYKIT: PASS
+RWYLIGHTS  GATE RWYLIGHTS: PASS
+LAKEBED  GATE LAKEBED: PASS
+MEDIA  GATE MEDIA: PASS
+ASSETS  GATE ASSETS: PASS
+MATLIB  GATE MATLIB: PASS
+GEO  GATE GEO: PASS
+SPLAT  GATE SPLAT: PASS
+GROUNDLIB  GATE GROUNDLIB: PASS
+KTX2  GATE KTX2: PASS
+BUILD  GATE BUILD: PASS
+SKINMAT  GATE SKINMAT: PASS
+TAILSKIN  GATE TAILSKIN: PASS
+LIVERYREACH  GATE LIVERYREACH: PASS
+LIVERY  GATE LIVERY: PASS
+LIVERYFRAME  GATE LIVERYFRAME: PASS
+STICKERFIT  GATE STICKERFIT: PASS
+LIVERYSET  GATE LIVERYSET: PASS
+LIVERYTEXT  GATE LIVERYTEXT: PASS
+LIVERYSTICKERS  GATE LIVERYSTICKERS: PASS
+LIVERYSTROKE  GATE LIVERYSTROKE: PASS
+LIVERY10  GATE LIVERY10: PASS
+WEATHER  GATE WEATHER: PASS
+SURF  GATE SURF: PASS
+LIGHT  GATE LIGHT: PASS
+CABINLAMP  GATE CABINLAMP: PASS
+EDBUGS  GATE EDBUGS: 40 rows, 0 red | GATE EDBUGS: PASS
+GARAGEBUGS  GATE GARAGEBUGS: PASS
+GARAGEBUGS-PAGE  GATE GARAGEBUGS-PAGE: PASS
+BETA  GATE BETA: PASS
+HISTORY  GATE HISTORY: PASS
+PRECISE  GATE PRECISE: PASS
+BUGPILL  GATE BUGPILL: PASS
+GARAGETAPS  GATE GARAGETAPS: PASS
+REFLOCK  GATE REFLOCK: PASS
+FIT  GATE FIT: PASS
+HANDLE  GATE HANDLE: PASS
+PILLAR  GATE PILLAR: PASS
+FITMANUAL  GATE FITMANUAL: PASS
+RAYINDEX  GATE RAYINDEX: PASS
+INSTANT  NO VERDICT ((exit code null))
+INSTANTREL  GATE INSTANTREL: PASS | GATE INSTANTREL: PASS | GATE INSTANTREL: PASS
+DERIVED  GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS
+PANELGEAR  GATE PANELGEAR: PASS
+SHEDSHADOW  GATE SHEDSHADOW: PASS
+ROOMMERGE  GATE ROOMMERGE: PASS
+HANGARVIEW  GATE HANGARVIEW: PASS
+GARAGEVIEW  GATE GARAGEVIEW: PASS
+WALKSKIP  GATE WALKSKIP: PASS
+POSEHIDDEN  GATE POSEHIDDEN: PASS
+HINGE  GATE HINGE: PASS
+CLIP  GATE CLIP: PASS
+WINGSPLIT  GATE WINGSPLIT: PASS
+CAGEFIT  GATE CAGEFIT: PASS
+FRAMES  GATE FRAMES: PASS
+KNIFE  GATE KNIFE: PASS
+INTERIORCUT  GATE INTERIORCUT: PASS
+BUGBATCH  GATE BUGBATCH: PASS
+DRAFTING  GATE DRAFTING: PASS
+QSPARITY  GATE QSPARITY: PASS
+QSCUT  GATE QSCUT: PASS
+WORKBENCH  GATE WORKBENCH: PASS
+COMMITHYGIENE  GATE COMMITHYGIENE: PASS
+QUADWIN  GATE QUADWIN: PASS
+FIN  GATE FIN: PASS
+COWL  GATE COWL: PASS
+NACLAG  GATE NACLAG: PASS
+ENGMESH  GATE ENGMESH: PASS
+JOIN  GATE JOIN: PASS
+GEOPARITY  GATE GEOPARITY: PASS
+WINGROWS  GATE WINGROWS: PASS
+TIPROW  GATE TIPROW: PASS
+DESIGNCHECK  GATE DESIGNCHECK: FAIL
+DESIGNSIM  GATE DESIGNSIM: PASS
+PROPCLEAR  GATE PROPCLEAR: PASS
+SPECFIX  GATE SPECFIX: PASS
+JOINPARITY  GATE JOINPARITY: 3 FAIL
+OPENORDER  GATE OPENORDER: PASS | GATE OPENORDER: PASS | GATE OPENORDER: PASS | GATE OPENORDER: PASS
+CREWLOAD  GATE CREWLOAD: PASS
+CREWSEATS  GATE CREWSEATS: PASS
+CREWSYM  GATE CREWSYM: PASS
+ENGINE  GATE ENGINE: PASS
+ENGID  GATE ENGID: PASS
+ENGINEDIALS  GATE ENGINEDIALS: PASS
+STARTER  GATE STARTER: PASS
+FLOATKIT  GATE FLOATKIT: PASS
+SAVE  GATE SAVE: PASS
+BENCH  GATE BENCH: PASS
+BENCHTIME  GATE BENCHTIME: PASS
+BENCHREPORT  GATE BENCHREPORT: PASS
+CGBAND  GATE CGBAND: PASS
+AIDS  GATE AIDS: PASS
+COOL  GATE COOL: PASS
+SIMWORKER  GATE SIMWORKER: PASS
+SHEETWORKER  GATE SHEETWORKER: PASS
+POSEBACK  GATE POSEBACK: PASS
+SIMDIVERGE  GATE SIMDIVERGE: PASS
+SIMWORKER-PAGE  GATE SIMWORKER-PAGE: PASS
+APHONEST  GATE APHONEST: PASS
+WS087  GATE WS087: PASS
+WS109  GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS
+PILOTPAGE  GATE PILOTPAGE: FAIL (4)
+SIMWORKER-EDGES  GATE SIMWORKER-EDGES: PASS
+SIMWORKER-PLACE  GATE SIMWORKER-PLACE: PASS
+SIMWORKER-FLOAT  GATE SIMWORKER-FLOAT: PASS
+SKIP-AMPHIB  GATE SKIP-AMPHIB: PASS
+GEAR  GATE GEAR: PASS
+BRAKEDRAW  GATE BRAKEDRAW: PASS
+RETRACT  GATE RETRACT: PASS
+HOUSE  GATE HOUSE: PASS
+LODS  GATE LODS: PASS
+VILLAGE  GATE VILLAGE: PASS
+BAY  GATE BAY: PASS
+BEACON  GATE BEACON: PASS
+PARTS  GATE PARTS: PASS
+ENGUNITS  GATE ENGUNITS: PASS
+SHOULDER  GATE SHOULDER: PASS
+DESIGN  GATE DESIGN: PASS
+SPITFIX  GATE SPITFIX: PASS
+NEWPLANE  GATE NEWPLANE: PASS
+FLEET  GATE FLEET: PASS
+STARTCHOOSER  GATE STARTCHOOSER: PASS
+NEWPLANE-BUILDS  GATE NEWPLANE-BUILDS: PASS
+ARCHETYPES  GATE ARCHETYPES: PASS | GATE ARCHETYPES: PASS | GATE ARCHETYPES: FAIL (3) | GATE ARCHETYPES: FAIL (1)
+PILOTMATRIX  GATE PILOTMATRIX: FAIL (6 regressed)
+APSMOOTH  GATE APSMOOTH: FAIL
+VIEW  GATE VIEW: PASS
+STRUT  GATE STRUT: PASS
+STRUTOPT  GATE STRUTOPT: PASS
+WIRES  GATE WIRES: PASS
+PROPFIT  GATE PROPFIT: PASS
+IDLEPROP  GATE IDLEPROP: PASS
+DRAGROWS  GATE DRAGROWS: PASS
+REF  GATE REF: PASS
+BLUEPRINT  GATE BLUEPRINT: PASS
+REFBLOCK  GATE REFBLOCK: PASS
+SITE  GATE SITE: PASS
+HONESTY  GATE HONESTY: PASS
+PREMISES  GATE PREMISES: PASS
+BLDLIGHT  GATE BLDLIGHT: PASS
+PARKING  GATE PARKING: PASS
+FENCES  GATE FENCES: PASS
+ROCKS  GATE ROCKS: PASS
+WATERRAMP  GATE WATERRAMP: PASS
+PIERS  GATE PIERS: PASS
+SCENERYED  GATE SCENERYED: PASS
+PATCHFAR  GATE PATCHFAR: PASS
+GROUNDBOX  GATE GROUNDBOX: PASS
+PREMRASTER  GATE PREMRASTER: PASS
+PREMCOOK  GATE PREMCOOK: PASS
+COOKRETRY  GATE COOKRETRY: PASS
+TARR  GATE TARR: PASS
+BC7  GATE BC7: PASS
+TOWNKIT  GATE TOWNKIT: PASS
+KITHOST  GATE KITHOST: PASS
+CITYHOST  GATE CITYHOST: PASS
+METKIT  GATE METKIT: PASS
+CITYCOOK  GATE CITYCOOK: PASS
+PARKED  GATE PARKED: PASS
+FLOWNBAKE  GATE FLOWNBAKE: PASS
+OBSTACLE  GATE OBSTACLE: PASS
+HITBOX  GATE HITBOX: PASS
+HYDRODYN  GATE HYDRODYN: PASS
+WATER  GATE WATER: PASS
+DRYHULL  GATE DRYHULL: PASS
+DUST  GATE DUST: PASS
+SNOWMUDFX  GATE SNOWMUDFX: PASS
+SINKVIS  GATE SINKVIS: PASS
+MUDCOAT  GATE MUDCOAT: PASS
+DEPOSITCOST  GATE DEPOSITCOST: PASS
+MIRROWN  GATE MIRROWN: PASS
+HULLOVER  GATE HULLOVER: PASS
+MUDDEPOSIT  GATE MUDDEPOSIT: PASS
+GFXLOOK  GATE GFXLOOK: PASS
+MUDFLY  GATE MUDFLY: PASS
+SNOWFLY  GATE SNOWFLY: PASS
+WHEELSIZE  GATE WHEELSIZE: PASS
+ROUGHWHEEL  GATE ROUGHWHEEL: PASS
+MUDLADDER  GATE MUDLADDER: PASS
+WATERDAMP  GATE WATERDAMP: PASS
+WETFX  GATE WETFX: PASS
+WETFX-PAGE  GATE WETFX-PAGE: PASS
+PAVEMENT  GATE PAVEMENT: PASS
+MICRO  GATE MICRO: PASS
+AFB0220  GATE AFB0220: PASS
+RWYTREES  GATE RWYTREES: PASS | GATE RWYTREES: PASS | GATE RWYTREES: PASS | GATE RWYTREES: PASS | GATE RWYTREES: PASS
+COVERBOOT  GATE COVERBOOT: PASS
+ROCKMAP  GATE ROCKMAP: PASS
+ROCKDARK  GATE ROCKDARK: PASS
+IMPHOLD  GATE IMPHOLD: PASS
+NOCONES  GATE NOCONES: FAIL
+TREESHEETS  NO VERDICT ([spawn error] ETIMEDOUT)
+IMPSHARE  GATE IMPSHARE: FAIL
+LIFE  GATE LIFE: PASS
+FLOATS  GATE FLOATS: PASS
+WIPLINE  GATE WIPLINE: PASS
+HULL  GATE HULL: PASS
+FLOATSCLASSIC  GATE FLOATSCLASSIC: PASS
+PETRELTRIM  GATE PETRELTRIM: PASS
+FLOATLETTERS  GATE FLOATLETTERS: PASS
+PLANEFICHE  GATE PLANEFICHE: PASS
+PHYSPAGES  GATE PHYSPAGES: PASS
+WINGSTRUCT  GATE WINGSTRUCT: PASS
+FLOATSCLASSIC-WATER  GATE FLOATSCLASSIC-WATER: PASS
+SEAPLANE  GATE SEAPLANE: PASS
+HYDROTRIM  GATE HYDROTRIM: PASS
+PLAYER  GATE PLAYER: PASS
+GAMEPREM  GATE GAMEPREM: PASS
+WS156  GATE WS156: PASS
+STORAGE  GATE STORAGE: PASS
+STORESPOT  GATE STORESPOT: PASS
+STOREDRAW  GATE STOREDRAW: PASS
+ACCEPT  GATE ACCEPT: PASS
+POD  GATE POD: PASS
+PODEDITOR  GATE PODEDITOR: PASS
+DMGPOD  GATE DMGPOD: PASS
+CONTRACTS  GATE CONTRACTS: PASS
+MISSIONS  GATE MISSIONS: PASS
+PERFBENCH  GATE PERFBENCH: PASS
+PROJECTS  GATE PROJECTS: PASS
+STORYPACK  GATE STORYPACK: PASS
+TUTORWALK  GATE TUTORWALK: PASS
+TUTORFLY  GATE TUTORFLY: PASS
+MISSIONFEAS  GATE MISSIONFEAS: FAIL (2)
+MISSIONPROPS  GATE MISSIONPROPS: PASS
+MISSIONLIVE  GATE MISSIONLIVE: PASS
+STAGES  GATE STAGES: PASS
+STORY  GATE STORY: PASS
+TUTORLOCK  GATE TUTORLOCK: PASS
+CANDIDATES  GATE CANDIDATES: PASS
+CERTGATES  GATE CERTGATES: PASS
+NAMES  GATE NAMES: PASS
+ROUTES  GATE ROUTES: PASS
+TECH  GATE TECH: PASS
+ECON  GATE ECON: PASS
+PRICE  GATE PRICE: PASS
+WEARTAB  GATE WEARTAB: PASS
+WEARPRICE  GATE WEARPRICE: PASS
+PROCURE  GATE PROCURE: PASS
+SNAPSHOTS  GATE SNAPSHOTS: PASS
+FREIGHT  GATE FREIGHT: PASS
+PILOTS  GATE PILOTS: PASS
+NODUMMY  GATE NODUMMY: FAIL
+HANGAR  GATE HANGAR: PASS
+DERELICT  GATE DERELICT: PASS
+ENERGYBASE  GATE ENERGYBASE: PASS
+ENERGY  GATE ENERGY: PASS
+TANKTAIL  GATE TANKTAIL: PASS
+TANKMOUNT  GATE TANKMOUNT: PASS
+TANKBAYS  GATE TANKBAYS: PASS
+RPM  GATE RPM: PASS
+ENGTORQUE  GATE ENGTORQUE: PASS
+HEADING  GATE HEADING: PASS
+PANEL  GATE PANEL: PASS
+DASH  GATE DASH: PASS
+ELEC  GATE ELEC: PASS
+GPSFACE  GATE GPSFACE: PASS
+WORLD  GATE WORLD: PASS
+HYDRO  GATE HYDRO: PASS
+BIOME  GATE BIOME: PASS
+SETTLE  GATE SETTLE: PASS
+AERO  GATE AERO: PASS
+HOTHIGH  GATE HOTHIGH: PASS
+SOAR  GATE SOAR: PASS
+SOFTGPU  GATE SOFTGPU: PASS
+PAGERIG  GATE PAGERIG: PASS
+FLEX  GATE FLEX: PASS | GATE FLEX: PASS | GATE FLEX: PASS
+LOAD  GATE LOAD: PASS
+WINGFLEX  GATE WINGFLEX: FAIL (1)
+LINKFLEX  GATE LINKFLEX: PASS
+MOUNT  GATE MOUNT: PASS
+ENGCONFIG  GATE ENGCONFIG: FAIL
+ENGDRAWN  GATE ENGDRAWN: PASS
+AUDIOENG  GATE AUDIOENG: PASS
+OBSTFRAME  GATE OBSTFRAME: PASS
+SCENES  GATE SCENES: PASS
+STRIPGROUND  GATE STRIPGROUND: PASS
+GENPAIRS  GATE GENPAIRS: PASS
+BUILT  GATE BUILT: PASS
+LAZY  GATE LAZY: FAIL (1)
 
-totals: PASS 119 / FAIL 15 / NO VERDICT 0 / not run yet 370  (of 504 gates)
+totals: PASS 458 / FAIL 43 / NO VERDICT 3 / not run yet 0  (of 504 gates)
 
 --- CLOUDSOFT FAIL rows ---
   FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
@@ -729,4 +729,203 @@ GATE PHONETAP: FAIL (2)
 GATE TREECRASH: FAIL
   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 GATE TREECRASH: FAIL
+
+--- DMGGEAR FAIL rows ---
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+
+--- SKISARDENT FAIL rows ---
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+
+--- DMGCLUSTERS FAIL rows ---
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+
+--- DMGSETTLE FAIL rows ---
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+GATE DMGSETTLE: FAIL
+
+--- DMGWALL FAIL rows ---
+  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+GATE DMGWALL: FAIL
+
+--- DMGDAMP FAIL rows ---
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+
+--- DMGTYRE FAIL rows ---
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+
+--- DMGSCAR FAIL rows ---
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+
+--- DMGDETERMINISM FAIL rows ---
+  FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3920 hAt sin, 43_pilot.js:3920 hAt cos (node tools/_core_math_sites.js --apply)
+  FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+GATE DMGDETERMINISM: FAIL
+
+--- FRAMECOST FAIL rows ---
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (15)
+
+--- ROUNDTRIP FAIL rows ---
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+GATE ROUNDTRIP: FAIL (1)
+
+--- REALREFS FAIL rows ---
+  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+GATE REALREFS: FAIL
+
+--- CONTACT FAIL rows ---
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+GATE CONTACT: FAIL
+
+--- TERRAINMATCH FAIL rows ---
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+GATE TERRAINMATCH: FAIL
+
+--- EDBUGS FAIL rows ---
+
+--- DESIGNCHECK FAIL rows ---
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+
+--- JOINPARITY FAIL rows ---
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
+
+--- PILOTPAGE FAIL rows ---
+FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-gliders-gates1m/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt-gliders-gates1m/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt-gliders-gates1m/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt-gliders-gates1m/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+GATE PILOTPAGE: FAIL (4)
+
+--- ARCHETYPES FAIL rows ---
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+
+--- PILOTMATRIX FAIL rows ---
+GATE PILOTMATRIX: FAIL (6 regressed)
+
+--- APSMOOTH FAIL rows ---
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+GATE APSMOOTH: FAIL
+
+--- NOCONES FAIL rows ---
+  FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL 9 the maps let go inside the build: the fill took its real trees (120 frame calls after the release), no cone drawn ({"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+GATE NOCONES: FAIL
+
+--- IMPSHARE FAIL rows ---
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+GATE IMPSHARE: FAIL
+
+--- MISSIONFEAS FAIL rows ---
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+GATE MISSIONFEAS: FAIL (2)
+
+--- NODUMMY FAIL rows ---
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+GATE NODUMMY: FAIL
+
+--- WINGFLEX FAIL rows ---
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+
+--- ENGCONFIG FAIL rows ---
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+GATE ENGCONFIG: FAIL
+
+--- LAZY FAIL rows ---
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
 
