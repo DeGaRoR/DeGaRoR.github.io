@@ -1,0 +1,15 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=GLIDE
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# UTC start 2026-12-24T09:33:07Z
+[run_gates] 0/4 jobs done · running GLIDE/0 30 s, GLIDE/1 30 s
+[run_gates] 0/4 jobs done · running GLIDE/0 60 s, GLIDE/1 60 s
+[run_gates] 0/4 jobs done · running GLIDE/0 90 s, GLIDE/1 90 s
+[run_gates] 0/4 jobs done · running GLIDE/0 120 s, GLIDE/1 120 s
+[run_gates] 0/4 jobs done · running GLIDE/0 150 s, GLIDE/1 150 s
+[run_gates] 0/4 jobs done · running GLIDE/0 180 s, GLIDE/1 180 s
+[run_gates] 1/4 jobs done · running GLIDE/1 210 s, GLIDE/2 16 s
+[run_gates] 1/4 jobs done · running GLIDE/1 240 s, GLIDE/2 46 s
+[run_gates] 1/4 jobs done · running GLIDE/1 270 s, GLIDE/2 76 s
+[run_gates] 1/4 jobs done · running GLIDE/1 300 s, GLIDE/2 106 s
+[run_gates] 1/4 jobs done · running GLIDE/1 330 s, GLIDE/2 136 s
+[run_gates] 2/4 jobs done · running GLIDE/2 166 s, GLIDE/3 18 s
