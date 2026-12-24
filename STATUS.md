@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T08:17:40Z (UTC)
+- updated: 2026-12-24T08:24:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none (queue empty)
-- last progress: 2026-12-24T08:17:40Z openfus1-gates-b-oomretry2 finished
+- running: none (queue empty, waiting for job messages)
+- last progress: 2026-12-24T08:24:19Z openfus1-gates-b corrected after 2 lone retries: PASS 381 / FAIL 37 / NO VERDICT 0 / SKIPPED 38; pilotreds-6-pilot APSMOOTH FAIL; stallg-g1 APSMOOTH FAIL. Every job received is DONE.
 
 ## Queue (in order)
-RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
+(queue empty: every job received so far is DONE)
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (RUNNING); then pilot-bs-b (* Pilot, release red: WS109 on bs3 2a4718ef7, then bs4 3058eca60; each built); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -76,7 +76,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - stallg-g1: DONE stallg-g1 on 0db2cf568: PASS 1 / FAIL 6 / NO VERDICT 1 / SKIPPED 2 of 10; red: PILOTMATRIX,APSMOOTH,TOUR,ROUTE,FLIGHTQ,ALTIPORT,DESIGNSIM -> claude/ci-results-stallg-g1
 - stallg-g1 (* Pilot, the autopilot's AoA stall guard; 0db2cf568, local build; side lane beside openfus): DONE 02:4xZ. PASS 1 (WS109, 4/4 shards) / FAIL 6 / NO VERDICT 1 / SKIPPED 2 (PILOT, TAKEOFF: timing) of 10. Red: PILOTMATRIX (6 regressed, e.g. 'REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04'), TOUR (3/4), ROUTE (2/3: 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min'), FLIGHTQ ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'), ALTIPORT (3/4), DESIGNSIM ('cub: predicted spiral root 0.0457 /s, flown 0.0953 /s'). APSMOOTH: CUT at run_gates' own 1800 s limit (NO VERDICT); RETRIED once alone, --jobs=1, uncapped: FAIL (cub, jodel, c172, mosquito level rows with real numbers; its rufus row has empty numbers and may come from a probe killed for lack of memory). Master twin: not run here (Pilot: 'today's master battery') -> claude/ci-results-stallg-g1
 - stallg-g1-apsmooth: DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-stallg-g1
-- openfus1-gates-b: DONE openfus1-gates-b on 392d1499e: PASS 376 / FAIL 39 / NO VERDICT 3 / SKIPPED 38 of 456; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGLOOK,DMGDAMP,DMGTYRE,DMGSCAR,FRAMECOST,CABINFAR,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,PATCHWORKER,COMPSTEPS,REALBAND,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,SCENERYED,PREMRASTER,PREMCOOK,OBSTACLE,MICRO,STORYPACK,ENGTORQUE,WINGFLEX,ENGCONFIG -> claude/ci-results-openfus1-gates-b
+- openfus1-gates-b (* Garage, from A0; 392d1499e): DONE 06:50Z, then 2 retries of the gates killed for lack of memory (each alone, --jobs=1). CORRECTED: PASS 381 / FAIL 37 / NO VERDICT 0 / SKIPPED 38 of 456 (ebc6791). Retries: STRIPINC PASS, STRIPWORKER PASS, CABINFAR PASS, PATCHWORKER PASS, COMPSTEPS PASS, INSTANT FAIL (4 rows differ), ROUNDTRIP FAIL (real rows). JOINPARITY FAIL (its line 'GATE JOINPARITY: 3 FAIL'). -> claude/ci-results-openfus1-gates-b
 - openfus1-gates-b-oomretry: DONE openfus1-gates-b-oomretry on 392d1499e: PASS 2 / FAIL 1 / NO VERDICT 0 of 3; red: INSTANT -> claude/ci-results-openfus1-gates-b
 - pilotreds-6-pilot: DONE pilotreds-6-pilot on a31137fd6: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-pilotreds-6-pilot
 - pilotreds-6-pilot (* Pilot, sent 22 Dec 10:34Z, reached here 23 Dec 02:17Z; a31137fd6, local build; REDUCED to APSMOOTH, the one gate of 17 with no verdict on this SHA in claude/ci-results-pilotreds-6-all{,-1,-2,-3}; ALONE, uncapped): DONE 07:3xZ. APSMOOTH FAIL, 2 rows: 'jodel level HOME,HOME: completed, h rms 51.65 m (peak 121.94)...' and 'mosquito level HOME,w3: completed, h rms 26.62 m (peak 111.42)...'. (With no memory pressure here, no rufus row appears.) -> claude/ci-results-pilotreds-6-pilot
