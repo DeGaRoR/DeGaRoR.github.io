@@ -6,6 +6,8 @@ No step skipped (no 124/125 in steps.txt).
 
 NOTE (reading, W8): at the two GOOD points (58785f053, 390d34050) the probe printed 'THR cessna boot/garage:firstFrame/draws.total: no row' - FRAMECOST's table carried no line for that counter there, and p_fcrow.sh counts a missing row as good. At the three BAD points the row read 'ROW cessna boot/garage:firstFrame/draws.total 4726 4794 RED' (and cub 4098 -> 4141 RED).
 
+NOTE 2 (reading, W8): every BAD point (7da4f5836, 48f99e90d, cbbdbb88f) is one where the PRE hook found and undid the R5 line ('PRE: R5 undone'); every GOOD point (58785f053, 390d34050) had no R5 line ('PRE: no R5 line ... nothing to undo'). So the first bad, the commit that brings R5 back, also brings the firstFrame rise with that one line undone.
+
 steps.txt, then per step the PRE line and the probe's GATE / ROW / THR lines:
   7da4f5836 exit 1 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
       PRE: R5 undone in flyDiy/tools/_cage_fin.js 
