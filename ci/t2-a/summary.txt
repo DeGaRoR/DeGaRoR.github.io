@@ -5,6 +5,8 @@ G1 exit 0: cd flyDiy && echo "RUN branch start $(date -u +%FT%TZ) HEAD $(git rev
 G2 exit 0: git checkout -f -q fd1af7502cf651051f9069f0218d74db209d7205 && echo "BASE HEAD $(git rev-parse HEAD)" && cd flyDiy && node tools/build.js > /workspace/worker6/t2-a-files/base-build.txt 2>&1; echo "BASE build exit $?"
    BASE HEAD fd1af7502cf651051f9069f0218d74db209d7205
    BASE build exit 0
-G3 (not run yet)
+G3 exit 0: cd flyDiy && echo "RUN base start $(date -u +%FT%TZ) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --only=DESIGN,DEFAULT,NEWPLANE,PLANELISTS,CANDIDATES,FLEET,DRAFTING,HANDLE,NACLAG,TANKMOUNT,STORY,STORAGE,TECH,SHEETWORKER,NAMES,MEDIA,PLANETHUMB,UISMOKE,INPUT,BOOT,PARTS,COMMITHYGIENE --jobs=2 --verbose > /workspace/worker6/t2-a-files/base.log 2>&1; echo "RUN base exit $? end $(date -u +%FT%TZ)"
+   RUN base start 2026-12-24T11:32:08Z HEAD fd1af7502cf651051f9069f0218d74db209d7205
+   RUN base exit 1 end 2026-12-24T11:43:41Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(RUN |BASE ))
-files: ./ (10 files, from /workspace/worker6/t2-a-files)
+files: ./ (11 files, from /workspace/worker6/t2-a-files)
