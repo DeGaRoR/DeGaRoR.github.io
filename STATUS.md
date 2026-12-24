@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T03:31:11Z (UTC)
+- updated: 2026-12-24T03:31:56Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e)
-- last progress: 2026-12-24T03:31:11Z side lane: 96-pilotreds-6-pilot.json finished
+- running: openfus1-gates-b (* Garage; resumed, batch 11 of 18); side lane empty
+- last progress: 2026-12-24T03:31:56Z stallg-g1 APSMOOTH retry: FAIL; pilotreds-6-pilot (APSMOOTH) moved to run alone after openfus (memory)
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
@@ -74,7 +74,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - labback-4: DONE labback-4 on 487066681: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 of 10; red: LINEUP,TAXICLEAR,TOUR,ALTIPORT,UNIFY -> claude/ci-results-labback-4
 - labback-4 (* Pilot, a copy of labback-3 that W4 had not started; 487066681; side lane, one side): DONE 00:3xZ. PASS 4 (LABEND, ONEWAYLAND, BUILT, COMMITHYGIENE) / FAIL 5 / SKIPPED 1 (TESTFIELD: timing) of 10. Red: LINEUP (6 rows; 'jolene w17: no drop and no bounce after the first second - 0.39 m/s'), TAXICLEAR (3/4 shards, 11 rows), TOUR (3/4), ALTIPORT (3/4), UNIFY (4/4, 5 rows). Every row word for word on the branch -> claude/ci-results-labback-4
 - stallg-g1: DONE stallg-g1 on 0db2cf568: PASS 1 / FAIL 6 / NO VERDICT 1 / SKIPPED 2 of 10; red: PILOTMATRIX,APSMOOTH,TOUR,ROUTE,FLIGHTQ,ALTIPORT,DESIGNSIM -> claude/ci-results-stallg-g1
-- stallg-g1 (* Pilot, the autopilot's AoA stall guard; 0db2cf568, local build; side lane beside openfus): DONE 02:4xZ. PASS 1 (WS109, 4/4 shards) / FAIL 6 / NO VERDICT 1 / SKIPPED 2 (PILOT, TAKEOFF: timing) of 10. Red: PILOTMATRIX (6 regressed, e.g. 'REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04'), TOUR (3/4), ROUTE (2/3: 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min'), FLIGHTQ ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'), ALTIPORT (3/4), DESIGNSIM ('cub: predicted spiral root 0.0457 /s, flown 0.0953 /s'). APSMOOTH: NO VERDICT, CUT at run_gates' own 1800 s per-gate limit; RETRY queued once (alone, --jobs=1, uncapped) as stallg-g1-apsmooth, to the same branch. Master twin: not run here (Pilot: 'today's master battery') -> claude/ci-results-stallg-g1
+- stallg-g1 (* Pilot, the autopilot's AoA stall guard; 0db2cf568, local build; side lane beside openfus): DONE 02:4xZ. PASS 1 (WS109, 4/4 shards) / FAIL 6 / NO VERDICT 1 / SKIPPED 2 (PILOT, TAKEOFF: timing) of 10. Red: PILOTMATRIX (6 regressed, e.g. 'REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04'), TOUR (3/4), ROUTE (2/3: 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min'), FLIGHTQ ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'), ALTIPORT (3/4), DESIGNSIM ('cub: predicted spiral root 0.0457 /s, flown 0.0953 /s'). APSMOOTH: CUT at run_gates' own 1800 s limit (NO VERDICT); RETRIED once alone, --jobs=1, uncapped: FAIL (cub, jodel, c172, mosquito level rows with real numbers; its rufus row has empty numbers and may come from a probe killed for lack of memory). Master twin: not run here (Pilot: 'today's master battery') -> claude/ci-results-stallg-g1
 - stallg-g1-apsmooth: DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-stallg-g1
 
 ## Notes / declined
@@ -129,3 +129,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 02:16Z ORDER DECIDED again (WORKER-6, on the user's word): here, one lane: 1. a0-hp3b-bw1 (running); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1. Each cut4 list is skipped if a helper starts it first. 5. openfus1-gates-b resumes from batch 2 (main lane), with the side lane beside it: dc3v3-pics, skis2-g1, labback-4, stallg-g1. On helpers: a0-cut3-3 on 6e (restarted ~01:5xZ, L11 of 25 at 02:08Z). Withdrawn: a0-rt-fix-4 (A0 Assist: replaced by a0-rt-reds-1 on W7), ws522-b (Garage: moved to WORKER-4).
 - 02:18Z DELAYED MAIL: 16 notifications from 22nd 10:34Z to 23rd 01:43Z reached WORKER-6 only at 02:17Z, after the container restart. Answers: * Perf Lead's 'is pl-edit-g2 stalled?': NO, it is DONE (6d, 15:45Z; see finished). * Pilot's pilotreds-6-pilot: queued, REDUCED to APSMOOTH (see queue #6). 6b DECLINED a0-cut3-3 (its brief allows one job); 6e runs it.
 - 15:26Z a0-cut4-1 PAUSED at its L08 (started here 15:2xZ, after 6e did not pick it up): * Pilot's release reds pilot-bs-b bsC/bsD (2 x ~10 min) run first. Then a0-cut4-1 RESUMES from L08 (START=8, the same worktree, HEAD checked again). L08's cut log is kept as L08-cut-by-pause.log, and no verdict is taken from it. pilot-bs-b bs3/bs4 had already finished when Pilot's amendment came; their results are kept on the branch.
+- 03:31Z MEMORY: the kernel killed processes for lack of memory twice (~02:5xZ and ~03:30Z) while APSMOOTH's ~0.8 GB probes ran beside openfus's 4-5 GB gates (ROUNDTRIP, CABINFAR); at 02:5xZ three orphan probes of a stopped run (pilotreds-6-pilot) added to it. They were killed. From now on APSMOOTH does not run beside openfus: pilotreds-6-pilot runs ALONE after openfus ends (after-openfus.sh). openfus's batch 11 will be checked for a gate cut by it.
