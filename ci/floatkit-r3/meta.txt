@@ -2,3 +2,5 @@ job: floatkit-r3-b (B side of floatkit-r3, * Planes / seaplanes; via WORKER-2). 
 clean checkout of e3848d64a1cbc54881415a11b3e9864f6bde1763 in /workspace/wt (status after checkout: clean); built: syntax OK, build a309ad2c178a; ===== EXIT 0 2026-12-24T08:19:28Z
 L1: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763, checked; nproc 4, loadavg 0.56 1.26 1.49 1/161 1527; start 2026-12-24T08:19:28Z
 L1: end 2026-12-24T08:41:18Z, ===== EXIT 1 2026-12-24T08:41:18Z
+L2: HEAD e3848d64a1cbc54881415a11b3e9864f6bde1763, checked; nproc 4, loadavg 1.70 2.01 1.95 3/158 1925; start 2026-12-24T08:41:31Z
+L2: end 2026-12-24T08:47:40Z, ===== EXIT 1 2026-12-24T08:47:40Z

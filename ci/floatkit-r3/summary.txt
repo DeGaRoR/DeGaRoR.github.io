@@ -1,4 +1,4 @@
-RUNNING floatkit-r3-b: 1 of 7 lines in; so far B PASS 5 / FAIL 1 / NV 0
+RUNNING floatkit-r3-b: 2 of 7 lines in; so far B PASS 11 / FAIL 2 / NV 0
 floatkit-r3-b: ref claude/a0-brutus-1 e3848d64a1cbc54881415a11b3e9864f6bde1763, built here (never committed); lines L1-L7 from flyDiy/ (lines.txt; rows labelled L01-L07 = B_gates_L1..L7.log)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -8,13 +8,13 @@ L01 NEWPLANE       PASS
 L01 NEWPLANE-BUILDS PASS
 L01 STARTCHOOSER   PASS
 L01 ARCHETYPES     PASS / PASS / FAIL (3) / PASS
-L02 DESIGN         not run yet
-L02 DESIGNCHECK    not run yet
-L02 AIDS           not run yet
-L02 PROPCLEAR      not run yet
-L02 PROPFIT        not run yet
-L02 SAVE           not run yet
-L02 BENCH          not run yet
+L02 DESIGN         PASS
+L02 DESIGNCHECK    FAIL
+L02 AIDS           PASS
+L02 PROPCLEAR      38 cards, each disc >= 0.1 m over the ground braked at rest / PASS
+L02 PROPFIT        PASS
+L02 SAVE           PASS
+L02 BENCH          PASS
 L03 ENGCONFIG      not run yet
 L03 ENGINEDIALS    not run yet
 L03 FRAMES         not run yet
@@ -45,3 +45,6 @@ L07 SIMWORKER-FLOAT not run yet
         FAIL   Caravan-alike: the circuit completes — null
         FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
         FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+== B_gates_L2.log: ===== LINE L2 2026-12-24T08:41:31Z: timeout 6000 node tools/run_gates.js --no-build --verbose --jobs=2 --only=DESIGN,DESIGNCHECK,AIDS,PROPCLEAR,PROPFIT,SAVE,BENCH -> ===== EXIT 1 2026-12-24T08:47:40Z
+  DESIGNCHECK FAIL rows, word for word:
+        FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
