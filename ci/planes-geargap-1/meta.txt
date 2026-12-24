@@ -1,0 +1,5 @@
+job: planes-geargap-1
+ref: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+sha: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+tool: flyDiy/tools/_geargap.js from 991ae3bd0 (claude/reds-ws576-2; untracked, never committed); driver + gear.x helper in the WORKER-3 scratchpad (gg/drive.py, gg/gearx.js, gg/report.py); side run
+out: claude/ci-results-planes-geargap-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
