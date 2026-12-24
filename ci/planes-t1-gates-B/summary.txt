@@ -1,4 +1,4 @@
-RUNNING  so far: 61 PASS / 15 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 65 PASS / 16 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -266,9 +266,10 @@ MISSIONFEAS: GATE MISSIONFEAS: FAIL (2)   [FAIL, B11]
         FAIL 3d ...and stops on the stand  (913.4 m)
 STAGES: GATE STAGES: PASS   [PASS, B11]
 TUTORLOCK: GATE TUTORLOCK: PASS   [PASS, B11]
-TANKMOUNT: (running - B11)
-DASH: (running - B11)
-GPSFACE: (running - B11)
-SOAR: (running - B11)
-WINGFLEX: (running - B11)
+TANKMOUNT: GATE TANKMOUNT: PASS   [PASS, B11]
+DASH: GATE DASH: PASS   [PASS, B11]
+GPSFACE: GATE GPSFACE: PASS   [PASS, B11]
+SOAR: GATE SOAR: PASS   [PASS, B11]
+WINGFLEX: GATE WINGFLEX: FAIL (1)   [FAIL, B11]
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
