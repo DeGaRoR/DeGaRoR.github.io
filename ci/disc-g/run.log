@@ -6,3 +6,7 @@ step3 w5 off exit=0
 step3 w8 on exit=0
 step3 w8 off exit=0
 STEP3DONE
+step4 exit=1
+step5 exit=0
+ALLDONE
+note: step4 exit=1 is TERRAINMATCH's FAIL verdict (all 7 gates printed GATE lines), not a crash
