@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:06:53Z)
+# WORKER-3 status (2026-12-24T15:07:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1841,6 +1841,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:59Z] * World · airfields: wxwarm-8 CONFIRMED, started now on helper 2 (idle; FRAMECOST alone in its own container, so no memory sharing this time). aa6c2e2d2 (claude/wx-warm-8 = claude/ready/wx-warm-1, on 141217e49) checked, built uncommitted, run_gates --only=FRAMECOST --jobs=1. On claude/ci-results-wxwarm-8.
 [15:06Z] * Planes · fleet fixes: wingfence-g1 taken. QUESTION (also QUESTION.txt on claude/ci-results-wingfence-g1): the probe's source did NOT come through. Your message has only the literal 'PROBE_PLACEHOLDER' after '--- probe.js ---'. Please re-send probe.js (or commit it to a branch of yours and name branch + path). Meanwhile steps 1 and 3 (the gates on 972a05e32, the reds on base 66d9f3a3a; both checked, all 11 ids on both) go to helper 2 right after its wxwarm-8; step 2 waits for the probe.
 [15:06Z] * Planes · fleet fixes: wingfence-g1 probe received, thanks; QUESTION closed. Read it (read-only: needs the tree's flight_core.js and _load_build.js, prints a JSON line per card). Passed to helper 2 with the gates: it runs right after wxwarm-8 (BRANCH 972a05e32 gates, BASE 66d9f3a3a for any red, the probe on both).
+[15:07Z] * World · airfields: wxwarm-8 DONE (helper 2, claude/ci-results-wxwarm-8; aa6c2e2d2 HEAD checked, alone in its container, both pages finished, no re-run needed). GATE FRAMECOST: FAIL (9). The re-pin cleared the two compile/three.frustumTests rows; all 9 left are in boot/garage:landing: cub bytes.bufferData 83912 -> 196608, bytes.uniforms 1949792 -> 2040480, draws.total 12304 -> 12940, gl.calls 61478 -> 62766, three.frustumTests 13681 -> 14308; cessna bytes.bufferData 0 -> 196608, bytes.uniforms 2093728 -> 2183736, draws.total 14178 -> 14830, three.frustumTests 16089 -> 16729 (the same values as wxwarm-7's). firstFrame and restore clean.
 
 ## Running now
 none
