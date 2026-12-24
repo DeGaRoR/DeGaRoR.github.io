@@ -230,7 +230,7 @@ function pageRows(S) {
   // RE-PINNED (REGROUP, the user 24 Dec: "reclassify them into Real ... and Fantasy ... We'll drop the WIP series and all the other"):
   // the player's two groups, Real then Fantasy (the four classes before); a list tile's group is its row's cls; the pool the developer's
   need('fleet', /const CLASSES = \[\['real', 'Real'\], \['fantasy', 'Fantasy'\],/, "the player's two groups first, Real then Fantasy (REGROUP)");
-  need('fleet', /const groupOf = p => \(p\.cls === 'real' \|\| p\.cls === 'fantasy' \? p\.cls : p\.list\);[\s\S]*cls: groupOf\(p\),/, "a list tile groups by its row's cls (REGROUP)");
+  need('fleet', /const groupOf = p => \(p\.cls === 'real' \|\| p\.cls === 'fantasy' \? p\.cls : p\.rides \? 'rides' : p\.list\);[\s\S]*cls: groupOf\(p\),/, "a list tile groups by its row's cls (REGROUP)");
   need('fleet', /if \(g\.candidates && g\.isDev && g\.isDev\(\)\) g\.candidates\(\)/, "the candidate pool is the developer's page's only (REGROUP: its player tiles were rows 13, 6 and 47 twice)");
   if (/plane_lists/.test(S.core)) bad.push('core: the career, the Market and the contracts must not read the lists');
   // internal + notes: the dev's, the garage's own filter on stubs

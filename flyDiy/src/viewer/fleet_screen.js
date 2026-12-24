@@ -40,10 +40,10 @@
   // Real then Fantasy - no other group; the row's list stays an internal role (story = the career's fleet). The developer's rows
   // without a cls (next / legacy / archive) and the candidate pool keep their own groups, on the developer's page only.
   const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],
-    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['archive', 'Archive']];
-  const CLASS_WORD = { real: 'Real', fantasy: 'Fantasy', cand: 'Candidate',
+    ['cand', 'Candidates'], ['rides', 'Waiting on a branch'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['archive', 'Archive']];
+  const CLASS_WORD = { real: 'Real', fantasy: 'Fantasy', cand: 'Candidate', rides: 'Waiting on a branch',
     next: 'Next version', legacy: 'Test plane', archive: 'Archived' };
-  const groupOf = p => (p.cls === 'real' || p.cls === 'fantasy' ? p.cls : p.list);
+  const groupOf = p => (p.cls === 'real' || p.cls === 'fantasy' ? p.cls : p.rides ? 'rides' : p.list);
   const CERT = [['certified', 'Certified', 'ok'], ['changed', 'Changed since cert', 'warn'], ['tested', 'Tested', ''],
     ['none', 'No certificate', ''], ['grounded', 'Broken, grounded', 'bad']];
   const CERT_OF = {}; for (const c of CERT) CERT_OF[c[0]] = c;
