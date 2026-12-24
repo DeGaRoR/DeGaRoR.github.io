@@ -92,3 +92,39 @@ GATE FRAMES: PASS
   ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
 GATE BUGBATCH: PASS
 [run_gates] 8/10 jobs done · running PROPCLEAR 439 s
+[run_gates] 9/10 jobs done · running NACLAG 8 s
+[run_gates] 9/10 jobs done · running NACLAG 38 s
+[run_gates] 9/10 jobs done · running NACLAG 69 s
+=== NACLAG ===
+
+all checks pass (83 s)
+GATE NACLAG: PASS
+=== PROPCLEAR ===
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== COOL ===
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+
+──────── summary ────────
+ROLLANIM  FAIL    56.4 s
+PLANELISTS FAIL     8.4 s
+HANDLE    PASS   136.3 s
+PILLAR    PASS   155.3 s
+FRAMES    PASS    10.5 s
+BUGBATCH  PASS    96.4 s
+NACLAG    PASS    82.8 s
+PROPCLEAR PASS   461.0 s
+COOL      PASS   139.7 s
+RETRACT   PASS   672.4 s
+total           1819.2 s
+wall             975.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-24T10:07:29Z
