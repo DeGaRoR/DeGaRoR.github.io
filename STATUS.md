@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T03:52:51Z (UTC)
+- updated: 2026-12-24T03:52:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: stone-core-a (* World · rocks & ground (A0's order: stone core split across 6d + W3); ref 14d3da637)
-- last progress: 2026-12-24T03:52:51Z stone-core-a: DONE
+- running: none
+- last progress: 2026-12-24T03:52:53Z stone-core-a finished
 
 ## Queue (in order)
 
@@ -31,3 +31,4 @@
 - ws563-j: DONE ws563-j on a008677d1: 1 commands run (exit codes below) -> claude/ci-results-ws563-j
 - settle-a: DONE settle-a on 55e686634: 2 commands run (exit codes below) -> claude/ci-results-settle-a
 - settle-b: DONE settle-b on a1b056900: 2 commands run (exit codes below) -> claude/ci-results-settle-b
+- stone-core-a: DONE stone-core-a on 14d3da637: PASS 169 / FAIL 22 / NO VERDICT 2 / SKIPPED 23 of 216; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,FRAMECOST,ROUNDTRIP,PAVEXACT,STRIPINC,PATCHWORKER,CONTACT,TERRAINMATCH -> claude/ci-results-stone-core-a
