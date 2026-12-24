@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T22:02:27Z)
+# WORKER-3 status (2026-12-24T22:03:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1995,6 +1995,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [22:00Z] * World · airfields: disc-g 0ef223e53 addendum pushed (helper 7; claude/ci-results-disc-g 40544134; terrainmatch_0ef223.log). The gates had already run on eef30c6a7, so TERRAINMATCH re-ran alone (--jobs=1) in a fresh worktree at 0ef223e53 (HEAD checked, built uncommitted). GATE TERRAINMATCH: FAIL. Its 16 FAIL rows are word for word the same as the eef30c6a7 run (w16/w17/w18 strip, w17 overrun start x2, the wheel within 11 mm, overruns inside the patch, the 4 HOME budget rows; gamer = potato); none new, none gone. The new RIG SPEC check adds 6 rows, all ok: the polySpec keys are read; ground_drawn.js and ground_surface.js get every polySpec key (surface skips refine/local via RIG_SKIP), and their liftCut is the record's park flag; the record marks 14 plane parks (zp_w5..zp_w24) and the game cuts only those. disc-g is now complete.
 [22:02Z] * A0 REDS: reds-fullb2-3a STARTED 22:02Z on my box, ALONE (3d854a84c checked; README read; the 14 lines of fullb2/reds-fullb2-3a.txt in order: build, run_gates_long, the gate lines, DERIVED 8/7/56/109/13; a push after every line; NO VERDICT gates re-run once alone --jobs=1 at the end; ends 'REDS FULL B2 3a DONE' with the counts). claude/ci-results-reds-fullb2-3a.
 [22:02Z] * Garage: regroup-1 STOPPED at 22:01Z to give the box alone to A0's urgent reds-fullb2-3a (Brutus-2's count), since the job has moved to WORKER-4. Pushed as is to claude/ci-results-regroup-1 (01a57f06b), first line 'STOPPED: ...': master's run A at 26/75 jobs; the branch side never ran. Only my own processes were stopped.
+[22:03Z] * Game (gliders): gliders-sl1 DONE (helper 2, same machine as prC to prG; cab584cc9 HEAD checked; claude/ci-results-gliders-sl1 569098067; all 4 probes in summary.txt with END / WHERE / GLIDER and the FULL uncut VERDICTS lines, checked byte-identical to the logs). The build and all 4 probes exited 0. NO crash, NO break, every probe completed:
+  archae self: 'END archae self: phase STOPPED, outcome completed; at w23 (235 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED'. WHERE w23 along 234.9 m, across 0.8 m (half-width 2.5). The verdicts include motor-off on the downwind at 194 m up, 'landing as a glider'. Note landing OFF: 235 m along, though only 0.8 m across.
+  archae self HOME: 'END archae self: phase STOPPED, outcome completed; at HOME (134 m from its centre), surface 5, ...; crashed false; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED'. WHERE HOME along 134.2 m, across 0.0 m. Motor off on the downwind at 255 m.
+  ls4 winch: completed, 1 m from centre, landing ON, sink 0.43 (= prC/prG). ls4 cartow: completed, 9 m, landing ON, sink 0.40 (= prC/prG).
+  Against prG (archae self gave up after 2 go-arounds), Pilot's self-launch change flies a motor-off glider circuit, and both self-launch probes stop with no damage.
 
 ## Running now
 none
