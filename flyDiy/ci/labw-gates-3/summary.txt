@@ -1,21 +1,20 @@
-PARTIAL (2026-12-24T22:03:26Z) - sides run one after the other
 JOB labw-gates-3 (from * A0 Assist via WORKER-9), run by WORKER-9's helper. BRANCH claude/ready/lab-workers-3 e8a37d976ab271f36f4ba03f912349c94c5ddc6c (build 15ac8f46e274), BASE claude/ready/lab-workers-2 cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (build 6c50195251d2); each in its own fresh worktree, HEAD checked, built there only (never committed); nproc 4, node v22.24.0
 Command per side, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BOOTLIFT,INSTANT,INSTANTREL,CREWSEATS,PREMCOOK,NODUMMY,STAGES,COMMITHYGIENE,LABEND
 LAZY = SKIPPED-BROWSER (chromium.launch). CREWLOAD = SKIPPED-TIMING (retries timed in real seconds). PRECISE-style check done: no page_rig/plane_shot/playwright/chromium/--headless/google-chrome/puppeteer in the 11 gate files.
 branch: 2026-12-24T18:56:35Z -> 2026-12-24T20:37:39Z exit 1
-base: 2026-12-24T20:37:39Z -> running/pending exit 
+base: 2026-12-24T20:37:39Z -> 2026-12-24T22:15:25Z exit 1
 
 gate           | branch                                   | base
 UISMOKE        | GATE UISMOKE: PASS                       | GATE UISMOKE: PASS 
 BOOT           | GATE BOOT: PASS                          | GATE BOOT: PASS 
 BOOTLIFT       | GATE BOOTLIFT: FAIL (1)                  | GATE BOOTLIFT: FAIL (1) 
 INSTANT        | GATE INSTANT: FAIL (1 row(s) differ)     | GATE INSTANT: PASS 
-INSTANTREL     | GATE INSTANTREL: FAIL (1 row(s) differ)  | pending
-CREWSEATS      | GATE CREWSEATS: PASS                     | pending
-PREMCOOK       | GATE PREMCOOK: PASS                      | pending
-NODUMMY        | GATE NODUMMY: FAIL                       | pending
-STAGES         | GATE STAGES: PASS                        | pending
-COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                 | pending
+INSTANTREL     | GATE INSTANTREL: FAIL (1 row(s) differ)  | GATE INSTANTREL: PASS 
+CREWSEATS      | GATE CREWSEATS: PASS                     | GATE CREWSEATS: PASS 
+PREMCOOK       | GATE PREMCOOK: PASS                      | GATE PREMCOOK: PASS 
+NODUMMY        | GATE NODUMMY: FAIL                       | GATE NODUMMY: FAIL 
+STAGES         | GATE STAGES: PASS                        | GATE STAGES: PASS 
+COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                 | GATE COMMITHYGIENE: PASS 
 LABEND         | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS  | GATE LABEND: the Lab test field, the take-off way from the stand GATE LABEND: PASS 
 LAZY           | SKIPPED-BROWSER                          | SKIPPED-BROWSER
 CREWLOAD       | SKIPPED-TIMING                           | SKIPPED-TIMING
@@ -56,6 +55,7 @@ GATE NODUMMY: FAIL
 
 === every FAIL row on base (word for word; DIFFER rows with their @N short:/long: lines):
   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
 --- GATE lines on base:
 GATE UISMOKE: PASS
 GATE LABEND: the Lab test field, the take-off way from the stand
@@ -63,3 +63,21 @@ GATE LABEND: PASS
 GATE BOOT: PASS
 GATE BOOTLIFT: FAIL (1)
 GATE INSTANT: PASS
+GATE INSTANTREL: PASS
+GATE COMMITHYGIENE: PASS
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE STAGES
+GATE STAGES: PASS
+GATE NODUMMY: FAIL
+
+=== rows that differ between the sides (FAIL/DIFFER rows on one side only; timings stripped):
+branch only:   wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  
+
+VERDICT, branch vs base:
+- BRANCH-ONLY reds: INSTANT and INSTANTREL, the same single row on each: cub wgSpan "DIFFER 19 (noise 3)" - the short build gives those meshes MeshPhysicalMaterial (e8e4d8, AEROSKIN_SURF) where the long build gives MeshStandardMaterial (997547, STANDARD) (@104/@121/@134 ...). Base: both PASS.
+- BASE TOO (same row word for word on both sides): BOOTLIFT "FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)"; NODUMMY "FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]".
+- Everything else PASS on both sides. No OOM kill, no missing GATE line, no 1800 s cut (branch INSTANTREL took 1776.1 s, close to the cut), so no re-runs and no runner copy were needed.
+DONE
