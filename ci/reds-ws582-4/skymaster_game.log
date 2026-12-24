@@ -4,3 +4,12 @@
   ok     Skymaster-alike: clamp did not bite the declared chord
   ok     Skymaster-alike: the shakedown clears it for a circuit
            role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.144 cgX 1.307 | wings.0.xLE ? / 0.968 | engines x ?,? / -0.985,2.558
+  ok     Skymaster-alike: no NaN in flight
+  FAIL   Skymaster-alike: the circuit completes — null
+  FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+           241.4 s  go-around  floating with 405 m left (attempt 1)
+           490.7 s  go-around  floating with 409 m left (attempt 2)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)

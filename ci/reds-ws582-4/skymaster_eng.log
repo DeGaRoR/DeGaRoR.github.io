@@ -1,0 +1,14 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+           ARCH_RESTORE: 2 path(s) put back from designBake
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+           ARCH_SM: designBake SM 0.294 cgX 1.158 | flown spec SM 0.131 cgX 1.335 | wings.0.xLE ? / 0.968 | engines x ?,? / ?,?
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

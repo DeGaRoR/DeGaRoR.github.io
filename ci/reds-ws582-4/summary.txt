@@ -8,7 +8,13 @@ da62_game.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — capsized
 da62_wing.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   DA62-alike: the circuit completes — rejected-takeoff
-skymaster_game.log: (no GATE line)  (running)
+pushPull_game.log: (no GATE line)  (running)
+skymaster_all.log: GATE ARCHETYPES: PASS  (running)
+skymaster_eng.log: GATE ARCHETYPES: PASS  (running)
+skymaster_game.log: GATE ARCHETYPES: FAIL (2)  (running)
+     FAIL   Skymaster-alike: the circuit completes — null
+     FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+skymaster_wing.log: GATE ARCHETYPES: PASS  (running)
 twinBush_all.log: GATE ARCHETYPES: PASS  (running)
 twinBush_eng.log: GATE ARCHETYPES: FAIL (1)  (running)
      FAIL   Twin bush hauler: the circuit completes — capsized
