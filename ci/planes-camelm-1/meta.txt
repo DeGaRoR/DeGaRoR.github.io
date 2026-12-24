@@ -1,3 +1,7 @@
 job planes-camelm-1 (* Planes); nproc 4; is-shallow false; start 2026-12-24T07:21:45Z
 range: git log --first-parent --format=%h $(git merge-base 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 df5e50ba9)..df5e50ba9 (merge-base = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
 per point: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted), then from flyDiy/ REALBAND's gate file with its argv as that commit's run_gates.js lists them (read as text: id: 'REALBAND')
+first-parent commits: 43
+end GOOD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 -> GOOD (GATE REALBAND: PASS)
+end BAD df5e50ba9 -> BAD (GATE REALBAND: FAIL)
+probe index 20 453f54181 BAD (GATE REALBAND: FAIL)
