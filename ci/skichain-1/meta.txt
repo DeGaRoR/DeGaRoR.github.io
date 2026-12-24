@@ -32,3 +32,5 @@ y tracked changes (the build, never committed): 7
 z = 2e829027c8ae1bfdfd7e059f017ef4cd87a6942d (claude/pilot-probe-skichain2: x + SKI-HOLD + SOFT-BACK 2-5; mu 0.04; x checked as its ancestor) - added by Pilot's amendment, run after x and y, same three commands (the direct run with no time limit)
 z worktree rev-parse 2e829027c8ae1bfdfd7e059f017ef4cd87a6942d
 z build exit 0
+z roll exit 0 end 2026-12-24T14:33:23Z
+z SKISARDENT exit 1 end 2026-12-24T14:51:54Z
