@@ -368,7 +368,9 @@ if (process.argv.includes('--selftest')) {
   // what a builder can over-declare now, so that is what it doctors.
   probe('a declared span the clamp bites', () => {
     const s = JSON.parse(JSON.stringify(goodSpec));
-    s.wings[0].span = 20.0;
+    // (24 Dec: 20 m no longer bites - past 18 m a wing is a BIG aeroplane's, clamped by GEN_WING_ENVELOPE.big, span to 40 m,
+    //  so the probe had gone inert again; 45 m is past every envelope the clamp has)
+    s.wings[0].span = 45.0;
     return checkClamp('doctored', s);
   });
   // (the fuel probe is RETIRED, not moved: there is no clamp left for it to
