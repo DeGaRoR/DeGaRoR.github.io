@@ -1,0 +1,330 @@
+DONE flr-b2: F 5/5/0 vs BASE 5/5/0 (APSMOOTH F NOT RUN / BASE RUNNING)
+(P/F/NV = PASS/FAIL/NO VERDICT counts over the 10 PART 1 gates)
+
+gate         F                              BASE
+PILOTMATRIX  FAIL                           FAIL
+PILOT        PASS                           PASS
+WS109        PASS                           PASS
+STOL         PASS                           PASS
+TAKEOFF      FAIL                           FAIL
+UNIFY        FAIL                           FAIL
+TAILWHEEL    FAIL                           FAIL
+GLIDE        PASS                           PASS
+TOW          FAIL                           FAIL
+SAILPLANE    PASS                           PASS
+APSMOOTH     NOT RUN                        RUNNING
+
+==== PILOTMATRIX: F FAIL | BASE FAIL
+  F GATE lines: GATE PILOTMATRIX: FAIL (3 regressed)
+  BASE GATE lines: GATE PILOTMATRIX: FAIL (6 regressed)
+  rows only in F (26), word for word:
+F    PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798141787084.js
+F      ok cub:HOME:calm               completed 349.2 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+F      ~  cub:HOME:x2                 completed 341.4 s · sink 0.89 · 1.15 Vs · aim 29 · swing 6.3
+F      ~  cub:HOME:calm:up4           completed 293.2 s · sink 1.51 · 1.14 Vs · aim 8 · swing 3.1
+F      ok cub:HOME-A3:calm            completed 493.8 s · sink 0.83 · 1.1 Vs · aim 27 · swing 3.7
+F      X  cub:HOME:x4                 completed 354.4 s · sink 0.95 · 1.15 Vs · aim 36 · swing 15.7
+F      ok cub:HOME-A5:calm            completed 623.8 s · sink 0.87 · 1.05 Vs · aim 23 · swing 3.3
+F      ok cub:HOME:calm:sand          completed 351.3 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+F      ok cub:HOME:calm:club          completed 351.2 s · sink 0.86 · 1.11 Vs · aim 23 · swing 2.8
+F      ok cub:HOME:calm:student       completed 361.1 s · sink 0.91 · 1.14 Vs · aim 9 · swing 1
+F      ok cub:HOME:calm:bush          completed 380.1 s · sink 1.09 · 1.08 Vs · aim 3 · swing 1.3
+F      ~  cub:HOME:calm:hamfist       completed 351 s · sink 0.32 · 1.14 Vs · aim 1 · swing 7.3
+F      cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 349.2
+F     ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.89 m/s       1.15       29 m      0.2 m   ~6.3 deg          0 341.4
+F      cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.83 m/s        1.1       27 m        0 m    3.7 deg          0 493.8
+F     ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s  ~1.51 m/s       1.14        8 m        0 m    3.1 deg          0 293.2
+F     Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.95 m/s       1.15       36 m      0.2 m  *15.7 deg          0 354.4   Δ sink 0.64->0.95
+F      cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   0.87 m/s       1.05       23 m        0 m    3.3 deg          0 623.8
+F      cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 351.3
+F      cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s   0.86 m/s       1.11       23 m      0.3 m    2.8 deg          0 351.2
+F      cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.91 m/s       1.14        9 m      0.3 m      1 deg          0 361.1
+F      cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.09 m/s       1.08        3 m        0 m    1.3 deg          0 380.1
+F     ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s   0.32 m/s       1.14        1 m      2.3 m   ~7.3 deg          0   351   Δ sink 0.82->0.32, swing 2.6->7.3
+F    wall 687 s
+F      ratchet: 3 regressed against pilot_baseline.json; 4 known bad, 4 warn
+F    GATE PILOTMATRIX: FAIL (3 regressed)
+  rows only in BASE (29), word for word:
+BASE PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798136399725.js
+BASE   ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+BASE   ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+BASE   ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+BASE   ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+BASE   X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+BASE   ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+BASE   ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+BASE   ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+BASE   ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+BASE   ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+BASE   ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+BASE   cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+BASE  ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+BASE   cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+BASE  ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+BASE  Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+BASE   cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+BASE   cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+BASE   cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+BASE   cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+BASE   cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+BASE  ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+BASE wall 819 s
+BASE   REGRESSED cub:HOME:x4: swing 15 -> 27.4
+BASE   REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+BASE   REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+BASE   ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+BASE GATE PILOTMATRIX: FAIL (6 regressed)
+
+==== PILOT: F PASS | BASE PASS
+  F GATE lines: GATE PILOT: PASS / GATE PILOT: PASS / GATE PILOT: PASS
+  BASE GATE lines: GATE PILOT: PASS / GATE PILOT: PASS / GATE PILOT: PASS
+  rows only in F (5), word for word:
+F    --- shard 0/3 (274.5 s) ---
+F       [STOL-QUAL part: 44 s wall]
+F    --- shard 1/3 (227.5 s) ---
+F    --- shard 2/3 (269.5 s) ---
+F       [STOL part: 60 s wall]
+  rows only in BASE (5), word for word:
+BASE --- shard 0/3 (238.1 s) ---
+BASE    [STOL-QUAL part: 43 s wall]
+BASE --- shard 1/3 (195.7 s) ---
+BASE --- shard 2/3 (285.2 s) ---
+BASE    [STOL part: 63 s wall]
+
+==== WS109: F PASS | BASE PASS
+  F GATE lines: GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS
+  BASE GATE lines: GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS / GATE WS109: PASS
+  rows only in F (15), word for word:
+F    --- shard 0/4 (326.6 s) ---
+F      .. chinook:w2:expert:w2: completed, 0 GA (151 s)
+F      .. chinook:w2:student:w2: rejected-takeoff, 0 GA (50 s)
+F      .. pa18f:SEA:student:SEA: completed, 0 GA (125 s)
+F    --- shard 1/4 (914.5 s) ---
+F      .. c172:HOME:student: completed, 0 GA (161 s)
+F      .. jodel:w4:expert: completed, 0 GA (337 s)
+F      .. jodel:w4:student: completed, 0 GA (417 s)
+F    --- shard 2/4 (750.7 s) ---
+F      .. jodel:HOME:expert: completed, 0 GA (179 s)
+F      .. jodel:tw_ski:expert: completed, 0 GA (278 s)
+F      .. jodel:tw_ski:student: completed, 0 GA (294 s)
+F    --- shard 3/4 (502.8 s) ---
+F      .. cub:HOME:expert: completed, 0 GA (102 s)
+F      .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (401 s)
+  rows only in BASE (15), word for word:
+BASE --- shard 0/4 (374.7 s) ---
+BASE   .. chinook:w2:expert:w2: completed, 0 GA (160 s)
+BASE   .. chinook:w2:student:w2: rejected-takeoff, 0 GA (64 s)
+BASE   .. pa18f:SEA:student:SEA: completed, 0 GA (150 s)
+BASE --- shard 1/4 (958.7 s) ---
+BASE   .. c172:HOME:student: completed, 0 GA (210 s)
+BASE   .. jodel:w4:expert: completed, 0 GA (388 s)
+BASE   .. jodel:w4:student: completed, 0 GA (360 s)
+BASE --- shard 2/4 (738.5 s) ---
+BASE   .. jodel:HOME:expert: completed, 0 GA (235 s)
+BASE   .. jodel:tw_ski:expert: completed, 0 GA (263 s)
+BASE   .. jodel:tw_ski:student: completed, 0 GA (241 s)
+BASE --- shard 3/4 (402.0 s) ---
+BASE   .. cub:HOME:expert: completed, 0 GA (94 s)
+BASE   .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (308 s)
+
+==== STOL: F PASS | BASE PASS
+  F GATE lines: GATE STOL: PASS
+  BASE GATE lines: GATE STOL: PASS
+  rows only in F (2), word for word:
+F         STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 70 s wall]
+F         [section 9: 121 s wall]
+  rows only in BASE (2), word for word:
+BASE      STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 60 s wall]
+BASE      [section 9: 104 s wall]
+
+==== TAKEOFF: F FAIL | BASE FAIL
+  F GATE lines: GATE TAKEOFF: FAIL
+  BASE GATE lines: GATE TAKEOFF: FAIL
+  rows only in F (1), word for word:
+F    crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 23.5 s CPU, 23.0 s wall
+  rows only in BASE (1), word for word:
+BASE crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 28.8 s CPU, 28.2 s wall
+
+==== UNIFY: F FAIL | BASE FAIL
+  F GATE lines: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL
+  BASE GATE lines: GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL / GATE UNIFY: FAIL
+  rows only in F (4), word for word:
+F    --- shard 0/4 (995.0 s) ---
+F    --- shard 1/4 (471.1 s) ---
+F    --- shard 2/4 (228.6 s) ---
+F    --- shard 3/4 (196.5 s) ---
+  rows only in BASE (4), word for word:
+BASE --- shard 0/4 (867.0 s) ---
+BASE --- shard 1/4 (390.9 s) ---
+BASE --- shard 2/4 (228.2 s) ---
+BASE --- shard 3/4 (241.4 s) ---
+
+==== TAILWHEEL: F FAIL | BASE FAIL
+  F GATE lines: GATE TAILWHEEL: FAIL (1)
+  BASE GATE lines: GATE TAILWHEEL: FAIL (1)
+  rows only in F (3), word for word:
+F      ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.65 deg, the touchdown 1 m/s
+F      ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.71 deg, the touchdown 1.5 m/s
+F    (566 s)
+  rows only in BASE (3), word for word:
+BASE   ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.13 deg, the touchdown 1.02 m/s
+BASE   ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.24 deg, the touchdown 1.49 m/s
+BASE (662 s)
+
+==== GLIDE: F PASS | BASE PASS
+  F GATE lines: GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS
+  BASE GATE lines: GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS
+  rows only in F (4), word for word:
+F    --- shard 0/4 (179.5 s) ---
+F    --- shard 1/4 (322.4 s) ---
+F    --- shard 2/4 (221.0 s) ---
+F    --- shard 3/4 (315.2 s) ---
+  rows only in BASE (4), word for word:
+BASE --- shard 0/4 (135.2 s) ---
+BASE --- shard 1/4 (252.1 s) ---
+BASE --- shard 2/4 (204.8 s) ---
+BASE --- shard 3/4 (306.5 s) ---
+
+==== TOW: F FAIL | BASE FAIL
+  F GATE lines: GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+  BASE GATE lines: GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+  rows only in F (4), word for word:
+F    --- shard 0/3 (402.0 s) ---
+F    FAIL PERF     the glider's frame 4.718 ms without the line, 8.012 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+F    --- shard 1/3 (416.6 s) ---
+F    --- shard 2/3 (535.6 s) ---
+  rows only in BASE (4), word for word:
+BASE --- shard 0/3 (365.8 s) ---
+BASE FAIL PERF     the glider's frame 4.516 ms without the line, 7.277 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+BASE --- shard 1/3 (330.8 s) ---
+BASE --- shard 2/3 (465.8 s) ---
+
+==== SAILPLANE: F PASS | BASE PASS
+  F GATE lines: GATE SAILPLANE: PASS
+  BASE GATE lines: GATE SAILPLANE: PASS
+  rows only in F (0), word for word:
+  rows only in BASE (0), word for word:
+
+==== PILOTMATRIX per-cell lines (bush, hamfist, x2, x4, calm, A3, A5)
+-- F:
+  ok cub:HOME:calm               completed 349.2 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+  ok c172:HOME:calm              completed 361.4 s · sink 1.16 · 1.09 Vs · aim 35 · swing 2.1
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.4 s · sink 0.89 · 1.15 Vs · aim 29 · swing 6.3
+  ok c172:HOME:x2                completed 359.6 s · sink 1.19 · 1.08 Vs · aim 26 · swing 3.1
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ~  cub:HOME:calm:up4           completed 293.2 s · sink 1.51 · 1.14 Vs · aim 8 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.8 s · sink 0.83 · 1.1 Vs · aim 27 · swing 3.7
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 354.4 s · sink 0.95 · 1.15 Vs · aim 36 · swing 15.7
+  ok cub:HOME-A5:calm            completed 623.8 s · sink 0.87 · 1.05 Vs · aim 23 · swing 3.3
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.3 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+  ok cub:HOME:calm:club          completed 351.2 s · sink 0.86 · 1.11 Vs · aim 23 · swing 2.8
+  ok c172:HOME:calm:rh           completed 361.8 s · sink 1.15 · 1.09 Vs · aim 35 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.1 s · sink 0.91 · 1.14 Vs · aim 9 · swing 1
+  ok cub:HOME:calm:bush          completed 380.1 s · sink 1.09 · 1.08 Vs · aim 3 · swing 1.3
+  ~  cub:HOME:calm:hamfist       completed 351 s · sink 0.32 · 1.14 Vs · aim 1 · swing 7.3
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 349.2
+  c172:HOME:calm                completed          0       16 m    0.8/min   legs 6.9      2.1 m   0.66 m/s   1.16 m/s       1.09       35 m      0.7 m    2.1 deg          0 361.4
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.89 m/s       1.15       29 m      0.2 m   ~6.3 deg          0 341.4
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.19 m/s       1.08       26 m      0.5 m    3.1 deg          1 359.6
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.83 m/s        1.1       27 m        0 m    3.7 deg          0 493.8
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s  ~1.51 m/s       1.14        8 m        0 m    3.1 deg          0 293.2
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.95 m/s       1.15       36 m      0.2 m  *15.7 deg          0 354.4   Δ sink 0.64->0.95
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   0.87 m/s       1.05       23 m        0 m    3.3 deg          0 623.8
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 351.3
+  c172:HOME:calm:rh             completed          0       30 m    0.9/min   legs 6.8      2.1 m   0.68 m/s   1.15 m/s       1.09       35 m      0.1 m    2.3 deg          0 361.8
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s   0.86 m/s       1.11       23 m      0.3 m    2.8 deg          0 351.2
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.91 m/s       1.14        9 m      0.3 m      1 deg          0 361.1
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.09 m/s       1.08        3 m        0 m    1.3 deg          0 380.1
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s   0.32 m/s       1.14        1 m      2.3 m   ~7.3 deg          0   351   Δ sink 0.82->0.32, swing 2.6->7.3
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+-- BASE:
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.4 s · sink 1.16 · 1.09 Vs · aim 35 · swing 2.1
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359.6 s · sink 1.19 · 1.08 Vs · aim 26 · swing 3.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.8 s · sink 1.15 · 1.09 Vs · aim 35 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       16 m    0.8/min   legs 6.9      2.1 m   0.66 m/s   1.16 m/s       1.09       35 m      0.7 m    2.1 deg          0 361.4
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.19 m/s       1.08       26 m      0.5 m    3.1 deg          1 359.6
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       30 m    0.9/min   legs 6.8      2.1 m   0.68 m/s   1.15 m/s       1.09       35 m      0.1 m    2.3 deg          0 361.8
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+
+==== F run_gates summary (PART 1), as printed:
+──────── summary ────────
+STOL      PASS   443.0 s
+PILOT     PASS   274.5 s  [3 shards]
+TAKEOFF   FAIL   488.7 s
+GLIDE     PASS   322.4 s  [4 shards]
+UNIFY     FAIL   995.0 s  [4 shards]
+TAILWHEEL FAIL   565.9 s
+SAILPLANE PASS    37.3 s
+TOW       FAIL   535.6 s  [3 shards]
+WS109     PASS   914.5 s  [4 shards]
+PILOTMATRIX FAIL   687.4 s
+total           5264.3 s
+wall            5583.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+==== BASE run_gates summary (PART 1), as printed:
+──────── summary ────────
+STOL      PASS   391.1 s
+PILOT     PASS   285.2 s  [3 shards]
+TAKEOFF   FAIL   460.9 s
+GLIDE     PASS   306.5 s  [4 shards]
+UNIFY     FAIL   867.0 s  [4 shards]
+TAILWHEEL FAIL   662.8 s
+SAILPLANE PASS    48.7 s
+TOW       FAIL   465.8 s  [3 shards]
+WS109     PASS   958.7 s  [4 shards]
+PILOTMATRIX FAIL   818.6 s
+total           5265.3 s
+wall            5481.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+==== F APSMOOTH (PART 2): GATE lines / summary as printed:
+
+==== BASE APSMOOTH (PART 2): GATE lines / summary as printed:
+
