@@ -1,0 +1,25 @@
+  EFF scout|cub|engine=o200 {"cost":32091,"emptyKg":10,"massKg":10,"toM":-57,"cruiseKmh":17,"rangeKm":-94,"tankL":0,"seats":0}
+  EFF scout|cub|engine=r912 {"cost":10855,"emptyKg":-34,"massKg":-34,"toM":-55,"cruiseKmh":8,"rangeKm":-47,"tankL":0,"seats":0}
+  EFF scout|cub|tank=long {"cost":814,"emptyKg":8,"massKg":24,"toM":24,"cruiseKmh":0,"rangeKm":187,"tankL":23.8,"seats":0}
+  EFF scout|cub|gear=tundra {"cost":15,"emptyKg":3,"massKg":3,"toM":2,"cruiseKmh":-2,"rangeKm":-6,"tankL":0,"seats":0}
+  EFF scout|cub|avionics=minimal {"cost":-9118,"emptyKg":-24,"massKg":-24,"toM":-23,"cruiseKmh":1,"rangeKm":2,"tankL":0,"seats":0}
+  EFF scout|cub|avionics=ifr {"cost":10652,"emptyKg":7,"massKg":7,"toM":6,"cruiseKmh":0,"rangeKm":0,"tankL":0,"seats":0}
+  EFF pinson|jodel|engine=o200 {"cost":32133,"emptyKg":10,"massKg":10,"toM":-67,"cruiseKmh":24,"rangeKm":-96,"tankL":0,"seats":0}
+  EFF pinson|jodel|engine=vw {"cost":-2473,"emptyKg":-18,"massKg":-18,"toM":3,"cruiseKmh":-5,"rangeKm":25,"tankL":0,"seats":0}
+  EFF pinson|jodel|tank=long {"cost":919,"emptyKg":9,"massKg":25,"toM":30,"cruiseKmh":-3,"rangeKm":196,"tankL":23.8,"seats":0}
+  EFF pinson|jodel|avionics=minimal {"cost":-9224,"emptyKg":-25,"massKg":-25,"toM":-27,"cruiseKmh":3,"rangeKm":8,"tankL":0,"seats":0}
+  EFF pinson|jodel|avionics=ifr {"cost":10681,"emptyKg":7,"massKg":7,"toM":10,"cruiseKmh":-1,"rangeKm":-4,"tankL":0,"seats":0}
+  EFF meridian|c172|engine=o320 {"cost":7845,"emptyKg":-50,"massKg":-50,"toM":-25,"cruiseKmh":-3,"rangeKm":51,"tankL":0,"seats":0}
+  EFF meridian|c172|engine=io360 {"cost":8299,"emptyKg":-30,"massKg":-30,"toM":-64,"cruiseKmh":5,"rangeKm":-117,"tankL":0,"seats":0}
+  EFF meridian|c172|tank=long {"cost":3715,"emptyKg":31,"massKg":108,"toM":102,"cruiseKmh":-5,"rangeKm":580,"tankL":112.4,"seats":0}
+  EFF meridian|c172|seats=3 {"cost":-1990,"emptyKg":-17,"massKg":-17,"toM":-17,"cruiseKmh":1,"rangeKm":5,"tankL":0,"seats":-1}
+  EFF meridian|c172|avionics=basic {"cost":-13236,"emptyKg":-9,"massKg":-9,"toM":-11,"cruiseKmh":0,"rangeKm":2,"tankL":0,"seats":0}
+  EFF meridian|c172f|engine=o320 {"cost":-13499,"emptyKg":-86,"massKg":-86,"toM":60,"cruiseKmh":-20,"rangeKm":42,"tankL":0,"seats":0}
+  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
+  EFF meridian|c172f|tank=long {"cost":809,"emptyKg":7,"massKg":16,"toM":8,"cruiseKmh":2,"rangeKm":53,"tankL":13.3,"seats":0}
+  EFF meridian|c172f|seats=3 {"cost":-1535,"emptyKg":-15,"massKg":-15,"toM":-9,"cruiseKmh":-1,"rangeKm":-1,"tankL":0,"seats":-1}
+  EFF meridian|c172f|avionics=basic {"cost":-13193,"emptyKg":-9,"massKg":-9,"toM":-6,"cruiseKmh":-1,"rangeKm":0,"tankL":0,"seats":0}
+  EFF tern|twinf|engine=r503 {"cost":-8803,"emptyKg":-14,"massKg":-14,"toM":10,"cruiseKmh":-2,"rangeKm":30,"tankL":0,"seats":0}
+  EFF tern|twinf|tank=long {"cost":983,"emptyKg":7,"massKg":13,"toM":5,"cruiseKmh":2,"rangeKm":58,"tankL":10.1,"seats":0}
+  3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS

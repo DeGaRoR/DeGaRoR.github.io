@@ -1,0 +1,53 @@
+error: Your local changes to the following files would be overwritten by checkout:
+	flyDiy/dev.html
+	flyDiy/index.html
+	flyDiy/lab/index.html
+	flyDiy/lab/sw.js
+	flyDiy/sw.js
+	flyDiy/version.json
+Please commit your changes or stash them before you switch branches.
+Aborting
+livery-diag-2: caches OFF (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1); sides A=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 B=c4a7fe190e72895db5b8b677213d94569e679e9a C=7facf5224aa320f205dcedd0ef153294cf488045
+side A HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+procure A exit 0
+fixtures compare A exit 1
+side B HEAD c4a7fe190e72895db5b8b677213d94569e679e9a
+procure B exit 0
+fixtures compare B exit 1
+side C HEAD c4a7fe190e72895db5b8b677213d94569e679e9a
+procure C exit 0
+fixtures compare C exit 1
+== side A
+  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
+GATE PROCURE: PASS
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: the saved file is the bake
+-- fixtures stat:
+ .../fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json  | 5 +++--
+ .../fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json  | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+-- four diff lines: 0
+== side B
+  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
+GATE PROCURE: PASS
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: the saved file is the bake
+-- fixtures stat:
+ .../fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json  | 5 +++--
+ .../fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json  | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+-- four diff lines: 0
+== side C
+  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
+GATE PROCURE: PASS
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: the saved file is the bake
+-- fixtures stat:
+ .../fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json  | 5 +++--
+ .../fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json  | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+-- four diff lines: 0
+livery-diag-2 DONE
