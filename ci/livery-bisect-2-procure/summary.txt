@@ -1,0 +1,2 @@
+livery-bisect-2 procure: caches OFF; 59 points, 0 = c4a7fe190e72895db5b8b677213d94569e679e9a (green), 58 = 7facf5224aa320f205dcedd0ef153294cf488045 (red)
+29 900dfcca25d698c2eae06580b464befa3a355e57 PROCURE=0 EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge origin/claude/ready/a0-dc3-v3-2 (cde977f01, rebased on brutus-1 by its own
