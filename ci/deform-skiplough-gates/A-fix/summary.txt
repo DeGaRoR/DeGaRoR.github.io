@@ -1,4 +1,4 @@
-RUNNING dsk-a-fix: batch 11 of 11 since 2026-12-24T13:06:05Z
+DONE dsk-a-fix on f57a00a72: PASS 8 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 of 11; red: SKIS,SKISARDENT
 SKIS FAIL | FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
 SKISFLY PASS
 SKISEL PASS
