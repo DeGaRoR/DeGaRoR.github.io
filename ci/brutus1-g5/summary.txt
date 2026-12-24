@@ -1,4 +1,4 @@
-RUNNING brutus1-g5: card PASS 78 / FAIL 9 / NO VERDICT 0 (87 of 87 gates); DERIVED by shard 0 of 18 in (PASS 0 / FAIL 0 / NV 0)
+RUNNING brutus1-g5: card PASS 78 / FAIL 9 / NO VERDICT 0 (87 of 87 gates); DERIVED by shard 4 of 18 in (PASS 4 / FAIL 0 / NV 0)
 card claude/a0-brutus-1 df5e50ba9 built here (never committed), run_gates_long from the job file (3 h gate timeout), 10 lines of 9 (lines.txt) --jobs=2; GATE-less or cut gates once more alone; DERIVED by shard (node tools/_derived_check.js --shard=i/18); master 9bc7a13a5 (built, not rebuilt) for the card reds
 verdicts from each gate's own GATE lines only
 
@@ -89,3 +89,9 @@ L10 TECH                   PASS
 L10 REFLOCK                PASS
 L10 PLANETHUMB             PASS
 L10 PLANEFICHE             PASS
+
+=== DERIVED by shard (card) ===
+DERIVED shard 0/18  PASS
+DERIVED shard 1/18  PASS
+DERIVED shard 2/18  PASS
+DERIVED shard 3/18  PASS
