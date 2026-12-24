@@ -7,3 +7,6 @@ sha: dcf4071d88f5ef459ec5a2be273d3a53025f48d7 (B4, claude/pilot-skihold3-b2 = 34
 B4 stage 2 runs after B and B3 stage 2 finished (one ref at a time); AMENDMENT 2 (15:33Z) reached this session at 17:11Z, after B3 stage 2 had finished, so B3 was not stopped
 sha: a72f7159382fa10d0b0078fd1d2f589b3d7b155f (B5 = 3456d75df + SKI-HOLD 1-5), HEAD checked, fresh worktree, built uncommitted
 sha: 025482e3765113bb2df8a0f20bc1d3edbccd69aa (B6 = claude/a0-brutus-3 88761dc5a + SKI-HOLD 1-6), HEAD checked, fresh worktree, built uncommitted
+sha: 66d282797c3dfad187fb569c6c0615b6c05fab7e (B7 = 88761dc5a + SKI-HOLD 1-7), HEAD checked, fresh worktree, built uncommitted
+sha: d40d4335b45b366c7c105f261c8d72788ee14aa6 (H7 = 9bc7a13a5 + SKI-HOLD 1-7), HEAD checked, fresh worktree, built uncommitted; stage 1 only, run side by side with B7 stage 1
+B6 stage 2 had finished in full before AMENDMENT 5 arrived (superseded, not stopped)
