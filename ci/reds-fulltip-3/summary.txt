@@ -84,7 +84,8 @@ line 07 (rc 1): SOAR CONTACT ENGUNITS PLAN
   PLAN               PASS: GATE PLAN: PASS
 line 08 (rc 1): TREECRASH
   TREECRASH          FAIL: GATE TREECRASH: PASS | GATE TREECRASH: FAIL | GATE TREECRASH: FAIL
-line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+line 09 (rc 0): SIMWORKER-FLOAT
+  SIMWORKER-FLOAT    PASS: GATE SIMWORKER-FLOAT: PASS
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
 line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
@@ -120,4 +121,4 @@ FAIL rows, word for word (per gate):
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 68 / FAIL 5 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 69 / FAIL 5 / NO VERDICT 0
