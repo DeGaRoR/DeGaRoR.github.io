@@ -1,0 +1,11 @@
+zp_ areas with props: 33, props.draw deleted: 14, props.wheels deleted: 14
+ flyDiy/career_core.67203272.js           | 9467 ----------------------------
+ flyDiy/dev.html                          |  255 +-
+ flyDiy/index.html                        | 9839 +++++++++++++++++++++++++-----
+ flyDiy/lab/index.html                    | 9839 +++++++++++++++++++++++++-----
+ flyDiy/lab/sw.js                         |   19 +-
+ flyDiy/sw.js                             |   19 +-
+ flyDiy/tools/fixtures/island_jolene.json | 1080 ++--
+ flyDiy/tools/flight_core.js              | 1390 ++++-
+ flyDiy/version.json                      |    2 +-
+ 9 files changed, 18738 insertions(+), 13172 deletions(-)

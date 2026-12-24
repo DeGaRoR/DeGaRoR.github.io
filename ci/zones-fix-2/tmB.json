@@ -1,0 +1,8074 @@
+{
+ "preset": "gamer",
+ "tolPx": 1,
+ "rows": [
+  {
+   "id": "w2 strip",
+   "kind": "strip",
+   "n": 21058,
+   "unmod": 0,
+   "p50": 0.14336345843446452,
+   "p95": 0.6921183280859111,
+   "worst": 12.631602032961098,
+   "at": [
+    441.7,
+    219
+   ],
+   "on": "strip:concrete",
+   "kinds": {
+    "apron:concrete": 34,
+    "apron:concrete rim": 16,
+    "strip:concrete": 21008
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 2,
+     "worst": 12.631602032961098
+    }
+   },
+   "p95s": 0.691845668157498,
+   "worstS": 9.89350448407933,
+   "atS": [
+    920.5,
+    -849
+   ],
+   "onS": "strip:concrete",
+   "creased": 2
+  },
+  {
+   "id": "w2 strip rim",
+   "kind": "rim",
+   "n": 5323,
+   "unmod": 0,
+   "p50": 24.049467702315752,
+   "p95": 55.91362803091826,
+   "worst": 61.43365154808578,
+   "at": [
+    517.9,
+    33.6
+   ],
+   "on": "strip:concrete rim",
+   "kinds": {
+    "apron:concrete": 32,
+    "apron:concrete rim": 2,
+    "strip:concrete rim": 4266,
+    "tier (patch)": 1015,
+    "strip:concrete": 8
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 2252,
+     "worst": 61.43365154808578
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 969,
+     "worst": -29.886711376487796
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 816,
+     "worst": 61.35949072891478
+    }
+   },
+   "p95s": 56.14173743053286,
+   "worstS": 61.43365154808578,
+   "atS": [
+    517.9,
+    33.6
+   ],
+   "onS": "strip:concrete rim",
+   "creased": 816
+  },
+  {
+   "id": "w2 overrun end",
+   "kind": "overrun",
+   "n": 2510,
+   "unmod": 0,
+   "p50": 0.0087519546418946,
+   "p95": 0.12661442499251052,
+   "worst": 6.625273841489587,
+   "at": [
+    245.8,
+    675.3
+   ],
+   "on": "strip:concrete",
+   "kinds": {
+    "strip:concrete": 959,
+    "tier (patch)": 1551
+   },
+   "causes": {},
+   "p95s": 0.12661442499251052,
+   "worstS": 6.625273841489587,
+   "atS": [
+    245.8,
+    675.3
+   ],
+   "onS": "strip:concrete",
+   "creased": 0
+  },
+  {
+   "id": "w2 overrun end (edges)",
+   "kind": "edge",
+   "n": 116,
+   "unmod": 0,
+   "p50": 19.870769627541307,
+   "p95": 51.73873386777217,
+   "worst": 55.601152651007624,
+   "at": [
+    227.3,
+    709.7
+   ],
+   "on": "strip:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w2 overrun start",
+   "kind": "overrun",
+   "n": 2507,
+   "unmod": 0,
+   "p50": 0.09325687001293659,
+   "p95": 2.842671936637231,
+   "worst": 27.424520468152025,
+   "at": [
+    990.2,
+    -1020.6
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "apron:concrete": 2450,
+    "tier (patch)": 57
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": -17.318979435934523
+    },
+    "pavement lattice": {
+     "n": 5,
+     "worst": 27.424520468152025
+    }
+   },
+   "p95s": 2.7893564799299497,
+   "worstS": 27.424520468152025,
+   "atS": [
+    990.2,
+    -1020.6
+   ],
+   "onS": "apron:concrete",
+   "creased": 4
+  },
+  {
+   "id": "w2 overrun start (edges)",
+   "kind": "edge",
+   "n": 119,
+   "unmod": 0,
+   "p50": 19.93306305223541,
+   "p95": 53.951507958185374,
+   "worst": 66.92591569064277,
+   "at": [
+    991.7,
+    -1021.2
+   ],
+   "on": "apron:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "xw_rough strip",
+   "kind": "strip",
+   "n": 14955,
+   "unmod": 0,
+   "p50": 0.21376663130823204,
+   "p95": 3.9924898497538663,
+   "worst": 22.76745694925708,
+   "at": [
+    813.5,
+    -567.2
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "strip:gravel": 14955
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 178,
+     "worst": 22.76745694925708
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.712930903455486
+    }
+   },
+   "p95s": 3.268193412825582,
+   "worstS": 10.712930903455486,
+   "atS": [
+    507.1,
+    117.8
+   ],
+   "onS": "strip:gravel",
+   "creased": 178
+  },
+  {
+   "id": "xw_rough strip rim",
+   "kind": "rim",
+   "n": 3016,
+   "unmod": 0,
+   "p50": 24.321553321186684,
+   "p95": 52.91720323604565,
+   "worst": 57.790696214702564,
+   "at": [
+    613.9,
+    -100.1
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "strip:gravel rim": 2432,
+    "tier (patch)": 584
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1415,
+     "worst": 57.182506344798156
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 537,
+     "worst": -29.8354439326296
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 374,
+     "worst": 57.790696214702564
+    }
+   },
+   "p95s": 52.85947337387853,
+   "worstS": 57.182506344798156,
+   "atS": [
+    773.8,
+    -458.3
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 374
+  },
+  {
+   "id": "xw_rough overrun end",
+   "kind": "overrun",
+   "n": 2419,
+   "unmod": 0,
+   "p50": 0.012713965627852986,
+   "p95": 0.46256683993561865,
+   "worst": -5.51517111728117,
+   "at": [
+    407.9,
+    360.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "strip:concrete": 325,
+    "tier (patch)": 2094
+   },
+   "causes": {},
+   "p95s": 0.46256683993561865,
+   "worstS": -5.51517111728117,
+   "atS": [
+    407.9,
+    360.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "xw_rough overrun end (edges)",
+   "kind": "edge",
+   "n": 510,
+   "unmod": 0,
+   "p50": 19.49547975535637,
+   "p95": 41.86602928264094,
+   "worst": 57.57766062400904,
+   "at": [
+    420,
+    288
+   ],
+   "on": "strip:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "xw_rough overrun start",
+   "kind": "overrun",
+   "n": 2420,
+   "unmod": 0,
+   "p50": 0.022953601757080833,
+   "p95": 1.3744200969370013,
+   "worst": -25.44046639847153,
+   "at": [
+    874.1,
+    -682.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "strip:concrete": 333,
+    "tier (patch)": 2087
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 5,
+     "worst": -25.44046639847153
+    }
+   },
+   "p95s": 1.3395861775791218,
+   "worstS": -9.62341742714301,
+   "atS": [
+    874.3,
+    -687
+   ],
+   "onS": "tier (patch)",
+   "creased": 5
+  },
+  {
+   "id": "xw_rough overrun start (edges)",
+   "kind": "edge",
+   "n": 509,
+   "unmod": 0,
+   "p50": 19.917403679791335,
+   "p95": 44.055216423142696,
+   "worst": 56.96758654768885,
+   "at": [
+    853.9,
+    -683.6
+   ],
+   "on": "strip:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "HOME stand",
+   "kind": "stand",
+   "n": 2401,
+   "unmod": 0,
+   "p50": 0.00038146972514141453,
+   "p95": 0.0003814697286941282,
+   "worst": 0.0003814697322468419,
+   "at": [
+    -152.6,
+    626.6
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "apron:concrete": 2401
+   },
+   "causes": {},
+   "p95s": 0.0003814697286941282,
+   "worstS": 0.0003814697322468419,
+   "atS": [
+    -152.6,
+    626.6
+   ],
+   "onS": "apron:concrete",
+   "creased": 0
+  },
+  {
+   "id": "HOME strip",
+   "kind": "strip",
+   "n": 97524,
+   "unmod": 0,
+   "p50": 0.0046178065389312906,
+   "p95": 0.014993996693135614,
+   "worst": 9.695699237870059,
+   "at": [
+    245.8,
+    674.9
+   ],
+   "on": "strip:concrete",
+   "kinds": {
+    "strip:concrete": 96932,
+    "apron:concrete rim": 90,
+    "apron:concrete": 229,
+    "road": 210,
+    "road rim": 33,
+    "strip:concrete rim": 30
+   },
+   "causes": {},
+   "p95s": 0.014993996693135614,
+   "worstS": 9.695699237870059,
+   "atS": [
+    245.8,
+    674.9
+   ],
+   "onS": "strip:concrete",
+   "creased": 0
+  },
+  {
+   "id": "HOME strip rim",
+   "kind": "rim",
+   "n": 7066,
+   "unmod": 0,
+   "p50": 25.85112598963235,
+   "p95": 52.02447045849112,
+   "worst": 57.20453452184415,
+   "at": [
+    -154.3,
+    377.9
+   ],
+   "on": "strip:concrete rim",
+   "kinds": {
+    "apron:concrete rim": 18,
+    "apron:concrete": 111,
+    "strip:concrete rim": 5458,
+    "tier (patch)": 1386,
+    "road": 70,
+    "road rim": 6,
+    "strip:concrete": 17
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 4481,
+     "worst": 57.20453452184415
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 1386,
+     "worst": -35.616498872080626
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": 10.681456609965778
+    }
+   },
+   "p95s": 52.02447045849112,
+   "worstS": 57.20453452184415,
+   "atS": [
+    -154.3,
+    377.9
+   ],
+   "onS": "strip:concrete rim",
+   "creased": 1
+  },
+  {
+   "id": "HOME overrun end",
+   "kind": "overrun",
+   "n": 5368,
+   "unmod": 0,
+   "p50": 0.12999412815872802,
+   "p95": 1.317302600458703,
+   "worst": 16.107046844172856,
+   "at": [
+    645.7,
+    1051.7
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "apron:concrete": 5161,
+    "tier (patch)": 206,
+    "apron:concrete rim": 1
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 5,
+     "worst": 16.107046844172856
+    }
+   },
+   "p95s": 1.317302600458703,
+   "worstS": 16.107046844172856,
+   "atS": [
+    645.7,
+    1051.7
+   ],
+   "onS": "apron:concrete",
+   "creased": 0
+  },
+  {
+   "id": "HOME overrun end (edges)",
+   "kind": "edge",
+   "n": 288,
+   "unmod": 0,
+   "p50": 19.985816360190256,
+   "p95": 49.21138530990987,
+   "worst": 65.81626357117898,
+   "at": [
+    635.9,
+    1057.2
+   ],
+   "on": "apron:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "HOME overrun start",
+   "kind": "overrun",
+   "n": 5372,
+   "unmod": 0,
+   "p50": 0.19119540195333684,
+   "p95": 2.1848207962165134,
+   "worst": 23.348101268126698,
+   "at": [
+    -1227.3,
+    -618.3
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "apron:concrete": 5165,
+    "tier (patch)": 207
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 6,
+     "worst": 23.348101268126698
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 7,
+     "worst": 16.717922895331583
+    }
+   },
+   "p95s": 2.1499196522967168,
+   "worstS": 23.348101268126698,
+   "atS": [
+    -1227.3,
+    -618.3
+   ],
+   "onS": "apron:concrete",
+   "creased": 7
+  },
+  {
+   "id": "HOME overrun start (edges)",
+   "kind": "edge",
+   "n": 284,
+   "unmod": 0,
+   "p50": 19.927162149507183,
+   "p95": 53.96728238270043,
+   "worst": 63.918782486325654,
+   "at": [
+    -1255.9,
+    -597.8
+   ],
+   "on": "apron:concrete rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "HOME lane",
+   "kind": "lane",
+   "n": 6604,
+   "unmod": 0,
+   "p50": 0.008865291349025028,
+   "p95": 2.2283723821310275,
+   "worst": -6.991690328771227,
+   "at": [
+    -142.8,
+    394.9
+   ],
+   "on": "road",
+   "kinds": {
+    "apron:concrete": 1445,
+    "road": 4766,
+    "strip:concrete": 393
+   },
+   "causes": {},
+   "p95s": 2.2283723821310275,
+   "worstS": -6.991690328771227,
+   "atS": [
+    -142.8,
+    394.9
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "HOME lane 2",
+   "kind": "lane",
+   "n": 9165,
+   "unmod": 0,
+   "p50": 0.00038674871305488523,
+   "p95": 1.164302261503991,
+   "worst": -4.815559549797399,
+   "at": [
+    7.1,
+    678
+   ],
+   "on": "road",
+   "kinds": {
+    "apron:concrete": 4467,
+    "road": 4204,
+    "strip:concrete": 494
+   },
+   "causes": {},
+   "p95s": 1.164302261503991,
+   "worstS": -4.815559549797399,
+   "atS": [
+    7.1,
+    678
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "w3 stand",
+   "kind": "stand",
+   "n": 2152,
+   "unmod": 0,
+   "p50": 0.004523132481892844,
+   "p95": 0.033224012646826395,
+   "worst": -5.577901998950807,
+   "at": [
+    -687.6,
+    -2387.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2089,
+    "road": 63
+   },
+   "causes": {},
+   "p95s": 0.033224012646826395,
+   "worstS": -5.577901998950807,
+   "atS": [
+    -687.6,
+    -2387.6
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w3 stand (edges)",
+   "kind": "edge",
+   "n": 249,
+   "unmod": 0,
+   "p50": 9.405293672244852,
+   "p95": 38.182991309518854,
+   "worst": 54.303517711129956,
+   "at": [
+    -687.6,
+    -2391.1
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w3 strip",
+   "kind": "strip",
+   "n": 8100,
+   "unmod": 0,
+   "p50": 0.20537042161450358,
+   "p95": 2.5341746793472453,
+   "worst": 97.97595279567517,
+   "at": [
+    -691,
+    -2432.5
+   ],
+   "on": "road rim",
+   "kinds": {
+    "road": 105,
+    "road rim": 39,
+    "strip:gravel": 7956
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 8,
+     "worst": 97.97595279567517
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": -21.87300151652849
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.216262648814478
+    }
+   },
+   "p95s": 2.514254616716727,
+   "worstS": -21.87300151652849,
+   "atS": [
+    -690.9,
+    -2430.9
+   ],
+   "onS": "road rim",
+   "creased": 8
+  },
+  {
+   "id": "w3 strip rim",
+   "kind": "rim",
+   "n": 1676,
+   "unmod": 0,
+   "p50": 25.1321861777285,
+   "p95": 52.61909920681873,
+   "worst": 56.75596866239374,
+   "at": [
+    -1066.4,
+    -2319.7
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "road rim": 18,
+    "road": 35,
+    "strip:gravel rim": 1294,
+    "tier (patch)": 329
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1083,
+     "worst": 56.75596866239374
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 329,
+     "worst": -29.859127692638765
+    }
+   },
+   "p95s": 52.61909920681873,
+   "worstS": 56.75596866239374,
+   "atS": [
+    -1066.4,
+    -2319.7
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 0
+  },
+  {
+   "id": "w3 overrun end",
+   "kind": "overrun",
+   "n": 2697,
+   "unmod": 0,
+   "p50": 0.010887937065717779,
+   "p95": 0.39488757847649936,
+   "worst": 25.841079318489335,
+   "at": [
+    -1076.2,
+    -2322.3
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 1073,
+    "tier (patch)": 1624
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 12,
+     "worst": 25.841079318489335
+    }
+   },
+   "p95s": 0.39488757847649936,
+   "worstS": 25.841079318489335,
+   "atS": [
+    -1076.2,
+    -2322.3
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w3 overrun end (edges)",
+   "kind": "edge",
+   "n": 232,
+   "unmod": 0,
+   "p50": 19.999999999999574,
+   "p95": 52.40422195553762,
+   "worst": 68.8965750612951,
+   "at": [
+    -1078.9,
+    -2338.2
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w3 overrun start",
+   "kind": "overrun",
+   "n": 2351,
+   "unmod": 0,
+   "p50": 0.04017472250339438,
+   "p95": 6.16110361133515,
+   "worst": -3054.8722661504817,
+   "at": [
+    -474.2,
+    -2486.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1628,
+    "road": 706,
+    "road rim": 17
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 4,
+     "worst": 13.109685410515937
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 40,
+     "worst": -3054.8722661504817
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 19.184176744275305
+    }
+   },
+   "p95s": 4.950415289219023,
+   "worstS": 19.184176744275305,
+   "atS": [
+    -499,
+    -2476.2
+   ],
+   "onS": "road rim",
+   "creased": 40
+  },
+  {
+   "id": "w3 overrun start (edges)",
+   "kind": "edge",
+   "n": 578,
+   "unmod": 0,
+   "p50": 19.013968640466672,
+   "p95": 45.39709928960178,
+   "worst": 66.5271430974883,
+   "at": [
+    -519.9,
+    -2480.4
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w3 lane",
+   "kind": "lane",
+   "n": 1020,
+   "unmod": 0,
+   "p50": 0.015974569990362397,
+   "p95": 2.703204546804727,
+   "worst": 17.51590176205653,
+   "at": [
+    -695.4,
+    -2427
+   ],
+   "on": "road",
+   "kinds": {
+    "tier (patch)": 182,
+    "road": 790,
+    "road rim": 48
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 9,
+     "worst": 17.51590176205653
+    }
+   },
+   "p95s": 2.4957416544921784,
+   "worstS": 7.459338806565796,
+   "atS": [
+    -694,
+    -2427.4
+   ],
+   "onS": "road",
+   "creased": 9
+  },
+  {
+   "id": "w3 lane (edges)",
+   "kind": "edge",
+   "n": 267,
+   "unmod": 0,
+   "p50": 11.207152969483047,
+   "p95": 20.05182337831357,
+   "worst": 24.679083513067468,
+   "at": [
+    -681.8,
+    -2395.4
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mn_strip stand",
+   "kind": "stand",
+   "n": 1635,
+   "unmod": 0,
+   "p50": 0.011687167386753572,
+   "p95": 1.1597443562436638,
+   "worst": 28.47295303087094,
+   "at": [
+    7271,
+    -15323.5
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "strip:gravel": 85,
+    "road": 296,
+    "road rim": 114,
+    "apron:gravel": 1073,
+    "apron:gravel rim": 2,
+    "tier (patch)": 65
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 22,
+     "worst": 28.47295303087094
+    }
+   },
+   "p95s": 1.1597443562436638,
+   "worstS": 28.47295303087094,
+   "atS": [
+    7271,
+    -15323.5
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "mn_strip stand (edges)",
+   "kind": "edge",
+   "n": 766,
+   "unmod": 0,
+   "p50": 19.99999999998181,
+   "p95": 53.15444555395743,
+   "worst": 71.55030041997179,
+   "at": [
+    7270,
+    -15321
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mn_strip strip",
+   "kind": "strip",
+   "n": 3705,
+   "unmod": 0,
+   "p50": 0.18417685174654252,
+   "p95": 1.7565947937896453,
+   "worst": 27.43853779895744,
+   "at": [
+    7257.7,
+    -15308.1
+   ],
+   "on": "road",
+   "kinds": {
+    "road": 48,
+    "road rim": 14,
+    "strip:gravel": 3643
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": -10.41056535206053
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 2,
+     "worst": 27.43853779895744
+    }
+   },
+   "p95s": 1.7512837487174693,
+   "worstS": -10.41056535206053,
+   "atS": [
+    7265.1,
+    -15308.6
+   ],
+   "onS": "road",
+   "creased": 2
+  },
+  {
+   "id": "mn_strip strip rim",
+   "kind": "rim",
+   "n": 803,
+   "unmod": 0,
+   "p50": 25.197145885158534,
+   "p95": 51.823828330668675,
+   "worst": 56.520809995561194,
+   "at": [
+    7250.1,
+    -15324.6
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "road": 30,
+    "tier (patch)": 162,
+    "road rim": 12,
+    "strip:gravel rim": 599
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 162,
+     "worst": -37.49965669635458
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 494,
+     "worst": 56.520809995561194
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 2,
+     "worst": 29.970055476042035
+    }
+   },
+   "p95s": 51.823828330668675,
+   "worstS": 56.520809995561194,
+   "atS": [
+    7250.1,
+    -15324.6
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 2
+  },
+  {
+   "id": "mn_strip overrun end",
+   "kind": "overrun",
+   "n": 2859,
+   "unmod": 0,
+   "p50": 0.07465852121413263,
+   "p95": 1.7095909893782846,
+   "worst": -13.077010612278173,
+   "at": [
+    7223.2,
+    -15634.1
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2859
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": -13.077010612278173
+    }
+   },
+   "p95s": 1.6839859104038624,
+   "worstS": 9.903907827379044,
+   "atS": [
+    7227.4,
+    -15648.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 4
+  },
+  {
+   "id": "mn_strip overrun end (edges)",
+   "kind": "edge",
+   "n": 70,
+   "unmod": 0,
+   "p50": 15.360622150467407,
+   "p95": 19.99999999998181,
+   "worst": -20.612026339790646,
+   "at": [
+    7236.5,
+    -15553.9
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mn_strip overrun start",
+   "kind": "overrun",
+   "n": 2218,
+   "unmod": 0,
+   "p50": 0.30441661851909885,
+   "p95": 11.876375505551096,
+   "worst": 48.07908651253001,
+   "at": [
+    7260.7,
+    -15244.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 701,
+    "road": 1517
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 144,
+     "worst": 48.07908651253001
+    },
+    "pavement lattice": {
+     "n": 5,
+     "worst": -16.061722198685402
+    }
+   },
+   "p95s": 5.859818440796971,
+   "worstS": -16.061722198685402,
+   "atS": [
+    7267.4,
+    -15246.1
+   ],
+   "onS": "road",
+   "creased": 144
+  },
+  {
+   "id": "mn_strip overrun start (edges)",
+   "kind": "edge",
+   "n": 711,
+   "unmod": 0,
+   "p50": 21.558593421673322,
+   "p95": 45.994845724123934,
+   "worst": -74.15182544889376,
+   "at": [
+    7261.8,
+    -15244.5
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mn_strip lane",
+   "kind": "lane",
+   "n": 828,
+   "unmod": 0,
+   "p50": 0.013442416729958495,
+   "p95": 2.4938609755622565,
+   "worst": 7.1079278770298515,
+   "at": [
+    7264.5,
+    -15337.4
+   ],
+   "on": "road",
+   "kinds": {
+    "road rim": 119,
+    "road": 539,
+    "apron:gravel": 6,
+    "strip:gravel": 164
+   },
+   "causes": {},
+   "p95s": 2.4938609755622565,
+   "worstS": 7.1079278770298515,
+   "atS": [
+    7264.5,
+    -15337.4
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "mn_strip lane (edges)",
+   "kind": "edge",
+   "n": 30,
+   "unmod": 0,
+   "p50": 6.937203703955674,
+   "p95": 33.84947044577302,
+   "worst": 35.23104131539867,
+   "at": [
+    7267.4,
+    -15331.1
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "nv_strip stand",
+   "kind": "stand",
+   "n": 2285,
+   "unmod": 0,
+   "p50": 0.6342708249853501,
+   "p95": 4.292632190662005,
+   "worst": -76.32536370905285,
+   "at": [
+    10061.4,
+    -11731.8
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "apron:grass": 1755,
+    "road rim": 235,
+    "road": 295
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 13,
+     "worst": -76.32536370905285
+    },
+    "pavement lattice": {
+     "n": 23,
+     "worst": -28.987027561864664
+    }
+   },
+   "p95s": 4.0846788727542105,
+   "worstS": -28.987027561864664,
+   "atS": [
+    10060.4,
+    -11730.3
+   ],
+   "onS": "apron:grass",
+   "creased": 13
+  },
+  {
+   "id": "nv_strip stand (edges)",
+   "kind": "edge",
+   "n": 116,
+   "unmod": 0,
+   "p50": 23.525255605239437,
+   "p95": 47.487254667561984,
+   "worst": 53.19882005089127,
+   "at": [
+    10073.9,
+    -11708.8
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "nv_strip strip",
+   "kind": "strip",
+   "n": 441,
+   "unmod": 0,
+   "p50": 6.982958577850695,
+   "p95": 25.208929634246147,
+   "worst": 49.70956244617497,
+   "at": [
+    10040.8,
+    -11698.3
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "apron:grass": 441
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 156,
+     "worst": 49.70956244617497
+    },
+    "pavement lattice": {
+     "n": 5,
+     "worst": -12.788241819542634
+    }
+   },
+   "p95s": 9.429646538052339,
+   "worstS": -12.788241819542634,
+   "atS": [
+    10037.6,
+    -11691.1
+   ],
+   "onS": "apron:grass",
+   "creased": 156
+  },
+  {
+   "id": "nv_strip strip rim",
+   "kind": "rim",
+   "n": 458,
+   "unmod": 0,
+   "p50": 2.0135201930813196,
+   "p95": 6.521088182466883,
+   "worst": 36.221143490624996,
+   "at": [
+    10042.6,
+    -11698.4
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "road": 1,
+    "apron:grass": 457
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 36.221143490624996
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 18.326253341275134
+    }
+   },
+   "p95s": 6.438085175314967,
+   "worstS": 18.326253341275134,
+   "atS": [
+    10043.1,
+    -11698.7
+   ],
+   "onS": "apron:grass",
+   "creased": 4
+  },
+  {
+   "id": "nv_strip overrun end",
+   "kind": "overrun",
+   "n": 1524,
+   "unmod": 0,
+   "p50": 0.1709734952228814,
+   "p95": 5.394121873088409,
+   "worst": -44.962028219128314,
+   "at": [
+    9997,
+    -11524.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:grass": 547,
+    "tier (patch)": 977
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 16,
+     "worst": -44.962028219128314
+    },
+    "pavement lattice": {
+     "n": 2,
+     "worst": -11.639159993890758
+    }
+   },
+   "p95s": 4.923824389191367,
+   "worstS": -11.639159993890758,
+   "atS": [
+    10001.5,
+    -11562.9
+   ],
+   "onS": "apron:grass",
+   "creased": 16
+  },
+  {
+   "id": "nv_strip overrun end (edges)",
+   "kind": "edge",
+   "n": 193,
+   "unmod": 0,
+   "p50": 19.83957112452117,
+   "p95": 54.523324629997205,
+   "worst": 67.64323224098234,
+   "at": [
+    9996.9,
+    -11566.8
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "nv_strip overrun start",
+   "kind": "overrun",
+   "n": 1609,
+   "unmod": 0,
+   "p50": 0.045897294565833135,
+   "p95": 4.307134907428178,
+   "worst": -23.00564920470194,
+   "at": [
+    10060.3,
+    -11759
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:grass": 220,
+    "road": 44,
+    "road rim": 39,
+    "tier (patch)": 1306
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 18,
+     "worst": -23.00564920470194
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 14.577098909448694
+    }
+   },
+   "p95s": 3.726526437212385,
+   "worstS": 14.577098909448694,
+   "atS": [
+    10057.5,
+    -11752.4
+   ],
+   "onS": "apron:grass",
+   "creased": 18
+  },
+  {
+   "id": "nv_strip overrun start (edges)",
+   "kind": "edge",
+   "n": 108,
+   "unmod": 0,
+   "p50": 19.662984646451775,
+   "p95": 52.438233356568276,
+   "worst": 69.72053063686445,
+   "at": [
+    10050.7,
+    -11750.3
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "nv_strip lane",
+   "kind": "lane",
+   "n": 455,
+   "unmod": 0,
+   "p50": 1.6247271291192078,
+   "p95": 5.84056148077039,
+   "worst": 19.404944767558163,
+   "at": [
+    10048.1,
+    -11723.2
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "apron:grass": 455
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 8,
+     "worst": 19.404944767558163
+    }
+   },
+   "p95s": 4.797517221437175,
+   "worstS": -9.0888805049687,
+   "atS": [
+    10048.1,
+    -11726.7
+   ],
+   "onS": "apron:grass",
+   "creased": 8
+  },
+  {
+   "id": "tw_ski stand",
+   "kind": "stand",
+   "n": 1894,
+   "unmod": 0,
+   "p50": 0.03842836486001033,
+   "p95": 3.6410667928521434,
+   "worst": 25.742927163037166,
+   "at": [
+    318,
+    -7850.5
+   ],
+   "on": "apron:grass rim",
+   "kinds": {
+    "apron:grass": 1347,
+    "apron:dirt": 494,
+    "apron:dirt rim": 20,
+    "apron:grass rim": 1,
+    "tier (patch)": 32
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 31,
+     "worst": 17.336358651618866
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 25.742927163037166
+    }
+   },
+   "p95s": 3.6410667928521434,
+   "worstS": 25.742927163037166,
+   "atS": [
+    318,
+    -7850.5
+   ],
+   "onS": "apron:grass rim",
+   "creased": 0
+  },
+  {
+   "id": "tw_ski stand (edges)",
+   "kind": "edge",
+   "n": 507,
+   "unmod": 0,
+   "p50": 21.126126660533373,
+   "p95": 55.105805596440405,
+   "worst": 66.93210762819035,
+   "at": [
+    315.5,
+    -7845
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "tw_ski strip",
+   "kind": "strip",
+   "n": 992,
+   "unmod": 0,
+   "p50": 1.0806368866269622,
+   "p95": 8.800752770753206,
+   "worst": 22.125904821336917,
+   "at": [
+    209.7,
+    -7633
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "strip:grass": 992
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 30,
+     "worst": 22.125904821336917
+    }
+   },
+   "p95s": 7.533903836929312,
+   "worstS": 9.921043000645113,
+   "atS": [
+    255.2,
+    -7711.7
+   ],
+   "onS": "strip:grass",
+   "creased": 30
+  },
+  {
+   "id": "tw_ski strip rim",
+   "kind": "rim",
+   "n": 1014,
+   "unmod": 0,
+   "p50": 24.267365074592817,
+   "p95": 57.31491561778057,
+   "worst": 61.327625922103834,
+   "at": [
+    270.1,
+    -7740.5
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "tier (patch)": 190,
+    "strip:grass rim": 824
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 271,
+     "worst": 60.35882063895315
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 328,
+     "worst": 61.327625922103834
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 183,
+     "worst": -29.61118375708338
+    }
+   },
+   "p95s": 57.29109130743382,
+   "worstS": 61.327625922103834,
+   "atS": [
+    270.1,
+    -7740.5
+   ],
+   "onS": "strip:grass rim",
+   "creased": 271
+  },
+  {
+   "id": "tw_ski overrun end",
+   "kind": "overrun",
+   "n": 1451,
+   "unmod": 0,
+   "p50": 0.1719180227155448,
+   "p95": 3.1324693671876958,
+   "worst": 21.186474920227738,
+   "at": [
+    405.4,
+    -7955.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1434,
+    "road": 17
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 11,
+     "worst": 21.186474920227738
+    }
+   },
+   "p95s": 2.7921327792910233,
+   "worstS": -9.254586923248098,
+   "atS": [
+    357.7,
+    -7888.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 11
+  },
+  {
+   "id": "tw_ski overrun end (edges)",
+   "kind": "edge",
+   "n": 266,
+   "unmod": 0,
+   "p50": 19.847610907277158,
+   "p95": 48.61763969506683,
+   "worst": 57.62100928734526,
+   "at": [
+    353.1,
+    -7877.2
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "tw_ski overrun start",
+   "kind": "overrun",
+   "n": 1683,
+   "unmod": 0,
+   "p50": 0.10850333330836293,
+   "p95": 0.9090869739338814,
+   "worst": 13.128431015616115,
+   "at": [
+    186.2,
+    -7582.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1683
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 7,
+     "worst": 13.128431015616115
+    }
+   },
+   "p95s": 0.6853880402104551,
+   "worstS": -9.671730555851354,
+   "atS": [
+    127.7,
+    -7511.4
+   ],
+   "onS": "tier (patch)",
+   "creased": 7
+  },
+  {
+   "id": "tw_ski overrun start (edges)",
+   "kind": "edge",
+   "n": 34,
+   "unmod": 0,
+   "p50": 11.587746308237001,
+   "p95": 19.99999999998181,
+   "worst": -20.00585998052884,
+   "at": [
+    177.8,
+    -7586.5
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "tw_ski lane",
+   "kind": "lane",
+   "n": 515,
+   "unmod": 0,
+   "p50": 0.04442333124643483,
+   "p95": 8.551840290806467,
+   "worst": 21.09299323274172,
+   "at": [
+    332,
+    -7859.8
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "apron:grass": 69,
+    "apron:dirt": 365,
+    "tier (patch)": 43,
+    "strip:grass": 38
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 19,
+     "worst": 21.09299323274172
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 2,
+     "worst": 13.166796468112807
+    }
+   },
+   "p95s": 7.796515503400769,
+   "worstS": 21.09299323274172,
+   "atS": [
+    332,
+    -7859.8
+   ],
+   "onS": "apron:dirt",
+   "creased": 2
+  },
+  {
+   "id": "tw_ski lane (edges)",
+   "kind": "edge",
+   "n": 681,
+   "unmod": 0,
+   "p50": 19.991682024624424,
+   "p95": 51.69043459125078,
+   "worst": 67.18364820551415,
+   "at": [
+    315.4,
+    -7844.9
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w5 stand",
+   "kind": "stand",
+   "n": 2181,
+   "unmod": 0,
+   "p50": 0.4630622648562621,
+   "p95": 1.0783054585346008,
+   "worst": -2.132856060427457,
+   "at": [
+    2941.6,
+    -2893.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2161,
+    "road": 20
+   },
+   "causes": {},
+   "p95s": 1.0783054585346008,
+   "worstS": -2.132856060427457,
+   "atS": [
+    2941.6,
+    -2893.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w5 stand (edges)",
+   "kind": "edge",
+   "n": 220,
+   "unmod": 0,
+   "p50": 16.93399847605548,
+   "p95": 37.985033999826,
+   "worst": 53.17495182578291,
+   "at": [
+    2944.1,
+    -2885.8
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w5 strip",
+   "kind": "strip",
+   "n": 4298,
+   "unmod": 0,
+   "p50": 0.47013094506098696,
+   "p95": 7.058904232206231,
+   "worst": 50.58661035199741,
+   "at": [
+    3157,
+    -2806
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 611,
+    "road rim": 431,
+    "road": 552,
+    "apron:gravel rim": 19,
+    "strip:gravel": 2685
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 135,
+     "worst": 50.58661035199741
+    },
+    "pavement lattice": {
+     "n": 5,
+     "worst": -15.575315951959823
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 2,
+     "worst": 11.029605456819525
+    }
+   },
+   "p95s": 5.134684659484634,
+   "worstS": -15.575315951959823,
+   "atS": [
+    3182.3,
+    -2797.9
+   ],
+   "onS": "apron:gravel",
+   "creased": 135
+  },
+  {
+   "id": "w5 strip rim",
+   "kind": "rim",
+   "n": 1002,
+   "unmod": 0,
+   "p50": 18.03282554151231,
+   "p95": 50.10847547714903,
+   "worst": 64.19009484678995,
+   "at": [
+    3173.7,
+    -2790
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {
+    "apron:gravel": 139,
+    "apron:gravel rim": 59,
+    "road rim": 151,
+    "tier (patch)": 122,
+    "strip:gravel rim": 453,
+    "road": 78
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 2,
+     "worst": 12.063919021857217
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 458,
+     "worst": 64.19009484678995
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 121,
+     "worst": -32.24057850074402
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 27,
+     "worst": 49.4472518634268
+    }
+   },
+   "p95s": 50.15760224231869,
+   "worstS": 64.19009484678995,
+   "atS": [
+    3173.7,
+    -2790
+   ],
+   "onS": "apron:gravel rim",
+   "creased": 27
+  },
+  {
+   "id": "w5 overrun end",
+   "kind": "overrun",
+   "n": 2377,
+   "unmod": 0,
+   "p50": 0.7246306424661952,
+   "p95": 7.202470004958883,
+   "worst": -116.93314976332125,
+   "at": [
+    2814.2,
+    -2908.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "road": 14,
+    "road rim": 7,
+    "apron:gravel": 1333,
+    "tier (patch)": 294,
+    "apron:grass rim": 2,
+    "apron:gravel rim": 23,
+    "apron:grass": 704
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 19,
+     "worst": 24.0268140858646
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 47,
+     "worst": -116.93314976332125
+    }
+   },
+   "p95s": 6.197293683552374,
+   "worstS": 24.0268140858646,
+   "atS": [
+    2901.6,
+    -2876.7
+   ],
+   "onS": "apron:gravel",
+   "creased": 47
+  },
+  {
+   "id": "w5 overrun end (edges)",
+   "kind": "edge",
+   "n": 451,
+   "unmod": 0,
+   "p50": 20.07231558179612,
+   "p95": 51.10791160124606,
+   "worst": 67.45446927683574,
+   "at": [
+    2897.8,
+    -2875.8
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w5 overrun start",
+   "kind": "overrun",
+   "n": 2707,
+   "unmod": 0,
+   "p50": 0.14040695522510305,
+   "p95": 1.3934988316570696,
+   "worst": -13.059682113166105,
+   "at": [
+    3247.2,
+    -2764.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:gravel": 5,
+    "tier (patch)": 2702
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 3,
+     "worst": -13.059682113166105
+    }
+   },
+   "p95s": 1.37374933297707,
+   "worstS": -9.476204107123465,
+   "atS": [
+    3247.2,
+    -2767.5
+   ],
+   "onS": "tier (patch)",
+   "creased": 3
+  },
+  {
+   "id": "w5 overrun start (edges)",
+   "kind": "edge",
+   "n": 121,
+   "unmod": 0,
+   "p50": 19.5283974396947,
+   "p95": 48.88853530688486,
+   "worst": 67.60338337001137,
+   "at": [
+    3201.1,
+    -2782.1
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w5 lane",
+   "kind": "lane",
+   "n": 505,
+   "unmod": 0,
+   "p50": 0.2799904736079384,
+   "p95": 2.4695382427424306,
+   "worst": -8.588821529375679,
+   "at": [
+    2943.6,
+    -2875.8
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "tier (patch)": 253,
+    "road": 70,
+    "strip:gravel": 182
+   },
+   "causes": {},
+   "p95s": 2.4695382427424306,
+   "worstS": -8.588821529375679,
+   "atS": [
+    2943.6,
+    -2875.8
+   ],
+   "onS": "strip:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w5 lane (edges)",
+   "kind": "edge",
+   "n": 145,
+   "unmod": 0,
+   "p50": 16.473724142699098,
+   "p95": 43.31579103456562,
+   "worst": 51.37559251257251,
+   "at": [
+    2947.4,
+    -2884.5
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w6 stand",
+   "kind": "stand",
+   "n": 2205,
+   "unmod": 0,
+   "p50": 0,
+   "p95": 0.1474539328114588,
+   "worst": 2.944966948689398,
+   "at": [
+    -4128,
+    -22144.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2205
+   },
+   "causes": {},
+   "p95s": 0.1474539328114588,
+   "worstS": 2.944966948689398,
+   "atS": [
+    -4128,
+    -22144.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w6 stand (edges)",
+   "kind": "edge",
+   "n": 196,
+   "unmod": 0,
+   "p50": 11.55656457007126,
+   "p95": 19.87384868476738,
+   "worst": -20.00950857095063,
+   "at": [
+    -4134,
+    -22120.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w6 strip",
+   "kind": "strip",
+   "n": 3204,
+   "unmod": 0,
+   "p50": 0.2696165119004945,
+   "p95": 1.7078911835710642,
+   "worst": 16.324538755810636,
+   "at": [
+    -4044.1,
+    -22107.5
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "strip:gravel": 3202,
+    "road rim": 1,
+    "strip:gravel rim": 1
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 16.324538755810636
+    }
+   },
+   "p95s": 1.6844396813837648,
+   "worstS": 9.758087162424545,
+   "atS": [
+    -4298.2,
+    -22113.5
+   ],
+   "onS": "strip:gravel",
+   "creased": 4
+  },
+  {
+   "id": "w6 strip rim",
+   "kind": "rim",
+   "n": 913,
+   "unmod": 0,
+   "p50": 21.837549947861135,
+   "p95": 52.6980746313086,
+   "worst": 62.49410046547155,
+   "at": [
+    -4315.2,
+    -22119.2
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "road rim": 123,
+    "tier (patch)": 142,
+    "strip:gravel rim": 637,
+    "road": 11
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 385,
+     "worst": 62.49410046547155
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 142,
+     "worst": 42.95212499567924
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 115,
+     "worst": 54.1180532896135
+    }
+   },
+   "p95s": 53.004563839209595,
+   "worstS": 62.49410046547155,
+   "atS": [
+    -4315.2,
+    -22119.2
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 115
+  },
+  {
+   "id": "w6 overrun end",
+   "kind": "overrun",
+   "n": 2115,
+   "unmod": 0,
+   "p50": 0.14083733785241748,
+   "p95": 0.8233107612056756,
+   "worst": 8.971490725684816,
+   "at": [
+    -4329.4,
+    -22124.7
+   ],
+   "on": "road",
+   "kinds": {
+    "road": 12,
+    "tier (patch)": 2103
+   },
+   "causes": {},
+   "p95s": 0.8233107612056756,
+   "worstS": 8.971490725684816,
+   "atS": [
+    -4329.4,
+    -22124.7
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "w6 overrun end (edges)",
+   "kind": "edge",
+   "n": 410,
+   "unmod": 0,
+   "p50": 18.304130181604705,
+   "p95": 43.36516785312483,
+   "worst": 57.24762786582005,
+   "at": [
+    -4367.6,
+    -22125
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w6 overrun start",
+   "kind": "overrun",
+   "n": 1576,
+   "unmod": 0,
+   "p50": 0.10937203603589296,
+   "p95": 0.8736899531243125,
+   "worst": 8.669865757909179,
+   "at": [
+    -3946.2,
+    -22098.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1494,
+    "road": 82
+   },
+   "causes": {},
+   "p95s": 0.8736899531243125,
+   "worstS": 8.669865757909179,
+   "atS": [
+    -3946.2,
+    -22098.4
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w6 overrun start (edges)",
+   "kind": "edge",
+   "n": 949,
+   "unmod": 0,
+   "p50": 19.370128116918295,
+   "p95": 47.71700389100886,
+   "worst": 59.568534551942776,
+   "at": [
+    -3989.7,
+    -22115.3
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w6 lane",
+   "kind": "lane",
+   "n": 442,
+   "unmod": 0,
+   "p50": 0,
+   "p95": 0.9758089625506727,
+   "worst": -5.671481460439054,
+   "at": [
+    -4123.9,
+    -22110.7
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "tier (patch)": 273,
+    "road": 26,
+    "strip:gravel": 143
+   },
+   "causes": {},
+   "p95s": 0.9758089625506727,
+   "worstS": -5.671481460439054,
+   "atS": [
+    -4123.9,
+    -22110.7
+   ],
+   "onS": "strip:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w6 lane (edges)",
+   "kind": "edge",
+   "n": 182,
+   "unmod": 0,
+   "p50": 19.04284342288065,
+   "p95": 36.36955284159171,
+   "worst": 47.34834186956505,
+   "at": [
+    -4122.3,
+    -22115.7
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w7 strip",
+   "kind": "strip",
+   "n": 2034,
+   "unmod": 0,
+   "p50": 0.3470618624277222,
+   "p95": 2.099430298358129,
+   "worst": 6.422581085317347,
+   "at": [
+    -3836.1,
+    -23660.5
+   ],
+   "on": "strip:dirt",
+   "kinds": {
+    "strip:dirt": 2033,
+    "strip:dirt rim": 1
+   },
+   "causes": {},
+   "p95s": 2.099430298358129,
+   "worstS": 6.422581085317347,
+   "atS": [
+    -3836.1,
+    -23660.5
+   ],
+   "onS": "strip:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w7 strip rim",
+   "kind": "rim",
+   "n": 3054,
+   "unmod": 0,
+   "p50": 24.072453121526394,
+   "p95": 56.48578833158524,
+   "worst": 62.43025662621449,
+   "at": [
+    -4019.3,
+    -23624.5
+   ],
+   "on": "strip:dirt rim",
+   "kinds": {
+    "tier (patch)": 581,
+    "strip:dirt rim": 2473
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 579,
+     "worst": -31.563985511859016
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1504,
+     "worst": 62.43025662621449
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 230,
+     "worst": 52.17036983328427
+    }
+   },
+   "p95s": 56.811119057478265,
+   "worstS": 62.43025662621449,
+   "atS": [
+    -4019.3,
+    -23624.5
+   ],
+   "onS": "strip:dirt rim",
+   "creased": 230
+  },
+  {
+   "id": "w7 overrun end",
+   "kind": "overrun",
+   "n": 1089,
+   "unmod": 0,
+   "p50": 0.06753315447838304,
+   "p95": 0.8499793152338952,
+   "worst": -21.200118895507103,
+   "at": [
+    -4060.2,
+    -23609.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1058,
+    "road": 31
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 7,
+     "worst": -21.200118895507103
+    }
+   },
+   "p95s": 0.774022476271341,
+   "worstS": -7.496863908137641,
+   "atS": [
+    -4060.4,
+    -23608.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 7
+  },
+  {
+   "id": "w7 overrun end (edges)",
+   "kind": "edge",
+   "n": 527,
+   "unmod": 0,
+   "p50": 19.07850079459905,
+   "p95": 49.597937211089516,
+   "worst": -63.89496285607521,
+   "at": [
+    -4060.8,
+    -23611.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w7 overrun start",
+   "kind": "overrun",
+   "n": 1150,
+   "unmod": 0,
+   "p50": 0.07850030695522037,
+   "p95": 0.6019456503949527,
+   "worst": 2.503624772636215,
+   "at": [
+    -3049.4,
+    -23835.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1121,
+    "road": 29
+   },
+   "causes": {},
+   "p95s": 0.6019456503949527,
+   "worstS": 2.503624772636215,
+   "atS": [
+    -3049.4,
+    -23835.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w7 overrun start (edges)",
+   "kind": "edge",
+   "n": 466,
+   "unmod": 0,
+   "p50": 19.75220721256221,
+   "p95": 46.19134806085867,
+   "worst": 57.19347599202962,
+   "at": [
+    -3045,
+    -23829.4
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w4 stand",
+   "kind": "stand",
+   "n": 2361,
+   "unmod": 0,
+   "p50": 0.20397987748310697,
+   "p95": 0.3812339358546524,
+   "worst": 27.970261518134976,
+   "at": [
+    -1328.5,
+    -17592.2
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 2361
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 14,
+     "worst": 27.970261518134976
+    }
+   },
+   "p95s": 0.3812339358546524,
+   "worstS": 27.970261518134976,
+   "atS": [
+    -1328.5,
+    -17592.2
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w4 stand (edges)",
+   "kind": "edge",
+   "n": 40,
+   "unmod": 0,
+   "p50": 29.931443378472977,
+   "p95": 52.977942228039865,
+   "worst": 60.80300967948915,
+   "at": [
+    -1327.5,
+    -17587.7
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w4 strip",
+   "kind": "strip",
+   "n": 1066,
+   "unmod": 0,
+   "p50": 0.21850496455044777,
+   "p95": 2.4323908245378334,
+   "worst": 8.684565153316726,
+   "at": [
+    -1470.8,
+    -17776.2
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "strip:gravel": 1066
+   },
+   "causes": {},
+   "p95s": 2.4323908245378334,
+   "worstS": 8.684565153316726,
+   "atS": [
+    -1470.8,
+    -17776.2
+   ],
+   "onS": "strip:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w4 strip rim",
+   "kind": "rim",
+   "n": 659,
+   "unmod": 0,
+   "p50": 24.652419422864114,
+   "p95": 55.39756836435572,
+   "worst": 62.52576956035227,
+   "at": [
+    -1339.3,
+    -17619.6
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "tier (patch)": 122,
+    "strip:gravel rim": 536,
+    "road rim": 1
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 19,
+     "worst": 55.393974389971845
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 114,
+     "worst": -50.47508513030152
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 361,
+     "worst": 62.52576956035227
+    }
+   },
+   "p95s": 55.42774710636422,
+   "worstS": 62.52576956035227,
+   "atS": [
+    -1339.3,
+    -17619.6
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 19
+  },
+  {
+   "id": "w4 overrun end",
+   "kind": "overrun",
+   "n": 1603,
+   "unmod": 0,
+   "p50": 0.1985548767606815,
+   "p95": 2.3749431087480843,
+   "worst": -34.59518447391474,
+   "at": [
+    -1537.3,
+    -17851
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1510,
+    "road": 93
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 20,
+     "worst": -34.59518447391474
+    }
+   },
+   "p95s": 1.6222051448266939,
+   "worstS": -9.512736140095512,
+   "atS": [
+    -1527.9,
+    -17836.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 20
+  },
+  {
+   "id": "w4 overrun end (edges)",
+   "kind": "edge",
+   "n": 316,
+   "unmod": 0,
+   "p50": 19.487329670482723,
+   "p95": 47.36992788173211,
+   "worst": 54.25403043125243,
+   "at": [
+    -1490.8,
+    -17811
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w4 overrun start",
+   "kind": "overrun",
+   "n": 1760,
+   "unmod": 0,
+   "p50": 0.006999297397669579,
+   "p95": 0.3296634824891953,
+   "worst": 24.373938846338206,
+   "at": [
+    -1321.2,
+    -17617.2
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 716,
+    "tier (patch)": 1044
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 7,
+     "worst": 24.373938846338206
+    }
+   },
+   "p95s": 0.3296634824891953,
+   "worstS": 24.373938846338206,
+   "atS": [
+    -1321.2,
+    -17617.2
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w4 overrun start (edges)",
+   "kind": "edge",
+   "n": 159,
+   "unmod": 0,
+   "p50": 20.00561336183182,
+   "p95": 53.17012299178714,
+   "worst": 62.97974487438296,
+   "at": [
+    -1304.4,
+    -17583.5
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w4 lane",
+   "kind": "lane",
+   "n": 778,
+   "unmod": 0,
+   "p50": 0.23848957539485127,
+   "p95": 1.6320555548645643,
+   "worst": 6.724025557446112,
+   "at": [
+    -1328.1,
+    -17616.9
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 572,
+    "strip:gravel": 206
+   },
+   "causes": {},
+   "p95s": 1.6320555548645643,
+   "worstS": 6.724025557446112,
+   "atS": [
+    -1328.1,
+    -17616.9
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w4 lane (edges)",
+   "kind": "edge",
+   "n": 171,
+   "unmod": 0,
+   "p50": 19.99999999998181,
+   "p95": 48.251116718006415,
+   "worst": 55.42478535517148,
+   "at": [
+    -1331.4,
+    -17616
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w8 stand",
+   "kind": "stand",
+   "n": 2323,
+   "unmod": 0,
+   "p50": 2.8421709430404007e-11,
+   "p95": 2.4794548559725627,
+   "worst": 2.8322953186261657,
+   "at": [
+    4461.3,
+    -16197.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2323
+   },
+   "causes": {},
+   "p95s": 2.4794548559725627,
+   "worstS": 2.8322953186261657,
+   "atS": [
+    4461.3,
+    -16197.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w8 stand (edges)",
+   "kind": "edge",
+   "n": 78,
+   "unmod": 0,
+   "p50": 13.632345262038825,
+   "p95": 32.198592436657236,
+   "worst": 39.20090153781075,
+   "at": [
+    4437.8,
+    -16177.2
+   ],
+   "on": "strip:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w8 strip",
+   "kind": "strip",
+   "n": 4647,
+   "unmod": 0,
+   "p50": 0.25741804364542986,
+   "p95": 3.501847834399996,
+   "worst": 21.357780284802175,
+   "at": [
+    4421.2,
+    -16186.5
+   ],
+   "on": "strip:dirt",
+   "kinds": {
+    "strip:dirt": 4647
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 39,
+     "worst": 21.357780284802175
+    }
+   },
+   "p95s": 3.0907033910523296,
+   "worstS": -9.984332540938112,
+   "atS": [
+    4412,
+    -16193.6
+   ],
+   "onS": "strip:dirt",
+   "creased": 39
+  },
+  {
+   "id": "w8 strip rim",
+   "kind": "rim",
+   "n": 1204,
+   "unmod": 0,
+   "p50": 24.54983554395085,
+   "p95": 52.922580257984464,
+   "worst": 60.021310524319915,
+   "at": [
+    4495.9,
+    -16109.4
+   ],
+   "on": "strip:dirt rim",
+   "kinds": {
+    "tier (patch)": 229,
+    "strip:dirt rim": 975
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 223,
+     "worst": -33.50851141854605
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 488,
+     "worst": 60.021310524319915
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 225,
+     "worst": 56.93439633793673
+    }
+   },
+   "p95s": 53.1219373747831,
+   "worstS": 60.021310524319915,
+   "atS": [
+    4495.9,
+    -16109.4
+   ],
+   "onS": "strip:dirt rim",
+   "creased": 225
+  },
+  {
+   "id": "w8 overrun end",
+   "kind": "overrun",
+   "n": 2168,
+   "unmod": 0,
+   "p50": 0.10083276225714144,
+   "p95": 0.7703439075044116,
+   "worst": 8.289036356387669,
+   "at": [
+    4569.7,
+    -16050.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "road": 83,
+    "tier (patch)": 2085
+   },
+   "causes": {},
+   "p95s": 0.7703439075044116,
+   "worstS": 8.289036356387669,
+   "atS": [
+    4569.7,
+    -16050.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w8 overrun end (edges)",
+   "kind": "edge",
+   "n": 458,
+   "unmod": 0,
+   "p50": 19.083935525117113,
+   "p95": 41.73256984205409,
+   "worst": 56.05291458519446,
+   "at": [
+    4543.8,
+    -16040.3
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w8 overrun start",
+   "kind": "overrun",
+   "n": 2195,
+   "unmod": 0,
+   "p50": 0.0602786874424055,
+   "p95": 2.944189138446518,
+   "worst": 8.461949043550021,
+   "at": [
+    4165.9,
+    -16457
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "road": 44,
+    "tier (patch)": 2151
+   },
+   "causes": {},
+   "p95s": 2.944189138446518,
+   "worstS": 8.461949043550021,
+   "atS": [
+    4165.9,
+    -16457
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w8 overrun start (edges)",
+   "kind": "edge",
+   "n": 431,
+   "unmod": 0,
+   "p50": 19.44872499620942,
+   "p95": 39.25029333615271,
+   "worst": 54.4287673509416,
+   "at": [
+    4208.6,
+    -16386.9
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w8 lane",
+   "kind": "lane",
+   "n": 494,
+   "unmod": 0,
+   "p50": 2.8421709430404007e-11,
+   "p95": 1.3935854419457883,
+   "worst": 19.19465114298191,
+   "at": [
+    4433.2,
+    -16174.2
+   ],
+   "on": "strip:dirt",
+   "kinds": {
+    "tier (patch)": 338,
+    "strip:dirt": 156
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 3,
+     "worst": 19.19465114298191
+    }
+   },
+   "p95s": 1.2702524942085347,
+   "worstS": 9.664285231934855,
+   "atS": [
+    4432.2,
+    -16175.3
+   ],
+   "onS": "strip:dirt",
+   "creased": 3
+  },
+  {
+   "id": "w8 lane (edges)",
+   "kind": "edge",
+   "n": 130,
+   "unmod": 0,
+   "p50": 19.626996492377202,
+   "p95": 43.794363062914954,
+   "worst": 44.5409605915188,
+   "at": [
+    4438.6,
+    -16176.6
+   ],
+   "on": "strip:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w1 stand",
+   "kind": "stand",
+   "n": 2401,
+   "unmod": 0,
+   "p50": 0.0023362399019788427,
+   "p95": 0.005645647803476095,
+   "worst": 0.007958469666391466,
+   "at": [
+    2674.5,
+    -15896.3
+   ],
+   "on": "apron:gravel",
+   "kinds": {
+    "apron:gravel": 2384,
+    "apron:gravel rim": 17
+   },
+   "causes": {},
+   "p95s": 0.005645647803476095,
+   "worstS": 0.007958469666391466,
+   "atS": [
+    2674.5,
+    -15896.3
+   ],
+   "onS": "apron:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w1 strip",
+   "kind": "strip",
+   "n": 5703,
+   "unmod": 0,
+   "p50": 0.2882868311360198,
+   "p95": 3.421774761505958,
+   "worst": -21.56617656780213,
+   "at": [
+    2704.2,
+    -15907
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "strip:gravel": 5699,
+    "road rim": 4
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 42,
+     "worst": -21.56617656780213
+    }
+   },
+   "p95s": 2.9945715302801545,
+   "worstS": 9.974847041945623,
+   "atS": [
+    2569.8,
+    -16209.8
+   ],
+   "onS": "strip:gravel",
+   "creased": 42
+  },
+  {
+   "id": "w1 strip rim",
+   "kind": "rim",
+   "n": 1188,
+   "unmod": 0,
+   "p50": 25.684103974214167,
+   "p95": 56.03427237539904,
+   "worst": 61.36889719707028,
+   "at": [
+    2712.6,
+    -15867.3
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "strip:gravel rim": 959,
+    "tier (patch)": 223,
+    "road rim": 3,
+    "apron:gravel rim": 3
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 488,
+     "worst": 61.36889719707028
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 225,
+     "worst": 59.15945263785716
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 212,
+     "worst": -36.63491347475656
+    }
+   },
+   "p95s": 56.21404001550445,
+   "worstS": 61.36889719707028,
+   "atS": [
+    2712.6,
+    -15867.3
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 225
+  },
+  {
+   "id": "w1 overrun end",
+   "kind": "overrun",
+   "n": 2861,
+   "unmod": 0,
+   "p50": 0.05377696885489058,
+   "p95": 0.6304536305492547,
+   "worst": 8.663546404108047,
+   "at": [
+    2744.2,
+    -15782.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2861
+   },
+   "causes": {},
+   "p95s": 0.6304536305492547,
+   "worstS": 8.663546404108047,
+   "atS": [
+    2744.2,
+    -15782.8
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w1 overrun end (edges)",
+   "kind": "edge",
+   "n": 68,
+   "unmod": 0,
+   "p50": 13.985711255344313,
+   "p95": 20.063383625597453,
+   "worst": -20.665376179692885,
+   "at": [
+    2721.4,
+    -15863.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w1 overrun start",
+   "kind": "overrun",
+   "n": 2861,
+   "unmod": 0,
+   "p50": 0.06499549735394794,
+   "p95": 0.49248394864775946,
+   "worst": 11.942770664688851,
+   "at": [
+    2548.7,
+    -16261.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2861
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": 11.942770664688851
+    }
+   },
+   "p95s": 0.49248394864775946,
+   "worstS": 7.94929820747825,
+   "atS": [
+    2548.8,
+    -16262.6
+   ],
+   "onS": "tier (patch)",
+   "creased": 1
+  },
+  {
+   "id": "w1 overrun start (edges)",
+   "kind": "edge",
+   "n": 68,
+   "unmod": 0,
+   "p50": 16.315847734745148,
+   "p95": 20.000000000010232,
+   "worst": -20.194085117594796,
+   "at": [
+    2575.7,
+    -16219.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w1 lane",
+   "kind": "lane",
+   "n": 754,
+   "unmod": 0,
+   "p50": 0.0031388844092816726,
+   "p95": 1.176706391731841,
+   "worst": 11.849885843645325,
+   "at": [
+    2698.3,
+    -15919.8
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "apron:gravel": 559,
+    "strip:gravel": 195
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.031164402931836
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": 11.849885843645325
+    }
+   },
+   "p95s": 1.059978808740425,
+   "worstS": 10.031164402931836,
+   "atS": [
+    2687.5,
+    -15919.4
+   ],
+   "onS": "apron:gravel",
+   "creased": 1
+  },
+  {
+   "id": "w1 lane (edges)",
+   "kind": "edge",
+   "n": 65,
+   "unmod": 0,
+   "p50": 30.527362777490907,
+   "p95": 55.204729786538564,
+   "worst": 61.12775293155437,
+   "at": [
+    2690.1,
+    -15917.2
+   ],
+   "on": "apron:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mt_strip stand",
+   "kind": "stand",
+   "n": 2009,
+   "unmod": 0,
+   "p50": 0.13908780010751798,
+   "p95": 5.874562416465778,
+   "worst": 32.22639779596648,
+   "at": [
+    9218.7,
+    -5943.4
+   ],
+   "on": "apron:snow rim",
+   "kinds": {
+    "apron:snow": 1862,
+    "apron:snow rim": 49,
+    "tier (patch)": 98
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 88,
+     "worst": 32.22639779596648
+    },
+    "pavement lattice": {
+     "n": 5,
+     "worst": 12.733544496995819
+    }
+   },
+   "p95s": 3.7938102000225626,
+   "worstS": 12.733544496995819,
+   "atS": [
+    9224.7,
+    -5961.4
+   ],
+   "onS": "apron:snow",
+   "creased": 88
+  },
+  {
+   "id": "mt_strip stand (edges)",
+   "kind": "edge",
+   "n": 392,
+   "unmod": 0,
+   "p50": 15.748954811442673,
+   "p95": 76.42560297404088,
+   "worst": 77.4129277845077,
+   "at": [
+    9218.7,
+    -5942.4
+   ],
+   "on": "apron:snow rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mt_strip strip",
+   "kind": "strip",
+   "n": 1863,
+   "unmod": 0,
+   "p50": 0.1358109436750965,
+   "p95": 3.2306176942711318,
+   "worst": 22.397011932980604,
+   "at": [
+    9223,
+    -5961.5
+   ],
+   "on": "apron:snow",
+   "kinds": {
+    "strip:snow": 1590,
+    "apron:snow rim": 12,
+    "apron:snow": 261
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 26,
+     "worst": 22.397011932980604
+    },
+    "pavement lattice": {
+     "n": 4,
+     "worst": -12.266459934608065
+    }
+   },
+   "p95s": 2.736714354114156,
+   "worstS": -12.266459934608065,
+   "atS": [
+    9241.5,
+    -5963.1
+   ],
+   "onS": "apron:snow",
+   "creased": 26
+  },
+  {
+   "id": "mt_strip strip rim",
+   "kind": "rim",
+   "n": 660,
+   "unmod": 0,
+   "p50": 24.430938189425433,
+   "p95": 53.1747610250477,
+   "worst": 57.27497654322633,
+   "at": [
+    9416.3,
+    -5967.6
+   ],
+   "on": "strip:snow rim",
+   "kinds": {
+    "tier (patch)": 104,
+    "strip:snow rim": 444,
+    "apron:snow rim": 20,
+    "apron:snow": 92
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 6,
+     "worst": -26.44875648991274
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 391,
+     "worst": 57.27497654322633
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 98,
+     "worst": -30.294068736793633
+    },
+    "pavement lattice": {
+     "n": 2,
+     "worst": 10.967846919129443
+    }
+   },
+   "p95s": 53.1747610250477,
+   "worstS": 57.27497654322633,
+   "atS": [
+    9416.3,
+    -5967.6
+   ],
+   "onS": "strip:snow rim",
+   "creased": 6
+  },
+  {
+   "id": "mt_strip overrun end",
+   "kind": "overrun",
+   "n": 2196,
+   "unmod": 0,
+   "p50": 0.21070959496682917,
+   "p95": 3.9549935122522584,
+   "worst": -28.9280464546664,
+   "at": [
+    9132.2,
+    -5958.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2088,
+    "apron:snow": 106,
+    "apron:snow rim": 2
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 15.976367670873515
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 40,
+     "worst": -28.9280464546664
+    }
+   },
+   "p95s": 3.0578504160985176,
+   "worstS": 15.976367670873515,
+   "atS": [
+    9205.9,
+    -5952.5
+   ],
+   "onS": "apron:snow rim",
+   "creased": 40
+  },
+  {
+   "id": "mt_strip overrun end (edges)",
+   "kind": "edge",
+   "n": 127,
+   "unmod": 0,
+   "p50": 18.204622834446127,
+   "p95": 40.674711075553205,
+   "worst": 62.321364915533195,
+   "at": [
+    9204.6,
+    -5967.4
+   ],
+   "on": "apron:snow rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mt_strip overrun start",
+   "kind": "overrun",
+   "n": 2273,
+   "unmod": 0,
+   "p50": 0.11640832883585972,
+   "p95": 1.8895769549089891,
+   "worst": -44.701846363864206,
+   "at": [
+    9462.6,
+    -5955.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2273
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 35,
+     "worst": -44.701846363864206
+    }
+   },
+   "p95s": 1.4680662703767666,
+   "worstS": -9.834024472183955,
+   "atS": [
+    9486.3,
+    -5951.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 35
+  },
+  {
+   "id": "mt_strip overrun start (edges)",
+   "kind": "edge",
+   "n": 50,
+   "unmod": 0,
+   "p50": 11.804380728904107,
+   "p95": 20.000000000095497,
+   "worst": -20.0150788737119,
+   "at": [
+    9422.7,
+    -5968.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "mt_strip lane",
+   "kind": "lane",
+   "n": 488,
+   "unmod": 0,
+   "p50": 0.24348450506295194,
+   "p95": 4.67642479998176,
+   "worst": 19.651643263159713,
+   "at": [
+    9240.6,
+    -5961.5
+   ],
+   "on": "apron:snow",
+   "kinds": {
+    "apron:snow": 416,
+    "apron:snow rim": 31,
+    "strip:snow": 41
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 9,
+     "worst": 19.651643263159713
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": -10.637230700467626
+    }
+   },
+   "p95s": 4.116662150863704,
+   "worstS": -10.637230700467626,
+   "atS": [
+    9241.5,
+    -5962.8
+   ],
+   "onS": "apron:snow",
+   "creased": 9
+  },
+  {
+   "id": "mt_strip lane (edges)",
+   "kind": "edge",
+   "n": 6,
+   "unmod": 0,
+   "p50": 12.239597961297477,
+   "p95": 14.674060038259995,
+   "worst": 14.674060038259995,
+   "at": [
+    9243.1,
+    -5956.5
+   ],
+   "on": "apron:snow rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w9 stand",
+   "kind": "stand",
+   "n": 2347,
+   "unmod": 0,
+   "p50": 0.027917386983489223,
+   "p95": 0.10346267464100833,
+   "worst": -0.7008575993765476,
+   "at": [
+    4725.9,
+    -20260.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2347
+   },
+   "causes": {},
+   "p95s": 0.10346267464100833,
+   "worstS": -0.7008575993765476,
+   "atS": [
+    4725.9,
+    -20260.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w9 stand (edges)",
+   "kind": "edge",
+   "n": 54,
+   "unmod": 0,
+   "p50": 11.112479578056167,
+   "p95": 20.005747333350143,
+   "worst": -20.607921245439087,
+   "at": [
+    4724.4,
+    -20257.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w9 strip",
+   "kind": "strip",
+   "n": 34380,
+   "unmod": 0,
+   "p50": 0.13604176898596165,
+   "p95": 0.9717710475314334,
+   "worst": 13.147143081713608,
+   "at": [
+    3524.5,
+    -20789
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "strip:gravel": 34380
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": 13.147143081713608
+    }
+   },
+   "p95s": 0.9715706674811031,
+   "worstS": 9.386359459316651,
+   "atS": [
+    3625.1,
+    -20746.7
+   ],
+   "onS": "strip:gravel",
+   "creased": 1
+  },
+  {
+   "id": "w9 strip rim",
+   "kind": "rim",
+   "n": 4758,
+   "unmod": 0,
+   "p50": 25.401869582619696,
+   "p95": 53.15915730693632,
+   "worst": 60.96879771425989,
+   "at": [
+    3331.3,
+    -20877.1
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {
+    "tier (patch)": 906,
+    "strip:gravel rim": 3852
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 901,
+     "worst": -33.61963535559198
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 2498,
+     "worst": 60.96879771425989
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 320,
+     "worst": 55.685851014384724
+    }
+   },
+   "p95s": 53.28624343483668,
+   "worstS": 60.96879771425989,
+   "atS": [
+    3331.3,
+    -20877.1
+   ],
+   "onS": "strip:gravel rim",
+   "creased": 320
+  },
+  {
+   "id": "w9 overrun end",
+   "kind": "overrun",
+   "n": 3548,
+   "unmod": 0,
+   "p50": 0.01965377641610644,
+   "p95": 0.2554997902493028,
+   "worst": -7.376618939758828,
+   "at": [
+    3238.2,
+    -20911.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 3548
+   },
+   "causes": {},
+   "p95s": 0.2554997902493028,
+   "worstS": -7.376618939758828,
+   "atS": [
+    3238.2,
+    -20911.8
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w9 overrun end (edges)",
+   "kind": "edge",
+   "n": 88,
+   "unmod": 0,
+   "p50": 17.36628086590386,
+   "p95": 20.00319756076152,
+   "worst": -20.64684696226493,
+   "at": [
+    3325.9,
+    -20866
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w9 overrun start",
+   "kind": "overrun",
+   "n": 3545,
+   "unmod": 0,
+   "p50": 0.011323074961211432,
+   "p95": 0.14558094761341067,
+   "worst": 2.065220059090933,
+   "at": [
+    4836.8,
+    -20179.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 3545
+   },
+   "causes": {},
+   "p95s": 0.14558094761341067,
+   "worstS": 2.065220059090933,
+   "atS": [
+    4836.8,
+    -20179.8
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w9 overrun start (edges)",
+   "kind": "edge",
+   "n": 91,
+   "unmod": 0,
+   "p50": 17.015575974490105,
+   "p95": 20.071317238631536,
+   "worst": -21.635832901633734,
+   "at": [
+    4759.2,
+    -20235.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w9 lane",
+   "kind": "lane",
+   "n": 638,
+   "unmod": 0,
+   "p50": 0.018667244066961075,
+   "p95": 0.46172901675234357,
+   "worst": 2.1183277457161864,
+   "at": [
+    4725.3,
+    -20244.2
+   ],
+   "on": "strip:gravel",
+   "kinds": {
+    "tier (patch)": 351,
+    "strip:gravel": 287
+   },
+   "causes": {},
+   "p95s": 0.46172901675234357,
+   "worstS": 2.1183277457161864,
+   "atS": [
+    4725.3,
+    -20244.2
+   ],
+   "onS": "strip:gravel",
+   "creased": 0
+  },
+  {
+   "id": "w9 lane (edges)",
+   "kind": "edge",
+   "n": 129,
+   "unmod": 0,
+   "p50": 19.752650931760485,
+   "p95": 47.670407940092474,
+   "worst": 47.91457014782097,
+   "at": [
+    4728.7,
+    -20255.2
+   ],
+   "on": "strip:gravel rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w11 stand",
+   "kind": "stand",
+   "n": 1934,
+   "unmod": 0,
+   "p50": 0.01811564149534206,
+   "p95": 2.520856111203784,
+   "worst": 24.54885211625424,
+   "at": [
+    218.3,
+    -15940.2
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "tier (patch)": 179,
+    "apron:dirt": 1754,
+    "apron:dirt rim": 1
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 18,
+     "worst": 24.54885211625424
+    }
+   },
+   "p95s": 2.520856111203784,
+   "worstS": 24.54885211625424,
+   "atS": [
+    218.3,
+    -15940.2
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w11 stand (edges)",
+   "kind": "edge",
+   "n": 467,
+   "unmod": 0,
+   "p50": 18.11840631182804,
+   "p95": 51.2156387835887,
+   "worst": 68.31234067885816,
+   "at": [
+    208.3,
+    -15943.2
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w11 strip",
+   "kind": "strip",
+   "n": 929,
+   "unmod": 0,
+   "p50": 0.16512330554974142,
+   "p95": 4.270986042342884,
+   "worst": -43.414224625365705,
+   "at": [
+    210,
+    -15827.6
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "strip:grass": 860,
+    "apron:dirt rim": 34,
+    "apron:dirt": 35
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 17,
+     "worst": -43.414224625365705
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": -13.695797011990862
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": -16.571507821595333
+    }
+   },
+   "p95s": 3.3413016765564407,
+   "worstS": -16.571507821595333,
+   "atS": [
+    209.4,
+    -15824.2
+   ],
+   "onS": "apron:dirt",
+   "creased": 17
+  },
+  {
+   "id": "w11 strip rim",
+   "kind": "rim",
+   "n": 725,
+   "unmod": 0,
+   "p50": 23.96929738347353,
+   "p95": 55.29330271806998,
+   "worst": 61.184192259020165,
+   "at": [
+    202.4,
+    -15851
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "apron:dirt rim": 16,
+    "strip:grass rim": 534,
+    "tier (patch)": 136,
+    "apron:dirt": 39
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 360,
+     "worst": 61.184192259020165
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 136,
+     "worst": -31.10440412075377
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 10,
+     "worst": 48.92955243499841
+    }
+   },
+   "p95s": 55.768254206526535,
+   "worstS": 61.184192259020165,
+   "atS": [
+    202.4,
+    -15851
+   ],
+   "onS": "strip:grass rim",
+   "creased": 10
+  },
+  {
+   "id": "w11 overrun end",
+   "kind": "overrun",
+   "n": 1695,
+   "unmod": 0,
+   "p50": 0.06839882965437027,
+   "p95": 2.3244352387052913,
+   "worst": -12.97309237799027,
+   "at": [
+    213.8,
+    -15795.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:dirt": 157,
+    "tier (patch)": 1538
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": 12.198047573264148
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": -12.97309237799027
+    }
+   },
+   "p95s": 2.319744115567346,
+   "worstS": 12.198047573264148,
+   "atS": [
+    205.7,
+    -15807.7
+   ],
+   "onS": "apron:dirt",
+   "creased": 1
+  },
+  {
+   "id": "w11 overrun end (edges)",
+   "kind": "edge",
+   "n": 123,
+   "unmod": 0,
+   "p50": 18.020873417185612,
+   "p95": 54.1252960924794,
+   "worst": 69.15961607390386,
+   "at": [
+    210.7,
+    -15806
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w11 overrun start",
+   "kind": "overrun",
+   "n": 1600,
+   "unmod": 0,
+   "p50": 0,
+   "p95": 1.7184523299249577,
+   "worst": -46.92564911405839,
+   "at": [
+    181.6,
+    -16071.1
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1552,
+    "apron:dirt": 48
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 5,
+     "worst": -46.92564911405839
+    }
+   },
+   "p95s": 1.6549892640682629,
+   "worstS": -8.999953469185584,
+   "atS": [
+    170.7,
+    -16071
+   ],
+   "onS": "tier (patch)",
+   "creased": 5
+  },
+  {
+   "id": "w11 overrun start (edges)",
+   "kind": "edge",
+   "n": 218,
+   "unmod": 0,
+   "p50": 19.554419288112967,
+   "p95": 53.171048729581116,
+   "worst": -70.20394406080754,
+   "at": [
+    180.3,
+    -16070.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w11 lane",
+   "kind": "lane",
+   "n": 563,
+   "unmod": 0,
+   "p50": 0.6709533899709186,
+   "p95": 3.425029430388804,
+   "worst": 10.233246047903322,
+   "at": [
+    200.4,
+    -15936.3
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "apron:dirt": 503,
+    "apron:dirt rim": 12,
+    "strip:grass": 48
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.233246047903322
+    }
+   },
+   "p95s": 3.425029430388804,
+   "worstS": 10.233246047903322,
+   "atS": [
+    200.4,
+    -15936.3
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w11 lane (edges)",
+   "kind": "edge",
+   "n": 35,
+   "unmod": 0,
+   "p50": 13.684464782016903,
+   "p95": 52.0106171376824,
+   "worst": 59.36394193051342,
+   "at": [
+    197.9,
+    -15935.8
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w12 stand",
+   "kind": "stand",
+   "n": 2340,
+   "unmod": 0,
+   "p50": 0.00668945313009317,
+   "p95": 1.4041041650898478,
+   "worst": -5.7869738395766035,
+   "at": [
+    -3903.2,
+    -15747.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2340
+   },
+   "causes": {},
+   "p95s": 1.4041041650898478,
+   "worstS": -5.7869738395766035,
+   "atS": [
+    -3903.2,
+    -15747.8
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w12 stand (edges)",
+   "kind": "edge",
+   "n": 61,
+   "unmod": 0,
+   "p50": 14.291207194105482,
+   "p95": 25.660840264890794,
+   "worst": 57.127501974605366,
+   "at": [
+    -3903.7,
+    -15754.8
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w12 strip",
+   "kind": "strip",
+   "n": 3851,
+   "unmod": 0,
+   "p50": 0.17002714753289183,
+   "p95": 1.3771233521993054,
+   "worst": 7.8541884043943355,
+   "at": [
+    -3869.7,
+    -15774.1
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "strip:grass": 3846,
+    "road rim": 5
+   },
+   "causes": {},
+   "p95s": 1.3771233521993054,
+   "worstS": 7.8541884043943355,
+   "atS": [
+    -3869.7,
+    -15774.1
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w12 strip rim",
+   "kind": "rim",
+   "n": 990,
+   "unmod": 0,
+   "p50": 25.479259787289266,
+   "p95": 55.98451557989392,
+   "worst": 61.422717915547764,
+   "at": [
+    -3874.1,
+    -15963.1
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "strip:grass rim": 811,
+    "tier (patch)": 176,
+    "road rim": 3
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 609,
+     "worst": 61.422717915547764
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 176,
+     "worst": -30.744020957399698
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 12,
+     "worst": 42.65797929713244
+    }
+   },
+   "p95s": 56.089001987174925,
+   "worstS": 61.422717915547764,
+   "atS": [
+    -3874.1,
+    -15963.1
+   ],
+   "onS": "strip:grass rim",
+   "creased": 12
+  },
+  {
+   "id": "w12 overrun end",
+   "kind": "overrun",
+   "n": 2567,
+   "unmod": 0,
+   "p50": 0.0666539519897924,
+   "p95": 0.5326847173137139,
+   "worst": -23.33443776888089,
+   "at": [
+    -3872.2,
+    -16023.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2567
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 16,
+     "worst": -23.33443776888089
+    }
+   },
+   "p95s": 0.5043525979999686,
+   "worstS": -9.931090972258971,
+   "atS": [
+    -3872.3,
+    -16047.1
+   ],
+   "onS": "tier (patch)",
+   "creased": 16
+  },
+  {
+   "id": "w12 overrun end (edges)",
+   "kind": "edge",
+   "n": 59,
+   "unmod": 0,
+   "p50": 15.43430764763798,
+   "p95": 20.12423210851466,
+   "worst": -20.17551845960952,
+   "at": [
+    -3874.6,
+    -15976.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w12 overrun start",
+   "kind": "overrun",
+   "n": 2561,
+   "unmod": 0,
+   "p50": 0.08394935809974413,
+   "p95": 1.4191644363563682,
+   "worst": -22.03129685051408,
+   "at": [
+    -3872.2,
+    -15558.9
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2561
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 11,
+     "worst": -22.03129685051408
+    }
+   },
+   "p95s": 1.3745817767585322,
+   "worstS": -9.702688103061519,
+   "atS": [
+    -3876,
+    -15562.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 11
+  },
+  {
+   "id": "w12 overrun start (edges)",
+   "kind": "edge",
+   "n": 65,
+   "unmod": 0,
+   "p50": 15.10232016369173,
+   "p95": 19.99999999998181,
+   "worst": -20.79599038700053,
+   "at": [
+    -3873.1,
+    -15652.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w12 lane",
+   "kind": "lane",
+   "n": 508,
+   "unmod": 0,
+   "p50": 0.011178847216797294,
+   "p95": 0.4464281806804138,
+   "worst": 1.860058324041347,
+   "at": [
+    -3868.2,
+    -15740.2
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 348,
+    "strip:grass rim": 1,
+    "strip:grass": 159
+   },
+   "causes": {},
+   "p95s": 0.4464281806804138,
+   "worstS": 1.860058324041347,
+   "atS": [
+    -3868.2,
+    -15740.2
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w12 lane (edges)",
+   "kind": "edge",
+   "n": 129,
+   "unmod": 0,
+   "p50": 19.896321779015125,
+   "p95": 51.064332192368056,
+   "worst": 51.126566802395246,
+   "at": [
+    -3875.2,
+    -15741.7
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w13 stand",
+   "kind": "stand",
+   "n": 2324,
+   "unmod": 0,
+   "p50": 1.1368683772161603e-10,
+   "p95": 0.04029603371691337,
+   "worst": 0.2376815835987145,
+   "at": [
+    3213.5,
+    -6044.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2324
+   },
+   "causes": {},
+   "p95s": 0.04029603371691337,
+   "worstS": 0.2376815835987145,
+   "atS": [
+    3213.5,
+    -6044.4
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w13 stand (edges)",
+   "kind": "edge",
+   "n": 77,
+   "unmod": 0,
+   "p50": 14.315683780523614,
+   "p95": 26.668317325061253,
+   "worst": 41.80707006253215,
+   "at": [
+    3190,
+    -6068.4
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w13 strip",
+   "kind": "strip",
+   "n": 7167,
+   "unmod": 0,
+   "p50": 0.2238397031533168,
+   "p95": 1.6607121094693866,
+   "worst": 11.93754368671307,
+   "at": [
+    3300.5,
+    -6203.2
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "strip:grass": 7166,
+    "strip:grass rim": 1
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 11.93754368671307
+    }
+   },
+   "p95s": 1.6526397010920846,
+   "worstS": 8.76603483004601,
+   "atS": [
+    3379,
+    -6283
+   ],
+   "onS": "strip:grass",
+   "creased": 4
+  },
+  {
+   "id": "w13 strip rim",
+   "kind": "rim",
+   "n": 1086,
+   "unmod": 0,
+   "p50": 24.673124984360584,
+   "p95": 52.97239655408248,
+   "worst": 57.08020431745808,
+   "at": [
+    3154.2,
+    -6053.6
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "tier (patch)": 218,
+    "strip:grass rim": 868
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 218,
+     "worst": -29.32319761009694
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 574,
+     "worst": 57.08020431745808
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 67,
+     "worst": 52.76259082040724
+    }
+   },
+   "p95s": 53.25766241537622,
+   "worstS": 57.08020431745808,
+   "atS": [
+    3154.2,
+    -6053.6
+   ],
+   "onS": "strip:grass rim",
+   "creased": 67
+  },
+  {
+   "id": "w13 overrun end",
+   "kind": "overrun",
+   "n": 3449,
+   "unmod": 0,
+   "p50": 0.0820755805079898,
+   "p95": 0.33513419793962385,
+   "worst": -5.852651529721697,
+   "at": [
+    3438.7,
+    -6347.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 3449
+   },
+   "causes": {},
+   "p95s": 0.33513419793962385,
+   "worstS": -5.852651529721697,
+   "atS": [
+    3438.7,
+    -6347.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w13 overrun end (edges)",
+   "kind": "edge",
+   "n": 86,
+   "unmod": 0,
+   "p50": 16.703599907714306,
+   "p95": 20.214348366948798,
+   "worst": -21.379716604428722,
+   "at": [
+    3401.4,
+    -6293.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w13 overrun start",
+   "kind": "overrun",
+   "n": 3449,
+   "unmod": 0,
+   "p50": 0.04210696181417006,
+   "p95": 0.30960883509578707,
+   "worst": 7.83251588541134,
+   "at": [
+    3105.3,
+    -6012.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 3449
+   },
+   "causes": {},
+   "p95s": 0.30960883509578707,
+   "worstS": 7.83251588541134,
+   "atS": [
+    3105.3,
+    -6012.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w13 overrun start (edges)",
+   "kind": "edge",
+   "n": 86,
+   "unmod": 0,
+   "p50": 15.272145067797283,
+   "p95": 20.161290712849222,
+   "worst": -21.714118313411745,
+   "at": [
+    3155.1,
+    -6052.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w13 lane",
+   "kind": "lane",
+   "n": 623,
+   "unmod": 0,
+   "p50": 0.0016892358871700708,
+   "p95": 0.992367903450031,
+   "worst": 5.2009163040338535,
+   "at": [
+    3182.3,
+    -6076.1
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 350,
+    "strip:grass": 273
+   },
+   "causes": {},
+   "p95s": 0.992367903450031,
+   "worstS": 5.2009163040338535,
+   "atS": [
+    3182.3,
+    -6076.1
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w13 lane (edges)",
+   "kind": "edge",
+   "n": 118,
+   "unmod": 0,
+   "p50": 18.9496030477585,
+   "p95": 46.880564066782426,
+   "worst": 47.348787537430326,
+   "at": [
+    3187.5,
+    -6065.6
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w14 stand",
+   "kind": "stand",
+   "n": 1905,
+   "unmod": 0,
+   "p50": 7.064002716106188e-7,
+   "p95": 0.6572547773089354,
+   "worst": 12.018439274111614,
+   "at": [
+    -4805.4,
+    -13477.3
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "tier (patch)": 1397,
+    "apron:dirt": 508
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 4,
+     "worst": 12.018439274111614
+    }
+   },
+   "p95s": 0.6572547773089354,
+   "worstS": 12.018439274111614,
+   "atS": [
+    -4805.4,
+    -13477.3
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w14 stand (edges)",
+   "kind": "edge",
+   "n": 496,
+   "unmod": 0,
+   "p50": 19.795162244250264,
+   "p95": 51.01522975663286,
+   "worst": 65.16294218246088,
+   "at": [
+    -4795.9,
+    -13478.8
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w14 strip",
+   "kind": "strip",
+   "n": 34144,
+   "unmod": 0,
+   "p50": 0.6357477359095753,
+   "p95": 2.309757072687546,
+   "worst": 58.81150221217979,
+   "at": [
+    -5455.5,
+    -13284.2
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "apron:dirt": 34077,
+    "road rim": 57,
+    "road": 10
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 21,
+     "worst": 58.81150221217979
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 6,
+     "worst": 16.226623702863208
+    }
+   },
+   "p95s": 2.307601332855569,
+   "worstS": 58.81150221217979,
+   "atS": [
+    -5455.5,
+    -13284.2
+   ],
+   "onS": "apron:dirt",
+   "creased": 6
+  },
+  {
+   "id": "w14 strip rim",
+   "kind": "rim",
+   "n": 4948,
+   "unmod": 0,
+   "p50": 0.6963492750848843,
+   "p95": 3.343308730592298,
+   "worst": 58.2631904990194,
+   "at": [
+    -4595.5,
+    -13486.9
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "apron:dirt": 4939,
+    "road rim": 7,
+    "road": 2
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 19,
+     "worst": 58.2631904990194
+    }
+   },
+   "p95s": 3.343308730592298,
+   "worstS": 58.2631904990194,
+   "atS": [
+    -4595.5,
+    -13486.9
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w14 overrun end",
+   "kind": "overrun",
+   "n": 3140,
+   "unmod": 0,
+   "p50": 0.7600590788783279,
+   "p95": 2.4709727634792955,
+   "worst": 21.318695484630723,
+   "at": [
+    -4044.3,
+    -13639.3
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "apron:dirt": 3095,
+    "tier (patch)": 45
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 21.318695484630723
+    },
+    "pavement lattice": {
+     "n": 2,
+     "worst": 12.430296164424703
+    }
+   },
+   "p95s": 2.454862297412319,
+   "worstS": 12.430296164424703,
+   "atS": [
+    -4041.5,
+    -13639.5
+   ],
+   "onS": "apron:dirt",
+   "creased": 4
+  },
+  {
+   "id": "w14 overrun end (edges)",
+   "kind": "edge",
+   "n": 395,
+   "unmod": 0,
+   "p50": 20.020892934965673,
+   "p95": 48.53673127801983,
+   "worst": 65.85742016690688,
+   "at": [
+    -4044.1,
+    -13625.6
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w14 overrun start",
+   "kind": "overrun",
+   "n": 3327,
+   "unmod": 0,
+   "p50": 0.5699230903815078,
+   "p95": 3.2534581457390743,
+   "worst": 8.440997112828086,
+   "at": [
+    -5775.2,
+    -13199
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "road": 331,
+    "road rim": 210,
+    "apron:dirt": 2718,
+    "tier (patch)": 68
+   },
+   "causes": {},
+   "p95s": 3.2534581457390743,
+   "worstS": 8.440997112828086,
+   "atS": [
+    -5775.2,
+    -13199
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w14 overrun start (edges)",
+   "kind": "edge",
+   "n": 208,
+   "unmod": 0,
+   "p50": 19.8887748654748,
+   "p95": 47.95717163867863,
+   "worst": 60.77450331905254,
+   "at": [
+    -5768,
+    -13175.8
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w14 lane",
+   "kind": "lane",
+   "n": 904,
+   "unmod": 0,
+   "p50": 0.13301303204471537,
+   "p95": 1.5834623511992163,
+   "worst": 10.611177800711857,
+   "at": [
+    -4804,
+    -13476.3
+   ],
+   "on": "apron:dirt",
+   "kinds": {
+    "tier (patch)": 121,
+    "apron:dirt": 640,
+    "road rim": 65,
+    "road": 78
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.611177800711857
+    }
+   },
+   "p95s": 1.5834623511992163,
+   "worstS": 10.611177800711857,
+   "atS": [
+    -4804,
+    -13476.3
+   ],
+   "onS": "apron:dirt",
+   "creased": 0
+  },
+  {
+   "id": "w14 lane (edges)",
+   "kind": "edge",
+   "n": 136,
+   "unmod": 0,
+   "p50": 19.54278012073729,
+   "p95": 49.534021587604116,
+   "worst": 61.7103621657229,
+   "at": [
+    -4804.5,
+    -13478.2
+   ],
+   "on": "apron:dirt rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w15 stand",
+   "kind": "stand",
+   "n": 2383,
+   "unmod": 0,
+   "p50": 0.0005493163826031378,
+   "p95": 0.03126744684323057,
+   "worst": -0.3887785135816557,
+   "at": [
+    1113.7,
+    -9086.9
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2383
+   },
+   "causes": {},
+   "p95s": 0.03126744684323057,
+   "worstS": -0.3887785135816557,
+   "atS": [
+    1113.7,
+    -9086.9
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w15 stand (edges)",
+   "kind": "edge",
+   "n": 18,
+   "unmod": 0,
+   "p50": 2.958857435032769,
+   "p95": 11.468521997755943,
+   "worst": -11.468521997755943,
+   "at": [
+    1119.2,
+    -9086.9
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w15 strip",
+   "kind": "strip",
+   "n": 29364,
+   "unmod": 0,
+   "p50": 0.14119048483962615,
+   "p95": 0.9147346939357703,
+   "worst": -22.950298680200376,
+   "at": [
+    1145.3,
+    -9067.3
+   ],
+   "on": "road rim",
+   "kinds": {
+    "strip:grass": 29358,
+    "road rim": 6
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 6,
+     "worst": -22.950298680200376
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": -18.242623263518
+    }
+   },
+   "p95s": 0.9111155795835657,
+   "worstS": -18.242623263518,
+   "atS": [
+    1145.9,
+    -9067.5
+   ],
+   "onS": "road rim",
+   "creased": 6
+  },
+  {
+   "id": "w15 strip rim",
+   "kind": "rim",
+   "n": 2331,
+   "unmod": 0,
+   "p50": 25.41958043195791,
+   "p95": 53.34205463265107,
+   "worst": 59.33274012727452,
+   "at": [
+    1146.5,
+    -9076.9
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "strip:grass rim": 1880,
+    "tier (patch)": 445,
+    "road rim": 5,
+    "road": 1
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1521,
+     "worst": 59.33274012727452
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 438,
+     "worst": -33.56794231405047
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 14,
+     "worst": 48.05035659018131
+    }
+   },
+   "p95s": 53.362526551268274,
+   "worstS": 59.33274012727452,
+   "atS": [
+    1146.5,
+    -9076.9
+   ],
+   "onS": "strip:grass rim",
+   "creased": 14
+  },
+  {
+   "id": "w15 overrun end",
+   "kind": "overrun",
+   "n": 4329,
+   "unmod": 0,
+   "p50": 0.045882742085723294,
+   "p95": 0.581764078674496,
+   "worst": -26.429757917640018,
+   "at": [
+    1212.6,
+    -9074.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 4258,
+    "road": 71
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 7,
+     "worst": -26.429757917640018
+    }
+   },
+   "p95s": 0.5556490785920687,
+   "worstS": 8.660574387079123,
+   "atS": [
+    1222,
+    -9074.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 7
+  },
+  {
+   "id": "w15 overrun end (edges)",
+   "kind": "edge",
+   "n": 1024,
+   "unmod": 0,
+   "p50": 19.316881899158034,
+   "p95": 45.87293799755798,
+   "worst": 56.960211051318765,
+   "at": [
+    1175.3,
+    -9075.5
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w15 overrun start",
+   "kind": "overrun",
+   "n": 5211,
+   "unmod": 0,
+   "p50": 0.03202279856395762,
+   "p95": 0.5612068124491998,
+   "worst": -36.490153185468444,
+   "at": [
+    335.7,
+    -8943.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 5211
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 6,
+     "worst": -36.490153185468444
+    }
+   },
+   "p95s": 0.5431574776366688,
+   "worstS": -7.591577142761707,
+   "atS": [
+    326.2,
+    -8931.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 6
+  },
+  {
+   "id": "w15 overrun start (edges)",
+   "kind": "edge",
+   "n": 142,
+   "unmod": 0,
+   "p50": 19.162259375946178,
+   "p95": 20.624716221448125,
+   "worst": -22.14844716513653,
+   "at": [
+    418.6,
+    -8911.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w15 lane",
+   "kind": "lane",
+   "n": 863,
+   "unmod": 0,
+   "p50": 0.04317387242736004,
+   "p95": 0.9207566916415999,
+   "worst": 2.1594995445184395,
+   "at": [
+    1114.9,
+    -9065.8
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 346,
+    "strip:grass": 517
+   },
+   "causes": {},
+   "p95s": 0.9207566916415999,
+   "worstS": 2.1594995445184395,
+   "atS": [
+    1114.9,
+    -9065.8
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w15 lane (edges)",
+   "kind": "edge",
+   "n": 125,
+   "unmod": 0,
+   "p50": 20.000413577122345,
+   "p95": 47.631211663940576,
+   "worst": 48.125032314146665,
+   "at": [
+    1113.2,
+    -9083.2
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w16 stand",
+   "kind": "stand",
+   "n": 2345,
+   "unmod": 0,
+   "p50": 0.0024169921744032763,
+   "p95": 0.19107142043139902,
+   "worst": -1.8537841796160137,
+   "at": [
+    -605.5,
+    -17172.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2345
+   },
+   "causes": {},
+   "p95s": 0.19107142043139902,
+   "worstS": -1.8537841796160137,
+   "atS": [
+    -605.5,
+    -17172.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w16 stand (edges)",
+   "kind": "edge",
+   "n": 56,
+   "unmod": 0,
+   "p50": 12.059047917432508,
+   "p95": 19.998077203354114,
+   "worst": -20.140343063417276,
+   "at": [
+    -600,
+    -17194.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w16 strip",
+   "kind": "strip",
+   "n": 347,
+   "unmod": 0,
+   "p50": 1.7433522112924038,
+   "p95": 7.065256655437224,
+   "worst": -14.566239565510841,
+   "at": [
+    -631,
+    -17268
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "strip:grass": 347
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 5,
+     "worst": -14.566239565510841
+    }
+   },
+   "p95s": 6.280345196842063,
+   "worstS": 9.160380466710194,
+   "atS": [
+    -607.5,
+    -17215.7
+   ],
+   "onS": "strip:grass",
+   "creased": 5
+  },
+  {
+   "id": "w16 strip rim",
+   "kind": "rim",
+   "n": 536,
+   "unmod": 0,
+   "p50": 24.779610130963192,
+   "p95": 56.53047245493781,
+   "worst": 62.39038087892368,
+   "at": [
+    -577.7,
+    -17159.8
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "strip:grass rim": 429,
+    "tier (patch)": 107
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 180,
+     "worst": 62.39038087892368
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 127,
+     "worst": 61.89139390164655
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 100,
+     "worst": -33.0998442350392
+    }
+   },
+   "p95s": 56.53047245493781,
+   "worstS": 61.89139390164655,
+   "atS": [
+    -580.4,
+    -17166.3
+   ],
+   "onS": "strip:grass rim",
+   "creased": 180
+  },
+  {
+   "id": "w16 overrun end",
+   "kind": "overrun",
+   "n": 1495,
+   "unmod": 0,
+   "p50": 0.12978778636352217,
+   "p95": 1.496797985964804,
+   "worst": -14.386018952450286,
+   "at": [
+    -551,
+    -17084.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1492,
+    "road": 3
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 5,
+     "worst": -14.386018952450286
+    }
+   },
+   "p95s": 1.2597876216204895,
+   "worstS": -9.724616149583198,
+   "atS": [
+    -544,
+    -17084.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 5
+  },
+  {
+   "id": "w16 overrun end (edges)",
+   "kind": "edge",
+   "n": 121,
+   "unmod": 0,
+   "p50": 16.784868060312874,
+   "p95": 45.310605314398344,
+   "worst": 56.005924352575676,
+   "at": [
+    -577.5,
+    -17142.2
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w16 overrun start",
+   "kind": "overrun",
+   "n": 1426,
+   "unmod": 0,
+   "p50": 0.2856126263850456,
+   "p95": 1.5999510114852455,
+   "worst": 29.391059639237938,
+   "at": [
+    -695.1,
+    -17387.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1415,
+    "road": 11
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 11,
+     "worst": 29.391059639237938
+    }
+   },
+   "p95s": 1.4106950341101765,
+   "worstS": 9.508496378430209,
+   "atS": [
+    -648.5,
+    -17321.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 11
+  },
+  {
+   "id": "w16 overrun start (edges)",
+   "kind": "edge",
+   "n": 190,
+   "unmod": 0,
+   "p50": 18.195764520896773,
+   "p95": 46.69459625745276,
+   "worst": 56.320064686133264,
+   "at": [
+    -685.4,
+    -17388.4
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w16 lane",
+   "kind": "lane",
+   "n": 370,
+   "unmod": 0,
+   "p50": 0.004409822622619686,
+   "p95": 0.8816789793399948,
+   "worst": -6.031139039350819,
+   "at": [
+    -595.2,
+    -17191
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 338,
+    "strip:grass": 32
+   },
+   "causes": {},
+   "p95s": 0.8816789793399948,
+   "worstS": -6.031139039350819,
+   "atS": [
+    -595.2,
+    -17191
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w16 lane (edges)",
+   "kind": "edge",
+   "n": 124,
+   "unmod": 0,
+   "p50": 18.3416596570396,
+   "p95": 49.796300566413265,
+   "worst": 51.01090557718635,
+   "at": [
+    -595.5,
+    -17188.1
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w17 stand",
+   "kind": "stand",
+   "n": 2197,
+   "unmod": 0,
+   "p50": 0.0010986328504714038,
+   "p95": 0.27749219984229967,
+   "worst": 11.6716683982645,
+   "at": [
+    10773,
+    -5770.1
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "tier (patch)": 2160,
+    "apron:grass": 37
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 2,
+     "worst": 11.6716683982645
+    }
+   },
+   "p95s": 0.27749219984229967,
+   "worstS": 11.6716683982645,
+   "atS": [
+    10773,
+    -5770.1
+   ],
+   "onS": "apron:grass",
+   "creased": 0
+  },
+  {
+   "id": "w17 stand (edges)",
+   "kind": "edge",
+   "n": 204,
+   "unmod": 0,
+   "p50": 19.421758962010927,
+   "p95": 47.26170122836493,
+   "worst": 65.98279739856139,
+   "at": [
+    10768.5,
+    -5774.6
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w17 strip",
+   "kind": "strip",
+   "n": 426,
+   "unmod": 0,
+   "p50": 12.829224368090308,
+   "p95": 39.49526530783487,
+   "worst": 62.14391635211314,
+   "at": [
+    10795.5,
+    -5749.3
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "apron:grass": 426
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 252,
+     "worst": 62.14391635211314
+    },
+    "pavement lattice": {
+     "n": 4,
+     "worst": -19.39736997249497
+    }
+   },
+   "p95s": 9.742332429397038,
+   "worstS": -19.39736997249497,
+   "atS": [
+    10787.2,
+    -5755.2
+   ],
+   "onS": "apron:grass",
+   "creased": 252
+  },
+  {
+   "id": "w17 strip rim",
+   "kind": "rim",
+   "n": 665,
+   "unmod": 0,
+   "p50": 4.553952001202788,
+   "p95": 22.48287379541125,
+   "worst": -46.23573641353573,
+   "at": [
+    10852.9,
+    -5708.3
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "apron:grass": 661,
+    "apron:grass rim": 4
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 155,
+     "worst": -46.23573641353573
+    },
+    "pavement lattice": {
+     "n": 4,
+     "worst": 19.354641048266785
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 4,
+     "worst": 38.81373047465786
+    }
+   },
+   "p95s": 9.123572237342614,
+   "worstS": 38.81373047465786,
+   "atS": [
+    10905.1,
+    -5676.3
+   ],
+   "onS": "apron:grass rim",
+   "creased": 155
+  },
+  {
+   "id": "w17 overrun end",
+   "kind": "overrun",
+   "n": 1494,
+   "unmod": 0,
+   "p50": 0.27769235452979046,
+   "p95": 3.425860938961023,
+   "worst": -26.078458230244905,
+   "at": [
+    10672.8,
+    -5841.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:grass": 48,
+    "tier (patch)": 1446
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 18,
+     "worst": -26.078458230244905
+    }
+   },
+   "p95s": 2.6858043124775577,
+   "worstS": -9.676161401301897,
+   "atS": [
+    10689.6,
+    -5826.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 18
+  },
+  {
+   "id": "w17 overrun end (edges)",
+   "kind": "edge",
+   "n": 122,
+   "unmod": 0,
+   "p50": 19.508413598941843,
+   "p95": 41.55454459780117,
+   "worst": 64.36174444451126,
+   "at": [
+    10737.1,
+    -5793
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w17 overrun start",
+   "kind": "overrun",
+   "n": 1468,
+   "unmod": 0,
+   "p50": 0.4960038508272646,
+   "p95": 87.0790920856166,
+   "worst": 325.77656644238573,
+   "at": [
+    10951,
+    -5635.7
+   ],
+   "on": "patch",
+   "kinds": {
+    "apron:grass": 71,
+    "tier (patch)": 372,
+    "apron:grass rim": 2,
+    "patch": 903,
+    "far terrain": 120
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 115,
+     "worst": 325.77656644238573
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 17.858494983300943
+    },
+    "patch: the 2 m lattice (terrainH curved / creased in the cell)": {
+     "n": 20,
+     "worst": 30.86970987692439
+    },
+    "patch: the border's tuck": {
+     "n": 92,
+     "worst": -187.04889988993045
+    },
+    "far terrain (the raw DEM / its cut at the patch's border)": {
+     "n": 35,
+     "worst": -185.70995581595184
+    }
+   },
+   "p95s": 76.86667660343005,
+   "worstS": -187.04889988993045,
+   "atS": [
+    10996.3,
+    -5611.9
+   ],
+   "onS": "patch",
+   "creased": 115
+  },
+  {
+   "id": "w17 overrun start (edges)",
+   "kind": "edge",
+   "n": 148,
+   "unmod": 0,
+   "p50": 19.420282273131306,
+   "p95": 46.69113018192661,
+   "worst": 66.59462422882712,
+   "at": [
+    10923.4,
+    -5668.8
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w17 lane",
+   "kind": "lane",
+   "n": 390,
+   "unmod": 0,
+   "p50": 0.01327596419287147,
+   "p95": 17.210931599038304,
+   "worst": 40.262796725613725,
+   "at": [
+    10768.5,
+    -5769.1
+   ],
+   "on": "apron:grass",
+   "kinds": {
+    "tier (patch)": 258,
+    "apron:grass": 132
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 4,
+     "worst": 15.737381044175436
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 31,
+     "worst": 40.262796725613725
+    }
+   },
+   "p95s": 7.854470629041543,
+   "worstS": 15.737381044175436,
+   "atS": [
+    10774.6,
+    -5769.1
+   ],
+   "onS": "apron:grass",
+   "creased": 31
+  },
+  {
+   "id": "w17 lane (edges)",
+   "kind": "edge",
+   "n": 117,
+   "unmod": 0,
+   "p50": 19.946121355701507,
+   "p95": 54.832536034638224,
+   "worst": 60.678184575124305,
+   "at": [
+    10771.4,
+    -5772.5
+   ],
+   "on": "apron:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w18 stand",
+   "kind": "stand",
+   "n": 2268,
+   "unmod": 0,
+   "p50": 0.00010108947767761833,
+   "p95": 0.46538819302632817,
+   "worst": 6.924929355198284,
+   "at": [
+    8055.5,
+    161.4
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 2268
+   },
+   "causes": {},
+   "p95s": 0.46538819302632817,
+   "worstS": 6.924929355198284,
+   "atS": [
+    8055.5,
+    161.4
+   ],
+   "onS": "apron:sand",
+   "creased": 0
+  },
+  {
+   "id": "w18 stand (edges)",
+   "kind": "edge",
+   "n": 133,
+   "unmod": 0,
+   "p50": 19.96584698464421,
+   "p95": 59.33809542206481,
+   "worst": 64.76194260999657,
+   "at": [
+    8052.5,
+    166.9
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w18 strip",
+   "kind": "strip",
+   "n": 296,
+   "unmod": 0,
+   "p50": 9.17645296331937,
+   "p95": 29.362332130907554,
+   "worst": 49.74422886494878,
+   "at": [
+    8080.6,
+    180.6
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 296
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 130,
+     "worst": 49.74422886494878
+    }
+   },
+   "p95s": 9.43088795377367,
+   "worstS": -9.988376318054382,
+   "atS": [
+    8070.7,
+    193.5
+   ],
+   "onS": "apron:sand",
+   "creased": 130
+  },
+  {
+   "id": "w18 strip rim",
+   "kind": "rim",
+   "n": 460,
+   "unmod": 0,
+   "p50": 2.7201556642166835,
+   "p95": 16.22125537388852,
+   "worst": -94.79806380393585,
+   "at": [
+    8080.4,
+    181.9
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand rim": 1,
+    "apron:sand": 459
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.894817754083963
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 57,
+     "worst": -94.79806380393585
+    }
+   },
+   "p95s": 8.16981846450604,
+   "worstS": 10.894817754083963,
+   "atS": [
+    8058.1,
+    209.6
+   ],
+   "onS": "apron:sand",
+   "creased": 57
+  },
+  {
+   "id": "w18 overrun end",
+   "kind": "overrun",
+   "n": 1526,
+   "unmod": 0,
+   "p50": 0.016918932073117787,
+   "p95": 10.912692704289295,
+   "worst": -4652.433440283862,
+   "at": [
+    8182.5,
+    39.4
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "apron:sand": 89,
+    "tier (patch)": 1437
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 87,
+     "worst": -4652.433440283862
+    }
+   },
+   "p95s": 2.001106252534024,
+   "worstS": 9.996608092057713,
+   "atS": [
+    8197.1,
+    20.6
+   ],
+   "onS": "tier (patch)",
+   "creased": 87
+  },
+  {
+   "id": "w18 overrun end (edges)",
+   "kind": "edge",
+   "n": 90,
+   "unmod": 0,
+   "p50": 15.453303001220942,
+   "p95": 66.89373148040102,
+   "worst": 80.93712114702222,
+   "at": [
+    8154.7,
+    82.8
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w18 overrun start",
+   "kind": "overrun",
+   "n": 1549,
+   "unmod": 0,
+   "p50": 0.06121336101205799,
+   "p95": 5.827820547143148,
+   "worst": 3800.092644434104,
+   "at": [
+    8043.9,
+    222.6
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1549
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 52,
+     "worst": 3800.092644434104
+    }
+   },
+   "p95s": 2.1642969391317823,
+   "worstS": 9.926362046181511,
+   "atS": [
+    8041.2,
+    221.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 52
+  },
+  {
+   "id": "w18 overrun start (edges)",
+   "kind": "edge",
+   "n": 67,
+   "unmod": 0,
+   "p50": 20.91278264199259,
+   "p95": 48.04658118487093,
+   "worst": 59.96942884446632,
+   "at": [
+    8058.7,
+    211.6
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w18 lane",
+   "kind": "lane",
+   "n": 481,
+   "unmod": 0,
+   "p50": 0.00244384333170089,
+   "p95": 3.4272148578677886,
+   "worst": 25.504509011639254,
+   "at": [
+    8077.5,
+    182
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 481
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 8,
+     "worst": 25.504509011639254
+    }
+   },
+   "p95s": 2.4652798801603204,
+   "worstS": 9.881558958430237,
+   "atS": [
+    8078.1,
+    181.2
+   ],
+   "onS": "apron:sand",
+   "creased": 8
+  },
+  {
+   "id": "w20 stand",
+   "kind": "stand",
+   "n": 2401,
+   "unmod": 0,
+   "p50": 0.05903919294780735,
+   "p95": 0.4572062814105493,
+   "worst": -1.8497247142619244,
+   "at": [
+    -8429,
+    -19258.4
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "apron:concrete": 2401
+   },
+   "causes": {},
+   "p95s": 0.4572062814105493,
+   "worstS": -1.8497247142619244,
+   "atS": [
+    -8429,
+    -19258.4
+   ],
+   "onS": "apron:concrete",
+   "creased": 0
+  },
+  {
+   "id": "w20 strip",
+   "kind": "strip",
+   "n": 35957,
+   "unmod": 0,
+   "p50": 0.2654170810885148,
+   "p95": 1.5102526211165923,
+   "worst": 37.02807030421695,
+   "at": [
+    -8264.6,
+    -18859.1
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 35758,
+    "road rim": 40,
+    "road": 159
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 9,
+     "worst": 37.02807030421695
+    }
+   },
+   "p95s": 1.5102526211165923,
+   "worstS": 37.02807030421695,
+   "atS": [
+    -8264.6,
+    -18859.1
+   ],
+   "onS": "apron:sand",
+   "creased": 0
+  },
+  {
+   "id": "w20 strip rim",
+   "kind": "rim",
+   "n": 4046,
+   "unmod": 0,
+   "p50": 1.0062333688907188,
+   "p95": 31.33772357845288,
+   "worst": 59.68530544949857,
+   "at": [
+    -8085.8,
+    -18509.6
+   ],
+   "on": "apron:sand rim",
+   "kinds": {
+    "apron:sand": 3073,
+    "apron:sand rim": 926,
+    "road rim": 8,
+    "road": 39
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 54,
+     "worst": 31.10371329653816
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 792,
+     "worst": 59.68530544949857
+    }
+   },
+   "p95s": 31.33772357845288,
+   "worstS": 59.68530544949857,
+   "atS": [
+    -8085.8,
+    -18509.6
+   ],
+   "onS": "apron:sand rim",
+   "creased": 0
+  },
+  {
+   "id": "w20 overrun end",
+   "kind": "overrun",
+   "n": 3525,
+   "unmod": 0,
+   "p50": 0.1418041893153088,
+   "p95": 2.6370533590380774,
+   "worst": 16.978936633105235,
+   "at": [
+    -8751.5,
+    -19641.9
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 1796,
+    "apron:sand rim": 1,
+    "tier (patch)": 1728
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 11.208045461071237
+    },
+    "pavement lattice": {
+     "n": 12,
+     "worst": 16.978936633105235
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": -11.31912218390596
+    }
+   },
+   "p95s": 2.6301745458638948,
+   "worstS": 16.978936633105235,
+   "atS": [
+    -8751.5,
+    -19641.9
+   ],
+   "onS": "apron:sand",
+   "creased": 1
+  },
+  {
+   "id": "w20 overrun end (edges)",
+   "kind": "edge",
+   "n": 616,
+   "unmod": 0,
+   "p50": 19.961070821153726,
+   "p95": 50.58088665754923,
+   "worst": 67.70507416775118,
+   "at": [
+    -8749.5,
+    -19627.1
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w20 overrun start",
+   "kind": "overrun",
+   "n": 3211,
+   "unmod": 0,
+   "p50": 0.21455512636237017,
+   "p95": 3.094009064128045,
+   "worst": 18.4542018962901,
+   "at": [
+    -8023.7,
+    -18463.9
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "tier (patch)": 225,
+    "apron:sand": 2986
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 22,
+     "worst": 18.4542018962901
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 8,
+     "worst": 17.343309916888927
+    }
+   },
+   "p95s": 2.9962390004811823,
+   "worstS": 18.4542018962901,
+   "atS": [
+    -8023.7,
+    -18463.9
+   ],
+   "onS": "apron:sand",
+   "creased": 8
+  },
+  {
+   "id": "w20 overrun start (edges)",
+   "kind": "edge",
+   "n": 930,
+   "unmod": 0,
+   "p50": 19.873663474193393,
+   "p95": 49.66165325087957,
+   "worst": 67.62611786429318,
+   "at": [
+    -8036.1,
+    -18424.4
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w20 lane",
+   "kind": "lane",
+   "n": 22009,
+   "unmod": 0,
+   "p50": 0.013732581606973326,
+   "p95": 0.7727772624619433,
+   "worst": 8.001007606026178,
+   "at": [
+    -8081.9,
+    -18561.9
+   ],
+   "on": "road",
+   "kinds": {
+    "apron:concrete": 598,
+    "apron:concrete rim": 26,
+    "road rim": 190,
+    "road": 20855,
+    "apron:sand": 340
+   },
+   "causes": {},
+   "p95s": 0.7727772624619433,
+   "worstS": 8.001007606026178,
+   "atS": [
+    -8081.9,
+    -18561.9
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "w20 lane 2",
+   "kind": "lane",
+   "n": 11362,
+   "unmod": 0,
+   "p50": 0.017406290304222694,
+   "p95": 1.4145489341288453,
+   "worst": 13.004581639094681,
+   "at": [
+    -8681,
+    -19566.9
+   ],
+   "on": "road",
+   "kinds": {
+    "apron:concrete": 598,
+    "apron:concrete rim": 26,
+    "road rim": 157,
+    "road": 10414,
+    "apron:sand": 167
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 5,
+     "worst": 13.004581639094681
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 11.268332572747397
+    }
+   },
+   "p95s": 1.4145489341288453,
+   "worstS": 13.004581639094681,
+   "atS": [
+    -8681,
+    -19566.9
+   ],
+   "onS": "road",
+   "creased": 0
+  },
+  {
+   "id": "w21 stand",
+   "kind": "stand",
+   "n": 2336,
+   "unmod": 0,
+   "p50": 0.05672949598789501,
+   "p95": 0.11938923915266741,
+   "worst": -0.6460901984866041,
+   "at": [
+    -8548.2,
+    -19208.3
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2336
+   },
+   "causes": {},
+   "p95s": 0.11938923915266741,
+   "worstS": -0.6460901984866041,
+   "atS": [
+    -8548.2,
+    -19208.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w21 stand (edges)",
+   "kind": "edge",
+   "n": 65,
+   "unmod": 0,
+   "p50": 13.346878541170781,
+   "p95": 20.09506315450693,
+   "worst": 49.276695525605874,
+   "at": [
+    -8544.2,
+    -19208.3
+   ],
+   "on": "strip:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w21 strip",
+   "kind": "strip",
+   "n": 36952,
+   "unmod": 0,
+   "p50": 0.18188588291678798,
+   "p95": 1.3170581734556208,
+   "worst": 16.623765214667685,
+   "at": [
+    -8321.8,
+    -18867.5
+   ],
+   "on": "strip:sand",
+   "kinds": {
+    "apron:sand rim": 20,
+    "strip:sand": 36932
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 14.564913222216092
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 32,
+     "worst": 16.623765214667685
+    }
+   },
+   "p95s": 1.3047399615047084,
+   "worstS": 14.564913222216092,
+   "atS": [
+    -8137.5,
+    -18593.2
+   ],
+   "onS": "apron:sand rim",
+   "creased": 32
+  },
+  {
+   "id": "w21 strip rim",
+   "kind": "rim",
+   "n": 3114,
+   "unmod": 0,
+   "p50": 25.031111948358387,
+   "p95": 52.63993294902747,
+   "worst": 59.9870554500086,
+   "at": [
+    -8669.7,
+    -19439.8
+   ],
+   "on": "strip:sand rim",
+   "kinds": {
+    "tier (patch)": 593,
+    "apron:sand rim": 30,
+    "apron:sand": 22,
+    "strip:sand rim": 2468,
+    "strip:sand": 1
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 584,
+     "worst": -33.857933292800624
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1574,
+     "worst": 57.31981820774479
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 204,
+     "worst": 59.9870554500086
+    }
+   },
+   "p95s": 52.63993294902747,
+   "worstS": 57.31981820774479,
+   "atS": [
+    -8178.7,
+    -18588.2
+   ],
+   "onS": "strip:sand rim",
+   "creased": 204
+  },
+  {
+   "id": "w21 overrun end",
+   "kind": "overrun",
+   "n": 4001,
+   "unmod": 0,
+   "p50": 0.34357149139196963,
+   "p95": 2.4358383094948977,
+   "worst": 34.546730948143534,
+   "at": [
+    -8697.9,
+    -19473.3
+   ],
+   "on": "apron:sand",
+   "kinds": {
+    "apron:sand": 3609,
+    "tier (patch)": 391,
+    "apron:sand rim": 1
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 81,
+     "worst": 34.546730948143534
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 30.631266095667797
+    }
+   },
+   "p95s": 2.4358383094948977,
+   "worstS": 34.546730948143534,
+   "atS": [
+    -8697.9,
+    -19473.3
+   ],
+   "onS": "apron:sand",
+   "creased": 0
+  },
+  {
+   "id": "w21 overrun end (edges)",
+   "kind": "edge",
+   "n": 1150,
+   "unmod": 0,
+   "p50": 20.045242953798947,
+   "p95": 51.316262275591384,
+   "worst": 70.56543212085131,
+   "at": [
+    -8657.1,
+    -19452.9
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w21 overrun start",
+   "kind": "overrun",
+   "n": 4381,
+   "unmod": 0,
+   "p50": 0.3930594661625264,
+   "p95": 3.1717335669085855,
+   "worst": 34.88776684054784,
+   "at": [
+    -8130.4,
+    -18516.7
+   ],
+   "on": "apron:sand rim",
+   "kinds": {
+    "apron:sand": 3744,
+    "apron:sand rim": 2,
+    "tier (patch)": 635
+   },
+   "causes": {
+    "pavement lattice": {
+     "n": 81,
+     "worst": 31.74272937657463
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": 34.88776684054784
+    }
+   },
+   "p95s": 3.1717335669085855,
+   "worstS": 34.88776684054784,
+   "atS": [
+    -8130.4,
+    -18516.7
+   ],
+   "onS": "apron:sand rim",
+   "creased": 0
+  },
+  {
+   "id": "w21 overrun start (edges)",
+   "kind": "edge",
+   "n": 770,
+   "unmod": 0,
+   "p50": 20.91054257664382,
+   "p95": 55.23024917493302,
+   "worst": 69.96041699112965,
+   "at": [
+    -8137.1,
+    -18523.7
+   ],
+   "on": "apron:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w21 lane",
+   "kind": "lane",
+   "n": 832,
+   "unmod": 0,
+   "p50": 0.07144888490984158,
+   "p95": 1.1625854718815276,
+   "worst": 16.819218086027377,
+   "at": [
+    -8524.5,
+    -19211.5
+   ],
+   "on": "strip:sand",
+   "kinds": {
+    "tier (patch)": 351,
+    "strip:sand": 481
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 16.819218086027377
+    }
+   },
+   "p95s": 1.0977602978456957,
+   "worstS": 9.382501808545385,
+   "atS": [
+    -8526.3,
+    -19214.5
+   ],
+   "onS": "strip:sand",
+   "creased": 4
+  },
+  {
+   "id": "w21 lane (edges)",
+   "kind": "edge",
+   "n": 117,
+   "unmod": 0,
+   "p50": 19.999026894438998,
+   "p95": 45.67392696257855,
+   "worst": 46.059709477169974,
+   "at": [
+    -8540.4,
+    -19202.1
+   ],
+   "on": "strip:sand rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w23 stand",
+   "kind": "stand",
+   "n": 2257,
+   "unmod": 0,
+   "p50": 0.00027075326869407945,
+   "p95": 1.50402564287333,
+   "worst": -9.611363555450225,
+   "at": [
+    -1559.3,
+    -8132.7
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2257
+   },
+   "causes": {},
+   "p95s": 1.50402564287333,
+   "worstS": -9.611363555450225,
+   "atS": [
+    -1559.3,
+    -8132.7
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w23 stand (edges)",
+   "kind": "edge",
+   "n": 144,
+   "unmod": 0,
+   "p50": 6.396236229399221,
+   "p95": 19.20227899579885,
+   "worst": -19.43932364010692,
+   "at": [
+    -1556.8,
+    -8155.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w23 strip",
+   "kind": "strip",
+   "n": 749,
+   "unmod": 0,
+   "p50": 0.4484339585815178,
+   "p95": 11.079956118301482,
+   "worst": 24.80364140193103,
+   "at": [
+    -1617.5,
+    -7888.5
+   ],
+   "on": "apron:concrete",
+   "kinds": {
+    "strip:grass": 544,
+    "apron:concrete rim": 6,
+    "apron:concrete": 199
+   },
+   "causes": {
+    "pavement rim (the side's lift, G1001)": {
+     "n": 1,
+     "worst": -11.079956118301482
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 40,
+     "worst": 24.80364140193103
+    },
+    "pavement lattice": {
+     "n": 6,
+     "worst": -12.94947882615105
+    }
+   },
+   "p95s": 7.36853517693703,
+   "worstS": -12.94947882615105,
+   "atS": [
+    -1613.9,
+    -7912.5
+   ],
+   "onS": "apron:concrete",
+   "creased": 40
+  },
+  {
+   "id": "w23 strip rim",
+   "kind": "rim",
+   "n": 1129,
+   "unmod": 0,
+   "p50": 22.782408276498245,
+   "p95": 53.74023973168818,
+   "worst": 62.01402680304113,
+   "at": [
+    -1613.2,
+    -7939.5
+   ],
+   "on": "apron:concrete rim",
+   "kinds": {
+    "tier (patch)": 190,
+    "strip:grass rim": 656,
+    "apron:concrete rim": 221,
+    "apron:concrete": 62
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 22,
+     "worst": -21.960453992207363
+    },
+    "the contact tier (the 1 m lattice)": {
+     "n": 188,
+     "worst": -40.44062155612238
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 590,
+     "worst": 62.01402680304113
+    },
+    "pavement lattice": {
+     "n": 1,
+     "worst": 10.180035146035493
+    }
+   },
+   "p95s": 53.744125926250774,
+   "worstS": 62.01402680304113,
+   "atS": [
+    -1613.2,
+    -7939.5
+   ],
+   "onS": "apron:concrete rim",
+   "creased": 22
+  },
+  {
+   "id": "w23 overrun end",
+   "kind": "overrun",
+   "n": 1575,
+   "unmod": 0,
+   "p50": 0.03462998357406377,
+   "p95": 0.2909100560017919,
+   "worst": 3.983832556031075,
+   "at": [
+    -1627,
+    -7802.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1575
+   },
+   "causes": {},
+   "p95s": 0.2909100560017919,
+   "worstS": 3.983832556031075,
+   "atS": [
+    -1627,
+    -7802.2
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w23 overrun end (edges)",
+   "kind": "edge",
+   "n": 41,
+   "unmod": 0,
+   "p50": 15.719899665164405,
+   "p95": 33.474026996863415,
+   "worst": 35.778178635176516,
+   "at": [
+    -1619.2,
+    -7829
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w23 overrun start",
+   "kind": "overrun",
+   "n": 1413,
+   "unmod": 0,
+   "p50": 0.13375791343150922,
+   "p95": 1.81562178996586,
+   "worst": 10.213382197672871,
+   "at": [
+    -1570.8,
+    -8266.8
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1339,
+    "road": 74
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 1,
+     "worst": 10.213382197672871
+    }
+   },
+   "p95s": 1.7801090619400384,
+   "worstS": 8.6240266408808,
+   "atS": [
+    -1570.7,
+    -8262.1
+   ],
+   "onS": "tier (patch)",
+   "creased": 1
+  },
+  {
+   "id": "w23 overrun start (edges)",
+   "kind": "edge",
+   "n": 203,
+   "unmod": 0,
+   "p50": 17.328155205721174,
+   "p95": 36.60355638281132,
+   "worst": 59.048115898889364,
+   "at": [
+    -1572.1,
+    -8284
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w23 lane",
+   "kind": "lane",
+   "n": 368,
+   "unmod": 0,
+   "p50": 0.000031217325613397406,
+   "p95": 0.12333203375902713,
+   "worst": 0.9970909373677728,
+   "at": [
+    -1587,
+    -8143.8
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 338,
+    "strip:grass": 30
+   },
+   "causes": {},
+   "p95s": 0.12333203375902713,
+   "worstS": 0.9970909373677728,
+   "atS": [
+    -1587,
+    -8143.8
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w23 lane (edges)",
+   "kind": "edge",
+   "n": 126,
+   "unmod": 0,
+   "p50": 18.725971886681236,
+   "p95": 48.74612992890093,
+   "worst": 49.1203242500049,
+   "at": [
+    -1585.3,
+    -8145.1
+   ],
+   "on": "strip:grass rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w24 stand",
+   "kind": "stand",
+   "n": 2343,
+   "unmod": 0,
+   "p50": 0.0048828125045474735,
+   "p95": 0.22990317182802755,
+   "worst": 1.2575875007883042,
+   "at": [
+    -4695.6,
+    -15566
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 2343
+   },
+   "causes": {},
+   "p95s": 0.22990317182802755,
+   "worstS": 1.2575875007883042,
+   "atS": [
+    -4695.6,
+    -15566
+   ],
+   "onS": "tier (patch)",
+   "creased": 0
+  },
+  {
+   "id": "w24 stand (edges)",
+   "kind": "edge",
+   "n": 58,
+   "unmod": 0,
+   "p50": 1.7391253793448413,
+   "p95": 6.466845150328027,
+   "worst": -6.805960410360967,
+   "at": [
+    -4673.6,
+    -15542
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w24 strip",
+   "kind": "strip",
+   "n": 490,
+   "unmod": 0,
+   "p50": 0.21791048999375562,
+   "p95": 2.330882046919669,
+   "worst": -8.723310426603348,
+   "at": [
+    -4694.2,
+    -15534.7
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "strip:grass": 490
+   },
+   "causes": {},
+   "p95s": 2.330882046919669,
+   "worstS": -8.723310426603348,
+   "atS": [
+    -4694.2,
+    -15534.7
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w24 strip rim",
+   "kind": "rim",
+   "n": 740,
+   "unmod": 0,
+   "p50": 22.341302117297346,
+   "p95": 55.44643914890912,
+   "worst": 62.51549500592546,
+   "at": [
+    -4809.6,
+    -15531.2
+   ],
+   "on": "strip:grass rim",
+   "kinds": {
+    "tier (patch)": 78,
+    "strip:grass rim": 486,
+    "road rim": 176
+   },
+   "causes": {
+    "the contact tier (the 1 m lattice)": {
+     "n": 78,
+     "worst": -41.57014375869039
+    },
+    "pavement rim (the side's lift, G1001)": {
+     "n": 329,
+     "worst": 62.51549500592546
+    },
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 130,
+     "worst": 54.36274745920855
+    }
+   },
+   "p95s": 56.44768759827912,
+   "worstS": 62.51549500592546,
+   "atS": [
+    -4809.6,
+    -15531.2
+   ],
+   "onS": "strip:grass rim",
+   "creased": 130
+  },
+  {
+   "id": "w24 overrun end",
+   "kind": "overrun",
+   "n": 1058,
+   "unmod": 0,
+   "p50": 0.11090555756254616,
+   "p95": 0.8572805235189662,
+   "worst": 15.361410997002167,
+   "at": [
+    -4561.1,
+    -15534.2
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1058
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 4,
+     "worst": 15.361410997002167
+    }
+   },
+   "p95s": 0.8198127460445903,
+   "worstS": 8.841656755919303,
+   "atS": [
+    -4561.2,
+    -15538.9
+   ],
+   "onS": "tier (patch)",
+   "creased": 4
+  },
+  {
+   "id": "w24 overrun end (edges)",
+   "kind": "edge",
+   "n": 558,
+   "unmod": 0,
+   "p50": 19.890708625950992,
+   "p95": 48.792025342208944,
+   "worst": 58.422909309172155,
+   "at": [
+    -4571.4,
+    -15543.6
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w24 overrun start",
+   "kind": "overrun",
+   "n": 1587,
+   "unmod": 0,
+   "p50": 0.10972184759339143,
+   "p95": 1.5645338284002719,
+   "worst": -16.94516713274652,
+   "at": [
+    -4876.9,
+    -15529.5
+   ],
+   "on": "tier (patch)",
+   "kinds": {
+    "tier (patch)": 1587
+   },
+   "causes": {
+    "terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)": {
+     "n": 5,
+     "worst": -16.94516713274652
+    }
+   },
+   "p95s": 1.464825580399065,
+   "worstS": -9.12520455477761,
+   "atS": [
+    -4876.9,
+    -15536.3
+   ],
+   "onS": "tier (patch)",
+   "creased": 5
+  },
+  {
+   "id": "w24 overrun start (edges)",
+   "kind": "edge",
+   "n": 29,
+   "unmod": 0,
+   "p50": 14.123507488420728,
+   "p95": 20.37670542244996,
+   "worst": -20.69190429494938,
+   "at": [
+    -4843.3,
+    -15535.9
+   ],
+   "on": "tier (patch)",
+   "kinds": {},
+   "causes": {}
+  },
+  {
+   "id": "w24 lane",
+   "kind": "lane",
+   "n": 346,
+   "unmod": 0,
+   "p50": 0.002978197812808503,
+   "p95": 0.1926922627148997,
+   "worst": -2.3690737154993258,
+   "at": [
+    -4682.8,
+    -15536
+   ],
+   "on": "strip:grass",
+   "kinds": {
+    "tier (patch)": 312,
+    "strip:grass": 34
+   },
+   "causes": {},
+   "p95s": 0.1926922627148997,
+   "worstS": -2.3690737154993258,
+   "atS": [
+    -4682.8,
+    -15536
+   ],
+   "onS": "strip:grass",
+   "creased": 0
+  },
+  {
+   "id": "w24 lane (edges)",
+   "kind": "edge",
+   "n": 161,
+   "unmod": 0,
+   "p50": 20.00646090812097,
+   "p95": 56.223590644890464,
+   "worst": 59.09607963394592,
+   "at": [
+    -4688.4,
+    -15538.9
+   ],
+   "on": "road rim",
+   "kinds": {},
+   "causes": {}
+  }
+ ],
+ "wheels": [
+  {
+   "build": "cub",
+   "aero": "HOME",
+   "per": [
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972158870085,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w3",
+   "per": [
+    {
+     "mm": 0.005653295165330974,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.04488724596285465,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.01840977271427846,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "mn_strip",
+   "per": [
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.003741462194284395,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "nv_strip",
+   "per": [
+    {
+     "mm": -1.6072866320762103,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -1.7709150697235998,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -0.000029971818804597206,
+     "on": "road"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "tw_ski",
+   "per": [
+    {
+     "mm": 0.01929195730099309,
+     "on": "apron:grass"
+    },
+    {
+     "mm": 0.11279761088189844,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -0.002003348527068738,
+     "on": "apron:grass"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w5",
+   "per": [
+    {
+     "mm": 0.3426337686889269,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.2808922095169919,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.21607771531506614,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w6",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w4",
+   "per": [
+    {
+     "mm": -0.15900545281510858,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.32212989231084066,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.16356364926650713,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w8",
+   "per": [
+    {
+     "mm": 2.8421709430404007e-11,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 2.8421709430404007e-11,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w1",
+   "per": [
+    {
+     "mm": 0.004498398482155608,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.0007168095521592477,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.0004899413568182354,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "mt_strip",
+   "per": [
+    {
+     "mm": -0.05926808739786793,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.09958164105228207,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.010133148634849931,
+     "on": "apron:snow"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w9",
+   "per": [
+    {
+     "mm": 0.11127209832295648,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.011988478917146494,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.027731130156638528,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w11",
+   "per": [
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w12",
+   "per": [
+    {
+     "mm": -1.1368683772161603e-10,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.014485896144833532,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.007679996429033054,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w13",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w14",
+   "per": [
+    {
+     "mm": -4.609432835422922e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -7.820872838237847e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -7.102869403752265e-7,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w15",
+   "per": [
+    {
+     "mm": -0.0030786349043410155,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -5.6843418860808015e-11,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.0047817568997743365,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w16",
+   "per": [
+    {
+     "mm": 0.0008136232736433158,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0006611775233977824,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w17",
+   "per": [
+    {
+     "mm": -1.2314236397230616,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0020118303041272156,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.019181211257546238,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w18",
+   "per": [
+    {
+     "mm": 0.00010108947723352912,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947723352912,
+     "on": "apron:sand"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w20",
+   "per": [
+    {
+     "mm": -0.05443924289494362,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.2308465589919706,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.03326972552741836,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w21",
+   "per": [
+    {
+     "mm": -0.02977355885036559,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.009282899050333526,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.013151893099916379,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w23",
+   "per": [
+    {
+     "mm": 0.00005497471988746838,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.000051240490961390606,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0011950391893833512,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cub",
+   "aero": "w24",
+   "per": [
+    {
+     "mm": 0.010664300702956098,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.010472084568391438,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.01319980083280825,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "HOME",
+   "per": [
+    {
+     "mm": 0.00038146972158870085,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w3",
+   "per": [
+    {
+     "mm": 0.01572924895754113,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.015152809798024691,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0035710892731799504,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "mn_strip",
+   "per": [
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "nv_strip",
+   "per": [
+    {
+     "mm": -1.8429935432138222,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -1.2468608822686633,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -0.000029971815251883527,
+     "on": "road rim"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "tw_ski",
+   "per": [
+    {
+     "mm": 0.021833130290360714,
+     "on": "apron:grass"
+    },
+    {
+     "mm": 0.07621550923886389,
+     "on": "apron:grass"
+    },
+    {
+     "mm": 0.02729627556163905,
+     "on": "apron:grass"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w5",
+   "per": [
+    {
+     "mm": 0.2072667276173945,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.1770200378707898,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.4029587652674138,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w6",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w4",
+   "per": [
+    {
+     "mm": -0.18097282600137987,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.31357089631001145,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.17851092684395553,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w8",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0004214026887439104,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w1",
+   "per": [
+    {
+     "mm": 0.004548327353859349,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.0010797787126648473,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.005864716882797438,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "mt_strip",
+   "per": [
+    {
+     "mm": -0.08341355510310677,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.12174813286947028,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.01135926368078799,
+     "on": "apron:snow"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w9",
+   "per": [
+    {
+     "mm": 0.012693827496690346,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.008533377300778966,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.03016574440550812,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w11",
+   "per": [
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w12",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0003266313797212206,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.0018768273548630532,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w13",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.00005344884357327828,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w14",
+   "per": [
+    {
+     "mm": -8.392397887746483e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -1.269562233119359e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -6.31281693586061e-8,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w15",
+   "per": [
+    {
+     "mm": -0.0015826215076231165,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w16",
+   "per": [
+    {
+     "mm": 0.003955299689550884,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0017924029407367925,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.0020307744534875383,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w17",
+   "per": [
+    {
+     "mm": -0.016909497418282626,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 2.4675527920692275,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.005800302744773944,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w18",
+   "per": [
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947723352912,
+     "on": "apron:sand"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w20",
+   "per": [
+    {
+     "mm": -0.09956069366978682,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.23621124492478884,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.14042783376311263,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w21",
+   "per": [
+    {
+     "mm": -0.013002105859527546,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.029166186678253325,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0321422879139277,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w23",
+   "per": [
+    {
+     "mm": 0.000025956076399324957,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.00015944366538178656,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0023785519687180567,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "jodel",
+   "aero": "w24",
+   "per": [
+    {
+     "mm": 0.007702371021878207,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.002715515506679367,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.007993219753643643,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "HOME",
+   "per": [
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": 0.00038146972514141453,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w3",
+   "per": [
+    {
+     "mm": 0.0048852663141474295,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.013131303600033561,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.052524672732090494,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "mn_strip",
+   "per": [
+    {
+     "mm": 0.011687167329910153,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.011687167386753572,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.011687167386753572,
+     "on": "road"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "nv_strip",
+   "per": [
+    {
+     "mm": -0.14867496784276568,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -2.5506185009191995,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -1.7197824012669116,
+     "on": "apron:grass"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "tw_ski",
+   "per": [
+    {
+     "mm": -0.007547096288362809,
+     "on": "apron:grass"
+    },
+    {
+     "mm": 0.039461384972128144,
+     "on": "apron:grass"
+    },
+    {
+     "mm": -0.02731097254127235,
+     "on": "apron:grass"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w5",
+   "per": [
+    {
+     "mm": 0.3945088437369293,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.33341700831002186,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.37073678796772924,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w6",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w4",
+   "per": [
+    {
+     "mm": -0.2242996603172287,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.0491809727236614,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.0733402961259344,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w8",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -2.8421709430404007e-11,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 2.8421709430404007e-11,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w1",
+   "per": [
+    {
+     "mm": 0.004732667264306656,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": -0.0015564725401873147,
+     "on": "apron:gravel"
+    },
+    {
+     "mm": 0.0014277339346335793,
+     "on": "apron:gravel"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "mt_strip",
+   "per": [
+    {
+     "mm": -0.006270975745792384,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.05665627077178215,
+     "on": "apron:snow"
+    },
+    {
+     "mm": -0.08617685944045661,
+     "on": "apron:snow"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w9",
+   "per": [
+    {
+     "mm": 0.02815861977012446,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.35568540940644766,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.010889172436634453,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w11",
+   "per": [
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    },
+    {
+     "mm": -0.003863881033794314,
+     "on": "apron:dirt"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w12",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.006204427108968957,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.009869716564026021,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w13",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.00009398024758411339,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w14",
+   "per": [
+    {
+     "mm": -3.136157999961142e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -1.375433100747614e-7,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -9.498108965999563e-7,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w15",
+   "per": [
+    {
+     "mm": -0.000657137547932507,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 5.6843418860808015e-11,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w16",
+   "per": [
+    {
+     "mm": 0,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0063218906234396854,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.006333054898277624,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w17",
+   "per": [
+    {
+     "mm": -0.0033059817781122547,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.003033506573046907,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.008482337847226518,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w18",
+   "per": [
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    },
+    {
+     "mm": 0.00010108947767761833,
+     "on": "apron:sand"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w20",
+   "per": [
+    {
+     "mm": -0.09327239440892754,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.0341447356291269,
+     "on": "apron:concrete"
+    },
+    {
+     "mm": -0.023564450039259555,
+     "on": "apron:concrete"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w21",
+   "per": [
+    {
+     "mm": 0.16648470690228123,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.0030311655621062528,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.011261793936512277,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w23",
+   "per": [
+    {
+     "mm": 0.000053554870760308404,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.000006233818794498802,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.032421972171903235,
+     "on": "tier (patch)"
+    }
+   ]
+  },
+  {
+   "build": "cessna",
+   "aero": "w24",
+   "per": [
+    {
+     "mm": -0.008356945954801631,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": -0.005351364393391123,
+     "on": "tier (patch)"
+    },
+    {
+     "mm": 0.006738795036653755,
+     "on": "tier (patch)"
+    }
+   ]
+  }
+ ]
+}
