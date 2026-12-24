@@ -381,7 +381,7 @@ R.cull.mode = MODE0;
   { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, fb0 = C.fb, ns0 = all.map(o => o.L.nSet || 0), ss0 = all.map(o => o.L.setSent || 0); for (let i = 0; i < 40; i++) frame(i);
     const nS = all.map((o, j) => (o.L.nSet || 0) - ns0[j]), sS = all.reduce((a, o, j) => a + (o.L.setSent || 0) - ss0[j], 0);
     console.log('  (10b: settles in the 40 frames ' + nS.join('/') + ', ' + sS + ' indices = ' + 4 * sS + ' B)');
-    verdict(GL.bd === bd0 && GL.bsd - bsd0 === 4 * sS && nS.every(n => n <= 1) && GL.stale === st0 && C.fb - fb0 >= 80, '10b. the roll-out, 40 frames, the main camera still + rollanim\'s ' + (C.fb - fb0) + ' fallback draws: ' + (GL.bd - bd0) + ' bytes of bufferData (settles ' + nS.join('/') + ', ' + 4 * sS + ' B of them allowed), ' + (GL.bsd - bsd0) + ' of bufferSubData, ' + (GL.stale - st0) + ' stale draws (want 0 / 0 / 0)'); }
+    verdict(GL.bd === bd0 && GL.bsd - bsd0 === 4 * sS && nS.every(n => n <= 1) && GL.stale === st0 && C.fb - fb0 >= 80, '10b. the roll-out, 40 frames, the main camera still + rollanim\'s ' + (C.fb - fb0) + ' fallback draws: ' + (GL.bd - bd0) + ' bytes of bufferData (settles ' + nS.join('/') + ', ' + 4 * sS + ' B of them allowed), ' + (GL.bsd - bsd0) + ' of bufferSubData, ' + (GL.stale - st0) + ' stale draws (want 0 / the settles\' sends / 0)'); }
   // 10c. a slow flight
   { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, w0 = R.sent + C.laySent + C.uSent; let idle = 0, idleB = 0, frames = 0, wrote = 0;
     for (let i = 0; i < 240; i++) { put(0.6 * i, 30, 0, 90 + 0.25 * i, 0); const b0 = GL.bsd + GL.bd, s0 = R.sent + C.laySent + C.uSent; frame(i); frames++;
