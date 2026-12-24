@@ -1,0 +1,17 @@
+A	flyDiy/media/map/jolene_map.32580de7.png
+D	flyDiy/media/map/jolene_map.fcdb6b74.png
+R099	flyDiy/media/map/jolene_proj.6f35b1fc.json	flyDiy/media/map/jolene_proj.8d588cfa.json
+A	flyDiy/media/world/jolene/premises/r_0_2.38d3bb14.bin
+D	flyDiy/media/world/jolene/premises/r_0_2.c7f8cf44.bin
+D	flyDiy/media/world/jolene/premises/r_m12_m93.4020b324.bin
+A	flyDiy/media/world/jolene/premises/r_m12_m93.ab0acd21.bin
+A	flyDiy/media/world/jolene/premises/r_m12_m94.07316b2d.bin
+D	flyDiy/media/world/jolene/premises/r_m12_m94.75331fee.bin
+D	flyDiy/media/world/jolene/premises/r_m13_m93.5fd32cca.bin
+A	flyDiy/media/world/jolene/premises/r_m13_m93.8fdb285e.bin
+A	flyDiy/media/world/jolene/premises/r_m13_m94.3b5a54fd.bin
+D	flyDiy/media/world/jolene/premises/r_m13_m94.edb8a08b.bin
+M	flyDiy/src/core/city_packs.json
+M	flyDiy/src/core/premises_packs.json
+M	flyDiy/src/viewer/fleet_spots_pack.js
+M	flyDiy/src/viewer/map_pack.js

@@ -1,0 +1,6 @@
+build exit 0
+premises_cook --island jolene exit 0
+city_cook exit 0
+fleet_spots --cook exit 0
+map_bake exit 0
+afb0220_splice --check exit 0

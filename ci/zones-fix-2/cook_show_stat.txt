@@ -1,0 +1,24 @@
+591c53b14eec60adf54e06378a626721e3088f54 zones-fix-2 cook (WORKER-3)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RorUqJBMmfZEBJeLfADtPv
+
+
+ flyDiy/media/map/jolene_map.32580de7.png           | Bin 0 -> 718149 bytes
+ flyDiy/media/map/jolene_map.fcdb6b74.png           | Bin 718137 -> 0 bytes
+ ...roj.6f35b1fc.json => jolene_proj.8d588cfa.json} |   6 +--
+ .../media/world/jolene/premises/r_0_2.38d3bb14.bin | Bin 0 -> 231593 bytes
+ .../media/world/jolene/premises/r_0_2.c7f8cf44.bin | Bin 221203 -> 0 bytes
+ .../world/jolene/premises/r_m12_m93.4020b324.bin   | Bin 16018 -> 0 bytes
+ .../world/jolene/premises/r_m12_m93.ab0acd21.bin   | Bin 0 -> 10519 bytes
+ .../world/jolene/premises/r_m12_m94.07316b2d.bin   | Bin 0 -> 241411 bytes
+ .../world/jolene/premises/r_m12_m94.75331fee.bin   | Bin 243697 -> 0 bytes
+ .../world/jolene/premises/r_m13_m93.5fd32cca.bin   | Bin 129587 -> 0 bytes
+ .../world/jolene/premises/r_m13_m93.8fdb285e.bin   | Bin 0 -> 121400 bytes
+ .../world/jolene/premises/r_m13_m94.3b5a54fd.bin   | Bin 0 -> 60960 bytes
+ .../world/jolene/premises/r_m13_m94.edb8a08b.bin   | Bin 62298 -> 0 bytes
+ flyDiy/src/core/city_packs.json                    |   4 +-
+ flyDiy/src/core/premises_packs.json                |  56 ++++++++++-----------
+ flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
+ flyDiy/src/viewer/map_pack.js                      |   2 +-
+ 17 files changed, 35 insertions(+), 35 deletions(-)
