@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 294 PASS / 41 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 336 of 481 gates, 31 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 306 PASS / 41 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 348 of 481 gates, 32 of 44 batches
 
-COUNTS: PASS 294, FAIL 41, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 306, FAIL 41, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -621,6 +621,18 @@ APSMOOTH               FAIL       B31   GATE APSMOOTH: FAIL
       FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
 VIEW                   PASS       B31   GATE VIEW: PASS
 STRUT                  PASS       B31   GATE STRUT: PASS
+STRUTOPT               PASS       B32   GATE STRUTOPT: PASS
+WIRES                  PASS       B32   GATE WIRES: PASS
+PROPFIT                PASS       B32   GATE PROPFIT: PASS
+IDLEPROP               PASS       B32   GATE IDLEPROP: PASS
+DRAGROWS               PASS       B32   GATE DRAGROWS: PASS
+REF                    PASS       B32   GATE REF: PASS
+BLUEPRINT              PASS       B32   GATE BLUEPRINT: PASS
+REFBLOCK               PASS       B32   GATE REFBLOCK: PASS
+SITE                   PASS       B32   GATE SITE: PASS
+HONESTY                PASS       B32   GATE HONESTY: PASS
+PREMISES               PASS       B32   GATE PREMISES: PASS
+BLDLIGHT               PASS       B32   GATE BLDLIGHT: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
