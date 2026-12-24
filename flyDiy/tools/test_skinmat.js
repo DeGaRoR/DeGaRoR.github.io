@@ -256,9 +256,15 @@ check(!/onBeforeCompile\s*=\s*(function|\()/.test(
            .replace(/const AEROGLASS_HOOK = function/g, '')),
   'a per-material onBeforeCompile closure would compile one program each');
 const defs = SRC.match(/m\.defines\s*=\s*\{([^}]*)\}/g) || [];
+// (SKIN-PROGRAMS, * Livery 24 Dec - the row made STRICTER, not looser: the one switch the defines carried,
+// AEROSKIN_SURF, is the uSurf UNIFORM now, so every skin material shares one program per tier; the defines carry
+// NOTHING, the uniform is wired from the option, and no #if on the old define is left in the shader text)
+check(defs.length >= 1, 'the skin material\'s defines assignment not found', defs.length);
 for (const d of defs)
-  check(/^m\.defines\s*=\s*\{\s*AEROSKIN_SURF:[^,}]*\}$/.test(d.trim()),
-    'defines carries something other than AEROSKIN_SURF', d);
+  check(/^m\.defines\s*=\s*\{\s*\}$/.test(d.trim()),
+    'defines carries something (the skin\'s one switch is the uSurf uniform now)', d);
+check(/uSurf:\s*\{\s*value:\s*o\.surf\s*\?\s*1\s*:\s*0\s*\}/.test(SRC), 'the uSurf uniform is not wired from the option (o.surf)');
+check(!/#if\s+AEROSKIN_SURF/.test(SRC), 'a #if on the old AEROSKIN_SURF define is left in the skin shader');
 // every per-section value must be a UNIFORM, never baked into the GLSL: a
 // template literal with an interpolation inside the shader strings is the
 // shape of that bug
@@ -947,6 +953,7 @@ if (process.argv.includes('--selftest')) {
     ['metalness 0.9 on a painted finish', () => !(0.9 <= 0.25)],
     ['a pure white base', () => !(0xffffff < 0xfafafa)],
     ['an interpolated shader block', () => /\$\{/.test('a ${x} b')],
+    ['a define back on the skin material', () => !/^m\.defines\s*=\s*\{\s*\}$/.test('m.defines = { AEROSKIN_SURF: 1 }')],
     ['a r132 API', () => /thickness\s*:/.test('  thickness: 0.5,')],
     ['a non-POT sheet', () => (513 & 512) !== 0],
     ['two identical skins', () => new Set(['fabric', 'fabric', 'ply', 'ply'])

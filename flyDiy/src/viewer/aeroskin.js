@@ -4979,13 +4979,16 @@ const AERO_ALBEDO_FS = `
                         aeroA.z - uDecA[di].y);
     vec2 planC = vec2((aeroA.x - uDecA[di].x) * pmir, aeroA.y - uDecA[di].y);
     vec2 boxC = mix(sideC2, planC, step(1.5, mode));
-    vec2 dd = boxC;
-    if (uSurf > 0.5) dd = mix(fieldC, boxC, step(0.5, mode));
-    else {
+    // (SKIN-PROGRAMS: the AEROSKIN_SURF define is the uSurf uniform now. The field/box choice stays the MIX - GATE
+    // SKINMAT's projector row: the fetch below must see one coordinate per quad - and the triplanar case is a UNIFORM
+    // branch after it, which is uniform control flow, so the derivatives stay defined.)
+    vec2 dd = mix(fieldC, boxC, step(0.5, mode));
+    if (uSurf < 0.5) {
       // no field here: a triplanar surface has no aStruct to read, so the
       // only honest coordinate is the box one. This is what lets a marking
       // reach the COWL at all — the loop used to be inside the field's own
       // #if, and every analytic surface was outside it.
+      dd = boxC;
       if (mode < 0.5) onMe = 0.0;
     }
     // REG-TURN-MIRROR (the user 21 Nov: "For the 2 sides registration, the turn parameter should be applied the other
