@@ -1,0 +1,5 @@
+job stallg-g1-apsmooth from * Pilot (stallg-g1's retry: APSMOOTH was CUT at run_gates' 1800 s per-gate limit, NO VERDICT)
+ref 0db2cf568321e733035c326a8ae0773708584e8c (0db2cf568 ([build]: build.js once, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T02:47:40Z
+NOTE: APSMOOTH in stallg-g1 (run beside openfus at --jobs=2) was cut by run_gates' own per-gate limit: 'APSMOOTH FAIL 1800.0 s' with no GATE line = NO VERDICT. Retried ONCE here, ALONE, --jobs=1, without the limit: tools/run_gates_long.js is run_gates.js with 'job.gate.timeout || 1800_000' replaced by 10800_000 (made in the worktree, never committed; the gate itself is not touched). Still no GATE line = NO VERDICT, said plainly.
