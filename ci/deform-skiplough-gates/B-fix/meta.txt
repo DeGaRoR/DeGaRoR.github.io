@@ -1,0 +1,5 @@
+job dsk-b-fix from * Deform (re-queued from W10, silent since 12:13Z 24 Dec)
+ref f57a00a72dd39c6bc598bf44d7f41a776159ae7b (FIX claude/deform-skiplough-wip2 f57a00a72 ([build]: build.js, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T13:52:30Z
+NOTE: Part B as sent: 'node tools/run_gates.js --jobs=2' (the core tier, 462 gates at this ref). This worker refuses browser (16) and timing (22) gates, so it runs the other 424 core gates with an explicit --only list, in GATES order, in batches (pushed after each). GATES_CORE=1 is set: run_gates.js sets it for a core run but not with --only. Built once ([build]), then --no-build; --jobs=2 and --max-old-space-size=4096 as sent. Gates killed for lack of memory are rerun once, alone, at --jobs=1.
