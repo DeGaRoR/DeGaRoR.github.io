@@ -1,0 +1,20 @@
+===== L19 SIMWORKER-PLACE alone 2026-12-24T01:10:07Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.4e-11 m off, end t 4.500 TAXI · wall 253 s, rss 5329 MB
+  simw   paused at t 2.000 (TAXI), placed 1.4e-11 m off, end t 4.500 TAXI · wall 257 s, rss 7382 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cub: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.0e-10 m off, end t 4.500 TAXI · wall 318 s, rss 5369 MB
+  simw   paused at t 2.000 (TAXI), placed 1.0e-10 m off, end t 4.500 TAXI · wall 323 s, rss 7391 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+
+──────── summary ────────
+SIMWORKER-PLACE PASS  1151.7 s
+total           1151.7 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:29:19Z
