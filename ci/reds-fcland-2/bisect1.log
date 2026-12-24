@@ -5,3 +5,12 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 44 revisions left to test after this (roughly 6 steps)
 [a0938c032bc56136a919ae8fe3155298e75f101e] hotfix 152 - perf-lead-mist-1 (15962de47): a first visit on potato or retro takes the cloud-pass mist
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 22 revisions left to test after this (roughly 5 steps)
+[83652d1d235197458c772d84d71d078f3c3df55f] COVER-SLIDERS: one density slider per cover kind + the cover distance (the user 9 Dec: "sliders per type")
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 11 revisions left to test after this (roughly 4 steps)
+[fad5ec4e6367ed70948c20082ffe640b5292816f] Merge commit 'da40e2223' into claude/world-bench
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[3e7c6a21ccb99d1b2741e43943014d66ac849137] ground blend: each step says which of the user's TERRAIN STEPs it is (0 plain, 1 quick, 2 quick+ - its first piece, 3 today's look: full / lean far / lean)
+running 'bash' '/tmp/reds-bis/step.sh'
