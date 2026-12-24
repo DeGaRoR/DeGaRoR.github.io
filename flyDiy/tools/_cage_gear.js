@@ -646,7 +646,12 @@ function nacellesOf(scene) {
     const V = [], F = [];
     for (const o of skins) {
       M.multiplyMatrices(inv, o.matrixWorld);
-      const pa = o.geometry.attributes.position, ix = o.geometry.index, base = V.length;
+      // WS-554 B: THE SKIN AS THE COWL MADE IT (userData.wellGeo0), never the one nacWellApply (_cage_ui.js) cut in place
+      // with the LAST build's wells: a release that did not run the cowl again (a gear row's plan) measured the nacelle
+      // with the old wells in it, the whole build a fresh one - the DC-3's mains folded, stowed and cut other than the plain
+      // build's (GATE INSTANTREL gearRetFrac: the lift 1.0038 vs 1.2243 m, the wells' wing litres 30.6 vs 98.1)
+      const g = o.userData.wellGeo0 || o.geometry;
+      const pa = g.attributes.position, ix = g.index, base = V.length;
       for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); V.push([v.x, v.y, v.z]); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); }
       const n = ix ? ix.count : pa.count;
       for (let t = 0; t + 2 < n; t += 3) F.push([0, 1, 2].map(q => base + (ix ? ix.getX(t + q) : t + q)));
