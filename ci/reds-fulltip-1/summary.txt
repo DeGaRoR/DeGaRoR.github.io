@@ -1,4 +1,4 @@
-RUNNING reds-fulltip-1: 15 PASS / 1 FAIL / 2 NO VERDICT / 4 SKIPPED-BROWSER / 95 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 3 of 24
+RUNNING reds-fulltip-1: 29 PASS / 1 FAIL / 2 NO VERDICT / 4 SKIPPED-BROWSER / 81 PENDING of 117 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (10 listed); lines 4 of 24
 
 ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, "brutus-1 (built)"), HEAD checked before every line; NO build (the core as committed). List: fulltip/reds-fulltip-1.txt @ d625e2281 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -21,20 +21,20 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   HANGAR             | PASS            | PASS
   OBSTFRAME          | PASS            | PASS
   MEDIA              | FAIL            | FAIL
-  SINKVIS            | PENDING         | 
-  STRUT              | PENDING         | 
-  AERO               | PENDING         | 
-  MIRROWN            | PENDING         | 
-  DERELICT           | PENDING         | 
-  STRIPGROUND        | PENDING         | 
-  DEFAULT            | PENDING         | 
-  MISSIONS           | PENDING         | 
-  MUDCOAT            | PENDING         | 
-  KNIFE              | PENDING         | 
-  RWYKIT             | PENDING         | 
-  WORLDRENDER        | PENDING         | 
-  VEHICLE            | PENDING         | 
-  PLANEFICHE         | PENDING         | 
+  SINKVIS            | PASS            | PASS
+  STRUT              | PASS            | PASS
+  AERO               | PASS            | PASS
+  MIRROWN            | PASS            | PASS
+  DERELICT           | PASS            | PASS
+  STRIPGROUND        | PASS            | PASS
+  DEFAULT            | PASS            | PASS
+  MISSIONS           | PASS            | PASS
+  MUDCOAT            | PASS            | PASS
+  KNIFE              | PASS            | PASS
+  RWYKIT             | PASS            | PASS
+  WORLDRENDER        | PASS            | PASS
+  VEHICLE            | PASS            | PASS
+  PLANEFICHE         | PASS            | PASS
   INTROSCENE         | PENDING         | 
   GROUNDQUERY        | PENDING         | 
   CLOUDGHOST         | PENDING         | 
