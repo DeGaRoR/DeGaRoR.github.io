@@ -1,1 +1,23 @@
-RUNNING gliders-mw1 (helper 8, 22:42Z)
+DONE
+GATE TAILWHEEL: FAIL (1)
+GATE MONOWHEEL: PASS
+FAIL rows:
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+MONOWHEEL row J (all lines):
+J. THE DRAWN AEROPLANE ON ITS LATTICE
+  ok   J the snapshot calibration does not throw on a monowheel
+  ok   J ground_gap measured every monowheel build (5 of 5)
+  ok   J archaeopteryx (archetype): the drawn main axle 6 / -2.7 / 0.6 mm from its node (< 10), the drawn tyre 0 mm over the ground (< 15)
+  ok   J ls4 (archetype): the drawn main axle -0.6 / -0.6 / 0 mm from its node (< 10), the drawn tyre -6.3 mm over the ground (< 15)
+  ok   J archaeopteryx_2026-11-10.json: the drawn main axle 5.5 / -2.5 / 0.6 mm from its node (< 10), the drawn tyre 0.6 mm over the ground (< 15)
+  ok   J mg_mono_tail.json: the drawn main axle 1.5 / 0.6 / 0.1 mm from its node (< 10), the drawn tyre 2.6 mm over the ground (< 15)
+  ok   J mg_mono_nose.json: the drawn main axle 0.4 / 0.1 / 0 mm from its node (< 10), the drawn tyre 3.6 mm over the ground (< 15)
+wall: run 2 (45-min limit): gates exit 1 (679 s); the summary table:
+──────── summary ────────
+TAILWHEEL FAIL   379.6 s
+MONOWHEEL PASS   296.0 s
+total            675.6 s
+wall             675.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+note: run 1 hit my own 590 s limit before MONOWHEEL ended (log kept as gates_try1_timeout590.log); run 2 is the result
