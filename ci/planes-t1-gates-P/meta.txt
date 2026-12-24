@@ -19,3 +19,4 @@ A killed / OOM / no-verdict gate is retried once alone: same command with --jobs
 2026-12-24T02:56:42Z B01 end rc=1 end 2026-12-24T02:56:22Z
 2026-12-24T02:56:44Z HEAD check 22eac83fcc7cb575103a73cd5c08d740e198dda9 OK
 2026-12-24T02:56:44Z B02 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SPAWNSEAT,SIMWORKER-START,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS -> B02.log
+2026-12-24T03:22:07Z B02 end rc=1 end 2026-12-24T03:21:48Z
