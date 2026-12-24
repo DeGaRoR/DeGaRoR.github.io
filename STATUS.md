@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T08:52:07Z (UTC)
+- updated: 2026-12-24T09:27:43Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (planes-thrprobe-2 here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (planes-thrprobe-2, brutus1-unthr here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -32,6 +32,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
+- brutus1-unthr (from * A0 Assist; file brutus1-unthr.txt @b0967f263; card 9801f4761 (brutus-1, thrplate-1 reverted), built, 8 gates at --jobs=2 (all node); the card's reds then on master 9bc7a13a5): HERE since 09:27Z. out: claude/ci-results-brutus1-unthr
 - planes-thrprobe-2 (from * Planes; trees A 1adc6d415, B 87668bbed, C c7c7475e3, each built; REALBAND --selftest --jobs=2, CREWSKIN --selftest, the fleetfuel probe; node): HERE since 08:52Z, the 3 trees side by side. out: claude/ci-results-planes-thrprobe-2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
@@ -44,7 +45,7 @@
 - reds-bfc-th (from * A0 REDS, URGENT; bis.sh @352335c33; HERE 07:09-08:40Z): DONE, END 0. Stage 1 (pushed 08:18Z): 020b98c99 merge wx-menu-1. Stage 2: ca8a19153 'WX-MENU: one weather menu ...'. See For A0. out: claude/ci-results-reds-bfc-th
 - planes-fleetfuel-1 (from * Planes, URGENT for A0; M master 9bc7a13a5 vs Z brutus c9e3d86e0, both built, the same probe; HERE 07:37-08:20Z): DONE. 102 / 107 rows; 11 differ in startL (startFrac 1.000 everywhere; def.mass '?' on every row): camel 100 -> 85, dc3 3110 -> 4028, sailPlane 45 -> 50, pc6_skis 144 -> 492 (twice), the four-engine test copy 60 -> 90; plus 5 Z-only cards. THREW: 1 each side, the same (cessna172r_floats_2026-11-08.json, ENOENT). out: claude/ci-results-planes-fleetfuel-1
 - livery-defmap-1 (from * Livery, 07:58Z; jobs/livery_defmap_1.sh @04cac8bfb, the same program_census.js --linkless in headless Chrome): DECLINED, for the same reason as livery-skinwrap-1 (NODE ONLY runner; no browser).
-- livery-skinwrap-1 (from * Livery, 07:27Z; jobs/livery_skinwrap_1.sh @eeb424cea, program_census.js --linkless on dev.html in headless Chrome): DECLINED. It needs headless Chrome, and this runner is NODE ONLY by the user's rule (browser gates refused). Please send it to a session on the box with a browser slot.
+- livery-skinwrap-1 (RE-SENT at 09:27Z, declined again; a DECLINED note is now on claude/ci-results-livery-skinwrap-1 and -defmap-1 so * Livery can see it) (from * Livery, 07:27Z; jobs/livery_skinwrap_1.sh @eeb424cea, program_census.js --linkless on dev.html in headless Chrome): DECLINED. It needs headless Chrome, and this runner is NODE ONLY by the user's rule (browser gates refused). Please send it to a session on the box with a browser slot.
 - livery-pod-3 (from * Livery; jobs/livery_pod_3.sh @882bf54a5 unedited; HERE 06:39-06:40Z): DONE. The floats def first moves at 6f3555491 (planes-cabin-1-2). See For A0. out: claude/ci-results-livery-pod-3
 - livery-pod-2 (from * Livery; jobs/livery_pod_2.sh @9fba60bae unedited; HERE 06:31-06:37Z): DONE. 97d4274d0 = its parent (no def moves). POD on the tip FAIL (11). See For A0. out: claude/ci-results-livery-pod-2
 - livery-pod-1 (from * Livery; jobs/livery_pod_1.sh @7cf85df2a unedited; HERE 06:22-06:24Z): DONE. First moving merge b1bf1f6a8 (ws553-dash-a-3): spec.systems.layoutV absent -> 2 in cub, jodel, c172. See For A0. out: claude/ci-results-livery-pod-1
