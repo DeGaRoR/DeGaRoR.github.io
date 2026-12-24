@@ -10,3 +10,25 @@ G3 exit 0: cd flyDiy && echo "RUN base 86a4399bc start $(date -u +%FT%TZ) $(date
    RUN base 86a4399bc exit 0 end 2026-12-24T08:43:28Z 1798101808
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(RUN |BASE ))
 files: ./ (12 files, from /workspace/worker6/eye-a-files)
+
+==== GARAGE SUMMARY (eye-a) ====
+branch c68b63423 (claude/garage-cockpit-eye): run_gates exit 0, 160 s
+base 86a4399bc (claude/a0-brutus-1): run_gates exit 0, 136 s (built fresh after checkout, build exit 0)
+-- branch.log: GATE verdict lines --
+GATE INPUT: PASS
+GATE DRIVETRAFFIC: PASS
+GATE UISMOKE: PASS
+GATE CARS: PASS
+GATE NAMES: PASS
+-- base.log: GATE verdict lines --
+GATE INPUT: PASS
+GATE DRIVETRAFFIC: PASS
+GATE UISMOKE: PASS
+GATE CARS: PASS
+GATE NAMES: PASS
+
+NOT RUN (timing gates; this worker runs no wall-clock gates):
+DRIVE-TRIP SKIPPED-TIMING: _drive_trip_check.js row PERF car_ms < 2.5 && drv_ms < 1
+TOW SKIPPED-TIMING: _tow_check.js row PERF b < a*1.5+0.3 on hrtime frame ms
+TRAILER SKIPPED-TIMING: _trailer_check.js row PERF a < b*1.5+0.5 on measured frame ms
+RESULT: the 5 gates run (CARS, DRIVETRAFFIC, NAMES, UISMOKE, INPUT) PASS on both sides; no difference.
