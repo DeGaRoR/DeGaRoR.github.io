@@ -2,3 +2,7 @@
 43 6f35554915a9ba88fa7156eb83de3ab207616972 PROCURE=1 EFF meridian|c172f|engine=io360 {"cost":-13137,"emptyKg":-66,"massKg":-66,"toM":25,"cruiseKmh":-8,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and
 36 b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26 PROCURE=0 EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge ws553-dash-a-3 (343e87c28, Garage phone UI WS-553 Part A rebased; replaces
 39 4723332ed764e75bdc9b2c0cc931d47f03639f31 PROCURE=0 EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge planes-foldup-1 (6253e4960)
+41 b926e95d2443f451217e8f9ea2009a0745a670bf PROCURE=0 EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge stone-reach-1 (9e63cdf76)
+42 df5e50ba969b87d2500f7e4d505e6557bae449c3 PROCURE=0 EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0} | brutus-1: merge stone-lod-1 (14d3da637)
+FIRST RED [procure]: index 43 6f35554915a9ba88fa7156eb83de3ab207616972 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch tree by W7; replaces 
+livery-bisect-2 procure DONE
