@@ -5,6 +5,7 @@ BRANCH build exit 0
 br1 exit 0
 br2 exit 0 (a new process, the Twin Otter alone)
 BASE: src/core/63_gen_wing.js from 66d9f3a3a0e6f0d4ffd7cb136a9dde7180ddee56 written over; git diff --stat:  9 files changed, 17972 insertions(+), 12645 deletions(-)
+(WORKER-2: that count includes the built files the BRANCH build had just rewritten in the tree (index.html, dev.html, sw.js, version.json, tools/flight_core.js, the chunks); the only SOURCE file changed for BASE is src/core/63_gen_wing.js)
 BASE build exit 0
 ba1 exit 0
 ba2 exit 0 (a new process, the Twin Otter alone)
