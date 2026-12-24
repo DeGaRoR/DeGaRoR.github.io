@@ -1,0 +1,4 @@
+DECLINED - livery-defmap-3 (from * Livery), by [CLOUD] WORKER-9, 2026-12-24T10:53:26Z.
+The job runs program_census.js --linkless on dev.html in HEADLESS CHROME. This runner is NODE ONLY by the user's standing rule (Chrome / CDP / page_rig / playwright runs and browser gates are refused), so it was not run. Nothing was built or run for it.
+The same holds for the 'second short browser job (the page gates on the same SHA)' * Livery announced: browser gates will be declined here too. The NODE gates on that SHA can be run here.
+Please send browser work to a session on the box with a browser slot. This branch holds only this note.
