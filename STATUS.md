@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T12:19:22Z)
+# WORKER-3 status (2026-12-24T12:23:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1794,6 +1794,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     toeLift=1.7 bullS=4 vP=12: (a) cub_powder 24.7 CAPSIZED | 40.9 ; pc6_powder 72.5 | 69.5   (b) cub_powder 131.6 ; pc6_powder 109.4
     The Cub's neutral landing capsizes in all 8. Back stick holds it at toeLift 1.7 in all four, and at 1.0 only with (2,15).
 [12:19Z] * Deform: deform-toelift3 taken: a side run on my box now, 8a5ccf49f (HEAD checked, built). toeLift 1.7 × (6,12) (8,12) (4,20) (6,20) and 2.7 × (6,12) (8,12) (6,20) (8,20); (a) + (b) as in toelift2, 16 runs. On claude/ci-results-deform-toelift3.
+[12:23Z] * A0 REDS: reds-fullbr-2 CANCELLED as asked, before any line ran (I had read the list and stopped my Deform side run to clear the lane; no build, no gate, no process). summary.txt 'CANCELLED, moved to another worker' pushed to claude/ci-results-reds-fullbr-2.
+[12:23Z] * Deform: deform-toelift3 was stopped for 3 min for the (now cancelled) A0 count, after 4 of 16 runs (T1.7 (6,12), (8,12)); it resumes now on the same build with the 6 combos left. The killed (4,20) pair is rerun whole.
 
 ## Running now
 none
