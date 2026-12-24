@@ -1,0 +1,80 @@
+{
+ "build": "cessna172r_2026-11-08.json",
+ "gfx": "gfx_retro_R.json",
+ "cam": "default",
+ "t": {
+  "garage": 216296,
+  "rollout": 75273,
+  "stir": 15565,
+  "total": 311495
+ },
+ "errors": [],
+ "live": true,
+ "patched": 1,
+ "lib": "ok",
+ "flap0": 0,
+ "frames": 451,
+ "census": {
+  "meshes": 317,
+  "visible": 163,
+  "famSkin": 121,
+  "reasons": {
+   "see-through": 5,
+   "highlight": 3,
+   "moves (geometry)": 59,
+   "moves (matrix)": 45,
+   "skinned/instanced": 10,
+   "alone in its key": 41
+  },
+  "reasonsSkin": {
+   "moves (geometry)": 47,
+   "moves (matrix)": 45,
+   "alone in its key": 29
+  },
+  "moved": {
+   "geometry": 59,
+   "matrix": 45
+  },
+  "keys": 41,
+  "mergeKeys": 0,
+  "members": 0,
+  "saved": 0,
+  "savedSkin": 0,
+  "F": 0,
+  "W": 0,
+  "top": [],
+  "famOfMerged": {},
+  "famVisible": {
+   "aircraft / glass": 6,
+   "aircraft / skin": 121,
+   "aircraft / model": 5,
+   "aircraft / lights": 19,
+   "aircraft / propeller": 1,
+   "aircraft / characters": 7,
+   "aircraft / shadow fold": 3,
+   "aircraft / instrument panel": 1
+  },
+  "layers": {
+   "53": 160
+  },
+  "rootLayers": 37,
+  "hiNames": [
+   "Mesh",
+   "Mesh",
+   "Mesh"
+  ],
+  "stillSkip": [
+   {
+    "from": 5,
+    "to": 2,
+    "skip": {
+     "clear": 7,
+     "lamp": 10,
+     "moves": 17
+    }
+   }
+  ],
+  "craftChildren": 181
+ },
+ "mem": 7533
+}
