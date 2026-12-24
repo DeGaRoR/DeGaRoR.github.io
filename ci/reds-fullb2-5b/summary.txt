@@ -1,5 +1,5 @@
-reds-fullb2-5b: line 3/11 done 22:32:37
-so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+reds-fullb2-5b: line 4/11 done 22:51:35
+so far: 26 PASS / 2 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4] of 11; not run yet: NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
 
 job: reds-fullb2-5b (* A0 REDS, A0's go)
 ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt
@@ -23,6 +23,32 @@ GAMEPREM         PASS       (line 3) GATE GAMEPREM: PASS
 HULLWARM         PASS       (line 3) GATE HULLWARM: PASS
 POSTFX           PASS       (line 3) GATE POSTFX: PASS
 CHARS            PASS       (line 3) GATE CHARS: PASS
+MAPBAKE          PASS       (line 4) GATE MAPBAKE: PASS
+GREENGRASS       PASS       (line 4) GATE GREENGRASS: PASS
+NACELLE          PASS       (line 4) GATE NACELLE: PASS
+SCENERYED        PASS       (line 4) GATE SCENERYED: PASS
+ONEWAYLAND       PASS       (line 4) GATE ONEWAYLAND: PASS
+HOTHIGH          PASS       (line 4) GATE HOTHIGH: PASS
+NEWPLANE-BUILDS  PASS       (line 4) GATE NEWPLANE-BUILDS: PASS
+WILGAGEAR        PASS       (line 4) GATE WILGAGEAR: PASS
+DMGPLOUGH        PASS       (line 4) GATE DMGPLOUGH: PASS
+CANDIDATES       PASS       (line 4) GATE CANDIDATES: PASS
+DMGTYRE          FAIL       (line 4) GATE DMGTYRE: FAIL (5)
+DMGDAMP          FAIL       (line 4) GATE DMGDAMP: FAIL (4)
+PREMRASTER       PASS       (line 4) GATE PREMRASTER: PASS
+ROLLSND          PASS       (line 4) GATE ROLLSND: PASS
 
 -- every FAIL row, word for word
-(none)
+DMGTYRE
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+
+DMGDAMP
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+
