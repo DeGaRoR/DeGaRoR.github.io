@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 04:53Z
+# WORKER-2 status, 2026-12-24 05:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/master-M03**, started 03:53Z
+- **zones-full-1/master-OPENORDER-shards**, started 05:13Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -891,6 +891,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:34 flr-3 part A pushed (ci/flr-3/A/ on claude/ci-results-flr-3): stance fit moves skymaster (3 passes) and pushPull (1 pass), both with a join error 'prop: through the wing' (10 / 5 of 288 points); _arch_check ok/ok for skymaster and pushPull, fit and nofit; pushPull fit trace STOPPED 263.0 (no go-around now). Part B queued here
 - 04:36 check: cgroup OOM at 04:35:13 killed 2 node processes (~5 GB each) while card DERIVED shard 4 (side) and zones master M03 (OPENORDER, COMPSTEPS, DESIGNCHECK, TREECRASH, DMGCLUSTERS; main) ran (flr-3 A had just ended). The victim is checked when each ends; any killed gate or plane is rerun alone. HELPER-D zones-full-1-d 197 P / 22 F / 0 NV (bcb3e3496); HELPER-A brutus1-g5-a running (no push yet)
 - 04:53 zones-full-1-d DONE (HELPER-D) 584b1ca5a: PASS 220 / FAIL 23 / NV 0 (L19's 17 cut gates all PASS alone; L19 SKISARDENT (1); L20 ROUTE, SCENERYED (1), TUTORFLY, STAGES (185); L21 PHONETAP (2), DMGGEAR, DMGDETERMINISM, AFB0220 (3 of 40); L22 TAKEOFF). HELPER-D now: (1) zones-full-1-dm, the master side of its 23 reds on 153f9bd52; (2) flr-3 part B, unless I take it first (then it skips)
+- 05:13 zones master M03: TREECRASH PASS / FAIL / FAIL, DMGCLUSTERS FAIL, DESIGNCHECK FAIL (also red on master); COMPSTEPS PASS on master (it was FAIL in the branch line, PASS alone there too: flaky, not the branch's); OPENORDER: all 4 shards 'exit code null' after their rows, and alone it was cut at 1800 s (unsharded), as on the branch, so its shards run directly now (then M04). No OOM victim seen in M03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -901,6 +902,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 |---|---|---|---|
 | flr-3/A | 04:34 | end |  |
 | flr-2 | 04:22 | end | DONE flr-2 (* Pilot, probe): claude/pilot-probe-flarerise 3d3d87238, built here (never committed); shapes from claude/ci-results-flr-1 297ed11df ci/flr-1/A/; node --max-old-space-size=3072 tools/_pp_probe.js pushPull 700 <shape> (no FLYDIY_STALE_OK needed); both exit 0; fit: 129 s, 659 lines; nofit: 53 s, 259 lines (logs whole beside this); GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2; APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surf |
+| zones-full-1/master-M03 | 05:13 | end |  |
 | zones-full-1/master-M02 | 03:53 | end |  |
 | brutus1-g5/L10 | 03:15 | end |  |
 | brutus1-g5/L09 | 03:15 | end |  |
