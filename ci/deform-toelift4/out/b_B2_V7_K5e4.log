@@ -1,0 +1,24 @@
+--set 9.bullS=2,9.vP=7,9.k=5e4,10.bullS=0,9.toeLift=1.7 (b)
+SET GROUND_SOFT[9].bullS = 2
+SET GROUND_SOFT[9].vP = 7
+SET GROUND_SOFT[9].k = 5e4
+SET GROUND_SOFT[10].bullS = 0
+SET GROUND_SOFT[9].toeLift = 1.7
+SKIROLL {"case":"cub_powder","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":19.9,"t":1.4,"aMean":8.408,"muEff":0.857,"bands":[{"from":18.3,"to":14.6,"a":4.594},{"from":14.6,"to":9.2,"a":12.514}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.3}
+SKIROLL {"case":"cub_powder_back","grade":0,"surf":"powder","ski":1,"mass":609,"Vs0":15.92,"V0":18.31,"run":23.8,"t":1.8,"aMean":7.039,"muEff":0.718,"bands":[{"from":18.3,"to":14.6,"a":4.805},{"from":14.6,"to":9.2,"a":7.506}],"sheetLDGrun":134,"muTable":[0.12,0.24],"maxSinkCm":0,"capsized":true,"maxPitchDeg":69.8}
+SKIROLL {"case":"pc6_powder","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":73.3,"t":7.2,"aMean":3.427,"muEff":0.349,"bands":[{"from":22.4,"to":17.9,"a":4.018},{"from":17.9,"to":11.2,"a":3.37},{"from":11.2,"to":4.5,"a":2.72}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":24.8,"capsized":false,"maxPitchDeg":14.7}
+SKIROLL {"case":"pc6_powder_back","grade":0,"surf":"powder","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":81.8,"t":7.7,"aMean":3.068,"muEff":0.313,"bands":[{"from":22.4,"to":17.9,"a":3.429},{"from":17.9,"to":11.2,"a":2.891},{"from":11.2,"to":4.5,"a":2.774}],"sheetLDGrun":195,"muTable":[0.12,0.24],"maxSinkCm":24.9,"capsized":false,"maxPitchDeg":6.1}
+SKIROLL {"case":"cub_powder_to","surf":"powder","ski":1,"mass":609,"to":{"d":null,"moved":1.7,"t":8,"ph":"ABORT"},"sheetTORun":88,"muTable":[0.12,0.24],"says":["rejected-takeoff: not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere"]}
+SKIROLL {"case":"pc6_powder_to","surf":"powder","ski":1,"mass":1460,"to":{"d":101.1,"t":9.3,"V":26.9},"sheetTORun":89,"muTable":[0.12,0.24],"says":[]}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 19.9 | 1.4 | 8.408 (0.857) | 0.12 | 18.3->14.6: 4.594; 14.6->9.2: 12.514 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 23.8 | 1.8 | 7.039 (0.718) | 0.12 | 18.3->14.6: 4.805; 14.6->9.2: 7.506 | 0 | true |
+| pc6_powder | 1460 | 22.41 | 73.3 | 7.2 | 3.427 (0.349) | 0.12 | 22.4->17.9: 4.018; 17.9->11.2: 3.37; 11.2->4.5: 2.72 | 24.8 | false |
+| pc6_powder_back | 1460 | 22.41 | 81.8 | 7.7 | 3.068 (0.313) | 0.12 | 22.4->17.9: 3.429; 17.9->11.2: 2.891; 11.2->4.5: 2.774 | 24.9 | false |
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| cub_powder_to | 609 | none: ABORT moved 1.7 | 8 | - | 88 | 0.12 | rejected-takeoff: not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere |
+| pc6_powder_to | 1460 | 101.1 | 9.3 | 26.9 | 89 | 0.12 |  |
