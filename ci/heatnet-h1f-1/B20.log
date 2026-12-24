@@ -11,3 +11,56 @@ GATE LIVERY: PASS
 [run_gates] 7/12 jobs done · running STICKERFIT 90 s, WEATHER 2 s
 [run_gates] 10/12 jobs done · running STICKERFIT 120 s, CABINLAMP 14 s
 [run_gates] 10/12 jobs done · running STICKERFIT 150 s, CABINLAMP 44 s
+[run_gates] 10/12 jobs done · running STICKERFIT 180 s, CABINLAMP 74 s
+=== STICKERFIT ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  FIT: 42 cards, 42 with every cell on the fin; FULL: 42 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== LIVERYSTROKE ===
+livery stroke: 104 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+=== SURF ===
+GATE SURF: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== CABINLAMP ===
+twin2      flood:roof@toele pax:roof@toele pax:roof@toele pax:roof@toele
+twin2con   flood:console@headliner pax:console@headliner pax:roof@headliner pax:roof@headliner
+GATE CABINLAMP: PASS
+
+──────── summary ────────
+LIVERYREACH PASS     0.0 s
+LIVERY    PASS    27.9 s
+STICKERFIT PASS   188.4 s
+LIVERYSET PASS    48.7 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     4.8 s
+LIVERYSTROKE PASS     2.3 s
+LIVERY10  PASS     4.4 s
+WEATHER   PASS     8.6 s
+SURF      PASS     0.8 s
+LIGHT     PASS     7.9 s
+CABINLAMP PASS    83.5 s
+total            377.5 s
+wall             189.2 s  (jobs 2)
+
+BATTERY: PASS
+### B20 END 2026-12-24T00:01:47Z rc=0
