@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T18:30:52Z (UTC)
+- updated: 2026-12-24T18:39:41Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -46,7 +46,7 @@
 
 ## Running
 - reds-fulltip-5 (from * A0 REDS, A0's go; 88761dc5a NOT built; 20 lines of fulltip/reds-fulltip-5.txt @ d625e2281, one lane; BENCHTIME SKIPPED-TIMING; PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU SKIPPED-BROWSER - they need a PC session): HERE since 16:35Z, nothing beside it. out: claude/ci-results-reds-fulltip-5
-- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M STARTED on baron-1 12:41Z -> claude/ci-results-deform-sizedgates2-m. out: claude/ci-results-deform-sizedgates2
+- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
