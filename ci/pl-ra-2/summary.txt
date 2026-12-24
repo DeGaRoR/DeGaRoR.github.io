@@ -1,0 +1,48 @@
+pl-ra-2 at dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 (rev-parse dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568); local build b9e4d3d06f9e, not committed, not pushed; alone on the box; command run exactly as given
+
+== EDITFASTEQ per-plane lines, word for word ==
+== SHARD lines ==
+
+ref sha: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568
+exit code: 1
+build id: b9e4d3d06f9e
+
+== GATE lines ==
+GATE ROLLANIM: PASS
+GATE ROLLANIM: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+
+== FAIL rows (all gates) ==
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+ROLLANIM  FAIL    50.4 s
+BATTERY: FAIL — never deliver red.
+
+== red gate ROLLANIM: every row verbatim ==
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+
+== gate time table ==
+──────── summary ────────
+ROLLANIM  PASS    50.0 s
+total             50.0 s
+BATTERY: PASS
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+──────── summary ────────
+ROLLANIM  PASS    48.1 s
+total             48.1 s
+BATTERY: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+──────── summary ────────
+ROLLANIM  FAIL    50.4 s
+total             50.4 s
+BATTERY: FAIL — never deliver red.
