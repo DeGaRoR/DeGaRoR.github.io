@@ -1,4 +1,4 @@
-IN PROGRESS (3 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (4 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -31,16 +31,16 @@ FLIGHTREC              PASS             PASS   a session with a 150 ms freeze, 4
 RECDIVERGE             PASS
 AUDIO                  PASS
 BOOMBOX                PASS
-MIXLEAD                PENDING
-DAY                    PENDING
-CLOCK                  PENDING
-CLOCKBAKE              PENDING
-CLIMATE                PENDING
-WEATHERPLAN            PENDING
-SOILWET                PENDING
-FOG                    PENDING
-ATMO                   PENDING
-FMIST                  PENDING
+MIXLEAD                PASS
+DAY                    PASS
+CLOCK                  PASS
+CLOCKBAKE              PASS
+CLIMATE                PASS
+WEATHERPLAN            PASS
+SOILWET                PASS
+FOG                    PASS
+ATMO                   PASS
+FMIST                  PASS
 CLOUD                  PENDING
 CLOUDSOFT              SKIPPED-BROWSER  the gate file drives a browser: const RJ = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8');
 CLOUDGHOST             PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 450, PASS: 30, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 440, PASS: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 (none yet)

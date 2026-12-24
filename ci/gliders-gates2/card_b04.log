@@ -1,0 +1,651 @@
+[run_gates] 0/10 jobs done · running MIXLEAD 30 s, CLOCKBAKE 30 s
+=== MIXLEAD ===
+ok   cruiseCockpit
+  info cruiseCockpit   e+p -20.3 LUFS (3 s), airframe -37.2 (3 s) / -35.2 (0.4 s), music -30.8, ambience null | master peak -9.4 dBFS, GR max 0 dB
+  ok   idleChase
+  info idleChase       e+p -38.6 LUFS (3 s), airframe null (3 s) / null (0.4 s), ambience -47.1 | master peak -23 dBFS, GR max 0 dB
+  ok   brakeCockpit
+  info brakeCockpit    e+p -26.8 LUFS (3 s), airframe -42.8 (3 s) / -41.3 (0.4 s), ambience null, brakes -42.7 | master peak -19.3 dBFS, GR max 0 dB
+  ok   brakeChase
+  info brakeChase      e+p -23.9 LUFS (3 s), airframe -37 (3 s) / -35.5 (0.4 s), ambience null, brakes -37 | master peak -15.4 dBFS, GR max 0 dB
+  ok   touchdownChase
+  info touchdownChase  e+p -36.8 LUFS (3 s), airframe -40.9 (3 s) / -34.2 (0.4 s), ambience null | master peak -17.9 dBFS, GR max 0 dB
+  ok   climbTop
+  info climbTop        | master peak -7.5 dBFS, GR max 0 dB
+  ok   SELF-TEST "the brakes' old held squeal" turns brakeCockpit / brakeChase red: cockpit taxi on the brakes: the brakes alone sit 9.8 LU under the engine (want >= 11)
+  ok   SELF-TEST "the chirp's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 8.5 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the touchdown's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 5.8 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the engine's trim lost" turns cruiseCockpit / idleChase red: cockpit cruise: the music sits 2.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "the music's old trim" turns cruiseCockpit red: cockpit cruise: the music sits 6.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "a cabin wind 13 dB hotter" turns cruiseCockpit red: cockpit cruise: the engine leads the airframe by 5.2 LU (want >= 8)
+  ok   SELF-TEST "the cockpit pushed into the limiter" turns climbTop red: the engine at 200 %, cockpit climb: the master peaks at 0.5 dBFS (want <= -1)
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+[run_gates] 2/10 jobs done · running CLOCKBAKE 60 s, WEATHERPLAN 6 s
+=== DAY ===
+1. rise / transit / set against USNO, four sites
+  ok   Jolene Jun 21 transit: 20:48 vs 20:48 (0.2 min)
+  ok   Jolene Jun 21 sunrise: 12:07 vs 12:07 (0.3 min)
+  ok   Jolene Jun 21 sunset: 05:30 vs 05:29 (0.7 min)
+  ok   Jolene Jun 21 noon altitude = 90 - |lat - dec|: 58.394 vs 58.39393261749425 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Jun 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Dec 21 transit: 20:45 vs 20:45 (0.5 min)
+  ok   Jolene Dec 21 sunrise: 17:10 vs 17:10 (0.1 min)
+  ok   Jolene Dec 21 sunset: 00:19 vs 00:19 (0.2 min)
+  ok   Jolene Dec 21 noon altitude = 90 - |lat - dec|: 11.519 vs 11.518891859561023 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Dec 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   equator equinox transit: 12:07 vs 12:07 (0.4 min)
+  ok   equator equinox sunrise: 06:04 vs 06:04 (0.1 min)
+  ok   equator equinox sunset: 18:11 vs 18:11 (0.2 min)
+  ok   equator equinox noon altitude = 90 - |lat - dec|: 89.959 vs 89.95874201221187 (|d| 0.000 deg, tol 0.02)
+  ok   equator equinox noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   35 S 150 E Dec 21 transit: 01:58 vs 01:58 (0.1 min)
+  ok   35 S 150 E Dec 21 sunrise: 18:43 vs 18:43 (0.5 min)
+  ok   35 S 150 E Dec 21 sunset: 09:13 vs 09:13 (0.2 min)
+  ok   35 S 150 E Dec 21 noon altitude = 90 - |lat - dec|: 78.435 vs 78.43541822297105 (|d| 0.000 deg, tol 0.02)
+  ok   35 S 150 E Dec 21 noon azimuth: 360.000 vs 0 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Jun 21 solar midnight = lat + dec - 90: -11.522 vs -11.516729999999995 (|d| 0.005 deg, tol 0.1)
+  ok   June at 55 N never leaves nautical twilight (-11.5 deg)
+2. the moon
+  ok   moon 2026-6-21 12Z illuminated 46% vs USNO 46%
+  ok   moon 2026-12-21 12Z illuminated 90% vs USNO 90%
+  ok   moon 2026-3-20 12Z illuminated 3% vs USNO 3%
+  ok   new moon at the 2026-2-17 eclipse: 0.0%
+  ok   new moon at the 2026-8-12 eclipse: 0.0%
+  ok   full moon at the 2026-3-3 eclipse: 100.0%
+  ok   full moon at the 2026-8-28 eclipse: 100.0%
+3. the day on the world
+  ok   the world carries day, geo, setDay
+  ok   boots on the FIXED default (2026-06-21 18:00Z), never the wall clock: 2026-06-21 10:00:00 AKDT
+  ok   local time with the US daylight rule: 2026-06-21 10:00:00 AKDT
+  ok   moving date, hour, humidity, turbidity, ozone, cloud leaves atmos THE SAME OBJECT
+  ok   and its numbers bit-identical
+  ok   December is standard time: 2026-12-20 16:00:00 AKST
+  ok   an AIR field rebuilds the air (oatC 20)
+  ok   setWeather(null) restores ISA
+  ok   and the exact zero wind
+  ok   the day holds no air fields afterwards
+  ok   cloud base = 125 m per degree of spread (20/12 -> 1000 m): 1000
+  ok   saturated air: dewpoint = temperature, base on the ground
+  ok   Magnus round-trips rh <-> dewpoint
+  ok   visibility falls with turbidity and humidity: 60 > 10 > 4.3 km
+  ok   the burn is exactly zero until the LAGGED sun clears 5 deg, and the density is finite all day
+  ok   a midsummer day both holds the fog (before dawn) and takes it all (by afternoon)
+  ok   through the morning the layer only ever thins
+  ok   an overcast holds the fog in: 2.18e-3 against 0.00e+0 in the clear
+  ok   the polar day: a finite density with no sunrise to divide by (rho0 8.56e-5, burn 0.96, lagged sun 24.2 deg)
+  ok   the polar night: a finite density with no sunrise to divide by (rho0 2.18e-3, burn 0.00, lagged sun -22.7 deg)
+  ok   no wind declared: the layer is the humidity law exactly (mistCalm 1, 2.178e-3 /m)
+  ok   under 3 kt: untouched
+  ok   the wind thins it and takes it all by 10 kt (calm 1.00 > 0.94 > 0.61 > 0.20 > 0.00; a 35 kt gale: none)
+  ok   the same wind in kt, in m/s and as a legacy base vector is the same calm
+  ok   a front's wind counts (windK 2.20: calm 0.94 -> 0.08)
+  ok   the law is still ONE line in 07_day.js, and the calm is a factor on it
+  ok   makeDay(spec).spec() round-trips
+  ok   and derives the same sun and clock
+  ok   advance() never bumps the version
+  ok   3600 frames at 60x = one hour exactly: 3600.000000
+  ok   the date rolls at midnight: 2026-09-14 16:01:40 AKDT
+  ok   rate 0 is frozen
+  ok   localHours sets the local clock: 2026-09-15 12:00:00 AKDT
+4. the frame
+  ok   analytic world, noon: the sun is SOUTH (+z) and high: 0.000,0.852,0.524
+  ok   the rig azimuth (0 = +z) reads 0 at noon: 0.000
+  ok   six hours before noon the sun is EAST (+x): 0.917,0.327,-0.228
+  ok   unit vector
+  ok   island grid azimuth at noon = 180 - convergence: 160.680 vs 160.68 (|d| 0.000 deg, tol 0.01)
+  ok   island noon: the sun stands 19.32 deg east of +z in grid terms: 0.173,0.852,0.494
+  ok   and the rig azimuth reads +convergence: 19.320 vs 19.32 (|d| 0.000 deg, tol 0.01)
+  ok   the twilight ladder climbs and falls once on Jun 21 at 55 N (day civil nautical)
+  ok   a December night is night
+  ok   utcFor(8 deg, descending) finds the golden hour: 22:37
+5. the sources
+  ok   06_solar.js has no Date, no THREE, no DOM
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+[run_gates] 4/10 jobs done · running CLOCKBAKE 90 s, CLIMATE 23 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 120 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 150 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 180 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 210 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 240 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 270 s
+[run_gates] 9/10 jobs done · running CLOCKBAKE 300 s
+=== CLOCKBAKE ===
+ok   the Cub boots into the garage
+  ok   the garage at rest draws  (836 draws a frame)
+  WAIT dusk (sliced): {"out":"wait:dusk","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"145 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT night (sliced): {"out":"wait:night","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT noon (sliced): {"out":"wait:noon","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT dusk (the old one-shot path): {"out":"wait:dusk","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"14 1676 14 14 14 14 14 14 14 14 14 14 273 14 14 145","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  WAIT night (the old one-shot path): {"out":"wait:night","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"273 1676 145 273 145 273 145 273 145 273 145 273 145 273 145 273","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  WAIT noon (the old one-shot path): {"out":"wait:noon","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"273 1676 14 14 14 14 14 14 14 14 14 14 14 14 14 14","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  ok   CONTROL: the old path counts two one-shots per mood-crossing wait (the rebake and the mood) and no job  (2/0 2/0 2/0)
+  ok   WAIT dusk (sliced): the wait is a jump on the ground  (wait:dusk)
+  ok   WAIT dusk (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT dusk (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT dusk (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT dusk (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT dusk (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  ok   WAIT night (sliced): the wait is a jump on the ground  (wait:night)
+  ok   WAIT night (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT night (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT night (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT night (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT night (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  ok   WAIT noon (sliced): the wait is a jump on the ground  (wait:noon)
+  ok   WAIT noon (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT noon (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT noon (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT noon (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+1. the zero path
+  ok   no spec: the two calls return the SAME array of exact zeros
+  ok   mode is zero
+  ok   sample() is zero too, and its own array
+  ok   clearing the spec restores the shared zero
+2. the legacy field against the G72 copy
+  ok   a uniform column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a gusty column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a rough sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   10 kt from 270 blows +x at 5.144 m/s (-9.5e-16 across)
+  ok   from north (000) blows toward +z (south), the x component an exact 0
+  ok   setWind alone leaves the day untouched
+  ok   setDay({ wind }) round-trips the declared form through day.spec()
+  ok   and the climate resolved it
+  ok   setDay({ wind: null }) clears both
+  ok   the sea follows the wind: 32 trains, A 0.090 L 10.0
+  ok   the trains' golden 63eccad3
+3. determinism
+  ok   a spec with aloftK/veerDeg/terrain is rich
+  ok   4096 rich samples identical across two worlds (hash 5a105d9d)
+  ok   the relief rasters agree (07dcd716)
+4. the relief raster
+  ok   121 x 121 cells of 200 m over the bounds, built in 109 ms
+  ok   the raster built in 109 ms (52 quiet; the bound is the pool's, not the code's)
+  ok   the height channel is terrainH at every sampled centre (151 of 151)
+  ok   the smoothed slope peaks at 0.287 (a real relief, no spike)
+  ok   prominence in [-1, 1], heat in [0, 1] everywhere
+  ok   at sea (-9300,-11900) the coast distance is -400 m
+  ok   inland (2100,-11500) it is +5000 m
+  ok   water does not heat; land does
+  ok   the coast gradient points inland
+5. the ridge
+  ok   the steepest windward face (slope 0.247) lifts 5.96 m/s at 50 m agl in a 12.0 m/s wind
+  ok   the steepest lee face (slope -0.237) sinks -3.61 m/s
+  ok   the lift decays with height: 0.52 at 400 m
+  ok   and never more than the wind times the slope (5.96 <= 11.66; the true slope here 0.78)
+  ok   gust 0: the lee spreads 0.60 m/s over 30 s (the rotor), the windward face 0.00
+  ok   terrain 0: no vertical component
+6. the crest and the valley
+  ok   the crest (prominence 1.00, 42 m above its surroundings) speeds the wind up x1.17
+  ok   the valley floor (prominence -1.00, 40 m below) shelters it to x0.93
+7. the linearised sampler
+  ok   above 20 m agl the linearised HORIZONTAL wind is within 0.1163 m/s (0.87 %) of the full field over 803 pairs of the solver's footprint
+  ok   the VERTICAL within 0.725 m/s (the local band's slope, one per aeroplane, against the point's own)
+       (0.638 m/s at the 30 m radius; within 7 m of the ground the ground's own curvature costs up to 0.762 m/s)
+  ok   200 instants x 25 calls: 200 re-centres, 800 full, 4800 linear (ratio 6.0)
+  ok   a far call at the same instant is a full sample, not a re-centre
+       full sample 3.24 us
+  ok   a full sample is 3.24 us here (2.3 quiet; this bound only catches an order-of-magnitude regression)
+8. the thermals
+  ok   a summer afternoon convects: z_i 1800 m, the lid under a 1928 m base
+  ok   the beam is 525 W/m2 after the albedo and the cloud
+  ok   w* is 2.09 m/s over grass, 2.50 over rock, and exactly 0 over water
+  ok   6 live columns within 8 km, spaced 2700 m (1.5 z_i, Lenschow)
+  ok   the best of them peaks at 3.05 m/s in a 128 m core
+  ok   up the core: 2.5 / 3.8 / 3.7 / 3.0 / 2.0 / 0.6 / -0.0 m/s at 50 / 300 / 600 / 900 / 1200 / 1500 / 1790 m
+  ok   above the lid and under the ground there is nothing at all
+  ok   across it: 3.71 in the core, -0.79 in the sink ring, 0.00 outside (a 30 s mean: the layer is rough there, but the column is done)
+  ok   what the core lifts, the ring brings back: the net flux is 0.66 % of the gross
+  ok   at two in the morning there is no convection at all, and the field is an exact zero
+  ok   and the same hour is the same air again
+  ok   and the whole field walks downwind at 10.4 m/s of the boundary layer's wind
+  ok   all 14 columns stand on ground that heats (1 of them within a raster cell of open water, which is the 200 m raster's own edge)
+9. the breeze
+  ok   1.7 km inland at three in the afternoon the breeze blows ONSHORE at 2.68 m/s
+  ok   and the air it pushes inland has to rise: 0.037 m/s (broad, as a smeared front is - see the note in 09_climate.js)
+  ok   at two in the morning it has reversed and runs seaward (-0.79 m/s)
+  ok   an overcast afternoon kills it: 0.64 against 2.68 m/s in the clear
+  ok   it is 700 m deep: 0.00 m/s at 900 m against 1.79 at 100
+12. the sea
+  ok   the legacy sea is the sea it always was (63eccad3)
+  ok   thirty-two trains, eight of them felt - the swell band the hull rides
+  ok   setSea({A,L,n:2}) still gives the old pair, felt whole
+  ok   the felt band is the same eight trains at every wind from 2 to 25 m/s (111111110000...)
+  ok   with seaTau 0 a wind change steps the surface 0.277 m at once - which is what it has always done
+  ok   with seaTau 900 it steps 0.0e+0 m - the wind moved, the sea has not yet
+  ok   and builds to A 0.261 / L 23.3 over 1800 s of the day's clock
+  ok   within 120 m of the hull it never moves more than 0.0151 m in a second of it (the phase is anchored there); out at the probes 4-8 km away, 0.53 m - the slide, where the LOD has already eaten the ridges
+  ok   and the felt band came through the whole build unchanged
+16. two media, not one
+  ok   haze() hands over a COLUMN and a LAYER, and no bare rho0 to mistake for either
+  ok   the column is Koschmieder on the day's own visibility (35.6 km -> 1.10e-4 /m)
+  ok   the layer is the DAY's own density, read and not recomputed
+  ok   and it is a different medium: the layer is 10.9x denser than the column at rh 91 % (burn 80 % taken out first)
+  ok   at the surface the extinctions ADD: 11.2 km on the deck against 36 in the column
+  ok   so the deck is never rosier than the column - the fog morning cannot report 37 km any more
+  ok   a dry day has no layer at all (rho0 exactly 0)
+  ok   and then the deck IS the column, to the metre
+  ok   and a front still thickens the column
+13. one field, not two
+  ok   the climate reads the weather map the SKY is drawn from, by the day’s own seed
+  ok   38 % of 34 columns stand under cloud, where cloud covers 19 % of the ground that could hold one - twice over, because they are the same field
+  ok   and a covered sky weakens them (w* 2.09 -> 1.67 m/s)
+10. the column
+  ok   a cfg naming no shape runs the G72 closed form: sigma(0) is exactly 1 and the tables are the same numbers
+  ok   and says so: layered false
+  ok   the hot-and-high day is unlayered and reads DA 1133 m at the 420 m bench
+  ok   a mixed day is layered
+  ok   it starts at the declared temperature and QNH
+  ok   T and p are continuous across every layer edge (1.0e-8 K, 2.4e-10 rel)
+  ok   and hydrostatic to 2.6e-7 relative inside every layer
+  ok   the mixed layer lapses at the dry adiabatic (9.80 K/km)
+  ok   the inversion is an inversion: 8.28 C at 1400 m, 10.78 at 1550
+  ok   and the free atmosphere above it is the standard lapse again
+  ok   the derived condensation level IS the day's 125 m per degree rule under a mixed layer (worst 2.3e-11 m over five pairs)
+  ok   rh reaches exactly 1 at the base (2735 m) and is 41 % at the surface
+  ok   above it the air is saturated through the deck and dries out over 500 m
+  ok   a capped dry day has no base a thermal can reach (none)
+  ok   and with no dew point declared there is no water at all
+  ok   world.climate.profile(500) reads T 17.1 C, rho 1.147, rh 52 %
+  ok   the thermals' ceiling is the LOWER of the lid and the base (1600 m: the lid, under a 1855 m base)
+  ok   and the base when the lid is above it
+  ok   moving the humidity leaves world.atmos the SAME OBJECT
+  ok   while the water follows it live
+11. the front
+  ok   before it, nothing: I 0
+  ok   the wind rises ahead of it (7.1 -> 13.5 m/s at I 0.74)
+  ok   it veers through the passage (-0 -> 20 deg)
+  ok   the temperature drops 6.0 C and the pressure 9.0 hPa
+  ok   the sky closes to 0.95 cb and the visibility falls 60 -> 26 km
+  ok   and it clears: the day it leaves behind is the day it found
+  ok   and it arrives smoothly: never more than 0.14 m/s of change in a minute of the clock
+  ok   the wind's direction never moves more than 1.2 deg in a minute (the worst at 72 min) - no snap as it clears
+  ok   the temperature never moves more than 0.89 K in a minute (at 60 min) - a ramp at the passage, not a step
+  ok   and the front is half through its drop at its declared instant (3.00 K of 6)
+  ok   the clouds the renderer draws at the passage are the front's (0.95 cb)
+  ok   and the declared sky once it has cleared
+  ok   the diurnal swing: 9.3 C at 05:00, 20.9 at 15:00, 9.7 at 02:00
+  ok   and diurnalC 0 - the default - is exactly the declared temperature
+  ok   the air is its key's, a daily swing: 40 of 40 starts the same to the bit over 10 keys
+  ok   the air is its key's, a swing on a humidity: 40 of 40 starts the same to the bit over 15 keys
+  ok   the air is its key's, a front: 40 of 40 starts the same to the bit over 40 keys
+15. the two clocks
+  ok   the sim clock moves the gusts
+  ok   and moves neither the front nor the day (rate 0, and the solver never advances it)
+  ok   world.dayTick(600) walks the day and the front with it (I 0.74 -> 0.87)
+  ok   and the wind it has made is the wind the solver reads
+  ok   a day ticked to an instant and a day set to it are the same air, bit for bit
+14. the sources
+  ok   09_climate.js has no Date, no THREE, no DOM
+  ok   build.js MANIFEST.core carries 09_climate.js
+  ok   90_node_exports.js exports CLIMATE
+  ok   20_world.js has no wind() of its own: the climate makes it
+  ok   the G72 field lives in 09_climate.js verbatim
+  ok   the water is atmosWater(), outside makeAtmos: humidity cannot rebuild the density
+  ok   and the day's AIR_KEYS carry the column's shape but not the humidity
+  ok   07_day.js still has no Date, no THREE, no DOM
+  ok   the mist's density law is derived in 07_day.js, beside the visibility it is not
+  ok   and atmo.js carries no copy of it - it reads day.mistRho0
+  ok   the renderer reads the day for the density and owns only the SHAPE
+  ok   the link publishes what the RENDERER measured, so the panel can prefer it over the weather's own
+  ok   app.js has no windBase: every reader is on the climate now
+  ok   the #selCond handler is still the one keeper, and what it applies is a WEATHER panel preset
+  ok   and the panel's live rows tick on its own section (G760: the section built, not the flyout's name)
+  ok   build.js MANIFEST carries weather_ui.js
+  ok   the panel writes through the day, never through setWeather
+  ok   the WEATHER panel can set terrain - a declared term with no control is unreachable
+  ok   the WEATHER panel can set thermals - a declared term with no control is unreachable
+  ok   the WEATHER panel can set breeze - a declared term with no control is unreachable
+  ok   the WEATHER panel can set gust - a declared term with no control is unreachable
+  ok   day_clock.js parses ?wind= and ?storm=
+  ok   and saves the weather with the day
+  ok   and its tick is the world's, so a front reaches the wind
+  ok   the shed mounts the same panel (one panel, two rails)
+  ok   and the F8 panel has a climate fold
+  ok   the machine sheet carries the whole polar (sinkAt), not just two points of it
+  ok   and the pilot publishes it, as its own header has said since P0.4
+  ok   the HUD has a netto variometer, off until the instruments row asks for it
+  ok   the DAY owns the sky’s seed, so the clouds and the thermals are one field
+  ok   and the climate reads that same map to place its columns
+  ok   climate_link.js is the one place the picture asks the climate
+  ok   and the build carries it
+  ok   render_world runs it once a frame, and aims every sock in its OWN wind
+  ok   one sag law, two callers (the boot vector and the field)
+  ok   the impostor cards lean
+  ok   the leaves and the cover lean on one shared uniform
+  ok   and each is spliced ONCE however many hooks reach the material (G508: two uWind declarations stopped the bark compiling)
+  ok   and the sway bends the POSITION only - a cover tuft still shades with the ground's normal (G484)
+  ok   the clouds' drift is the link's integral, not wind x seconds
+  ok   and the graphics tier can switch the sway off without a recompile
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 10.4 s
+GATE WEATHERPLAN: PASS
+=== SOILWET ===
+1. the build
+  ok   SOIL_WET is in the core and exported
+  ok   after the plan it integrates (tools/build.js MANIFEST)
+  ok   pure: no clock, no random, no THREE, no DOM
+2. one source
+  ok   the same instant twice
+  ok   the same after the caches are cleared
+  ok   one result object, reused (no allocation a frame)
+  ok   walked 60 h an hour at a time = each instant set directly (0 differ)
+  ok   the fields DIRT-STRIP and the dust read: wet, cls{dirt,sand,gravel,grass} in 0..1, rainNow, hoursDry, mud
+3. the season
+  ok   every storm day (rain >= 0.9) is mud by 17:00 (4 of 4)
+  ok   three dry days make dust: dirt under 0.06 at 15:00 (22 of 22 such days)
+  ok   the day after a storm, sand is the driest and turf the wettest at noon (4 of 4)
+  ok   the first dry day after a storm: the next dawn is damper than its evening (the subsoil re-wets the top overnight) (3 of 3)
+4. smooth
+  ok   the high block every 5 min: the largest step 0.0238 (at 2026-07-21 12:35:00 AKDT) < 0.04
+5. no plan
+  ok   the sandbox's dry day: dry (0.050)
+  ok   force holds the instant at its value
+  ok   force null hands it back
+  ok   no day: dry
+6. the cost
+       a new hour's two windows 1.78 ms (cold), a frame's call 0.70 us
+  ok   a frame's call under 10 us (0.70 us)
+  ok   a cold hour under 60 ms (1.8 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.4 s
+GATE SOILWET: PASS
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 1338 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+
+──────── summary ────────
+MIXLEAD   PASS    36.6 s
+DAY       PASS     2.1 s
+CLOCK     PASS    17.4 s
+CLOCKBAKE PASS   321.6 s
+CLIMATE   PASS    37.6 s
+WEATHERPLAN PASS    10.7 s
+SOILWET   PASS     0.6 s
+FOG       PASS     0.0 s
+ATMO      PASS     2.4 s
+FMIST     PASS     4.6 s
+total            433.6 s
+wall             321.6 s  (jobs 2)
+
+BATTERY: PASS
