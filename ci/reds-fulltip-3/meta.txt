@@ -1,0 +1,31 @@
+JOB reds-fulltip-3 (* A0 REDS): the lines of fulltip/reds-fulltip-3.txt (claude/reds-full-jobs d625e2281e747824a2ebb0ed0e7e478bd08736d9), run with bash from flyDiy/, in order, one lane, alone on this machine
+ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1; git rev-parse HEAD in the worktree: 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+start 2026-12-24T16:54:37Z; this push 2026-12-24T16:54:37Z
+nproc 4; mem 15 GB, swap none; node v22.23.5
+NO build (the ref is the train's built commit); tools/run_gates_long.js is testing only, never committed (the worktree is never committed in)
+a gate with no GATE line or killed for memory: run once more alone, --jobs=1 (DERIVED: that aeroplane's command once more), both reported
+lines (as run):
+ 0  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+ 1  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC
+ 2  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
+ 3  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT
+ 4  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT
+ 5  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
+ 6  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+ 7  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
+ 8  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
+ 9  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+10  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+11  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+12  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+13  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+14  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+15  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+16  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+17  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+18  for n in 8 41 7 21 56 103 109 125 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 9 of 46; a row per aeroplane in summary.txt
+19  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
+20  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
+21  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+22  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+per-line exit codes and OOM kills: done.json

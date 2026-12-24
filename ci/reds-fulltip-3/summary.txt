@@ -1,0 +1,31 @@
+RUNNING
+REDS FULL TIP 3 (job reds-fulltip-3) on 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (claude/a0-brutus-1, its brutus-1 (built) commit), NO build (the core as committed); list fulltip/reds-fulltip-3.txt
+One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
+
+line 00 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
+line 01 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,
+line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTRO
+line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SA
+line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PI
+line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
+line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
+line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
+line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+line 16 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+line 17 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+line 18 NOT RUN YET: for n in 8 41 7 21 56 103 109 125 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; 
+line 19 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
+line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCK
+line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+line 22 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+
+FAIL rows, word for word (per gate):
+
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
