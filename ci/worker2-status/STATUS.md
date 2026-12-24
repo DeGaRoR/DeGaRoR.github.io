@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-24 18:15Z
+# WORKER-2 status, 2026-12-24 18:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **ef2-gates-1/S23**, started 17:43Z
+- **gb-1**, started 18:16Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1013,6 +1013,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:49 b2reds-1 BASE partial pushed by HELPER-A at 93c8df9ed (ci/b2reds-1/: the cut log, TAKEOFF and RADIALDIV reds word for word; BASE b1 running)
 - 18:00 gliders-abA/abB DROPPED at * Game's word (never ran, nothing to push). New pair gliders-phA (88761dc5a, claude/a0-physics-1) / gliders-phB (c992e4ef7 = the gliders branch merged onto it), 11 gates --jobs=2 --verbose, whole log pushed, same slot in my queue (after labw-gates-1), A then B
 - 18:15 check: ef2 S23 running (/tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard2.log:1 /tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard3.log:0 ); queue: gb-1 > labw-gates-1 BR, MA > gliders-phA, phB > hlodrt-1 BR, MA. No OOM kill
+- 18:16 ef2-gates-1 DONE (A0 for * Perf Lead; 3d7d1fcf0, ls-remote checked; A0 Integration can't be messaged, so this line is the report): EDITFASTEQ PASS on all 4 shards, each alone (partition lines agree: 1 of 4 heavy jobs each); CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row: '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'); FRAMECOST FAIL (9): the same garage-landing counter rows as rg-gates-1. gb-1 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1021,6 +1022,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ef2-gates-1/S23 | 18:16 | end |  |
 | ef2-gates-1/S01 | 17:43 | end |  |
 | twin-posewin-3 | 17:07 | end | DONE twin-posewin-3: TWIN_BISECT_OK; HEAD 522d44cca42f1c9869cf23a482281fd74c471d7c checked (git rev-parse HEAD in /workspace/wtfix); build exit 0 (never committed); twin_bisect --mode page --posewin exit 0 17:07:38; -- the POSEWIN lines |
 | ef2-gates-1/P1 | 16:51 | end |  |
