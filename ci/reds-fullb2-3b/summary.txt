@@ -1,4 +1,4 @@
-RUNNING: 5 of 13 lines done; so far PASS 33 / FAIL 2 / NO VERDICT 0
+RUNNING: 6 of 13 lines done; so far PASS 33 / FAIL 3 / NO VERDICT 0
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -39,3 +39,7 @@ LAZY | line 5 | GATE LAZY: FAIL (1)
 TREEHIT | line 5 | GATE TREEHIT: PASS
 CTXRESTORE | line 5 | GATE CTXRESTORE: PASS
 ROCKMAP | line 5 | GATE ROCKMAP: PASS
+TREECRASH | line 6 | GATE TREECRASH: PASS ; GATE TREECRASH: FAIL ; GATE TREECRASH: FAIL
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
