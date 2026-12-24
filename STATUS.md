@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T11:05:29Z (UTC)
+- updated: 2026-12-24T11:29:34Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (planes-skisbis-1 here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -32,7 +32,6 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- planes-skisbis-1 (from * Planes; GATE SKIS section 1 on brutus-1 tip ca43f895e, built: the gate, a --bless in the throwaway worktree (never committed), then bisects over brutus-1's first-parent merges 9bc7a13a5..ca43f895e for the Cub's def and the Cessnas' sheets, each point built; node): HERE since 11:05Z. out: claude/ci-results-planes-skisbis-1
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -40,6 +39,11 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- planes-skisbis-1 (from * Planes; brutus tip ca43f895e built; HERE 10:56-11:35Z): DONE.
+  - GATE SKIS: FAIL (5). The --bless (in the throwaway worktree, never committed) changes exactly the 5 expected records and no other.
+  - First bad merges: (a) the Cub's def at b1bf1f6a8 'merge ws553-dash-a-3': the only leaf is spec.systems.layoutV absent -> 2. (b) BOTH Cessnas' sheets (metal and floats) at 6f3555491 'merge planes-cabin-1-2': spec.cabin.h 1.45 -> 1.5103, the cowl top +44 mm, 10 nodes move (cabin top, engine mount).
+  - Metal: +0.92 kg, Vs 22.043 -> 22.051, take-off run 142 -> 143 m. Floats: +1.09 kg, take-off run 205 -> 206 m.
+  out: claude/ci-results-planes-skisbis-1
 - livery-defmap-3 (from * Livery, 10:53Z; jobs/livery_defmap_3.sh @2dd6558d3, program_census.js --linkless in headless Chrome on claude/defmap-on-wip 1fb6a79f6): DECLINED (NODE ONLY runner). A note is on claude/ci-results-livery-defmap-3. * Livery DROPPED livery-skinwrap-1 and livery-defmap-1 (superseded; already declined). Its announced 'page gates' browser job will be declined too; node gates on that SHA can run here.
 - brutus1-unthr (from * A0 Assist; HERE 09:28-10:00Z): DONE. Card 6 PASS; ENGCONFIG FAIL = master's, word for word; CREWLOAD SKIPPED-TIMING; REALBAND green on both (no camelm row). See For A0. out: claude/ci-results-brutus1-unthr
 - planes-thrprobe-2 (from * Planes; trees built; HERE 08:52-09:35Z): DONE.
