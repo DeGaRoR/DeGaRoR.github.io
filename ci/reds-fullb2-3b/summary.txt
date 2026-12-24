@@ -1,0 +1,4 @@
+RUNNING: 1 of 13 lines done; so far PASS 0 / FAIL 0 / NO VERDICT 0
+ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: built here, never committed); WORKER-4, run alone
+
+gate | line | GATE line(s), then FAIL rows word for word
