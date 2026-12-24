@@ -1,2 +1,8 @@
-ring-ab-1 partial: arms done 1 of 6 (summary table follows once the row shape is read)
-{"q":"gfx=laptop","garageS":149.697,"worldS":0.64,"steps":{},"ring":null,"fill":{"gens":92,"walkMs":1641.8300000358367,"buildMs":73.46000000160348,"lastMs":4.030000000087966,"maxMs":71.69000000156484,"frameMax":8.160000000178115,"trees":171479,"townMiss":11,"queued":0,"live":64,"busy":false,"mode":"flat","budgetMs":4,"fillMs":0.03,"overMs":0,"maxOverMs":0.3,"unitMs":0.01,"maxUnitMs":0.4,"walkSeg":
+ring-ab-1: arms done 2 of 6 (order D E A C F B); values word for word from rows.jsonl; "-" = absent in the row
+arm | query | garageS | worldS | steps.ring | steps.settle | ring (secs fields) | ring.ticks | fill.trees / mode
+D | gfx=laptop | 149.697 | 0.64 | - | - | null | - | 171479 / flat
+E | gfx=laptop | 139.682 | 0.648 | - | - | null | - | 171479 / undefined
+
+steps keys per arm: D:[]  E:[]
+ring per arm (compact): D:null
+  E:null

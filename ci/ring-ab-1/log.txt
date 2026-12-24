@@ -2,3 +2,7 @@
 rev-parse c361a101f40f192c15f08f699682815e434c046b
 arm D ok (exit 0)
 === arm D end 18:43:34
+=== arm E sha c3e5270997a0f2db2ca2e19e244820a2739cc13d query gfx=laptop start 18:43:39
+rev-parse c3e5270997a0f2db2ca2e19e244820a2739cc13d
+arm E ok (exit 0)
+=== arm E end 18:46:17
