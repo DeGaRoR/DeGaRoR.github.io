@@ -95,6 +95,10 @@ function run(name, back) {
     const p = sim.out && Number.isFinite(sim.out.pitch) ? sim.out.pitch : 0, r = sim.out && Number.isFinite(sim.out.roll) ? sim.out.roll : 0;
     maxPitch = Math.max(maxPitch, Math.abs(p));
     if (Math.abs(r) > 1.2 || Math.abs(p) > 1.2) capsized = true;
+    // --ltrace: the landing's frames every 0.25 s (the Cub's powder nose-over: what tips it)
+    if (argv.includes('--ltrace') && k % 15 === 0) { const o = sim.out || {}, f1 = a => a ? a.map(x => (+x).toFixed(0)).join('/') : '-', f2 = a => a ? a.map(x => (100 * x).toFixed(1)).join('/') : '-';
+      console.log('  LT ' + name + (back ? '_back' : '') + ' t ' + t.toFixed(2) + ' V ' + Vg.toFixed(1) + ' d ' + d.toFixed(1) + ' pitch ' + (57.3 * p).toFixed(1) + ' roll ' + (57.3 * r).toFixed(1) +
+        ' | load N ' + f1(o.skiLoad) + ' | sink cm ' + f2(o.skiSink) + ' | skiPitch deg ' + (o.skiPitch ? o.skiPitch.map(x => (57.3 * x).toFixed(1)).join('/') : '-') + ' | softF ' + (o.softF || 0).toFixed(0) + ' softZ ' + (100 * (o.softZ || 0)).toFixed(1)); }
     while (bi.k < bands.length && Vg <= bands[bi.k][1]) {
       band.push({ from: +bands[bi.k][0].toFixed(1), to: +bands[bi.k][1].toFixed(1), a: +((bi.v0 - Vg) / Math.max(1e-6, t - bi.t0)).toFixed(3) });
       bi.k++; bi.t0 = t; bi.v0 = Vg;

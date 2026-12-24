@@ -1894,7 +1894,7 @@ function makeSim(def, world) {
         Rp += SKI_SOFT.resist(S, SX, SKW[i], c.eT.zc, false); if (c.eT.zc > zMax) zMax = c.eT.zc;
         // (DEEP SNOW: the tyre through the ski shoves the snow ahead as SNOW-MUD's wheel does - groundBullWheel on a row
         //  with `bull`, at the tyre's own rut; the sole has its plough and planing instead)
-        if (SO.bull && c.eT.zc > 0) Rp += groundBullWheel(SO, c.eT.zc, SKW[i], SKDIA[i], vr_);
+        if (SO.bull && c.eT.zc > 0) Rp += (SX !== undefined && SX.tyreBull != null ? SX.tyreBull : 1) * groundBullWheel(SO, c.eT.zc, SKW[i], SKDIA[i], vr_);   // (tyreBull: a TEST knob)
       }
       if (!softLive) { out.softZ = 0; out.softF = 0; SOFTW[0] = SOFTW[1] = SOFTW[2] = SOFTW[3] = 0; out.softW = SOFTW; softLive = true; }   // (SNOW-MUD's readouts, opened as their wheel branch opens them; a posed ski writes no softW slot - their rule)
       if (zMax > out.softZ) out.softZ = zMax;
