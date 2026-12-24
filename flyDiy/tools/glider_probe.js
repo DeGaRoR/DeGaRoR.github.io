@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--build=<file.json>] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>] [--beams=<i,..>]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--build=<file.json>] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>] [--beams=<i,..>] [--watch-dt=<s>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -106,17 +106,20 @@ console.log('PLANE ' + plane + ' ' + (arg('build') || FILES[plane]) + ' mass ' +
 // the place and the direction (as the page: placeAtLineup on the start field)
 function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); yldRest(); tkuRest(); }
 const FRZ = arg('freeze') ? arg('freeze').split('-').map(Number) : null, THR = arg('thr') ? arg('thr').split('@').map(Number) : null;
-const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {} }; })() : null;
+const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {}, ev: arg('watch-dt') ? Math.max(1, Math.round(+arg('watch-dt') * 60)) : 0 }; })() : null;
+// (--watch-dt=<s>: the W lines every s seconds in place of every frame, * Deform 24 Dec)
 // (--yields=<n>: which members yield, * Deform 23 Dec - the solver counts yields but names none: each frame every member's
 //  elastic force k (L - L_lineup) against its live cap (damageCaps FY tension / FC compression); a member at >= 0.98 of its cap
 //  counts a frame, and a frame in which DMG.yields grew counts for every member >= 0.90 of its cap; the top n at the end)
 const YLD = arg('yields') ? { n: +arg('yields') || 15, L0: null, at: null, inY: null, pk: null, pkF: null, y0: 0 } : null;
-const yldRest = () => { if (!YLD) return; const B = def.beams, n = B.length; YLD.L0 = new Float64Array(n); YLD.at = new Int32Array(n); YLD.inY = new Int32Array(n); YLD.pk = new Float64Array(n); YLD.pkF = new Float64Array(n);
+const yldRest = () => { if (!YLD) return; const B = def.beams, n = B.length; YLD.L0 = new Float64Array(n); YLD.at = new Int32Array(n); YLD.inY = new Int32Array(n); YLD.pk = new Float64Array(n); YLD.pkF = new Float64Array(n); YLD.t98 = new Float64Array(n).fill(-1); YLD.tY = new Float64Array(n).fill(-1);
   for (let i = 0; i < n; i++) { const A = B[i].a ?? B[i][0], Bb = B[i].b ?? B[i][1]; YLD.L0[i] = Math.hypot(sim.p[A*3]-sim.p[Bb*3], sim.p[A*3+1]-sim.p[Bb*3+1], sim.p[A*3+2]-sim.p[Bb*3+2]); } YLD.y0 = (sim.damage && sim.damage().yields) || 0; };
-const yldTick = () => { if (!YLD || !YLD.L0 || !sim.damageCaps) return; const cp = sim.damageCaps(), B = def.beams, y = (sim.damage && sim.damage().yields) || 0, grew = y > YLD.y0; YLD.y0 = y;
+const yldTick = (t) => { if (!YLD || !YLD.L0 || !sim.damageCaps) return; const cp = sim.damageCaps(), B = def.beams, y = (sim.damage && sim.damage().yields) || 0, grew = y > YLD.y0; YLD.y0 = y;
   for (let i = 0; i < B.length; i++) { const A = B[i].a ?? B[i][0], Bb = B[i].b ?? B[i][1], L = Math.hypot(sim.p[A*3]-sim.p[Bb*3], sim.p[A*3+1]-sim.p[Bb*3+1], sim.p[A*3+2]-sim.p[Bb*3+2]), F = (B[i].k || 0) * (L - YLD.L0[i]);
     const cap = F > 0 ? (cp.FY ? cp.FY[i] : Infinity) : (cp.FC ? cp.FC[i] : Infinity); if (!(cap > 0) || !isFinite(cap)) continue; const r = Math.abs(F) / cap;
-    if (r > YLD.pk[i]) { YLD.pk[i] = r; YLD.pkF[i] = F; } if (r >= 0.98) YLD.at[i]++; if (grew && r >= 0.90) YLD.inY[i]++; } };
+    if (r > YLD.pk[i]) { YLD.pk[i] = r; YLD.pkF[i] = F; } if (r >= 0.98) { YLD.at[i]++; if (YLD.t98[i] < 0) YLD.t98[i] = t; } if (grew && r >= 0.90) { YLD.inY[i]++; if (YLD.tY[i] < 0) YLD.tY[i] = t; } } };
+// (the onsets, * Deform 24 Dec: t98 = the first frame at >= 0.98 of the cap, tY = the first frame a new yield came with the member
+//  at >= 0.90 - printed on the Y and W rows as 'first cap t / first yield t'; -1 = never)
 // (--takeup[=<dt>]: the ground roll, finely (* Deform 23 Dec, TOW TAKEUP's 4.4 -> 6.6 deg with the stab tie): every dt
 //  (default 0.1 s) to the lift-off - bank and pitch to 0.1 deg, the line, the roll rate, each wingtip's height above the
 //  ground (the nodes farthest left / right at the lineup) - and the gate's own read at the end: the worst |bank| and the
@@ -214,8 +217,8 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   sim.step(dt);
   // (--watch=<beam>[,<beam>..][@t0]: each member's axial load k (L - L at the lineup) and the controls, every frame from t0 -
   //  a break's history for Deform: a steady load, a gust, or a ringing)
-  yldTick();
-  if (WATCH && t >= WATCH.t0 && !(sim.damage && sim.damage().breaks > 0 && t > (WATCH.tEnd ??= t + 0.3))) { const c = sim.ctl || {}; console.log('W ' + f(t, 2) + ' ' + WATCH.b.map(bi => { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; const L = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); return bi + ':' + f((bm.k || 0) * (L - WATCH.L0[bi]) / 1000, 3) + 'kN'; }).join(' ') + ' | da ' + f(c.da || 0, 2) + ' de ' + f(c.de || 0, 2) + ' dr ' + f(c.dr || 0, 2) + ' p ' + f(sim.omega ? sim.omega()[0] : 0, 2)); }
+  yldTick(t);
+  if (WATCH && t >= WATCH.t0 && (!WATCH.ev || fr % WATCH.ev === 0) && !(sim.damage && sim.damage().breaks > 0 && t > (WATCH.tEnd ??= t + 0.3))) { const c = sim.ctl || {}; console.log('W ' + f(t, 2) + ' ' + WATCH.b.map(bi => { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; const L = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); return bi + ':' + f((bm.k || 0) * (L - WATCH.L0[bi]) / 1000, 3) + 'kN'; }).join(' ') + ' | da ' + f(c.da || 0, 2) + ' de ' + f(c.de || 0, 2) + ' dr ' + f(c.dr || 0, 2) + ' p ' + f(sim.omega ? sim.omega()[0] : 0, 2)); }
   if (line) line.after(dt);
   if (drv) drv.step(dt);
   if (D) { D.step(dt); car.step(dt); }
@@ -249,13 +252,13 @@ console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' +
 console.log('WHERE ' + onStrip(sim.cgPos())); LPK.report();
 if (YLD && YLD.L0) { const N = def.nodes, ord = [...YLD.at.keys()].filter(i => YLD.at[i] > 0 || YLD.inY[i] > 0).sort((p, q) => (YLD.inY[q] - YLD.inY[p]) || (YLD.at[q] - YLD.at[p])).slice(0, YLD.n);
   console.log('YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): ' + ord.length + ' members');
-  for (const i of ord) { const b = def.beams[i], A = b.a ?? b[0], Bb = b.b ?? b[1]; console.log('  Y ' + i + ' ' + (N[A].tag || A) + '-' + (N[Bb].tag || Bb) + ' ' + b.cls + ' atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN)'); } }
+  for (const i of ord) { const b = def.beams[i], A = b.a ?? b[0], Bb = b.b ?? b[1]; console.log('  Y ' + i + ' ' + (N[A].tag || A) + '-' + (N[Bb].tag || Bb) + ' ' + b.cls + ' atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' first cap t ' + f(YLD.t98[i], 2) + ' first yield t ' + f(YLD.tY[i], 2) + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN)'); } }
 // --watch-tags=<pat,..> (* Deform 23 Dec, the LS4 tail-frame redesign renumbers the members after the tail): every member whose
 // node-tag pair contains a pattern (either order), its peak against the cap whatever its rank - the before / after table (needs --yields)
 if (YLD && YLD.L0 && arg('watch-tags')) { const N = def.nodes, pats = arg('watch-tags').split(','), rows = [];
   def.beams.forEach((b, i) => { const A = b.a ?? b[0], Bb = b.b ?? b[1], ta = N[A].tag || A, tb = N[Bb].tag || Bb, k1 = ta + '-' + tb, k2 = tb + '-' + ta; if (pats.some(p => k1.includes(p) || k2.includes(p))) rows.push([i, k1, b.cls]); });
   console.log('WATCH ' + rows.length + ' members on ' + arg('watch-tags'));
-  for (const [i, k, c] of rows) console.log('  W ' + i + ' ' + k + ' ' + c + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN) atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i]); }
+  for (const [i, k, c] of rows) console.log('  W ' + i + ' ' + k + ' ' + c + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN) atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' first cap t ' + f(YLD.t98[i], 2) + ' first yield t ' + f(YLD.tY[i], 2)); }
 if (sim.out.waterKg != null) console.log('WATER at the end ' + f(sim.out.waterKg, 1) + ' kg (A0 23 Dec: a local circuit dumps before downwind)');
 // (the pilot's own account, * Pilot 23 Dec: the verdict list and the glider's stage log)
 try { console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts || null).slice(0, 2000)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null).slice(0, 2000)); } catch (e) { console.log('VERDICTS ? ' + e.message); }
