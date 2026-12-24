@@ -798,7 +798,16 @@ function makePilot(sim, def, world, opts) {
         && typeof GROUND_SOFT !== 'undefined' && !!GROUND_SOFT[sc] && !!GROUND_SOFT[sc].skis;
       const muSki = onSki && typeof GROUND_SKI_MU !== 'undefined' && GROUND_SKI_MU[sc] ? GROUND_SKI_MU[sc][0] : null;
       const aStop = muSki != null ? 9.81 * muSki : (roll > 0 ? Vtd * Vtd / (2 * roll) : 0);
-      if (Vtd > 0 && aStop > 0 && (muSki != null || (G > 0 && run > to.len))) run = Vtd * Vtd / (2 * (aStop + 9.81 * G)) + Vtd;
+      // THE AIR SLOWS A SKI TOO (skiroll-1, the simulator's own slide-out on flat snow from 1.15 Vs0 at idle: the PC-6 at 1460 kg
+      // stopped in 323 m on packed at mu 0.04 - the bands' deceleration was g mu + 0.0019 V^2, the airframe's drag at the three-
+      // point attitude, ~0.1 g at the touchdown; the sole alone says 617 m). On skis the stop is the flown law
+      // a = g (mu + G) + k V^2, integrated: ln(1 + k Vtd^2 / g (mu + G)) / 2k, + 1 s at Vtd, with k from the sheet's best glide
+      // (the drag at Vtd taken as W / LDbest: under the flown ~0.1 g of the PC-6 and ~0.15 g of the Cub, so it errs long).
+      // No LDbest: the sole alone, as before
+      const kD = muSki != null && S.LDbest > 0 && Vtd > 0 ? 9.81 / (Vtd * Vtd * S.LDbest) : 0;
+      const A0 = aStop + 9.81 * G;
+      if (Vtd > 0 && aStop > 0 && (muSki != null || (G > 0 && run > to.len)))
+        run = (kD > 0 ? Math.log(1 + kD * Vtd * Vtd / A0) / (2 * kD) : Vtd * Vtd / (2 * A0)) + Vtd;
     }
     return run > to.len ? (to.name || to.id) + ' has ' + Math.round(to.len) + ' m of strip for a ' + Math.round(run) + ' m landing run' + (S.TORun > to.len ? ' (and a ' + Math.round(S.TORun) + ' m take-off)' : '') + ' - not going there' : null;
   };
