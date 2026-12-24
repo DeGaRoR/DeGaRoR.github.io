@@ -2091,3 +2091,662 @@
 18:30:19 14141 182076 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
 18:30:19 14142 207368 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
 18:30:19 14153 210120 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:39 14127 215656 _energy_check.js 
+18:30:39 14134 160180 _tank_mount_check.js 
+18:30:39 14141 526772 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:39 14142 579600 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:39 14187 207640 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:59 14134 127532 _tank_mount_check.js 
+18:30:59 14254 485208 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:59 14277 168044 _rpm_check.js 
+18:30:59 14288 300288 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:59 14295 255560 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:19 14134 127532 _tank_mount_check.js 
+18:31:19 14254 519328 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:19 14288 464752 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:19 14295 412272 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:19 14313 283696 _dash_check.js 
+18:31:19 14320 313624 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14321 274772 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14323 248132 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14328 272424 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14330 234552 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14345 232256 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14351 255720 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:19 14358 261688 /tmp/wt-base/flyDiy/tools/_dash_check.js --tank
+18:31:39 14134 127532 _tank_mount_check.js 
+18:31:39 14254 575980 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:39 14288 599224 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:39 14295 617360 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:39 14313 397024 _dash_check.js 
+18:31:39 14320 0 <defunct> 
+18:31:39 14321 0 <defunct> 
+18:31:39 14323 0 <defunct> 
+18:31:39 14328 0 <defunct> 
+18:31:39 14330 0 <defunct> 
+18:31:39 14345 0 <defunct> 
+18:31:39 14351 0 <defunct> 
+18:31:39 14358 0 <defunct> 
+18:31:59 14134 128204 _tank_mount_check.js 
+18:31:59 14313 619248 _dash_check.js 
+18:31:59 14320 0 <defunct> 
+18:31:59 14321 0 <defunct> 
+18:31:59 14323 0 <defunct> 
+18:31:59 14328 0 <defunct> 
+18:31:59 14330 0 <defunct> 
+18:31:59 14345 0 <defunct> 
+18:31:59 14351 0 <defunct> 
+18:31:59 14358 0 <defunct> 
+18:31:59 14386 504508 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:59 14394 347832 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:31:59 14401 348800 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:19 14134 128800 _tank_mount_check.js 
+18:32:19 14313 748616 _dash_check.js 
+18:32:19 14320 0 <defunct> 
+18:32:19 14321 0 <defunct> 
+18:32:19 14323 0 <defunct> 
+18:32:19 14328 0 <defunct> 
+18:32:19 14330 0 <defunct> 
+18:32:19 14345 0 <defunct> 
+18:32:19 14351 0 <defunct> 
+18:32:19 14358 0 <defunct> 
+18:32:19 14413 363052 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:19 14421 230308 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:19 14431 148984 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:39 14134 128804 _tank_mount_check.js 
+18:32:39 14431 596876 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:39 14449 341264 test_world.js 
+18:32:39 14457 177424 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:39 14464 177120 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:59 14134 128804 _tank_mount_check.js 
+18:32:59 14457 495612 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:59 14464 499308 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:59 14475 291628 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:32:59 14490 100612 test_biome.js 
+18:33:19 14134 128980 _tank_mount_check.js 
+18:33:19 14475 575916 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:19 14501 561312 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:19 14508 467044 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:19 14530 98260 _obstframe_check.js 
+18:33:39 14134 128996 _tank_mount_check.js 
+18:33:39 14548 481016 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:39 14599 399592 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:39 14606 304372 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:39 14681 44568 _commit_hygiene.js 
+18:33:59 14134 129000 _tank_mount_check.js 
+18:33:59 14599 541004 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:59 14606 669540 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:59 15631 466932 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:33:59 16047 300684 _plane_fiche_check.js --selftest
+18:34:19 14134 129032 _tank_mount_check.js 
+18:34:19 14599 712872 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:34:19 15631 585588 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:34:19 16058 500432 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:34:39 14134 129032 _tank_mount_check.js 
+18:34:39 16058 711688 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:34:39 16085 494672 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:34:39 16092 507900 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:00 14134 129064 _tank_mount_check.js 
+18:35:00 16111 560380 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:00 16118 412396 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:00 16125 346472 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:20 14134 129096 _tank_mount_check.js 
+18:35:20 16137 350824 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:20 16145 272384 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:20 16152 187680 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:40 14134 129096 _tank_mount_check.js 
+18:35:40 16145 654568 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:40 16152 622640 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:35:40 16163 347896 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:36:00 14134 129096 _tank_mount_check.js 
+18:36:00 16175 533624 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:36:20 14134 129096 _tank_mount_check.js 
+18:36:20 16175 782972 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:36:40 16192 42128 _dmg_gear_check.js 
+18:36:40 16199 286436 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:36:40 16200 233492 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:36:40 16206 276116 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:00 16192 42128 _dmg_gear_check.js 
+18:37:00 16199 295156 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:00 16200 236580 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:00 16206 337604 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:20 16192 41428 _dmg_gear_check.js 
+18:37:20 16199 295760 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:20 16200 236712 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:20 16230 230904 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:40 16192 41748 _dmg_gear_check.js 
+18:37:40 16199 296196 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:40 16200 242344 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:37:40 16243 284020 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:00 16192 45508 _dmg_gear_check.js 
+18:38:00 16254 223956 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:00 16261 216268 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:00 16269 262004 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:20 16192 45508 _dmg_gear_check.js 
+18:38:20 16254 280820 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:20 16261 264840 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:20 16269 295148 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:40 16192 45508 _dmg_gear_check.js 
+18:38:40 16254 265324 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:40 16261 265184 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:38:40 16269 315080 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:00 16192 45508 _dmg_gear_check.js 
+18:39:00 16254 265348 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:00 16261 265440 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:00 16269 330048 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:20 16192 45804 _dmg_gear_check.js 
+18:39:20 16254 265352 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:20 16261 265440 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:20 16296 214700 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:40 16192 45992 _dmg_gear_check.js 
+18:39:40 16254 265352 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:40 16261 265992 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:39:40 16333 206148 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:00 16192 45992 _dmg_gear_check.js 
+18:40:00 16254 265352 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:00 16261 265992 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:00 16333 280184 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:20 16192 46176 _dmg_gear_check.js 
+18:40:20 16254 265352 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:20 16261 265992 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:20 16348 250096 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:40 16192 46548 _dmg_gear_check.js 
+18:40:40 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:40 16361 200456 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:40:40 16368 207120 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:00 16192 46548 _dmg_gear_check.js 
+18:41:00 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:00 16361 261828 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:00 16368 271144 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:20 16192 46548 _dmg_gear_check.js 
+18:41:20 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:20 16361 262284 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:20 16368 299168 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:40 16192 46548 _dmg_gear_check.js 
+18:41:40 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:40 16361 263140 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:41:40 16368 329088 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:00 16192 46756 _dmg_gear_check.js 
+18:42:00 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:00 16361 263392 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:00 16396 217620 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:20 16192 46756 _dmg_gear_check.js 
+18:42:20 16348 233676 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:20 16361 263624 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:20 16396 268980 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:40 16192 46772 _dmg_gear_check.js 
+18:42:40 16348 233892 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:40 16361 263736 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:42:40 16413 213032 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:00 16192 46772 _dmg_gear_check.js 
+18:43:00 16348 233892 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:00 16361 263832 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:00 16425 298968 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:20 16192 46772 _dmg_gear_check.js 
+18:43:20 16361 264088 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:20 16425 318544 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:20 16437 271884 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:40 16192 46772 _dmg_gear_check.js 
+18:43:40 16425 298948 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:40 16437 272284 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:43:40 16449 253964 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:00 16192 46772 _dmg_gear_check.js 
+18:44:00 16425 296100 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:00 16437 328712 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:00 16449 268168 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:20 16192 46772 _dmg_gear_check.js 
+18:44:20 16425 296104 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:20 16437 332104 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:20 16449 231516 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:40 16192 46772 _dmg_gear_check.js 
+18:44:40 16425 296108 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:40 16437 332552 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:44:40 16449 316920 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:00 16192 46772 _dmg_gear_check.js 
+18:45:00 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:00 16437 332936 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:00 16449 323188 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:20 16192 46772 _dmg_gear_check.js 
+18:45:20 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:20 16437 334252 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:20 16449 341108 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:40 16192 46772 _dmg_gear_check.js 
+18:45:40 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:40 16437 335212 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:45:40 16449 341740 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:00 16192 46808 _dmg_gear_check.js 
+18:46:00 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:00 16437 336412 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:00 16492 285308 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:20 16192 46808 _dmg_gear_check.js 
+18:46:20 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:20 16437 337956 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:20 16492 318844 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:40 16192 46808 _dmg_gear_check.js 
+18:46:40 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:40 16437 339560 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:46:40 16492 327380 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:00 16192 46860 _dmg_gear_check.js 
+18:47:00 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:00 16437 341164 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:00 16512 230108 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:20 16192 46860 _dmg_gear_check.js 
+18:47:20 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:20 16437 342748 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:20 16512 265624 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:40 16192 46860 _dmg_gear_check.js 
+18:47:40 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:40 16437 343868 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:47:40 16530 220132 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:00 16192 46860 _dmg_gear_check.js 
+18:48:00 16425 296112 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:00 16437 345012 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:00 16530 302188 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:20 16192 46860 _dmg_gear_check.js 
+18:48:20 16425 298224 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:20 16437 346140 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:20 16530 307528 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:40 16192 46860 _dmg_gear_check.js 
+18:48:40 16425 298240 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:40 16437 347008 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:48:40 16530 308476 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:00 16192 46860 _dmg_gear_check.js 
+18:49:00 16425 298240 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:00 16437 347804 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:00 16530 308672 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:20 16192 46860 _dmg_gear_check.js 
+18:49:20 16425 299024 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:20 16437 348444 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:20 16530 308912 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:40 16192 46860 _dmg_gear_check.js 
+18:49:40 16425 299024 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:40 16437 348748 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:49:40 16530 309144 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:00 16192 46892 _dmg_gear_check.js 
+18:50:00 16530 309472 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:00 16598 249816 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:00 16605 233128 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:20 16192 46892 _dmg_gear_check.js 
+18:50:20 16530 309632 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:20 16598 310536 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:20 16605 367508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:40 16192 46892 _dmg_gear_check.js 
+18:50:40 16530 310172 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:40 16598 311516 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:50:40 16605 383588 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:00 16192 46892 _dmg_gear_check.js 
+18:51:00 16598 311772 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:00 16605 403816 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:00 16634 210024 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:20 16192 46892 _dmg_gear_check.js 
+18:51:20 16598 312044 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:20 16634 265324 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:20 16645 294948 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:40 16192 46892 _dmg_gear_check.js 
+18:51:40 16598 312276 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:40 16645 309092 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:51:40 16657 264200 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:00 16192 47004 _dmg_gear_check.js 
+18:52:00 16598 312580 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:00 16657 304552 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:00 16669 230892 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:20 16192 47004 _dmg_gear_check.js 
+18:52:20 16598 313104 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:20 16657 326860 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:20 16669 279912 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:40 16192 47004 _dmg_gear_check.js 
+18:52:40 16657 330024 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:40 16669 302764 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:52:40 16686 261164 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:00 16192 47004 _dmg_gear_check.js 
+18:53:00 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:00 16669 349680 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:00 16686 240652 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:20 16192 47004 _dmg_gear_check.js 
+18:53:20 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:20 16669 362704 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:20 16686 259032 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:40 16192 47004 _dmg_gear_check.js 
+18:53:40 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:40 16669 362840 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:53:40 16686 273784 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:00 16192 47004 _dmg_gear_check.js 
+18:54:00 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:00 16669 363008 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:00 16686 327180 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:20 16192 47004 _dmg_gear_check.js 
+18:54:20 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:20 16669 363100 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:20 16686 350708 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:40 16192 47004 _dmg_gear_check.js 
+18:54:40 16657 330508 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:40 16669 363800 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:54:40 16686 339816 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:00 16192 47004 _dmg_gear_check.js 
+18:55:00 16657 330588 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:00 16669 363872 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:00 16686 371976 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:20 16192 47004 _dmg_gear_check.js 
+18:55:20 16657 330604 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:20 16669 363956 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:20 16686 373040 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:40 16192 47004 _dmg_gear_check.js 
+18:55:40 16657 330604 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:40 16669 364056 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:55:40 16686 373280 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:00 16192 47004 _dmg_gear_check.js 
+18:56:00 16657 330604 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:00 16669 364136 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:00 16751 235432 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:20 16192 47004 _dmg_gear_check.js 
+18:56:20 16657 331004 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:20 16669 364184 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:20 16751 218220 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:40 16192 47004 _dmg_gear_check.js 
+18:56:40 16657 331580 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:40 16669 364264 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:56:40 16751 228264 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:00 16192 47004 _dmg_gear_check.js 
+18:57:00 16657 332316 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:00 16669 364444 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:00 16751 284340 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:20 16192 47020 _dmg_gear_check.js 
+18:57:20 16657 332940 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:20 16669 364512 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:20 16804 240868 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:40 16192 47020 _dmg_gear_check.js 
+18:57:40 16657 333788 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:40 16669 364576 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:57:40 16804 291128 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:00 16192 47020 _dmg_gear_check.js 
+18:58:00 16657 334452 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:00 16669 364608 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:00 16804 319212 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:20 16192 47020 _dmg_gear_check.js 
+18:58:20 16657 335132 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:20 16669 364640 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:20 16804 382236 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:40 16192 47020 _dmg_gear_check.js 
+18:58:40 16657 335948 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:40 16669 364756 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:58:40 16804 393008 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:00 16192 47020 _dmg_gear_check.js 
+18:59:00 16657 336540 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:00 16669 364812 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:20 16192 47020 _dmg_gear_check.js 
+18:59:20 16657 337068 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:20 16669 364872 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:40 16192 47020 _dmg_gear_check.js 
+18:59:40 16657 337580 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+18:59:40 16669 364960 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+19:00:00 16192 47020 _dmg_gear_check.js 
+19:00:00 16657 338076 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+19:00:00 16669 365024 /tmp/wt-base/flyDiy/tools/_dmg_gear_check.js --part
+19:00:20 16857 40196 _dmg_wind_check.js 
+19:00:20 16864 192204 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:00:20 16865 196152 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:00:20 16866 179220 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:00:40 16857 40828 _dmg_wind_check.js 
+19:00:40 16865 296412 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:00:40 16890 255744 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:00:40 16898 235960 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:00 16857 41052 _dmg_wind_check.js 
+19:01:00 16890 342240 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:00 16898 338412 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:00 16909 258132 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:20 16857 44724 _dmg_wind_check.js 
+19:01:20 16909 378636 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:20 16923 241868 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:20 16930 217048 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:40 16857 43732 _dmg_wind_check.js 
+19:01:40 16923 335880 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:40 16930 242064 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:01:40 16942 206472 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:00 16857 44092 _dmg_wind_check.js 
+19:02:00 16942 296236 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:00 16954 268428 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:00 16962 167360 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:20 16857 44092 _dmg_wind_check.js 
+19:02:20 16942 374708 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:20 16954 320680 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:20 16962 266728 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:40 16857 44092 _dmg_wind_check.js 
+19:02:40 16942 336476 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:40 16954 355460 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:02:40 16962 334436 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:00 16857 44560 _dmg_wind_check.js 
+19:03:00 16962 358596 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:00 16983 245640 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:00 16990 230128 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:20 16857 44912 _dmg_wind_check.js 
+19:03:20 16983 346564 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:20 17003 214340 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:20 17011 200404 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:41 16857 44912 _dmg_wind_check.js 
+19:03:41 16983 383604 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:41 17003 257308 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:03:41 17011 221612 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:01 16857 45100 _dmg_wind_check.js 
+19:04:01 17003 332136 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:01 17011 314920 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:01 17027 207052 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:21 16857 45100 _dmg_wind_check.js 
+19:04:21 17003 330960 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:21 17011 383056 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:21 17027 271116 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:41 16857 45400 _dmg_wind_check.js 
+19:04:41 17027 329920 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:41 17044 220188 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:04:41 17052 317636 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:01 16857 45400 _dmg_wind_check.js 
+19:05:01 17027 352052 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:01 17044 264040 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:01 17052 340664 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:21 16857 45416 _dmg_wind_check.js 
+19:05:21 17044 344808 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:21 17052 314820 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:21 17069 235988 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:41 16857 45416 _dmg_wind_check.js 
+19:05:41 17044 339340 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:41 17052 345504 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:05:41 17069 357636 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:01 16857 45416 _dmg_wind_check.js 
+19:06:01 17052 379628 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:01 17069 360660 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:01 17115 248976 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:21 16857 45432 _dmg_wind_check.js 
+19:06:21 17052 407528 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:21 17069 390480 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:21 17128 307332 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:41 16857 45432 _dmg_wind_check.js 
+19:06:41 17052 423796 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:41 17069 407216 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:06:41 17128 394556 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:01 16857 45480 _dmg_wind_check.js 
+19:07:01 17069 417884 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:01 17145 298916 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:01 17154 223420 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:21 16857 45496 _dmg_wind_check.js 
+19:07:21 17145 327124 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:21 17154 331332 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:21 17165 240012 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:41 16857 45496 _dmg_wind_check.js 
+19:07:41 17165 356604 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:41 17177 243208 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:07:41 17185 186952 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:01 16857 45528 _dmg_wind_check.js 
+19:08:01 17185 269808 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:01 17196 231020 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:01 17203 239780 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:21 16857 45528 _dmg_wind_check.js 
+19:08:21 17185 322948 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:21 17196 337692 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:21 17203 288428 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:41 16857 45528 _dmg_wind_check.js 
+19:08:41 17185 356624 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:41 17196 382552 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:08:41 17203 361332 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:01 16857 45528 _dmg_wind_check.js 
+19:09:01 17203 404612 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:01 17226 223724 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:01 17236 199440 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:21 16857 45528 _dmg_wind_check.js 
+19:09:21 17226 284276 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:21 17236 244044 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:21 17247 217540 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:41 16857 45560 _dmg_wind_check.js 
+19:09:41 17226 362660 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:41 17247 263312 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:09:41 17259 219112 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:01 16857 45560 _dmg_wind_check.js 
+19:10:01 17226 319996 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:01 17247 345032 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:01 17259 275036 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:21 16857 45560 _dmg_wind_check.js 
+19:10:21 17247 390944 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:21 17259 290572 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:21 17276 216956 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:41 16857 45560 _dmg_wind_check.js 
+19:10:41 17259 352980 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:41 17276 302352 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:10:41 17288 227444 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:01 16857 45560 _dmg_wind_check.js 
+19:11:01 17276 340584 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:01 17288 304648 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:01 17300 273072 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:21 16857 45560 _dmg_wind_check.js 
+19:11:21 17276 369764 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:21 17288 361244 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:21 17300 373248 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:41 16857 45560 _dmg_wind_check.js 
+19:11:41 17288 355700 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:11:41 17318 265060 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:12:01 16857 45528 _dmg_wind_check.js 
+19:12:01 17318 369916 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:12:21 16857 45528 _dmg_wind_check.js 
+19:12:21 17318 348588 /tmp/wt-base/flyDiy/tools/_dmg_wind_check.js --part
+19:12:41 17341 40924 _dmg_nose_check.js 
+19:12:41 17349 203700 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:12:41 17355 190272 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:12:41 17370 238516 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:01 17341 41156 _dmg_nose_check.js 
+19:13:01 17370 268228 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:01 17381 335292 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:21 17341 43904 _dmg_nose_check.js 
+19:13:21 17435 286348 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:21 17442 297780 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:21 17450 275180 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:41 17341 43904 _dmg_nose_check.js 
+19:13:41 17435 357156 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:41 17442 370960 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:13:41 17450 344332 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:01 17341 44576 _dmg_nose_check.js 
+19:14:01 17466 338084 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:01 17480 263816 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:01 17487 277496 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:21 17341 44732 _dmg_nose_check.js 
+19:14:21 17480 335008 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:21 17487 305720 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:21 17523 227748 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:41 17341 45296 _dmg_nose_check.js 
+19:14:41 17523 331760 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:41 17537 280156 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:14:41 17552 237576 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:01 17341 45456 _dmg_nose_check.js 
+19:15:01 17537 342060 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:01 17552 351324 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:01 17564 236948 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:21 17341 45636 _dmg_nose_check.js 
+19:15:21 17552 353996 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:21 17564 333968 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:21 17575 288052 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:41 17341 45780 _dmg_nose_check.js 
+19:15:41 17564 365684 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:41 17575 365380 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:15:41 17587 344892 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:01 17341 45812 _dmg_nose_check.js 
+19:16:01 17587 357372 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:01 17598 340444 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:01 17606 257100 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:21 17341 45812 _dmg_nose_check.js 
+19:16:21 17598 351836 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:21 17606 363640 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:21 17618 285072 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:41 17341 45824 _dmg_nose_check.js 
+19:16:41 17606 353600 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:41 17618 357704 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:16:41 17630 249788 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:01 17341 45952 _dmg_nose_check.js 
+19:17:01 17618 364088 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:01 17630 250700 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:01 17644 231072 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:21 17341 45968 _dmg_nose_check.js 
+19:17:21 17644 252644 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:21 17654 240188 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:21 17664 262784 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:41 17341 45968 _dmg_nose_check.js 
+19:17:41 17644 256488 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:41 17654 241704 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:17:41 17664 275856 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:01 17341 45968 _dmg_nose_check.js 
+19:18:01 17644 256828 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:01 17654 242080 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:01 17664 276376 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:21 17341 45968 _dmg_nose_check.js 
+19:18:21 17654 242416 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:21 17664 276884 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:21 17686 244188 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:41 17341 45976 _dmg_nose_check.js 
+19:18:41 17664 265924 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:41 17686 249176 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:18:41 17713 46524 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:19:01 17341 45976 _dmg_nose_check.js 
+19:19:01 17686 250224 /tmp/wt-base/flyDiy/tools/_dmg_nose_check.js --part
+19:19:21 17746 111084 _dmg_drive_check.js 
+19:19:21 17753 148648 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:19:21 17754 149488 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:19:21 17755 143424 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:19:41 17746 111084 _dmg_drive_check.js 
+19:19:41 17753 242388 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:19:41 17754 241924 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:19:41 17755 227268 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:01 17746 111084 _dmg_drive_check.js 
+19:20:01 17753 242608 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:01 17754 295252 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:01 17755 278040 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:21 17746 111184 _dmg_drive_check.js 
+19:20:21 17754 296292 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:21 17755 279364 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:21 17790 233908 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:41 17746 90012 _dmg_drive_check.js 
+19:20:41 17754 296564 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:41 17755 279636 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:20:41 17790 251928 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:01 17746 90012 _dmg_drive_check.js 
+19:21:01 17754 343724 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:01 17755 279940 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:01 17790 257100 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:21 17746 90500 _dmg_drive_check.js 
+19:21:21 17790 256240 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:21 17811 242308 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:21 17820 290888 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:41 17746 90500 _dmg_drive_check.js 
+19:21:41 17790 256368 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:41 17811 288548 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:21:41 17820 316268 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:01 17746 90500 _dmg_drive_check.js 
+19:22:01 17790 256396 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:01 17811 289596 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:01 17820 319384 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:21 17746 90500 _dmg_drive_check.js 
+19:22:21 17790 257484 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:21 17811 290148 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:21 17820 319892 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:41 17746 90500 _dmg_drive_check.js 
+19:22:41 17790 314284 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:41 17811 290644 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:22:41 17820 306684 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:23:01 17746 90988 _dmg_drive_check.js 
+19:23:01 17820 306684 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:23:01 17851 256284 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
+19:23:01 17873 213548 /tmp/wt-base/flyDiy/tools/_dmg_drive_check.js --part
