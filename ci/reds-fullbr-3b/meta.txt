@@ -1,6 +1,6 @@
 JOB reds-fullbr-3b (* A0 REDS): the lines of fullbr/reds-fullbr-3.txt (claude/reds-full-jobs b870d6f99ec0e4c16ebfccfac87e0a8ba19efdbc), run with bash from flyDiy/, in order, one lane, alone on this machine
 ref c6ff5cd984a9740ffb00f384d63034bfb78b96f5; git rev-parse HEAD in the worktree: c6ff5cd984a9740ffb00f384d63034bfb78b96f5
-start 2026-12-24T12:53:03Z; this push 2026-12-24T14:44:55Z
+start 2026-12-24T12:53:03Z; this push 2026-12-24T15:24:07Z
 nproc 4; mem 15 GB, swap none; node v22.23.5
 the build (node tools/build.js) and tools/run_gates_long.js are testing only, never committed (the worktree is never committed in)
 a gate with no GATE line or killed for memory: run once more alone, --jobs=1 (DERIVED: that aeroplane's command once more), both reported
