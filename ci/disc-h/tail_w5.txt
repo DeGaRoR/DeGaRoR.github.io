@@ -1,0 +1,58 @@
+w5 stand (TERRAIN MATCH row): n 1168 p95 2.72 worst 4.0
+  tier (patch)                       n  1090  over 2.5:  761  p95  20.19  worst -23.2
+  apron:gravel                       n   887  over 2.5:  103  p95   2.86  worst 4.0
+  apron:gravel rim [edge band]       n   296  over 2.5:  265  p95  64.67  worst 68.6
+  tier (patch) [edge band]           n    72  over 2.5:   72  p95  29.66  worst -31.3
+  road rim [edge band]               n    34  over 2.5:   33  p95  52.84  worst 53.2
+  road                               n    20  over 2.5:    0  p95   0.02  worst -0.0
+  apron:gravel rim                   n     2  over 2.5:    0  p95   0.39  worst 0.4
+  points over 2.5 mm (1234; edge-band ones are left out of the row by TERRAIN MATCH), the 40 worst:
+    2942.6,-2905.3    68.6 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2945.1,-2906.8    67.8 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2954.6,-2890.3    67.2 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2957.6,-2894.3    67.1 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2939.6,-2901.3    67.1 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2956.1,-2891.8    66.8 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2941.1,-2903.8    66.8 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2947.1,-2907.3    65.9 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2950.1,-2888.3    65.9 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2947.1,-2888.3    65.5 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2944.1,-2906.3    65.1 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+    2952.1,-2888.8    65.0 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2942.1,-2904.8    65.0 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2939.1,-2899.3    64.9 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2958.1,-2896.3    64.7 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2955.6,-2891.3    64.7 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2941.6,-2904.3    64.6 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2940.1,-2902.3    64.6 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+    2955.1,-2890.8    64.2 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2957.1,-2893.3    64.1 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+    2950.1,-2907.3    63.7 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2953.1,-2889.3    63.6 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+    2945.1,-2888.8    63.2 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2958.1,-2899.3    63.1 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2939.1,-2896.3    62.9 mm  apron:gravel rim [edge band]  dPre 0.37 zp_w5~d
+    2942.6,-2890.3    62.6 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2944.1,-2889.3    62.5 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+    2947.6,-2888.3    62.3 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2948.1,-2888.3    62.1 mm  apron:gravel rim [edge band]  dPre 0.47 zp_w5~d
+    2949.6,-2888.3    61.9 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2949.1,-2888.3    61.7 mm  apron:gravel rim [edge band]  dPre 0.47 zp_w5~d
+    2952.1,-2906.8    61.5 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2954.6,-2905.3    61.4 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2947.6,-2907.3    61.3 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2941.1,-2891.8    61.0 mm  apron:gravel rim [edge band]  dPre 0.38 zp_w5~d
+    2949.6,-2907.3    61.0 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2957.6,-2901.3    60.9 mm  apron:gravel rim [edge band]  dPre 0.33 zp_w5~d
+    2949.1,-2907.3    60.5 mm  apron:gravel rim [edge band]  dPre 0.47 zp_w5~d
+    2939.1,-2898.8    60.3 mm  apron:gravel rim [edge band]  dPre 0.43 zp_w5~d
+    2957.1,-2902.3    60.3 mm  apron:gravel rim [edge band]  dPre 0.36 zp_w5~d
+  ROW POINTS: n 1168 (the row says 1168), p95 2.72 mm (the row says 2.72)
+    apron:gravel in zp_w5~d                  n   887  at/over p95:   59  p95   2.86  max 4.03
+    tier (patch) (no pavement)               n   259  at/over p95:    0  p95   1.06  max 1.64
+    road in r25                              n    20  at/over p95:    0  p95   0.02  max 0.02
+    apron:gravel rim in zp_w5~d              n     2  at/over p95:    0  p95   0.39  max 0.39
+  THE 59 POINTS AT OR OVER THE ROW'S p95, by layer, polygon and TERRAIN MATCH's cause:
+      59  apron:gravel in zp_w5~d | pavement lattice
+  polygon zp_w5~d: park true, look gravel, refined (polySpec: not grass and nearRunway) - see render_premises nearRunway; its points over p95 span 59 of 889
+  the 12 largest: 2948.1,-2903.3 4.03 apron:gravel | 2948.1,-2905.3 3.79 apron:gravel | 2947.1,-2905.3 3.75 apron:gravel | 2949.1,-2905.3 3.71 apron:gravel | 2942.1,-2893.3 -3.68 apron:gravel | 2950.1,-2905.3 3.67 apron:gravel | 2951.1,-2905.3 3.65 apron:gravel | 2952.1,-2903.3 3.57 apron:gravel | 2943.1,-2903.3 3.56 apron:gravel | 2943.1,-2892.3 -3.55 apron:gravel | 2951.1,-2903.3 3.54 apron:gravel | 2948.1,-2899.3 3.54 apron:gravel

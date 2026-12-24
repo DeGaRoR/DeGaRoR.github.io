@@ -1,0 +1,54 @@
+DONE
+sha 98d8b4e6a6b293c528c30adc0d47f2122b3186c8; build 0, tail w5 0, tail w8 0, TERRAINMATCH exit 1 (its FAIL verdict)
+
+GATE TERRAINMATCH: FAIL
+
+FAIL rows (16; word for word the same as disc-g's 0ef223e5 run):
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+
+tail w5:
+w5 stand (TERRAIN MATCH row): n 1168 p95 2.72 worst 4.0
+  tier (patch)                       n  1090  over 2.5:  761  p95  20.19  worst -23.2
+  apron:gravel                       n   887  over 2.5:  103  p95   2.86  worst 4.0
+  apron:gravel rim [edge band]       n   296  over 2.5:  265  p95  64.67  worst 68.6
+  tier (patch) [edge band]           n    72  over 2.5:   72  p95  29.66  worst -31.3
+  road rim [edge band]               n    34  over 2.5:   33  p95  52.84  worst 53.2
+  road                               n    20  over 2.5:    0  p95   0.02  worst -0.0
+  apron:gravel rim                   n     2  over 2.5:    0  p95   0.39  worst 0.4
+  ROW POINTS: n 1168 (the row says 1168), p95 2.72 mm (the row says 2.72)
+    apron:gravel in zp_w5~d                  n   887  at/over p95:   59  p95   2.86  max 4.03
+    tier (patch) (no pavement)               n   259  at/over p95:    0  p95   1.06  max 1.64
+    road in r25                              n    20  at/over p95:    0  p95   0.02  max 0.02
+    apron:gravel rim in zp_w5~d              n     2  at/over p95:    0  p95   0.39  max 0.39
+  THE 59 POINTS AT OR OVER THE ROW'S p95, by layer, polygon and TERRAIN MATCH's cause:
+
+tail w8:
+w8 stand (TERRAIN MATCH row): n 1155 p95 2.72 worst 4.8
+  tier (patch)                       n  1150  over 2.5:  858  p95  20.32  worst -24.1
+  apron:dirt                         n   887  over 2.5:    0  p95   0.02  worst 0.0
+  apron:dirt rim [edge band]         n   288  over 2.5:  264  p95  59.41  worst 67.5
+  tier (patch) [edge band]           n    71  over 2.5:   71  p95  32.70  worst -33.3
+  strip:dirt rim [edge band]         n     3  over 2.5:    3  p95  39.20  worst 39.2
+  apron:dirt rim                     n     2  over 2.5:    2  p95   4.80  worst 4.8
+  points over 2.5 mm (1198; edge-band ones are left out of the row by TERRAIN MATCH), the 40 worst:
+  ROW POINTS: n 1155 (the row says 1155), p95 2.72 mm (the row says 2.72)
+    apron:dirt in zp_w8~d                    n   887  at/over p95:    0  p95   0.02  max 0.02
+    tier (patch) (no pavement)               n   266  at/over p95:   56  p95   2.80  max 2.83
+    apron:dirt rim in zp_w8~d                n     2  at/over p95:    2  p95   4.80  max 4.80
+  THE 58 POINTS AT OR OVER THE ROW'S p95, by layer, polygon and TERRAIN MATCH's cause:
+

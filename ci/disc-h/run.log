@@ -1,0 +1,6 @@
+sha: 98d8b4e6a6b293c528c30adc0d47f2122b3186c8
+build exit=0
+tail w5 exit=0
+tail w8 exit=0
+terrainmatch exit=1
+HDONE
