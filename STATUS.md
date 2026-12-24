@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T07:33:25Z (UTC)
+- updated: 2026-12-24T07:33:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilotreds-6-pilot (* Pilot (sent 2026-12-22 10:34Z; reached WORKER-6 only at 02:17Z on the 23rd, after a container restart); ref a31137fd6)
-- last progress: 2026-12-24T07:33:25Z pilotreds-6-pilot: DONE
+- running: none
+- last progress: 2026-12-24T07:33:27Z pilotreds-6-pilot finished
 
 ## Queue (in order)
 RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
@@ -78,6 +78,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - stallg-g1-apsmooth: DONE stallg-g1-apsmooth on 0db2cf568: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-stallg-g1
 - openfus1-gates-b: DONE openfus1-gates-b on 392d1499e: PASS 376 / FAIL 39 / NO VERDICT 3 / SKIPPED 38 of 456; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGLOOK,DMGDAMP,DMGTYRE,DMGSCAR,FRAMECOST,CABINFAR,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,PATCHWORKER,COMPSTEPS,REALBAND,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,SCENERYED,PREMRASTER,PREMCOOK,OBSTACLE,MICRO,STORYPACK,ENGTORQUE,WINGFLEX,ENGCONFIG -> claude/ci-results-openfus1-gates-b
 - openfus1-gates-b-oomretry: DONE openfus1-gates-b-oomretry on 392d1499e: PASS 2 / FAIL 1 / NO VERDICT 0 of 3; red: INSTANT -> claude/ci-results-openfus1-gates-b
+- pilotreds-6-pilot: DONE pilotreds-6-pilot on a31137fd6: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: APSMOOTH -> claude/ci-results-pilotreds-6-pilot
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
