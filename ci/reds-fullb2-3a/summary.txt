@@ -1,4 +1,4 @@
-PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 1/14 done)
+PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 2/14 done)
 
 CUTFOLD PENDING (not run yet)
 REFLOCK PENDING (not run yet)
