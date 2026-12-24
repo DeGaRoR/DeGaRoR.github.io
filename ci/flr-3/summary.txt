@@ -1,8 +1,46 @@
-RUNNING flr-3: part A in (A/); part B p-side PASS 0 / FAIL 0 / NO VERDICT 0 (0 of 3 lines)
-part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --jobs=2 (split only to fit a 2 h task); verdicts from GATE lines only
+RUNNING flr-3: part A in (A/); part B p-side PASS 3 / FAIL 2 / NO VERDICT 0 (1 of 3 lines; APSMOOTH not run yet)
+part B: claude/pilot-flare-rise-1 50670a7e2 built here (never committed); the 14 gates as 3 lines of node --max-old-space-size=4096 run_gates --no-build --jobs=2 --verbose (split only to fit a 2 h task), one line at a time (timeout 6000); a gate with no GATE line (or ETIMEDOUT / exit code null) rerun alone at --jobs=1; APSMOOTH alone at --jobs=1 through an untracked run_gates_long.js copy (job.gate.timeout || 1800_000 -> 10800_000; never required, deleted after); verdicts from GATE lines only; no gate or baseline edited
+lines: L1 PILOT,PILOTMATRIX,WS109,TAKEOFF,STOL; L2 ARCHETYPES,ALTIPORT,TAILWHEEL,GLIDE; L3 UNIFY,TOW,ULTRALIGHT,WATERTANK,SEAPLANE; APSMOOTH alone
 
+each gate by shard (its GATE lines):
+L1   PILOT        PASS
+       GATE PILOT: PASS
+       GATE PILOT: PASS
+       GATE PILOT: PASS
+L1   PILOTMATRIX  FAIL
+       GATE PILOTMATRIX: FAIL (12 regressed)
+L1   WS109        PASS
+       GATE WS109: PASS
+       GATE WS109: PASS
+       GATE WS109: PASS
+       GATE WS109: PASS
+L1   TAKEOFF      FAIL
+       GATE TAKEOFF: FAIL
+L1   STOL         PASS
+       GATE STOL: PASS
+L2   ARCHETYPES   NOT RUN YET
+L2   ALTIPORT     NOT RUN YET
+L2   TAILWHEEL    NOT RUN YET
+L2   GLIDE        NOT RUN YET
+L3   UNIFY        NOT RUN YET
+L3   TOW          NOT RUN YET
+L3   ULTRALIGHT   NOT RUN YET
+L3   WATERTANK    NOT RUN YET
+L3   SEAPLANE     NOT RUN YET
+APS  APSMOOTH     NOT RUN YET
 
+red rows on p, word for word:
+  L1 TAKEOFF:
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-(flr-1 m_gates.log not on claude/ci-results-flr-1 yet: no comparison)
+by name against claude/ci-results-flr-1 ci/flr-1/m_gates.log (+ m_apsmooth.log for APSMOOTH), the gates p has a verdict for:
+  red only on p: none
+  red only on m: none
+  red on both: PILOTMATRIX, TAKEOFF
+red rows by name (a row is matched by its text without its [n.ns] / (n.n s) timing):
+  TAKEOFF: p FAIL (1 red rows) | m FAIL (1 red rows)  GATE TAKEOFF: FAIL
+    on both:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+SKIPs: none
 
 part A files: build.log, meta.txt, probe.txt, pushPull_fit.log, pushPull_fit_trace.log, pushPull_nofit.log, shape_fit.json, shape_nofit.json, skymaster_fit.log, skymaster_nofit.log

@@ -1,0 +1,4 @@
+flr-3 part B (HELPER-D for WORKER-2): ref 50670a7e236432e1c773f1a0fc4da7d7ee22c9b5 (claude/pilot-flare-rise-1) checked out in /workspace/wt, HEAD verified, build exit 0 (p_build.log, not committed); every gate id of the 3 lines and APSMOOTH known on the ref (made-up-id check); no p_gates_L1.log on claude/ci-results-flr-3 at 2026-12-24T07:51:48Z, so part B is mine
+L1 main: start 2026-12-24T07:51:53Z
+L1 main: end 2026-12-24T08:27:20Z ===== EXIT 1 2026-12-24T08:27:20Z
+L1: to rerun alone: none
