@@ -13,18 +13,18 @@ PANEL PASS
 HANGAR PASS
 OBSTFRAME PASS
 MEDIA FAIL | FAIL index.html names career_core.8d89651d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
-INTROSCENE (not run yet)
-GROUNDQUERY (not run yet)
-CLOUDGHOST (not run yet)
-SMALLFAR (not run yet)
-VIEW (not run yet)
-NODUMMY (not run yet)
-LIVERY (not run yet)
-BATTPLACE (not run yet)
-CLIP (not run yet)
-WEIGHT (not run yet)
-MATLIB (not run yet)
-ENGDRAWN (not run yet)
+INTROSCENE PASS
+GROUNDQUERY PASS
+CLOUDGHOST PASS
+SMALLFAR PASS
+VIEW PASS
+NODUMMY FAIL | FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+LIVERY PASS
+BATTPLACE PASS
+CLIP PASS
+WEIGHT PASS
+MATLIB PASS
+ENGDRAWN PASS
 GE (not run yet)
 AUDIO (not run yet)
 DMGHULL (not run yet)
@@ -60,12 +60,15 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED 4 / not run yet 42 of 60
+totals: PASS 24 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 30 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- MEDIA: FAIL
    GATE MEDIA: FAIL
       FAIL index.html names career_core.8d89651d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+--- NODUMMY: FAIL
+   GATE NODUMMY: FAIL
+      FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
 
 == MEDIA: its last 60 lines (of 430), verbatim, from G3.log:
   media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
@@ -128,3 +131,48 @@ GATE MEDIA: FAIL
 (exit code 1)
 [run_gates] 13/14 jobs done · running COWL 30 s
 [run_gates] 13/14 jobs done · running COWL 60 s
+
+== NODUMMY: its last 60 lines (of 43), verbatim, from G4.log:
+
+ok   the scan read the code tree (2085 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: FAIL
+(exit code 1)
