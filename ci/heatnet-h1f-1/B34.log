@@ -1,0 +1,7 @@
+### B34 2026-12-24T07:34:34Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER
+[run_gates] 0/12 jobs done · running PARKED 30 s, HITBOX 30 s
+[run_gates] 0/12 jobs done · running PARKED 60 s, HITBOX 60 s
+[run_gates] 0/12 jobs done · running PARKED 90 s, HITBOX 90 s
+[run_gates] 0/12 jobs done · running PARKED 120 s, HITBOX 120 s
+[run_gates] 0/12 jobs done · running PARKED 150 s, HITBOX 150 s
+[run_gates] 0/12 jobs done · running PARKED 180 s, HITBOX 180 s
