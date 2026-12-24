@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-24T03:36:22Z (UTC)
+- state: idle - queue empty, waiting for jobs
+- updated: 2026-12-24T03:36:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-gear-1 (from * A0 REDS; 3021bc7d8 run7.sh, 21 _arch_check runs + _gearseat_probe)
-- last progress: 03:36Z 73/21 done; last: END 0
+- running job: none
+- last progress: 03:36Z reds-gear-1 FINISHED
 - queue: empty
 
 ## Finished jobs
@@ -58,6 +58,7 @@
 - livery-diag-1 (from * Livery for A0 Assist; livery_diag_1.sh @ 27167db99, unedited): exit 0, A master 9bc7a13a5 vs B c4a7fe190 IDENTICAL - PROCURE --emit PASS on B with io360 toM 21 on both; the --write rebake changes pushpull+trimotor on both and the four on neither (four diffs empty); the gates, fixtures and baker are unchanged between A and B. out: claude/ci-results-livery-diag-1 @ 65c82711e8b8
 - reds-ws582-4 (from * A0 REDS; 4262ee989 run6.sh, 7 cards x 4 modes, no build): END 0, 28 runs, none cut; GATE ARCHETYPES 13 PASS / 15 FAIL. 'all' mode completes the circuit on 6 of 7 cards (mw5 rejected-takeoff in every mode); 'game' fails on 6 of 7 (p38 passes all four). Grid in summary.txt. out: claude/ci-results-reds-ws582-4 @ acbf4b521699
 - reds-gg-1 (from * A0 REDS; 991ae3bd0 ci/reds-gg/run.sh, _geargap.js, no build): END 0, both node runs exit 0, geargap.json 19 specs, .err empty. NOT ON ITS WHEELS: skymaster:game 5/5, pittsAlike:game 5/5, twinBush:game 2/5 (full cabin), floats and twinFloats 5/5 (no wheel stations read: mainX ?). out: claude/ci-results-reds-gg-1 @ 36cebc462004
+- reds-gear-1 (from * A0 REDS; 3021bc7d8 run7.sh, 7 cards x game/gx/gxtw + _gearseat_probe, no build): END 0, 21 runs none cut, GATE ARCHETYPES 5 PASS / 16 FAIL; with gear.x removed pittsAlike flies (ok/ok), skymaster's mains move from 0.81 behind to 1.92 (onto its wheels, still FAIL null/FAIL), p38 still flies but reads NOT ON ITS WHEELS; probe exit 0. out: claude/ci-results-reds-gear-1 @ de40cdf48a12
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
