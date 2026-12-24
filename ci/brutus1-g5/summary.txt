@@ -110,12 +110,12 @@ DERIVED on master (master_DERIVED_planes.log)  PASS
     list:58 PC-6 on Wiplines: ok
 
 === card reds on master 9bc7a13a5 ===
-DMGCLUSTERS            card: FAIL | master: (not run on master)
-ENGUNITS               card: FAIL (3) | master: (not run on master)
+DMGCLUSTERS            card: FAIL | master: FAIL
+ENGUNITS               card: FAIL (3) | master: PASS
 ROUNDTRIP              card: FAIL (4) | master: (not run on master)
-FLIGHTQ                card: FAIL (1) | master: (not run on master)
-NODUMMY                card: FAIL | master: (not run on master)
-SKIS                   card: FAIL (3) | master: (not run on master)
+FLIGHTQ                card: FAIL (1) | master: FAIL (1)
+NODUMMY                card: FAIL | master: FAIL
+SKIS                   card: FAIL (3) | master: PASS
 FRAMECOST              card: FAIL (23) | master: (not run on master)
 DMGPAGEW               card: FAIL | master: (not run on master)
-TANKTAIL               card: FAIL | master: (not run on master)
+TANKTAIL               card: FAIL | master: PASS
