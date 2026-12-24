@@ -769,7 +769,20 @@ function makePilot(sim, def, world, opts) {
   // G2450: why `to` is no destination for this aeroplane (a land strip shorter than the sheet's landing run), or null
   const shortOfRun = (from, to) => {
     if (!to || to === from || to.surface === 4 || to.water || !(to.len > 0)) return null;
-    const S = sheetOf(), run = S && S.LDGrun;
+    const S = sheetOf();
+    let run = S && S.LDGrun;
+    // ALTI-UPRUN (brutus-1 SKISARDENT, 24 Dec): AN ALTIPORT IS LANDED UPHILL, AND THE HILL STOPS THE AEROPLANE. The sheet's run is
+    // the flat stop from 1.15 Vs0 (44_machine_sheet: Vtd^2 / 2 aStop + 1 s at Vtd); the PC-6 on its wheel-skis, its sheet at 227 m,
+    // refused Ardent's 210 m at the stand ('not going there', STOPPED at 3 s) - a strip that climbs ~10 % and more along its
+    // landing way. On an altiport (landed one way, landHdg) the stop is the sheet's with the strip's mean climb added to the
+    // deceleration: Vtd^2 / 2 (aStop + g G) + 1 s at Vtd, G = its rise end to end over its length (the user: the pilot lands
+    // an altiport, it does not refuse it). Every other strip, and a level or downhill altiport, as before
+    if (run > to.len && to.altiport && typeof to.landHdg === 'number' && world && typeof world.terrainH === 'function') {
+      const ux = CORE_MATH.cos(to.landHdg), uz = CORE_MATH.sin(to.landHdg), hL = to.len / 2;
+      const G = (world.terrainH(to.x + ux * hL, to.z + uz * hL) - world.terrainH(to.x - ux * hL, to.z - uz * hL)) / to.len;
+      const Vtd = 1.15 * (S.Vs0 || S.Vs || 0), roll = run - Vtd;
+      if (G > 0.03 && Vtd > 0 && roll > 0) run = Vtd * Vtd / (2 * (Vtd * Vtd / (2 * roll) + 9.81 * G)) + Vtd;
+    }
     return run > to.len ? (to.name || to.id) + ' has ' + Math.round(to.len) + ' m of strip for a ' + Math.round(run) + ' m landing run' + (S.TORun > to.len ? ' (and a ' + Math.round(S.TORun) + ' m take-off)' : '') + ' - not going there' : null;
   };
   const landable = (from, to) => {
