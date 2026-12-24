@@ -1,0 +1,1 @@
+sha: 5a54c3182ef38f47547165d4c77caa3cb810a5be (claude/gliders-wip), HEAD 5a54c3182ef38f47547165d4c77caa3cb810a5be checked; throwaway detached worktree; node only, alone in the container
