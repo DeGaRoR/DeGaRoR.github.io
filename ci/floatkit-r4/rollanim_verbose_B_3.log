@@ -1,0 +1,978 @@
+===== node tools/_rollanim_check.js --verbose, B run 3 2026-12-24T09:30:13Z (the gate file direct: run_gates prints a row only when it fails)
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  ok     Cub-alike: the shot plays without throwing
+  ok     Cub-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Cub-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Cub-alike: onDone once at the end
+  ok     Cub-alike: G1035 the craft put back at identity after onDone
+  ok     Cub-alike: the print put back
+  ok     Cub-alike: G1036 rolled the plan's length
+  ok     Cub-alike: G1036 each wheel turned rolled / R (125.3, 125.3, 344.5 rad)
+  ok     Cub-alike: G1036 4-6 s
+  ok     Cub-alike: the props at idle through sim.out.rpm once started
+  ok     Cub-alike: sim.out.rpm put back
+  ok     Cub-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Cub-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Cub-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Cub-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Cub-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Cub-alike: G1064 the aeroplane at rest through the check
+  ok     Cub-alike: G1064 one surface moves at a time
+  ok     Cub-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Cub-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Cub-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Cub-alike: G1039 aimed at the CG at the cut
+         Cub-alike: L 27.6 m (min 19.6), T 6.00 s, v 7.4 m/s, side -1, lag 0, 688 frames
+  ok     Cub-alike: the stand's eye is legal at the stop (works shed)
+  ok     Cub-alike: the eye crosses no wall (works shed)
+  ok     Cub-alike: the stand's eye is legal at the stop (field shed)
+  ok     Air Camper-alike: the shot plays without throwing
+  ok     Air Camper-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Air Camper-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Air Camper-alike: onDone once at the end
+  ok     Air Camper-alike: G1035 the craft put back at identity after onDone
+  ok     Air Camper-alike: the print put back
+  ok     Air Camper-alike: G1036 rolled the plan's length
+  ok     Air Camper-alike: G1036 each wheel turned rolled / R (129.1, 129.1, 258.3 rad)
+  ok     Air Camper-alike: G1036 4-6 s
+  ok     Air Camper-alike: the props at idle through sim.out.rpm once started
+  ok     Air Camper-alike: sim.out.rpm put back
+  ok     Air Camper-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Air Camper-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Air Camper-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Air Camper-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Air Camper-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Air Camper-alike: G1064 the aeroplane at rest through the check
+  ok     Air Camper-alike: G1064 one surface moves at a time
+  ok     Air Camper-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Air Camper-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Air Camper-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Air Camper-alike: G1039 aimed at the CG at the cut
+         Air Camper-alike: L 25.8 m (min 19.8), T 6.00 s, v 6.9 m/s, side -1, lag 0, 688 frames
+  ok     Air Camper-alike: the stand's eye is legal at the stop (works shed)
+  ok     Air Camper-alike: the eye crosses no wall (works shed)
+  ok     Air Camper-alike: the stand's eye is legal at the stop (field shed)
+  ok     Tiger Moth-alike: the shot plays without throwing
+  ok     Tiger Moth-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Tiger Moth-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Tiger Moth-alike: onDone once at the end
+  ok     Tiger Moth-alike: G1035 the craft put back at identity after onDone
+  ok     Tiger Moth-alike: the print put back
+  ok     Tiger Moth-alike: G1036 rolled the plan's length
+  ok     Tiger Moth-alike: G1036 each wheel turned rolled / R (127.8, 127.8, 255.6 rad)
+  ok     Tiger Moth-alike: G1036 4-6 s
+  ok     Tiger Moth-alike: the props at idle through sim.out.rpm once started
+  ok     Tiger Moth-alike: sim.out.rpm put back
+  ok     Tiger Moth-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Tiger Moth-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Tiger Moth-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Tiger Moth-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Tiger Moth-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Tiger Moth-alike: G1064 the aeroplane at rest through the check
+  ok     Tiger Moth-alike: G1064 one surface moves at a time
+  ok     Tiger Moth-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Tiger Moth-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Tiger Moth-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Tiger Moth-alike: G1039 aimed at the CG at the cut
+         Tiger Moth-alike: L 25.6 m (min 19.6), T 6.00 s, v 6.8 m/s, side -1, lag 0, 688 frames
+  ok     Tiger Moth-alike: the stand's eye is legal at the stop (works shed)
+  ok     Tiger Moth-alike: the eye crosses no wall (works shed)
+  ok     Tiger Moth-alike: the stand's eye is legal at the stop (field shed)
+  ok     Stearman-alike: the shot plays without throwing
+  ok     Stearman-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Stearman-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Stearman-alike: onDone once at the end
+  ok     Stearman-alike: G1035 the craft put back at identity after onDone
+  ok     Stearman-alike: the print put back
+  ok     Stearman-alike: G1036 rolled the plan's length
+  ok     Stearman-alike: G1036 each wheel turned rolled / R (134.7, 134.7, 269.4 rad)
+  ok     Stearman-alike: G1036 4-6 s
+  ok     Stearman-alike: the props at idle through sim.out.rpm once started
+  ok     Stearman-alike: sim.out.rpm put back
+  ok     Stearman-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Stearman-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Stearman-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Stearman-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Stearman-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Stearman-alike: G1064 the aeroplane at rest through the check
+  ok     Stearman-alike: G1064 one surface moves at a time
+  ok     Stearman-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Stearman-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Stearman-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Stearman-alike: G1039 aimed at the CG at the cut
+         Stearman-alike: L 26.9 m (min 19.9), T 6.00 s, v 7.2 m/s, side -1, lag 0, 688 frames
+  ok     Stearman-alike: the stand's eye is legal at the stop (works shed)
+  ok     Stearman-alike: the eye crosses no wall (works shed)
+  ok     Stearman-alike: the stand's eye is legal at the stop (field shed)
+  ok     Camel-alike: the shot plays without throwing
+  ok     Camel-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Camel-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Camel-alike: onDone once at the end
+  ok     Camel-alike: G1035 the craft put back at identity after onDone
+  ok     Camel-alike: the print put back
+  ok     Camel-alike: G1036 rolled the plan's length
+  ok     Camel-alike: G1036 each wheel turned rolled / R (127.8, 127.8, 255.6 rad)
+  ok     Camel-alike: G1036 4-6 s
+  ok     Camel-alike: the props at idle through sim.out.rpm once started
+  ok     Camel-alike: sim.out.rpm put back
+  ok     Camel-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Camel-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Camel-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Camel-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Camel-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Camel-alike: G1064 the aeroplane at rest through the check
+  ok     Camel-alike: G1064 one surface moves at a time
+  ok     Camel-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Camel-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Camel-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Camel-alike: G1039 aimed at the CG at the cut
+         Camel-alike: L 25.6 m (min 19.6), T 6.00 s, v 6.8 m/s, side -1, lag 0, 688 frames
+  ok     Camel-alike: the stand's eye is legal at the stop (works shed)
+  ok     Camel-alike: the eye crosses no wall (works shed)
+  ok     Camel-alike: the stand's eye is legal at the stop (field shed)
+  ok     aerobatic biplane: the shot plays without throwing
+  ok     aerobatic biplane: G1035 the whole aeroplane ends past the door plane
+  ok     aerobatic biplane: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     aerobatic biplane: onDone once at the end
+  ok     aerobatic biplane: G1035 the craft put back at identity after onDone
+  ok     aerobatic biplane: the print put back
+  ok     aerobatic biplane: G1036 rolled the plan's length
+  ok     aerobatic biplane: G1036 each wheel turned rolled / R (93.3, 93.3, 186.6 rad)
+  ok     aerobatic biplane: G1036 4-6 s
+  ok     aerobatic biplane: the props at idle through sim.out.rpm once started
+  ok     aerobatic biplane: sim.out.rpm put back
+  ok     aerobatic biplane: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     aerobatic biplane: G1064 the check first, then the roll (199 check frames, 360 roll frames)
+  ok     aerobatic biplane: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     aerobatic biplane: G1064 the check lasts 3.30 s (brisk), the shot 11.38 s
+  ok     aerobatic biplane: G1064 the roll starts when the check ends (3.32 s)
+  ok     aerobatic biplane: G1064 the aeroplane at rest through the check
+  ok     aerobatic biplane: G1064 one surface moves at a time
+  ok     aerobatic biplane: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     aerobatic biplane: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     aerobatic biplane: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     aerobatic biplane: G1039 aimed at the CG at the cut
+         aerobatic biplane: L 18.7 m (min 18.7), T 5.98 s, v 5.0 m/s, side -1, lag 0, 686 frames
+  ok     aerobatic biplane: the stand's eye is legal at the stop (works shed)
+  ok     aerobatic biplane: the eye crosses no wall (works shed)
+  ok     aerobatic biplane: the stand's eye is legal at the stop (field shed)
+  ok     sesquiplane: the shot plays without throwing
+  ok     sesquiplane: G1035 the whole aeroplane ends past the door plane
+  ok     sesquiplane: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     sesquiplane: onDone once at the end
+  ok     sesquiplane: G1035 the craft put back at identity after onDone
+  ok     sesquiplane: the print put back
+  ok     sesquiplane: G1036 rolled the plan's length
+  ok     sesquiplane: G1036 each wheel turned rolled / R (139.5, 139.5, 279.0 rad)
+  ok     sesquiplane: G1036 4-6 s
+  ok     sesquiplane: the props at idle through sim.out.rpm once started
+  ok     sesquiplane: sim.out.rpm put back
+  ok     sesquiplane: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     sesquiplane: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     sesquiplane: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     sesquiplane: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     sesquiplane: G1064 the roll starts when the check ends (3.32 s)
+  ok     sesquiplane: G1064 the aeroplane at rest through the check
+  ok     sesquiplane: G1064 one surface moves at a time
+  ok     sesquiplane: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     sesquiplane: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     sesquiplane: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     sesquiplane: G1039 aimed at the CG at the cut
+         sesquiplane: L 27.9 m (min 19.9), T 6.00 s, v 7.4 m/s, side -1, lag 0, 688 frames
+  ok     sesquiplane: the stand's eye is legal at the stop (works shed)
+  ok     sesquiplane: the eye crosses no wall (works shed)
+  ok     sesquiplane: the stand's eye is legal at the stop (field shed)
+  ok     Jodel-alike: the shot plays without throwing
+  ok     Jodel-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Jodel-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Jodel-alike: onDone once at the end
+  ok     Jodel-alike: G1035 the craft put back at identity after onDone
+  ok     Jodel-alike: the print put back
+  ok     Jodel-alike: G1036 rolled the plan's length
+  ok     Jodel-alike: G1036 each wheel turned rolled / R (124.7, 124.7, 356.3 rad)
+  ok     Jodel-alike: G1036 4-6 s
+  ok     Jodel-alike: the props at idle through sim.out.rpm once started
+  ok     Jodel-alike: sim.out.rpm put back
+  ok     Jodel-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Jodel-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Jodel-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Jodel-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Jodel-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Jodel-alike: G1064 the aeroplane at rest through the check
+  ok     Jodel-alike: G1064 one surface moves at a time
+  ok     Jodel-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Jodel-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Jodel-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Jodel-alike: G1039 aimed at the CG at the cut
+         Jodel-alike: L 24.9 m (min 18.9), T 6.00 s, v 6.7 m/s, side -1, lag 0, 688 frames
+  ok     Jodel-alike: the stand's eye is legal at the stop (works shed)
+  ok     Jodel-alike: the eye crosses no wall (works shed)
+  ok     Jodel-alike: the stand's eye is legal at the stop (field shed)
+  ok     C172-alike: the shot plays without throwing
+  ok     C172-alike: G1035 the whole aeroplane ends past the door plane
+  ok     C172-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     C172-alike: onDone once at the end
+  ok     C172-alike: G1035 the craft put back at identity after onDone
+  ok     C172-alike: the print put back
+  ok     C172-alike: G1036 rolled the plan's length
+  ok     C172-alike: G1036 each wheel turned rolled / R (151.8, 151.8, 200.6 rad)
+  ok     C172-alike: G1036 4-6 s
+  ok     C172-alike: the props at idle through sim.out.rpm once started
+  ok     C172-alike: sim.out.rpm put back
+  ok     C172-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     C172-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     C172-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     C172-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     C172-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     C172-alike: G1064 the aeroplane at rest through the check
+  ok     C172-alike: G1064 one surface moves at a time
+  ok     C172-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     C172-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     C172-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     C172-alike: G1039 aimed at the CG at the cut
+         C172-alike: L 28.1 m (min 20.1), T 6.00 s, v 7.5 m/s, side -1, lag 0, 688 frames
+  ok     C172-alike: the stand's eye is legal at the stop (works shed)
+  ok     C172-alike: the eye crosses no wall (works shed)
+  ok     C172-alike: the stand's eye is legal at the stop (field shed)
+  ok     Chinook-alike: the shot plays without throwing
+  ok     Chinook-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Chinook-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Chinook-alike: onDone once at the end
+  ok     Chinook-alike: G1035 the craft put back at identity after onDone
+  ok     Chinook-alike: the print put back
+  ok     Chinook-alike: G1036 rolled the plan's length
+  ok     Chinook-alike: G1036 each wheel turned rolled / R (190.1, 190.1, 407.3 rad)
+  ok     Chinook-alike: G1036 4-6 s
+  ok     Chinook-alike: the props at idle through sim.out.rpm once started
+  ok     Chinook-alike: sim.out.rpm put back
+  ok     Chinook-alike: G1715 the start first (35 frames, 0.60 s), the aeroplane at rest
+  ok     Chinook-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Chinook-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Chinook-alike: G1064 the check lasts 3.30 s (brisk), the shot 9.90 s
+  ok     Chinook-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Chinook-alike: G1064 the aeroplane at rest through the check
+  ok     Chinook-alike: G1064 one surface moves at a time
+  ok     Chinook-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Chinook-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Chinook-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Chinook-alike: G1039 aimed at the CG at the cut
+         Chinook-alike: L 28.5 m (min 19.5), T 6.00 s, v 7.6 m/s, side -1, lag 0.35, 597 frames
+  ok     Chinook-alike: the stand's eye is legal at the stop (works shed)
+  ok     Chinook-alike: the eye crosses no wall (works shed)
+  ok     Chinook-alike: the stand's eye is legal at the stop (field shed)
+  ok     Caravan-alike: the shot plays without throwing
+  ok     Caravan-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Caravan-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Caravan-alike: onDone once at the end
+  ok     Caravan-alike: G1035 the craft put back at identity after onDone
+  ok     Caravan-alike: the print put back
+  ok     Caravan-alike: G1036 rolled the plan's length
+  ok     Caravan-alike: G1036 each wheel turned rolled / R (158.3, 158.3, 316.6 rad)
+  ok     Caravan-alike: G1036 4-6 s
+  ok     Caravan-alike: the props at idle through sim.out.rpm once started
+  ok     Caravan-alike: sim.out.rpm put back
+  ok     Caravan-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Caravan-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Caravan-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Caravan-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Caravan-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Caravan-alike: G1064 the aeroplane at rest through the check
+  ok     Caravan-alike: G1064 one surface moves at a time
+  ok     Caravan-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Caravan-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Caravan-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Caravan-alike: G1039 aimed at the CG at the cut
+         Caravan-alike: L 31.7 m (min 20.7), T 6.00 s, v 8.5 m/s, side -1, lag 0, 688 frames
+  ok     Caravan-alike: the stand's eye is legal at the stop (works shed)
+  ok     Caravan-alike: the eye crosses no wall (works shed)
+  ok     Caravan-alike: the stand's eye is legal at the stop (field shed)
+  ok     RV-alike: the shot plays without throwing
+  ok     RV-alike: G1035 the whole aeroplane ends past the door plane
+  ok     RV-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     RV-alike: onDone once at the end
+  ok     RV-alike: G1035 the craft put back at identity after onDone
+  ok     RV-alike: the print put back
+  ok     RV-alike: G1036 rolled the plan's length
+  ok     RV-alike: G1036 each wheel turned rolled / R (133.4, 133.4, 266.8 rad)
+  ok     RV-alike: G1036 4-6 s
+  ok     RV-alike: the props at idle through sim.out.rpm once started
+  ok     RV-alike: sim.out.rpm put back
+  ok     RV-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     RV-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     RV-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     RV-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     RV-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     RV-alike: G1064 the aeroplane at rest through the check
+  ok     RV-alike: G1064 one surface moves at a time
+  ok     RV-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     RV-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     RV-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     RV-alike: G1039 aimed at the CG at the cut
+         RV-alike: L 26.7 m (min 19.7), T 6.00 s, v 7.1 m/s, side -1, lag 0, 688 frames
+  ok     RV-alike: the stand's eye is legal at the stop (works shed)
+  ok     RV-alike: the eye crosses no wall (works shed)
+  ok     RV-alike: the stand's eye is legal at the stop (field shed)
+  ok     Savannah-alike: the shot plays without throwing
+  ok     Savannah-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Savannah-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Savannah-alike: onDone once at the end
+  ok     Savannah-alike: G1035 the craft put back at identity after onDone
+  ok     Savannah-alike: the print put back
+  ok     Savannah-alike: G1036 rolled the plan's length
+  ok     Savannah-alike: G1036 each wheel turned rolled / R (133.4, 133.4, 266.8 rad)
+  ok     Savannah-alike: G1036 4-6 s
+  ok     Savannah-alike: the props at idle through sim.out.rpm once started
+  ok     Savannah-alike: sim.out.rpm put back
+  ok     Savannah-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Savannah-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Savannah-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Savannah-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Savannah-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Savannah-alike: G1064 the aeroplane at rest through the check
+  ok     Savannah-alike: G1064 one surface moves at a time
+  ok     Savannah-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Savannah-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Savannah-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Savannah-alike: G1039 aimed at the CG at the cut
+         Savannah-alike: L 26.7 m (min 19.7), T 6.00 s, v 7.1 m/s, side -1, lag 0, 688 frames
+  ok     Savannah-alike: the stand's eye is legal at the stop (works shed)
+  ok     Savannah-alike: the eye crosses no wall (works shed)
+  ok     Savannah-alike: the stand's eye is legal at the stop (field shed)
+  ok     Single-seat ultralight: the shot plays without throwing
+  ok     Single-seat ultralight: G1035 the whole aeroplane ends past the door plane
+  ok     Single-seat ultralight: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Single-seat ultralight: onDone once at the end
+  ok     Single-seat ultralight: G1035 the craft put back at identity after onDone
+  ok     Single-seat ultralight: the print put back
+  ok     Single-seat ultralight: G1036 rolled the plan's length
+  ok     Single-seat ultralight: G1036 each wheel turned rolled / R (133.4, 133.4, 266.8 rad)
+  ok     Single-seat ultralight: G1036 4-6 s
+  ok     Single-seat ultralight: the props at idle through sim.out.rpm once started
+  ok     Single-seat ultralight: sim.out.rpm put back
+  ok     Single-seat ultralight: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Single-seat ultralight: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Single-seat ultralight: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Single-seat ultralight: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Single-seat ultralight: G1064 the roll starts when the check ends (3.32 s)
+  ok     Single-seat ultralight: G1064 the aeroplane at rest through the check
+  ok     Single-seat ultralight: G1064 one surface moves at a time
+  ok     Single-seat ultralight: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Single-seat ultralight: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Single-seat ultralight: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Single-seat ultralight: G1039 aimed at the CG at the cut
+         Single-seat ultralight: L 26.7 m (min 19.7), T 6.00 s, v 7.1 m/s, side -1, lag 0, 688 frames
+  ok     Single-seat ultralight: the stand's eye is legal at the stop (works shed)
+  ok     Single-seat ultralight: the eye crosses no wall (works shed)
+  ok     Single-seat ultralight: the stand's eye is legal at the stop (field shed)
+  ok     Twin-582 floatplane: no wheel (floats) -> skipped cleanly, onDone once
+  ok     Twin-582 floatplane: nothing left playing
+  ok     Pod-and-boom pusher: the shot plays without throwing
+  ok     Pod-and-boom pusher: G1035 the whole aeroplane ends past the door plane
+  ok     Pod-and-boom pusher: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Pod-and-boom pusher: onDone once at the end
+  ok     Pod-and-boom pusher: G1035 the craft put back at identity after onDone
+  ok     Pod-and-boom pusher: the print put back
+  ok     Pod-and-boom pusher: G1036 rolled the plan's length
+  ok     Pod-and-boom pusher: G1036 each wheel turned rolled / R (133.3, 133.3, 266.5 rad)
+  ok     Pod-and-boom pusher: G1036 4-6 s
+  ok     Pod-and-boom pusher: the props at idle through sim.out.rpm once started
+  ok     Pod-and-boom pusher: sim.out.rpm put back
+  ok     Pod-and-boom pusher: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Pod-and-boom pusher: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Pod-and-boom pusher: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Pod-and-boom pusher: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Pod-and-boom pusher: G1064 the roll starts when the check ends (3.32 s)
+  ok     Pod-and-boom pusher: G1064 the aeroplane at rest through the check
+  ok     Pod-and-boom pusher: G1064 one surface moves at a time
+  ok     Pod-and-boom pusher: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Pod-and-boom pusher: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Pod-and-boom pusher: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Pod-and-boom pusher: G1039 aimed at the CG at the cut
+         Pod-and-boom pusher: L 26.7 m (min 19.7), T 6.00 s, v 7.1 m/s, side -1, lag 0, 688 frames
+  ok     Pod-and-boom pusher: the stand's eye is legal at the stop (works shed)
+  ok     Pod-and-boom pusher: the eye crosses no wall (works shed)
+  ok     Pod-and-boom pusher: the stand's eye is legal at the stop (field shed)
+  ok     Motorglider: the shot plays without throwing
+  ok     Motorglider: G1035 the whole aeroplane ends past the door plane
+  ok     Motorglider: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Motorglider: onDone once at the end
+  ok     Motorglider: G1035 the craft put back at identity after onDone
+  ok     Motorglider: the print put back
+  ok     Motorglider: G1036 rolled the plan's length
+  ok     Motorglider: G1036 each wheel turned rolled / R (156.5, 156.5, 313.1 rad)
+  ok     Motorglider: G1036 4-6 s
+  ok     Motorglider: the props at idle through sim.out.rpm once started
+  ok     Motorglider: sim.out.rpm put back
+  ok     Motorglider: G1715 the start first (50 frames, 0.85 s), the aeroplane at rest
+  ok     Motorglider: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Motorglider: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Motorglider: G1064 the check lasts 3.30 s (brisk), the shot 10.15 s
+  ok     Motorglider: G1064 the roll starts when the check ends (3.32 s)
+  ok     Motorglider: G1064 the aeroplane at rest through the check
+  ok     Motorglider: G1064 one surface moves at a time
+  ok     Motorglider: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Motorglider: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Motorglider: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Motorglider: G1039 aimed at the CG at the cut
+         Motorglider: L 31.3 m (min 19.3), T 6.00 s, v 8.4 m/s, side -1, lag 0, 612 frames
+  ok     Motorglider: the stand's eye is legal at the stop (works shed)
+  ok     Motorglider: the eye crosses no wall (works shed)
+  ok     Motorglider: the stand's eye is legal at the stop (field shed)
+  ok     Radial tourer: the shot plays without throwing
+  ok     Radial tourer: G1035 the whole aeroplane ends past the door plane
+  ok     Radial tourer: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Radial tourer: onDone once at the end
+  ok     Radial tourer: G1035 the craft put back at identity after onDone
+  ok     Radial tourer: the print put back
+  ok     Radial tourer: G1036 rolled the plan's length
+  ok     Radial tourer: G1036 each wheel turned rolled / R (140.4, 140.4, 280.9 rad)
+  ok     Radial tourer: G1036 4-6 s
+  ok     Radial tourer: the props at idle through sim.out.rpm once started
+  ok     Radial tourer: sim.out.rpm put back
+  ok     Radial tourer: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Radial tourer: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Radial tourer: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Radial tourer: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Radial tourer: G1064 the roll starts when the check ends (3.32 s)
+  ok     Radial tourer: G1064 the aeroplane at rest through the check
+  ok     Radial tourer: G1064 one surface moves at a time
+  ok     Radial tourer: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Radial tourer: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Radial tourer: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Radial tourer: G1039 aimed at the CG at the cut
+         Radial tourer: L 28.1 m (min 20.1), T 6.00 s, v 7.5 m/s, side -1, lag 0, 688 frames
+  ok     Radial tourer: the stand's eye is legal at the stop (works shed)
+  ok     Radial tourer: the eye crosses no wall (works shed)
+  ok     Radial tourer: the stand's eye is legal at the stop (field shed)
+  ok     Electric trainer: the shot plays without throwing
+  ok     Electric trainer: G1035 the whole aeroplane ends past the door plane
+  ok     Electric trainer: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Electric trainer: onDone once at the end
+  ok     Electric trainer: G1035 the craft put back at identity after onDone
+  ok     Electric trainer: the print put back
+  ok     Electric trainer: G1036 rolled the plan's length
+  ok     Electric trainer: G1036 each wheel turned rolled / R (127.8, 127.8, 255.5 rad)
+  ok     Electric trainer: G1036 4-6 s
+  ok     Electric trainer: the props at idle through sim.out.rpm once started
+  ok     Electric trainer: sim.out.rpm put back
+  ok     Electric trainer: G1715 the start first (50 frames, 0.85 s), the aeroplane at rest
+  ok     Electric trainer: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Electric trainer: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Electric trainer: G1064 the check lasts 3.30 s (brisk), the shot 10.15 s
+  ok     Electric trainer: G1064 the roll starts when the check ends (3.32 s)
+  ok     Electric trainer: G1064 the aeroplane at rest through the check
+  ok     Electric trainer: G1064 one surface moves at a time
+  ok     Electric trainer: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Electric trainer: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Electric trainer: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Electric trainer: G1039 aimed at the CG at the cut
+         Electric trainer: L 25.6 m (min 19.6), T 6.00 s, v 6.8 m/s, side -1, lag 0, 612 frames
+  ok     Electric trainer: the stand's eye is legal at the stop (works shed)
+  ok     Electric trainer: the eye crosses no wall (works shed)
+  ok     Electric trainer: the stand's eye is legal at the stop (field shed)
+  ok     T-tail tourer: the shot plays without throwing
+  ok     T-tail tourer: G1035 the whole aeroplane ends past the door plane
+  ok     T-tail tourer: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     T-tail tourer: onDone once at the end
+  ok     T-tail tourer: G1035 the craft put back at identity after onDone
+  ok     T-tail tourer: the print put back
+  ok     T-tail tourer: G1036 rolled the plan's length
+  ok     T-tail tourer: G1036 each wheel turned rolled / R (139.2, 139.2, 278.5 rad)
+  ok     T-tail tourer: G1036 4-6 s
+  ok     T-tail tourer: the props at idle through sim.out.rpm once started
+  ok     T-tail tourer: sim.out.rpm put back
+  ok     T-tail tourer: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     T-tail tourer: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     T-tail tourer: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     T-tail tourer: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     T-tail tourer: G1064 the roll starts when the check ends (3.32 s)
+  ok     T-tail tourer: G1064 the aeroplane at rest through the check
+  ok     T-tail tourer: G1064 one surface moves at a time
+  ok     T-tail tourer: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     T-tail tourer: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     T-tail tourer: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     T-tail tourer: G1039 aimed at the CG at the cut
+         T-tail tourer: L 27.8 m (min 19.8), T 6.00 s, v 7.4 m/s, side -1, lag 0, 688 frames
+  ok     T-tail tourer: the stand's eye is legal at the stop (works shed)
+  ok     T-tail tourer: the eye crosses no wall (works shed)
+  ok     T-tail tourer: the stand's eye is legal at the stop (field shed)
+  ok     V-tail tourer: the shot plays without throwing
+  ok     V-tail tourer: G1035 the whole aeroplane ends past the door plane
+  ok     V-tail tourer: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     V-tail tourer: onDone once at the end
+  ok     V-tail tourer: G1035 the craft put back at identity after onDone
+  ok     V-tail tourer: the print put back
+  ok     V-tail tourer: G1036 rolled the plan's length
+  ok     V-tail tourer: G1036 each wheel turned rolled / R (139.3, 139.3, 278.6 rad)
+  ok     V-tail tourer: G1036 4-6 s
+  ok     V-tail tourer: the props at idle through sim.out.rpm once started
+  ok     V-tail tourer: sim.out.rpm put back
+  ok     V-tail tourer: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     V-tail tourer: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     V-tail tourer: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     V-tail tourer: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     V-tail tourer: G1064 the roll starts when the check ends (3.32 s)
+  ok     V-tail tourer: G1064 the aeroplane at rest through the check
+  ok     V-tail tourer: G1064 one surface moves at a time
+  ok     V-tail tourer: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     V-tail tourer: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     V-tail tourer: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     V-tail tourer: G1039 aimed at the CG at the cut
+         V-tail tourer: L 27.9 m (min 19.9), T 6.00 s, v 7.4 m/s, side -1, lag 0, 688 frames
+  ok     V-tail tourer: the stand's eye is legal at the stop (works shed)
+  ok     V-tail tourer: the eye crosses no wall (works shed)
+  ok     V-tail tourer: the stand's eye is legal at the stop (field shed)
+  ok     Whittaker-alike: the shot plays without throwing
+  ok     Whittaker-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Whittaker-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Whittaker-alike: onDone once at the end
+  ok     Whittaker-alike: G1035 the craft put back at identity after onDone
+  ok     Whittaker-alike: the print put back
+  ok     Whittaker-alike: G1036 rolled the plan's length
+  ok     Whittaker-alike: G1036 each wheel turned rolled / R (132.8, 132.8, 265.5 rad)
+  ok     Whittaker-alike: G1036 4-6 s
+  ok     Whittaker-alike: the props at idle through sim.out.rpm once started
+  ok     Whittaker-alike: sim.out.rpm put back
+  ok     Whittaker-alike: G1715 the start first (35 frames, 0.60 s), the aeroplane at rest
+  ok     Whittaker-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Whittaker-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Whittaker-alike: G1064 the check lasts 3.30 s (brisk), the shot 9.90 s
+  ok     Whittaker-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Whittaker-alike: G1064 the aeroplane at rest through the check
+  ok     Whittaker-alike: G1064 one surface moves at a time
+  ok     Whittaker-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Whittaker-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Whittaker-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Whittaker-alike: G1039 aimed at the CG at the cut
+         Whittaker-alike: L 26.6 m (min 19.6), T 6.00 s, v 7.1 m/s, side -1, lag 0, 597 frames
+  ok     Whittaker-alike: the stand's eye is legal at the stop (works shed)
+  ok     Whittaker-alike: the eye crosses no wall (works shed)
+  ok     Whittaker-alike: the stand's eye is legal at the stop (field shed)
+  ok     Archaeopteryx-alike: the shot plays without throwing
+  ok     Archaeopteryx-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Archaeopteryx-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Archaeopteryx-alike: onDone once at the end
+  ok     Archaeopteryx-alike: G1035 the craft put back at identity after onDone
+  ok     Archaeopteryx-alike: the print put back
+  ok     Archaeopteryx-alike: G1036 rolled the plan's length
+  ok     Archaeopteryx-alike: G1036 each wheel turned rolled / R (152.5, 305.1 rad)
+  ok     Archaeopteryx-alike: G1036 4-6 s
+  ok     Archaeopteryx-alike: the props at idle through sim.out.rpm once started
+  ok     Archaeopteryx-alike: sim.out.rpm put back
+  ok     Archaeopteryx-alike: G1715 the start first (50 frames, 0.85 s), the aeroplane at rest
+  ok     Archaeopteryx-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Archaeopteryx-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Archaeopteryx-alike: G1064 the check lasts 3.30 s (brisk), the shot 10.15 s
+  ok     Archaeopteryx-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Archaeopteryx-alike: G1064 the aeroplane at rest through the check
+  ok     Archaeopteryx-alike: G1064 one surface moves at a time
+  ok     Archaeopteryx-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Archaeopteryx-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Archaeopteryx-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Archaeopteryx-alike: G1039 aimed at the CG at the cut
+         Archaeopteryx-alike: L 30.5 m (min 18.5), T 6.00 s, v 8.1 m/s, side -1, lag 0, 612 frames
+  ok     Archaeopteryx-alike: the stand's eye is legal at the stop (works shed)
+  ok     Archaeopteryx-alike: the eye crosses no wall (works shed)
+  ok     Archaeopteryx-alike: the stand's eye is legal at the stop (field shed)
+  ok     LS4-alike: the shot plays without throwing
+  ok     LS4-alike: G1035 the whole aeroplane ends past the door plane
+  ok     LS4-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     LS4-alike: onDone once at the end
+  ok     LS4-alike: G1035 the craft put back at identity after onDone
+  ok     LS4-alike: the print put back
+  ok     LS4-alike: G1036 rolled the plan's length
+  ok     LS4-alike: G1036 each wheel turned rolled / R (172.3, 172.3, 344.6 rad)
+  ok     LS4-alike: G1036 4-6 s
+  ok     LS4-alike: the props at idle through sim.out.rpm once started
+  ok     LS4-alike: sim.out.rpm put back
+  ok     LS4-alike: G1715 the start first (50 frames, 0.85 s), the aeroplane at rest
+  ok     LS4-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     LS4-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     LS4-alike: G1064 the check lasts 3.30 s (brisk), the shot 10.15 s
+  ok     LS4-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     LS4-alike: G1064 the aeroplane at rest through the check
+  ok     LS4-alike: G1064 one surface moves at a time
+  ok     LS4-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     LS4-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     LS4-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     LS4-alike: G1039 aimed at the CG at the cut
+         LS4-alike: L 34.5 m (min 19.5), T 6.00 s, v 9.2 m/s, side -1, lag 0, 612 frames
+  ok     LS4-alike: the stand's eye is legal at the stop (works shed)
+  ok     LS4-alike: the eye crosses no wall (works shed)
+  ok     LS4-alike: the stand's eye is legal at the stop (field shed)
+  ok     DA62-alike: the shot plays without throwing
+  ok     DA62-alike: G1035 the whole aeroplane ends past the door plane
+  ok     DA62-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     DA62-alike: onDone once at the end
+  ok     DA62-alike: G1035 the craft put back at identity after onDone
+  ok     DA62-alike: the print put back
+  ok     DA62-alike: G1036 rolled the plan's length
+  ok     DA62-alike: G1036 each wheel turned rolled / R (160.3, 160.3, 320.6 rad)
+  ok     DA62-alike: G1036 4-6 s
+  ok     DA62-alike: the props at idle through sim.out.rpm once started
+  ok     DA62-alike: sim.out.rpm put back
+  ok     DA62-alike: G1715 the start first (258 frames, 4.30 s), the aeroplane at rest
+  ok     DA62-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     DA62-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     DA62-alike: G1064 the check lasts 3.30 s (brisk), the shot 13.60 s
+  ok     DA62-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     DA62-alike: G1064 the aeroplane at rest through the check
+  ok     DA62-alike: G1064 one surface moves at a time
+  ok     DA62-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     DA62-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     DA62-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     DA62-alike: G1039 aimed at the CG at the cut
+         DA62-alike: L 32.1 m (min 20.1), T 6.00 s, v 8.6 m/s, side -1, lag 0, 820 frames
+  ok     DA62-alike: the stand's eye is legal at the stop (works shed)
+  ok     DA62-alike: the eye crosses no wall (works shed)
+  ok     DA62-alike: the stand's eye is legal at the stop (field shed)
+  ok     Twin bush hauler: the shot plays without throwing
+  ok     Twin bush hauler: G1035 the whole aeroplane ends past the door plane
+  ok     Twin bush hauler: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Twin bush hauler: onDone once at the end
+  ok     Twin bush hauler: G1035 the craft put back at identity after onDone
+  ok     Twin bush hauler: the print put back
+  ok     Twin bush hauler: G1036 rolled the plan's length
+  ok     Twin bush hauler: G1036 each wheel turned rolled / R (175.6, 175.6, 351.1 rad)
+  ok     Twin bush hauler: G1036 4-6 s
+  ok     Twin bush hauler: the props at idle through sim.out.rpm once started
+  ok     Twin bush hauler: sim.out.rpm put back
+  ok     Twin bush hauler: G1715 the start first (258 frames, 4.30 s), the aeroplane at rest
+  ok     Twin bush hauler: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Twin bush hauler: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Twin bush hauler: G1064 the check lasts 3.30 s (brisk), the shot 13.60 s
+  ok     Twin bush hauler: G1064 the roll starts when the check ends (3.32 s)
+  ok     Twin bush hauler: G1064 the aeroplane at rest through the check
+  ok     Twin bush hauler: G1064 one surface moves at a time
+  ok     Twin bush hauler: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Twin bush hauler: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Twin bush hauler: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Twin bush hauler: G1039 aimed at the CG at the cut
+         Twin bush hauler: L 35.1 m (min 21.1), T 6.00 s, v 9.4 m/s, side -1, lag 0, 820 frames
+  ok     Twin bush hauler: the stand's eye is legal at the stop (works shed)
+  ok     Twin bush hauler: the eye crosses no wall (works shed)
+  ok     Twin bush hauler: the stand's eye is legal at the stop (field shed)
+  ok     Skymaster-alike: the shot plays without throwing
+  ok     Skymaster-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Skymaster-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Skymaster-alike: onDone once at the end
+  ok     Skymaster-alike: G1035 the craft put back at identity after onDone
+  ok     Skymaster-alike: the print put back
+  ok     Skymaster-alike: G1036 rolled the plan's length
+  ok     Skymaster-alike: G1036 each wheel turned rolled / R (145.9, 145.9, 291.8 rad)
+  ok     Skymaster-alike: G1036 4-6 s
+  ok     Skymaster-alike: the props at idle through sim.out.rpm once started
+  ok     Skymaster-alike: sim.out.rpm put back
+  ok     Skymaster-alike: G1715 the start first (258 frames, 4.30 s), the aeroplane at rest
+  ok     Skymaster-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Skymaster-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Skymaster-alike: G1064 the check lasts 3.30 s (brisk), the shot 13.60 s
+  ok     Skymaster-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Skymaster-alike: G1064 the aeroplane at rest through the check
+  ok     Skymaster-alike: G1064 one surface moves at a time
+  ok     Skymaster-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Skymaster-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Skymaster-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Skymaster-alike: G1039 aimed at the CG at the cut
+         Skymaster-alike: L 29.2 m (min 20.2), T 6.00 s, v 7.8 m/s, side -1, lag 0, 820 frames
+  ok     Skymaster-alike: the stand's eye is legal at the stop (works shed)
+  ok     Skymaster-alike: the eye crosses no wall (works shed)
+  ok     Skymaster-alike: the stand's eye is legal at the stop (field shed)
+  ok     P-38-alike: the shot plays without throwing
+  ok     P-38-alike: G1035 the whole aeroplane ends past the door plane
+  ok     P-38-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     P-38-alike: onDone once at the end
+  ok     P-38-alike: G1035 the craft put back at identity after onDone
+  ok     P-38-alike: the print put back
+  ok     P-38-alike: G1036 rolled the plan's length
+  ok     P-38-alike: G1036 each wheel turned rolled / R (142.9, 142.9, 285.9 rad)
+  ok     P-38-alike: G1036 4-6 s
+  ok     P-38-alike: the props at idle through sim.out.rpm once started
+  ok     P-38-alike: sim.out.rpm put back
+  ok     P-38-alike: G1715 the start first (258 frames, 4.30 s), the aeroplane at rest
+  ok     P-38-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     P-38-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     P-38-alike: G1064 the check lasts 3.30 s (brisk), the shot 13.60 s
+  ok     P-38-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     P-38-alike: G1064 the aeroplane at rest through the check
+  ok     P-38-alike: G1064 one surface moves at a time
+  ok     P-38-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     P-38-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     P-38-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     P-38-alike: G1039 aimed at the CG at the cut
+         P-38-alike: L 28.6 m (min 19.6), T 6.00 s, v 7.6 m/s, side -1, lag 0, 820 frames
+  ok     P-38-alike: the stand's eye is legal at the stop (works shed)
+  ok     P-38-alike: the eye crosses no wall (works shed)
+  ok     P-38-alike: the stand's eye is legal at the stop (field shed)
+  ok     Push-pull starter: the shot plays without throwing
+  ok     Push-pull starter: G1035 the whole aeroplane ends past the door plane
+  ok     Push-pull starter: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Push-pull starter: onDone once at the end
+  ok     Push-pull starter: G1035 the craft put back at identity after onDone
+  ok     Push-pull starter: the print put back
+  ok     Push-pull starter: G1036 rolled the plan's length
+  ok     Push-pull starter: G1036 each wheel turned rolled / R (145.8, 145.8, 291.6 rad)
+  ok     Push-pull starter: G1036 4-6 s
+  ok     Push-pull starter: the props at idle through sim.out.rpm once started
+  ok     Push-pull starter: sim.out.rpm put back
+  ok     Push-pull starter: G1715 the start first (258 frames, 4.30 s), the aeroplane at rest
+  ok     Push-pull starter: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Push-pull starter: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Push-pull starter: G1064 the check lasts 3.30 s (brisk), the shot 13.60 s
+  ok     Push-pull starter: G1064 the roll starts when the check ends (3.32 s)
+  ok     Push-pull starter: G1064 the aeroplane at rest through the check
+  ok     Push-pull starter: G1064 one surface moves at a time
+  ok     Push-pull starter: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Push-pull starter: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Push-pull starter: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Push-pull starter: G1039 aimed at the CG at the cut
+         Push-pull starter: L 29.2 m (min 20.2), T 6.00 s, v 7.8 m/s, side -1, lag 0, 820 frames
+  ok     Push-pull starter: the stand's eye is legal at the stop (works shed)
+  ok     Push-pull starter: the eye crosses no wall (works shed)
+  ok     Push-pull starter: the stand's eye is legal at the stop (field shed)
+  ok     Trimotor: the shot plays without throwing
+  ok     Trimotor: G1035 the whole aeroplane ends past the door plane
+  ok     Trimotor: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Trimotor: onDone once at the end
+  ok     Trimotor: G1035 the craft put back at identity after onDone
+  ok     Trimotor: the print put back
+  ok     Trimotor: G1036 rolled the plan's length
+  ok     Trimotor: G1036 each wheel turned rolled / R (139.9, 139.9, 279.7 rad)
+  ok     Trimotor: G1036 4-6 s
+  ok     Trimotor: the props at idle through sim.out.rpm once started
+  ok     Trimotor: sim.out.rpm put back
+  ok     Trimotor: G1715 the start first (390 frames, 6.50 s), the aeroplane at rest
+  ok     Trimotor: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Trimotor: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Trimotor: G1064 the check lasts 3.30 s (brisk), the shot 15.80 s
+  ok     Trimotor: G1064 the roll starts when the check ends (3.32 s)
+  ok     Trimotor: G1064 the aeroplane at rest through the check
+  ok     Trimotor: G1064 one surface moves at a time
+  ok     Trimotor: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Trimotor: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Trimotor: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Trimotor: G1039 aimed at the CG at the cut
+         Trimotor: L 28.0 m (min 20.0), T 6.00 s, v 7.5 m/s, side -1, lag 0, 952 frames
+  ok     Trimotor: the stand's eye is legal at the stop (works shed)
+  ok     Trimotor: the eye crosses no wall (works shed)
+  ok     Trimotor: the stand's eye is legal at the stop (field shed)
+  ok     Four-engine starter: the shot plays without throwing
+  ok     Four-engine starter: G1035 the whole aeroplane ends past the door plane
+  ok     Four-engine starter: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Four-engine starter: onDone once at the end
+  ok     Four-engine starter: G1035 the craft put back at identity after onDone
+  ok     Four-engine starter: the print put back
+  ok     Four-engine starter: G1036 rolled the plan's length
+  ok     Four-engine starter: G1036 each wheel turned rolled / R (145.3, 145.3, 290.6 rad)
+  ok     Four-engine starter: G1036 4-6 s
+  ok     Four-engine starter: the props at idle through sim.out.rpm once started
+  ok     Four-engine starter: sim.out.rpm put back
+  ok     Four-engine starter: G1715 the start first (521 frames, 8.70 s), the aeroplane at rest
+  ok     Four-engine starter: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Four-engine starter: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Four-engine starter: G1064 the check lasts 3.30 s (brisk), the shot 18.00 s
+  ok     Four-engine starter: G1064 the roll starts when the check ends (3.32 s)
+  ok     Four-engine starter: G1064 the aeroplane at rest through the check
+  ok     Four-engine starter: G1064 one surface moves at a time
+  ok     Four-engine starter: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Four-engine starter: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Four-engine starter: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Four-engine starter: G1039 aimed at the CG at the cut
+         Four-engine starter: L 29.1 m (min 20.1), T 6.00 s, v 7.8 m/s, side -1, lag 0, 1083 frames
+  ok     Four-engine starter: the stand's eye is legal at the stop (works shed)
+  ok     Four-engine starter: the eye crosses no wall (works shed)
+  ok     Four-engine starter: the stand's eye is legal at the stop (field shed)
+  ok     Beaver-alike: the shot plays without throwing
+  ok     Beaver-alike: G1035 the whole aeroplane ends past the door plane
+  ok     Beaver-alike: G1035 the eye crosses no wall and keeps the aeroplane in sight (club shed)
+  ok     Beaver-alike: onDone once at the end
+  ok     Beaver-alike: G1035 the craft put back at identity after onDone
+  ok     Beaver-alike: the print put back
+  ok     Beaver-alike: G1036 rolled the plan's length
+  ok     Beaver-alike: G1036 each wheel turned rolled / R (166.9, 166.9, 333.9 rad)
+  ok     Beaver-alike: G1036 4-6 s
+  ok     Beaver-alike: the props at idle through sim.out.rpm once started
+  ok     Beaver-alike: sim.out.rpm put back
+  ok     Beaver-alike: G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     Beaver-alike: G1064 the check first, then the roll (199 check frames, 362 roll frames)
+  ok     Beaver-alike: G1064 the surfaces checked in the user's order: da,de,dr,flap
+  ok     Beaver-alike: G1064 the check lasts 3.30 s (brisk), the shot 11.40 s
+  ok     Beaver-alike: G1064 the roll starts when the check ends (3.32 s)
+  ok     Beaver-alike: G1064 the aeroplane at rest through the check
+  ok     Beaver-alike: G1064 one surface moves at a time
+  ok     Beaver-alike: G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     Beaver-alike: G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     Beaver-alike: G1039 the last frame is flRevealStart's first (orbit, side -1)
+  ok     Beaver-alike: G1039 aimed at the CG at the cut
+         Beaver-alike: L 33.4 m (min 20.4), T 6.00 s, v 8.9 m/s, side -1, lag 0, 688 frames
+  ok     Beaver-alike: the stand's eye is legal at the stop (works shed)
+  ok     Beaver-alike: the eye crosses no wall (works shed)
+  ok     Beaver-alike: the stand's eye is legal at the stop (field shed)
+  ok     a floatplane archetype was met and skipped
+  ok     the wheeled archetypes rolled (31)
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  ok     Cub-alike: is an archetype
+  ok     Cub-alike: G1039 chase side 1 ends on the stand's first frame
+  ok     Cub-alike: chase 1 onDone once
+  ok     Cub-alike: G1039 chase side -1 ends on the stand's first frame
+  ok     Cub-alike: chase -1 onDone once
+  ok     Cub-alike: G1039 orbit side 1 ends on the stand's first frame
+  ok     Cub-alike: orbit 1 onDone once
+  ok     Cub-alike: G1039 orbit side -1 ends on the stand's first frame
+  ok     Cub-alike: orbit -1 onDone once
+  ok     Cub-alike: G1039 wing side 1 ends on the stand's first frame
+  ok     Cub-alike: wing 1 onDone once
+  ok     Cub-alike: G1039 wing side -1 ends on the stand's first frame
+  ok     Cub-alike: wing -1 onDone once
+  ok     C172-alike: is an archetype
+  ok     C172-alike: G1039 chase side 1 ends on the stand's first frame
+  ok     C172-alike: chase 1 onDone once
+  ok     C172-alike: G1039 chase side -1 ends on the stand's first frame
+  ok     C172-alike: chase -1 onDone once
+  ok     C172-alike: G1039 orbit side 1 ends on the stand's first frame
+  ok     C172-alike: orbit 1 onDone once
+  ok     C172-alike: G1039 orbit side -1 ends on the stand's first frame
+  ok     C172-alike: orbit -1 onDone once
+  ok     C172-alike: G1039 wing side 1 ends on the stand's first frame
+  ok     C172-alike: wing 1 onDone once
+  ok     C172-alike: G1039 wing side -1 ends on the stand's first frame
+  ok     C172-alike: wing -1 onDone once
+  ok     DA62-alike: is an archetype
+  ok     DA62-alike: G1039 chase side 1 ends on the stand's first frame
+  ok     DA62-alike: chase 1 onDone once
+  ok     DA62-alike: G1039 chase side -1 ends on the stand's first frame
+  ok     DA62-alike: chase -1 onDone once
+  ok     DA62-alike: G1039 orbit side 1 ends on the stand's first frame
+  ok     DA62-alike: orbit 1 onDone once
+  ok     DA62-alike: G1039 orbit side -1 ends on the stand's first frame
+  ok     DA62-alike: orbit -1 onDone once
+  ok     DA62-alike: G1039 wing side 1 ends on the stand's first frame
+  ok     DA62-alike: wing 1 onDone once
+  ok     DA62-alike: G1039 wing side -1 ends on the stand's first frame
+  ok     DA62-alike: wing -1 onDone once
+  ok     Tiger Moth-alike: is an archetype
+  ok     Tiger Moth-alike: G1039 chase side 1 ends on the stand's first frame
+  ok     Tiger Moth-alike: chase 1 onDone once
+  ok     Tiger Moth-alike: G1039 chase side -1 ends on the stand's first frame
+  ok     Tiger Moth-alike: chase -1 onDone once
+  ok     Tiger Moth-alike: G1039 orbit side 1 ends on the stand's first frame
+  ok     Tiger Moth-alike: orbit 1 onDone once
+  ok     Tiger Moth-alike: G1039 orbit side -1 ends on the stand's first frame
+  ok     Tiger Moth-alike: orbit -1 onDone once
+  ok     Tiger Moth-alike: G1039 wing side 1 ends on the stand's first frame
+  ok     Tiger Moth-alike: wing 1 onDone once
+  ok     Tiger Moth-alike: G1039 wing side -1 ends on the stand's first frame
+  ok     Tiger Moth-alike: wing -1 onDone once
+  ok     Cub-alike: 20 random shed eyes all plan a legal path (the longest roll 27.6 m)
+  ok     Cub-alike: an eye inside the aeroplane starts from the boot framing and plays
+  ok     Twin bush hauler: 20 random shed eyes all plan a legal path (the longest roll 35.1 m)
+  ok     Twin bush hauler: an eye inside the aeroplane starts from the boot framing and plays
+  ok     G1039 flRevealStart still frames the stand as standFraming assumes (tgt + s*0.45, el 0.16, 1.7 D; orbit +0.55, wing -PI/2)
+  ok     G1038 a keydown mid-shot: onDone at once, once
+  ok     G1038 keydown: the craft already put back when onDone runs
+  ok     G1038 keydown: the skip takes the event (nothing else sees it)
+  ok     G1038 keydown: a second input / frame does not call it again
+  ok     G1038 a pointerdown mid-shot: onDone at once, once
+  ok     G1038 pointerdown: the craft already put back when onDone runs
+  ok     G1038 pointerdown: the skip takes the event (nothing else sees it)
+  ok     G1038 pointerdown: a second input / frame does not call it again
+  ok     G1038 skip: true -> onDone synchronously, once
+  ok     G1038 cancel(): no onDone, the craft put back, no listener left
+  ok     a play() over a running shot cancels it (onDone for the second only)
+  ok     a flapless V-tail build (ailerons, ruddervators): G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 the check first, then the roll (145 check frames, 362 roll frames)
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 the surfaces checked in the user's order: da,de,dr
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 the check lasts 2.40 s (brisk), the shot 10.50 s
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 the roll starts when the check ends (2.42 s)
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 the aeroplane at rest through the check
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 one surface moves at a time
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     a flapless V-tail build (ailerons, ruddervators): G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     a flapless V-tail build (ailerons, ruddervators): onDone once
+  ok     a flying wing (elevons): G1715 the start first (126 frames, 2.10 s), the aeroplane at rest
+  ok     a flying wing (elevons): G1064 the check first, then the roll (106 check frames, 362 roll frames)
+  ok     a flying wing (elevons): G1064 the surfaces checked in the user's order: da,de
+  ok     a flying wing (elevons): G1064 the check lasts 1.75 s (brisk), the shot 9.85 s
+  ok     a flying wing (elevons): G1064 the roll starts when the check ends (1.77 s)
+  ok     a flying wing (elevons): G1064 the aeroplane at rest through the check
+  ok     a flying wing (elevons): G1064 one surface moves at a time
+  ok     a flying wing (elevons): G1064 each surface drawn to its full throw and back (the linkage snapped: ailerons, elevator, rudder both ways, the flaps down and up), in its turn
+  ok     a flying wing (elevons): G1064 through the roll the four surfaces are neutral and still (drawn and commanded exactly 0, over the shed's sweep)
+  ok     a flying wing (elevons): onDone once
+  ok     G1064 check: false (start: false) - no check, the roll at once (the shed's sweep left alone)
+  ok     G1064 check: false - the shot does not touch the controls
+  ok     G1064 a skip mid-check: onDone at once, every surface neutral (the linkage snapped), the aeroplane put back
+  ok     the mobile prop in the path is hidden, the one beside it is not
+  ok     the hidden kit comes back at the end
+  ok     Cub-alike: G1115 the fixed shot - the eye held 678 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Air Camper-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.3 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Tiger Moth-alike: G1115 the fixed shot - the eye held 678 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Stearman-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.4 m accelerating to 6.7 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Camel-alike: G1115 the fixed shot - the eye held 678 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     aerobatic biplane: G1115 the fixed shot - the eye held 669 frames, the aeroplane whole in the picture, rolled 17.2 m accelerating to 6.4 m/s in 5.3 s, 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     sesquiplane: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.4 m accelerating to 6.7 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Jodel-alike: G1115 the fixed shot - the eye held 672 frames, the aeroplane whole in the picture, rolled 17.4 m accelerating to 6.4 m/s in 5.4 s, 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     C172-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.6 m accelerating to 6.7 m/s in 5.5 s, a lens 16 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Chinook-alike: G1115 the fixed shot - the eye held 586 frames, the aeroplane whole in the picture, rolled 18.0 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Caravan-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 19.2 m accelerating to 6.9 m/s in 5.5 s, a lens 24 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     RV-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.2 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Savannah-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.2 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Single-seat ultralight: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.2 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Twin-582 floatplane: the fixed shot has a plan (or refuses as the tracking shot does: no wheels to roll on (floats))
+  ok     Pod-and-boom pusher: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.2 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Motorglider: G1115 the fixed shot - the eye held 599 frames, the aeroplane whole in the picture, rolled 17.8 m accelerating to 6.5 m/s in 5.4 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Radial tourer: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.6 m accelerating to 6.7 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Electric trainer: G1115 the fixed shot - the eye held 602 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     T-tail tourer: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.3 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     V-tail tourer: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.4 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Whittaker-alike: G1115 the fixed shot - the eye held 587 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Archaeopteryx-alike: G1115 the fixed shot - the eye held 592 frames, the aeroplane whole in the picture, rolled 17.0 m accelerating to 6.4 m/s in 5.3 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     LS4-alike: G1115 the fixed shot - the eye held 601 frames, the aeroplane whole in the picture, rolled 18.0 m accelerating to 6.6 m/s in 5.5 s, a lens 16 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     DA62-alike: G1115 the fixed shot - the eye held 811 frames, the aeroplane whole in the picture, rolled 18.6 m accelerating to 6.7 m/s in 5.5 s, a lens 16 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Twin bush hauler: G1115 the fixed shot - the eye held 811 frames, the aeroplane whole in the picture, rolled 19.6 m accelerating to 7.1 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit (out of the bay: no bay eye frames it whole), 0 of 20 picture rays on kit in front
+  ok     Skymaster-alike: G1115 the fixed shot - the eye held 811 frames, the aeroplane whole in the picture, rolled 18.7 m accelerating to 6.8 m/s in 5.5 s, a lens 16 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     P-38-alike: G1115 the fixed shot - the eye held 810 frames, the aeroplane whole in the picture, rolled 18.1 m accelerating to 6.6 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Push-pull starter: G1115 the fixed shot - the eye held 811 frames, the aeroplane whole in the picture, rolled 18.7 m accelerating to 6.8 m/s in 5.5 s, a lens 16 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Trimotor: G1115 the fixed shot - the eye held 943 frames, the aeroplane whole in the picture, rolled 18.5 m accelerating to 6.7 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Four-engine starter: G1115 the fixed shot - the eye held 1074 frames, the aeroplane whole in the picture, rolled 18.6 m accelerating to 6.7 m/s in 5.5 s, a lens 8 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     Beaver-alike: G1115 the fixed shot - the eye held 679 frames, the aeroplane whole in the picture, rolled 18.9 m accelerating to 6.8 m/s in 5.5 s, a lens 24 deg wider (the lens put back), 0 of 9 sight lines through the kit, 0 of 20 picture rays on kit in front
+  ok     G1115 no allocation a frame, THE FIXED ROLL: 32.1 bytes / frame (bound 64)
+  ok     Cub-alike: G1115.1 the front shot - the garage's 3/4 front eye held 663 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.5 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Air Camper-alike: G1115.1 the front shot - the garage's 3/4 front eye held 661 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Tiger Moth-alike: G1115.1 the front shot - the garage's 3/4 front eye held 658 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.0 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Stearman-alike: G1115.1 the front shot - the garage's 3/4 front eye held 666 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.8 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Camel-alike: G1115.1 the front shot - the garage's 3/4 front eye held 661 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     aerobatic biplane: G1115.1 the front shot - the garage's 3/4 front eye held 649 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 15.0 m in 5.0 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     sesquiplane: G1115.1 the front shot - the garage's 3/4 front eye held 663 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.5 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Jodel-alike: G1115.1 the front shot - the garage's 3/4 front eye held 656 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 15.8 m in 5.1 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     C172-alike: G1115.1 the front shot - the garage's 3/4 front eye held 670 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.3 m in 5.4 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Chinook-alike: G1115.1 the front shot - the garage's 3/4 front eye held 562 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 15.5 m in 5.1 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Caravan-alike: G1115.1 the front shot - the garage's 3/4 front eye held 679 frames (x1.00 of its 14 m), 1 box corners past 88 % of the frame, rolled 18.3 m in 5.5 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     RV-alike: G1115.1 the front shot - the garage's 3/4 front eye held 663 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.5 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Savannah-alike: G1115.1 the front shot - the garage's 3/4 front eye held 661 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Single-seat ultralight: G1115.1 the front shot - the garage's 3/4 front eye held 661 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Twin-582 floatplane: the front shot has a plan (or refuses as the tracking shot does: no wheels to roll on (floats))
+  ok     Pod-and-boom pusher: G1115.1 the front shot - the garage's 3/4 front eye held 658 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.0 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Motorglider: G1115.1 the front shot - the garage's 3/4 front eye held 587 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.5 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Radial tourer: G1115.1 the front shot - the garage's 3/4 front eye held 668 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Electric trainer: G1115.1 the front shot - the garage's 3/4 front eye held 585 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     T-tail tourer: G1115.1 the front shot - the garage's 3/4 front eye held 668 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     V-tail tourer: G1115.1 the front shot - the garage's 3/4 front eye held 668 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Whittaker-alike: G1115.1 the front shot - the garage's 3/4 front eye held 567 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.0 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Archaeopteryx-alike: G1115.1 the front shot - the garage's 3/4 front eye held 580 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 15.8 m in 5.1 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     LS4-alike: G1115.1 the front shot - the garage's 3/4 front eye held 585 frames (x1.00 of its 14 m), 1 box corners past 88 % of the frame, rolled 16.3 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     DA62-alike: G1115.1 the front shot - the garage's 3/4 front eye held 802 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.3 m in 5.4 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Twin bush hauler: G1115.1 the front shot - the garage's 3/4 front eye held 811 frames (x1.15 of its 14 m), the aeroplane whole in it, rolled 19.6 m in 5.5 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Skymaster-alike: G1115.1 the front shot - the garage's 3/4 front eye held 798 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.8 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     P-38-alike: G1115.1 the front shot - the garage's 3/4 front eye held 795 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 16.5 m in 5.2 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Push-pull starter: G1115.1 the front shot - the garage's 3/4 front eye held 800 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Trimotor: G1115.1 the front shot - the garage's 3/4 front eye held 932 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Four-engine starter: G1115.1 the front shot - the garage's 3/4 front eye held 1063 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 17.0 m in 5.3 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     Beaver-alike: G1115.1 the front shot - the garage's 3/4 front eye held 677 frames (x1.00 of its 14 m), the aeroplane whole in it, rolled 18.0 m in 5.5 s, out of the picture at the end, 0 / 9 sight lines through the kit
+  ok     G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 98.0)
+  ok     G1715 no allocation a frame, THE START (cranking): 0.1 bytes / frame over 3000 hooked frames (bound 64)
+  ok     G1037 no allocation a frame, THE ROLL: 16.1 bytes / frame over 3000 hooked frames (bound 64)
+  ok     a hooked frame costs 0.8 us (bound 200)
+  941 checks
+GATE ROLLANIM: PASS
+===== EXIT 0 2026-12-24T09:31:00Z
