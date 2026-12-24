@@ -1,0 +1,85 @@
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 348 s, 7659 MB
+  the page: {"br":131,"firstT":1.383,"recs":132,"riding":768660,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":15,"name":null,"kind":"nearest","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.7,"len":0.022,"rest":0.012,"tri":510},{"rec":66,"name":null,"kind":"nearest","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.9,"len":0.021,"rest":0.012,"tri":19968},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.2,"len":0.026,"rest":0.016,"tri":198},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.2,"len":0.026,"rest":0.016,"tri":622},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-48.7,"len":0.055,"rest":0.036,"tri":1436},{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-48.7,"len":0.02,"rest":0.012,"tri":130}]}
+  the cut-through at the end: {"recs":53,"copies":12224,"clipped":10716,"meshes":52,"bad":0,"built":63,"refills":590}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":68,"why":{"moved":16,"unposed":0,"event":0,"recs":0,"bind":0,"tear":36,"wall":0,"flip":0},"cageMs":235.5,"cageMax":4.9,"secs":7,"win":2,"asked":132,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames, 0 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+GATE DMGPAGEW: FAIL
+(exit code 1)
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 240 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 225 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":12146,"composeMs":6667,"built":49,"hits":0,"misses":0,"genMs":5464,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 209 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":11594,"composeMs":5517,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 211 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":10138,"composeMs":5357,"built":16,"hits":33,"misses":0,"genMs":2082,"cache":true,"mb":155.3,"moved":4697,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold ","warm ","partial "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 5924 ms wall here, 3 ms of it waiting on the worker (local: 10534 ms)
+  cold: garage:settle 34589 ms wall here, 2 ms of it waiting on the worker (local: 39361 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  warm: garage:town 5443 ms wall here, 3 ms of it waiting on the worker (local: 10534 ms)
+  warm: garage:settle 36785 ms wall here, 15 ms of it waiting on the worker (local: 39361 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  FAIL partial: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 7194 ms wall here, 1 ms of it waiting on the worker (local: 10534 ms)
+  partial: garage:settle 38952 ms wall here, 13 ms of it waiting on the worker (local: 39361 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+DMGPAGEW  FAIL   348.2 s
+HOUSEWORKER FAIL   884.5 s
+GPSFACE   PASS   333.3 s
+total           1566.0 s
+
+BATTERY: FAIL — never deliver red.

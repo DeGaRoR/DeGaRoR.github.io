@@ -1,11 +1,22 @@
-RUNNING wxre3-c (queued)
+DONE wxre3-c: PASS 1 / FAIL 2 / NO VERDICT 0 of 3 
 card 3f9e86ede (WX-MENU rebased on 9bc7a13a5; built here, the same worktree and build as wxm3-c); HEAD checked. From flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW,HOUSEWORKER,GPSFACE (gates.log whole). The three jobs ran one after the other on one 4-CPU container, alone (order: wxprobe-c, wxre3-c, wxre3-m). All 3 gates node-only; DMGPAGEW and HOUSEWORKER read the clock only to report times (no wall-clock verdict).
 
 per gate, the three runs side by side (own GATE lines): wxprobe-c | wxre3-c | wxre3-m
-  DMGPAGEW                      |                  | 
-  HOUSEWORKER                   |                  | 
-  GPSFACE                       |                  | 
+  DMGPAGEW     PASS             | FAIL             | 
+  HOUSEWORKER  PASS             | FAIL (3)         | 
+  GPSFACE      PASS             | PASS             | 
 
 FAIL lines here:
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames, 0 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  FAIL partial: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
 
 run_gates summary:
+  ──────── summary ────────
+  DMGPAGEW  FAIL   348.2 s
+  HOUSEWORKER FAIL   884.5 s
+  GPSFACE   PASS   333.3 s
+  total           1566.0 s
+  
+  BATTERY: FAIL — never deliver red.

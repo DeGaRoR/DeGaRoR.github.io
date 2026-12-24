@@ -1,0 +1,5 @@
+HEAD checked 3f9e86ede9ff53829e5bc74671d73fb2458340e9
+##### built here for wxm3-c (same SHA, same worktree, untouched since)
+##### gates 2026-12-23T23:40:40Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW,HOUSEWORKER,GPSFACE
+##### gates exit 1 2026-12-24T00:06:46Z
+EXIT CODE 0
