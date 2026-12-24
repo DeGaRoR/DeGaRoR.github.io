@@ -1,0 +1,11 @@
+$ node tools/_arch_check.js --selftest
+# HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+# UTC start 2026-12-24T08:38:03Z
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  selftest MISSED  a declared span the clamp bites
+  selftest caught  a shakedown that refuses the circuit
+  selftest caught  a flight that never completes
+  selftest caught  a flight that went NaN
+  FAIL   a rule cannot be broken — that check is inert
+GATE ARCHETYPES: FAIL (1)
+## EXIT CODE 1 at 2026-12-24T08:38:04Z
