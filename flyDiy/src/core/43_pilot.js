@@ -6206,6 +6206,7 @@ function makePilot(sim, def, world, opts) {
         }
         if (onG > 0) {
           go('ROLLOUT'); bounceT = 0; bounceOn = false;
+          SV.gHand = Number.isFinite(c.dr) ? c.dr : 0;   // FLARE-RISE 5: the air's rudder, handed to the ground's heading law (39b groundSteer)
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
