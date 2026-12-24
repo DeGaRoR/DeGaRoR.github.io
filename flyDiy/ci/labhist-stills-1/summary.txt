@@ -1,0 +1,32 @@
+DONE labhist-stills-1: A f28351fd23f26e100a73506c71f8ff194d59be48 (claude/garage-labhist-wip), B master 88761dc5ad6603124e130cdbaa07d5c7babbafe1; both HEADs checked, both builds exit 0; A1, A2, B1 each exit 0, errors [] in all three
+Separate fresh worktrees per side in place of 'checkout -f' in one tree; the two edit files were copied from A's flyDiy/ci/labhist-wip/ and used on both sides.
+
+== run.log
+A build exit 0 20:25:00
+A1 exit 0 20:25:46
+A2 exit 0 20:26:36
+B build exit 0 20:26:41
+B1 exit 0 20:27:27
+
+== A1 (--out after_history)
+stills: after_history_portrait.jpg, after_history_landscape.jpg (also after_history_loading.jpg, after_history.json)
+edit script result:
+[40.4s] js {"edited":["p_topRound","p_botRound","p_roofY"],"steps":3,"mode":"history","wrap":"opts-off opts-empty his","histTab":true,"sectionShown":false,"view":true}
+PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":23.2,"total":45.9},"wire":{"world":0,"all":29537190,"n":151},"heap":{"garage":288.4,"peak":338.9},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1375,"stills":["/workspace/lh_out/after_history_portrait.jpg","/workspace/lh_out/after_history_landscape.jpg"]}
+error lines: none
+
+== A2 (--out after_parts)
+stills: after_parts_portrait.jpg, after_parts_landscape.jpg (also after_parts_loading.jpg, after_parts.json)
+edit script result:
+[40.3s] js {"edited":["p_topRound","p_botRound","p_roofY"],"steps":3,"mode":"parts","wrap":"opts-off opts-empty","histTab":true,"sectionShown":false,"view":false}
+PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":23.5,"total":46.4},"wire":{"world":0,"all":29521297,"n":146},"heap":{"garage":293.4,"peak":317.9},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1375,"stills":["/workspace/lh_out/after_parts_portrait.jpg","/workspace/lh_out/after_parts_landscape.jpg"]}
+error lines: none
+
+== B1 (--out before_parts)
+stills: before_parts_portrait.jpg, before_parts_landscape.jpg (also before_parts_loading.jpg, before_parts.json)
+edit script result:
+[39s] js {"edited":["p_topRound","p_botRound","p_roofY"],"steps":3,"mode":"parts","wrap":"opts-off opts-empty","histTab":false,"sectionShown":true,"view":false}
+PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":22.3,"total":45.2},"wire":{"world":0,"all":29572174,"n":154},"heap":{"garage":288.5,"peak":299.6},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1375,"stills":["/workspace/lh_out/before_parts_portrait.jpg","/workspace/lh_out/before_parts_landscape.jpg"]}
+error lines: none
+
+LABHIST_STILLS_1 DONE
