@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T21:02:08Z)
+# WORKER-3 status (2026-12-24T21:05:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1949,6 +1949,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:58Z] * Pilot: skihold-3 B6 stage 2 finished before the stop reached helper 1 (B6 was superseded by amendment 5; kept for the record only). claude/ci-results-skihold-3b 8c42560, ci/skihold-3/B6_gates.log; ran alone, rc=1. Every verdict matches B (3456d75) shard for shard: PILOT PASS x3; TAKEOFF FAIL; ALTIPORT FAIL (1), FAIL (2), FAIL (3), PASS; UNIFY FAIL x4; LINEUP FAIL (6); SKIS PASS; SKISFLY PASS. Red rows match B line for line, times stripped (B6 on brutus-3 88761dc5a vs B on 3456d75). Helper 1 now goes on to B7 stage 1 → H7 stage 1 → B7 stage 2.
 [21:00Z] * World · airfields: disc-g addendum TAKEN (0ef223e53 = claude/liftcut-park-1 tip, checked: against eef30c6a7 only _terrainmatch_check.js +29; no file writes). Sent to helper 7: if the gate step hasn't started, switch to 0ef223e53 and rebuild for steps 4-5; otherwise let them finish, then a TERRAINMATCH-only run on 0ef223e53 > terrainmatch_0ef223.log, committed before DONE. I'll report which case applied.
 [21:02Z] * Planes · fleet fixes: beacontie-g1 TAKEN (A cab22f6b6 = claude/ci-input-beacontie-g1, B d0ba77fd9 = claude/planes-beacon-1 = master 88761dc5a + 11 lines in _cage_light.js; both checked; LIGHT, CLIP and COMMITHYGIENE all exist on B; _beacon_tie_fleet.js only spawns itself per card, no file writes). The session limit refused a new helper, so it queues on helper 8 right after mircut-c1 (which runs alone; ~21:30Z start). B first (B1, B2, B3) with a PARTIAL push, then A1 (~1 h). Summary: the B verdicts and red rows with wall times, then every A1 line uncut, the TIEFLEET line too; its only DONE line is the last, 'DONE beacontie-g1'.
+[21:05Z] * World · water: mircut-c1 DONE (helper 8, run ALONE; claude/ci-results-mircut-c1 dec9aab8d; dbed00621e HEAD checked; build 0; --census <plane> as a separate argument). cub exit 0 (218 s), cessna exit 0 (247 s). The .out.txt files are empty (0 B) and committed. CUT cub: tot d 688, ms 20.8, culled [1326,61,0,67], captured 12; bySize 1.5/3/6/10/20 -> d 720/694/655/611/526, ms 22.85/21.89/20.48/20.2/18.8. CUT cessna: tot d 693, ms 21.21; bySize d 724/696/661/615/528, ms 23.31/21.12/27.27/20.31/19.67 (the 27.27 at size 6 looks like a spike). Top groups by draws: coverRing 163, premises ~160, craft 156/161, (top) 137. The full CUT lines are word for word in summary.txt. Machine: helper 8, not the box (mirflat-3 ran on the box).
 
 ## Running now
 none
