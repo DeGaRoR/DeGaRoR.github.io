@@ -1,4 +1,84 @@
-RUNNING planes-t1b-gates: 43 gates on P and on B, started 08:59Z on two helpers
-
+RUNNING planes-t1b-gates: P PASS 33 / FAIL 4 / pending-or-no-verdict 6; B PASS 28 / FAIL 3 / pending-or-no-verdict 12; nothing withheld; verdicts differ on 0 gate(s) (refreshed 10:24Z)
 P = fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2), B = 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1 9516e068a as the job names it; claude/a0-brutus-1 has since moved to e9e748d82 - B stays at the named SHA). Each built in its own fresh worktree (node tools/build.js, not committed); gates by run_gates_long.js (run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted) --no-build --jobs=2 in batches of ~10. P on WORKER-7f (claude/ci-results-planes-t1b-gates-P), B on WORKER-7e (claude/ci-results-planes-t1b-gates-B), side by side.
 SELECTION (gates_selected.tsv: id, file, why; from P's run_gates.js read as text; git diff --name-only B P = 69 files, diff_B_P.txt): 37 gates whose OWN file is in the diff + WATERTANK, WINCH, COOL, ARCHETYPES, JOINPARITY, COMMITHYGIENE as named (WATERTANK, WINCH, COOL are also in the diff) = 43. All node-only (TOW/WINCH launch() is a local function; ROLLANIM/NACLAG/HITBOX use _page_node.js, node with a fake GL; JOINPARITY's tour_real hits are comments): nothing withheld.
+B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 here (same SHA, build 28a7e3981e66 = 7e's, same flags; logs B-side/B06.log, B-side/B07.log here) to land sooner.
+
+== gates where the verdict OR a printed figure differs: COMMITHYGIENE (printed figures)
+
+== verdict table (own GATE lines; per shard joined by /):  P | B
+  SUBSTEP            PASS                         | PASS
+  TAXICLEAR          FAIL (9)/FAIL (2)/FAIL (1)/PASS | FAIL (9)/FAIL (2)/FAIL (1)/PASS
+  GLIDE              (pending / none)             | PASS/PASS/PASS/PASS   <- differs
+  UNIFY              (pending / none)             | (pending / none)
+  SLOPE              PASS                         | PASS
+  SPAWNSEAT          PASS                         | PASS
+  SIMWORKER-START    PASS                         | PASS
+  LEAVES             PASS                         | PASS
+  MONOWHEEL          PASS                         | PASS
+  HUB                PASS                         | PASS
+  NACELLE            PASS                         | PASS
+  LIGHTWING          PASS                         | PASS
+  RODROW             PASS                         | PASS
+  ULTRALIGHT         PASS                         | PASS
+  ENGINELESS         PASS                         | PASS
+  WATERTANK          PASS                         | PASS
+  SAILPLANE          PASS                         | PASS
+  TOW                FAIL/PASS/PASS               | FAIL/PASS/PASS
+  TRAILER            PASS                         | PASS
+  WINCH              PASS                         | PASS
+  DEFAULT            PASS                         | PASS
+  BATTPLACE          PASS                         | PASS
+  ROLLANIM           32 archetypes, the club shed; the eye planned in the works and field sheds too/FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64)) | (pending / none)   <- differs
+  PLANELISTS         FAIL                         | (pending / none)   <- differs
+  HANDLE             PASS                         | (pending / none)   <- differs
+  PILLAR             PASS                         | (pending / none)   <- differs
+  FRAMES             PASS                         | (pending / none)   <- differs
+  BUGBATCH           PASS                         | (pending / none)   <- differs
+  NACLAG             PASS                         | (pending / none)   <- differs
+  PROPCLEAR          PASS                         | (pending / none)   <- differs
+  COOL               PASS                         | (pending / none)   <- differs
+  RETRACT            PASS                         | (pending / none)   <- differs
+  DESIGN             PASS                         | PASS
+  NEWPLANE           PASS                         | PASS
+  NEWPLANE-BUILDS    PASS                         | PASS
+  ARCHETYPES         (pending / none)             | (pending / none)
+  WIRES              PASS                         | PASS
+  HITBOX             PASS                         | PASS
+  TANKMOUNT          (pending / none)             | PASS   <- differs
+  DASH               (pending / none)             | PASS   <- differs
+  WINGFLEX           (pending / none)             | FAIL (1)   <- differs
+  JOINPARITY         PASS                         | PASS
+  COMMITHYGIENE      PASS                         | PASS
+
+== FAIL / WARN / REGRESSED lines found on one side only
+
+== printed figures, every gate with the same verdict on both (PASS or FAIL): do they differ? (logs diffed after stripping timings, dates, pids, paths)
+  SUBSTEP: identical (3 lines)
+  TAXICLEAR: identical (48 lines)
+  SLOPE: identical (3 lines)
+  SPAWNSEAT: identical (2 lines)
+  SIMWORKER-START: identical (2 lines)
+  LEAVES: identical (1 lines)
+  MONOWHEEL: identical (3 lines)
+  HUB: identical (3 lines)
+  NACELLE: identical (3 lines)
+  LIGHTWING: identical (17 lines)
+  RODROW: identical (3 lines)
+  ULTRALIGHT: identical (3 lines)
+  ENGINELESS: identical (3 lines)
+  WATERTANK: identical (3 lines)
+  SAILPLANE: identical (3 lines)
+  TOW: identical (20 lines)
+  TRAILER: identical (3 lines)
+  WINCH: identical (3 lines)
+  DEFAULT: identical (1 lines)
+  BATTPLACE: identical (17 lines)
+  DESIGN: identical (3 lines)
+  NEWPLANE: identical (3 lines)
+  NEWPLANE-BUILDS: identical (3 lines)
+  WIRES: identical (3 lines)
+  HITBOX: identical (3 lines)
+  JOINPARITY: identical (3 lines)
+  COMMITHYGIENE: DIFFERS (2 lines, "-" = B, "+" = P):
+     -note: 412 commit(s) since origin/master (merge-base 9bc7a13a5)
+     +note: 503 commit(s) since origin/master (merge-base 30bc6dbc9)
