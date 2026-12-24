@@ -107,6 +107,33 @@ function coreRun() {
   fs.writeFileSync(path.join(OUT, 'core.json'), JSON.stringify(rows, null, 1));
 }
 
+// ---- still: how often the skin is RE-POSED (app.js poseModel: every skin row and its upload re-run when a node in the BODY
+// frame moved past tolS since the pose last applied - 0.3 mm; 3 mm on a wreck). Per card, the pilot flying from the flat
+// field, a frame = 1/30 s (two 1/60 steps, the phone's 30 fps): the share of frames re-posed at each tolerance, on the ground
+// and in the air, and the frame's largest node move against the last applied pose. --cards adds builds (repo paths).
+function stillRun() {
+  const C = require('../_treecrash_lib.js').core(), { loadBuild } = require('../_load_build.js');
+  const TOL = [3e-4, 1e-3, 2e-3, 3e-3, 5e-3, 1e-2];
+  const cards = VARS.map(v => [v, variant(v)]).concat(opt('cards', '').split(',').filter(Boolean).map(f => [path.basename(f), path.join(ROOT, f)]));
+  for (const [name, card] of cards) {
+    const def = C.buildGen(C.genMigrateSpec(loadBuild(card).spec)), Wd = C.makeWorld(0, { flat: true }), sim = C.makeSim(def, Wd); sim.reset(0);
+    for (let i = 0; i < 120; i++) sim.step(1 / 60);
+    const alt0 = (sim.out && sim.out.alt) || 0, ap = C.makePilot(sim, def, Wd), n3 = sim.n * 3, nb = new Float64Array(n3), prev = new Float64Array(n3);
+    const last = TOL.map(() => null), cnt = { ground: TOL.map(() => 0), air: TOL.map(() => 0) }, fr = { ground: 0, air: 0 }, mv = { ground: [], air: [] };
+    const FR = +opt('stillFrames', 1800);
+    for (let f = 0; f < FR; f++) {
+      for (let k = 0; k < 2; k++) { ap.update(1 / 60); sim.step(1 / 60); }
+      C.genNodeBody(sim, nb);
+      const o = sim.out || {}, ph = ((o.alt || 0) - alt0) > 3 ? 'air' : 'ground';
+      fr[ph]++; let m = 0; if (f) for (let i = 0; i < n3; i++) { const d = Math.abs(nb[i] - prev[i]); if (d > m) m = d; } mv[ph].push(m); prev.set(nb);
+      TOL.forEach((t, j) => { let re = !last[j]; if (!re) for (let i = 0; i < n3; i++) if (Math.abs(nb[i] - last[j][i]) > t) { re = true; break; } if (re) { cnt[ph][j]++; last[j] = Float64Array.from(nb); } });
+    }
+    const sh = ph => TOL.map((t, j) => (t * 1000) + ' mm ' + (fr[ph] ? Math.round(100 * cnt[ph][j] / fr[ph]) : '-') + ' %').join(', ');
+    console.log('STILL ' + name + ': ' + sim.n + ' nodes; frames ground ' + fr.ground + ' / air ' + fr.air + ' | frame-to-frame largest node move (mm) ground p50 ' + r2(med(mv.ground) * 1000) + ' p90 ' + r2(pct(mv.ground, 0.9) * 1000) + ', air p50 ' + r2(med(mv.air) * 1000) + ' p90 ' + r2(pct(mv.air, 0.9) * 1000));
+    console.log('   re-posed, GROUND: ' + sh('ground')); console.log('   re-posed, AIR:    ' + sh('air'));
+  }
+}
+
 // ---- page ---------------------------------------------------------------------------------------------------------------
 async function pageRun() {
   const { openPage } = require('../_page_node.js'), { Session } = require('inspector');
@@ -191,4 +218,4 @@ async function pageRun() {
   for (const r of rows) console.log('  ' + r.v.padEnd(10) + String(r.frameMed).padStart(8) + String(r.renderMed).padStart(8) + String(r.draws.main || 0).padStart(7) + String(r.tris.main || 0).padStart(9) + String(r.programs).padStart(6) + String(r.texUpCalls).padStart(6));
 }
 
-(MODE === 'cards' ? Promise.resolve() : MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
+(MODE === 'cards' ? Promise.resolve() : MODE === 'still' ? Promise.resolve(stillRun()) : MODE === 'page' ? pageRun() : Promise.resolve(coreRun())).then(() => { console.log('TWIN_BISECT_OK'); process.exit(0); }, e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
