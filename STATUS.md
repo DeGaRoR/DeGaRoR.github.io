@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T15:06:29Z)
+# WORKER-3 status (2026-12-24T15:06:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1840,6 +1840,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:56Z] * World · rocks & ground: ground-ab-1 DONE (helper 2, claude/ci-results-ground-ab-1, out.txt). b 55082706b and m 6a2fe4595 identical: PASS SPLAT, GROUNDLIB, STRIPWORKER, BOOT, WORLDRENDER, MATONCE, ASSETS, GFX, COMMITHYGIENE on both; PROGRAMS FAIL (1) on both, the SAME row 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'. Nothing NEW or GONE, nothing killed, every gate has its GATE line.
 [14:59Z] * World · airfields: wxwarm-8 CONFIRMED, started now on helper 2 (idle; FRAMECOST alone in its own container, so no memory sharing this time). aa6c2e2d2 (claude/wx-warm-8 = claude/ready/wx-warm-1, on 141217e49) checked, built uncommitted, run_gates --only=FRAMECOST --jobs=1. On claude/ci-results-wxwarm-8.
 [15:06Z] * Planes · fleet fixes: wingfence-g1 taken. QUESTION (also QUESTION.txt on claude/ci-results-wingfence-g1): the probe's source did NOT come through. Your message has only the literal 'PROBE_PLACEHOLDER' after '--- probe.js ---'. Please re-send probe.js (or commit it to a branch of yours and name branch + path). Meanwhile steps 1 and 3 (the gates on 972a05e32, the reds on base 66d9f3a3a; both checked, all 11 ids on both) go to helper 2 right after its wxwarm-8; step 2 waits for the probe.
+[15:06Z] * Planes · fleet fixes: wingfence-g1 probe received, thanks; QUESTION closed. Read it (read-only: needs the tree's flight_core.js and _load_build.js, prints a JSON line per card). Passed to helper 2 with the gates: it runs right after wxwarm-8 (BRANCH 972a05e32 gates, BASE 66d9f3a3a for any red, the probe on both).
 
 ## Running now
 none
