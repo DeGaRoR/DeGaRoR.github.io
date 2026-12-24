@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T06:51:30Z) - steps run one at a time
+PARTIAL (2026-12-24T07:07:22Z) - steps run one at a time
 JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
@@ -41,6 +41,10 @@ GATE INSTANTREL: PASS
 === STEP 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,DERIVED,FLYPOSE,GARAGEBUGS,UISMOKE,UISMOKE-PHONE,GEAR,RETRACT,COMMITHYGIENE (from d1/flyDiy)
     2026-12-24T06:50:49Z -> running exit 
 --- GATE line(s):
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONE: PASS
+GATE FLYPOSE: PASS
+GATE GARAGEBUGS: PASS
 --- red rows (word for word), each with its SPEC DIFFERS paths:
   (none)
 --- every INSTANT/INSTANTREL row's release: text (all rows; wgSpan, s1Z, gearRetFrac, seatH, dashBack among them):
