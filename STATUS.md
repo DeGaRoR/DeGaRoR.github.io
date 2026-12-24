@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-24T07:15:20Z (UTC)
+- updated: 2026-12-24T07:28:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilotreds-6-pilot (* Pilot (sent 2026-12-22 10:34Z; reached WORKER-6 only at 02:17Z on the 23rd, after a container restart); ref a31137fd6)
-- last progress: 2026-12-24T07:15:20Z pilotreds-6-pilot: batch 2 starts
+- running: pilotreds-6-pilot (* Pilot; APSMOOTH alone, uncapped)
+- last progress: 2026-12-24T07:28:15Z openfus1-gates-b DONE (376/39/3); retry 1 alone: STRIPINC PASS, STRIPWORKER PASS, INSTANT FAIL (4 rows differ); retry 2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS: children killed for lack of memory) queued
 
 ## Queue (in order)
-RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
+RUNNING ALONE: pilotreds-6-pilot (APSMOOTH, uncapped); then openfus1-gates-b-oomretry2 (CABINFAR, ROUNDTRIP, PATCHWORKER, COMPSTEPS alone). openfus1-gates-b DONE 06:50Z; its first retry DONE.
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (RUNNING); then pilot-bs-b (* Pilot, release red: WS109 on bs3 2a4718ef7, then bs4 3058eca60; each built); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
