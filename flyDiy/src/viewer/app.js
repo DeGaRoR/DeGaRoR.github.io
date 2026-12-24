@@ -8165,7 +8165,7 @@
     let job;
     try {
       job = compileSliced(CG, tgt, scene, false, inW)
-        .then(() => { lateBgPh('crash-warm'); return warmDrawSliced(scene, tgt, null, only, inW); });
+        .then(() => { lateBgPh('crash-warm'); return warmDrawSliced(scene, tgt, null, only, inW, bg ? { ready: true } : undefined); });
     } catch (e) { job = Promise.reject(e); }
     const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0, asleep: !wake };
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
@@ -17820,30 +17820,9 @@
     B.xrayRun = true;
     lateBgPh('xray');
     Promise.resolve().then(() => compileXrayVariants())
-      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash-wait'); return lateBgWorldAtRest().then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
+      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
       .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; lateBgPh('done'); B.done = true; B.running = false; },
             e => { B.xrayRun = false; B.running = false; B.err = String(e && e.message); console.warn('late links (background):', e && e.message); });
-  }
-  // (step 3b, A0 + Perf Lead 24 Dec): THE CRASH STEP WAITS FOR THE WORLD. The garage-first world landing between the crash's
-  // sliced compile and its warm draw re-keyed the 23 programs (the world's lights and fog) and the warm draw linked them again
-  // in the frame - 46 links, tasks of 7.1 and 10.8 s on the 3080. The crash is drawn in the world: compiled once it is there
-  // (done, held, not armed or not in the garage), after a quiet second; 120 s at most
-  function lateBgWorldAtRest() {
-    const B = LAB.bg, t0 = performance.now();
-    return new Promise(res => {
-      const G = LAB.gfS;
-      const settled = () => !inGarage || !LAB.gf || !G || G.done || G.held || (!G.armed && !G.running);
-      let at = 0;
-      const poll = () => {
-        const now = performance.now();
-        if (now - t0 > 120000) { B.crashWaitMs = Math.round(now - t0); B.crashWaitCap = true; res(); return; }
-        if (!settled()) { at = 0; setTimeout(poll, 250); return; }
-        if (!at) at = now;
-        if (now - at < 1000) { setTimeout(poll, 250); return; }
-        B.crashWaitMs = Math.round(now - t0); res();
-      };
-      poll();
-    });
   }
   function lateBgScuff() {
     const B = LAB.bg, at = model && model.scuff;
@@ -25240,22 +25219,6 @@
   // decoded and the environment baked off it, the skin's sheets on, the crew
   // seated and textured. In GATE UISMOKE's vm the same list runs
   // synchronously (its setTimeout fires at once).
-  // SLICED LATE LINKS 3a (A0 + Perf Lead 24 Dec; ?proplinks=1, off by default): A PROP THAT LANDS LATE LINKS BEFORE IT IS
-  // DRAWN. props.js hands a late group here before its books: three's compileAsync (the links off the main thread, polled
-  // through KHR_parallel_shader_compile), its meshes hidden till then; the screen waits on 'props' as before. Without the
-  // extension (node, old drivers) nothing changes. 10 s at most
-  if (LABQ('proplinks=1') && typeof window !== 'undefined') {
-    const PL = LAB.propLinks = { n: 0, ms: 0, worst: 0, timedOut: 0, at: [] };   // (at: [landed, linked] page ms a landing - the pop check)
-    window.FLYDIY_PROP_LINK = g => {
-      const ext = renderer && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
-      if (!ext || typeof renderer.compileAsync !== 'function' || !camera || !scene) return null;
-      const t0 = performance.now();
-      let cap; const capP = new Promise(res => { cap = setTimeout(() => { PL.timedOut++; res(); }, 10000); });
-      return Promise.race([Promise.resolve().then(() => renderer.compileAsync(g, camera, scene)), capP])
-        .then(() => { clearTimeout(cap); const ms = performance.now() - t0; PL.n++; PL.ms += Math.round(ms); if (ms > PL.worst) PL.worst = Math.round(ms); if (PL.at.length < 200) PL.at.push([Math.round(t0), Math.round(t0 + ms)]); },
-              e => { clearTimeout(cap); console.warn('prop links:', e && e.message); });
-    };
-  }
   const bootSteps = [];
   // PERF-LEAD LAB (?boot=garagefirst): the boot runs NONE of the world's steps (the list below, as the phone's garage boot
   // leaves them out); they run behind the garage once its screen is gone (gfArm, at the boot's done)
@@ -25852,6 +25815,8 @@
     const scratchFree = () => { for (const m of scratch.values()) { try { if (m.depthTexture) m.depthTexture.dispose(); m.dispose(); } catch (e) {} } scratch.clear(); };
     const GMAX = wopt && wopt.groupMax ? Math.max(1, Math.min(64, wopt.groupMax | 0)) : 64;
     let i = 0, drawn = 0, G = Math.min(8, GMAX);
+    // (SLICED LATE LINKS 4, wopt.ready): a stand-in whose program is still linking is not drawn - it goes back to the end
+    const RG = !!(wopt && wopt.ready) && typeof renderer.compile === 'function', RG0 = performance.now(); let rgWait = false;
     return new Promise(res => {
       const tick = () => D(() => {   // (each slice inside the dress)
         const t0 = performance.now();
@@ -25868,8 +25833,22 @@
           // until the slice's 30 ms are spent (a first draw is ~16 ms on the box it was cut for)
           while (i < reps.length && performance.now() - t0 < Math.min(30, gfSliceMs())) {
             const n = Math.min(G, reps.length - i), narrowed = new Map(), t1 = performance.now();
-            for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { grp.add(one(o, m, narrowed)); } catch (e) {} }
+            const added = [];
+            for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { const st = one(o, m, narrowed); grp.add(st); added.push([st, reps[i + k]]); } catch (e) {} }
             i += n;
+            if (RG) {
+              try { renderer.compile(grp, cam, sc); } catch (e) {}
+              const late = performance.now() - RG0 > 30000;
+              for (const [st, r] of added) {
+                const mt = Array.isArray(st.material) ? st.material[0] : st.material, pr = mt && renderer.properties.get(mt).currentProgram;
+                if (pr && typeof pr.isReady === 'function' && !pr.isReady()) {
+                  grp.remove(st);
+                  if (late) { if (LAB.bg) LAB.bg.warmDropped = (LAB.bg.warmDropped || 0) + 1; }
+                  else { reps.push(r); if (LAB.bg) LAB.bg.warmDeferred = (LAB.bg.warmDeferred || 0) + 1; }
+                }
+              }
+              if (!grp.children.length) { rgWait = true; break; }   // (none ready: the next slice a frame later)
+            }
             try { renderer.render(sc, cam); drawn += grp.children.length; }
             catch (e) { console.warn('warm draw:', e && e.message); }
             finally { for (const [g, r] of narrowed) { g.drawRange.start = r[0]; g.drawRange.count = r[1]; } grp.clear(); }
@@ -25885,7 +25864,7 @@
         }
         if (typeof BOOT !== 'undefined' && BOOT.phase && label) BOOT.phase('frames', label, reps.length ? i / reps.length : 1);
         lateBgTask('warm', performance.now() - t0);   // (SLICED LATE LINKS step 1)
-        if (i < reps.length) { setTimeout(tick, 0); return; }
+        if (i < reps.length) { const w = rgWait ? 16 : 0; rgWait = false; setTimeout(tick, w); return; }
         scratchFree();
         if (window.FLYDIY_LOG_COMPILE) console.log('warm draw: ' + drawn + ' stand-ins of ' + reps.length + (shadowW ? ' (shadow pass, ' + shadowLs.length + ' lights)' : ''));
         res(drawn);

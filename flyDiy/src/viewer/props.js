@@ -430,21 +430,11 @@ function propMesh(THREE, key) {
   if (B) B.expect('props');
   propWarm(key).then(() => {
     fillPropMesh(THREE, key, g);      // expects its textures before the landing below
+    g.userData.propPending = false;
     propSetEnv(PROP_ENV);             // late materials wear the current mood
-    // SLICED LATE LINKS 3a (?proplinks=1): the app links the group's programs first (off the main thread, polled), its meshes
-    // hidden till then - no frame draws a program still linking - and the landing goes on after (the screen waits on 'props')
-    const link = typeof window !== 'undefined' && typeof window.FLYDIY_PROP_LINK === 'function' ? window.FLYDIY_PROP_LINK(g) : null;
-    const hid = [];
-    if (link) for (const m of g.children) if (m.visible) { m.visible = false; hid.push(m); }
-    const land = () => {
-      for (const m of hid) m.visible = true;
-      g.userData.propPending = false;
-      if (typeof window !== 'undefined' && typeof window.PROP_LANDED === 'function')
-        window.PROP_LANDED(key, g);
-      if (B) B.landed('props');
-    };
-    if (link) return link.then(land, land);
-    land();
+    if (typeof window !== 'undefined' && typeof window.PROP_LANDED === 'function')
+      window.PROP_LANDED(key, g);
+    if (B) B.landed('props');
   }).catch(e => {
     if (typeof console !== 'undefined')
       console.warn('prop ' + key + ' failed to load:', e && e.message);
