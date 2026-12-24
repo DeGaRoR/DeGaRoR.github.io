@@ -1,4 +1,4 @@
-RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 0 gate sections printed, last progress "[run_gates] 2/512 jobs done · running INSTANT 913 s, NOCONES 273 s"
+RUNNING deform-sizedgates F side (helper 19): A pushed; B core on F running: 0 gate sections printed, last progress "[run_gates] 12/512 jobs done · running RADIALDIV 437 s, TOW/0 120 s"
 
 F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip); build_F.log exit 0
 
