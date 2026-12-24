@@ -1,0 +1,928 @@
+{
+ "garage": {
+  "counts": {
+   "WHITE": 50,
+   "own": 14,
+   "none": 104
+  },
+  "skinWhite": 0,
+  "white": [
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   }
+  ],
+  "all": 168
+ },
+ "rollout": {
+  "counts": {
+   "WHITE": 50,
+   "own": 14,
+   "none": 104
+  },
+  "skinWhite": 0,
+  "white": [
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / model / body groups",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / lens",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshBasicMaterial",
+    "name": "",
+    "owner": "aircraft / cockpit / pick pad",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / instrument panel / needles",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   },
+   {
+    "got": "WHITE",
+    "type": "MeshStandardMaterial",
+    "name": "",
+    "owner": "aircraft / lights / reflector cup and socket",
+    "hook": "|cutfold4102",
+    "aeroskin": false,
+    "mesh": ""
+   }
+  ],
+  "all": 168
+ },
+ "defmap": {
+  "on": true,
+  "tex": true
+ }
+}

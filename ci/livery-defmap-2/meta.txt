@@ -1,0 +1,8 @@
+job livery-defmap-2 (from * Livery: livery_defmap_2.sh @ 1f1e174f4 (unedited), claude/defmap-wip 3617dd964, node page)
+ref 1f1e174f44cb20d718efb4d67a0bedc8e9cf8729  worktree /workspace/wt-livery-defmap-2 (built there only, never committed)
+start 2026-12-24T08:49:28Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): bash jobs/livery_defmap_2.sh
+W8: run as written from the root of its own worktree /workspace/wt-livery-defmap-2 checked out at the livery-jobs commit 1f1e174f4 (the script runs $REPO/jobs/defmap_probe.js); it builds 3617dd964 in ../livery-defmap2-wt = /workspace/livery-defmap2-wt. Node page only (tools/_page_node.js), no browser.
+RETRY 2026-12-24T09:04:24Z: the first probe was killed by the kernel for memory (probe exit 137) while it ran beside reds-rtbis-1's last step; run1_summary.txt and run1_probe.log keep it. The same script run again, alone on the box (A0 default 3: retry once alone).
+end 2026-12-24T09:37:59Z

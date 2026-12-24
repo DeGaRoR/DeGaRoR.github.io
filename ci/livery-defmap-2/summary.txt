@@ -1,0 +1,108 @@
+livery-defmap-2: HEAD 3617dd9644ae1cf35d1790550f3b5dfc4065c2d1 (want 3617dd9644ae1cf35d1790550f3b5dfc4065c2d1)
+probe exit 0
+garage: 168 materials, WHITE 50, own map 14, none 104; SKIN with WHITE: 0
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+rollout: 168 materials, WHITE 50, own map 14, none 104; SKIN with WHITE: 0
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / model / body groups] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / lens] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshBasicMaterial "" [aircraft / cockpit / pick pad] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / instrument panel / needles] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+  WHITE MeshStandardMaterial "" [aircraft / lights / reflector cup and socket] hook=|cutfold4102 mesh=
+defmap_probe DONE
+livery-defmap-2 DONE
+
+W8 NOTE: the first run's probe was killed by the kernel for memory (probe exit 137) while it ran beside another job; run1_summary.txt / run1_probe.log (empty) keep it. This result is the retry, alone on the box (the probe peaked at ~6.5 GB RSS), probe exit 0.
