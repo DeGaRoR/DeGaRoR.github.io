@@ -1,4 +1,4 @@
-PARTIAL (2026-12-24T11:02:18Z) - steps run one at a time
+PARTIAL (2026-12-24T11:25:53Z) - steps run one at a time
 JOB ws554d-g1 (from * Planes · fleet fixes). ref fa4d979a7b51b807d4b220f9df7d77456a2c3a70 (claude/planes-ws554d-1; on 1c53c0eea), HEAD checked; built in my tree only (build 8bc593f400ad, never committed); each step alone; nproc 4, node v22.24.0
 
 === STEP 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from d1/flyDiy)
