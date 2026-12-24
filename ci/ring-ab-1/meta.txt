@@ -2,5 +2,5 @@ ref: ring-ab-1
 sha: ab4276dfa6324dae8f8c31525f3bdabafd95b0cd (the probe file; each arm at its own sha)
 cmd: per arm: worktree at SHA_X, _ring_ab.js from ab4276dfa6324dae8f8c31525f3bdabafd95b0cd, node tools/build.js, node --max-old-space-size=4096 tools/_ring_ab.js QUERY | label >> rows.jsonl
 start: 2026-12-24T18:37:39Z
-end: 2026-12-24T18:51:33Z
+end: 2026-12-24T18:54:08Z
 node: v22.24.0
