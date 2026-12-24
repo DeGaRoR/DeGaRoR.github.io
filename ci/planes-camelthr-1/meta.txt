@@ -3,3 +3,9 @@ P = 1677ca830fd907665ac270a5b5dfb7b94ca1c35f (claude/planes-camelthr-1); B = e38
 FUEL: no "id: 'FUEL'" in run_gates.js on P or B -> skipped
 per side: fresh detached worktree, HEAD checked, node tools/build.js (uncommitted); each gate file run directly from flyDiy/ with the argv its run_gates.js line lists (read as text); each under a 3600 s timeout wrapper
 fleet: git show be6eae4a1:flyDiy/tools/_scratch_fleetfuel.js > tools/_scratch_fleetfuel.js (untracked); node tools/_scratch_fleetfuel.js > fleet_<P|B>.tsv
+P worktree rev-parse 1677ca830fd907665ac270a5b5dfb7b94ca1c35f (expected 1677ca830fd907665ac270a5b5dfb7b94ca1c35f)
+P build exit 0
+P REALBAND: node tools/_realband_check.js  --selftest --jobs=2 -> exit 1, wall 309 s
+P CREWSKIN: node tools/_crewskin_check.js  --selftest -> exit 0, wall 19 s
+P ENERGY: node tools/_energy_check.js  -> exit 0, wall 29 s
+STOPPED 2026-12-24T08:14:18Z by the owner; the running P gate was killed, no B side

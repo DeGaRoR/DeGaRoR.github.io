@@ -1,1 +1,12 @@
-RUNNING since 2026-12-24T08:05:15Z on WORKER-4
+STOPPED 2026-12-24T08:14:18Z by its owner (* Planes): replaced by planes-camelthr-2 (brutus moved: A0 reverted genfuel-4, 9516e068a). Partial results only, P side:
+P = 1677ca830fd907665ac270a5b5dfb7b94ca1c35f (claude/planes-camelthr-1); B = e3848d64a1cbc54881415a11b3e9864f6bde1763 (its parent, the brutus tip)
+P worktree rev-parse 1677ca830fd907665ac270a5b5dfb7b94ca1c35f (expected 1677ca830fd907665ac270a5b5dfb7b94ca1c35f)
+P build exit 0
+P REALBAND: node tools/_realband_check.js  --selftest --jobs=2 -> exit 1, wall 309 s
+P CREWSKIN: node tools/_crewskin_check.js  --selftest -> exit 0, wall 19 s
+P ENERGY: node tools/_energy_check.js  -> exit 0, wall 29 s
+
+GATE CREWSKIN: PASS
+GATE ENERGY: PASS
+  FAIL camelm moved, the core changed (3fce445188586285 -> c3718a886a104c59): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+GATE REALBAND: FAIL
