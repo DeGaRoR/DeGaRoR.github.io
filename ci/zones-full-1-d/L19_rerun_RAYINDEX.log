@@ -1,0 +1,17 @@
+===== L19 RAYINDEX alone 2026-12-24T01:41:20Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=RAYINDEX
+=== RAYINDEX ===
+sphere indexed double      1159 hits
+  knot non-indexed front     685 hits
+  box transformed back       327 hits
+  soup double                882 hits
+  group of two               95 hits
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+
+──────── summary ────────
+RAYINDEX  PASS     0.9 s
+total              0.9 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:41:21Z

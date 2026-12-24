@@ -1,0 +1,22 @@
+===== L19 GEO alone 2026-12-24T01:39:16Z: timeout 1900 node tools/run_gates.js --no-build --jobs=1 --verbose --only=GEO
+=== GEO ===
+=== GEO ===
+  selftest caught  a clean synthetic bin passes (no false positive)
+  selftest caught  a raw body under a .gz.bin name
+  selftest caught  a gzip body under a plain .bin name
+  selftest caught  two gzip streams in one file
+  selftest caught  decoded bytes that are not the as-is bytes
+  selftest caught  a part header nv the manifest does not carry
+  selftest caught  a manifest len the layout disagrees with
+  selftest caught  bytes no part claims
+  selftest caught  a slice outside the file
+  media/geo: 673 bins, 673 decoded; 673 manifest records, 673 layout-checked
+  wire 70.52 MiB (one gzip stream each) -> as-is 107.20 MiB decoded (65.8 %)
+GATE GEO: PASS
+
+──────── summary ────────
+GEO       PASS     1.0 s
+total              1.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T01:39:17Z
