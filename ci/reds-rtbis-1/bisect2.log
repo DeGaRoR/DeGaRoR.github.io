@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[ca8a19153ad1e40778399bef72a2747d225f8ed3] WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
+running 'bash' '/tmp/reds-bis/step.sh'

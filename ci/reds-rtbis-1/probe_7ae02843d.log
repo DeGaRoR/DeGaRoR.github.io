@@ -1,0 +1,20 @@
+GATE ROUNDTRIP
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  the first 40 frames after roll-out 1: links 3, gl.calls 379923, draws.total 42907, bytes.bufferData 15376422, bytes.bufferSubData 177271800, world.terrainH 30306, three.updateMatrixWorld 427076; new programs:  61,62,highp,srgb,false,,false,false,false,false,fa |  17,43,PFX_LINEAR,1,highp,srgb,false,,false,false,f |  17,44,PFX_LINEAR,1,highp,srgb,false,,false,false,f
+  the first 40 frames after roll-out 2: gl.calls 379224, draws.total 43200, bytes.bufferData 29530988, bytes.bufferSubData 176376792, world.terrainH 65495, three.updateMatrixWorld 427673
+  the first 40 frames after roll-out 3: gl.calls 371691, draws.total 42978, bytes.bufferSubData 168267400, world.terrainH 5944, three.updateMatrixWorld 426544
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  the first 40 frames after roll-out 1: links 3, gl.calls 388988, draws.total 43129, bytes.bufferData 23164210, bytes.bufferSubData 133507624, world.terrainH 30351, three.updateMatrixWorld 450291; new programs:  61,62,highp,srgb,false,,false,false,false,false,fa |  17,43,PFX_LINEAR,1,highp,srgb,false,,false,false,f |  17,44,PFX_LINEAR,1,highp,srgb,false,,false,false,f
+  the first 40 frames after roll-out 2: gl.calls 388350, draws.total 43471, bytes.bufferData 39867760, bytes.bufferSubData 132562648, world.terrainH 65495, three.updateMatrixWorld 451015
+  the first 40 frames after roll-out 3: gl.calls 381322, draws.total 43348, bytes.bufferSubData 126745808, world.terrainH 5944, three.updateMatrixWorld 449708
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+  FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+GATE ROUNDTRIP: FAIL (9)
+ROUNDTRIP FAIL   872.8 s
+BATTERY: FAIL — never deliver red.
