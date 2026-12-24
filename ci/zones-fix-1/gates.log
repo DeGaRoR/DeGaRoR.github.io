@@ -1,0 +1,640 @@
+[run_gates] 0/17 jobs done · running TUTORFLY 30 s, AFB0220 30 s
+[run_gates] 0/17 jobs done · running TUTORFLY 60 s, AFB0220 60 s
+[run_gates] 0/17 jobs done · running TUTORFLY 90 s, AFB0220 90 s
+[run_gates] 0/17 jobs done · running TUTORFLY 120 s, AFB0220 120 s
+[run_gates] 0/17 jobs done · running TUTORFLY 150 s, AFB0220 150 s
+[run_gates] 0/17 jobs done · running TUTORFLY 180 s, AFB0220 180 s
+[run_gates] 0/17 jobs done · running TUTORFLY 210 s, AFB0220 210 s
+[run_gates] 0/17 jobs done · running TUTORFLY 240 s, AFB0220 240 s
+[run_gates] 0/17 jobs done · running TUTORFLY 270 s, AFB0220 270 s
+[run_gates] 0/17 jobs done · running TUTORFLY 300 s, AFB0220 300 s
+[run_gates] 0/17 jobs done · running TUTORFLY 330 s, AFB0220 330 s
+[run_gates] 0/17 jobs done · running TUTORFLY 360 s, AFB0220 360 s
+[run_gates] 0/17 jobs done · running TUTORFLY 390 s, AFB0220 390 s
+[run_gates] 0/17 jobs done · running TUTORFLY 420 s, AFB0220 420 s
+[run_gates] 0/17 jobs done · running TUTORFLY 450 s, AFB0220 450 s
+[run_gates] 0/17 jobs done · running TUTORFLY 480 s, AFB0220 480 s
+[run_gates] 0/17 jobs done · running TUTORFLY 511 s, AFB0220 510 s
+[run_gates] 0/17 jobs done · running TUTORFLY 541 s, AFB0220 541 s
+[run_gates] 0/17 jobs done · running TUTORFLY 571 s, AFB0220 571 s
+[run_gates] 0/17 jobs done · running TUTORFLY 601 s, AFB0220 601 s
+[run_gates] 0/17 jobs done · running TUTORFLY 631 s, AFB0220 631 s
+[run_gates] 0/17 jobs done · running TUTORFLY 661 s, AFB0220 661 s
+[run_gates] 0/17 jobs done · running TUTORFLY 691 s, AFB0220 691 s
+[run_gates] 0/17 jobs done · running TUTORFLY 721 s, AFB0220 721 s
+[run_gates] 0/17 jobs done · running TUTORFLY 751 s, AFB0220 751 s
+[run_gates] 0/17 jobs done · running TUTORFLY 781 s, AFB0220 781 s
+[run_gates] 0/17 jobs done · running TUTORFLY 811 s, AFB0220 811 s
+[run_gates] 1/17 jobs done · running TUTORFLY 841 s, WS109/0 23 s
+[run_gates] 1/17 jobs done · running TUTORFLY 871 s, WS109/0 53 s
+[run_gates] 1/17 jobs done · running TUTORFLY 901 s, WS109/0 83 s
+[run_gates] 1/17 jobs done · running TUTORFLY 931 s, WS109/0 114 s
+[run_gates] 1/17 jobs done · running TUTORFLY 961 s, WS109/0 144 s
+[run_gates] 1/17 jobs done · running TUTORFLY 991 s, WS109/0 174 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1021 s, WS109/1 14 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1051 s, WS109/1 44 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1081 s, WS109/1 74 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1111 s, WS109/1 104 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1141 s, WS109/1 134 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1171 s, WS109/1 164 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1201 s, WS109/1 194 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1231 s, WS109/1 224 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1261 s, WS109/1 254 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1291 s, WS109/1 284 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1321 s, WS109/1 314 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1351 s, WS109/1 344 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1381 s, WS109/1 374 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1411 s, WS109/1 404 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1441 s, WS109/1 434 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1471 s, WS109/1 464 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1501 s, WS109/1 494 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1531 s, WS109/1 524 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1561 s, WS109/1 554 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1591 s, WS109/1 584 s
+[run_gates] 2/17 jobs done · running TUTORFLY 1622 s, WS109/1 614 s
+[run_gates] 3/17 jobs done · running WS109/1 644 s, WS109/2 4 s
+[run_gates] 3/17 jobs done · running WS109/1 675 s, WS109/2 34 s
+[run_gates] 4/17 jobs done · running WS109/2 64 s, WS109/3 2 s
+[run_gates] 4/17 jobs done · running WS109/2 94 s, WS109/3 32 s
+[run_gates] 4/17 jobs done · running WS109/2 124 s, WS109/3 62 s
+[run_gates] 4/17 jobs done · running WS109/2 154 s, WS109/3 92 s
+[run_gates] 4/17 jobs done · running WS109/2 184 s, WS109/3 122 s
+[run_gates] 4/17 jobs done · running WS109/2 214 s, WS109/3 152 s
+[run_gates] 4/17 jobs done · running WS109/2 244 s, WS109/3 182 s
+[run_gates] 4/17 jobs done · running WS109/2 274 s, WS109/3 212 s
+[run_gates] 4/17 jobs done · running WS109/2 304 s, WS109/3 242 s
+[run_gates] 4/17 jobs done · running WS109/2 334 s, WS109/3 272 s
+[run_gates] 4/17 jobs done · running WS109/2 364 s, WS109/3 302 s
+[run_gates] 4/17 jobs done · running WS109/2 394 s, WS109/3 332 s
+[run_gates] 5/17 jobs done · running WS109/2 424 s, LINEUP 5 s
+[run_gates] 5/17 jobs done · running WS109/2 454 s, LINEUP 35 s
+[run_gates] 5/17 jobs done · running WS109/2 484 s, LINEUP 65 s
+[run_gates] 5/17 jobs done · running WS109/2 514 s, LINEUP 95 s
+[run_gates] 5/17 jobs done · running WS109/2 544 s, LINEUP 125 s
+[run_gates] 6/17 jobs done · running LINEUP 155 s, PREMCOOK 27 s
+[run_gates] 6/17 jobs done · running LINEUP 185 s, PREMCOOK 57 s
+[run_gates] 6/17 jobs done · running LINEUP 215 s, PREMCOOK 87 s
+[run_gates] 6/17 jobs done · running LINEUP 245 s, PREMCOOK 117 s
+[run_gates] 6/17 jobs done · running LINEUP 275 s, PREMCOOK 147 s
+[run_gates] 6/17 jobs done · running LINEUP 305 s, PREMCOOK 177 s
+[run_gates] 6/17 jobs done · running LINEUP 336 s, PREMCOOK 207 s
+[run_gates] 6/17 jobs done · running LINEUP 366 s, PREMCOOK 237 s
+[run_gates] 6/17 jobs done · running LINEUP 396 s, PREMCOOK 267 s
+[run_gates] 7/17 jobs done · running PREMCOOK 297 s, TAXICLEAR/0 14 s
+[run_gates] 7/17 jobs done · running PREMCOOK 327 s, TAXICLEAR/0 44 s
+[run_gates] 7/17 jobs done · running PREMCOOK 357 s, TAXICLEAR/0 74 s
+[run_gates] 7/17 jobs done · running PREMCOOK 387 s, TAXICLEAR/0 104 s
+[run_gates] 7/17 jobs done · running PREMCOOK 417 s, TAXICLEAR/0 134 s
+[run_gates] 7/17 jobs done · running PREMCOOK 447 s, TAXICLEAR/0 164 s
+[run_gates] 7/17 jobs done · running PREMCOOK 477 s, TAXICLEAR/0 194 s
+[run_gates] 7/17 jobs done · running PREMCOOK 507 s, TAXICLEAR/0 224 s
+[run_gates] 7/17 jobs done · running PREMCOOK 537 s, TAXICLEAR/0 254 s
+[run_gates] 7/17 jobs done · running PREMCOOK 567 s, TAXICLEAR/0 284 s
+[run_gates] 8/17 jobs done · running TAXICLEAR/0 314 s, TAXICLEAR/1 2 s
+[run_gates] 8/17 jobs done · running TAXICLEAR/0 344 s, TAXICLEAR/1 32 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 62 s, TAXICLEAR/2 17 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 92 s, TAXICLEAR/2 47 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 122 s, TAXICLEAR/2 77 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 152 s, TAXICLEAR/2 107 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 182 s, TAXICLEAR/2 137 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 212 s, TAXICLEAR/2 167 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 242 s, TAXICLEAR/2 197 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 272 s, TAXICLEAR/2 227 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 302 s, TAXICLEAR/2 257 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 332 s, TAXICLEAR/2 287 s
+[run_gates] 9/17 jobs done · running TAXICLEAR/1 362 s, TAXICLEAR/2 317 s
+[run_gates] 10/17 jobs done · running TAXICLEAR/2 347 s, TAXICLEAR/3 30 s
+[run_gates] 10/17 jobs done · running TAXICLEAR/2 377 s, TAXICLEAR/3 60 s
+[run_gates] 10/17 jobs done · running TAXICLEAR/2 407 s, TAXICLEAR/3 90 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 120 s, STAGES 27 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 150 s, STAGES 57 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 180 s, STAGES 87 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 210 s, STAGES 117 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 240 s, STAGES 147 s
+[run_gates] 11/17 jobs done · running TAXICLEAR/3 270 s, STAGES 177 s
+[run_gates] 12/17 jobs done · running TAXICLEAR/3 300 s, MAPBAKE 8 s
+[run_gates] 12/17 jobs done · running TAXICLEAR/3 330 s, MAPBAKE 38 s
+[run_gates] 14/17 jobs done · running TAXICLEAR/3 360 s, PREMISES 15 s
+[run_gates] 14/17 jobs done · running TAXICLEAR/3 390 s, PREMISES 46 s
+[run_gates] 14/17 jobs done · running TAXICLEAR/3 420 s, PREMISES 76 s
+[run_gates] 15/17 jobs done · running TAXICLEAR/3 450 s, SCENERYED 5 s
+[run_gates] 15/17 jobs done · running TAXICLEAR/3 480 s, SCENERYED 35 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 510 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 540 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 570 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 600 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 630 s
+[run_gates] 16/17 jobs done · running TAXICLEAR/3 660 s
+=== TAXICLEAR ===
+--- shard 0/4 (357.3 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 3 stock build xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 Cessna 172 (F-HCSN) xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 61 s
+GATE TAXICLEAR: FAIL (11)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (362.9 s) ---
+FAIL 6 Jolene w7 stock build route out[1] keeps 8.00 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route out[1] keeps 8.50 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  FAIL 6 Jolene w7 the user's Cub route out[1] keeps 8.35 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  Jolene: 576 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 8 (aarrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (rrrrrrrrrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 1 (r), w13 12 (aaaaaaaaarrr), w14 12 (aarrrrrrrrrr), w15 8 (aaaaaarr), w16 4 (aaaa), w17 0 (), w18 11 (aaaaarrrrrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (rrrrrrrrrrrr), w22 0 (), w23 12 (arrrrrrrrrrr), w24 2 (aa); 53549 rows in 4.6 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 342 s
+GATE TAXICLEAR: FAIL (5)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (410.3 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 185 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (673.8 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 589 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== LINEUP ===
+FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (9)
+(exit code 1)
+=== MAPBAKE ===
+THE BYTES
+  FAIL the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+  FAIL the projection re-bakes byte for byte (media/map/jolene_proj.6f35b1fc.json)
+  ok   map_pack.js names the picture by its content hash (fcdb6b74)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12100)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 390.3 x 15 m dirt, hdg 45.7 deg): 70 px for 40.7 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1383.5 x 150 m water, hdg 71.3 deg): 1573 px for 1441.1 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   w24 (Deer's Bar, 247.5 x 5 m grass, hdg -1.0 deg): 21 px for 8.6 px of true area
+  ok   the 33 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+THE BUDGET
+  ok   the picture 701 KB <= 2048 KB
+  ok   the projection 129.0 KB <= 130 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.fcdb6b74.png, jolene_proj.6f35b1fc.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 22 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (138 of 138, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (195 of 195, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 99.4 KB raw <= 100 KB, 27.1 KB gzipped <= 27.5 KB (sha8 da0069d2)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(42.3 s)
+GATE MAPBAKE: FAIL
+(exit code 1)
+=== WS109 ===
+--- shard 0/4 (189.6 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: rejected-takeoff, 0 GA (42 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (38 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (110 s)
+  note chinook:w2:expert:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 17 m left, Vr in no distance (not accelerating), V=0.0 of 18.1 needed) - its landing not judged
+  note chinook:w2:student:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 17 m left, Vr in no distance (not accelerating), V=0.0 of 18.1 needed) - its landing not judged
+  FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (703.0 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (159 s)
+  .. jodel:w4:expert: completed, 0 GA (268 s)
+  .. jodel:w4:student: completed, 0 GA (276 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":94}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (547.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (140 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (200 s)
+  .. jodel:tw_ski:student: completed, 0 GA (208 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":48}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (356.6 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (78 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (279 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  ! 10b off the flat the validator says so — no issue
+GATE PREMISES: FAIL (1)
+(exit code 1)
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w24 (Deer's Bar) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w17 (Barely A Strip) has no stand: no park a plane taxis from)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
+
+GATE ZONES: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 92 ms; 25000 cover / surface / tree samples 130 ms (the walk 11869 ms); the drag's edit 46 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 87 ms, traffic changed 47 ms, a point dragged 99 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.5 ms (editor) vs 36 ms (editor + the composition a rebuild runs); road keys 40 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3509 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 140 ms, with the town 3509 ms; load 169, select 12, roadDrag 120, areaDrag 139, siteDrag 130, objectDrag 0, traffic 316, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.2 s)
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park, xw_a_crumble0, xw_a_crumble1, xw_a_crumble2, xw_a_crumble3, xw_a_crumble4, xw_a_crumble5, xw_a_crumble6, xw_a_crumble7, xw_a_crumble8, xw_a_crumble9, xw_a_crumble10, xw_a_crumble11, xw_a_crumble12, xw_a_crumble13, xw_a_crumble14, xw_a_crumble15, xw_a_crumble16, xw_a_crumble17, xw_a_crumble18, xw_a_crumble19, xw_a_crumble20, xw_a_crumble21, xw_a_crumble22, xw_a_crumble23, xw_a_crumble24, xw_a_crumble25, xw_a_crumble26, xw_a_crumble27, xw_a_crumble28, xw_a_crumble29, xw_a_crumble30, xw_a_crumble31, xw_a_crumble32, xw_a_crumble33, xw_a_crumble34, xw_a_crumble35, xw_a_crumble36, xw_a_crumble37, xw_a_crumble38, xw_a_crumble39, xw_a_crumble40, xw_a_crumble41, xw_a_crumble42, xw_a_crumble43, xw_a_crumble44, xw_a_crumble45, xw_a_crumble46, xw_a_crumble47, xw_a_core0, xw_a_core1, xw_a_core2, xw_a_core3, xw_a_core4, xw_a_core5, xw_a_core6, xw_a_core7, xw_a_core8, xw_a_core9, xw_a_core10, xw_a_core11, xw_a_core12, xw_a_core13, xw_a_core14, xw_a_core15, xw_a_core16, xw_a_core17, xw_a_core18, xw_a_core19, xw_a_core20, xw_a_core21, xw_a_core22, xw_a_core23, xw_a_core24, xw_a_core25, xw_a_core26, xw_a_core27, xw_a_core28, xw_a_core29, xw_a_core30, xw_a_core31, xw_a_core32, xw_a_core33, xw_a_core34, xw_a_core35, xw_a_core36, xw_a_core37, xw_a_core38, xw_a_core39, xw_a_core40, xw_a_core41, xw_a_core42, xw_a_core43, xw_a_core44, xw_a_core45, xw_a_core46, xw_a_core47, xw_a_remnant0, xw_a_remnant1, xw_a_remnant2, xw_a_remnant3, xw_a_remnant4, xw_a_remnant5, xw_a_remnant6, xw_a_remnant7, xw_a_remnant8, xw_a_remnant9, xw_a_remnant10, xw_a_remnant11, xw_a_remnant12, xw_a_remnant13, xw_a_remnant14, xw_a_remnant15, xw_a_remnant16, xw_a_remnant17, xw_a_remnant18, xw_a_remnant19, xw_a_remnant20, xw_a_remnant21, xw_a_remnant22, xw_a_remnant23, xw_a_remnant24, xw_a_remnant25, xw_a_slab0, xw_a_slab1, xw_a_slab2, xw_a_slab3, xw_a_slab4, xw_a_slab5, xw_a_slab6, xw_a_slab7) — runways w2 differs; runways xw_rough differs; runways w5 differs; runways w6 differs; runways w7 differs; runways w8 differs
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.53 MB; places default 78 cells 299.3 KB, town 107 cells 1067.9 KB (total 136059 KB)
+2. the cook is fresh
+     re-cooked in memory in 389.2 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (f9f7921d7cc904bf / f9f7921d7cc904bf)
+  ok   default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 68874e9d5e5172fe
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 92d45387ca57dc33)
+  ok   town: the record is the one cooked (8bb029791b588aff / 8bb029791b588aff)
+  ok   town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 6329ac294ab9bf36
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, 8cc51d809b689d42)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3413 ms with the cook, 3440 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49568 tiles decoded in 2547 ms, 0.051 ms a tile; 0 baked)
+     the lazy raster on the same points: 49568 tiles baked in 81597 ms (1.646 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 122 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 68874e9d5e5172fe / 68874e9d5e5172fe, 0 cells differ; 24.2 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== AFB0220 ===
+1. the splice
+  FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record
+  ok   the band is the strip's own worn concrete, edge to edge: no pavement polygon of the record lies over it (25170 points, 67 polygons)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 36 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.5 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 11 contacts, the CG to 48.2 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 51605 contacts, the aeroplane slews round it, the CG 3.6 m past its line (3 members broken, a crash) - as a prop alone 11 contacts and 8.2 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 6.7 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  FAIL the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ABORT > STOPPED; the CG -24.98 m across, 464 m along from xw_rough's centre - OFF xw_rough; none crashed, 0 members broken)
+  FAIL flown off w2 onto the rough lane, the C172 lands fine (none; none crashed, 0 members broken)
+40 checks, 3 failed
+GATE AFB0220: FAIL (3 of 40)
+(exit code 1)
+=== TUTORFLY ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1153 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1118 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  ok   3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (351 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on SEA)
+  ok   3 the one job flown with its load: feasible, 2 flights, 1065 s  (HOME > w3              500 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              565 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the stand)
+  ok   3 the tutorial's time in the air and on the taxiways  (3687 s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+=== STAGES ===
+GATE STAGES
+  FAIL 2 [every track at 0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [every track at 0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [clients:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [clients:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:6] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:6] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [heritage:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [heritage:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  37 stage values composed and censused (21312 rows) in 199 s
+GATE STAGES: FAIL (74)
+(exit code 1)
+
+──────── summary ────────
+TAXICLEAR FAIL   673.8 s  [4 shards]
+LINEUP    FAIL   411.8 s
+MAPBAKE   FAIL    42.4 s
+WS109     FAIL   703.0 s  [4 shards]
+PREMISES  FAIL   100.4 s
+ZONES     PASS     9.8 s
+SCENERYED FAIL    63.3 s
+PREMCOOK  PASS   595.1 s  [1 row PARKED]
+AFB0220   FAIL   817.4 s
+TUTORFLY  PASS  1647.8 s
+STAGES    FAIL   199.3 s
+total           5264.1 s
+wall            3827.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

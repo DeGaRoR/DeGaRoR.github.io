@@ -1,1 +1,204 @@
-RUNNING zones-fix-1 (helper 6)
+DONE zones-fix-1 (helper 6)
+Tree: world/zones-fix = 8bd99648813c1576e1e073cd8924f33c50730283 (HEAD checked), checked out on the branch (not detached) in a worktree of a full-depth clone. node tools/build.js run from flyDiy/; the built files stayed uncommitted.
+
+=== 1-2. COOK ===
+premises_cook.js --island jolene: exit 0 (6 min 59 s). It printed 'premises dress site:sNN/i1 Cannot read properties of null (reading '0')' for s36, s41, s54, s56, s57, s58, s67, s68 and s83, in both the default and the town variant (logged; the cook still finished, with places failed 0).
+city_cook.js: exit 0 (cooked in 17.8 s).
+git status --porcelain after the cooks: the cook changed ONLY the two manifests, src/core/premises_packs.json and src/core/city_packs.json. No pack under media/world/jolene/premises changed, and none was added or pruned.
+The new pack hashes the manifest now names (e.g. r_m19_m61.9537b954.bin, replacing .d6e723da) were already committed on the branch by cb2cb027f ('WS-541: premises + city re-cooked'), byte-identical to what this cook wrote; the old ones were already gone. So the commit holds just the two manifests.
+COMMIT: deced1f6b969a998c508fc100df1ab1fa6e511e1  "zones-fix-1 cook (WORKER-3)", parent 8bd996488.
+PUSH: git push origin HEAD:world/zones-fix -> fast-forward 8bd996488..deced1f6b. Accepted, not forced; the fallback branch was not needed.
+git show --stat:
+    deced1f6b969a998c508fc100df1ab1fa6e511e1 zones-fix-1 cook (WORKER-3)
+  
+   flyDiy/src/core/city_packs.json     |   6 +-
+   flyDiy/src/core/premises_packs.json | 228 ++++++++++++++++++------------------
+   2 files changed, 117 insertions(+), 117 deletions(-)
+porcelain before the commit (the built files never added):
+   D flyDiy/career_core.67203272.js
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/lab/index.html
+   M flyDiy/lab/sw.js
+   M flyDiy/src/core/city_packs.json
+   M flyDiy/src/core/premises_packs.json
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  ?? flyDiy/career_core.eb215d47.js
+  ?? flyDiy/handbook.77c5e16d.js
+
+=== 3. WORLD'S PROBE (node /tmp/zp.js from flyDiy/, run after the cook commit), whole output ===
+w2 pad {"level":28.544,"slope":0.00034} leadFlat true standFlat true issues 
+xw_rough pad null leadFlat false standFlat false issues route out[0] leaves the flat ground at (468, 267) | route out[1] leaves the flat ground at (468, 267)
+HOME pad null leadFlat false standFlat true issues 
+w3 pad null leadFlat false standFlat true issues 
+mn_strip pad null leadFlat false standFlat true issues 
+nv_strip pad {"level":21.137,"slope":0} leadFlat false standFlat true issues 
+tw_ski pad null leadFlat false standFlat true issues 
+w5 pad null leadFlat false standFlat true issues 
+w6 pad {"level":133.264,"slope":0} leadFlat false standFlat true issues 
+w7 pad {"level":42.604,"slope":0} leadFlat false standFlat true issues 
+w4 pad null leadFlat false standFlat true issues 
+w8 pad {"level":207.379,"slope":0} leadFlat false standFlat true issues 
+w1 pad null leadFlat false standFlat true issues 
+mt_strip pad null leadFlat false standFlat true issues 
+w9 pad null leadFlat false standFlat true issues 
+w11 pad null leadFlat false standFlat true issues 
+w12 pad {"level":599.336,"slope":0.00667} leadFlat false standFlat true issues 
+w13 pad {"level":671.837,"slope":0} leadFlat false standFlat true issues 
+w14 pad {"level":28.665,"slope":0} leadFlat false standFlat true issues 
+w15 pad {"level":280.215,"slope":0.042} leadFlat false standFlat true issues 
+w16 pad {"level":795.749,"slope":-0.07819} leadFlat false standFlat true issues 
+w17 pad {"level":213.229,"slope":0.32866} leadFlat false standFlat true issues 
+w18 pad {"level":2.594,"slope":0} leadFlat true standFlat true issues 
+w20 pad null leadFlat false standFlat true issues 
+w21 pad null leadFlat false standFlat true issues 
+w23 pad {"level":35.589,"slope":0.06263} leadFlat false standFlat true issues 
+w24 pad {"level":415.272,"slope":0.04045} leadFlat true standFlat true issues 
+(exit code 0)
+
+=== 4. GATES (run_gates.js --no-build --verbose --jobs=2 --only=STAGES,TAXICLEAR,WS109,AFB0220,LINEUP,ZONES,PREMISES,PREMCOOK,MAPBAKE,TUTORFLY,SCENERYED; wall 3827 s) ===
+All 11 gate ids exist. No SKIP, no kill, no timeout.
+gate        | verdict (a sharded gate is red if any of its GATE lines is red)
+STAGES      | GATE STAGES: FAIL (74)
+TAXICLEAR   | [0/4] GATE TAXICLEAR: FAIL (11) ; [1/4] GATE TAXICLEAR: FAIL (5) ; [2/4] GATE TAXICLEAR: FAIL (1) ; [3/4] GATE TAXICLEAR: PASS
+WS109       | [0/4] GATE WS109: FAIL (1) ; [1/4] GATE WS109: PASS ; [2/4] GATE WS109: PASS ; [3/4] GATE WS109: PASS
+AFB0220     | GATE AFB0220: FAIL (3 of 40)
+LINEUP      | GATE LINEUP: FAIL (9)
+ZONES       | GATE ZONES: PASS
+PREMISES    | GATE PREMISES: FAIL (1)
+PREMCOOK    | GATE PREMCOOK: PASS
+MAPBAKE     | GATE MAPBAKE: FAIL
+TUTORFLY    | GATE TUTORFLY: PASS
+SCENERYED   | GATE SCENERYED: FAIL (1)
+(PREMCOOK PASS carries 1 row PARKED by the user, 20 Dec: 'PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)')
+World already knows AFB0220's splice row and SCENERYED 15 are red; both are listed below all the same.
+
+=== red rows per gate, word for word (FAIL rows, and the rows marked '!' that PREMISES and SCENERYED fail on) ===
+--- STAGES
+  FAIL 2 [every track at 0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [every track at 0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [field:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [field:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [minedock:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [minedock:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [resort:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [resort:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [survey:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [survey:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [clients:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [clients:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [clients:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [observatory:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [observatory:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [home:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [home:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:3] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:3] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:4] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:4] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:5] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:5] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [community:6] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [community:6] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [heritage:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [heritage:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [heritage:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:0] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:0] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:1] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:1] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+  FAIL 2 [lumber:2] xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 [lumber:2] TAXICLEAR: every stand, parked box and route keeps its half-span + 3 m off every solid thing  (w7 stock build route out[1] 3.99 m to prop ob:o160)
+--- TAXICLEAR
+  (--- shard 0/4 (357.3 s) ---)
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 3 stock build xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 3 Cessna 172 (F-HCSN) xw_rough pattern sound  (route out[0] leaves the flat ground at (468, 267))
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  (--- shard 1/4 (362.9 s) ---)
+FAIL 6 Jolene w7 stock build route out[1] keeps 8.00 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  FAIL 6 Jolene w7 Cessna 172 (F-HCSN) route out[1] keeps 8.50 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  FAIL 6 Jolene w7 the user's Cub route out[1] keeps 8.35 m  (3.99 m to prop ob:o160 at (-3926.3, -23642.0))
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  (--- shard 2/4 (410.3 s) ---)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  (--- shard 3/4 (673.8 s) ---)
+--- WS109
+  (--- shard 0/4 (189.6 s) ---)
+  FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+  (--- shard 1/4 (703.0 s) ---)
+  (--- shard 2/4 (547.4 s) ---)
+  (--- shard 3/4 (356.6 s) ---)
+--- AFB0220
+  FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+  FAIL the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ABORT > STOPPED; the CG -24.98 m across, 464 m along from xw_rough's centre - OFF xw_rough; none crashed, 0 members broken)
+  FAIL flown off w2 onto the rough lane, the C172 lands fine (none; none crashed, 0 members broken)
+--- LINEUP
+FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- PREMISES
+  ! 10b off the flat the validator says so — no issue
+--- MAPBAKE
+  FAIL the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+  FAIL the projection re-bakes byte for byte (media/map/jolene_proj.6f35b1fc.json)
+--- SCENERYED
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park, xw_a_crumble0, xw_a_crumble1, xw_a_crumble2, xw_a_crumble3, xw_a_crumble4, xw_a_crumble5, xw_a_crumble6, xw_a_crumble7, xw_a_crumble8, xw_a_crumble9, xw_a_crumble10, xw_a_crumble11, xw_a_crumble12, xw_a_crumble13, xw_a_crumble14, xw_a_crumble15, xw_a_crumble16, xw_a_crumble17, xw_a_crumble18, xw_a_crumble19, xw_a_crumble20, xw_a_crumble21, xw_a_crumble22, xw_a_crumble23, xw_a_crumble24, xw_a_crumble25, xw_a_crumble26, xw_a_crumble27, xw_a_crumble28, xw_a_crumble29, xw_a_crumble30, xw_a_crumble31, xw_a_crumble32, xw_a_crumble33, xw_a_crumble34, xw_a_crumble35, xw_a_crumble36, xw_a_crumble37, xw_a_crumble38, xw_a_crumble39, xw_a_crumble40, xw_a_crumble41, xw_a_crumble42, xw_a_crumble43, xw_a_crumble44, xw_a_crumble45, xw_a_crumble46, xw_a_crumble47, xw_a_core0, xw_a_core1, xw_a_core2, xw_a_core3, xw_a_core4, xw_a_core5, xw_a_core6, xw_a_core7, xw_a_core8, xw_a_core9, xw_a_core10, xw_a_core11, xw_a_core12, xw_a_core13, xw_a_core14, xw_a_core15, xw_a_core16, xw_a_core17, xw_a_core18, xw_a_core19, xw_a_core20, xw_a_core21, xw_a_core22, xw_a_core23, xw_a_core24, xw_a_core25, xw_a_core26, xw_a_core27, xw_a_core28, xw_a_core29, xw_a_core30, xw_a_core31, xw_a_core32, xw_a_core33, xw_a_core34, xw_a_core35, xw_a_core36, xw_a_core37, xw_a_core38, xw_a_core39, xw_a_core40, xw_a_core41, xw_a_core42, xw_a_core43, xw_a_core44, xw_a_core45, xw_a_core46, xw_a_core47, xw_a_remnant0, xw_a_remnant1, xw_a_remnant2, xw_a_remnant3, xw_a_remnant4, xw_a_remnant5, xw_a_remnant6, xw_a_remnant7, xw_a_remnant8, xw_a_remnant9, xw_a_remnant10, xw_a_remnant11, xw_a_remnant12, xw_a_remnant13, xw_a_remnant14, xw_a_remnant15, xw_a_remnant16, xw_a_remnant17, xw_a_remnant18, xw_a_remnant19, xw_a_remnant20, xw_a_remnant21, xw_a_remnant22, xw_a_remnant23, xw_a_remnant24, xw_a_remnant25, xw_a_slab0, xw_a_slab1, xw_a_slab2, xw_a_slab3, xw_a_slab4, xw_a_slab5, xw_a_slab6, xw_a_slab7) — runways w2 differs; runways xw_rough differs; runways w5 differs; runways w6 differs; runways w7 differs; runways w8 differs
+
+Files: gates.log (whole), cook_result.txt, porcelain.txt, probe.txt, premises_cook.log, city_cook.log, build.log.
