@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T21:44:26Z (UTC)
+- updated: 2026-12-24T21:54:00Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -60,6 +60,7 @@
 - planes-cruci-g1 (from * Planes; P 297836a5f vs B 1540cf487; 7 gates, CARDS SKIPPED-BROWSER; ARCHETYPES on P): handed to helper roster-cards, after its labw-gates-3 -> claude/ci-results-planes-cruci-g1
 
 ## Finished
+- planes-stabtype-g1 (from * Planes): DROPPED at Planes' word before it started (branch being reworked; a new job will follow).
 - disc-f (from * World · airfields): DROPPED at World's word (moved to WORKER-3); never started here, no branch pushed.
 - planes-c337nose-1 (from * Planes): DROPPED at Planes' word (the user cancelled all C337 work), never started, nothing pushed.
 - planes-freight-2 (from * Planes; HERE 16:13-16:34Z): DONE.
