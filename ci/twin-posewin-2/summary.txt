@@ -1,0 +1,16 @@
+DONE twin-posewin-2: TWIN_BISECT_OK
+
+HEAD 44d472cf1862e39f66c44156a133b713611b74b2 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+twin_bisect --mode page --posewin exit 0 16:26:01
+
+-- the POSEWIN lines
+   POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.54, canvas h 150, cam orbit) | largest link move a frame 0.00485 | buffer KB a frame 4415 | alt 32.65
+   POSEWIN AP, posetol=0: frames 300 | skipped 0.01 | link-only 0 | full 0.99 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 0 (R 349.54, canvas h 150, cam orbit) | largest link move a frame 0.017151 | buffer KB a frame 4435 | alt 32.65
+   POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.16 | link-only 0 | full 0.84 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.54, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 3598 | alt 32.65
+   POSEWIN HAND, tolerance, no link-only: frames 300 | skipped 0.82 | link-only 0 | full 0.18 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.54, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 802 | alt 32.65
+   POSEWIN HAND, posetol=0: frames 300 | skipped 0.75 | link-only 0 | full 0.25 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 0 (R 349.54, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 1110 | alt 32.38
+   POSEWIN AP, tolerance on: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.16, canvas h 150, cam orbit) | largest link move a frame 0.017827000000000003 | buffer KB a frame 4671 | alt 32.69
+   POSEWIN AP, posetol=0: frames 300 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 0 (R 349.16, canvas h 150, cam orbit) | largest link move a frame 0.025858 | buffer KB a frame 4671 | alt 32.7
+   POSEWIN HAND, tolerance + link-only: frames 300 | skipped 0.12 | link-only 0 | full 0.88 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.16, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 4008 | alt 32.7
+   POSEWIN HAND, tolerance, no link-only: frames 300 | skipped 0.46 | link-only 0 | full 0.54 | max skipped px 0 | tol mm (last) 0.3 | why {"inside":300} | eye-minus-R m p50 0 (R 349.16, canvas h 150, cam orbit) | largest link move a frame 0 | buffer KB a frame 2476 | alt 32.6
+   POSEWIN HAND, posetol=0: frames 145 | skipped 0 | link-only 0 | full 1 | max skipped px 0 | tol mm (last) 0.3 | why {"off":300} | eye-minus-R m p50 0 (R 349.16, canvas h 150, cam orbit) | largest link move a frame 0.6 | buffer KB a frame 6550 | alt 30.85

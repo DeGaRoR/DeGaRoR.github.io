@@ -1,0 +1,2 @@
+HEAD 44d472cf1862e39f66c44156a133b713611b74b2 checked (git rev-parse HEAD in /workspace/wt); build exit 0 (never committed)
+twin_bisect --mode page --posewin exit 0 16:26:01
