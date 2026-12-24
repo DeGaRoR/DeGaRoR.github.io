@@ -1,0 +1,2 @@
+ flyDiy/src/core/60_gen_spec.js | 28 ++++++++++------------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
