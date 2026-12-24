@@ -41274,13 +41274,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "gravel",
-      "z": 0
      }
     }
    },
@@ -41315,13 +41308,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "gravel",
-      "z": 0
      }
     }
    },
@@ -41424,13 +41410,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41533,13 +41512,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "gravel",
-      "z": 0
      }
     }
    },
@@ -41625,13 +41597,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41666,13 +41631,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41690,13 +41648,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 5
-     },
-     "draw": {
-      "look": "concrete",
-      "z": 0
      }
     }
    },
@@ -41731,13 +41682,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41772,13 +41716,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41813,13 +41750,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41837,13 +41767,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 22
-     },
-     "draw": {
-      "look": "sandwx",
-      "z": 0
      }
     }
    },
@@ -41895,13 +41818,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 22
-     },
-     "draw": {
-      "look": "sandwx",
-      "z": 0
      }
     }
    },
@@ -41953,13 +41869,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
@@ -41994,13 +41903,6 @@
      "zone": {
       "type": "plane_park",
       "cat": "airfield"
-     },
-     "wheels": {
-      "surface": 6
-     },
-     "draw": {
-      "look": "dirt",
-      "z": 0
      }
     }
    },
