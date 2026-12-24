@@ -25,18 +25,20 @@
 // NEVER interpolate a per-material value into the injected GLSL. The cache
 // key is the function's SOURCE, not the generated source, so two materials
 // with different source and the same .toString() silently share the first
-// one's program. Every per-section number is a uniform; the only thing
-// allowed to vary in `defines` is AEROSKIN_SURF.
+// one's program. Every per-section number is a uniform; nothing of the skin's own varies in `defines` (SKIN-PROGRAMS,
+// 24 Dec: AEROSKIN_SURF was the last, and it split every skin program in two).
 //
-// TWO COORDINATE BRANCHES, chosen by #define, never by a runtime `if`:
-//   AEROSKIN_SURF 1  the metric surface field (G66) — aStruct.xy is metres
-//                    along and around the body, so one tile number gives
-//                    every surface the same real texel density
-//   AEROSKIN_SURF 0  object-space triplanar with a whiteout blend, for
-//                    geometry that has no lattice (rim beads, interior
-//                    liners and frames, and every layer that is not the cage)
-// A runtime mix would cost four fetches everywhere and put texture2D in
-// divergent control flow, where derivatives are undefined.
+// TWO COORDINATE BRANCHES, chosen by the UNIFORM uSurf (aeroU, per material, set from o.surf):
+//   uSurf 1  the metric surface field (G66) — aStruct.xy is metres
+//            along and around the body, so one tile number gives
+//            every surface the same real texel density
+//   uSurf 0  object-space triplanar with a whiteout blend, for
+//            geometry that has no lattice (rim beads, interior
+//            liners and frames, and every layer that is not the cage)
+// An `if` on a UNIFORM is dynamically uniform control flow: every fragment of a draw takes the same path, so a
+// texture2D or a derivative inside it is defined (GLSL ES 3.00 s8.9) and only the chosen path's fetches are made.
+// What stays forbidden is a MIX of the two (four fetches everywhere) or a branch on a per-fragment value.
+// (It was a #define until 24 Dec: the census on the 3080 read 92 skin programs, 81 with the fold.)
 //
 // THE ALBEDO IS THE PARAMETER, THE LOOK IS THE NORMAL (user's own ruling:
 // "the look of the material would essentially come from its normal and
@@ -4339,6 +4341,7 @@ uniform vec4 uG4;   // x realRise  y realHalfW(m)  z lePolish(chord frac)  w rea
 uniform vec4 uG5;   // x sparFront(chord frac)  y sparSpan  z tipStart  w class
 uniform vec2  uTileM;      // metres per repeat of the detail sheet
 uniform float uFieldM;     // metres per unit of aStruct.xy / of object space
+uniform float uSurf;       // SKIN-PROGRAMS: 1 the metric surface field, 0 the triplanar (the header; was AEROSKIN_SURF)
 uniform vec2  uDetail;     // x normal scale, y roughness gain
 uniform float uAlb;        // how much the detail modulates the albedo
 // TRANSPOSE THE TRIPLANAR DETAIL (G125.1): 1 swaps the sheet's axes, so a
@@ -4868,18 +4871,17 @@ const AERO_ALBEDO_FS = `
   float aeroDecR = 0.0;
   float aeroDecM = 0.0;      // G215: how much of the pixel a METALLIC marking covers
   float aeroD = 0.0;
-  #if AEROSKIN_SURF == 1
-    // MIXED, never branched: a branch around texture2D makes the mip level
-    // undefined, which is this file's oldest shader rule.
+  if (uSurf > 0.5) {
+    // (a branch on a UNIFORM: every fragment of the draw takes it, so the mip level stays defined - the header)
     aeroD = texture2D(tDetail, aeroDetST()).b;
-  #else
+  } else {
     vec3 aeroW0 = pow(abs(normalize(vObjNrm)), vec3(4.0));
     aeroW0 /= (aeroW0.x + aeroW0.y + aeroW0.z);
     vec3 aeroP0 = vObjPos * uFieldM;
     aeroD = texture2D(tDetail, aeroP0.zy / uTileM).b * aeroW0.x
           + texture2D(tDetail, aeroP0.xz / uTileM).b * aeroW0.y
           + texture2D(tDetail, aeroP0.xy / uTileM).b * aeroW0.z;
-  #endif
+  }
   diffuseColor.rgb *= 1.0 + uAlb * (aeroD - 0.85);
   // THE DECALS, last in the albedo stack — "base material from the
   // configurator, per section -> color picker tinting the albedo ->
@@ -4977,16 +4979,15 @@ const AERO_ALBEDO_FS = `
                         aeroA.z - uDecA[di].y);
     vec2 planC = vec2((aeroA.x - uDecA[di].x) * pmir, aeroA.y - uDecA[di].y);
     vec2 boxC = mix(sideC2, planC, step(1.5, mode));
-    #if AEROSKIN_SURF == 1
-      vec2 dd = mix(fieldC, boxC, step(0.5, mode));
-    #else
+    vec2 dd = boxC;
+    if (uSurf > 0.5) dd = mix(fieldC, boxC, step(0.5, mode));
+    else {
       // no field here: a triplanar surface has no aStruct to read, so the
       // only honest coordinate is the box one. This is what lets a marking
       // reach the COWL at all — the loop used to be inside the field's own
       // #if, and every analytic surface was outside it.
-      vec2 dd = boxC;
       if (mode < 0.5) onMe = 0.0;
-    #endif
+    }
     // REG-TURN-MIRROR (the user 21 Nov: "For the 2 sides registration, the turn parameter should be applied the other
     // direction to the other face, otherwise they drift in orientation"): a mirrored face (the far flank, the underside)
     // lays the letters along a negated axis, so the same turn tilts them the other way in space - one rising aft, the
@@ -5057,12 +5058,10 @@ const AERO_ALBEDO_FS = `
   // fresh"). The wash is paint worn off by rain and bugs, so it rides the
   // condition dial: nothing at factory fresh, full by 'flown' (0.35). The
   // roughness polish above stays — a smooth D-skin is how it is built.
-  #if AEROSKIN_SURF == 1
-    if (uG4.z > 0.0 && uG5.w > 0.5)
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
-        (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
-        * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
-  #endif
+  if (uSurf > 0.5 && uG4.z > 0.0 && uG5.w > 0.5)
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
+      (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
+      * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
   // THE WEATHERING itself (G345) runs at the tail of the SURFACE pass, where
   // the grammar's cavity and the perturbed normal exist — see aeroweather.js.
 
@@ -5079,7 +5078,7 @@ const AERO_ALBEDO_FS = `
 // in three DIFFERENT frames, and whiteout is the blend that reorients each
 // into object space before mixing.
 const AERO_SURFACE_FS = `
-#if AEROSKIN_SURF == 1
+if (uSurf > 0.5) {
   vec2 aeroST = aeroDetST();
   vec4 aeroT = texture2D(tDetail, aeroST);
   vec3 aeroN = aeroUnpack(aeroT, uDetail.x);
@@ -5110,7 +5109,7 @@ const AERO_SURFACE_FS = `
       aeroFlake * 0.6);
     metalnessFactor = mix(metalnessFactor, 0.85, aeroDecM);
   }
-#else
+} else {
   vec3 aeroGN = normalize(vObjNrm) * faceDirection;
   vec3 aeroW = pow(abs(aeroGN), vec3(4.0));
   aeroW /= (aeroW.x + aeroW.y + aeroW.z);
@@ -5164,7 +5163,7 @@ const AERO_SURFACE_FS = `
     normal = normalize(aeroFT * aeroFN.x + aeroFB * aeroFN.y + normal * aeroFN.z);
     roughnessFactor += aeroFR;
   }
-#endif
+}
 
 `;
 
@@ -5177,7 +5176,7 @@ const AERO_NMAT_FS = 'uniform mat3 normalMatrix;\n';
 
 // ONE FUNCTION OBJECT, module scope. Its .toString() IS the program cache key
 // (see the header), so every AEROSKIN material shares it by REFERENCE and the
-// build compiles one program per AEROSKIN_SURF value — two, not thirty.
+// build compiles ONE program for both branches (uSurf, the header) — not two, not thirty.
 const AEROSKIN_HOOK = function (shader) {
   if (typeof ATMO !== 'undefined') ATMO.inject(shader);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
   // THE WEATHERING (G345): read here, at compile, and spliced in as text —
@@ -5998,6 +5997,9 @@ function aeroMaterial(THREE, o) {
   const U = {
     tDetail:  { value: aeroDetailTex(THREE, o.finish) },
     uFieldM:  { value: o.fieldM != null ? o.fieldM : 1 },
+    // SKIN-PROGRAMS (24 Dec): the branch, a uniform (was the AEROSKIN_SURF define: two programs for one hook). A copy
+    // that keeps userData.aeroU (aeroDupe, the twins, dmglook) keeps it by reference - a define was lost by every copy
+    uSurf:    { value: o.surf ? 1 : 0 },
     // uTileM, uDetail, uAlb, uField: aeroFinishU below, shared with the lab
     // per material, because how fast a thing ages is a property of what it
     // is made of — the dial itself is aeroplane-wide and shared by reference
@@ -6079,7 +6081,7 @@ function aeroMaterial(THREE, o) {
     opacity: op,
     depthWrite: op >= 1,
   });
-  m.defines = { AEROSKIN_SURF: o.surf ? 1 : 0 };
+  m.defines = {};      // (SKIN-PROGRAMS: no STANDARD for a plain Standard skin, as before; the branch is uSurf)
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
     m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
