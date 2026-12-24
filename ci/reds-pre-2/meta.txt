@@ -1,0 +1,13 @@
+job: reds-pre-1-built (A0 REDS) - the BUILT rerun of reds-pre-1; claimed first (branch did not exist; claim commit from origin/master)
+ref 6c900227be7e86df1e34a0a29f468b0732b29107 (fetched by SHA), fresh detached worktree, rev-parse 6c900227be7e86df1e34a0a29f468b0732b29107, is-shallow false
+from flyDiy/:
+  1. node tools/build.js > ../ci/reds-pre-1-built/build.log 2>&1   exit 0  UTC 2026-12-24T09:46:10Z -> 2026-12-24T09:46:13Z; not committed
+  2. node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PLANELISTS,JOINPARITY,CANDIDATES,MEDIA,BOATLAB,DERIVED,OPENORDER,MISSIONFEAS,PLANEFICHE,JOIN,BETA,COCKPITCTL,ENGINEDIALS,ENGUNITS,GENFUEL,LIVERYFRAME,PERFBENCH,STICKERFIT,TAILSKIN,TIPROW > ../ci/reds-pre-1-built/run.txt 2>&1; rc=$?; echo "END $rc" >> ../ci/reds-pre-1-built/run.txt   ->   END 1; UTC 2026-12-24T09:46:13Z -> 2026-12-24T13:45:24Z
+shard reruns, alone, uncapped (no timeout), as run_gates spawns a shard (cwd flyDiy/tools, process.execPath <file> --shard=k/N):
+  node _openorder_check.js --shard=0/4 > rerun_OPENORDER_shard0.txt   exit 0  UTC 2026-12-24T13:46:16Z -> 2026-12-24T14:02:59Z
+  node _derived_check.js --shard=6/18 > rerun_DERIVED_shard6.txt   exit 1  UTC 2026-12-24T14:02:59Z -> 2026-12-24T14:41:52Z
+  node _derived_check.js --shard=8/18 > rerun_DERIVED_shard8.txt   exit 0  UTC 2026-12-24T14:41:52Z -> 2026-12-24T15:18:12Z
+dmesg kills: 2026-12-24T10:21:44Z Killed process 11815 (node) anon-rss 7.4 GB - during the main run, while OPENORDER shards 0 and 1 ran (OPENORDER shard 0 ended (exit code null) with no GATE line); none else
+caps: DERIVED shards 6 and 8 hit run_gates' 1800 s cap (1800.0 s, (exit code null))
+beside: nothing (alone)
+nproc 4; node v22.24.0

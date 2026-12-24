@@ -1,4 +1,4 @@
-PARTIAL reds-pre-2 (* A0 REDS) - the BUILT run of the same gates on 6c900227be7e86df1e34a0a29f468b0732b29107, run by helper 23 as reds-pre-1-built (built, never committed; --jobs=2 --verbose; its --only also holds DERIVED). run.txt here is a copy of claude/ci-results-reds-pre-1-built:ci/reds-pre-1-built/run.txt at d426d1195; its last line is "END 1". Shard reruns alone, uncapped, are running there (OPENORDER 0/4 OOM-killed; DERIVED 6/18 and 8/18 cut at 1800 s); this file is updated when they end.
+DONE reds-pre-2 (* A0 REDS): END 1 (the main run's last line); of the 19 gates P/F/NV = 14/5/0 with OPENORDER's shard rerun folded in (13/5/1 on the main run alone). BUILT on 6c900227be7e86df1e34a0a29f468b0732b29107 by helper 23 as reds-pre-1-built (built, never committed; --jobs=2 --verbose; its --only also held DERIVED, left out here). run.txt and meta.txt are copies of claude/ci-results-reds-pre-1-built at ba6a9ab3c.
 
 First, as asked:
 GATE PLANELISTS: PASS
@@ -39,4 +39,8 @@ ENGUNITS: FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].
 MISSIONFEAS: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
 MISSIONFEAS:   FAIL 3d ...and stops on the stand  (913.4 m)
 
-NO VERDICT so far: OPENORDER shard 0/4 (kernel OOM kill 10:21:44Z, no GATE line; its other 3 shards PASS) - rerun alone running.
+OPENORDER: shard 0/4 was OOM-killed in the main run (kernel kill 10:21:44Z, no GATE line; its other 3 shards PASS). Rerun alone, uncapped (rerun_OPENORDER_shard0.txt): "GATE OPENORDER: PASS". So OPENORDER = PASS.
+
+FAIL: MEDIA, BETA, JOINPARITY, ENGUNITS, MISSIONFEAS. PASS (14): PLANELISTS, CANDIDATES, BOATLAB, OPENORDER, PLANEFICHE, JOIN, COCKPITCTL, ENGINEDIALS, GENFUEL, LIVERYFRAME, PERFBENCH, STICKERFIT, TAILSKIN, TIPROW.
+Note: PERFBENCH's log holds 7 FAIL rows but its own GATE line is PASS. MEDIA's three rows follow from the uncommitted build (index.html and its new chunks are not in git).
+For reference (not part of reds-pre-2): DERIVED on the same run is FAIL: list:126 Baron, list:58 PC-6 on Wiplines, and list:27 Ultralight twin on floats (shard 6, rerun alone uncapped after the 1800 s cap).
