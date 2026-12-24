@@ -1,0 +1,27 @@
+job: reds-fullbr-2b (A0 REDS full count, list 2) - DROPPED by * A0 REDS (relayed by WORKER-4) at 2026-12-24T16:34:41Z: the c6ff5cd98 tip is obsolete.
+helper 9   out: claude/ci-results-reds-fullbr-2b (claim 2026-12-24T16:22:03Z, from origin/master)
+ref c6ff5cd984a9740ffb00f384d63034bfb78b96f5   git rev-parse HEAD: c6ff5cd984a9740ffb00f384d63034bfb78b96f5   is-shallow: false
+list: b870d6f99 fullbr/reds-fullbr-2.txt (rules fullbr/README.txt). Same procedure as reds-fullbr-6: one lane, each line from flyDiy/ into line_NN.log, push after every line, CHROME=/opt/pw-browsers/chromium.
+Line 6 was STOPPED by owner (kill -TERM of the line's own process group, started by helper 9): 6 of its 14 jobs had ended, 1 had printed its GATE line (INPUT: PASS); the other 13 are NO VERDICT (STOPPED by owner). Lines 7-18 were not run.
+UTC per line:
+  line 01 start 2026-12-24T16:25:52Z
+  line 01 end 2026-12-24T16:25:55Z exit 0
+  line 02 start 2026-12-24T16:25:58Z
+  line 02 end 2026-12-24T16:25:58Z exit 0
+  line 03 start 2026-12-24T16:26:00Z
+  line 03 end 2026-12-24T16:26:05Z exit 0
+  line 04 start 2026-12-24T16:26:07Z
+  line 04 end 2026-12-24T16:26:51Z exit 0
+  line 05 start 2026-12-24T16:26:55Z
+  line 05 end 2026-12-24T16:28:59Z exit 0
+  line 06 start 2026-12-24T16:29:02Z
+  line 06 STOPPED by owner 2026-12-24T16:34:41Z
+commands run (verbatim, lines 1-6):
+ 1  node tools/build.js   # the tip is NOT built (its sources are newer than its core): build here, testing only, NEVER commit the build
+ 2  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+ 3  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+ 4  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
+ 5  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+ 6  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,INPUT,SKIS,ENGTORQUE,HANDLE
+The build and tools/run_gates_long.js were never committed. dmesg kills during the job: none
+nproc: 4   node -v: v22.24.0

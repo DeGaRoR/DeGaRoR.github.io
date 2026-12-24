@@ -1,6 +1,6 @@
+DROPPED by * A0 REDS at 2026-12-24T16:34:41Z after line 6 of 17 (the list file has 18 command lines; numbering here is the file's): partial, PASS 43 / FAIL 0 / NV 13 of the lines run (lines 1-5 whole; line 6 STOPPED by owner, NO VERDICT for its 13 gates without a GATE line; lines 7-18 not run)
 reds-fullbr-2b on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4, 5 of 18
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 42 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5, 6 (STOPPED by owner) of 18
 
 NIGHTVISIBILITY        GATE NIGHTVISIBILITY: PASS [line 3]
 PACKINPUTS             GATE PACKINPUTS: PASS [line 3]
@@ -44,3 +44,17 @@ STRIPSURF              GATE STRIPSURF: PASS [line 5]
 DESIGN                 GATE DESIGN: PASS [line 5]
 PODEDITOR              GATE PODEDITOR: PASS [line 5]
 HEADING                GATE HEADING: PASS [line 5]
+MUDLADDER              NO VERDICT: STOPPED by owner [line 6]
+CONTRACTS              NO VERDICT: STOPPED by owner [line 6]
+PHONEBENCH             NO VERDICT: STOPPED by owner [line 6]
+BUGBATCH               NO VERDICT: STOPPED by owner [line 6]
+MUDDEPOSIT             NO VERDICT: STOPPED by owner [line 6]
+POSEBACK               NO VERDICT: STOPPED by owner [line 6]
+CABINLAMP              NO VERDICT: STOPPED by owner [line 6]
+SPECFIX                NO VERDICT: STOPPED by owner [line 6]
+SLOPE                  NO VERDICT: STOPPED by owner [line 6]
+DMGSKIN                NO VERDICT: STOPPED by owner [line 6]
+INPUT                  GATE INPUT: PASS [line 6]
+SKIS                   NO VERDICT: STOPPED by owner [line 6]
+ENGTORQUE              NO VERDICT: STOPPED by owner [line 6]
+HANDLE                 NO VERDICT: STOPPED by owner [line 6]
