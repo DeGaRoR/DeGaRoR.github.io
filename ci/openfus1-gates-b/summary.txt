@@ -131,15 +131,15 @@ DMGFALL PASS
 DMGCLUSTERS FAIL | FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17 (+2 more FAIL rows in G8.log)
 DMGINST PASS
 DMGFPS PASS
-DMGINTEGRITY (not run yet)
-DMGSKIN (not run yet)
-DMGSETTLE (not run yet)
-DMGDRIVE (not run yet)
-DMGNOSEOVER (not run yet)
-DMGSKINGPU (not run yet)
-DMGPAGEW (not run yet)
-DMGWRECK (not run yet)
-DMGWALL (not run yet)
+DMGINTEGRITY PASS
+DMGSKIN PASS
+DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25) (+2 more FAIL rows in G9.log)
+DMGDRIVE PASS
+DMGNOSEOVER PASS
+DMGSKINGPU PASS
+DMGPAGEW PASS
+DMGWRECK PASS
+DMGWALL FAIL | FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %) (+1 more FAIL rows in G9.log)
 DMGLOOK (not run yet)
 DMGHEAL (not run yet)
 DMGDAMP (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 117 / FAIL 13 / NO VERDICT 0 / SKIPPED 38 / not run yet 288 of 456
+totals: PASS 124 / FAIL 15 / NO VERDICT 0 / SKIPPED 38 / not run yet 279 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -554,3 +554,12 @@ totals: PASS 117 / FAIL 13 / NO VERDICT 0 / SKIPPED 38 / not run yet 288 of 456
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
       FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+--- DMGSETTLE: FAIL
+   GATE DMGSETTLE: FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+--- DMGWALL: FAIL
+   GATE DMGWALL: FAIL
+      FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+      FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
