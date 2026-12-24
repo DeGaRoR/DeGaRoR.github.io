@@ -103,3 +103,19 @@ GATE SKISARDENT: FAIL (1)
     rows on both: 1
 --- UNIFY: H4 FAIL / FAIL / FAIL / FAIL | M FAIL / FAIL / FAIL / FAIL  [SAME]
     rows on both: 5
+
+######## (superseded) B3 baabc42 STAGE 2 vs B 3456d75 by gate name (helper 1 ran it before amendment 2 reached it)
+--- ALTIPORT: B3 FAIL (1) / FAIL (2) / FAIL (3) / PASS | B FAIL (1) / FAIL (2) / FAIL (3) / PASS  [SAME]
+    rows on both: 8
+--- LINEUP: B3 FAIL (6) | B FAIL (6)  [SAME]
+    rows on both: 6
+--- PILOT: B3 PASS / PASS / PASS | B PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- SKIS: B3 PASS | B PASS  [SAME]
+    rows on both: 0
+--- SKISFLY: B3 PASS | B PASS  [SAME]
+    rows on both: 0
+--- TAKEOFF: B3 FAIL | B FAIL  [SAME]
+    rows on both: 1
+--- UNIFY: B3 FAIL / FAIL / FAIL / FAIL | B FAIL / FAIL / FAIL / FAIL  [SAME]
+    rows on both: 5
