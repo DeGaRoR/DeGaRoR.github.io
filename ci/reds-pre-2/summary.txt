@@ -1,0 +1,38 @@
+PARTIAL reds-pre-2 (* A0 REDS) - the BUILT run of the same gates on 6c900227be7e86df1e34a0a29f468b0732b29107, run by helper 23 as reds-pre-1-built (built, never committed; --jobs=2 --verbose; its --only also holds DERIVED). run.txt here is a copy of claude/ci-results-reds-pre-1-built:ci/reds-pre-1-built/run.txt at d426d1195; its last line is "END 1". Shard reruns alone, uncapped, are running there (OPENORDER 0/4 OOM-killed; DERIVED 6/18 and 8/18 cut at 1800 s); this file is updated when they end.
+
+First, as asked:
+GATE PLANELISTS: PASS
+GATE JOINPARITY: 1 FAIL
+JOINPARITY FAIL row, word for word:
+FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+
+Every gate-level GATE line (19 gates of reds-pre-2; DERIVED, not in reds-pre-2, left out here), word for word:
+GATE BETA: FAIL
+GATE BOATLAB: PASS
+GATE CANDIDATES: PASS
+GATE COCKPITCTL: PASS
+GATE ENGINEDIALS: PASS
+GATE ENGUNITS: FAIL (3)
+GATE GENFUEL: PASS
+GATE JOIN: PASS
+GATE JOINPARITY: 1 FAIL
+GATE LIVERYFRAME: PASS
+GATE MEDIA: FAIL
+GATE MISSIONFEAS: FAIL (2)
+GATE OPENORDER: PASS
+GATE PERFBENCH: PASS
+GATE PLANEFICHE: PASS
+GATE PLANELISTS: PASS
+GATE STICKERFIT: PASS
+GATE TAILSKIN: PASS
+GATE TIPROW: PASS
+
+FAIL rows of the 19 gates, word for word:
+JOINPARITY: FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+ENGUNITS: FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+ENGUNITS: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 774 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+ENGUNITS: FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+PERFBENCH: FAIL 1 the game menu's row "Benchmark"
+MISSIONFEAS: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+
+NO VERDICT so far: OPENORDER shard 0/4 (kernel OOM kill 10:21:44Z, no GATE line; its other 3 shards PASS) - rerun alone running.
