@@ -1,0 +1,12 @@
+SHA bc8deeaea492835e32f57354f4acc38cd3e9d7b8 (claude/pav-prof-1), HEAD checked; not a '(built)' tip, so built: node tools/build.js (build 0621c04039ac, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROADLOD
+HEAD bc8deeaea492835e32f57354f4acc38cd3e9d7b8
+start 2026-12-24T05:39:37Z
+exit 0 end 2026-12-24T05:50:14Z
+
+base: SHA 61d1d8b788cf15dbdc006d429048d65d5c0e56d6 (brutus-1), HEAD checked; its message says its (built) commit is still to come, so built: node tools/build.js (build b9e4d3d06f9e, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+HEAD 61d1d8b788cf15dbdc006d429048d65d5c0e56d6
+start 2026-12-24T05:50:34Z
+exit 0 end 2026-12-24T06:02:15Z
+nproc 4, node v22.24.0; one side after the other, alone on the box

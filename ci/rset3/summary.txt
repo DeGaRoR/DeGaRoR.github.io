@@ -1,0 +1,31 @@
+DONE - rset3 (from * World · airfields, WS-579), bc8deeaea (claude/pav-prof-1), build 0621c04039ac: 1 PASS, 1 FAIL, 0 NO VERDICT.
+FRAMECOST   FAIL (23)  FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+ROADLOD     PASS
+Totals: 1 PASS / 1 FAIL / 0 NO VERDICT.
+
+The base side (ci/rset3/base/summary.txt): 61d1d8b78 (brutus-1), build b9e4d3d06f9e: GATE FRAMECOST: FAIL (23). Its 23 FAIL rows are WORD FOR WORD the same as this branch's (diff empty), so FRAMECOST's red is the base's, not the branch's.
+
+FRAMECOST's FAIL rows, word for word:
+  FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4192
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13225
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63336
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4841
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15172
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70999
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
