@@ -1,0 +1,8 @@
+job: weld-g5 (* WELD via A0 Integration)
+sha: 350555fe539940851f0e5474696f79505b9735cc
+ref: claude/weld-cand
+box (idle), alone; worktree /workspace/wt-weld-g1; [build] uncommitted
+HEAD 350555fe539940851f0e5474696f79505b9735cc checked 18:33:30
+build exit 0 18:33:34
+step1 exit 0 GATE WELD: PASS  18:33:34
+out: claude/ci-results-weld-g5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
