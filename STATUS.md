@@ -1,6 +1,6 @@
-2026-12-24T21:34:00Z
-RUNNING: reds-fulltip-3 since 16:54Z (* A0 REDS full count on the brutus-1 tip 88761dc5a, NO build; at line 18 of 23 (DERIVED, a plane a process); one lane; summary pushed after every line) | DONE since: gliders-gates1m 89aab1c2a (helper), perf-garage-2 + 2b 3fa6ac177, reds-fch-4 27da40cee, reds-fch-3 c2032e99c | STOPPED at the owner's word: reds-fullbr-3b after line 11; DROPPED: reds-fullbr-4b | ON HELPERS: labw-gates-4 (A0 Assist; since 18:02Z) | WAITING FOR A SESSION SLOT (helpers created, start refused for the limit): flyprof-1 (A0 Integration for * Perf Lead), then gliders-tab1 (* Game, user-asked)
-QUEUE PLACES: 1 reds-fulltip-3 (here, one lane) / 2 reds-fullb2-2 (here, after fulltip-3) / 3 reds-d58bis-1 (here, after fullb2-2) / 4 flyprof-1 (helper, waiting for a slot) / 5 gliders-tab1 (helper, waiting for a slot) / 6 labw-gates-4 (helper)
+2026-12-24T22:02:01Z
+RUNNING: reds-fulltip-3 since 16:54Z (* A0 REDS full count on the brutus-1 tip 88761dc5a, NO build; at line 19 of 23; one lane; summary pushed after every line) | DONE since: gliders-gates1m 89aab1c2a (helper), perf-garage-2 + 2b 3fa6ac177, reds-fch-4 27da40cee, reds-fch-3 c2032e99c | DROPPED at the owner's word: flyprof-1 (moved to the Perf-Lead worker; its helper never started), reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | ON HELPERS: labw-gates-4 (A0 Assist; since 18:02Z); gliders-tab1 (* Game, user-asked; helper created 21:33Z, asked to start 22:1xZ - may still wait for a session slot)
+QUEUE PLACES: 1 reds-fulltip-3 (here, one lane) / 2 reds-fullb2-2 (here, after fulltip-3) / 3 reds-d58bis-1 (here, after fullb2-2) / 4 gliders-tab1 (helper) / 5 labw-gates-4 (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
