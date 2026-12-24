@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T11:24:31Z
+2026-12-24T11:27:37Z
 RUNNING: skichain-1 since 10:10Z (Pilot: ski chain step 2, x mu 0.04 / y mu 0.10)
-QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: ws547-5 side B (49 A reds, 83 jobs, since 03:23Z) / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
+QUEUE PLACES: 1 WORKER-4: skichain-1 (Pilot: x c5b57a2cd, y 5d749c686, then z 2e829027c; probe + SKISARDENT + _skis_ardent --trace) since 10:10Z / 2 helper 8: deform-sizedgates M side (full core on 9bc7a13a5, since 01:13Z) / 3 helper 9: free / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: free / 6 helper 23: reds-pre-2 (A0 REDS; BUILT, 19 gates on 6c900227b, PLANELISTS+JOINPARITY first; replaces my reds-pre-1-built) / 7 helper 25: reds-pre-1 OPENORDER rerun (no build), then free
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- gamer-medium-1 FINAL (helper 23; master part b folded in): branch-only red still only REALREFS (env gap, PASS with the ref); reruns alone branch|master: CLOUDSOFT PASS|PASS, STRIPINC PASS|PASS, INSTANT FAIL|FAIL same 4 DIFFER rows, PHONETAP no GPU both, UISMOKE-PHONEFLY FAIL both by section; TREESHEETS uncapped PASS on the branch. Helper 23 free
 - livery-bisect-2-four (* Livery) ended 03:07Z, exit 0: FIRST RED [four]: index 14 b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53) FIRST RED [cover]: index 44 97d4274d0710e329cf263524bfa1b7ae94aa9929 brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads - sourced plates on their axes, menu rows livery-bisect-2 four DONE
 - livery-bisect-2-four DONE (WORKER-4; pushed 142cf7cc7, read in summary.txt, exit 0, 02:52-03:07Z, full clone): FIRST RED [four] index 14 b184d86b2 'brutus-1: merge planes-genfuel-4 (d2924de53)'; [tank] index 14 b184d86b2 (same); [cover] index 44 97d4274d0 'brutus-1: merge heads-1 (53d0c9394, Livery: the flat engines' cylinder heads ... GATE ENGHEADS + ENGHEADS-PAGE)'. 14 points probed, no failures. WORKER-4 idle
 - reds-fcland-2 run 2 interim (helper 9; read on the branch 9be39ff8d): stage 1 first bad 6f308818a (2026-12-09 world-bench-2: merge master 2d9accb9d, graphics rows); its first parent 25abe88c8 probes good. Stage 2 inside the merge (211 commits, ~7 steps x ~14 min)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stone-park-1 (* World · rocks & ground ~10:28Z): b 72ec91764 (STONE-PARK, render_world.js +37) vs m 6a2fe4595 (brutus tip); 11 gates --jobs=2 + FRAMECOST alone --jobs=1 each -> helper 9 (both sides, in sequence); WORKER-4 (busy with skichain-1) writes out.txt
 - stone-park-1 DONE (helper 9, logs a4258be85; out.txt by WORKER-4, pushed): b 72ec91764 8/4/0 vs m 6a2fe4595 10/2/0. NEW on b: MATLIB FAIL (1) row 3 'rockPartsOf / standRocks not found in render_world.js', ROCKDARK FAIL (threw 'not found: const standRocks = (field, o, keep) => {'). Known on both: PROGRAMS row 3, FRAMECOST 17 rows identical. ROCKMAP row 5: b mean 0.80 ms vs m 0.76 ms
 - skichain-1 amended (* Pilot ~11:15Z): + z 2e829027c (x + SKI-HOLD + SOFT-BACK 2-5, mu 0.04), same 3 commands after x and y; summary z beside x; DONE only after z
+- ws547-5 DONE (helper 20, a516772b7, read on the branch): A 5417de930 PASS 410 / FAIL 44 / NV 5 of 459; the 5 NV rerun alone: RADIALDIV FAIL (3), DMGGEAR FAIL, STRIPINC PASS, INSTANT FAIL (4 row(s) differ), DERIVED FAIL (all red on B too). A-only reds (B 5a71de4a3 PASS, B run as --only of A's 49 reds): BETA, BENCHTIME, IMPSHARE, BIOME, SETTLE - all timing/load rows per helper (A in the full battery --jobs=2)
