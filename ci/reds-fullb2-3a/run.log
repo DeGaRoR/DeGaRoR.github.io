@@ -1873,3 +1873,4 @@ wall              58.9 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### line 12 exit 1
+##### line 13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
