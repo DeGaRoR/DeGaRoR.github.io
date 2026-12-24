@@ -1,0 +1,1 @@
+RUNNING planes-c337-1 (started 04:52:28): P 686eb8353 then B d2f7ac3db, each built (never committed); 75 gates, the cardsweep / geargap / pilot_trace checks on P
