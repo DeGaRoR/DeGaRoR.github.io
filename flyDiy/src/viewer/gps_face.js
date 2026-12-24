@@ -135,11 +135,12 @@ function upload() { if (S.tex) { S.tex.needsUpdate = true; S.uploads++; } }
 // the mirror's alike); while the page is drawing frames and the glass has not been drawn for half a second and 10
 // renders, the repaint waits - the track, the boot, the speed's interval and the glow run on - and the first time it is
 // drawn again it repaints at once (one frame of the older picture). A page that draws nothing (a node rig ticking the
-// unit) paints as before. window.FLYDIY_GPS_UNSEEN = false: every repaint as before (the A/B arm).
+// unit) paints as before. ?gpsunseen=0 or window.FLYDIY_GPS_UNSEEN = false: every repaint as before (the A/B arms).
+const UNSEEN_OFF = (() => { try { return /[?&]gpsunseen=0(&|$)/.test((W0 && W0.location && W0.location.search) || ''); } catch (e) { return false; } })();   // ?gpsunseen=0: the old behaviour (the A/B arm)
 function rFrame() { const R = W0 && W0.FLYDIY_RENDERER; return R && R.info && R.info.render ? R.info.render.frame : -1; }
 function tNow() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
 function unseen() {
-  if (!W0 || W0.FLYDIY_GPS_UNSEEN === false) return false;
+  if (!W0 || W0.FLYDIY_GPS_UNSEEN === false || UNSEEN_OFF) return false;
   const f = rFrame(); if (f < 0) return false;
   if (S.seenF == null) { if (S.f0 == null) { S.f0 = f; S.t0 = tNow(); } return f - S.f0 > 10 && tNow() - S.t0 > 500; }
   return f - S.seenF > 10 && tNow() - S.seenT > 500;
