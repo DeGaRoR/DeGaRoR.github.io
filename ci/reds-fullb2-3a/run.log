@@ -1347,3 +1347,4 @@ total            421.9 s
 
 BATTERY: PASS
 ##### line 7 exit 0
+##### line 8: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
