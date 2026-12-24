@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-24T10:37:12Z (UTC)
+- state: idle - queue empty, waiting for jobs
+- updated: 2026-12-24T10:44:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-reveal-1 (from * Livery; livery_reveal_1.sh @ de18dd4c9, alone)
-- last progress: 10:37Z livery-reveal-1 started
+- running job: none
+- last progress: 10:44Z livery-reveal-1 FINISHED
 - queue: empty
 
 ## Finished jobs
@@ -65,6 +65,7 @@
 - reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, p_rt2.sh, brutus-1 9bc7a13a5..df5e50ba9): END 0, 10 steps, none skipped, no kills. stage 1 first bad 020b98c99 'brutus-1: merge wx-menu-1'; stage 2 first bad ca8a19153 'WX-MENU: one weather menu ...'. The row reads links 0/0/0 at every good point, 3/0/0 at every bad one. Out branch already held run #1: committed on top (fast-forward), run #1 kept in history at 784a79a3b. out: claude/ci-results-reds-rtbis-1 @ 7d0cdd4e1c54
 - livery-defmap-2 (from * Livery; livery_defmap_2.sh @ 1f1e174f4, unedited; node page): the first probe was killed for memory (exit 137) beside reds-rtbis-1; retried alone: probe exit 0. Garage and roll-out alike: 168 materials, WHITE 50, own map 14, none 104; SKIN with WHITE: 0. out: claude/ci-results-livery-defmap-2 @ ef0791740 (ls-remote verified)
 - wxwarm-2 (from * World · airfields for A0 / Assist; claude/wx-warm-2 eb5aa1321, build + ROUNDTRIP,FRAMECOST --verbose --jobs=1): ROUNDTRIP FAIL (2): 'first 40 frames ... link nothing' links 1/0/0 (was 3/0/0) - the one link is sky_glare's ShaderMaterial (key ...atmo.inject) made via shader_warm.js:187; background-loading row ok. FRAMECOST FAIL (17) (terrainH 137.5->149.5, cub garage counters). Full verbose log kept. out: claude/ci-results-wxwarm-2 @ 3c125d416f84
+- livery-reveal-1 (from * Livery; livery_reveal_1.sh @ de18dd4c9, unedited, node page, alone): plain exit 0, bg exit 0. plain: 453 programs at the reveal, 462 after 12 s (created 1 in the first 1.4 s, 8 in 1.4-12 s); latelinks=bg: 428 at the reveal, 454 after 12 s (1, then 25); first used 0 in both. out: claude/ci-results-livery-reveal-1 @ 99bd1803d772 (ls-remote verified)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
