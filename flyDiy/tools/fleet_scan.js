@@ -10,6 +10,11 @@
 //   --full (PHYSICS TABLE, A0 for the user 24 Dec): also the stall (the shakedown's measured Vs), the climb rate at VClimb,
 //     the best glide, and the CERTIFICATE (genCertAttach: limit / ultimate g, and what the card's spec.sizing added, kg) -
 //     the certificate is ~10-60 s a build; --full-nocert leaves it out
+//     and from the Performance page (66d genPerfCharts, sea level): the top speed (Vmax, level, full throttle) and the
+//     best climb rate (roc at Vy) - a glider has neither
+//   --diff=... --md [--trees=<baseRoot>,<newRoot>] [--notes=<file.json>]   with --trees, each moved build's CARD is read in
+//     both trees and its changed settings listed (spec leaves; the sizing map as one 'sizing' word); --notes { "<build
+//     path>": "what changed, in plain words" } fills the 'what changed' column first (tools/physics_table.sh runs it all)
 //   --diff=... --md   the diff as a markdown table, one row per build that moved on ANY column (mass over 0.5 kg, margin
 //     over --sm, the stall over 0.2 m/s, the climb over 0.1 m/s, the glide over 0.3, either load factor over 0.05 g,
 //     the sizing's kg over 0.05), before -> after in every cell
@@ -24,7 +29,7 @@ if (opt('diff')) {
   const [a, b] = opt('diff').split(',').map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
   const tol = +opt('sm', 0.5), rows = [];
   // (--full's columns, each with its own threshold; a column absent on both sides never moves)
-  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing']];
+  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['roc', 0.1, 'climb'], ['Vmax', 0.3, 'top speed'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing']];
   const moved = (x, y, c, t) => (typeof x[c] === 'number' || typeof y[c] === 'number') && !(Math.abs((y[c] || 0) - (x[c] || 0)) <= t);
   for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) {
     const x = a[k] || {}, y = b[k] || {};
@@ -35,11 +40,26 @@ if (opt('diff')) {
   }
   if (args.includes('--md')) {
     const ba = (x, y, c, d) => f2(x[c], d) === f2(y[c], d) ? f2(y[c], d) : f2(x[c], d) + ' -> ' + f2(y[c], d);
-    console.log('| build | why | mass kg | margin % MAC | stall m/s | climb m/s | best glide | cert limit / ult g | sizing kg |');
-    console.log('|---|---|---|---|---|---|---|---|---|');
+    // (what changed: the notes' plain words first, else the card's changed settings read in both trees)
+    const NOTES = opt('notes') ? JSON.parse(fs.readFileSync(opt('notes'), 'utf8')) : {};
+    const TREES = opt('trees') ? opt('trees').split(',') : null;
+    const cardDiff = k => {
+      if (!TREES) return '';
+      const rd = r => { try { return JSON.parse(fs.readFileSync(path.join(r, k), 'utf8')); } catch (e) { return null; } };
+      const A = rd(TREES[0]), B = rd(TREES[1]); if (!A && !B) return ''; if (!A) return 'new card'; if (!B) return 'card gone';
+      const out = new Set();
+      const walk = (a, b, p) => {
+        if (/\.sizing$/.test(p)) { if (JSON.stringify(a) !== JSON.stringify(b)) out.add(a && b ? 'sizing re-cut' : b ? 'sizing added' : 'sizing removed'); return; }
+        if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) { for (const q of new Set(Object.keys(a).concat(Object.keys(b)))) walk(a[q], b[q], p + '.' + q); }
+        else if (JSON.stringify(a) !== JSON.stringify(b)) out.add(p.replace(/^\.spec\./, '').replace(/^cage\./, ''));
+      };
+      walk(A, B, ''); const L = [...out]; return L.length ? L.slice(0, 12).join(', ') + (L.length > 12 ? ' (+' + (L.length - 12) + ')' : '') : 'card unchanged (the physics moved)';
+    };
+    console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | what changed |');
+    console.log('|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [k, why, x, y] of rows) console.log('| ' + k.replace(/^builds\//, '') + ' | ' + why + ' | ' + ba(x, y, 'mass', 1) + ' | ' + ba(x, y, 'sm', 1) +
-      ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'climb', 2) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
-      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' |');
+      ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'roc', 2) + ' | ' + ba(x, y, 'Vmax', 1) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
+      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + String(NOTES[k] || cardDiff(k)).replace(/\|/g, '/') + ' |');
     console.log('\n' + rows.length + ' of ' + Object.keys(b).length + ' builds moved');
     process.exit(0);
   }
@@ -62,13 +82,14 @@ for (const f of files) {
                vTaper: t.vTaper, hTaper: t.hTaper, postGap: S.fuselage && S.fuselage.postGap };
     if (FULL) {   // (--full: the stall, the climb, the glide, the certificate)
       const o = out[f]; o.Vs = sh.Vs; o.climb = sh.climbRate; o.LD = sh.LDbest;
+      if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.roc = PM.roc; o.Vmax = PM.Vmax; } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
       if (CERT && typeof C.genCertAttach === 'function') { const CC = C.genCertAttach(def); if (CC) { o.lim = +CC.limit; o.ult = +CC.ult; } }
       const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? Object.values(Z.kg).reduce((p, q) => p + (+q || 0), 0) : 0; o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
     }
     const o = out[f];
     console.log(f.padEnd(56) + ' ' + f2(o.mass, 1).padStart(7) + ' kg  SM ' + f2(o.sm, 1).padStart(6) + '  cg ' + f2(o.cgX, 3) + ' np ' + f2(o.npX, 3) +
                 '  vTaper ' + f2(o.vTaper) + ' hTaper ' + f2(o.hTaper) + ' postGap ' + f2(o.postGap) +
-                (FULL ? '  Vs ' + f2(o.Vs, 1) + ' climb ' + f2(o.climb) + ' L/D ' + f2(o.LD, 1) + ' cert ' + f2(o.lim) + ' / ' + f2(o.ult) + (o.sizing ? ' sizing ' + o.sizing + ' ' + f2(o.sizeKg) + ' kg' : '') : ''));
+                (FULL ? '  Vs ' + f2(o.Vs, 1) + ' climb ' + f2(o.climb) + ' roc ' + f2(o.roc) + ' Vmax ' + f2(o.Vmax, 1) + ' L/D ' + f2(o.LD, 1) + ' cert ' + f2(o.lim) + ' / ' + f2(o.ult) + (o.sizing ? ' sizing ' + o.sizing + ' ' + f2(o.sizeKg) + ' kg' : '') : ''));
   } catch (e) { out[f] = { err: String(e.message).slice(0, 120) }; console.log(f.padEnd(56) + ' ERR ' + out[f].err); }
 }
 if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify(out, null, 1));
