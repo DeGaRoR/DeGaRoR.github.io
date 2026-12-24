@@ -5,6 +5,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Running now
 - **skis-3**, started 07:50Z
 - **deform-skisbis1**, started 08:01Z: RUNNING deform-skisbis1: 8 points in, first bad b184d86b29ad2797eb1c18cf0de523e32ecc1788 brutus-1: merge planes-genfuel-4 (d2924de53); range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, b
+- **floatkit-r3/REF-1**, started 08:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -917,6 +918,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:05 reds-bfc-cp CAVEAT pushed (note_worker2.txt): every GOOD step had NO cub compile/draws.total row (THR 'no row' counts good) - the row first appears at 7ae02843d (6609); the cessna compile row was already RED 6607 at the good parent ca8a19153
 - 08:14 deform-skisbis1 scope update from * Deform (no longer blocking; genfuel-4 reverted out of brutus-1): the bisect is past halfway and cheap (~3 min a point), so it finishes; then the three points 982eae392 / b184d86b2 (genfuel-4) / e3848d64a, plain and with FUEL_L (492 / 144 / 144), with a temporary recorder (never committed) of the first broken member's index, class, how and live caps (sim.damageCaps); the force at the break is not exposed by any sim reader - said in the summary
 - 08:19 brutus1-g5 DONE (merged HELPER-A -a and -am): NEW on the card: ENGUNITS (3), SKIS (3), DMGPAGEW, TANKTAIL, DERIVED list:27 and list:58; same on master: DMGCLUSTERS, FLIGHTQ, NODUMMY, ROUNDTRIP (4 vs 1 rows); card only: list:126 Baron; FRAMECOST not run on master (box-bound). HELPER-A now floatkit-r3-b (the B side, 7 lines)
+- 08:19 floatkit-r3 REF side started in the main lane (L1, L2 queued); B side with HELPER-A (floatkit-r3-b)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
