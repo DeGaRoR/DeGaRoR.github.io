@@ -49,7 +49,21 @@ line 04 (rc 0): SPAWNSEAT HONEST SCENEDETAIL FOG BACKGUARD SHOULDER BC7 ECON CRE
   DESIGN             PASS: GATE DESIGN: PASS
   PODEDITOR          PASS: GATE PODEDITOR: PASS
   HEADING            PASS: GATE HEADING: PASS
-line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
+line 05 (rc 0): MUDLADDER CONTRACTS PHONEBENCH BUGBATCH MUDDEPOSIT POSEBACK CABINLAMP SPECFIX SLOPE DMGSKIN INPUT SKIS ENGTORQUE HANDLE
+  MUDLADDER          PASS: GATE MUDLADDER: PASS
+  CONTRACTS          PASS: GATE CONTRACTS: PASS
+  PHONEBENCH         PASS: GATE PHONEBENCH: PASS
+  BUGBATCH           PASS: GATE BUGBATCH: PASS
+  MUDDEPOSIT         PASS: GATE MUDDEPOSIT: PASS
+  POSEBACK           PASS: GATE POSEBACK: PASS
+  CABINLAMP          PASS: GATE CABINLAMP: PASS
+  SPECFIX            PASS: GATE SPECFIX: PASS
+  SLOPE              PASS: GATE SLOPE: PASS
+  DMGSKIN            PASS: GATE DMGSKIN: PASS
+  INPUT              PASS: GATE INPUT: PASS
+  SKIS               PASS: GATE SKIS: PASS
+  ENGTORQUE          PASS: GATE ENGTORQUE: PASS
+  HANDLE             PASS: GATE HANDLE: PASS
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,PRECISE,DMGHEAL,SIMDIVERGE,JOINPARITY,GARAGEBUGS-PAGE
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
@@ -69,4 +83,4 @@ line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 42 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 56 / FAIL 0 / NO VERDICT 0
