@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 09:50Z
+# WORKER-2 status, 2026-12-24 09:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -930,6 +930,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:44 deform-skimu (* Deform): 9 snow/ski gates on FIX 30f531b21 (packed snow ski mu x2) vs BASE 9bc7a13a5, queued to start when floatkit-r5 ends (it wants the box alone), one lane at a time; out claude/ci-results-deform-skimu
 - 09:48 deform-skimu: FIX changed to 2880d66038 (packed 0.10/0.20) before anything ran; relaunched, still queued behind floatkit-r5
 - 09:50 floatkit-r5 DONE: ROLLANIM FAIL REF 1 of 8, B 2 of 8 (G1037 snap 0.0; G1115 THE FIXED ROLL 64.1 vs 64) - flaky on both; four: the saved file is the bake; ENGCONFIG FAIL (pushpull, trimotor). deform-skimu starting
+- 09:59 check: deform-skimu started 09:50 (FIX lane first). HELPER-D flr-3 part B: 3 of 3 lines in (p-side PASS 7 / FAIL 7), APSMOOTH not yet. HELPER-A lnz-1 pushing. No OOM since 08:03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
