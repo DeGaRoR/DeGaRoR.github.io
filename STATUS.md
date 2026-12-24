@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T11:27:16Z
+# WORKER-1 status, 2026-12-24T11:28:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-snapwrite-1  ref=9516e068ac6240917ac9ffc003ee0818e0265218
 - flr-4  ref=c69bb3ecf00ecd57731394e44b5bc1bdcf5d4d01
+- skitable-1  ref=f6870648aa49d44cb70d435446b4c06ff8eb2e21
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -821,6 +822,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:33Z Pilot: JOB flr-4 set up (_pp_probe.js at 745fa7542 read: it reads the shape file given as its 3rd argument and prints only; flr-3 passed the json path, so the same here). Part A 745fa7542 the four births, part B c69bb3ecf the 6 gates at --jobs=2 then APSMOOTH alone with the 3 h copy. Queue: planes-c337-1 (B side, 10:09Z start, about 14:30Z end), then planes-snapwrite-1 (queued before flr-4 arrived), then flr-4: flr-4 starts about 15:00Z.
 - 11:15Z World: t2-feet-1 DONE as written (claude/ci-results-t2-feet-1 c8597dff3): exit=1 at once, STALE CORE (265c8cc3a holds sources only; its committed tools/flight_core.js was built from other sources), no FAILED lines, no feet.json. t2-feet-2 (77e8bb678, build first, built files never committed) is running now as a light lane beside planes-c337-1's B side; about 5 min.
 - 11:27Z World: t2-feet-2 DONE (claude/ci-results-t2-feet-2 a9e960ed4; 77e8bb678 built, built files never committed; feet.txt, feet.json, build.log, summary.txt). SUMMARY LINE: cards 56 of 56; envelope [14.5,3.7,17.2] | exit=0 | FAILED lines: 0. (Messages back from this worker are refused, so the reply is here.)
+- 11:28Z Pilot: JOB skitable-1 set up and queued after flr-4 (_skiroll_probe.js and _skis_ardent.js at f6870648a read: print only; --trace writes the tr.<case>.<leg>.tsv files it names). Queue: planes-c337-1 (B side), planes-snapwrite-1, flr-4, skitable-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
