@@ -1,0 +1,23 @@
+DONE
+reds-fch-2 (* A0 REDS) at 0e181757ff19d5575877f67c890f7009bc039142, HEAD checked; built in a throwaway worktree (testing only; neither the build nor the rewritten baseline is committed anywhere but as baseline_after.json here); run alone, in a pause between lines 11 and 12 of reds-fullbr-3b.
+
+1. fch_gate.txt - node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST:
+   GATE FRAMECOST: FAIL (8)
+   FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+   FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+   FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+   FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+   FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+   (the forest-bake sheet rows that failed in reds-fch-1 - '... answer a real GPU's stats', 'the planted EMPTY sheet was baked again' - are not FAIL here, nor the 'landing' rises)
+
+2. fch_update.txt - node tools/_framecost_check.js --update (exit 0):
+   baseline rewritten -> tools/perf/framecost_baseline.json (8 rises, 196 falls taken in)
+   GATE FRAMECOST: PASS
+   baseline_before.json vs baseline_after.json: they differ (json.tool diff: 734 changed lines). Container numbers, not the test box's.
+
+No OOM kill during the job.
+(END below = the exit code of the last command as sent, the final cp; the --update itself exited 0)
+END 0

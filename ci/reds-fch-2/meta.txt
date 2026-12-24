@@ -1,0 +1,5 @@
+HEAD 0e181757ff19d5575877f67c890f7009bc039142 (want 0e181757ff19d5575877f67c890f7009bc039142)
+start 2026-12-24T15:31:35Z
+nproc 4; node v22.23.5; alone (a pause between two lines of reds-fullbr-3b, whose tree is untouched); build and baseline rewrite testing only, throwaway worktree, never committed
+cmd (as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST > ../fch_gate.txt 2>&1 ; cp tools/perf/framecost_baseline.json ../baseline_before.json ; node tools/_framecost_check.js --update > ../fch_update.txt 2>&1 ; cp tools/perf/framecost_baseline.json ../baseline_after.json   (build output captured in build.log)
+end 2026-12-24T15:43:26Z; --update exit 0; last command (cp) exit 0
