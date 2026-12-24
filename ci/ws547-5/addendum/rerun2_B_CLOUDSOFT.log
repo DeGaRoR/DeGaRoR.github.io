@@ -1,0 +1,10 @@
+=== CLOUDSOFT ===
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 766 s
+GATE CLOUDSOFT: PASS
+
+──────── summary ────────
+CLOUDSOFT PASS  1545.0 s
+total           1545.0 s
+
+BATTERY: PASS

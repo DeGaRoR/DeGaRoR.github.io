@@ -1,4 +1,4 @@
-WS547-5 ADDENDUM (late rerun rule, alone, --jobs=1): PASS 2 / FAIL 2 / NO VERDICT 1 of 8 (3 still pending - PARTIAL)
+WS547-5 ADDENDUM (late rerun rule, alone, --jobs=1): PASS 4 / FAIL 2 / NO VERDICT 1 of 8 (1 still pending - PARTIAL)
 
 side gate        rerun-alone verdict    | original verdict in the same side's main run
 A    BETA        PASS                   | GATE BETA: FAIL
@@ -6,9 +6,9 @@ A    CLOUDSOFT   PASS                   | GATE CLOUDSOFT: FAIL
 A    IMPSHARE    FAIL                   | GATE IMPSHARE: FAIL
 A    NOCONES     FAIL                   | GATE NOCONES: FAIL
 A    TREESHEETS  NO VERDICT             | GATE TREESHEETS: FAIL
-B    CLOUDSOFT   RUNNING                | GATE CLOUDSOFT: FAIL
-B    NOCONES     NOT RUN YET            | GATE NOCONES: FAIL
-B    TREESHEETS  NOT RUN YET            | GATE TREESHEETS: FAIL
+B    CLOUDSOFT   PASS                   | GATE CLOUDSOFT: FAIL
+B    NOCONES     PASS                   | GATE NOCONES: FAIL
+B    TREESHEETS  RUNNING                | GATE TREESHEETS: FAIL
 
 A = 5417de930, B = 5a71de4a3. Each rerun: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<GATE>, after node tools/build.js on that side.
 
@@ -23,8 +23,8 @@ NO VERDICT: no "GATE TREESHEETS:" line in the log. Reason, word for word:
 [spawn error] ETIMEDOUT after 1800000 ms
 (exit code 130)
 TREESHEETS FAIL  1800.1 s
-== B CLOUDSOFT: RUNNING (start 2026-12-24T12:46:18Z, end -, -)
-== B NOCONES: NOT RUN YET (start -, end -, -)
-== B TREESHEETS: NOT RUN YET (start -, end -, -)
+== B CLOUDSOFT: PASS (start 2026-12-24T12:46:18Z, end 2026-12-24T13:12:03Z, exit=0)
+== B NOCONES: PASS (start 2026-12-24T13:12:03Z, end 2026-12-24T13:25:59Z, exit=0)
+== B TREESHEETS: RUNNING (start 2026-12-24T13:25:59Z, end -, -)
 
 WS547E ADDENDUM PARTIAL
