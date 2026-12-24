@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T09:55:53Z (UTC)
+- updated: 2026-12-24T11:17:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: none
-- last progress: 2026-12-24T09:55:53Z eye-c finished
+- running: t2-a (* Garage (retire t2, two sides); ref 2b9035f35)
+- last progress: 2026-12-24T11:17:52Z t2-a: started
 
 ## Queue (in order)
 
