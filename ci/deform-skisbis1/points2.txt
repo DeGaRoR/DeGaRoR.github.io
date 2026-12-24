@@ -8,3 +8,5 @@ b184d86b2 FUEL_L=144 | mass 1460 kg | fuel 144 L | phase CLIMB t 75.9 | off (rol
     first break: none
 e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 yields 1020 OVER a tail member broke | first yield t 27.02 TAXI V 1.19 tail clr 0.01 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => BAD
     first break: member 424, class tail, how tension, t 27.04 (TAXI, V 1.18 m/s), grp 6 seam fitting; caps at the break: FY (tension) 15826.763862916554 N, FC (compression) 10106.764966808127 N; PHY [yield, break, crush, sigY A] [15827, 15827, 10107, 10107]
+e3848d64a FUEL_L=144 | mass 1472 kg | fuel 144 L | phase TAXI t 150 | not off | breaks 0 yields 62 | first yield t 54.15 TAXI V 1.18 tail clr 0.02 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => SKIP
+    first break: none

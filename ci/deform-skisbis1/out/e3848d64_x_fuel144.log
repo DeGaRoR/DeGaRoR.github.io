@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":{"t":54.15,"ph":"TAXI","V":1.18,"tail":{"s":69.4,"off":9.2,"clr":0.02,"ground":1038.7},"cg":{"s":67.4,"off":3.3},"reason":null},"damage":{"yields":62,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":20.1,"maxSoftZcm":20.1,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"says":["1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot","43.4 replan: not lined up with a run ahead (181 m, 9.0 m off) — planning the departure again","76.5 replan: not lined up with a run ahead (173 m, 5.4 m off) — planning the departure again"],"wallS":363}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_powder | powder | 1472 | take-off | TAXI | - | - | - | - | 20.1 / 20.1 |  | 62 y / 0 b |
