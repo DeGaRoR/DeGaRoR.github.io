@@ -49,8 +49,15 @@
 if (typeof GROUND_SOFT !== 'undefined') {
   const fresh = (c, F) => GROUND_SOFT[c].k > F.k ? { fresh: F } : {};
   Object.assign(GROUND_SOFT[8],  { skis: 1, vP: 12, lat: 0.35, plough: 0.6 });                                                  // packed (rolled: no fresh snow)
-  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 7,  lat: 0.30, plough: 1.0 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light)
-  Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
+  Object.assign(GROUND_SOFT[9],  { skis: 1, vP: 7,  lat: 0.30, plough: 1.0, bullS: 1 }, fresh(9,  { k: 2.0e5, n: 1.5, z: 0.25 }));   // powder (dry, cold: deep and light)
+  Object.assign(GROUND_SOFT[10], { skis: 1, vP: 6,  lat: 0.35, plough: 1.4, bullS: 1 }, fresh(10, { k: 4.0e5, n: 1.2, z: 0.12 }));   // wet ("worse than mud or even beach sand")
+// SKI-PLOUGH (A0 24 Dec; the take-off off powder was nearly free - the PC-6 83 m vs 78 m off grass wheels, the Cub 82 vs 71 off
+// packed): bullS - a SUNK SOLE BULLDOZES as SNOW-MUD's wheel does on the deep rows (their `bull`: the snow's strength at the
+// face + its bulk driven to the ski's speed, sig + rho v^2), over the toe's face: the sole's width x its rut, x bullS (1: the
+// whole face; the upturned toe's sweep would take a share). The compaction plough alone (w k z^(n+1)/(n+1) x (1/(n+1) +
+// plough)) fades with the speed's stiffening AND the wing's unloading, so by 10 m/s the snow cost the sole ~0.01 g (probe
+// _skidrag_probe.js, W3 deform-skidrag); SKI-REFERENCES 4.1: "Deep snow. Ploughing and compaction drag dominates over sliding
+// friction ... resistance proportional to ski frontal area times sinkage". The rows without `bull` (packed, the muds) carry none
 }
 // a ski's side grip on the codes with no `lat` (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST] - (GROUND_SURF's classes 0 grass .. 7 sand; 11 / 12 mud) [EST]
 const SKI_LAT = { 0: 0.45, 1: 0.55, 2: 0.50, 3: 0.50, 4: 0.10, 5: 0.50, 6: 0.50, 7: 0.50, 11: 0.45, 12: 0.40 };

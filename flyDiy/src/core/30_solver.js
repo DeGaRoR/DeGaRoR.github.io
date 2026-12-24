@@ -1877,7 +1877,11 @@ function makeSim(def, world) {
         FS = KGn[i] * (dS - c.eS.zc);
         SKI_SOFT.sink(c.eS, SKI_SOFT.plate(SO, SX, FS, c.A, c.W, vr_), dt);
       }
-      if (FS > 0 || dS > 0) { Rp += SKI_SOFT.resist(S, SX, c.W, c.eS.zc, true); zMax = c.eS.zc; }
+      if (FS > 0 || dS > 0) {
+        Rp += SKI_SOFT.resist(S, SX, c.W, c.eS.zc, true); zMax = c.eS.zc;
+        // SKI-PLOUGH (29c_ski's bullS): the snow the sunk sole shoves ahead of its toe - SNOW-MUD's bulldozing over the sole's width x its rut
+        if (SX !== undefined && SX.bullS > 0 && SO.bull && c.eS.zc > 0) Rp += SX.bullS * groundBullWheel(SO, c.eS.zc, c.W, c.eS.zc, vr_);
+      }
       if (dT > c.eT.zc) {
         FT = KGn[i] * (dT - c.eT.zc);
         if (SKW[i] === 0) softWheel(i, !c.third);
