@@ -3,3 +3,7 @@ ref 6aaa85a842634ac19895a01a6fe287aea37834a5 (claude/garage-retire-t2 (corrected
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-24T13:43:55Z
 NOTE: Garage's corrected list NEWPLANE,FLEET,UISMOKE,BOOT,CARDS,STORY,DEFAULT,PLANELISTS,CANDIDATES,DESIGN,INPUT with --verbose added (each gate's FULL log cut into gates/<ID>.log). CARDS NOT RUN: SKIPPED-BROWSER (_cards_check.js lays the cards out in headless Chrome; node-only worker).
+S1-fetch: 2026-12-24T13:43:59Z -> 2026-12-24T13:44:18Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 6aaa85a842634ac19895a01a6fe287aea37834a5 && (git worktree remove --force /workspace/wt-t2-c 2>/dev/null; git worktree add -q --detach /workspace/wt-t2-c 6aaa85a842634ac19895a01a6fe287aea37834a5)
+S2-head: 2026-12-24T13:44:18Z -> 2026-12-24T13:44:18Z exit 0: test "$(git rev-parse HEAD)" = "6aaa85a842634ac19895a01a6fe287aea37834a5" && echo "HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 6aaa85a842634ac19895a01a6fe287aea37834a5, checked
+S3-build: 2026-12-24T13:44:18Z -> 2026-12-24T13:44:22Z exit 0: node flyDiy/tools/build.js
