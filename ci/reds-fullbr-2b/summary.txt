@@ -1,6 +1,6 @@
 reds-fullbr-2b on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2, 3, 4 of 18
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 28 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3, 4, 5 of 18
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 42 / FAIL 0 / NO VERDICT 0
 
 NIGHTVISIBILITY        GATE NIGHTVISIBILITY: PASS [line 3]
 PACKINPUTS             GATE PACKINPUTS: PASS [line 3]
@@ -30,3 +30,17 @@ CGBAND                 GATE CGBAND: PASS [line 4]
 LEAVES                 GATE LEAVES: PASS [line 4]
 SNOWMUDFX              GATE SNOWMUDFX: PASS [line 4]
 ANIMOTION              GATE ANIMOTION: PASS [line 4]
+SPAWNSEAT              GATE SPAWNSEAT: PASS [line 5]
+HONEST                 GATE HONEST: PASS [line 5]
+SCENEDETAIL            GATE SCENEDETAIL: PASS [line 5]
+FOG                    GATE FOG: PASS [line 5]
+BACKGUARD              GATE BACKGUARD: PASS [line 5]
+SHOULDER               GATE SHOULDER: PASS [line 5]
+BC7                    GATE BC7: PASS [line 5]
+ECON                   GATE ECON: PASS [line 5]
+CREWLOAD               GATE CREWLOAD: PASS [line 5]
+SIMWORKER-START        GATE SIMWORKER-START: PASS [line 5]
+STRIPSURF              GATE STRIPSURF: PASS [line 5]
+DESIGN                 GATE DESIGN: PASS [line 5]
+PODEDITOR              GATE PODEDITOR: PASS [line 5]
+HEADING                GATE HEADING: PASS [line 5]
