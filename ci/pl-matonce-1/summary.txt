@@ -1,4 +1,5 @@
 DONE pl-matonce-1: 7 PASS, 0 FAIL, 1 NO VERDICT. MATONCE NO VERDICT (no GATE line)
+vs the base pl-matonce-2: red rows on pl-matonce-1 ONLY: MATONCE: not a gate on the base list (NO VERDICT (no GATE line))
 ref b1bedc762b982e5a61ad8c65a8832ecb0e549c66 ("MATONCE: the world's matrices walked once a frame (WS-575 probe follow-up)"). Built here uncommitted (node tools/build.js); built files never committed or pushed.
 Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=MATONCE,UISMOKE,UISMOKE-PHONE,BOOT,WATER,COMMITHYGIENE,GARAGEFIRST,PHONETRIP --jobs=2
 Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
