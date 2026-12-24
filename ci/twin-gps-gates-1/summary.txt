@@ -1,0 +1,67 @@
+DONE twin-gps-gates-1: BRANCH 7 PASS / 1 FAIL (FRAMECOST) / 0 NO VERDICT; BASE the same; FRAMECOST is BASE TOO with identical FAIL rows
+sha: 168d731084231a590c7ec957e3d86efd552d494a (branch, claude/twinotter-gps-cand, the amended tip; the first given 61bf8dee6 was never run), HEAD 168d731084231a590c7ec957e3d86efd552d494a checked
+base: 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18, HEAD 2e09b516a2bcfaf4f3c66f34cf78d5f809d68f18 checked (checkout -f in the same worktree)
+Amendment: BRANCH run on the new tip 168d73108 (the job had not started on 61bf8dee6, so there is one branch log only). Run alone in the container. BRANCH: run_gates as written (it built first). BASE: checkout -f in the same worktree, HEAD checked, tools/build.js, then the same run_gates line. No page died, so no re-run.
+
+== GATE lines, BRANCH (168d73108)
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONEFX: PASS
+  GATE FRAMECOST: FAIL (9)
+  GATE PANELGEAR: PASS
+  GATE COCKPITCTL: PASS
+  GATE PANEL: PASS
+  GATE GPSFACE: PASS
+  GATE PANELRULES: PASS
+== GATE lines, BASE (2e09b516a)
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONEFX: PASS
+  GATE FRAMECOST: FAIL (9)
+  GATE PANELGEAR: PASS
+  GATE COCKPITCTL: PASS
+  GATE PANEL: PASS
+  GATE GPSFACE: PASS
+  GATE PANELRULES: PASS
+
+== run_gates summary table, BRANCH (word for word)
+──────── summary ────────
+UISMOKE-PHONEFLY PASS   108.5 s
+PHONEFX   PASS   145.9 s
+FRAMECOST FAIL   352.7 s
+PANELGEAR PASS    51.9 s
+COCKPITCTL PASS   240.0 s
+PANEL     PASS     1.5 s
+GPSFACE   PASS   460.5 s
+PANELRULES PASS   132.6 s
+total           1493.6 s
+wall            1053.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== run_gates summary table, BASE (word for word)
+──────── summary ────────
+UISMOKE-PHONEFLY PASS    68.0 s
+PHONEFX   PASS   119.6 s
+FRAMECOST FAIL   386.1 s
+PANELGEAR PASS    33.5 s
+COCKPITCTL PASS    64.5 s
+PANEL     PASS     1.2 s
+GPSFACE   PASS   389.5 s
+PANELRULES PASS    66.4 s
+total           1128.8 s
+wall             775.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== Red on BRANCH
+FRAMECOST: BASE TOO (FAIL (9) on both; all 9 FAIL rows identical word for word, no branch-only row). The rows:
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+
+TWINGPSGATES1 DONE
