@@ -14,12 +14,13 @@
   EFF meridian|c172|tank=long {"cost":3715,"emptyKg":31,"massKg":108,"toM":102,"cruiseKmh":-5,"rangeKm":580,"tankL":112.4,"seats":0}
   EFF meridian|c172|seats=3 {"cost":-1990,"emptyKg":-17,"massKg":-17,"toM":-17,"cruiseKmh":1,"rangeKm":5,"tankL":0,"seats":-1}
   EFF meridian|c172|avionics=basic {"cost":-13236,"emptyKg":-9,"massKg":-9,"toM":-11,"cruiseKmh":0,"rangeKm":2,"tankL":0,"seats":0}
-  EFF meridian|c172f|engine=o320 {"cost":-13499,"emptyKg":-86,"massKg":-86,"toM":60,"cruiseKmh":-20,"rangeKm":42,"tankL":0,"seats":0}
-  EFF meridian|c172f|engine=io360 {"cost":-13136,"emptyKg":-66,"massKg":-66,"toM":21,"cruiseKmh":-7,"rangeKm":27,"tankL":0,"seats":0}
-  EFF meridian|c172f|tank=long {"cost":809,"emptyKg":7,"massKg":16,"toM":8,"cruiseKmh":2,"rangeKm":53,"tankL":13.3,"seats":0}
-  EFF meridian|c172f|seats=3 {"cost":-1535,"emptyKg":-15,"massKg":-15,"toM":-9,"cruiseKmh":-1,"rangeKm":-1,"tankL":0,"seats":-1}
-  EFF meridian|c172f|avionics=basic {"cost":-13193,"emptyKg":-9,"massKg":-9,"toM":-6,"cruiseKmh":-1,"rangeKm":0,"tankL":0,"seats":0}
+  EFF meridian|c172f|engine=o320 {"cost":-13500,"emptyKg":-86,"massKg":-86,"toM":59,"cruiseKmh":-21,"rangeKm":42,"tankL":0,"seats":0}
+  EFF meridian|c172f|engine=io360 {"cost":-13137,"emptyKg":-66,"massKg":-66,"toM":25,"cruiseKmh":-8,"rangeKm":27,"tankL":0,"seats":0}
+  EFF meridian|c172f|tank=long {"cost":809,"emptyKg":7,"massKg":16,"toM":9,"cruiseKmh":1,"rangeKm":53,"tankL":13.3,"seats":0}
+  EFF meridian|c172f|seats=3 {"cost":-1537,"emptyKg":-15,"massKg":-15,"toM":-8,"cruiseKmh":-2,"rangeKm":-1,"tankL":0,"seats":-1}
+  EFF meridian|c172f|avionics=basic {"cost":-13193,"emptyKg":-9,"massKg":-9,"toM":-5,"cruiseKmh":-1,"rangeKm":-1,"tankL":0,"seats":0}
   EFF tern|twinf|engine=r503 {"cost":-8803,"emptyKg":-14,"massKg":-14,"toM":10,"cruiseKmh":-2,"rangeKm":30,"tankL":0,"seats":0}
   EFF tern|twinf|tank=long {"cost":983,"emptyKg":7,"massKg":13,"toM":5,"cruiseKmh":2,"rangeKm":58,"tankL":10.1,"seats":0}
+  FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
   3170 checks, 33 shakedowns (cached by content)
-GATE PROCURE: PASS
+GATE PROCURE: FAIL (1 of 3170)

@@ -1,0 +1,16 @@
+side C HEAD 7facf5224aa320f205dcedd0ef153294cf488045
+procure C exit 1
+fixtures compare C exit 1
+== side C
+  EFF meridian|c172f|engine=io360 {"cost":-13137,"emptyKg":-66,"massKg":-66,"toM":25,"cruiseKmh":-8,"rangeKm":27,"tankL":0,"seats":0}
+  FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
+GATE PROCURE: FAIL (1 of 3170)
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+-- fixtures stat:
+ .../build_v10_engcfg_four_2026-10-22.json          | 31 +++++-------------
+ .../build_v10_engcfg_pushpull_2026-10-22.json      | 36 ++++++++-------------
+ .../build_v10_engcfg_trimotor_2026-10-22.json      | 37 ++++++++--------------
+ 3 files changed, 34 insertions(+), 70 deletions(-)
+-- four diff lines: 53
