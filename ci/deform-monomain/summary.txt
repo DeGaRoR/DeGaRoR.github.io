@@ -24,3 +24,5 @@ METHOD: probe/mono_probe.js = the deform-ls4skin probe (snapshotOf as the page b
 (3) TWO-MAIN BUILDS UNCHANGED: C172 (builds/cessna172r_2026-11-08.json), Cub (builds/cub_2026-09-20_corrected.json), sailPlane (n=38): the card and master outputs are IDENTICAL line for line (snap.off, cageCfg, every mesh's vertex and bound count, the placement): C172 off [2.2240497998111826, -0.3046013698485758], Cub [1.67159960406633, -0.03817792550298538], sailPlane [1.7640572632261056, 0.04227836265373153].
 
 (4) THE GATES: queued. In node and reading the cage join: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS (--check). No gate file or a tool it names launches a browser (grep for playwright/chromium/google-chrome/puppeteer/plane_shot/page_rig/--headless: 0 lines each).
+
+PART 4 (the node join gates, card vs master 8dec759d6), 20:38Z: CLIP, DMGSKIN, CAGEFIT, JOIN and SNAPSHOTS PASS on both; DMGWALL FAIL and JOINPARITY 3 FAIL on both, with the same rows word for word. FAIL rows on the card only: none. See part4_gates/part4_gates.txt.

@@ -1,0 +1,18 @@
+deform-monomain PART (4), the node gates that read the cage join, card vs master. DONE 24 Dec 20:38Z.
+card 930d13e9b983b11feb2f1133d37469efe136871e (built here uncommitted; run on WORKER-10's box, 23 Dec) | master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (built uncommitted; run by WORKER-10's fly helper, 24 Dec, claude/ci-results-deform-join-gates out/master.log)
+command, both: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CLIP,DMGWALL,DMGSKIN,CAGEFIT,JOIN,JOINPARITY,SNAPSHOTS
+gate        | card              | master
+CLIP        | PASS              | PASS
+DMGWALL     | FAIL              | FAIL
+DMGSKIN     | PASS              | PASS
+CAGEFIT     | PASS              | PASS
+JOIN        | PASS              | PASS
+JOINPARITY  | 3 FAIL            | 3 FAIL
+SNAPSHOTS   | PASS              | PASS
+FAIL rows on the card only: NONE. The FAIL rows are the same on both sides, word for word with the same numbers (times aside):
+  [DMGWALL]   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  [DMGWALL]   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+  [JOINPARITY] FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  [JOINPARITY] FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+  [JOINPARITY] FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+No browser gate has JOIN, CAGE or SNAP in its id among these; none were skipped. Full logs beside this file.
