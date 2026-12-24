@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 18:16Z
+# WORKER-2 status, 2026-12-24 18:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1014,6 +1014,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:00 gliders-abA/abB DROPPED at * Game's word (never ran, nothing to push). New pair gliders-phA (88761dc5a, claude/a0-physics-1) / gliders-phB (c992e4ef7 = the gliders branch merged onto it), 11 gates --jobs=2 --verbose, whole log pushed, same slot in my queue (after labw-gates-1), A then B
 - 18:15 check: ef2 S23 running (/tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard2.log:1 /tmp/claude-0/s/227682572163/scratchpad/out-ef2-gates-1/editfasteq_shard3.log:0 ); queue: gb-1 > labw-gates-1 BR, MA > gliders-phA, phB > hlodrt-1 BR, MA. No OOM kill
 - 18:16 ef2-gates-1 DONE (A0 for * Perf Lead; 3d7d1fcf0, ls-remote checked; A0 Integration can't be messaged, so this line is the report): EDITFASTEQ PASS on all 4 shards, each alone (partition lines agree: 1 of 4 heavy jobs each); CAGEFIT, ACCEPT, ROUNDTRIP, COMMITHYGIENE PASS; EDITFAST FAIL (1 row: '1a the loop's 0.1 s tick lays the flight screen out only outside the garage <- its flLayout calls: flLayout();'); FRAMECOST FAIL (9): the same garage-landing counter rows as rg-gates-1. gb-1 running
+- 18:28 HELPER-D zones-w17-1: B's 21 gates all have verdicts: 12 PASS, 9 FAIL (TAXICLEAR, LINEUP, TERRAINMATCH, UNIFY, ALTIPORT, TAKEOFF, TAILWHEEL, ROUTE, SKISARDENT); B ended ~16:49 (8185 s) but its watcher missed the exit (zombie under the stopped wrapper), ~1.6 h lost, wrapper 11480 killed 18:28. RWYTREES under xvfb running, then PART B; A in 4 lines (A1 slow 5, A2 7, A3 10 incl. ZONES, A4 RWYTREES xvfb), then the trace
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
