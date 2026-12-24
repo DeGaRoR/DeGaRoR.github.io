@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T13:43:40Z (UTC)
+- updated: 2026-12-24T13:43:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: none
-- last progress: 2026-12-24T13:43:40Z t2-joint finished
+- running: t2-c (* Garage (retire t2, one side); ref 6aaa85a84)
+- last progress: 2026-12-24T13:43:57Z t2-c: started
 
 ## Queue (in order)
 
