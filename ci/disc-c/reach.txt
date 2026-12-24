@@ -1,0 +1,102 @@
+LIFT-CUT reach over Jolene: 81 paved polygons, 79 moved; triangles 1087572 -> 1162054 (+74482)
+  moves outside the band (dE outside -1.34..4.34 m): 0 samples; moves AWAY from terrainH past liftIn: 4096 samples
+  the 10 biggest |moves| (mm; up = drawn higher after the cut):
+    pave:a41~d                  apron:sand       down -3572.5 (8126.5,84.0 dE 1.51)              up 940.2 (8125.5,84.0 dE 1.44)              moved 1526 AWAY 65 max 3572.5 tris 34268->35884 near w18
+    pave:a28~d                  apron:gravel     down -718.5 (-2779.5,-7719.5 dE 1.53)          up  51.6 (-2650.0,-8030.5 dE 1.19)          moved 11827 AWAY 106 max 4.2 tris 40890->43954
+    pave:a22~d                  apron:concrete   down  -56.1 (-7706.0,-23833.0 dE 1.44)         up 201.4 (-7625.0,-23825.0 dE 1.46)         moved 1527 AWAY 32 max 16.1 tris 3788->4312
+    pave:nv_meadow              apron:grass      down -107.1 (10071.0,-11750.0 dE 1.67)         up  51.1 (10073.5,-11740.5 dE 1.68)         moved 4439 AWAY 462 max 12.4 tris 16282->17436 near nv_strip
+    pave:a20~d                  apron:concrete   down  -99.9 (-7557.5,-23802.5 dE 1.43)         up  68.0 (-7700.5,-23845.5 dE 1.64)         moved 3109 AWAY 341 max 37.2 tris 5458->6310
+    pave:a23~d                  apron:concrete   down  -96.1 (-7559.0,-23792.0 dE 1.76)         up  93.6 (-7563.0,-23788.0 dE 1.80)         moved 674 AWAY 20 max 8.1 tris 1320->1524
+    pave:mk_m_cannery           apron:concrete   down  -94.7 (-3161.0,-8959.5 dE 1.45)          up  30.3 (-3163.0,-8957.0 dE 1.46)          moved 2820 AWAY 26 max 25.6 tris 7820->8564
+    pave:mk_m_harbour           apron:concrete   down  -58.1 (-3784.0,-8732.0 dE 1.37)          up  77.4 (-3790.0,-8736.0 dE 1.32)          moved 3007 AWAY 15 max 9.0 tris 8478->9330 near mk_sea
+    pave:a14~d                  apron:concrete   down  -71.8 (-1278.5,-8267.5 dE 1.38)          up  19.3 (-1221.0,-8321.0 dE 1.30)          moved 1965 AWAY 41 max 11.1 tris 4484->5004
+    pave:a34~d                  apron:gravel     down  -58.8 (2191.5,-16686.5 dE 1.41)          up   1.2 (2219.0,-16709.5 dE 1.00)          moved 950 tris 1658->1914
+  02/20 and xw_rough (w2, xw_rough) - every polygon near them:
+    pave:m_turn_ne              apron:concrete   down  -29.3 up   6.5 moved 1598 AWAY 40 tris 25644->27068 near w2
+    pave:m_turn_r39             apron:concrete   down  -19.9 up   0.1 moved 143 AWAY 3 tris 1344->1524 near w2,HOME
+    pave:xw_a_track0~d          apron:dirt       down  -14.0 up   0.0 moved 260 tris 1186->1282 near w2,xw_rough,HOME
+    pave:xw_a_clearing0~d       apron:dirt       down  -31.2 up   0.0 moved 439 AWAY 6 tris 794->926 near w2,xw_rough,HOME
+    pave:xw_a_track1~d          apron:dirt       down  -13.4 up   0.0 moved 249 tris 1106->1190 near w2,xw_rough,HOME
+    pave:xw_a_clearing1~d       apron:dirt       down  -37.1 up   0.0 moved 428 tris 612->724 near w2,xw_rough,HOME
+  every polygon (name kind down up moved out away tris):
+    pave:m_pad | apron:concrete | -38.8 | 6.5 | 4879 | 0 | 0 | 19470->21054 | HOME | 
+    pave:m_turn_nw | apron:concrete | -31.5 | 0.7 | 1539 | 0 | 23 | 24942->26342 | HOME | 
+    pave:m_turn_se | apron:concrete | -35.2 | 0.0 | 1841 | 0 | 43 | 16878->18014 | HOME | 
+    pave:m_turn_ne | apron:concrete | -29.3 | 6.5 | 1598 | 0 | 40 | 25644->27068 | w2 | 
+    pave:af_m_park | apron:concrete | -5.4 | 0.0 | 306 | 0 | 0 | 3100->3524 | HOME | 
+    pave:mk_m_harbour | apron:concrete | -58.1 | 77.4 | 3007 | 0 | 15 | 8478->9330 | mk_sea | 
+    pave:mk_m_cannery | apron:concrete | -94.7 | 30.3 | 2820 | 0 | 26 | 7820->8564 |  | 
+    pave:mk_m_ferry | apron:gravel | -38.3 | 3.4 | 2032 | 0 | 39 | 5570->6138 | mk_sea | 
+    pave:mk_m_bayside | apron:gravel | -35.1 | 0.0 | 1540 | 0 | 0 | 12556->13508 |  | 
+    pave:nv_meadow | apron:grass | -107.1 | 51.1 | 4439 | 0 | 462 | 16282->17436 | nv_strip | 
+    pave:nv_dance | apron:gravel | -2.7 | 2.3 | 154 | 0 | 8 | 1282->1486 | nv_strip | 
+    pave:nv_hearth | apron:gravel | 0.0 | 0.0 | 0 | 0 | 0 | 200->212 | nv_strip | 
+    pave:tw_m_parking~d | apron:asphalt | -1.6 | 2.9 | 271 | 0 | 0 | 1280->1548 | w23 | 
+    pave:tw_m_platform | apron:dirt | -32.1 | 1.7 | 1240 | 0 | 5 | 2496->2900 | tw_ski | 
+    pave:tw_t_valley~d | apron:gravel | -28.9 | 1.8 | 1297 | 0 | 38 | 4510->5066 | w23 | 
+    pave:mn_y_stand_d | apron:gravel | -28.8 | 0.0 | 587 | 0 | 0 | 2886->3286 | mn_strip | 
+    pave:mn_y_garage_d | apron:gravel | -28.9 | 1.5 | 411 | 0 | 2 | 1248->1464 | mn_strip | 
+    pave:mt_m_platform | apron:snow | -43.4 | 20.2 | 485 | 0 | 5 | 3166->3634 | mt_strip | 
+    pave:mt_m_helipad | apron:snow | -4.5 | 2.2 | 190 | 0 | 16 | 684->808 | mt_strip | 
+    pave:tw_m_terrace | apron:concrete | -4.4 | 0.0 | 49 | 0 | 3 | 392->436 | tw_ski | 
+    pave:m_turn_r39 | apron:concrete | -19.9 | 0.1 | 143 | 0 | 3 | 1344->1524 | w2,HOME | 
+    pave:a10~d | apron:gravel | -31.1 | 6.9 | 751 | 0 | 48 | 11094->11842 | w5 | 
+    pave:a11~d | apron:grass | -53.5 | 18.2 | 1056 | 0 | 197 | 5222->5506 | w5 | 
+    pave:a12~d | apron:gravel | -21.5 | 8.1 | 837 | 0 | 49 | 12250->13142 | w5 | 
+    pave:a14~d | apron:concrete | -71.8 | 19.3 | 1965 | 0 | 41 | 4484->5004 |  | 
+    pave:a15~d | apron:concrete | -21.6 | 0.0 | 488 | 0 | 0 | 2892->3256 |  | 
+    pave:a18~d | apron:gravel | -50.6 | 3.5 | 1017 | 0 | 69 | 1866->2142 |  | 
+    pave:a19~d | apron:gravel | -44.2 | 6.6 | 783 | 0 | 69 | 1482->1694 |  | 
+    pave:a20~d | apron:concrete | -99.9 | 68.0 | 3109 | 0 | 341 | 5458->6310 |  | 
+    pave:a21~d | apron:gravel | -32.4 | 0.0 | 1289 | 0 | 0 | 2406->2738 |  | 
+    pave:a22~d | apron:concrete | -56.1 | 201.4 | 1527 | 0 | 32 | 3788->4312 |  | 
+    pave:a23~d | apron:concrete | -96.1 | 93.6 | 674 | 0 | 20 | 1320->1524 |  | 
+    pave:a24~d | apron:concrete | -1.0 | 2.8 | 396 | 0 | 0 | 1908->2216 | w23 | 
+    pave:a25~d | apron:concrete | -17.2 | 2.2 | 675 | 0 | 3 | 2612->2996 | w23 | 
+    pave:a26~d | apron:grass | -38.6 | 36.9 | 2506 | 0 | 330 | 5580->6324 |  | 
+    pave:a27~d | apron:grass | -36.0 | 10.1 | 3045 | 0 | 95 | 8564->9776 |  | 
+    pave:a28~d | apron:gravel | -718.5 | 51.6 | 11827 | 0 | 106 | 40890->43954 |  | 
+    pave:a30~d | apron:gravel | -35.5 | 0.2 | 970 | 0 | 37 | 1768->2044 | w4 | 
+    pave:cab_apron~d | apron:gravel | -34.9 | 0.0 | 1334 | 0 | 0 | 7794->8594 | w1 | 
+    pave:cab_store~d | apron:gravel | -11.7 | 0.0 | 118 | 0 | 0 | 1190->1378 | w1 | 
+    pave:a31~d | apron:gravel | -37.1 | 0.2 | 738 | 0 | 61 | 1206->1410 |  | 
+    pave:a34~d | apron:gravel | -58.8 | 1.2 | 950 | 0 | 0 | 1658->1914 |  | 
+    pave:xw_a_track0~d | apron:dirt | -14.0 | 0.0 | 260 | 0 | 0 | 1186->1282 | w2,xw_rough,HOME | 
+    pave:xw_a_clearing0~d | apron:dirt | -31.2 | 0.0 | 439 | 0 | 6 | 794->926 | w2,xw_rough,HOME | 
+    pave:xw_a_track1~d | apron:dirt | -13.4 | 0.0 | 249 | 0 | 0 | 1106->1190 | w2,xw_rough,HOME | 
+    pave:xw_a_clearing1~d | apron:dirt | -37.1 | 0.0 | 428 | 0 | 0 | 612->724 | w2,xw_rough,HOME | 
+    pave:w3_toppad~d | apron:gravel | -34.8 | 0.0 | 916 | 0 | 0 | 2928->3304 | w3 | 
+    pave:a37~d | apron:asphalt | -10.9 | 20.2 | 628 | 0 | 12 | 12028->13012 | w14 | 
+    pave:a38~d | apron:gravel | -53.6 | 3.7 | 488 | 0 | 37 | 992->1136 | w14 | 
+    pave:a42~d | apron:dirt | -33.3 | 0.0 | 984 | 0 | 0 | 2720->3076 | w7 | 
+    pave:a43~d | apron:gravel | -3.8 | 5.7 | 460 | 0 | 21 | 5494->6058 | nv_strip | 
+    pave:a44~d | apron:grass | -30.4 | 0.0 | 1011 | 0 | 1 | 2344->2644 | tw_ski | 
+    pave:a45~d | apron:dirt | -2.9 | 3.0 | 383 | 0 | 19 | 3002->3422 | w17 | 
+    pave:a40~d | apron:grass | -44.4 | 0.0 | 726 | 0 | 88 | 11996->12184 | w17 | 
+    pave:a41~d | apron:sand | -3572.5 | 940.2 | 1526 | 0 | 65 | 34268->35884 | w18 | 
+    pave:a54~d | apron:sand | -31.0 | 2.9 | 15665 | 0 | 521 | 275036->291376 | w20,w21 | 
+    pave:a55~d | apron:sand | -40.0 | 1.4 | 2859 | 0 | 223 | 6440->7416 | w20,w21 | 
+    pave:a56~d | apron:sand | -37.9 | 0.0 | 3559 | 0 | 137 | 10620->11984 | w20,w21 | 
+    pave:a57~d | apron:sand | -37.9 | 5.0 | 1943 | 0 | 31 | 38722->41042 | w20,w21 | 
+    pave:a58~d | apron:concrete | -9.8 | 8.7 | 755 | 0 | 8 | 31180->33176 | w20,w21 | 
+    pave:a60~d | apron:concrete | -28.2 | 3.1 | 893 | 0 | 47 | 10878->11822 | w20,w21 | 
+    pave:a61~d | apron:dirt | -21.4 | 17.7 | 13887 | 0 | 395 | 319192->334388 | w14 | 
+    pave:a68~d | apron:gravel | -29.5 | 0.8 | 1032 | 0 | 77 | 5178->5790 | w23 | 
+    pave:a69~d | apron:concrete | -15.0 | 12.0 | 743 | 0 | 90 | 6144->6968 | w23 | 
+    pave:a75~d | apron:dirt | -28.3 | 0.4 | 577 | 0 | 8 | 3100->3484 | w11 | 
+    pave:a76~d | apron:dirt | -38.8 | 37.5 | 250 | 0 | 39 | 2472->2764 | w11 | 
+    pave:a77~d | apron:dirt | -10.6 | 1.3 | 151 | 0 | 20 | 986->1146 | w11 | 
+    pave:zp_w5~d | apron:gravel | -17.9 | 0.0 | 228 | 0 | 0 | 1800->2036 | w5 | 
+    pave:zp_w6~d | apron:gravel | -35.1 | 0.0 | 457 | 0 | 0 | 800->924 | w6 | 
+    pave:zp_w8~d | apron:dirt | -31.7 | 0.0 | 428 | 0 | 0 | 722->838 | w8 | 
+    pave:zp_w9~d | apron:gravel | -38.4 | 0.0 | 469 | 0 | 0 | 800->924 | w9 | 
+    pave:zp_w12~d | apron:dirt | -33.4 | 0.0 | 437 | 0 | 0 | 722->838 | w12 | 
+    pave:zp_w13~d | apron:dirt | -36.9 | 0.0 | 452 | 0 | 0 | 722->838 | w13 | 
+    pave:zp_w14~d | apron:concrete | -32.1 | 0.0 | 397 | 0 | 0 | 882->990 | w14 | 
+    pave:zp_w15~d | apron:dirt | -33.4 | 0.0 | 436 | 0 | 1 | 722->838 | w15 | 
+    pave:zp_w16~d | apron:dirt | -33.9 | 0.0 | 440 | 0 | 8 | 798->930 | w16 | 
+    pave:zp_w17~d | apron:dirt | -37.7 | 0.0 | 303 | 0 | 2 | 1458->1682 | w17 | 
+    pave:zp_w18~d | apron:sand | 0.0 | 0.0 | 0 | 0 | 0 | 648->772 | w18 | 
+    pave:zp_w21~d | apron:sand | -30.4 | 0.0 | 481 | 0 | 14 | 648->772 | w20,w21 | 
+    pave:zp_w23~d | apron:dirt | -30.3 | 15.8 | 364 | 0 | 0 | 1050->1218 | w23 | 
+    pave:zp_w24~d | apron:dirt | -35.3 | 0.0 | 452 | 0 | 0 | 722->838 | w24 | 

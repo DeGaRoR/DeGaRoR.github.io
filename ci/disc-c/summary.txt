@@ -1,0 +1,61 @@
+DONE disc-c: AFB0220 PASS; MUDLADDER PASS; exits build 0, mkdir 0, dump-off 0, dump-on 0, cmp 0, rm-bin 0, gates 0
+disc-c (* World airfields, via WORKER-2): verdicts from each gate's own GATE lines only; no gate or baseline edited; see meta.txt
+
+== exit codes
+  step build: exit 0  (2026-12-24T12:14:44Z .. 2026-12-24T12:14:49Z)  bash -c node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/build.log 2>&1
+  step mkdir: exit 0  (2026-12-24T12:14:49Z .. 2026-12-24T12:14:49Z)  mkdir -p ../ci/disc-c
+  step dump-off: exit 0  (2026-12-24T12:14:49Z .. 2026-12-24T12:16:28Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-c/off off > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/dump_off.log 2>&1
+  step dump-on: exit 0  (2026-12-24T12:16:28Z .. 2026-12-24T12:18:13Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-c/on > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/dump_on.log 2>&1
+  step cmp: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:18:13Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js cmp ../ci/disc-c/off ../ci/disc-c/on > ../ci/disc-c/reach.txt 2> /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/cmp.err
+  step rm-bin: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:18:13Z)  bash -c rm -f ../ci/disc-c/*.bin
+  step gates: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:23:39Z)  bash -c timeout 6000 node tools/run_gates.js --only=AFB0220,MUDLADDER --jobs=2 --verbose > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/gates.log 2>&1
+
+== AFB0220: PASS
+  GATE line: GATE AFB0220: PASS
+  FAIL rows (0), word for word:
+
+== MUDLADDER: PASS
+  GATE line: GATE MUDLADDER: PASS
+  FAIL rows (0), word for word:
+
+== reach.txt head (40 lines)
+  LIFT-CUT reach over Jolene: 81 paved polygons, 79 moved; triangles 1087572 -> 1162054 (+74482)
+    moves outside the band (dE outside -1.34..4.34 m): 0 samples; moves AWAY from terrainH past liftIn: 4096 samples
+    the 10 biggest |moves| (mm; up = drawn higher after the cut):
+      pave:a41~d                  apron:sand       down -3572.5 (8126.5,84.0 dE 1.51)              up 940.2 (8125.5,84.0 dE 1.44)              moved 1526 AWAY 65 max 3572.5 tris 34268->35884 near w18
+      pave:a28~d                  apron:gravel     down -718.5 (-2779.5,-7719.5 dE 1.53)          up  51.6 (-2650.0,-8030.5 dE 1.19)          moved 11827 AWAY 106 max 4.2 tris 40890->43954
+      pave:a22~d                  apron:concrete   down  -56.1 (-7706.0,-23833.0 dE 1.44)         up 201.4 (-7625.0,-23825.0 dE 1.46)         moved 1527 AWAY 32 max 16.1 tris 3788->4312
+      pave:nv_meadow              apron:grass      down -107.1 (10071.0,-11750.0 dE 1.67)         up  51.1 (10073.5,-11740.5 dE 1.68)         moved 4439 AWAY 462 max 12.4 tris 16282->17436 near nv_strip
+      pave:a20~d                  apron:concrete   down  -99.9 (-7557.5,-23802.5 dE 1.43)         up  68.0 (-7700.5,-23845.5 dE 1.64)         moved 3109 AWAY 341 max 37.2 tris 5458->6310
+      pave:a23~d                  apron:concrete   down  -96.1 (-7559.0,-23792.0 dE 1.76)         up  93.6 (-7563.0,-23788.0 dE 1.80)         moved 674 AWAY 20 max 8.1 tris 1320->1524
+      pave:mk_m_cannery           apron:concrete   down  -94.7 (-3161.0,-8959.5 dE 1.45)          up  30.3 (-3163.0,-8957.0 dE 1.46)          moved 2820 AWAY 26 max 25.6 tris 7820->8564
+      pave:mk_m_harbour           apron:concrete   down  -58.1 (-3784.0,-8732.0 dE 1.37)          up  77.4 (-3790.0,-8736.0 dE 1.32)          moved 3007 AWAY 15 max 9.0 tris 8478->9330 near mk_sea
+      pave:a14~d                  apron:concrete   down  -71.8 (-1278.5,-8267.5 dE 1.38)          up  19.3 (-1221.0,-8321.0 dE 1.30)          moved 1965 AWAY 41 max 11.1 tris 4484->5004
+      pave:a34~d                  apron:gravel     down  -58.8 (2191.5,-16686.5 dE 1.41)          up   1.2 (2219.0,-16709.5 dE 1.00)          moved 950 tris 1658->1914
+    02/20 and xw_rough (w2, xw_rough) - every polygon near them:
+      pave:m_turn_ne              apron:concrete   down  -29.3 up   6.5 moved 1598 AWAY 40 tris 25644->27068 near w2
+      pave:m_turn_r39             apron:concrete   down  -19.9 up   0.1 moved 143 AWAY 3 tris 1344->1524 near w2,HOME
+      pave:xw_a_track0~d          apron:dirt       down  -14.0 up   0.0 moved 260 tris 1186->1282 near w2,xw_rough,HOME
+      pave:xw_a_clearing0~d       apron:dirt       down  -31.2 up   0.0 moved 439 AWAY 6 tris 794->926 near w2,xw_rough,HOME
+      pave:xw_a_track1~d          apron:dirt       down  -13.4 up   0.0 moved 249 tris 1106->1190 near w2,xw_rough,HOME
+      pave:xw_a_clearing1~d       apron:dirt       down  -37.1 up   0.0 moved 428 tris 612->724 near w2,xw_rough,HOME
+    every polygon (name kind down up moved out away tris):
+      pave:m_pad | apron:concrete | -38.8 | 6.5 | 4879 | 0 | 0 | 19470->21054 | HOME | 
+      pave:m_turn_nw | apron:concrete | -31.5 | 0.7 | 1539 | 0 | 23 | 24942->26342 | HOME | 
+      pave:m_turn_se | apron:concrete | -35.2 | 0.0 | 1841 | 0 | 43 | 16878->18014 | HOME | 
+      pave:m_turn_ne | apron:concrete | -29.3 | 6.5 | 1598 | 0 | 40 | 25644->27068 | w2 | 
+      pave:af_m_park | apron:concrete | -5.4 | 0.0 | 306 | 0 | 0 | 3100->3524 | HOME | 
+      pave:mk_m_harbour | apron:concrete | -58.1 | 77.4 | 3007 | 0 | 15 | 8478->9330 | mk_sea | 
+      pave:mk_m_cannery | apron:concrete | -94.7 | 30.3 | 2820 | 0 | 26 | 7820->8564 |  | 
+      pave:mk_m_ferry | apron:gravel | -38.3 | 3.4 | 2032 | 0 | 39 | 5570->6138 | mk_sea | 
+      pave:mk_m_bayside | apron:gravel | -35.1 | 0.0 | 1540 | 0 | 0 | 12556->13508 |  | 
+      pave:nv_meadow | apron:grass | -107.1 | 51.1 | 4439 | 0 | 462 | 16282->17436 | nv_strip | 
+      pave:nv_dance | apron:gravel | -2.7 | 2.3 | 154 | 0 | 8 | 1282->1486 | nv_strip | 
+      pave:nv_hearth | apron:gravel | 0.0 | 0.0 | 0 | 0 | 0 | 200->212 | nv_strip | 
+      pave:tw_m_parking~d | apron:asphalt | -1.6 | 2.9 | 271 | 0 | 0 | 1280->1548 | w23 | 
+      pave:tw_m_platform | apron:dirt | -32.1 | 1.7 | 1240 | 0 | 5 | 2496->2900 | tw_ski | 
+      pave:tw_t_valley~d | apron:gravel | -28.9 | 1.8 | 1297 | 0 | 38 | 4510->5066 | w23 | 
+      pave:mn_y_stand_d | apron:gravel | -28.8 | 0.0 | 587 | 0 | 0 | 2886->3286 | mn_strip | 
+      pave:mn_y_garage_d | apron:gravel | -28.9 | 1.5 | 411 | 0 | 2 | 1248->1464 | mn_strip | 
+      pave:mt_m_platform | apron:snow | -43.4 | 20.2 | 485 | 0 | 5 | 3166->3634 | mt_strip | 
+      pave:mt_m_helipad | apron:snow | -4.5 | 2.2 | 190 | 0 | 16 | 684->808 | mt_strip | 

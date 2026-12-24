@@ -1,0 +1,18 @@
+job: disc-c (* World airfields, via WORKER-2). Ref a952eeaa45fb3b35d71a8309d61d2608ecc32738 fetched by full SHA into /workspace/wt, HEAD checked; commands run from flyDiy/ as given (run_gates.js with --verbose added so the rows print); build outputs never committed; machine nproc 4.
+HEAD checked: a952eeaa45fb3b35d71a8309d61d2608ecc32738 (status: 0 changes)
+step build: exit 0  (2026-12-24T12:14:44Z .. 2026-12-24T12:14:49Z)  bash -c node tools/build.js > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/build.log 2>&1
+step mkdir: exit 0  (2026-12-24T12:14:49Z .. 2026-12-24T12:14:49Z)  mkdir -p ../ci/disc-c
+step dump-off: exit 0  (2026-12-24T12:14:49Z .. 2026-12-24T12:16:28Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-c/off off > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/dump_off.log 2>&1
+step dump-on: exit 0  (2026-12-24T12:16:28Z .. 2026-12-24T12:18:13Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js dump ../ci/disc-c/on > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/dump_on.log 2>&1
+step cmp: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:18:13Z)  bash -c node --max-old-space-size=6144 tools/_liftcut_delta.js cmp ../ci/disc-c/off ../ci/disc-c/on > ../ci/disc-c/reach.txt 2> /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/cmp.err
+total 270988
+drwxr-xr-x 2 root root      4096 Dec 24 12:18 .
+drwxr-xr-x 3 root root      4096 Dec 24 12:14 ..
+-rw-r--r-- 1 root root 138715400 Dec 24 12:16 off.bin
+-rw-r--r-- 1 root root     13316 Dec 24 12:16 off.json
+-rw-r--r-- 1 root root 138715400 Dec 24 12:18 on.bin
+-rw-r--r-- 1 root root     13318 Dec 24 12:18 on.json
+-rw-r--r-- 1 root root      9818 Dec 24 12:18 reach.txt
+step rm-bin: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:18:13Z)  bash -c rm -f ../ci/disc-c/*.bin
+step gates: exit 0  (2026-12-24T12:18:13Z .. 2026-12-24T12:23:39Z)  bash -c timeout 6000 node tools/run_gates.js --only=AFB0220,MUDLADDER --jobs=2 --verbose > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-disc-c/gates.log 2>&1
+after: worktree restored; status: 
