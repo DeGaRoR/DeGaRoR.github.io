@@ -1,0 +1,19 @@
+$ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,TAXICLEAR,SLOPE,SPAWNSEAT,SIMWORKER-START,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING
+# HEAD 9516e068ac6240917ac9ffc003ee0818e0265218 checked
+# UTC start 2026-12-24T09:00:35Z
+[run_gates] 0/13 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/13 jobs done · running MONOWHEEL 330 s
+[run_gates] 1/13 jobs done · running LIGHTWING 22 s, HUB 22 s
+[run_gates] 2/13 jobs done · running LIGHTWING 52 s, NACELLE 21 s
+[run_gates] 2/13 jobs done · running LIGHTWING 82 s, NACELLE 51 s
+[run_gates] 2/13 jobs done · running LIGHTWING 112 s, NACELLE 81 s
+[run_gates] 4/13 jobs done · running LIGHTWING 142 s, TAXICLEAR/0 14 s
