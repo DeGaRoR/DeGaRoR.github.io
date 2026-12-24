@@ -1,0 +1,5 @@
+job openfus1-gates-b-oomretry2 from * Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035 | WORKER-6's retry of the gates killed for lack of memory
+ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4 (built locally once, never committed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T07:33:56Z
+NOTE: Second retry of openfus1-gates-b's gates hit by the lack of memory, run ONCE, ALONE, one gate per command at --jobs=1 (A0's default 3). Found by reading every batch log for children that ended with 'exit null' or 'signal SIGKILL': CABINFAR (G11: 'the two pages ran | on exit 0 | off exit null'), ROUNDTRIP (G11: 'cub: the page booted and made its five trips (exit null: )'), PATCHWORKER (G12: 'the worker child: exit null'), COMPSTEPS (G12: 'the inline child: exit null'). Batches 11 and 12 ran while the kernel was killing processes for lack of memory (02:5x, 03:30, 03:57Z). These GATE lines replace those four verdicts.

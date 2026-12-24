@@ -1,0 +1,7 @@
+RUNNING openfus1-gates-b-oomretry2
+CABINFAR (not run yet)
+ROUNDTRIP (not run yet)
+PATCHWORKER (not run yet)
+COMPSTEPS (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 4
