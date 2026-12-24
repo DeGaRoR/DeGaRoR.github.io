@@ -1,1 +1,15 @@
-QUEUED on the box: after weld-g2 and mirflat-3, alone.
+PARTIAL weld-g4 (e8eb8b429, box alone, built uncommitted): run 1 (base) DONE, exit 0, TWIN_BISECT_OK. Run 2 (weld=1&weldverify=1) running.
+It DREW this time: draws {"other":581} v1 / 591 v2 (the PAGE TABLE's 'main draws 0' column counts only a 'main' key; the json has 'other').
+
+== run 1 base:
+   HEAP 744.43 MB (after a GC: run node --expose-gc)
+PAGE v1 (laptop): frame 70.5 ms (p90 97.16), render 22.12 | draws {"other":581} | tris {"other":6136252} | programs 215 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 141 s, roll-out 1 s, page errors 108
+   HEAP 1442.08 MB (after a GC: run node --expose-gc)
+PAGE v2 (laptop): frame 61.8 ms (p90 101.4), render 22.02 | draws {"other":591} | tris {"other":6255691} | programs 227 | tex uploads: 1326 calls on 60/60 frames, 1.53 MB | boot 188 s, roll-out 1 s, page errors 108
+PAGE TABLE: variant | frame ms | render ms | main draws | main tris | programs | tex up calls
+  v1            70.5   22.12      0        0   215  1326
+  v2            61.8   22.02      0        0   227  1326
+TWIN_BISECT_OK
+v1 weld: {"on": false, "attached": true, "damaged": false, "spaces": 0, "soupV": 0, "twinV": 0, "ratio": null, "twinMB": 0, "mapMB": 0, "heapAddMB": 0, "soupMB": 0, "weldMs": 0, "frames": 365, "copyMsMed": 0, "copyMsP95": 0, "copyMsMax": 0, "verifyMsMed": 0, "verifyMsP95": 0, "verifyMsMax": 0, "copyKBMed": 0, "copyKBMax": 0, "checked": 0, "mismatches": 0, "reslots": 0, "reslotMs": 0, "switchMaxMB": 0, "switchMaxN": 0, "switchedAfterDmg": 0, "switchedMBAfterDmg": 0, "killed": [], "verifyAll": false}
+v2 weld: {"on": false, "attached": true, "damaged": false, "spaces": 0, "soupV": 0, "twinV": 0, "ratio": null, "twinMB": 0, "mapMB": 0, "heapAddMB": 0, "soupMB": 0, "weldMs": 0, "frames": 365, "copyMsMed": 0, "copyMsP95": 0, "copyMsMax": 0, "verifyMsMed": 0, "verifyMsP95": 0, "verifyMsMax": 0, "copyKBMed": 0, "copyKBMax": 0, "checked": 0, "mismatches": 0, "reslots": 0, "reslotMs": 0, "switchMaxMB": 0, "switchMaxN": 0, "switchedAfterDmg": 0, "switchedMBAfterDmg": 0, "killed": [], "verifyAll": false}
+page errors: 108 on both (the impostor 'cone sheet EMPTY' lines among them).
