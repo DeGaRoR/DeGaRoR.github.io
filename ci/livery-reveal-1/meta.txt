@@ -1,0 +1,7 @@
+job livery-reveal-1 (from * Livery: livery_reveal_1.sh @ de18dd4c9 (unedited), claude/slicelinks-wip e7f4ce3d0, node page, two probes in turn)
+ref de18dd4c998bd1c1f2914b8f624bf1c563f600d4  worktree /workspace/wt-livery-reveal-1 (built there only, never committed)
+start 2026-12-24T10:36:42Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): bash jobs/livery_reveal_1.sh
+W8: run as written from the root of its own worktree /workspace/wt-livery-reveal-1 at the livery-jobs commit de18dd4c9 (the script reads $REPO/jobs/); it builds e7f4ce3d0 in ../livery-reveal1-wt = /workspace/livery-reveal1-wt. Node page only (tools/_page_node.js), no browser. Alone on the box, nothing beside it.
+end 2026-12-24T10:44:14Z

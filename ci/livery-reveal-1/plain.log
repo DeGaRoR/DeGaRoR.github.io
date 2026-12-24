@@ -1,0 +1,12 @@
+[day=noon] progs at reveal 453, after 12 s 462
+  first 1.4 s: created 1, first used 0 (of them created before the reveal: 0)
+    born  +250 ms shedShadowCopy  21,60,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+  1.4-12 s: created 8, first used 0 (of them created before the reveal: 0)
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false

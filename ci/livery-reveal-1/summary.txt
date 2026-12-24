@@ -1,0 +1,45 @@
+livery-reveal-1: HEAD e7f4ce3d08b3993593bdec3292579b31f4617688 (want e7f4ce3d08b3993593bdec3292579b31f4617688)
+plain exit 0
+[day=noon] progs at reveal 453, after 12 s 462
+  first 1.4 s: created 1, first used 0 (of them created before the reveal: 0)
+    born  +250 ms shedShadowCopy  21,60,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+  1.4-12 s: created 8, first used 0 (of them created before the reveal: 0)
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+bg exit 0
+[day=noon&latelinks=bg] progs at reveal 428, after 12 s 454
+  first 1.4 s: created 1, first used 0 (of them created before the reveal: 0)
+    born  +250 ms shedShadowCopy  21,60,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+  1.4-12 s: created 25, first used 0 (of them created before the reveal: 0)
+    born  +3255 ms   physical,AEROSKIN_SURF,0,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,
+    born  +3255 ms   physical,AEROSKIN_SURF,0,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,
+    born  +3255 ms   physical,AEROSKIN_SURF,1,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,
+    born  +3255 ms   physical,AEROSKIN_SURF,1,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,
+    born  +3255 ms   physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +3255 ms   physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false
+    born  +3255 ms   physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,uv,uv,false,false,false,false,fa
+    born  +3255 ms aeroskin:scuff  physical,AEROSKIN_SURF,1,STANDARD,,PHYSICAL,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,false,false,false,false,false,
+    born  +3255 ms aeroskin:scuff  physical,AEROSKIN_SURF,0,STANDARD,,PHYSICAL,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,false,false,false,false,false,
+    born  +3255 ms aeroskin:scuff  physical,AEROSKIN_SURF,0,STANDARD,,PHYSICAL,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,false,false,false,false,false,
+    born  +3255 ms   physical,AEROSKIN_SURF,1,STANDARD,,PHYSICAL,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,false,false,false,false,false,
+    born  +3255 ms   physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,uv,uv,false,fa
+    born  +3255 ms aeroskin:scuff  physical,STANDARD,,PHYSICAL,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,fals
+    born  +3255 ms char:ch20:Ch20_body  physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,false,fa
+    born  +3255 ms :cut  56,57,CRAFT_NEAR_ONLY,1,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +3255 ms :cut  basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +3255 ms   physical,AEROSKIN_SURF,0,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10235 ms   basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+    born  +10283 ms   17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+livery-reveal-1 DONE

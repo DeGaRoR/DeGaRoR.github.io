@@ -1,0 +1,69 @@
+{
+ "query": "day=noon",
+ "revealAt": 18892,
+ "progsAtReveal": 453,
+ "progsEnd": 462,
+ "bornAfter": [
+  {
+   "at": 250,
+   "name": "shedShadowCopy",
+   "key": "21,60,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8522768,srgb,atmo.inject",
+   "n": 6
+  },
+  {
+   "at": 10235,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8388608,8520721,srgb,gview-lit",
+   "n": 2
+  },
+  {
+   "at": 10235,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8391680,8389649,srgb,gview-lit",
+   "n": 2
+  },
+  {
+   "at": 10235,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8389120,10488849,srgb,gview-lit",
+   "n": 2
+  },
+  {
+   "at": 10235,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8390144,10486801,srgb,gview-lit-n",
+   "n": 1
+  },
+  {
+   "at": 10235,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8388608,8522769,srgb,gview-lit",
+   "n": 1
+  },
+  {
+   "at": 10283,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject",
+   "n": 1
+  },
+  {
+   "at": 10283,
+   "name": "",
+   "key": "basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject",
+   "n": 1
+  },
+  {
+   "at": 10283,
+   "name": "",
+   "key": "17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8388608,8389649,srgb,atmo.inject",
+   "n": 1
+  }
+ ],
+ "firstUsedAfter": [],
+ "lab": {
+  "revealAt": 0,
+  "startedAt": 0,
+  "done": false,
+  "marks": null
+ }
+}
