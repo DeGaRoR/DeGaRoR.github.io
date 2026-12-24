@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-24 03:53Z
+# WORKER-2 status, 2026-12-24 04:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/master-M03**, started 03:53Z
+- **flr-2**, started 04:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -884,6 +885,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:35 check: brutus1-g5 IMPSHARE alone: PASS (its card-line FAIL came with the 00:13 chrome OOM kill), so the card stands at PASS 78 / FAIL 9 / NV 0; card DERIVED 0-3 running. zones master M02 running. HELPER-A brutus1-g1 at card L10 (74a1ddabb). HELPER-D zones-full-1-d 177 P / 18 F / 0 NV (7ad98119a)
 - 03:42 brutus1-g1 DONE (HELPER-A, all 10 lines): b9b48bde6 on claude/ci-results-brutus1-g1 (that commit's subject wrongly reads 0/0; summary.txt line 1 is right): 'DONE brutus1-g1: card 76/10/0, NEW rows 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)'. Same on master: DESTTO, PROGRAMS, REALREFS; TOW's NEW ALTIPORT row is the same row with other numbers. Really new on the card: BETA (36 rows' pictures older than their builds), STOL, SHADOWSKY, POD (8), SNAPSHOTS (run snapshots.js --write), BENCHTORN (card-only gate, FAIL 2). brutus1-g5 card DERIVED split: shards 0-8 here, 9-17 to HELPER-A (brutus1-g5-a, out claude/ci-results-brutus1-g5-a)
 - 03:53 zones master M02: TOUR FAIL (2) / (4) / (1) / PASS (the same shards as the branch), UISMOKE-PHONEFLY FAIL with the same error ('the phone test flight is not on the test field (flat true)'), MICRO FAIL, MISSIONFEAS FAIL (2), OBSTACLE FAIL: all also red on master. 10 gates checked so far, all red on master too. M03 running
+- 04:19 flr-2 (* Pilot, probe, ~15 min) running in a throwaway worktree (wta8) at 3d3d87238: build, flr-1's two page shapes, _pp_probe.js pushPull 700 fit / nofit; out claude/ci-results-flr-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
