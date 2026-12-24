@@ -1,0 +1,3 @@
+flyDiy/src/core/city_packs.json
+flyDiy/src/core/premises_packs.json
+flyDiy/src/viewer/fleet_spots_pack.js

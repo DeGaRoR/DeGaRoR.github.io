@@ -1,0 +1,16 @@
+NOTE: world/zones-fix is now at FETCH_HEAD, not 7b41bee1c6da50fe690f3468513d7aa9290c7ccf
+build exit 0
+premises_cook exit 0
+city_cook exit 0
+fleet_spots --cook exit 0
+map_bake exit 0
+afb0220_splice --check exit 0 : AFB0220 SPLICE: the shipped files are the part, byte for byte
+cook commit 66a33f74e7451ebfc6cd3061080c567f18d5729f: 3 files ( 3 files changed, 5 insertions(+), 5 deletions(-))
+hygiene: GATE COMMITHYGIENE: PASS
+pushed 66a33f74e7451ebfc6cd3061080c567f18d5729f to world/zones-fix (fast-forward)
+merge 694949143ec9dd1c005c9db01a0310b2bc34735d into 66a33f74e7451ebfc6cd3061080c567f18d5729f: exit 0 (local branch zf3-gates, never pushed)
+step 2 build exit 0
+(WORKER-2, 13:34) the NOTE line above is false: it ran inside the new worktree, which has no FETCH_HEAD of its own, so it printed the word; the tip check in /workspace/wt found world/zones-fix at 7b41bee1c (no 'moved on' line), and the push of 66a33f74e was a fast-forward from it
+STEP 3: _lineup_trace.js --id w17 --secs 8 exit 0
+STEP 3: _lineup_trace.js --id w24 --secs 8 exit 0
+STEP 3: _lineup_trace.js --id w18 --secs 8 exit 0
