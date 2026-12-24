@@ -1,0 +1,3 @@
+790154f72 exit 1 | 2026-12-23 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+7da4f5836 exit 0 | 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
+4fbab45ec exit 1 | 2026-12-20 GATE DMGPAGEW 7: one real gear leg gone loose with its tear sample open

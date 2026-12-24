@@ -1,0 +1,4 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 35 revisions left to test after this (roughly 5 steps)
+[add5fc65535fe6a1756483a60e9810cd5fe2a5dc] GATE WORLDRENDER: the three.js stub has a Vector2 (the world build threw since a2b66ea82); HANDOVER: hotfix 206's gates
+running 'bash' '/tmp/reds-bis/step.sh'
