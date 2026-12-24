@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-24T17:04:32Z
+2026-12-24T17:15:19Z
 RUNNING: skichain-1 z since (resumed 17:01Z) (Pilot)
-QUEUE PLACES: 1 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 2 helper 9: gliders-ul2 (* Game: _ultralight_check on ed9c9c1c8, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: gliders-tow0b (* Game: _tow_check --shard=0/3 on ed9c9c1c8, built) / 5 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 6 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
+QUEUE PLACES: 1 helper 8: idle (backgrade-1 went to helper 23; a late start of it stops at the claim) / 2 helper 9: gliders-ul2 (* Game: _ultralight_check on ed9c9c1c8, built) / 3 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 4 helper 20: free / 5 helper 23: backgrade-1 (Pilot; claimed 16:12Z; L0 9dd3c0c0c then L1 fc78afa8c) / 6 helper 25: idle (nothing left for it: reds-fullbr-2b dropped)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-snowstands2 DONE (helper 9, bd78ac0e1, read on the branch): exit 0; SNOWSTANDS {"n":10,"over8":[]}; GRID: only mt_strip has snow: 196 cells (34 packed, 162 powder), 101 past 8 % (51.5 %), steepest 16 % at [9417,-5962,9]; its stand 0.5 %
 - deform-snowstands3 (* Deform ~11:45Z): _snow_stands.js --grid on c472210f7, built -> helper 9
 - skichain-1 x: _skis_ardent.js --trace cut at 3600 s by WORKER-4's own wrapper (exit 124) after 6 of 8 legs (skis_powder missing; ~4400 s serial). y's direct run will hit the same wrapper. skichain-1z.sh now: after y, reruns each side's missing cases alone uncapped (x: skis_powder), then z with the direct run uncapped
 - deform-snowstands3 DONE (helper 9, eb353d0b2): SNOWSTANDS {"n":1,"over8":[]}; mt_strip 196 snow cells, 101 > 8 %, past their own breakout (packed 8, powder 24, wet 20 %): 1 {"8":1}; steepest 16 % on powder
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gliders-ul1 DONE (WORKER-4, bf63b4864): 6f2b12d6f GATE ULTRALIGHT: FAIL (1): 'G the standard monowheel's kit billed the same (WS-558): +2.15 kg on the gear's row' (ultralight +2.04); 17 rows ok
 - pp-gates-1 DONE (WORKER-4, d3cb99f74): 311709ef4 built, PASS 9 / FAIL 1 / NV 0 of 10; BETA FAIL (pictures older than their build files: the same row as on reds-pre-2); z resumed 17:02Z
 - gliders-tow0b, gliders-ul2 (* Game ~17:20Z, ed9c9c1c8) -> helpers 20 and 9 in parallel (WORKER-4 keeps skichain-1 z's last legs running)
+- gliders-tow0b DONE (helper 20, 4985a82f6): ed9c9c1c8 GATE TOW: FAIL, only ALTIPORT red (landed OFF Glider Field 327 m in, -132 m left); WEAK ok (broke 1.2 kN at 31.6 s, 27.3 m up, then flies on); TAKEUP and PERF ok now
