@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-24 09:59Z
+# WORKER-2 status, 2026-12-24 10:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-skimu**, started 09:50Z
+- **deform-skimu**, started 09:50Z: RUNNING FIX: SOFTGROUND PASS SNOWMUDFX PASS SKIS PASS SNOWFLY PASS SKISFLY PASS SKISEL PASS SKISARDENT FAIL MUDFLY PASS MUDLADDER PASS / BASE: not in yet; FIX claude/deform-skimu-wip 2880d66038cf4aead35d51912742987c9c7721f7 (packed snow ski mu 0.04/0.08 -> 0.10/0.20, SOFTGROUND B bound 0.10-0.20; re
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -931,6 +931,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:48 deform-skimu: FIX changed to 2880d66038 (packed 0.10/0.20) before anything ran; relaunched, still queued behind floatkit-r5
 - 09:50 floatkit-r5 DONE: ROLLANIM FAIL REF 1 of 8, B 2 of 8 (G1037 snap 0.0; G1115 THE FIXED ROLL 64.1 vs 64) - flaky on both; four: the saved file is the bake; ENGCONFIG FAIL (pushpull, trimotor). deform-skimu starting
 - 09:59 check: deform-skimu started 09:50 (FIX lane first). HELPER-D flr-3 part B: 3 of 3 lines in (p-side PASS 7 / FAIL 7), APSMOOTH not yet. HELPER-A lnz-1 pushing. No OOM since 08:03
+- 10:22 flr-3 DONE (HELPER-D, claude/ci-results-flr-3 97fe2cff2): part B p-side PASS 7 / FAIL 8 / NV 0; red only on p: none; red on both: PILOTMATRIX (p 12 regressed vs m 6: 10 rows p only, mostly cub HOME calm sink ~0.75->1.8), TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL, UNIFY, TOW (p adds a PERF frame-time row: box-bound), APSMOOTH. HELPER-D free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
