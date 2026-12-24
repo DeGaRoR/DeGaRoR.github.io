@@ -3343,12 +3343,19 @@ function cowlMeshes(sh) {
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
     s.traverse(o => {
-      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+      // WS-554 B: THE SKIN AS THE COWL MADE IT, never the wells' cut. nacWellApply (_cage_ui.js) re-cuts the nacelles'
+      // skins in place with the gear's LAST wells (userData.wellGeo0 keeps the first geometry); a release that did not run
+      // the cowl again (a gear row's plan) read the shells cut by the wells of the build before, the whole build fresh
+      // ones: the DC-3's nacelle wells and the mains' lift came out of the drag other than the plain build's (GATE INSTANTREL
+      // gearRetFrac: lift 1.0038 vs 1.2243, the wells' wing litres 30.6 vs 98.1). The doors and the nacelles' points read
+      // wellGeo0 already
+      const g = (o.isMesh && o.userData && o.userData.wellGeo0) || o.geometry;
+      if (!o.isMesh || !g || !g.attributes || !g.attributes.position) return;
       const M = new THREE.Matrix4();
       chain.length = 0; let p = o; while (p && p !== cowlRef) { chain.push(p); p = p.parent; }
       if (cowlRef && p === cowlRef) { for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
       else M.copy(o.matrixWorld);
-      out.push({ o, M });
+      out.push({ o, M, g });
     });
   }
   return out;
@@ -3358,7 +3365,7 @@ function cowlTable() {
   if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
   const ms = cowlMeshes(sh);
   let key = '';
-  for (const { o, M } of ms) { const g = o.geometry;
+  for (const { M, g } of ms) {
     key += g.uuid + ':' + g.attributes.position.version + ':' + g.attributes.position.count + ':' + (g.index ? g.index.version + '/' + g.index.count : '-') + ':' + M.elements.join(',') + ';'; }
   if (COWL_TAB && COWL_TAB.key === key) return COWL_TAB.AF;
   const AF = cowlSlice(ms);
@@ -3367,8 +3374,8 @@ function cowlTable() {
 }
 function cowlSlice(ms) {
   const V = [], F = [], q = new THREE.Vector3();
-  for (const { o, M } of ms) {
-    const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
+  for (const { M, g } of ms) {
+    const pos = g.attributes.position, base = V.length, idx = g.index;
     for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
     if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
     else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
