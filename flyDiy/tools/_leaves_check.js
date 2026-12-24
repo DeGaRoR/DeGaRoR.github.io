@@ -39,7 +39,9 @@ const F = [], lines = [];
 const ok = (cond, label, info) => { lines.push((cond ? '  ok   ' : '  FAIL ') + label + (info ? ' - ' + info : '')); if (!cond) F.push(label); };
 
 // the cards that move (WS-237's report: beaver and spitfire_wip 3 leaves, the DC-3 candidate 4)
-const MOVED = ['builds/candidates/dc3_2026-10.json', 'builds/player/beaver_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json'];
+// (REGROUP, 24 Dec: list:102, the 4 Dec Beaver, dropped by the user - its card left builds/ for tools/fixtures/test_copies/; list:129,
+// the user's 10 Dec Beaver C-IYUK, takes its place on the list - its tail spring 3 leaves, as the 4 Dec card's)
+const MOVED = ['builds/candidates/dc3_2026-10.json', 'builds/player/beaver_c-iyuk_2026-12-10.json', 'builds/player/spitfire_wip_2026-12-04.json'];
 
 const baked = {};
 const specOf = (key, n) => {
