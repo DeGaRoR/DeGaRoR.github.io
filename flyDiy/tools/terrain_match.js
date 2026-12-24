@@ -31,6 +31,7 @@ const fs = require('fs');
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const argv = process.argv.slice(2);
+const KEEP = argv.includes('--keep-points');   // (tools/_stand_tail.js, a probe: each row point kept on its site)
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const GD = (() => { const a = process.argv; a.push('--none'); try { return require(path.join(T, 'ground_drawn.js')); } finally { a.pop(); } })();
 const C = require(path.join(T, 'flight_core.js'));
@@ -217,6 +218,7 @@ for (const S of sites) {
     const q = S.kind !== 'rim' ? (O.pavedAt(x, z, PT.sideR1) || ([[liftIn, 0], [-liftIn, 0], [0, liftIn], [0, -liftIn]].some(([dx, dz]) => { const r = O.pavedAt(x + dx, z + dz); return r && r.kind === 'road'; }) ? { dPre: 0 } : null)) : null;
     if (q && q.dPre < liftIn) { const v = 1000 * (d.y - groundH(x, z)); E.e.push(v); if (!E.worst || Math.abs(v) > Math.abs(E.worst.v)) E.worst = { v, x, z, kind: d.kind }; continue; }
     const v = 1000 * (d.y - groundH(x, z)); e.push(v); kinds[d.kind] = (kinds[d.kind] || 0) + 1;
+    if (KEEP) (S.kept = S.kept || []).push({ x, z, v, kind: d.kind, q: q ? { dPre: q.dPre, id: q.id || q.kind } : null, d });
     if (!worst || Math.abs(v) > Math.abs(worst.v)) worst = { v, x, z, kind: d.kind };
     let crease = false;
     if (Math.abs(v) > TOL) { const k = causeOf(x, z, d); crease = /creased or stepped/.test(k); const q = causes[k] = causes[k] || { n: 0, worst: 0 }; q.n++; if (Math.abs(v) > Math.abs(q.worst)) q.worst = v; }
@@ -264,4 +266,4 @@ if (!argv.includes('--nowheels')) {
 }
 const jf = arg('--json', null);
 if (jf) fs.writeFileSync(jf, JSON.stringify({ preset: PRESET, tolPx: TOLPX, rows, wheels: WHEELS }, null, 1));
-module.exports = { drawn, drawnUnder, farAt, tierMode, rows, wheels: WHEELS, sites, groundH, O };   // (sites, groundH, O: tools/_stand_tail.js, a probe)
+module.exports = { drawn, drawnUnder, farAt, tierMode, rows, wheels: WHEELS, sites, groundH, O, causeOf };   // (sites, groundH, O, causeOf, --keep-points: tools/_stand_tail.js, a probe)
