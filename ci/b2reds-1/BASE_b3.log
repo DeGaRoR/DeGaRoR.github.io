@@ -1,0 +1,208 @@
+[run_gates] 0/8 jobs done · running ROUTE/0 30 s, ROUTE/1 30 s
+[run_gates] 0/8 jobs done · running ROUTE/0 60 s, ROUTE/1 60 s
+[run_gates] 0/8 jobs done · running ROUTE/0 90 s, ROUTE/1 90 s
+[run_gates] 0/8 jobs done · running ROUTE/0 120 s, ROUTE/1 120 s
+[run_gates] 0/8 jobs done · running ROUTE/0 150 s, ROUTE/1 150 s
+[run_gates] 0/8 jobs done · running ROUTE/0 180 s, ROUTE/1 180 s
+[run_gates] 0/8 jobs done · running ROUTE/0 210 s, ROUTE/1 210 s
+[run_gates] 0/8 jobs done · running ROUTE/0 240 s, ROUTE/1 240 s
+[run_gates] 0/8 jobs done · running ROUTE/0 270 s, ROUTE/1 270 s
+[run_gates] 0/8 jobs done · running ROUTE/0 300 s, ROUTE/1 300 s
+[run_gates] 0/8 jobs done · running ROUTE/0 330 s, ROUTE/1 330 s
+[run_gates] 0/8 jobs done · running ROUTE/0 360 s, ROUTE/1 360 s
+[run_gates] 0/8 jobs done · running ROUTE/0 390 s, ROUTE/1 390 s
+[run_gates] 1/8 jobs done · running ROUTE/1 420 s, ROUTE/2 3 s
+[run_gates] 2/8 jobs done · running ROUTE/2 33 s, TAXICLEAR/0 1 s
+[run_gates] 2/8 jobs done · running ROUTE/2 63 s, TAXICLEAR/0 31 s
+[run_gates] 2/8 jobs done · running ROUTE/2 93 s, TAXICLEAR/0 61 s
+[run_gates] 2/8 jobs done · running ROUTE/2 123 s, TAXICLEAR/0 91 s
+[run_gates] 2/8 jobs done · running ROUTE/2 153 s, TAXICLEAR/0 121 s
+[run_gates] 2/8 jobs done · running ROUTE/2 183 s, TAXICLEAR/0 151 s
+[run_gates] 2/8 jobs done · running ROUTE/2 213 s, TAXICLEAR/0 181 s
+[run_gates] 2/8 jobs done · running ROUTE/2 243 s, TAXICLEAR/0 211 s
+[run_gates] 2/8 jobs done · running ROUTE/2 273 s, TAXICLEAR/0 241 s
+[run_gates] 3/8 jobs done · running TAXICLEAR/0 271 s, TAXICLEAR/1 0 s
+[run_gates] 3/8 jobs done · running TAXICLEAR/0 301 s, TAXICLEAR/1 30 s
+[run_gates] 3/8 jobs done · running TAXICLEAR/0 331 s, TAXICLEAR/1 60 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 90 s, TAXICLEAR/2 0 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 120 s, TAXICLEAR/2 30 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 150 s, TAXICLEAR/2 60 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 180 s, TAXICLEAR/2 90 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 210 s, TAXICLEAR/2 121 s
+[run_gates] 4/8 jobs done · running TAXICLEAR/1 240 s, TAXICLEAR/2 151 s
+[run_gates] 5/8 jobs done · running TAXICLEAR/2 181 s, TAXICLEAR/3 3 s
+[run_gates] 5/8 jobs done · running TAXICLEAR/2 211 s, TAXICLEAR/3 33 s
+[run_gates] 5/8 jobs done · running TAXICLEAR/2 241 s, TAXICLEAR/3 63 s
+[run_gates] 5/8 jobs done · running TAXICLEAR/2 271 s, TAXICLEAR/3 93 s
+[run_gates] 5/8 jobs done · running TAXICLEAR/2 301 s, TAXICLEAR/3 123 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/3 153 s, SLOPE 23 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/3 183 s, SLOPE 53 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/3 213 s, SLOPE 83 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/3 243 s, SLOPE 113 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 273 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 303 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 333 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 363 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 393 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 423 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 453 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 483 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/3 514 s
+=== TAXICLEAR ===
+--- shard 0/4 (360.4 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 55 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (267.2 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.0 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 248 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (308.1 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 129 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (514.9 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 452 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski (rows 1-3 on its ground without the micro), grass Crr 0.05; steep station s -13.150000000000006 grade 11.22 %, mild station s -64.85 grade 2.92 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.22 %, mild 2.92 %
+  ok   1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.463 m/s2, the law 0.461 (0.3 %), 27.9 m in 10 s
+  ok   2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.629 m/s2, the law -1.629 (0.0 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.28 m/s
+  ok   3 parked on 2.9 % (under Crr), no brake: it stays - 0.08 cm in 2-10 s (0.00 cm in 6-10 s)
+  ok   1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038) - Crr paid 0.0538 (grass 0.05, bumps +0.0038), 27.1 m in 10 s, the station 11.39 %
+  ok   2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back - Crr paid 0.0542 (bumps +0.0042), vAlong at 8 s -3.15 m/s
+  ok   3b parked on the real strip at 3.0 % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s) - 0.87 cm in 6-10 s (3.22 cm in 2-10 s: the settle into the bumps)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+11 checks, 0 failed
+GATE SLOPE: PASS
+=== ROUTE ===
+--- shard 0/3 (417.5 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (125 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (136 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (140 s) [shard 0/3]
+ROUTE: 0 failure(s), 417 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (449.8 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (173 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (144 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (133 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 449 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (303.0 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (195 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (108 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 303 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+TAXICLEAR FAIL   514.9 s  [4 shards]
+SLOPE     PASS   118.5 s
+ROUTE     FAIL   449.8 s  [3 shards]
+total           1083.2 s
+wall            1502.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

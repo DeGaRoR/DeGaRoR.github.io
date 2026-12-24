@@ -19,3 +19,6 @@ BASE batch 1 step gates: exit 1  (2026-12-24T17:49:08Z .. 2026-12-24T18:38:20Z) 
 bat: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
 BASE batch 2: DESTTO,SKISFLY,TAILWHEEL (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 1.36 1.93 1.98 3/157 14824
 BASE batch 2 step gates: exit 1  (2026-12-24T18:38:32Z .. 2026-12-24T19:14:31Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESTTO,SKISFLY,TAILWHEEL > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_b2.log 2>&1
+bat: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
+BASE batch 3: ROUTE,SLOPE,TAXICLEAR (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.87 1.12 1.58 3/155 15289
+BASE batch 3 step gates: exit 1  (2026-12-24T19:14:41Z .. 2026-12-24T19:39:44Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUTE,SLOPE,TAXICLEAR > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_b3.log 2>&1
