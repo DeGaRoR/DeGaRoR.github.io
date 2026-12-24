@@ -1,0 +1,13 @@
+### B44 2026-12-24T10:48:08Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=BUILT
+=== BUILT ===
+  build inputs moved since 30bc6dbc9: 11 committed (flyDiy/src/core/60_gen_spec.js, flyDiy/src/core/62_gen_aero.js, flyDiy/src/core/64c_gen_aids.js, flyDiy/src/core/66_gen_cert.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.9 s
+total              4.9 s
+wall               4.9 s  (jobs 2)
+
+BATTERY: PASS
+### B44 END 2026-12-24T10:48:13Z rc=0

@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 431 PASS / 47 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 480 of 481 gates, 43 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 432 PASS / 47 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 481 of 481 gates, 44 of 44 batches
 
-COUNTS: PASS 431, FAIL 47, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 432, FAIL 47, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -781,6 +781,7 @@ OBSTFRAME              PASS       B43   GATE OBSTFRAME: PASS
 SCENES                 PASS       B43   GATE SCENES: PASS
 STRIPGROUND            PASS       B43   GATE STRIPGROUND: PASS
 GENPAIRS               PASS       B43   GATE GENPAIRS: PASS
+BUILT                  PASS       B44   GATE BUILT: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
