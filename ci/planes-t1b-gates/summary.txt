@@ -1,15 +1,15 @@
-RUNNING planes-t1b-gates: P PASS 35 / FAIL 5 / pending-or-no-verdict 3; B PASS 28 / FAIL 5 / pending-or-no-verdict 10; nothing withheld; verdicts differ on 0 gate(s) (refreshed 10:31Z)
+RUNNING planes-t1b-gates: P PASS 36 / FAIL 7 / pending-or-no-verdict 0; B PASS 37 / FAIL 6 / pending-or-no-verdict 0; nothing withheld; verdicts differ on 1 gate(s) (refreshed 10:53Z)
 P = fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2), B = 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1 9516e068a as the job names it; claude/a0-brutus-1 has since moved to e9e748d82 - B stays at the named SHA). Each built in its own fresh worktree (node tools/build.js, not committed); gates by run_gates_long.js (run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted) --no-build --jobs=2 in batches of ~10. P on WORKER-7f (claude/ci-results-planes-t1b-gates-P), B on WORKER-7e (claude/ci-results-planes-t1b-gates-B), side by side.
 SELECTION (gates_selected.tsv: id, file, why; from P's run_gates.js read as text; git diff --name-only B P = 69 files, diff_B_P.txt): 37 gates whose OWN file is in the diff + WATERTANK, WINCH, COOL, ARCHETYPES, JOINPARITY, COMMITHYGIENE as named (WATERTANK, WINCH, COOL are also in the diff) = 43. All node-only (TOW/WINCH launch() is a local function; ROLLANIM/NACLAG/HITBOX use _page_node.js, node with a fake GL; JOINPARITY's tour_real hits are comments): nothing withheld.
-B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 here (same SHA, build 28a7e3981e66 = 7e's, same flags; logs B-side/B06.log, B-side/B07.log here) to land sooner.
+B side: B01-B05 on WORKER-7e, B06 (ARCHETYPES) and B07 run by WORKER-7 (B-side/). P side: B01-B06 on WORKER-7f, B07 (ARCHETYPES) run by WORKER-7 (P-side/). Same SHAs, the same build 28a7e3981e66 on all three (the 69 diff files are all under tools/), same flags; to land sooner.
 
-== gates where the verdict OR a printed figure differs: COMMITHYGIENE (printed figures)
+== gates where the verdict OR a printed figure differs: ROLLANIM (verdict), RETRACT (printed figures), COMMITHYGIENE (printed figures)
 
 == verdict table (own GATE lines; per shard joined by /):  P | B
   SUBSTEP            PASS                         | PASS
   TAXICLEAR          FAIL (9)/FAIL (2)/FAIL (1)/PASS | FAIL (9)/FAIL (2)/FAIL (1)/PASS
-  GLIDE              (pending / none)             | PASS/PASS/PASS/PASS   <- differs
-  UNIFY              (pending / none)             | FAIL/FAIL/FAIL/FAIL   <- differs
+  GLIDE              PASS/PASS/PASS/PASS          | PASS/PASS/PASS/PASS
+  UNIFY              FAIL/FAIL/FAIL/FAIL          | FAIL/FAIL/FAIL/FAIL
   SLOPE              PASS                         | PASS
   SPAWNSEAT          PASS                         | PASS
   SIMWORKER-START    PASS                         | PASS
@@ -28,20 +28,20 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   WINCH              PASS                         | PASS
   DEFAULT            PASS                         | PASS
   BATTPLACE          PASS                         | PASS
-  ROLLANIM           32 archetypes, the club shed; the eye planned in the works and field sheds too/FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64)) | (pending / none)   <- differs
-  PLANELISTS         FAIL                         | (pending / none)   <- differs
-  HANDLE             PASS                         | (pending / none)   <- differs
-  PILLAR             PASS                         | (pending / none)   <- differs
-  FRAMES             PASS                         | (pending / none)   <- differs
-  BUGBATCH           PASS                         | (pending / none)   <- differs
-  NACLAG             PASS                         | (pending / none)   <- differs
-  PROPCLEAR          PASS                         | (pending / none)   <- differs
-  COOL               PASS                         | (pending / none)   <- differs
-  RETRACT            PASS                         | (pending / none)   <- differs
+  ROLLANIM           FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64)) | PASS   <- differs
+  PLANELISTS         FAIL                         | FAIL
+  HANDLE             PASS                         | PASS
+  PILLAR             PASS                         | PASS
+  FRAMES             PASS                         | PASS
+  BUGBATCH           PASS                         | PASS
+  NACLAG             PASS                         | PASS
+  PROPCLEAR          PASS                         | PASS
+  COOL               PASS                         | PASS
+  RETRACT            PASS                         | PASS
   DESIGN             PASS                         | PASS
   NEWPLANE           PASS                         | PASS
   NEWPLANE-BUILDS    PASS                         | PASS
-  ARCHETYPES         (pending / none)             | PASS/PASS/FAIL (3)/PASS   <- differs
+  ARCHETYPES         PASS/PASS/FAIL (3)/PASS      | PASS/PASS/FAIL (3)/PASS
   WIRES              PASS                         | PASS
   HITBOX             PASS                         | PASS
   TANKMOUNT          PASS                         | PASS
@@ -51,10 +51,13 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   COMMITHYGIENE      PASS                         | PASS
 
 == FAIL / WARN / REGRESSED lines found on one side only
+  P only  ROLLANIM: FAIL G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
 
 == printed figures, every gate with the same verdict on both (PASS or FAIL): do they differ? (logs diffed after stripping timings, dates, pids, paths)
   SUBSTEP: identical (3 lines)
   TAXICLEAR: identical (48 lines)
+  GLIDE: identical (21 lines)
+  UNIFY: identical (55 lines)
   SLOPE: identical (3 lines)
   SPAWNSEAT: identical (2 lines)
   SIMWORKER-START: identical (2 lines)
@@ -73,9 +76,21 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   WINCH: identical (3 lines)
   DEFAULT: identical (1 lines)
   BATTPLACE: identical (17 lines)
+  PLANELISTS: identical (41 lines)
+  HANDLE: identical (2 lines)
+  PILLAR: identical (3 lines)
+  FRAMES: identical (3 lines)
+  BUGBATCH: identical (3 lines)
+  NACLAG: identical (2 lines)
+  PROPCLEAR: identical (3 lines)
+  COOL: identical (3 lines)
+  RETRACT: DIFFERS (2 lines, "-" = B, "+" = P):
+     -ROLLANIM PASS <T>
+     +ROLLANIM FAIL <T>
   DESIGN: identical (3 lines)
   NEWPLANE: identical (3 lines)
   NEWPLANE-BUILDS: identical (3 lines)
+  ARCHETYPES: identical (89 lines)
   WIRES: identical (3 lines)
   HITBOX: identical (3 lines)
   TANKMOUNT: identical (3 lines)

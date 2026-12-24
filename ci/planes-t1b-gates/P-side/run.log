@@ -1,0 +1,7 @@
+HEAD checked fd1af7502cf651051f9069f0218d74db209d7205 2026-12-24T10:32:22Z
+##### build exit 0 2026-12-24T10:32:26Z
+##### run_gates_long.js exit 0
+##### B07 START 2026-12-24T10:32:26Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES
+##### B07 END 2026-12-24T10:53:39Z rc=0
+kills during: 0
+EXIT CODE 0
