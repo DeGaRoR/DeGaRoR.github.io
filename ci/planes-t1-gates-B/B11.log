@@ -86,3 +86,45 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 [run_gates] 4/11 jobs done · running TUTORFLY 2492 s, POD 83 s
 [run_gates] 4/11 jobs done · running TUTORFLY 2522 s, POD 113 s
 [run_gates] 4/11 jobs done · running TUTORFLY 2552 s, POD 143 s
+[run_gates] 4/11 jobs done · running TUTORFLY 2582 s, POD 173 s
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (176 s)
+GATE POD: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+[run_gates] 6/11 jobs done · running TUTORFLY 2612 s, STAGES 12 s
+[run_gates] 6/11 jobs done · running TUTORFLY 2642 s, STAGES 42 s
+[run_gates] 6/11 jobs done · running TUTORFLY 2672 s, STAGES 72 s
+=== TUTORFLY ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (652 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+[run_gates] 8/11 jobs done · running STAGES 102 s, TANKMOUNT 19 s
+[run_gates] 8/11 jobs done · running STAGES 132 s, TANKMOUNT 49 s
+[run_gates] 8/11 jobs done · running STAGES 162 s, TANKMOUNT 79 s
+[run_gates] 8/11 jobs done · running STAGES 192 s, TANKMOUNT 109 s
+[run_gates] 8/11 jobs done · running STAGES 222 s, TANKMOUNT 139 s
+[run_gates] 8/11 jobs done · running STAGES 252 s, TANKMOUNT 169 s
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 253 s
+GATE STAGES: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+[run_gates] 9/11 jobs done · running TANKMOUNT 199 s, DASH 29 s
+[run_gates] 9/11 jobs done · running TANKMOUNT 229 s, DASH 59 s
+[run_gates] 10/11 jobs done · running TANKMOUNT 259 s
+[run_gates] 10/11 jobs done · running TANKMOUNT 289 s
+[run_gates] 10/11 jobs done · running TANKMOUNT 319 s
+[run_gates] 10/11 jobs done · running TANKMOUNT 349 s

@@ -1,4 +1,4 @@
-RUNNING  so far: 56 PASS / 14 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
+RUNNING  so far: 61 PASS / 15 FAIL / 0 NO VERDICT (81 gates; DMGGLASS, LIVERYFRAME withheld by WORKER-7 as SKIPPED-BROWSER, not in the list)
 JOB planes-t1-gates-B on 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master; HEAD checked before every batch), runner WORKER-7e. One line per gate: its GATE line(s), per shard; FAIL rows indented below.
 
 SUBSTEP: GATE SUBSTEP: PASS   [PASS, B01]
@@ -258,12 +258,14 @@ RWYTREES: shard 0/5 GATE RWYTREES: PASS; shard 1/5 GATE RWYTREES: PASS; shard 2/
 PETRELTRIM: GATE PETRELTRIM: PASS   [PASS, B10]
 PHYSPAGES: GATE PHYSPAGES: PASS   [PASS, B10]
 STORESPOT: GATE STORESPOT: PASS   [PASS, B10]
-POD: (running - B11)
-TUTORWALK: (running - B11)
-TUTORFLY: (running - B11)
-MISSIONFEAS: (running - B11)
-STAGES: (running - B11)
-TUTORLOCK: (running - B11)
+POD: GATE POD: PASS   [PASS, B11]
+TUTORWALK: GATE TUTORWALK: PASS   [PASS, B11]
+TUTORFLY: GATE TUTORFLY: PASS   [PASS, B11]
+MISSIONFEAS: GATE MISSIONFEAS: FAIL (2)   [FAIL, B11]
+      FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+        FAIL 3d ...and stops on the stand  (913.4 m)
+STAGES: GATE STAGES: PASS   [PASS, B11]
+TUTORLOCK: GATE TUTORLOCK: PASS   [PASS, B11]
 TANKMOUNT: (running - B11)
 DASH: (running - B11)
 GPSFACE: (running - B11)
