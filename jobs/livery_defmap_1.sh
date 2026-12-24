@@ -1,7 +1,7 @@
 #!/bin/bash
 # livery-defmap-1 (* Livery, 24 Dec): SKIN-PROGRAMS parts fold 1 - ?defmap=1 on claude/defmap-wip 3617dd964: one tree, two
 # boots: B = the plain URL, A = the same URL + &defmap=1. program_census.js, 1 boot each, linkless (the counts: three's sources and
-# keys). Forced checkout, HEAD checked, built. Never commits; writes only ci/livery-defmap-1/. Usage: bash livery_skinwrap_1.sh
+# keys). Forced checkout, HEAD checked, built. Never commits; writes only ci/livery-defmap-1/. Usage: bash livery_defmap_1.sh
 set -u
 REPO=$(pwd); OUT=$REPO/ci/livery-defmap-1; mkdir -p "$OUT"; LOG=$OUT/summary.txt
 C=3617dd9644ae1cf35d1790550f3b5dfc4065c2d1   # the switch
