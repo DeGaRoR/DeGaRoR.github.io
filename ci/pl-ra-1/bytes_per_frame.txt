@@ -1,0 +1,9 @@
+pl-ra-1: every 'bytes / frame' line, word for word, run by run (a run = one run_gates call; a passing gate prints only its last 3 lines in a non-verbose run)
+run 1: GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+run 1:   FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+run 1: GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+run 1: GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+run 2: GATE ROLLANIM: PASS
+run 3: GATE ROLLANIM: PASS
+
+count of 'bytes / frame' lines: 2
