@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-24 04:19Z
+# WORKER-2 status, 2026-12-24 04:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/master-M03**, started 03:53Z
-- **flr-2**, started 04:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -886,6 +885,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:42 brutus1-g1 DONE (HELPER-A, all 10 lines): b9b48bde6 on claude/ci-results-brutus1-g1 (that commit's subject wrongly reads 0/0; summary.txt line 1 is right): 'DONE brutus1-g1: card 76/10/0, NEW rows 17 (TOW, BETA, STOL, SHADOWSKY, BENCHTORN, POD, SNAPSHOTS)'. Same on master: DESTTO, PROGRAMS, REALREFS; TOW's NEW ALTIPORT row is the same row with other numbers. Really new on the card: BETA (36 rows' pictures older than their builds), STOL, SHADOWSKY, POD (8), SNAPSHOTS (run snapshots.js --write), BENCHTORN (card-only gate, FAIL 2). brutus1-g5 card DERIVED split: shards 0-8 here, 9-17 to HELPER-A (brutus1-g5-a, out claude/ci-results-brutus1-g5-a)
 - 03:53 zones master M02: TOUR FAIL (2) / (4) / (1) / PASS (the same shards as the branch), UISMOKE-PHONEFLY FAIL with the same error ('the phone test flight is not on the test field (flat true)'), MICRO FAIL, MISSIONFEAS FAIL (2), OBSTACLE FAIL: all also red on master. 10 gates checked so far, all red on master too. M03 running
 - 04:19 flr-2 (* Pilot, probe, ~15 min) running in a throwaway worktree (wta8) at 3d3d87238: build, flr-1's two page shapes, _pp_probe.js pushPull 700 fit / nofit; out claude/ci-results-flr-2
+- 04:22 flr-2 DONE 78c07cb85 (claude/ci-results-flr-2): fit: APPR 27.4 (Vref 29.6, flap 0.85), go-around floating at 255 s (534 m left) and 518.3 s (535 m left), no STOPPED in 700 s; nofit: APPR 27.3 (Vref 29, flap 1), STOPPED 262.6. Both exit 0; wta8 removed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -894,6 +894,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| flr-2 | 04:22 | end | DONE flr-2 (* Pilot, probe): claude/pilot-probe-flarerise 3d3d87238, built here (never committed); shapes from claude/ci-results-flr-1 297ed11df ci/flr-1/A/; node --max-old-space-size=3072 tools/_pp_probe.js pushPull 700 <shape> (no FLYDIY_STALE_OK needed); both exit 0; fit: 129 s, 659 lines; nofit: 53 s, 259 lines (logs whole beside this); GEN Vs 26.313476752795626 flaps {"to":0.25,"ldg":0.85,"rate":0.2,"dCl0":1.6,"dCd0":0.07,"dAStall":0.02,"dCm0":-0.4} mass 1001.4112416809342 engines 2; APPR 27.4 {"technique":"normal","Vref":29.6,"Vbase":29.6,"gust":0,"aimIn":155,"flap":0.85,"len":1100,"surf |
 | zones-full-1/master-M02 | 03:53 | end |  |
 | brutus1-g5/L10 | 03:15 | end |  |
 | brutus1-g5/L09 | 03:15 | end |  |
