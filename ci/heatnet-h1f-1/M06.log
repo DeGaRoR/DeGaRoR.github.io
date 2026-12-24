@@ -1,0 +1,658 @@
+### M06 master 30bc6dbc9 2026-12-24T20:18:16Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES,PILOTMATRIX,APSMOOTH,OBSTACLE,WATERDAMP,MICRO,MISSIONFEAS,WINGFLEX,ENGCONFIG
+[run_gates] 0/12 jobs done · running PILOTMATRIX 30 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 60 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 90 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 120 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 150 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 180 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 210 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 240 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 270 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 300 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 330 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 450 s
+[run_gates] 0/12 jobs done · running PILOTMATRIX 480 s
+[run_gates] 1/12 jobs done · running APSMOOTH 18 s
+[run_gates] 1/12 jobs done · running APSMOOTH 48 s
+[run_gates] 1/12 jobs done · running APSMOOTH 78 s
+[run_gates] 1/12 jobs done · running APSMOOTH 108 s
+[run_gates] 1/12 jobs done · running APSMOOTH 138 s
+[run_gates] 1/12 jobs done · running APSMOOTH 168 s
+[run_gates] 1/12 jobs done · running APSMOOTH 198 s
+[run_gates] 1/12 jobs done · running APSMOOTH 228 s
+[run_gates] 1/12 jobs done · running APSMOOTH 258 s
+[run_gates] 1/12 jobs done · running APSMOOTH 288 s
+[run_gates] 1/12 jobs done · running APSMOOTH 318 s
+[run_gates] 1/12 jobs done · running APSMOOTH 348 s
+[run_gates] 1/12 jobs done · running APSMOOTH 378 s
+[run_gates] 1/12 jobs done · running APSMOOTH 408 s
+[run_gates] 1/12 jobs done · running APSMOOTH 438 s
+[run_gates] 1/12 jobs done · running APSMOOTH 468 s
+[run_gates] 1/12 jobs done · running APSMOOTH 498 s
+[run_gates] 1/12 jobs done · running APSMOOTH 528 s
+[run_gates] 1/12 jobs done · running APSMOOTH 558 s
+[run_gates] 1/12 jobs done · running APSMOOTH 588 s
+[run_gates] 1/12 jobs done · running APSMOOTH 618 s
+[run_gates] 1/12 jobs done · running APSMOOTH 648 s
+[run_gates] 1/12 jobs done · running APSMOOTH 678 s
+[run_gates] 1/12 jobs done · running APSMOOTH 709 s
+[run_gates] 1/12 jobs done · running APSMOOTH 739 s
+[run_gates] 1/12 jobs done · running APSMOOTH 769 s
+[run_gates] 1/12 jobs done · running APSMOOTH 799 s
+[run_gates] 1/12 jobs done · running APSMOOTH 829 s
+[run_gates] 1/12 jobs done · running APSMOOTH 859 s
+[run_gates] 1/12 jobs done · running APSMOOTH 889 s
+[run_gates] 1/12 jobs done · running APSMOOTH 919 s
+[run_gates] 1/12 jobs done · running APSMOOTH 949 s
+[run_gates] 1/12 jobs done · running APSMOOTH 979 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1009 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1039 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1069 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1099 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1129 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1159 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1189 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1219 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1249 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1279 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1309 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1339 s
+[run_gates] 1/12 jobs done · running APSMOOTH 1369 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 13 s, WINGFLEX 13 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 43 s, WINGFLEX 43 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 73 s, WINGFLEX 73 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 103 s, WINGFLEX 103 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 133 s, WINGFLEX 133 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 163 s, WINGFLEX 163 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 193 s, WINGFLEX 193 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 223 s, WINGFLEX 223 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 253 s, WINGFLEX 253 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 283 s, WINGFLEX 283 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 313 s, WINGFLEX 313 s
+[run_gates] 3/12 jobs done · running MISSIONFEAS 343 s, ARCHETYPES/0 15 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 45 s, ARCHETYPES/1 7 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 75 s, ARCHETYPES/1 37 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 105 s, ARCHETYPES/1 67 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 135 s, ARCHETYPES/1 97 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 165 s, ARCHETYPES/1 127 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 195 s, ARCHETYPES/1 157 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 225 s, ARCHETYPES/1 187 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 255 s, ARCHETYPES/1 217 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 285 s, ARCHETYPES/1 247 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 315 s, ARCHETYPES/1 277 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 345 s, ARCHETYPES/1 307 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 375 s, ARCHETYPES/1 337 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 405 s, ARCHETYPES/1 367 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 435 s, ARCHETYPES/1 397 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 465 s, ARCHETYPES/1 427 s
+[run_gates] 4/12 jobs done · running ARCHETYPES/0 495 s, ARCHETYPES/1 457 s
+[run_gates] 5/12 jobs done · running ARCHETYPES/0 525 s, ARCHETYPES/2 10 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 40 s, ARCHETYPES/3 5 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 70 s, ARCHETYPES/3 35 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 100 s, ARCHETYPES/3 65 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 130 s, ARCHETYPES/3 95 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 160 s, ARCHETYPES/3 125 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 190 s, ARCHETYPES/3 155 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 220 s, ARCHETYPES/3 185 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 250 s, ARCHETYPES/3 215 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 280 s, ARCHETYPES/3 245 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 310 s, ARCHETYPES/3 275 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 340 s, ARCHETYPES/3 305 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 370 s, ARCHETYPES/3 335 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 400 s, ARCHETYPES/3 365 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 430 s, ARCHETYPES/3 395 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 460 s, ARCHETYPES/3 425 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 490 s, ARCHETYPES/3 455 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 520 s, ARCHETYPES/3 485 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 550 s, ARCHETYPES/3 515 s
+[run_gates] 6/12 jobs done · running ARCHETYPES/2 580 s, ARCHETYPES/3 545 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 610 s, ENGCONFIG 5 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 640 s, ENGCONFIG 35 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 670 s, ENGCONFIG 65 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 700 s, ENGCONFIG 95 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 730 s, ENGCONFIG 125 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 760 s, ENGCONFIG 155 s
+[run_gates] 7/12 jobs done · running ARCHETYPES/2 790 s, ENGCONFIG 185 s
+=== ARCHETYPES ===
+--- shard 0/4 (550.3 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (477.6 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 2/4 (796.0 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (570.8 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798143496418.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 10 good, 4 warn, 4 bad
+wall 492 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.2 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   5.0 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   7.0 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  ok   mosquito expert    roll   1.1 deg (tail-up -> lift-off) | air 15 s   1.6 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.8 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.3 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: hands 55.44/min
+    mosquito level: h rms 24.98
+    mosquito level: hands 85.05/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+[run_gates] 8/12 jobs done · running ENGCONFIG 215 s, MICRO 24 s
+[run_gates] 9/12 jobs done · running MICRO 54 s, OBSTACLE 2 s
+[run_gates] 9/12 jobs done · running MICRO 84 s, OBSTACLE 32 s
+[run_gates] 9/12 jobs done · running MICRO 114 s, OBSTACLE 62 s
+[run_gates] 9/12 jobs done · running MICRO 144 s, OBSTACLE 92 s
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 3.0 ms a model at the median, 42 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.74 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.5 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.13 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.40 m/s, reported)
+51 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+[run_gates] 11/12 jobs done · running WATERDAMP 15 s
+[run_gates] 11/12 jobs done · running WATERDAMP 45 s
+[run_gates] 11/12 jobs done · running WATERDAMP 75 s
+[run_gates] 11/12 jobs done · running WATERDAMP 105 s
+[run_gates] 11/12 jobs done · running WATERDAMP 135 s
+[run_gates] 11/12 jobs done · running WATERDAMP 165 s
+=== WATERDAMP ===
+(wall 194 s)
+
+GATE WATERDAMP: PASS
+=== MICRO ===
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: FAIL
+(exit code 1)
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (366 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 19 findings: 16 known, 3 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (3)
+(exit code 1)
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.15 deg/s, roll 0.5, hdg 0.06 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (22574 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (17217 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (17398 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.06 deg, alt -6.2 m, rudder 0.003, thrust [1302 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.67 deg, r 0.78 deg/s, roll 0.4, hdg -0.11 deg, alt -5.5 m, rudder 0.034, thrust [-262 560 560] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.12 deg, r 7.13 deg/s, roll 9.2, hdg 1.53 deg, alt -3.0 m, rudder 0.225, thrust [455 455 -297 455] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner); trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner); four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+ARCHETYPES FAIL   796.0 s  [4 shards]
+PILOTMATRIX FAIL   492.6 s
+APSMOOTH  FAIL  1386.5 s
+OBSTACLE  FAIL   106.6 s
+WATERDAMP PASS   194.3 s
+MICRO     FAIL   153.8 s
+MISSIONFEAS FAIL   366.2 s
+WINGFLEX  FAIL   328.3 s
+ENGCONFIG FAIL   243.1 s
+total           4067.4 s
+wall            3872.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### M06 END 2026-12-24T21:22:48Z rc=1
