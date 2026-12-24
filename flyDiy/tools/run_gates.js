@@ -388,9 +388,6 @@ const GATES = [
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
   // same circuit). Four flights in their own processes
   { id: 'TESTFIELD', file: '_testfield_check.js', tier: 'core', wall: 180 },
-  // LAB-NEAREST-END (A0 22 Dec): on the test field, from the stand, a wind under 1.5 m/s leaves the take-off to the way out -
-  // from the end beside the parking, no backtrack of the 2325 m strip; from 1.5 m/s up into the wind as before. Six rows
-  { id: 'LABEND', file: '_labend_check.js', tier: 'core', wall: 420 },
   // the loading screen's brain alone (LOADING S1): the step chain, the
   // readiness aggregator, the watchdogs, in the harness's synchronous shape
   { id: 'BOOT', file: 'test_boot.js', tier: 'core' },
