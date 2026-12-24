@@ -558,7 +558,12 @@ function makePilot(sim, def, world, opts) {
   const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, features: {
     trimCalm: true, groundP1D: true, xwBank: true, water: true, porpoise: true,
     // G396.2 / G970: on the step the stick comes all the way back, through LIFTOFF
+    // SOFT-BACK 3 (Deform's skiplough-3, 24 Dec: the Cub in powder, its skis carrying 68-79 % of the weight against 63 %):
+    // A SOFT-FIELD ROLL HAS THE STICK'S WHOLE TRAVEL. The departure's attitude (the tail low, P1.C) was flown on the servo's
+    // 0.35 top, and a sole ploughing under the CG pitches the nose down harder than 0.35 of a slow elevator holds: the ski
+    // and bush pilot's full back stick, through the roll and the lift-off, on a soft departure
     deTop: (onG) => (sim.hydro && (onG > 0 || ap.phase === 'LIFTOFF')) ? (A.deWater ?? 0.70) : (rotPull && ap.phase === 'ROLL') ? (A.deRotateFull ?? 0.70)
+      : ((ap.phase === 'ROLL' || ap.phase === 'LIFTOFF') && onG > 0 && ap.dep && ap.dep.technique === 'soft') ? (A.deStol ?? 0.70)
       : (ap.phase === 'FLARE' || ap.phase === 'ROLLOUT') ? ((ap.stolFld || ap.feelFld || (ap.phase === 'ROLLOUT' && feelOn())) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) : 0.35 } });   // STOL-PILOT + G2813 + the FEEL STOP (PILOT-UNIFY): the stick's full travel
   // PILOT-GONOGO: the static thrust over the weight (taxiFF's numbers), for the hold's go / no-go
   const T0W = (() => { try { const PP = POWERPLANTS[def.params.powerplant], PR = def.params.prop || PP.prop; return Math.max(1, PR.Tstatic * (def.params.nEngines || 1)) / (Math.max(1, sim.totalM) * 9.81); } catch (e) { return 0.25; } })();
