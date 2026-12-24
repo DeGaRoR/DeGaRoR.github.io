@@ -1,0 +1,19 @@
+gliders-size4 DONE - 10 flights, all rc=0 (each flight's whole log beside this file; run.log = the job's own echo/grep output)
+ref 27e61a802855cd480180193ab2477f9e8a42e866 (claude/gliders-size-trial7), HEAD checked. (gliders-size3 had already run and been pushed, d037651d8, before this job arrived.)
+
+flight | outcome (END line) | breaks
+  ls4 winch sym T900                   | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.9
+  ls4 winch sym T60                    | phase GLIDE, outcome null | breaks 0, yields 0, crashed false, gPeak 1.3
+  ls4 cartow sym T900                  | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 2.0
+  ls4 winch none T900                  | phase ROLLOUT, outcome null | breaks 0, yields 0, crashed false, gPeak 1.8
+  ls4 cartow none T900                 | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 2.0
+  archae winch sym T900                | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 2.2
+  archae cartow sym T900               | phase STOPPED, outcome completed | breaks 0, yields 1561, crashed false, gPeak 1.8
+  archae self HOME sym T600            | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.5
+  archae self w23 sym T600             | phase STOPPED, outcome completed | breaks 0, yields 0, crashed false, gPeak 1.6
+  archae self w23 sym T600 0.80 -0.20  | phase CLIMB, outcome null | breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5
+
+BREAK rows (word for word):
+  == archae self w23 sym T600 0.80 -0.20:   56.0 BREAK x1 (total 1) agl 84.8 V 17.6 gPeak 1.5 first {"beam":520,"cls":"tail","t":58.04316666731321,"seam":null,"grp":-1,"how":"kink"}
+
+SIZEMAP: sym_ls4 48 of 48 matched on every sym LS4 flight (frame d0ebf581); sym_archae 53 of 53 (frame 251d23cf). The one --sizemap-force flight (archae self w23 D0.80/-0.20) prints 'SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is 1e4c17e - flown anyway (--sizemap-force)'.

@@ -1,0 +1,166 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 36417 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 21.8 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 509 kg, Vs 21.8 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch 3.9 deg
+   0.0   h 1 V 0.0 vs 0.0 pitch 4 bank -0 aoa -102.8 (-696% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   5.0   h 1 V 1.1 vs -0.0 pitch 4 bank -0 aoa 9.4 (63% of stall) V/Vs 0.05 line on 0.15 kN q -0.2 nz 0.98 de 0.00 thr 0.00 to 7516 m
+  10.0   h 1 V 1.0 vs -0.0 pitch 4 bank 0 aoa 8.5 (58% of stall) V/Vs 0.05 line on 0.07 kN q -0.0 nz 0.99 de 0.00 thr 0.00 to 7520 m
+  15.0   h 1 V 7.0 vs -0.0 pitch 4 bank -0 aoa 8.6 (58% of stall) V/Vs 0.32 line on 1.05 kN q 0.0 nz 0.97 de 0.00 thr 0.00 to 7530 m
+  20.0   h 1 V 16.8 vs -0.1 pitch 4 bank -0 aoa 8.7 (59% of stall) V/Vs 0.77 line on 1.03 kN q 0.1 nz 0.97 de 0.15 thr 0.00 to 7572 m
+  25.0   h 1 V 23.9 vs -0.1 pitch 5 bank 0 aoa 8.8 (59% of stall) V/Vs 1.09 line on 0.67 kN q 0.0 nz 0.98 de 0.37 thr 0.00 to 7645 m
+  29.2 LIFT-OFF 27.8 m/s, 289 m from the start
+  30.0   h 2 V 28.4 vs 2.2 pitch 9 bank 0 aoa 8.8 (59% of stall) V/Vs 1.30 line on 0.95 kN q 0.3 nz 1.08 de 0.07 thr 0.00 to 7739 m
+  35.0   h 21 V 31.3 vs 5.8 pitch 14 bank 0 aoa 7.5 (51% of stall) V/Vs 1.43 line on 1.44 kN q 2.3 nz 1.08 de -0.00 thr 0.00 to 7847 m
+  40.0   h 76 V 35.8 vs 16.8 pitch 31 bank -0 aoa 7.2 (49% of stall) V/Vs 1.64 line on 4.11 kN q 0.5 nz 0.97 de 0.03 thr 0.00 to 7962 m
+  45.0   h 164 V 36.5 vs 16.9 pitch 31 bank 0 aoa 7.1 (48% of stall) V/Vs 1.67 line on 4.14 kN q 0.1 nz 0.79 de 0.07 thr 0.00 to 8081 m
+  50.0   h 243 V 35.9 vs 13.8 pitch 27 bank -0 aoa 7.9 (54% of stall) V/Vs 1.65 line on 4.23 kN q -1.0 nz 0.78 de 0.31 thr 0.00 to 8204 m
+  55.0   h 300 V 34.5 vs 8.7 pitch 19 bank -0 aoa 8.3 (56% of stall) V/Vs 1.58 line on 3.23 kN q -1.1 nz 0.84 de 0.30 thr 0.00 to 8330 m
+  60.0   h 335 V 34.5 vs 5.4 pitch 14 bank -1 aoa 8.3 (56% of stall) V/Vs 1.58 line on 2.85 kN q -0.6 nz 0.91 de 0.28 thr 0.00 to 8460 m
+  65.0   h 358 V 36.0 vs 3.9 pitch 10 bank -0 aoa 7.9 (53% of stall) V/Vs 1.65 line on 2.96 kN q 1.0 nz 0.96 de 0.29 thr 0.00 to 8596 m
+  66.4 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.34 kN
+  68.4 PHASE GLIDE agl 370 V 34.1 water 170.0 kg (dumping 0.83 kg/s)
+  70.0   h 372 V 33.1 vs 1.0 pitch 5 bank 15 aoa 5.5 (37% of stall) V/Vs 1.51 line off q 1.4 nz 0.98 de -0.04 thr 0.00 GLIDE to 8735 m
+  75.0   h 372 V 31.5 vs 0.3 pitch 2 bank 27 aoa 7.3 (50% of stall) V/Vs 1.44 line off q -0.8 nz 1.11 de 0.06 thr 0.00 GLIDE to 8828 m
+  80.0   h 367 V 30.5 vs -0.8 pitch 2 bank 27 aoa 8.0 (54% of stall) V/Vs 1.39 line off q 0.2 nz 1.12 de 0.09 thr 0.00 GLIDE to 8808 m
+  85.0   h 366 V 29.4 vs -0.4 pitch 1 bank 14 aoa 7.9 (53% of stall) V/Vs 1.35 line off q 0.2 nz 1.01 de 0.10 thr 0.00 GLIDE to 8692 m
+  90.0   h 364 V 28.6 vs -0.7 pitch 3 bank 5 aoa 7.9 (54% of stall) V/Vs 1.31 line off q -0.3 nz 0.98 de 0.08 thr 0.00 GLIDE to 8551 m
+  95.0   h 359 V 28.4 vs -0.8 pitch 3 bank 4 aoa 8.1 (55% of stall) V/Vs 1.30 line off q -0.1 nz 1.00 de 0.08 thr 0.00 GLIDE to 8408 m
+ 100.0   h 353 V 28.2 vs -0.9 pitch 2 bank -1 aoa 8.1 (55% of stall) V/Vs 1.29 line off q -0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 8268 m
+ 105.0   h 349 V 28.1 vs -0.9 pitch 2 bank -2 aoa 8.1 (55% of stall) V/Vs 1.29 line off q -0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 8127 m
+ 110.0   h 345 V 28.1 vs -0.9 pitch 2 bank -1 aoa 8.1 (55% of stall) V/Vs 1.28 line off q 0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 7987 m
+ 115.0   h 348 V 28.0 vs -0.9 pitch 2 bank 0 aoa 8.1 (55% of stall) V/Vs 1.28 line off q -0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 7847 m
+ 120.0   h 337 V 27.9 vs -0.9 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.28 line off q -0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 7707 m
+ 125.0   h 331 V 27.8 vs -0.9 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.27 line off q 0.1 nz 1.00 de 0.08 thr 0.00 GLIDE to 7568 m
+ 130.0   h 327 V 27.7 vs -0.9 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.27 line off q -0.0 nz 1.00 de 0.08 thr 0.00 GLIDE to 7429 m
+ 135.0   h 318 V 27.6 vs -0.9 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.26 line off q 0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 7291 m
+ 140.0   h 317 V 27.5 vs -0.9 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.26 line off q -0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 7153 m
+ 145.0   h 310 V 27.4 vs -0.8 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.25 line off q -0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 7016 m
+ 150.0   h 303 V 27.2 vs -0.8 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.25 line off q 0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 6880 m
+ 155.0   h 303 V 27.1 vs -0.8 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.24 line off q -0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 6744 m
+ 160.0   h 297 V 27.0 vs -0.8 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.24 line off q -0.0 nz 1.00 de 0.09 thr 0.00 GLIDE to 6609 m
+ 165.0   h 294 V 26.8 vs -0.8 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.23 line off q 0.0 nz 1.00 de 0.10 thr 0.00 GLIDE to 6474 m
+ 170.0   h 297 V 26.7 vs -0.8 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.22 line off q -0.0 nz 1.00 de 0.10 thr 0.00 GLIDE to 6340 m
+ 175.0   h 300 V 26.6 vs -0.8 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.22 line off q -0.0 nz 1.00 de 0.10 thr 0.00 GLIDE to 6207 m
+ 180.0   h 299 V 26.4 vs -0.8 pitch 2 bank 0 aoa 8.0 (54% of stall) V/Vs 1.21 line off q 0.0 nz 1.00 de 0.10 thr 0.00 GLIDE to 6075 m
+ 185.0   h 298 V 26.3 vs -0.8 pitch 2 bank -0 aoa 8.0 (54% of stall) V/Vs 1.20 line off q -0.0 nz 1.00 de 0.10 thr 0.00 GLIDE to 5943 m
+ 190.0   h 302 V 26.2 vs -0.8 pitch 2 bank -0 aoa 8.0 (55% of stall) V/Vs 1.20 line off q 0.0 nz 1.00 de 0.11 thr 0.00 GLIDE to 5812 m
+ 195.0   h 309 V 26.0 vs -0.8 pitch 2 bank -0 aoa 8.1 (55% of stall) V/Vs 1.19 line off q 0.0 nz 1.00 de 0.11 thr 0.00 GLIDE to 5681 m
+ 200.0   h 307 V 25.9 vs -0.8 pitch 2 bank 0 aoa 8.1 (55% of stall) V/Vs 1.18 line off q -0.0 nz 1.00 de 0.11 thr 0.00 GLIDE to 5552 m
+ 205.0   h 304 V 25.7 vs -0.8 pitch 2 bank 0 aoa 8.1 (55% of stall) V/Vs 1.18 line off q 0.0 nz 1.00 de 0.11 thr 0.00 GLIDE to 5423 m
+ 210.0   h 302 V 25.6 vs -0.8 pitch 2 bank 0 aoa 8.1 (55% of stall) V/Vs 1.17 line off q -0.0 nz 1.00 de 0.12 thr 0.00 GLIDE to 5295 m
+ 215.0   h 300 V 25.4 vs -0.8 pitch 2 bank -0 aoa 8.1 (55% of stall) V/Vs 1.16 line off q -0.0 nz 1.00 de 0.12 thr 0.00 GLIDE to 5167 m
+ 220.0   h 298 V 25.3 vs -0.8 pitch 2 bank -0 aoa 8.1 (55% of stall) V/Vs 1.16 line off q 0.0 nz 1.00 de 0.12 thr 0.00 GLIDE to 5040 m
+ 225.0   h 294 V 25.2 vs -0.8 pitch 2 bank -0 aoa 8.1 (55% of stall) V/Vs 1.15 line off q -0.0 nz 1.00 de 0.12 thr 0.00 GLIDE to 4914 m
+ 230.0   h 287 V 25.0 vs -0.8 pitch 2 bank 0 aoa 8.1 (55% of stall) V/Vs 1.15 line off q -0.0 nz 1.00 de 0.13 thr 0.00 GLIDE to 4789 m
+ 235.0   h 281 V 24.9 vs -0.8 pitch 3 bank 0 aoa 8.1 (55% of stall) V/Vs 1.14 line off q 0.0 nz 1.00 de 0.13 thr 0.00 GLIDE to 4664 m
+ 240.0   h 276 V 24.7 vs -0.8 pitch 3 bank -0 aoa 8.1 (55% of stall) V/Vs 1.13 line off q -0.0 nz 1.00 de 0.13 thr 0.00 GLIDE to 4540 m
+ 245.0   h 271 V 24.6 vs -0.8 pitch 3 bank -0 aoa 8.2 (55% of stall) V/Vs 1.13 line off q -0.0 nz 1.00 de 0.14 thr 0.00 GLIDE to 4417 m
+ 250.0   h 266 V 24.4 vs -0.8 pitch 3 bank -0 aoa 8.2 (55% of stall) V/Vs 1.12 line off q 0.1 nz 1.00 de 0.14 thr 0.00 GLIDE to 4295 m
+ 255.0   h 263 V 24.3 vs -0.7 pitch 3 bank 0 aoa 8.2 (55% of stall) V/Vs 1.11 line off q -0.0 nz 1.00 de 0.14 thr 0.00 GLIDE to 4173 m
+ 260.0   h 259 V 24.1 vs -0.7 pitch 3 bank 0 aoa 8.2 (55% of stall) V/Vs 1.10 line off q 0.0 nz 1.00 de 0.15 thr 0.00 GLIDE to 4052 m
+ 265.0   h 246 V 24.0 vs -0.7 pitch 3 bank 0 aoa 8.2 (55% of stall) V/Vs 1.10 line off q -0.0 nz 1.00 de 0.15 thr 0.00 GLIDE to 3932 m
+ 270.0   h 230 V 23.8 vs -0.7 pitch 3 bank -0 aoa 8.2 (56% of stall) V/Vs 1.09 line off q -0.0 nz 1.00 de 0.15 thr 0.00 GLIDE to 3812 m
+ 275.0   h 220 V 23.7 vs -0.8 pitch 3 bank -0 aoa 8.3 (56% of stall) V/Vs 1.09 line off q -0.0 nz 1.00 de 0.15 thr 0.00 GLIDE to 3694 m
+ 280.0   h 208 V 23.7 vs -0.8 pitch 3 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q 0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 3575 m
+ 285.0   h 203 V 23.6 vs -0.8 pitch 3 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 3457 m
+ 290.0   h 199 V 23.6 vs -0.8 pitch 3 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 3339 m
+ 295.0   h 190 V 23.6 vs -0.8 pitch 3 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 3221 m
+ 300.0   h 182 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 3103 m
+ 305.0   h 180 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2985 m
+ 310.0   h 166 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2867 m
+ 315.0   h 160 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2749 m
+ 320.0   h 159 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2630 m
+ 325.0   h 141 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2512 m
+ 330.0   h 129 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2394 m
+ 335.0   h 111 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2276 m
+ 340.0   h 87 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2158 m
+ 345.0   h 88 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 2040 m
+ 350.0   h 86 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1922 m
+ 355.0   h 83 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1804 m
+ 360.0   h 86 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1686 m
+ 365.0   h 91 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1568 m
+ 370.0   h 86 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1450 m
+ 375.0   h 68 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1332 m
+ 380.0   h 64 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1214 m
+ 385.0   h 71 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q 0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 1096 m
+ 390.0   h 68 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q 0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 978 m
+ 395.0   h 66 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 861 m
+ 400.0   h 70 V 23.6 vs -0.8 pitch 2 bank 0 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 743 m
+ 405.0   h 80 V 23.6 vs -1.1 pitch 3 bank 11 aoa 8.0 (54% of stall) V/Vs 1.08 line off q 0.2 nz 0.95 de 0.16 thr 0.00 GLIDE to 625 m
+ 410.0   h 77 V 23.7 vs -0.8 pitch 1 bank 5 aoa 8.3 (56% of stall) V/Vs 1.09 line off q 0.0 nz 0.98 de 0.19 thr 0.00 GLIDE to 510 m
+ 415.0   h 75 V 23.5 vs -0.6 pitch 3 bank -1 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.2 nz 0.99 de 0.16 thr 0.00 GLIDE to 412 m
+ 420.0   h 78 V 23.4 vs -0.8 pitch 3 bank -4 aoa 8.4 (57% of stall) V/Vs 1.07 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 324 m
+ 425.0   h 88 V 23.5 vs -0.8 pitch 2 bank -4 aoa 8.4 (57% of stall) V/Vs 1.07 line off q 0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 247 m
+ 430.0   h 88 V 23.5 vs -0.8 pitch 3 bank -2 aoa 8.4 (57% of stall) V/Vs 1.08 line off q 0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 195 m
+ 435.0   h 90 V 23.5 vs -0.8 pitch 3 bank -2 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 197 m
+ 440.0   h 86 V 23.5 vs -0.8 pitch 3 bank -2 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 253 m
+ 445.0   h 82 V 23.5 vs -0.8 pitch 2 bank -2 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 338 m
+ 450.0   h 88 V 23.5 vs -0.8 pitch 2 bank -1 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 435 m
+ 455.0   h 104 V 23.5 vs -0.8 pitch 2 bank -1 aoa 8.3 (56% of stall) V/Vs 1.08 line off q -0.0 nz 1.00 de 0.16 thr 0.00 GLIDE to 538 m
+ 460.0   h 100 V 23.5 vs -0.8 pitch 3 bank -7 aoa 8.3 (56% of stall) V/Vs 1.08 line off q 0.3 nz 0.99 de 0.15 thr 0.00 GLIDE to 644 m
+ 465.0   h 93 V 24.9 vs -0.6 pitch 3 bank -27 aoa 8.9 (60% of stall) V/Vs 1.14 line off q -0.0 nz 1.20 de 0.22 thr 0.00 GLIDE to 739 m
+ 470.0   h 92 V 24.0 vs -0.9 pitch 2 bank -26 aoa 9.0 (61% of stall) V/Vs 1.10 line off q -0.1 nz 1.11 de 0.23 thr 0.00 GLIDE to 753 m
+ 475.0   h 88 V 23.2 vs -0.7 pitch 3 bank -13 aoa 9.3 (63% of stall) V/Vs 1.06 line off q 1.3 nz 1.01 de 0.17 thr 0.00 GLIDE to 680 m
+ 480.0   h 79 V 22.2 vs -1.6 pitch 2 bank -8 aoa 10.6 (71% of stall) V/Vs 1.01 line off q -0.2 nz 1.01 de 0.22 thr 0.00 GLIDE to 581 m
+ 485.0   h 69 V 22.3 vs -2.3 pitch 1 bank -5 aoa 10.4 (71% of stall) V/Vs 1.02 line off q 0.4 nz 1.01 de 0.21 thr 0.00 GLIDE to 474 m
+ 490.0   h 49 V 22.2 vs -2.3 pitch 0 bank -3 aoa 10.3 (70% of stall) V/Vs 1.01 line off q -1.0 nz 0.96 de 0.17 thr 0.00 GLIDE to 364 m
+ 495.0   h 20 V 22.7 vs -2.3 pitch 1 bank 3 aoa 10.5 (71% of stall) V/Vs 1.04 line off q 0.7 nz 1.03 de 0.20 thr 0.00 GLIDE to 252 m
+ 497.2 PHASE FLARE agl 5 V 22.8 water 0.5 kg
+ 498.9 PHASE ROLLOUT agl 1 V 22.8 water 0.5 kg
+ 500.0   h 1 V 20.6 vs 1.2 pitch 9 bank -0 aoa 9.1 (61% of stall) V/Vs 0.94 line off q -3.3 nz 0.93 de 0.35 thr 0.00 ROLLOUT to 140 m
+ 505.0   h 1 V 13.2 vs 0.5 pitch 7 bank 0 aoa 8.4 (57% of stall) V/Vs 0.60 line off q 0.9 nz 1.01 de 0.35 thr 0.00 ROLLOUT to 57 m
+ 510.0   h 1 V 4.1 vs 0.0 pitch 4 bank -0 aoa 8.1 (55% of stall) V/Vs 0.19 line off q 0.1 nz 1.03 de 0.35 thr 0.00 ROLLOUT to 13 m
+ 514.1 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+AOA PEAK on the line: 71% of the stall AoA at t 29.2 s, agl 1 m, V 27.9 m/s (1.28 Vs), pitch 8 deg, line 0.67 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (6 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field direct>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -6.2 m, across 0.1 m (half-width 2.5)
+LINEPEAK ground 1.34 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    1.03 kN (0.21 W) at t 32.5 s, V 30.0 m/s, h 10.0 m; the line 14.2 deg under the forward axis, -0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  4.34 kN (0.87 W) at t 47.8 s, V 36.3 m/s, h 209.9 m; the line 61.4 deg under the forward axis, 0.1 deg to the right, -31.7 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 480 AXLEC-S1TL gear atCap 29033 inYield 0 peak 1.84x cap (3.615 kN)
+  Y 481 AXLEC-S1TR gear atCap 29030 inYield 0 peak 1.88x cap (3.696 kN)
+  Y 472 HTL-VX wire atCap 6 inYield 0 peak 1.16x cap (-11.798 kN)
+  Y 474 HTR-VX wire atCap 1 inYield 0 peak 1.06x cap (-10.816 kN)
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.01x cap (0.183 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.145 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (0.247 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.01x cap (0.272 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.01x cap (0.146 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.03x cap (0.487 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.05x cap (0.795 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.01x cap (0.330 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.02x cap (-0.600 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.02x cap (0.517 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.01x cap (0.221 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.00x cap (0.054 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.00x cap (0.049 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.10x cap (0.203 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.12x cap (0.557 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.24x cap (0.851 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.22x cap (0.468 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.13x cap (0.266 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.13x cap (0.644 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.21x cap (0.442 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.26x cap (0.900 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 1.16x cap (-11.798 kN) atCap 6 inYield 0
+  W 473 HTL-VX wire peak 0.32x cap (-3.250 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 1.06x cap (-10.816 kN) atCap 1 inYield 0
+  W 475 HTR-VX wire peak 0.35x cap (-3.596 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.75x cap (-2.453 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.94x cap (-3.065 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 0.58x cap (1.606 kN) atCap 0 inYield 0
+  W 479 AXLEC-S3BR gear peak 0.44x cap (-2.394 kN) atCap 0 inYield 0
+  W 480 AXLEC-S1TL gear peak 1.84x cap (3.615 kN) atCap 29033 inYield 0
+  W 481 AXLEC-S1TR gear peak 1.88x cap (3.696 kN) atCap 29030 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 370 m up — gliding to Glider Field, 8691 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":18.4,"code":"glider-circuit","note":"direct at 361 m over the aim"},{"t":334.9,"code":"glider-circuit","note":"downwind at 108 m over the aim"},{"t":390.6,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":405.7,"code":"glider-circuit","note":"final at 48 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":401,"E":10.1,"Em":11.2,"stages":[{"t":18.4,"stage":"direct","h":361},{"t":334.9,"stage":"downwind","h":108},{"t":390.6,"stage":"base","h":63},{"t":405.7,"stage":"final","h":48}],"aim":19,"abMax":1}

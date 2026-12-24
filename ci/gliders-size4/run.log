@@ -1,0 +1,106 @@
+== ls4 winch sym T900   rc=0
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+   5.2 LIFT-OFF 29.5 m/s, 58 m from the start
+  31.0 RELEASED 368 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN
+END ls4 winch: phase STOPPED, outcome completed; at w23 (13 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 12.6 m, across 0.2 m (half-width 2.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.40 kN (0.48 W) at t 5.2 s, V 29.5 m/s, h 0.9 m; the line 10.4 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.41 kN (1.08 W) at t 11.2 s, V 36.3 m/s, h 50.8 m; the line 46.7 deg under the forward axis, 0.0 deg to the right, -4.0 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch sym T60   rc=0
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+   5.2 LIFT-OFF 29.5 m/s, 58 m from the start
+  31.0 RELEASED 368 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN
+END ls4 winch: phase GLIDE, outcome null; at HOME (543 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.3; glider Glider Field ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -207.6 m, across -501.6 m (half-width 22.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.40 kN (0.48 W) at t 5.2 s, V 29.5 m/s, h 0.9 m; the line 10.4 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.41 kN (1.08 W) at t 11.2 s, V 36.3 m/s, h 50.8 m; the line 46.7 deg under the forward axis, 0.0 deg to the right, -4.0 deg above the horizon
+WATER at the end 147.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 cartow sym T900   rc=0
+SIZEMAP tools/_trial_maps/sym_ls4.json: 48 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 48 of 48
+TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  29.2 LIFT-OFF 27.8 m/s, 289 m from the start
+  66.4 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.34 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (6 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field direct>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -6.2 m, across 0.1 m (half-width 2.5)
+LINEPEAK ground 1.34 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    1.03 kN (0.21 W) at t 32.5 s, V 30.0 m/s, h 10.0 m; the line 14.2 deg under the forward axis, -0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  4.34 kN (0.87 W) at t 47.8 s, V 36.3 m/s, h 209.9 m; the line 61.4 deg under the forward axis, 0.1 deg to the right, -31.7 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch none T900   rc=0
+   5.1 LIFT-OFF 29.1 m/s, 56 m from the start
+  31.1 RELEASED 378 m (the top of the launch (the back-release: the line 70° up)), line max 5.56 kN
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (37 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.8; glider Glider Field downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along -36.5 m, across 1.6 m (half-width 2.5)
+LINEPEAK ground 5.45 kN (1.10 W) at t 2.6 s, V 9.4 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.46 kN (0.50 W) at t 5.1 s, V 29.1 m/s, h 0.9 m; the line 10.5 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.56 kN (1.12 W) at t 10.7 s, V 36.1 m/s, h 49.0 m; the line 46.5 deg under the forward axis, 0.0 deg to the right, -3.8 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 cartow none T900   rc=0
+TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+  60.8 RELEASED 309 m (the top of the launch (the line slack at 308 m)), line max 4.42 kN
+END ls4 cartow: phase STOPPED, outcome completed; at xw_rough (142 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.73; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE xw_rough along -141.2 m, across 17.2 m (half-width 9.0)
+LINEPEAK ground 1.33 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    1.06 kN (0.21 W) at t 32.0 s, V 29.7 m/s, h 10.0 m; the line 14.2 deg under the forward axis, -0.0 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  4.42 kN (0.89 W) at t 45.5 s, V 36.3 m/s, h 185.4 m; the line 58.8 deg under the forward axis, 0.5 deg to the right, -27.7 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae winch sym T900   rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+   5.2 LIFT-OFF 17.6 m/s, 37 m from the start
+  54.5 RELEASED 233 m (the top of the launch (the back-release: the line 70° up)), line max 1.04 kN
+END archae winch: phase STOPPED, outcome completed; at w2 (33 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.2; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 33.1 m, across 0.1 m (half-width 7.5)
+LINEPEAK ground 0.83 kN (0.51 W) at t 1.0 s, V 0.2 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -0.8 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.49 W) at t 5.5 s, V 18.4 m/s, h 1.0 m; the line 13.1 deg under the forward axis, 0.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  1.04 kN (0.63 W) at t 18.1 s, V 18.4 m/s, h 80.8 m; the line 33.4 deg under the forward axis, 0.0 deg to the right, -6.4 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae cartow sym T900   rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+TOW plan v 18.5 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+  11.6 LIFT-OFF 17.2 m/s, 64 m from the start
+ 110.2 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 1561, crashed false, gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.2 m, across 0.0 m (half-width 7.5)
+LINEPEAK ground 0.72 kN (0.44 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.58 kN (0.35 W) at t 11.6 s, V 17.3 m/s, h 0.7 m; the line 11.3 deg under the forward axis, 0.2 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.12 kN (0.68 W) at t 57.4 s, V 22.3 m/s, h 256.0 m; the line 52.0 deg under the forward axis, 0.0 deg to the right, -40.0 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self HOME sym T600   rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+   6.5 LIFT-OFF 13.1 m/s, 41 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (558 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 557.8 m, across 0.0 m (half-width 22.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self w23 sym T600   rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 53 of 53
+  10.3 LIFT-OFF 12.9 m/s, 66 m from the start
+END archae self: phase STOPPED, outcome completed; at w23 (32 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider -; landing ON  sink 0.65; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -32.4 m, across 0.5 m (half-width 2.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self w23 sym T600 0.80 -0.20 rc=0
+SIZEMAP tools/_trial_maps/sym_archae.json: 53 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is 1e4c17e - flown anyway (--sizemap-force)
+SIZEMAP matched 53 of 53
+  12.3 LIFT-OFF 12.5 m/s, 76 m from the start
+  56.0 BREAK x1 (total 1) agl 84.8 V 17.6 gPeak 1.5 first {"beam":520,"cls":"tail","t":58.04316666731321,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase CLIMB, outcome null; at w23 (596 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+WHERE w23 along 595.6 m, across 0.0 m (half-width 2.5)
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
