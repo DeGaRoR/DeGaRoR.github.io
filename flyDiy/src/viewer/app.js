@@ -18048,6 +18048,11 @@
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
+  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
+  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
+  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
+  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
+  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
