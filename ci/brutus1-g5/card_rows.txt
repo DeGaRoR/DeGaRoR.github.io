@@ -34,3 +34,12 @@ L04 TREEPACKJS             PASS
 L04 SMALLFAR               PASS
 L04 STAND                  PASS
 L04 LOOKS                  PASS
+L05 GEO                    PASS
+L05 LIVERYFRAME            PASS
+L05 CABINLAMP              PASS
+L05 POSEHIDDEN             PASS
+L05 FRAMES                 PASS
+L05 CREWSEATS              PASS
+L05 STARTER                PASS
+L05 HOUSE                  PASS
+L05 SHOULDER               PASS
