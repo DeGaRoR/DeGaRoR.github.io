@@ -1,0 +1,48 @@
+DONE gliders-prG: sha 4d0145d131edd0d0c5a30c831283d94ec007f433; 7 of 7 steps exit 0 (build included). Ran alone, right after prF, same machine.
+
+== exit codes (run.log)
+build exit 0 20:41:57
+archae_self start 20:41:57: node --max-old-space-size=4096 tools/glider_probe.js archae self
+archae_self exit 0 20:49:32
+archae_self_HOME start 20:49:34: node --max-old-space-size=4096 tools/glider_probe.js archae self HOME
+archae_self_HOME exit 0 20:53:17
+archae_cartow start 20:53:20: node --max-old-space-size=4096 tools/glider_probe.js archae cartow
+archae_cartow exit 0 20:55:12
+archae_winch start 20:55:14: node --max-old-space-size=4096 tools/glider_probe.js archae winch
+archae_winch exit 0 21:03:43
+ls4_winch start 21:03:45: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
+ls4_winch exit 0 21:13:23
+ls4_cartow start 21:13:25: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow
+ls4_cartow exit 0 21:23:49
+
+== archae_self (26 lines, the full log is archae_self.log)
+END archae self: phase GOAROUND, outcome gave-up; at w23 (338 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
+WHERE w23 along 337.9 m, across 0.5 m (half-width 2.5)
+VERDICTS [{"t":16.7,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":314.4,"code":"slip","note":"high on energy on the short final (+2.0 m at idle) — slipping it down"},{"t":319.1,"code":"slope-power","note":"the elevator cannot hold the nose on the slope - power on to regain it"},{"t":429.1,"code":"go-around","note":"unstabilised approach at 12 m: high 8 m on the slope (attempt 1)"},{"t":829.1,"code":"gave-up","note":"still in FINAL at t=829 s — out of patience, not out of sky"},{"t":862.5,"code":"go-around","note":"unstabilised approach at 12 m: high 8 m on the slope (attempt 2)"}]
+GLIDER null
+
+== archae_cartow (21 lines, the full log is archae_cartow.log)
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53054, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -313.3 m, across -0.3 m (half-width 22.5)
+VERDICTS []
+GLIDER null
+
+== archae_winch (25 lines, the full log is archae_winch.log)
+END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 23.9 m, across 0.1 m (half-width 7.5)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 238 m up — gliding to Jolene AFB 02/20, 1059 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":85.6,"code":"glider-circuit","note":"burn at 167 m over the aim"},{"t":140.9,"code":"glider-circuit","note":"downwind at 113 m over the aim"},{"t":192.8,"code":"glider-circuit","note":"base at 67 m over the aim"},{"t":210.2,"code":"glider-circuit","note":"final at 51 m over the aim"}]
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":223,"E":15.3,"Em":17,"stages":[{"t":85.6,"stage":"burn","h":167},{"t":140.9,"stage":"downwind","h":113},{"t":192.8,"stage":"base","h":67},{"t":210.2,"stage":"final","h":51}]}
+
+== ls4_winch (23 lines, the full log is ls4_winch.log)
+END ls4 winch: phase STOPPED, outcome completed; at w23 (1 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.43; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 0.6 m, across 0.1 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 387 m up — gliding to Glider Field, 8189 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":323.4,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":372.2,"code":"glider-circuit","note":"base at 75 m over the aim"},{"t":390.4,"code":"glider-circuit","note":"final at 59 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":417,"E":10.4,"Em":11.5,"stages":[{"t":323.4,"stage":"downwind","h":115},{"t":372.2,"stage":"base","h":75},{"t":390.4,"stage":"final","h":59}],"aim":19,"abMax":1}
+
+== ls4_cartow (23 lines, the full log is ls4_cartow.log)
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (9 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field direct>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 9.3 m, across 0.1 m (half-width 2.5)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 370 m up — gliding to Glider Field, 8713 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":12.5,"code":"glider-circuit","note":"direct at 365 m over the aim"},{"t":329.5,"code":"glider-circuit","note":"downwind at 108 m over the aim"},{"t":384.2,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":399.7,"code":"glider-circuit","note":"final at 48 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":416,"E":10,"Em":11.1,"stages":[{"t":12.5,"stage":"direct","h":365},{"t":329.5,"stage":"downwind","h":108},{"t":384.2,"stage":"base","h":63},{"t":399.7,"stage":"final","h":48}],"aim":19,"abMax":1}
+
+GLIDERS_PRG DONE
