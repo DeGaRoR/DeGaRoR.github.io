@@ -2097,7 +2097,7 @@ function floorWalls(mesh, k, yAt, zF, zA) {
     if (Number.isFinite(w.z0) && Number.isFinite(w.z1)) { for (let b = zKey(w.z0) - kLo, e = zKey(w.z1) - kLo; b <= e; b++) BK[b].push(w); }
     else { ODD.push(w); for (const L of BK) L.push(w); }
   }
-  const wallsAt = zi => { if (!useIdx) return wall; const b = zKey(zi) - kLo; return b >= 0 && b < BK.length ? BK[b] : (Number.isFinite(zi) ? ODD : wall); };
+  const wallsAt = zi => { if (!useIdx) return wall; const b = zKey(zi) - kLo; return b >= 0 && b + 1 < BK.length ? BK[b + 1] : (Number.isFinite(zi) ? ODD : wall); };
   // EDIT-FAST: window.EDITFAST_CHECK = {} makes every ray walk the full list too and count any answer that is not the
   // bucket's own to the bit (ray / miss / first) - GATE EDITFAST's proof, on every ray a real build casts
   const rayAt = (yi, zi, sd) => {
