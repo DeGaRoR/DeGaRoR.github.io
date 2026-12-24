@@ -3,3 +3,18 @@ $ node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --o
 # UTC start 2026-12-24T04:32:35Z
 [run_gates] 0/13 jobs done · running PROFILE 30 s
 [run_gates] 0/13 jobs done · running PROFILE 60 s
+[run_gates] 0/13 jobs done · running PROFILE 90 s
+[run_gates] 0/13 jobs done · running PROFILE 120 s
+[run_gates] 0/13 jobs done · running PROFILE 150 s
+[run_gates] 0/13 jobs done · running PROFILE 180 s
+[run_gates] 0/13 jobs done · running PROFILE 210 s
+[run_gates] 0/13 jobs done · running PROFILE 240 s
+[run_gates] 0/13 jobs done · running PROFILE 270 s
+[run_gates] 0/13 jobs done · running PROFILE 300 s
+[run_gates] 0/13 jobs done · running PROFILE 330 s
+[run_gates] 0/13 jobs done · running PROFILE 360 s
+[run_gates] 0/13 jobs done · running PROFILE 390 s
+[run_gates] 0/13 jobs done · running PROFILE 420 s
+[run_gates] 1/13 jobs done · running TOW/0 23 s, TOW/1 23 s
+[run_gates] 1/13 jobs done · running TOW/0 53 s, TOW/1 53 s
+[run_gates] 1/13 jobs done · running TOW/0 83 s, TOW/1 83 s
