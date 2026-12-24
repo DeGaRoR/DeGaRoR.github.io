@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T15:52:15Z (UTC)
+- updated: 2026-12-24T16:01:34Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (deform-sizedgates2 F + disc-e's PAVEXACT retry here); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -46,6 +46,7 @@
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - planes-c337stance-1 (from * Planes; 686eb8353; the game's stance of the c337 card at 3 loadings, table.js check/compare c337, the manual's CG range in the game frame) -> claude/ci-results-planes-c337stance-1
+- planes-freight-2 (from * Planes; 100f99541 = brutus 88761dc5a + the c172f FREIGHT_CARDS line: FREIGHT measuring, SNAPSHOTS, CONTRACTS, PROCURE, COMMITHYGIENE; and snapshots.js --write on master 9bc7a13a5, moved fields) -> claude/ci-results-planes-freight-2
 
 ## Finished
 - planes-snapwrite-2 (from * Planes; c6ff5cd98 built; HERE 15:34-15:50Z): DONE.
