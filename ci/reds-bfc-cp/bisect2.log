@@ -1,1 +1,29 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[ca8a19153ad1e40778399bef72a2747d225f8ed3] WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON export/import; GATE WXMENU
+running 'bash' '/tmp/reds-bis/step.sh'
+7ae02843da4cec53773d00c5a3304f3662f2b40b is the first bad commit
+commit 7ae02843da4cec53773d00c5a3304f3662f2b40b
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 04:46:41 2026 +0100
+
+    WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck rows in the weather menu; HANDOVER
+    
+    GATE WXMENU (cloud, wxmenu-1b) caught it: the island keeps ~8 h behind UT, so on an evening the UT date is already
+    tomorrow, and DAY.set's localHours counts from the UT date - every preset pick or evening hour set hopped a day on (the
+    showcase evening's sun hour drifted with the date). Now every hour the menu sets carries the local date (atLocal), a
+    sun height is solved on the local date (refDay), and the time card's hour and date fields do the same (the old hop).
+    GATE WXMENU: a preset picked three times stays on its date; a row hidden by the switch it follows is not "moved".
+    GATE CLOUD: the low deck's cover and type (and the upper deck) are the weather menu's rows, the field's own type order;
+    the day panel's door to the clouds went with them.
+    Local: WXMENU 2855 checks, HONESTY, CLIMATE, WEATHERPLAN all PASS.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md              | 10 ++++++++++
+ flyDiy/src/viewer/day_ui.js     |  7 ++++---
+ flyDiy/src/viewer/weather_ui.js | 26 +++++++++++++++++++-------
+ flyDiy/tools/_cloud_check.js    | 16 +++++++++++-----
+ flyDiy/tools/_wxmenu_check.js   | 15 +++++++++++----
+ 5 files changed, 55 insertions(+), 19 deletions(-)
+bisect found first bad commit

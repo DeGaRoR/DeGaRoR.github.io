@@ -6,3 +6,5 @@ df5e50ba9 exit 1 | 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637)
 d19d34526 exit 0 | 2026-12-23 brutus-1: merge r60-smooth-2 (88b4d9a83)
 9102a55ea exit 1 | 2026-12-23 brutus-1: merge planes-ws551-2 (b7660c1a8); 90_node_exports.js: export lists unioned, master's CERT-STRICT bl
 020b98c99 exit 1 | 2026-12-23 brutus-1: merge wx-menu-1 (7ae02843d)
+7ae02843d exit 1 | 2026-12-23 WX-MENU: an hour set keeps the local date (presets, import, the hour and date fields); CLOUD reads the deck r
+ca8a19153 exit 0 | 2026-12-23 WX-MENU: one weather menu - presets that set every field and the hour, sliders in sync, story days, JSON expo
