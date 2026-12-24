@@ -1806,7 +1806,37 @@ const sliceOff = () => (window.CAGE_UI && window.CAGE_UI.releaseSlice === false)
 // OWED: the layers a 'mid' slice ran whose tail (the floor round them, the weathering ...) has not run yet - the next
 // release's tail takes them (a release that comes before the last slice, sliceCancel)
 const SLICE_OWED = new Set();
-function sliceCancel() { if (SLICE) { SLICE.done = true; SLICE = null; } }
+function sliceCancel() { if (SLICE) { ghostEnd(SLICE); SLICE.done = true; SLICE = null; } }
+// WS-554 D (A0 + the planes lane, 24 Dec: the held picture also holds the 3D view - no orbit, no zoom for the rebuild):
+// THE GHOST OF THE LAST AEROPLANE. Before a layer's slice runs, its groups as they stand (the scene root's children it
+// added, Ly.objs) are shallow-cloned into one group that stays drawn (the geometry and the materials shared: a few ms);
+// the layer then replaces its groups as it always does, and its NEW groups are hidden until the last slice. The last
+// slice (or a cancel, or a flush) shows them all and drops the ghost in the same task: the swap is one frame, and the
+// garage draws every frame in between - the view orbits and zooms over the last whole aeroplane. Nothing of a layer
+// file changes. A geometry a layer disposed under its ghost is uploaded again by the renderer for the ghost (once).
+// THE GHOST IS OUT OF THE SCENE WHILE A SLICE RUNS (its clones carry the layers' names: a layer's getObjectByName, a
+// traverse, a ray must find the layers' own objects) and back in it between slices - a task draws no frame, so it never
+// blinks. Off: ?relghost=0, or CAGE_UI.releaseGhost = false - the picture held instead (app.js, CAGE_UI.holdPicture())
+const ghostOff = () => (window.CAGE_UI && window.CAGE_UI.releaseGhost === false) ||
+  /(^|[?&])relghost=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '') || typeof THREE === 'undefined' || !THREE.Group;
+function ghostBefore(S, L) {
+  if (S.noGhost || ghostOff()) { S.noGhost = true; return; }
+  try {
+    if (!S.ghost) { S.ghost = new THREE.Group(); S.ghost.name = 'releaseGhost'; S.ghost.userData.releaseGhost = true; }
+    if (S.ghost.parent) S.ghost.parent.remove(S.ghost);
+    for (const o of L.objs || []) if (o && o.parent === scene && o.visible) S.ghost.add(o.clone(true));
+  } catch (e) { console.error('CAGE_UI: the release ghost -', e); S.noGhost = true; ghostEnd(S); }
+}
+function ghostAfter(S, L) {
+  if (S.noGhost || !S.ghost) return;
+  for (const o of L.objs || []) if (o && o.parent === scene && o.visible && o !== S.ghost) { o.visible = false; (S.hid || (S.hid = [])).push(o); }
+  if (!S.ghost.parent) scene.add(S.ghost);
+}
+function ghostEnd(S) {
+  if (!S) return;
+  if (S.hid) { for (const o of S.hid) o.visible = true; S.hid = null; }
+  if (S.ghost) { if (S.ghost.parent) S.ghost.parent.remove(S.ghost); S.ghost = null; }
+}
 function sliceNext(S) {
   const go = () => sliceRun(S, false);
   const sch = typeof scheduler !== 'undefined' && scheduler && typeof scheduler.postTask === 'function' ? scheduler : null;
@@ -1837,9 +1867,13 @@ function sliceRun(S, now) {
   if (!plan) { sliceCancel(); return; }
   const t0 = geNow();
   geBegin(); GE.path = 'release slice';
+  const Lg = !last && name ? CH.layers.find(l => l.name === name) : null;
+  if (last) ghostEnd(S); else if (Lg) ghostBefore(S, Lg);       // WS-554 D: the ghost (above); the tail sees every group shown
+  else if (S.ghost && S.ghost.parent) S.ghost.parent.remove(S.ghost);
   try { for (const _ of releaseSteps(S.built, plan, last ? 'last' : 'mid', last ? S.all : null)) { /* this task */ } if (last) eyeAfterBuild(); }
   catch (e) { console.error('CAGE_UI: a release slice did not build —', e); S.left.length = 0; }
   finally { GE.nb = 1; GE.build = geNow() - t0; geEnd('slice', name || 'tail'); }
+  if (Lg) ghostAfter(S, Lg);
   if (last) SLICE_OWED.clear(); else if (name) SLICE_OWED.add(name);
   if (last) { S.done = true; if (SLICE === S) SLICE = null; return; }
   if (!now) sliceNext(S);
@@ -7057,7 +7091,8 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done) /* WS-554 D: app.js holds the garage picture */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done), holdPicture: () => !!(SLICE && !SLICE.done && (SLICE.noGhost || ghostOff())) /* WS-554 D: app.js holds the garage picture only without the ghost */,
+    ghost: () => (SLICE && SLICE.ghost ? SLICE.ghost.children.length : 0), repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
