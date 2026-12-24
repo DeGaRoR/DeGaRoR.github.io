@@ -1,0 +1,3 @@
+--- SKISARDENT: H6 FAIL (2) | M FAIL (1)  [DIFFERS]
+    H6 only: FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    rows on both: 1

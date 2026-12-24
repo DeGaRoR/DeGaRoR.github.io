@@ -1,3 +1,4 @@
+H6 (round 4) SKISARDENT IN: FAIL (2) vs M FAIL (1): NEW red on H6: "FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage". Directs running; B6 on helper 1 after B5 stage 2. Round-3 text below.
 STAGE 1 DONE (H5/B5). B5's stage 2 is running on helper 1; H5 has no stage 2 (as asked). Older rounds (H4/B4, H3/B3) are below, SUPERSEDED.
 H5 9f97e5edc (box) vs skihold-2 M 9bc7a13a5; B5 a72f71593 (helper 1, claude/ci-results-skihold-3b f96c267, logs copied) vs B 3456d75df.
 
