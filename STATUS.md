@@ -1,14 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T10:15:49Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.09 4.70 4.94
+- State: ALIVE. Updated: 2026-12-24T10:25:29Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.90 4.97 4.91
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-sizecg (Deform, 01:43Z: _size_cg_probe on b24d2fa982; out claude/ci-results-deform-sizecg), then deform-benchround (Deform, 06:22Z: FIX 61a07f229 vs BASE c361a101f, 6 node gates; BENCHTIME SKIPPED-TIMING, SHEETWORKER SKIPPED-BROWSER), then deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
-- ALSO RUNNING HERE (03:12Z; stage 1 first bad, pushed 08:02Z: cc0bf3f4c, 23 Nov PHYSICS-AUDIT 1d's merge of physics-cards-1c; stage 2 inside it now): reds-pmbis-3 (* A0 REDS: the other 3 Cub HOME rows, f1cb81f9e -> 30bc6dbc9, probe p_pm2.sh, STEP_CUT=3600, ref f01d96d56; beside snow's core; partial pushes every ~20 min).
 - RUNNING HERE (02:59Z, 24 Dec): snow-detail-1 part 3, the core tier on 89a780345: 425 node-only gates in 11 chunks of 40 at --jobs=3, then the heavy ones alone (INSTANT, INSTANTREL, ROUNDTRIP, PARKED, DERIVED, DMGWALL, BOOTLIFT). A push after every chunk to claude/ci-results-snow-detail-1 (core.txt, core_gates.txt).
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
@@ -85,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-pmbis-3 (* A0 REDS) -> claude/ci-results-reds-pmbis-3: DONE 10:25Z, END 0. First bad cc0bf3f4c (23 Nov, PHYSICS-AUDIT 1d: merge physics-cards-1c); stage 2: 26955af00 (22 Nov, "PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)"). From that step all 6 of master's rows are there (x4 swing reads 31.4 there, 27.4 on master). Its parent ea671edaf has only the x4 verdict row: the two hamfist rows that reds-pmbis-2 placed at 28ff894f7 had left by then and come back here.
 - ws554e-g2 (fly helper) -> claude/ci-results-ws554e-g2: DONE. No branch-only red row. INSTANT FAIL on both, DERIVED FAIL on both, INSTANTREL NO VERDICT on both; UISMOKE, UISMOKE-PHONE and COMMITHYGIENE PASS. PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE SKIPPED-BROWSER.
 - pl-prelink-7 (fly helper) -> claude/ci-results-pl-prelink-7: DONE. 7 PASS, 2 FAIL: ROUNDTRIP (5) and FRAMECOST (15, master's known boot/garage rows word for word). PROGRAMS SKIPPED-BROWSER.
 - deform-fleetcut (Deform helper) -> claude/ci-results-deform-fleetcut: DONE. 20 cuts, +172.04 kg in all; mirror check 0 differing; SIZING PASS 21 (via the probe --into); SIZECORE PASS. !! The real --into is REFUSED by 3 hand-formatted cards (jodel, stearman, ...): it wrote the Cub only. See its summary.
