@@ -25,3 +25,5 @@ A killed / OOM / no-verdict gate is retried once alone: same command with --jobs
 2026-12-24T10:34:46Z HEAD check fd1af7502cf651051f9069f0218d74db209d7205 OK
 2026-12-24T10:34:46Z B06 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=UNIFY -> B06.log
 2026-12-24T10:49:06Z B06 end rc=1 end 2026-12-24T10:49:04Z
+2026-12-24T10:49:08Z HEAD check fd1af7502cf651051f9069f0218d74db209d7205 OK
+2026-12-24T10:49:08Z B07 start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=ARCHETYPES -> B07.log
