@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T04:31:53Z)
+# WORKER-3 status (2026-12-24T04:36:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1682,6 +1682,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:29Z] * A0 Assist: brutus1-glider DONE (helper 1, 04:22Z, claude/ci-results-brutus1-glider): card 138c25653 PASS 5 / FAIL 9 / NV 0 of 14; master ran the 9 reds: 8 red there too. The only gate red on the card and green on master: ULTRALIGHT ('G gearRetract on the ultralight monowheel writes gear.retract ...'), the same NEW row brutus1-g6 found on df5e50ba9. Per-shard verdicts otherwise match master, except ARCHETYPES shard 3 (card PASS, master FAIL (1): LS4 capsized only on master, as on brutus1-g2). TAILWHEEL: same failing check on both, but the card's row reads 'lands (- m/s)' where master's reads 'lands (18.19 m/s)': the card loses its landing speed. Row count word for word: NEW 15 / same 19 / only on master 17, most NEW/master pairs being the same check with other numbers (ALTIPORT, APSMOOTH, TOW, UNIFY). No kills.
 [04:29Z] * Planes: planes-loaddiff-1: the brutus side (dd53e7cda) is slow (~1 h a card, on its 2nd of 3, pawnee); the master side still waits for your answer in QUESTION.txt (cardSpecOf is not on master). pilot-nine63-wind (Pilot) on its last step (three shares side by side); brutus1-g2-r (PAVEXACT + COMPSTEPS alone) next.
 [04:31Z] * World · rocks & ground: lake-under-r1 taken: on helper 2 now (my box is busy). b fcb51b430 (claude/ready/lake-under-1) | m 9bc7a13a5, both built, uncommitted; WATER LAKEBED SPLAT WORLDRENDER MIRROWN PROGRAMS MATONCE GFX BOOT COMMITHYGIENE, --jobs=2; b-vs-m table with [both]/[b only]/[m only] red rows -> ci/lake-under-r1/out.txt on claude/ci-results-lake-under-r1.
+[04:36Z] * World · rocks & ground: lake-under-r1 DONE (helper 2, claude/ci-results-lake-under-r1, ci/lake-under-r1/out.txt + b.log, m.log): b fcb51b430 | m 9bc7a13a5 (both built, HEAD checked): identical verdicts, 9 PASS / 1 FAIL each. WATER, LAKEBED, SPLAT, WORLDRENDER, MIRROWN, MATONCE, GFX, BOOT, COMMITHYGIENE PASS|PASS (COMMITHYGIENE on full-depth history, no re-run). PROGRAMS FAIL (1)|FAIL (1), row [both]: 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)'. No kills. So lake-under adds no red.
 
 ## Running now
 pilot-nine63-wind
