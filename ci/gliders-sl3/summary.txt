@@ -1,0 +1,1 @@
+RUNNING gliders-sl3: sha a86f8395e9103d19ff6069e5792921ef3bd98073, started 23:06:05 UTC; 4 probes (archae self, archae self HOME, ls4 winch, ls4 cartow), alone, same machine as prC-sl2
