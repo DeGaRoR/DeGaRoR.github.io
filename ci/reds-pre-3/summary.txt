@@ -1,0 +1,8 @@
+DONE
+reds-pre-3 (* A0 REDS) at 6c900227be7e86df1e34a0a29f468b0732b29107, HEAD checked; built (testing only, never committed); run alone; run.txt ends 'END 1' (run_gates' exit code).
+
+GATE PLANELISTS: PASS
+GATE JOINPARITY: 1 FAIL
+  FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
+
+Against reds-pre-m1 (c361a101f, built): PLANELISTS was FAIL there (the fixtures row 'tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row') and is PASS here; JOINPARITY's one FAIL row is the same word for word on both.

@@ -1,0 +1,6 @@
+HEAD 6c900227be7e86df1e34a0a29f468b0732b29107 (want 6c900227be7e86df1e34a0a29f468b0732b29107)
+start 2026-12-24T12:47:33Z
+nproc 4; node v22.23.5; alone on this machine; the build is testing only, never committed
+cmd (as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PLANELISTS,JOINPARITY
+end 2026-12-24T12:51:42Z; exit 1
+[Thu Dec 24 06:31:48 2026] Memory cgroup out of memory: Killed process 20268 (node) total-vm:60864908kB, anon-rss:7671780kB, file-rss:33176kB, shmem-rss:0kB, UID:0 pgtables:79516kB oom_score_adj:0
