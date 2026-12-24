@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T14:20:06Z (UTC)
+- updated: 2026-12-24T14:20:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fcwbis-1 (from * A0 REDS, brutus-1 BLOCKER: bis.sh, FLOATSCLASSIC-WATER DC-3 lift-off) + BESIDE IT livery-defmap-gates candidate battery (1fb6a79f6, --jobs=2)
-- last progress: 14:20Z fcwbis steps 11; battery: [run_gates] 74/510 jobs done · running FLEX/2 12 s, LINEUP 4 s
+- running job: livery-defmap-gates (from * Livery; core node battery, candidate claude/defmap-on-wip 1fb6a79f6 HERE + base 6a2fe4595 ON A HELPER; --jobs=2)
+- last progress: 14:20Z reds-fcwbis-1 FINISHED
 - queue: 1. livery-defmap-gates BASE side 6a2fe4595: ON HELPER session_01RorUqFQHKrf9DZvTuAGaJj (pushes claude/ci-results-livery-defmap-gates-base; merged into the main out branch at the end)
 
 ## Finished jobs
@@ -68,6 +68,7 @@
 - livery-reveal-1 (from * Livery; livery_reveal_1.sh @ de18dd4c9, unedited, node page, alone): plain exit 0, bg exit 0. plain: 453 programs at the reveal, 462 after 12 s (created 1 in the first 1.4 s, 8 in 1.4-12 s); latelinks=bg: 428 at the reveal, 454 after 12 s (1, then 25); first used 0 in both. out: claude/ci-results-livery-reveal-1 @ 99bd1803d772 (ls-remote verified)
 - wxwarm-3 (from * World; b89a46f11 = brutus-1 ca43f895e + WX-WARM, build + ROUNDTRIP,FRAMECOST --verbose --jobs=1; helper session_01RorUqGD3R1A65g6LkDKY29, archived): GATE ROUNDTRIP: PASS (the first-40-frames row now ok: no links); GATE FRAMECOST: FAIL (17). out: claude/ci-results-wxwarm-3 @ 770564a9b
 - wxbase-3 (from * World; ca43f895e brutus-1 tip, FRAMECOST --verbose; same helper): GATE FRAMECOST: FAIL (17) - the SAME 17 rows as wxwarm-3 word for word (checked by W8): the fix adds no FRAMECOST red. out: claude/ci-results-wxbase-3 @ 4ebdb5b79
+- reds-fcwbis-1 (from * A0 REDS, brutus-1 BLOCKER; be8b84636 bis.sh, p_fcw.sh, df5e50ba9..c6ff5cd98): END 0, 11 steps, none skipped, no kills. stage 1 first bad 6f3555491 'brutus-1: merge planes-cabin-1-2'; stage 2 first bad 8b03a3c53 'CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip' - itself a merge whose two parents are on the good side (16bd96f0b probed good; b1bf1f6a8 an ancestor of the good end). DC-3 lifts off 40.9-54.1 s when good, 'NO lift-off in 75 s' when bad. Stage-1 push made at once. out: claude/ci-results-reds-fcwbis-1 @ 4033829c64a4
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
