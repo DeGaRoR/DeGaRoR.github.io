@@ -179,3 +179,89 @@ GATE CLOUDSOFT: FAIL
 [run_gates] 13/83 jobs done · running DESTTO/0 445 s, DESTTO/1 116 s
 [run_gates] 13/83 jobs done · running DESTTO/0 475 s, DESTTO/1 146 s
 [run_gates] 13/83 jobs done · running DESTTO/0 505 s, DESTTO/1 176 s
+[run_gates] 13/83 jobs done · running DESTTO/0 535 s, DESTTO/1 206 s
+[run_gates] 13/83 jobs done · running DESTTO/0 565 s, DESTTO/1 236 s
+[run_gates] 14/83 jobs done · running DESTTO/1 266 s, DESTTO/2 22 s
+[run_gates] 14/83 jobs done · running DESTTO/1 296 s, DESTTO/2 52 s
+[run_gates] 14/83 jobs done · running DESTTO/1 327 s, DESTTO/2 82 s
+[run_gates] 14/83 jobs done · running DESTTO/1 357 s, DESTTO/2 112 s
+[run_gates] 14/83 jobs done · running DESTTO/1 387 s, DESTTO/2 142 s
+[run_gates] 14/83 jobs done · running DESTTO/1 417 s, DESTTO/2 172 s
+[run_gates] 14/83 jobs done · running DESTTO/1 447 s, DESTTO/2 202 s
+[run_gates] 14/83 jobs done · running DESTTO/1 477 s, DESTTO/2 232 s
+[run_gates] 14/83 jobs done · running DESTTO/1 507 s, DESTTO/2 262 s
+[run_gates] 14/83 jobs done · running DESTTO/1 537 s, DESTTO/2 292 s
+[run_gates] 14/83 jobs done · running DESTTO/1 567 s, DESTTO/2 322 s
+[run_gates] 14/83 jobs done · running DESTTO/1 597 s, DESTTO/2 352 s
+[run_gates] 14/83 jobs done · running DESTTO/1 627 s, DESTTO/2 382 s
+[run_gates] 14/83 jobs done · running DESTTO/1 657 s, DESTTO/2 412 s
+[run_gates] 14/83 jobs done · running DESTTO/1 687 s, DESTTO/2 442 s
+[run_gates] 14/83 jobs done · running DESTTO/1 717 s, DESTTO/2 472 s
+[run_gates] 15/83 jobs done · running DESTTO/1 747 s, FLIGHTQ 2 s
+[run_gates] 15/83 jobs done · running DESTTO/1 777 s, FLIGHTQ 32 s
+[run_gates] 16/83 jobs done · running DESTTO/1 807 s, LAZY 10 s
+[run_gates] 16/83 jobs done · running DESTTO/1 837 s, LAZY 40 s
+[run_gates] 16/83 jobs done · running DESTTO/1 867 s, LAZY 70 s
+[run_gates] 17/83 jobs done · running DESTTO/1 897 s, TAKEOFF 1 s
+[run_gates] 17/83 jobs done · running DESTTO/1 927 s, TAKEOFF 31 s
+[run_gates] 17/83 jobs done · running DESTTO/1 957 s, TAKEOFF 61 s
+[run_gates] 17/83 jobs done · running DESTTO/1 987 s, TAKEOFF 91 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1017 s, TAKEOFF 121 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1047 s, TAKEOFF 151 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1077 s, TAKEOFF 181 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1107 s, TAKEOFF 211 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1137 s, TAKEOFF 241 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1167 s, TAKEOFF 271 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1197 s, TAKEOFF 301 s
+[run_gates] 17/83 jobs done · running DESTTO/1 1227 s, TAKEOFF 331 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 19.4 s CPU, 18.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 18/83 jobs done · running DESTTO/1 1257 s, UNIFY/0 6 s
+[run_gates] 18/83 jobs done · running DESTTO/1 1287 s, UNIFY/0 36 s
+[run_gates] 18/83 jobs done · running DESTTO/1 1317 s, UNIFY/0 66 s
+[run_gates] 18/83 jobs done · running DESTTO/1 1347 s, UNIFY/0 96 s
+[run_gates] 18/83 jobs done · running DESTTO/1 1377 s, UNIFY/0 127 s
+[run_gates] 18/83 jobs done · running DESTTO/1 1407 s, UNIFY/0 157 s
+[run_gates] 19/83 jobs done · running UNIFY/0 187 s, UNIFY/1 3 s
+[run_gates] 19/83 jobs done · running UNIFY/0 217 s, UNIFY/1 33 s
+[run_gates] 19/83 jobs done · running UNIFY/0 247 s, UNIFY/1 63 s
+[run_gates] 19/83 jobs done · running UNIFY/0 277 s, UNIFY/1 93 s
+[run_gates] 19/83 jobs done · running UNIFY/0 307 s, UNIFY/1 123 s
+[run_gates] 19/83 jobs done · running UNIFY/0 337 s, UNIFY/1 153 s
+[run_gates] 19/83 jobs done · running UNIFY/0 367 s, UNIFY/1 183 s
+[run_gates] 19/83 jobs done · running UNIFY/0 397 s, UNIFY/1 213 s
+[run_gates] 19/83 jobs done · running UNIFY/0 427 s, UNIFY/1 243 s
+[run_gates] 19/83 jobs done · running UNIFY/0 457 s, UNIFY/1 273 s
+[run_gates] 19/83 jobs done · running UNIFY/0 487 s, UNIFY/1 303 s
+[run_gates] 20/83 jobs done · running UNIFY/0 517 s, UNIFY/2 18 s
+[run_gates] 20/83 jobs done · running UNIFY/0 547 s, UNIFY/2 48 s
+[run_gates] 20/83 jobs done · running UNIFY/0 577 s, UNIFY/2 78 s
+[run_gates] 20/83 jobs done · running UNIFY/0 607 s, UNIFY/2 108 s
+[run_gates] 20/83 jobs done · running UNIFY/0 637 s, UNIFY/2 138 s
+[run_gates] 20/83 jobs done · running UNIFY/0 667 s, UNIFY/2 168 s
+[run_gates] 21/83 jobs done · running UNIFY/0 697 s, UNIFY/3 20 s
+[run_gates] 21/83 jobs done · running UNIFY/0 727 s, UNIFY/3 50 s
+[run_gates] 21/83 jobs done · running UNIFY/0 757 s, UNIFY/3 81 s
+[run_gates] 21/83 jobs done · running UNIFY/0 787 s, UNIFY/3 111 s
+[run_gates] 21/83 jobs done · running UNIFY/0 817 s, UNIFY/3 141 s
+[run_gates] 21/83 jobs done · running UNIFY/0 847 s, UNIFY/3 171 s
+[run_gates] 22/83 jobs done · running UNIFY/3 201 s, STRIPINC 23 s
