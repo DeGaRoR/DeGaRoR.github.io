@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/app.js b/flyDiy/src/viewer/app.js
+index 71e7b0939..efbf1e59c 100644
+--- a/flyDiy/src/viewer/app.js
++++ b/flyDiy/src/viewer/app.js
+@@ -18768,7 +18768,7 @@
+   // cost - the fill keeps its 40 ms tick on a machine that draws few frames under the screen. ?ringgrant=<ms> gives a ring tick <ms> ONLY
+   // while the ROLL-OUT's screen is up (BOOT.set rollout, loading/landing/waiting) and no live garage runs: nothing the player sees waits
+   // on a frame there. The garage's landing, the garage and the flight keep their budgets. hprg 24 Dec: 150 ms = world-up -40 s on the HP.
+-  const RING_GRANT = (() => { try { const m = /[?&]ringgrant=(\d+)(?:&|$)/.exec(location.search || ''); if (m) return +m[1]; } catch (e) {} return 0; })();
++  const RING_GRANT = (() => { try { const m = /[?&]ringgrant=(\d+)(?:&|$)/.exec(location.search || ''); if (m) return +m[1]; } catch (e) {} return 150; })();
+   function ringGrantMs() {
+     const up = typeof BOOT !== 'undefined' && BOOT && BOOT.set === 'rollout' && (BOOT.state === 'loading' || BOOT.state === 'landing' || BOOT.state === 'waiting');
+     return RING_GRANT && up && !gfLive() ? RING_GRANT : gfSliceMs();
