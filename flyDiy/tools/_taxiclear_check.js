@@ -94,6 +94,13 @@ const BASE = SHD.take();   // heavy job 1: sections 1-5
 if (BASE) {
   const LB = require(path.join(T, '_load_build.js'));
   const E = C.FLEET_SPOT_FOOT, cards = PF.cards();
+  // THE CARDS A TIE-DOWN SPOT IS TOO SMALL FOR, by name (ARCHETYPES RETIRED, 24 Dec: FLEET_SPOT_FOOT is held at the archetypes'
+  // envelope so no spot moves; the default list holds bigger aeroplanes than any archetype was). Each is printed every run with
+  // its footprint; the based fleet (on hold since 22 Nov) must not stand one on a spot. A card that grows past the spot, or
+  // one of these that shrinks into it, turns the row red until this list says so.
+  const NOFIT = { 4: 'the career C172 on floats: nose 2.5 m (its float bows)', 12: 'the DC-3-alike: 29 m span, 17.2 m tail',
+    24: 'the Pawnee: nose 2.3 m', 57: 'the PC-6: nose 3.0 m, tail 7.5 m', 58: 'the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m',
+    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m' };
   let worst = null, n = 0;
   for (const c of cards) {
     const k = 'list:' + c.n, F = C.GP_PARKED_FOOT[k];
@@ -103,7 +110,9 @@ if (BASE) {
     const short = Math.max(r[0] - F[0], r[1] - F[1], r[2] - F[2]);
     if (!worst || short > worst.s) worst = { s: short, k };
     check(short <= 0.01, '1 ' + k + ' footprint holds its nodes', 'half ' + r[0].toFixed(2) + '/' + F[0] + ', nose ' + r[1].toFixed(2) + '/' + F[1] + ', tail ' + r[2].toFixed(2) + '/' + F[2] + ' - ' + c.name);
-    check(F[0] <= E.half + 1e-9 && F[1] <= E.fwd + 1e-9 && F[2] <= E.aft + 1e-9, '1 ' + k + ' fits the tie-down spot (FLEET_SPOT_FOOT ' + E.half + ' / ' + E.fwd + ' / ' + E.aft + ')', F.join(' / ') + ' - ' + c.name);
+    const fits = F[0] <= E.half + 1e-9 && F[1] <= E.fwd + 1e-9 && F[2] <= E.aft + 1e-9;
+    if (NOFIT[c.n]) { check(!fits, '1 ' + k + ' is too big for a tie-down spot, as named', F.join(' / ') + ' - ' + NOFIT[c.n]); if (!fits) console.log('  KNOWN ' + k + ' parks on no tie-down spot: ' + F.join(' / ') + ' over ' + E.half + ' / ' + E.fwd + ' / ' + E.aft + ' (' + NOFIT[c.n] + ')'); }
+    else check(fits, '1 ' + k + ' fits the tie-down spot (FLEET_SPOT_FOOT ' + E.half + ' / ' + E.fwd + ' / ' + E.aft + ')', F.join(' / ') + ' - ' + c.name);
     n++;
   }
   check(n === cards.length && n >= 40, '1 the table was checked against ' + n + ' of ' + cards.length + ' default-list cards', worst ? 'tightest ' + worst.k + ' ' + worst.s.toFixed(2) + ' m' : '');
