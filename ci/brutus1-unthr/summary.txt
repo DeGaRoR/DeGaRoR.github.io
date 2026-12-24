@@ -1,0 +1,26 @@
+DONE - brutus1-unthr (from * A0 Assist; file brutus1-unthr.txt @b0967f263), run by [CLOUD] WORKER-9.
+CARD 9801f47611 (claude/a0-brutus-1, planes-thrplate-1 reverted), HEAD card checked, built (build f5b46676501b). MASTER 9bc7a13a5c, HEAD checked, its own built files.
+
+CARD, per gate (each gate's own GATE line):
+  REALBAND      GATE REALBAND: PASS
+  CREWLOAD      SKIPPED-TIMING (see below; its run here printed 'GATE CREWLOAD: FAIL (2)')
+  COCKPITCTL    GATE COCKPITCTL: PASS
+  PARTS         GATE PARTS: PASS
+  JOINPARITY    GATE JOINPARITY: PASS
+  ENERGY        GATE ENERGY: PASS
+  ENGCONFIG     GATE ENGCONFIG: FAIL
+  COMMITHYGIENE GATE COMMITHYGIENE: PASS
+Totals (card): 6 PASS / 1 FAIL (ENGCONFIG) / 0 NO VERDICT / 1 SKIPPED-TIMING (CREWLOAD).
+
+ENGCONFIG: FAIL on the card AND on master. Every FAIL row is word for word the SAME on both sides (diff empty), so none is NEW:
+  same:   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  same:   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+  same: FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+CREWLOAD is a WALL-CLOCK gate. Its header says the fetch must be retried at 0, +2 and +6 s of real time over 9 s, and its rows carry real ms; under load 'the first build lands late'. This runner refuses timing gates, so there is no verdict. WORKER-9 ran it by mistake as part of the 8, before reading its header, on a box that was running three other node probes. Its rows are for information only, not a verdict:
+  (info)   FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [2905] ms, fetches at [1647,5025,9030] ms)
+  (info)   FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+Not run on master, for the same reason.
+
+REALBAND's camelm row: REALBAND PASSES on BOTH sides (card and master), and with --verbose it prints NO camelm row. It names a card only when it moved; neither log has 'camelm'. So camelm's core is its record's on both sides. Reading off the moved rows of the thrprobe runs, the record is empty 557.178 kg and fuelKg 72 (= 100 L at kgL 0.72); that is an inference, not printed here.
+Master side run: ENGCONFIG and REALBAND (REALBAND only for the camelm row).

@@ -1,0 +1,2 @@
+build exit 0
+card gates exit 1

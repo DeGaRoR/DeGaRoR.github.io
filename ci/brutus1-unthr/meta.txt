@@ -1,0 +1,8 @@
+card: SHA 9801f476113b1631b6b7b3e5df88929082f8f219, 'HEAD card checked'; in flyDiy/: node tools/build.js (build f5b46676501b, exit 0; not committed) ; node tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND,CREWLOAD,COCKPITCTL,PARTS,JOINPARITY,ENERGY,ENGCONFIG,COMMITHYGIENE
+HEAD 9801f476113b1631b6b7b3e5df88929082f8f219
+start 2026-12-24T09:27:51Z
+exit 0 end 2026-12-24T09:47:42Z
+master: SHA 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44, 'HEAD master checked'; in flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGCONFIG,REALBAND (a first try that also named CREWLOAD was stopped at once and restarted without it)
+restart 09:48:14Z
+master gates exit 1 09:59:39Z
+nproc 4, node v22.24.0; the card's first ~5 min beside planes-thrprobe-2's fleet probes
