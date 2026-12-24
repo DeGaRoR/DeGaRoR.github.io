@@ -1,1 +1,288 @@
-RUNNING zones-fix-2 (helper 6)
+DONE zones-fix-2 (helper 6)
+Tree: world/zones-fix = da168ee5a6b8a38f35ccc1f0e93f64f27a4946fb (HEAD checked; on top of deced1f6b), checked out on the branch (not detached) in a worktree of the full-depth clone. Work from flyDiy/.
+
+=== 1-2. BUILD, COOKS, RE-BAKES (exit codes) ===
+  build exit 0
+  premises_cook --island jolene exit 0
+  city_cook exit 0
+  fleet_spots --cook exit 0
+  map_bake exit 0
+  afb0220_splice --check exit 0
+  d) afb0220_splice.py --check said: 'AFB0220 SPLICE: the shipped files are the part, byte for byte'. It was NOT stale, so the splice was not run and island_jolene.json was not touched.
+  premises_cook printed 'premises dress site:sNN/i1 Cannot read properties of null (reading '0')' again, for site:s36 site:s41 site:s54 site:s56 site:s57 site:s58 site:s67 site:s68 site:s83 (exit 0).
+  map_bake: wrote media/map/jolene_map.32580de7.png, media/map/jolene_art.1b6f317e.jpg, media/map/jolene_proj.8d588cfa.json, src/viewer/map_pack.js; pruned jolene_map.fcdb6b74.png, jolene_proj.6f35b1fc.json
+  fleet_spots: cooked src/viewer/fleet_spots_pack.js: w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2
+
+Path check (each porcelain path against the allowed list; ADD = committed, BUILT = left out). No path fell outside the two lists:
+  BUILT flyDiy/career_core.67203272.js
+  BUILT flyDiy/dev.html
+  BUILT flyDiy/index.html
+  BUILT flyDiy/lab/index.html
+  BUILT flyDiy/lab/sw.js
+  ADD flyDiy/media/map/jolene_map.fcdb6b74.png
+  ADD flyDiy/media/map/jolene_proj.6f35b1fc.json
+  ADD flyDiy/media/world/jolene/premises/r_0_2.c7f8cf44.bin
+  ADD flyDiy/media/world/jolene/premises/r_m12_m93.4020b324.bin
+  ADD flyDiy/media/world/jolene/premises/r_m12_m94.75331fee.bin
+  ADD flyDiy/media/world/jolene/premises/r_m13_m93.5fd32cca.bin
+  ADD flyDiy/media/world/jolene/premises/r_m13_m94.edb8a08b.bin
+  ADD flyDiy/src/core/city_packs.json
+  ADD flyDiy/src/core/premises_packs.json
+  ADD flyDiy/src/viewer/fleet_spots_pack.js
+  ADD flyDiy/src/viewer/map_pack.js
+  BUILT flyDiy/sw.js
+  BUILT flyDiy/tools/flight_core.js
+  BUILT flyDiy/version.json
+  BUILT flyDiy/career_core.eb215d47.js
+  BUILT flyDiy/handbook.77c5e16d.js
+  ADD flyDiy/media/map/jolene_map.32580de7.png
+  ADD flyDiy/media/map/jolene_proj.8d588cfa.json
+  ADD flyDiy/media/world/jolene/premises/r_0_2.38d3bb14.bin
+  ADD flyDiy/media/world/jolene/premises/r_m12_m93.ab0acd21.bin
+  ADD flyDiy/media/world/jolene/premises/r_m12_m94.07316b2d.bin
+  ADD flyDiy/media/world/jolene/premises/r_m13_m93.8fdb285e.bin
+  ADD flyDiy/media/world/jolene/premises/r_m13_m94.3b5a54fd.bin
+
+COMMIT: 591c53b14eec60adf54e06378a626721e3088f54 "zones-fix-2 cook (WORKER-3)", parent da168ee5a.
+PUSH: git push origin HEAD:world/zones-fix -> fast-forward da168ee5a..591c53b14. Accepted, not forced.
+git show --stat:
+  591c53b14eec60adf54e06378a626721e3088f54 zones-fix-2 cook (WORKER-3)
+  
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01RorUqJBMmfZEBJeLfADtPv
+  
+  
+   flyDiy/media/map/jolene_map.32580de7.png           | Bin 0 -> 718149 bytes
+   flyDiy/media/map/jolene_map.fcdb6b74.png           | Bin 718137 -> 0 bytes
+   ...roj.6f35b1fc.json => jolene_proj.8d588cfa.json} |   6 +--
+   .../media/world/jolene/premises/r_0_2.38d3bb14.bin | Bin 0 -> 231593 bytes
+   .../media/world/jolene/premises/r_0_2.c7f8cf44.bin | Bin 221203 -> 0 bytes
+   .../world/jolene/premises/r_m12_m93.4020b324.bin   | Bin 16018 -> 0 bytes
+   .../world/jolene/premises/r_m12_m93.ab0acd21.bin   | Bin 0 -> 10519 bytes
+   .../world/jolene/premises/r_m12_m94.07316b2d.bin   | Bin 0 -> 241411 bytes
+   .../world/jolene/premises/r_m12_m94.75331fee.bin   | Bin 243697 -> 0 bytes
+   .../world/jolene/premises/r_m13_m93.5fd32cca.bin   | Bin 129587 -> 0 bytes
+   .../world/jolene/premises/r_m13_m93.8fdb285e.bin   | Bin 0 -> 121400 bytes
+   .../world/jolene/premises/r_m13_m94.3b5a54fd.bin   | Bin 0 -> 60960 bytes
+   .../world/jolene/premises/r_m13_m94.edb8a08b.bin   | Bin 62298 -> 0 bytes
+   flyDiy/src/core/city_packs.json                    |   4 +-
+   flyDiy/src/core/premises_packs.json                |  56 ++++++++++-----------
+   flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
+   flyDiy/src/viewer/map_pack.js                      |   2 +-
+   17 files changed, 35 insertions(+), 35 deletions(-)
+
+=== 3. TERRAINMATCH PROBE (after the commit), A = as is | B = the parks undrawn ===
+Both runs exited 0. B's edit: zp_ areas with props: 33, props.draw deleted: 14, props.wheels deleted: 14. The fixture was re-serialised with JSON.stringify(o,null,1)+"\n" (git diff --stat: flyDiy/tools/fixtures/island_jolene.json | 1080 ++--). Then 'git checkout -- tools/fixtures/island_jolene.json'; git status afterwards shows only the built files: flyDiy/career_core.67203272.js flyDiy/dev.html flyDiy/index.html flyDiy/lab/index.html flyDiy/lab/sw.js flyDiy/sw.js flyDiy/tools/flight_core.js flyDiy/version.json flyDiy/career_core.eb215d47.js flyDiy/handbook.77c5e16d.js 
+id | A: n p95s worstS atS onS creased | B: same   (mm; atS = x,z). * = an (edges) row carries no p95s/worstS/atS/onS/creased: its p95/worst/at/on are given instead, creased -
+w5 lane                  | 471 3.2 -8.6 2943.6,-2875.8 strip:gravel 0                     | 505 2.5 -8.6 2943.6,-2875.8 strip:gravel 0   <- differs
+w5 lane (edges)          | 179 53.6* 65.5* 2947.1,-2888.3* apron:gravel rim* -            | 145 43.3* 51.4* 2947.4,-2884.5* road rim* -   <- differs
+w5 overrun end (edges)   | 451 51.1* 67.5* 2897.8,-2875.8* apron:gravel rim* -            | 451 51.1* 67.5* 2897.8,-2875.8* apron:gravel rim* -
+w5 overrun start (edges) | 121 48.9* 67.6* 3201.1,-2782.1* apron:gravel rim* -            | 121 48.9* 67.6* 3201.1,-2782.1* apron:gravel rim* -
+w5 stand                 | 1168 3.6 12.3 2942.6,-2891.8 apron:gravel 0                    | 2181 1.1 -2.1 2941.6,-2893.3 tier (patch) 0   <- differs
+w5 stand (edges)         | 1233 54.2* 68.6* 2942.6,-2905.3* apron:gravel rim* -           | 220 38.0* 53.2* 2944.1,-2885.8* road rim* -   <- differs
+w6 lane                  | 388 3.0 11.0 -4120.2,-22124.2 apron:gravel 0                   | 442 1.0 -5.7 -4123.9,-22110.7 strip:gravel 0   <- differs
+w6 lane (edges)          | 236 48.3* 68.8* -4121.2,-22122.7* apron:gravel rim* -          | 182 36.4* 47.3* -4122.3,-22115.7* road rim* -   <- differs
+w6 overrun end (edges)   | 410 43.4* 57.2* -4367.6,-22125* road rim* -                    | 410 43.4* 57.2* -4367.6,-22125* road rim* -
+w6 overrun start (edges) | 949 47.7* 59.6* -3989.7,-22115.3* road rim* -                  | 949 47.7* 59.6* -3989.7,-22115.3* road rim* -
+w6 stand                 | 1141 7.6 24.8 -4127.5,-22125.7 apron:gravel 0                  | 2205 0.1 2.9 -4128,-22144.2 tier (patch) 0   <- differs
+w6 stand (edges)         | 1260 50.6* 69.1* -4124,-22122.7* apron:gravel rim* -           | 196 19.9* -20.0* -4134,-22120.2* tier (patch)* -   <- differs
+w8 lane                  | 375 4.6 26.9 4441.9,-16185.4 apron:dirt 3                      | 494 1.3 9.7 4432.2,-16175.3 strip:dirt 3   <- differs
+w8 lane (edges)          | 249 44.5* 62.5* 4445,-16180.8* apron:dirt rim* -               | 130 43.8* 44.5* 4438.6,-16176.6* strip:dirt rim* -   <- differs
+w8 overrun end (edges)   | 458 41.7* 56.1* 4543.8,-16040.3* road rim* -                   | 458 41.7* 56.1* 4543.8,-16040.3* road rim* -
+w8 overrun start (edges) | 431 39.3* 54.4* 4208.6,-16386.9* road rim* -                   | 431 39.3* 54.4* 4208.6,-16386.9* road rim* -
+w8 stand                 | 1155 10.2 39.7 4455.3,-16195.2 apron:dirt 0                    | 2323 2.5 2.8 4461.3,-16197.2 tier (patch) 0   <- differs
+w8 stand (edges)         | 1246 46.2* 67.8* 4455.3,-16181.7* apron:dirt rim* -            | 78 32.2* 39.2* 4437.8,-16177.2* strip:dirt rim* -   <- differs
+w9 lane                  | 519 1.5 29.9 4731.8,-20263.2 apron:gravel 0                    | 638 0.5 2.1 4725.3,-20244.2 strip:gravel 0   <- differs
+w9 lane (edges)          | 248 47.7* 65.1* 4735.4,-20260.4* apron:gravel rim* -           | 129 47.7* 47.9* 4728.7,-20255.2* strip:gravel rim* -   <- differs
+w9 overrun end (edges)   | 88 20.0* -20.6* 3325.9,-20866* tier (patch)* -                 | 88 20.0* -20.6* 3325.9,-20866* tier (patch)* -
+w9 overrun start (edges) | 91 20.1* -21.6* 4759.2,-20235.4* tier (patch)* -               | 91 20.1* -21.6* 4759.2,-20235.4* tier (patch)* -
+w9 stand                 | 1179 7.5 26.1 4742.9,-20274.8 apron:gravel 0                   | 2347 0.1 -0.7 4725.9,-20260.3 tier (patch) 0   <- differs
+w9 stand (edges)         | 1222 50.9* 70.3* 4745.9,-20271.3* apron:gravel rim* -          | 54 20.0* -20.6* 4724.4,-20257.8* tier (patch)* -   <- differs
+w12 lane                 | 389 4.1 25.1 -3883.7,-15745.3 apron:dirt 0                     | 508 0.4 1.9 -3868.2,-15740.2 strip:grass 0   <- differs
+w12 lane (edges)         | 248 50.9* 51.1* -3875.2,-15741.7* strip:grass rim* -           | 129 51.1* 51.1* -3875.2,-15741.7* strip:grass rim* -   <- differs
+w12 overrun end (edges)  | 59 20.1* -20.2* -3874.6,-15976.7* tier (patch)* -              | 59 20.1* -20.2* -3874.6,-15976.7* tier (patch)* -
+w12 overrun start (edges) | 65 20.0* -20.8* -3873.1,-15652.7* tier (patch)* -              | 65 20.0* -20.8* -3873.1,-15652.7* tier (patch)* -
+w12 stand                | 1172 7.6 39.7 -3897.7,-15736.8 apron:dirt 0                    | 2340 1.4 -5.8 -3903.2,-15747.8 tier (patch) 0   <- differs
+w12 stand (edges)        | 1229 46.5* 67.9* -3899.2,-15748.8* apron:dirt rim* -           | 61 25.7* 57.1* -3903.7,-15754.8* road rim* -   <- differs
+w13 lane                 | 504 1.3 14.6 3194,-6060.1 apron:dirt 0                         | 623 1.0 5.2 3182.3,-6076.1 strip:grass 0   <- differs
+w13 lane (edges)         | 237 47.1* 65.3* 3195.3,-6063.7* apron:dirt rim* -              | 118 46.9* 47.3* 3187.5,-6065.6* strip:grass rim* -   <- differs
+w13 overrun end (edges)  | 86 20.2* -21.4* 3401.4,-6293.4* tier (patch)* -                | 86 20.2* -21.4* 3401.4,-6293.4* tier (patch)* -
+w13 overrun start (edges) | 86 20.2* -21.7* 3155.1,-6052.3* tier (patch)* -                | 86 20.2* -21.7* 3155.1,-6052.3* tier (patch)* -
+w13 stand                | 1156 10.2 39.7 3195.5,-6050.4 apron:dirt 0                     | 2324 0.0 0.2 3213.5,-6044.4 tier (patch) 0   <- differs
+w13 stand (edges)        | 1245 46.2* 67.9* 3195.5,-6063.9* apron:dirt rim* -             | 77 26.7* 41.8* 3190,-6068.4* strip:grass rim* -   <- differs
+w14 lane                 | 1002 1.9 10.6 -4802.3,-13477.8 apron:concrete 0                | 904 1.6 10.6 -4804,-13476.3 apron:dirt 0   <- differs
+w14 lane (edges)         | 38 20.8* 29.1* -4798.2,-13477.8* apron:dirt rim* -             | 136 49.5* 61.7* -4804.5,-13478.2* apron:dirt rim* -   <- differs
+w14 overrun end (edges)  | 395 48.5* 65.9* -4044.1,-13625.6* apron:dirt rim* -            | 395 48.5* 65.9* -4044.1,-13625.6* apron:dirt rim* -
+w14 overrun start (edges) | 208 48.0* 60.8* -5768,-13175.8* apron:dirt rim* -              | 208 48.0* 60.8* -5768,-13175.8* apron:dirt rim* -
+w14 stand                | 1565 6.4 39.5 -4797.4,-13491.8 apron:concrete 0                | 1905 0.7 12.0 -4805.4,-13477.3 apron:dirt 0   <- differs
+w14 stand (edges)        | 836 49.9* 64.2* -4795.9,-13478.8* apron:dirt rim* -            | 496 51.0* 65.2* -4795.9,-13478.8* apron:dirt rim* -   <- differs
+w15 lane                 | 744 1.4 16.2 1110.1,-9091.3 apron:dirt 0                       | 863 0.9 2.2 1114.9,-9065.8 strip:grass 0   <- differs
+w15 lane (edges)         | 244 47.5* 55.4* 1111.8,-9090.6* apron:dirt rim* -              | 125 47.6* 48.1* 1113.2,-9083.2* strip:grass rim* -   <- differs
+w15 overrun end (edges)  | 1024 45.9* 57.0* 1175.3,-9075.5* road rim* -                   | 1024 45.9* 57.0* 1175.3,-9075.5* road rim* -
+w15 overrun start (edges) | 142 20.6* -22.1* 418.6,-8911.7* tier (patch)* -                | 142 20.6* -22.1* 418.6,-8911.7* tier (patch)* -
+w15 stand                | 1215 7.6 39.8 1113.2,-9104.9 apron:dirt 0                      | 2383 0.0 -0.4 1113.7,-9086.9 tier (patch) 0   <- differs
+w15 stand (edges)        | 1186 46.5* 67.8* 1114.7,-9092.9* apron:dirt rim* -             | 18 11.5* -11.5* 1119.2,-9086.9* tier (patch)* -   <- differs
+w16 lane                 | 251 11.1 29.3 -604.9,-17188 apron:dirt 0                       | 370 0.9 -6.0 -595.2,-17191 strip:grass 0   <- differs
+w16 lane (edges)         | 243 49.8* 62.1* -602.7,-17186.9* apron:dirt rim* -             | 124 49.8* 51.0* -595.5,-17188.1* strip:grass rim* -   <- differs
+w16 overrun end (edges)  | 121 45.3* 56.0* -577.5,-17142.2* road rim* -                   | 121 45.3* 56.0* -577.5,-17142.2* road rim* -
+w16 overrun start (edges) | 190 46.7* 56.3* -685.4,-17388.4* road rim* -                   | 190 46.7* 56.3* -685.4,-17388.4* road rim* -
+w16 stand                | 1177 7.8 39.8 -617,-17176.3 apron:dirt 0                       | 2345 0.2 -1.9 -605.5,-17172.3 tier (patch) 0   <- differs
+w16 stand (edges)        | 1224 45.4* 68.1* -605,-17174.8* apron:dirt rim* -              | 56 20.0* -20.1* -600,-17194.3* tier (patch)* -   <- differs
+w17 lane                 | 351 8.1 15.7 10774.6,-5769.1 apron:grass 31                    | 390 7.9 15.7 10774.6,-5769.1 apron:grass 31   <- differs
+w17 lane (edges)         | 156 58.9* 64.1* 10776.3,-5773.4* apron:dirt rim* -             | 117 54.8* 60.7* 10771.4,-5772.5* apron:grass rim* -   <- differs
+w17 overrun end (edges)  | 122 41.6* 64.4* 10737.1,-5793* apron:grass rim* -              | 122 41.6* 64.4* 10737.1,-5793* apron:grass rim* -
+w17 overrun start (edges) | 148 46.7* 66.6* 10923.4,-5668.8* apron:grass rim* -            | 148 46.7* 66.6* 10923.4,-5668.8* apron:grass rim* -
+w17 stand                | 1184 5.5 39.5 10786.5,-5788.1 apron:dirt 1                     | 2197 0.3 11.7 10773,-5770.1 apron:grass 0   <- differs
+w17 stand (edges)        | 1217 48.9* 66.0* 10768.5,-5774.6* apron:grass rim* -           | 204 47.3* 66.0* 10768.5,-5774.6* apron:grass rim* -   <- differs
+w18 lane                 | 481 2.5 9.9 8078.1,181.2 apron:sand 8                          | 481 2.5 9.9 8078.1,181.2 apron:sand 8
+w18 overrun end (edges)  | 90 66.9* 80.9* 8154.7,82.8* apron:sand rim* -                  | 90 66.9* 80.9* 8154.7,82.8* apron:sand rim* -
+w18 overrun start (edges) | 67 48.0* 60.0* 8058.7,211.6* apron:sand rim* -                 | 67 48.0* 60.0* 8058.7,211.6* apron:sand rim* -
+w18 stand                | 2268 0.5 6.9 8055.5,161.4 apron:sand 0                         | 2268 0.5 6.9 8055.5,161.4 apron:sand 0
+w18 stand (edges)        | 133 59.3* 64.8* 8052.5,166.9* apron:sand rim* -                | 133 59.3* 64.8* 8052.5,166.9* apron:sand rim* -
+w23 lane                 | 249 6.4 18.5 -1576.5,-8147.6 apron:dirt 0                      | 368 0.1 1.0 -1587,-8143.8 strip:grass 0   <- differs
+w23 lane (edges)         | 245 48.6* 61.0* -1577.4,-8148.7* apron:dirt rim* -             | 126 48.7* 49.1* -1585.3,-8145.1* strip:grass rim* -   <- differs
+w23 overrun end (edges)  | 41 33.5* 35.8* -1619.2,-7829* road rim* -                      | 41 33.5* 35.8* -1619.2,-7829* road rim* -
+w23 overrun start (edges) | 203 36.6* 59.0* -1572.1,-8284* road rim* -                     | 203 36.6* 59.0* -1572.1,-8284* road rim* -
+w23 stand                | 1162 7.9 39.6 -1574.8,-8138.7 apron:dirt 2                     | 2257 1.5 -9.6 -1559.3,-8132.7 tier (patch) 0   <- differs
+w23 stand (edges)        | 1239 46.6* 67.8* -1574.8,-8152.2* apron:dirt rim* -            | 144 19.2* -19.4* -1556.8,-8155.2* tier (patch)* -   <- differs
+w24 lane                 | 253 6.1 25.6 -4688,-15545.9 apron:dirt 0                       | 346 0.2 -2.4 -4682.8,-15536 strip:grass 0   <- differs
+w24 lane (edges)         | 254 54.8* 59.1* -4688.4,-15538.9* road rim* -                  | 161 56.2* 59.1* -4688.4,-15538.9* road rim* -   <- differs
+w24 overrun end (edges)  | 558 48.8* 58.4* -4571.4,-15543.6* road rim* -                  | 558 48.8* 58.4* -4571.4,-15543.6* road rim* -
+w24 overrun start (edges) | 29 20.4* -20.7* -4843.3,-15535.9* tier (patch)* -              | 29 20.4* -20.7* -4843.3,-15535.9* tier (patch)* -
+w24 stand                | 1200 7.7 39.9 -4691.6,-15548 apron:dirt 0                      | 2343 0.2 1.3 -4695.6,-15566 tier (patch) 0   <- differs
+w24 stand (edges)        | 1201 46.5* 67.9* -4691.6,-15561.5* apron:dirt rim* -           | 58 6.5* -6.8* -4673.6,-15542* tier (patch)* -   <- differs
+HOME lane                | 6604 2.2 -7.0 -142.8,394.9 road 0                              | 6604 2.2 -7.0 -142.8,394.9 road 0
+HOME lane 2              | 9165 1.2 -4.8 7.1,678 road 0                                   | 9165 1.2 -4.8 7.1,678 road 0
+HOME overrun end (edges) | 288 49.2* 65.8* 635.9,1057.2* apron:concrete rim* -            | 288 49.2* 65.8* 635.9,1057.2* apron:concrete rim* -
+HOME overrun start (edges) | 284 54.0* 63.9* -1255.9,-597.8* apron:concrete rim* -          | 284 54.0* 63.9* -1255.9,-597.8* apron:concrete rim* -
+HOME stand               | 2401 0.0 0.0 -152.6,626.6 apron:concrete 0                     | 2401 0.0 0.0 -152.6,626.6 apron:concrete 0
+
+WHEELS block (THE WHEELS at the stands, settled 10 s): worst |mm| per aerodrome over every build and wheel, signed, with build and surface | A | B
+  HOME       | 0.0 (cub, apron:concrete)            | 0.0 (cub, apron:concrete)
+  w3         | 0.1 (cessna, tier (patch))           | 0.1 (cessna, tier (patch))
+  mn_strip   | 0.0 (cub, apron:gravel)              | 0.0 (cub, apron:gravel)
+  nv_strip   | -2.6 (cessna, apron:grass)           | -2.6 (cessna, apron:grass)
+  tw_ski     | 0.1 (cub, apron:grass)               | 0.1 (cub, apron:grass)
+  w5         | 3.2 (cub, apron:gravel)              | 0.4 (jodel, tier (patch))   <- differs
+  w6         | 0.0 (cessna, apron:gravel)           | 0.0 (cub, tier (patch))
+  w4         | -0.3 (cub, apron:gravel)             | -0.3 (cub, apron:gravel)
+  w8         | 0.0 (cub, apron:dirt)                | -0.0 (jodel, tier (patch))   <- differs
+  w1         | -0.0 (jodel, apron:gravel)           | -0.0 (jodel, apron:gravel)
+  mt_strip   | -0.1 (jodel, apron:snow)             | -0.1 (jodel, apron:snow)
+  w9         | 1.9 (cessna, apron:gravel)           | 0.4 (cessna, tier (patch))   <- differs
+  w11        | -0.0 (cub, apron:dirt)               | -0.0 (cub, apron:dirt)
+  w12        | 0.0 (cub, apron:dirt)                | 0.0 (cub, tier (patch))
+  w13        | 0.0 (jodel, apron:dirt)              | -0.0 (cessna, tier (patch))   <- differs
+  w14        | 0.0 (cessna, apron:concrete)         | -0.0 (cessna, tier (patch))   <- differs
+  w15        | -0.1 (cessna, apron:dirt)            | 0.0 (cub, tier (patch))   <- differs
+  w16        | -2.3 (cub, apron:dirt)               | 0.0 (cessna, tier (patch))   <- differs
+  w17        | -20.1 (jodel, tier (patch))          | 2.5 (jodel, tier (patch))   <- differs
+  w18        | 0.0 (cub, apron:sand)                | 0.0 (cub, apron:sand)
+  w20        | -0.2 (jodel, apron:concrete)         | -0.2 (jodel, apron:concrete)
+  w21        | -2.2 (cub, apron:sand)               | 0.2 (cessna, tier (patch))   <- differs
+  w23        | -0.0 (cub, apron:dirt)               | -0.0 (cessna, tier (patch))
+  w24        | -0.0 (cessna, apron:dirt)            | 0.0 (cub, tier (patch))   <- differs
+
+Reading: undrawing the parks (B) moves every stand and lane at w5 w6 w8 w9 w12 w13 w15 w16 w23 w24 onto 'tier (patch)' or strip ground. Stand worstS falls from ~25-40 mm (A, on apron:dirt/gravel) to <= 12 mm (B). w17's wheels go from -20.1 mm (A) to 2.5 (B). w18 and HOME are identical in A and B.
+
+=== 4. GATES (run_gates.js --no-build --verbose --jobs=2 --only=STAGES,TAXICLEAR,WS109,AFB0220,LINEUP,ZONES,PREMISES,PREMCOOK,MAPBAKE,SCENERYED,TERRAINMATCH,TUTORFLY; wall 4211 s) ===
+All 12 gate ids exist. No SKIP, no kill, no timeout.
+Every GATE line (all shards):
+  [0/4] GATE TAXICLEAR: FAIL (9)
+  [1/4] GATE TAXICLEAR: FAIL (1)
+  [2/4] GATE TAXICLEAR: FAIL (1)
+  [3/4] GATE TAXICLEAR: PASS
+  GATE LINEUP: FAIL (9)
+  GATE MAPBAKE: PASS
+  GATE TERRAINMATCH: FAIL
+  [0/4] GATE WS109: PASS
+  [1/4] GATE WS109: PASS
+  [2/4] GATE WS109: PASS
+  [3/4] GATE WS109: PASS
+  GATE PREMISES: PASS
+  GATE ZONES: PASS
+  GATE SCENERYED: FAIL (1)
+  GATE PREMCOOK: PASS
+  GATE AFB0220: PASS
+  GATE TUTORFLY: PASS
+  GATE STAGES: PASS
+Verdicts: PASS = STAGES, WS109 (4/4 shards), AFB0220, ZONES, PREMISES, PREMCOOK (1 row PARKED by the user, 20 Dec), MAPBAKE, TUTORFLY. FAIL = TAXICLEAR (shards 0-2 red), LINEUP, TERRAINMATCH, SCENERYED.
+
+=== FAIL rows, word for word, and every '!' row of PREMISES and SCENERYED ===
+--- TAXICLEAR
+  (--- shard 0/4 (386.6 s) ---)
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  (--- shard 1/4 (372.5 s) ---)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  (--- shard 2/4 (445.7 s) ---)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  (--- shard 3/4 (728.7 s) ---)
+--- LINEUP
+FAIL jolene w17: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w17: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene w24: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w24: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- TERRAINMATCH
+  FAIL gamer w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+  FAIL gamer w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+  FAIL gamer w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+  FAIL gamer w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+  FAIL gamer w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+  FAIL gamer w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+  FAIL gamer w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+  FAIL gamer w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+  FAIL gamer w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL gamer w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+  FAIL gamer w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+  FAIL gamer w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+  FAIL gamer w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+  FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+  FAIL potato w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+  FAIL potato w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+  FAIL potato w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+  FAIL potato w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+  FAIL potato w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+  FAIL potato w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+  FAIL potato w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+  FAIL potato w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+  FAIL potato w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+  FAIL potato w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+  FAIL potato w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+  FAIL potato w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+--- SCENERYED
+  ! 15 the shipped record is the save entry by entry (held back: mk_c_east, mk_ma_bayside_0, mk_ma_bayside_1, mk_r_airport, mk_r_walden, mk_tt_cut2, mk_y_bw_bayside, mk_y_gas, tw_g_launch, tw_g_ridge, tw_p_launch, tw_p_lookout, tw_p_ridge, tw_y_launch, tw_y_park, xw_a_crumble0, xw_a_crumble1, xw_a_crumble2, xw_a_crumble3, xw_a_crumble4, xw_a_crumble5, xw_a_crumble6, xw_a_crumble7, xw_a_crumble8, xw_a_crumble9, xw_a_crumble10, xw_a_crumble11, xw_a_crumble12, xw_a_crumble13, xw_a_crumble14, xw_a_crumble15, xw_a_crumble16, xw_a_crumble17, xw_a_crumble18, xw_a_crumble19, xw_a_crumble20, xw_a_crumble21, xw_a_crumble22, xw_a_crumble23, xw_a_crumble24, xw_a_crumble25, xw_a_crumble26, xw_a_crumble27, xw_a_crumble28, xw_a_crumble29, xw_a_crumble30, xw_a_crumble31, xw_a_crumble32, xw_a_crumble33, xw_a_crumble34, xw_a_crumble35, xw_a_crumble36, xw_a_crumble37, xw_a_crumble38, xw_a_crumble39, xw_a_crumble40, xw_a_crumble41, xw_a_crumble42, xw_a_crumble43, xw_a_crumble44, xw_a_crumble45, xw_a_crumble46, xw_a_crumble47, xw_a_core0, xw_a_core1, xw_a_core2, xw_a_core3, xw_a_core4, xw_a_core5, xw_a_core6, xw_a_core7, xw_a_core8, xw_a_core9, xw_a_core10, xw_a_core11, xw_a_core12, xw_a_core13, xw_a_core14, xw_a_core15, xw_a_core16, xw_a_core17, xw_a_core18, xw_a_core19, xw_a_core20, xw_a_core21, xw_a_core22, xw_a_core23, xw_a_core24, xw_a_core25, xw_a_core26, xw_a_core27, xw_a_core28, xw_a_core29, xw_a_core30, xw_a_core31, xw_a_core32, xw_a_core33, xw_a_core34, xw_a_core35, xw_a_core36, xw_a_core37, xw_a_core38, xw_a_core39, xw_a_core40, xw_a_core41, xw_a_core42, xw_a_core43, xw_a_core44, xw_a_core45, xw_a_core46, xw_a_core47, xw_a_remnant0, xw_a_remnant1, xw_a_remnant2, xw_a_remnant3, xw_a_remnant4, xw_a_remnant5, xw_a_remnant6, xw_a_remnant7, xw_a_remnant8, xw_a_remnant9, xw_a_remnant10, xw_a_remnant11, xw_a_remnant12, xw_a_remnant13, xw_a_remnant14, xw_a_remnant15, xw_a_remnant16, xw_a_remnant17, xw_a_remnant18, xw_a_remnant19, xw_a_remnant20, xw_a_remnant21, xw_a_remnant22, xw_a_remnant23, xw_a_remnant24, xw_a_remnant25, xw_a_slab0, xw_a_slab1, xw_a_slab2, xw_a_slab3, xw_a_slab4, xw_a_slab5, xw_a_slab6, xw_a_slab7) — areas a15 differs; areas a22 differs; areas a23 differs
+
+Files: gates.log (whole), tmA.txt / tmB.txt / tmA.json / tmB.json, tm_table.txt, tmB_edit.txt, status_after_tmB.txt, steps.txt, path_check.txt, staged.txt, cook_show_stat.txt, porcelain_after_build.txt, porcelain_after_cooks.txt, and the cook/bake/build logs.
