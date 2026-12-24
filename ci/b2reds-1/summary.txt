@@ -1,4 +1,4 @@
-RUNNING b2reds-1: R not run, BASE 0/2/9 (P/F/NV, 11 gates); verdicts differing: n/a; PILOTMATRIX R not run / BASE not run; final_probe not run
+RUNNING b2reds-1: R not run, BASE 1/4/6 (P/F/NV, 11 gates); verdicts differing: n/a; PILOTMATRIX R not run / BASE not run; final_probe not run
 b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09 vs BASE 3456d75dfa3e7c6987a6fc70384617450e12619c. Verdicts from each gate's own "GATE NAME: verdict" lines only; a section is read whole, from its === header to the next (a "GATE NAME - title" line does not end it); timing-table rows left out; run_gates prints a check's row only when it fails, so "differs" = FAIL rows on one side only.
 
 == meta (exit codes, HEAD checks, skips, reruns)
@@ -18,11 +18,12 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   bat: same built tree 3456d75dfa3e7c6987a6fc70384617450e12619c
   BASE batch 1: WS109,ALTIPORT,UNIFY (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 0.60 1.62 1.92 2/151 14149
   base: run CUT by its own timeout 6300 s at 20/27 shards (ROUTE/1, ROUTE/2 running); 2 verdicts: TAKEOFF FAIL, RADIALDIV FAIL (2); the other 9 NO VERDICT (not reached/not finished, no crash) -> batches b1-b3, same flags
+  BASE batch 1 step gates: exit 1  (2026-12-24T17:49:08Z .. 2026-12-24T18:38:20Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,ALTIPORT,UNIFY > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/BASE_b1.log 2>&1
 
 == 11 gates: GATE lines, R | BASE
-  WS109        not run  |  NO VERDICT: (no GATE line)
-  ALTIPORT     not run  |  NO VERDICT: (no GATE line)
-  UNIFY        not run  |  NO VERDICT: (no GATE line)
+  WS109        not run  |  PASS [in batch BASE_b1.log; first run: no GATE line]: PASS / PASS / PASS / PASS
+  ALTIPORT     not run  |  FAIL [in batch BASE_b1.log; first run: no GATE line]: FAIL (1) / FAIL (2) / FAIL (3) / PASS
+  UNIFY        not run  |  FAIL [in batch BASE_b1.log; first run: no GATE line]: FAIL / FAIL / FAIL / FAIL
   SLOPE        not run  |  NO VERDICT: (no GATE line)
   SKISFLY      not run  |  NO VERDICT: (no GATE line)
   ROUTE        not run  |  NO VERDICT: (no GATE line)
