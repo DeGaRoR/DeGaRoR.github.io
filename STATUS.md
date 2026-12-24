@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-24T10:00:33Z (UTC)
+- updated: 2026-12-24T10:53:29Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. Nothing running HERE; gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -39,6 +39,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- livery-defmap-3 (from * Livery, 10:53Z; jobs/livery_defmap_3.sh @2dd6558d3, program_census.js --linkless in headless Chrome on claude/defmap-on-wip 1fb6a79f6): DECLINED (NODE ONLY runner). A note is on claude/ci-results-livery-defmap-3. * Livery DROPPED livery-skinwrap-1 and livery-defmap-1 (superseded; already declined). Its announced 'page gates' browser job will be declined too; node gates on that SHA can run here.
 - brutus1-unthr (from * A0 Assist; HERE 09:28-10:00Z): DONE. Card 6 PASS; ENGCONFIG FAIL = master's, word for word; CREWLOAD SKIPPED-TIMING; REALBAND green on both (no camelm row). See For A0. out: claude/ci-results-brutus1-unthr
 - planes-thrprobe-2 (from * Planes; trees built; HERE 08:52-09:35Z): DONE.
   - A 1adc6d415 (seating OFF): REALBAND PASS (camelm green); CREWSKIN FAIL (Cub: crew parts out through the skin, edCtl 5.4 mm); Camel vesselL 100.
