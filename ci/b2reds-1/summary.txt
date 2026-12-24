@@ -1,4 +1,4 @@
-RUNNING b2reds-1: R 1/4/6, BASE 3/8/0 (P/F/NV, 11 gates); verdicts differing: SLOPE R NO VERDICT/BASE PASS,SKISFLY R NO VERDICT/BASE PASS,ROUTE R NO VERDICT/BASE FAIL,DESTTO R NO VERDICT/BASE FAIL,TAXICLEAR R NO VERDICT/BASE FAIL,TAILWHEEL R NO VERDICT/BASE FAIL; PILOTMATRIX R not run / BASE not run; final_probe not run
+RUNNING b2reds-1: R 2/6/3, BASE 3/8/0 (P/F/NV, 11 gates); verdicts differing: SLOPE R NO VERDICT/BASE PASS,ROUTE R NO VERDICT/BASE FAIL,TAXICLEAR R NO VERDICT/BASE FAIL; PILOTMATRIX R not run / BASE not run; final_probe not run
 b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09 vs BASE 3456d75dfa3e7c6987a6fc70384617450e12619c. Verdicts from each gate's own "GATE NAME: verdict" lines only; a section is read whole, from its === header to the next (a "GATE NAME - title" line does not end it); timing-table rows left out; run_gates prints a check's row only when it fails, so "differs" = FAIL rows on one side only.
 
 == meta (exit codes, HEAD checks, skips, reruns)
@@ -33,17 +33,21 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   R batch 1: WS109,ALTIPORT,UNIFY (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 1.02 1.08 1.35 3/156 16018
   R batch 1 step gates: exit 1  (2026-12-24T19:59:41Z .. 2026-12-24T20:49:02Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,ALTIPORT,UNIFY > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b1.log 2>&1
+  note: on R the batches were planned, not after a timeout: R's first run took only TAKEOFF,RADIALDIV; the reason text in the 'R batch N:' lines was written for BASE
+  bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
+  R batch 2: DESTTO,SKISFLY,TAILWHEEL (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 1.46 1.93 1.98 2/154 16482
+  R batch 2 step gates: exit 1  (2026-12-24T20:49:14Z .. 2026-12-24T21:29:52Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESTTO,SKISFLY,TAILWHEEL > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b2.log 2>&1
 
 == 11 gates: GATE lines, R | BASE
   WS109        PASS [in batch R_b1.log; first run: no GATE line]: PASS / PASS / PASS / PASS  |  PASS [in batch BASE_b1.log; first run: no GATE line]: PASS / PASS / PASS / PASS
   ALTIPORT     FAIL [in batch R_b1.log; first run: no GATE line]: FAIL (1) / FAIL (2) / FAIL (3) / PASS  |  FAIL [in batch BASE_b1.log; first run: no GATE line]: FAIL (1) / FAIL (2) / FAIL (3) / PASS
   UNIFY        FAIL [in batch R_b1.log; first run: no GATE line]: FAIL / FAIL / FAIL / FAIL  |  FAIL [in batch BASE_b1.log; first run: no GATE line]: FAIL / FAIL / FAIL / FAIL
   SLOPE        NO VERDICT: (no GATE line)  |  PASS [in batch BASE_b3.log; first run: no GATE line]: PASS
-  SKISFLY      NO VERDICT: (no GATE line)  |  PASS [in batch BASE_b2.log; first run: no GATE line]: PASS
+  SKISFLY      PASS [in batch R_b2.log; first run: no GATE line]: PASS  |  PASS [in batch BASE_b2.log; first run: no GATE line]: PASS
   ROUTE        NO VERDICT: (no GATE line)  |  FAIL [in batch BASE_b3.log; first run: no GATE line]: PASS / FAIL / FAIL
-  DESTTO       NO VERDICT: (no GATE line)  |  FAIL [in batch BASE_b2.log; first run: no GATE line]: PASS / FAIL / PASS
+  DESTTO       FAIL [in batch R_b2.log; first run: no GATE line]: PASS / FAIL / PASS  |  FAIL [in batch BASE_b2.log; first run: no GATE line]: PASS / FAIL / PASS
   TAXICLEAR    NO VERDICT: (no GATE line)  |  FAIL [in batch BASE_b3.log; first run: no GATE line]: FAIL (9) / FAIL (2) / FAIL (1) / PASS
-  TAILWHEEL    NO VERDICT: (no GATE line)  |  FAIL [in batch BASE_b2.log; first run: no GATE line]: FAIL (1)
+  TAILWHEEL    FAIL [in batch R_b2.log; first run: no GATE line]: FAIL (1)  |  FAIL [in batch BASE_b2.log; first run: no GATE line]: FAIL (1)
   RADIALDIV    FAIL: FAIL (2)  |  FAIL: FAIL (2)
   TAKEOFF      FAIL: FAIL  |  FAIL: FAIL
 
@@ -59,8 +63,8 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
       only on BASE  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
       only on BASE  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       only on BASE  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
-  DESTTO       R NO VERDICT | BASE FAIL  (FAIL rows: R 0, BASE 1, identical on both 0)
-      only on BASE  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  DESTTO       R FAIL | BASE FAIL  (FAIL rows: R 1, BASE 1, identical on both 1)
+      (no difference: the same FAIL rows word for word on both)
   TAXICLEAR    R NO VERDICT | BASE FAIL  (FAIL rows: R 0, BASE 12, identical on both 0)
       only on BASE  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
       only on BASE  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
@@ -74,8 +78,8 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
       only on BASE  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
       only on BASE  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
       only on BASE  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-  TAILWHEEL    R NO VERDICT | BASE FAIL  (FAIL rows: R 0, BASE 1, identical on both 0)
-      only on BASE  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  TAILWHEEL    R FAIL | BASE FAIL  (FAIL rows: R 1, BASE 1, identical on both 1)
+      (no difference: the same FAIL rows word for word on both)
   RADIALDIV    R FAIL | BASE FAIL  (FAIL rows: R 2, BASE 2, identical on both 2)
       (no difference: the same FAIL rows word for word on both)
   TAKEOFF      R FAIL | BASE FAIL  (FAIL rows: R 1, BASE 1, identical on both 1)
@@ -96,6 +100,8 @@ b2reds-1 (* Pilot, A0, via WORKER-2): R ffb0187ded838dfe4cb01e74b093dcb97bfccc09
   UNIFY        FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
   UNIFY        FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
   UNIFY        FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  DESTTO       FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  TAILWHEEL    FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
   RADIALDIV    FAIL mosquito: FLIGHT airborne inside 300 s
   RADIALDIV    FAIL mosquito_1: FLIGHT airborne inside 300 s
   TAKEOFF      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end

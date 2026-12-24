@@ -30,3 +30,7 @@ r step gates: exit 1  (2026-12-24T19:40:01Z .. 2026-12-24T19:59:32Z)  timeout 63
 bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
 R batch 1: WS109,ALTIPORT,UNIFY (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 1.02 1.08 1.35 3/156 16018
 R batch 1 step gates: exit 1  (2026-12-24T19:59:41Z .. 2026-12-24T20:49:02Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,ALTIPORT,UNIFY > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b1.log 2>&1
+note: on R the batches were planned, not after a timeout: R's first run took only TAKEOFF,RADIALDIV; the reason text in the 'R batch N:' lines was written for BASE
+bat: same built tree ffb0187ded838dfe4cb01e74b093dcb97bfccc09
+R batch 2: DESTTO,SKISFLY,TAILWHEEL (gates with no verdict in the first run, which hit its 6300 s timeout, run_gates still at work; same flags, timeout 6600), loadavg 1.46 1.93 1.98 2/154 16482
+R batch 2 step gates: exit 1  (2026-12-24T20:49:14Z .. 2026-12-24T21:29:52Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESTTO,SKISFLY,TAILWHEEL > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-b2reds-1/R_b2.log 2>&1
