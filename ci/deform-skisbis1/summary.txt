@@ -1,10 +1,11 @@
-RUNNING deform-skisbis1: 3 points in
+RUNNING deform-skisbis1: 4 points in
 range: claude/a0-brutus-1 first-parent 9bc7a13a5 (master, GOOD) .. e3848d64a1cbc54881415a11b3e9864f6bde1763 (BAD), 73 merges; each point checkout -f, HEAD checked, built (never committed); node tools/_skis_ardent.js --case skis_powder --legs to --trace; BAD = a break before lift-off (first yield in TAXI/ROLL, or not off with breaks); GOOD = off, 0 breaks. The tool prints the tail clearance AT THE FIRST YIELD and the damage reason; it does not print the broken member's class or the least tail clearance over the run (those are not in its record), so the rows give what it has. FUEL_L = the temporary hook in tools/_tour_lib.js gameHost (never committed; out/<sha>_fuel<L>.hook.txt says it was placed)
 
 === per point ===
 e3848d64a | mass 1850 kg | fuel 492 L | phase TAXI t 31.1 | not off | breaks 16 yields 1020 OVER a tail member broke | first yield t 27.02 TAXI V 1.19 tail clr 0.01 m, reason None | brutus-1: merge planes-clipcab-1 (3a665cf71, Planes: CLIP - the stock sheet's lift strut f => BAD
 9bc7a13a5 | mass 1460 kg | fuel 144 L | phase CLIMB t 73.8 | off (roll 63 m) | breaks 0 yields 0 | first yield - | floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/ => GOOD
 7dd1884f5 | mass 1838 kg | fuel 492 L | phase TAXI t 22.3 | not off | breaks 16 yields 195 OVER a tail member broke | first yield t 18.22 TAXI V 1.01 tail clr 0.01 m, reason None | brutus-1: merge newcards-7 (bb30bf083, Livery WS-517 Dart 40 row 124 etc.; media indexes u => BAD
+15f0d78e5 | mass 1838 kg | fuel 492 L | phase TAXI t 17.9 | not off | breaks 16 yields 230 OVER a tail member broke | first yield t 17.38 TAXI V 0.24 tail clr 0 m, reason None | brutus-1: merge deform-ls4gear-1 (2a7b78bb3) => BAD
 
 === fuel controls ===
 (not yet)

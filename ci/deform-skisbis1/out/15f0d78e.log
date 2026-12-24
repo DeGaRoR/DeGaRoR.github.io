@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1838,"fuelL":492,"persona":"expert","firstYield":{"t":17.38,"ph":"TAXI","V":0.24,"tail":{"s":89.6,"off":-5.3,"clr":0,"ground":1038.9},"cg":{"s":84.4,"off":-1.8},"reason":null},"damage":{"yields":230,"breaks":16,"over":true,"reason":"a tail member broke"},"phase":"TAXI","t":17.9,"maxSkiSinkCm":21.3,"maxSoftZcm":21.3,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"says":["1.4 pivot: a turn of 48 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot"],"wallS":41}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_powder | powder | 1838 | take-off | TAXI | - | - | - | - | 21.3 / 21.3 |  | OVER a tail member broke |

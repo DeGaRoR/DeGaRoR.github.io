@@ -1,1 +1,4 @@
 running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
+Bisecting: 17 revisions left to test after this (roughly 4 steps)
+[15f0d78e55c028790b4236ae89f972632a0aca0b] brutus-1: merge deform-ls4gear-1 (2a7b78bb3)
+running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
