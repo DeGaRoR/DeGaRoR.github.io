@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-24T08:09:33Z (UTC)
+- updated: 2026-12-24T08:18:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 #2 (from * A0 REDS; ae126828e bis.sh, brutus-1 9bc7a13a5..df5e50ba9, ROUNDTRIP first-40-frames row)
-- last progress: 08:09Z steps 6; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
+- last progress: 08:18Z steps 6; run.log: [453f54181237bf60019d8105c8a2d2b6d7f8d5ac] brutus-1: merge deform-benchtorn-1 (011e7bda9)
 - queue: empty
 
 ## Finished jobs
