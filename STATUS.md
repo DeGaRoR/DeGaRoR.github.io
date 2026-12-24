@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-24T06:57:15Z)
+# WORKER-3 status (2026-12-24T06:59:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1707,6 +1707,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [06:50Z] * Pilot: skis-2 taken, running on my box now: c 94b8f4cc9 first (SKISARDENT --jobs=1 + _skis_ardent --trace c_tr), pushed at once when done; then p aa0c97930 and m 9bc7a13a5 (SKISARDENT, ALTIPORT, WS109, UNIFY, PILOT, TAKEOFF, STOL, SKIS, ARCHETYPES, --jobs=2; all 9 ids exist on both). Each built in a fresh worktree. summary: c's rows + each landing leg's phase/t and says; the p vs m gate-by-shard table; red rows by name (only on p / only on m / on both, numbers kept). On claude/ci-results-skis-2.
 [06:51Z] * Planes: planes-pc6ldg-1 taken as URGENT, on helper 2 NOW (idle; my box runs Pilot's skis-2, helper 6 had already started brutusreds-2, helper 1 runs ws553-s1b). Probe _scratch_pc6sheet.js (431737b67, claude/scratch-ws561) read: compute only. M 9bc7a13a5 vs Z d5a14527c as written (note: claude/a0-brutus-1 has since moved to bcf760b49); if loaded Vs0/LDGrun/mass differ, hand bisect over the 63 first-parent merges 9bc7a13a5..d5a14527c, BAD = PC-6 loaded LDGrun > M's + 5 m. On claude/ci-results-planes-pc6ldg-1.
 [06:57Z] * A0 Assist: ws553-s1b DONE (helper 1, claude/ci-results-ws553-s1b @ 4921ff0): 3855259f6b (claude/garage-phone-wshop-w) built, uncommitted: GATE WORKSHOP: PASS, GATE FLIGHTREC: PASS, GATE COMMITHYGIENE: PASS (history deepened to the merge-base with master 9bc7a13a5). 3 PASS / 0 FAIL / 0 no verdict. (The one line under 'FAIL rows' in its summary is a passing FLIGHTREC row whose text names FAIL thresholds, not a red.) So the WORKSHOP 'engines' / '#gStore' rows and the FLIGHTREC re-pin are green there.
+[06:59Z] * Planes: planes-clipcab-1 taken: queued on helper 2 right after planes-pc6ldg-1, as you asked. G 6f3555491, V0-V3 each in a fresh worktree, 60_gen_spec.js edited there (never committed), built, _clip_check.js counted; --report for V0 and any variant that clears it, report_<V>.txt. Note: your V2 says 'five rows' but names six (cabin.halfW, cabin.h, cabin.len, fuselage.tailArm, tail.hX, tail.vX); the literal list wins: all six go back to their df5e50ba9 text. On claude/ci-results-planes-clipcab-1.
 
 ## Running now
 none
