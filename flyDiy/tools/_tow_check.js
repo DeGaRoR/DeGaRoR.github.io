@@ -8,7 +8,8 @@
 //   LAUNCH  lined up at runway 13's end, 400 m of line, the car at 28 m/s: lift-off, the climb, the release at the top
 //   GLIDE   after the release the glider flies on: 15 s, wings level, the speed held
 //   RELEASE the pilot's key at 100 m: the line off at once, the car's pull gone
-//   WEAK    a weak link of 1.2 kN: it breaks in the roll's snatch, said so - never a glider dragged past its link
+//   WEAK    a weak link of 1.2 kN: it breaks at its rating, said so, and the glider flies on - never a glider dragged
+//           past its link (since the 23 Dec slow take-up, bb25634520, in the climb, no longer in a snatch on the roll)
 //   AUTOPILOT the hands up the line, then the game's pilot re-engaged 2 s after the release glides on (the page's handover)
 //   CIRCUIT the glider's circuit to a landing on the runway: the motorglider and the Archaeopteryx card, motors off
 //   ALTIPORT a push start down Skyline Altiport's slope, the glide to Jolene (7.6 km), the circuit, the landing
@@ -126,10 +127,20 @@ if (TA) {
   const R = launch({ releaseAt: 100, T: 90 });
   row('RELEASE', R.rel === 'released by the pilot' && Math.abs(R.relH - 100) < 6 && R.extAfter === null && !R.bad, 'the key at 100 m: off at ' + (R.relH != null ? f(R.relH) : '-') + ' m (' + R.rel + '); the car\'s pull ' + (R.extAfter === null ? 'gone' : 'STILL ON') + ', the car at ' + f(R.carU) + ' m/s');
 }
-// ---- WEAK: a 1.2 kN link breaks in the roll ----
+// ---- WEAK: a 1.2 kN link breaks, at its rating, and the glider flies on ----
+// (GLIDERS WS-524, 24 Dec, A0's yes once SHOWN: the row asked for the break "in the roll's snatch" (relH < 20 m). The
+//  23 Dec ruling - "a slow take-up phase, then full pull, not a snatch", bb25634520 (TOW_DRV.take) - removed the snatch
+//  on purpose. Shown on WORKER-4, the same card and setup, one commit apart: gliders-weak-a (bb25634520~1) broke at 1.6 s,
+//  1.0 m up, at 3.6 kN - three times its rating in one step; gliders-weak-b (bb25634520) at 33.1 s, 27.8 m up, at 1.2 kN,
+//  in the climb. So the row now holds: the link broke, AT its rating (the peak at most 1.1 x - no snatch past it; tow.js
+//  never applies a force over the link), and the glider still flying 15 s after the break - above the ground (the CG
+//  never down on it), bank under 60 deg, the sim sound. "Never a glider dragged past its link" stays)
 if (TA) {
   const R = launch({ weak: 1200, T: 60 });
-  row('WEAK', /weak link/.test(R.rel || '') && R.relH < 20 && !R.bad, 'a 1.2 kN weak link: ' + (R.rel || 'NOT BROKEN') + ' at ' + (R.relT != null ? f(R.relT) + ' s, ' + f(R.relH) + ' m up' : '-') + ' - the glider let go, never dragged past its link');
+  const A2 = R.after || [], aEnd = A2.length ? A2[A2.length - 1][0] : 0, hMin = A2.length ? Math.min(...A2.map(a => a[3])) : -1, bMax = A2.length ? Math.max(...A2.map(a => a[2])) : 99;
+  row('WEAK', /weak link/.test(R.rel || '') && R.tow.Tmax <= 1.1 * 1200 && !R.bad && aEnd >= 14.9 && hMin > 0.3 && bMax < 60,
+      'a 1.2 kN weak link: ' + (R.rel || 'NOT BROKEN') + ' at ' + (R.relT != null ? f(R.relT) + ' s, ' + f(R.relH) + ' m up' : '-') + ', the line ' + f(R.tow.Tmax / 1000, 2) + ' kN at most (<= 1.32)' +
+      '; then ' + f(aEnd) + ' s on: ' + f(hMin) + ' m up at the lowest, bank ' + f(bMax) + ' deg at most - the glider let go at its link, never dragged past it, and flies on');
 }
 // ---- AUTOPILOT: the page's way (app.js LAUNCH) - the hands up the line, then THE PILOT re-engaged 2 s after the release:
 //      the motor off, its own energy watch takes it to GLIDE toward the nearest field it can reach ----
