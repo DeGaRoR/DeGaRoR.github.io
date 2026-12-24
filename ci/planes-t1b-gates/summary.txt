@@ -1,4 +1,4 @@
-RUNNING planes-t1b-gates: P PASS 33 / FAIL 4 / pending-or-no-verdict 6; B PASS 28 / FAIL 3 / pending-or-no-verdict 12; nothing withheld; verdicts differ on 0 gate(s) (refreshed 10:24Z)
+RUNNING planes-t1b-gates: P PASS 35 / FAIL 5 / pending-or-no-verdict 3; B PASS 28 / FAIL 5 / pending-or-no-verdict 10; nothing withheld; verdicts differ on 0 gate(s) (refreshed 10:31Z)
 P = fd1af7502cf651051f9069f0218d74db209d7205 (claude/planes-retire-t1-2), B = 9516e068ac6240917ac9ffc003ee0818e0265218 (brutus-1 9516e068a as the job names it; claude/a0-brutus-1 has since moved to e9e748d82 - B stays at the named SHA). Each built in its own fresh worktree (node tools/build.js, not committed); gates by run_gates_long.js (run_gates.js with the default per-job cap 1800 s -> 10800 s, uncommitted) --no-build --jobs=2 in batches of ~10. P on WORKER-7f (claude/ci-results-planes-t1b-gates-P), B on WORKER-7e (claude/ci-results-planes-t1b-gates-B), side by side.
 SELECTION (gates_selected.tsv: id, file, why; from P's run_gates.js read as text; git diff --name-only B P = 69 files, diff_B_P.txt): 37 gates whose OWN file is in the diff + WATERTANK, WINCH, COOL, ARCHETYPES, JOINPARITY, COMMITHYGIENE as named (WATERTANK, WINCH, COOL are also in the diff) = 43. All node-only (TOW/WINCH launch() is a local function; ROLLANIM/NACLAG/HITBOX use _page_node.js, node with a fake GL; JOINPARITY's tour_real hits are comments): nothing withheld.
 B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 here (same SHA, build 28a7e3981e66 = 7e's, same flags; logs B-side/B06.log, B-side/B07.log here) to land sooner.
@@ -9,7 +9,7 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   SUBSTEP            PASS                         | PASS
   TAXICLEAR          FAIL (9)/FAIL (2)/FAIL (1)/PASS | FAIL (9)/FAIL (2)/FAIL (1)/PASS
   GLIDE              (pending / none)             | PASS/PASS/PASS/PASS   <- differs
-  UNIFY              (pending / none)             | (pending / none)
+  UNIFY              (pending / none)             | FAIL/FAIL/FAIL/FAIL   <- differs
   SLOPE              PASS                         | PASS
   SPAWNSEAT          PASS                         | PASS
   SIMWORKER-START    PASS                         | PASS
@@ -41,12 +41,12 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   DESIGN             PASS                         | PASS
   NEWPLANE           PASS                         | PASS
   NEWPLANE-BUILDS    PASS                         | PASS
-  ARCHETYPES         (pending / none)             | (pending / none)
+  ARCHETYPES         (pending / none)             | PASS/PASS/FAIL (3)/PASS   <- differs
   WIRES              PASS                         | PASS
   HITBOX             PASS                         | PASS
-  TANKMOUNT          (pending / none)             | PASS   <- differs
-  DASH               (pending / none)             | PASS   <- differs
-  WINGFLEX           (pending / none)             | FAIL (1)   <- differs
+  TANKMOUNT          PASS                         | PASS
+  DASH               PASS                         | PASS
+  WINGFLEX           FAIL (1)                     | FAIL (1)
   JOINPARITY         PASS                         | PASS
   COMMITHYGIENE      PASS                         | PASS
 
@@ -78,6 +78,9 @@ B side: batches B01-B05 on WORKER-7e; B06 (ARCHETYPES) and B07 run by WORKER-7 h
   NEWPLANE-BUILDS: identical (3 lines)
   WIRES: identical (3 lines)
   HITBOX: identical (3 lines)
+  TANKMOUNT: identical (3 lines)
+  DASH: identical (3 lines)
+  WINGFLEX: identical (85 lines)
   JOINPARITY: identical (3 lines)
   COMMITHYGIENE: DIFFERS (2 lines, "-" = B, "+" = P):
      -note: 412 commit(s) since origin/master (merge-base 9bc7a13a5)
