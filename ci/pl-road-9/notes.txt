@@ -1,0 +1,1 @@
+FRAMECOST FAIL (15): the 15 rows match the known master rows (reds-fcbis-1, probe_8dec759d6.log on master 8dec759d6) WORD FOR WORD, numbers included (diff empty). ROADLOD 8a (pl-road-6's red) is green here.

@@ -2,6 +2,7 @@ DONE pl-road-9: 3 PASS, 1 FAIL, 0 NO VERDICT. FRAMECOST FAIL (15)
 ref 1089e245c2257b7e63033215b81ff72159c70d63 ("ROAD-CULL: GATE ROADLOD 8a's one red (pl-road-6) was an exact-boundary view, not a hole - 'down 60' "). Built here uncommitted (node tools/build.js); built files never committed or pushed.
 Command, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --only=ROADLOD,PAVEMENT,PAVEXACT,FRAMECOST --jobs=2
 Node only: a watcher killed any Chrome/headless process every 15 s (log: watcher lines below, none = never fired).
+FRAMECOST FAIL (15): the 15 rows match the known master rows (reds-fcbis-1, probe_8dec759d6.log on master 8dec759d6) WORD FOR WORD, numbers included (diff empty). ROADLOD 8a (pl-road-6's red) is green here.
 
 == each gate: verdict and FAIL rows, word for word ==
 ROADLOD        PASS
