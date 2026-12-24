@@ -1,1 +1,88 @@
-RUNNING on the box.
+DONE weld-g5 (350555fe5 = claude/weld-cand, HEAD checked, [build] uncommitted; box ALONE 18:33-19:07Z). Step 1 run_gates --only=WELD: GATE WELD: PASS (exit 0; the run_gates table says WELD PASS, BATTERY: PASS). Step 2 _dmg_upload_check --weld=1 --retry=0: GATE DMGUPLOAD: PASS (exit 0). No FAIL rows; no clearUpdateRanges TypeError (0 hits).
+Every 'WELD fresh / after' proof has bad 0. Every 'after' line has reslots 0, and killed lists 4 'attribute position ()' entries, except the last cub case (after = fresh, switched 0, killed []).
+
+== step 2: GATE line and the WELD fresh / after lines word for word (with their case lines):
+1:GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+2:  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+3:  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19833,"subs":33821,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+4:  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+5:  metal WELD fresh: {"proof":{"geos":54,"verts":7932396,"bad":0,"first":null},"spaces":54,"ratio":0.215,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+6:  metal WELD after: {"proof":{"geos":5,"verts":560220,"bad":0,"first":null},"spaces":5,"ratio":0.178,"reslots":0,"switched":49,"switchMaxMB":9.808,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+7:  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+8:  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+9:  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+10:  cub: fresh - 373 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 373 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19021,"subs":36295,"contexts":3}; drawn meshes by class {"mesh":53,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":142,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+11:  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+12:  cub WELD fresh: {"proof":{"geos":55,"verts":7335462,"bad":0,"first":null},"spaces":55,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+13:  cub WELD after: {"proof":{"geos":4,"verts":507600,"bad":0,"first":null},"spaces":4,"ratio":0.179,"reslots":0,"switched":51,"switchMaxMB":10.786,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+14:  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":323,"fold":50})
+15:  cub: the wreck objects at the crash {"twins":28,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+16:  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+17:  cub: fresh - 1165 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1165 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":21371,"subs":75623,"contexts":3}; drawn meshes by class {"mesh":157,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+18:  cub THE ROLL-OUT SHOT: fresh - {"frames":669,"worst":0,"shot":668}; after the crash - {"frames":655,"worst":0,"shot":654} (the shot’s wreck resets 0)
+19:  cub WELD fresh: {"proof":{"geos":199,"verts":6688950,"bad":0,"first":null},"spaces":199,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+20:  cub WELD after: {"proof":{"geos":83,"verts":2346372,"bad":0,"first":null},"spaces":83,"ratio":0.177,"reslots":0,"switched":116,"switchMaxMB":2.735,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+21:  cub: the wreck objects at the crash {"twins":57,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+22:  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+23:  metal: fresh - 1207 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1207 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":22315,"subs":73223,"contexts":3}; drawn meshes by class {"mesh":161,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+24:  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+25:  metal WELD fresh: {"proof":{"geos":213,"verts":7773492,"bad":0,"first":null},"spaces":213,"ratio":0.215,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+26:  metal WELD after: {"proof":{"geos":106,"verts":2691774,"bad":0,"first":null},"spaces":106,"ratio":0.248,"reslots":0,"switched":107,"switchMaxMB":3.621,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+27:  metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+28:  cub: fresh - 290 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 290 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":17807,"subs":24565,"contexts":3}; drawn meshes by class {"mesh":45,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+29:  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+30:  cub DAMAGE OFF: the heal upload marking fired 0 times; 0 stale
+31:  cub WELD fresh: {"proof":{"geos":48,"verts":6088170,"bad":0,"first":null},"spaces":48,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+32:  cub WELD after: {"proof":{"geos":48,"verts":6088170,"bad":0,"first":null},"spaces":48,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+33:  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":239,"still":7,"fold":44})
+34:  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+35:GATE DMGUPLOAD: PASS
+
+== step 2: upload_weld.log whole:
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19833,"subs":33821,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal WELD fresh: {"proof":{"geos":54,"verts":7932396,"bad":0,"first":null},"spaces":54,"ratio":0.215,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  metal WELD after: {"proof":{"geos":5,"verts":560220,"bad":0,"first":null},"spaces":5,"ratio":0.178,"reslots":0,"switched":49,"switchMaxMB":9.808,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+  cub: fresh - 373 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 373 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19021,"subs":36295,"contexts":3}; drawn meshes by class {"mesh":53,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":142,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub WELD fresh: {"proof":{"geos":55,"verts":7335462,"bad":0,"first":null},"spaces":55,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  cub WELD after: {"proof":{"geos":4,"verts":507600,"bad":0,"first":null},"spaces":4,"ratio":0.179,"reslots":0,"switched":51,"switchMaxMB":10.786,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":323,"fold":50})
+  cub: the wreck objects at the crash {"twins":28,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  cub: fresh - 1165 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1165 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":21371,"subs":75623,"contexts":3}; drawn meshes by class {"mesh":157,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":669,"worst":0,"shot":668}; after the crash - {"frames":655,"worst":0,"shot":654} (the shot’s wreck resets 0)
+  cub WELD fresh: {"proof":{"geos":199,"verts":6688950,"bad":0,"first":null},"spaces":199,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  cub WELD after: {"proof":{"geos":83,"verts":2346372,"bad":0,"first":null},"spaces":83,"ratio":0.177,"reslots":0,"switched":116,"switchMaxMB":2.735,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+  cub: the wreck objects at the crash {"twins":57,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1207 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1207 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":22315,"subs":73223,"contexts":3}; drawn meshes by class {"mesh":161,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal WELD fresh: {"proof":{"geos":213,"verts":7773492,"bad":0,"first":null},"spaces":213,"ratio":0.215,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  metal WELD after: {"proof":{"geos":106,"verts":2691774,"bad":0,"first":null},"spaces":106,"ratio":0.248,"reslots":0,"switched":107,"switchMaxMB":3.621,"killed":["attribute position ()","attribute position ()","attribute position ()","attribute position ()"]}
+  metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub: fresh - 290 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 290 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":17807,"subs":24565,"contexts":3}; drawn meshes by class {"mesh":45,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub DAMAGE OFF: the heal upload marking fired 0 times; 0 stale
+  cub WELD fresh: {"proof":{"geos":48,"verts":6088170,"bad":0,"first":null},"spaces":48,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  cub WELD after: {"proof":{"geos":48,"verts":6088170,"bad":0,"first":null},"spaces":48,"ratio":0.189,"reslots":0,"switched":0,"switchMaxMB":0,"killed":[]}
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":239,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+
+== step 1 run.log:
+=== WELD ===
+114 checks passed, 0 failed
+GATE WELD: PASS
+
+──────── summary ────────
+WELD      PASS     0.2 s
+total              0.2 s
+wall               0.2 s  (jobs 2)
+
+BATTERY: PASS
