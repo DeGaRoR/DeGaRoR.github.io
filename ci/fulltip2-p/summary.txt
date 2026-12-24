@@ -1,1 +1,56 @@
-RUNNING fulltip2-p (started 22:33:13): 88761dc5a built; SKIS,UNIFY,WS109,SLOPE,GLIDE at --jobs=2, then APSMOOTH alone
+DONE fulltip2-p: GLIDE PASS, GLIDE PASS, GLIDE PASS, GLIDE PASS, UNIFY FAIL, UNIFY FAIL, UNIFY FAIL, UNIFY FAIL, SLOPE PASS, SKIS PASS, WS109 PASS, WS109 PASS, WS109 PASS, WS109 PASS, APSMOOTH FAIL
+
+fulltip2-p (Pilot, for A0 REDS' brutus-1 full count: the verdict for these six gates): claude/a0-brutus-3 88761dc5a (= master), HEAD checked, build.js (never committed); from flyDiy/: run_gates --no-build --jobs=2 --verbose (4 GB heap) --only=SKIS,UNIFY,WS109,SLOPE,GLIDE (gates.log), then APSMOOTH alone --jobs=1 --verbose (aps.log). Nothing edited.
+HEADCHECK git rev-parse HEAD = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 = the job's ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+MASTERFETCH origin/master = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (2026-12-24T22:33:13Z)
+LINE 1/2 start 22:33:13: 88761dc5a (claude/a0-brutus-3 = master) fresh detached worktree, HEAD checked, build.js (never committed); from flyDiy/ run_gates --no-build --jobs=2 --verbose (4 GB heap) --only=SKIS,UNIFY,WS109,SLOPE,GLIDE into gates.log
+HEAD checked
+build exit 0
+gates: GATE GLIDE: PASS GATE GLIDE: PASS GATE GLIDE: PASS GATE GLIDE: PASS GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL GATE UNIFY: FAIL GATE SLOPE: PASS GATE SKIS: PASS GATE WS109: PASS GATE WS109: PASS GATE WS109: PASS GATE WS109: PASS
+LINE 1 exit 1 | memory kills 0
+pushed the five gates: 085e3a664b
+LINE 2/2 start 23:13:00: APSMOOTH alone, run_gates --no-build --jobs=1 --verbose, as written, into aps.log
+APSMOOTH: GATE APSMOOTH: FAIL
+LINE 2 exit 1 | memory kills 0
+
+## SKIS - its GATE lines:
+  GATE SKIS: PASS
+  FAIL / REGRESSED rows, word for word:
+
+## UNIFY - its GATE lines:
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  FAIL / REGRESSED rows, word for word:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+## WS109 - its GATE lines:
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+  GATE WS109: PASS
+  FAIL / REGRESSED rows, word for word:
+
+## SLOPE - its GATE lines:
+  GATE SLOPE: PASS
+  FAIL / REGRESSED rows, word for word:
+
+## GLIDE - its GATE lines:
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  GATE GLIDE: PASS
+  FAIL / REGRESSED rows, word for word:
+
+## APSMOOTH - its GATE lines:
+  GATE APSMOOTH: FAIL
+  FAIL / REGRESSED rows, word for word:
+      FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.
+      FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
