@@ -1,0 +1,1 @@
+##### three shares side by side: TRACE=ROLL,FINAL,FLARE,ROLLOUT TMAX=1500 node --max-old-space-size=3500 flyDiy/tools/_p_nine.js all {0,1,2}/3 8/70,8/250,g (03:31:56)

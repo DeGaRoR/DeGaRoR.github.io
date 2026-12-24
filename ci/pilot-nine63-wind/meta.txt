@@ -1,0 +1,11 @@
+origin/master 9bc7a13a5 (fetched at job start)
+job: pilot-nine63-wind
+ref: 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204
+sha: 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204
+start: 2026-12-24T03:31:53Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pnine63.sh
+out: claude/ci-results-pilot-nine63-wind (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
