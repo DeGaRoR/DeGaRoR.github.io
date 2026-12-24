@@ -14,3 +14,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [28ff894f7cfd842feab8c9c676a31bd14df4ce1e] REAL-CANON 4/5 PETREL-LS: the Super Petrel V4.2 (the maker's LS drawings) - its garage rows and the tail's truss rules
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[f9818c3b2125079fa423e845f9e380b3051aced3] REAL-CANON 3/5 RUCKUS pieces: NOSE-DECK, the rod boom's profile in the join, the Solo 103 and Back-Country cards
+running 'bash' '/tmp/reds-bis/step.sh'

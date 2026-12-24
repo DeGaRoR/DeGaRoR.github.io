@@ -14,3 +14,4 @@ eef9df526 exit 0 | 2026-11-09 ELEC-SYSTEMS READY: the cable-run harness applied 
 8ff791b38 exit 1 | 2026-11-13 REAL-CANON: REALBAND re-written for TAIL-RETRACT (the DC-3 moved, with its reason)
 b518653d3 exit 1 | 2026-11-12 REAL-CANON: merge claude/real-perennial (L40a) under the stack - the canon layer re-writes its REALBAND basel
 533ff10ee exit 0 | 2026-11-12 REAL-CANON 2/5 STRUT-OPTIONS: the lift strut's section (profiled / round tube) and its jury strut
+28ff894f7 exit 1 | 2026-11-12 REAL-CANON 4/5 PETREL-LS: the Super Petrel V4.2 (the maker's LS drawings) - its garage rows and the tail's tr
