@@ -1,1 +1,208 @@
-RUNNING deform-cubcapsize
+DONE cub_powder landing run m (neutral | back stick), P = 9.bullS=2,9.vP=12,10.bullS=0: P: 20.5 CAPSIZED | 24.8 CAPSIZED ; P,9.tyreBull=0: 20.7 CAPSIZED | 25.2 CAPSIZED ; P,9.bullS=0: 51.1 CAPSIZED | 88.3 not capsized ; P,9.bullS=0,9.tyreBull=0: 52.2 CAPSIZED | 92.4 not capsized
+cub_packed (all four S identical): 167.5 | 154.3, not capsized.
+tree cddb9e18a4cfc9c52a354294925a6d0c51668b86, HEAD checked, built (uncommitted); 4 runs exit 0. LT lines print every 0.25 s, so a capsize run has only 6-8 LT lines: 'the last 16' prints all of them. Full logs: ci/deform-cubcapsize/out/l_1..4.log.
+
+######## S 9.bullS=2,9.vP=12,10.bullS=0 | case cub_powder: run 20.5 m, capsized true, 6 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder t 0.02 V 17.9 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 10612 softZ 16.5
+  LT cub_powder t 0.27 V 16.3 d 4.5 pitch 1.1 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.5/-6.5/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 16.0 d 8.6 pitch -9.2 roll -0.2 | load N 2021/2030/0 | sink cm 0.6/0.7/0.0 | skiPitch deg -1.0/-1.0/-0.2 | softF 606 softZ 1.0
+  LT cub_powder t 0.77 V 14.7 d 12.4 pitch -19.0 roll -0.0 | load N 2984/2965/0 | sink cm 3.2/3.2/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2186 softZ 3.2
+  LT cub_powder t 1.02 V 13.3 d 15.9 pitch -33.4 roll 0.2 | load N 3812/3564/0 | sink cm 3.8/3.7/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1947 softZ 3.9
+  LT cub_powder t 1.27 V 9.7 d 18.9 pitch -54.9 roll 0.5 | load N 0/0/0 | sink cm 3.7/3.4/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 965 softZ 3.7
+######## S 9.bullS=2,9.vP=12,10.bullS=0 | case cub_powder_back: run 24.8 m, capsized true, 8 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder_back t 0.02 V 17.9 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 10607 softZ 16.5
+  LT cub_powder_back t 0.27 V 16.3 d 4.5 pitch 2.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.6/-6.6/-4.6 | softF 0 softZ 0.0
+  LT cub_powder_back t 0.52 V 15.8 d 8.5 pitch -5.4 roll -0.2 | load N 1888/1902/0 | sink cm 0.6/0.7/0.0 | skiPitch deg -1.1/-1.1/-0.2 | softF 577 softZ 0.9
+  LT cub_powder_back t 0.77 V 14.5 d 12.3 pitch -10.7 roll -0.1 | load N 2441/2465/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2011 softZ 2.9
+  LT cub_powder_back t 1.02 V 13.2 d 15.8 pitch -16.7 roll 0.0 | load N 3096/2978/0 | sink cm 3.2/3.2/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1838 softZ 3.3
+  LT cub_powder_back t 1.27 V 11.9 d 18.9 pitch -25.6 roll 0.1 | load N 3358/3159/0 | sink cm 4.0/3.9/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 1778 softZ 4.1
+  LT cub_powder_back t 1.52 V 10.5 d 21.7 pitch -40.5 roll 0.2 | load N 3260/3020/0 | sink cm 4.7/4.5/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 1493 softZ 4.8
+  LT cub_powder_back t 1.77 V 6.6 d 23.9 pitch -59.3 roll 0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0 | case cub_packed: run 167.5 m, capsized false, 96 LT lines
+######## S 9.bullS=2,9.vP=12,10.bullS=0 | case cub_packed_back: run 154.3 m, capsized false, 92 LT lines
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0 | case cub_powder: run 20.7 m, capsized true, 6 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder t 0.02 V 18.0 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 9807 softZ 16.5
+  LT cub_powder t 0.27 V 16.4 d 4.5 pitch 1.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.5/-6.5/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 16.1 d 8.6 pitch -9.0 roll -0.2 | load N 1777/1817/0 | sink cm 0.5/0.6/0.0 | skiPitch deg -1.0/-1.0/-0.2 | softF 534 softZ 0.9
+  LT cub_powder t 0.77 V 14.8 d 12.4 pitch -18.7 roll -0.0 | load N 3017/3003/0 | sink cm 3.2/3.3/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2215 softZ 3.3
+  LT cub_powder t 1.02 V 13.3 d 16.0 pitch -32.9 roll 0.2 | load N 3798/3560/0 | sink cm 3.8/3.7/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1949 softZ 3.8
+  LT cub_powder t 1.27 V 9.9 d 19.0 pitch -54.3 roll 0.5 | load N 0/0/0 | sink cm 3.8/3.5/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 1043 softZ 3.8
+-- the FIRST 12 LT lines:
+  LT cub_powder t 0.02 V 18.0 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 9807 softZ 16.5
+  LT cub_powder t 0.27 V 16.4 d 4.5 pitch 1.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.5/-6.5/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 16.1 d 8.6 pitch -9.0 roll -0.2 | load N 1777/1817/0 | sink cm 0.5/0.6/0.0 | skiPitch deg -1.0/-1.0/-0.2 | softF 534 softZ 0.9
+  LT cub_powder t 0.77 V 14.8 d 12.4 pitch -18.7 roll -0.0 | load N 3017/3003/0 | sink cm 3.2/3.3/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2215 softZ 3.3
+  LT cub_powder t 1.02 V 13.3 d 16.0 pitch -32.9 roll 0.2 | load N 3798/3560/0 | sink cm 3.8/3.7/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1949 softZ 3.8
+  LT cub_powder t 1.27 V 9.9 d 19.0 pitch -54.3 roll 0.5 | load N 0/0/0 | sink cm 3.8/3.5/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 1043 softZ 3.8
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0 | case cub_powder_back: run 25.2 m, capsized true, 8 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder_back t 0.02 V 18.0 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 9803 softZ 16.5
+  LT cub_powder_back t 0.27 V 16.3 d 4.5 pitch 2.3 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.6/-6.6/-4.6 | softF 0 softZ 0.0
+  LT cub_powder_back t 0.52 V 15.9 d 8.5 pitch -5.2 roll -0.2 | load N 1643/1670/0 | sink cm 0.4/0.5/0.0 | skiPitch deg -1.1/-1.1/-0.2 | softF 492 softZ 0.8
+  LT cub_powder_back t 0.77 V 14.6 d 12.4 pitch -10.3 roll -0.1 | load N 2458/2484/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2036 softZ 2.9
+  LT cub_powder_back t 1.02 V 13.3 d 15.9 pitch -16.1 roll 0.0 | load N 3057/2947/0 | sink cm 3.2/3.1/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1831 softZ 3.2
+  LT cub_powder_back t 1.27 V 12.0 d 19.0 pitch -24.6 roll 0.1 | load N 3313/3123/0 | sink cm 4.0/3.9/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 1790 softZ 4.0
+  LT cub_powder_back t 1.52 V 10.6 d 21.8 pitch -38.8 roll 0.2 | load N 3345/3102/0 | sink cm 4.7/4.5/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 1528 softZ 4.7
+  LT cub_powder_back t 1.77 V 6.6 d 24.1 pitch -57.7 roll 0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 0 softZ 0.0
+-- the FIRST 12 LT lines:
+  LT cub_powder_back t 0.02 V 18.0 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 9803 softZ 16.5
+  LT cub_powder_back t 0.27 V 16.3 d 4.5 pitch 2.3 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -6.6/-6.6/-4.6 | softF 0 softZ 0.0
+  LT cub_powder_back t 0.52 V 15.9 d 8.5 pitch -5.2 roll -0.2 | load N 1643/1670/0 | sink cm 0.4/0.5/0.0 | skiPitch deg -1.1/-1.1/-0.2 | softF 492 softZ 0.8
+  LT cub_powder_back t 0.77 V 14.6 d 12.4 pitch -10.3 roll -0.1 | load N 2458/2484/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 1.3/1.3/1.6 | softF 2036 softZ 2.9
+  LT cub_powder_back t 1.02 V 13.3 d 15.9 pitch -16.1 roll 0.0 | load N 3057/2947/0 | sink cm 3.2/3.1/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 1831 softZ 3.2
+  LT cub_powder_back t 1.27 V 12.0 d 19.0 pitch -24.6 roll 0.1 | load N 3313/3123/0 | sink cm 4.0/3.9/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 1790 softZ 4.0
+  LT cub_powder_back t 1.52 V 10.6 d 21.8 pitch -38.8 roll 0.2 | load N 3345/3102/0 | sink cm 4.7/4.5/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 1528 softZ 4.7
+  LT cub_powder_back t 1.77 V 6.6 d 24.1 pitch -57.7 roll 0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0 | case cub_packed: run 167.5 m, capsized false, 96 LT lines
+-- the FIRST 12 LT lines:
+  LT cub_packed t 0.02 V 18.3 d 0.3 pitch 10.5 roll -0.0 | load N 2641/2692/644 | sink cm 0.0/0.0/0.6 | skiPitch deg -10.5/-10.5/-10.5 | softF 114 softZ 0.6
+  LT cub_packed t 0.27 V 17.6 d 4.8 pitch 7.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -4.6/-4.6/-3.8 | softF 0 softZ 0.0
+  LT cub_packed t 0.52 V 17.2 d 9.1 pitch 1.1 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.2/-0.2/0.1 | softF 0 softZ 0.0
+  LT cub_packed t 0.77 V 16.9 d 13.4 pitch -5.2 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.6/1.6/1.8 | softF 0 softZ 0.0
+  LT cub_packed t 1.02 V 16.6 d 17.6 pitch -8.8 roll -0.1 | load N 1585/1689/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.4/2.4/2.5 | softF 0 softZ 0.0
+  LT cub_packed t 1.27 V 16.3 d 21.7 pitch -8.8 roll 0.0 | load N 3130/3081/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.8/2.8/2.8 | softF 0 softZ 0.0
+  LT cub_packed t 1.52 V 16.0 d 25.7 pitch -6.0 roll -0.0 | load N 1387/1379/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 0 softZ 0.0
+  LT cub_packed t 1.77 V 15.7 d 29.7 pitch -1.6 roll -0.0 | load N 1410/1435/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.8/2.8/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.02 V 15.4 d 33.6 pitch 3.4 roll -0.0 | load N 1078/1108/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 0.5/0.5/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.27 V 15.1 d 37.4 pitch 7.1 roll -0.0 | load N 756/789/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -3.0/-3.0/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.52 V 14.7 d 41.2 pitch 8.4 roll -0.0 | load N 786/820/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.77 V 14.3 d 44.8 pitch 7.7 roll -0.0 | load N 944/979/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.2/-7.2/3.0 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0 | case cub_packed_back: run 154.3 m, capsized false, 92 LT lines
+-- the FIRST 12 LT lines:
+  LT cub_packed_back t 0.02 V 18.3 d 0.3 pitch 10.5 roll -0.0 | load N 2641/2692/644 | sink cm 0.0/0.0/0.6 | skiPitch deg -10.5/-10.5/-10.5 | softF 114 softZ 0.6
+  LT cub_packed_back t 0.27 V 17.6 d 4.8 pitch 8.8 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -4.6/-4.6/-3.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 0.52 V 17.1 d 9.1 pitch 6.1 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.2/-0.2/0.1 | softF 0 softZ 0.0
+  LT cub_packed_back t 0.77 V 16.6 d 13.3 pitch 3.4 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.6/1.6/1.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.02 V 16.3 d 17.4 pitch 1.4 roll -0.3 | load N 4260/2524/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.2/2.2/2.5 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.27 V 15.8 d 21.4 pitch 3.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 0.7/0.4/2.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.52 V 15.5 d 25.4 pitch 6.6 roll -0.0 | load N 1823/1885/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.5/-0.6/2.9 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.77 V 15.0 d 29.2 pitch 10.9 roll -0.0 | load N 299/312/1627 | sink cm 0.0/0.0/0.1 | skiPitch deg -2.9/-4.9/1.5 | softF 3 softZ 0.1
+  LT cub_packed_back t 2.02 V 14.6 d 32.9 pitch 8.8 roll -0.0 | load N 605/651/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.0/-7.8/-0.0 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.27 V 14.2 d 36.5 pitch 7.2 roll -0.0 | load N 1104/1160/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.5/-7.8/1.7 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.52 V 13.8 d 40.0 pitch 7.3 roll -0.0 | load N 1110/1164/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.3/-7.4/2.5 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.77 V 13.5 d 43.4 pitch 9.3 roll -0.0 | load N 1018/1067/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.8/-7.9/2.8 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0 | case cub_powder: run 51.1 m, capsized true, 15 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder t 0.02 V 18.2 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 2402 softZ 16.5
+  LT cub_powder t 0.27 V 17.4 d 4.7 pitch 5.1 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 17.0 d 9.0 pitch -2.1 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.8/-0.8/-0.2 | softF 0 softZ 0.0
+  LT cub_powder t 0.77 V 16.8 d 13.3 pitch -8.5 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.4/1.4/1.6 | softF 0 softZ 0.6
+  LT cub_powder t 1.02 V 16.1 d 17.4 pitch -12.7 roll -0.1 | load N 2320/2409/0 | sink cm 3.0/3.1/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 96 softZ 3.1
+  LT cub_powder t 1.27 V 15.7 d 21.3 pitch -14.8 roll 0.0 | load N 3101/3023/0 | sink cm 2.5/2.5/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 58 softZ 2.6
+  LT cub_powder t 1.52 V 15.2 d 25.2 pitch -16.0 roll 0.0 | load N 2852/2751/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 81 softZ 2.9
+  LT cub_powder t 1.77 V 14.7 d 28.9 pitch -16.9 roll 0.0 | load N 3118/3030/0 | sink cm 3.0/3.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 86 softZ 3.1
+  LT cub_powder t 2.02 V 14.1 d 32.5 pitch -18.0 roll 0.0 | load N 3103/3035/0 | sink cm 3.2/3.2/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 96 softZ 3.2
+  LT cub_powder t 2.27 V 13.6 d 36.0 pitch -19.6 roll 0.0 | load N 3233/3178/0 | sink cm 3.4/3.4/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 107 softZ 3.4
+  LT cub_powder t 2.52 V 13.1 d 39.3 pitch -22.4 roll 0.0 | load N 3353/3307/0 | sink cm 3.7/3.6/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 121 softZ 3.7
+  LT cub_powder t 2.77 V 12.5 d 42.5 pitch -27.8 roll 0.0 | load N 3725/3668/0 | sink cm 4.1/4.1/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 152 softZ 4.1
+  LT cub_powder t 3.02 V 11.7 d 45.6 pitch -37.5 roll 0.1 | load N 3513/3424/0 | sink cm 4.4/4.4/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 169 softZ 4.5
+  LT cub_powder t 3.27 V 9.1 d 48.3 pitch -51.9 roll 0.2 | load N 0/0/0 | sink cm 3.8/3.7/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 84 softZ 3.8
+  LT cub_powder t 3.52 V 6.4 d 50.2 pitch -62.2 roll 0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0 | case cub_powder_back: run 88.3 m, capsized false, 39 LT lines
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0 | case cub_packed: run 167.5 m, capsized false, 96 LT lines
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0 | case cub_packed_back: run 154.3 m, capsized false, 92 LT lines
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0 | case cub_powder: run 52.2 m, capsized true, 16 LT lines
+-- the LAST 16 LT lines (before the capsize):
+  LT cub_powder t 0.02 V 18.2 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 1483 softZ 16.5
+  LT cub_powder t 0.27 V 17.5 d 4.7 pitch 5.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 17.1 d 9.1 pitch -2.0 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.8/-0.8/-0.2 | softF 0 softZ 0.0
+  LT cub_powder t 0.77 V 16.8 d 13.3 pitch -8.3 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.4/1.4/1.6 | softF 0 softZ 0.2
+  LT cub_powder t 1.02 V 16.2 d 17.4 pitch -12.6 roll -0.1 | load N 2653/2749/0 | sink cm 3.2/3.2/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 106 softZ 3.2
+  LT cub_powder t 1.27 V 15.7 d 21.4 pitch -14.8 roll 0.0 | load N 3010/2933/0 | sink cm 2.4/2.4/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 54 softZ 2.5
+  LT cub_powder t 1.52 V 15.2 d 25.3 pitch -15.9 roll 0.0 | load N 2864/2768/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 81 softZ 2.9
+  LT cub_powder t 1.77 V 14.7 d 29.0 pitch -16.7 roll 0.0 | load N 3094/3009/0 | sink cm 3.0/3.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 84 softZ 3.0
+  LT cub_powder t 2.02 V 14.2 d 32.6 pitch -17.6 roll 0.0 | load N 3077/3009/0 | sink cm 3.2/3.1/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 94 softZ 3.2
+  LT cub_powder t 2.27 V 13.7 d 36.1 pitch -19.0 roll 0.0 | load N 3194/3141/0 | sink cm 3.4/3.3/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 104 softZ 3.4
+  LT cub_powder t 2.52 V 13.2 d 39.5 pitch -21.3 roll 0.0 | load N 3291/3248/0 | sink cm 3.6/3.6/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 117 softZ 3.6
+  LT cub_powder t 2.77 V 12.6 d 42.7 pitch -25.7 roll 0.0 | load N 3620/3571/0 | sink cm 4.0/3.9/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 142 softZ 4.0
+  LT cub_powder t 3.02 V 11.9 d 45.8 pitch -33.9 roll 0.0 | load N 3605/3532/0 | sink cm 4.4/4.4/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 169 softZ 4.4
+  LT cub_powder t 3.27 V 10.5 d 48.6 pitch -47.4 roll 0.1 | load N 2964/2840/0 | sink cm 4.6/4.5/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 166 softZ 4.6
+  LT cub_powder t 3.52 V 7.1 d 50.8 pitch -59.3 roll 0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 0 softZ 0.0
+  LT cub_powder t 3.77 V 4.8 d 52.2 pitch -69.3 roll 0.6 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 0 softZ 0.0
+-- the FIRST 12 LT lines:
+  LT cub_powder t 0.02 V 18.2 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 1483 softZ 16.5
+  LT cub_powder t 0.27 V 17.5 d 4.7 pitch 5.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/-4.6 | softF 0 softZ 0.0
+  LT cub_powder t 0.52 V 17.1 d 9.1 pitch -2.0 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.8/-0.8/-0.2 | softF 0 softZ 0.0
+  LT cub_powder t 0.77 V 16.8 d 13.3 pitch -8.3 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.4/1.4/1.6 | softF 0 softZ 0.2
+  LT cub_powder t 1.02 V 16.2 d 17.4 pitch -12.6 roll -0.1 | load N 2653/2749/0 | sink cm 3.2/3.2/0.0 | skiPitch deg 2.3/2.3/2.4 | softF 106 softZ 3.2
+  LT cub_powder t 1.27 V 15.7 d 21.4 pitch -14.8 roll 0.0 | load N 3010/2933/0 | sink cm 2.4/2.4/0.0 | skiPitch deg 2.7/2.7/2.8 | softF 54 softZ 2.5
+  LT cub_powder t 1.52 V 15.2 d 25.3 pitch -15.9 roll 0.0 | load N 2864/2768/0 | sink cm 2.9/2.9/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 81 softZ 2.9
+  LT cub_powder t 1.77 V 14.7 d 29.0 pitch -16.7 roll 0.0 | load N 3094/3009/0 | sink cm 3.0/3.0/0.0 | skiPitch deg 2.9/2.9/3.0 | softF 84 softZ 3.0
+  LT cub_powder t 2.02 V 14.2 d 32.6 pitch -17.6 roll 0.0 | load N 3077/3009/0 | sink cm 3.2/3.1/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 94 softZ 3.2
+  LT cub_powder t 2.27 V 13.7 d 36.1 pitch -19.0 roll 0.0 | load N 3194/3141/0 | sink cm 3.4/3.3/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 104 softZ 3.4
+  LT cub_powder t 2.52 V 13.2 d 39.5 pitch -21.3 roll 0.0 | load N 3291/3248/0 | sink cm 3.6/3.6/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 117 softZ 3.6
+  LT cub_powder t 2.77 V 12.6 d 42.7 pitch -25.7 roll 0.0 | load N 3620/3571/0 | sink cm 4.0/3.9/0.0 | skiPitch deg 3.0/3.0/3.0 | softF 142 softZ 4.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0 | case cub_powder_back: run 92.4 m, capsized false, 41 LT lines
+-- the FIRST 12 LT lines:
+  LT cub_powder_back t 0.02 V 18.2 d 0.3 pitch 11.2 roll -0.1 | load N 2631/2685/661 | sink cm 7.5/7.6/16.7 | skiPitch deg -11.3/-11.3/-11.3 | softF 1482 softZ 16.5
+  LT cub_powder_back t 0.27 V 17.4 d 4.7 pitch 6.4 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/-5.0 | softF 0 softZ 0.0
+  LT cub_powder_back t 0.52 V 16.9 d 9.0 pitch 2.3 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.8/-0.8/-0.4 | softF 0 softZ 0.0
+  LT cub_powder_back t 0.77 V 16.5 d 13.2 pitch -0.4 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.4/1.4/1.6 | softF 0 softZ 0.0
+  LT cub_powder_back t 1.02 V 16.0 d 17.3 pitch -0.9 roll -0.2 | load N 3601/3878/0 | sink cm 2.5/2.7/0.0 | skiPitch deg 1.6/1.6/2.4 | softF 69 softZ 2.8
+  LT cub_powder_back t 1.27 V 15.5 d 21.2 pitch 2.4 roll -0.1 | load N 660/693/0 | sink cm 1.2/1.3/0.0 | skiPitch deg 0.3/0.3/2.7 | softF 9 softZ 1.3
+  LT cub_powder_back t 1.52 V 15.1 d 25.1 pitch 7.3 roll -0.0 | load N 826/861/0 | sink cm 1.5/1.5/0.0 | skiPitch deg -2.7/-2.7/2.9 | softF 14 softZ 1.5
+  LT cub_powder_back t 1.77 V 14.6 d 28.8 pitch 11.2 roll -0.1 | load N 665/707/1078 | sink cm 1.1/1.2/6.4 | skiPitch deg -6.9/-6.9/-1.1 | softF 42 softZ 6.7
+  LT cub_powder_back t 2.02 V 14.2 d 32.4 pitch 10.1 roll -0.0 | load N 813/836/0 | sink cm 1.3/1.4/0.0 | skiPitch deg -9.0/-9.0/-3.9 | softF 10 softZ 1.4
+  LT cub_powder_back t 2.27 V 13.7 d 35.9 pitch 9.4 roll -0.0 | load N 1014/1041/0 | sink cm 1.6/1.6/0.0 | skiPitch deg -9.4/-9.4/0.1 | softF 15 softZ 1.6
+  LT cub_powder_back t 2.52 V 13.3 d 39.2 pitch 9.7 roll -0.0 | load N 1097/1136/0 | sink cm 1.7/1.8/0.0 | skiPitch deg -9.5/-9.5/1.8 | softF 19 softZ 1.8
+  LT cub_powder_back t 2.77 V 12.9 d 42.5 pitch 10.6 roll -0.0 | load N 1136/1180/214 | sink cm 1.9/1.9/3.0 | skiPitch deg -9.9/-9.9/-2.5 | softF 26 softZ 3.1
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0 | case cub_packed: run 167.5 m, capsized false, 96 LT lines
+-- the FIRST 12 LT lines:
+  LT cub_packed t 0.02 V 18.3 d 0.3 pitch 10.5 roll -0.0 | load N 2641/2692/644 | sink cm 0.0/0.0/0.6 | skiPitch deg -10.5/-10.5/-10.5 | softF 114 softZ 0.6
+  LT cub_packed t 0.27 V 17.6 d 4.8 pitch 7.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -4.6/-4.6/-3.8 | softF 0 softZ 0.0
+  LT cub_packed t 0.52 V 17.2 d 9.1 pitch 1.1 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.2/-0.2/0.1 | softF 0 softZ 0.0
+  LT cub_packed t 0.77 V 16.9 d 13.4 pitch -5.2 roll -0.3 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.6/1.6/1.8 | softF 0 softZ 0.0
+  LT cub_packed t 1.02 V 16.6 d 17.6 pitch -8.8 roll -0.1 | load N 1585/1689/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.4/2.4/2.5 | softF 0 softZ 0.0
+  LT cub_packed t 1.27 V 16.3 d 21.7 pitch -8.8 roll 0.0 | load N 3130/3081/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.8/2.8/2.8 | softF 0 softZ 0.0
+  LT cub_packed t 1.52 V 16.0 d 25.7 pitch -6.0 roll -0.0 | load N 1387/1379/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.9/2.9/2.9 | softF 0 softZ 0.0
+  LT cub_packed t 1.77 V 15.7 d 29.7 pitch -1.6 roll -0.0 | load N 1410/1435/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.8/2.8/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.02 V 15.4 d 33.6 pitch 3.4 roll -0.0 | load N 1078/1108/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 0.5/0.5/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.27 V 15.1 d 37.4 pitch 7.1 roll -0.0 | load N 756/789/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -3.0/-3.0/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.52 V 14.7 d 41.2 pitch 8.4 roll -0.0 | load N 786/820/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -5.9/-5.9/3.0 | softF 0 softZ 0.0
+  LT cub_packed t 2.77 V 14.3 d 44.8 pitch 7.7 roll -0.0 | load N 944/979/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.2/-7.2/3.0 | softF 0 softZ 0.0
+######## S 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0 | case cub_packed_back: run 154.3 m, capsized false, 92 LT lines
+-- the FIRST 12 LT lines:
+  LT cub_packed_back t 0.02 V 18.3 d 0.3 pitch 10.5 roll -0.0 | load N 2641/2692/644 | sink cm 0.0/0.0/0.6 | skiPitch deg -10.5/-10.5/-10.5 | softF 114 softZ 0.6
+  LT cub_packed_back t 0.27 V 17.6 d 4.8 pitch 8.8 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -4.6/-4.6/-3.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 0.52 V 17.1 d 9.1 pitch 6.1 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.2/-0.2/0.1 | softF 0 softZ 0.0
+  LT cub_packed_back t 0.77 V 16.6 d 13.3 pitch 3.4 roll -0.2 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 1.6/1.6/1.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.02 V 16.3 d 17.4 pitch 1.4 roll -0.3 | load N 4260/2524/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 2.2/2.2/2.5 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.27 V 15.8 d 21.4 pitch 3.2 roll -0.1 | load N 0/0/0 | sink cm 0.0/0.0/0.0 | skiPitch deg 0.7/0.4/2.8 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.52 V 15.5 d 25.4 pitch 6.6 roll -0.0 | load N 1823/1885/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -0.5/-0.6/2.9 | softF 0 softZ 0.0
+  LT cub_packed_back t 1.77 V 15.0 d 29.2 pitch 10.9 roll -0.0 | load N 299/312/1627 | sink cm 0.0/0.0/0.1 | skiPitch deg -2.9/-4.9/1.5 | softF 3 softZ 0.1
+  LT cub_packed_back t 2.02 V 14.6 d 32.9 pitch 8.8 roll -0.0 | load N 605/651/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.0/-7.8/-0.0 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.27 V 14.2 d 36.5 pitch 7.2 roll -0.0 | load N 1104/1160/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.5/-7.8/1.7 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.52 V 13.8 d 40.0 pitch 7.3 roll -0.0 | load N 1110/1164/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.3/-7.4/2.5 | softF 0 softZ 0.0
+  LT cub_packed_back t 2.77 V 13.5 d 43.4 pitch 9.3 roll -0.0 | load N 1018/1067/0 | sink cm 0.0/0.0/0.0 | skiPitch deg -7.8/-7.9/2.8 | softF 0 softZ 0.0
+
+######## table l_1: --set 9.bullS=2,9.vP=12,10.bullS=0
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 20.5 | 1.5 | 8.164 (0.832) | 0.12 | 18.3->14.6: 4.721; 14.6->9.2: 11.154 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 24.8 | 1.9 | 6.757 (0.689) | 0.12 | 18.3->14.6: 4.928; 14.6->9.2: 6.32 | 0 | true |
+| cub_packed | 609 | 18.31 | 167.5 | 23.8 | 1 (0.102) | 0.04 | 18.3->14.6: 1.435; 14.6->9.2: 1.125; 9.2->3.7: 0.624 | 0.4 | false |
+| cub_packed_back | 609 | 18.31 | 154.3 | 22.8 | 1.087 (0.111) | 0.04 | 18.3->14.6: 1.841; 14.6->9.2: 1.191; 9.2->3.7: 0.629 | 0.4 | false |
+######## table l_2: --set 9.bullS=2,9.vP=12,10.bullS=0,9.tyreBull=0
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 20.7 | 1.5 | 8.116 (0.827) | 0.12 | 18.3->14.6: 4.648; 14.6->9.2: 11.05 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 25.2 | 1.9 | 6.65 (0.678) | 0.12 | 18.3->14.6: 4.839; 14.6->9.2: 6.171 | 0 | true |
+| cub_packed | 609 | 18.31 | 167.5 | 23.8 | 1 (0.102) | 0.04 | 18.3->14.6: 1.435; 14.6->9.2: 1.125; 9.2->3.7: 0.624 | 0.4 | false |
+| cub_packed_back | 609 | 18.31 | 154.3 | 22.8 | 1.087 (0.111) | 0.04 | 18.3->14.6: 1.841; 14.6->9.2: 1.191; 9.2->3.7: 0.629 | 0.4 | false |
+######## table l_3: --set 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 51.1 | 3.7 | 3.278 (0.334) | 0.12 | 18.3->14.6: 2.067; 14.6->9.2: 3.72 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 88.3 | 9.6 | 1.899 (0.194) | 0.12 | 18.3->14.6: 2.114; 14.6->9.2: 1.792; 9.2->3.7: 1.734 | 12.9 | false |
+| cub_packed | 609 | 18.31 | 167.5 | 23.8 | 1 (0.102) | 0.04 | 18.3->14.6: 1.435; 14.6->9.2: 1.125; 9.2->3.7: 0.624 | 0.4 | false |
+| cub_packed_back | 609 | 18.31 | 154.3 | 22.8 | 1.087 (0.111) | 0.04 | 18.3->14.6: 1.841; 14.6->9.2: 1.191; 9.2->3.7: 0.629 | 0.4 | false |
+######## table l_4: --set 9.bullS=2,9.vP=12,10.bullS=0,9.bullS=0,9.tyreBull=0
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| cub_powder | 609 | 18.31 | 52.2 | 3.8 | 3.209 (0.327) | 0.12 | 18.3->14.6: 2.034; 14.6->9.2: 3.725 | 0 | true |
+| cub_powder_back | 609 | 18.31 | 92.4 | 10.2 | 1.813 (0.185) | 0.12 | 18.3->14.6: 2.072; 14.6->9.2: 1.694; 9.2->3.7: 1.631 | 13.1 | false |
+| cub_packed | 609 | 18.31 | 167.5 | 23.8 | 1 (0.102) | 0.04 | 18.3->14.6: 1.435; 14.6->9.2: 1.125; 9.2->3.7: 0.624 | 0.4 | false |
+| cub_packed_back | 609 | 18.31 | 154.3 | 22.8 | 1.087 (0.111) | 0.04 | 18.3->14.6: 1.841; 14.6->9.2: 1.191; 9.2->3.7: 0.629 | 0.4 | false |
