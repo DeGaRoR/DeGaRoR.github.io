@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 11 revisions left to test after this (roughly 4 steps)
 [8ff791b38e79dd92beb80558d60b3934a5f7419f] REAL-CANON: REALBAND re-written for TAIL-RETRACT (the DC-3 moved, with its reason)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[b518653d3428041dfb0582e0ad2034e46b9f0e4e] REAL-CANON: merge claude/real-perennial (L40a) under the stack - the canon layer re-writes its REALBAND baseline
+running 'bash' '/tmp/reds-bis/step.sh'
