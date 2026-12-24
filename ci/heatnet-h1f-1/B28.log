@@ -1,0 +1,71 @@
+### B28 2026-12-24T03:45:54Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=CREWSEATS,CREWSYM,ENGINE,ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCH,BENCHREPORT,CGBAND,AIDS
+[run_gates] 1/12 jobs done · running CREWSEATS 30 s, BENCH 0 s
+[run_gates] 1/12 jobs done · running CREWSEATS 60 s, BENCH 30 s
+=== CREWSEATS ===
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (61 s)
+GATE CREWSEATS: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+[run_gates] 7/12 jobs done · running AIDS 29 s, FLOATKIT 15 s
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== BENCHREPORT ===
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== CGBAND ===
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+[run_gates] 11/12 jobs done · running AIDS 59 s
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+
+──────── summary ────────
+CREWSEATS PASS    60.7 s
+CREWSYM   PASS    29.6 s
+ENGINE    PASS     0.8 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.3 s
+STARTER   PASS     1.2 s
+FLOATKIT  PASS    33.4 s
+SAVE      PASS     1.2 s
+BENCH     PASS    41.2 s
+BENCHREPORT PASS     0.1 s
+CGBAND    PASS     2.0 s
+AIDS      PASS    62.6 s
+total            233.2 s
+wall             123.3 s  (jobs 2)
+
+BATTERY: PASS
+### B28 END 2026-12-24T03:47:58Z rc=0
