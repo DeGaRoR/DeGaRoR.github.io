@@ -1,0 +1,5 @@
+job fc-prof-1 (A0 Integration for * Perf Lead, urgent); nproc 4; is-shallow false; start 2026-12-24T16:13:46Z
+per arm: git worktree add (detached) at the SHA; into E and D: tools/_ring_ab.js and tools/_cpuprof_top.js copied from f3ef1baacd (untracked, never committed); from flyDiy/: node tools/build.js (uncommitted); then the arm's command; for E/D/H node tools/_cpuprof_top.js <profile> 40 render_world and <profile> 25 28c_biomes
+the .cpuprofile files stay on WORKER-4 in /workspace/fc-prof-1-profiles (not pushed)
+skichain-1 z's _skis_ardent.js --trace (pid 31137) is PAUSED (SIGSTOP) for this whole job so each arm runs alone on the machine, then resumed (SIGCONT)
+paused pid 31137 at 2026-12-24T16:13:46Z
