@@ -1,4 +1,4 @@
-RUNNING planes-geargap-1: 13 cards so far
+RUNNING planes-geargap-1: 27 cards so far
 
 == every card (half tanks as loaded from both specs; gear.x read straight from the two specs):
 n    | name                           | list         | gear.x raw -> loaded      | HALF TANKS  raw: mainX cgX cg-mains twShare | loaded: mainX cgX cg-mains twShare | NOT ON WHEELS (raw / loaded corners)
@@ -15,12 +15,59 @@ n    | name                           | list         | gear.x raw -> loaded     
 53   | Ruckus Solo 103                | reproduction |   -0.016 -> -0.016   d +0.000 | -0.154 0.682 0.835 0.201                   | -0.156 0.657 0.813 0.196             | - / - 
 54   | Ruckus Back-Country            | reproduction |   -0.016 -> -0.016   d +0.000 | -0.154 0.621 0.775 0.186                   | -0.154 0.602 0.756 0.182             | - / - 
 61   | Electric trainer               | reproduction |    1.293 -> 0.820    d -0.473 | 1.321 0.724 -0.596 0.404                   | 0.833 0.610 -0.224 0.159             | - / - 
+85   | Archaeopteryx-alike            | reproduction |        ? -> 1.837           | 1.189 0.866 -0.323 0.237                   | 1.828 1.310 -0.518 0.351             | - / - 
+97   | LS4-alike                      | reproduction |        ? -> 1.504           | 1.020 1.576 0.556 0.152                    | 1.523 1.736 0.213 0.048              | - / - 
+6    | Twin busher floats 4b          | original     |    1.651 -> 1.651    d +0.000 | ? 1.755 ? ?                                | ? 1.777 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+13   | STOL Cub                       | original     |    0.326 -> 0.326    d +0.000 | 0.248 0.910 0.663 0.126                    | 0.248 0.911 0.663 0.126              | - / - 
+17   | ugly bi                        | original     |    0.305 -> 0.305    d +0.000 | 0.273 0.805 0.532 0.127                    | 0.273 0.805 0.532 0.127              | - / - 
+18   | mosquito                       | original     |    0.268 -> 0.268    d +0.000 | 0.275 0.447 0.172 0.036                    | 0.496 -0.113 -0.609 -0.285           | solo · reserves,full cabin · reserves / half tanks as loaded,solo · reserves,full cabin · reserves 
+21   | pusherLight                    | original     |    1.507 -> 1.507    d +0.000 | 1.526 1.231 -0.295 0.177                   | 1.535 1.211 -0.325 0.194             | - / - 
+22   | twinBoomFail                   | original     |    1.554 -> 1.554    d +0.000 | 1.593 1.000 -0.594 0.402                   | 1.585 0.945 -0.639 0.433             | - / - 
+23   | B-ITES                         | original     |    1.314 -> 1.314    d +0.000 | 1.326 0.700 -0.627 0.507                   | 1.317 0.533 -0.784 0.635             | - / - 
+27   | Ultralight twin on floats      | original     |    0.086 -> 0.086    d +0.000 | ? 0.952 ? ?                                | ? 0.947 ? ?                          | half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+26   | Client Cub                     | story        |    0.375 -> 0.375    d +0.000 | 0.299 0.791 0.492 0.095                    | 0.294 0.801 0.507 0.098              | - / - 
+57   | PC-6 Turbo Porter              | wip          |        ? -> 0.073           | 0.217 1.019 0.802 0.138                    | -0.015 1.263 1.278 0.172             | - / - 
+58   | PC-6 on Wiplines               | wip          |        ? -> ?               | 0.217 1.019 0.802 0.138                    | 0.507 0.723 0.216 -0.048             | - / half tanks as loaded,solo · full fuel,solo · reserves,full cabin · full fuel,full cabin · reserves 
+102  | Beaver                         | original     |    0.834 -> 0.834    d +0.000 | 0.854 1.575 0.721 0.116                    | 0.856 1.580 0.724 0.116              | - / - 
 
 == gear.x moved at load by more than 2 cm (1):
   61 Electric trainer: gear.x 1.293 -> 0.820 (-0.473 m)
 
-== NOT ON ITS WHEELS at any corner (loaded) (1 cards):
+== NOT ON ITS WHEELS at any corner (loaded) (5 cards):
   25 PA-18 on floats: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  6 Twin busher floats 4b: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  18 mosquito: half tanks as loaded, solo · reserves, full cabin · reserves
+  27 Ultralight twin on floats: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
+  58 PC-6 on Wiplines: half tanks as loaded, solo · full fuel, solo · reserves, full cabin · full fuel, full cabin · reserves
 
-== twShare outside 0.05-0.30 (loaded), every corner (0 rows):
-  none
+== twShare outside 0.05-0.30 (loaded), every corner (30 rows):
+  85 Archaeopteryx-alike | half tanks as loaded: twShare 0.351
+  85 Archaeopteryx-alike | solo · full fuel: twShare 0.351
+  85 Archaeopteryx-alike | solo · reserves: twShare 0.351
+  85 Archaeopteryx-alike | full cabin · full fuel: twShare 0.351
+  85 Archaeopteryx-alike | full cabin · reserves: twShare 0.351
+  97 LS4-alike | half tanks as loaded: twShare 0.048
+  97 LS4-alike | solo · full fuel: twShare 0.048
+  97 LS4-alike | solo · reserves: twShare 0.048
+  97 LS4-alike | full cabin · full fuel: twShare 0.048
+  97 LS4-alike | full cabin · reserves: twShare 0.048
+  18 mosquito | half tanks as loaded: twShare -0.285
+  18 mosquito | solo · full fuel: twShare 0.044
+  18 mosquito | solo · reserves: twShare -0.257
+  18 mosquito | full cabin · full fuel: twShare 0.044
+  18 mosquito | full cabin · reserves: twShare -0.257
+  22 twinBoomFail | half tanks as loaded: twShare 0.433
+  22 twinBoomFail | solo · full fuel: twShare 0.433
+  22 twinBoomFail | solo · reserves: twShare 0.433
+  22 twinBoomFail | full cabin · full fuel: twShare 0.433
+  22 twinBoomFail | full cabin · reserves: twShare 0.433
+  23 B-ITES | half tanks as loaded: twShare 0.635
+  23 B-ITES | solo · full fuel: twShare 0.642
+  23 B-ITES | solo · reserves: twShare 0.630
+  23 B-ITES | full cabin · full fuel: twShare 0.635
+  23 B-ITES | full cabin · reserves: twShare 0.624
+  58 PC-6 on Wiplines | half tanks as loaded: twShare -0.048
+  58 PC-6 on Wiplines | solo · full fuel: twShare -0.085
+  58 PC-6 on Wiplines | solo · reserves: twShare -0.036
+  58 PC-6 on Wiplines | full cabin · full fuel: twShare -0.129
+  58 PC-6 on Wiplines | full cabin · reserves: twShare -0.122
