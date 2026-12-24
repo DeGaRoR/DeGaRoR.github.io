@@ -1,7 +1,7 @@
 RUNNING openfus1-gates-b-oomretry2: batch 1 of 4 since 2026-12-24T07:34:21Z
-CABINFAR (not run yet)
+CABINFAR PASS
 ROUNDTRIP (not run yet)
 PATCHWORKER (not run yet)
 COMPSTEPS (not run yet)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 4
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 3 of 4
