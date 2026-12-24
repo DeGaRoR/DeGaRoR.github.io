@@ -1,0 +1,132 @@
+===== card_L09.log df5e50ba969b87d2500f7e4d505e6557bae449c3 2026-12-24T03:07:48Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATSCLASSIC,ROLLANIM,QSPARITY,LIVERY10,IMPHOLD,CARDS,HULLOVER,STRIPSURF,TUTORLOCK
+[run_gates] 5/9 jobs done · running ROLLANIM 30 s, STRIPSURF 7 s
+=== STRIPSURF ===
+(14.8 s)
+GATE STRIPSURF: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+[run_gates] 8/9 jobs done · running QSPARITY 14 s
+=== QSPARITY ===
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+  ok   quickshot measured the PC-6 at the table's level (133 / 175)
+  ok   the same frame: spinner tip z 5.7837 / 5.7837, thrust line y -0.3735 / -0.3735
+  ok   175 key measurements read by both agree to half their tolerance (largest: strut.at 0.0120, line.side.top.nose.cowl fore.offset 0.0000, line.side.top.nose.cowl fore.worst 0.0000)
+  ok   the same score: quickshot 133 / 175, the table 133 / 175
+  ok   quickshot --sheet wrote the stacked projection (307 KB)
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== IMPHOLD ===
+ok   1 a forced EMPTY bake: hidden from its copy, still hidden on the verdict (uniform -1, diameter 0), the retry scheduled at 2 s, a tree event  [pending true, verdict retry, uniform -1, diameter 0, scheduled 2000, log tree: impostor layer 3 EMPTY (drawn 0.00 %, mean byte 0.0): hidden, retry 1 in 2 s]
+ok   1 the scheduled retry bakes the layer again  [1 rebake(s)]
+ok   2 a forced BLACK bake: hidden, the retry scheduled  [verdict retry, uniform -1, diameter 0]
+ok   3 four failed retries (2 / 4 / 8 / 16 s), then the layer STAYS hidden and nothing more is scheduled - never black cards  [retry,retry,retry,retry,hidden; {"held":1,"retries":4,"gaveUp":1}]
+ok   3 the retries' delays are BAKE-RETRY's 2 / 4 / 8 / 16 s  [2000/4000/8000/16000]
+ok   4 good after a retry: shown (the uniform back to its layer, the diameter restored), logged  [verdict shown, uniform 7, diameter 14]
+ok   4 a good first bake: shown, no retry, no log  [verdict shown]
+ok   5 no read-back (or a failed one): shown as before  [verdict unknown]
+ok   6 retry off (FLYDIY_BAKE_RETRY = false): no retry, the layer STAYS hidden  [verdict hidden]
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== TUTORLOCK ===
+ok   0 the checkpoint's fixed values: the one job, the wallet, day 3 08:00 AKDT, the world seed
+  ok   1 the checkpoint applies to a story career
+  ok   1 the story is open, every beat done
+  ok   1 the one job done (Tools from the hill)  ([{"id":"field.02","at":0,"pay":1800}])
+  ok   1 its provider's reputation and arc, no other
+  ok   1 the wallet, the day and the seed fixed  (12000 {"date":"2026-07-17","utc":57600})
+  ok   1 the starter alone in the fleet (the client's Cub went back)
+  ok   1 no pilots, no routes
+  ok   1 the wallet's difference is one ledger line
+  ok   2 two tutorials played differently give the same checkpoint (but what is the player's own)
+  ok   2 a checkpoint of a checkpoint is itself
+  ok   3 Skip at New career = the checkpoint a flown tutorial reaches
+  ok   4 the differences: one step per changed setting, the name skipped  ([{"path":"gear.suspension","from":"bungee","to":"oleo"},{"path":"wings.0.span","from":10.7,"to":11.2}])
+  ok   4 each step checked on the live spec: none done on the start, all on the target
+  ok   4 a file against itself: no step
+  ok   5 the lock's pieces in 79_story.js
+  ok   6 the welcome offers "New career, no tutorial" (the skip flag set)
+  ok   6 a skipped career is born on the checkpoint (storySkip), without the opening
+  ok   6 the menu offers "Skip the tutorial" in the garage while on the rails: two presses, then the checkpoint
+  ok   7 the builds' rows and files are TUTORIAL-CUBS' (5 upgrade rows, 4 float rows)  (5+4)
+  ok   7 T3: every row open on its start file, done on its target  (false,false,false,false,false / true,true,true,true,true)
+  ok   7 T3: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 T7: every row open on its start file, done on its target  (false,false,false,false / true,true,true,true)
+  ok   7 T7: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 the client's Cub arrives as file 1 exactly (only the slot name, which the diff skips)
+  ok   7 the tutor: one waiting step per row (T3 5, T7 4); T3's goal is the build, certified
+  ok   7 at T3 the parts are handed in; the list open on file 1, ticked on file 2
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+
+──────── summary ────────
+STRIPSURF PASS    15.0 s
+ROLLANIM  PASS    46.5 s
+CARDS     PASS     2.1 s
+LIVERY10  PASS     4.8 s
+QSPARITY  PASS    20.3 s
+HULLOVER  PASS     1.1 s
+IMPHOLD   PASS     0.0 s
+FLOATSCLASSIC PASS    15.0 s
+TUTORLOCK PASS     0.7 s
+total            105.5 s
+wall              66.8 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-24T03:08:55Z
