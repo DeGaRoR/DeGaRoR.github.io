@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-24T06:49:30Z (UTC)
+- updated: 2026-12-24T07:16:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: heatnet-h1f-1-b B39 HERE; planes-t1-gates on 7f/7e; heatnet-h1f-1 first half on 7c
-- last progress: 06:49Z rtfix1 DONE
+- last progress: 07:16Z planes-brutusreds-3 DONE 8/8
 - queue: 
 
 ## With helpers / alongside
@@ -87,6 +87,7 @@
 - planes-archsm-a1 (* Planes; HERE 00:30Z-01:33Z): DONE ARCHETYPES P FAIL (4) vs B FAIL (3): P-only = the new margin row on the Archaeopteryx-alike (SM -13.2 %); P selftest FAIL (1) MISSED 'a declared span the clamp bites'; probe winner only C wgDx 0 (+9.5 %), still rejected-takeoff; out claude/ci-results-planes-archsm-a1
 - rset2 (* World · airfields, WS-579; HERE 04:59Z-05:00Z): DONE ROADLOD FAIL (5) (8k, 10b, 11a, 11c, 11d); out claude/ci-results-rset2
 - rtfix1 (* World · airfields; HERE 06:18Z-06:49Z, alone, cap raised): DONE ROUNDTRIP FAIL (4) (first 40 frames link 3/0/0; the world not at rest at the stand; each twice), HOUSEWORKER PASS; out claude/ci-results-rtfix1
+- planes-brutusreds-3 (* Planes; HERE 07:09Z-07:16Z): DONE 8/8 PASS (ANGLEDLEG, COWL, JOINPARITY, PARTS, ENERGY, CARDDRAG, GAMEPREM, COMMITHYGIENE, run directly); out claude/ci-results-planes-brutusreds-3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
