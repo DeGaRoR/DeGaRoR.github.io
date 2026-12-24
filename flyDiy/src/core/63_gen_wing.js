@@ -1287,30 +1287,51 @@ function genWingInto(def, out) {
       }
       // FENCES: a chordwise plate over the upper skin at each fence station,
       // h tall at the nose easing to a third of it at 75 % chord, wrapped
-      // a little round the leading edge
+      // a little round the leading edge.
+      // FENCE GEOMETRY (the user, 24 Dec, on the Twin Otter v2: "They are too thin, and they tend to have clipping/shading
+      // issues. Ensure they get proper geometry"): A CLOSED PLATE. It was two open faces 3 mm apart with their base ON the
+      // upper skin (a seam coplanar with nothing but standing on it: the skin and the plate's foot fought) and no edge at
+      // all. Now: the plate is THICK (0.35 % of the local chord, 5 to 10 mm - 7 mm on the Twin Otter's 2 m chord), its foot
+      // SUNK into the wing along the skin's own normal (half the thickness, 3 mm at least: nothing of it lies on the skin),
+      // and RIMMED on every edge the eye can reach - the top, the trailing edge, the front down round the nose and the wrap's
+      // foot - each rim quad on its own vertices, so the faces stay flat and the edges crisp (no normal smoothed across the
+      // plate's edge). The foot's rim is inside the wing and is not drawn. Only the mesh moved: the stations
+      // (genStolFences), the mass and price (61_gen_frame K.fence) and the drag (62_gen_aero) read none of this
       if (ST && ST.fences) {
         const CTk = CTL;
         for (const zf of genStolFences(ST, semiK, PP.zRoot, aStart, CTk.aileron.span)) {
           if (zf < zIn || zf > zOut) continue;
-          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3);
+          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3), c = F.f.chord;
+          const T2 = 0.5 * Math.max(0.005, Math.min(0.010, 0.0035 * c)), sink = Math.max(0.003, T2) / c;   // (sink in chords)
           const xs = []; for (let i = 0; i <= n; i++) xs.push(0.75 * (1 - CORE_MATH.cos(Math.PI * i / n)) / 2);
-          for (const off of [-0.0015, 0.0015]) {
-            const lo = [], hi = [];
-            const lw = E.lo(0.03), lwP = F.at(lw[0], lw[1]);
-            for (const x of xs) {
-              const u = E.up(Math.max(0.0005, x)), base = F.at(u[0], u[1]);
-              const h = H * F.f.chord * (1 - 0.66 * x / 0.75);
-              lo.push(skin.v(B([base[0], base[1], base[2] + off]), x, genUVPanel(spanV(zf)), inf));
-              const top = genV3.add(base, genV3.mul(F.up, h));
-              hi.push(skin.v(B([top[0], top[1], top[2] + off]), x, genUVPanel(spanV(zf)), inf));
-            }
-            // the wrap: from the lower skin forward of the nose up to the plate's front
-            const w0 = skin.v(B([lwP[0] - 0.02 * F.ch[0] * F.f.chord, lwP[1], lwP[2] + off]), 0, genUVPanel(spanV(zf)), inf);
+          // the outline in the section's own (x, y) in chords: the foot on the upper contour pushed in along its normal, the
+          // top over the UNSUNK contour by h, the wrap's foot ahead of the lower skin at 3 % (as before)
+          const ups = xs.map(x => E.up(Math.max(0.0005, x)));
+          const foot = ups.map((u, i) => { const a = ups[Math.max(0, i - 1)], b = ups[Math.min(n, i + 1)];
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L; if (ny < 0) { nx = -nx; ny = -ny; }
+            return [u[0] - nx * sink, u[1] - ny * sink]; });
+          const top = ups.map((u, i) => [u[0], u[1] + H * (1 - 0.66 * xs[i] / 0.75)]);
+          const lw = E.lo(0.03), wrap = [lw[0] - 0.02 * Math.abs(F.ch[0]), lw[1]];   // (2 % chord ahead, as the old x shift)
+          const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
+          const V = (q, dz, x) => skin.v(P3(q, dz), Math.max(0, Math.min(1, x)), genUVPanel(spanV(zf)), inf);
+          // the two faces: each its own vertices, the strip foot->top and the wrap's triangle
+          for (const off of [-T2, T2]) {
+            const lo = foot.map((q, i) => V(q, off, xs[i])), hi = top.map((q, i) => V(q, off, xs[i])), w0 = V(wrap, off, 0);
             const fw = (off > 0) !== flip;
             if (fw) skin.tri(w0, lo[0], hi[0]); else skin.tri(w0, hi[0], lo[0]);
             for (let i = 0; i < n; i++)
               if (fw) skin.quad(lo[i], lo[i + 1], hi[i + 1], hi[i]); else skin.quad(lo[i], hi[i], hi[i + 1], lo[i + 1]);
           }
+          // the rim: the outline walked the way the + face's front side walks it (top forward, down the front to the wrap's
+          // foot, the foot of the trailing edge up) - each quad the other way round, on its own four vertices
+          const loop = [];
+          for (let i = n; i >= 0; i--) loop.push([top[i], xs[i]]);
+          loop.push([wrap, 0], [foot[0], xs[0]]);
+          const rim = (p, q) => {
+            const pP = V(p[0], T2, p[1]), qP = V(q[0], T2, q[1]), pM = V(p[0], -T2, p[1]), qM = V(q[0], -T2, q[1]);
+            if (!flip) skin.quad(qP, pP, pM, qM); else skin.quad(pP, qP, qM, pM); };
+          for (let i = 0; i + 1 < loop.length; i++) rim(loop[i], loop[i + 1]);
+          rim([foot[n], xs[n]], [top[n], xs[n]]);   // the trailing edge, foot to top
         }
       }
       // THE ENDPLATE: a flat plate at the tip, `plate` tip chords tall

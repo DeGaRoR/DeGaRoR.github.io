@@ -567,6 +567,18 @@ console.log('4. THE DRAWING');
   const def2 = buildA('savannah', s => { W0(s).stol = { fences: 2 }; });
   const want = C.genStolFences(def2.spec.wings[0].stol, def2.spec.geom.semi, def2.parts.zRoot, (1 - def2.spec.controls.aileron.span) * def2.spec.geom.semi, def2.spec.controls.aileron.span);
   ok(want.length === 2 && want.every(z => fz.some(q => Math.abs(q - z) < 0.03)), `two fences a side, drawn at the strips' stations (${want.map(z => z.toFixed(2)).join(', ')} m)`);
+  // FENCE GEOMETRY (the user, 24 Dec: "too thin ... clipping/shading issues ... Ensure they get proper geometry"): each fence
+  // a CLOSED plate - two faces of 2 x 13 + 1 vertices each (the foot, the top, the wrap's foot) a thickness apart (0.35 % of
+  // the chord, 5 to 10 mm: each face vertex and its twin on the other face), and a rim of 15 quads on vertices of their
+  // own (no normal smoothed across the plate's edge): 114 vertices a fence
+  {
+    const ad = added(f2), per = 2 * 27 + 4 * 15;
+    const groups = want.flatMap(z => [1, -1].map(sg => ad.filter(p => Math.sign(p[2]) === sg && Math.abs(Math.abs(p[2]) - z) < 0.04)));
+    const th = groups.map(g => g.length === per ? Math.min(...g.slice(0, 27).map((p, k) => Math.hypot(...p.map((x, j) => x - g[k + 27][j])))) : 0);
+    const thMax = groups.map(g => g.length === per ? Math.max(...g.slice(0, 27).map((p, k) => Math.hypot(...p.map((x, j) => x - g[k + 27][j])))) : 0);
+    ok(groups.length === 4 && groups.every(g => g.length === per) && th.every((t, i) => t >= 0.005 - 1e-5 && thMax[i] <= 0.010 + 1e-5 && thMax[i] - t < 1e-5),
+       `...each a closed plate: ${groups.map(g => g.length).join('/')} vertices (${per} a fence, a rim on its own), ${th.map(t => (t * 1000).toFixed(1)).join('/')} mm thick`);
+  }
   const e = geo(buildA('savannah', s => { W0(s).tip = 'endplate'; }));
   const ex = added(e);
   ok(ex.length && Math.min(...ex.map(p => Math.abs(p[2]))) > semi - 0.01, 'the endplate stands at the tip, outboard of the skin');
