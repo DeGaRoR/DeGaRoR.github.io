@@ -1,0 +1,1596 @@
+===== CARD LINE 1/10 2026-12-23T23:55:41Z: run_gates_long --only=DMGHULL,GEN,GARAGEIDS,DMGWALL,IMPSHARE,GLIDE,DMGCLUSTERS,DMGPLOUGH,ENGUNITS
+[run_gates] 0/16 jobs done · running DMGHULL 30 s
+[run_gates] 0/16 jobs done · running DMGHULL 60 s
+[run_gates] 0/16 jobs done · running DMGHULL 90 s
+[run_gates] 0/16 jobs done · running DMGHULL 120 s
+[run_gates] 0/16 jobs done · running DMGHULL 150 s
+[run_gates] 0/16 jobs done · running DMGHULL 180 s
+[run_gates] 0/16 jobs done · running DMGHULL 210 s
+[run_gates] 0/16 jobs done · running DMGHULL 240 s
+[run_gates] 1/16 jobs done · running DMGWALL 23 s
+[run_gates] 1/16 jobs done · running DMGWALL 53 s
+[run_gates] 1/16 jobs done · running DMGWALL 83 s
+[run_gates] 1/16 jobs done · running DMGWALL 113 s
+[run_gates] 1/16 jobs done · running DMGWALL 143 s
+[run_gates] 1/16 jobs done · running DMGWALL 173 s
+[run_gates] 1/16 jobs done · running DMGWALL 203 s
+[run_gates] 1/16 jobs done · running DMGWALL 233 s
+[run_gates] 1/16 jobs done · running DMGWALL 263 s
+[run_gates] 1/16 jobs done · running DMGWALL 293 s
+[run_gates] 1/16 jobs done · running DMGWALL 323 s
+[run_gates] 1/16 jobs done · running DMGWALL 353 s
+[run_gates] 1/16 jobs done · running DMGWALL 383 s
+[run_gates] 1/16 jobs done · running DMGWALL 413 s
+[run_gates] 1/16 jobs done · running DMGWALL 443 s
+[run_gates] 1/16 jobs done · running DMGWALL 473 s
+[run_gates] 1/16 jobs done · running DMGWALL 503 s
+[run_gates] 1/16 jobs done · running DMGWALL 533 s
+[run_gates] 2/16 jobs done · running IMPSHARE 8 s, ENGUNITS 8 s
+[run_gates] 2/16 jobs done · running IMPSHARE 38 s, ENGUNITS 38 s
+[run_gates] 2/16 jobs done · running IMPSHARE 68 s, ENGUNITS 68 s
+[run_gates] 2/16 jobs done · running IMPSHARE 98 s, ENGUNITS 98 s
+[run_gates] 2/16 jobs done · running IMPSHARE 128 s, ENGUNITS 128 s
+[run_gates] 2/16 jobs done · running IMPSHARE 158 s, ENGUNITS 158 s
+[run_gates] 2/16 jobs done · running IMPSHARE 188 s, ENGUNITS 188 s
+[run_gates] 2/16 jobs done · running IMPSHARE 218 s, ENGUNITS 218 s
+[run_gates] 2/16 jobs done · running IMPSHARE 248 s, ENGUNITS 248 s
+[run_gates] 2/16 jobs done · running IMPSHARE 278 s, ENGUNITS 278 s
+[run_gates] 2/16 jobs done · running IMPSHARE 308 s, ENGUNITS 308 s
+[run_gates] 2/16 jobs done · running IMPSHARE 338 s, ENGUNITS 338 s
+[run_gates] 2/16 jobs done · running IMPSHARE 368 s, ENGUNITS 368 s
+[run_gates] 2/16 jobs done · running IMPSHARE 398 s, ENGUNITS 398 s
+[run_gates] 3/16 jobs done · running ENGUNITS 428 s, GARAGEIDS/0 11 s
+[run_gates] 3/16 jobs done · running ENGUNITS 458 s, GARAGEIDS/0 41 s
+[run_gates] 3/16 jobs done · running ENGUNITS 488 s, GARAGEIDS/0 71 s
+[run_gates] 3/16 jobs done · running ENGUNITS 518 s, GARAGEIDS/0 101 s
+[run_gates] 3/16 jobs done · running ENGUNITS 548 s, GARAGEIDS/0 131 s
+[run_gates] 3/16 jobs done · running ENGUNITS 578 s, GARAGEIDS/0 161 s
+[run_gates] 3/16 jobs done · running ENGUNITS 608 s, GARAGEIDS/0 191 s
+[run_gates] 3/16 jobs done · running ENGUNITS 638 s, GARAGEIDS/0 221 s
+[run_gates] 3/16 jobs done · running ENGUNITS 668 s, GARAGEIDS/0 251 s
+[run_gates] 3/16 jobs done · running ENGUNITS 698 s, GARAGEIDS/0 281 s
+[run_gates] 3/16 jobs done · running ENGUNITS 728 s, GARAGEIDS/0 311 s
+[run_gates] 3/16 jobs done · running ENGUNITS 758 s, GARAGEIDS/0 341 s
+[run_gates] 3/16 jobs done · running ENGUNITS 788 s, GARAGEIDS/0 371 s
+[run_gates] 3/16 jobs done · running ENGUNITS 818 s, GARAGEIDS/0 401 s
+[run_gates] 3/16 jobs done · running ENGUNITS 848 s, GARAGEIDS/0 431 s
+[run_gates] 3/16 jobs done · running ENGUNITS 878 s, GARAGEIDS/0 461 s
+[run_gates] 3/16 jobs done · running ENGUNITS 908 s, GARAGEIDS/0 491 s
+[run_gates] 3/16 jobs done · running ENGUNITS 938 s, GARAGEIDS/0 521 s
+[run_gates] 3/16 jobs done · running ENGUNITS 968 s, GARAGEIDS/0 551 s
+[run_gates] 3/16 jobs done · running ENGUNITS 998 s, GARAGEIDS/0 581 s
+[run_gates] 3/16 jobs done · running ENGUNITS 1028 s, GARAGEIDS/0 611 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 641 s, GARAGEIDS/1 15 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 672 s, GARAGEIDS/1 45 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 702 s, GARAGEIDS/1 75 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 732 s, GARAGEIDS/1 106 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 762 s, GARAGEIDS/1 136 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 792 s, GARAGEIDS/1 166 s
+[run_gates] 4/16 jobs done · running GARAGEIDS/0 822 s, GARAGEIDS/1 196 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 226 s, GEN/0 16 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 256 s, GEN/0 46 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 286 s, GEN/0 76 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 316 s, GEN/0 106 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 346 s, GEN/0 136 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 376 s, GEN/0 166 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 406 s, GEN/0 197 s
+[run_gates] 5/16 jobs done · running GARAGEIDS/1 436 s, GEN/0 227 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 466 s, GEN/1 6 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 496 s, GEN/1 36 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 526 s, GEN/1 66 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 556 s, GEN/1 96 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 586 s, GEN/1 126 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 616 s, GEN/1 156 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 646 s, GEN/1 186 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 676 s, GEN/1 216 s
+[run_gates] 6/16 jobs done · running GARAGEIDS/1 706 s, GEN/1 247 s
+[run_gates] 7/16 jobs done · running GARAGEIDS/1 736 s, GEN/2 0 s
+[run_gates] 7/16 jobs done · running GARAGEIDS/1 766 s, GEN/2 30 s
+[run_gates] 7/16 jobs done · running GARAGEIDS/1 796 s, GEN/2 60 s
+[run_gates] 7/16 jobs done · running GARAGEIDS/1 826 s, GEN/2 90 s
+[run_gates] 8/16 jobs done · running GEN/2 120 s, GEN/3 12 s
+[run_gates] 8/16 jobs done · running GEN/2 150 s, GEN/3 42 s
+[run_gates] 8/16 jobs done · running GEN/2 181 s, GEN/3 72 s
+[run_gates] 8/16 jobs done · running GEN/2 211 s, GEN/3 102 s
+[run_gates] 8/16 jobs done · running GEN/2 241 s, GEN/3 132 s
+[run_gates] 9/16 jobs done · running GEN/3 162 s, GLIDE/0 5 s
+[run_gates] 9/16 jobs done · running GEN/3 192 s, GLIDE/0 35 s
+[run_gates] 9/16 jobs done · running GEN/3 222 s, GLIDE/0 65 s
+[run_gates] 9/16 jobs done · running GEN/3 252 s, GLIDE/0 95 s
+=== GEN ===
+--- shard 0/4 (250.3 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 450 seating x engine cases, case covered in all, cylinders out in 177 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp  121.6 kg -> all-up   520 kg, nose-over  21.2°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp   56.6 kg -> all-up   428 kg, nose-over  19.8°, gear   5%, stands
+  rotax912_warp           80 hp   52.7 kg -> all-up   424 kg, nose-over  19.7°, gear   5%, stands
+  rotax912is_warp         99 hp   59.2 kg -> all-up   434 kg, nose-over  19.9°, gear   5%, stands
+  o200_eprops            100 hp   86.2 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          122 hp     83 kg -> all-up   466 kg, nose-over  20.6°, gear   3%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    120 kg -> all-up   517 kg, nose-over  21.3°, gear   3%, stands
+  rotax912uls_3blade      99 hp   53.9 kg -> all-up   427 kg, nose-over  19.8°, gear   5%, stands
+  c85_wood                85 hp   82.1 kg -> all-up   463 kg, nose-over  20.5°, gear   4%, stands
+  c90_wood                95 hp   85.3 kg -> all-up   468 kg, nose-over  20.5°, gear   4%, stands
+  o235_mccauley          118 hp   98.9 kg -> all-up   486 kg, nose-over  20.7°, gear   3%, stands
+  o360_sensenich         180 hp  120.2 kg -> all-up   518 kg, nose-over  21.1°, gear   3%, stands
+  cc363i_catto           186 hp  109.8 kg -> all-up   506 kg, nose-over  21.1°, gear   3%, stands
+  aeio360_mt3            200 hp  136.5 kg -> all-up   540 kg, nose-over  21.3°, gear   2%, stands
+  io390_hartzell         211 hp  139.3 kg -> all-up   544 kg, nose-over  21.4°, gear   3%, stands
+  io540ab_hartzell3      230 hp  159.7 kg -> all-up   573 kg, nose-over  21.5°, gear   3%, stands
+  io540d_hartzell3       260 hp  173.3 kg -> all-up   592 kg, nose-over  21.8°, gear   3%, stands
+  io540k_hartzell3       300 hp  199.1 kg -> all-up   628 kg, nose-over  22.1°, gear   3%, stands
+  aeio540_mt3            300 hp  202.3 kg -> all-up   631 kg, nose-over  22.0°, gear   3%, stands
+  aeio580_mt4            315 hp  202.3 kg -> all-up   631 kg, nose-over  21.9°, gear   3%, stands
+  io360c_mccauley        211 hp  135.2 kg -> all-up   540 kg, nose-over  21.2°, gear   2%, stands
+  ai14ra_us122           260 hp    197 kg -> all-up   634 kg, nose-over  28.7°, gear   3%, stands
+  asz62ir_aw4            967 hp  590.6 kg -> all-up  1190 kg, nose-over  32.4°, gear   4%, stands
+  scarab_wood            125 hp  132.4 kg -> all-up   534 kg, nose-over  22.5°, gear   3%, stands
+  superscarab165_wood    175 hp  154.7 kg -> all-up   568 kg, nose-over  24.5°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    108 kg -> all-up   501 kg, nose-over  20.9°, gear   3%, stands
+  o540_hartzell          235 hp  168.7 kg -> all-up   586 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp  194.6 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    259 kg -> all-up   709 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp   77.8 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  rotax916_carbon        157 hp   81.4 kg -> all-up   466 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon         86 hp   26.4 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         64 hp   17.9 kg -> all-up   369 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+  pt6a20_hartzell3       550 hp  129.7 kg -> all-up   569 kg, nose-over  22.4°, gear   2%, stands
+  pt6a135a_hartzell3     750 hp    157 kg -> all-up   610 kg, nose-over  21.1°, gear   2%, stands
+  pt6a140_hartzell3      868 hp    189 kg -> all-up   662 kg, nose-over  23.1°, gear   2%, stands
+  pt6a25c_hartzell3      750 hp    161 kg -> all-up   616 kg, nose-over  21.6°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | flies to CLIMB
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | flies to CLIMB
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  flies a circuit
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  SM  85.3% | test pilot: completed (vref-raised), 2 verdict(s)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | flies
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | land sink 0.47 z 0.0
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | land sink 1.09 z 0.3
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 0/4]:
+  pusher+tricycle    n 91 sub 74 rigid stands gear on the airframe
+  vtail+tricycle     n 58 sub 76 rigid stands gear on the airframe
+  vtail+floats       n 85 sub114 rigid stands gear on the airframe
+  wingTwin+gearFwd   n 94 sub 79 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.84 rollD 0.36 pitchP 1.56 pitchD 0.85 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET (3 m/s + gusts): bank p2p 1.05 deg · aileron 0.33 deg/s · elevator 0.58 deg/s
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 0/4: 8 of 30 heavy jobs
+--- shard 1/4 (276.1 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 450 seating x engine cases, case covered in all, cylinders out in 177 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp  121.6 kg -> all-up   520 kg, nose-over  21.2°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp   56.6 kg -> all-up   428 kg, nose-over  19.8°, gear   5%, stands
+  rotax912_warp           80 hp   52.7 kg -> all-up   424 kg, nose-over  19.7°, gear   5%, stands
+  rotax912is_warp         99 hp   59.2 kg -> all-up   434 kg, nose-over  19.9°, gear   5%, stands
+  o200_eprops            100 hp   86.2 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          122 hp     83 kg -> all-up   466 kg, nose-over  20.6°, gear   3%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    120 kg -> all-up   517 kg, nose-over  21.3°, gear   3%, stands
+  rotax912uls_3blade      99 hp   53.9 kg -> all-up   427 kg, nose-over  19.8°, gear   5%, stands
+  c85_wood                85 hp   82.1 kg -> all-up   463 kg, nose-over  20.5°, gear   4%, stands
+  c90_wood                95 hp   85.3 kg -> all-up   468 kg, nose-over  20.5°, gear   4%, stands
+  o235_mccauley          118 hp   98.9 kg -> all-up   486 kg, nose-over  20.7°, gear   3%, stands
+  o360_sensenich         180 hp  120.2 kg -> all-up   518 kg, nose-over  21.1°, gear   3%, stands
+  cc363i_catto           186 hp  109.8 kg -> all-up   506 kg, nose-over  21.1°, gear   3%, stands
+  aeio360_mt3            200 hp  136.5 kg -> all-up   540 kg, nose-over  21.3°, gear   2%, stands
+  io390_hartzell         211 hp  139.3 kg -> all-up   544 kg, nose-over  21.4°, gear   3%, stands
+  io540ab_hartzell3      230 hp  159.7 kg -> all-up   573 kg, nose-over  21.5°, gear   3%, stands
+  io540d_hartzell3       260 hp  173.3 kg -> all-up   592 kg, nose-over  21.8°, gear   3%, stands
+  io540k_hartzell3       300 hp  199.1 kg -> all-up   628 kg, nose-over  22.1°, gear   3%, stands
+  aeio540_mt3            300 hp  202.3 kg -> all-up   631 kg, nose-over  22.0°, gear   3%, stands
+  aeio580_mt4            315 hp  202.3 kg -> all-up   631 kg, nose-over  21.9°, gear   3%, stands
+  io360c_mccauley        211 hp  135.2 kg -> all-up   540 kg, nose-over  21.2°, gear   2%, stands
+  ai14ra_us122           260 hp    197 kg -> all-up   634 kg, nose-over  28.7°, gear   3%, stands
+  asz62ir_aw4            967 hp  590.6 kg -> all-up  1190 kg, nose-over  32.4°, gear   4%, stands
+  scarab_wood            125 hp  132.4 kg -> all-up   534 kg, nose-over  22.5°, gear   3%, stands
+  superscarab165_wood    175 hp  154.7 kg -> all-up   568 kg, nose-over  24.5°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    108 kg -> all-up   501 kg, nose-over  20.9°, gear   3%, stands
+  o540_hartzell          235 hp  168.7 kg -> all-up   586 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp  194.6 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    259 kg -> all-up   709 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp   77.8 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  rotax916_carbon        157 hp   81.4 kg -> all-up   466 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon         86 hp   26.4 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         64 hp   17.9 kg -> all-up   369 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+  pt6a20_hartzell3       550 hp  129.7 kg -> all-up   569 kg, nose-over  22.4°, gear   2%, stands
+  pt6a135a_hartzell3     750 hp    157 kg -> all-up   610 kg, nose-over  21.1°, gear   2%, stands
+  pt6a140_hartzell3      868 hp    189 kg -> all-up   662 kg, nose-over  23.1°, gear   2%, stands
+  pt6a25c_hartzell3      750 hp    161 kg -> all-up   616 kg, nose-over  21.6°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | flies to CLIMB
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | flies to CLIMB
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        flies a circuit
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | flies a circuit
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | land sink 0.62 z -0.1
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | land sink 0.60 z -0.3
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | land sink 1.13 z 0.2
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 1/4]:
+  wingTop+tricycle   n 91 sub 73 rigid stands gear on the airframe
+  twinBoom+floats    n148 sub116 rigid stands gear on the airframe
+  biplane+pusher     n165 sub 80 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.84 rollD 0.36 pitchP 1.56 pitchD 0.85 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+t=   0.0 -> ROLL V=0.0 alt=1.2 x=1 z=1.0
+t=  15.1 -> LIFTOFF V=25.5 alt=1.3 x=-201 z=0.4
+t=  23.0 -> CLIMB V=28.9 alt=17.3 x=-421 z=0.6
+t=  73.3 -> CROSSWIND V=27.3 alt=184.2 x=-1782 z=0.0
+t=  96.8 -> DOWNWIND V=26.8 alt=248.1 x=-2015 z=-500.7
+t= 230.2 -> BASE V=29.4 alt=178.5 x=1752 z=-718.1
+t= 255.5 -> FINAL V=26.1 alt=126.0 x=1978 z=-179.3
+t= 348.8 -> FLARE V=22.7 alt=5.9 x=-46 z=0.0
+t= 355.7 -> ROLLOUT V=21.3 alt=1.3 x=-198 z=-0.1
+t= 376.1 -> STOPPED V=0.4 alt=1.2 x=-425 z=-0.0
+TOUCHDOWN: sink=0.62 m/s x=-447 z=-0.1 V=77 km/h
+STOP: x=-425 z=0.0 rolloutPitchMin=8.8 strain ch=1.1% gr=7%
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+[stderr]
+SHARD 1/4: 8 of 30 heavy jobs
+--- shard 2/4 (265.4 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 450 seating x engine cases, case covered in all, cylinders out in 177 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp  121.6 kg -> all-up   520 kg, nose-over  21.2°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp   56.6 kg -> all-up   428 kg, nose-over  19.8°, gear   5%, stands
+  rotax912_warp           80 hp   52.7 kg -> all-up   424 kg, nose-over  19.7°, gear   5%, stands
+  rotax912is_warp         99 hp   59.2 kg -> all-up   434 kg, nose-over  19.9°, gear   5%, stands
+  o200_eprops            100 hp   86.2 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          122 hp     83 kg -> all-up   466 kg, nose-over  20.6°, gear   3%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    120 kg -> all-up   517 kg, nose-over  21.3°, gear   3%, stands
+  rotax912uls_3blade      99 hp   53.9 kg -> all-up   427 kg, nose-over  19.8°, gear   5%, stands
+  c85_wood                85 hp   82.1 kg -> all-up   463 kg, nose-over  20.5°, gear   4%, stands
+  c90_wood                95 hp   85.3 kg -> all-up   468 kg, nose-over  20.5°, gear   4%, stands
+  o235_mccauley          118 hp   98.9 kg -> all-up   486 kg, nose-over  20.7°, gear   3%, stands
+  o360_sensenich         180 hp  120.2 kg -> all-up   518 kg, nose-over  21.1°, gear   3%, stands
+  cc363i_catto           186 hp  109.8 kg -> all-up   506 kg, nose-over  21.1°, gear   3%, stands
+  aeio360_mt3            200 hp  136.5 kg -> all-up   540 kg, nose-over  21.3°, gear   2%, stands
+  io390_hartzell         211 hp  139.3 kg -> all-up   544 kg, nose-over  21.4°, gear   3%, stands
+  io540ab_hartzell3      230 hp  159.7 kg -> all-up   573 kg, nose-over  21.5°, gear   3%, stands
+  io540d_hartzell3       260 hp  173.3 kg -> all-up   592 kg, nose-over  21.8°, gear   3%, stands
+  io540k_hartzell3       300 hp  199.1 kg -> all-up   628 kg, nose-over  22.1°, gear   3%, stands
+  aeio540_mt3            300 hp  202.3 kg -> all-up   631 kg, nose-over  22.0°, gear   3%, stands
+  aeio580_mt4            315 hp  202.3 kg -> all-up   631 kg, nose-over  21.9°, gear   3%, stands
+  io360c_mccauley        211 hp  135.2 kg -> all-up   540 kg, nose-over  21.2°, gear   2%, stands
+  ai14ra_us122           260 hp    197 kg -> all-up   634 kg, nose-over  28.7°, gear   3%, stands
+  asz62ir_aw4            967 hp  590.6 kg -> all-up  1190 kg, nose-over  32.4°, gear   4%, stands
+  scarab_wood            125 hp  132.4 kg -> all-up   534 kg, nose-over  22.5°, gear   3%, stands
+  superscarab165_wood    175 hp  154.7 kg -> all-up   568 kg, nose-over  24.5°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    108 kg -> all-up   501 kg, nose-over  20.9°, gear   3%, stands
+  o540_hartzell          235 hp  168.7 kg -> all-up   586 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp  194.6 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    259 kg -> all-up   709 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp   77.8 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  rotax916_carbon        157 hp   81.4 kg -> all-up   466 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon         86 hp   26.4 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         64 hp   17.9 kg -> all-up   369 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+  pt6a20_hartzell3       550 hp  129.7 kg -> all-up   569 kg, nose-over  22.4°, gear   2%, stands
+  pt6a135a_hartzell3     750 hp    157 kg -> all-up   610 kg, nose-over  21.1°, gear   2%, stands
+  pt6a140_hartzell3      868 hp    189 kg -> all-up   662 kg, nose-over  23.1°, gear   2%, stands
+  pt6a25c_hartzell3      750 hp    161 kg -> all-up   616 kg, nose-over  21.6°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | flies to CLIMB
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | flies to ROLL
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | flies a circuit
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | flies
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | land sink 0.59 z -0.1
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | land sink 1.26 z 0.1
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | land sink 1.03 z 0.2
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 2/4]:
+  wingTwin+tricycle  n 94 sub 79 rigid stands gear on the airframe
+  biplane+tricycle   n169 sub 92 rigid stands gear on the airframe
+  pusher+gearFwd     n 91 sub 73 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.84 rollD 0.36 pitchP 1.56 pitchD 0.85 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 2/4: 7 of 30 heavy jobs
+--- shard 3/4 (270.1 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 450 seating x engine cases, case covered in all, cylinders out in 177 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp  121.6 kg -> all-up   520 kg, nose-over  21.2°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp   56.6 kg -> all-up   428 kg, nose-over  19.8°, gear   5%, stands
+  rotax912_warp           80 hp   52.7 kg -> all-up   424 kg, nose-over  19.7°, gear   5%, stands
+  rotax912is_warp         99 hp   59.2 kg -> all-up   434 kg, nose-over  19.9°, gear   5%, stands
+  o200_eprops            100 hp   86.2 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          122 hp     83 kg -> all-up   466 kg, nose-over  20.6°, gear   3%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    120 kg -> all-up   517 kg, nose-over  21.3°, gear   3%, stands
+  rotax912uls_3blade      99 hp   53.9 kg -> all-up   427 kg, nose-over  19.8°, gear   5%, stands
+  c85_wood                85 hp   82.1 kg -> all-up   463 kg, nose-over  20.5°, gear   4%, stands
+  c90_wood                95 hp   85.3 kg -> all-up   468 kg, nose-over  20.5°, gear   4%, stands
+  o235_mccauley          118 hp   98.9 kg -> all-up   486 kg, nose-over  20.7°, gear   3%, stands
+  o360_sensenich         180 hp  120.2 kg -> all-up   518 kg, nose-over  21.1°, gear   3%, stands
+  cc363i_catto           186 hp  109.8 kg -> all-up   506 kg, nose-over  21.1°, gear   3%, stands
+  aeio360_mt3            200 hp  136.5 kg -> all-up   540 kg, nose-over  21.3°, gear   2%, stands
+  io390_hartzell         211 hp  139.3 kg -> all-up   544 kg, nose-over  21.4°, gear   3%, stands
+  io540ab_hartzell3      230 hp  159.7 kg -> all-up   573 kg, nose-over  21.5°, gear   3%, stands
+  io540d_hartzell3       260 hp  173.3 kg -> all-up   592 kg, nose-over  21.8°, gear   3%, stands
+  io540k_hartzell3       300 hp  199.1 kg -> all-up   628 kg, nose-over  22.1°, gear   3%, stands
+  aeio540_mt3            300 hp  202.3 kg -> all-up   631 kg, nose-over  22.0°, gear   3%, stands
+  aeio580_mt4            315 hp  202.3 kg -> all-up   631 kg, nose-over  21.9°, gear   3%, stands
+  io360c_mccauley        211 hp  135.2 kg -> all-up   540 kg, nose-over  21.2°, gear   2%, stands
+  ai14ra_us122           260 hp    197 kg -> all-up   634 kg, nose-over  28.7°, gear   3%, stands
+  asz62ir_aw4            967 hp  590.6 kg -> all-up  1190 kg, nose-over  32.4°, gear   4%, stands
+  scarab_wood            125 hp  132.4 kg -> all-up   534 kg, nose-over  22.5°, gear   3%, stands
+  superscarab165_wood    175 hp  154.7 kg -> all-up   568 kg, nose-over  24.5°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    108 kg -> all-up   501 kg, nose-over  20.9°, gear   3%, stands
+  o540_hartzell          235 hp  168.7 kg -> all-up   586 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp  194.6 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    259 kg -> all-up   709 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp   77.8 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  rotax916_carbon        157 hp   81.4 kg -> all-up   466 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon         86 hp   26.4 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         64 hp   17.9 kg -> all-up   369 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+  pt6a20_hartzell3       550 hp  129.7 kg -> all-up   569 kg, nose-over  22.4°, gear   2%, stands
+  pt6a135a_hartzell3     750 hp    157 kg -> all-up   610 kg, nose-over  21.1°, gear   2%, stands
+  pt6a140_hartzell3      868 hp    189 kg -> all-up   662 kg, nose-over  23.1°, gear   2%, stands
+  pt6a25c_hartzell3      750 hp    161 kg -> all-up   616 kg, nose-over  21.6°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | flies to CROSSWIND
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% flies
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | flies a circuit
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | flies
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | land sink 1.22 z 0.2
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | land sink 0.66 z 0.1
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | land sink 1.05 z 0.7
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 3/4]:
+  twinBoom+tricycle  n121 sub102 rigid stands gear on the airframe
+  pusher+twinBoom    n118 sub103 rigid stands gear on the airframe
+  wingTop+gearFwd    n 91 sub 73 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.84 rollD 0.36 pitchP 1.56 pitchD 0.85 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 3/4: 7 of 30 heavy jobs
+[run_gates] 11/16 jobs done · running GLIDE/1 12 s, GLIDE/2 10 s
+[run_gates] 11/16 jobs done · running GLIDE/1 42 s, GLIDE/2 41 s
+[run_gates] 11/16 jobs done · running GLIDE/1 72 s, GLIDE/2 71 s
+[run_gates] 11/16 jobs done · running GLIDE/1 102 s, GLIDE/2 101 s
+[run_gates] 11/16 jobs done · running GLIDE/1 132 s, GLIDE/2 131 s
+[run_gates] 12/16 jobs done · running GLIDE/1 162 s, GLIDE/3 20 s
+[run_gates] 12/16 jobs done · running GLIDE/1 192 s, GLIDE/3 50 s
+[run_gates] 13/16 jobs done · running GLIDE/3 80 s
+[run_gates] 13/16 jobs done · running GLIDE/3 110 s
+[run_gates] 13/16 jobs done · running GLIDE/3 140 s
+[run_gates] 13/16 jobs done · running GLIDE/3 170 s
+[run_gates] 13/16 jobs done · running GLIDE/3 200 s
+[run_gates] 13/16 jobs done · running GLIDE/3 230 s
+=== GLIDE ===
+--- shard 0/4 (114.7 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 14: burn 267 m, downwind 188 m, base 103 m, final 70 m; landed on the runway 879 m in (366 past the aim), 1.1 m off the centreline, sink 0.55 m/s, 1107 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 82 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (209.8 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 16.7: burn 357 m, downwind 117 m, base 72 m, final 59 m; landed on the runway 934 m in (421 past the aim), 0.1 m off the centreline, sink 0.39 m/s, 1314 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 147 m; landed on the runway 106 m in (87 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (140.7 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.8: direct 663 m, final 113 m; landed on the runway 1906 m in (1393 past the aim), 1.3 m off the centreline, sink 0.52 m/s, 75 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 65 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (257.9 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 14.1: burn 208 m, downwind 171 m, base 106 m, final 71 m; landed on the runway 779 m in (407 past the aim), 1.1 m off the centreline, sink 0.50 m/s, 641 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 24: burn 341 m, downwind 147 m, base 71 m, final 55 m; landed on the runway 964 m in (450 past the aim), 9.1 m off the centreline, sink 0.36 m/s, 390 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 2 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 32 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 62 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 92 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 122 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 152 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 182 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 212 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 242 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 272 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 303 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 333 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 363 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 393 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 423 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 453 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 483 s
+[run_gates] 14/16 jobs done · running DMGCLUSTERS 513 s
+=== DMGCLUSTERS ===
+(514 s, 6 builds)
+Cub:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    1 clusters, each with its root cut: FIN root 6.68 / 20.29 / 11.71 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    FIN root: read 0.08 kN.m, the statics 0.08 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (FIN root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.038 (FIN root, twist; 0.06 of first yield)
+  ok    load test 5.7 g, the stab: 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    flown pull (TREECRASH's, from 42 m/s): 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s): 0.012 (FIN root, bend; 0.02 of first yield)
+  ok    drop at 10 ft/s: 0.016 (FIN root, bend; 0.02 of first yield)
+  ok    a circuit with the pilot: 0.018 (FIN root, bend; 0.03 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.001)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.85 s (6.68 kN.m bending, -10.35 torque; limits 6.68 / 20.29 / 11.71), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.20 m off; clusters now FIN:13
+Jodel:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 74.59 / 75.39 / 86.58 (its bay); SHELL station 52.21 / 52.77 / 60.60 (its bay); FIN root 0.76 / 3.01 / 1.74 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 4.02 kN.m, the statics 4.02 (52 nodes)
+  ok    SHELL station: read 1.74 kN.m, the statics 1.74 (44 nodes)
+  ok    FIN root: read 0.07 kN.m, the statics 0.07 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.401 (FIN root, bend; 0.46 of first yield)
+  ok    load test 5.7 g, the stab: 0.000 (FIN root, bend; 0.00 of first yield)
+  ok    flown pull (TREECRASH's, from 49 m/s): 0.167 (FIN root, bend; 0.19 of first yield)
+  ok    drop at FAR 23.473 (7.2 ft/s): 0.046 (FIN root, bend; 0.05 of first yield)
+  ok    drop at 10 ft/s: 0.064 (FIN root, bend; 0.07 of first yield)
+  ok    a circuit with the pilot: 0.102 (FIN root, twist; 0.12 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.010)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.93 s (0.76 kN.m bending, -1.07 torque; limits 0.76 / 3.01 / 1.74), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.15 m off; clusters now SHELL:22, FIN:13
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.78 s (52.21 kN.m bending, 9.48 torque; limits 52.21 / 52.77 / 60.60), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.00 m off; clusters now SHELL:12, FIN:17, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+metal Cessna:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 44.89 / 46.20 / 52.54 (its bay); SHELL station 31.42 / 32.34 / 36.78 (its bay); FIN root 4.96 / 24.64 / 14.23 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  --    SHELL root: the part is half the aeroplane
+  ok    SHELL station: read 3.01 kN.m, the statics 3.01 (53 nodes)
+  ok    FIN root: read 0.01 kN.m, the statics 0.01 (17 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.286 (FIN root, bend; 0.45 of first yield)
+  ok    load test 5.7 g, the stab: 0.004 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 69 m/s): 0.509 (SHELL root, bend; 0.51 of first yield)
+  ok    drop at FAR 23.473 (8.4 ft/s): 0.143 (SHELL root, bend; 0.14 of first yield)
+  ok    drop at 10 ft/s: 0.194 (SHELL root, bend; 0.19 of first yield)
+  ok    a circuit with the pilot: 0.113 (FIN root, bend; 0.18 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.063)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.02 s (31.43 kN.m bending, 3.61 torque; limits 31.42 / 32.34 / 36.78), 10 members broken (its bay, 0 others), the part rigid to 0.2 mm and 1.07 m off; clusters now SHELL:12, FIN:21, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+Cessna floats:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: SHELL root 67.21 / 59.63 / 71.95 (its bay); SHELL station 47.05 / 41.74 / 50.36 (its bay); FIN root 6.85 / 25.27 / 14.59 (fin:attach); FLTL root 2825.46 / 2901.96 / 256.85 (floatL:strut); FLTR root 2825.46 / 2901.96 / 256.85 (floatR:strut)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 7.85 kN.m, the statics 7.85 (51 nodes)
+  ok    SHELL station: read 2.68 kN.m, the statics 2.68 (43 nodes)
+  ok    FIN root: read 0.16 kN.m, the statics 0.16 (13 nodes)
+  ok    FLTL root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+  ok    FLTR root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.142 (FIN root, twist; 0.22 of first yield)
+  ok    load test 5.7 g, the stab: 0.001 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 64 m/s): 0.314 (SHELL root, bend; 0.31 of first yield)
+  ok    drop at FAR 23.473 (8.2 ft/s), onto the water: 0.195 (SHELL root, bend; 0.19 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.239 (SHELL root, bend; 0.24 of first yield)
+  ok    the 5 m/s level pancake on the water: 0.560 (SHELL root, bend; 0.56 of first yield)
+  ok    a circuit with the pilot (on the water): 0.100 (SHELL root, bend; 0.10 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.028)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.20 s (47.05 kN.m bending, 5.99 torque; limits 47.05 / 41.74 / 50.36), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.12 m off; clusters now SHELL:12, FIN:17, FLTL:15, FLTR:15, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 0.95 s (280.88 kN.m bending, -24.07 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.58 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 0.95 s (280.88 kN.m bending, 24.07 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.58 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (89 km/h, 5.0 m/s, 20 deg): the worst cut 0.622 (SHELL root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - finite
+  REPORT  the float nose-in at its own V_S0 (89 km/h, 5.0 m/s, 20 deg): the float fittings held (§7.4)
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 2.095 (SHELL root, bend); the floats' roots FLTL 0.05 bend / 0.14 twist, FLTR 0.05 bend / 0.14 twist; damage on: SHELL root by bend at 0.15 s, SHELL station by bend at 0.15 s, FIN root by bend at 0.44 s; groups eng:mount@0.182 wing0L:strut@0.396 fin:attach@0.444 stab:attach@0.476; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+twin floatplane:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: ROD root 10.31 / 10.31 / 9.35 (its bay); ROD station 7.22 / 7.22 / 6.55 (its bay); FIN root 7.91 / 36.12 / 20.86 (fin:attach); FLTL root 620.59 / 634.54 / 104.84 (floatL:strut); FLTR root 620.59 / 634.54 / 104.84 (floatR:strut)
+  ok    ROD: its mid-span station at bay 2 (at 0.7 of the tube), the twist limits per bay 9.35 / 9.35 / 6.55 / 9.35
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    ROD root: read 3.63 kN.m, the statics 3.65 (57 nodes)
+  ok    ROD station: read 1.66 kN.m, the statics 1.65 (49 nodes)
+  ok    FIN root: read 0.19 kN.m, the statics 0.19 (13 nodes)
+  ok    FLTL root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+  ok    FLTR root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (ROD station, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.057 (FIN root, twist; 0.08 of first yield)
+  ok    load test 5.7 g, the stab: 0.007 (ROD twist bay, twist)
+  ok    flown pull (TREECRASH's, from 43 m/s): 0.836 (ROD root, bend; 1.55 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s), onto the water: 0.349 (ROD root, bend; 0.65 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.561 (ROD root, bend; 1.04 of first yield)
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): 0.874 (ROD root, bend; 1.62 of first yield)
+  ok    a circuit with the pilot (on the water): 0.304 (ROD root, bend; 0.56 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.106)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 9.93 s (26.16 kN.m bending, -16.15 torque; limits 7.91 / 36.12 / 20.86), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.01 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15
+  ok    the ROD loaded down at its tail (n g on the tube and the tail, ramped): ROD root by bend at 1.23 s (10.31 kN.m bending, 0.75 torque; limits 10.31 / 10.31 / 9.35), 10 members broken (its bay, 0 others), the part rigid to 3.6 mm and 0.70 m off; clusters now ROD:18, FIN:17, FLTL:15, FLTR:15
+  ok    the ROD levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): ROD station by bend at 3.10 s (7.22 kN.m bending, 0.53 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.0 mm and 0.69 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    ROD split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the ROD twisted (a torque on its last ring, ramped): ROD station by twist at 2.13 s (1.15 kN.m bending, -6.55 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.4 mm and 0.75 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 1.25 s (37.77 kN.m bending, 9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 1.25 s (37.77 kN.m bending, -9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): the worst cut 0.874 (ROD root, bend); the floats' roots FLTL 0.01 bend / 0.01 twist, FLTR 0.01 bend / 0.01 twist; damage on: no cluster parts; groups -
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 9.406 (ROD root, bend); the floats' roots FLTL 0.10 bend / 0.12 twist, FLTR 0.11 bend / 0.12 twist; damage on: ROD root by bend at 0.08 s; groups -; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+twin boom (FIXTURE, report only):
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: BML root 25.10 / 20.45 / 20.23 (boomL:attach); BML station 17.57 / 14.31 / 14.16 (its bay); BMR root 25.10 / 20.45 / 20.23 (boomR:attach); BMR station 17.57 / 14.31 / 14.16 (its bay); FINR root 5.61 / 41.50 / 23.96 (finR:attach); FINL root 5.61 / 41.50 / 23.96 (finL:attach)
+  ok    BML: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+  ok    BMR: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+4. the parts come off cleanly (the FIXTURE: reported)
+  REPORT  (clean) the FINR pulled sideways (n g on the fin, ramped): FINR root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finR:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:13, FINL:17
+  REPORT  (clean) the FINL pulled sideways (n g on the fin, ramped): FINL root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finL:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:17, FINL:13
+  REPORT  (clean) the BML loaded down at its tail (n g on the tube and the tail, ramped): BML root by bend at 3.58 s (25.07 kN.m bending, -0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomL:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:9, BMR:17, FINR:17, FINL:17
+  REPORT  (clean) the BMR loaded down at its tail (n g on the tube and the tail, ramped): BMR root by bend at 3.58 s (25.07 kN.m bending, 0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomR:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:17, BMR:9, FINR:17, FINL:17
+  REPORT  (clean) the BML levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BML station by bend at 3.27 s (17.57 kN.m bending, -0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:14, BMR:17, FINR:17, FINL:16, BML/aft:3
+  REPORT  (ok) BML split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  REPORT  (clean) the BMR levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BMR station by bend at 3.27 s (17.57 kN.m bending, 0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:17, BMR:14, FINR:16, FINL:17, BMR/aft:3
+  REPORT  (ok) BMR split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  93/96 checks
+GATE DMGCLUSTERS: FAIL
+(exit code 1)
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 102.5 [85.4-110.2], pieces 5 [5-6.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 39.03 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 41 [39.7-44], pieces 3 [3-4]; past 1 mm median 0.059 %, p90 0.060 %, worst 0.061 %; member 0: base 17.74 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.059 % <= 2 % (p90 0.060 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.53 % (worst 0.0154 m) -> 0.002 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 726578 -> 0; torn w/o damage base 50 -> 27, w/o strain 432 -> 395; bind 329 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.002 % <= 2 % (the base 0.53 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: fabric (worst per class {"rigid":"1.449 (0.105 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.597 (0.025 m / 0.016 m, group c39c46a)","wall":"1.174 (0.012 m / 0.01 m, group scloth liner)","tube":"1.162 (0.012 m / 0.01 m, group stube struct, never torn)","keep":"1.043 (0.01 m / 0.01 m, group sdash pad)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2954546 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 51 broken, 6 pieces; leak base 19.71 % (worst 17.1044 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1426685 -> 0; torn w/o damage base 10 -> 20, w/o strain 4293 -> 1932; bind 374 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 19.71 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"6.901 (0.102 m / 0.015 m, group c9aa2ab, never torn)","held":"1.388 (0.085 m / 0.061 m, group c8b95a2)","fabric":"1.884 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.195 (0.111 m / 0.093 m, group stube struct, never torn)","wall":"1.011 (0.011 m / 0.011 m, group scloth liner)","keep":"1.677 (0.023 m / 0.014 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2257748 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 143 [134.4-150.6], pieces 8 [7.7-8.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 11.00 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 80.5 [62.5-98.6], pieces 5 [4-5.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 0.00 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40147 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 478 ms, over 8 0/47017
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.038 (0.012 m / 0.011 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.011 (0.085 m / 0.084 m, group splywood liner)","tube":"1.079 (0.032 m / 0.029 m, group swoodFrame struct, never torn)","keep":"1.006 (0.02 m / 0.02 m, group sdashFace panel)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1878040 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 140 broken, 8 pieces; leak base 0.47 % (worst 0.6128 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 830042 -> 0; torn w/o damage base 11 -> 4, w/o strain 2059 -> 407; bind 436 ms, over 8 0/47017
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.47 %)
+  ok    jodel nosein: past 1 cm 0 of 59765 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 59765
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"2.624 (0.03 m / 0.012 m, group c9aa2ab, never torn)","held":"1.393 (0.057 m / 0.041 m, group c8b95a2, never torn)","sheet":"1.899 (0.062 m / 0.033 m, group c8b95a2, never torn)","wall":"1.178 (0.026 m / 0.022 m, group splywood liner)","tube":"1.213 (0.111 m / 0.092 m, group swoodFrame struct, never torn)","keep":"1.116 (0.078 m / 0.07 m, group sdash pad)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1304552 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 140.5 [116.3-175.6], pieces 10.5 [8-13.899999999999999]; past 1 mm median 0.011 %, p90 0.030 %, worst 0.036 %; member 0: base 1.07 %, worst leak 0 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.011 % <= 2 % (p90 0.030 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.001 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.294 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 65.5 [35.4-108.39999999999999], pieces 5.5 [4-8.899999999999999]; past 1 mm median 0.145 %, p90 0.405 %, worst 0.832 %; member 0: base 0.03 %, worst leak 0 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.145 % <= 2 % (p90 0.405 %)
+  ok    metal trunk-2.5: past 1 cm, the median 0.007 % <= 0.1 % (p90 0.103 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.000 % (p90 0.002 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0026 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 120826 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 531 ms, over 8 853/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2009502
+  ok    metal noseover: no compact part triangle past 1 % (5278500 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.026 (0.011 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.039 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.017 m / 0.017 m, group stoele liner)","keep":"1.014 (0.014 m / 0.014 m, group sdash pad)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 853 <= 2 %
+  nosein: 100 broken, 6 pieces; leak base 2.50 % (worst 0.4475 m) -> 0.004 % (worst 0.0043 m, past 5 cm 0); rigid past 1 % base 1468351 -> 0; torn w/o damage base 0 -> 0, w/o strain 7318 -> 3058; bind 509 ms, over 8 853/65902
+  ok    metal nosein: the wall out past 1 mm 0.004 % <= 2 % (the base 2.50 %)
+  ok    metal nosein: past 1 cm 0 of 307887 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 307887
+  ok    metal nosein: no compact part triangle past 1 % (4088250 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"16.089 (0.165 m / 0.01 m, group c9aa2ab, never torn)","sheet":"3.263 (0.034 m / 0.01 m, group saluminium struct, never torn)","held":"1.639 (0.017 m / 0.01 m, group sceilingLoop rail, never torn)","wall":"1.496 (0.028 m / 0.019 m, group stoele liner)","keep":"1.71 (0.018 m / 0.011 m, group scabWall wall)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 853 <= 2 %
+
+floats
+  nosein-water: 59 broken, 4 pieces; leak base 6.01 % (worst 0.4535 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 779368 -> 0; torn w/o damage base 0 -> 0, w/o strain 4726 -> 1828; bind 718 ms, over 8 952/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 6.01 %)
+  ok    floats nosein-water: past 1 cm 0 of 933247 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 933247
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"22.598 (0.233 m / 0.01 m, group cb9c2cc, never torn)","sheet":"3.101 (0.032 m / 0.01 m, group saluminium struct, never torn)","held":"1.698 (0.037 m / 0.022 m, group swaistband rail, never torn)","wall":"1.054 (0.022 m / 0.021 m, group stoele liner)","keep":"1.455 (0.031 m / 0.021 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 952 <= 2 %
+
+twinFloats
+  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5463438 -> 0; torn w/o damage base 0 -> 0, w/o strain 2098 -> 1435; bind 165 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7731360 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"8.898 (0.102 m / 0.011 m, group c9aa2ab, never torn)","held":"1.523 (0.032 m / 0.021 m, group c8b95a2)","fabric":"1.643 (0.021 m / 0.013 m, group saluminium struct)","tube":"1.356 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 505599 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 0 failed, 556 s
+GATE DMGWALL: PASS
+=== DMGHULL ===
+LAW (the rigid bench: each build's own float at the hump and on the step of its calm take-off)
+   twin on floats hump: V 7.0 m/s, step keel 0.244 m deep, trim 6.4 deg; at 3 deg of slip the side force 241.6 N (the base's panels 115.6 N), centre -0.692 m from the step; slender body on the step keel 243.0 N
+   twin on floats step: V 12.0 m/s, step keel 0.127 m deep, trim 2.4 deg; at 3 deg of slip the side force 190.8 N (the base's panels 166.1 N), centre -0.852 m from the step; slender body on the step keel 191.0 N
+PASS twin on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats hump: F(2U) / 2F(U) = 0.9992 at the same slip velocity (1 +- 1 %)
+PASS twin on floats hump: the side term is U w x 92.8 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.63 % over 17 slip angles; by count of wet stations 9 group(s) [10 stations: 2 (5-10 deg, x92.8); 11 stations: 2 (15-20 deg, x93.0); 12 stations: 2 (25-30 deg, x93.4); 13 stations: 1 (35-35 deg, x94.8); 14 stations: 1 (40-40 deg, x96.0); 15 stations: 1 (45-45 deg, x98.0); 16 stations: 1 (50-50 deg, x101.1); 17 stations: 1 (55-55 deg, x105.9); 20 stations: 6 (60-85 deg, x92.7)], m(TE) moving 0.55 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats hump: the side term peaks at 50 deg of slip - the afterbody re-wets from 15 deg (10 -> 11 keel stations wet as U falls to 6.8 m/s), m(TE) up to x1.141; no departure from U w without it
+PASS twin on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 14785.73 N
+PASS twin on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS twin on floats step: 190.8 N against the slender body's (pi/2) rho T^2 U v = 191.0 N on T = 0.127 m (2 %)
+PASS twin on floats step: the side term is U w x 25.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.09 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x25.5); 10 stations: 1 (80-80 deg, x25.5); 12 stations: 1 (85-85 deg, x25.5)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS twin on floats step: at 90 deg the side term is 0 N and the cross-flow carries 4468.68 N
+PASS twin on floats step: the side force's centre -0.852 m from the step (ahead of it, on the forebody: -2.55..0)
+   Cessna on floats hump: V 10.7 m/s, step keel 0.335 m deep, trim 4.4 deg; at 3 deg of slip the side force 1049.3 N (the base's panels 524.2 N), centre -1.385 m from the step; slender body on the step keel 1052.4 N
+   Cessna on floats step: V 18.1 m/s, step keel 0.201 m deep, trim 4.9 deg; at 3 deg of slip the side force 1080.3 N (the base's panels 626.8 N), centre -0.796 m from the step; slender body on the step keel 1084.2 N
+PASS Cessna on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats hump: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats hump: the side term is U w x 175.7 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.29 % over 17 slip angles; by count of wet stations 4 group(s) [9 stations: 11 (5-55 deg, x175.7); 15 stations: 1 (60-60 deg, x175.7); 16 stations: 1 (65-65 deg, x178.3); 22 stations: 4 (70-85 deg, x175.7)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats hump: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 62919.02 N
+PASS Cessna on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats step: 1080.3 N against the slender body's (pi/2) rho T^2 U v = 1084.2 N on T = 0.201 m (2 %)
+PASS Cessna on floats step: the side term is U w x 62.9 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.36 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x62.9); 10 stations: 1 (80-80 deg, x63.1); 19 stations: 1 (85-85 deg, x81.9)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats step: at 90 deg the side term is 0 N and the cross-flow carries 28529.57 N
+PASS Cessna on floats step: the side force's centre -0.796 m from the step (ahead of it, on the forebody: -3.68..0)
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (the base's clean band)
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |   23.3 |    4.9 |    1.3 |   -0.5 | 0 | ok
+      0.5 |   23.2 |    4.5 |    1.2 |   -0.5 | 0 | ok
+      1.0 |   23.1 |    4.1 |    1.1 |   -0.5 | 0 | ok
+      1.5 |   22.2 |    3.3 |    1.1 |   -0.5 | 0 | ok
+      2.0 |   22.7 |    2.8 |    1.1 |   -0.5 | 0 | ok
+      2.5 |   21.6 |    2.5 |    1.0 |   -0.5 | 4 | ok
+      3.0 |   21.2 |    2.2 |    1.2 |   -2.4 | 4 | ok
+      3.5 |   21.8 |    2.4 |    1.0 |   -0.5 | 1 | ok
+      4.0 |   22.1 |    1.9 |    1.0 |   -0.5 | 0 | ok
+      4.5 |   21.9 |    1.8 |    1.0 |   -0.5 | 0 | ok
+      5.0 |   22.3 |    1.0 |    0.7 |   -0.5 | 0 | ok
+PASS Cessna on floats: no yaw water loop at any crosswind 0-5 m/s
+PASS Cessna on floats: every take-off off the water, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+KICK (0.3 rad/s of yaw rate on the water, kicked minus unkicked, controls frozen, rudder neutral)
+   twin on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.141 / 0.076 / 0.009 rad/s (t1/2 0.92 s); after 0.232 / 0.193 / 0.117 rad/s (t1/2 3.77 s); now 0.221 / 0.178 / 0.102 rad/s (t1/2 2.98 s)
+PASS twin on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.1017 against 0.1171 rad/s at 6 s
+   twin on floats hump (V 7.0 m/s): after 1 / 2 s - before 0.174 / 0.182 rad/s (t1/2 >2 s); after 0.237 / 0.289 rad/s (t1/2 >2 s); now 0.271 / 0.408 rad/s (t1/2 >2 s)
+OWED twin on floats hump: 0.271 rad/s left after 1 s against 0.237 without the side force (LESS stable: the centre ahead of the CG)
+   twin on floats step (V 12.0 m/s): after 1 / 2 s - before 0.255 / 0.231 rad/s (t1/2 >2 s); after 0.288 / 0.226 rad/s (t1/2 >2 s); now 0.374 / 0.434 rad/s (t1/2 >2 s)
+OWED twin on floats step: 0.374 rad/s left after 1 s against 0.288 without the side force (LESS stable: the centre ahead of the CG)
+   Cessna on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.084 / 0.039 / 0.003 rad/s (t1/2 0.43 s); after 0.127 / 0.084 / 0.036 rad/s (t1/2 0.72 s); now 0.120 / 0.079 / 0.033 rad/s (t1/2 0.65 s)
+PASS Cessna on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.0331 against 0.0363 rad/s at 6 s
+   Cessna on floats hump (V 10.7 m/s): after 1 / 2 s - before 0.020 / -0.123 rad/s (t1/2 0.30 s); after 0.054 / -0.174 rad/s (t1/2 0.52 s); now 0.019 / -0.170 rad/s (t1/2 0.38 s)
+NOTE Cessna on floats hump: 0.019 rad/s left after 1 s against 0.054 without the side force (damped)
+   Cessna on floats step (V 18.1 m/s): after 1 / 2 s - before 0.051 / -0.138 rad/s (t1/2 0.50 s); after 0.012 / -0.056 rad/s (t1/2 0.65 s); now 0.055 / -0.082 rad/s (t1/2 0.88 s)
+OWED Cessna on floats step: 0.055 rad/s left after 1 s against 0.012 without the side force (LESS stable: the centre ahead of the CG)
+
+(42 runs in 247 s on 4 processes)
+GATE DMGHULL: PASS
+[run_gates] 15/16 jobs done · running DMGPLOUGH 29 s
+[run_gates] 15/16 jobs done · running DMGPLOUGH 59 s
+[run_gates] 15/16 jobs done · running DMGPLOUGH 89 s
+[run_gates] 15/16 jobs done · running DMGPLOUGH 119 s
+[run_gates] 15/16 jobs done · running DMGPLOUGH 149 s
+=== DMGPLOUGH ===
+LAW (the plough wave G1807 on the rigid bench, FORCED ON: each build's float, the keel 4 deg nose-up at its share of the weight)
+   twin on floats: float L 4.60 m, B 0.64 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.81 | 0.047 | 1.00 | 0.48 |     36 |    -12
+      0.26 |  1.61 | 0.141 | 1.00 | 0.48 |    169 |    -48
+      0.38 |  2.42 | 0.253 | 1.00 | 0.48 |    253 |   -876
+      0.51 |  3.22 | 0.374 | 1.00 | 0.48 |   2146 |  -4223
+      0.64 |  4.03 | 0.414 | 0.82 | 0.48 |   3495 |  -4459
+      0.77 |  4.84 | 0.287 | 0.45 | 0.48 |   3251 |  -4060
+      0.89 |  5.64 | 0.085 | 0.11 | 0.48 |    933 |  -1112
+      1.02 |  6.45 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.15 |  7.25 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.27 |  8.06 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.40 |  8.87 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.53 |  9.67 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS twin on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS twin on floats the generator's float carries kWave 0 (OFF)
+PASS twin on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS twin on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS twin on floats the amplitude peaks at Fn 0.605 (0.4198 m at 3.829 m/s): inside 0.5..0.8
+PASS twin on floats on the step (Fn >= 1: 17 speeds) the wave is 0 m, 0 N, 0 N m
+PASS twin on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (15)
+   Cessna on floats: float L 6.95 m, B 0.68 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.99 | 0.063 | 1.00 | 0.44 |    -23 |   -106
+      0.25 |  1.98 | 0.185 | 1.00 | 0.44 |   -271 |  -1747
+      0.37 |  2.97 | 0.330 | 1.00 | 0.44 |   -469 |  -4248
+      0.50 |  3.96 | 0.486 | 1.00 | 0.44 |   3253 |  -9777
+      0.62 |  4.95 | 0.556 | 0.86 | 0.44 |   4679 |  -9878
+      0.75 |  5.95 | 0.412 | 0.51 | 0.44 |   4518 | -10494
+      0.87 |  6.94 | 0.149 | 0.15 | 0.44 |   2648 |  -5195
+      1.00 |  7.93 | 0.000 | 0.00 | 0.44 |      2 |     -3
+      1.12 |  8.92 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.25 |  9.91 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.37 | 10.90 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.50 | 11.89 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS Cessna on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS Cessna on floats the generator's float carries kWave 0 (OFF)
+PASS Cessna on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS Cessna on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS Cessna on floats the amplitude peaks at Fn 0.592 (0.5579 m at 4.707 m/s): inside 0.5..0.8
+PASS Cessna on floats on the step (Fn >= 1: 16 speeds) the wave is 0 m, 0 N, 0 N m
+PASS Cessna on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (16)
+
+HUMP (the calm take-off, THE PILOT, the SEA lane; the band 8-12 deg nose-up at the hump)
+   twin on floats (as built): hump at 10.0 m/s (C_V 3.98, Fn_L 1.48, R/W 0.079): keel trim 4.1 deg (pitch 4.2); lowest keel trim on the run 0.4 deg at 16.9 m/s; highest before the hump 6.4, over C_V 1.5-4 6.4; lift-off 8.9 s
+   twin on floats (INSTRUMENT: thrust at the nose frame, 0.17 m over the CG): hump at 7.7 m/s (C_V 3.05, Fn_L 1.14, R/W 0.032): keel trim 8.4 deg (pitch 8.6); lowest keel trim on the run 1.6 deg at 16.5 m/s; highest before the hump 8.4, over C_V 1.5-4 8.4; lift-off 7.7 s
+   twin on floats (the plough wave ON, kWave 1): hump at 10.0 m/s (C_V 4.00, Fn_L 1.49, R/W 0.100): keel trim 2.8 deg (pitch 2.8); lowest keel trim on the run 0.5 deg at 16.7 m/s; highest before the hump 13.2, over C_V 1.5-4 9.1; lift-off 9.2 s
+   Cessna on floats (as built): hump at 10.3 m/s (C_V 4.00, Fn_L 1.25, R/W 0.107): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.2 deg at 1.9 m/s; highest before the hump 7.5, over C_V 1.5-4 7.5; lift-off 23.3 s
+   Cessna on floats (the plough wave ON, kWave 1): hump at 10.0 m/s (C_V 3.87, Fn_L 1.21, R/W 0.107): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.4 deg at 1.0 m/s; highest before the hump 16.4, over C_V 1.5-4 12.9; lift-off 24.4 s
+PASS Cessna on floats: the bow's highest keel trim over C_V 1.5-4 7.5 deg inside 6-12 (bow-up past a planing hull's least-resistance 4-6 deg, Savitsky 1964; under the porpoising top) - at the resistance maximum 5.4 deg, C_V 4.00
+NOTE Cessna on floats: the recalled tank band 8-12 deg (no load or CG with it): OUTSIDE (5.4 deg at C_V 4.00; the highest over C_V 1.5-4 7.5) - G2032
+PASS Cessna on floats: never nose-down on the run (lowest keel trim 2.2 deg)
+PASS twin on floats with the thrust at the nose frame (INSTRUMENT): lowest keel trim 1.6 deg (> 0), at the hump 8.4 deg: the base's hydro carries the plough's bow-up trim
+OWED twin on floats (as built): keel trim at the hump 4.1 deg, lowest 0.4 deg at 16.9 m/s - its thrust couple (0.57 m over the CG) and the water drag (1.5 m under it) beat the floats' nose-down restoring once the afterbody unwets (HANDOVER G1807-G1809, open question 1)
+NOTE twin on floats with the plough wave ON: lowest keel trim 0.5 deg - the wave's crest on the narrow bow, its trough on the wide forebody ahead of the CG: why it ships OFF
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 |    0.4 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 |    0.6 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 |    0.6 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 |   -0.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 |   -1.0 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 |   -0.6 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 |   -0.3 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 |    0.1 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 |   -1.0 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 |   -1.9 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (DMG-HULL's clean band)
+   twin on floats (INSTRUMENT: thrust at the nose frame):  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    7.7 |    0.6 |    0.5 |    0.0 |    1.6 | 0 | ok
+      0.5 |    7.6 |    0.4 |    0.1 |    0.0 |    1.6 | 0 | ok
+      1.0 |    7.5 |    1.4 |    0.5 |    0.0 |    1.5 | 0 | ok
+      1.5 |    7.6 |    2.5 |    1.0 |    0.0 |    1.7 | 0 | ok
+      2.0 |    8.4 |    3.6 |    2.0 |    0.0 |    1.8 | 1 | ok
+      2.5 |    7.0 |    4.7 |    1.3 |    0.0 |    1.4 | 0 | ok
+      3.0 |    7.9 |    2.2 |    0.4 |    0.0 |    1.2 | 0 | ok
+      3.5 |    8.2 |    2.8 |    0.5 |    0.0 |    1.6 | 0 | ok
+      4.0 |    8.0 |    3.6 |    0.7 |    0.0 |    0.9 | 0 | ok
+      4.5 |    7.9 |    4.3 |    0.8 |   -0.3 |    0.2 | 0 | ok
+      5.0 |    7.1 |   12.2 |    1.6 |   -9.2 |    1.0 | 1 | ok
+NOTE twin on floats with the thrust at the nose frame: no nose-over at any wind; no yaw loop
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |   23.3 |    4.9 |    1.3 |   -0.5 |    2.2 | 0 | ok
+      0.5 |   23.2 |    4.5 |    1.2 |   -0.5 |    2.2 | 0 | ok
+      1.0 |   23.1 |    4.1 |    1.1 |   -0.5 |    2.3 | 0 | ok
+      1.5 |   22.2 |    3.3 |    1.1 |   -0.5 |    2.4 | 0 | ok
+      2.0 |   22.7 |    2.8 |    1.1 |   -0.5 |    2.2 | 0 | ok
+      2.5 |   21.6 |    2.5 |    1.0 |   -0.5 |    2.3 | 4 | ok
+      3.0 |   21.2 |    2.2 |    1.2 |   -2.4 |    2.0 | 4 | ok
+      3.5 |   21.8 |    2.4 |    1.0 |   -0.5 |    2.0 | 1 | ok
+      4.0 |   22.1 |    1.9 |    1.0 |   -0.5 |    2.1 | 0 | ok
+      4.5 |   21.9 |    1.8 |    1.0 |   -0.5 |    2.0 | 0 | ok
+      5.0 |   22.3 |    1.0 |    0.7 |   -0.5 |    1.7 | 0 | ok
+PASS Cessna on floats: every take-off off the water, no nose-over, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+(37 runs in 153 s on 4 processes)
+GATE DMGPLOUGH: PASS
+=== GARAGEIDS ===
+--- shard 0/2 (835.3 s) ---
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+(exit code null)
+--- shard 1/2 (844.0 s) ---
+PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages
+  PASS electric (the Pipistrel starter): 2 no two shared sections on screen share a fold key, on any page
+  PASS electric (the Pipistrel starter): 3 at the root, each of 269 section headings folds its own section only
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+(shard partition disagrees: none 1/2 — a heavy job was dropped or flown twice)
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a nested list in a cage is not read: the list is flat rows
+PASS 1 the engines of every preset, one entry each, and who each is identical to
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the cascade: the Powerplant holds Engine 1, Engine 1 its Cowl 1 and its Propeller 1
+PASS 3 the mount presets are the Powerplant's, not an engine's
+PASS 3 the tree: one part per further engine, named by its number, after Engine 1's and before the fuel, claiming no row; its cowl and propeller under it once it is not identical to another
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second engine stands elsewhere: drawn again
+PASS 3b Cowl 2 selected and Engine 2 identical again: Engine 2 is selected
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine: drawn again when its mounting point is another, and only then
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b the powerplant holds this plane's engines, Engine 1 its own cowl and propeller
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 4b a unit's look is the cowl part's rows, not the engine's nor the propeller's (198 rows)
+PASS 4b with no own look a unit reads P itself
+PASS 4b "its own" starts at what Engine 1 wears, row for row
+PASS 4b its rows move alone, and stay when Engine 1's move (a row Engine 1 did not state too)
+PASS 4b saved and loaded: the same rows (the absent ones absent)
+PASS 4b what it wears: every choice reads back as itself, from every other
+PASS 4b a nacelle starts from the pod shape, and opening it keeps the shape the player gave it
+PASS 4b on the body there is a cowl or none
+PASS 4b "the same as Engine 1" leaves no key behind
+PASS 4b a build whose units share the cowl saves no unit key
+PASS 4c every one of them has both its engines drawn
+PASS 4c one cowl for both engines: two shells, neither its own
+PASS 4c Engine 2 in its own cowl: its shell changes, Engine 1's does not move, its openings are its own
+PASS 4c Engine 2 bare beside a cowled Engine 1
+PASS 4c Engine 2 cowled beside a bare Engine 1
+PASS 4c neither: no shell
+PASS 4c the core says which way an engine is cooled (genCoolOpen)
+PASS 4c ...and cools the cowled one through its own openings
+PASS 7 the pair has both its engines drawn, whatever the rear one wears
+PASS 7 one cowl for the pair: two shells, neither its own
+PASS 7 the rear engine in its own cowl: its shell changes, the front one's does not move, its openings are its own
+PASS 7 a bare rear engine behind a cowled one
+PASS 7 a cowled rear engine behind a bare one
+PASS 7 joined in one nacelle, the rear end its own shape, no new complaint
+PASS 7 a push-pull each side on the wing's pylons, Engine 3 its own: Engine 4 behind the other side is identical to it
+PASS 7 a wing pair, Engine 2 (the right one) its own: its shell changes, the left one's does not move
+PASS 7 four on the wings, Engine 3 its own: Engine 4 is identical to it, 1 and 2 share Engine 1's
+PASS 7 a nose engine identical to a wing engine wears its cowl fitted to the body, no longer than the nacelle
+PASS 7 a heavy nose engine beside others stands on tubes that hold it at their length (mm2)
+PASS 7 ...and a lone one keeps the mount it had
+PASS 4d a propeller's own rows: the propeller part's (disc, blades, material, pitch, cone, design point), not 'fitted', none of the cowl's
+PASS 4d an engine identical to Engine 1 has no propeller of its own (no key written)
+PASS 4d "its own" starts at the propeller it wears, row for row
+PASS 4d Propeller 2's rows move alone, and stay when Propeller 1's move
+PASS 4d saved and loaded: the same propeller
+PASS 4d the list written out (an engine added or moved) keeps it
+PASS 4d the tree's signature says which propellers are their own
+PASS 4d "identical to Propeller 1" again: its rows go, its cowl stays its own, it wears Propeller 1
+PASS 4d "identical to Engine 1" takes the propeller with it
+PASS 4d Propeller 2's part shows its own rows, scoped to it (25)
+PASS 4d a propeller its own but alike, or none of its own: no key on the spec
+PASS 4d its own: the spec's Engine 2 carries what differs (its disc, blades, material and its own pitch, fine)
+PASS 4d Propeller 2 coarse on the same disc: only its pitch is its own, and its thrust law follows it
+FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+PASS 4d the flight model gets Engine 2's own disc: a bigger one pulls harder standing and weighs more in the hand
+PASS 4d its blades are weighed and its thrust is flown (static thrust, both engines: one 2.0 m disc for a 1.6 adds about 4 %)
+PASS 6 every preset turned into a list holds the same engines at the same stations, and stays a list
+PASS 6 "Add an engine" on a push-pull: a wing pair, Engine 3 in a nacelle of its own, Engine 4 identical to it
+PASS 6 ...its blades clear of the body
+PASS 6 another pair
+PASS 6 two per wing: their discs apart
+PASS 6 no room for another pair: refused, nothing changed
+PASS 6 Remove on the right engine of a pair: the pair goes
+PASS 6 one engine per end of the body; none on a fin that is not there
+PASS 6 the rear engine moves up and down by itself
+PASS 6 an engine put on an aerodynamic nose gives it the flat front the presets give it; one put elsewhere leaves the nose alone
+PASS 6 a pair added to a wing twin starts identical to Engine 1
+PASS 6 twenty engines at most: a pair that would make twenty-one is refused
+PASS 6 no function of the parts file is defined again in the built page (the later one would win without a word)
+PASS 6 a pylon pusher moved to the wing starts as the wing does, pulling, one each side
+PASS 6 a push-pull moved to the wing stands outboard of the booms
+PASS 7 one behind it, pushing: the front one pulls, the new one is identical to it
+PASS 7 ...and wears what it wears
+PASS 7 its own cowl starts from the front engine's, on the same mount
+PASS 7 each of the three engines reads its own row
+PASS 7 saved and loaded: every one of its rows, the absent ones too
+PASS 7 one on each side: the other side is identical to this one, front and behind
+PASS 7 ...and back
+PASS 7 the engine before them removed: both keep the cowls they wore
+PASS 7 the one behind removed: it goes alone, no row left
+PASS 7 the switch off: no row left
+PASS 7 ...and none in the tree
+PASS 6 saved and loaded: the same engines
+PASS 6 each engine reads its own mount, the body keeps both its ends
+PASS 6 Remove: the ones after it move up with their own rows, no key left
+PASS 6 Engine 1 removed: the next is Engine 1 and keeps the cowl it wore
+PASS 6 the last mounting point cannot be removed
+PASS 6 an engine tile picked: the list gives way, no key left
+PASS 6 the core flies a nose, a wing pair and a pylon, each on its own nodes; a second nose engine is dropped
+PASS 6 a nose engine added after the wing engines: the levers count as the list does, loaded again too
+PASS 6 twenty engines at most, never half a pair
+PASS 6 port is +z, as the red light says: no place names side -1 port
+PASS 6 an engine lever under a hand makes the levers; Engines is a page of the flight menu
+PASS 7 a lever an engine on the flight screen, the same one as the menu's
+PASS 6 a placed wing engine's bearer is as strong as its engine is heavy; the fixed layouts keep theirs
+PASS 6 a list with no unit in it is clamped as it always was
+PASS 5 every official row has its card file (40 of 40)
+PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _eng_mesh.js, _cage_parts.js, _cage_gen.js, _cowl_gen.js) load from git
+PASS 5 every card and layout loads through the game's chain, both sides
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 754 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: FAIL (3)
+(exit code 1)
+=== IMPSHARE ===
+ok   1 shared while the sheet waits for its verdict: hidden with it
+  ok   2 the verdict shows both rows, each at its own size (5, 7)
+  ok   3 shared after the verdict: shown; the uniforms name the sheets (row 2 -> 0, row 3 -> 2)
+  ok   4 a bad sheet hides both, the good retry shows both
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:42257/flyDiy/index.html?gfx=potato
+  .    boot gone after 99 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wtfix/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    417 s
+GATE IMPSHARE: FAIL
+(exit code 1)
+
+──────── summary ────────
+GEN       PASS   276.1 s  [4 shards]
+GLIDE     PASS   257.9 s  [4 shards]
+DMGCLUSTERS FAIL   513.8 s
+DMGWALL   PASS   555.7 s
+DMGHULL   PASS   247.6 s
+DMGPLOUGH PASS   153.0 s
+GARAGEIDS FAIL   844.0 s  [2 shards]
+ENGUNITS  FAIL  1043.1 s
+IMPSHARE  FAIL   417.0 s
+total           4308.2 s
+wall            4027.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-24T01:02:49Z (124 = cut at 6300 s)
