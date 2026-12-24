@@ -1,0 +1,22 @@
+DONE gliders-prE: sha ed9c9c1c8398fe2c6f780f724cd583c9c4307bfe; 3 of 3 steps exit 0 (build included). prA's ref; ran alone on the same machine as prC (as asked).
+
+== exit codes (run.log)
+build exit 0 20:08:34
+archae_cartow start 20:08:34: node --max-old-space-size=4096 tools/glider_probe.js archae cartow
+archae_cartow exit 0 20:10:49
+archae_self start 20:10:51: node --max-old-space-size=4096 tools/glider_probe.js archae self
+archae_self exit 0 20:17:48
+
+== archae_cartow (21 lines, the full log is archae_cartow.log)
+END archae cartow: phase ROLL, outcome null; at HOME (325 m from its centre), surface 5, wet ?; breaks 2, yields 47134, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -324.5 m, across -0.3 m (half-width 22.5)
+VERDICTS []
+GLIDER null
+
+== archae_self (25 lines, the full log is archae_self.log)
+END archae self: phase CROSSWIND, outcome null; at w23 (921 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND
+WHERE w23 along 919.4 m, across 58.2 m (half-width 2.5)
+VERDICTS [{"t":17.3,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear"},{"t":327.2,"code":"slip","note":"high on energy on the short final (+2.0 m at idle) — slipping it down"},{"t":331.8,"code":"slope-power","note":"the elevator cannot hold the nose on the slope - power on to regain it"},{"t":332.8,"code":"vref-raised","note":"the elevator cannot hold 15.2 m/s at this power — flying the approach faster"},{"t":439.9,"code":"go-around","note":"unstabilised approach at 12 m: high 6 m on the slope (attempt 1)"}]
+GLIDER null
+
+GLIDERS_PRE DONE
