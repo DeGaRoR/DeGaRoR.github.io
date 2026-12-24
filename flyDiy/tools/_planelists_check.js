@@ -90,12 +90,11 @@ const CLASSES = {
   "Pawnee": ["wip", "builds/candidates/pawnee (1).json", "F-HPAW"],
   "sailPlane": ["wip", "builds/candidates/sailPlane.json", "F-CSWS"],
   "Cessna 172 on floats (draft)": ["wip", "builds/cessna172r_floats_2026-11-08.json", "F-HCSF"],
-  "Spitfire": ["wip", "shape:spitfire", ""],
   "Skymaster": ["wip", "builds/player/skymaster_2026-12-21.json", "S-MAST"],   // (the user 22 Dec: "replace the skymaster with the latest I provided": their own card on the row, its registration; the row was a shape row until then)
   "PC-6 Turbo Porter": ["wip", "builds/candidates/pc6_drafting_2026-11-11.json", "HB-FDY"],
   "PC-6 on Wiplines": ["wip", "builds/candidates/pc6_floats_2026-11-13.json", "PT-ZPO"],
   // (the Ruckus x2 join as reproductions with REAL-FIGURES' cards - Solo 103 = ruckus_std, Back-Country = ruckus_2026-11-09;
-  //  the Spitfire: a shape row, the chooser's shape - no file, a registration at birth; the Skymaster has the user's card since 22 Dec)
+  //  the Spitfire shape row was deleted, the user 24 Dec: "delete 55, 32 and 37, and keep 52"; the Skymaster has the user's card since 22 Dec)
 };
 // THE CHOOSER'S REAL PLANES (the user 10 Nov, Q5): archetype key -> the row its "-alike" tile opens
 const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chinook: 'Chinook', tigermoth: 'Tiger Moth-alike',
@@ -125,7 +124,8 @@ function listRows(lists, index, thumbs, exists, contractFiles, refs = RF, archKe
     if (!p.name || names.has(p.name)) bad.push('name missing or twice: ' + id); names.add(p.name);
     if (!ALL.includes(p.list)) bad.push(id + ': no class (' + p.list + ')');
     if ((p.file ? 1 : 0) + (p.stock ? 1 : 0) + (p.gen ? 1 : 0) + (p.shape ? 1 : 0) !== (p.deleted ? 0 : 1)) bad.push(id + ': not exactly one door' + (p.deleted ? ' (a deleted row has none)' : ''));
-    if (p.shape && (p.list !== 'wip' || !archKeys.includes(p.shape))) bad.push(id + ': shape ' + p.shape + ' is not a WIP row of a chooser shape that exists');
+    // (THE SHAPE ROWS DELETED, the user 24 Dec: "delete 55, 32 and 37, and keep 52" - a row without a card is none of the list's)
+    if (p.shape) bad.push(id + ': a shape row (shape ' + p.shape + ', no card) - the shape rows were deleted with the archetypes');
     if (p.alike && (!p.file || !PLAYER.includes(p.list) || ALIKES[p.alike] !== p.name || !archKeys.includes(p.alike))) bad.push(id + ': alike ' + p.alike + ' is not the chooser\'s shape for this plane');
     if (p.file) {
       if (!exists(p.file)) { if (p.rides) named.push(id + ': ' + p.file + ' rides ' + p.rides); else bad.push(id + ': ' + p.file + ' is not there'); }
@@ -184,12 +184,17 @@ function pageRows(S) {
   if (/gfStock/.test(S.garage)) bad.push("garage: the stock-designs shelf is back (the user 10 Nov: no duplicated planes)");
   need('garage', /\.filter\(p => p && p\.official && labOk\(p\)\)/, 'a lab row is off the official pool (SEA-OFF)');
   need('garage', /planeLists, openListed, officialPool,/, 'GARAGE_SPEC carries the lists');
-  need('np', /for \(const p of l \|\| \[\]\) if \(p && p\.alike && p\.file\) m\[p\.alike\] = p;/, "the chooser reads each shape's real plane off the lists (Q5)");
-  need('np', /else realTile\(b, a, real, \(\) => generateCard\(a\)\);/, "an authored shape with a real plane opens that plane (Q5)");
-  need('garage', /if \(p\.shape\) \{ const why = window\.NEW_PLANE && window\.NEW_PLANE\.openShape \? window\.NEW_PLANE\.openShape\(p\.shape\)/, "the garage's list door builds a shape row from its shape (the FLEET screen's door)");
-  need('np', /window\.NEW_PLANE = \{ open, close, isOpen, LOG, openShape, shapeWhy,/, 'the chooser exports its shape door and its pure query');
-  need('np', /realTile\(b, a, real, \(\) => \{ choices = g\.complete\(g\.fromArchetype\(a\)\)\.choices;/, "a shed's shape with a real plane opens that plane (Q5: the Twin-582 floatplane)");
-  need('np', /poolCards\(g0\.officialPool, 'official', 'official'\)/, "the chooser's official group (the user 4 Nov: \"yes, both on the chooser\")");
+  // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default list.
+  // Nothing in between."): the chooser has no shape tile, no "-alike" tile (Q5's real planes) and no pool; its second door is
+  // the Fleet's every-plane list. The last shape row (55 Spitfire) was deleted (the user 24 Dec), its greyed door with it
+  need('np', /^(?![\s\S]*realTile)(?![\s\S]*openShape)(?![\s\S]*officialPool)(?![\s\S]*\.alike\b)/, 'the chooser has no shape tile, no "-alike" tile and no pool');
+  // (the user 24 Dec: "on the new screen, we need to directly show the available planes, rather than a button"): the NEW
+  // button's screen is the list itself - the Fleet's open({ design: true }), the design door its first tile (GATE FLEET)
+  need('np', /if \(!\(opts && \(opts\.offer \|\| opts\.design\)\) && window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\) return !!window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\);/,
+    'the NEW button opens the default list directly (the Fleet\'s NEW screen), no button to it');
+  need('np', /dataset\.start = 'list';[\s\S]{0,300}?window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\)/, "the empty stand's offer page: its list door opens the same NEW screen");
+  need('fleet', /if \(mode === 'new'\) h = designHtml\(\) \+ h;/, "the NEW screen draws the design door first, then the list");
+  need('garage', /^(?![\s\S]*SHAPE_WHY)(?![\s\S]*openShape)/, 'the garage has no shape door (the shape rows deleted)');
   // FLEET (13 Nov): the All planes tab of the full-screen Fleet; the chooser's old door forwards to it
   need('fleet', /data-tab="all">All planes</, "the Fleet's All planes tab");
   need('np', /if \(opts && opts\.all\) return !!\(window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\(\{ tab: 'all' \}\)\)/, 'the chooser\'s All planes door forwards to the Fleet');
@@ -302,7 +307,6 @@ function canonFiles(L, files, read) {
     await red('the Fleet offers a rides row as loadable (WS-498)', pageRows(Object.assign({}, S, { fleet: S.fleet.replace(/      if \(p\.rides\) why = [^\n]*\n/, '') })));
     await red('the stock shelf back', pageRows(Object.assign({}, S, { garage: S.garage + '\n<div class="gfStock"></div>' })));
     await red('the Fleet without its All planes tab', pageRows(Object.assign({}, S, { fleet: S.fleet.replace('data-tab="all">All planes<', 'data-tab="all"><') })));
-    await red('the chooser without its official group', pageRows(Object.assign({}, S, { np: S.np.replace("poolCards(g0.officialPool, 'official', 'official')", '0') })));
     await red('R1 undone', pageRows(Object.assign({}, S, { css: S.css.replace('--ws-right:0px !important', '--ws-right:0px') })));
     await red('R2 undone', pageRows(Object.assign({}, S, { app: S.app.replace('!!(window.NEW_PLANE && window.NEW_PLANE.isOpen && window.NEW_PLANE.isOpen())', 'false') })));
     const rf = fn => { const o = Object.assign({}, RF); fn(o); return o; };
@@ -321,9 +325,10 @@ function canonFiles(L, files, read) {
     await red('chooser: a shape opening two rows', rows(edit(o => { o.planes.find(p => p.n === 3).alike = 'cub'; })), /^chooser: the cub shape opens 2 rows/);
     await red('chooser: a real plane without its shape', rows(edit(o => { delete o.planes.find(p => p.n === 9).alike; })), /^chooser: the stearman shape opens 0 rows/);
     await red('chooser: an alike on the wrong plane', rows(edit(o => { o.planes.find(p => p.n === 10).alike = 'camel'; o.planes.find(p => p.n === 11).alike = 'tigermoth'; })), /alike camel is not the chooser/);
-    await red('chooser: a shape row of a shape that does not exist', rows(edit(o => { o.planes.find(p => p.n === 55).shape = 'nope'; })), /shape nope is not a WIP row/);
+    await red('a shape row back', rows(edit(o => { const p = o.planes.find(q => q.n === 55); delete p.deleted; p.list = 'wip'; p.shape = 'spitfire'; })), /^55 Spitfire: a shape row \(shape spitfire, no card\)/);
     await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 55).file = 'builds/cub_2026-09-20.json'; })), /^55 Spitfire: not exactly one door/);   // (row 56, the Skymaster, has the user's file since 22 Dec: the Spitfire is the shape row left)
-    await red('chooser: the shape tile builds the shape again', pageRows(Object.assign({}, S, { np: S.np.replace('else realTile(b, a, real, () => generateCard(a));', "else b.addEventListener('click', () => generateCard(a));") })), /authored shape with a real plane/);
+    await red('chooser: a shape tile back on the start page', pageRows(Object.assign({}, S, { np: S.np + "\nrealTile(b, a, real, () => generateCard(a));" })), /no shape tile, no "-alike" tile/);
+    await red('garage: a shape door built again', pageRows(Object.assign({}, S, { garage: S.garage + "\nif (p.shape) { window.NEW_PLANE.openShape(p.shape); }" })), /no shape door/);
     { const L0 = JSON.parse(lists), plain = TRACKED.filter(fl => !/^reports\//.test(fl));
       const tc = L0.planes.find(r => r.file && r.file.startsWith(TEST_COPIES));
       await red('files: a plane file on no row', canonFiles(L0, plain.concat(['builds/stray_selftest.json']), fl => (fl === 'builds/stray_selftest.json' ? readT('builds/cub_2026-09-20_corrected.json').replace('"name"', '"nm"') : readT(fl))), /stray_selftest\.json is a plane file on no list row|same aeroplane/);

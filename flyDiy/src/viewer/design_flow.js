@@ -5,10 +5,8 @@
 //                          `Design & construction` is selected in the SHAPE
 //                          view — the same one-line dispatch the FINISH view
 //                          rides, so the tiles cost no navigation axis
-//   the viewport           openBirth() — a full overlay, used only when there
-//                          is nothing on the stand to look at (first launch
-//                          with no WIP) or when the fleet's "✚ new aeroplane"
-//                          row asks for it
+//   the viewport           openBirth() — the new-aeroplane chooser
+//                          (new_plane.js), the one screen for a new plane
 //
 // THIS FILE RENDERS AND APPLIES; IT DECLARES NOTHING. Every row, option,
 // write and reason is CAGE_DESIGN's (the SHAPE/FINISH argument: two views of
@@ -78,7 +76,6 @@ if (typeof window !== 'undefined') window.addEventListener('flydiy:specApplied',
   try { refresh(); } catch (e) {}
 });
 let hostEl = null;         // where the tiles currently live
-let birthEl = null;
 let inlineHost = null;     // { el, sel } — the tiles sprinkled into STRUCTURE
 let regRefresh = null;     // the registration field's own refresh (B18): the live input's, re-pointed per render
 if (typeof window !== 'undefined') {
@@ -569,7 +566,6 @@ function refresh() {
   if (inlineHost && inlineHost.el.isConnected)
     fillInline(inlineHost.el, rowsForPart(inlineHost.sel, inlineHost.skip));
   for (const s of slots) if (s.el.isConnected) slotFill(s.el, s.row);
-  if (birthEl && birthEl.isConnected) renderBirth();
 }
 
 // HOST 1b — the STRUCTURE view, by part (2026-09-04): the macro rows this
@@ -607,191 +603,18 @@ function renderTiles(rowsEl) {
 }
 
 // ---------------------------------------------------------------------------
-// HOST 2 — the birth flow. A full overlay; the ONE allowed exception to "no
-// new surface", because on a fresh boot there is nothing on the stand to
-// look at (§3). It opens with the ARCHETYPES — the named canonical builds —
-// plus Surprise me; picking one bakes a FRESH cage (the STOCK recipe:
-// template + page defaults + the selection) and hands it to
-// GARAGE_SPEC.set(), which is the one route a new design has ever entered by.
+// HOST 2 — the birth flow: THE NEW-AEROPLANE CHOOSER (src/viewer/new_plane.js, NEW-PLANE 3 Nov) - the main choices
+// first, one build at the end, then the normal editor. The archetype overlay that stood here as its fallback, with its
+// Custom build card and the candidate pool, left with the archetypes (the user 24 Dec 2026: "It's only new plane, or
+// pick a plane from the default list. Nothing in between."): the NEW button, the empty stand and a first launch all
+// open the one screen. A page without the chooser (a bench) opens nothing.
 // ---------------------------------------------------------------------------
-// the whole recipe lives in the DECLARATION (designBake) so this overlay and
-// GATE ARCHETYPES compose the identical spec — one code path, per §7
-function bakeBirth(sel, over) { return D().designBake(sel, over); }
-
-function birthApply(arch) {
-  try {
-    const spec = bakeBirth(arch.sel, arch.over);
-    // WS-553: A NEW AEROPLANE LAYS ITS DASH OUT WITH THE V2 RULES (the screens, then the controls in groups, then the
-    // dials) AND ITS TIER CARRIES NO COMPASS (noCompass: the user, "sticks out too much"; tick it back in the dials).
-    // Written here, at the app's birth only: GATE ARCHETYPES composes through designBake and keeps its cards' bytes
-    spec.systems = Object.assign({}, spec.systems || {}, { layoutV: 2, noCompass: true });
-    // A BIRTH IS THE ONE LOAD THAT WANTS THE COWL FIT (2026-09-05): the cowl
-    // starter is silent on a load, so the card asks once through the cowl
-    // layer's door — answered only for a STYLED architecture (radial, turbine)
-    if (window.CAGE_COWL_FIT_NEXT) window.CAGE_COWL_FIT_NEXT();
-    GS().set(spec);
-    closeBirth();
-  } catch (e) {
-    console.error('birth:', e);
-  }
-}
-
-function surpriseSel() {
-  const d = D();
-  const sel = {};
-  const rnd = a => a[Math.floor(Math.random() * a.length)];
-  // G292: the birth rows first — a surprise without a class is born at
-  // the stock size whatever else it rolls
-  for (const r of (d.BIRTH_ROWS || []).concat(d.DESIGN_ROWS)) {
-    if (r.kind === 'field' || r.key === 'engModel' || r.slot || r.grid === false) continue;
-    const live = d.rowOptions(r).filter(o => !o.inactive);
-    if (live.length) sel[r.key] = rnd(live).value;
-  }
-  // the model follows the family it landed on, never fights it
-  const models = d.designEngineModels()
-    .filter(o => o.family === sel.engFamily);
-  if (models.length) sel.engModel = rnd(models).value;
-  return sel;
-}
-
-function renderBirth() {
-  const d = D();
-  const box = birthEl.querySelector('.dfBirthBox');
-  const grid = box.querySelector('.dfArchGrid');
-  grid.innerHTML = '';
-  // CUSTOM BUILD, FIRST AND LIT (2026-09-04, the user): a fresh stock
-  // aeroplane on the stand and the design grid beside it — the tiles in the
-  // properties column, the aeroplane in the viewport, no overlay
-  {
-    const c = document.createElement('button');
-    c.type = 'button';
-    c.className = 'dfArch dfCustom';
-    const eab = d.optionOf('class', 'eab');
-    c.innerHTML = svgFor(eab && eab.icon) + '<b></b><span></span>';
-    c.querySelector('b').textContent = 'Custom build';
-    c.querySelector('span').textContent =
-      'choose every macro yourself — the design tiles, beside the aeroplane';
-    c.addEventListener('click', () => {
-      try { GS().set(bakeBirth({})); } catch (e) { console.error('custom:', e); }
-      closeBirth();
-      if (window.EDITOR_SET_VIEW) window.EDITOR_SET_VIEW('design');
-    });
-    grid.appendChild(c);
-  }
-  const kinds = [['recreation', 'recreations — after a real aeroplane'],
-                 ['fiction', 'fictional — the shed\'s own']];
-  for (const [kind, title] of kinds) {
-    const list = d.ARCHETYPES.filter(a => (a.kind || 'fiction') === kind);
-    if (!list.length) continue;
-    const h = document.createElement('div');
-    h.className = 'dfKindH';
-    h.textContent = title;
-    grid.appendChild(h);
-  for (const a of list) {
-    const reason = d.archInactive(a);
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dfArch' + (kind === 'recreation' ? ' dfReal' : '');
-    const clsOpt = d.optionOf('class', a.sel['class']);
-    // the card wears ITS OWN aeroplane (2026-09-04, "the pusher does not push")
-    const icon = a.icon || (d.archIcon ? d.archIcon(a) : null) ||
-                 (clsOpt && clsOpt.icon);
-    b.innerHTML = svgFor(icon) +
-      '<b></b><span></span>';
-    b.querySelector('b').textContent = a.name;
-    b.querySelector('span').textContent = a.note || '';
-    if (reason) { b.disabled = true; b.title = reason; }
-    else b.addEventListener('click', () => birthApply(a));
-    grid.appendChild(b);
-  }
-  }
-  // CANDIDATE OFFICIAL (the user, 2 Nov: "offered as their own archetype ... labeled as such"): the staging pool's
-  // whole builds (builds/candidates/, garage.js candidates) - a card opens the FILE as built, unnamed and with no plaque,
-  // where an archetype above bakes a fresh cage from its selection. Drawn when the pool's index answers.
-  const g = GS();
-  if (g && g.candidates && g.openCandidate) {
-    g.candidates().then(list => {
-      if (!list.length || birthEl.hidden || grid.querySelector('.dfCandH')) return;
-      const h = document.createElement('div');
-      h.className = 'dfKindH dfCandH';
-      h.textContent = 'candidate official — built, not validated';
-      grid.appendChild(h);
-      for (const c of list) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'dfArch dfCand';
-        b.innerHTML = '<b></b><span></span>';
-        b.querySelector('b').textContent = c.name || c.file;
-        b.querySelector('span').textContent = 'candidate official' + (c.note ? ' — ' + c.note : '');
-        b.title = c.tip;
-        b.dataset.thumb = 'cand:' + c.file; dfThumb(b);   // G3800: its side-profile picture, when there is one
-        b.addEventListener('click', () => { closeBirth(); g.openCandidate(c); });
-        grid.appendChild(b);
-      }
-    });
-  }
-}
-
-// G3800 (PLANE_THUMB, AIRCRAFT-LOOKS's VIGNETTE): a candidate tile's picture, once (none = today's tile); a picture that
-// lands later ('plane-thumb') fills the tiles still without one
-function dfThumb(b) {
-  if (!b || b.querySelector('img.dfThumb') || typeof b.prepend !== 'function') return;
-  let u = null; try { u = window.PLANE_THUMB && window.PLANE_THUMB.get(b.dataset.thumb); } catch (e) { u = null; }
-  if (!u) return;
-  const im = document.createElement('img'); im.src = u; im.alt = ''; im.className = 'dfThumb'; b.prepend(im);
-}
-if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('plane-thumb', () => {
-  try { document.querySelectorAll('.dfCand[data-thumb]').forEach(dfThumb); } catch (e) {}
-});
-
-function birthFooter() {
-  const f = document.createElement('div');
-  f.className = 'dfBirthFoot';
-  return f;
-}
-
 function openBirth() {
-  // NEW-PLANE (3 Nov): THE FRONT DOOR IS THE FULL-SCREEN CHOOSER (src/viewer/new_plane.js) - the main choices first,
-  // one build at the end, then the normal editor. The archetype overlay below stays as the fallback for a page without
-  // it (a bench); its "Custom build" card, which parked the builder in the tile grid, is gone with it.
-  if (window.NEW_PLANE && window.NEW_PLANE.open()) return;
-  if (!D() || !GS() || !C2()) return;
-  if (!birthEl) {
-    birthEl = document.createElement('div');
-    birthEl.id = 'dfBirth';
-    birthEl.innerHTML =
-      '<div class="dfBirthBox">' +
-      '<div class="dfBirthH"><span>NEW AEROPLANE</span>' +
-      '<button type="button" class="dfPill dfClose">keep the current build</button></div>' +
-      '<div class="dfBirthSub">start from an archetype — every value stays ' +
-      'yours to change; a greyed card names what the shed cannot build yet</div>' +
-      '<div class="dfArchGrid"></div>' +
-      '<div class="dfBirthRow">' +
-      '<button type="button" class="dfPill dfLucky">surprise me</button>' +
-      '<span class="dfWarn"></span></div>' +
-      '</div>';
-    birthEl.querySelector('.dfClose')
-      .addEventListener('click', closeBirth);
-    birthEl.querySelector('.dfLucky').addEventListener('click', () => {
-      try { GS().set(bakeBirth(surpriseSel())); closeBirth(); }
-      catch (e) { console.error('surprise:', e); }
-    });
-    document.body.appendChild(birthEl);
-  }
-  // starting over an UNSAVED build is the one destructive door in the flow,
-  // and it says so before it is walked through — a named build is already on
-  // its slot and loses nothing
-  const w = birthEl.querySelector('.dfWarn');
-  try {
-    w.textContent = GS().name() ? ''
-      : 'applying replaces the unsaved build on the stand';
-  } catch (e) { w.textContent = ''; }
-  birthEl.hidden = false;
-  renderBirth();
+  if (window.NEW_PLANE && window.NEW_PLANE.open) window.NEW_PLANE.open();
 }
 
 function closeBirth() {
-  if (birthEl) birthEl.hidden = true;
+  if (window.NEW_PLANE && window.NEW_PLANE.isOpen && window.NEW_PLANE.isOpen()) window.NEW_PLANE.close();
 }
 
 // FIRST LAUNCH with nothing on the stand (no WIP ever written): the flow IS
@@ -845,7 +668,6 @@ if (typeof window !== 'undefined') {
 }
 
 window.DESIGN_FLOW = { renderTiles, renderTilesFor, openBirth, closeBirth, isRig,
-                       bakeBirth, surpriseSel,
                        twinsOf, slotBlock, slotReset, sync };
 
 })();

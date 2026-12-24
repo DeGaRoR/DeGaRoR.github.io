@@ -8,7 +8,7 @@
 //   1 CHOOSING COSTS NOTHING. A tile click writes one value into `choices` and redraws this panel's own DOM. No spec,
 //     no build, no shakedown, no GARAGE_SPEC call; the garage's render loop is HELD behind the opaque panel
 //     (window.FLYDIY_UI_HOLD, app.js) for as long as the panel is up.
-//   2 ONE BUILD, AT THE END. "Generate" composes the spec (NEW_PLANE_GEN.bake - the archetypes' own recipe), arms the
+//   2 ONE BUILD, AT THE END. "Generate" composes the spec (NEW_PLANE_GEN.bake - designBake, the one recipe), arms the
 //     cowl layer's birth preset, and hands the spec to GARAGE_SPEC.set: the one door a new design has ever entered by.
 //     Behind a spinner, with a yield first so the spinner paints (the user's rule: spinner + yield, never a freeze).
 //   3 A CLEAN HAND-OVER. The panel closes, the hold is released and the editor is put on its normal STRUCTURE view
@@ -23,30 +23,16 @@
 const NG = () => window.NEW_PLANE_GEN;
 const D = () => window.CAGE_DESIGN;
 const GS = () => window.GARAGE_SPEC;
-// THE REAL PLANES BEHIND THE SHAPES (PLANE-LIST Q5, the user 10 Nov: "yes"): for the 8 types that have a real plane (Cub, Jodel,
-// C172, Chinook, Tiger Moth, Stearman, Camel, the Twin-582 floatplane) the chooser's "-alike" tile opens THAT plane - its list
-// row's `alike` names the archetype - instead of a second shape; the other shapes stay starting points. The rows are the
-// garage's (GARAGE_SPEC.planeLists, async): the tile takes the plane's name and picture when they answer, and a press before
-// that waits for them. No lists (an old garage): every shape is today's
-let realMap = null;
-function loadReal() {
-  const g0 = GS();
-  realMap = null;
-  if (!g0 || typeof g0.planeLists !== 'function' || typeof g0.openListed !== 'function') { realMap = {}; return Promise.resolve(realMap); }
-  let pr; try { pr = Promise.resolve(g0.planeLists()); } catch (e) { pr = Promise.resolve([]); }
-  return pr.then(l => { const m = {}; for (const p of l || []) if (p && p.alike && p.file) m[p.alike] = p; return (realMap = m); }, () => (realMap = {}));
-}
-function realTile(b, a, real, shapeDoor) {
-  const go = m => { const p = m[a.key]; if (p) withSpinner(() => { LOG.generated++; GS().openListed(p); }); else shapeDoor(); };
-  b.addEventListener('click', () => { if (realMap) go(realMap); else real.then(m => { if (isOpen() && page === 'start') go(m); }); });
-  real.then(m => {
-    const p = m[a.key];
-    if (!p || !isOpen()) return;
-    b.dataset.real = String(p.n); b.title = '';
-    b.innerHTML = '<b>' + esc(p.name) + '</b><small>the real plane</small>';
-    { const tk = p.thumb || (p.n != null ? 'list:' + p.n : null); if (tk) { b.dataset.thumb = tk; npThumb(b); } }   // (THUMBS-KEY: the row's own baked key)
-  });
-}
+// THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
+// list. Nothing in between."): the start page offers two tiles, Design a new aeroplane and Pick from the default list (the
+// Fleet's every-plane list). The shed's designs, the candidate pools, the authored recreations, the "-alike" tiles and the
+// door that built a shape row left with the archetypes; the random-choices tile went too (the user 24 Dec, asked whether
+// it stays: "Remove it" - the generator's randomChoices stays for the gates).
+// THE NEW SCREEN IS THE LIST (the user 24 Dec: "on the new screen, we need to directly show the available planes, rather
+// than a button 'choose existing'. We have room there."): open() with no offer forwards to the Fleet's NEW screen
+// (fleet_screen.js open({ design: true }): the default list drawn, its first tile the design door), which opens this
+// panel at its first step (open({ design: true })); back from that step returns to the list. The empty stand's offer page
+// (and a page without the Fleet: a bench) still draws the start page here.
 
 function svgFor(icon) {
   if (!icon) return '<svg viewBox="0 0 64 40" aria-hidden="true"></svg>';
@@ -62,6 +48,7 @@ let el = null, choices = {}, page = 'start', stepI = 0, busy = false, regText = 
 // EMPTY-STAND (the user 4 Nov: an empty garage opens the choice, "either existing or new"): the host's offer on the first
 // screen - { title, line, rows: [{ name, where }], bring(name), buy() or null } (app.js standEmptyChoose); none = the NEW button
 let offer = null;
+let fromList = false;   // opened by the NEW screen's design door: back from the first step returns to the list
 // what the panel did, for the flow check (GATE NEWPLANE): renders, builds asked, the spec handed over
 const LOG = { opened: 0, renders: 0, generated: 0, lastSpec: null };
 
@@ -72,9 +59,13 @@ function open(opts) {
   if (busy) return false;
   // ALL PLANES moved to the Fleet screen (FLEET, the user 13 Nov: one full-screen place to pick a plane): this door forwards
   if (opts && opts.all) return !!(window.FLEET_SCREEN && window.FLEET_SCREEN.open({ tab: 'all' }));
+  // THE NEW SCREEN: the NEW button's open (no offer, no design) is the list with its design door
+  if (!(opts && (opts.offer || opts.design)) && window.FLEET_SCREEN && window.FLEET_SCREEN.open) return !!window.FLEET_SCREEN.open({ tab: 'all', design: true });
   if (!el) build();
   choices = {}; page = 'start'; stepI = 0; regText = '';
   offer = (opts && opts.offer) || null;
+  fromList = !!(opts && opts.design) && !offer;
+  if (fromList) page = 'step';
   el.querySelector('.npTitle').textContent = offer ? 'CHOOSE AN AEROPLANE' : 'NEW AEROPLANE';
   el.hidden = false;
   document.documentElement.classList.add('npOpen');
@@ -86,7 +77,7 @@ function open(opts) {
 }
 function close() {
   if (!el) return;
-  el.hidden = true; offer = null;
+  el.hidden = true; offer = null; fromList = false;
   document.documentElement.classList.remove('npOpen');
   document.documentElement.classList.remove('npOffer');
   hold(false);
@@ -134,7 +125,11 @@ function stepDone(s) { return s.rows.every(r => choices[r.key] != null); }
 function back() {
   if (busy) return;
   if (page === 'summary') { page = 'step'; stepI = steps().length - 1; }
-  else if (page === 'step') { if (stepI > 0) stepI--; else page = 'start'; }
+  else if (page === 'step') {
+    if (stepI > 0) stepI--;
+    else if (fromList && window.FLEET_SCREEN && window.FLEET_SCREEN.open) { close(); window.FLEET_SCREEN.open({ tab: 'all', design: true }); return; }
+    else page = 'start';
+  }
   render();
 }
 function skip() {
@@ -218,7 +213,6 @@ function renderOffer(body) {
 }
 
 function renderStart(body) {
-  const g = NG(), d = D();
   if (offer) renderOffer(body);
   let warn = '';
   try { warn = GS().name() ? '' : 'generating replaces the unsaved build on the stand'; } catch (e) {}
@@ -236,80 +230,20 @@ function renderStart(body) {
     row.appendChild(b);
   };
   big('Design a new aeroplane', 'fourteen short choices, then one build', () => { page = 'step'; stepI = 0; render(); }, 'npLit');
-  big('Surprise me', 'a random set of working choices - you see them before anything is built', () => {
-    choices = g.randomChoices((Date.now() ^ (Math.random() * 1e9)) >>> 0); page = 'summary'; render(); });
   body.appendChild(row);
-  // START LIKE A CARD: the shed's generated cards as choice sets (the coverage table, made usable) - to the summary,
-  // where every pick is a door back
-  // (a card whose choices the rule table now greys - N4's struck discs - is not offered as a start)
-  const gen = d.ARCHETYPES.filter(a => !g.authored(a) && !d.archInactive(a) && !g.complete(g.fromArchetype(a)).cleared.length);
-  const real = loadReal();
-  if (gen.length) {
-    body.insertAdjacentHTML('beforeend', '<div class="npSecH">start like one of the shed\'s designs - the choices filled in, yours to change</div>');
-    const gg = document.createElement('div');
-    gg.className = 'npGrid npSmall';
-    for (const a of gen) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'npTile';
-      b.innerHTML = svgFor(a.icon || (d.archIcon ? d.archIcon(a) : null)) + '<b>' + esc(a.name) + '</b>';
-      b.title = a.note || '';
-      realTile(b, a, real, () => { choices = g.complete(g.fromArchetype(a)).choices; page = 'summary'; render(); });
-      gg.appendChild(b);
-    }
-    body.appendChild(gg);
-  }
-  // CANDIDATE OFFICIAL (FINISH-4, the user 2 Nov: "offered as their own archetype ... labeled as such"): the staging
-  // pool's whole builds (builds/candidates/, garage.js candidates) - a card opens the FILE as built, unnamed and with no
-  // plaque; drawn when the pool's index answers, the same door the old overlay used (GARAGE_SPEC.openCandidate)
-  const g0 = GS();
-  const poolCards = (rows, head, word) => {
-    const host = document.createElement('div');
-    body.appendChild(host);
-    try {
-      rows().then(list => {
-        if (!list || !list.length || page !== 'start' || !isOpen()) return;
-        host.insertAdjacentHTML('beforeend', '<div class="npSecH">' + esc(head) + '</div>');
-        const gc = document.createElement('div');
-        gc.className = 'npGrid npSmall';
-        for (const c of list) {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'npTile';
-          b.innerHTML = '<b>' + esc(c.name || c.file) + '</b><small>' + esc(word + (c.note ? ' — ' + c.note : '')) + '</small>';
-          b.title = c.tip;
-          b.dataset.thumb = 'cand:' + c.file; npThumb(b);
-          b.addEventListener('click', () => withSpinner(() => { LOG.generated++; g0.openCandidate(c); }));
-          gc.appendChild(b);
-        }
-        host.appendChild(gc);
-      }, () => {});
-    } catch (e) {}
-  };
-  // (BETA, the user 3 Dec: "The beta version should not show the planes in progress": no pools in the beta - its planes are
-  // the Fleet's list, builds/lists/official_planes.json; the generator stays)
-  const BETA_NP = !!(g0 && g0.isBeta && g0.isBeta());
-  if (g0 && g0.openCandidate && !BETA_NP) {
-    if (g0.officialPool) poolCards(g0.officialPool, 'official', 'official');   // (the user 4 Nov: "yes, both on the chooser")
-    if (g0.candidates) poolCards(g0.candidates, 'candidate official — built, not validated', 'candidate official');
-  }
-  // THE AUTHORED RECREATIONS: hand-made to a reference, baked as they are (one build, the same hand-over)
-  const auth = d.ARCHETYPES.filter(a => g.authored(a));
-  if (auth.length && !BETA_NP) {   // (BETA: no authored recreations either)
-    body.insertAdjacentHTML('beforeend', '<div class="npSecH">or take an authored recreation as it was drawn</div>');
-    const ga = document.createElement('div');
-    ga.className = 'npGrid npSmall';
-    for (const a of auth) {
-      const reason = d.archInactive(a);
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'npTile';
-      b.innerHTML = svgFor(a.icon || (d.archIcon ? d.archIcon(a) : null)) + '<b>' + esc(a.name) + '</b>' +
-        (reason ? '<small class="npWhy">' + esc(reason) + '</small>' : '');
-      if (reason) b.disabled = true;
-      else realTile(b, a, real, () => generateCard(a));
-      b.dataset.thumb = 'arch:' + a.key; npThumb(b);   // PLANE-RENDERS R1: the recreation's baked side profile, over its icon
-      ga.appendChild(b);
-    }
-    body.appendChild(ga);
-  }
+  // THE DEFAULT LIST (the archetypes retired, the user 24 Dec: "It's only new plane, or pick a plane from the default list.
+  // Nothing in between."): on the empty stand's offer page, the second entry opens the NEW screen (the Fleet's default
+  // list drawn, open({ design: true })) - no shed designs, candidate pools or recreations here; none without the Fleet
+  if (!(window.FLEET_SCREEN && window.FLEET_SCREEN.open)) return;
+  body.insertAdjacentHTML('beforeend', '<div class="npSecH">or a ready-made one</div>');
+  const row2 = document.createElement('div');
+  row2.className = 'npGrid npStartGrid';
+  const pickB = document.createElement('button');
+  pickB.type = 'button'; pickB.className = 'npTile npBig'; pickB.dataset.start = 'list';
+  pickB.innerHTML = '<b>Pick from the default list</b><small>every plane the game offers, as built - load it and fly</small>';
+  pickB.addEventListener('click', () => { close(); window.FLEET_SCREEN.open({ tab: 'all', design: true }); });
+  row2.appendChild(pickB);
+  body.appendChild(row2);
 }
 
 // ALL PLANES (PLANE-LISTS, the user 4 Nov) lived here until the Fleet screen took it (fleet_screen.js, 13 Nov): the list's
@@ -415,36 +349,7 @@ function generate() {
     }
   });
 }
-function generateCard(a) {
-  withSpinner(() => {
-    const spec = D().designBake(a.sel, a.over);
-    LOG.generated++; LOG.lastSpec = spec;
-    if (window.CAGE_COWL_FIT_NEXT) window.CAGE_COWL_FIT_NEXT();
-    GS().set(spec);
-  });
-}
 
-// THE SHAPE DOOR (PLANE-LIST Q5 + Game's FLEET, 13 Nov): a shape row (list:55 Spitfire, list:56 Skymaster) built from its archetype,
-// the authored recreations' one build - with the panel's spinner when the panel is up, else directly (GARAGE_SPEC.set, the one door
-// a design enters by). Returns null when built, else the reason it is not (blocked, or not in this build)
-// (shapeWhy: the same answer as a pure query, nothing built - the FLEET greys a shape row's tile with it)
-function shapeWhy(key) {
-  const d = D(), a = ((d && d.ARCHETYPES) || []).find(x => x.key === key);
-  if (!a) return 'not in this build';
-  return (d.archInactive ? d.archInactive(a) : null) || null;
-}
-function openShape(key) {
-  const why = shapeWhy(key);
-  if (why) return why;
-  const d = D(), a = d.ARCHETYPES.find(x => x.key === key);
-  if (isOpen()) { generateCard(a); return null; }
-  const spec = d.designBake(a.sel, a.over);
-  LOG.generated++; LOG.lastSpec = spec;
-  if (window.CAGE_COWL_FIT_NEXT) window.CAGE_COWL_FIT_NEXT();
-  GS().set(spec);
-  return null;
-}
-
-window.NEW_PLANE = { open, close, isOpen, LOG, openShape, shapeWhy, _state: () => ({ page, stepI, choices: Object.assign({}, choices), busy }),
+window.NEW_PLANE = { open, close, isOpen, LOG, _state: () => ({ page, stepI, choices: Object.assign({}, choices), busy }),
                      _pick: pick, _next: next, _skip: skip, _back: back };
 })();

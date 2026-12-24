@@ -23827,26 +23827,27 @@
   // ---- GARAGE bridge. src/viewer/garage.js owns the panel and the paint; this
   // is the only surface it touches. Guarded, so a core-only build still runs.
   // G770: THE PLAYER'S DEFAULT AEROPLANE IS THE CUB (the user, 2026-09-27: "the default plane should be
-  // updated to the cub once and for all, sick of seeing the very first test aircraft for so long"). A
-  // session with no working build opens on the Cub archetype exactly as the birth flow's Cub tile bakes
-  // it (CAGE_DESIGN.designBake on the card; the boot seeds the editor with its cage and the join measures
-  // it, as for any build with a cage). GEN_DEFAULT - 'Garage Special', the first test aircraft - stays
-  // the CORE's default: buildGen() with no spec, every gate, bench and rig builds it, so nothing measured
-  // against it moves; it is also what this falls back to when the design rows are not on the page.
+  // updated to the cub once and for all, sick of seeing the very first test aircraft for so long") - and since the
+  // archetypes retired (the user 24 Dec 2026: "It's only new plane, or pick a plane from the default list. Nothing in
+  // between.") it is THE DEFAULT LIST'S PIPER CUB, row 1's own card (builds/lists/plane_lists.json), not a template baked
+  // from a selection. tools/build.js inlines that card in the page as window.PLAYER_DEFAULT_CARD (the boot is
+  // synchronous); it is read the way the load door reads a file (cardSpecOf: the card's migrators), a fresh copy per call,
+  // and the boot seeds the editor with its cage and the join measures it, as for any build. GEN_DEFAULT - 'Garage
+  // Special', the first test aircraft - stays the CORE's default: buildGen() with no spec, every gate, bench and rig
+  // builds it, so nothing measured against it moves; it is also what this falls back to on a page without the card.
   // A saved working build (flydiy.wip) still wins: garage.js restores it over this.
-  const PLAYER_DEFAULT_ARCH = 'cub';
   function playerDefaultSpec() {
     try {
-      const D = window.CAGE_DESIGN;
-      const a = D && D.ARCHETYPES && D.ARCHETYPES.find(x => x.key === PLAYER_DEFAULT_ARCH);
-      if (a && typeof D.designBake === 'function') {
-        let s = D.designBake(a.sel, a.over);
+      const C = window.PLAYER_DEFAULT_CARD;
+      if (C && C.card && C.card.spec) {
+        const card = JSON.parse(JSON.stringify(C.card));
+        let s = typeof cardSpecOf === 'function' ? cardSpecOf(card) : card.spec;
         if (s && s.cage && Object.keys(s.cage).length) {
           if (typeof genNormaliseSpec === 'function') s = genNormaliseSpec(s);
           return s;
         }
       }
-    } catch (e) { console.error('default build (the ' + PLAYER_DEFAULT_ARCH + '):', e); }
+    } catch (e) { console.error('default build (the default list\'s row 1):', e); }
     return JSON.parse(JSON.stringify(GEN_DEFAULT));
   }
   // ...and the editor's `reset` (the display section's file row) hands it back, whole, through the shelf
