@@ -1,0 +1,5 @@
+job eye-c from * Garage (cockpit-eye: raw rows, NOT a timing verdict)
+ref 8e39889f6b46f7334f1e5fe540421526154ad162 (claude/garage-cockpit-eye; built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-24T09:36:53Z
+NOTE: Raw tool runs, not gate verdicts; PERF rows are wall-clock on a shared cloud container and are ignored.
