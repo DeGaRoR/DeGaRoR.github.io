@@ -1,0 +1,7 @@
+job gliders-ul1 (* Game); WORKER-4, nproc 4; ref 6f2b12d6f1f654e474500a14279151ab4cb18d06; worktree rev-parse 6f2b12d6f1f654e474500a14279151ab4cb18d06; is-shallow false; start 2026-12-24T16:43:43Z
+commands, from the worktree's top: node flyDiy/tools/build.js (never committed; the job named no build, built as for the sender's two other jobs, the usual way); node --max-old-space-size=4096 flyDiy/tools/_ultralight_check.js > run.log 2>&1
+skichain-1 z's trace (pid 31137) PAUSED (SIGSTOP) during this job, so it ran alone on the machine
+build exit 0
+ultralight_check exit 1 start 2026-12-24T16:43:46Z end 2026-12-24T16:54:31Z
+kernel kills: 0
+tracked changes (the build, never committed): 8
