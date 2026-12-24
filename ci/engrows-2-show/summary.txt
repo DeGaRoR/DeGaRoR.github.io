@@ -1,0 +1,21 @@
+DONE engrows-2-show: A (engrows-2-wip 62584b936) 5 PASS / 1 FAIL / 0 not run | B (master 28eb53644) 0 PASS / 0 FAIL / 6 not run (of 6; none skipped: none launches a browser)
+
+engrows-2-show (Engine Rows, under A0): A = claude/engrows-2-wip 62584b936 (node flyDiy/tools/build.js, not committed) vs B = master 28eb53644 (built the same way, its own worktree, HEAD checked). On each, from the checkout root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH (--verbose added for the FAIL lines; A.log, B.log). Skipped: none (none of the 6 launches a browser; PILOT runs as 3 shards). A gate with no GATE line or a killed page runs once more alone with the uncommitted 3 h copy (<side>_<GATE>_alone.log); no GATE line counts as a FAIL row.
+HEADCHECK git rev-parse HEAD = 62584b9364b5992bbf1602c6914c77b51bbcff5c = the job's ref 62584b9364b5992bbf1602c6914c77b51bbcff5c
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T01:40:11Z)
+=== build exit=0
+LINE A start 01:40:14: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH (from /workspace/wt-job-engrows-2-show)
+LINE A run exit 1, 425 s | 9 GATE lines, 1 FAIL
+HEADCHECK git rev-parse HEAD = 62584b9364b5992bbf1602c6914c77b51bbcff5c = the job's ref 62584b9364b5992bbf1602c6914c77b51bbcff5c
+
+# per gate: A = claude/engrows-2-wip 62584b936 (built) | B = master 28eb53644 (built)
+  STOL         A FAIL | B NOT RUN
+  HINGE        A PASS | B NOT RUN
+  DMGNOSEOVER  A PASS | B NOT RUN
+  PLANELISTS   A PASS | B NOT RUN
+  PILOT        A PASS | B NOT RUN
+  HOTHIGH      A PASS | B NOT RUN
+
+# STOL FAIL check lines
+  A only: FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+  A only: FAILED CHECKS: floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)

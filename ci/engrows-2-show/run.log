@@ -1,0 +1,9 @@
+HEADCHECK git rev-parse HEAD = 62584b9364b5992bbf1602c6914c77b51bbcff5c = the job's ref 62584b9364b5992bbf1602c6914c77b51bbcff5c
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-24T01:40:11Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5248.5 KB), index.html (21250.5 KB), dev.html (153.2 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 96b8600d57e6 (496 named inputs), 2265 ms
+=== build exit=0
+=== CMD 2026-12-24T01:40:14Z: W=$PWD; O=$W/ci/engrows-2-show; mkdir -p $O; echo "A build $(grep -o '"build":"[0-9a-f]*"' flyDiy/version.json) (claude/engrows-2-wip 62584b936, built above, not committed)" | tee -a $O/meta.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/er2_side.sh A $W $O; e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/q/er2_push.sh >/dev/null 2>&1; exit $e
+A build "build":"96b8600d57e6" (claude/engrows-2-wip 62584b936, built above, not committed)
+LINE A start 01:40:14: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH (from /workspace/wt-job-engrows-2-show)
+LINE A run exit 1, 425 s | 9 GATE lines, 1 FAIL
