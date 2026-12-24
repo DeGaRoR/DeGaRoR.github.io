@@ -8,3 +8,6 @@ running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [b0a0c57f1a26c80231058a85b102a3ecbde6f968] brutus-1: merge deform-settle-1 (a2a411551)
 running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[b184d86b29ad2797eb1c18cf0de523e32ecc1788] brutus-1: merge planes-genfuel-4 (d2924de53)
+running 'bash' '/tmp/claude-0/s/227682572163/scratchpad/dsb/bstep.sh'
