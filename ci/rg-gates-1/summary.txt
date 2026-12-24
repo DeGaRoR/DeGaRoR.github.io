@@ -14,4 +14,13 @@ GATE ROUNDTRIP: PASS
 GATE FRAMECOST: FAIL (9)
 
 -- FAIL rows, word for word
-(none)
+FRAMECOST
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
