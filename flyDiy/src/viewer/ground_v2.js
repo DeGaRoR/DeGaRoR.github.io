@@ -78,9 +78,9 @@ const GROUND_V2 = (() => {
     const rt = new THREE.WebGLRenderTarget(R, R, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false, stencilBuffer: false,
       minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, generateMipmaps: false });
     rt.texture.name = name;
-    const mat = new THREE.RawShaderMaterial({ userData: { progOwner: 'terrain / ground v2 / noise bake (once)' }, glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
+    const mat = MATLIB.make(THREE, 'raw', { glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,   // (GATE ASSETS MATS: matlib's one constructor site)
       vertexShader: 'in vec3 position; out vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'precision highp float; precision highp int; in vec2 vUv; out vec4 oC;\n' + G.glsl + BKV + '  void main(){ ' + body + ' }' });
+      fragmentShader: 'precision highp float; precision highp int; in vec2 vUv; out vec4 oC;\n' + G.glsl + BKV + '  void main(){ ' + body + ' }' }, 'terrain / ground v2 / noise bake (once)');
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false;
     const sc = new THREE.Scene(); sc.add(quad); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const old = renderer.getRenderTarget(), oldAuto = renderer.autoClear;
