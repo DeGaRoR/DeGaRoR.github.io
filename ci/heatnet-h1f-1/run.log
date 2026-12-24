@@ -6105,3 +6105,334 @@ wall             123.3 s  (jobs 2)
 
 BATTERY: PASS
 ### B28 END 2026-12-24T03:47:58Z rc=0
+### B29 2026-12-24T03:48:00Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=COOL,HEATNET,SIMWORKER,SHEETWORKER,POSEBACK,SIMDIVERGE,SIMWORKER-PAGE,APHONEST,WS087,WS109,SIMWORKER-EDGES,SIMWORKER-PLACE
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 510 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 540 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 570 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 600 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 630 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 660 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 690 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 720 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1561 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1591 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1621 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1651 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1681 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1711 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1741 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1771 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1801 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1831 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1861 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1891 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1922 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1952 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 1982 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 2012 s
+[run_gates] 0/15 jobs done · running SIMWORKER-EDGES 2042 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 31 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 61 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 91 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 121 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 151 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 181 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 211 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 241 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 271 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 301 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 331 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 361 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 391 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 421 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 451 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 481 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 512 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 542 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 572 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 602 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 632 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 662 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 692 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 722 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 752 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 782 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 812 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 842 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 872 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 902 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 932 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 962 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 992 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1022 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1052 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1082 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1112 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1142 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1172 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1202 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1232 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1262 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1292 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1322 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1352 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1382 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PAGE 1412 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 27 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 57 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 87 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 117 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 147 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 177 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 207 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 237 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 267 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 297 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 327 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 357 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 388 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 418 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 448 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 478 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 508 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 538 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 568 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 598 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 628 s
+[run_gates] 2/15 jobs done · running SIMDIVERGE 658 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 14 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 44 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 74 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 104 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 134 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 164 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 194 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 224 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 254 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 284 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 314 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 344 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 374 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 404 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 435 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 465 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 495 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 525 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 555 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 585 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 615 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 645 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 675 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 705 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 735 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 765 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 795 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 825 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 855 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 885 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 915 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 945 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 975 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1005 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1035 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1065 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1095 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1125 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1155 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1185 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1215 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1245 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1275 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1305 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1335 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1365 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1395 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1425 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1455 s
+[run_gates] 3/15 jobs done · running SIMWORKER-PLACE 1485 s
+[run_gates] 4/15 jobs done · running COOL 16 s, WS109/0 16 s
+[run_gates] 4/15 jobs done · running COOL 46 s, WS109/0 46 s
+[run_gates] 4/15 jobs done · running COOL 76 s, WS109/0 76 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+[run_gates] 5/15 jobs done · running WS109/0 106 s, WS109/1 8 s
+[run_gates] 5/15 jobs done · running WS109/0 136 s, WS109/1 38 s
+[run_gates] 5/15 jobs done · running WS109/0 166 s, WS109/1 68 s
+[run_gates] 5/15 jobs done · running WS109/0 196 s, WS109/1 98 s
+[run_gates] 5/15 jobs done · running WS109/0 226 s, WS109/1 128 s
+[run_gates] 5/15 jobs done · running WS109/0 256 s, WS109/1 158 s
+[run_gates] 5/15 jobs done · running WS109/0 286 s, WS109/1 188 s
+[run_gates] 6/15 jobs done · running WS109/1 218 s, WS109/2 15 s
+[run_gates] 6/15 jobs done · running WS109/1 248 s, WS109/2 45 s
+[run_gates] 6/15 jobs done · running WS109/1 278 s, WS109/2 75 s
+[run_gates] 6/15 jobs done · running WS109/1 308 s, WS109/2 105 s
+[run_gates] 6/15 jobs done · running WS109/1 338 s, WS109/2 135 s
+[run_gates] 6/15 jobs done · running WS109/1 368 s, WS109/2 165 s
+[run_gates] 6/15 jobs done · running WS109/1 398 s, WS109/2 195 s
+[run_gates] 6/15 jobs done · running WS109/1 428 s, WS109/2 225 s
+[run_gates] 6/15 jobs done · running WS109/1 458 s, WS109/2 255 s
+[run_gates] 6/15 jobs done · running WS109/1 489 s, WS109/2 285 s
+[run_gates] 6/15 jobs done · running WS109/1 519 s, WS109/2 315 s
+[run_gates] 6/15 jobs done · running WS109/1 549 s, WS109/2 345 s
+[run_gates] 6/15 jobs done · running WS109/1 579 s, WS109/2 375 s
+[run_gates] 6/15 jobs done · running WS109/1 609 s, WS109/2 405 s
+[run_gates] 6/15 jobs done · running WS109/1 639 s, WS109/2 435 s
+[run_gates] 6/15 jobs done · running WS109/1 669 s, WS109/2 466 s
+[run_gates] 6/15 jobs done · running WS109/1 699 s, WS109/2 496 s
+[run_gates] 6/15 jobs done · running WS109/1 729 s, WS109/2 526 s
+[run_gates] 6/15 jobs done · running WS109/1 759 s, WS109/2 556 s
+[run_gates] 6/15 jobs done · running WS109/1 789 s, WS109/2 586 s
+[run_gates] 6/15 jobs done · running WS109/1 819 s, WS109/2 616 s
+[run_gates] 8/15 jobs done · running WS109/3 28 s, SHEETWORKER 11 s
+=== HEATNET ===
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+[run_gates] 10/15 jobs done · running WS109/3 58 s, SIMWORKER 9 s
+[run_gates] 10/15 jobs done · running WS109/3 88 s, SIMWORKER 39 s
+[run_gates] 10/15 jobs done · running WS109/3 118 s, SIMWORKER 69 s
+=== SIMWORKER ===
+
+52 checks, 0 failed, 72.5 s
+GATE SIMWORKER: PASS
+=== SHEETWORKER ===
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+[run_gates] 11/15 jobs done · running WS109/3 148 s
+[run_gates] 11/15 jobs done · running WS109/3 178 s
+[run_gates] 11/15 jobs done · running WS109/3 208 s
+[run_gates] 11/15 jobs done · running WS109/3 238 s
+[run_gates] 11/15 jobs done · running WS109/3 268 s
+[run_gates] 11/15 jobs done · running WS109/3 298 s
+[run_gates] 11/15 jobs done · running WS109/3 328 s
+[run_gates] 12/15 jobs done · running APHONEST 19 s
+[run_gates] 12/15 jobs done · running APHONEST 49 s
+[run_gates] 12/15 jobs done · running APHONEST 80 s
+[run_gates] 12/15 jobs done · running APHONEST 110 s
+[run_gates] 12/15 jobs done · running APHONEST 140 s
+[run_gates] 12/15 jobs done · running APHONEST 170 s
+[run_gates] 12/15 jobs done · running APHONEST 200 s
+[run_gates] 12/15 jobs done · running APHONEST 230 s
+[run_gates] 12/15 jobs done · running APHONEST 260 s
+[run_gates] 13/15 jobs done · running WS087 2 s
+[run_gates] 13/15 jobs done · running WS087 32 s
+[run_gates] 13/15 jobs done · running WS087 62 s
+[run_gates] 13/15 jobs done · running WS087 92 s
+[run_gates] 13/15 jobs done · running WS087 122 s
+[run_gates] 13/15 jobs done · running WS087 152 s
+[run_gates] 13/15 jobs done · running WS087 182 s
+[run_gates] 13/15 jobs done · running WS087 213 s
+[run_gates] 13/15 jobs done · running WS087 243 s
+[run_gates] 13/15 jobs done · running WS087 273 s
+[run_gates] 13/15 jobs done · running WS087 303 s
+[run_gates] 14/15 jobs done · running POSEBACK 16 s
+[run_gates] 14/15 jobs done · running POSEBACK 46 s
+=== POSEBACK ===
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (64.4 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+=== SIMWORKER-PAGE ===
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 405 s (roll-out 75 s, flight 82 s), simw 406 s (roll-out 73 s, flight 58 s); rss 5342 / 7425 MB
+  ok   cessna: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+GATE SIMWORKER-PAGE: PASS
+=== APHONEST ===
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (287 s, 7252 MB)
+GATE APHONEST: PASS
+=== WS087 ===
+  ok   3 the restarted flight proceeds: the aeroplane leaves its stand (5 m)  (5 m, TAXI)
+  ok     no page error
+GATE WS087: PASS
+=== WS109 ===
+--- shard 0/4 (301.0 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (820.7 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (634.5 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (338.9 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+=== SIMWORKER-EDGES ===
+  wall: inline 585 s, simw 505 s; rss 6050 / 8202 MB
+  ok   cessna: 2969 steps and 2966 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+=== SIMWORKER-PLACE ===
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+
+──────── summary ────────
+COOL      PASS    97.8 s
+HEATNET   PASS     1.4 s
+SIMWORKER PASS    72.8 s
+SHEETWORKER PASS    31.1 s
+POSEBACK  PASS    64.8 s
+SIMDIVERGE PASS   673.7 s
+SIMWORKER-PAGE PASS  1415.2 s
+APHONEST  PASS   287.3 s
+WS087     PASS   316.9 s
+WS109     PASS   820.7 s  [4 shards]
+SIMWORKER-EDGES PASS  2070.6 s
+SIMWORKER-PLACE PASS  1499.7 s
+total           7352.0 s
+wall            7585.5 s  (jobs 2)
+
+BATTERY: PASS
+### B29 END 2026-12-24T05:54:25Z rc=0
