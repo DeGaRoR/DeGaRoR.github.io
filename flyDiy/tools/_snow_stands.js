@@ -45,6 +45,6 @@ if (GRID) for (const A of W.aerodromes) { if (!Number.isFinite(A.x) || !Number.i
 console.log('| aerodrome | stand | x | z | heading deg | surface | along % | across % | steepest % (dir) | > 8 % |');
 console.log('|---|---|---|---|---|---|---|---|---|---|');
 for (const r of rows) console.log(`| ${r.ad} | ${r.stand} | ${r.x} | ${r.z} | ${r.hdgDeg} | ${r.code} | ${r.alongPct} | ${r.acrossPct} | ${r.steepestPct} (${r.steepestDirDeg}) | ${r.over8 ? 'YES' : ''} |`);
-if (GRID) { console.log('\n| aerodrome | snow cells (4 m) | codes | cells > 8 % | share | past their snow's breakout (packed 8, powder 24, wet 20 %) | steepest % | at (x, z, code) |'); console.log('|---|---|---|---|---|---|---|---|');
+if (GRID) { console.log('\n| aerodrome | snow cells (4 m) | codes | cells > 8 % | share | past their snow breakout (packed 8, powder 24, wet 20 %) | steepest % | at (x, z, code) |'); console.log('|---|---|---|---|---|---|---|---|');
   for (const r of gridRows) console.log('| ' + r.ad + ' | ' + r.cells + ' | ' + JSON.stringify(r.codes) + ' | ' + r.over8 + ' | ' + r.over8Pct + ' % | ' + r.overBreakout + ' ' + JSON.stringify(r.overB) + ' | ' + r.steepestPct + ' | ' + JSON.stringify(r.at) + ' |'); }
 console.log('SNOWSTANDS ' + JSON.stringify({ n: rows.length, over8: rows.filter(r => r.over8).map(r => r.ad + '#' + r.stand) }));
