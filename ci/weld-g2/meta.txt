@@ -1,5 +1,9 @@
 job: weld-g2 (* WELD via A0 Integration)
-sha: 4f6fb54cf6795b4ed835cb70515581ca2b20639f
+sha: e1d9bbe047531a8673788199a4a3ad0f944cf3db
 ref: claude/weld-wip
 box, ALONE, after weld-g1, worktree /workspace/wt-weld-g1 (checkout -f); [build] uncommitted
 out: claude/ci-results-weld-g2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+amended by * WELD: ref e1d9bbe04 (tip) instead of 4f6fb54cf (not yet run)
+HEAD e1d9bbe047531a8673788199a4a3ad0f944cf3db checked 17:02:39
+build exit 0 17:02:43
+step1 exit 1 GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) GATE DMGUPLOAD: FAIL  17:34:07
