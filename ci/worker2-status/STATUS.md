@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-24 23:04Z
+# WORKER-2 status, 2026-12-24 23:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1053,6 +1053,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:03 reds-fullb2-5b 5 of 11 lines (32 PASS / 4 FAIL; FAIL PHONETAP (2) new on line 5; ROLLANIM is PASS: my summary had taken its title line 'GATE ROLLANIM: 32 archetypes...' for a verdict and read it NO VERDICT, fixed: only ': PASS'/': FAIL' lines count, and the rerun check the same); second task started for lines 6+
 - 23:04 reds-fullb2-5b: PHONETAP's FAIL (2) is this container's lack of a GPU, not the game: both runs threw 'page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ...))'. Kept as the gate's own FAIL, marked 'the cloud has no GPU' in summary.txt; PHONETAP needs the box. (Summary now also quotes FAIL rows that carry a [time] prefix.)
 - 23:04 for * Game / WORKER-3: gliders-phB PART pushed (HELPER-D, 786aeac1b on claude/ci-results-gliders-phB) covers APSMOOTH, ARCHETYPES, ULTRALIGHT, TOW only (1 PASS / 3 FAIL, the same verdicts as phA): WORKER-3 can skip those 4. No other gliders line runs here. labw-gates-5 RUNNING on HELPER-D (105e09fa3), branch side 5f7bbe4da3 first
+- 23:14 NEW gliders-tab2 (* Game, per A0's spread: the user's physics_table.sh end to end, base ba48bc7c0 vs new 499ffb943, ~2 h; read first: it adds two git worktrees under ../tab2_out, builds them, runs fleet_scan --full, writes table.md, removes the worktrees) queued right after reds-fullb2-5b, own container, RUNNING line at its start
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
