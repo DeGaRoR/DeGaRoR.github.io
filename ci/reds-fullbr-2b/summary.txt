@@ -1,4 +1,18 @@
 reds-fullbr-2b on c6ff5cd984a9740ffb00f384d63034bfb78b96f5 (helper 9). Verdicts only from each gate's own GATE line; no GATE line = NO VERDICT.
-lines done: 1, 2 of 18
-counts so far (gates of run_gates lines; DERIVED rows apart): PASS 0 / FAIL 0 / NO VERDICT 0
+lines done: 1, 2, 3 of 18
+counts so far (gates of run_gates lines; DERIVED rows apart): PASS 14 / FAIL 0 / NO VERDICT 0
 
+NIGHTVISIBILITY        GATE NIGHTVISIBILITY: PASS [line 3]
+PACKINPUTS             GATE PACKINPUTS: PASS [line 3]
+TOTEM                  GATE TOTEM: PASS [line 3]
+HANGARVIEW             GATE HANGARVIEW: PASS [line 3]
+PACE                   GATE PACE: PASS [line 3]
+LIVERYTEXT             GATE LIVERYTEXT: PASS [line 3]
+PACECADENCE            GATE PACECADENCE: PASS [line 3]
+ROUTES                 GATE ROUTES: PASS [line 3]
+PATCHBOUNDS            GATE PATCHBOUNDS: PASS [line 3]
+HYPOT                  GATE HYPOT: PASS [line 3]
+BOOMBOX                GATE BOOMBOX: PASS [line 3]
+FADES                  GATE FADES: PASS [line 3]
+DAY                    GATE DAY: PASS [line 3]
+LIVERYSTROKE           GATE LIVERYSTROKE: PASS [line 3]
