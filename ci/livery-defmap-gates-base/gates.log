@@ -786,3 +786,343 @@
 [run_gates] 216/510 jobs done · running DRIVE-TRIP 63 s, ASSETS 9 s
 [run_gates] 219/510 jobs done · running DRIVE-TRIP 93 s, GEOPARITY 0 s
 [run_gates] 219/510 jobs done · running DRIVE-TRIP 123 s, GEOPARITY 30 s
+[run_gates] 221/510 jobs done · running DRIVE-TRIP 153 s, MUDCOAT 2 s
+[run_gates] 224/510 jobs done · running DRIVE-TRIP 183 s, PODEDITOR 14 s
+[run_gates] 230/510 jobs done · running GARAGEVIEW 5 s, WINGROWS 4 s
+[run_gates] 238/510 jobs done · running NAMES 7 s, IDLEPROP 2 s
+[run_gates] 246/510 jobs done · running NAMES 37 s, DRAFTING 13 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.8442487,"onUs":0.9892169333333337,"deltaUs":0.14496823333333375,"off":[0.785704366666667,0.8245131666666665,0.8442487,0.867126966666666,0.9036642333333343],"on":[0.7007819666666667,0.7860736666666668,0.9892169333333337,1.0181050333333321,1.0191073666666663]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":45}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 274/510 jobs done · running SUBSTEP 19 s, CLIMATE 5 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
+PASS WGUARD: only behind the live garage; the town and forest ticks park their next task on a trip (logged as wguard), and Go sends it on under the screen ({"town":true,"ring":true,"hold":true,"go":true})
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 7.5 s
+GATE WEATHERPLAN: PASS
+=== WXMENU ===
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.3 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.3 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 281/510 jobs done · running CLOUD 13 s, FARSLOTS 6 s
+[run_gates] 284/510 jobs done · running CLOUD 43 s, GE 26 s
+[run_gates] 284/510 jobs done · running CLOUD 73 s, GE 56 s
+[run_gates] 284/510 jobs done · running CLOUD 103 s, GE 86 s
+[run_gates] 284/510 jobs done · running CLOUD 133 s, GE 116 s
+[run_gates] 284/510 jobs done · running CLOUD 163 s, GE 146 s
+[run_gates] 284/510 jobs done · running CLOUD 193 s, GE 176 s
+[run_gates] 284/510 jobs done · running CLOUD 223 s, GE 206 s
+[run_gates] 286/510 jobs done · running CLOUD 253 s, STRESS 8 s
+[run_gates] 287/510 jobs done · running CLOUD 283 s, PILOTCANFLY 25 s
+[run_gates] 290/510 jobs done · running CLOUD 313 s, HONEST 22 s
+[run_gates] 297/510 jobs done · running CLOUD 343 s, WORLDRENDER 12 s
+[run_gates] 310/510 jobs done · running CLOUD 373 s, TREEHIT 9 s
+[run_gates] 310/510 jobs done · running CLOUD 403 s, TREEHIT 39 s
+[run_gates] 315/510 jobs done · running CLOUD 433 s, COVER 13 s
+[run_gates] 315/510 jobs done · running CLOUD 463 s, COVER 43 s
+[run_gates] 315/510 jobs done · running CLOUD 493 s, COVER 73 s
+[run_gates] 316/510 jobs done · running CLOUD 523 s, COVERGROW 29 s
+[run_gates] 316/510 jobs done · running CLOUD 553 s, COVERGROW 59 s
+[run_gates] 316/510 jobs done · running CLOUD 583 s, COVERGROW 89 s
+[run_gates] 316/510 jobs done · running CLOUD 613 s, COVERGROW 119 s
+[run_gates] 316/510 jobs done · running CLOUD 643 s, COVERGROW 150 s
+[run_gates] 316/510 jobs done · running CLOUD 673 s, COVERGROW 180 s
+[run_gates] 316/510 jobs done · running CLOUD 703 s, COVERGROW 210 s
+[run_gates] 316/510 jobs done · running CLOUD 733 s, COVERGROW 240 s
+[run_gates] 316/510 jobs done · running CLOUD 763 s, COVERGROW 270 s
+[run_gates] 316/510 jobs done · running CLOUD 793 s, COVERGROW 300 s
+[run_gates] 316/510 jobs done · running CLOUD 823 s, COVERGROW 330 s
+[run_gates] 316/510 jobs done · running CLOUD 853 s, COVERGROW 360 s
+[run_gates] 316/510 jobs done · running CLOUD 883 s, COVERGROW 390 s
+[run_gates] 316/510 jobs done · running CLOUD 913 s, COVERGROW 420 s
+[run_gates] 316/510 jobs done · running CLOUD 943 s, COVERGROW 450 s
+[run_gates] 316/510 jobs done · running CLOUD 973 s, COVERGROW 480 s
+[run_gates] 316/510 jobs done · running CLOUD 1004 s, COVERGROW 510 s
+[run_gates] 316/510 jobs done · running CLOUD 1034 s, COVERGROW 540 s
+[run_gates] 316/510 jobs done · running CLOUD 1064 s, COVERGROW 570 s
+[run_gates] 316/510 jobs done · running CLOUD 1094 s, COVERGROW 600 s
+[run_gates] 316/510 jobs done · running CLOUD 1124 s, COVERGROW 630 s
+[run_gates] 316/510 jobs done · running CLOUD 1154 s, COVERGROW 660 s
+[run_gates] 316/510 jobs done · running CLOUD 1184 s, COVERGROW 690 s
+[run_gates] 316/510 jobs done · running CLOUD 1214 s, COVERGROW 720 s
+[run_gates] 317/510 jobs done · running CLOUD 1244 s, COVERBLOCKS 7 s
+[run_gates] 317/510 jobs done · running CLOUD 1274 s, COVERBLOCKS 37 s
+[run_gates] 317/510 jobs done · running CLOUD 1304 s, COVERBLOCKS 67 s
+[run_gates] 317/510 jobs done · running CLOUD 1334 s, COVERBLOCKS 97 s
+[run_gates] 317/510 jobs done · running CLOUD 1364 s, COVERBLOCKS 127 s
+[run_gates] 317/510 jobs done · running CLOUD 1394 s, COVERBLOCKS 157 s
+[run_gates] 317/510 jobs done · running CLOUD 1424 s, COVERBLOCKS 187 s
+[run_gates] 317/510 jobs done · running CLOUD 1454 s, COVERBLOCKS 217 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (660 samples for 660.6 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== GEN ===
+--- shard 0/4 (260.0 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (234.6 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 2/4 (242.2 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 3/4 (200.1 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (176.8 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 29 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (163.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (227.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (19.3 s)
+GATE PILOTCANFLY: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(14.9 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(99 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 21.4 s CPU, 20.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+GATE RADIALDIV: FAIL (2)
+(exit code 1)
+[run_gates] 321/510 jobs done · running COVERBLOCKS 247 s, GREENGRASS 15 s
+[run_gates] 322/510 jobs done · running COVERBLOCKS 277 s, LAWN 3 s
+[run_gates] 322/510 jobs done · running COVERBLOCKS 307 s, LAWN 33 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 337 s, CONTACT 14 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 367 s, CONTACT 44 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 397 s, CONTACT 74 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 427 s, CONTACT 104 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 457 s, CONTACT 134 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 487 s, CONTACT 164 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 517 s, CONTACT 194 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 547 s, CONTACT 224 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 577 s, CONTACT 254 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 608 s, CONTACT 284 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 638 s, CONTACT 314 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 668 s, CONTACT 344 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 698 s, CONTACT 374 s
+[run_gates] 333/510 jobs done · running COVERBLOCKS 728 s, CONTACT 405 s
+[run_gates] 336/510 jobs done · running COVERBLOCKS 758 s, RWYKIT 10 s
+[run_gates] 342/510 jobs done · running COVERBLOCKS 788 s, BUILD 0 s
+[run_gates] 345/510 jobs done · running COVERBLOCKS 818 s, LIVERY 25 s
+[run_gates] 348/510 jobs done · running COVERBLOCKS 848 s, WEATHER 8 s
+[run_gates] 354/510 jobs done · running CABINLAMP 24 s, FITMANUAL 7 s
+[run_gates] 356/510 jobs done · running CABINLAMP 54 s, HINGE 13 s
+[run_gates] 356/510 jobs done · running CABINLAMP 84 s, HINGE 43 s
+[run_gates] 361/510 jobs done · running CLIP 27 s, KNIFE 11 s
+[run_gates] 366/510 jobs done · running ENGMESH 10 s, JOIN 10 s
+[run_gates] 372/510 jobs done · running FLOATKIT 27 s, GEAR 1 s
+[run_gates] 374/510 jobs done · running HOUSE 30 s, LODS 24 s
+[run_gates] 380/510 jobs done · running DESIGN 10 s, NEWPLANE 7 s
+[run_gates] 388/510 jobs done · running NEWPLANE 37 s, PREMISES 1 s
+[run_gates] 389/510 jobs done · running PREMISES 31 s, BLDLIGHT 3 s
+[run_gates] 392/510 jobs done · running PREMISES 61 s, SCENERYED 13 s
+[run_gates] 392/510 jobs done · running PREMISES 91 s, SCENERYED 43 s
+[run_gates] 398/510 jobs done · running PREMRASTER 28 s, TOWNKIT 12 s
+[run_gates] 399/510 jobs done · running PREMRASTER 58 s, KITHOST 9 s
+[run_gates] 400/510 jobs done · running PREMRASTER 88 s, CITYHOST 12 s
+[run_gates] 401/510 jobs done · running PREMRASTER 118 s, METKIT 15 s
+[run_gates] 401/510 jobs done · running PREMRASTER 148 s, METKIT 45 s
+[run_gates] 403/510 jobs done · running PREMRASTER 178 s, OBSTACLE 26 s
+[run_gates] 403/510 jobs done · running PREMRASTER 208 s, OBSTACLE 56 s
+[run_gates] 403/510 jobs done · running PREMRASTER 238 s, OBSTACLE 86 s
+[run_gates] 404/510 jobs done · running PREMRASTER 269 s, HYDRODYN 8 s
+[run_gates] 404/510 jobs done · running PREMRASTER 299 s, HYDRODYN 38 s
+[run_gates] 406/510 jobs done · running HYDRODYN 68 s, DUST 4 s
+[run_gates] 407/510 jobs done · running HYDRODYN 98 s, WETFX 27 s
+[run_gates] 408/510 jobs done · running HYDRODYN 129 s, PAVEMENT 29 s
+[run_gates] 414/510 jobs done · running PAVEMENT 59 s, STORAGE 0 s
+[run_gates] 422/510 jobs done · running CONTRACTS 28 s, ECON 21 s
+[run_gates] 431/510 jobs done · running ENERGY 5 s, TANKMOUNT 1 s

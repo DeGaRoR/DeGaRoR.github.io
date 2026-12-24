@@ -1681,3 +1681,413 @@
 17:37:58 11374 491308 _geoparity_check.js 
 17:38:18 11250 1571404 _drive_trip_check.js 
 17:38:18 11374 682700 _geoparity_check.js 
+17:38:38 11250 1571472 _drive_trip_check.js 
+17:38:38 11483 341672 _dryhull_check.js 
+17:38:58 11250 1571472 _drive_trip_check.js 
+17:38:58 11505 689664 _mirrown_check.js 
+17:39:18 11250 1663384 _drive_trip_check.js 
+17:39:18 11524 341936 _pod_editor_check.js 
+17:39:38 11558 1071048 _surface_check.js 
+17:39:38 11566 175644 _vehicle_check.js 
+17:39:58 11584 488128 _wingrows_check.js 
+17:39:58 11598 173088 _storypack_check.js 
+17:40:18 11617 448468 _names_check.js --selftest
+17:40:18 11661 116760 _sinkvis_check.js 
+17:40:38 11617 678852 _names_check.js --selftest
+17:40:38 11708 277568 drafting/dt_check.js 
+17:40:58 11617 768740 _names_check.js --selftest
+17:40:58 11891 214188 _substep_check.js 
+17:41:18 11891 527192 _substep_check.js 
+17:41:18 11937 300456 test_climate.js 
+17:41:38 11937 680892 test_climate.js 
+17:41:38 11978 142272 _cloud_check.js 
+17:41:38 11985 1135708 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:41:58 11978 142272 _cloud_check.js 
+17:41:58 11985 1833416 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:41:58 12024 257344 test_ground_effect.js 
+17:42:18 11978 142272 _cloud_check.js 
+17:42:18 11985 2141624 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:42:18 12024 758580 test_ground_effect.js 
+17:42:38 11978 142272 _cloud_check.js 
+17:42:38 11985 2417904 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:42:38 12024 789400 test_ground_effect.js 
+17:42:58 11978 142272 _cloud_check.js 
+17:42:58 11985 2682640 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:42:58 12024 789416 test_ground_effect.js 
+17:43:18 11978 142272 _cloud_check.js 
+17:43:18 11985 3001848 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:43:18 12024 789416 test_ground_effect.js 
+17:43:38 11978 142272 _cloud_check.js 
+17:43:38 11985 3213244 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:43:38 12024 789432 test_ground_effect.js 
+17:43:58 11978 142272 _cloud_check.js 
+17:43:58 11985 3296840 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:43:58 12024 789448 test_ground_effect.js 
+17:44:18 11978 142272 _cloud_check.js 
+17:44:18 11985 3664652 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:44:18 12024 789448 test_ground_effect.js 
+17:44:38 11978 142272 _cloud_check.js 
+17:44:38 11985 4007968 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:44:38 12024 789448 test_ground_effect.js 
+17:44:58 11978 142272 _cloud_check.js 
+17:44:58 11985 4063564 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:44:58 12024 789448 test_ground_effect.js 
+17:45:18 11978 142416 _cloud_check.js 
+17:45:18 12024 803992 test_ground_effect.js 
+17:45:18 12083 165832 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:45:38 11978 142416 _cloud_check.js 
+17:45:38 12083 1808832 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:45:38 12102 139628 test_stress.js 
+17:45:58 11978 142416 _cloud_check.js 
+17:45:58 12083 2373160 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:45:58 12113 739012 _canfly_check.js 
+17:46:18 11978 142416 _cloud_check.js 
+17:46:18 12083 2606044 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:46:18 12142 129892 _default_check.js 
+17:46:38 11978 142416 _cloud_check.js 
+17:46:38 12083 2978404 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:46:38 12153 309852 test_honest.js 
+17:46:58 11978 142416 _cloud_check.js 
+17:46:58 12083 2977716 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:46:58 12173 226888 test_tree.js 
+17:47:18 11978 142416 _cloud_check.js 
+17:47:18 12083 3330176 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:47:18 12266 50064 _scenery_check.js 
+17:47:38 11978 142416 _cloud_check.js 
+17:47:38 12083 3402860 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:47:38 12352 433996 _treehit_check.js 
+17:47:58 11978 142416 _cloud_check.js 
+17:47:58 12083 3582760 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:47:58 12352 805080 _treehit_check.js 
+17:48:18 11978 142416 _cloud_check.js 
+17:48:18 12083 4089224 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:48:18 12352 815024 _treehit_check.js 
+17:48:38 11978 142416 _cloud_check.js 
+17:48:38 12083 4438556 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:48:38 12401 163568 _cover_check.js 
+17:48:58 11978 142416 _cloud_check.js 
+17:48:58 12083 4684080 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:48:58 12401 465244 _cover_check.js 
+17:49:18 11978 142416 _cloud_check.js 
+17:49:18 12083 4808096 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:49:18 12401 1065736 _cover_check.js 
+17:49:38 11978 142416 _cloud_check.js 
+17:49:38 12083 4842776 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:49:38 12401 1263592 _cover_check.js 
+17:49:58 11978 142416 _cloud_check.js 
+17:49:58 12083 5006600 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:49:58 12428 938856 _covergrow_check.js 
+17:50:18 11978 142584 _cloud_check.js 
+17:50:18 12428 978868 _covergrow_check.js 
+17:50:18 12439 1736608 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:50:38 11978 142584 _cloud_check.js 
+17:50:38 12428 1431012 _covergrow_check.js 
+17:50:38 12439 2062060 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:50:58 11978 142584 _cloud_check.js 
+17:50:58 12428 1293544 _covergrow_check.js 
+17:50:58 12439 2182096 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:51:18 11978 142584 _cloud_check.js 
+17:51:18 12428 1466628 _covergrow_check.js 
+17:51:18 12439 2607388 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:51:38 11978 142584 _cloud_check.js 
+17:51:38 12428 1375880 _covergrow_check.js 
+17:51:38 12439 2652728 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:51:58 11978 142584 _cloud_check.js 
+17:51:58 12428 1429224 _covergrow_check.js 
+17:51:58 12439 3023108 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:52:18 11978 142584 _cloud_check.js 
+17:52:18 12428 1303996 _covergrow_check.js 
+17:52:18 12439 3180768 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:52:38 11978 142584 _cloud_check.js 
+17:52:38 12428 1482096 _covergrow_check.js 
+17:52:38 12439 3272108 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:52:58 11978 142584 _cloud_check.js 
+17:52:58 12428 1277752 _covergrow_check.js 
+17:52:58 12439 3691408 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:53:18 11978 142584 _cloud_check.js 
+17:53:18 12428 1242252 _covergrow_check.js 
+17:53:18 12439 4253412 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:53:38 11978 142584 _cloud_check.js 
+17:53:38 12428 1381368 _covergrow_check.js 
+17:53:38 12439 4421804 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:53:58 11978 142584 _cloud_check.js 
+17:53:58 12428 1505120 _covergrow_check.js 
+17:53:58 12439 4749808 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:54:18 11978 142584 _cloud_check.js 
+17:54:18 12428 1666096 _covergrow_check.js 
+17:54:18 12439 4812484 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:54:38 11978 142584 _cloud_check.js 
+17:54:38 12428 1648084 _covergrow_check.js 
+17:54:38 12439 4892800 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:54:58 11978 142584 _cloud_check.js 
+17:54:58 12428 1663640 _covergrow_check.js 
+17:54:58 12439 4938492 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:55:18 11978 142720 _cloud_check.js 
+17:55:18 12428 1903148 _covergrow_check.js 
+17:55:18 12533 1705200 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:55:38 11978 142720 _cloud_check.js 
+17:55:38 12428 1716572 _covergrow_check.js 
+17:55:38 12533 1938364 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:55:58 11978 142720 _cloud_check.js 
+17:55:58 12428 1776852 _covergrow_check.js 
+17:55:58 12533 2420828 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:56:18 11978 142720 _cloud_check.js 
+17:56:18 12428 1914484 _covergrow_check.js 
+17:56:18 12533 2821736 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:56:38 11978 142720 _cloud_check.js 
+17:56:38 12428 1797816 _covergrow_check.js 
+17:56:38 12533 2860084 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:56:58 11978 142720 _cloud_check.js 
+17:56:58 12428 1985480 _covergrow_check.js 
+17:56:58 12533 3145560 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:57:18 11978 142720 _cloud_check.js 
+17:57:18 12428 1810820 _covergrow_check.js 
+17:57:18 12533 3241912 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:57:38 11978 142720 _cloud_check.js 
+17:57:38 12428 1698528 _covergrow_check.js 
+17:57:38 12533 3361724 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:57:58 11978 142720 _cloud_check.js 
+17:57:58 12428 1661756 _covergrow_check.js 
+17:57:58 12533 3658476 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:58:18 11978 142720 _cloud_check.js 
+17:58:18 12428 2192252 _covergrow_check.js 
+17:58:18 12533 4107416 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:58:38 11978 142720 _cloud_check.js 
+17:58:38 12428 1969216 _covergrow_check.js 
+17:58:38 12533 4461968 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:58:58 11978 142720 _cloud_check.js 
+17:58:58 12428 2343176 _covergrow_check.js 
+17:58:58 12533 4641972 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:59:18 11978 142720 _cloud_check.js 
+17:59:18 12428 2067812 _covergrow_check.js 
+17:59:18 12533 4878164 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:59:38 11978 142720 _cloud_check.js 
+17:59:38 12428 2257944 _covergrow_check.js 
+17:59:38 12533 5023752 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+17:59:58 11978 142720 _cloud_check.js 
+17:59:58 12428 2069276 _covergrow_check.js 
+17:59:58 12533 5056656 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:00:18 11978 142720 _cloud_check.js 
+18:00:18 12428 1967412 _covergrow_check.js 
+18:00:18 12533 5207312 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:00:38 11978 142880 _cloud_check.js 
+18:00:38 12428 2217020 _covergrow_check.js 
+18:00:38 12653 1413676 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:00:59 11978 142880 _cloud_check.js 
+18:00:59 12428 2385108 _covergrow_check.js 
+18:00:59 12653 2017424 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:01:19 11978 142880 _cloud_check.js 
+18:01:19 12428 2137068 _covergrow_check.js 
+18:01:19 12653 2167832 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:01:39 11978 142880 _cloud_check.js 
+18:01:39 12428 2073876 _covergrow_check.js 
+18:01:39 12653 2587240 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:01:59 11978 142880 _cloud_check.js 
+18:01:59 12428 2013660 _covergrow_check.js 
+18:01:59 12653 2675356 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:02:19 11978 142880 _cloud_check.js 
+18:02:19 12653 3031560 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:02:19 12686 711484 _coverblocks_check.js 
+18:02:39 11978 142880 _cloud_check.js 
+18:02:39 12653 3211152 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:02:39 12686 867948 _coverblocks_check.js 
+18:02:59 11978 142880 _cloud_check.js 
+18:02:59 12653 3278352 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:02:59 12686 921464 _coverblocks_check.js 
+18:03:19 11978 142880 _cloud_check.js 
+18:03:19 12653 3634612 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:03:19 12686 908664 _coverblocks_check.js 
+18:03:39 11978 142880 _cloud_check.js 
+18:03:39 12653 4033580 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:03:39 12686 1259380 _coverblocks_check.js 
+18:03:59 11978 142880 _cloud_check.js 
+18:03:59 12653 4235720 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:03:59 12686 1317656 _coverblocks_check.js 
+18:04:19 11978 142880 _cloud_check.js 
+18:04:19 12653 4480408 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:04:19 12686 1330904 _coverblocks_check.js 
+18:04:39 11978 142880 _cloud_check.js 
+18:04:39 12653 5023132 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:04:39 12686 1222748 _coverblocks_check.js 
+18:04:59 11978 142880 _cloud_check.js 
+18:04:59 12653 5177060 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:04:59 12686 1271696 _coverblocks_check.js 
+18:05:19 11978 142880 _cloud_check.js 
+18:05:19 12653 5256744 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:05:19 12686 1280080 _coverblocks_check.js 
+18:05:39 11978 142880 _cloud_check.js 
+18:05:39 12653 5305952 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_framecost_check.js
+18:05:39 12686 1306684 _coverblocks_check.js 
+18:05:59 12686 1390428 _coverblocks_check.js 
+18:05:59 12789 1097568 _grass_sides_check.js 
+18:06:19 12686 1341792 _coverblocks_check.js 
+18:06:19 12801 401344 _greengrass_check.js 
+18:06:39 12686 1340792 _coverblocks_check.js 
+18:06:39 12801 633372 _greengrass_check.js 
+18:06:59 12686 1407060 _coverblocks_check.js 
+18:06:59 12819 1028732 _lawn_check.js 
+18:07:19 12686 1365148 _coverblocks_check.js 
+18:07:19 12819 2663152 _lawn_check.js 
+18:07:39 12686 1337224 _coverblocks_check.js 
+18:07:39 12907 107100 _contact_check.js 
+18:07:39 12914 629132 /tmp/wt-base/flyDiy/tools/ground_surface.js --grid
+18:07:59 12686 1329364 _coverblocks_check.js 
+18:07:59 12907 107100 _contact_check.js 
+18:07:59 12914 1062668 /tmp/wt-base/flyDiy/tools/ground_surface.js --grid
+18:08:19 12686 1364792 _coverblocks_check.js 
+18:08:19 12907 107100 _contact_check.js 
+18:08:19 12914 1109632 /tmp/wt-base/flyDiy/tools/ground_surface.js --grid
+18:08:39 12686 1335932 _coverblocks_check.js 
+18:08:39 12907 107308 _contact_check.js 
+18:08:39 12936 702060 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:08:59 12686 1751524 _coverblocks_check.js 
+18:08:59 12907 107308 _contact_check.js 
+18:08:59 12936 1088360 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:09:19 12686 2446480 _coverblocks_check.js 
+18:09:19 12907 107308 _contact_check.js 
+18:09:19 12936 1111328 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:09:39 12686 2701240 _coverblocks_check.js 
+18:09:39 12907 107308 _contact_check.js 
+18:09:39 12936 1129180 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:09:59 12686 2707816 _coverblocks_check.js 
+18:09:59 12907 107308 _contact_check.js 
+18:09:59 12936 1173092 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:10:19 12686 2875460 _coverblocks_check.js 
+18:10:19 12907 107308 _contact_check.js 
+18:10:19 12936 1196280 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:10:39 12686 2724352 _coverblocks_check.js 
+18:10:39 12907 107308 _contact_check.js 
+18:10:39 12936 1232920 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:10:59 12686 2979172 _coverblocks_check.js 
+18:10:59 12907 107308 _contact_check.js 
+18:10:59 12936 1264684 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:11:19 12686 2726160 _coverblocks_check.js 
+18:11:19 12907 107308 _contact_check.js 
+18:11:19 12936 1314104 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:11:39 12686 2731944 _coverblocks_check.js 
+18:11:39 12907 107308 _contact_check.js 
+18:11:39 12936 1537612 /tmp/wt-base/flyDiy/tools/ground_surface.js --sep
+18:11:59 12686 2681056 _coverblocks_check.js 
+18:11:59 12907 1224260 _contact_check.js 
+18:12:19 12686 2670760 _coverblocks_check.js 
+18:12:19 12907 1640908 _contact_check.js 
+18:12:39 12686 2868588 _coverblocks_check.js 
+18:12:39 12907 1781100 _contact_check.js 
+18:12:59 12686 3089724 _coverblocks_check.js 
+18:12:59 12907 1956736 _contact_check.js 
+18:13:19 12686 3126040 _coverblocks_check.js 
+18:13:19 12907 2217944 _contact_check.js 
+18:13:39 12686 3039608 _coverblocks_check.js 
+18:13:39 12907 2109752 _contact_check.js 
+18:13:59 12686 2949468 _coverblocks_check.js 
+18:13:59 12907 1956596 _contact_check.js 
+18:14:19 12686 2992988 _coverblocks_check.js 
+18:14:19 12907 1966576 _contact_check.js 
+18:14:39 12686 3186264 _coverblocks_check.js 
+18:14:39 13072 440548 _rwykit_check.js 
+18:14:59 12686 2939452 _coverblocks_check.js 
+18:14:59 13084 710444 _rwylights_check.js 
+18:15:19 12686 3113164 _coverblocks_check.js 
+18:15:19 13138 146652 test_skinmat.js 
+18:15:39 12686 3028008 _coverblocks_check.js 
+18:15:39 13156 182636 _livery_check.js 
+18:15:59 12686 2967908 _coverblocks_check.js 
+18:15:59 13169 297396 _livery_frame_check.js 
+18:16:19 12686 2928468 _coverblocks_check.js 
+18:16:19 13198 149160 _surf_check.js 
+18:16:39 13216 93336 _cabinlamp_check.js 
+18:16:39 13238 331404 _fit_check.js 
+18:16:39 13245 325952 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:16:59 13216 95208 _cabinlamp_check.js 
+18:16:59 13256 620048 _fit_manual_check.js 
+18:16:59 13271 308832 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:17:19 13216 95892 _cabinlamp_check.js 
+18:17:19 13289 509216 _hinge_check.js 
+18:17:19 13296 454516 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:17:39 13216 94764 _cabinlamp_check.js 
+18:17:39 13289 703400 _hinge_check.js 
+18:17:39 13325 348392 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:17:59 13349 364092 _clip_check.js 
+18:17:59 13370 253000 _frames_check.js 
+18:18:19 13349 555724 _clip_check.js 
+18:18:19 13381 419092 _knife_check.js 
+18:18:39 13422 187396 _eng_mesh_check.js 
+18:18:39 13429 199688 _join_check.js 
+18:18:59 13422 368872 _eng_mesh_check.js 
+18:18:59 13462 150216 _floatkit_check.js 
+18:18:59 13469 428848 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:19:19 13462 233208 _floatkit_check.js 
+18:19:19 13495 251988 _house_check.js 
+18:19:39 13495 545364 _house_check.js 
+18:19:39 13506 313676 _lods_check.js 
+18:19:59 13506 276436 _lods_check.js 
+18:19:59 13534 347772 _parts_check.js 
+18:20:19 13552 440656 _design_check.js 
+18:20:19 13561 258628 _newplane_check.js 
+18:20:39 13561 303180 _newplane_check.js 
+18:20:39 13622 92184 _site_check.js 
+18:20:39 13629 515404 /tmp/wt-base/flyDiy/tools/_site_check.js --plots-child
+18:20:59 13561 409896 _newplane_check.js 
+18:20:59 13640 254916 _premises_check.js 
+18:21:19 13640 442488 _premises_check.js 
+18:21:19 13653 665684 _bldlight_check.js 
+18:21:39 13640 1119940 _premises_check.js 
+18:21:39 13679 159692 _scenery_ed_check.js 
+18:21:59 13640 1446784 _premises_check.js 
+18:21:59 13679 888924 _scenery_ed_check.js 
+18:22:19 13679 1344608 _scenery_ed_check.js 
+18:22:19 13734 108008 _premraster_check.js 
+18:22:39 13734 1021964 _premraster_check.js 
+18:22:39 13760 537592 _townkit_check.js 
+18:22:59 13734 1081184 _premraster_check.js 
+18:22:59 13760 1088788 _townkit_check.js 
+18:23:19 13734 1200076 _premraster_check.js 
+18:23:19 13776 775184 _kithost_check.js 
+18:23:39 13734 1388788 _premraster_check.js 
+18:23:39 13789 585204 _cityhost_check.js 
+18:23:59 13734 1394912 _premraster_check.js 
+18:23:59 13789 942644 _cityhost_check.js 
+18:24:19 13734 1395144 _premraster_check.js 
+18:24:19 13812 876992 _metkit_check.js 
+18:24:39 13734 1395368 _premraster_check.js 
+18:24:39 13812 1497752 _metkit_check.js 
+18:24:59 13734 1395368 _premraster_check.js 
+18:24:59 13840 210980 _obstacle_check.js 
+18:25:19 13734 1395368 _premraster_check.js 
+18:25:19 13840 323384 _obstacle_check.js 
+18:25:39 13734 1395368 _premraster_check.js 
+18:25:39 13840 324088 _obstacle_check.js 
+18:25:59 13734 1760104 _premraster_check.js 
+18:25:59 13840 372812 _obstacle_check.js 
+18:26:19 13734 1759936 _premraster_check.js 
+18:26:19 13840 373476 _obstacle_check.js 
+18:26:39 13734 1957996 _premraster_check.js 
+18:26:39 13874 137640 _hydro_check.js 
+18:26:59 13734 1952036 _premraster_check.js 
+18:26:59 13874 169292 _hydro_check.js 
+18:27:19 13734 1952300 _premraster_check.js 
+18:27:19 13874 176060 _hydro_check.js 
+18:27:39 13874 264444 _hydro_check.js 
+18:27:39 13896 273492 _water_check.js 
+18:27:59 13874 264444 _hydro_check.js 
+18:27:59 13914 263524 _wetfx_check.js 
+18:28:19 13874 702936 _hydro_check.js 
+18:28:19 13927 125360 _pavement_check.js 
+18:28:39 13874 727012 _hydro_check.js 
+18:28:39 13927 441564 _pavement_check.js 
+18:28:39 13939 235172 --max-old-space-size=4096 /tmp/wt-base/flyDiy/tools/_load_build.js
+18:28:59 13927 736808 _pavement_check.js 
+18:28:59 13951 409348 /tmp/wt-base/flyDiy/tools/_pavement_check.js --p36
+18:28:59 13966 71712 _life_check.js 
+18:29:19 13927 736808 _pavement_check.js 
+18:29:19 13951 717996 /tmp/wt-base/flyDiy/tools/_pavement_check.js --p36
+18:29:19 14006 159720 _store_draw_check.js 
+18:29:39 14016 270188 _contracts_check.js 
+18:29:39 14059 224592 _econ_check.js 
+18:29:59 14059 270980 _econ_check.js 
+18:29:59 14073 192652 _price_check.js 
+18:30:19 14127 218516 _energy_check.js 
+18:30:19 14134 160100 _tank_mount_check.js 
+18:30:19 14141 182076 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:19 14142 207368 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
+18:30:19 14153 210120 /tmp/wt-base/flyDiy/tools/_tank_mount_check.js --child
