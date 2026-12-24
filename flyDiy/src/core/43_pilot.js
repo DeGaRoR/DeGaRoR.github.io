@@ -781,7 +781,17 @@ function makePilot(sim, def, world, opts) {
       const ux = CORE_MATH.cos(to.landHdg), uz = CORE_MATH.sin(to.landHdg), hL = to.len / 2;
       const G = (world.terrainH(to.x + ux * hL, to.z + uz * hL) - world.terrainH(to.x - ux * hL, to.z - uz * hL)) / to.len;
       const Vtd = 1.15 * (S.Vs0 || S.Vs || 0), roll = run - Vtd;
-      if (G > 0.03 && Vtd > 0 && roll > 0) run = Vtd * Vtd / (2 * (Vtd * Vtd / (2 * roll) + 9.81 * G)) + Vtd;
+      // ...ON SKIS, THE SKI'S OWN FRICTION, NOT THE SHEET'S BRAKES (skis-2, the PC-6 at 1850 kg on Ardent's packed snow: the
+      // sheet's braked stop, 1.32 m/s^2, said go; the skis have no brakes - mu 0.04 on rolled snow - and the roll-out slowed at
+      // ~1.0 m/s^2, the slope's 0.7 and the sole's 0.4, went over the top end at 17 m/s and capsized beyond the bank). A
+      // wheel-ski that will be down on this strip's snow (39b / the ski selector's own test: GROUND_SOFT[].skis) stops at
+      // g x its kinetic mu there (GROUND_SKI_MU) plus the climb
+      const sc = to.x != null && world.surface ? world.surface(to.x, to.z) : -1;
+      const onSki = !!(def && def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl)
+        && typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[sc] && GROUND_SOFT[sc].skis;
+      const muSki = onSki && typeof GROUND_SKI_MU !== 'undefined' && GROUND_SKI_MU[sc] ? GROUND_SKI_MU[sc][0] : null;
+      const aStop = muSki != null ? 9.81 * muSki : (roll > 0 ? Vtd * Vtd / (2 * roll) : 0);
+      if (G > 0.03 && Vtd > 0 && aStop > 0) run = Vtd * Vtd / (2 * (aStop + 9.81 * G)) + Vtd;
     }
     return run > to.len ? (to.name || to.id) + ' has ' + Math.round(to.len) + ' m of strip for a ' + Math.round(run) + ' m landing run' + (S.TORun > to.len ? ' (and a ' + Math.round(S.TORun) + ' m take-off)' : '') + ' - not going there' : null;
   };
