@@ -5506,6 +5506,49 @@
     if (!inGarage && typeof sim.cgVel === 'function') { const c = sim.cgVel(), v = Math.hypot(c[0], c[1], c[2]); if (!Number.isFinite(v)) return false; poseLast.t = sim.t; poseLast.v = v; }
     return true;
   }
+  // TWIN-OTTER PERF (24 Dec 2026, the user's phone: two flight logs of one Twin Otter, the render slot sending ~4.4 MB of
+  // buffers EVERY frame, 54 updates, on v1 and v2 alike): THE POSE TOLERANCE FOLLOWS THE EYE. The skin is re-posed (every
+  // row, every position and normal sent up again) when a body-frame node moved past a tolerance since the pose last
+  // APPLIED. 0.3 mm held in flight, the engines and the air always move a node that far, so it was every frame: the
+  // 'scene' slot's ~6 ms and the upload the GPU syncs on - on every aeroplane. 0.3 mm is 1/200 of a pixel at a phone's
+  // chase eye. The tolerance is now a quarter of a pixel at the NEAREST point of the aeroplane from the eye (its bounding
+  // sphere, the canvas's own pixel height - never the smaller render target: the stricter of the two), between 0.3 mm
+  // (the floor: the cockpit view, the garage, any eye at or inside the sphere keep today's rule, so a shake seen from
+  // the cockpit stays) and 3 mm (the cap: the wreck's WRECK_STILL, G1869). The other eyes that see the aeroplane: the
+  // mirror's reflection is the main eye reflected (as far from the aeroplane, a target no finer), and the craft's own
+  // shadow cascade's quarter texel (G1005: ~4 mm on a Cub at 1024, more on anything larger) sits above the cap. Still
+  // measured against the last APPLIED pose (no drift), a control past 1e-4, a break, a rig change or a new model poses
+  // as before, and once a second the floor is the rule (the safety net). ?posetol=0 (or FLYDIY_POSE_TOL = 0): 0.3 mm
+  // everywhere, the A/B arm. Per flight: window.POSE_TOL.S (frames, skipped, the largest skipped move in pixels) and a
+  // 'posetol' event in the flight log every 600 frames.
+  const POSE_TOL_MIN = 3e-4, POSE_TOL_MAX = 3e-3, POSE_TOL_PX = 0.25, POSE_TOL_FORCE_MS = 1000;
+  const POSE_TOL_OFF = typeof window !== 'undefined' && /[?&]posetol=0(?:&|$)/.test((window.location && window.location.search) || '');
+  const poseTolS = { model: null, frames: 0, skipped: 0, maxSkipPx: 0, posedAt: -1e9, pxM: 0, tol: POSE_TOL_MIN };
+  if (typeof window !== 'undefined') window.POSE_TOL = { S: poseTolS, off: POSE_TOL_OFF };
+  function poseTolNow(gain) {
+    const S = poseTolS;
+    if (S.model !== model) { S.model = model; S.frames = 0; S.skipped = 0; S.maxSkipPx = 0; S.posedAt = -1e9; }
+    S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN;
+    let cm = 'cockpit'; try { cm = cam.mode; } catch (er) {}   // (cam is declared further down this file: a pose before it reads the floor)
+    if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) return S.tol;
+    if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) return S.tol;   // (the safety net)
+    let R = model._poseR;
+    if (R == null) {   // the sphere round the group's origin that holds the whole aeroplane (once a model)
+      try { const b = new THREE.Box3().setFromObject(model.grp), s = new THREE.Sphere(); b.getBoundingSphere(s); model.grp.updateWorldMatrix(true, false);
+        const e = model.grp.matrixWorld.elements; R = s.radius + Math.hypot(s.center.x - e[12], s.center.y - e[13], s.center.z - e[14]); } catch (er) { R = NaN; }
+      model._poseR = R = Number.isFinite(R) ? R : 1e9;
+    }
+    const e = model.grp.matrixWorld.elements, d = Math.hypot(camera.position.x - e[12], camera.position.y - e[13], camera.position.z - e[14]) - R;
+    const h = (renderer.domElement && renderer.domElement.height) || 0;
+    if (!(d > 0) || !(h > 0)) return S.tol;
+    S.pxM = (camera.fov * Math.PI / 180) / h * d / (gain || 1);   // metres of node move a pixel (the drawn move is the node's x gain)
+    S.tol = Math.min(POSE_TOL_MAX, Math.max(POSE_TOL_MIN, POSE_TOL_PX * S.pxM));
+    return S.tol;
+  }
+  function poseTolSkip(err) { const S = poseTolS; S.skipped++; if (S.pxM > 0 && err / S.pxM > S.maxSkipPx) S.maxSkipPx = err / S.pxM; poseTolLog(); }
+  function poseTolPosed() { poseTolS.posedAt = performance.now(); poseTolLog(); }
+  function poseTolLog() { const S = poseTolS; if (S.frames % 600 || !window.FLIGHT_REC || !window.FLIGHT_REC.event || inGarage) return;
+    window.FLIGHT_REC.event('posetol', null, { frames: S.frames, skipped: S.skipped, share: Math.round(1000 * S.skipped / S.frames) / 1000, maxSkipPx: Math.round(S.maxSkipPx * 1000) / 1000, tolMm: Math.round(S.tol * 1e4) / 10, off: POSE_TOL_OFF }); }
   function poseModel(catchUp) {
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
@@ -5689,11 +5732,12 @@
       // skin buffer re-uploaded (54 of them, 2.8 MB a frame on the Cub-alike), on every frame: paused, at
       // the stand, in the garage. It runs now when a node has moved more than 0.3 mm or a control more
       // than 1e-4 since the pose last APPLIED (not since the last frame, so a slow drift still lands).
-      { const nb = model.nodeBody, P = model._pose;
-        let same = !!P && P.gain === gain && P.nb.length === nb.length && P.rigs === model.rigs && P.nr === model.rigs.length && P.moving === model.moving && !BK;
-        if (same) for (let i = 0; i < nb.length; i++) if (Math.abs(nb[i] - P.nb[i]) > 3e-4) { same = false; break; }
+      { const nb = model.nodeBody, P = model._pose, tol = poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
+        let same = !!P && P.gain === gain && P.nb.length === nb.length && P.rigs === model.rigs && P.nr === model.rigs.length && P.moving === model.moving && !BK, err = 0;
+        if (same) for (let i = 0; i < nb.length; i++) { const d = Math.abs(nb[i] - P.nb[i]); if (d > tol) { same = false; break; } if (d > err) err = d; }
         if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { same = false; break; }
-        if (same) return;
+        if (same) { poseTolSkip(err); return; }
+        poseTolPosed();
         model._pose = { gain, nb: Float32Array.from(nb), link: Object.assign({}, link), rigs: model.rigs, nr: model.rigs.length, moving: model.moving }; }
       // CONTROL SURFACES: one quaternion each. They also ride the deflection of
       // the spar they hang on, so a bending wing does not leave its aileron
@@ -5765,7 +5809,7 @@
       if (same) for (let i = 0; i < wr.length; i++) if (!(wr[i] === P.wr[i])) { same = false; break; }
       // (G1869: a WRECK is re-posed past WRECK_STILL - a lying wreck's nodes jitter past 0.3 mm for ever, and every frame
       // re-posed the whole snapshot riding: 25-29 ms a frame on the box; 3 mm is not seen at a wreck's distances)
-      const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : 3e-4;
+      const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
       if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { same = false; break; }
       // (ROW 14, 23 Nov: stillN - THE WRECK ITSELF NOT MOVING: no node past tolS from where it stood when it last moved
       // past it (model._stillRef, brkCageOn's state left out), the controls and the rows as at the last applied pose.
@@ -5777,8 +5821,9 @@
         if (!sN) { if (SR && SR.length === n3) SR.set(nb); else model._stillRef = Float64Array.from(nb); }
         stillN = sN; }
       still = same;
-      if (still) for (let i = 0; i < n3; i++) if (Math.abs(nb[i] - P.nb[i]) > tolS) { still = false; break; }
-      still = still && !brkCageOn();   // G1851: a wreck is re-posed every frame (its pieces move, its skin is redrawn over them)
+      let errS = 0; if (still) for (let i = 0; i < n3; i++) { const d = Math.abs(nb[i] - P.nb[i]); if (d > tolS) { still = false; break; } if (d > errS) errS = d; }
+      still = still && !brkCageOn();
+      if (still) poseTolSkip(errS); else poseTolPosed();   // G1851: a wreck is re-posed every frame (its pieces move, its skin is redrawn over them)
       if (!still) model._poseNG = { nb, cur: P && P.nb.length === n3 ? P.nb : new Float64Array(n3), gain, rows, wr, link: Object.assign({}, link) }; }
     // G1818 (DMG-SKINGPU): A GROUP THE WRECK RIDES WHOLE is not posed here - its record (rideAll: every vertex on its
     // nodes' frames, from the record's own rest; its normals turned from R.nB) overwrites every position and normal the
