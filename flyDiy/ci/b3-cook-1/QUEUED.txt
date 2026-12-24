@@ -1,0 +1,1 @@
+QUEUED 2026-12-24T22:21:55Z by WORKER-4: b3-cook-1 runs on WORKER-4 helper 26 right after its current job, phys-stabtie-1 (started 21:39Z, ~1-1.5 h). Helper 26 adds its claim here when it starts.
