@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-24T11:43:49Z (UTC)
+- updated: 2026-12-24T11:44:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: none
-- last progress: 2026-12-24T11:43:49Z t2-a finished
+- running: t2-b (* Garage (FRAMECOST file raw, two sides; virtual clock, counts); ref 2b9035f35)
+- last progress: 2026-12-24T11:44:07Z t2-b: started
 
 ## Queue (in order)
 
