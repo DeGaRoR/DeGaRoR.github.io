@@ -1,0 +1,6 @@
+job: planes-loaddiff-1
+ref: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master)
+sha: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+second side: dd53e7cdae8d5f0a8d00ac2ed0da70b1cdbdb568 (claude/a0-brutus-1)
+tool: flyDiy/tools/_scratch_loaddiff.js from 71b4a3b4e (claude/scratch-ws561; untracked, never committed); side run
+out: claude/ci-results-planes-loaddiff-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
