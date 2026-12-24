@@ -1,8 +1,8 @@
-RUNNING t2-a: batch 1 of 3 since 2026-12-24T11:19:12Z
+RUNNING t2-a: batch 2 of 3 since 2026-12-24T11:31:53Z
 G1 exit 0: cd flyDiy && echo "RUN branch start $(date -u +%FT%TZ) HEAD $(git rev-parse HEAD)"; node tools/run_gates.js --only=DESIGN,DEFAULT,NEWPLANE,PLANELISTS,CANDIDATES,FLEET,DRAFTING,HANDLE,NACLAG,TANKMOUNT,STORY,STORAGE,TECH,SHEETWORKER,NAMES,MEDIA,PLANETHUMB,UISMOKE,INPUT,BOOT,PARTS,COMMITHYGIENE --jobs=2 --verbose > /workspace/worker6/t2-a-files/branch.log 2>&1; echo "RUN branch exit $? end $(date -u +%FT%TZ)"
    RUN branch start 2026-12-24T11:19:16Z HEAD 2b9035f356335f514c8f78b77257e4c10ce0bebb
    RUN branch exit 1 end 2026-12-24T11:31:49Z
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(RUN |BASE ))
-files: ./ (7 files, from /workspace/worker6/t2-a-files)
+files: ./ (8 files, from /workspace/worker6/t2-a-files)
