@@ -19,7 +19,21 @@ line 02 (rc 0): NIGHTVISIBILITY PACKINPUTS TOTEM HANGARVIEW PACE LIVERYTEXT PACE
   FADES              PASS: GATE FADES: PASS
   DAY                PASS: GATE DAY: PASS
   LIVERYSTROKE       PASS: GATE LIVERYSTROKE: PASS
-line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWM
+line 03 (rc 0): TECH STORY PLOTQUERY GEO DEPOSITCOST SETTLE BLDLIGHT WINGSMITH WATER CLOCK CGBAND LEAVES SNOWMUDFX ANIMOTION
+  TECH               PASS: GATE TECH: PASS
+  STORY              PASS: GATE STORY: PASS
+  PLOTQUERY          PASS: GATE PLOTQUERY: PASS
+  GEO                PASS: GATE GEO: PASS
+  DEPOSITCOST        PASS: GATE DEPOSITCOST: PASS
+  SETTLE             PASS: GATE SETTLE: PASS
+  BLDLIGHT           PASS: GATE BLDLIGHT: PASS
+  WINGSMITH          PASS: GATE WINGSMITH: PASS
+  WATER              PASS: GATE WATER: PASS
+  CLOCK              PASS: GATE CLOCK: PASS
+  CGBAND             PASS: GATE CGBAND: PASS
+  LEAVES             PASS: GATE LEAVES: PASS
+  SNOWMUDFX          PASS: GATE SNOWMUDFX: PASS
+  ANIMOTION          PASS: GATE ANIMOTION: PASS
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
@@ -41,4 +55,4 @@ line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 28 / FAIL 0 / NO VERDICT 0
