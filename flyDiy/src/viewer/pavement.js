@@ -3529,7 +3529,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
     cull: { on: roadCullOn(),   // ?roadcull=0 or sessionStorage 'flydiy.roadcull' = '0': off (the old layout, every far chunk). Mode 'zero' by default (k14, the 1060's interleaved pans, 22 Dec: compose p50 0.5 / p90 1.0 / max 2.2 ms against compact's 1.7 / 2.5 / 3.2, pan p95 49 against 55 (off 60), uploads 1/6)
     margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'zero', pitchPad: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, h: -1, dn: 0, ex: 0, ez: 0,
-    cut: 0, kept: 0, live: 0, ucut: 0, fb: 0, fbU: 0, laySent: 0, uSent: 0, draws: {} } };   // ROAD-CULL (roadLodTick). The rigs' counters: cut / kept far triangles of the last compose, live = the triangles drawn (kept far + near), ucut = the under copy's triangles cut, fb / fbU = draws a camera the cut was not composed for took on the fallback (the uncut layout; the under copy's own index), laySent = indices sent to the uncut layout since the load, uSent = to the under copy's cut (ROAD-CULL-6), draws = per camera kind ('road:main', 'road:main:fb', 'road:<camera name or type>:fb', 'under:...'): { n draws, tris triangles drawn } - a rig reads its deltas   // room: indices kept free for the near part; sent: indices sent since the load
+    cut: 0, kept: 0, live: 0, ucut: 0, fb: 0, fbU: 0, laySent: 0, uSent: 0, draws: {},
+    settle: roadSettleOn(), settleF: 30, settled: 0, settleSent: 0 } };   // ROAD-SETTLE (roadSettle): ?roadsettle=0 or sessionStorage 'flydiy.roadsettle' = '0' off; settled / settleSent its rigs' counters   // ROAD-CULL (roadLodTick). The rigs' counters: cut / kept far triangles of the last compose, live = the triangles drawn (kept far + near), ucut = the under copy's triangles cut, fb / fbU = draws a camera the cut was not composed for took on the fallback (the uncut layout; the under copy's own index), laySent = indices sent to the uncut layout since the load, uSent = to the under copy's cut (ROAD-CULL-6), draws = per camera kind ('road:main', 'road:main:fb', 'road:<camera name or type>:fb', 'under:...'): { n draws, tris triangles drawn } - a rig reads its deltas   // room: indices kept free for the near part; sent: indices sent since the load
+  function roadSettleOn() {
+    try { if (typeof location !== 'undefined' && /[?&]roadsettle=0(?:&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('flydiy.roadsettle') === '0') return false; } catch (e) {}
+    return true;
+  }
   function roadCullOn() {
     try { if (typeof location !== 'undefined' && /[?&]roadcull=0(?:&|$)/.test(location.search || '')) return false; } catch (e) {}
     try { if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('flydiy.roadcull') === '0') return false; } catch (e) {}
@@ -3737,6 +3743,28 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (sent && !all) A.needsUpdate = true;
     L.lay = A; L.layBase = base; L.layLive = live / 3; L.layLast = sent; C.laySent += sent;
   }
+  // ---- ROAD-SETTLE (WS-579, airfields 24 Dec; A0: "build compact-after-settle (exact, same triangles in the same order) behind a switch"):
+  // the zero cut keeps every far chunk's place, a cut chunk's zeroed - at Plateau w15 rolling (1060) 1.49 M of the 1.83 M road triangles
+  // drawn were those zeroed places, every one an index fetch and a primitive the card culls. Zero stays what a TURN composes (cheap, only
+  // the changed places sent); once the composes have changed nothing for settleF frames, ONE write puts the drawn triangles - the kept far
+  // chunks in their order, then the near part, exactly the zero cut's non-zero triangles in its own order - packed into a THIRD region of
+  // the same buffer (L.attr = [the cut | the uncut layout | the settled cut], hc long) and the draw range moves there. The next compose
+  // that changes a chunk's state draws the zero cut again on that frame (it is kept current; nothing to send to go back). Nothing is
+  // drawn that the zero cut does not draw, nothing it draws is left out, the order is its order: the same pixels. A drawn set larger than
+  // hc (a view keeping most of the island) stays on the zero cut. The guard (roadCullHook) is unchanged: the same buffer, the same live.
+  function roadSettle(L) {
+    const C = ROADLOD.cull, A = L.attr, O = A.array, Cb = 2 * L.lb; let w = 0;
+    for (const c of L.ch) if (c.st === 0) w += c.f1 - c.f0; else if (c.st === 1) w += c.e - c.s;
+    L.zf = roadLodF;   // (tried: the next try after another settleF frames)
+    if (w > L.hc || w >= L.w || Cb + L.hc > O.length) return false;
+    let k = Cb;
+    for (const c of L.ch) if (c.st === 0) { O.set(L.far.subarray(c.f0, c.f1), k); k += c.f1 - c.f0; }
+    for (const c of L.ch) if (c.st === 1) { O.set(L.full.subarray(c.s, c.e), k); k += c.e - c.s; }
+    if (w > 0) { roadRange(A, Cb, w); A.needsUpdate = true; }
+    ROADLOD.sent += w; C.settled++; C.settleSent += w;
+    L.cpt = true; L.cb = Cb; L.cw = w; if (L.g.index === A) L.g.setDrawRange(Cb, w);
+    return true;
+  }
   let roadLodT = -1e9, roadLodF = 0;
   function roadLodTick(eye, on, dist, cam) {
     if (!ROADLOD.set.size) return;
@@ -3747,7 +3775,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // OFF ('full', or 'auto' while ROADLOD.auto is Infinity): the full index back where it was composed, and nothing else - no clock
     // read, no throttle (FRAMECOST, Assist 13 Dec: a performance.now() a frame moved the node census's virtual clock and slid a
     // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
-    if (!on) { for (const L of ROADLOD.set) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } L.cut = 0; roadCullUnder(L, false); } return; }
+    if (!on) { for (const L of ROADLOD.set) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } L.cut = 0; L.cpt = false; roadCullUnder(L, false); } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
     // ROAD-CULL (Perf Lead 22 Dec, WS-298): the far index held EVERY road of the island - on the 1060 at Plateau w15 (Retro, 1920x1080,
     // eye ~375 m) 1.85 M of the frame's 7.3 M triangles were roads, and 1.76 M of them (95 %) outside the view, mostly 4-16 km off: one
@@ -3780,7 +3808,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (!L.far) roadLodBuild(L);
       const mode = useC ? 'cull-' + (C.mode === 'zero' ? 'zero' : 'compact') : 'layout';
       const swap = L.mode !== mode; if (swap) { L.mode = mode; L.attr = null; for (const c of L.ch) c.n = undefined; }   // a switch of mode composes at once
-      if (L.on && !swap && !moved && !turned && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      if (L.on && !swap && !moved && !turned && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) { if (useC && !L.cpt && L.hc > 0 && roadLodF - L.zf >= C.settleF) roadSettle(L); continue; }
       if (useC) {
         L.x = eye.x; L.y = eye.y; L.z = eye.z;
         let n = 0, k = 0, cut = 0;
@@ -3802,15 +3830,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           // when a chunk came or left near. Cheap to compose; the zeroed places still cost an index fetch each on the card
           // (ROAD-CULL-6: [the cut | the uncut layout], each half F + max(room, 1.5 n) as master's one layout buffer, but never past F + N - the
           // near part is never more than the whole road (n <= N), so a small mesh holds no 2.4 MB room it can never use and never grows)
-          const F = L.far.length, all = !L.attr || L.lb < F + n || L.attr.array.length - L.lb < F + n, sent0 = ROADLOD.sent;
-          if (all) { const H = F + Math.min(L.full.length, Math.max(ROADLOD.room, Math.ceil(n * 1.5))); L.attr = roadIdx(L, 2 * H); L.lb = H; L.attr.array.set(L.far); }
+          const F = L.far.length, all = !L.attr || L.lb < F + n || L.attr.array.length - L.lb - (L.hc || 0) < F + n, sent0 = ROADLOD.sent;
+          if (all) { const H = F + Math.min(L.full.length, Math.max(ROADLOD.room, Math.ceil(n * 1.5))), hc = C.settle ? Math.min(H, Math.max(ROADLOD.room, Math.ceil(H / 3))) : 0;
+            L.attr = roadIdx(L, 2 * H + hc); L.lb = H; L.hc = hc; L.attr.array.set(L.far); }   // (ROAD-SETTLE: [the cut | the uncut layout | the settled cut, hc])
           roadLaySync(L, all);
           const O = L.attr.array;
-          let a0 = -1, a1 = -1, nearCh = all;
+          let a0 = -1, a1 = -1, nearCh = all, changed = all;
           const run = () => { if (a1 > a0 && !all) roadRange(L.attr, a0, a1 - a0); if (a1 > a0) ROADLOD.sent += a1 - a0; };
           for (const c of L.ch) {
             const st = c.n ? 1 : c.o ? 2 : 0; if (!all && st === c.st) continue;
-            if ((c.st === 1) !== (st === 1)) nearCh = true; c.st = st;
+            if ((c.st === 1) !== (st === 1)) nearCh = true; c.st = st; changed = true;
             if (st) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0);
             if (c.f0 === a1) a1 = c.f1; else { run(); a0 = c.f0; a1 = c.f1; }
           }
@@ -3818,13 +3847,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           if (nearCh) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all) roadRange(L.attr, F, w - F); ROADLOD.sent += w - F; L.w = w; }
           if (all) ROADLOD.sent += L.w;
           if (ROADLOD.sent > sent0 || all) { L.attr.needsUpdate = true; ROADLOD.composed++; }
-          if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+          if (changed || nearCh || L.zf === undefined) { L.cpt = false; L.zf = roadLodF; }   // (ROAD-SETTLE: a change draws the zero cut again at once; none keeps a settled range)
+          if (L.g.index !== L.attr) L.g.setIndex(L.attr); if (L.cpt) L.g.setDrawRange(L.cb, L.cw); else L.g.setDrawRange(0, L.w); L.on = true;
           ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3;
           if (ROADLOD.timing) { const t = performance.now() - now; ROADLOD.ms = Math.max(ROADLOD.ms, t); (ROADLOD.hist || (ROADLOD.hist = [])).push([+t.toFixed(2), ROADLOD.sent - sent0]); }
           continue;
         }
         const allC = !L.attr || L.lb < k + n || L.attr.array.length - L.lb < L.far.length + n;   // (ROAD-CULL-6: [the compact cut | the uncut layout])
-        if (allC) { const F = L.far.length, N = L.full.length, H = Math.min(F + N, Math.max(ROADLOD.room, Math.ceil((k + n) * 2))); L.attr = roadIdx(L, H + F + Math.min(N, Math.max(ROADLOD.room, Math.ceil(n * 1.5)))); L.lb = H; }
+        if (allC) { const F = L.far.length, N = L.full.length, H = Math.min(F + N, Math.max(ROADLOD.room, Math.ceil((k + n) * 2))); L.attr = roadIdx(L, H + F + Math.min(N, Math.max(ROADLOD.room, Math.ceil(n * 1.5)))); L.lb = H; L.hc = 0; }
         roadLaySync(L, allC);
         const O = L.attr.array; let w = 0;
         for (const c of L.ch) if (!c.n && !c.o) { O.set(L.far.subarray(c.f0, c.f1), w); w += c.f1 - c.f0; }

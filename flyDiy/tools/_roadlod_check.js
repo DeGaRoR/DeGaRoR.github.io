@@ -49,7 +49,8 @@ if (!L) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
 const fullIdx = g.index, N = g.index.array.length;
 
 const tri = (A, k) => { const a = A[k], b = A[k + 1], c = A[k + 2]; return a + ',' + b + ',' + c; };
-const drawn = () => { const I = g.index.array, n = Math.min(g.drawRange.count, g.index.count), s = new Set(); for (let k = 0; k + 2 < n; k += 3) if (I[k] || I[k + 1] || I[k + 2]) s.add(tri(I, k)); return s; };
+// (ROAD-SETTLE: the draw range read from its START, as three reads it - a settled cut is drawn past the layout half)
+const drawn = () => { const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), s = new Set(); for (let k = s0; k + 2 < s0 + n; k += 3) if (I[k] || I[k + 1] || I[k + 2]) s.add(tri(I, k)); return s; };
 const nearOf = (eye, D) => L.ch.filter(c => Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < D);
 
 // ---- 2. full
@@ -166,10 +167,11 @@ R.cull.mode = MODE0;
   const tick = c => P.roadLodTick(c.position, true, R.near, c);
   const frus = new THREE.Frustum(), PV = new THREE.Matrix4(), sp = new THREE.Sphere(new THREE.Vector3(), 0);
   let FULLSEEN = 0;   // draws on the full-resolution index while the LOD is on (8j2: never)
+  // (ROAD-SETTLE: the settled cut, L.cb = 2 x L.lb past the layout half, is the cut too - not a fallback)
   // fb: the draw fell back (not the cut half: ROAD-CULL-6 keeps the layout in the cut's own buffer, past L.lb); lay: on the uncut layout; fi: on the full-resolution index; cnt: its draw range; set: (collect) its triangles
   const look = (c, collect) => {
     c.updateMatrixWorld(true); MESH.onBeforeRender(null, null, c, g, MESH.material, null);
-    const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), fb = g.index !== L.attr || s0 !== 0, lay = !!L.lay && g.index === L.lay && s0 === L.layBase && s0 > 0, fi = g.index === L.fullAttr, cnt = g.drawRange.count, mark = new Uint8Array(g.attributes.position.count), set = collect ? new Set() : null;
+    const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), fb = g.index !== L.attr || !(s0 === 0 || (L.cpt && s0 === L.cb && s0 === 2 * L.lb)), lay = !!L.lay && g.index === L.lay && s0 === L.layBase && s0 > 0, fi = g.index === L.fullAttr, cnt = g.drawRange.count, mark = new Uint8Array(g.attributes.position.count), set = collect ? new Set() : null;
     if (L.on && fi) FULLSEEN++;
     for (let k = s0; k + 2 < s0 + n; k += 3) { const a = I[k], b = I[k + 1], d = I[k + 2]; if (a || b || d) { mark[a] = mark[b] = mark[d] = 1; if (set) set.add(a + ',' + b + ',' + d); } }
     MESH.onAfterRender(null, null, c, g, MESH.material, null);
@@ -386,6 +388,63 @@ R.cull.mode = MODE0;
     put(144 + 45 * 8, 30, 0, 150, 0); frame(-1, short); const b0 = GL.bsd, d0 = GL.bd; GL.draw(short.M, cam); GL.draw(short.UM, cam); const sent = GL.bsd - b0, whole = short.L.attr.array.byteLength + short.UM.geometry.index.array.byteLength;
     verdict(GL.stale === st0 && GL.bd === d0 && sent < whole, '10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: ' + (GL.stale - st0) + ' stale draws (every range written while it was out of view sent), ' + (sent / 1e3).toFixed(1) + ' KB sent for it, under its whole buffers (' + (whole / 1e3).toFixed(1) + ' KB), no buffer made'); }
   R.prime = PR4; C.mode = MODE4; R.every = EV4; }
+
+// ---- 11. ROAD-SETTLE (WS-579, airfields 24 Dec; A0: "compact-after-settle (exact, same triangles in the same order) behind a switch"):
+// the zero cut draws every far chunk's place, a cut chunk's zeroed (at Plateau w15 rolling 1.49 M of 1.83 M road triangles drawn). Once
+// the composes have changed nothing for cull.settleF frames, one write packs the zero cut's non-zero triangles, in its own order, into a
+// third region of the same buffer (L.attr = [cut | layout | settled], past 2 x L.lb) and the draw range moves there.
+//   11a SETTLED     the main camera still for settleF + 2 ticks: settled once; the draw range at 2 x L.lb, inside the buffer; its triangles
+//                   = the zero cut's non-zero ones IN THE SAME ORDER, none zeroed, the count = live x 3; the same buffer (the guard active)
+//   11b STILL       30 more still ticks: no second write, nothing sent
+//   11c A TURN      a 12 deg turn that changes chunks' states: the zero cut drawn again ON THAT TICK, its triangles = the near chunks + the
+//                   new wedge exactly; still again for settleF + 2 ticks: settled again on the new view, again the zero cut's order
+//   11d THE CARD    the stub renderer of 10 (three's uploads, the shadow): after the settle every draw reads what was sent (no stale index)
+//   11e THE SWITCH  ?roadsettle=0 / sessionStorage flydiy.roadsettle=0 -> off at the load; off: no third region (hc 0), never settled
+{ const C = R.cull, MODE5 = C.mode, EV5 = R.every, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
+  const g5 = P.merge(THREE, [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)].map(q => ({ geo: q, order: 0 })), null)[0].geo;
+  const M5 = new THREE.Mesh(g5, new THREE.MeshBasicMaterial()), L5 = P.roadLod(THREE, g5, M5), cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
+  const put = (x, y, z, b) => { cam.rotation.order = 'YXZ'; cam.position.set(x, y, z); cam.rotation.set(0, b * D2R - Math.PI, 0); cam.updateMatrixWorld(true); };
+  const tick = () => P.roadLodTick(cam.position, true, R.near, cam);
+  const seq = (s0, n) => { const I = g5.index.array, o = []; for (let k = s0; k + 2 < s0 + n; k += 3) if (I[k] || I[k + 1] || I[k + 2]) o.push(I[k] + ',' + I[k + 1] + ',' + I[k + 2]); return o; };
+  const zeroSeq = () => seq(0, L5.w), drawnSeq = () => seq(g5.drawRange.start, Math.min(g5.drawRange.count, g5.index.count - g5.drawRange.start));
+  const zeros = () => { const I = g5.index.array, s0 = g5.drawRange.start; let z = 0; for (let k = s0; k + 2 < s0 + g5.drawRange.count; k += 3) if (!(I[k] || I[k + 1] || I[k + 2])) z++; return z; };
+  const eq = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  // 11a
+  put(0, 30, 0, 90); tick(); const st0 = C.settled, z0 = zeroSeq(), start0 = g5.drawRange.start, cut0 = L5.cut;
+  for (let i = 0; i < C.settleF + 2; i++) tick();
+  const d1 = drawnSeq();
+  verdict(C.settle === true && start0 === 0 && cut0 > 0 && C.settled === st0 + 1 && L5.cpt === true && g5.drawRange.start === 2 * L5.lb && L5.hc > 0 && g5.drawRange.start + g5.drawRange.count <= g5.index.count
+    && eq(d1, z0) && zeros() === 0 && g5.drawRange.count === L5.live * 3 && g5.index === L5.attr && L5.attr.array.length === 2 * L5.lb + L5.hc,
+    '11a. still ' + (C.settleF + 2) + ' ticks: settled once (' + (C.settled - st0) + '); drawn at ' + g5.drawRange.start + ' (= 2 x lb), ' + d1.length + ' triangles = the zero cut\'s ' + z0.length + ' non-zero ones in its order, ' + zeros() + ' zeroed (the zero cut drew ' + L5.w / 3 + ')');
+  // 11b
+  { const s0 = R.sent, st1 = C.settled; for (let i = 0; i < 30; i++) tick();
+    verdict(R.sent === s0 && C.settled === st1 && L5.cpt && eq(drawnSeq(), z0), '11b. 30 more still ticks: no second write (' + (C.settled - st1) + '), ' + (R.sent - s0) + ' indices sent, the settled range kept'); }
+  // 11c
+  { const st1 = C.settled; put(0, 30, 0, 102); tick(); const zs = zeroSeq(), dn = drawnSeq(), at0 = g5.drawRange.start;
+    const want = new Set(); for (const c of L5.ch) { if (c.n) for (let k = c.s; k < c.e; k += 3) want.add(tri(L5.full, k)); else if (!c.o) for (let k = c.f0; k < c.f1; k += 3) want.add(tri(L5.far, k)); }
+    const okTurn = at0 === 0 && !L5.cpt && eq(dn, zs) && dn.length === want.size && dn.every(x => want.has(x)) && !eq(zs, z0);
+    for (let i = 0; i < C.settleF + 2; i++) tick();
+    verdict(okTurn && C.settled === st1 + 1 && L5.cpt && g5.drawRange.start === 2 * L5.lb && eq(drawnSeq(), zs) && zeros() === 0,
+      '11c. a 12 deg turn: the zero cut drawn on that tick (start ' + at0 + ', ' + dn.length + ' triangles = the near chunks + the new wedge), then settled again on the new view in its order (' + drawnSeq().length + ')'); }
+  // 11d: three's uploads (section 10's stub, rebuilt small): every draw after a settle reads what was sent
+  { const sh = new WeakMap(); let stale = 0, bd = 0, bsd = 0;
+    const draw = () => { M5.onBeforeRender(null, null, cam, g5, M5.material, null); const A = g5.index; let d = sh.get(A);
+      if (!d) { sh.set(A, d = { v: A.version, s: A.array.slice() }); bd++; if (A.onUploadCallback) A.onUploadCallback(); }
+      else if (d.v < A.version) { const RG = A.updateRanges || []; if (!RG.length) d.s.set(A.array); else for (const q of RG) d.s.set(A.array.subarray(q.start, q.start + q.count), q.start); bsd++; d.v = A.version; if (A.onUploadCallback) A.onUploadCallback(); }
+      const s0 = g5.drawRange.start, n = Math.min(g5.drawRange.count, A.count - s0); for (let k = s0; k < s0 + n; k++) if (d.s[k] !== A.array[k]) { stale++; break; }
+      M5.onAfterRender(null, null, cam, g5, M5.material, null); };
+    const st1 = C.settled; draw(); let b = 102;
+    for (let r = 0; r < 3; r++) { b += 15; put(10 * r, 30, 0, b); tick(); draw(); for (let i = 0; i < C.settleF + 2; i++) { tick(); draw(); } }
+    verdict(stale === 0 && C.settled - st1 >= 3 && bd === 1, '11d. three turns, each settled (' + (C.settled - st1) + ' settles): ' + stale + ' stale draws, ' + bsd + ' ranged sends, ' + bd + ' buffer made (the first draw)'); }
+  // 11e
+  { const ps = fs.readFileSync(path.join(ROOT, 'src/viewer/pavement.js'), 'utf8'), vm = require('vm');
+    const onOf = ctx => { try { return vm.runInNewContext(ps + '\n;PAVEMENT.ROADLOD.cull.settle', Object.assign({ console, performance }, ctx)); } catch (e) { return 'error: ' + e.message; } };
+    const a = onOf({ location: { search: '?roadsettle=0' } }), b = onOf({ sessionStorage: { getItem: k => (k === 'flydiy.roadsettle' ? '0' : null) } }), c = onOf({ location: { search: '?roadsettle=1&x=0' } });
+    C.settle = false; const gO = P.merge(THREE, [mk([[-3000, -200], [0, 60], [3000, 300]], 5)].map(q => ({ geo: q, order: 0 })), null)[0].geo, LO = P.roadLod(THREE, gO, new THREE.Mesh(gO, new THREE.MeshBasicMaterial()));
+    const st1 = C.settled; put(0, 30, 0, 45); tick(); for (let i = 0; i < C.settleF + 2; i++) tick();
+    const offOk = LO.hc === 0 && !LO.cpt && gO.drawRange.start === 0; C.settle = true;
+    verdict(a === false && b === false && c === true && offOk, '11e. the switch: ?roadsettle=0 -> ' + a + ', sessionStorage flydiy.roadsettle=0 -> ' + b + ', neither -> ' + c + '; off: no third region (hc ' + LO.hc + '), drawn at ' + gO.drawRange.start); }
+  C.mode = MODE5; R.every = EV5; }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
