@@ -1,6 +1,6 @@
-2026-12-24T12:53:44Z
-RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98, built for testing; ~6.5 h; one lane, alone; summary pushed after every line to claude/ci-results-reds-fullbr-3b) | DONE since: reds-pre-3 bdf736d86 (PLANELISTS PASS, JOINPARITY 1 FAIL), reds-pre-m1 5b7c4b291 (part 2 built: 13 PASS / 7 FAIL), brutus1-ungf abe23cd23 (helper), gliders-skid3 dd201e351 | DROPPED at the owner's word: gliders-gates1 (07b243015) | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist; since 11:38Z); gliders-gates1m (master a6ee96595)
-QUEUE PLACES: 1 reds-fullbr-3b (here, one lane) / 2 reds-fullbr-4b (here, after 3b) / 3 perf-garage-2 + 2b (helper) / 4 gliders-gates1m (helper)
+2026-12-24T13:02:32Z
+RUNNING: reds-fullbr-3b since 12:53Z (* A0 REDS full count list 3 on c6ff5cd98; one lane, alone; summary pushed after every line) - PAUSED after its current line (line 5) for reds-pre-4 (65f3e5d00, minutes), then resumes | DONE since: reds-pre-3 bdf736d86, reds-pre-m1 5b7c4b291, brutus1-ungf abe23cd23 (helper), gliders-skid3 dd201e351 | ON HELPERS: perf-garage-2 then perf-garage-2b (A0 Assist); gliders-gates1m (master a6ee96595)
+QUEUE PLACES: 1 reds-fullbr-3b (here; pause between lines) / 2 reds-pre-4 (here, in the pause) / 3 reds-fullbr-4b (here, after 3b) / 4 perf-garage-2 + 2b (helper) / 5 gliders-gates1m (helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
