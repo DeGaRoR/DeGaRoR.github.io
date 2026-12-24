@@ -1,0 +1,1 @@
+PARTIAL reds-pmbis-3: stage 1 first bad cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c (2026-11-23 PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e); its first parent 56047b34e probes good. Stage 2 inside the merge running.

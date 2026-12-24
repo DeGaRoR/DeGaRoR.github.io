@@ -1,0 +1,22 @@
+# bad: [30bc6dbc9c454b9a806e1f44de43fb22984d394e] hp-test-3b + lab + rufus + freight + pod + sweepguard + twinBush (built): index.html, dev.html, sw.js, version.json, lab/
+# good: [f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon
+git bisect start '--first-parent' '30bc6dbc9c454b9a806e1f44de43fb22984d394e' 'f1cb81f9e50613b172ed1f3b4072be8f40c36945'
+# bad: [905e1dcca66d24df815469e26921c755f2fe2069] HOTFIX 58 (built)
+git bisect bad 905e1dcca66d24df815469e26921c755f2fe2069
+# bad: [107e6a8c07b2b09ab12a26b360ae966c0d3cd611] train L40N: merge origin/claude/ready/slope-fix
+git bisect bad 107e6a8c07b2b09ab12a26b360ae966c0d3cd611
+# good: [8e29e4830bf68a50e838df47ee88dd3926ba50b0] train L40G-BONUS: merge origin/claude/ready/reg-jost
+git bisect good 8e29e4830bf68a50e838df47ee88dd3926ba50b0
+# good: [cc4a9ef699509badee712f7f179ed7b56320ee37] train L40K: merge origin/claude/ready/deform-composite-fibre
+git bisect good cc4a9ef699509badee712f7f179ed7b56320ee37
+# bad: [e194dd69ae1140d7b593f1144d546e53268d7b33] train L40M: merge origin/claude/ready/user-fixes-1121-2
+git bisect bad e194dd69ae1140d7b593f1144d546e53268d7b33
+# good: [2ec561921ace9539fcbcfd15cc305482824e39e2] train L40K: the water-ballast material declares its owner (GATE PROGRAMS 7)
+git bisect good 2ec561921ace9539fcbcfd15cc305482824e39e2
+# bad: [1a223f427045b9b7d7067a6fc80e3241602305b5] PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json rebuilt on the two fixes
+git bisect bad 1a223f427045b9b7d7067a6fc80e3241602305b5
+# bad: [cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c] PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+git bisect bad cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c
+# good: [56047b34edd3c7fec344506fdb942d3e6833b6c5] train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+git bisect good 56047b34edd3c7fec344506fdb942d3e6833b6c5
+# first bad commit: [cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c] PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
