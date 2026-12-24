@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 364 PASS / 44 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 410 of 481 gates, 37 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 374 PASS / 44 FAIL / 2 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 420 of 481 gates, 38 of 44 batches
 
-COUNTS: PASS 364, FAIL 44, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 374, FAIL 44, NO VERDICT 2, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -699,6 +699,16 @@ PHYSPAGES              PASS       B37   GATE PHYSPAGES: PASS
 WINGSTRUCT             PASS       B37   GATE WINGSTRUCT: PASS
 FLOATSCLASSIC-WATER    PASS       B38   GATE FLOATSCLASSIC-WATER: PASS
 SEAPLANE               PASS       B38   GATE SEAPLANE: PASS
+HYDROTRIM              PASS       B38   GATE HYDROTRIM: PASS
+PLAYER                 PASS       B38   GATE PLAYER: PASS
+GAMEPREM               PASS       B38   GATE GAMEPREM: PASS
+WS156                  PASS       B38   GATE WS156: PASS
+STORAGE                PASS       B38   GATE STORAGE: PASS
+STORESPOT              PASS       B38   GATE STORESPOT: PASS
+STOREDRAW              PASS       B38   GATE STOREDRAW: PASS
+ACCEPT                 PASS       B38   GATE ACCEPT: PASS
+POD                    PASS       B38   GATE POD: PASS
+PODEDITOR              PASS       B38   GATE PODEDITOR: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'

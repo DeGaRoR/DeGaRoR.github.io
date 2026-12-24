@@ -26,3 +26,71 @@ GATE SEAPLANE: PASS
 [run_gates] 2/12 jobs done · running STORESPOT 510 s, ACCEPT 198 s
 [run_gates] 2/12 jobs done · running STORESPOT 540 s, ACCEPT 228 s
 [run_gates] 2/12 jobs done · running STORESPOT 571 s, ACCEPT 258 s
+[run_gates] 2/12 jobs done · running STORESPOT 601 s, ACCEPT 288 s
+[run_gates] 2/12 jobs done · running STORESPOT 631 s, ACCEPT 318 s
+[run_gates] 3/12 jobs done · running STORESPOT 661 s, HYDROTRIM 11 s
+[run_gates] 3/12 jobs done · running STORESPOT 691 s, HYDROTRIM 41 s
+[run_gates] 3/12 jobs done · running STORESPOT 721 s, HYDROTRIM 71 s
+=== HYDROTRIM ===
+PASS the G3390 rig's own technique gets off too: 39.5 s, 695 m (bound 60 s)
+
+GATE HYDROTRIM: PASS
+[run_gates] 4/12 jobs done · running STORESPOT 751 s, POD 1 s
+[run_gates] 4/12 jobs done · running STORESPOT 781 s, POD 31 s
+[run_gates] 4/12 jobs done · running STORESPOT 811 s, POD 61 s
+[run_gates] 4/12 jobs done · running STORESPOT 841 s, POD 91 s
+[run_gates] 4/12 jobs done · running STORESPOT 871 s, POD 121 s
+[run_gates] 4/12 jobs done · running STORESPOT 901 s, POD 151 s
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+[run_gates] 7/12 jobs done · running STORESPOT 931 s, GAMEPREM 10 s
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+[run_gates] 11/12 jobs done · running STORESPOT 961 s
+[run_gates] 11/12 jobs done · running STORESPOT 991 s
+=== STORESPOT ===
+(980 s)
+GATE STORESPOT: PASS
+=== STOREDRAW ===
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== ACCEPT ===
+  (the flights: 296 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (152 s)
+GATE POD: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (17 s)
+GATE PODEDITOR: PASS
+
+──────── summary ────────
+FLOATSCLASSIC-WATER PASS   173.9 s
+SEAPLANE  PASS   138.5 s
+HYDROTRIM PASS   100.8 s
+PLAYER    PASS     0.5 s
+GAMEPREM  PASS    19.1 s
+WS156     PASS     0.2 s
+STORAGE   PASS     2.0 s
+STORESPOT PASS   992.4 s
+STOREDRAW PASS     0.4 s
+ACCEPT    PASS   336.7 s
+POD       PASS   152.8 s
+PODEDITOR PASS    17.2 s
+total           1934.5 s
+wall             992.4 s  (jobs 2)
+
+BATTERY: PASS
+### B38 END 2026-12-24T09:31:16Z rc=0
