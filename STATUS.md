@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T10:33:35Z (UTC)
+- updated: 2026-12-25T10:33:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: engown-aft-6 (* Livery (A0's ruling, 25 Dec ~10:3xZ; replaces engown-aft-5b, which was never started); ref ab7583d64)
-- last progress: 2026-12-25T10:33:35Z engown-aft-6: ready, gates next
+- last progress: 2026-12-25T10:33:39Z engown-aft-6: batch 1 starts
 
 ## Queue (in order)
 RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z; batch 18 of 18) -> engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
