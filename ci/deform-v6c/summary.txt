@@ -1,1 +1,45 @@
-RUNNING deform-v6c: started 13:51 UTC (HEAD f38227c1b1fd0355506af85f01e260b4c870f5ff)
+DONE deform-v6c
+== build rc 0 13:52:05
+== restamp rc 0 13:56:13
+== index rc 0 13:56:13
+== trees rc 0 13:56:14
+== build2 rc 0 13:56:18
+== gates rc 1 14:08:03
+trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf23 core 90cb8b2a2ce8ce6647fd13c8b51b1be405b58a94
+restamped spitfire_wip_2026-12-04                  v5 e27bf9f7 -> v6 f0494420, 157 members byte for byte
+restamped ls4_2026-11                              v5 9c4dc6b2 -> v6 9116ac6f, 43 members byte for byte
+restamped camel_2026-10                            v5 19e3a018 -> v6 94387f85, 22 members byte for byte
+GATE SIZECORE: PASS
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (f3da0f06, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (269651f1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (7c14dfd1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (eb504fe4, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+SIZING PASS 21
+GATE DMGMEMBERS: PASS
+GATE FINKEEL: PASS
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (d6a7d638, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (66988f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (64af7681, v6): flown UNSIZED
+GATE SPECFIX: PASS
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (fb2d28c0, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (78f2e30a, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (b17c0108, v6): flown UNSIZED
+SIZING STALE: the card's map (of b1b67de5, v6) is not this build (4918eb2, v6): flown UNSIZED
+GATE FLOWNBAKE: PASS
+GATE CERTGATES: PASS
+SIZECORE  PASS   287.8 s
+SIZING    FAIL   705.1 s
+DMGMEMBERS PASS    91.1 s
+FINKEEL   PASS    93.3 s
+SPECFIX   PASS   167.5 s
+FLOWNBAKE PASS     0.3 s
+CERTGATES PASS    48.1 s
+-- WORKER-2: claude/scratch-deform-v6c HEAD f38227c1b1fd0355506af85f01e260b4c870f5ff; bash ci_tools/deform-v6c/run.sh exit 0 (962 s); end 2026-12-25T14:08:03Z; OOM kills (whole night): 0

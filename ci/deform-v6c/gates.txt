@@ -1,0 +1,457 @@
+[run_gates] 0/7 jobs done · running SIZECORE 30 s, SIZING 30 s, FINKEEL 30 s, CERTGATES 30 s
+[run_gates] 1/7 jobs done · running SIZECORE 60 s, SIZING 60 s, FINKEEL 60 s, SPECFIX 12 s
+[run_gates] 1/7 jobs done · running SIZECORE 90 s, SIZING 90 s, FINKEEL 90 s, SPECFIX 42 s
+[run_gates] 3/7 jobs done · running SIZECORE 120 s, SIZING 120 s, SPECFIX 72 s
+[run_gates] 3/7 jobs done · running SIZECORE 150 s, SIZING 150 s, SPECFIX 102 s
+[run_gates] 3/7 jobs done · running SIZECORE 180 s, SIZING 180 s, SPECFIX 132 s
+[run_gates] 3/7 jobs done · running SIZECORE 210 s, SIZING 210 s, SPECFIX 162 s
+[run_gates] 4/7 jobs done · running SIZECORE 240 s, SIZING 240 s
+[run_gates] 4/7 jobs done · running SIZECORE 270 s, SIZING 270 s
+=== SIZECORE ===
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: aa05f3a6 / 1f54bb43
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.7 kg, 6 short, 31.7 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.68,"total":0.7}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out never waits, and kills a running sizing job
+ok   D the job starts only after 30 s of an idle garage
+ok   D out of the garage the job dies (never in a flight)
+ok   D an edit kills the running job
+ok   D the shipped index first; no job on the phone rung; SIZE_STATE
+E. THE STAMP IS THE CERTIFICATE'S DESIGN (the shipped Cub card)
+ok   E the card's v6 map is this design's and applied (aa05f3a6)
+ok   E the engine's sound changed: the map stays
+ok   E the engine's sound row removed: the map stays
+ok   E the cooling verdicts (ring / band, and per unit): the map stays
+ok   E a new livery (paint and finish): the map stays
+ok   E a new registration: the map stays
+ok   E the wear: the map stays
+ok   E the fuel aboard (45 -> 20 l): the map stays
+ok   E the cargo aboard (15 kg): the map stays
+ok   E a cargo bay (0.4 m long: structure): members added (404 -> 420), the map goes
+ok   E a belly pod fitted (its mounts: structure): members added (404 -> 426), the map goes
+ok   E a spar (the root spar cap x 1.5): the map goes (stale, the unsized build)
+ok   E the rating (utility): the map goes (stale, the unsized build)
+F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)
+ok   F cub_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F jodel_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F cessna172r_2026-11-08: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F dc3_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F stearman_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F tigermoth_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F archaeopteryx_2026-11-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F beaver_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_modified_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_stol_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F christen_eagle_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F garage_touring_prototype_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F lazair_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F minimax_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pa28_cherokee_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pipistrel_starter_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F risen_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F spitfire_wip_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F ls4_2026-11: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F camel_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F every sized card read (20)
+ok   F no stale map on any list plane's path (0 new)
+ok   F (strict) the span (x 1.05): the stamp moves, the map goes
+ok   F (strict) the chord (x 1.05): the stamp moves, the map goes
+ok   F (strict) the struts (2 -> 1): the stamp moves, the map goes
+ok   F (strict) the engine (another type): the stamp moves, the map goes
+ok   F (strict) the fuselage material: the stamp moves, the map goes
+G. THE PLAYER'S LOADING NEVER DROPS THE MAP (GEN_SIZE_V 6)
+ok   G cub_2026-09-20_corrected: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G jodel_2026-09-20_corrected: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G cessna172r_2026-11-08: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G dc3_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G stearman_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G tigermoth_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G archaeopteryx_2026-11-10: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G beaver_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G chinook_modified_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G chinook_stol_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G christen_eagle_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G garage_touring_prototype_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G lazair_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G minimax_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G pa28_cherokee_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G pipistrel_starter_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G risen_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G spitfire_wip_2026-12-04: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G camel_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G every sized card read (20): a passenger x20, fuel to 15 % x20, both (full cabin, 15 %) x20, baggage +20 kg x20, a seat toggled in the garage x20, refuelled (15 % then full) x20, the balance panel (half fuel, full cabin, +10 kg) x20, cargo aboard (+15 kg) x20, water ballast half x3, water ballast dumped x3
+ok   G no stale map at any loading (0 new)
+ok   G (strict) the tank bigger (45 -> 54 l design): the stamp moves, the map goes
+ok   G (strict) the tank bigger, its design capacity kept beside a drained one (designCap 45 -> 54): the stamp moves, the map goes
+ok   G (strict) the tank moved (nose -> wing root): the stamp moves, the map goes
+ok   G (strict) the LS4's water tank bigger (x 1.2): the stamp moves, the map goes
+GATE SIZECORE: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (f3da0f06, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (269651f1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (7c14dfd1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (eb504fe4, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+[run_gates] 5/7 jobs done · running SIZING 300 s, DMGMEMBERS 12 s
+[run_gates] 5/7 jobs done · running SIZING 330 s, DMGMEMBERS 42 s
+[run_gates] 5/7 jobs done · running SIZING 360 s, DMGMEMBERS 72 s
+[run_gates] 6/7 jobs done · running SIZING 390 s
+[run_gates] 6/7 jobs done · running SIZING 420 s
+[run_gates] 6/7 jobs done · running SIZING 450 s
+[run_gates] 6/7 jobs done · running SIZING 480 s
+[run_gates] 6/7 jobs done · running SIZING 510 s
+[run_gates] 6/7 jobs done · running SIZING 540 s
+[run_gates] 6/7 jobs done · running SIZING 570 s
+[run_gates] 6/7 jobs done · running SIZING 601 s
+[run_gates] 6/7 jobs done · running SIZING 631 s
+[run_gates] 6/7 jobs done · running SIZING 661 s
+[run_gates] 6/7 jobs done · running SIZING 691 s
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS beaver_2026-12-04                        157 members, +14.74 kg, 15 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      94 members, +9.82 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS pipistrel_starter_2026-12-04             21 members, +0.16 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS pc6_drafting_2026-11-11                  unsized (held out: its balance is being checked first (A0 25 Dec))
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+(exit code 0)
+=== DMGMEMBERS ===
+(not in this gate yet: Super Petrel - carbon: Euler and the fitting rules wait for the carbon class Deform rules on (A0 8 Nov))
+(91 s, 5 builds)
+the reference: 0.7 m of 1" x 0.035" 4130 buckles at 0.73 of its crush force
+  ok    Euler on the reference tube: 0.73 (DEFORM-AND-BREAK §4.0: ~0.7)
+Cub:
+1. the seams (G1810)
+  ok    404 members, each with its seam and group: 10 opening:fus, 12 fitting:fus, 8 bond:wing, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member not on a cluster cut; 16 members on cuts)
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m315 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 6 group(s) go - the row sees it
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus tubeFabric (tube)        141  L 0.10-1.72 m  0.15 / 0.70  capped 103
+        wing wood                     52  L 0.42-1.87 m  1.00 / 1.00  capped 0
+        wing tubeFabric               12  L 2.10-5.17 m  1.00 / 1.00  capped 0
+        tail tubeFabric              180  L 0.05-1.39 m  1.00 / 1.00  capped 0
+        gear tubeFabric               15  L 0.24-1.78 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.61-0.79 (seeded), brittle
+  ok    openings 0.52-0.66 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    28 spruce members: tension strength x 0.86-1.14, 12 break in 2 stages, 16 in 3
+  ok    on the bench to destruction 8 spruce members let go in 2/3/3/3/3/2/2/3 stages, crack to gone in 0.78-1.96 ms (median 1.37)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s
+8. the break order (G1816)
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows) the bench to destruction: first yield at 23.13 g; the first member broken at 28.17 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 28.22 g: wing0R:strut; 26 broken, groups wing0R:strut, wing0L:strut
+  ok    NEG the sized bench weakened (x0.14, aimed at 0.7 of the line): the first member broken at 4.32 g (under 5.70) - the row goes red
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group eng:mount; 141 broken, groups eng:mount, gearL:gear, fin:attach
+  ok      6. the kink floor: 14 kinked members, their ends at least 1.00 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member wing wood (no seam) (fold); the first group wing0L:strut; 13 broken, groups wing0L:strut
+  ok      6. the kink floor: 3 kinked members, their ends at least 1.02 of their crushed length apart at the end
+Jodel:
+1. the seams (G1810)
+  ok    502 members, each with its seam and group: 10 opening:fus, 14 bond:fus, 12 fitting:fus, 108 bond:wing, 20 fitting:wing, 44 fitting:tail, 43 bond:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    8 groups (eng:mount 12, wing0R:root 10+10, wing0L:root 10+10, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (10 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 4/10, wing0L:root 4/10, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member not on a cluster cut; 36 members on cuts)
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m413 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 4 group(s) go - the row sees it
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus wood                     109  L 0.15-1.51 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         32  L 0.26-1.27 m  0.24 / 1.00  capped 15
+        wing wood                    186  L 0.14-1.58 m  1.00 / 1.00  capped 0
+        tail wood                    156  L 0.02-1.36 m  1.00 / 1.00  capped 0
+        gear wood                     15  L 0.24-1.96 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.60-0.80 (seeded), brittle
+  ok    openings 0.46-0.70 (Kt 1.5-2; spruce, its +-15 % on top)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    213 spruce members: tension strength x 0.85-1.15, 93 break in 2 stages, 120 in 3
+  ok    on the bench to destruction 5 spruce members let go in 3/2/3/3/2 stages, crack to gone in 0.90-1.53 ms (median 1.17)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s
+8. the break order (G1816)
+  OPEN  the bench to destruction: first yield at 11.64 g; the first member broken at 17.53 g: wing wood bond (tension); no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]
+  ok    NEG the sized bench weakened (x0.23, aimed at 0.7 of the line): the first member broken at 3.75 g (under 5.70) - the row goes red
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group eng:mount; 31 broken, groups eng:mount, fin:attach
+  ok      6. the kink floor: 7 kinked members, their ends at least 1.00 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member tail wood fitting (root-bend); the first group fin:attach; 17 broken, groups fin:attach
+metal Cessna:
+1. the seams (G1810)
+  ok    495 members, each with its seam and group: 10 opening:fus, 32 rivet:fus, 12 fitting:fus, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 3/6, wing0L:root 3/8, wing0L:strut 3/6, stab:attach 19/32, fin:attach 10/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member not on a cluster cut; 36 members on cuts)
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m405 VX-TPB parts (fin:attach root-member)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 6 group(s) go - the row sees it
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus alloy                    118  L 0.19-1.71 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         23  L 0.33-0.91 m  1.00 / 1.00  capped 0
+        wing alloy                   136  L 0.15-2.58 m  1.00 / 1.00  capped 0
+        tail alloy                   199  L 0.02-1.63 m  1.00 / 1.00  capped 0
+        gear alloy                    15  L 0.69-2.18 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines 0.70-0.70, travel 2.0 %
+  ok    glue lines - (seeded), brittle
+  ok    openings 0.52-0.62 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    0 spruce members: tension strength x -, 0 break in 2 stages, 0 in 3
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (7 armed while it settled)
+8. the break order (G1816)
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows) the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+  ok    NEG the sized bench weakened (x0.42, aimed at 0.7 of the line): the first member broken at 4.46 g (under 5.70) - the row goes red
+  REPORT  the bench's first member is not a fitting or a seam: wing alloy (no seam) (kink) WF-WF at z 2.18 / 2.52 - DUCTILE; the lattice's spar has one section root to tip (DMG-D2's per-member envelope)
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group wing0L:root; 59 broken, groups wing0L:root, wing0R:root, gearL:gear
+  ok      6. the kink floor: 8 kinked members, their ends at least 1.00 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member wing alloy (no seam) (fold); the first group wing0L:strut; 27 broken, groups wing0L:strut
+Cessna floats:
+1. the seams (G1810)
+  ok    543 members, each with its seam and group: 10 opening:fus, 32 rivet:fus, 12 fitting:fus, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 16 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    9 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, floatL:strut 8+4, floatR:strut 8+4); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8 (the kink on the strongest member not on a cluster cut; 36 members on cuts)
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m363 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 8 group(s) go - the row sees it
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus alloy                    109  L 0.18-1.94 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         32  L 0.12-1.60 m  0.15 / 1.00  capped 15
+        wing alloy                   136  L 0.15-2.61 m  1.00 / 1.00  capped 0
+        tail alloy                   156  L 0.05-1.33 m  1.00 / 1.00  capped 0
+        gear alloy                   106  L 0.26-3.49 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines 0.70-0.70, travel 2.0 %
+  ok    glue lines - (seeded), brittle
+  ok    openings 0.50-0.66 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    0 spruce members: tension strength x -, 0 break in 2 stages, 0 in 3
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (33 armed while it settled onto the water: the water's own arm, G1479)
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 11.87 g; the first member broken at 11.87 g: wing alloy fitting (tension) S1BR-WB; the first GROUP at 12.02 g: wing0R:strut; 12 broken, groups wing0R:strut, wing0L:strut
+twin floatplane:
+1. the seams (G1810)
+  ok    500 members, each with its seam and group: 8 bond:wing, 28 fitting:wing, 24 fitting:fus, 44 fitting:tail, 4 fitting:wire, 16 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, engL:mount 12, engR:mount 12, stab:attach 32, fin:attach 16, floatL:strut 8+4, floatR:strut 8+4); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, engL:mount 4/12, engR:mount 4/12, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8 (the kink on the strongest member not on a cluster cut; 36 members on cuts)
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m320 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 9 group(s) go - the row sees it
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus tubeFabric (tube)        146  L 0.04-1.71 m  0.15 / 0.69  capped 84
+        wing wood                     52  L 0.13-2.01 m  1.00 / 1.00  capped 0
+        wing tubeFabric               12  L 2.26-5.78 m  1.00 / 1.00  capped 0
+        tail tubeFabric              180  L 0.02-1.50 m  1.00 / 1.00  capped 0
+        gear tubeFabric              106  L 0.22-1.83 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.60-0.76 (seeded), brittle
+  ok    openings - (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    28 spruce members: tension strength x 0.88-1.14, 16 break in 2 stages, 12 in 3
+  ok    on the bench to destruction 4 spruce members let go in 2/2/3/2 stages, crack to gone in 1.62-5.50 ms (median 2.27)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (29 armed while it settled onto the water: the water's own arm, G1479)
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 21.56 g; the first member broken at 23.75 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 23.84 g: wing0L:strut; 31 broken, groups wing0L:strut, wing0R:strut, engR:mount
+  96/96 checks
+GATE DMGMEMBERS: PASS
+=== FINKEEL ===
+ok   builds/cub_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.15174 m2, 0.1589 m under the post top, c 0.5043)
+  ok   builds/cub_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/cub_2026-09-20_corrected.json: K3 no new node (97 / 97), one strip more (29 / 28)
+  ok   builds/cub_2026-09-20_corrected.json: K4 the mutant (the old rule) is caught: 0 keel strips; truss 0.9829 vs Sv - S 0.8311
+  ok   builds/candidates/jodel_geo.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1623 m under the post top, c 0.4697)
+  ok   builds/candidates/jodel_geo.json: K1 flown where drawn
+  ok   builds/candidates/jodel_geo.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/cessna172r_2026-11-08.json: K1 the join says the drawn keel tab (S 0.07669 m2, 0.1413 m under the post top, c 0.4009)
+  ok   builds/cessna172r_2026-11-08.json: K1 flown where drawn
+  ok   builds/cessna172r_2026-11-08.json: K3 no new node (117 / 117), one strip more (34 / 33)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1622 m under the post top, c 0.4697)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/jodel_2026-09-20_corrected.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/player/pa28_cherokee_2026-12-04.json: K2 no keel drawn, none flown
+FINKEEL: 14 ok, 0 failed
+GATE FINKEEL: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (d6a7d638, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (66988f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (64af7681, v6): flown UNSIZED
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 102.3 s)
+-- TAIL-GUARD: the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage's row --
+  (tail guard: 42.9 s)
+
+GATE SPECFIX: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (fb2d28c0, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (78f2e30a, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (b17c0108, v6): flown UNSIZED
+SIZING STALE: the card's map (of b1b67de5, v6) is not this build (4918eb2, v6): flown UNSIZED
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+SIZECORE  PASS   287.8 s
+SIZING    FAIL   705.1 s
+DMGMEMBERS PASS    91.1 s
+FINKEEL   PASS    93.3 s
+SPECFIX   PASS   167.5 s
+FLOWNBAKE PASS     0.3 s
+CERTGATES PASS    48.1 s
+total           1393.2 s
+wall             705.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
