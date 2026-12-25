@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-24T23:36:33Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.95 0.65 0.23
+- State: ALIVE. Updated: 2026-12-25T00:29:48Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 0.72 0.19 0.06
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
@@ -10,7 +10,8 @@
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - CONTAINER RESTART at ~23:33Z (24 Dec): the worker restarted and cut reds-fullb2-4a's line 04. Disk, worktrees and logs survived. Resumed 23:35Z as fullb2/README.txt says: build again, run_gates_long.js made again, line 04 runs again (the cut log is kept as line_04.cut-by-restart.txt).
   The inbox was re-delivered after the restart: every job in it already has results (or was declined) and nothing new was queued; ws515-g2 ran on the helper and is on claude/ci-results-ws515-g1.
-- RUNNING HERE (23:26Z, 24 Dec; resumed 23:35Z): reds-fullb2-4a (* A0 REDS: half A of list 4 on brutus-2 3d854a84c, its own fresh worktree, built uncommitted by the list's first line; line by line, ALONE). A RUNNING line is in summary.txt, and it is pushed after every line to claude/ci-results-reds-fullb2-4a.
+- SECOND CONTAINER RESTART at ~00:28Z (25 Dec): it cut line 08 (lines 00-07 kept). Resumed 00:30Z the same way (build again, line 08 again; cut log line_08.cut-by-restart.txt). The re-delivered inbox again held nothing new.
+- RUNNING HERE (23:26Z, 24 Dec; resumed 23:35Z and 00:30Z): reds-fullb2-4a (* A0 REDS: half A of list 4 on brutus-2 3d854a84c, its own fresh worktree, built uncommitted by the list's first line; line by line, ALONE). A RUNNING line is in summary.txt, and it is pushed after every line to claude/ci-results-reds-fullb2-4a.
   SKIPPED-BROWSER here (README: "if it can't run there, write SKIPPED-BROWSER and say so in STATUS.md at once"): COOKWAIT, UILAYER, FLIGHTREC, TUTORWALK. Classified on 3d854a84c itself; the rest are node only.
 - PAUSED for it (one lane): snow-detail-1 part 3 (the core tier). 7 of 11 chunks are done (264 PASS / 46 FAIL pushed); chunk 07 was cut at 12:24Z and re-runs after reds-fulltip-4.
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
