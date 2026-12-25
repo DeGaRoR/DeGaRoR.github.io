@@ -1,0 +1,16 @@
+strokepin (WORKER-8, from * Livery, for tonight's Brutus-3): claude/livery-strokepin-wip; each commit checked out -f + clean -fd, built with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 (never committed); RUNNING
+
+== 5baba50d5 (HEAD 5baba50d507dac3941443475cd7cbede157e1ff6)
+  GATE LIVERYSTROKE: PASS
+  GATE COMMITHYGIENE: PASS
+  FAIL rows of the gate run (word for word):
+  the verbose run (node tools/_livery_stroke_check.js --verbose), lines starting '  ok   6' or '  FAIL': exit 0
+    ok   6 the base aeroskin (06a71cedc) loads from git - the old-save comparison needs it
+    ok   6 the repo's saved builds with kit layers are found (117 saves, 291 layers)
+    ok   6 every saved build's kit layers hold: 289 layers vs the base (byte-identical), 2 layers on newer patterns vs their pin
+    ok   6 every pin names a saved layer on a newer pattern (2 pins: the stroke (pattern 15), user-approved, the first saved build to use it came with REGROUP R1 492d56376a)
+    ok   6 self-test (a): an older-pattern layer altered fails against the base
+    ok   6 self-test (b): a stroke knob changed on a pinned layer fails against its pin
+    ok   6 self-test (c): a newer-pattern layer with no pin fails
+    ok   6 360 layers of every older pattern (old ranges) draw byte-identical to the base
+  GATE LIVERYSTROKE: PASS
