@@ -1,0 +1,150 @@
+
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 97.5 [90.4-117.9], pieces 5 [3.7-5]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 27.94 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 40 [39.7-41.3], pieces 3 [3-3]; past 1 mm median 0.057 %, p90 0.061 %, worst 0.064 %; member 0: base 20.28 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.057 % <= 2 % (p90 0.061 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.52 % (worst 0.0164 m) -> 0.007 % (worst 0.0018 m, past 5 cm 0); rigid past 1 % base 666613 -> 0; torn w/o damage base 38 -> 9, w/o strain 422 -> 388; bind 621 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.007 % <= 2 % (the base 0.52 %)
+  ok    cub noseover: past 1 cm 0 of 1674754 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674754
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  ok    cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.449 (0.105 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.479 (0.019 m / 0.013 m, group swaistband rail)","wall":"1.235 (0.013 m / 0.011 m, group scloth liner)","tube":"1.194 (0.012 m / 0.01 m, group stube struct, never torn)","keep":"1.121 (0.026 m / 0.024 m, group sdash pad)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2950352 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 51 broken, 6 pieces; leak base 19.10 % (worst 6.802 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1427186 -> 0; torn w/o damage base 18 -> 19, w/o strain 4201 -> 2649; bind 721 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 19.10 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"3.008 (0.032 m / 0.011 m, group c9aa2ab, never torn)","held":"1.224 (0.27 m / 0.22 m, group c8b95a2)","fabric":"1.898 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.141 (0.057 m / 0.05 m, group stube struct, never torn)","wall":"1.007 (0.015 m / 0.015 m, group scloth liner)","keep":"1.385 (0.035 m / 0.025 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2182891 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 127 [118.6-136.3], pieces 7 [7-8]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 2.06 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 91 [62-105.5], pieces 5.5 [5-6]; past 1 mm median 0.000 %, p90 0.002 %, worst 0.005 %; member 0: base 0.03 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.002 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 16 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 36143 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 565 ms, over 8 0/47016
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.038 (0.013 m / 0.012 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.011 (0.085 m / 0.084 m, group splywood liner)","tube":"1.078 (0.031 m / 0.029 m, group swoodFrame struct, never torn)","keep":"1.011 (0.013 m / 0.012 m, group sdash pad)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1875854 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 125 broken, 7 pieces; leak base 0.76 % (worst 0.0553 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1002495 -> 0; torn w/o damage base 1 -> 0, w/o strain 1675 -> 531; bind 928 ms, over 8 0/47016
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.76 %)
+  ok    jodel nosein: past 1 cm 0 of 5163 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 5163
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"3.235 (0.04 m / 0.012 m, group cb9c2cc, never torn)","held":"1.612 (0.03 m / 0.019 m, group c8b95a2, never torn)","sheet":"1.899 (0.049 m / 0.026 m, group c8b95a2, never torn)","wall":"1.043 (0.018 m / 0.017 m, group splywood liner)","tube":"1.211 (0.082 m / 0.068 m, group swoodFrame struct, never torn)","keep":"1.247 (0.062 m / 0.049 m, group sdash pad)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 1313553 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 123 [107-155.5], pieces 8.5 [6.7-10]; past 1 mm median 0.028 %, p90 0.232 %, worst 0.653 %; member 0: base 10.86 %, worst leak 0.0044 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.028 % <= 2 % (p90 0.232 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.002 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.745 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 74 [57.5-105], pieces 6 [5.7-8.3]; past 1 mm median 0.578 %, p90 1.298 %, worst 2.008 %; member 0: base 2.56 %, worst leak 0.0482 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.578 % <= 2 % (p90 1.298 %)
+  FAIL  metal trunk-2.5: past 1 cm, the median 0.332 % <= 0.1 % (p90 0.752 %)
+  FAIL  metal trunk-2.5: past 5 cm, the median 0.011 % (p90 0.129 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.745 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0049 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 89226 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 799 ms, over 8 1150/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2076241 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2076241
+  ok    metal noseover: no compact part triangle past 1 % (5295750 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.019 (0.01 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.043 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.017 m / 0.017 m, group stoele liner)","keep":"1.06 (0.015 m / 0.014 m, group sdashFace panel)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 1150 <= 2 %
+  nosein: 84 broken, 8 pieces; leak base 0.93 % (worst 10.2157 m) -> 0.012 % (worst 0.0122 m, past 5 cm 0); rigid past 1 % base 1255551 -> 0; torn w/o damage base 0 -> 0, w/o strain 5034 -> 1637; bind 581 ms, over 8 1150/65902
+  ok    metal nosein: the wall out past 1 mm 0.012 % <= 2 % (the base 0.93 %)
+  ok    metal nosein: past 1 cm 2 of 328910 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 328910
+  ok    metal nosein: no compact part triangle past 1 % (4105500 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"10.895 (0.112 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.722 (0.08 m / 0.046 m, group c8b95a2, never torn)","held":"1.559 (0.027 m / 0.017 m, group spillarTail pillar, never torn)","wall":"1.02 (0.02 m / 0.02 m, group stoele liner)","keep":"1.086 (0.152 m / 0.14 m, group sheadliner hdl)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 1150 <= 2 %
+
+floats
+  nosein-water: 91 broken, 5 pieces; leak base 3.88 % (worst 0.6383 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 557797 -> 0; torn w/o damage base 0 -> 0, w/o strain 8617 -> 5054; bind 1455 ms, over 8 989/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 3.88 %)
+  ok    floats nosein-water: past 1 cm 0 of 931423 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 931423
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"35.414 (0.478 m / 0.013 m, group c3b3d3eY, never torn)","sheet":"3.292 (0.034 m / 0.01 m, group saluminium struct, never torn)","held":"1.406 (0.017 m / 0.012 m, group saluminium struct, never torn)","wall":"1.086 (0.02 m / 0.019 m, group stoele liner)","keep":"1.641 (0.03 m / 0.018 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 989 <= 2 %
+
+twinFloats
+  nosein-water: 94 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5560102 -> 0; torn w/o damage base 0 -> 0, w/o strain 2064 -> 1424; bind 387 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7764120 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"10.703 (0.112 m / 0.01 m, group cb9c2cc, never torn)","fabric":"1.613 (0.03 m / 0.018 m, group c8b95a2)","held":"1.488 (0.038 m / 0.026 m, group c8b95a2)","tube":"1.393 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 510181 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 2 failed, 1110 s
+GATE DMGWALL: FAIL
