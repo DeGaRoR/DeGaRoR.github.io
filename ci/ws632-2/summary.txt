@@ -1,0 +1,4 @@
+QUEUED ws632-2 since 07:36Z 25 Dec (not running yet)
+WORKER-4 is running retire-pair-1 (* Garage, A0's go, own container), then deform-reds2 (* Deform, own container). ws632-2 goes to WORKER-4's helper 26, which is finishing cldskip-2 (its gates running now); it starts there right after, expected ~08:00Z, ~20-30 min. This line then reads RUNNING.
+Refs checked: A world/ws632 b1cc793ed3 (on a4e323487e; render_premises.js + _obstacle_check.js, +4 -3); B claude/a0-brutus-2 00457e2f31 (on 0fbbae8d2).
+The ws632-1 verbose add-on (not started) is dropped: this job replaces it.
