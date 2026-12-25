@@ -206,6 +206,16 @@ function run(P, caseId) {
             info.rest = [ed(B, ta, tb), ed(B, ta, tc), ed(B, tb, tc)].map(x => +(x * 1000).toFixed(2)); info.restSin = +sn(B, ta, tb, tc).toFixed(5);
             if (CW) { info.live = [ed(CW, ta, tb), ed(CW, ta, tc), ed(CW, tb, tc)].map(x => +(x * 1000).toFixed(2)); info.liveSin = +sn(CW, ta, tb, tc).toFixed(5); }
             info.off = [E[o], E[o+1], E[o+2]].map(x => +(x * 1000).toFixed(2)); info.cut = !!(C.cut2); info.recCage = !!C.cage; }
+          // (wallmirror-2, Deform: stale or precision? the CPU's wall point taken AGAIN now, beside the frame's W and the mirror:
+          // fresh = mirror != W -> the CPU's W is older than the texels (a covering rewritten after the pose); fresh = W != mirror ->
+          // the GPU side; its weight, the covering's dv / bv)
+          { const fr = SB.wallAt(R, v, sc.NF, P.rest, sim.p, [0, -1, 0]);
+            if (fr) { const fx = fr[0] - cg[0], fy = fr[1] - cg[1], fz = fr[2] - cg[2];
+              info.w = +fr[3].toFixed(4);
+              info.freshVsW = +(1000 * Math.hypot(fr[0] - W[v * 3], fr[1] - W[v * 3 + 1], fr[2] - W[v * 3 + 2])).toFixed(3);
+              info.freshVsMirror = +(1000 * Math.hypot(out[0] - fx, out[1] - fy, out[2] - fz)).toFixed(3); }
+            else info.fresh = 'none (rides as before now)';
+            info.dv = C.dv | 0; info.bv = C.bv | 0; }
           m.mh.worst.push(info); m.mh.worst.sort((x, y) => parseFloat(y.d) - parseFloat(x.d)); if (m.mh.worst.length > 12) m.mh.worst.length = 12; }
         } }
     m.mirrorGhosts = D.gh.length;

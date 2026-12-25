@@ -3,8 +3,8 @@
 # (riding), every member's mirror on, DMGWALL_MDIAG=1 (the worst places with their covering triangle). From flyDiy/.
 OUT=$1; mkdir -p $OUT
 node tools/build.js > $OUT/build.txt 2>&1; echo "build exit $?" >> $OUT/summary.txt
-node -e "const fs=require('fs'),f='builds/cessna172r_2026-11-08.json',j=JSON.parse(fs.readFileSync(f,'utf8'));delete j.spec.sizing;fs.writeFileSync(f,JSON.stringify(j))"
-DMGWALL_MDIAG=1 DMGWALL_MIRROR=all DMGWALL_WALLRIDE=1 FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_dmg_wall_study.js --build metal --cases trunk-2.5,trunk-2.5#1 --schemes inh --out $OUT/m.json > $OUT/m.log 2>&1; echo "study exit $?" >> $OUT/summary.txt
+[ "${WM_SIZED:-0}" = 1 ] || node -e "const fs=require('fs'),f='builds/cessna172r_2026-11-08.json',j=JSON.parse(fs.readFileSync(f,'utf8'));delete j.spec.sizing;fs.writeFileSync(f,JSON.stringify(j))"
+DMGWALL_MDIAG=1 DMGWALL_MIRROR=all DMGWALL_WALLRIDE=1 FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_dmg_wall_study.js --build metal --cases ${WM_CASES:-trunk-2.5,trunk-2.5#1} --schemes inh --out $OUT/m.json > $OUT/m.log 2>&1; echo "study exit $?" >> $OUT/summary.txt
 git checkout -q -- builds/cessna172r_2026-11-08.json
 node -e "
 const r=JSON.parse(require('fs').readFileSync('$OUT/m.json','utf8'));const seen=new Set();
