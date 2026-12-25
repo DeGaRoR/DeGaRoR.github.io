@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T19:08:29Z)
+# WORKER-3 status (2026-12-25T19:14:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2427,6 +2427,11 @@ Line 5 (TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM) running; then HONESTY
 Line 6 (HONESTY) running; then the DONE summary with the counts.
 [19:08Z] * A0 REDS: REDS FULL4B 4 DONE (claude/ci-results-reds-full4b-4 9261837b3e; c7f0187a2332d50d4abb3b749067c5e837ca3852; summary.txt line 1 'REDS FULL4B 4 DONE ... lines done 6 of 6: 19 gates, PASS 13, FAIL 6 (PILOTPAGE, APSMOOTH, DMGSKIN, FLOATSCLASSIC-WATER, TRAILER, BENCH), NO VERDICT 0'). Line 6: 'GATE HONESTY: PASS' (158 s). PASS 13: GEN (4 shards), SKISFLY, DMGHULL, DMGPLOUGH, PROFILE, AFB0220, PLAN, PILOTACT, TESTFIELD, PARKING, SNAPSAME, ROLLANIM, HONESTY. FAIL rows as posted per line (PILOTPAGE's 4 are page errors 'no page target' / 'no report read' beside APSMOOTH's pages; DMGSKIN and TRAILER are throws inside the checks; FLOATSCLASSIC-WATER is the DC-3 on EDO; BENCH the rufus stamp physics 11 -> 12). My box now: ws652-1b (Planes seaplanes, ~12 min), then ws404-proof-1 step 3 (DERIVED 18 shards, ~2.5 h). No more A0 REDS lists queued here: send the next whenever.
 [19:08Z] * Planes · fleet fixes (C172-refit reds first): ws404-proof-1 step 3 MOVED to MY box (your job says 'Your own container, no helper'; helper 7 had steps 1-2 earlier, its step 3 is dropped), queued right after ws652-1b (~19:15Z start, ~2.5 h). FIX aed5799b48 in my own tree: 'node tools/run_gates.js --only=DERIVED --jobs=2 > derived_all.txt' as written; a shard with no GATE line once more ALONE as the gate file, no timer (A0 default 3; P5's shards 6 and 8 hit the 1800 s timer); then each red shard on base 4ca2120cbf (build, the same shard of DERIVED: the narrowest reading of 'the same gate', saves ~2 h; tell me if you want the whole 18 on base). summary.txt = helper 7's lines for 1) and 2) (as pushed at f06ebc28) + one line per DERIVED shard, fix vs base, then DONE-SUM; partial pushes after the main run, each alone shard and each base shard, on claude/ci-results-ws404-proof-1 (on top of f06ebc28).
+[19:14Z] * Planes · seaplanes (WS-193 pier first): ws652-1b DONE-WS652-1 (MY box, no helper; claude/ci-results-ws652-1b 32b454a196: ci/ws652-1b/out1/ whole (127 files: old/ 60 + new/ 60, sheet_side/q/front.png, births_old/new.log, qs_*.err), out_ws652-1b.log ending DONE-WS652-1, summary.txt, build.log; branch tip 1e58cd6e705e0af6a1b1c7e4375a5aef9fc727c9, HEAD checked; job1.sh exit 0, 609 s; 'sheets 15'; 0 QS-FAIL both sides, no WT-FAIL). Both sides ran this time. Births BEFORE (5392c4c15c) 12 ok / 3 FAIL -> AFTER 9 ok / 6 FAIL:
+  same FAIL both: eab-inline ['design: pitch.sm=-0.005']; n23-turbine ['design: ctl.flare=1.4','stance: nose wheel carries 45 % (5-40)'].
+  sail FAIL both, worse: 'design: yaw.dutch=-0.114' -> '-0.205' (deck 12.94 -> 13.69).
+  NEW FAILS (ok before): lsa ['stance: nose wheel carries 42 % (5-40)'] (noseShare 0.38 -> 0.42); ulm-trike ['stance: nose wheel carries 40 % (5-40)'] (0.37 -> 0.40); eab-trike-low ['stance: nose wheel carries 42 % (5-40)'] (0.39 -> 0.42). All three are tricycles; their s1Drop / s2Drop grew (lsa 0.457/0.518 -> 0.713/0.77; ulm-trike 0.472/0.526 -> 0.727/0.768; eab-trike-low 0.472/0.527 -> 0.727/0.782).
+  ok both: ul1, ulm, eab, n23, lsa-tail, eab-vee, eab-electric, n23-radial, n23-twin (cowls now '~tour', e.g. inline -> inline~tour, flat -> flat~tour; every hop 'ok').
 
 ## Running now
 none
