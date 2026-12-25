@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 04:34Z
+# WORKER-2 status, 2026-12-25 04:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **planes-fltdrop-g1**, started 04:34Z: RUNNING planes-fltdrop-g1: started 04:34 UTC (step 1 P then B)
+- **planes-fltdrop-g1**, started 04:34Z: RUNNING planes-fltdrop-g1: step 1 P done; job: planes-fltdrop-g1 (* Planes, A0's priority); claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69); P: worktree /workspace/pfd_P, git rev
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1082,6 +1082,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:03 NEW planes-keelscan-1 (* Planes for Deform: claude/scratch-keelscan fecf84132, node tools/_keelscan.js, read first: it only prints) queued right after planes-fltdrop-g1
 - 04:06 check: reds-fullph-5b 7 of 11 lines (65d46fc91); SKISEL (line 8) running; then DERIVED; the task ends after it. No OOM kill
 - 04:34 reds-fullph-5b 9 of 11 lines (14f1f8c80): 35 PASS / 6 FAIL / 0 NV + DERIVED 3 PASS / 1 FAIL (list:58 PC-6 on Wiplines, as on brutus-2); WS087, SKISEL PASS. planes-fltdrop-g1 STARTED 04:34 in this break (A0's priority); then reds-fullph-5b's last 2 lines
+- 04:47 planes-fltdrop-g1 step 1 P (c95f5e645): STOL PASS, FLOATKIT PASS, COMMITHYGIENE PASS, ENGCONFIG FAIL; exactly the 4 gates ran (621 s). STOL is green on P, so step 2 will be skipped. B (6eb230f69) running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
