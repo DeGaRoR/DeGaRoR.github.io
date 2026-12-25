@@ -2,10 +2,11 @@ HELD by A0 (stopped at 09:56Z), cards done: base: Twin_Otter_v2.json baron_2026-
 RESUMED on "GO ws631-g1" at 12:31Z, in chunks (rule per card, each card its own node process; base re-run only for be103).
 CHUNK 1/8 Twin_Otter_v2 done (12:31Z)
 CHUNK 2/8 baron_2026-12-20 done (12:32Z)
+CHUNK 3/8 build_v10_engcfg_four_2026-10-22 done (12:33Z)
 ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1); HEAD checked at the resume and at each chunk (steps.log); build exit 0 (uncommitted)
 files: census_base.log = the base run of 09:45 (killed at 09:56 by the HOLD; 7 JSON lines, be103 missing); chunk_base_be103.log = be103's base re-run; census_rule.log = the rule chunks concatenated in order (one VARIANT line per chunk process); chunk_rule_<card>.log = each rule chunk whole
 VARIANT lines: base: VARIANT base mountHeavyKg 500 mountRefKg 59   rule: VARIANT rule mountHeavyKg 59 mountRefKg 59
-JSON lines: base 7 of 8, rule 2 of 8
+JSON lines: base 7 of 8, rule 3 of 8
 err / ERR (word for word): none
 
 == per card, base vs rule (from the JSON lines; '<> DIFFERS' marks a field that moved)
@@ -88,45 +89,46 @@ err / ERR (word for word): none
   bench.firstYield           WF-WB                              WF-WB                             
   bench.firstBreak           WB-WB how tension                  WB-WB how tension                 
 
-== build_v10_engcfg_four_2026-10-22.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+== build_v10_engcfg_four_2026-10-22.json   base: JSON ok   rule: JSON ok
   field                      base                               rule                              
-  mass                       924.9207                           -                                 
-  cgX                        0.8978                             -                                 
-  Vs                         24.7928                            -                                 
-  engLayout                  quad                               -                                 
-  engMounts                  wing,wing,wing,wing                -                                 
-  certKey                    a8cf4732                           -                                 
-  cert.v                     7                                  -                                 
+  mass                       924.9207                           924.9207                          
+  cgX                        0.8978                             0.8978                            
+  Vs                         24.7928                            24.7928                           
+  engLayout                  quad                               quad                              
+  engMounts                  wing,wing,wing,wing                wing,wing,wing,wing               
+  certKey                    a8cf4732                           a8cf4732                          
+  cert.v                     7                                  7                                 
   cert.key                   a8cf4732                           -                                 
-  cert.nb                    413                                -                                 
+  cert.nb                    413                                413                               
   cert.nN                    96                                 -                                 
-  cert.limit                 3.8                                -                                 
-  cert.ult                   5.7                                -                                 
-  cert.neg                   -1.52                              -                                 
-  cert.m                     1.05                               -                                 
-  cert.sink                  3.048                              -                                 
+  cert.limit                 3.8                                3.8                               
+  cert.ult                   5.7                                5.7                               
+  cert.neg                   -1.52                              -1.52                             
+  cert.m                     1.05                               1.05                              
+  cert.sink                  3.048                              3.048                             
   cert.dropNz                2.171                              -                                 
   cert.flownNz               3.9948                             -                                 
   cert.flownReached          True                               -                                 
-  engNodes                   [{"tag": "ENGL", "m": 26.2461}, {"tag": "ENGR", "m": 26.2461}, {"tag": "ENGL", "m": 21.3737}, {"tag": "ENGR", "m": 21.3737}] -                                 
-  posts: base 4, rule 0
-  post 1                     ENGL-MNTL L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 -                                 
-  post 2                     ENGR-MNTR L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 -                                 
-  post 3                     ENGL-MNTL L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 -                                 
-  post 4                     ENGR-MNTR L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 -                                 
+  cert.how                   -                                  disk                              
+  engNodes                   [{"tag": "ENGL", "m": 26.2461}, {"tag": "ENGR", "m": 26.2461}, {"tag": "ENGL", "m": 21.3737}, {"tag": "ENGR", "m": 21.3737}] [{"tag": "ENGL", "m": 26.2461}, {"tag": "ENGR", "m": 26.2461}, {"tag": "ENGL", "m": 21.3737}, {"tag": "ENGR", "m": 21.3737}]
+  posts: base 4, rule 4
+  post 1                     ENGL-MNTL L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 ENGL-MNTL L 0.8708 A 0.0001 fc 20809.5406 fy 37181.3651   <> DIFFERS
+  post 2                     ENGR-MNTR L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 ENGR-MNTR L 0.8708 A 0.0001 fc 20809.5406 fy 37181.3651   <> DIFFERS
+  post 3                     ENGL-MNTL L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 ENGL-MNTL L 0.8332 A 0.0001 fc 22726.7953 fy 37181.3651   <> DIFFERS
+  post 4                     ENGR-MNTR L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 ENGR-MNTR L 0.8332 A 0.0001 fc 22726.7953 fy 37181.3651   <> DIFFERS
   park.firstYield            -                                  -                                 
-  park.yields                0                                  -                                 
-  park.members               0                                  -                                 
-  park.setMax                0                                  -                                 
-  park.breaks                0                                  -                                 
-  park.yielded               (none)                             -                                 
-  bench.verdict              BROKE UP                           -                                 
-  bench.yieldAt              6.2779                             -                                 
-  bench.breakAt              11.7483                            -                                 
+  park.yields                0                                  0                                 
+  park.members               0                                  0                                 
+  park.setMax                0                                  0                                 
+  park.breaks                0                                  0                                 
+  park.yielded               (none)                             (none)                            
+  bench.verdict              BROKE UP                           BROKE UP                          
+  bench.yieldAt              6.2779                             6.2779                            
+  bench.breakAt              11.7483                            11.7483                           
   bench.brokeAt              -                                  -                                 
   bench.brokeKey             -                                  -                                 
-  bench.firstYield           WF-WR                              -                                 
-  bench.firstBreak           WF-WF how kink                     -                                 
+  bench.firstYield           WF-WR                              WF-WR                             
+  bench.firstBreak           WF-WF how kink                     WF-WF how kink                    
 
 == build_v10_engcfg_trimotor_2026-10-22.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
   field                      base                               rule                              
@@ -319,3 +321,6 @@ chunk 1 Twin_Otter_v2 rule exit 0 wall 18 s end 12:31:32
 chunk 2 baron_2026-12-20 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 2 baron_2026-12-20 rule start 12:32:16
 chunk 2 baron_2026-12-20 rule exit 0 wall 18 s end 12:32:34
+chunk 3 build_v10_engcfg_four_2026-10-22 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 3 build_v10_engcfg_four_2026-10-22 rule start 12:32:45
+chunk 3 build_v10_engcfg_four_2026-10-22 rule exit 0 wall 24 s end 12:33:09
