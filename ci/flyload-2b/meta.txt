@@ -1,0 +1,6 @@
+ref: claude/perf-flyload-2b
+sha: acf62302a67b74e9c7a1f9bb32699cfb79040b46 (base 00457e2f319d5690143eb84f28a4b85997a1b7a4)
+cmd: node flyDiy/tools/run_gates.js --only=FLYHAND,FLYHAND-DESKTOP,SNAPSHOTS,ROUNDTRIP,GARAGEFIRST,FRAMECOST,PROGRAMS,COMMITHYGIENE --jobs=1 > gates.out 2>&1 (base: --only=<the reds> > base.out)
+start: 2026-12-25T15:07:25Z
+end: 2026-12-25T16:11:58Z
+node: v22.24.0

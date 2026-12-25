@@ -1,1 +1,26 @@
-flyload-2b branch run done (rc 1); red: FLYHAND,PROGRAMS; base run next
+flyload-2b: branch acf62302a67b74e9c7a1f9bb32699cfb79040b46 rc 1; base 00457e2f319d5690143eb84f28a4b85997a1b7a4 rc 1 (run only for: PROGRAMS; not gate ids at the base, so no base side: FLYHAND); start 2026-12-25T15:07:25Z end 2026-12-25T16:11:58Z; run_gates built locally each side, not committed; alone on the box
+GATE           | branch acf62302a       | base 00457e2f3
+FLYHAND        | (no GATE line: spawn error] ETIMEDOUT after 1800000 ms) | new (not a gate on the base)
+FLYHAND-DESKTOP | PASS                   | -
+SNAPSHOTS      | PASS                   | -
+ROUNDTRIP      | PASS                   | -
+GARAGEFIRST    | PASS                   | -
+FRAMECOST      | PASS                   | -
+PROGRAMS       | FAIL (1)               | FAIL (1)
+COMMITHYGIENE  | PASS                   | -
+rc: branch 1, base 1
+
+== FLYHAND: FAIL rows, word for word ==
+-- branch:
+FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103})
+FAIL KBB: its flag off on the same page - the hit after the wait, as before (keyFirst false, early undefined, hit 0, census,censusNC)
+[spawn error] ETIMEDOUT after 1800000 ms
+-- base:
+
+== PROGRAMS: FAIL rows, word for word ==
+-- branch:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- base:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+verdict: PROGRAMS row 3 (rock map) is the known base red, word for word on both sides. FLYHAND is NEW (not a gate on the base) and gives NO VERDICT: cut at the runner's 1800 s spawn timeout, after the same 2 KBB FAIL rows that flyload2-gates printed on eeacc9055 (where a lone retry with 3600 s also ended cut, a page HUNG in its boot on the crew). A lone FLYHAND retry is queued after retry26-2, unless you say drop. FLYHAND-DESKTOP is new too, and PASSES.
