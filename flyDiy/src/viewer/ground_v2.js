@@ -65,8 +65,15 @@ const GROUND_V2 = (() => {
   // THE VARY'S NOISE FROM A TEXTURE too (item 2: the vary - 28b gfShade's 4 value noises, 16 hashes - and its hue turn were ~0.8 ms at w15):
   // one gfVnoise wrapped every P cells, 8 texels a cell (P 64: 512^2 half floats, 0.5 MiB), read where gfShade read it - the function's
   // own text with gfVnoise( -> v2VN( (so its octaves, offsets and weights stay 28b's). Behind ?v2vary=1, apart from ?v2noise=1
+  // ON BY DEFAULT (PLATEAU 30 - the user, 24 Dec, on the 1060 w15 sheet: "A and B look OK"): A = the vary from its texture (?v2vary=0 = the
+  // ALU's 16 hashes, as before), B = ONESET below (?v2notri=0 = the three sets by the mask, as before). With B on the mask noise is read by
+  // nothing (one set a code: no mask), so its texture is neither baked nor declared; with B off, ?v2noise=0 keeps the ALU's mask noise
   const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0 };
-  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); } catch (e) {}
+  // B - ONE COLOUR SET A CODE (the probe strip GS_V2NOTRI, now the default): a code wears its first set near and far, no 3-set mix by the
+  // two mask noises (1060 Retro w15: -2.6 ms alone, 23 Dec probe). ?v2notri=0 = before. The strip 'v2notri' still forces it (GROUND-COST)
+  const ONESET = { on: true };
+  { let q = ''; try { q = String(location.search || ''); } catch (e) {}
+    ONESET.on = !/[?&]v2notri=0(&|$)/.test(q); NOISE.vary = !/[?&]v2vary=0(&|$)/.test(q); NOISE.on = !ONESET.on && !/[?&]v2noise=0(&|$)/.test(q); }
   const BKV = '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
     '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
     '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
@@ -186,7 +193,7 @@ const GROUND_V2 = (() => {
   const v2ShadeTex = G => { const m = /vec2 gfShade\(vec2 xz, float cell\)\{[\s\S]*?\n  \}/.exec(G.glsl); if (!m) throw new Error('ground v2: gfShade not found in 28b');
     return `
   uniform sampler2D uV2VNoise;   // the vary's value noise, baked (NOISE above)
-  float v2VN(float px, float pz){ return textureLod(uV2VNoise, vec2(px, pz) * ${(1 / NOISE.P).toFixed(6)}, 0.0).r; }
+  float v2VN(float px, float pz){ return texture(uV2VNoise, vec2(px, pz) * ${(1 / NOISE.P).toFixed(6)}).r; }   // (no mips: texture() reads level 0, as textureLod did - GATE SPLAT 3b's rule)
   `
       + m[0].replace('vec2 gfShade(', 'vec2 v2Shade(').split('gfVnoise(').join('v2VN(') + '\n'; };
   const mixN = C => `
@@ -194,7 +201,7 @@ const GROUND_V2 = (() => {
     float u = xz.x / period, w = xz.y / period;
     float u2 = (${C.mix.rot[0].toFixed(4)} * u + ${C.mix.rot[1].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[0].toFixed(4)};
     float w2 = (${C.mix.rot[2].toFixed(4)} * u + ${C.mix.rot[3].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[1].toFixed(4)};
-    return ${NOISE.on ? `${C.mix.w1.toFixed(4)} * textureLod(uV2Noise, vec2(u, w) * ${(1 / NOISE.K).toFixed(6)}, 0.0).r + ${C.mix.w2.toFixed(4)} * textureLod(uV2Noise, vec2(u2, w2) * ${(1 / NOISE.K).toFixed(6)}, 0.0).r`
+    return ${NOISE.on ? `${C.mix.w1.toFixed(4)} * texture(uV2Noise, vec2(u, w) * ${(1 / NOISE.K).toFixed(6)}).r + ${C.mix.w2.toFixed(4)} * texture(uV2Noise, vec2(u2, w2) * ${(1 / NOISE.K).toFixed(6)}).r`
       : `${C.mix.w1.toFixed(4)} * gfMixNoise(u, w) + ${C.mix.w2.toFixed(4)} * gfMixNoise(u2, w2)`};
   }`;
   // G: GROUND_FIELDS (its GLSL and constants) - stage 1 needs it; without it stage 1 compiles as stage 0
@@ -209,7 +216,7 @@ const GROUND_V2 = (() => {
   uniform vec4 uV2K, uV2O;
   float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
 ${patch ? `#define V2_PATCH
-  uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
+${ONESET.on ? '#ifndef GS_V2NOTRI\n#define GS_V2NOTRI 1\n#endif\n' : ''}  uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
   uniform vec4 uV2NA[${NCODE}], uV2NB[${NCODE}], uV2NC[${NCODE}], uV2FA[${NCODE}], uV2FB[${NCODE}], uV2FC[${NCODE}];
 ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE above)\n' : ''}  ${G.glsl}${NOISE.vary ? v2ShadeTex(G) : ''}
   ${mixN(G.C)}
@@ -225,7 +232,7 @@ ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE ab
   vec3 v2C(int i){
     vec4 M = uSMatM[i]; float sh = M.y * 2.0;
     float m1 = clamp((gV2n1 - (0.52 - M.z)) * sh + 0.5, 0.0, 1.0), m2 = clamp((gV2n2 - (0.52 - M.w)) * sh + 0.5, 0.0, 1.0);
-    // (PLATEAU-30 PROBE STRIPS, 23 Dec - dormant, a strip each: GS_V2NOTRI one set per code (no triple), GS_V2NOVARY no hue turn,
+    // (PLATEAU-30 PROBE STRIPS, 23 Dec - a strip each: GS_V2NOTRI one set per code (no triple; the DEFAULT since 24 Dec, ONESET), GS_V2NOVARY no hue turn,
     //  GS_V2ONECODE the dominant slot's colour only - what stage 1's patch costs, part by part)
 #ifdef GS_V2NOTRI
     vec3 c = mix(uV2NA[i].rgb, uV2FA[i].rgb, gV2fb);
@@ -445,7 +452,7 @@ ${pools ? `#define V2_POOLS
   if (gV2pool > 0.0) roughnessFactor = mix(roughnessFactor, 1.0 - (1.0 - gV2poolR) * uSNrm.y, gV2pool);
 ` : '';
   const stageOf = search => { const m = /[?&]ground=v2s(\d+)(?:&|$)/.exec(search || ''); const n = m ? +m[1] : -1; return STAGES.includes(n) ? n : -1; };
-  return { NCODE, STAGES, POOLS, NOISE, noiseBake, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
+  return { NCODE, STAGES, POOLS, NOISE, ONESET, noiseBake, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
 })();
 if (typeof window !== 'undefined') window.GROUND_V2 = GROUND_V2;
 if (typeof module !== 'undefined' && module.exports) module.exports = GROUND_V2;
