@@ -4,3 +4,15 @@ Runner: untracked copy tools/run_gates_long.js made the same way as plan/side.sh
 Each batch: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=<JOBS> --verbose --only=<LIST>, from flyDiy/; any gate with no GATE line or killed -> re-run alone at jobs=1 into bNN_rerun_ID.log.
 Browser check of the 67 gates (gate file + the tools it spawns): only TUTORLOCK touches a browser file (tutorial_cubs.js, whose chromium path runs only with --page; TUTORLOCK runs --selftest and only require()s its lists) -> node, run.
 Started 2026-12-25T10:37:14Z; nproc 4, node v22.24.0.
+
+SUMMARY of batches 26-32 (GATE lines; logs bNN.log):
+b26: 14 PASS; red: POD: FAIL;
+b27: 14 PASS; red: CERTGATES: FAIL (1);
+b28: 13 PASS; red: SNAPSHOTS: FAIL;ENERGYBASE: FAIL;
+b29: 14 PASS; red: WINGFLEX: FAIL (4);ENGCONFIG: FAIL;AUDIOENG: FAIL (3);
+b30: 5 PASS; red: 
+b31: 0 PASS; red: ROUNDTRIP: FAIL (5);
+b32: 0 PASS; red: INSTANT: FAIL (5 row(s) differ);
+Re-runs: none needed (every gate printed its GATE line; no exit null / SIGKILL / ETIMEDOUT).
+Ended 2026-12-25T12:24:53Z; run_gates_long.js deleted.
+DONE deform-sizedgates2 F share 26-32
