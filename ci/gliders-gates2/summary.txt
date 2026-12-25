@@ -1,4 +1,4 @@
-IN PROGRESS (46 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (47 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -461,16 +461,16 @@ ROUTES                 PASS
 TECH                   PASS
 ECON                   PASS
 PRICE                  PASS
-WEARTAB                PENDING
-WEARPRICE              PENDING
-PROCURE                PENDING
-SNAPSHOTS              PENDING
-FREIGHT                PENDING
-PILOTS                 PENDING
-NODUMMY                PENDING
-HANGAR                 PENDING
-DERELICT               PENDING
-ENERGYBASE             PENDING
+WEARTAB                PASS
+WEARPRICE              PASS
+PROCURE                PASS
+SNAPSHOTS              PASS
+FREIGHT                PASS
+PILOTS                 PASS
+NODUMMY                FAIL             FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+HANGAR                 PASS
+DERELICT               PASS
+ENERGYBASE             PASS
 ENERGY                 PENDING
 TANKTAIL               PENDING
 TANKMOUNT              PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 398, FAIL: 41, PENDING: 41, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 407, FAIL: 42, PENDING: 31, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -716,3 +716,5 @@ FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms an
 -- MISSIONFEAS --
 FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
   FAIL 3d ...and stops on the stand  (913.4 m)
+-- NODUMMY --
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
