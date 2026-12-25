@@ -1,1 +1,9 @@
-RUNNING since 2026-12-25T11:42:44Z - reds-core3 at [CLOUD] WORKER-9 (own container, one lane); ref 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (physics-trial-3), built here (never committed); gates one at a time, --jobs=1: SIZECORE, CERTGATES, FINKEEL, ENGINEDIALS, (AUDIOENG = SKIPPED-TIMING), DMGMEMBERS, DMGSKIN, DMGINST
+IN PROGRESS (1 of 7 gates done) - PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 51b0cbf4a957, physics-trial-3, built here, never committed)
+SIZECORE         PASS | GATE SIZECORE: PASS
+CERTGATES        (not run yet)
+FINKEEL          (not run yet)
+ENGINEDIALS      (not run yet)
+AUDIOENG         SKIPPED-TIMING (audio/_engine_check.js:490-494: "ms per 128-frame block (< 1.0)", timed with process.hrtime: a wall-clock limit)
+DMGMEMBERS       (not run yet)
+DMGSKIN          (not run yet)
+DMGINST          (not run yet)
