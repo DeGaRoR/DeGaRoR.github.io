@@ -11,3 +11,6 @@ start: 2026-12-25T06:41:30Z
 branch build exit 0 (3 s)
 branch part 2 (the 6 gates without a verdict in part 1) exit 1 (3456 s)
 base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 07:39:14: 3
+branch INSTANTREL exit 1 (1801 s)
+base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 08:09:20: 3
+end: 2026-12-25T08:09:20Z

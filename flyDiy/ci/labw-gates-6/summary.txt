@@ -1,4 +1,4 @@
-RUNNING labw-gates-6: branch 9 gates done, INSTANTREL next
+DONE labw-gates-6: branch (lab-workers-6) 7 PASS / 2 FAIL; base (lab-workers-2, from labw-gates-5) 9 PASS / 1 FAIL
 
 job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
@@ -13,6 +13,9 @@ start: 2026-12-25T06:41:30Z
 branch build exit 0 (3 s)
 branch part 2 (the 6 gates without a verdict in part 1) exit 1 (3456 s)
 base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 07:39:14: 3
+branch INSTANTREL exit 1 (1801 s)
+base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 08:09:20: 3
+end: 2026-12-25T08:09:20Z
 
 run: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOTLIFT,INSTANT,BOOT,UISMOKE,FLYPOSE,STAGES,LABEND,COMMITHYGIENE,CREWSEATS > <side>.log, then INSTANTREL alone > <side>_instantrel.log
 
@@ -26,7 +29,7 @@ STAGES        | PASS                    | PASS
 LABEND        | PASS                    | PASS
 COMMITHYGIENE | PASS                    | PASS
 CREWSEATS     | PASS                    | PASS
-INSTANTREL    | NOT RUN                 | PASS
+INSTANTREL    | NO VERDICT (no GATE line) | PASS
 
 branch (05f77b3827): GATE lines and every FAIL row word for word:
   BOOTLIFT:
@@ -49,14 +52,19 @@ branch (05f77b3827): GATE lines and every FAIL row word for word:
     GATE COMMITHYGIENE: PASS
   CREWSEATS:
     GATE CREWSEATS: PASS
-  INSTANTREL: NOT RUN / not landed
+  INSTANTREL:
 
 branch (05f77b3827): INSTANT and INSTANTREL DIFFER rows with their @N lines:
   INSTANT:
     seed         sliced [crew access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
     @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
   INSTANTREL:
-    (not run / not landed)
+    wgSpan       previews 4/4 (deformed 0)  objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (27.0 s)
+    @877 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:0:13673.40876:54694.86454:0:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|false|0|true
+    seed         sliced [crew access light energy hinge]  objects 1019/1019  DIFFER 418  (noise 5)
+    @1 seed: Mesh #  # true # 0 # 0,0,0.745,0,0.00245,0.745,0,0,-0.745,0.00245,0,0,0,0.68782,0,1 # 43921:132960:82748.4563:330985.52618:297508397:aCav,aStruct,normal,position:0/15108/0;15108/768/1;15876/6558/2;22434/2880/3;25314/768/4;26082/576/5;26658/
+    wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  DIFFER 44  (noise 5)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (76.2 s)
+    @958 short: Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:61.87733:243.65156:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
 
 base (cbb9f096ae, labw-gates-5's base side): GATE lines and every FAIL row word for word:
   BOOTLIFT:
@@ -92,3 +100,10 @@ rows that differ between the sides (FAIL and DIFFER rows):
   INSTANT:
     branch only: @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
     branch only: seed         sliced [crew access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+  INSTANTREL:
+    branch only: @1 seed: Mesh #  # true # 0 # 0,0,0.745,0,0.00245,0.745,0,0,-0.745,0.00245,0,0,0,0.68782,0,1 # 43921:132960:82748.4563:330985.52618:297508397:aCav,aStruct,normal,position:0/15108/0;15108/768/1;15876/6558/2;22434/2880/3;25314/768/4;26082/576/5;26658/
+    branch only: @877 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:0:13673.40876:54694.86454:0:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|false|0|true
+    branch only: @958 short: Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:61.87733:243.65156:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
+    branch only: seed         sliced [crew access light energy hinge]  objects 1019/1019  DIFFER 418  (noise 5)
+    branch only: wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  DIFFER 44  (noise 5)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (76.2 s)
+    branch only: wgSpan       previews 4/4 (deformed 0)  objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (27.0 s)
