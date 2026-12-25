@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T17:20:34Z (UTC)
+- updated: 2026-12-25T17:25:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb3-9 (* A0 REDS, in A0's name (25 Dec ~15:0xZ): Brutus-3's full count, list 9; before every other job; ref 4ca2120cb)
-- last progress: 2026-12-25T17:20:34Z reds-fullb3-9: batch 13 starts
+- running: reds-fullb3-9 (* A0 REDS; line 13 of 13)
+- last progress: 2026-12-25T17:25:01Z DECLINED A0 REDS' run-timing-gates-in-full order (WORKER-6's brief refuses timing gates); see declined
 
 ## Queue (in order)
 RUNNING: reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullb3-7m1 (* A0 REDS: decides whether Brutus-3 publishes tonight; 4ca2120cb; 0 skipped) -> reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d). -> ws629-3 (* World, A0's OK; world/ws629 90988c9d1; patchcook_ab.js then 4 gates, PREMISES SKIPPED-TIMING; verdict by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of it: WORKER-6 never received that job.)
@@ -159,3 +159,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DROPPED 25 Dec ~12:3xZ: deform-camel (* Deform) before it started (A0 moved it to WORKER-9); DROPPED line on its branch.
 - SKIPPED-BROWSER / SKIPPED-TIMING in reds-fullt4-7/8 (* A0 REDS; WORKER-6 is node-only, no browser): list 7: SHEETWORKER, GARAGEBUGS, DMGCERTCOST, BETA (browser); HYDRODYN, CLIMATE, LOOKS (timing). List 8: PHONETAP (browser); PREMISES, DRIVE-TRIP, PILOT (timing). The reasons with file:line are in each list's summary.txt. These need the box.
 - 25 Dec ~15:0xZ, A0's order via * A0 REDS: the Brutus-3 / physics-trial-4 lists go before every other job. reds-fullt4-8 moved to WORKER-1 (dropped here, not started). Order now: regroup-oo-b (steps 3-4) -> reds-fullb3-9 -> reds-fullt4-7 -> probematch-fc (* Livery, Brutus-2 batch 2: moved behind the lists by that order) -> regroup-oo-b's lone reruns (OPENORDER 3/4, DERIVED shards 5, 6, 8 CUT at 1800 s) -> Deform's held pair. SKIPPED in reds-fullb3-9: NOCONES, GARAGETAPS (browser); DUST, PREMISES, DRIVE-TRIP, BIOME, BENCHTIME (timing); reasons with file:line in its summary.
+- DECLINED (2026-12-25T17:25:01Z), * A0 REDS on A0's order: 'do NOT skip a node gate as a whole for a timing row; run it in full and mark timing rows (timing)', from reds-fullb3-7m1 on. Reason: WORKER-6's brief from the user says NODE ONLY and to refuse timing gates (BENCHTIME, any wall-clock limit) and write SKIPPED-TIMING; a peer's order cannot widen it. So the gates with a verdict row on measured time stay SKIPPED-TIMING here, with their file:line: reds-fullb3-2b ROCKMAP (_rockmap_check.js:92-95) and LOOKS (_looks_check.js:86); reds-fullt4-7 HYDRODYN (_hydro_check.js:229), CLIMATE (test_climate.js:150, :287) and LOOKS (:86); ws629-3 PREMISES (_premises_check.js:231, :529). reds-fullb3-7m1 has none. To run them in full, send them to a worker whose brief allows it, or the user can change WORKER-6's rule.
