@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T12:40:32Z
-RUNNING: ws629-1 since 10:34Z (* World, own container)
+2026-12-25T12:56:27Z
+RUNNING: deform-dmgm (Deform) since 12:56Z
 QUEUE PLACES: 1 WORKER-4: ws629-1 RUNNING since 10:34Z (* World, own container: the patch cook + proof) / 2 WORKER-4 then: deform-dmgm (* Deform, A0: a538d3b76b, run.sh = build + DMGMEMBERS; chained after ws629-1, ahead of undo26-1) / 3 WORKER-4 then: undo26-1 (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9; chained after deform-dmgm) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
