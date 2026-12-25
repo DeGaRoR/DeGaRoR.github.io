@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 00:29Z
+# WORKER-2 status, 2026-12-25 00:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1058,6 +1058,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:42 check: reds-fullb2-5b line 6 (DESTTO, ARCHETYPES, TUTORFLY at --jobs=2) running since 23:03, 5 of 8 jobs done, ARCHETYPES' shards running; 5 of 11 lines pushed (320ce40c6). No OOM kill. gliders-tab2 next
 - 23:58 reds-fullb2-5b 6 of 11 lines (7ec75f951): 34 PASS / 5 FAIL / 0 NO VERDICT. New on line 6: DESTTO FAIL (1 of 3 shards: 'store:cub outside: took off (30 m up), no crash - t 300 s'), ARCHETYPES FAIL (3: Caravan-alike circuit null and no full stop inside 700 s, Archaeopteryx-alike rejected-takeoff), TUTORFLY PASS. (My summary had cut a sharded gate's section at its first shard's verdict and missed those rows; fixed, the next push carries them.) Third task started 23:58 for lines 7+ (WS087, SKISEL alone, DERIVED 4 planes, then 4 + SOFTGPU)
 - 00:29 labw-gates-5 PART (HELPER-D, 8ce06fa19): branch 5f7bbe4da3 6 PASS / 4 FAIL (BOOTLIFT, INSTANT, UISMOKE: 'boot step aircraft: ReferenceError: performance is not defined', INSTANTREL alone), no NO VERDICT, no SKIPPED-BROWSER; base cbb9f096ae started 00:29
+- 00:33 check: reds-fullb2-5b 8 of 11 lines (4d58228b0): 36 PASS / 5 FAIL / 0 NO VERDICT (WS087, SKISEL PASS); line 9 DERIVED (4 aeroplanes) on its last aeroplane; then CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP and SOFTGPU. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
