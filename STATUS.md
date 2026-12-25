@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T08:14:13Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T08:22:15Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: gliders-rb1 HERE (REALBAND write + gate)
-- last progress: 08:14Z gliders-rb1 started
+- running job: nothing running
+- last progress: 08:22Z gliders-rb1 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -96,6 +96,7 @@
 - livery-engcfg-write-1 (* Livery WS-626; livery-jobs 1b462f259 on brutus-3 e44528645; HERE 06:25Z-06:34Z): DONE; before: pushpull 11 / trimotor 13 / four 0 differences; --write changed pushpull + trimotor (four byte-same); GATE ENGCONFIG: PASS after; out claude/ci-results-livery-engcfg-write-1
 - gliders-wf1 (* Game; WINGFLEX ls4 x5; HERE 06:50Z-06:55Z): PASS 88761dc5a/ba48bc7c0/44f6632a3, FAIL (1) 4117ae1b5/f1b796d93 (1 g-park 6.00 -> 6.39 %); out claude/ci-results-gliders-wf1
 - engown-aft-on400 (* Livery; c3a50c7d3 test merge; HERE 07:27Z-07:41Z): ENGUNITS PASS, HEATNET PASS; check 5: 51 of 53 (#124 Dart 40 by its WS-518 rule); out claude/ci-results-engown-aft-on400
+- gliders-rb1 (* Game; REALBAND write archaeo;ls4 on 44f6632a3; HERE 08:14Z-08:22Z): GATE REALBAND: PASS after; only archaeo + ls4 rows + 1 history entry changed; out claude/ci-results-gliders-rb1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
