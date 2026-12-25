@@ -92,7 +92,7 @@ for (const f of files) {
       o.keelS = (def.strips || []).filter(st => st && st.part === 'keel').reduce((p, st) => p + (+st.area || 0), 0); o.cnB = sh.cnBeta;
       if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.Vmax = PM.Vmax; o.roc = PM.Vmax != null ? PM.roc : null; /* no top speed = the thrust never meets the drag (a glider, or a dummy engine): its 'best climb' is a sink, left out */ } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
       if (CERT && typeof C.genCertAttach === 'function') { const CC = C.genCertAttach(def); if (CC) { o.lim = +CC.limit; o.ult = +CC.ult; } }
-      const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? Object.values(Z.kg).reduce((p, q) => p + (+q || 0), 0) : 0; o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
+      const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? (Z.kg.total != null ? +Z.kg.total : Object.entries(Z.kg).reduce((p, [k, q]) => p + (k === 'total' ? 0 : +q || 0), 0)) : 0;   /* (gliders-sz1: the parts AND the total were summed - 3.43 kg for the Archaeopteryx's 1.72) */ o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
     }
     const o = out[f];
     console.log(f.padEnd(56) + ' ' + f2(o.mass, 1).padStart(7) + ' kg  SM ' + f2(o.sm, 1).padStart(6) + '  cg ' + f2(o.cgX, 3) + ' np ' + f2(o.npX, 3) +
