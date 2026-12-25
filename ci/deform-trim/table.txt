@@ -5,3 +5,5 @@ dc3_2026-10_trim rc 0
 spitfire_wip_2026-12-04_trim rc 0
 beaver_2026-12-04_trim rc 0
 garage_touring_prototype_2026-12-04_trim rc 0
+pc6_drafting_2026-11-11_trim rc 0
+cessna172r_2026-11-08_trim rc 0

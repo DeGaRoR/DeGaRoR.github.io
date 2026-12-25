@@ -1,1 +1,19 @@
-RUNNING since 2026-12-25T09:29:45Z (WORKER-5); finished cuts so far: 7 of 9
+DONE deform-trim
+camel_2026-10_fromold rc 0
+camel_2026-10_fresh rc 0
+camel_2026-10_trim rc 0
+dc3_2026-10_trim rc 0
+spitfire_wip_2026-12-04_trim rc 0
+beaver_2026-12-04_trim rc 0
+garage_touring_prototype_2026-12-04_trim rc 0
+pc6_drafting_2026-11-11_trim rc 0
+cessna172r_2026-11-08_trim rc 0
+RESULT {"card":"beaver_2026-12-04.json","mode":"trim","kg":13.31,"short":9,"members":130,"byClass":{"fuselage":11,"fittings":44,"tail":75},"s":812.117}
+RESULT {"card":"camel_2026-10.json","mode":"fresh","kg":37.22,"short":0,"members":113,"byClass":{"fuselage":8,"fittings":46,"wing":54,"tail":5},"s":135.918}
+RESULT {"card":"camel_2026-10.json","mode":"fromold","kg":19.63,"short":0,"members":69,"byClass":{"fuselage":8,"fittings":38,"wing":18,"tail":5},"s":53.348}
+RESULT {"card":"camel_2026-10.json","mode":"trim","kg":0.12,"short":0,"members":22,"byClass":{"fuselage":8,"fittings":10,"tail":4},"s":334.932}
+RESULT {"card":"cessna172r_2026-11-08.json","mode":"trim","kg":5.86,"short":1,"members":77,"byClass":{"fuselage":8,"fittings":32,"tail":37},"s":844.554}
+RESULT {"card":"dc3_2026-10.json","mode":"trim","kg":38.44,"short":4,"members":73,"byClass":{"wing":14,"fuselage":2,"fittings":28,"tail":29},"s":875.654}
+RESULT {"card":"garage_touring_prototype_2026-12-04.json","mode":"trim","kg":11.8,"short":0,"members":103,"byClass":{"fuselage":12,"fittings":51,"wing":1,"tail":39},"s":661.457}
+RESULT {"card":"pc6_drafting_2026-11-11.json","mode":"trim","kg":16.99,"short":5,"members":119,"byClass":{"fuselage":8,"fittings":38,"wing":4,"tail":69},"s":1801.464}
+RESULT {"card":"spitfire_wip_2026-12-04.json","mode":"trim","kg":29.86,"short":1,"members":129,"byClass":{"fuselage":16,"fittings":30,"wing":26,"tail":57},"s":830.325}

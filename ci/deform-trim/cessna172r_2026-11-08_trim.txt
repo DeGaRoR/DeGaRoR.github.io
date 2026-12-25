@@ -20,3 +20,10 @@ trim2 round 3 under 1 kg 5.85 581 s
 trim2 round 4 under 1 kg 5.85 610 s
 trim2 round 5 under 1 kg 5.85 640 s
 trim 3: 6 members taken back
+trim3 round 0 under 5 kg 5.84 699 s
+trim3 round 1 under 3 kg 5.86 728 s
+trim3 round 2 under 1 kg 5.86 757 s
+trim3 round 3 under 1 kg 5.86 786 s
+trim3 round 4 under 1 kg 5.86 816 s
+trim3 round 5 under 1 kg 5.86 845 s
+RESULT {"card":"cessna172r_2026-11-08.json","mode":"trim","kg":5.86,"short":1,"members":77,"byClass":{"fuselage":8,"fittings":32,"tail":37},"s":844.554}

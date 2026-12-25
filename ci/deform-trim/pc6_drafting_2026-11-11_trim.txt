@@ -23,3 +23,7 @@ trim 3: 2 members taken back
 trim3 round 0 under 7 kg 16.98 1494 s
 trim3 round 1 under 5 kg 16.99 1555 s
 trim3 round 2 under 5 kg 16.99 1617 s
+trim3 round 3 under 5 kg 16.99 1679 s
+trim3 round 4 under 5 kg 16.99 1740 s
+trim3 round 5 under 5 kg 16.99 1801 s
+RESULT {"card":"pc6_drafting_2026-11-11.json","mode":"trim","kg":16.99,"short":5,"members":119,"byClass":{"fuselage":8,"fittings":38,"wing":4,"tail":69},"s":1801.464}
