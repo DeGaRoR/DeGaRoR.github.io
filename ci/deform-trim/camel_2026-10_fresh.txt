@@ -1,1 +1,5 @@
 fresh round 0 under 24 kg 0.00 50 s
+fresh round 1 under 113 kg 0.85 78 s
+fresh round 2 under 4 kg 37.21 108 s
+fresh round 3 under 0 kg 37.22 136 s
+RESULT {"card":"camel_2026-10.json","mode":"fresh","kg":37.22,"short":0,"members":113,"byClass":{"fuselage":8,"fittings":46,"wing":54,"tail":5},"s":135.918}
