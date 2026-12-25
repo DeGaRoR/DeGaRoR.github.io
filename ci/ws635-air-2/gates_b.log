@@ -1,0 +1,15 @@
+=== FRAMECOST ===
+  ALLOWED: 112 rises admitted by the ALLOW list
+  wall 263.7 s
+GATE FRAMECOST: PASS
+=== ROUNDTRIP ===
+  ok   setup: no script, timer or frame of the page threw
+  wall 907.1 s
+GATE ROUNDTRIP: PASS
+
+──────── summary ────────
+FRAMECOST PASS   263.8 s
+ROUNDTRIP PASS   907.1 s
+total           1170.9 s
+
+BATTERY: PASS
