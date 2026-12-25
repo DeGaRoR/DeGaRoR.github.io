@@ -1,4 +1,4 @@
-RUNNING reds-fullph-1a: 27 PASS / 3 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 24 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 5 of 14
+RUNNING reds-fullph-1a: 29 PASS / 4 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 21 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 6 of 14
 
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1 (PHYSICS TRIAL 1, a test branch); SOURCES ONLY: L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (never committed). Between L01 and L02 one short job ran (gliders-twA, TAILWHEEL on a0-physics-1, in its own worktree), as the README allows), HEAD checked before every line. List: fullph/reds-fullph-1a.txt @ 28680d132 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -35,10 +35,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   DMGWRECK           | PASS            | PASS
   TAILSKIN           | PASS            | PASS
   DMGFLOATTO         | PASS            | PASS
-  SPLAT              | PENDING         | 
+  SPLAT              | PASS            | PASS
   DMGGLASS           | SKIPPED-BROWSER | playwright (chromium)
-  WETFX-PAGE         | PENDING         | 
-  FRAMECOST          | PENDING         | 
+  WETFX-PAGE         | PASS            | PASS
+  FRAMECOST          | FAIL            | FAIL (9)
   FREIGHT            | PENDING         | 
   CESSNAVREF         | PENDING         | 
   INSTANTREL         | PENDING         | 
@@ -75,3 +75,13 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
    FAIL   cub: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
    FAIL   jodel: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
    FAIL   cessna: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+-- FRAMECOST (FAIL (9))
+   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
