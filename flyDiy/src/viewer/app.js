@@ -25244,7 +25244,7 @@
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
   bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
-  bootStep('aircraft', 'building your aeroplane', 6, () => {
+  const aircraftStep = () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
     // ---- THE AUTOSAVE IS READ BACK (2026-09-03) --------------------------
@@ -25288,6 +25288,16 @@
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }
     setAircraft('gen');
+  };
+  // WS-618 (25 Dec, the HP's first visit profiled: the default built here, then the list's Cub loaded over it in one 9.9 s task):
+  // ON A FIRST VISIT THE PLANE LIST'S CUB IS THE FIRST BUILD. garage.js asked for the list and the Cub's file at its start;
+  // GARAGE_BOOT_SEED waits for them (or for nothing: 8 s of the page's free time, no list, no Cub, a build saved) and stands
+  // the Cub as the garage's spec - then this step reads it as it reads a restored working build, and builds ONE aeroplane.
+  // Not a first visit (a saved build, a rig): no seed to wait for, as before
+  bootStep('aircraft', 'building your aeroplane', 6, () => {
+    const seedP = typeof window.GARAGE_BOOT_SEED === 'function' ? window.GARAGE_BOOT_SEED() : null;
+    if (!seedP) return aircraftStep();
+    return seedP.then(() => aircraftStep(), e => { console.error('first seed:', e); return aircraftStep(); });
   });
   bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY && !PHONE_PAGE) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
   // THE EDITOR IS HELD FROM ITS BOOT TO THE END OF THE SEED (G995; parked.js holdEditor's lesson, A4-FREEZE). The

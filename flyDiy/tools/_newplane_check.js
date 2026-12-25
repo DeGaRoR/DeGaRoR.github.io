@@ -394,15 +394,34 @@ async function firstVisitCheck() {
   const fn = (df.match(/function maybeAutoOpen\(\) \{[\s\S]*?\n\}/) || [''])[0];
   if (i < 0 || j < 0 || !fn) { t(false, 'the first-visit blocks are in garage.js and design_flow.js', 'garage ' + i + '/' + j + ', door ' + !!fn); return out; }
   const garageBlock = gs.slice(i, j + 4);
-  const visit = async (search, webdriver, rows, wait) => {
-    const opened = [], births = [];
-    const win = { location: { search }, navigator: { webdriver, userAgent: 'Chrome' }, localStorage: { getItem: () => null }, BOOT: { set: 'garage' },
-      FLYDIY_READY: Promise.resolve(), FLYDIY_MODE: 'sandbox' };
-    new Function('window', 'lsGet', 'WIP', 'planeLists', 'openListed', garageBlock)(win, () => null, 'flydiy.wip', () => (rows ? Promise.resolve(rows) : new Promise(() => {})), r => opened.push(r));
+  // the page's boot, played on the stubs (WS-618, 25 Dec): at its 'building your aeroplane' it asks garage.js's GARAGE_BOOT_SEED
+  // when there is one (and waits for it), then builds ONE aeroplane - the stand's spec as it then is - and the boot is over (BOOT
+  // gone). A Cub that came through the list's door (openListed) is a second build: the HP's first visit, profiled, built the
+  // page's default and then loaded the Cub over it in one 9.9 s task. builds = the boot's own + every list-door load
+  // opts: { busy: ms the boot holds the thread at its start, file: false (the Cub's file refused - offline), noBoot: true (a page
+  //   without the boot's steps), saved: true (a returning player's working build), bootAt: ms before the boot reaches the step }
+  const visit = async (search, webdriver, rows, wait, opts) => {
+    const o = opts || {}, opened = [], adopted = [], births = [];
+    const win = { location: { search }, navigator: { webdriver, userAgent: 'Chrome' }, localStorage: { getItem: k => (o.saved && k === 'flydiy.wip' ? '{}' : null) },
+      BOOT: o.noBoot ? undefined : { set: 'garage', state: 'loading' }, FLYDIY_READY: Promise.resolve(), FLYDIY_MODE: 'sandbox' };
+    const hop = v => new Promise(res => setTimeout(() => setTimeout(() => setTimeout(() => res(v), 0), 0), o.busy ? 100 : 0));   // (a fetch: its answer, then its body)
+    const lists = () => (rows ? hop(rows) : new Promise(() => {}));
+    const fetchListed = p => (o.file === false ? hop(null).then(() => { throw new Error('offline'); }) : hop({ spec: { cage: { n: p.n } } }));
+    new Function('window', 'lsGet', 'WIP', 'planeLists', 'openListed', 'fetchListed', 'adoptListed', garageBlock)(
+      win, k => win.localStorage.getItem(k), 'flydiy.wip', lists, r => opened.push(r), fetchListed, (r, g) => adopted.push([r, g]));
     const isRig = () => { if (/[?&]newplane=1(&|$)/.test(search)) return false; return !!webdriver; };
     new Function('window', 'isRig', 'openBirth', fn + '\nmaybeAutoOpen();')(win, isRig, () => births.push(1));
+    if (o.busy) setTimeout(() => { const t = Date.now(); while (Date.now() - t < o.busy) {} }, 1);   // the boot holding the thread
+    let builds = 0;
+    if (!o.noBoot) setTimeout(async () => {
+      if (typeof win.GARAGE_BOOT_SEED === 'function') { try { await win.GARAGE_BOOT_SEED(); } catch (e) {} }
+      builds++; win.BOOT.state = 'gone';
+    }, o.bootAt == null ? 30 : o.bootAt);
     await new Promise(r => setTimeout(r, wait || 900));
-    return { cub: opened.length === 1 && opened[0].n === 1 && win.GARAGE_FIRST_CUB && win.GARAGE_FIRST_CUB.n === 1, chooser: births.length };
+    const stood = adopted.map(a => a[0]).concat(opened);
+    builds += opened.length;
+    return { cub: stood.length === 1 && stood[0].n === 1 && !!win.GARAGE_FIRST_CUB && win.GARAGE_FIRST_CUB.n === 1, chooser: births.length,
+      builds, adopted: adopted.length, opened: opened.length };
   };
   const LIST = [{ n: 1, file: 'builds/cub.json' }, { n: 2, file: 'builds/jodel.json' }];
   const a = await visit('', false, LIST), b = await visit('?newplane=1', true, LIST), c = await visit('?newplane=1', true, [{ n: 2, file: 'builds/jodel.json' }]);
@@ -411,6 +430,22 @@ async function firstVisitCheck() {
   t(!c.cub && c.chooser === 1, 'no Cub in the list: the chooser opens as before', JSON.stringify(c));
   const d = await visit('', false, null, 8900);   // (Assist, 21 Dec: a plane list that never answers must not leave the stand with neither)
   t(!d.cub && d.chooser === 1, 'a plane list that never answers: after 8 s the chooser opens, no Cub stood under it', JSON.stringify(d));
+  // WS-450b (25 Dec, GATE BETA 'opened null' on a slow boot): the list answers at 100 ms, but the boot holds the thread 8.5 s, so a
+  // wall-clock 8 s would be due before the answer's body is read - the Cub must still stand (the count is only of a page that can answer)
+  const e = await visit('', false, LIST, 9800, { busy: 8500 });
+  t(e.cub && e.chooser === 0, 'a slow boot (the thread held 8.5 s, the list answering meanwhile) still stands the Cub, the chooser closed (WS-450b)', JSON.stringify(e));
+  // WS-618 (25 Dec, the HP's first visit profiled): THE CUB IS THE FIRST BUILD - the boot stands it, the list's door never loads it over
+  // the page's default; on a returning visit, the boot, the slow list and the list that comes before the boot reaches its step alike
+  t(a.cub && a.builds === 1 && a.opened === 0, 'a first visit builds ONE aeroplane: the boot stands the listed Cub, nothing is loaded over it (WS-618)', JSON.stringify(a));
+  t(e.builds === 1 && b.builds === 1, '...on a slow boot and on a ?newplane=1 rig too (WS-618)', JSON.stringify({ slow: e, rig: b }));
+  const f = await visit('', false, LIST, 900, { bootAt: 400 });   // (a fast page: the Cub's file in before the boot reaches its step)
+  t(f.cub && f.builds === 1, '...and when the Cub is in before the boot reaches its step: held for the boot, not loaded at once (WS-618)', JSON.stringify(f));
+  const g = await visit('', false, LIST, 900, { file: false });
+  t(!g.cub && g.chooser === 1 && g.builds === 1, 'the Cub\'s file refused (offline): the boot builds its default, the chooser opens, nothing loaded (WS-618)', JSON.stringify(g));
+  const h = await visit('', false, LIST, 900, { noBoot: true });
+  t(h.cub && h.opened === 1, 'a page without the boot\'s steps: the Cub through the list\'s door, as before (WS-618)', JSON.stringify(h));
+  const s = await visit('', false, LIST, 900, { saved: true });
+  t(!s.cub && s.chooser === 0 && s.builds === 1, 'a returning player (a working build saved): no Cub asked for, the saved build is the one built, no chooser (WS-618)', JSON.stringify(s));
   return out;
 }
 

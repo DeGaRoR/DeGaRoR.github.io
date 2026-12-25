@@ -847,6 +847,17 @@ function garageInit(api) {
     }
     return vehP;
   };
+  // WS-618: a listed row's file read and unwrapped (its row's over applied) - the first visit's Cub, asked for at once (below)
+  const fetchListed = p => fetch(p.file.split('/').map(encodeURIComponent).join('/'))
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); return g; });
+  // WS-618: ...and stood as THE FIRST BUILD's spec, before the boot builds anything (the boot builds it once - the way a saved
+  // working build is restored above, and what loadSpec would set without its build: the boot's own seed is the build)
+  const adoptListed = (p, g) => {
+    spec = whole(g.spec); listedRow = null; slotName = ''; plaque = null; log = newLog(); livs = lvOf(g); refB = g.ref || null; wipImages = null;
+    try { if (window.REF_BLOCK) window.REF_BLOCK.loaded(); } catch (e) {}
+    listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec };
+  };
   const openListed = p => {
     // a SHAPE ROW (list:55 Spitfire, list:56 Skymaster: `shape`, no file) is built from its chooser shape (new_plane.js openShape)
     if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
@@ -938,9 +949,54 @@ function garageInit(api) {
     const rig = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')) || /[?&]intro=0(&|$)/.test(q);
     if (!rig || /[?&](firstcub|newplane)=1(&|$)/.test(q))
       window.GARAGE_FIRST_CUB_P = new Promise(res => { let done = false; const end = v => { if (!done) { done = true; res(v); } };
-        setTimeout(() => end(false), 8000);
-        setTimeout(() => { try { planeLists().then(l => { if (done) return; const cub = (l || []).find(p => p && p.n === 1);
-          if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); end(true); } else end(false); }, () => end(false)); } catch (e) { end(false); } }, 0); });
+        // WS-618 (25 Dec; the HP's first visit, profiled: the stand built the page's default, then this door loaded the Cub over it -
+        // ONE 9.9 s task, a second whole build): THE LISTED CUB IS THE FIRST BUILD. The list and the Cub's file are asked for here,
+        // at once; the boot's 'building your aeroplane' (app.js) claims the answer through window.GARAGE_BOOT_SEED and stands the
+        // Cub as the spec it builds - the way a saved working build is restored - so a first visit builds ONE aeroplane. With no
+        // boot to claim it (a page without the boot's steps, or a boot already over), the Cub comes through the list's door as
+        // before. No Cub (no list, no row 1, its file refused - offline -, a build saved meanwhile): the default, and the chooser.
+        // WS-450b, kept as the fallback for a list that never answers: the 8 s count only of the page's FREE time (a 250 ms tick,
+        // a gap counts 0.5 s at most) - a boot that holds the thread does not run it out while the answer waits to be read
+        let seed = null, settled = false, claimed = false, doored = false;
+        const waiters = [];
+        const door = s => {   // the list's door, once the boot cannot take the Cub any more
+          if (claimed || doored) return;
+          doored = true;
+          if (lsGet(WIP)) { end(false); return; }
+          window.GARAGE_FIRST_CUB = { n: s.row.n, file: s.row.file || null }; openListed(s.row); end(true);
+        };
+        const afterBoot = s => {
+          const B = window.BOOT;
+          if (!B || B.state === 'gone') { door(s); return; }
+          const iv = setInterval(() => { if (claimed) clearInterval(iv); else if (!window.BOOT || window.BOOT.state === 'gone') { clearInterval(iv); door(s); } }, 250);
+        };
+        const settle = s => {
+          if (settled) return;
+          settled = true; seed = s;
+          for (const f of waiters.splice(0)) f(s);
+          if (!s) { end(false); return; }
+          if (!claimed) afterBoot(s);
+        };
+        let free = 0, last = Date.now();
+        const tick = setInterval(() => { const now = Date.now(); free += Math.min(now - last, 500); last = now;
+          if (settled) clearInterval(tick); else if (free >= 8000) { clearInterval(tick); settle(null); } }, 250);
+        setTimeout(() => { try { planeLists().then(l => { if (settled) return; const cub = (l || []).find(p => p && p.n === 1);
+          if (!cub || lsGet(WIP)) { settle(null); return; }
+          if (!cub.file || cub.shape || cub.stock || cub.gen || cub.rides) { settle({ row: cub, g: null }); return; }   // (not a file row: its own door)
+          fetchListed(cub).then(g => settle({ row: cub, g }), () => settle(null)); }, () => settle(null)); } catch (e) { settle(null); } }, 0);
+        // THE BOOT'S CLAIM: resolves when the first build's spec is decided - true when the Cub stands as it
+        window.GARAGE_BOOT_SEED = () => {
+          if (doored) return Promise.resolve(false);
+          claimed = true;
+          return new Promise(r => { if (settled) r(seed); else waiters.push(r); }).then(s => {
+            if (!s) return false;
+            if (!s.g || lsGet(WIP)) { claimed = false; if (lsGet(WIP)) end(false); else afterBoot(s); return false; }
+            adoptListed(s.row, s.g);
+            window.GARAGE_FIRST_CUB = { n: s.row.n, file: s.row.file || null }; end(true);
+            return true;
+          });
+        };
+      });
   }
 
   // REBUILD, post-panel: the bridge apply plus the WIP autosave the old
