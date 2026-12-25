@@ -1655,7 +1655,7 @@ function genCertDrive(def, item) {
 // unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
 // genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
 // (the card's own again)
-const GEN_SIZE_V = 4;   // (4: the design is the certificate's own, genSizeSpecKey - A0 25 Dec)
+const GEN_SIZE_V = 5;   // (4: the design is the certificate's own, genSizeSpecKey - A0 25 Dec; 5: read on what the builder reads, genSizeCanon - A0 25 Dec)
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
@@ -1681,14 +1681,54 @@ function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
 // card's own loading; changing the fuel or the cargo aboard keeps the map exactly as it keeps the certificate (R2: a
 // loading is an operating limit, not a withdrawal). A cargo bay's LENGTH or a POD adds members to the frame (structure):
 // the stamp's frame half moves and the map drops - the garage sizes it again (GATE SIZECORE E, 25 Dec). The SEAT TYPE (outfit.seats, GEN_SEATS 3-15 kg a seat) weighs: a major row, it drops the map
+// GEN_SIZE_V 5 (A0 25 Dec, DMGCERT / TOUR r5 / Planes' STOL proof - one root): the key read the spec AS HANDED IN, so the
+// same aeroplane written down another way got another stamp and flew its map STALE, unsized and silent: the page's bench
+// thread (bench_worker buildGen(def.spec): the resolved spec, the builder's write-backs in it), a migrated spec, STOL's
+// preStol (the tail's ctl / stabUp / stabDn nulls taken off) - the Cub 477.76 kg node side vs 477.04 page side, the metal
+// Cessna 1076.17 vs 1070.5. The key is now A PURE FUNCTION OF WHAT THE BUILDER READS (genSizeCanon): the spec RESOLVED
+// as buildGen resolves it (resolveSpec, a proven fixed point - GATE SPECFIX - and the gear's inputs as the stand had them,
+// S._frame.gearIn), with the LOADING taken off first (the fuel, the cargo, the systems, the pod: R2, a loading keeps the
+// map by construction; a cargo bay's length and a pod still move the frame half), then the certificate's design
+// (certStrip), less every '_' keeping at any depth (energy.vessels[]._pair / _res), the builder's write-backs
+// (GEN_SIZE_WRITEBACK: the propeller's fitted Vtop / Vd / etaD / V1), the nulls (absent, as the builder reads them) and
+// the float noise (10 significant figures: 0.26 and 0.25999999999999995 are one design). Strict the other way: a row the
+// builder reads still moves it (GATE SIZECORE F: one negative per family - span, chord, strut, engine, material)
+const GEN_SIZE_LOADING = ['fuel', 'cargo', 'systems', 'pod', 'sizing', 'cooling', 'paint', 'finish', 'meta', 'aging'];
+// (the propeller's: genPropFit Vtop / Vd / etaD / V1, genPropGovern cs, the maker's curve maker / Pcap, genPropAuto pitchAuto /
+//  pitchAutoV - the rest of what the builder writes there, genPropSynth's, resolveSpec writes again from the inputs; and an
+//  'auto' pitch the builder replaced by its choice (autoPitch kept true) is read back as 'auto' BEFORE the resolve - the
+//  DC-3, the Archaeopteryx, the PC-6 and the Minimax went STALE on def.spec without them, GATE SIZECORE F 25 Dec)
+const GEN_SIZE_WRITEBACK = { prop: ['Vtop', 'Vd', 'etaD', 'V1', 'cs', 'maker', 'Pcap', 'pitchAuto', 'pitchAutoV'] };
+function genSizeCanon(spec) {
+  const c0 = JSON.parse(JSON.stringify(spec));
+  for (const k of GEN_SIZE_LOADING) delete c0[k];
+  // ('auto' read back: the builder's choice under autoPitch, and a rebuilt spec's - resolveSpec re-derives autoPitch from the
+  //  class the builder wrote, so a build of def.spec flies it fixed (a resolve bug, filed for after the release: A0 25 Dec, a
+  //  hand-picked class must stay fixed); a pitch equal to its own pitchAuto is the same thrust that day, one design)
+  if (c0.prop && typeof c0.prop === 'object' && (c0.prop.autoPitch === true || (c0.prop.pitchAuto != null && c0.prop.pitch === c0.prop.pitchAuto))) c0.prop.pitch = 'auto';
+  if (typeof resolveSpec !== 'function') return c0;
+  const S = resolveSpec(c0).spec, F = S._frame && typeof S._frame === 'object' ? S._frame.gearIn : null;
+  if (F && typeof F === 'object' && S.gear) for (const q of ['x', 'track', 'twX', 'twY']) if (q in F) S.gear[q] = F[q];
+  return S;
+}
+function genSizeTidy(v) {
+  if (Array.isArray(v)) return v.map(genSizeTidy);
+  if (v && typeof v === 'object') { const r = {}; for (const k of Object.keys(v)) if (k.charAt(0) !== '_' && v[k] != null) r[k] = genSizeTidy(v[k]); return r; }
+  return typeof v === 'number' && isFinite(v) ? +v.toPrecision(10) : v;
+}
 function genSizeSpecKey(spec) {
   if (!spec || typeof spec !== 'object') return '-';
-  const c = typeof certStrip === 'function' ? certStrip(spec) : JSON.parse(JSON.stringify(spec));
+  const S = genSizeCanon(spec);
+  const c = typeof certStrip === 'function' ? certStrip(S) : JSON.parse(JSON.stringify(S));
   delete c.sizing; delete c.cooling;                                               // (certStrip drops both: CERT_MEASURED_BLOCKS)
-  for (const k of Object.keys(c)) if (k.charAt(0) === '_') delete c[k];          // (the build's own keepings: _frame, _auto)
   if (Array.isArray(c.engines)) for (const e of c.engines) if (e && typeof e === 'object') delete e.sound;   // (the engine's voice)
-  return typeof certCanon === 'function' ? certCanon(c) : JSON.stringify(c);
+  for (const b in GEN_SIZE_WRITEBACK) if (c[b] && typeof c[b] === 'object') for (const k of GEN_SIZE_WRITEBACK[b]) delete c[b][k];
+  const t = genSizeTidy(c);
+  return typeof certCanon === 'function' ? certCanon(t) : JSON.stringify(t);
 }
+// A STALE MAP IS NEVER SILENT AGAIN (A0 25 Dec): buildGen counts every card map it refused (of -> sig, once a pair) and
+// says it once on the console; GATE SIZECORE F and size_cards --check hold the list planes at 0
+const GEN_SIZE_STALE = { n: 0, seen: {} };
 function genSizeSig(beams, spec, cat) {
   let h = 0x811c9dc5;
   const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };

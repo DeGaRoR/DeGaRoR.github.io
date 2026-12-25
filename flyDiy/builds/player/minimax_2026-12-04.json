@@ -1682,8 +1682,8 @@
       "headsAll": 0.0454
     },
     "sizing": {
-      "v": 4,
-      "of": "c765e927",
+      "v": 5,
+      "of": "2ad447d4",
       "rating": "normal",
       "kg": {
         "fittings": 0,
@@ -1718,7 +1718,7 @@
       },
       "cut": "size_cards --cut 2026-12-25",
       "user": "USER 23 Dec",
-      "restamp": "v3 1ad119cc proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
+      "restamp": "v4 c765e927 proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
     }
   },
   "liveries": [

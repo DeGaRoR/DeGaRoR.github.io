@@ -1773,8 +1773,8 @@
     },
     "category": "aerobatic",
     "sizing": {
-      "v": 4,
-      "of": "7d087aef",
+      "v": 5,
+      "of": "e27bf9f7",
       "rating": "aerobatic",
       "kg": {
         "fittings": 3.02,
@@ -1960,7 +1960,8 @@
         "61,64": 1.0462024192890182
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v4 7d087aef proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
     }
   },
   "liveries": [

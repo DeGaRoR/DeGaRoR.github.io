@@ -1585,8 +1585,8 @@
       "headsAll": 0.65017
     },
     "sizing": {
-      "v": 4,
-      "of": "3b31c965",
+      "v": 5,
+      "of": "46085261",
       "rating": "normal",
       "kg": {
         "fittings": 9.14,
@@ -1814,7 +1814,8 @@
         "0,110": 1.0208944546376826
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v4 3b31c965 proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
     }
   }
 }

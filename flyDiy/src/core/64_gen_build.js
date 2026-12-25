@@ -1099,6 +1099,10 @@ function buildGen(specIn) {
   if (GEN_SIZE_OVERRIDE === undefined && SZ) {
     const sig = genSizeSig(fr.beams, specIn, S.category);
     if (sig !== SZ.of) {
+      if (typeof GEN_SIZE_STALE === 'object' && !GEN_SIZE_STALE.seen[SZ.of + '>' + sig]) {   // (GEN_SIZE_V 5: never silent)
+        GEN_SIZE_STALE.seen[SZ.of + '>' + sig] = 1; GEN_SIZE_STALE.n++;
+        if (typeof console !== 'undefined') console.warn('SIZING STALE: the card\'s map (of ' + SZ.of + ', v' + SZ.v + ') is not this build (' + sig + ', v' + GEN_SIZE_V + '): flown UNSIZED');
+      }
       const d0 = buildGen(Object.assign({}, specIn, { sizing: Object.assign({}, specIn.sizing, { map: null }) }));
       d0.spec.sizing = specIn.sizing;
       d0.parts.sizing = { stale: true, of: SZ.of, sig, kg: SZ.kg || null };

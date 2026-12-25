@@ -1700,8 +1700,8 @@
       "headsAll": 0.26756
     },
     "sizing": {
-      "v": 4,
-      "of": "5b7801e6",
+      "v": 5,
+      "of": "c5509a7d",
       "rating": "normal",
       "kg": {
         "fittings": 0.45,
@@ -1790,7 +1790,7 @@
       },
       "cut": "size_cards --cut 2026-12-25",
       "user": "USER 23 Dec",
-      "restamp": "v3 eb717375 proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
+      "restamp": "v4 5b7801e6 proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
     }
   }
 }
