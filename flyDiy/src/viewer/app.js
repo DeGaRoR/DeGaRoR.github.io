@@ -6622,7 +6622,8 @@
       sample(e) { e.D.wantW = true; },
       poll() { for (const Dr of GS.drawers.values()) SKIN_GPU.poll(Dr); },
       frame(X) {
-        for (const Dr of GS.drawers.values()) if (Dr.join) { SKIN_GPU.layout(Dr, Dr.recs.concat(Dr.join)); Dr.join = null; }
+        // (DMGWALL-RIDE: a drawer whose wall records' binding came since its layout is laid out again - their covering texels)
+        for (const Dr of GS.drawers.values()) if (Dr.join || SKIN_GPU.wallStale(Dr, SKIN_BREAK)) { SKIN_GPU.layout(Dr, Dr.recs.concat(Dr.join || []), SKIN_BREAK); Dr.join = null; }
         return SKIN_GPU.frame({ SB: SKIN_BREAK, rest: K.rest, n: def.nodes.length, NF: K.NF, live: sim.p, cg: X.cg, Mi: X.Mi, B: X.B, down: K.down, tag: sim.t,
           drawers: [...GS.drawers.values()], pxOf: e => e.px, base: e => e.R.baseD, renderer });
       },

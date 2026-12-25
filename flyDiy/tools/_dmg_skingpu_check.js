@@ -482,6 +482,25 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
     const miss = steps.filter(x => V.indexOf(x) < 0);
     yes(!miss.length, 'RIDE_VS carries the mirror\'s steps (the 8 slots on the dominant\'s hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)' + (miss.length ? ' - MISSING ' + JSON.stringify(miss) : ''));
   }
+  // WALLGUARD (Deform 25 Dec; wallride-u1's mirror parted 1.97 mm on a sliver covering): the SAME sliver guard in both paths -
+  // RIDE_VS carries skin_break.js WALL_Q / WALL_OFF0 as its numbers, and the CPU's weight (float64, wallW) and the mirror's
+  // (float32, wallWF) agree on the conditioning q = h_min / max(|offset|, WALL_OFF0): a healthy frame 1, the two slivers
+  // wallride-u1 found 0 (NEG: guarded in both), mid-ramp the same weight within float32's rounding
+  if (SB.wallW && SB.wallWF && SB.WALL_Q) {
+    const V = SG.RIDE_VS, want = [SB.WALL_OFF0, SB.WALL_Q[0], SB.WALL_Q[1]];
+    const m = /clamp\(\(\(nl \/ lm\) \/ max\(length\(WD\.yzw\), ([0-9.e-]+)\) - ([0-9.e-]+)\) \/ \(([0-9.e-]+) - [0-9.e-]+\), 0\.0, 1\.0\)/.exec(V);
+    const got = m ? m.slice(1, 4).map(Number) : null;
+    yes(!!got && got.every((x, i) => x === want[i]) && /p = mix\(p, pw, sw\);/.test(V), 'RIDE_VS carries the sliver guard with skin_break.js\'s numbers (h_min / max(|offset|, ' + want[0] + ' m) over ' + want[1] + '-' + want[2] + ') and mixes back to the old riding' + (got ? '' : ' - NOT FOUND'));
+    // a triangle as its area x 2 (nl), its longest edge (lm) and the place's offset (ol), m
+    const cases = [['a healthy 10 cm bay, 2 cm off', [0.1 * 0.08, 0.1, 0.02], 1],
+      ['wallride-u1\'s rest sliver: 72 / 82 / 9.7 mm, sine 0.00028, 9 mm off (NEG)', [0.07235 * 0.08209 * 0.00028, 0.08209, 0.00893], 0],
+      ['wallride-u1\'s crushed bay: h 1.7 mm under a 92 mm edge, 128 mm off (NEG)', [0.092 * 0.0017, 0.092, 0.1283], 0],
+      ['mid-ramp, q 0.03', [0.1 * 0.003, 0.1, 0.1], 0.5]];
+    for (const [nm, [nl, lm, ol], w] of cases) {
+      const c = SB.wallW(nl, lm, ol), g = SB.wallWF(Math.fround(nl), Math.fround(lm), Math.fround(ol), Math.fround);
+      yes(Math.abs(c - w) < 1e-5 && Math.abs(g - c) < 1e-5, 'WALLGUARD: ' + nm + ' - the CPU weighs it ' + c.toFixed(6) + ', the mirror ' + g.toFixed(6) + ' (want ' + w + ')');
+    }
+  }
   // TF-BOUND (20 Dec; the rig's log: "A transform feedback buffer that would be written to is also bound to a non-transform-feedback
   // target"): the real frame() on a GL that only keeps its bindings, entered with a drawer's own buffer as three's last ARRAY_BUFFER:
   // no feedback draw may write a buffer bound elsewhere, and three's binding is given back
