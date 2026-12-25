@@ -93,7 +93,8 @@ line 10 (rc 0): NOCONES
   NOCONES            PASS: GATE NOCONES: PASS
 line 11 (rc 0): DMGCERTCOST
   DMGCERTCOST        PASS: GATE DMGCERTCOST: PASS
-line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+line 12 (rc 1): BOOTLIFT
+  BOOTLIFT           FAIL: GATE BOOTLIFT: FAIL (1)
 line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
 line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
@@ -123,5 +124,7 @@ FAIL rows, word for word (per gate):
     FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
     FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+-- BOOTLIFT
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 74 / FAIL 5 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 74 / FAIL 6 / NO VERDICT 0
