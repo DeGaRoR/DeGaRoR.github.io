@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T09:48:24Z
+2026-12-25T10:03:50Z
 RUNNING: fmcut-1 since 09:31Z (* World airfields)
 QUEUE PLACES: 1 WORKER-4: fmcut-1 RUNNING since 09:31Z (* World airfields, A0 batch 2: c360bd27e) / 2 WORKER-4 next: ws635-air-2 (* World airfields, A0 batch 2: 4e7359306, the fix for ws635-air-1's 2 reds; RAIN,GARAGEFIRST,ROADLOD,STORY then ROUNDTRIP,FRAMECOST; QUEUED line fc28817c3; chained after fmcut-1) / 3 WORKER-4 then: ws629-1 (* World, own container: world/ws629 2bbc78a82, the patch cook + its proof, cooked files committed; QUEUED line 0701df829; chained after ws635-air-2) / 4 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- b3trio-1 REF C DONE (helper 20, 61ba0186f, checked): 670f59780 5/5/0 of 10; FAIL SKISARDENT (2), ALTIPORT (3 shards), UNIFY x4, DESTTO (1 of 3), ROUTE (2 of 3); B started 01:33Z
 - reds-fullb2-3b DONE (WORKER-4, f462fd5e0 + meta 2ebdefe3a): brutus-2 3d854a84c, 13 lines, PASS 52 / FAIL 3 / NO VERDICT 0 of 55 gates; FAIL CARDS (S1 centred card), LAZY (1, route_draw), TREECRASH (2 of 3 shards: cub/trunk25, metal/trunk0, the load test); DERIVED 4 of 46 all PASS (Super Petrel LS, pusherLight, Christen Eagle, The Bee); 0 kills, no reruns needed. 02:13Z t2-joint-2 base side rerun started
 - 02:28Z reds-fullph-3b STARTED (* A0 REDS, A0's go; RUNNING pushed bd1b2de04 at 02:26Z); t2-joint-2 base side aborted again at 2/36 (9797635fe), reruns after it
 - b3trio-1 DONE (helper 20, cb8422605, checked): REF B 3fc6b50ed 3/5/0 of 8 distinct gates: PASS WS109, PILOT, STOL; FAIL PILOTMATRIX (6 regressed, same as A), UNIFY x4 (same as A, C), TAKEOFF (same East Point cub row), ALTIPORT 3 shards (same 6 rows as C); B ws109 --selftest 'GATE WS109 SELFTEST: PASS (rows 1, 3, 4, 6 caught the old pilot)'; no reruns, no kills
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws635-air-1 FAILED (WORKER-4): 6/3 of 9; RAIN 6c NEW (base PASS), ROUNDTRIP NEW 'roll-out 1 after the boot runs NO step and links nothing (ran weather roads, links 0)' x2 (base PASS), PROGRAMS row 3 same on base; FRAMECOST PASS
 - 09:41Z ws635-air-2 received (* World airfields): ref checked; QUEUED line fc28817c3; chained after fmcut-1
 - 09:48Z ws629-1 received (* World, own container): ref + tools read; QUEUED line 0701df829; chained after ws635-air-2
+- ws632-3 (helper 26): towngeo ran to timeout 7200 (exit 124, 10:01Z; only A's ERROR line) before the stop landed; told again: no retry, towngeo line 'stopped on World's word (superseded by ws632-4)'; step 2 running on A
