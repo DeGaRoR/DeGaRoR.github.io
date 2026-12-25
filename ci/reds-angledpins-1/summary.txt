@@ -1,1 +1,8 @@
-RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at [CLOUD] WORKER-6 (alone, own container), sent there by * A0 REDS to run at once; WORKER-9's QUEUED line of 18:40Z is superseded
+RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at WORKER-6: 1 of 5 refs done
+
+== ref 1 of 5: b9438a38449c3167ee4fe3ccd3031996d4a2720a (HEAD after checkout; asked b9438a38449c3167ee4fe3ccd3031996d4a2720a)
+   build exit 0; --pins exit 0; its output, whole:
+     ['cub', 'da41676b0d68', '83930e1c2fc0'],
+     ['c172r', '845c3d595a85', '2f48ef863f1c'],
+     ['c172r-retract', '4d7e818994bf', '6c9ace20333a'],
+
