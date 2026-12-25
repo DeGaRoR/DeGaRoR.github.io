@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 15:57Z
+# WORKER-2 status, 2026-12-25 16:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-fullt4-3**, started 15:50Z: reds-fullt4-3: rerun of SIZING alone done 15:57:16; so far: 27 PASS / 3 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UIS
+- **reds-fullt4-3**, started 15:50Z: check; so far: 27 PASS / 3 FAIL / 3 NO VERDICT (+ 2 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDE
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1131,6 +1131,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:01 reds-fullt4-3 line 3 (the must-greens) pushed 89257eeeb: CERTGATES PASS; SIZECORE and SIZING give NO VERDICT (THROW, no GATE line): both throw 'ENOENT ... builds/player/beaver_2026-12-04.json' (_load_build.js:87, from _size_core_check.js:132 and size_cards.js). physics-trial-4 has no such file (REGROUP R1b+R3a 9bf8366c2 dropped it), but size_cards.js:44 still lists it. The README's rerun alone (--jobs=1) comes at the start of the next task; it should throw the same way
 - 15:25 reds-fullt4-3: lines 1-6 pushed (27 PASS / 2 FAIL ENERGYBASE, SNAPSHOTS / 3 NO VERDICT SIZECORE, SIZING, STRESS); line 7 BOOTLIFT running. As A0 REDS asks: the SIZECORE and SIZING reruns alone (--jobs=1) run right after line 7, pushed at once with their first 12 throw lines; STRESS's rerun is held to the list's end
 - 15:57 reds-fullt4-3: line 7 BOOTLIFT FAIL (1). The SIZECORE and SIZING reruns alone (--jobs=1) are pushed (995da7ecc, 9d1e80d37): NO VERDICT again, the same ENOENT on builds/player/beaver_2026-12-04.json (12 throw lines of each run in summary.txt). Line 8 next; STRESS's rerun held to the end
+- 16:06 A0's order via A0 REDS: the autopilot gates are VOID on trial-4 and will rerun on 4b. In my lists I skip exactly ALTIPORT and PILOTCANFLY (list 3), and RWYTREES, WINCH and TAXICLEAR (list 4), each marked 'SKIPPED-VOID (4b)'. SIMWORKER is in neither list. SIMWORKER-FLOAT (list 3, line 10) is a different id, so it still runs: say if it should be voided too. The SIZECORE and SIZING reruns had already run and been pushed (995da7ecc, 9d1e80d37) when the order came, so their rows stay, marked as void for 4b. The original lists are kept beside them as reds-fullt4-N.orig.txt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
