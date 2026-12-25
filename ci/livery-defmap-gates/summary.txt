@@ -10,7 +10,7 @@ VERDICT: no candidate-only red. Every gate and shard has the same verdict on bot
     base STRIPINC: GATE STRIPINC: PASS      (retry_STRIPINC.log, build 8b838bdbeada)
   (the battery reader printed these two as PENDING and left them out of its totals line; corrected here.)
 
-FAIL rows by name (shards merged): 40 of the 44 failing gates have the same rows word for word on both. The other 4 differ only in measured numbers, nothing else:
+FAIL rows by name (shards merged): the 44 FAIL verdicts (shards counted apart) come from 34 gates; 30 of them have the same rows word for word on both. The other 4 differ only in measured numbers, nothing else:
   ALTIPORT: two rows differ only in a flight's elapsed seconds (384 s vs 484 s; 382 s vs 400 s).
   ENGUNITS: '... 0 of 53 ..., 693 s' vs '732 s' (elapsed time).
   MEDIA: 'index.html grew 0.61 MiB' vs '0.60 MiB' over HEAD (limit 0.3; red on both).
