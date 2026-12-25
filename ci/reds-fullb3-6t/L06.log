@@ -1,0 +1,5 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
+# HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 checked; UTC start 2026-12-25T19:11:16Z
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 30 s, ACCEPT 30 s
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 60 s, ACCEPT 60 s
