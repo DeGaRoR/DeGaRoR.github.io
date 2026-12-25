@@ -6,3 +6,4 @@ NOTE: The lines of fullph/reds-fullph-1b.txt (claude/reds-full-jobs 28680d132) i
 S1-fetch: 2026-12-25T03:00:37Z -> 2026-12-25T03:01:03Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin f1b796d932502ced5fb1470778828672a2f813b5 && (git worktree remove --force /workspace/wt-reds-fullph-1b 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullph-1b f1b796d932502ced5fb1470778828672a2f813b5)
 S2-head: 2026-12-25T03:01:03Z -> 2026-12-25T03:01:03Z exit 0: test "$(git rev-parse HEAD)" = "f1b796d932502ced5fb1470778828672a2f813b5" && echo "HEAD f1b796d932502ced5fb1470778828672a2f813b5, checked" || { echo WRONG HEAD; exit 9; }
 HEAD f1b796d932502ced5fb1470778828672a2f813b5, checked
+G1: 2026-12-25T03:01:10Z -> 2026-12-25T03:01:13Z exit 0: cd flyDiy && node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
