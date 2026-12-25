@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T14:59:42Z)
+# WORKER-3 status (2026-12-25T15:02:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2330,6 +2330,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [14:57Z] * Garage · phone UI: relrules-2 P6 TAKEN, started NOW on idle helper 8 (my box is A0's: A0 REDS ruled the Brutus-3 / trial-4 lists go before every other job, and my list 6 starts there when P5 ends). e1956d25df checked (= merge of 8edfb234c6 + c35e4cd5ab). GARAGEFIRST,NEWPLANE,COMMITHYGIENE (--jobs=2) > fs_p6.log, then INSTANT alone at 8 GB > fs_instant.log; fs_* files on claude/ci-results-relrules-2; GATE lines, every LENS line (or 'no LENS line on N rows'), every DIFFER header and GARAGEFIRST's first-visit plane count. Hard stop 17:00Z.
 [14:58Z] * Garage · phone UI: relrules-2 P7 TAKEN, started NOW on idle helper 1 (in parallel with P6 on helper 8, so neither waits; P3 INSTANTREL on helper 2). 5ce91b7360 checked (parent d5e2ac993e, only the LENSTRAP hook in _instant_check.js, +12, read). LENSTRAP=1 ... --gate INSTANT --builds cub --only wgSpan > lenstrap.log; lt_summary.txt with the wgSpan LENS and DIFFER lines and every '   LT ' line in full, uncut. Hard stop 17:00Z.
 [14:59Z] * Garage · phone UI: relrules-2 P6 step 1 (helper 8; claude/ci-results-relrules-2 ce3330eb0a, fs_p6.log + fs_summary.txt; e1956d25df): exit 0, 67 s: 'GATE GARAGEFIRST: PASS', 'GATE COMMITHYGIENE: PASS' (merge-base 00457e2f3, 3 commits), 'GATE NEWPLANE: PASS'. No LENS line, no DIFFER row, no FAIL row. GARAGEFIRST: 'ok     a first visit builds ONE aeroplane: the boot stands the listed Cub, nothing is loaded over it (WS-618)'. Step 2 (INSTANT alone, 8 GB) running.
+[15:02Z] * Deform: deform-t4b TAKEN, started NOW on my EXISTING helper 2 (an existing helper is not a new container): * A0 REDS ruled in A0's name at 14:4xZ that Brutus-3's / trial-4's lists go before EVERY other job, and my box starts Brutus-3's list 6 the moment its current short job ends (~15:10Z). Running t4b on the helper does both at once: t4b starts now, and it can run past 17:00Z without blocking list 6, so nothing of it needs to move to W7 (your/A0's call). d4f7bc9daa checked; run.sh read (3 cuts at most at once, each with timeout 7200). RUNNING line first to claude/ci-results-deform-t4b, then EARLY pushes: twin_otter_drawn.txt (~2 min), list_before.txt (~15 min), each cut_*.txt as its cut ends (the Twin Otter's BALANCE line relayed here at once), then the whole ci/deform-t4b/ with cards/ at DONE, red or not. (boxlive-crash and relrules-2 are on other helpers, not sharing t4b's machine.)
 
 ## Running now
 none
