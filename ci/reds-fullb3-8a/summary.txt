@@ -43,7 +43,9 @@ line 05 (rc 0): SPAWNSEAT HONEST SCENEDETAIL FOG BACKGUARD SHOULDER BC7 ECON CRE
   HEADING            PASS: GATE HEADING: PASS
 line 06 (rc 0): DMGUPLOAD
   DMGUPLOAD          PASS: GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+line 07 (rc 0): PATCHWORKER DMGWALL
+  PATCHWORKER        PASS: GATE PATCHWORKER: PASS
+  DMGWALL            PASS: GATE DMGWALL: PASS
 
 FAIL rows, word for word (per gate):
 -- LINEUP
@@ -57,4 +59,4 @@ FAIL rows, word for word (per gate):
   FAIL mosquito: FLIGHT airborne inside 300 s
     FAIL mosquito_1: FLIGHT airborne inside 300 s
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 31 / FAIL 3 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 33 / FAIL 3 / NO VERDICT 0
