@@ -4,3 +4,4 @@ start 2026-12-25T11:40:35Z; nproc 4; node v22.24.0; mem 15 GiB, no swap
 commands, from flyDiy/:
   ARMS=live bash ci_input/dmgwall_keel/run.sh /tmp/dl 1
   ARMS=live bash ci_input/dmgwall_keel/run.sh /tmp/dl 2
+end 2026-12-25T11:45:40Z
