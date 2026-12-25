@@ -1,0 +1,1 @@
+RUNNING relrules-1: started 2026-12-25T13:10:46Z on WORKER-7 (own container, no helper); P1 RED/GREEN, then P2 relrules-1 on master, then P3 on brutus-3; results pushed as they land; stop at 15:30Z with what's done
