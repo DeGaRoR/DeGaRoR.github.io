@@ -1,3 +1,6 @@
+REDS PC6SHEET DONE (2026-12-25T21:05:19Z, WORKER-6; script exit 0)
+
+== script_summary.txt, whole:
 == c7f0187a2332d50d4abb3b749067c5e837ca3852 HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852
 build 0
 derived rc 0
@@ -19,3 +22,5 @@ derived rc 0
 == diff derived 9e64b7af19 vs c7f0187a2332d50d4abb3b749067c5e837ca3852 (timing lines stripped):
 == diff derived 9e64b7af19 vs 00457e2f319d5690143eb84f28a4b85997a1b7a4 (timing lines stripped):
 REDS PC6SHEET DONE
+
+logs, each in full: build_00457e2f319d5690143eb84f28a4b85997a1b7a4.log build_9e64b7af1940a2feee767913483556e6fb1428d2.log build_c7f0187a2332d50d4abb3b749067c5e837ca3852.log derived_00457e2f319d5690143eb84f28a4b85997a1b7a4.log derived_9e64b7af1940a2feee767913483556e6fb1428d2.log derived_c7f0187a2332d50d4abb3b749067c5e837ca3852.log 
