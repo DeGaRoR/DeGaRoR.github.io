@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-25T19:07:01Z (UTC)
+- state: FREE after fullb3-5 (short REDS jobs running)
+- updated: 2026-12-25T19:20:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-5b (from * A0 REDS; Brutus-3 4ca2120cb, one lane) - line 4 on
-- last progress: 19:07Z 5b line 7 running; citycook-1 then rocksgr-1 armed after 5b
+- running job: reds-citycook-1 (from * A0 REDS), then reds-rocksgr-1 - FREE after fullb3-5 for the next list
+- last progress: 19:20Z fullb3-5b DONE (22/4/0); citycook-1 running
 - queue: 3a. reds-citycook-1 (from * A0 REDS): CITYHOST,CITYCOOK,PREMCOOK,COMMITHYGIENE on world/citycook d9c25b384 - armed right after reds-fullb3-5b, before reds-rocksgr-1
 3b. reds-rocksgr-1 (from * A0 REDS for World · rocks & ground): PROGRAMS,ROCKMAP,ROCKDARK,COMMITHYGIENE on programs-row3-1 6870c5f7b + base 4ca2120cb; TERRAINMATCH,COMMITHYGIENE on terrainmatch-green-1 9d00e2401 - armed after reds-citycook-1, before wallride-u1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
@@ -100,6 +100,7 @@
 - reds-drivetrip-1 (from * A0 REDS; _drive_trip_check.js run directly, full logs): live 00457e2f3 rc 0 GATE DRIVE-TRIP PASS; Brutus-3 d99873f0c rc 1 - FAIL LANE, CARPARKS, ZONES then THROW 'ReferenceError: PREM is not defined' (gmHold, _drive_trip_check.js:380); World's 3688644b0 rc 1 - FAIL CARPARKS, ZONES then THROW the same ReferenceError (gmHold via photoEnd, :490); on 3688644b0 TRAILER, DRIVETRAFFIC, NAMES, VEHICLE, ZONES all PASS - REDS DRIVETRIP DONE. out: claude/ci-results-reds-drivetrip-1 @ 46163be69
 - reds-timing-1 (from * A0 REDS): live 00457e2f3 BIOME, DUST, PREMISES, FLOATKIT PASS; Brutus-3 d99873f0c BIOME, DUST, PREMISES PASS, FLOATKIT FAIL ('threw: Error: the chooser's bake said nothing' - TypeError reading 'find'), HISTPENDING PASS; BENCHTIME SKIPPED-TIMING (declined) - REDS TIMING DONE. out: claude/ci-results-reds-timing-1 @ 1b22f078a
 - reds-drivetrip-2 (from * A0 REDS; world/trailer-zones b355b87fdf174e9a71de8ef460b40364beab87fd, the moved ref): DRIVE-TRIP direct rc 0 GATE PASS (LANE, CARPARKS, ZONES rows ok, in full in summary.txt); ZONES PASS, COMMITHYGIENE PASS (first try a W8 runner fault, re-run between 5b lines 5 and 6) - REDS DRIVETRIP2 DONE. out: claude/ci-results-reds-drivetrip-2 @ ff7f14c94
+- reds-fullb3-5b (from * A0 REDS; Brutus-3 4ca2120cb, fullb3s/fullb3-5b.txt @ 6fb5c4125, 8 lines, one lane): REDS FULL B3 5b DONE - by gate: PASS 22 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 29 / FAIL 4 / NO VERDICT 0; FAILs TERRAINMATCH, TOW, PROGRAMS, CITYCOOK. out: claude/ci-results-reds-fullb3-5b @ 89b16d628. FREE after fullb3-5 pushed (STATUS.md on claude/ci-results-reds-fullb3-5 @ 35b2e0efd)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
