@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:55:41Z (UTC)
+- updated: 2026-12-25T08:55:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-ph2-b (* A0 REDS, A0's GO (25 Dec ~08:5xZ): start now if idle, else right after the line you're on; ref ff5a4dd65)
-- last progress: 2026-12-25T08:55:41Z reds-ph2-b: batch 1 starts
+- last progress: 2026-12-25T08:55:48Z reds-ph2-b: batch 1 done
 
 ## Queue (in order)
 PRIORITY (A0's GO, 25 Dec ~08:5xZ): reds-ph2-b (* A0 REDS; ff5a4dd65, the 15 lines of fullph2/reds-ph2-b.txt; out claude/ci-results-reds-ph2-b) starts when dsk-b-fix finishes batch 16 (the line it is on). Line 2 is read as in fullb2 (run_gates_long.js is written; run_gates.js untouched). DMGCERT is SKIPPED-TIMING (_dmg_cert_check.js:79/:211, Date.now cacheMs < 50).
