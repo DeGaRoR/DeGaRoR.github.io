@@ -33,8 +33,12 @@
 //      the ultra-light wheel train selection, with a retractable option, that can be billed as ultra light too, no need
 //      for a user choice"): on a taildragger's monowheel, gearRetract writes a manual 3 s gear.retract (none on the
 //      standard monowheel), the kit billed at GEN_RULES.ulGear.retractKg, flown as a retract with its tail wheel fixed.
+//      WS-558 (23 Dec, a design change): ANY monowheel may retract - the standard (full-weight) one too, the same lever, and
+//      it stays built full weight (gear.ul not set). The LS4 had taken the 250 kg ultralight wheel only to get the
+//      retraction and broke it on every grass roll-out; so G's last clause now reads that the standard one DOES retract.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -46,7 +50,7 @@ const { D } = BJ.loadPanel();
 const r1 = v => v == null ? '-' : (+v).toFixed(1), r2 = v => v == null ? '-' : (+v).toFixed(2);
 
 const born = (key, cage) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign({}, A.over && A.over.spec) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
@@ -91,7 +95,7 @@ const arch = born('archaeopteryx');
      `A the Construction tile's 7th option (intCons 6) writes '${arch.fuselage.material}' (0: '${c0.fuselage.material}'); the row built for ${ROW && ROW.buildKg} kg, its own phys, its hard roles '${ROW && ROW.hard}'`);
   ok(UG && UG.linK > 0 && UG.buildKg > 0 && arch.gear.mono === true && arch.gear.ul === true && !('ul' in m0.gear) && !('ul' in tri.gear),
      `A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (${arch.gear.ul}), nothing with it off (${'ul' in m0.gear}) nor on a two-wheel gear (${'ul' in tri.gear})`);
-  const others = D.ARCHETYPES.filter(a => a.key !== 'archaeopteryx').map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
+  const others = TPL.of(D).TEST_PLANES.filter(a => a.key !== 'archaeopteryx').map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
   // (the LS4-alike, 15 Nov: the ultralight monowheel retracting under a sailplane - its gear.ul is its own; no soft shell)
   const leak = others.filter(([k, s]) => s.fuselage.material === 'softShell' || (s.gear && s.gear.ul && k !== 'ls4'));
   ok(others.length > 10 && !leak.length, `A latent: none of the ${others.length} other cards flies either (${leak.map(x => x[0]).join(', ') || 'none'})`); }
@@ -146,8 +150,9 @@ console.log('G. THE ULTRALIGHT MONOWHEEL RETRACTS');
   const rt = born('cub', Object.assign({ gearRetract: 1 }, G0)), fx = born('cub', G0), st = born('cub', Object.assign({ gearRetract: 1 }, G0, { s1Ul: 0 }));
   const d1 = C.buildGen(JSON.parse(JSON.stringify(rt))), d0 = C.buildGen(JSON.parse(JSON.stringify(fx)));
   const R = rt.gear.retract, gk = ledger(d1).gear - ledger(d0).gear;
-  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear) && !('retract' in st.gear),
-     `G gearRetract on the ultralight monowheel writes gear.retract (${JSON.stringify(R && { time: R.time, act: R.act })}: the lever, no choice); none without it, none on the standard taildragger monowheel`);
+  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear)
+     && !!st.gear.retract && st.gear.retract.act === 'manual' && st.gear.retract.time === 3 && st.gear.ul !== true,
+     `G gearRetract on the ultralight monowheel writes gear.retract (${JSON.stringify(R && { time: R.time, act: R.act })}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: ${JSON.stringify(st.gear.retract && { time: st.gear.retract.time, act: st.gear.retract.act })}, ul ${st.gear.ul === true})`);
   ok(Math.abs(gk - UG.retractKg) < 0.05, `G the kit billed ultralight: +${r2(gk)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg})`);
   const W = C.makeWorld(), sm = C.makeSim(d1, W);
   ok(d1.params.retract && d1.params.retract.fixedTw === true && sm.gear() !== null,

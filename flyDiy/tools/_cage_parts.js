@@ -1072,6 +1072,10 @@ const CAGE_PARTS = [
                       'cw_scoopH', 'cw_scoopSq', 'cw_scoopDrop', 'cw_scoopDepth',
                       'cw_scoopRake', 'cw_scoopAp', 'cw_scoopLipH',
                       'cw_scoopLipDepth', 'cw_scoopDuct']],
+      // WS-518: the side scoops' own group (_cowl_rows.js g_scoop2) - the pair's place and its shape rows
+      ['side scoops', ['cw_scoop2On', 'cw_scoop2Rev', 'cw_scoop2Z', 'cw_scoop2Y', 'cw_scoop2Depth', 'cw_scoop2Len', 'cw_scoop2W',
+                       'cw_scoop2H', 'cw_scoop2Hold', 'cw_scoop2TaperH', 'cw_scoop2TaperW', 'cw_scoop2Sq', 'cw_scoop2Ap',
+                       'cw_scoop2Follow', 'cw_scoop2Rake', 'cw_scoop2LipH', 'cw_scoop2LipDepth', 'cw_scoop2Duct']],
       ['air and exhaust exit', ['cw_exitGap', 'cw_exitHold', 'cw_exitLen', 'cw_exCut', 'cw_exRampH', 'cw_exCutSpan', 'cw_exCutLen', 'cw_exCutAz']],   // PROPER-COWLS
       ['side gills', ['cw_gillOn', 'cw_gillN', 'cw_gillZ', 'cw_gillY', 'cw_gillL', 'cw_gillUp', 'cw_gillH', 'cw_gillSlant', 'cw_gillLip', 'cw_gillT']],   // PROPER-COWLS
       ['cut-outs', ['cw_holeN', 'cw_holeShape', 'cw_holeProj', 'cw_holeZ', 'cw_holePitch', 'cw_holeY', 'cw_holeW', 'cw_holeH', 'cw_holeTopK', 'cw_holeSkew', 'cw_holeR']],   // WS-522

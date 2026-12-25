@@ -17,6 +17,7 @@
 // by --selftest.
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const crypto = require('crypto');
 
@@ -123,7 +124,7 @@ function corpus() {
   const items = [];
   items.push({ id: 'defaults', P: G.cageDefaults() });
   items.push({ id: 'page', P: Object.assign({}, PAGE_BASE) });
-  for (const a of D.ARCHETYPES) {
+  for (const a of TPL.of(D).TEST_PLANES) {
     let spec;
     try { spec = D.designBake(a.sel, a.over); }
     catch (e) { items.push({ id: 'arch:' + a.name, err: e.message }); continue; }

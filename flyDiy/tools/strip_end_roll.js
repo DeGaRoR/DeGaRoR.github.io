@@ -15,6 +15,7 @@
 // strike, a break or a hop over 0.1 s that the flat strip does not have.
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname, arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PT = require(path.join(T, 'pilot_trace.js')); PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), DS = require(path.join(T, '_cage_design.js'));
@@ -49,7 +50,7 @@ function run(W, def, a, end, dir, v) {
   const D = sim.damage ? sim.damage() : null;
   return Object.assign(out, { g: D ? D.gPeak : null, prop: !!(D && D.propStrike), broken: D ? D.breaks : null, dented: !!(D && D.dented) });
 }
-const defs = PLANES.map(key => { const A = DS.ARCHETYPES.find(x => x.key === key); if (!A) throw new Error('no such archetype: ' + key); const def = C.buildGen(DS.designBake(A.sel, A.over)); return Object.assign({}, def, { params: Object.assign({}, def.params, { damage: true }) }); });
+const defs = PLANES.map(key => { const A = TPL.of(DS).TEST_PLANES.find(x => x.key === key); if (!A) throw new Error('no such archetype: ' + key); const def = C.buildGen(DS.designBake(A.sel, A.over)); return Object.assign({}, def, { params: Object.assign({}, def.params, { damage: true }) }); });
 const jobs = []; PLANES.forEach((key, p) => { for (const id of STRIPS) for (const end of [0, 1]) for (const dir of ['in', 'out']) for (const v of VS) jobs.push({ key, p, id, end, dir, v }); });
 // one world at a time, every run in it: the bumpy strips are published to a module-wide list (STRIP_MICRO.publish), the last world's
 const all = [text, JSON.stringify(flat)].map(prem => { const W = IN.islandWorld('jolene', { premises: prem }); return jobs.map(q => run(W, defs[q.p], W.aerodromes.find(a => a.id === q.id), q.end, q.dir, q.v)); });

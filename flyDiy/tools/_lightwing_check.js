@@ -26,6 +26,7 @@
 //      the ultimate again - the build weight is what closes the exploit, and this gate would see it reopen.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 const BJ = require(path.join(T, '_bake_joined.js')), LB = require(path.join(T, '_load_build.js'));
@@ -37,7 +38,7 @@ const LIM = C.GEN_LOAD_LIMIT, ULT = C.GEN_LOAD_ULT;
 
 // a card born as the shed births it, every wing on `mat` (null: its own)
 const born = (key, mat, cage) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign({}, A.over && A.over.spec) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   const sp = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;

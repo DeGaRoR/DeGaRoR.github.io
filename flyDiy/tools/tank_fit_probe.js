@@ -16,6 +16,7 @@
 //   -> per step: the value, the tank's centre height, both verdicts and their reasons; then the timings
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const os = require('os');
 const path = require('path');
 const argv = process.argv.slice(2);
@@ -100,7 +101,7 @@ let raw;
 if (KEY) {
   const BJ = require(path.join(T, '_bake_joined.js'));
   const { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === KEY);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === KEY);
   if (!a) { console.error('no archetype ' + KEY); process.exit(2); }
   const s0 = D.designBake(a.sel, a.over);
   raw = { v: s0.v, birth: 1, spec: s0 };

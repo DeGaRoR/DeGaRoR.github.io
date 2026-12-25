@@ -1220,6 +1220,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const STONE_LODQ = typeof location !== 'undefined' ? ((location.search || '').match(/[?&]stonelod=(\w+)/) || [])[1] : undefined;
     const STONE_LOD = STONE_REACH && ROCK_BATCH && STONE_LODQ !== '0' && !!(parts.farOf && parts.farOf.size);
     const STONE_PER = STONE_LOD && STONE_LODQ !== 'cell', STONE_SW = 50, STONE_SW0 = 8;
+    // STONE-WALK (brutus-1's 3080 CPU, A0 24 Dec; ?stonewalk=0 = as before, for the A/B): WS-577's size classes stand ~7x the cells (574 against 83
+    // round w15: 2925 objects against 481), and three r186's matrix walk visits every one of them every frame whatever its flags (a forced
+    // walk multiplies each matrix: the scene's walk 3.2-3.35 ms a frame against 2.4-2.5 without the classes, World-rocks' probe on the 3080 -
+    // the step's CPU). A cell never moves once stood (its matrices composed here, its local compose off; a repaint stands a new one), so its
+    // root's walk is a no-op once placed - render_premises' SKIP_UMW way. Its LOD still picks its level from the eye; nothing drawn changes
+    const STONE_WALK = !(typeof location !== 'undefined' && /[?&]stonewalk=0(?:&|$)/.test(location.search || ''));
+    const STONE_NO_WALK = function () {};
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -1315,6 +1322,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
       obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
+      if (STONE_WALK) obj.updateMatrixWorld = STONE_NO_WALK;   // (STONE-WALK: placed for good - out of the frame's matrix walk)
       scene.add(keep(obj));
     }
   };
@@ -6916,6 +6924,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
         FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : TREE_PACE_DEFAULT; }
       FILL.pace = FILL.paceMode === 'pace';
+      // TREE-SETTLE (Perf Lead 24 Dec, option (b) for the user): under the loading screen's 'settle' step (app.js worldAtRest, the user's B9 rule: no
+      // background loading in the garage or in flight) the woods take the rest of the step's slice (FLYDIY_SLICE.until), not the flat 4 ms a call -
+      // flat, the step met its 1 500-update cap with the far queue still busy (ROUNDTRIP's rest at the stand, FRAMECOST's stand rows).
+      // ON by default (A0 24 Dec, inside the user's B9 rule; the 3080 load table: the settle step +0.6 s cold / +0.7 s warm); ?treesettle=0 the flat 4 ms there too.
+      // Never in flight (no slice there)
+      FILL.settle = !(typeof location !== 'undefined' && /[?&]treesettle=0(?:&|$)/.test(location.search || ''));
       // TREE-FLAT: THE STEP'S UNITS (fillStep): a walk takes a row in segments of walkSeg lattice points (a fifth of the island's 160)
       FILL.walkSeg = FILL.walkSeg || 32;
       FILL.calm = typeof location !== 'undefined' && /[?&]plantcalm=1(?:&|$)/.test(location.search || '');   // OFF by default (cover_ring.js CALM, 20 Dec)
@@ -7885,7 +7899,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
         const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
-        fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
+        const SLc = FILL.settle && typeof window !== 'undefined' ? window.FLYDIY_SLICE : null, slLeft = SLc && SLc.until ? (SLc.until - performance.now()) * 0.5 : 0;   // (TREE-SETTLE: half of what the slice has left, the other streamers keep their calls)
+        fillStep(eye, Math.max(urgentNow ? Math.max(paced, FILL.urgentMs) : paced, slLeft), cg);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);

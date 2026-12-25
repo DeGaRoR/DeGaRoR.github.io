@@ -50,14 +50,22 @@ const noCage = sp => { const o = Object.assign({}, sp); delete o.cage; return o;
 // ---- the old fixtures (row 3's pins) ----------------------------------------------------------------------------------
 const FIX = [['cub', 'builds/cub_2026-09-20_corrected.json', {}], ['c172r', 'builds/cessna172r_2026-11-08.json', {}],
              ['c172r-retract', 'builds/cessna172r_2026-11-08.json', { gearRetract: 1 }]];
-const fixHashes = () => FIX.map(([k, rel, over]) => { const sp = withCage(readCard(rel), over);
-  return [k, hash(joined(sp)), hash(gearRec(drawn(sp).G))]; });
+// (JOINPARITY, A0 24 Dec: the validated cards read through the game's load door, tools/_load_build.js - the card with its
+// option, as the game loads it; the joined spec IS the door's answer, the gear record is drawn from it)
+const LB = require(T('_load_build.js'));
+const fixHashes = () => FIX.map(([k, rel, over]) => { const sp = LB.gameSpec(withCage(readCard(rel), over));
+  return [k, hash(sp), hash(gearRec(drawn(sp).G))]; });
 if (PINS) { for (const [k, hs, hg] of fixHashes()) console.log("  ['" + k + "', '" + hs + "', '" + hg + "'],"); process.exit(0); }
-// (printed by --pins on origin/master 28eb53644: [key, joined spec, drawn gear record])
+// (printed by --pins: [key, joined spec, drawn gear record]. The DRAWN GEAR RECORD - what this row holds the leg to - is
+// master's to the bit (28eb53644's pins, and 9bc7a13a5's again through the load door). The JOINED SPEC is re-pinned
+// 24 Dec, A0: "read through the game's load door, as the game flies the card", printed on claude/a0-brutus-1 c361a101f
+// (planes-brutusreds-2). Before -> after: cub d92d1422205a -> 9e384aa7b439, c172r c2871a28a89f -> 61fae3ee70d3,
+// c172r-retract 4243cc8915e8 -> 9769a935e5cb. The door on master prints ce63164cd629 / b8d1931e43b6 / 1298a6a49630; the
+// gap to brutus-1 is its own core (CABIN-1's drawn cabin and the merges with it), not the leg, which draws the same.)
 const PIN = [
-  ['cub', 'd92d1422205a', '83930e1c2fc0'],
-  ['c172r', 'c2871a28a89f', '2f48ef863f1c'],
-  ['c172r-retract', '4243cc8915e8', '6c9ace20333a'],
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
 ];
 
 // (the fixtures FIRST: the layers keep their module state across builds in one process, as the page does across drags -

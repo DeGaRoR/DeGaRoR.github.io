@@ -28,6 +28,7 @@
 // flies the spec should print them — the bench files each as a failed test.
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const vm = require('vm');
 const T = __dirname;
@@ -117,7 +118,7 @@ function bakeJoined(spec0, opt) {
 
 function bakeCard(key) {
   const { D } = loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!a) return null;
   const spec0 = D.designBake(a.sel, a.over);
   return Object.assign({ key, name: a.name }, bakeJoined(spec0));

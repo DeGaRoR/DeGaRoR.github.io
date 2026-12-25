@@ -17,7 +17,7 @@
 //      must differ from the page on the metal Cessna's engine station and the Cub's tank, the two findings.
 //      G1985 fixed at the source by CESSNA-REFIT 5a34dcfca4 (16 Nov); A0 23 Dec: the refit wrote the join's engine
 //      station into builds/cessna172r_2026-11-08.json (engines[0].x -1.1015 -> -0.6035), so the metal half of the
-//      demonstration flies the FROZEN pre-refit file (tools/fixtures/cessna172r_pre_refit_2026-11-08.json, the file as
+//      demonstration flies the FROZEN pre-refit file (tools/fixtures/test_copies/cessna172r_pre_refit_2026-11-08.json, the file as
 //      at 6925fc91e, verbatim - and the selftest's "flown as written" with it), and a GUARD row holds today's file as
 //      written at the game's station within 0.3 m, so a regression of the refit turns it red. Both directions held.
 //   3. THE CHAIN IS A PURE FUNCTION: computed afresh (no cache) it equals the cached answer, twice.
@@ -96,7 +96,7 @@ const rawSpec = k => { const B = LB.VALIDATED[k]; let j = JSON.parse(fs.readFile
   if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
 // (the metal Cessna's file BEFORE CESSNA-REFIT 5a34dcfca4 - the finding's file, frozen: check 2's demonstration and the
 //  selftest fly it; today's file carries the join's station - see the header's check 2)
-const PRE_REFIT = path.join(T, 'fixtures', 'cessna172r_pre_refit_2026-11-08.json');
+const PRE_REFIT = path.join(T, 'fixtures', 'test_copies', 'cessna172r_pre_refit_2026-11-08.json');   // (PLANELISTS: a test copy lives in test_copies/ with its row, list:127)
 const rawPreRefit = () => { const B = LB.VALIDATED.metal; let j = JSON.parse(fs.readFileSync(PRE_REFIT, 'utf8'));
   if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
 

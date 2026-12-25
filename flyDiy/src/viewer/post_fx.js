@@ -639,9 +639,14 @@ const POST_FX = (() => {
     if (!active() || !hooked) return out;
     build();
     if (S.look !== 'off' || S.lens !== 'off') add(M.look, true);
-    if (S.rays !== 'off') { add(M.raysMask); add(M.raysBlur); add(M.add, true); }
+    // WX-WARM (brutus-1 ROUNDTRIP, 24 Dec): a pass that draws into a DISPLAY target (target(.., display): the rays' mask and blur, the
+    // eye's means - isXRRenderTarget, sRGB in linear mode) is keyed as the canvas is (three's output colour space and tone mapping),
+    // not as a plain target: warmed into PLAIN_RT it compiled a variant nothing draws with and linked the real one on its first draw.
+    // The rays first drew in flight once the loading's day became the showcase evening (WS-549: the sun 6 deg up, in the frame at the
+    // roll-out): 2 of the 3 links of ROUNDTRIP's first 40 frames. In display mode (no linear) target() is a plain one: 'rt' as before
+    if (S.rays !== 'off') { add(M.raysMask, linear); add(M.raysBlur, linear); add(M.add, true); }
     if (S.bloom !== 'off') { add(M.thr); add(M.down); add(M.up); add(M.upOut, true); }
-    if (S.eye !== 'off' && linear) { add(M.eye); add(M.eyeAdapt); }   // (EYE-GPU: the adaptation's 1x1 pass)
+    if (S.eye !== 'off' && linear) { add(M.eye, true); add(M.eyeAdapt); }   // (WX-WARM: M.eye draws into T.eye, a display target)   // (EYE-GPU: the adaptation's 1x1 pass)
     return out;
   }
   // apply(): the hook installed only while something is on; nothing else touched otherwise

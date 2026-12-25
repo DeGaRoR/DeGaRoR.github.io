@@ -21,6 +21,7 @@
 // circuit-capable, a short hop (60 m in 120 s). One JSON line per build; a summary at the end.
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const { spawn } = require('child_process');
 const T = __dirname;
 const argv = process.argv.slice(2);
@@ -30,7 +31,7 @@ function theSet() {
   const NL = require('./_newplane_lib.js'); NL.init();
   const NP = require('./_new_plane.js'), D = require('./_cage_design.js');
   const list = [];
-  for (const a of D.ARCHETYPES) list.push({ id: 'arch:' + a.key, set: 'arch', ch: NP.fromArchetype(a), authored: NP.authored(a) });
+  for (const a of TPL.of(D).TEST_PLANES) list.push({ id: 'arch:' + a.key, set: 'arch', ch: NP.fromArchetype(a), authored: NP.authored(a) });
   // ---- the pairwise covering array --------------------------------------------------------------------------------
   const rows = NP.ROW_KEYS.filter(k => k !== 'colour');
   const key = (r1, v1, r2, v2) => r1 + '=' + v1 + '|' + r2 + '=' + v2;

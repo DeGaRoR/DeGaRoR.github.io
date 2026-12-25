@@ -21,6 +21,7 @@
 // 8 flights, ~28 min in one process; run_gates shards it 4 ways (--shard=i/N). One row: ONLY=<row id> node tools/_glide_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
   eval(src.slice(src.indexOf('function loadPanel()'), src.indexOf('loadPanel();')).replace(/__dirname/g, JSON.stringify(__dirname)).replace('function loadPanel()', 'global.loadPanel = function ()')); global.loadPanel(); void T; }
 const DS = require('./_cage_design.js'), C = require('./flight_core.js'), IN = require('./island_node.js');
@@ -36,7 +37,7 @@ const AD = id => W.aerodromes.find(a => a.id === id);
 // only the join measures - the Archaeopteryx's mast (fuse.hang): baked bare its wing rides the soft shell's poles and
 // the glide fell apart, 2.1 to 1, capsized. LB.gameSpecFull is the birth the other flying gates use)
 const LB = require('./_load_build.js');
-const defOf = key => { const A = DS.ARCHETYPES.find(x => x.key === key), s0 = DS.designBake(A.sel, A.over);
+const defOf = key => { const A = TPL.of(DS).TEST_PLANES.find(x => x.key === key), s0 = DS.designBake(A.sel, A.over);
   return C.buildGen(LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec); };
 
 // a glider in the air: settled at `a`'s line-up, then moved to (x, z) at h m over the ground there, heading hdg, at V

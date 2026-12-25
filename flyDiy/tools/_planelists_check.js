@@ -101,7 +101,7 @@ const CLASSES = {
 const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chinook: 'Chinook', tigermoth: 'Tiger Moth-alike',
   stearman: 'Stearman-alike', camel: 'Camel-alike', floatplane: 'Ultralight twin on floats', ls4: 'LS4-alike',
   archaeopteryx: 'Archaeopteryx-alike' };
-const ARCH_KEYS = require('./_cage_design.js').ARCHETYPES.map(a => a.key);
+const ARCH_KEYS = require('./_test_planes.js').TEST_PLANES.map(a => a.key);
 const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'boatlab', 'archive']);   // (boatlab: BOAT-LAB, the boat lab's uncertified prototypes - the normal game shows them, the beta never; off the canon's player table, GATE BOATLAB holds them)
 const named = [];
 // REAL-FIGURES' set (tools/real_refs.js PLANES): a known entry is not dropped, a live one is not superseded either

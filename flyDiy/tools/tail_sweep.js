@@ -17,6 +17,7 @@
 //   FD=<flyDiy dir> node tools/tail_sweep.js [--json]
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = process.env.FD ? process.env.FD + '/tools' : __dirname;
 function loadPanel() {
   const CORE = require(path.join(T, 'flight_core.js'));
@@ -59,10 +60,10 @@ function drawnTail(P) {
 }
 
 const out = [];
-for (const a of D.ARCHETYPES) {
+for (const a of TPL.of(D).TEST_PLANES) {
   const row = { key: a.key, name: a.name };
   try {
-    const inactive = D.archInactive(a); if (inactive) { row.skipped = inactive; out.push(row); continue; }
+    const inactive = TPL.of(D).testInactive(a); if (inactive) { row.skipped = inactive; out.push(row); continue; }
     const P0 = D.designFull(a.sel, a.over).full;
     const spec = D.designBake(a.sel, a.over);
     // P5: designBake SEEDS the drawn tail off the rule (the macro rows); the

@@ -18,6 +18,7 @@
 //   3 the calibration: a worker that seats without the roll is told apart (an aeroplane on a cross-fall)
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const argv = process.argv.slice(2), arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), T = path.join(ROOT, 'tools'), SHOW = argv.includes('--show');
 process.argv = process.argv.slice(0, 2);
@@ -40,7 +41,7 @@ const REC = fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf
 if (!W) { console.log('GATE SIMWORKER-START: FAIL (the island did not load)'); process.exit(1); }
 const aeroById = id => W.aerodromes.find(a => a.id === id) || W.aerodromes[0];
 const isWater = a => (typeof C.stripSurface === 'function' ? C.stripSurface(a).cls === 'water' : a.kind === 'water');
-const buildOf = key => { if (key === 'petrel') { const LB = require(path.join(T, '_load_build.js')); return C.buildGen(LB.loadBuild(LB.VALIDATED.petrel.build).spec); } const a = DS.ARCHETYPES.find(x => x.key === key); if (!a) throw new Error('no archetype ' + key); return C.buildGen(DS.designBake(a.sel, a.over)); };
+const buildOf = key => { if (key === 'petrel') { const LB = require(path.join(T, '_load_build.js')); return C.buildGen(LB.loadBuild(LB.VALIDATED.petrel.build).spec); } const a = TPL.of(DS).TEST_PLANES.find(x => x.key === key); if (!a) throw new Error('no archetype ' + key); return C.buildGen(DS.designBake(a.sel, a.over)); };
 
 // one start, both ways. mode: 'spawn' | 'stand' | 'lineup' | 'water'
 function both(B, id, mode) {

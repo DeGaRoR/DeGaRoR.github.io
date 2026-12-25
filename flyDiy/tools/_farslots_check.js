@@ -14,7 +14,8 @@ const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
 let fails = 0, oks = 0;
 const ok = (c, m, d) => { if (c) { oks++; } else { fails++; console.log('  FAIL ' + m + (d ? ' - ' + d : '')); } };
-const a = src.indexOf('const slotAlloc = (cap, from) => {'), b = src.indexOf('const buildQuad = Q => {');
+// (PERF-MEM 1, 19 Dec: the slot functions read FSHARE / sharedIndex, declared just above slotAlloc - the cut starts there when they are present)
+const a0 = src.indexOf('const slotAlloc = (cap, from) => {'), aS = src.indexOf('let FSHARE = null;'), a = aS > 0 && aS < a0 ? aS : a0, b = src.indexOf('const buildQuad = Q => {');
 ok(a > 0 && b > a, 'the slot functions are found in render_world.js');
 if (!(a > 0 && b > a)) { console.log('GATE FARSLOTS: FAIL'); process.exit(1); }
 const body = src.slice(a, b);

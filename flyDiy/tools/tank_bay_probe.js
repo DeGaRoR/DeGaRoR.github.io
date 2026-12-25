@@ -25,6 +25,7 @@
 //   node tools/tank_bay_probe.js --only cub [--bay nose] [--json out.json]
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const WALL = 0.035, MARGIN = 0.02, NZ = 12, NX = 16;
 
@@ -212,7 +213,7 @@ if (require.main === module) {
   const X = SH.context(); const W = X.ctx, THREE = X.THREE;
   SH.stubCanvas(); console.error = () => {};
   // the card's own tanks (G1109): seeded from its birth spec before the bake
-  const card = D.ARCHETYPES.find(x => x.key === key);
+  const card = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const birth = C.genNormaliseSpec(D.designBake(card.sel, card.over)); W.CAGE_ENERGY.fromSpec(birth.energy, birth);
   const spec = BJ.bakeCard(key).spec, def = C.buildGen(spec);
   W.CAGE_ENERGY.fromSpec(spec.energy, spec);

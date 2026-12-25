@@ -38,6 +38,7 @@
 //              is reported unplaced), never a handle on the glass
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const CORE = require(path.join(T, 'flight_core.js'));
@@ -158,8 +159,8 @@ for (const f of [].concat(listFiles('builds', /\.json$/i), listFiles('bugReports
 // (EXCLUDE), so it is run into the same context here
 if (!W0.CAGE_DESIGN) require('vm').runInContext(fs.readFileSync(path.join(T, '_cage_design.js'), 'utf8'), W0, { filename: '_cage_design.js' });
 const D = W0.CAGE_DESIGN;
-check(!!(D && D.ARCHETYPES && D.ARCHETYPES.length), 'no archetype table (CAGE_DESIGN.ARCHETYPES)');
-for (const a of (D && D.ARCHETYPES) || []) items.push(['arch: ' + a.name, () => SH.sceneBuild(D.designBake(a.sel, a.over), {})]);
+check(!!(D && TPL.of(D).TEST_PLANES && TPL.of(D).TEST_PLANES.length), 'no archetype table (CAGE_DESIGN.ARCHETYPES)');
+for (const a of (D && TPL.of(D).TEST_PLANES) || []) items.push(['arch: ' + a.name, () => SH.sceneBuild(D.designBake(a.sel, a.over), {})]);
 
 let nB = 0, nH = 0, nD = 0;
 if (!SELF) for (const [id, fn] of items) {

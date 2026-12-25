@@ -16,6 +16,7 @@
 // Run: node tools/_sailplane_check.js   (one final `GATE SAILPLANE: PASS|FAIL`)
 'use strict';
 const path = require('path'), fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const SH = require(path.join(T, '_scene_headless.js'));
 for (const f of ['_bay_site.js', '_vessel_gen.js', '_vessel_mesh.js', '_cage_energy.js', '_cage_crew.js', '_cage_char.js', '_panel_gen.js', '_cage_panel.js']) SH.EXCLUDE.delete(f);
@@ -26,7 +27,7 @@ const fails = [];
 const ok = (c, label) => { if (!c) fails.push(label); console.log((c ? '  ok   ' : '  FAIL ') + label); };
 const r1 = v => v == null ? '-' : (+v).toFixed(1), r2 = v => v == null ? '-' : (+v).toFixed(2);
 const born = (key, cage, spec) => {
-  const A = D.ARCHETYPES.find(x => x.key === key);
+  const A = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   const over = { cage: Object.assign({}, A.over && A.over.cage, cage || {}), spec: Object.assign(JSON.parse(JSON.stringify((A.over && A.over.spec) || {})), spec || {}) };
   const s0 = D.designBake(Object.assign({}, A.sel), over);
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;

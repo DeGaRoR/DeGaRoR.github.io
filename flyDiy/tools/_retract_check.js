@@ -53,6 +53,7 @@
 // Run: node tools/_retract_check.js   (one final `GATE RETRACT: PASS|FAIL`)
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const C = require('./flight_core.js'), LB = require('./_load_build.js');
 let bad = 0;
 const check = (ok, label, note) => { console.log((ok ? '  ok   ' : '  FAIL ') + label + (note != null ? '  (' + note + ')' : '')); if (!ok) bad++; return ok; };
@@ -287,7 +288,7 @@ console.log('10 THE FOLD (G1)');
 {
   const SH = require('./_scene_headless.js'), BJ = require('./_bake_joined.js');
   const { D } = BJ.loadPanel();
-  const arch = D.ARCHETYPES.find(x => x.key === 'ttail');
+  const arch = TPL.of(D).TEST_PLANES.find(x => x.key === 'ttail');
   const birth = LB.gameSpecFull({ v: 0, birth: 1, spec: D.designBake(arch.sel, arch.over) }).spec;
   let W0 = null;   // the headless page's window (its gear layer's CAGE_GEAR_FOLD)
   const sceneOf = over => { const S = SH.sceneBuild(birth, { over: Object.assign({ gearRetract: 1 }, over), garage: birth }); W0 = S.W; return S; };
@@ -585,7 +586,7 @@ console.log('10 THE FOLD (G1)');
     check(D6.every(d => R.parts.some(p => p.name === d.name && p.o0)), 'every door is a part of the one kinematics (the flight poses it)'); }
   // ---- 18. THE CATALINA (P2 v3): the PBY-5A's mains as its operator's handbook draws them (Canso handbook, Figs 12-13)
   console.log('18 THE CATALINA (P2 v3)');
-  { const ac = D.ARCHETYPES.find(x => x.key === 'c172');
+  { const ac = TPL.of(D).TEST_PLANES.find(x => x.key === 'c172');
     const bc = LB.gameSpecFull({ v: 0, birth: 1, spec: D.designBake(ac.sel, ac.over) }).spec;
     const Sc = SH.sceneBuild(bc, { over: { gearRetract: 1, gearFold: 6, gearDoors: 0, gearLegDoor: 0, s1X: 0.6, floorY: -0.25 }, garage: bc });
     const Gc = Sc.W.CAGE_GEAR, CMc = C.GEAR_MECH, Rc = Gc.mech, Cu = Rc.units.L, Ic = Gc.mechInfo.L, AFc = Gc.AF;
@@ -716,7 +717,7 @@ console.log('10 THE FOLD (G1)');
           sides.length + ' side wells, length / height ' + sides.map(c => asp(c).toFixed(2)).join(', ')); }
   // ---- 19. THE AMPHIBIAN FLOATS (§8.25): Wipline wheels in the floats, from Wipaire's manuals and guides ----------
   console.log('19 THE AMPHIBIAN FLOATS (§8.25)');
-  { const H = C.HYDRO, ac = D.ARCHETYPES.find(x => x.key === 'c172');
+  { const H = C.HYDRO, ac = TPL.of(D).TEST_PLANES.find(x => x.key === 'c172');
     const bc = LB.gameSpecFull({ v: 0, birth: 1, spec: D.designBake(ac.sel, ac.over) }).spec;
     check(['Wipline 2100', 'Wipline 2350', 'Wipline 3450', 'Wipline 8750', 'Wipline 13000'].every(n => H.WIPLINE_AMPHIB[n] && H.TYRE_OD(H.WIPLINE_AMPHIB[n].main) > 0.3)
           && Math.abs(H.TYRE_OD('5.00x5') - 0.356) < 0.005 && Math.abs(H.TYRE_OD('8.50x10') - 0.643) < 0.005,
@@ -764,7 +765,7 @@ console.log('10 THE FOLD (G1)');
 // sampled 400 times (an independent reading, 2 mm); a well held under the wheel names how far in the fit (wellClamp)
 console.log('20 THE NACELLE WELL (WELL-CLAMP)');
 { const SH = require('./_scene_headless.js'), BJ = require('./_bake_joined.js'), { D } = BJ.loadPanel();
-  const ad = D.ARCHETYPES.find(x => x.key === 'da62');
+  const ad = TPL.of(D).TEST_PLANES.find(x => x.key === 'da62');
   const bd = LB.gameSpecFull({ v: 0, birth: 1, spec: D.designBake(ad.sel, ad.over) }).spec;
   const Sn = SH.sceneBuild(bd, { over: { gearRetract: 1, gearFold: 7, s1X: 2.45, s1Z: 1.25 }, garage: bd });
   const G = Sn.W.CAGE_GEAR, F = Sn.W.CAGE_GEAR_FOLD, fit = G && G.fit, cuts = (fit && fit.cutsNac) || [];

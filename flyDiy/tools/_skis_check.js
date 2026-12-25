@@ -25,6 +25,15 @@
 //   (176 -> 168.7 kg: 877.84 / 941.44 kg, CG x 0.645 -> 0.657 / 0.653 -> 0.665) gives the cut's bits exactly; engrows-1 9aaa36142
 //   and the cut are identical to the bit (aerostep and the rest of the hp content move neither). The 0a27304f3 bless predated
 //   the width merge. superpetrel_V4_1 and every other record unchanged.
+//   RE-BLESSED 24 Dec (brutus-1 ca43f895e, for A0; bisected over brutus-1's 79 first-parent merges, planes-skisbis-1/-2):
+//   FIVE RECORDS, TWO CAUSES, both landed on purpose. (a) DEF ONLY, the Cub, the Jodel and the Carbon Cub: WS-553 Part A
+//   (merge ws553-dash-a-3, b1bf1f6a8) writes spec.systems.layoutV = 2 into the joined build, the one differing leaf; the
+//   sheet and the 300 steps stay to the bit (STOL's build-join record took the same key in ws553-dash-a-4). (b) DEF, SHEET
+//   AND STEPS, the two O-540 Cessna copies (cessnaMetal (1), cessnaFloatsWOrks): CABIN-1 (merge planes-cabin-1-2,
+//   6f3555491) builds their drawn cabin, cabin.h 1.45 -> 1.51 m (cowl top, windscreen and 10 cabin/mount nodes follow):
+//   metal 877.84 -> 878.76 kg, CG x 0.6570 -> 0.6551, Vs 22.04 -> 22.05 m/s, take-off run 142 -> 143 m, climb 7.16 -> 7.15
+//   m/s; floats 941.45 -> 942.54 kg, CG x 0.6645 -> 0.6627, Vs 24.23 -> 24.24, run 205 -> 206 m, climb 6.58 -> 6.56. The
+//   other two records unchanged.
 //
 //  1 ABSENT IS AS TODAY: seven builds without skis (the validated six and the Carbon Cub) build the def, the shakedown
 //    sheet and 300 flown steps of the core before the skis, to the bit (tools/_skis_bytes.js, a process a build;

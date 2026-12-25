@@ -27,6 +27,7 @@
 //   node tools/_dash_check.js
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const crypto = require('crypto');
 const { spawnSync, spawn } = require('child_process');
@@ -109,7 +110,7 @@ for (const b of LOAD_BUILDS) {
     check(L2.dashStyle === 1 && L2.dashWas === 0 && L2.dashV === 1, 'load: the switch happens once - a save after it reloads the same (dashWas kept)'); }
 }
 {
-  const birth = BJ.loadPanel().D.designBake(BJ.loadPanel().D.ARCHETYPES[0].sel, BJ.loadPanel().D.ARCHETYPES[0].over);
+  const birth = BJ.loadPanel().D.designBake(TPL.of(BJ.loadPanel().D).TEST_PLANES[0].sel, TPL.of(BJ.loadPanel().D).TEST_PLANES[0].over);
   check(birth.cage && birth.cage.dashStyle === 1, 'load: a birth spec (the new-aircraft flow) states the arch', birth.cage && birth.cage.dashStyle);
 }
 
@@ -144,7 +145,7 @@ const GEO = BUILDS.map(b => ({ nm: path.basename(b).split('_')[0], spec: SH.load
 {
   const D = BJ.loadPanel().D;
   for (const [key, legs] of [['ls4', true], ['chinook', false]]) {
-    const a = D.ARCHETYPES.find(x => x.key === key);
+    const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
     if (check(!!a, 'the ' + key + ' card exists')) GEO.push({ nm: key + ' (birth)', spec: D.designBake(a.sel, a.over), legs });
   }
 }
@@ -201,7 +202,7 @@ for (const g of GEO) {
 
 // ---- physics: the joined card, either dash
 for (const key of ['cub', 'c172']) {
-  const D = BJ.loadPanel().D, a = D.ARCHETYPES.find(x => x.key === key);
+  const D = BJ.loadPanel().D, a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!check(!!a, 'physics: the ' + key + ' card exists')) continue;
   const mc = st => { const s0 = D.designBake(a.sel, a.over); s0.cage.dashStyle = st; const j = BJ.bakeJoined(s0);
     const g = C.buildGen(JSON.parse(JSON.stringify(j.spec))); let m = 0; const c = [0, 0, 0];

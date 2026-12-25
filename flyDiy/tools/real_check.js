@@ -46,6 +46,7 @@
 // performance test), the water runs on the SEA lane / the sea south of HOME (GATE HYDROTRIM's rig).
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const args = process.argv.slice(2);
@@ -433,7 +434,7 @@ function loadSpec(P) {
     // the garage's new-aeroplane chooser hands it over (no file exists for a card)
     const BJ = require(path.join(T, '_bake_joined.js'));
     const { D } = BJ.loadPanel();
-    const a = D.ARCHETYPES.find(x => x.key === P.card);
+    const a = TPL.of(D).TEST_PLANES.find(x => x.key === P.card);
     if (!a) throw new Error('no archetype card ' + P.card);
     const r = LB.gameSpecFull({ birth: 1, spec: D.designBake(a.sel, a.over) });
     return { spec: r.spec, errors: r.errors || [], name: a.name };

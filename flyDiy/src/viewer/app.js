@@ -8177,7 +8177,14 @@
   function damageRekey() {
     if (!model || !craft || model.gen) return null;
     const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
-    return Promise.resolve(running).catch(() => {}).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
+    return Promise.resolve(running).catch(() => {}).then(() => { model.crashPre = null; return damageLinks(craftInWorldNow); });
+  }
+  // THE DAMAGE'S ONE PRELINK PATH (ROW 14 + WS-484, 24 Dec, DMGSKINGPU): the scuff's awake programs, then the crash's own (their keys
+  // follow its awake source). The roll-out runs it (compileCraftLinks); the settings screen in flight runs the SAME path again
+  // (damageRekey, model.crashPre cleared first) - no other site links the crash's programs
+  function damageLinks(inW) {
+    return Promise.resolve().then(() => scuffPrelink(inW))
+      .then(() => crashPrelink(inW));
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
@@ -17858,8 +17865,7 @@
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000, 'craft')
       // (?latelinks=1: not at all - a measure; ?latelinks=bg: not under the boot's screen but behind the garage - lateBgArm)
       .then(() => { if (LAB.lateLinks) { LAB.lateSkipped++; return true; } if (LAB.lateBg && !lateBgRevealed()) { LAB.lateSkipped++; lateBgArm(); return true; } return false; })
-      .then(late => late ? null : Promise.resolve().then(() => scuffPrelink(inW))
-        .then(() => crashPrelink(inW)))   // ROW 14: the crash's own programs, after the scuff's (their keys follow its awake source)
+      .then(late => late ? null : damageLinks(inW))   // ROW 14: the scuff's awake programs, then the crash's own (damageLinks)
       .then(() => compileCraftShed());
   }
   // the craft's programs STARTED, not awaited: the one loading's 'spec' fires it (the model it flies is built there); the
@@ -22504,6 +22510,7 @@
   const HEAD_I = new THREE.Matrix4();
   let HEADCAM_ACTIVE = false;
   const dmEyeP = new THREE.Vector3(), dmEyeF = new THREE.Vector3();   // B.1: the driver's eye, in the car's frame
+  let dmHidHeads = null;   // (B.1: the seated pilot's meshes hidden while the cockpit view looks out of his eye)
   headCam.enter = () => {                 // back to the pilot's own eye, looking ahead
     headCam.off.set(0, 0, 0); headCam.yaw = 0; headCam.pitch = 0;
     headCam.keys.clear(); headCam.last = performance.now();
@@ -22954,12 +22961,14 @@
       FLOWN_BAKE.hybrid(t, tEye);
     } else if (model && model.fold && model.fold.view) model.fold.view(cam.mode === 'cockpit');
     HEADCAM_ACTIVE = false;
+    if (dmHidHeads && !(cam.mode === 'cockpit' && DMc)) { for (const h of dmHidHeads) h.visible = true; dmHidHeads = null; }
     if (cam.mode === 'cockpit' && DMc) {   // B.1: driving, the driver's eye (drive_mode.js DM.eyeLoc) - the same head, in the car's frame
       const L = DMc.eyeLoc && DMc.eyeLoc();
       if (L) {
         HEADCAM_ACTIVE = true;
         flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
         target.copy(flyEye); setNear(EYE_NEAR);
+        if (L.heads && L.heads.length && !dmHidHeads) { dmHidHeads = L.heads.filter(h => h.visible); for (const h of dmHidHeads) h.visible = false; }
         return;
       }
     }
@@ -25494,6 +25503,7 @@
       try { if (aa && aa.warmList) lists.push(aa.warmList()); } catch (e) {}
       try { if (typeof POST_FX !== 'undefined' && POST_FX.warmList) lists.push(POST_FX.warmList()); } catch (e) {}
       try { if (typeof CLOUDS !== 'undefined' && CLOUDS.warmList) lists.push(CLOUDS.warmList()); } catch (e) {}
+      try { if (window.SKY_GLARE && SKY_GLARE.warmList) lists.push(SKY_GLARE.warmList()); } catch (e) {}   // WX-WARM: the sun's glare quads (the canvas)
       try { if (inWorld && window.WATER && WATER.warmList) lists.push(WATER.warmList(THREE, renderer)); } catch (e) {}   // G2090: the interaction field's step + derive (a landplane's first wet contact links nothing)
       for (const g of PROG_WARM.passes(THREE, lists)) jobs.push(pass(g.helper, g.target === null ? null : PLAIN_RT()).catch(e => console.warn('pass compile:', e && e.message)));
     }
@@ -26465,7 +26475,7 @@
       const src = C.carFromGarage(window), def = vehicleDef(src.sheet, src.tune), rig = src.buildRig(THREE, def), wheels = {};
       def.wheels.forEach((w, i) => { wheels[w.id] = rig.wheels[i]; rig.g.remove(rig.wheels[i]); });
       const mesh = rig.g.children[0]; rig.g.remove(mesh);
-      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name, liverySpec: genSpec };
+      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, heads: rig.heads || [], name: src.name, liverySpec: genSpec };
     } catch (e) { console.warn('flyDiy: the car on the stand cannot drive -', e && e.message); return null; }
   };
   const DRIVE = { busy: false,

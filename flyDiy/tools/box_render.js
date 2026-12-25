@@ -24,6 +24,7 @@
 //        node tools/box_render.js "builds/cessna172r_2026-11-08.json" /tmp/dash.png cockpit 1400 --fit glass --gps /tmp/gps/gps_map.png
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 
 const argv = process.argv.slice(2);
@@ -58,7 +59,7 @@ function sceneOf(w) {
   const BJ = require(path.join(T, '_bake_joined.js'));
   const { D } = BJ.loadPanel();
   let spec = null, name = w || 'the default aeroplane';
-  if (w.startsWith('card:')) { const a = D.ARCHETYPES.find(x => x.key === w.slice(5)); if (!a) throw new Error('no archetype card ' + w.slice(5));
+  if (w.startsWith('card:')) { const a = TPL.of(D).TEST_PLANES.find(x => x.key === w.slice(5)); if (!a) throw new Error('no archetype card ' + w.slice(5));
     spec = D.designBake(a.sel, a.over); name = a.name; }
   // a saved build through the game's own load door (tools/_load_build.js - GATE JOINPARITY's rule): the aeroplane the game
   // flies for the save, not the file as written

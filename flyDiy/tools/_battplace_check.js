@@ -33,6 +33,7 @@
 //   4. THE BOX STAYS INSIDE ITS RING'S SECTION (floor to deck, wall to wall, 1 mm), the firewall's included.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const argv = process.argv.slice(2);
 const SELF = argv.includes('--selftest'), NOCAGE = argv.includes('--no-cage') || SELF;
@@ -61,7 +62,7 @@ const ok = (c, label, info) => { console.log((c ? '  ok    ' : '  FAIL  ') + lab
 const clone = o => JSON.parse(JSON.stringify(o));
 const baked = {};
 const specOf = key => {
-  if (!baked[key]) { const A = D.ARCHETYPES.find(x => x.key === key); baked[key] = JSON.stringify(D.designBake(A.sel, A.over)); }
+  if (!baked[key]) { const A = TPL.of(D).TEST_PLANES.find(x => x.key === key); baked[key] = JSON.stringify(D.designBake(A.sel, A.over)); }
   return JSON.parse(baked[key]);
 };
 const massCG = d => { let m = 0; const s = [0, 0, 0];

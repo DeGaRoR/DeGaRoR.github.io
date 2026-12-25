@@ -96,7 +96,7 @@ const CONTRACT_FIELDS = {
 //   tankL      the vessel's litres (energyL); power the energy kind (fuel | electric)
 // What a design CAN DO is judged from these alone (contractCanDo, 73_): the load against the cabin, the loaded
 // take-off distance against both strips, the gear against both surfaces, the range against the leg.
-// SNAPSHOTS-OF e48e81015a72c8e4 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
+// SNAPSHOTS-OF 78f57a0df9712358 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
 const CONTRACT_DESIGNS = {
   cub:    { id: 'cub',    label: 'Cub',             build: 'builds/cub_2026-09-20_corrected.json',
             gear: 'wheels', seats: 2, bagKg: 10, massKg: 476, emptyKg: 354, toM: 157,
@@ -5851,13 +5851,13 @@ const PROCURE_ENG_DIALS = {
   a65: {},
   o200: {eng_rpm: 2750, eng_bore: 0.1031875, eng_stroke: 0.098425},
   vw: {eng_rpm: 3200, eng_bore: 0.0922, eng_stroke: 0.0818, eng_rockerSpan: 1, eng_genOn: 0},
-  r912: {eng_rpm: 5800, eng_liquid: 1, eng_geared: 1, eng_bore: 0.0795, eng_stroke: 0.0611, eng_airStyle: 1},
+  r912: {eng_rpm: 5800, eng_liquid: 1, eng_geared: 1, eng_bore: 0.0795, eng_stroke: 0.0611, eng_airStyle: 1, eng_coverStyle: 4},
   r582: {eng_rpm: 6500, eng_liquid: 1, eng_geared: 1, eng_arch: 1, eng_cyl: 1, eng_bore: 0.076, eng_stroke: 0.064, eng_twoStroke: 1, eng_exStyle: 3},
   r503: {eng_rpm: 6800, eng_geared: 1, eng_arch: 1, eng_cyl: 1, eng_bore: 0.072, eng_stroke: 0.072, eng_twoStroke: 1, eng_exStyle: 3},
   // (WIDTH-1, 21 Dec: the big-bore Lycomings drawn to their makers' widths - the preset's latent cylK, _eng_page.js)
-  io360: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_injected: 1, eng_cylK: 1.352},
-  o320: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.098425, eng_rodPos: 1, eng_cylK: 1.393},
-  o540: {eng_rpm: 2575, eng_cyl: 3, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_exStyle: 2, eng_cylK: 1.352},
+  io360: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_injected: 1, eng_cylK: 1.352, eng_coverStyle: 1},
+  o320: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.098425, eng_rodPos: 1, eng_cylK: 1.393, eng_coverStyle: 1},
+  o540: {eng_rpm: 2575, eng_cyl: 3, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_exStyle: 2, eng_cylK: 1.352, eng_coverStyle: 1},
 };
 // the liveries: a body tint and a wing tint (cosmetic: no fingerprint, no price)
 const PROCURE_TINTS = { red: [0xb5342a, 0xf4f2ea], blue: [0x2b5d8a, 0xe8edf2], green: [0x3f6b45, 0xe9e4d4], white: [0xf2f0ea, 0xf2f0ea] };
@@ -5902,6 +5902,9 @@ const PROCURE_MODELS = {
   // drag (the take-off deltas, the tundra tyres 7 -> 3 kg) and ELEC-SYSTEMS' harness (the avionics fits' kilos and cost)
   // FLOAT-DECK (10 Nov): the c172f and twinf effects' toM re-emitted (_procure_check.js --emit) - the float designs' base
   // TORun left the 75-80 deg rest deck (c172f 1207 -> 243, twinf 310 -> 53), so each option's take-off delta moved with it
+  // CABIN-1 (24 Dec, planes-cabin-1-2): the c172f io360 effect re-pinned to the measured (toM 21 -> 25, cruiseKmh -7 -> -8,
+  // cost -13136 -> -13137) - the cabin limits moved the float design's base mass and take-off, so the engine option's delta moved
+  // with it (Livery's bisect: first red at merge 6f3555491; the same take-off family as cabin-1's STOL re-take)
   meridian: {
     id: 'meridian', maker: 'northline', name: 'mdl.meridian.name', line: 'mdl.meridian.line', designs: { wheels: 'c172', floats: 'c172f' },
     opts: {
@@ -5910,7 +5913,7 @@ const PROCURE_MODELS = {
                                        o320: { eng: 'o320', eff: { c172: PE_({cost: 7845, emptyKg: -50, massKg: -50, toM: -25, cruiseKmh: -3, rangeKm: 51, tankL: 0, seats: 0}),
                                                                    c172f: PE_({cost: -13499, emptyKg: -86, massKg: -86, toM: 60, cruiseKmh: -20, rangeKm: 42, tankL: 0, seats: 0}) } },
                                        io360: { eng: 'io360', eff: { c172: PE_({cost: 8299, emptyKg: -30, massKg: -30, toM: -64, cruiseKmh: 5, rangeKm: -117, tankL: 0, seats: 0}),
-                                                                     c172f: PE_({cost: -13136, emptyKg: -66, massKg: -66, toM: 21, cruiseKmh: -7, rangeKm: 27, tankL: 0, seats: 0}) } } } },
+                                                                     c172f: PE_({cost: -13137, emptyKg: -66, massKg: -66, toM: 25, cruiseKmh: -8, rangeKm: 27, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { c172: {}, c172f: {} } },
                                       long: { tank: 1.5, eff: { c172: PE_({cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0}),
                                                                 c172f: PE_({cost: 809, emptyKg: 7, massKg: 16, toM: 8, cruiseKmh: 2, rangeKm: 53, tankL: 13.3, seats: 0}) } } } },
@@ -8548,6 +8551,11 @@ function storyLadderStep(L, o) {
 // T1's flight is the LADDER's (STORY_LADDER: its own check is the pilot's phase; off when manual, G3370). A beat with no
 // steps speaks its STORY_TIM lines as before.
 const STORY_REG = 'N47RF';          // G3586: Rufus's own registration (fictional; the generator's meta.reg is F-PGAR)
+// WS-551: STORAGE PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"). The
+// player's storage panel is parked (storage_ui.js STORAGE_PARKED), so T2's swap goes through the Load screen (the client's
+// Cub loaded onto the stand), and the step that put the ultralight into an INSIDE slot is out while storage is parked
+// (A0 23 Dec). False brings the storage steps back, word for word.
+const STORY_STORAGE_PARKED = true;
 const STORY_TUTOR = {
   T0: [
     { id: 'hello', say: 'Morning! The ultralight has sat in the cabin’s shed all winter. Let’s dust it off.' },
@@ -8572,12 +8580,19 @@ const STORY_TUTOR = {
       say: 'We’re down - welcome to the WWII field! Taxi over to the hangar if you like, or go straight in with The shed.' },
     { id: 'hangar', say: 'There it is, in our own hangar. Not bad for an old army field.' },
     { id: 'contract', say: 'And our first contract is here already: a client brought us an unfinished Cub. It’s parked outside.' },
-    { id: 'store', wait: 'storeOpen', allow: 'store', say: 'Let’s swap it with the ultralight. Open Storage: tap the aeroplane’s name at the top, then Storage.' },
-    { id: 'swap', wait: 'clientOnStand', allow: 'storeClient',
-      say: 'Drag the Cub onto the floor, or tap its "work on". The ultralight steps off the stand to make room.' },
-    { id: 'park', wait: 'starterInside', allow: 'storeStarter',
-      say: 'Now put the ultralight where we can see it: drag it into an INSIDE slot. Storage keeps every plane you own - inside, on the apron, or long-term.' },
-    { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own goes on the floor the same way. Now the client’s work.' },
+    ...(STORY_STORAGE_PARKED ? [
+      { id: 'store', wait: 'loadOpen', allow: 'load', say: 'Let’s swap it with the ultralight. Open Load: tap the aeroplane’s name at the top, then Load.' },
+      { id: 'swap', wait: 'clientOnStand', allow: 'loadClient',
+        say: 'Tap the Cub, then Load. The ultralight steps off the stand and waits in the hangar.' },
+      { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own comes onto the stand the same way. Now the client’s work.' },
+    ] : [
+      { id: 'store', wait: 'storeOpen', allow: 'store', say: 'Let’s swap it with the ultralight. Open Storage: tap the aeroplane’s name at the top, then Storage.' },
+      { id: 'swap', wait: 'clientOnStand', allow: 'storeClient',
+        say: 'Drag the Cub onto the floor, or tap its "work on". The ultralight steps off the stand to make room.' },
+      { id: 'park', wait: 'starterInside', allow: 'storeStarter',
+        say: 'Now put the ultralight where we can see it: drag it into an INSIDE slot. Storage keeps every plane you own - inside, on the apron, or long-term.' },
+      { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own goes on the floor the same way. Now the client’s work.' },
+    ]),
   ],
   // T3 THE BUILD (TUTORIAL-LOCK): the exact changes come from storyEditDiff (the start file -> its target) once the
   // reference files land (TUTORIAL-CUBS); until then the list and the budget

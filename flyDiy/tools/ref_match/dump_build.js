@@ -5,6 +5,7 @@
 // build as a file the other tools (and the bench) can load. Method: tools/REF_MATCH.md.
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('../_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = path.resolve(__dirname, '..') + '/';
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -14,7 +15,7 @@ const SH = require(T + '_scene_headless.js');
 function born(key) {
   const BJ = require(T + '_bake_joined.js'), LB = require(T + '_load_build.js');
   const { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === key);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === key);
   if (!a) throw new Error('no archetype ' + key);
   const s0 = D.designBake(a.sel, a.over);
   const r = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 });

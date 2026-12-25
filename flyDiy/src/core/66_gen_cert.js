@@ -695,12 +695,17 @@ function genLoadStatic(def, cfg) {
         // step it broke at, to 0.1 g - each mid-load walks up from the nearest converged answer below it (WS-505), so the halving changes no verdict;
         // it only says the g, and the part that went first there (the bench's "broke at 4.2 g, 74 % of the 5.7 g")
         if (first) {
-          let lo = held, hi = first.at;
-          for (let it = 0; it < 6 && hi - lo > 0.05; it++) {
-            const mid = 0.5 * (lo + hi), f = brokenAt(mid);
-            if (f) { first = f; hi = mid; } else lo = mid;
+          // BENCHTORN (24 Dec): the g said is a load it was SEEN to break at, on the 0.1 g grid. Rounding the halving's hi to
+          // the nearest 0.1 could name a load below the break, where every member holds (the Super Petrel V4_1 "5.4 g" with
+          // #280 at 42.6 of its 42.8 kN there, the Stearman "4 g" with #477 at 21.9 of 22.0) - GATE BENCHTORN's TORN row.
+          // So: the grid's first step at or above the break that breaks, found by halving the 0.1 g steps above the last
+          // load held (each mid-load still walks up from the nearest converged answer below it, WS-505)
+          let kLo = Math.floor(held * 10 + 1e-6), kHi = Math.ceil(first.at * 10 - 1e-6);
+          if (kHi / 10 > first.at + 1e-9) { const f = brokenAt(kHi / 10); if (f) first = f; else kHi = -1; }
+          if (kHi > 0) {
+            while (kHi - kLo > 1) { const km = (kLo + kHi) >> 1, f = brokenAt(km / 10); if (f) { first = f; kHi = km; } else kLo = km; }
+            first.at = kHi / 10;
           }
-          first.at = Math.round(hi * 10) / 10;
           first.part = genLoadPartName(def, first);
         }
       }

@@ -34,6 +34,7 @@
 // instant after birth.
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 
 const T = __dirname;
 
@@ -240,9 +241,9 @@ if (!process.argv.includes('--selftest')) {
   // so the five-minute biplanes spread); the build/clamp/shakedown of a card
   // ride with its flight. Unsharded, every card flies here as before.
   const SH = require('./_shard.js');
-  for (const a of D.ARCHETYPES) {
+  for (const a of TPL.of(D).TEST_PLANES) {
     if (only && a.key !== only) continue;
-    const reason = D.archInactive(a);
+    const reason = TPL.of(D).testInactive(a);
     if (reason) {
       skipped++;
       if (SH.first) console.log('  SKIP   ' + a.name + ' — ' + reason);
@@ -331,7 +332,7 @@ if (process.argv.includes('--selftest')) {
     console.log('  selftest ' + (caught ? 'caught  ' : 'MISSED  ') + name);
     cases.push(caught);
   };
-  const goodSpec = D.designBake(D.ARCHETYPES[0].sel, D.ARCHETYPES[0].over);
+  const goodSpec = D.designBake(TPL.of(D).TEST_PLANES[0].sel, TPL.of(D).TEST_PLANES[0].over);
   // BOTH OF THESE HAD GONE INERT, found 2026-09-08 by running --selftest
   // during TAIL CHANTIER 2 (the battery runs this gate without it, so
   // nothing was red — the checks had simply stopped being able to fail).

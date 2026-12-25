@@ -25,6 +25,7 @@
 //   node tools/_substep_check.js          -> "GATE SUBSTEP: PASS|FAIL"
 'use strict';
 const path = require('path'), fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const C = require(path.join(T, 'flight_core.js'));
 for (const k of Object.keys(C)) global[k] = C[k];
@@ -59,7 +60,7 @@ function netEig(def, val) {
 }
 
 const builds = [];
-for (const a of D.ARCHETYPES) if (!D.archInactive(a)) builds.push([a.key, D.designBake(a.sel, a.over)]);
+for (const a of TPL.of(D).TEST_PLANES) if (!TPL.of(D).testInactive(a)) builds.push([a.key, D.designBake(a.sel, a.over)]);
 for (const f of fs.readdirSync(path.join(T, 'fixtures')).filter(f => /^build_.*\.json$/.test(f))
   .concat(fs.readdirSync(path.join(T, 'fixtures', 'test_copies')).filter(f => /^build_.*\.json$/.test(f)).map(f => 'test_copies/' + f)))   // (CANON-CLEAN)
   try { const j = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', f), 'utf8')); builds.push([f, C.genMigrateSpec(j.spec || j)]); } catch (e) {}

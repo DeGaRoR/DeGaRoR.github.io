@@ -24,6 +24,7 @@
 // ~30 s (the island loaded once, twelve starts of 1 s).
 'use strict';
 const fs = require('fs'), path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
@@ -48,7 +49,7 @@ ok(before(AR, 'placeStart(sim, from, null, stGround, def.refs)') && AR.indexOf('
 // 2 THE STARTS
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 if (!W) { console.log('GATE SPAWNSEAT: FAIL (the island world did not load)'); process.exit(1); }
-const defOf = key => { const a = DS.ARCHETYPES.find(x => x.key === key); return C.buildGen(DS.designBake(a.sel, a.over)); };
+const defOf = key => { const a = TPL.of(DS).TEST_PLANES.find(x => x.key === key); return C.buildGen(DS.designBake(a.sel, a.over)); };
 const wrap = a => { let d = a % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 const D2R = Math.PI / 180;
 function start(def, a, seat) {

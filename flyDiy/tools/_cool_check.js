@@ -33,6 +33,7 @@
 //   node tools/_cool_check.js   (~5 min: nine cards and an archetype through the load door)
 'use strict';
 const path = require('path');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const ROOT = path.join(__dirname, '..');
 const C = require('./flight_core.js');
 const LB = require('./_load_build.js');
@@ -207,7 +208,7 @@ console.log('CERTIFICATE (the ruled rows, the proposed door, the fingerprint)');
 console.log('THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)');
 {
   const BJ = require('./_bake_joined.js'), { D } = BJ.loadPanel();
-  const bake = k => { const a = D.ARCHETYPES.find(x => x.key === k); return D.designFull(a.sel, a.over).full; };
+  const bake = k => { const a = TPL.of(D).TEST_PLANES.find(x => x.key === k); return D.designFull(a.sel, a.over).full; };
   const cub = bake('cub');
   ok(Math.round(cub.cw_apMode) === 2 && !+cub.cw_scoopFollow, 'cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)');
   const fp = bake('floatplane');
@@ -226,7 +227,7 @@ console.log('THE BIRTH (_cage_design designCoolBirth: an archetype born with the
 console.log('THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)');
 {
   const BJ = require('./_bake_joined.js'), { D } = BJ.loadPanel();
-  const a = D.ARCHETYPES.find(x => x.key === 'skymaster'), s0 = D.designBake(a.sel, a.over);
+  const a = TPL.of(D).TEST_PLANES.find(x => x.key === 'skymaster'), s0 = D.designBake(a.sel, a.over);
   const sp = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec, def = C.buildGen(sp), K = coolOf(def);
   const U = sp.cooling && sp.cooling.units;
   ok(Array.isArray(K.engines) && K.engines.length === 2 && K.engines[1].pushes, 'two engines judged, the rear one a pusher (' + (K.engines || []).map(e => r2(e.margin)).join(' / ') + ')');
@@ -341,7 +342,7 @@ console.log('THE LOAD DOOR (WS-563: a card baked after another engine\'s card me
   const BJ = require('./_bake_joined.js');
   const rd = f => { const j = JSON.parse(require('fs').readFileSync(path.join(ROOT, f), 'utf8')); return j.spec || j; };
   // (the other engine's card: the C172-alike archetype, its O-360 preset - a committed card; the cloud has no builds/player/)
-  const { D: DS } = BJ.loadPanel(), A172 = DS.ARCHETYPES.find(x => x.key === 'c172');
+  const { D: DS } = BJ.loadPanel(), A172 = TPL.of(DS).TEST_PLANES.find(x => x.key === 'c172');
   const OTHER = DS.designBake(A172.sel, A172.over), DC3 = rd('builds/candidates/dc3_2026-10.json');
   const faceOf = r => (r.spec.cooling || {}).face;
   const ap = r => { const L = r.W.COWL_GEN.apertureList(); return L.length ? L[0].w : 0; };

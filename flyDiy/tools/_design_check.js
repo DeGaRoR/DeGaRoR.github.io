@@ -50,6 +50,7 @@
 // indistinguishable from a check that works.
 'use strict';
 const path = require('path'), fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 
 const T = __dirname;
 
@@ -438,7 +439,7 @@ function checkWingRows(A, R) {
 function checkArchetypes(A) {
   let ok = true;
   const seen = new Set();
-  for (const a of A.ARCHETYPES) {
+  for (const a of TPL.of(A).TEST_PLANES) {
     if (seen.has(a.key)) ok = check(false, 'duplicate archetype key', a.key);
     seen.add(a.key);
     for (const rowKey in a.sel) {
@@ -480,7 +481,7 @@ function checkArchetypes(A) {
     // flight gate could have said so. This is the static half: the baked
     // spec's engine type must be the join map's row for the model the card
     // selects, for every live card that names one.
-    if (a.sel.engModel && !A.archInactive(a) && typeof A.designBake === 'function') {
+    if (a.sel.engModel && !TPL.of(A).testInactive(a) && typeof A.designBake === 'function') {
       const JE = W.CAGE_JOIN_ENGINES ||
         (W.CAGE_JOIN_ENGINES = require(path.join(T, '_cage_join.js')).CAGE_JOIN_ENGINES);
       let baked = null;
@@ -508,7 +509,7 @@ function checkArchetypes(A) {
   }
   // at least one archetype flies today — a list that is all backlog would
   // make GATE ARCHETYPES a no-op wearing green
-  const live = A.ARCHETYPES.filter(a => !A.archInactive(a));
+  const live = TPL.of(A).TEST_PLANES.filter(a => !TPL.of(A).testInactive(a));
   check(live.length >= 5, 'fewer than five live archetypes',
     `${live.length}`);
   return ok;
@@ -691,7 +692,7 @@ if (process.argv.includes('--selftest')) {
     return {
       DESIGN_ROWS: rows, BIRTH_ROWS: birth, DESIGN_GROUPS: D.DESIGN_GROUPS,
       ARCHETYPES: JSON.parse(JSON.stringify(
-        D.ARCHETYPES.map(a => ({ key: a.key, sel: a.sel })))),
+        TPL.of(D).TEST_PLANES.map(a => ({ key: a.key, sel: a.sel })))),
       rowByKey: byKey,
       rowOptions: r => (typeof r.options === 'function' ? r.options()
                                                         : r.options || []),
@@ -700,7 +701,7 @@ if (process.argv.includes('--selftest')) {
         if (!r || r.kind === 'field') return null;
         return (r.options || []).find(o => o.value === v) || null;
       },
-      designApply: D.designApply, archInactive: D.archInactive,
+      designApply: D.designApply, archInactive: TPL.of(D).testInactive,
       designBake: D.designBake,
       designPresetIndex: D.designPresetIndex,
     };
@@ -744,11 +745,11 @@ if (process.argv.includes('--selftest')) {
       const o = A.rowByKey['class'].options.find(x => !x.inactive && x.seed);
       o.seed.cage.wgSpan = 30.0; return checkEnvelope(A); }],  // 16 m stopped biting when the sail class opened the envelope to 18 (G175)
     ['an archetype selecting a row that does not exist', A => {
-      A.ARCHETYPES[0].sel = Object.assign({}, A.ARCHETYPES[0].sel,
+      TPL.of(A).TEST_PLANES[0].sel = Object.assign({}, TPL.of(A).TEST_PLANES[0].sel,
                                           { warpDrive: 1 });
       return checkArchetypes(A); }],
     ['an archetype selecting an option that does not exist', A => {
-      A.ARCHETYPES[0].sel = Object.assign({}, A.ARCHETYPES[0].sel,
+      TPL.of(A).TEST_PLANES[0].sel = Object.assign({}, TPL.of(A).TEST_PLANES[0].sel,
                                           { canopy: 'dome' });
       return checkArchetypes(A); }],
     ["an archetype baked with another card's engine", A => {
@@ -864,8 +865,8 @@ const nOpts = D.DESIGN_ROWS.reduce((n, r) =>
 const nInactive = D.DESIGN_ROWS.reduce((n, r) =>
   n + (r.kind === 'field' ? 0
        : D.rowOptions(r).filter(o => o.inactive).length), 0);
-const nArch = D.ARCHETYPES.length;
-const nLive = D.ARCHETYPES.filter(a => !D.archInactive(a)).length;
+const nArch = TPL.of(D).TEST_PLANES.length;
+const nLive = TPL.of(D).TEST_PLANES.filter(a => !TPL.of(D).testInactive(a)).length;
 console.log(`  ${nRows} rows, ${nOpts} options (${nInactive} declared with ` +
             `reasons), ${nArch} archetypes (${nLive} live)`);
 if (fail.length) {

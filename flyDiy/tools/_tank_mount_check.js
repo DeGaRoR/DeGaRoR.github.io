@@ -38,6 +38,7 @@
 // ignored, and the check runs.
 'use strict';
 const fs = require('fs');
+const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -61,7 +62,7 @@ const check = (ok, what, info) => { if (!ok) fail.push(what + (info != null ? ' 
 if (!argv.includes('--child')) {
   const { spawn } = require('child_process');
   const os = require('os');
-  const keys = ONLY ? ONLY.split(',') : require(path.join(TOOLS, '_bake_joined.js')).loadPanel().D.ARCHETYPES.map(a => a.key);
+  const keys = ONLY ? ONLY.split(',') : TPL.of(require(path.join(TOOLS, '_bake_joined.js')).loadPanel().D).TEST_PLANES.map(a => a.key);
   const pass = ['--tools', TOOLS].concat(opt('sizes', null) ? ['--sizes', opt('sizes')] : []);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tankmount_'));
   const out = new Array(keys.length);
@@ -138,7 +139,7 @@ const vO = new THREE.Vector3(), vP = new THREE.Vector3(), vD = new THREE.Vector3
 const rows = [];
 let withTanks = 0, mountMeshes = 0, mountCross = 0;
 const SIZES = (opt('sizes', '1,0.66,0.45')).split(',').map(Number);
-const cards = D.ARCHETYPES.filter(a => !ONLY || ONLY.split(',').includes(a.key));
+const cards = TPL.of(D).TEST_PLANES.filter(a => !ONLY || ONLY.split(',').includes(a.key));
 for (const a of cards) {
   // THE CARD AS THE GAME FLIES IT: the joined bake (the cabin, the seats,
   // the profile the join measures), and the energy layer handed the BUILT
