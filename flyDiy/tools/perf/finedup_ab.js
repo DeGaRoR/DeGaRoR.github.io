@@ -50,6 +50,11 @@ else (async () => {
   console.log('A: ' + JSON.stringify(brief(A))); console.log('B: ' + JSON.stringify(brief(B)));
   const rows = [], row = (ok, t) => { rows.push((ok ? '  ok   ' : '  FAIL ') + t); return !!ok; };
   let pass = !A.error && !B.error;
+  // A0's GUARDS: the disc really grew on both pages and tiles were built again on both - else the rows compare nothing: NO VERDICT
+  const guards = [], guard = (ok, t) => { guards.push((ok ? '  ok   ' : '  OFF  ') + t); return !!ok; };
+  let valid = pass;
+  if (pass) for (const r of [A, B]) valid = guard(r.n >= 10 && r.built >= 5 && r.medMs > 0, r.side + ': ' + r.n + ' fine tiles round the eye, ' + r.built + ' built again (median ' + r.medMs + ' ms)') && valid;
+  console.log('guards:\n' + guards.join('\n'));
   if (pass) {
     const ka = Object.keys(A.tiles).sort(), kb = Object.keys(B.tiles).sort();
     const diff = ka.filter(k => A.tiles[k] !== B.tiles[k]);
@@ -58,7 +63,8 @@ else (async () => {
     row(true, 'a tile built again (node, wall), median of ' + A.built + ': A ' + A.medMs + ' ms / B ' + B.medMs + ' ms (sum A ' + A.sumMs + ' / B ' + B.sumMs + ')');
   } else rows.push('  FAIL a run did not finish: ' + (A.error || B.error) + ' ' + (A.tail || B.tail || ''));
   console.log(rows.join('\n'));
-  console.log('FINEDUP AB: ' + (pass ? 'PASS' : 'FAIL'));
-  if (OUT) require('fs').writeFileSync(OUT, JSON.stringify({ A, B, rows, pass }, null, 1));
-  process.exit(pass ? 0 : 1);
+  const verdict = !valid ? 'NO VERDICT (a guard is off)' : pass ? 'PASS' : 'FAIL';
+  console.log('FINEDUP AB: ' + verdict);
+  if (OUT) require('fs').writeFileSync(OUT, JSON.stringify({ A, B, guards, rows, pass: valid && pass, verdict }, null, 1));
+  process.exit(!valid ? 2 : pass ? 0 : 1);
 })();
