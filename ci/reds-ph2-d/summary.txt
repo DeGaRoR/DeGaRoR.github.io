@@ -1,4 +1,4 @@
-IN PROGRESS (10 of 11 lines done) - PASS 0 / FAIL 8 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+REDS PH2 d DONE - PASS 0 / FAIL 9 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -30,3 +30,18 @@ SKIS             FAIL   | GATE SKIS: FAIL (7)
 DMGINST          FAIL   | GATE DMGINST: FAIL
     FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
     FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
+POD              FAIL   | GATE POD: FAIL
+    FAIL cub: pod off, the whole def is the base's bytes (e5fd486e:144529)
+    FAIL jodel: pod off, the whole def is the base's bytes (22d60dd0:171298)
+    FAIL c172: pod off, the whole def is the base's bytes (88fe9177:176550)
+    FAIL c172: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL floats: pod off, the whole def is the base's bytes (17b497c3:180994)
+    FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+    FAIL metal: pod off, the whole def is the base's bytes (88fe9177:176550)
+    FAIL metal: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL cub: no pod - the certificate (9f5698c3:412096) and 300 flown steps (5949104c) are the base core's, to the bit
+    FAIL jodel: no pod - the certificate (e4c43abe:513551) and 300 flown steps (183a4463) are the base core's, to the bit
+    FAIL c172: no pod - the certificate (11559185:517842) and 300 flown steps (11a427d0) are the base core's, to the bit
+    FAIL floats: no pod - the certificate (af8aee52:546158) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+    FAIL twinf: no pod - the certificate (3a508d63:515621) and 300 flown steps (75894bbb) are the base core's, to the bit
+    FAIL metal: no pod - the certificate (11559185:517842) and 300 flown steps (11a427d0) are the base core's, to the bit

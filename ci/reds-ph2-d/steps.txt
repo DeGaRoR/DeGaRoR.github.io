@@ -19,3 +19,5 @@ line 08 start 10:42:33Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 08 exit 1 10:47:44Z
 line 09 start 10:47:46Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINST
 line 09 exit 1 10:53:07Z
+line 10 start 10:53:10Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POD
+line 10 exit 1 10:57:53Z
