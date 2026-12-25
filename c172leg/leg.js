@@ -25,7 +25,8 @@ if (MAP) {
   C.genSizeMapSet(card.map);
 }
 const TW = TR.tourWorld(C, IN, fs), W = TW.W;
-let H = null, ring = [], n = 0;
+let H = null, ring = [], n = 0, lastPh = null;
+const dirs = [];
 const RINGN = Number(process.env.LEG_RING) || 1800;   // rows kept (10 Hz): 1800 = the last 180 s of a leg
 const legs = [];
 function sample(s) {
@@ -35,6 +36,9 @@ function sample(s) {
     for (const k of Object.keys(c)) if (typeof c[k] === 'number') ctl[k] = r3(c[k]);
     let g = null;
     try { g = W.terrainH(cg[0], cg[2]); } catch (e) { g = null; }
+    const ph0 = H && H.ap ? H.ap.phase : null;
+    if (ph0 === 'ROLL' && lastPh !== 'ROLL' && H.ap) dirs.push({ tH: r3(n / 60), x: r3(cg[0]), z: r3(cg[2]), takeoffDir: H.ap.takeoffDir === undefined ? null : H.ap.takeoffDir, dirX: H.ap.dirX === undefined ? null : H.ap.dirX, dirWhy: H.ap.dirWhy === undefined ? null : JSON.stringify(H.ap.dirWhy).slice(0, 400), from: H.ap.route && H.ap.route.from ? H.ap.route.from.id : null });
+    lastPh = ph0;
     ring.push({ tH: r3(n / 60), ph: H && H.ap ? H.ap.phase : null, x: r3(cg[0]), y: r3(cg[1]), z: r3(cg[2]), agl: g == null ? null : r3(cg[1] - g),
       vx: r3(v[0]), vy: r3(v[1]), vz: r3(v[2]), V: r3(o.V), vs: r3(o.vs), pitchDeg: r3((o.pitch || 0) * 57.29578), rollDeg: r3((o.roll || 0) * 57.29578),
       alpha: r3(o.alpha), nz: r3(o.nz), rpm: Array.isArray(o.rpm) ? o.rpm.map(r3) : r3(o.rpm), wheels: s.wheelsOnGround ? s.wheelsOnGround() : null, ctl });
@@ -67,6 +71,7 @@ if (H) {
 info.wallS = Math.round((Date.now() - t0) / 1000);
 fs.writeFileSync(path.join(OUT, label + '.json'), JSON.stringify({ info, game: R && R.game, done: R && R.done, legs }, null, 0));
 console.log('== ' + label + ' ' + JSON.stringify(info));
+for (const d of dirs) console.log('== ROLL START ' + JSON.stringify(d));
 for (const { L, trace } of legs) {
   console.log('== LEG ' + L.from + ' > ' + L.to + ': ok ' + L.ok + ', t ' + r3(L.t) + ', faults ' + JSON.stringify(L.faults).slice(0, 900));
   console.log('   damage ' + JSON.stringify(L.damage) + '  landing ' + JSON.stringify(L.arr && L.arr.landing || null).slice(0, 600));

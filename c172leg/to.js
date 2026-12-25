@@ -56,6 +56,7 @@ for (let i = 0; i < N; i++) {
     H.queueCmd({ cmd: 'start' });
     const EN = def.refs.engine || [], R = ((def.params && def.params.prop) || {}).D / 2 || 0.95;
     const cg0 = sim.cgPos();
+    let minLow = Infinity, gTo = 0, dirInfo = null;
     let liftT = null, liftD = null, minC = Infinity, minAt = null, gPk = 0, steps = 0, struck = null;
     let landB = null, FLB = null, offTour = null;
     let finalSeen = false, airborne = false, td = null, hops = 0, offAt = null, latMax = 0, gLand = 0, wasOn = true, stop = null;
@@ -72,6 +73,8 @@ for (let i = 0; i < N; i++) {
       const cg = sim.cgPos(), v = sim.cgVel ? sim.cgVel() : [0, 0, 0], Vg = Math.hypot(v[0], v[2]), o = sim.out || {};
       if (liftT == null && !onG && (ph === 'LIFTOFF' || ph === 'CLIMB')) { liftT = t; liftD = r2(Math.hypot(cg[0] - cg0[0], cg[2] - cg0[2])); }
       if (liftT != null && t <= liftT + 10 && clr < minC) { minC = clr; minAt = r2(t - liftT); }
+      if (liftT != null && t <= liftT + 10) { let lo = Infinity; for (let k = 0; k < sim.n; k++) { const y = sim.p[k * 3 + 1] - W.terrainH(sim.p[k * 3], sim.p[k * 3 + 2]); if (y < lo) lo = y; } if (lo < minLow) minLow = lo; gTo = Math.max(gTo, Math.abs(o.nz || 0)); }
+      if (!dirInfo && ph === 'ROLL') { const ap = H.ap; dirInfo = { takeoffDir: ap.takeoffDir === undefined ? null : ap.takeoffDir, dirX: ap.dirX === undefined ? null : ap.dirX, dirWhy: ap.dirWhy === undefined ? null : JSON.stringify(ap.dirWhy).slice(0, 300) }; }
       if (i === 0 && steps % 30 === 0 && (liftT == null || t <= liftT + 12)) win.push([r2(t), ph, r2(cg[1] - W.terrainH(cg[0], cg[2])), r2(W.terrainH(hx, hz)), r2(clr), r2(o.V), r2(o.vs), r2((o.pitch || 0) * 57.29578), r2(o.nz), JSON.stringify({ thr: r2(sim.ctl.thr), de: r2(sim.ctl.de), flap: r2(sim.ctl.flap) })].join(' '));
       if (!FULL && liftT != null && t > liftT + 12) break;
       if (FULL) {
@@ -98,10 +101,11 @@ for (let i = 0; i < N; i++) {
       }
       if (H.crashed() || (D && D.over)) break;
     }
-    Object.assign(row, { liftT: r2(liftT), liftD, minClr: r2(minC), minAtS: minAt, strike: struck, crashed: !!(sim.damage && sim.damage().over), gPeak: r2(gPk), phase: H.ap.phase });
+    const ok3 = isFinite(minC) && isFinite(minLow) && minC >= 1 && minLow >= 1 && gTo < 3;
+    Object.assign(row, { bar: ok3 ? 'MEETS' : 'FAILS', minLowNode: r2(minLow), nzMaxTo: r2(gTo), dir: dirInfo, liftT: r2(liftT), liftD, minClr: r2(minC), minAtS: minAt, strike: struck, crashed: !!(sim.damage && sim.damage().over), gPeak: r2(gPk), phase: H.ap.phase });
     if (FULL) Object.assign(row, { td, hops, latMax: r2(latMax), halfWid: r2(tw.wid / 2), offStrip: offAt, offStripTour: offTour, gLand: r2(gLand), stop });
     const rep = H.ap.report || {}, says = [].concat(rep.verdicts || [], rep.warnings || []).map(v => typeof v === 'string' ? v : (v.code || '') + (v.note ? ': ' + v.note : ''));
-    row.says = says.filter(s => /rising|ground|run-up|go-around|divert|slope|cross/i.test(s)).slice(0, 6).map(s => s.slice(0, 160));
+    row.says = says.filter(s => /rising|ground|run-up|go-around|divert|slope|cross|reject|takeoff/i.test(s)).slice(0, 6).map(s => s.slice(0, 160));
   } catch (e) { row.error = String(e && e.stack || e).slice(0, 600); }
   rows.push(row);
   console.log('  ' + JSON.stringify(row));
@@ -111,7 +115,7 @@ for (let i = 0; i < N; i++) {
 const ok = rows.filter(r => typeof r.minClr === 'number' && isFinite(r.minClr)).map(r => r.minClr).sort((a, b) => a - b);
 const med = ok.length ? (ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2) : null;
 const sum = { label, head: process.env.LEG_HEAD || null, nokeel: process.env.FLYDIY_NOKEEL === '1', map: MAP ? 'card forced' : 'as the host', sizing, pose: P0, n: rows.length,
-  minClr: ok.length ? ok[0] : null, medianClr: r2(med), strikes: rows.filter(r => r.strike).length, crashes: rows.filter(r => r.crashed).length, errors: rows.filter(r => r.error).length };
+  minClr: ok.length ? ok[0] : null, medianClr: r2(med), meetsBar: rows.filter(r => r.bar === 'MEETS').length, minLowNode: r2(Math.min(...rows.map(r => typeof r.minLowNode === 'number' ? r.minLowNode : Infinity))), nzMaxTo: r2(Math.max(...rows.map(r => r.nzMaxTo || 0))), strikes: rows.filter(r => r.strike).length, crashes: rows.filter(r => r.crashed).length, errors: rows.filter(r => r.error).length };
 if (FULL) Object.assign(sum, { landed: rows.filter(r => r.td).length, offStrip: rows.filter(r => r.offStrip).length, offStripTour: rows.filter(r => r.offStripTour).length, stopped: rows.filter(r => r.stop).length,
   latMaxMax: r2(Math.max(...rows.map(r => r.latMax || 0))), gLandMax: r2(Math.max(...rows.map(r => r.gLand || 0))) });
 fs.writeFileSync(path.join(process.env.LEG_OUT || '.', 'to_' + label + '.json'), JSON.stringify({ sum, rows }, null, 1));
