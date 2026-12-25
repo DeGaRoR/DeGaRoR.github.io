@@ -39,3 +39,7 @@ PASS camel_2026-10                            22 members, +0.12 kg, 0 short
 SIZING PASS 21
 
 NOTE ([CLOUD] WORKER-9): 'into rc 1' = size_cards --into=ci/deform-camel looks for every card's sizing_<card>.json in that folder; only the Camel's was cut here, so it printed MISSING for the other 20+ cards (into.txt) and exited 1. It DID write the Camel: 'sized camel_2026-10  22 members, +0.12 kg ... 0 short'. The card and sizing_index.json are copied under cards/. check rc 0, sizecore rc 0. Ref 36311b376ea9b752b96cd889a21940aaf052ad1e; nothing committed to any work branch.
+
+OTHER WORKERS on this branch (kept as they were):
+  | RUNNING deform-camel (WORKER-3 box, started 12:24Z; W6 had only QUEUED it)
+  [CLOUD] WORKER-9 also ran this job, by * Deform's message moving it here on A0's word; its full run is this DONE above (36311b376e, 12:29-13:09Z). If WORKER-3's run also lands, the two can be compared.
