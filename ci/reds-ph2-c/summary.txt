@@ -1,4 +1,4 @@
-RUNNING REDS PH2 c (so far: PASS 3 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS PH2 c (so far: PASS 3 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-ph2-c (A0 REDS, physics-trial-2: the PHYSICS-touched gates re-run, 9 gates): ref ff5a4dd65917dabe7637416c909072abcb68999a (SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 9d213fefc fullph2/reds-ph2-c.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = ff5a4dd65917dabe7637416c909072abcb68999a (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. NOTE ON LINE 2: as written it writes the 3 h copy OVER tools/run_gates.js, while lines 3-11 call tools/run_gates_long.js (which would then not exist: 9 NO VERDICTs). Run instead as the README says (tools/run_gates_long.js = an uncommitted copy of run_gates.js whose timer is 3 h; nothing else changes): the same node -e, writing tools/run_gates_long.js; run_gates.js untouched. Logs: L01.log ... L11.log (one per line), R_<gate>.log (retries).
 LINE 1/12 start 08:42:56: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -12,6 +12,8 @@ LINE 5/12 start 09:23:04: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 5 exit 0 | memory kills 0 | GATE lines: 1
 LINE 6/12 start 09:34:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOWNBAKE
 LINE 6 exit 0 | memory kills 0 | GATE lines: 1
+LINE 7/12 start 09:34:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND
+LINE 7 exit 1 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   INSTANTREL       PASS
@@ -20,7 +22,14 @@ LINE 6 exit 0 | memory kills 0 | GATE lines: 1
       FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0
   PROFILE          PASS
   FLOWNBAKE        PASS
-  REALBAND         NOT RUN YET
+  REALBAND         FAIL   GATE: FAIL
+      FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.015; min mass 489.626 -> 481.015; typ mass 499.626 -> 491.015
+      FAIL pc6 moved, its build file changed (7fec3f5d0 -> 80b0a619d): empty 1190.34 -> 1209.75; min mass 1358.74 -> 1378.15; min Vs 73.3613 -> 74.1821; min cgMAC 37.4249 -> 40.4081; min sm 12.2225 -> 9.22125; typ mass 1467.14 -> 1486.55; typ Vs 76.2565 -> 77.0443; typ TOgrass 59 -> 64; typ cgMAC 36.9667 
+      FAIL dc3r moved, its build file changed (14fa34d9f -> 0bdec795e): empty 7889.45 -> 7930.77; min mass 8684.49 -> 8725.81; min cgMAC 57.223 -> 58.1193; min sm 11.0479 -> 10.1489; typ mass 9419.53 -> 9460.85; typ cgMAC 56.1048 -> 56.9364; typ sm 12.3029 -> 11.4883; mtow cgMAC 60.1865 -> 60.9173; mtow s
+      FAIL stearman moved, its build file changed (4a5a43859 -> e53878dfc): empty 881.988 -> 888.244; min mass 983.308 -> 989.564; min cgMAC 26.1379 -> 27.1395; min sm 7.66782 -> 6.6944; typ mass 1024.63 -> 1030.88; typ cgMAC 26.6979 -> 27.656; typ sm 7.10158 -> 6.16887; mtow cgMAC 31.1692 -> 32.065; mtow
+      FAIL archaeo moved, its build file changed (7f99fb1fc -> fc4ba2c95): empty 81.1626 -> 82.885; min mass 160.076 -> 161.685; min Vs 39.9428 -> 40.5189; typ mass 166.163 -> 167.885; typ Vs 40.6951 -> 41.2884
+      FAIL ls4 moved, its build file changed (44546321a -> 72a775be6): empty 274.567 -> 258.277; min mass 514.567 -> 498.277; min Vs 79.8626 -> 78.6123; min cgMAC 30.9307 -> 30.3683; min sm 29.2761 -> 30.0234; typ mass 524.567 -> 508.277; typ Vs 80.6349 -> 79.3972; typ cgMAC 29.1521 -> 28.5437; typ sm 31.
+      FAIL c172v2 moved, its build file changed (9d37d4caf -> 2626d3ed2): empty 716.973 -> 723.526; min mass 841.835 -> 848.371; min cgMAC 27.7199 -> 29.2412; min sm 24.8693 -> 23.3814; typ mass 886.365 -> 892.901; typ cgMAC 28.5437 -> 29.9832; typ sm 24.1555 -> 22.7527; mtow mass 1115.13 -> 1121.69; mtow
   SIZECORE         NOT RUN YET
   DMGSKIN          NOT RUN YET
   BENCH            NOT RUN YET
