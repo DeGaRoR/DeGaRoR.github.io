@@ -1,2 +1,10 @@
 == arm2 HEAD da0208fec43feb2b3eb4ba29ff9411141979f161 start 19:35:30Z
 build 0
+card caravan rc 0
+     ok     the stock 'chinook' is its file, verbatim (cage and build)
+     ok     Caravan-alike: clamp did not bite the declared span
+     ok     Caravan-alike: clamp did not bite the declared chord
+     ok     Caravan-alike: the shakedown clears it for a circuit
+     ok     Caravan-alike: no NaN in flight
+     ok     Caravan-alike: the circuit completes
+     ok     Caravan-alike: full stop inside 700 s
