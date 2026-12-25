@@ -8,3 +8,11 @@ card caravan rc 0
      ok     Caravan-alike: no NaN in flight
      ok     Caravan-alike: the circuit completes
      ok     Caravan-alike: full stop inside 700 s
+card archaeopteryx rc 1
+     ok     the stock 'chinook' is its file, verbatim (cage and build)
+     ok     Archaeopteryx-alike: clamp did not bite the declared span
+     ok     Archaeopteryx-alike: clamp did not bite the declared chord
+     ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+     ok     Archaeopteryx-alike: no NaN in flight
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     ok     Archaeopteryx-alike: full stop inside 900 s
