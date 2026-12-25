@@ -4724,10 +4724,7 @@ function makePilot(sim, def, world, opts) {
       }
       case 'HOLD': {
         engage('NONE', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0.3 * taxiFF() });
-        // HOLD-GRADE (LINEUP w17, 25 Dec): HELD ON A GRADE IS HELD ON THE BRAKES - STOPPED's own law (WS-112). Barely A's spawn
-        // sits on its bowl's 27-32 % end, nose up the strip: half the brakes let the Cub roll back 1.2 m/s in HOLD's 2 s (the
-        // CG falling 0.39 m/s down the grade, GATE LINEUP's 'no drop'). Over 2 % the brakes are full; on the level the old 0.5
-        c.brake = Math.abs(gGrade) > 0.02 ? 1 : 0.5;
+        c.brake = 0.5;
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         const lined = alig > 0.9945 && Math.abs(sCr) < 2.5;
         const left = runwayLeft();
