@@ -1,1 +1,1 @@
-RUNNING undo26-1 (* Garage · phone UI) on WORKER-4 since 12:58Z
+PARTIAL undo26-1 (WORKER-4, 13:13Z): card done
