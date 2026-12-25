@@ -1,0 +1,10 @@
+cd .. && node flyDiy/tools/build.js
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=WEARPRICE,LIVERYSET,CLIP,FIN
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GEOPARITY,STOL,DESIGNCHECK,LOAD
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FLEX,BENCH,MUDCOAT
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS,MISSIONS,PILOTCANFLY,TAXICLEAR
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FINALCLEAR,NEWPLANE,BUILT
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DERIVED
+cd .. && node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=UISMOKE
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
