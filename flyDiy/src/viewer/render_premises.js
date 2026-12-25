@@ -1798,7 +1798,7 @@ function make(THREE, scene, world, rec0, opts) {
         const pr = PG.polyRoad(rd.pts, rd.w);
         // (PERF-WORLDBUILD ?roadw=1: the ribbon's geometry the house worker's when it was asked - roadSpec holds the options)
         const jk = 'road:' + rd.id, late = !!(ROADW.late && !part && ROADW.jobs.has(jk)), RSP = roadSpec(rd, RS, late);   // (WS-369: late - the border laid once the player flies)
-        if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): an answer asked before an edit or a move is never taken)
+        { const J = ROADW.jobs.get(jk); if (J && J.ep !== undefined && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): an answer asked before an edit or a move is never taken - in the whole rebuild too: a ground edit keeps the spec's key, the worker's answer stood on the old ground; the boot's jobs carry no epoch)
         if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
         let geo = paveTake(jk, RSP);   // (WS-632 (3): a town road's too - asked by paveAskTown, else no job: built here)
         if (geo && late) SIDEL.ids.add(rd.id);
@@ -1889,7 +1889,7 @@ function make(THREE, scene, world, rec0, opts) {
       const poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
       // (PERF-WORLDBUILD ?roadw=1: the house worker's geometry when it was asked - polySpec holds the options)
       const PSP = polySpec(pp, RS), jk = 'poly:' + pp.id;
-      if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): the same for a polygon)
+      { const J = ROADW.jobs.get(jk); if (J && J.ep !== undefined && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): the same for a polygon)
       if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'paved: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
       let geo = paveTake(jk, PSP);   // (WS-632 (3): a town polygon's too)
       if (!geo) { ROADW.here++; geo = PAV.polyGeometry(THREE, Object.assign({}, PSP, { poly, heightAt,
