@@ -22,6 +22,10 @@
 //      carry FAR 23's 1.15, the member fails first): nothing breaks before 1.5 x the category's limit g and a group
 //      follows - its NEG the same bench with every material weakened to put the first break at 0.7 of that line (the break
 //      g scales with strength: measured 0.48-0.53 at half); the first break and group are reported, never pinned
+//   8d. A SIZED card's FITTINGS carry FAR 23.625's 1.15 over their certified load (A0's condition, read by REDS 25 Dec): on
+//      the stamped sim every fitting a certified case loads breaks at >= 1.15 x 1.5 F_l m - its factor printed, the
+//      weakest named; a sized card with no certificate stamped is a FAIL, not a skip; its NEG the same reading with the
+//      weakest fitting put at its certified load (factor 1.0), which must go red
 //   2b. G1894's kink row kinks the strongest member NOT on a cluster cut (a cut member parts its cut by G1840: its own row,
 //      the excluded case still held); its NEG the fraction cut to 0.02
 // Run: node tools/_dmg_members_check.js   (one final `GATE DMGMEMBERS: PASS|FAIL`; the builds in parallel children)
@@ -174,8 +178,18 @@ if (argv[0] === '--build') {
   // the card's own first break (capped 0.9), so it aims under the line whatever the card's margin - a fixed half strength
   // left the Cub at 14.9 g, far over 5.7: no test at all)
   out.sized = !!(def.parts.sizing && def.parts.sizing.applied);
-  out.limN = (typeof C.genCertLim === 'function' && C.genCertLim(def)) || (typeof C.genCatNz === 'function' && C.genCatNz(def.spec)) || 3.8;
-  if (out.sized && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
+  // (the limit g: the certificate's own, else the category's - which one is printed; neither is a FAIL, never a quiet 3.8)
+  { const a = typeof C.genCertLim === 'function' ? C.genCertLim(def) : null, c = typeof C.genCatNz === 'function' ? C.genCatNz(def.spec) : null;
+    out.limN = a > 0 ? a : c > 0 ? c : null; out.limSrc = a > 0 ? 'genCertLim' : c > 0 ? 'genCatNz (the category)' : 'none'; }
+  // 8d. the fittings' factor over their certified load, on the stamped sim (sim.cert() is the certificate certStamp used)
+  if (out.sized) { sim.reset(0); const Cc = sim.cert(), m = C.GEN_CERT.m, F = [];
+    if (Cc && Cc.Ft) B.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) F.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]), tags: def.nodes[b.a].tag + '-' + def.nodes[b.b].tag }); });
+    F.sort((x, y) => x.f - y.f);
+    const read = A => ({ n: A.length, min: A.length ? A[0].f : null, low: A.filter(x => x.f < 1.15 * (1 - 1e-9)).length, weak: A.slice(0, 3).map(x => 'm' + x.i + ' ' + x.tags + ' x' + x.f.toFixed(3)) });
+    out.fit = Object.assign({ cert: !!(Cc && Cc.Ft) }, read(F));
+    // its NEG: the weakest fitting at its certified load, factor 1.0 - the same reading must count it
+    out.fitNeg = F.length ? read([Object.assign({}, F[0], { f: 1.0 })].concat(F.slice(1)).sort((x, y) => x.f - y.f)).low : null; }
+  if (out.sized && out.limN && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
   if (!/floats/i.test(k)) {
     out.trunk = [0, 2.5].map(off => { const r = L.atTrunk(k, { D: 40, agl: 4, V: 30, thr: 0, secs: 5, off }), s = L.lastRun.sim, X = s.damage(), fb = X.firstBreak, b = fb ? s.beams[fb.beam] : null;
       // 6. the kink floors: how close each kinked member's ends came, from its crushed length on
@@ -265,7 +279,14 @@ const f2 = x => (x == null ? '-' : (+x).toFixed(2)), rg = a => (a ? f2(a[0]) + '
     // first and no group parts (the box shreds inside, never separates), an interaction of train 39 (TUNE) x DMG-BUNDLE-GREEN
     // (each green alone; their merge 8b9d055d0 red; not the joined spec). Damage on only. Owner Deform, G2399, opened
     // 2026-10-10: printed, never counted, until the next damage session lands; any other build's failure counts as ever
-    const benchOk = r.sized ? bo.finite && bo.nAtB != null && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
+    if (r.sized) {
+      yes(r.limN > 0, '(sized) the limit g: ' + f2(r.limN) + ' from ' + r.limSrc);
+      yes(bo.nAtB != null, '(sized) something breaks on the bench to 60 g' + (bo.nAtB != null ? ' (first at ' + f2(bo.nAtB) + ' g)' : ': NOTHING broke - the sized arm and its NEG would read nothing'));
+      const fi = r.fit || {};
+      yes(fi.cert && fi.n > 0 && fi.low === 0, '8d. the fittings carry 1.15 over their certified load (FAR 23.625): ' + (fi.cert ? fi.n + ' loaded fittings, the weakest x' + (fi.min != null ? fi.min.toFixed(3) : '-') + ' (' + (fi.weak || []).join(', ') + ')' + (fi.low ? ', ' + fi.low + ' UNDER 1.15' : '') : 'NO CERTIFICATE STAMPED on a sized card'));
+      yes(r.fitNeg > 0, '8d NEG the weakest fitting put at its certified load (factor 1.0): the row counts ' + r.fitNeg + ' under 1.15 - it sees it');
+    }
+    const benchOk = r.sized ? bo.finite && bo.nAtB != null && r.limN > 0 && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
     if (!benchOk && k === 'jodel') console.log('  OPEN  the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + '; no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]');
     else yes(benchOk,
       (r.sized ? '(sized: nothing breaks before 1.5 x ' + f2(r.limN) + ' = ' + f2(1.5 * r.limN) + ' g, a group follows) ' : '') + (linkFirst ? '(no group let go: the wing parted at its root\'s own link, brittle) ' : '') + 'the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + ' ' + (bo.fb ? bo.fb.tags : '') + '; the first GROUP at ' + f2(bo.nAtG) + ' g: ' + (bo.g0 ? bo.g0.key : 'none') + '; ' + bo.breaks + ' broken, groups ' + bo.groups.join(', '));
