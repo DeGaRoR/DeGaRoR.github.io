@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T10:58:08Z (UTC)
+- updated: 2026-12-25T10:58:10Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: engown-aft-6 (* Livery (A0's ruling, 25 Dec ~10:3xZ; replaces engown-aft-5b, which was never started); ref ab7583d64)
-- last progress: 2026-12-25T10:58:08Z engown-aft-6: DONE
+- running: none
+- last progress: 2026-12-25T10:58:10Z engown-aft-6 finished
 
 ## Queue (in order)
 RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z; batch 18 of 18) -> engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
@@ -87,6 +87,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-ph2-b-retry: DONE reds-ph2-b-retry on ff5a4dd65: PASS 0 / FAIL 0 / NO VERDICT 1 of 1; red: SIZING -> claude/ci-results-reds-ph2-b
 - reds-ph2-b (* A0 REDS, A0's GO; ff5a4dd65, fullph2/reds-ph2-b.txt, the fixed list 52a4b63fb): DONE 09:49Z 25 Dec. REDS PH2 b DONE: PASS 4 / FAIL 7 (DMGWALL, ROUTE, STRUTOPT, DMGFABRIC, MISSIONFEAS, SOFTGROUND, DMGMEMBERS) / NO VERDICT 1 (SIZING: no GATE line, twice, size_cards.js:227 prints 'SIZING PASS 21') / SKIPPED 1 (DMGCERT, timing) -> claude/ci-results-reds-ph2-b @a3702b1
 - dsk-b-fix: DONE dsk-b-fix on f57a00a72: PASS 391 / FAIL 30 / NO VERDICT 3 / SKIPPED 38 of 462; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,SKIS,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,PROGRAMS,FRAMECOST,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,COMPSTEPS,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,NODUMMY,WINGFLEX,ENGCONFIG -> claude/ci-results-deform-skiplough-gates
+- engown-aft-6: DONE engown-aft-6 on ab7583d64: PASS 8 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 10; red: ENGCONFIG -> claude/ci-results-engown-aft-6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
