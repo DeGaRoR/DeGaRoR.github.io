@@ -1,5 +1,5 @@
-reds-fullb2-5b: line 6/11 done 23:57:46
-so far: 34 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6] of 11; not run yet: WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+reds-fullb2-5b: line 7/11 done 00:03:07
+so far: 35 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 11; not run yet: SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
 
 job: reds-fullb2-5b (* A0 REDS, A0's go)
 ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt
@@ -48,6 +48,7 @@ LINKFLEX         PASS       (line 5) GATE LINKFLEX: PASS
 DESTTO           FAIL       (line 6) GATE DESTTO: PASS || GATE DESTTO: FAIL || GATE DESTTO: PASS
 ARCHETYPES       FAIL       (line 6) GATE ARCHETYPES: PASS || GATE ARCHETYPES: PASS || GATE ARCHETYPES: FAIL (3) || GATE ARCHETYPES: PASS
 TUTORFLY         PASS       (line 6) GATE TUTORFLY: PASS
+WS087            PASS       (line 7) GATE WS087: PASS
 
 -- every FAIL row, word for word
 DMGTYRE
@@ -66,4 +67,12 @@ DMGDAMP
 PHONETAP
     [1.1s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
     [1.6s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+DESTTO
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+ARCHETYPES
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 
