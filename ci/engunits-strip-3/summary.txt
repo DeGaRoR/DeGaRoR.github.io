@@ -1,1 +1,28 @@
-RUNNING engunits-strip-3 (WORKER-3 box, alone, started 07:00Z)
+DONE engunits-strip-3: S = 7614b602b0143cad8c37c77d4faa455aa1c262ff (claude/engunits-strip2-wip), A = ab7583d6489b9d93839c43da64331c8d535d211e (claude/engown-aft-wip-5); each built, FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET, one after the other, alone on the box
+
+== S: GATE lines
+GATE HEATNET: PASS
+GATE ENGUNITS: FAIL (1)
+-- every FAIL row on S, word for word:
+FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+HEATNET   PASS    37.2 s
+ENGUNITS  FAIL   688.6 s
+
+== A: GATE lines
+GATE HEATNET: PASS
+GATE ENGUNITS: PASS
+-- every FAIL row on A, word for word:
+  (none)
+HEATNET   PASS    36.1 s
+ENGUNITS  PASS   700.3 s
+
+== meta:
+sha: 7614b602b0143cad8c37c77d4faa455aa1c262ff
+06:40:46 queued on the WORKER-3 box behind deform-reds1
+out: claude/ci-results-engunits-strip-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+07:00:21 S tree HEAD 7614b602b0143cad8c37c77d4faa455aa1c262ff (git rev-parse HEAD)
+07:00:24 build S exit 0
+07:11:52 gates S exit 1 688 s
+07:11:56 A tree HEAD ab7583d6489b9d93839c43da64331c8d535d211e (git rev-parse HEAD)
+07:11:58 build A exit 0
+07:23:39 gates A exit 0 701 s
