@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 12:47Z
+# WORKER-2 status, 2026-12-25 12:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,8 +6,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws640-1**, started 11:03Z: RUNNING ws640-1: step 1 done (LIFEMAST AB: PASS); the gates (step 2) run after * Planes' and * Deform's jobs; job: ws640-1 (* World); A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587); A build exit 0; step 1 lifema
-- **planes-stolkeel-c2**, started 12:25Z: RUNNING planes-stolkeel-c2: started 12:26 UTC
 - **planes-pc6cg-1**, started 12:38Z: RUNNING planes-pc6cg-1: started 12:38 UTC (7 points)
+- **deform-v6**, started 12:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1116,6 +1116,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:30 deform-cgfix-base CANCELLED by * Deform before it started (CANCELLED line pushed); NEW deform-cgfix2-fix (scratch-deform-cgfix2 cea925408: 9 envelope gates at --jobs=4, A0 wants a verdict by ~15:00) queued right after planes-stolkeel-c2 (running). planes-wbsweep-1 DONE 12:25
 - 12:39 NEW planes-pc6cg-1 (* Planes, A0 wants it NOW, replacing the first version): STARTED 12:39 beside planes-stolkeel-c2 (c2 was mid-capture and can't pause; pc6cg is light: 7 builds + a node probe each, ~1 GB). Then deform-cgfix2-fix, ws640-1 step 2, ws641-1. planes-wbsweep-1 DONE (pushed 12:25)
 - 12:47 deform-cgfix2-fix CANCELLED by * Deform before it started (CANCELLED line pushed); NEW deform-v6 (scratch-deform-v6 a64957474: build, re-sign 20 cards in its own worktree, SIZING, SIZECORE, 2 probes, 10 gates at --jobs=4; A0's top item, trial-4 waits; read first) goes right after planes-stolkeel-c2 (on step 4). Then ws640-1 step 2, ws641-1
+- 12:52 DONE planes-stolkeel-c2: GATE STOL: PASS after the re-pin (step 1: 4 builds cub/jodel/metal/floats + 19 cards named FAIL, all re-taken whole; NEW fixture attached). deform-v6 STARTED 12:52; planes-pc6cg-1 running beside it (1 of 7 points done: the --all probe takes ~10 min a point)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1124,6 +1125,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-stolkeel-c2 | 12:52 | end | DONE planes-stolkeel-c2: after the re-pin GATE STOL: PASS; step 1 FAIL rows read: 5; builds replaced: cub, jodel, metal, floats; cards replaced: c172, caravan, rv, roadster, pusherPod, motorglider, etrainer, ttail, vtail, mw5, archaeopteryx, ls4, da62, twinBu; job: planes-stolkeel-c2 (* Planes, A0's priority); W /workspace/psk2_wt, git rev-parse HEAD = 437c381bccd59870d164273b7a3c1f6a2f5862c5 (claude/deform-sizing-5 on origin now: 437c381bccd59870d164273b7a3c1f6a2f5862c5; pinned); build exit 0; step 1 STOL before: 422 s; GATE STOL: FAIL; step 2 capture exit 0 (821 s): captured 34 cards + 6 bui |
 | planes-wbsweep-1 | 12:25 | end | SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED; -- sized: sizing applied true / xLE 0.413 cBar 1.910 / seats 8 / baggage 40 kg / fuel 492 L / as drawn: mass 1723.3 cg 4 |
 | ws634-e | 11:03 | end |  |
 | planes-stolkeel-d1 | 10:00 | end | (1) keys present in J and absent in P:; (2) J.sizing.of = "c93afd8a"; (3) J: genSizeSig "c93afd8a" / equals J.sizing.of: true / empty mass 355.3569746257256 kg / flags: none / d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] / d.sizing keys: undefined; (3) P: genSizeSig "c5210461" / equals J.sizing.of: false / empty mass 354.55930393873757 kg / flags: none / d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] / d.sizing keys: undefined; (4) genSizeSpecKey(J) === genSizeSpecKey(P): false (J "{\"bracing\": |
