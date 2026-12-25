@@ -1,4 +1,4 @@
-DONE labw-gates-6: branch (lab-workers-6) 7 PASS / 2 FAIL; base (lab-workers-2, from labw-gates-5) 9 PASS / 1 FAIL + INSTANTREL NO VERDICT (cut: run_gates' own 1800 s spawn timer, "[spawn error] ETIMEDOUT after 1800000 ms", after "wall petrel: 916 s"; base took 1763 s). A rerun of the gate file alone (node tools/_instant_rel_check.js, no 1800 s timer) is queued.
+DONE labw-gates-6: branch (lab-workers-6) 7 PASS / 2 FAIL; base (lab-workers-2, from labw-gates-5) 9 PASS / 1 FAIL + INSTANTREL NO VERDICT (cut: run_gates' own 1800 s spawn timer, "[spawn error] ETIMEDOUT after 1800000 ms", after "wall petrel: 916 s"; base took 1763 s). Rerun of the gate file alone (branch_instantrel_alone.log): GATE INSTANTREL: FAIL (4 row(s) differ)
 
 job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
