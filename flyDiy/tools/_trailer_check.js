@@ -311,7 +311,7 @@ const clipWords = c => (c.n ? c.n + ' points inside a tyre (the worst ' + (c.wor
       await DM.enter({ THREE, scene, world: W, at: [PL.find(p => p.id === PV).x, 0, PL.find(p => p.id === PV).z], to: PT,
         sheet: require(path.join(ROOT, 'src/cars/car_roadster.json')), mesh: own, name: 'the roadster' });
       for (let i = 0; i < 30; i++) DM.frame(1);
-      const given = !!scene.getObjectByName('garage:car') && DM.name === 'the roadster' && DM.from === PV && DM.to === PT;
+      const given = !!scene.getObjectByName('garage:car') && DM.name === 'the roadster' && DM.from === PV && DM.to === PT, gv = [DM.from, DM.to, DM.name];
       DM.leave();
       // ...and a LOOP (the chooser's "out and back"): Cedar Harbour's harbour front out to the town hall (0.5 km by road) and
       //  back to the harbour front (the village > the cannery is 13.6 km by road: a 45-minute loop, too long for a row)
@@ -319,7 +319,7 @@ const clipWords = c => (c.n ? c.n + ' points inside a tyre (the worst ' + (c.wor
       await DM.enter({ THREE, scene, world: W, at: [hb.x, 0, hb.z], to: PT, loop: true });
       let lp = 0, out = false; while (lp < 60 * 900) { DM.frame(60); lp += 60; const ph = DM.words().phase; if (DM.to === PH) out = true; if (out && ph === 'ARRIVED') break; }
       const loopOk = out && DM.words().phase === 'ARRIVED' && DM.to === PH && !DM.loop; DM.leave();
-      chooser = { n: PL.length, car: [PH, PV, 'park:zc_tw_s_valley', 'park:zc_s7'].every(i => ids.includes(i)) && !ids.some(i => /^car:/.test(i)), rwy: ids.some(i => /^rwy:/.test(i)), town: R.has(PT), given, loop: loopOk, loopMin: +(lp / 3600).toFixed(1) };
+      chooser = { n: PL.length, car: [PH, PV, 'park:zc_tw_s_valley', 'park:zc_s7'].every(i => ids.includes(i)) && !ids.some(i => /^car:/.test(i)), rwy: ids.some(i => /^rwy:/.test(i)), town: R.has(PT), given, gv: given ? undefined : gv, loop: loopOk, loopMin: +(lp / 3600).toFixed(1) };
       did.push(chooser.car && !chooser.rwy && chooser.town && given && loopOk ? 'chooser' : 'CHOOSER ' + JSON.stringify(chooser));
     })().then(finish, e => { errs.push(e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); finish(); });
   } catch (e) { errs.push(e && e.message); finish(); }
