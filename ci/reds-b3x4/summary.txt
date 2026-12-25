@@ -1,6 +1,8 @@
-reds-b3x4 (WORKER-8, from * A0 REDS): ref 0c84ead24 (claude/a0-brutus-3 tip), b3x3's tree (same SHA, built by b3x3's step 2); alone in the gap between two reds-fullb3-4 lines, right after reds-b3x3; RUNNING (updated 15:40Z)
-cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=SNAPSHOTS,ENERGYBASE -> 
-  SNAPSHOTS: running
-  ENERGYBASE: running
+reds-b3x4 (WORKER-8, from * A0 REDS): ref 0c84ead24 (claude/a0-brutus-3 tip), b3x3's tree (same SHA, built by b3x3's step 2); alone in the gap between two reds-fullb3-4 lines, right after reds-b3x3; DONE
+cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=SNAPSHOTS,ENERGYBASE -> exit 0
+  GATE SNAPSHOTS: PASS
+  GATE ENERGYBASE: PASS
 
 FAIL rows (word for word):
+
+REDS B3X4 DONE

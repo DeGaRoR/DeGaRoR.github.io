@@ -1,0 +1,14 @@
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped 78f57a0df9712358, the files 78f57a0df9712358
+GATE SNAPSHOTS: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+
+──────── summary ────────
+SNAPSHOTS PASS     0.0 s
+ENERGYBASE PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS
+exit 0
