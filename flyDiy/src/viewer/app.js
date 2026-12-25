@@ -5563,6 +5563,33 @@
   function poseTolSkip(err) { const S = poseTolS; S.skipped++; if (S.pxM > 0 && err / S.pxM > S.maxSkipPx) S.maxSkipPx = err / S.pxM; poseTolLog(); }
   function poseTolPosed() { poseTolS.posedAt = performance.now(); poseTolLog(); }
   function poseTolLink() { poseTolS.linkOnly++; poseTolLog(); }
+  // WS-596 (PER-MESH, Perf Lead 25 Dec): the whole-plane test above re-poses EVERY rig when ONE node anywhere passes the
+  // tolerance - on the autopilot that is most frames (node: 51-99 % full poses at 3 mm), while the 1060's probe saw 53-99.96 %
+  // of the vertex moves under 1 mm. So each skin rig (model.rigs) is decided on its OWN inputs: its spar deltas and its
+  // hinge angles against the pose it last WROTE (never the last frame's: the error cannot creep), bounded from above -
+  // flex: gain x the largest station-delta change x the rig's largest interpolation weight sum; a hinge: the angle change x
+  // the rig's largest weighted arm from that hinge line. Under the frame's tolerance (the eye's, mirror and near shadow
+  // included, 0.3 mm at the floor) the rig keeps its buffer and no upload is asked. Forced (every rig written): the
+  // structure changed, the 1 s net, ?posetol=0, the garage, a break on the page, or FLYDIY_POSE_PERMESH = false.
+  // Read-outs: POSE_TOL.S.rigW / rigS (rigs written / kept, counted per rig per posed frame).
+  function rigWF(r) { if (r._wF !== undefined) return r._wF; const b = r.bind; let m = 0;
+    if (b && b.bound) for (let j = 0; j < b.bound.length; j++) { const w = b.w[j], v = b.seg[j] === 0 ? Math.abs(w) : Math.abs(1 - w) + Math.abs(w); if (v > m) m = v; }
+    return (r._wF = m); }
+  function rigArm(r, si, surf) { const A = r._arm || (r._arm = []); if (A[si] !== undefined) return A[si];
+    const g = r.hb.per[si], B = r.base, [px, py, pz] = surf.p, [ax, ay, az] = surf.ax; let m = 0;
+    for (let j = 0; j < g.idx.length; j++) { const i = g.idx[j], vx = B[i*3] - px, vy = B[i*3+1] - py, vz = B[i*3+2] - pz, d = ax*vx + ay*vy + az*vz;
+      const q = Math.sqrt(Math.max(0, vx*vx + vy*vy + vz*vz - d*d)) * g.w[j]; if (q > m) m = q; }
+    return (A[si] = m); }
+  function rigAng(surf, ctl) { return surf.sgn * (surf.k || 1) * (ctl[surf.drive] || 0) + (surf.drive2 ? (surf.sgn2 || 1) * (surf.k2 || 1) * (ctl[surf.drive2] || 0) : 0); }
+  function rigMove(r, dl, gain, surfaces, ctl) {   // the largest vertex move since the rig last wrote (Infinity: never written / other inputs)
+    const W = r._pw; if (!W || W.dl !== dl || W.gain !== gain) return Infinity;
+    let md = 0; for (const S of ['P', 'N']) { const a = dl[S], b = W[S]; if (!a || !b || a.length !== b.length) return Infinity; for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d > md) md = d; } }
+    let mv = Math.abs(gain) * rigWF(r) * md;
+    if (r.hb) for (let si = 0; si < surfaces.length; si++) { const g = r.hb.per[si]; if (!g || !g.idx.length) continue; mv += Math.abs(rigAng(surfaces[si], ctl) - (W.ang[si] || 0)) * rigArm(r, si, surfaces[si]); }
+    return mv; }
+  function rigWrote(r, dl, gain, surfaces, ctl) { const W = r._pw || (r._pw = { dl: null, gain: 0, P: null, N: null, ang: [] });
+    W.dl = dl; W.gain = gain; for (const S of ['P', 'N']) { const a = dl[S]; if (!a) { W[S] = null; continue; } if (!W[S] || W[S].length !== a.length) W[S] = new Float64Array(a.length); W[S].set(a); }
+    if (r.hb) for (let si = 0; si < surfaces.length; si++) W.ang[si] = rigAng(surfaces[si], ctl); }
   // a LINK-ONLY pose (Perf Lead's review: a hand or the autopilot moves a link past 1e-4 nearly every frame, and that alone
   // re-posed the whole skin): never with ?posetol=0 / FLYDIY_POSE_TOL = 0 / FLYDIY_POSE_LINKONLY = false, nor while a break
   // is on the page (the wreck's records ride every row)
@@ -5818,7 +5845,7 @@
     // the stand and the taxi alike, paused or not). The rows run now when a node has moved more than 0.3 mm or a
     // control more than 1e-4 since the pose last APPLIED (the generated skin's rule, above); the wheels, the engine
     // units, the cockpit's controls and the castor (object transforms) are posed every frame as before.
-    let still = false, stillN = false, linkOnly = false;
+    let still = false, stillN = false, linkOnly = false, rigTol = 0, rigForce = true;   // (WS-596: the per-mesh decision's tolerance and its force)
     { const n3 = sim.n * 3, P = model._poseNG;
       const nb = (P && P.nb.length === n3) ? P.cur : new Float64Array(n3);
       genNodeBody(sim, nb);
@@ -5835,6 +5862,7 @@
       // (G1869: a WRECK is re-posed past WRECK_STILL - a lying wreck's nodes jitter past 0.3 mm for ever, and every frame
       // re-posed the whole snapshot riding: 25-29 ms a frame on the box; 3 mm is not seen at a wreck's distances)
       const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
+      rigTol = tolS; rigForce = !same || BRK.recs.length > 0 || window.FLYDIY_POSE_PERMESH === false || /^(net|off|garage)$/.test(String(poseTolS.why || ''));
       const structOk = same; let linkSame = true;   // (TWIN-OTTER PERF: the links apart from the nodes - a link-only frame below)
       if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { linkSame = false; break; }
       same = same && linkSame;
@@ -5872,8 +5900,10 @@
       // group matrix — or its OWN two-end binding, applied just below
       if (!r.hb && !r.bind.bound.length) continue;
       if (brkWhole(r)) continue;
+      const dl = r.dl || model.deltas, gainR = skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0];
+      if (!rigForce && rigMove(r, dl, gainR, model.surfaces, link) <= rigTol) { poseTolS.rigS = (poseTolS.rigS || 0) + 1; continue; }   // (WS-596: under the eye's tolerance since its last write)
+      poseTolS.rigW = (poseTolS.rigW || 0) + 1; rigWrote(r, dl, gainR, model.surfaces, link);
       if (r.hb) applyHinges(r.hb, model.surfaces, r.base, r.posAttr.array, link);
-      const dl = r.dl || model.deltas;
       applySkinDeform(r.bind, r.base, r.posAttr.array,
                       dl.P, dl.N,
                       skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0],
