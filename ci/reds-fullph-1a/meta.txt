@@ -1,0 +1,4 @@
+job: reds-fullph-1a (* A0 REDS, A0 go)
+ref: f1b796d932502ced5fb1470778828672a2f813b5; git rev-parse HEAD in the worktree = f1b796d932502ced5fb1470778828672a2f813b5
+list: fullph/reds-fullph-1a.txt @ 28680d132401eb95b9d40fd2ffa8023fd6c723cd
+utc start 2026-12-25T02:36:28Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud), one lane, nothing beside it, no helper
