@@ -13,3 +13,6 @@ PARKED PASS (NO VERDICT in quick.txt: killed, exit code null, after an OOM kill;
 
 == meta:
 sha: aed5799b48f2ab9f9942de30d49d939a41581f0d
+out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+19:13:30 tree /workspace/wt-weld-g1 HEAD aed5799b48f2ab9f9942de30d49d939a41581f0d
+20:07:55 step 3 PAUSED (A0 REDS: reds-b3tree-1 NOW, ahead of all): the main DERIVED run stopped at 2/18 (run_gates prints verdicts only at its end: nothing kept); restarts whole after reds-b3tree-1
