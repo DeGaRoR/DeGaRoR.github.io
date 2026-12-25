@@ -9,3 +9,6 @@ same   list:18 mosquito  (builds/candidates/mosquito.json)  slices 3  lamps 23  
 same   list:38 sailPlane  (builds/candidates/sailPlane.json)  slices 3  lamps 23  280 s
 same   list:56 Skymaster  (builds/player/skymaster_2026-12-21.json)  slices 6  lamps 37  285 s
 same   list:85 Archaeopteryx-alike  (builds/archaeopteryx_2026-11-10.json)  slices 0  lamps 0  307 s
+same   list:57 PC-6 Turbo Porter  (builds/candidates/pc6_drafting_2026-11-11.json)  slices 3  lamps 51  285 s
+same   list:65 Test copy: four-engine starter  (tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json)  slices 3  lamps 31  251 s
+TIEFLEET: 0 card(s) moved, 0 failed

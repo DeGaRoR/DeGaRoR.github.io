@@ -1,4 +1,3 @@
-RUNNING beacontie-g2 (helper 2, partial at 04:22Z): 10 of 12 cards done
 beacontie-g2: tree cab22f6b63c211dbe7d3b7354aca0084b818959f; HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f checked (= the tree); alone in the container; build.log exit 0
 
 == fragment -> card (the tool's own card-list rule, replayed read-only: 'file or name CONTAINS the fragment'; out of 106 cards)
@@ -14,7 +13,7 @@ beacontie-g2: tree cab22f6b63c211dbe7d3b7354aca0084b818959f; HEAD cab22f6b63c211
   candidates/mosquito.json -> list:18 mosquito (builds/candidates/mosquito.json)
   Twin_busher_floats_4b -> list:6 Twin busher floats 4b (builds/candidates/Twin_busher_floats_4b.json)
   engcfg_four -> list:65 Test copy: four-engine starter (tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json)
-  every fragment matched exactly one card; none matched several, none matched none; 12 cards run
+  every fragment matched exactly one card (confirmed: the 12 cards in tie.log are exactly these 12 files); none matched several, none matched none; 12 cards run
 
 == MOVED / same / FAILED lines and the TIEFLEET line (word for word, tie.log)
 same   list:11 Camel-alike  (builds/candidates/camel_2026-10.json)  slices 3  lamps 23  286 s
@@ -27,7 +26,13 @@ same   list:18 mosquito  (builds/candidates/mosquito.json)  slices 3  lamps 23  
 same   list:38 sailPlane  (builds/candidates/sailPlane.json)  slices 3  lamps 23  280 s
 same   list:56 Skymaster  (builds/player/skymaster_2026-12-21.json)  slices 6  lamps 37  285 s
 same   list:85 Archaeopteryx-alike  (builds/archaeopteryx_2026-11-10.json)  slices 0  lamps 0  307 s
+same   list:57 PC-6 Turbo Porter  (builds/candidates/pc6_drafting_2026-11-11.json)  slices 3  lamps 51  285 s
+same   list:65 Test copy: four-engine starter  (tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json)  slices 3  lamps 31  251 s
+TIEFLEET: 0 card(s) moved, 0 failed
 
 == run.log
 build exit 0
 tie start 03:24:36
+tie exit 0 wall 3802 s end 04:27:58
+wall time: wall 3802 s
+DONE beacontie-g2
