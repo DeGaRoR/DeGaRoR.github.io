@@ -1,3 +1,17 @@
 job ws629-1 (* World); WORKER-4 own container, nproc 4, alone; start 2026-12-25T10:34:56Z
 ref 2bbc78a822027931ca37847a002d2baecc212323 HEAD 2bbc78a822027931ca37847a002d2baecc212323
 cmds, from the worktree's top: (cd flyDiy && node tools/build.js); then cd flyDiy && timeout 5400 node --max-old-space-size=6144 tools/patch_cook.js --variant default > ../ci/ws629-1/cook.log 2>&1; then, same tree, cd flyDiy && timeout 5400 node tools/perf/patchcook_ab.js --out ../ci/ws629-1/pcab.json > ../ci/ws629-1/pcab.log 2>&1
+build exit 0 10:35:01Z
+cook exit 0 start 2026-12-25T10:35:01Z end 2026-12-25T11:26:13Z; kills during it 0
+worktree after the cook (git status --porcelain, the build's files excluded from nothing):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+?? flyDiy/media/world/jolene/patchg/
+?? flyDiy/src/core/patch_packs.json
+patchg: 789 .bin files, 4120037 bytes (all files in the dir: 789); patch_packs.json 187987 bytes

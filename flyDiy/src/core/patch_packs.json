@@ -1,0 +1,11066 @@
+{
+ "v": 1,
+ "note": "WS-629 PATCH-COOK: the patch heights in 256 m world cells (tools/patch_cook.js; house_worker.js patchCookLoad, ?patchcook=1)",
+ "islands": [
+  {
+   "id": "jolene",
+   "PCH": 64,
+   "RES": 2,
+   "n": 32,
+   "shore": 2,
+   "wear": {
+    "20": 0.85,
+    "21": 1,
+    "22": 1
+   },
+   "cells": [
+    {
+     "c": [
+      -37,
+      -93
+     ],
+     "key": "f1d45b5e19927c19",
+     "src": "media/world/jolene/patchg/h_m37_m93.282a0096.bin",
+     "raw": 4672,
+     "gz": 2196,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -37,
+      -92
+     ],
+     "key": "afb9ad9c18bfad4a",
+     "src": "media/world/jolene/patchg/h_m37_m92.05573f32.bin",
+     "raw": 9332,
+     "gz": 4426,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -37,
+      -91
+     ],
+     "key": "82b1d4497ad15231",
+     "src": "media/world/jolene/patchg/h_m37_m91.02ef1f24.bin",
+     "raw": 7002,
+     "gz": 3923,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -36,
+      -93
+     ],
+     "key": "1b8b3ebc035dca92",
+     "src": "media/world/jolene/patchg/h_m36_m93.3821a1c8.bin",
+     "raw": 4672,
+     "gz": 1923,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -36,
+      -90
+     ],
+     "key": "49343d0835eabfa9",
+     "src": "media/world/jolene/patchg/h_m36_m90.bfe0d7d0.bin",
+     "raw": 2342,
+     "gz": 1520,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -36,
+      -89
+     ],
+     "key": "70bf7a9e3c4bb9c6",
+     "src": "media/world/jolene/patchg/h_m36_m89.3e0f97ff.bin",
+     "raw": 9332,
+     "gz": 5692,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -36,
+      -88
+     ],
+     "key": "16b0dc0be996feae",
+     "src": "media/world/jolene/patchg/h_m36_m88.4cc611cc.bin",
+     "raw": 4672,
+     "gz": 2555,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -93
+     ],
+     "key": "33d051bc8267d5f2",
+     "src": "media/world/jolene/patchg/h_m35_m93.b5db9cb1.bin",
+     "raw": 4672,
+     "gz": 1991,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -88
+     ],
+     "key": "17931c9c901b9733",
+     "src": "media/world/jolene/patchg/h_m35_m88.13adc06a.bin",
+     "raw": 4672,
+     "gz": 2544,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -87
+     ],
+     "key": "c75c76814fa98cb7",
+     "src": "media/world/jolene/patchg/h_m35_m87.ee549aaf.bin",
+     "raw": 4672,
+     "gz": 2574,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -86
+     ],
+     "key": "b1d6b4c62799c048",
+     "src": "media/world/jolene/patchg/h_m35_m86.b737ff43.bin",
+     "raw": 4672,
+     "gz": 2134,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -85
+     ],
+     "key": "6415c6e8c4d57b36",
+     "src": "media/world/jolene/patchg/h_m35_m85.2cf08b03.bin",
+     "raw": 2342,
+     "gz": 1030,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -84
+     ],
+     "key": "6525cfd6f1f88df0",
+     "src": "media/world/jolene/patchg/h_m35_m84.0b245772.bin",
+     "raw": 7002,
+     "gz": 3207,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -83
+     ],
+     "key": "b2b1ec8f17ecefdd",
+     "src": "media/world/jolene/patchg/h_m35_m83.5c153604.bin",
+     "raw": 4672,
+     "gz": 2168,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -82
+     ],
+     "key": "38890b1567d01c47",
+     "src": "media/world/jolene/patchg/h_m35_m82.2131f46c.bin",
+     "raw": 16322,
+     "gz": 5899,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -81
+     ],
+     "key": "95c6d7f81d0e4879",
+     "src": "media/world/jolene/patchg/h_m35_m81.40bb432f.bin",
+     "raw": 18652,
+     "gz": 7013,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -80
+     ],
+     "key": "bf54b9ca7a2c9fb7",
+     "src": "media/world/jolene/patchg/h_m35_m80.096da2bf.bin",
+     "raw": 18652,
+     "gz": 7474,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -79
+     ],
+     "key": "f74a85d3f90556b7",
+     "src": "media/world/jolene/patchg/h_m35_m79.e5d9f205.bin",
+     "raw": 18652,
+     "gz": 5392,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -78
+     ],
+     "key": "aa4a2096d2fe9a09",
+     "src": "media/world/jolene/patchg/h_m35_m78.b535120f.bin",
+     "raw": 20982,
+     "gz": 6480,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -77
+     ],
+     "key": "611195bec8b74462",
+     "src": "media/world/jolene/patchg/h_m35_m77.1944a944.bin",
+     "raw": 25642,
+     "gz": 9883,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -35,
+      -76
+     ],
+     "key": "e732e8ef445ebe32",
+     "src": "media/world/jolene/patchg/h_m35_m76.8cee4112.bin",
+     "raw": 18652,
+     "gz": 7076,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -93
+     ],
+     "key": "0160956d3d09b195",
+     "src": "media/world/jolene/patchg/h_m34_m93.3d48a7b4.bin",
+     "raw": 7002,
+     "gz": 2869,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -78
+     ],
+     "key": "4380b2e06bd5586f",
+     "src": "media/world/jolene/patchg/h_m34_m78.f3a115e5.bin",
+     "raw": 13992,
+     "gz": 4755,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -77
+     ],
+     "key": "a6d52857912fe4db",
+     "src": "media/world/jolene/patchg/h_m34_m77.37b26c78.bin",
+     "raw": 32632,
+     "gz": 10232,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -76
+     ],
+     "key": "9db369ad0ec7e571",
+     "src": "media/world/jolene/patchg/h_m34_m76.02990b65.bin",
+     "raw": 37292,
+     "gz": 11468,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -75
+     ],
+     "key": "176e11b31432a5d0",
+     "src": "media/world/jolene/patchg/h_m34_m75.2b0979b1.bin",
+     "raw": 32632,
+     "gz": 9689,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -34,
+      -74
+     ],
+     "key": "cf1ba301072e3d9e",
+     "src": "media/world/jolene/patchg/h_m34_m74.586f2580.bin",
+     "raw": 9332,
+     "gz": 2851,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -93
+     ],
+     "key": "e7671cd129cc77c3",
+     "src": "media/world/jolene/patchg/h_m33_m93.cb9bd9ea.bin",
+     "raw": 7002,
+     "gz": 3390,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -76
+     ],
+     "key": "2cc01b4aae6b5a20",
+     "src": "media/world/jolene/patchg/h_m33_m76.020c0c50.bin",
+     "raw": 25642,
+     "gz": 7276,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -75
+     ],
+     "key": "5e9beeb67506a3a6",
+     "src": "media/world/jolene/patchg/h_m33_m75.7e1c2e88.bin",
+     "raw": 34962,
+     "gz": 10217,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -74
+     ],
+     "key": "806b03beb896408a",
+     "src": "media/world/jolene/patchg/h_m33_m74.b033a3bb.bin",
+     "raw": 37292,
+     "gz": 10416,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -73
+     ],
+     "key": "23578f62f3ba5a1a",
+     "src": "media/world/jolene/patchg/h_m33_m73.9f8e92c1.bin",
+     "raw": 25642,
+     "gz": 9290,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -33,
+      -72
+     ],
+     "key": "22b94aabac70064e",
+     "src": "media/world/jolene/patchg/h_m33_m72.fe484cfb.bin",
+     "raw": 2342,
+     "gz": 997,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -93
+     ],
+     "key": "82744212bf0db6d8",
+     "src": "media/world/jolene/patchg/h_m32_m93.67b3bda4.bin",
+     "raw": 11662,
+     "gz": 5442,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -75
+     ],
+     "key": "aa364e0fe74dc2ca",
+     "src": "media/world/jolene/patchg/h_m32_m75.93b54a04.bin",
+     "raw": 2342,
+     "gz": 677,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -74
+     ],
+     "key": "e02402013fea81bb",
+     "src": "media/world/jolene/patchg/h_m32_m74.27a8e6c7.bin",
+     "raw": 18652,
+     "gz": 5990,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -73
+     ],
+     "key": "bd29c55ba8219fb8",
+     "src": "media/world/jolene/patchg/h_m32_m73.01b33b54.bin",
+     "raw": 37292,
+     "gz": 11039,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -72
+     ],
+     "key": "76a1a118fcd1a08d",
+     "src": "media/world/jolene/patchg/h_m32_m72.92dad289.bin",
+     "raw": 23312,
+     "gz": 9447,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -71
+     ],
+     "key": "50a5f5c44f6a1f67",
+     "src": "media/world/jolene/patchg/h_m32_m71.7eac4327.bin",
+     "raw": 18652,
+     "gz": 8162,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -32,
+      -70
+     ],
+     "key": "fd7210ec11c5a9fc",
+     "src": "media/world/jolene/patchg/h_m32_m70.c23b5fd8.bin",
+     "raw": 7002,
+     "gz": 2972,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -31,
+      -94
+     ],
+     "key": "fa68ac062f890187",
+     "src": "media/world/jolene/patchg/h_m31_m94.3c81c29b.bin",
+     "raw": 20982,
+     "gz": 4810,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -31,
+      -93
+     ],
+     "key": "0dd7cdf0cf22b898",
+     "src": "media/world/jolene/patchg/h_m31_m93.30d9d533.bin",
+     "raw": 20982,
+     "gz": 9967,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -31,
+      -73
+     ],
+     "key": "4644d88735afc079",
+     "src": "media/world/jolene/patchg/h_m31_m73.82eb340d.bin",
+     "raw": 2342,
+     "gz": 813,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -31,
+      -72
+     ],
+     "key": "5adbccc29c83cc6b",
+     "src": "media/world/jolene/patchg/h_m31_m72.cfeeee39.bin",
+     "raw": 9332,
+     "gz": 3419,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -31,
+      -70
+     ],
+     "key": "d1579e929718b482",
+     "src": "media/world/jolene/patchg/h_m31_m70.714768b0.bin",
+     "raw": 7002,
+     "gz": 3021,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -30,
+      -94
+     ],
+     "key": "f9278201b5ee9cb4",
+     "src": "media/world/jolene/patchg/h_m30_m94.10d49fd2.bin",
+     "raw": 27972,
+     "gz": 5045,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -30,
+      -93
+     ],
+     "key": "e340ac9e5871ab35",
+     "src": "media/world/jolene/patchg/h_m30_m93.eb37914a.bin",
+     "raw": 18652,
+     "gz": 7988,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -30,
+      -69
+     ],
+     "key": "8d1dcc19b1d18ad3",
+     "src": "media/world/jolene/patchg/h_m30_m69.6d46d185.bin",
+     "raw": 7002,
+     "gz": 2944,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -30,
+      -68
+     ],
+     "key": "f2d1bdbb698ffa91",
+     "src": "media/world/jolene/patchg/h_m30_m68.5a6aad87.bin",
+     "raw": 9332,
+     "gz": 4503,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -30,
+      -67
+     ],
+     "key": "1386e5f523d0b56a",
+     "src": "media/world/jolene/patchg/h_m30_m67.6713ab5f.bin",
+     "raw": 4672,
+     "gz": 2191,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -29,
+      -93
+     ],
+     "key": "1fd121678a37d8ad",
+     "src": "media/world/jolene/patchg/h_m29_m93.6a843f86.bin",
+     "raw": 18652,
+     "gz": 7025,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -29,
+      -67
+     ],
+     "key": "170fddb105de9006",
+     "src": "media/world/jolene/patchg/h_m29_m67.6f8e9dd9.bin",
+     "raw": 4672,
+     "gz": 1975,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -29,
+      -66
+     ],
+     "key": "73d82f8da41808a1",
+     "src": "media/world/jolene/patchg/h_m29_m66.cac1e2c6.bin",
+     "raw": 2342,
+     "gz": 853,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -28,
+      -93
+     ],
+     "key": "0a3f75663c31c5bf",
+     "src": "media/world/jolene/patchg/h_m28_m93.18d2f2aa.bin",
+     "raw": 4672,
+     "gz": 2042,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -28,
+      -66
+     ],
+     "key": "192ce4ec004eb21c",
+     "src": "media/world/jolene/patchg/h_m28_m66.a8ddebf1.bin",
+     "raw": 9332,
+     "gz": 3515,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -28,
+      -52
+     ],
+     "key": "e3323c388334ebc5",
+     "src": "media/world/jolene/patchg/h_m28_m52.1ac051e4.bin",
+     "raw": 9332,
+     "gz": 2752,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -27,
+      -91
+     ],
+     "key": "cd04b8bbb7a3111c",
+     "src": "media/world/jolene/patchg/h_m27_m91.2f9e6b6a.bin",
+     "raw": 4672,
+     "gz": 2296,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -27,
+      -66
+     ],
+     "key": "6ae960ddb002566a",
+     "src": "media/world/jolene/patchg/h_m27_m66.60d8c168.bin",
+     "raw": 7002,
+     "gz": 2498,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -27,
+      -65
+     ],
+     "key": "669bed51b5e0e3ff",
+     "src": "media/world/jolene/patchg/h_m27_m65.9e719027.bin",
+     "raw": 11662,
+     "gz": 4242,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -27,
+      -52
+     ],
+     "key": "878f53d44139a84d",
+     "src": "media/world/jolene/patchg/h_m27_m52.b5dde6a0.bin",
+     "raw": 27972,
+     "gz": 9581,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -26,
+      -91
+     ],
+     "key": "19ecd73571c2f9f3",
+     "src": "media/world/jolene/patchg/h_m26_m91.db7c3885.bin",
+     "raw": 4672,
+     "gz": 2064,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -26,
+      -65
+     ],
+     "key": "03bb3147160022da",
+     "src": "media/world/jolene/patchg/h_m26_m65.e6616e4b.bin",
+     "raw": 23312,
+     "gz": 7947,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -26,
+      -64
+     ],
+     "key": "865516528d45157d",
+     "src": "media/world/jolene/patchg/h_m26_m64.f3b2a81e.bin",
+     "raw": 9332,
+     "gz": 3535,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -26,
+      -52
+     ],
+     "key": "b493b5302d6cf203",
+     "src": "media/world/jolene/patchg/h_m26_m52.5ca0a097.bin",
+     "raw": 18652,
+     "gz": 7834,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -25,
+      -91
+     ],
+     "key": "54e30f1d009a345b",
+     "src": "media/world/jolene/patchg/h_m25_m91.6b4aee59.bin",
+     "raw": 2342,
+     "gz": 1064,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -25,
+      -65
+     ],
+     "key": "9959a14960894b13",
+     "src": "media/world/jolene/patchg/h_m25_m65.5e1d6917.bin",
+     "raw": 2342,
+     "gz": 878,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -25,
+      -64
+     ],
+     "key": "7a86cf353188c8c3",
+     "src": "media/world/jolene/patchg/h_m25_m64.b162cfb9.bin",
+     "raw": 30302,
+     "gz": 11458,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -25,
+      -63
+     ],
+     "key": "9b677bf09e7a3f7f",
+     "src": "media/world/jolene/patchg/h_m25_m63.7fa2f138.bin",
+     "raw": 13992,
+     "gz": 5046,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -25,
+      -52
+     ],
+     "key": "e623be4190ab6bb2",
+     "src": "media/world/jolene/patchg/h_m25_m52.00f8578f.bin",
+     "raw": 13992,
+     "gz": 5844,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -90
+     ],
+     "key": "57f9b5f46bc24abc",
+     "src": "media/world/jolene/patchg/h_m24_m90.b60f700a.bin",
+     "raw": 7002,
+     "gz": 2890,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -64
+     ],
+     "key": "0860b987d7a2ac61",
+     "src": "media/world/jolene/patchg/h_m24_m64.d642403d.bin",
+     "raw": 16322,
+     "gz": 6081,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -63
+     ],
+     "key": "a3f0a5e6e56b1f29",
+     "src": "media/world/jolene/patchg/h_m24_m63.ffb2166e.bin",
+     "raw": 23312,
+     "gz": 9965,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -62
+     ],
+     "key": "14831f2955d6bb08",
+     "src": "media/world/jolene/patchg/h_m24_m62.bd2d9b9b.bin",
+     "raw": 9332,
+     "gz": 4800,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -61
+     ],
+     "key": "d34d7439ebcefc66",
+     "src": "media/world/jolene/patchg/h_m24_m61.8838e3a2.bin",
+     "raw": 7002,
+     "gz": 3256,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -53
+     ],
+     "key": "a460bfe088189c9f",
+     "src": "media/world/jolene/patchg/h_m24_m53.d208289f.bin",
+     "raw": 2342,
+     "gz": 1118,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -24,
+      -52
+     ],
+     "key": "1fc71f3a06db5a61",
+     "src": "media/world/jolene/patchg/h_m24_m52.0fc4dadd.bin",
+     "raw": 16322,
+     "gz": 7453,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -90
+     ],
+     "key": "8ab53092158e9f91",
+     "src": "media/world/jolene/patchg/h_m23_m90.acbe08c3.bin",
+     "raw": 2342,
+     "gz": 1033,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -63
+     ],
+     "key": "0edd41ccb3149721",
+     "src": "media/world/jolene/patchg/h_m23_m63.4b5876bb.bin",
+     "raw": 20982,
+     "gz": 7823,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -60
+     ],
+     "key": "5d330de42d97f027",
+     "src": "media/world/jolene/patchg/h_m23_m60.b801eca1.bin",
+     "raw": 4672,
+     "gz": 2329,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -59
+     ],
+     "key": "38557cd9a16b06e5",
+     "src": "media/world/jolene/patchg/h_m23_m59.6a85312a.bin",
+     "raw": 4672,
+     "gz": 2532,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -53
+     ],
+     "key": "f5c2dd2de79976fb",
+     "src": "media/world/jolene/patchg/h_m23_m53.3acfb5f1.bin",
+     "raw": 13992,
+     "gz": 6216,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -52
+     ],
+     "key": "4c8c22c190bf00ac",
+     "src": "media/world/jolene/patchg/h_m23_m52.d1ce6dd0.bin",
+     "raw": 37292,
+     "gz": 13441,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -23,
+      -51
+     ],
+     "key": "724c0a4dae4b9f51",
+     "src": "media/world/jolene/patchg/h_m23_m51.266d631a.bin",
+     "raw": 9332,
+     "gz": 4293,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -90
+     ],
+     "key": "4a6dceea7bb9de6d",
+     "src": "media/world/jolene/patchg/h_m22_m90.618459e7.bin",
+     "raw": 4672,
+     "gz": 2019,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -87
+     ],
+     "key": "31fd35cbe7efca03",
+     "src": "media/world/jolene/patchg/h_m22_m87.b644cf17.bin",
+     "raw": 4672,
+     "gz": 2679,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -86
+     ],
+     "key": "ae459ee5343a3556",
+     "src": "media/world/jolene/patchg/h_m22_m86.db10c799.bin",
+     "raw": 2342,
+     "gz": 1355,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -63
+     ],
+     "key": "5f7308ab5143efea",
+     "src": "media/world/jolene/patchg/h_m22_m63.9b4b6dae.bin",
+     "raw": 2342,
+     "gz": 1038,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -62
+     ],
+     "key": "396d991570ef58f0",
+     "src": "media/world/jolene/patchg/h_m22_m62.963aef8c.bin",
+     "raw": 7002,
+     "gz": 2866,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -59
+     ],
+     "key": "e7c7199a86f35aba",
+     "src": "media/world/jolene/patchg/h_m22_m59.f6a17c36.bin",
+     "raw": 4672,
+     "gz": 2100,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -58
+     ],
+     "key": "c3e7ebefab2ede0a",
+     "src": "media/world/jolene/patchg/h_m22_m58.6e30bede.bin",
+     "raw": 4672,
+     "gz": 2131,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -53
+     ],
+     "key": "786cb651ec4102fd",
+     "src": "media/world/jolene/patchg/h_m22_m53.6dc0d188.bin",
+     "raw": 25642,
+     "gz": 9676,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -52
+     ],
+     "key": "ea8e9173b8650cbe",
+     "src": "media/world/jolene/patchg/h_m22_m52.e823cd18.bin",
+     "raw": 37292,
+     "gz": 12604,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -22,
+      -51
+     ],
+     "key": "1b4f6237181201e7",
+     "src": "media/world/jolene/patchg/h_m22_m51.245b4384.bin",
+     "raw": 2342,
+     "gz": 972,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -90
+     ],
+     "key": "14a33bdcd4507b2e",
+     "src": "media/world/jolene/patchg/h_m21_m90.f5a1f218.bin",
+     "raw": 4672,
+     "gz": 1751,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -87
+     ],
+     "key": "c41e332de7b57507",
+     "src": "media/world/jolene/patchg/h_m21_m87.240e0b5c.bin",
+     "raw": 2342,
+     "gz": 951,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -62
+     ],
+     "key": "15227474d5ff802f",
+     "src": "media/world/jolene/patchg/h_m21_m62.58d38fe2.bin",
+     "raw": 4672,
+     "gz": 1812,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -58
+     ],
+     "key": "96d558db72a9394f",
+     "src": "media/world/jolene/patchg/h_m21_m58.9f7cd8ba.bin",
+     "raw": 7002,
+     "gz": 2836,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -53
+     ],
+     "key": "4296fabd38a42069",
+     "src": "media/world/jolene/patchg/h_m21_m53.734dab45.bin",
+     "raw": 34962,
+     "gz": 11668,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -21,
+      -52
+     ],
+     "key": "50f859d039db63df",
+     "src": "media/world/jolene/patchg/h_m21_m52.ec08e4c3.bin",
+     "raw": 30302,
+     "gz": 11348,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -90
+     ],
+     "key": "38ad4cdd46bea3c2",
+     "src": "media/world/jolene/patchg/h_m20_m90.6a0899a3.bin",
+     "raw": 4672,
+     "gz": 1546,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -87
+     ],
+     "key": "e4fd912e1ba5c031",
+     "src": "media/world/jolene/patchg/h_m20_m87.6d14c2b2.bin",
+     "raw": 7002,
+     "gz": 3114,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -62
+     ],
+     "key": "ea0333c80f60e980",
+     "src": "media/world/jolene/patchg/h_m20_m62.0238f26d.bin",
+     "raw": 9332,
+     "gz": 3896,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -61
+     ],
+     "key": "66aa6b13be05215d",
+     "src": "media/world/jolene/patchg/h_m20_m61.af948869.bin",
+     "raw": 20982,
+     "gz": 8223,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -58
+     ],
+     "key": "72ace7b28bb12935",
+     "src": "media/world/jolene/patchg/h_m20_m58.2d694353.bin",
+     "raw": 2342,
+     "gz": 1272,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -57
+     ],
+     "key": "35f5da5e14716405",
+     "src": "media/world/jolene/patchg/h_m20_m57.a53ddb0e.bin",
+     "raw": 4672,
+     "gz": 2320,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -55
+     ],
+     "key": "30202212f2629cbd",
+     "src": "media/world/jolene/patchg/h_m20_m55.0b767a6d.bin",
+     "raw": 7002,
+     "gz": 1950,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -54
+     ],
+     "key": "888a171ace3bae2d",
+     "src": "media/world/jolene/patchg/h_m20_m54.1aa1d897.bin",
+     "raw": 13992,
+     "gz": 6670,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -53
+     ],
+     "key": "1901c7f3a10a8e2d",
+     "src": "media/world/jolene/patchg/h_m20_m53.ebb301dc.bin",
+     "raw": 37292,
+     "gz": 12242,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -20,
+      -52
+     ],
+     "key": "d1c5589e5bba7b4f",
+     "src": "media/world/jolene/patchg/h_m20_m52.0a884569.bin",
+     "raw": 18652,
+     "gz": 7217,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -92
+     ],
+     "key": "bc8958d95a1953d8",
+     "src": "media/world/jolene/patchg/h_m19_m92.90843d70.bin",
+     "raw": 2342,
+     "gz": 901,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -91
+     ],
+     "key": "d6d2e53be909a38e",
+     "src": "media/world/jolene/patchg/h_m19_m91.7efec481.bin",
+     "raw": 27972,
+     "gz": 9116,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -89
+     ],
+     "key": "bcf73201bcb0ed5d",
+     "src": "media/world/jolene/patchg/h_m19_m89.154c6efb.bin",
+     "raw": 2342,
+     "gz": 813,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -87
+     ],
+     "key": "900154b262626a4e",
+     "src": "media/world/jolene/patchg/h_m19_m87.caee41ea.bin",
+     "raw": 11662,
+     "gz": 5571,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -61
+     ],
+     "key": "fab1ae709f401724",
+     "src": "media/world/jolene/patchg/h_m19_m61.46463e0a.bin",
+     "raw": 27972,
+     "gz": 9619,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -57
+     ],
+     "key": "1ae8593632641bfb",
+     "src": "media/world/jolene/patchg/h_m19_m57.eca2dcba.bin",
+     "raw": 9332,
+     "gz": 3752,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -55
+     ],
+     "key": "79c1217233f6bd43",
+     "src": "media/world/jolene/patchg/h_m19_m55.eae4d1a3.bin",
+     "raw": 20982,
+     "gz": 3949,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -54
+     ],
+     "key": "91e4737bb1889ae9",
+     "src": "media/world/jolene/patchg/h_m19_m54.9e261e45.bin",
+     "raw": 27972,
+     "gz": 11999,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -53
+     ],
+     "key": "116a335986b74cd8",
+     "src": "media/world/jolene/patchg/h_m19_m53.7298788f.bin",
+     "raw": 37292,
+     "gz": 11976,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -19,
+      -52
+     ],
+     "key": "75a4781733220302",
+     "src": "media/world/jolene/patchg/h_m19_m52.33182d44.bin",
+     "raw": 9332,
+     "gz": 3820,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -92
+     ],
+     "key": "e7abbe8ebb536462",
+     "src": "media/world/jolene/patchg/h_m18_m92.569b9d38.bin",
+     "raw": 9332,
+     "gz": 3074,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -91
+     ],
+     "key": "665a4891051e85d8",
+     "src": "media/world/jolene/patchg/h_m18_m91.e491cce5.bin",
+     "raw": 37292,
+     "gz": 14082,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -90
+     ],
+     "key": "61050db3ba71d8cc",
+     "src": "media/world/jolene/patchg/h_m18_m90.06f3cb35.bin",
+     "raw": 2342,
+     "gz": 1066,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -89
+     ],
+     "key": "29f109c9f32752e0",
+     "src": "media/world/jolene/patchg/h_m18_m89.17dd92c0.bin",
+     "raw": 4672,
+     "gz": 1617,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -87
+     ],
+     "key": "0957bf36dec446e3",
+     "src": "media/world/jolene/patchg/h_m18_m87.99242f8a.bin",
+     "raw": 25642,
+     "gz": 8969,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -61
+     ],
+     "key": "34669730d3c4dd21",
+     "src": "media/world/jolene/patchg/h_m18_m61.a883c3b3.bin",
+     "raw": 27972,
+     "gz": 9403,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -57
+     ],
+     "key": "5e423b087eca3a42",
+     "src": "media/world/jolene/patchg/h_m18_m57.8bad0958.bin",
+     "raw": 7002,
+     "gz": 3357,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -54
+     ],
+     "key": "a6a6b21975c55a67",
+     "src": "media/world/jolene/patchg/h_m18_m54.dd2667ec.bin",
+     "raw": 25642,
+     "gz": 9610,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -53
+     ],
+     "key": "aa6adc6ed9ef6192",
+     "src": "media/world/jolene/patchg/h_m18_m53.37175b43.bin",
+     "raw": 37292,
+     "gz": 12436,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -33
+     ],
+     "key": "ae9edf8361445517",
+     "src": "media/world/jolene/patchg/h_m18_m33.20749918.bin",
+     "raw": 4672,
+     "gz": 645,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -32
+     ],
+     "key": "e8a529a6c58d6029",
+     "src": "media/world/jolene/patchg/h_m18_m32.fe14ab61.bin",
+     "raw": 16322,
+     "gz": 6132,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -31
+     ],
+     "key": "a698915db4707210",
+     "src": "media/world/jolene/patchg/h_m18_m31.a72bd92d.bin",
+     "raw": 13992,
+     "gz": 6534,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -18,
+      -30
+     ],
+     "key": "9cf3af60ea386dc1",
+     "src": "media/world/jolene/patchg/h_m18_m30.0f8ab23d.bin",
+     "raw": 2342,
+     "gz": 1332,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -93
+     ],
+     "key": "e0363c5a8b9a6e80",
+     "src": "media/world/jolene/patchg/h_m17_m93.81b636fb.bin",
+     "raw": 13992,
+     "gz": 4242,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -92
+     ],
+     "key": "0d3968585fc68c74",
+     "src": "media/world/jolene/patchg/h_m17_m92.d9754df4.bin",
+     "raw": 18652,
+     "gz": 6403,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -91
+     ],
+     "key": "4a6cc05268c412df",
+     "src": "media/world/jolene/patchg/h_m17_m91.5b00885f.bin",
+     "raw": 20982,
+     "gz": 7750,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -90
+     ],
+     "key": "f91305f1c0693b9c",
+     "src": "media/world/jolene/patchg/h_m17_m90.46361b34.bin",
+     "raw": 9332,
+     "gz": 3616,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -89
+     ],
+     "key": "b224df312fde431a",
+     "src": "media/world/jolene/patchg/h_m17_m89.39a4682f.bin",
+     "raw": 4672,
+     "gz": 1664,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -87
+     ],
+     "key": "0e9a3d570e95bdf6",
+     "src": "media/world/jolene/patchg/h_m17_m87.558f994d.bin",
+     "raw": 27972,
+     "gz": 8512,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -61
+     ],
+     "key": "001f64363dea8093",
+     "src": "media/world/jolene/patchg/h_m17_m61.0565e66a.bin",
+     "raw": 2342,
+     "gz": 1011,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -60
+     ],
+     "key": "9b0fc203c4625f33",
+     "src": "media/world/jolene/patchg/h_m17_m60.ef0621e5.bin",
+     "raw": 4672,
+     "gz": 2117,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -54
+     ],
+     "key": "0f83176253566e48",
+     "src": "media/world/jolene/patchg/h_m17_m54.1bb44f9a.bin",
+     "raw": 34962,
+     "gz": 12498,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -53
+     ],
+     "key": "c1535695212ce1fb",
+     "src": "media/world/jolene/patchg/h_m17_m53.99e871b8.bin",
+     "raw": 27972,
+     "gz": 9904,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -36
+     ],
+     "key": "77937eb2b5a9b5f4",
+     "src": "media/world/jolene/patchg/h_m17_m36.5a259529.bin",
+     "raw": 2342,
+     "gz": 332,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -35
+     ],
+     "key": "6dc43907936d21fa",
+     "src": "media/world/jolene/patchg/h_m17_m35.5b2275ed.bin",
+     "raw": 16322,
+     "gz": 2540,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -34
+     ],
+     "key": "8d238e8f0a96d1d6",
+     "src": "media/world/jolene/patchg/h_m17_m34.ddcecd07.bin",
+     "raw": 23312,
+     "gz": 5418,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -33
+     ],
+     "key": "a999e2b815f5a09f",
+     "src": "media/world/jolene/patchg/h_m17_m33.26771772.bin",
+     "raw": 37292,
+     "gz": 12941,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -32
+     ],
+     "key": "de1632dca09df301",
+     "src": "media/world/jolene/patchg/h_m17_m32.adf874c6.bin",
+     "raw": 27972,
+     "gz": 10142,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -31
+     ],
+     "key": "6d47857e86fd05f1",
+     "src": "media/world/jolene/patchg/h_m17_m31.d95bbf54.bin",
+     "raw": 7002,
+     "gz": 2349,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -30
+     ],
+     "key": "f5d1bbd38c3b64df",
+     "src": "media/world/jolene/patchg/h_m17_m30.5606a667.bin",
+     "raw": 16322,
+     "gz": 7538,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -29
+     ],
+     "key": "d73432a0ca42471a",
+     "src": "media/world/jolene/patchg/h_m17_m29.38cb3397.bin",
+     "raw": 27972,
+     "gz": 12424,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -17,
+      -28
+     ],
+     "key": "7af308bbe532a010",
+     "src": "media/world/jolene/patchg/h_m17_m28.acbbba90.bin",
+     "raw": 13992,
+     "gz": 5201,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -93
+     ],
+     "key": "42861fec9fdaaa29",
+     "src": "media/world/jolene/patchg/h_m16_m93.ddc613fa.bin",
+     "raw": 32632,
+     "gz": 9016,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -92
+     ],
+     "key": "1d0837857a7ca8ae",
+     "src": "media/world/jolene/patchg/h_m16_m92.cb663ee3.bin",
+     "raw": 9332,
+     "gz": 2810,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -90
+     ],
+     "key": "74a0700adc630976",
+     "src": "media/world/jolene/patchg/h_m16_m90.093776d7.bin",
+     "raw": 7002,
+     "gz": 2502,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -89
+     ],
+     "key": "8559b4c06a55c61e",
+     "src": "media/world/jolene/patchg/h_m16_m89.ac970c0e.bin",
+     "raw": 2342,
+     "gz": 884,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -87
+     ],
+     "key": "4d45e2acd8936de6",
+     "src": "media/world/jolene/patchg/h_m16_m87.24ebeb2c.bin",
+     "raw": 27972,
+     "gz": 9022,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -64
+     ],
+     "key": "7fd943a643e36a8a",
+     "src": "media/world/jolene/patchg/h_m16_m64.efb37d25.bin",
+     "raw": 4672,
+     "gz": 1918,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -63
+     ],
+     "key": "7f29337b8f69f90b",
+     "src": "media/world/jolene/patchg/h_m16_m63.f15b06e6.bin",
+     "raw": 18652,
+     "gz": 6372,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -62
+     ],
+     "key": "7bdea5faec5b2f46",
+     "src": "media/world/jolene/patchg/h_m16_m62.04b133bf.bin",
+     "raw": 18652,
+     "gz": 7783,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -61
+     ],
+     "key": "73298659a2c8987f",
+     "src": "media/world/jolene/patchg/h_m16_m61.0c32cbf0.bin",
+     "raw": 18652,
+     "gz": 7178,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -60
+     ],
+     "key": "2528bb545e1d72c4",
+     "src": "media/world/jolene/patchg/h_m16_m60.7f0c7ff8.bin",
+     "raw": 2342,
+     "gz": 967,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -57
+     ],
+     "key": "43630380df6c23c1",
+     "src": "media/world/jolene/patchg/h_m16_m57.fcd170d1.bin",
+     "raw": 4672,
+     "gz": 2298,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -54
+     ],
+     "key": "842db37bd83ee49b",
+     "src": "media/world/jolene/patchg/h_m16_m54.92f17134.bin",
+     "raw": 23312,
+     "gz": 9281,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -53
+     ],
+     "key": "fc7db205bd7a5505",
+     "src": "media/world/jolene/patchg/h_m16_m53.945b6edb.bin",
+     "raw": 13992,
+     "gz": 5986,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -36
+     ],
+     "key": "c976354fa367e670",
+     "src": "media/world/jolene/patchg/h_m16_m36.7ecf5b96.bin",
+     "raw": 9332,
+     "gz": 1226,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -35
+     ],
+     "key": "9b16deaac31394cf",
+     "src": "media/world/jolene/patchg/h_m16_m35.c0893a24.bin",
+     "raw": 37292,
+     "gz": 10124,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -34
+     ],
+     "key": "611972cd6b59e773",
+     "src": "media/world/jolene/patchg/h_m16_m34.797328c6.bin",
+     "raw": 37292,
+     "gz": 13466,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -33
+     ],
+     "key": "8ab64112d3be16de",
+     "src": "media/world/jolene/patchg/h_m16_m33.f3349a74.bin",
+     "raw": 37292,
+     "gz": 13516,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -32
+     ],
+     "key": "49ff34418bee0235",
+     "src": "media/world/jolene/patchg/h_m16_m32.64c507dc.bin",
+     "raw": 37292,
+     "gz": 11024,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -29
+     ],
+     "key": "0a2b96076526695b",
+     "src": "media/world/jolene/patchg/h_m16_m29.22f489b9.bin",
+     "raw": 13992,
+     "gz": 4536,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -16,
+      -28
+     ],
+     "key": "0e054110c987e223",
+     "src": "media/world/jolene/patchg/h_m16_m28.b9e86322.bin",
+     "raw": 4672,
+     "gz": 1904,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -94
+     ],
+     "key": "f5796973338b7724",
+     "src": "media/world/jolene/patchg/h_m15_m94.8996684e.bin",
+     "raw": 2342,
+     "gz": 975,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -93
+     ],
+     "key": "5b0c349c9294d9e4",
+     "src": "media/world/jolene/patchg/h_m15_m93.61dfd7d6.bin",
+     "raw": 37292,
+     "gz": 9272,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -90
+     ],
+     "key": "da576aba266a6b33",
+     "src": "media/world/jolene/patchg/h_m15_m90.106d382d.bin",
+     "raw": 2342,
+     "gz": 1051,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -89
+     ],
+     "key": "c2fb876f64e9d596",
+     "src": "media/world/jolene/patchg/h_m15_m89.3da2a990.bin",
+     "raw": 2342,
+     "gz": 972,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -88
+     ],
+     "key": "4eefd82ba531651c",
+     "src": "media/world/jolene/patchg/h_m15_m88.732624ed.bin",
+     "raw": 7002,
+     "gz": 2635,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -87
+     ],
+     "key": "e8c864d7b0fd7f87",
+     "src": "media/world/jolene/patchg/h_m15_m87.54cf16b9.bin",
+     "raw": 16322,
+     "gz": 5451,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -64
+     ],
+     "key": "f5acaa16876a7250",
+     "src": "media/world/jolene/patchg/h_m15_m64.18f9c5ea.bin",
+     "raw": 2342,
+     "gz": 955,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -63
+     ],
+     "key": "8ebef9cecdbba1df",
+     "src": "media/world/jolene/patchg/h_m15_m63.78a173d7.bin",
+     "raw": 9332,
+     "gz": 3046,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -62
+     ],
+     "key": "e90d397b762e7a47",
+     "src": "media/world/jolene/patchg/h_m15_m62.2e044137.bin",
+     "raw": 9332,
+     "gz": 2712,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -61
+     ],
+     "key": "815cef2a41cca1ec",
+     "src": "media/world/jolene/patchg/h_m15_m61.bcc9ab99.bin",
+     "raw": 4672,
+     "gz": 1516,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -57
+     ],
+     "key": "c5453c17547e23ba",
+     "src": "media/world/jolene/patchg/h_m15_m57.7a56a330.bin",
+     "raw": 9332,
+     "gz": 3751,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -55
+     ],
+     "key": "717ab664988e3421",
+     "src": "media/world/jolene/patchg/h_m15_m55.5ec567de.bin",
+     "raw": 4672,
+     "gz": 1613,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -54
+     ],
+     "key": "a5f36bdd8f43de97",
+     "src": "media/world/jolene/patchg/h_m15_m54.b59ff44c.bin",
+     "raw": 23312,
+     "gz": 11094,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -53
+     ],
+     "key": "21467dbb9d7aff60",
+     "src": "media/world/jolene/patchg/h_m15_m53.f9dc51fa.bin",
+     "raw": 4672,
+     "gz": 1957,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -36
+     ],
+     "key": "894698dfe6bc78b7",
+     "src": "media/world/jolene/patchg/h_m15_m36.43657113.bin",
+     "raw": 25642,
+     "gz": 3237,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -35
+     ],
+     "key": "ba7bfbca4d7e0cbe",
+     "src": "media/world/jolene/patchg/h_m15_m35.b0ce39fe.bin",
+     "raw": 37292,
+     "gz": 12122,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -34
+     ],
+     "key": "de4482da06145384",
+     "src": "media/world/jolene/patchg/h_m15_m34.4bc50934.bin",
+     "raw": 37292,
+     "gz": 12472,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -33
+     ],
+     "key": "9ff948ee3d96c56e",
+     "src": "media/world/jolene/patchg/h_m15_m33.5d9b7d15.bin",
+     "raw": 37292,
+     "gz": 10872,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -32
+     ],
+     "key": "743467ecb3868433",
+     "src": "media/world/jolene/patchg/h_m15_m32.1436d569.bin",
+     "raw": 37292,
+     "gz": 10291,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -15,
+      -31
+     ],
+     "key": "a1baab369c47e20d",
+     "src": "media/world/jolene/patchg/h_m15_m31.c8be592e.bin",
+     "raw": 4672,
+     "gz": 1447,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -94
+     ],
+     "key": "3e385e1127de739d",
+     "src": "media/world/jolene/patchg/h_m14_m94.90502d38.bin",
+     "raw": 11662,
+     "gz": 3819,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -93
+     ],
+     "key": "666973c8d7a46a58",
+     "src": "media/world/jolene/patchg/h_m14_m93.73d1ce5e.bin",
+     "raw": 30302,
+     "gz": 7996,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -90
+     ],
+     "key": "2d8c71f7de567183",
+     "src": "media/world/jolene/patchg/h_m14_m90.c816a1a3.bin",
+     "raw": 2342,
+     "gz": 1194,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -89
+     ],
+     "key": "a2f798d1fa7c4918",
+     "src": "media/world/jolene/patchg/h_m14_m89.7f02b7cc.bin",
+     "raw": 13992,
+     "gz": 6045,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -88
+     ],
+     "key": "31fa9d3bc8c027f2",
+     "src": "media/world/jolene/patchg/h_m14_m88.c6800791.bin",
+     "raw": 20982,
+     "gz": 6371,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -87
+     ],
+     "key": "467995e04cbeb553",
+     "src": "media/world/jolene/patchg/h_m14_m87.da83bfe0.bin",
+     "raw": 13992,
+     "gz": 4292,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -86
+     ],
+     "key": "4baec05c39a55760",
+     "src": "media/world/jolene/patchg/h_m14_m86.6a094803.bin",
+     "raw": 7002,
+     "gz": 2516,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -77
+     ],
+     "key": "0206a5a93f47b7af",
+     "src": "media/world/jolene/patchg/h_m14_m77.fc222264.bin",
+     "raw": 4672,
+     "gz": 2080,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -76
+     ],
+     "key": "5ebd7edb3cecd9e6",
+     "src": "media/world/jolene/patchg/h_m14_m76.40cf0850.bin",
+     "raw": 2342,
+     "gz": 1021,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -57
+     ],
+     "key": "d3e3d6b5dbbd72f3",
+     "src": "media/world/jolene/patchg/h_m14_m57.29764e42.bin",
+     "raw": 20982,
+     "gz": 7458,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -56
+     ],
+     "key": "4b046f028bb610b2",
+     "src": "media/world/jolene/patchg/h_m14_m56.75df8537.bin",
+     "raw": 18652,
+     "gz": 7139,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -55
+     ],
+     "key": "99d1fa88dac1e0a6",
+     "src": "media/world/jolene/patchg/h_m14_m55.732a9ab1.bin",
+     "raw": 34962,
+     "gz": 12675,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -54
+     ],
+     "key": "16a16ae51fd28579",
+     "src": "media/world/jolene/patchg/h_m14_m54.ca98e8cf.bin",
+     "raw": 16322,
+     "gz": 6286,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -53
+     ],
+     "key": "ced8bb95bd134a0e",
+     "src": "media/world/jolene/patchg/h_m14_m53.612a4ba9.bin",
+     "raw": 9332,
+     "gz": 3867,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -52
+     ],
+     "key": "c12bf454dd960c13",
+     "src": "media/world/jolene/patchg/h_m14_m52.10702c27.bin",
+     "raw": 9332,
+     "gz": 4262,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -51
+     ],
+     "key": "db5ab9bade7fca56",
+     "src": "media/world/jolene/patchg/h_m14_m51.ace94ebb.bin",
+     "raw": 4672,
+     "gz": 2392,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -36
+     ],
+     "key": "04b5bf231931c534",
+     "src": "media/world/jolene/patchg/h_m14_m36.699fca72.bin",
+     "raw": 37292,
+     "gz": 9199,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -35
+     ],
+     "key": "53f139496b50e6cc",
+     "src": "media/world/jolene/patchg/h_m14_m35.1f261287.bin",
+     "raw": 37292,
+     "gz": 13614,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -34
+     ],
+     "key": "b6ef2a560f2050aa",
+     "src": "media/world/jolene/patchg/h_m14_m34.28b38543.bin",
+     "raw": 37292,
+     "gz": 14199,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -33
+     ],
+     "key": "1cfc7e76a491ad46",
+     "src": "media/world/jolene/patchg/h_m14_m33.9062b8b6.bin",
+     "raw": 37292,
+     "gz": 11444,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -32
+     ],
+     "key": "e2b6121e59e7ef0e",
+     "src": "media/world/jolene/patchg/h_m14_m32.e8e4b3ce.bin",
+     "raw": 16322,
+     "gz": 4722,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -14,
+      -31
+     ],
+     "key": "5c71f9708ce3da87",
+     "src": "media/world/jolene/patchg/h_m14_m31.9beaea6d.bin",
+     "raw": 4672,
+     "gz": 1407,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -94
+     ],
+     "key": "7b0e038957372898",
+     "src": "media/world/jolene/patchg/h_m13_m94.89a267ed.bin",
+     "raw": 18652,
+     "gz": 6242,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -93
+     ],
+     "key": "1f44c4580ffab061",
+     "src": "media/world/jolene/patchg/h_m13_m93.dad7eb8f.bin",
+     "raw": 23312,
+     "gz": 6364,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -89
+     ],
+     "key": "c625285bf7e33a73",
+     "src": "media/world/jolene/patchg/h_m13_m89.67b7d81f.bin",
+     "raw": 9332,
+     "gz": 4017,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -88
+     ],
+     "key": "b34596eea6b325d0",
+     "src": "media/world/jolene/patchg/h_m13_m88.10444c18.bin",
+     "raw": 13992,
+     "gz": 5070,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -87
+     ],
+     "key": "21ad25481a837ee4",
+     "src": "media/world/jolene/patchg/h_m13_m87.a6731814.bin",
+     "raw": 27972,
+     "gz": 9094,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -86
+     ],
+     "key": "b3e578693f7da795",
+     "src": "media/world/jolene/patchg/h_m13_m86.0c6d0fa8.bin",
+     "raw": 9332,
+     "gz": 2832,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -78
+     ],
+     "key": "4861d7f84adbb0d7",
+     "src": "media/world/jolene/patchg/h_m13_m78.109ff8ad.bin",
+     "raw": 7002,
+     "gz": 3219,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -76
+     ],
+     "key": "c3c5c52fb4b53890",
+     "src": "media/world/jolene/patchg/h_m13_m76.e5703d2b.bin",
+     "raw": 4672,
+     "gz": 1955,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -57
+     ],
+     "key": "57af1145fd03d079",
+     "src": "media/world/jolene/patchg/h_m13_m57.c76c5abf.bin",
+     "raw": 4672,
+     "gz": 1540,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -56
+     ],
+     "key": "b96b87e066b130f3",
+     "src": "media/world/jolene/patchg/h_m13_m56.907d706a.bin",
+     "raw": 18652,
+     "gz": 7959,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -55
+     ],
+     "key": "2e231552a1284ba6",
+     "src": "media/world/jolene/patchg/h_m13_m55.0c7336d9.bin",
+     "raw": 4672,
+     "gz": 1983,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -51
+     ],
+     "key": "90db21bbc2844d71",
+     "src": "media/world/jolene/patchg/h_m13_m51.1d2a2410.bin",
+     "raw": 2342,
+     "gz": 1227,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -50
+     ],
+     "key": "de87abad1c4afd59",
+     "src": "media/world/jolene/patchg/h_m13_m50.0df7a9c9.bin",
+     "raw": 7002,
+     "gz": 3386,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -36
+     ],
+     "key": "ba1eef3be3d89c94",
+     "src": "media/world/jolene/patchg/h_m13_m36.095c75b8.bin",
+     "raw": 30302,
+     "gz": 7994,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -35
+     ],
+     "key": "4bdc0bedba8fc267",
+     "src": "media/world/jolene/patchg/h_m13_m35.fb5ba404.bin",
+     "raw": 37292,
+     "gz": 14119,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -34
+     ],
+     "key": "e06082528a117f83",
+     "src": "media/world/jolene/patchg/h_m13_m34.7b0f20b7.bin",
+     "raw": 37292,
+     "gz": 13152,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -33
+     ],
+     "key": "95e8f79c7f2bdbc2",
+     "src": "media/world/jolene/patchg/h_m13_m33.ff7fd09c.bin",
+     "raw": 37292,
+     "gz": 13129,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -32
+     ],
+     "key": "7289a25fa0898869",
+     "src": "media/world/jolene/patchg/h_m13_m32.6f4942cf.bin",
+     "raw": 37292,
+     "gz": 12234,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -31
+     ],
+     "key": "1cd84e7de7b3c86b",
+     "src": "media/world/jolene/patchg/h_m13_m31.293c7042.bin",
+     "raw": 18652,
+     "gz": 5400,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -13,
+      -10
+     ],
+     "key": "1bf40bb9f8d633a5",
+     "src": "media/world/jolene/patchg/h_m13_m10.90fa075c.bin",
+     "raw": 4672,
+     "gz": 1646,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -94
+     ],
+     "key": "8332e1c5b66ada7c",
+     "src": "media/world/jolene/patchg/h_m12_m94.48b7cfe0.bin",
+     "raw": 27972,
+     "gz": 10070,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -93
+     ],
+     "key": "ffc04e9dbfe29258",
+     "src": "media/world/jolene/patchg/h_m12_m93.b7192de1.bin",
+     "raw": 11662,
+     "gz": 3371,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -88
+     ],
+     "key": "006ae0f45c928037",
+     "src": "media/world/jolene/patchg/h_m12_m88.cb1abd4d.bin",
+     "raw": 18652,
+     "gz": 6488,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -87
+     ],
+     "key": "c3e4c7d080011ba0",
+     "src": "media/world/jolene/patchg/h_m12_m87.3b2cc5ba.bin",
+     "raw": 16322,
+     "gz": 5168,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -86
+     ],
+     "key": "4d85e791f35196eb",
+     "src": "media/world/jolene/patchg/h_m12_m86.c44acdc4.bin",
+     "raw": 16322,
+     "gz": 4910,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -80
+     ],
+     "key": "f92808a7fb911483",
+     "src": "media/world/jolene/patchg/h_m12_m80.c6cf7db6.bin",
+     "raw": 2342,
+     "gz": 1298,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -76
+     ],
+     "key": "d5e11d2544ad6048",
+     "src": "media/world/jolene/patchg/h_m12_m76.d7ffbece.bin",
+     "raw": 7002,
+     "gz": 2713,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -50
+     ],
+     "key": "77385e57b838d0ff",
+     "src": "media/world/jolene/patchg/h_m12_m50.44b15ec1.bin",
+     "raw": 2342,
+     "gz": 1231,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -49
+     ],
+     "key": "ecbc2d9bcc708bd4",
+     "src": "media/world/jolene/patchg/h_m12_m49.af167db6.bin",
+     "raw": 7002,
+     "gz": 3063,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -36
+     ],
+     "key": "1788201ef0f906ec",
+     "src": "media/world/jolene/patchg/h_m12_m36.5d3b2441.bin",
+     "raw": 23312,
+     "gz": 3466,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -35
+     ],
+     "key": "fad35df0d5e5b272",
+     "src": "media/world/jolene/patchg/h_m12_m35.b5f36e25.bin",
+     "raw": 37292,
+     "gz": 11871,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -34
+     ],
+     "key": "3ee0d64ac9a315a6",
+     "src": "media/world/jolene/patchg/h_m12_m34.884b294b.bin",
+     "raw": 37292,
+     "gz": 12926,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -33
+     ],
+     "key": "13760d5e5256c589",
+     "src": "media/world/jolene/patchg/h_m12_m33.e688e6c1.bin",
+     "raw": 37292,
+     "gz": 11439,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -32
+     ],
+     "key": "55aef0181e9f3d1d",
+     "src": "media/world/jolene/patchg/h_m12_m32.c2df28fd.bin",
+     "raw": 32632,
+     "gz": 10712,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -31
+     ],
+     "key": "d875ab170b505681",
+     "src": "media/world/jolene/patchg/h_m12_m31.344887ea.bin",
+     "raw": 32632,
+     "gz": 10862,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -12
+     ],
+     "key": "2db2356ed3150b3c",
+     "src": "media/world/jolene/patchg/h_m12_m12.841f2022.bin",
+     "raw": 2342,
+     "gz": 328,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -11
+     ],
+     "key": "a396d9627d0ddb52",
+     "src": "media/world/jolene/patchg/h_m12_m11.9254e731.bin",
+     "raw": 7002,
+     "gz": 1215,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -12,
+      -9
+     ],
+     "key": "cab34a3d90b23f3c",
+     "src": "media/world/jolene/patchg/h_m12_m9.a539950b.bin",
+     "raw": 13992,
+     "gz": 4345,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -94
+     ],
+     "key": "c179ab586340b907",
+     "src": "media/world/jolene/patchg/h_m11_m94.a8b1cdea.bin",
+     "raw": 9332,
+     "gz": 4175,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -85
+     ],
+     "key": "059cca2d1c4baf67",
+     "src": "media/world/jolene/patchg/h_m11_m85.1df234d1.bin",
+     "raw": 2342,
+     "gz": 1030,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -84
+     ],
+     "key": "1b780a1bf78cc4cc",
+     "src": "media/world/jolene/patchg/h_m11_m84.f4d19e47.bin",
+     "raw": 7002,
+     "gz": 3194,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -83
+     ],
+     "key": "90161c40b7435f9e",
+     "src": "media/world/jolene/patchg/h_m11_m83.6975e80f.bin",
+     "raw": 4672,
+     "gz": 2673,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -82
+     ],
+     "key": "286bc11e1533cbce",
+     "src": "media/world/jolene/patchg/h_m11_m82.d1aab976.bin",
+     "raw": 4672,
+     "gz": 2684,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -81
+     ],
+     "key": "4bf0db045c233d05",
+     "src": "media/world/jolene/patchg/h_m11_m81.18eabffd.bin",
+     "raw": 2342,
+     "gz": 1344,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -80
+     ],
+     "key": "9f3706dc98973aa5",
+     "src": "media/world/jolene/patchg/h_m11_m80.f8cb82a7.bin",
+     "raw": 2342,
+     "gz": 1327,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -49
+     ],
+     "key": "995a6e76c1c91c12",
+     "src": "media/world/jolene/patchg/h_m11_m49.2bdba102.bin",
+     "raw": 4672,
+     "gz": 2336,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -48
+     ],
+     "key": "1d87e71b54cfe3d9",
+     "src": "media/world/jolene/patchg/h_m11_m48.c774fce7.bin",
+     "raw": 4672,
+     "gz": 2285,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -35
+     ],
+     "key": "c0a5d0e8b2a8fa44",
+     "src": "media/world/jolene/patchg/h_m11_m35.8edbb5a2.bin",
+     "raw": 27972,
+     "gz": 6757,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -34
+     ],
+     "key": "c9c38aa5b13990db",
+     "src": "media/world/jolene/patchg/h_m11_m34.732bb510.bin",
+     "raw": 37292,
+     "gz": 11936,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -33
+     ],
+     "key": "525aa8d163078055",
+     "src": "media/world/jolene/patchg/h_m11_m33.7e7b5a11.bin",
+     "raw": 32632,
+     "gz": 10572,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -32
+     ],
+     "key": "b4644215e68ed491",
+     "src": "media/world/jolene/patchg/h_m11_m32.df82e2e6.bin",
+     "raw": 25642,
+     "gz": 7973,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -31
+     ],
+     "key": "7a2dbffb72b0acd1",
+     "src": "media/world/jolene/patchg/h_m11_m31.2e6949cf.bin",
+     "raw": 37292,
+     "gz": 9207,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -30
+     ],
+     "key": "df12bf8935c81d55",
+     "src": "media/world/jolene/patchg/h_m11_m30.e079c814.bin",
+     "raw": 27972,
+     "gz": 9181,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -29
+     ],
+     "key": "6474cdcec88e8076",
+     "src": "media/world/jolene/patchg/h_m11_m29.f0b399c9.bin",
+     "raw": 7002,
+     "gz": 2522,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -28
+     ],
+     "key": "02230e4ea76ceb1d",
+     "src": "media/world/jolene/patchg/h_m11_m28.51635b0a.bin",
+     "raw": 7002,
+     "gz": 2774,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -17
+     ],
+     "key": "efda5598d68ef047",
+     "src": "media/world/jolene/patchg/h_m11_m17.47dce08a.bin",
+     "raw": 13992,
+     "gz": 5996,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -16
+     ],
+     "key": "05e0128de37af4d8",
+     "src": "media/world/jolene/patchg/h_m11_m16.b608c5dc.bin",
+     "raw": 13992,
+     "gz": 5604,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -12
+     ],
+     "key": "c692e293952ebff6",
+     "src": "media/world/jolene/patchg/h_m11_m12.10a01099.bin",
+     "raw": 7002,
+     "gz": 2175,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -11
+     ],
+     "key": "949ff59b1212cf87",
+     "src": "media/world/jolene/patchg/h_m11_m11.c926f8d7.bin",
+     "raw": 23312,
+     "gz": 8609,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -9
+     ],
+     "key": "46dea6f6546a6209",
+     "src": "media/world/jolene/patchg/h_m11_m9.fa6b6cc0.bin",
+     "raw": 20982,
+     "gz": 6995,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -11,
+      -8
+     ],
+     "key": "b2daf79e49c79319",
+     "src": "media/world/jolene/patchg/h_m11_m8.d5e5b181.bin",
+     "raw": 7002,
+     "gz": 2959,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -94
+     ],
+     "key": "d30691dcf7867168",
+     "src": "media/world/jolene/patchg/h_m10_m94.c5dc1173.bin",
+     "raw": 2342,
+     "gz": 1074,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -48
+     ],
+     "key": "7efb2497dd94dde1",
+     "src": "media/world/jolene/patchg/h_m10_m48.e777466b.bin",
+     "raw": 9332,
+     "gz": 3850,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -35
+     ],
+     "key": "2f54e79a79f1c914",
+     "src": "media/world/jolene/patchg/h_m10_m35.e0818043.bin",
+     "raw": 2342,
+     "gz": 870,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -34
+     ],
+     "key": "a89d84611ef03d89",
+     "src": "media/world/jolene/patchg/h_m10_m34.439b8bb2.bin",
+     "raw": 27972,
+     "gz": 8100,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -33
+     ],
+     "key": "e69aba3c424fec77",
+     "src": "media/world/jolene/patchg/h_m10_m33.d53960ee.bin",
+     "raw": 7002,
+     "gz": 2629,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -31
+     ],
+     "key": "b78dc7f9b1142094",
+     "src": "media/world/jolene/patchg/h_m10_m31.929fe03b.bin",
+     "raw": 4672,
+     "gz": 1767,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -30
+     ],
+     "key": "8b7b99456f35eb78",
+     "src": "media/world/jolene/patchg/h_m10_m30.50d27c8a.bin",
+     "raw": 2342,
+     "gz": 1017,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -27
+     ],
+     "key": "af8500ae3b060763",
+     "src": "media/world/jolene/patchg/h_m10_m27.771e6a88.bin",
+     "raw": 4672,
+     "gz": 1789,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -17
+     ],
+     "key": "5581a7bde720b033",
+     "src": "media/world/jolene/patchg/h_m10_m17.72278e43.bin",
+     "raw": 4672,
+     "gz": 1626,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -16
+     ],
+     "key": "35ed8272ab02ecfb",
+     "src": "media/world/jolene/patchg/h_m10_m16.89a27f99.bin",
+     "raw": 11662,
+     "gz": 4675,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -11
+     ],
+     "key": "8c8c5dbeaadabb5a",
+     "src": "media/world/jolene/patchg/h_m10_m11.c1d5f5bc.bin",
+     "raw": 9332,
+     "gz": 3325,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -10,
+      -8
+     ],
+     "key": "1035aa34da915b70",
+     "src": "media/world/jolene/patchg/h_m10_m8.a237b34f.bin",
+     "raw": 18652,
+     "gz": 5634,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -94
+     ],
+     "key": "5865ee93faf09758",
+     "src": "media/world/jolene/patchg/h_m9_m94.b224121e.bin",
+     "raw": 2342,
+     "gz": 1146,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -93
+     ],
+     "key": "aa33811773d3e294",
+     "src": "media/world/jolene/patchg/h_m9_m93.24278a7c.bin",
+     "raw": 2342,
+     "gz": 1376,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -48
+     ],
+     "key": "cf5b141c6da52f58",
+     "src": "media/world/jolene/patchg/h_m9_m48.c5e750e8.bin",
+     "raw": 9332,
+     "gz": 3701,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -34
+     ],
+     "key": "e9c9d71194dc35b8",
+     "src": "media/world/jolene/patchg/h_m9_m34.0ebe9669.bin",
+     "raw": 13992,
+     "gz": 4976,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -33
+     ],
+     "key": "454bfe2873f76cde",
+     "src": "media/world/jolene/patchg/h_m9_m33.daf83fef.bin",
+     "raw": 11662,
+     "gz": 4196,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -27
+     ],
+     "key": "478752e4d55ef4e4",
+     "src": "media/world/jolene/patchg/h_m9_m27.1a98e001.bin",
+     "raw": 2342,
+     "gz": 838,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -26
+     ],
+     "key": "80047b134abddfb3",
+     "src": "media/world/jolene/patchg/h_m9_m26.eb382054.bin",
+     "raw": 2342,
+     "gz": 859,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -23
+     ],
+     "key": "99067d1cbb56d3bb",
+     "src": "media/world/jolene/patchg/h_m9_m23.9db464e2.bin",
+     "raw": 2342,
+     "gz": 1333,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -22
+     ],
+     "key": "be3c31547e939937",
+     "src": "media/world/jolene/patchg/h_m9_m22.c9691937.bin",
+     "raw": 9332,
+     "gz": 3989,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -21
+     ],
+     "key": "d95f89a3ad70e844",
+     "src": "media/world/jolene/patchg/h_m9_m21.0cebaeee.bin",
+     "raw": 7002,
+     "gz": 2737,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -19
+     ],
+     "key": "f824b73f8cd31011",
+     "src": "media/world/jolene/patchg/h_m9_m19.2c3d04fe.bin",
+     "raw": 9332,
+     "gz": 3974,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -18
+     ],
+     "key": "36408c0ccd82c47c",
+     "src": "media/world/jolene/patchg/h_m9_m18.20275144.bin",
+     "raw": 4672,
+     "gz": 1784,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -17
+     ],
+     "key": "e1d22ea1ef6bf02e",
+     "src": "media/world/jolene/patchg/h_m9_m17.4c71911a.bin",
+     "raw": 16322,
+     "gz": 6042,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -16
+     ],
+     "key": "c864fdaaca106667",
+     "src": "media/world/jolene/patchg/h_m9_m16.f2a9f9e7.bin",
+     "raw": 20982,
+     "gz": 7285,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -15
+     ],
+     "key": "a9ea1601c3e2af95",
+     "src": "media/world/jolene/patchg/h_m9_m15.a88885be.bin",
+     "raw": 13992,
+     "gz": 4897,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -14
+     ],
+     "key": "c6aa377e79d21d82",
+     "src": "media/world/jolene/patchg/h_m9_m14.c8473b5d.bin",
+     "raw": 18652,
+     "gz": 5388,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -13
+     ],
+     "key": "35771a0ceac79abd",
+     "src": "media/world/jolene/patchg/h_m9_m13.7b8f879a.bin",
+     "raw": 18652,
+     "gz": 5280,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -12
+     ],
+     "key": "2c7162693cf633a3",
+     "src": "media/world/jolene/patchg/h_m9_m12.1d630913.bin",
+     "raw": 13992,
+     "gz": 4383,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -11
+     ],
+     "key": "61c572d258c1bb90",
+     "src": "media/world/jolene/patchg/h_m9_m11.3042fb71.bin",
+     "raw": 20982,
+     "gz": 6678,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -10
+     ],
+     "key": "e11efcd202f06dc3",
+     "src": "media/world/jolene/patchg/h_m9_m10.a03a0027.bin",
+     "raw": 7002,
+     "gz": 2188,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -9,
+      -8
+     ],
+     "key": "9f6caf688e2881bb",
+     "src": "media/world/jolene/patchg/h_m9_m8.4a409d24.bin",
+     "raw": 16322,
+     "gz": 4272,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -93
+     ],
+     "key": "68cfa9f89bd28379",
+     "src": "media/world/jolene/patchg/h_m8_m93.4fd3c6ea.bin",
+     "raw": 2342,
+     "gz": 1302,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -76
+     ],
+     "key": "78d679db75d59c7b",
+     "src": "media/world/jolene/patchg/h_m8_m76.2339cc88.bin",
+     "raw": 4672,
+     "gz": 1796,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -75
+     ],
+     "key": "3daec505699dd9c2",
+     "src": "media/world/jolene/patchg/h_m8_m75.bf6f34b3.bin",
+     "raw": 7002,
+     "gz": 2592,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -48
+     ],
+     "key": "b9279005f318ee88",
+     "src": "media/world/jolene/patchg/h_m8_m48.b590c854.bin",
+     "raw": 7002,
+     "gz": 3268,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -34
+     ],
+     "key": "76bd64df22a0bb84",
+     "src": "media/world/jolene/patchg/h_m8_m34.fbf5689d.bin",
+     "raw": 7002,
+     "gz": 2862,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -33
+     ],
+     "key": "79503e3d7de2ab34",
+     "src": "media/world/jolene/patchg/h_m8_m33.7faebf8d.bin",
+     "raw": 18652,
+     "gz": 7161,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -26
+     ],
+     "key": "21fe7fb188fbb210",
+     "src": "media/world/jolene/patchg/h_m8_m26.de1b865d.bin",
+     "raw": 7002,
+     "gz": 3379,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -25
+     ],
+     "key": "78745cfcdad08bc9",
+     "src": "media/world/jolene/patchg/h_m8_m25.22ec3ce9.bin",
+     "raw": 7002,
+     "gz": 3513,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -24
+     ],
+     "key": "92c2588844b3a680",
+     "src": "media/world/jolene/patchg/h_m8_m24.32b82f7c.bin",
+     "raw": 7002,
+     "gz": 3556,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -18
+     ],
+     "key": "c97ad653df6ba03e",
+     "src": "media/world/jolene/patchg/h_m8_m18.9a6d59e4.bin",
+     "raw": 23312,
+     "gz": 7744,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -17
+     ],
+     "key": "b1b57c80e0790b9b",
+     "src": "media/world/jolene/patchg/h_m8_m17.5774d673.bin",
+     "raw": 2342,
+     "gz": 1005,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -11
+     ],
+     "key": "592d132362ba67c4",
+     "src": "media/world/jolene/patchg/h_m8_m11.16dd5526.bin",
+     "raw": 20982,
+     "gz": 5775,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -10
+     ],
+     "key": "357e902f6d2512b4",
+     "src": "media/world/jolene/patchg/h_m8_m10.f40d004b.bin",
+     "raw": 11662,
+     "gz": 4256,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -9
+     ],
+     "key": "cb15d416e815dc73",
+     "src": "media/world/jolene/patchg/h_m8_m9.1fd42db4.bin",
+     "raw": 11662,
+     "gz": 4581,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -8
+     ],
+     "key": "9cdef5a560244f38",
+     "src": "media/world/jolene/patchg/h_m8_m8.43f1ce62.bin",
+     "raw": 20982,
+     "gz": 6139,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -8,
+      -7
+     ],
+     "key": "3b8926866bf33472",
+     "src": "media/world/jolene/patchg/h_m8_m7.c6e729d7.bin",
+     "raw": 13992,
+     "gz": 3853,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -76
+     ],
+     "key": "e1811c5e7b0daf62",
+     "src": "media/world/jolene/patchg/h_m7_m76.b79efd43.bin",
+     "raw": 20982,
+     "gz": 8860,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -75
+     ],
+     "key": "a12f51f7713003cb",
+     "src": "media/world/jolene/patchg/h_m7_m75.4cfdb33d.bin",
+     "raw": 13992,
+     "gz": 5436,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -71
+     ],
+     "key": "4351f569f771096f",
+     "src": "media/world/jolene/patchg/h_m7_m71.b616ba16.bin",
+     "raw": 2342,
+     "gz": 1138,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -70
+     ],
+     "key": "955acc35746c9fe1",
+     "src": "media/world/jolene/patchg/h_m7_m70.830769d7.bin",
+     "raw": 16322,
+     "gz": 8176,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -48
+     ],
+     "key": "316ae324ddf660d2",
+     "src": "media/world/jolene/patchg/h_m7_m48.00e37fb2.bin",
+     "raw": 7002,
+     "gz": 3268,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -34
+     ],
+     "key": "40da088b6fe21c71",
+     "src": "media/world/jolene/patchg/h_m7_m34.d3e9b340.bin",
+     "raw": 11662,
+     "gz": 2407,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -33
+     ],
+     "key": "d9e4b8aa72c738f2",
+     "src": "media/world/jolene/patchg/h_m7_m33.6358faaf.bin",
+     "raw": 34962,
+     "gz": 14039,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -32
+     ],
+     "key": "d528ce1441dcabb2",
+     "src": "media/world/jolene/patchg/h_m7_m32.be426acb.bin",
+     "raw": 27972,
+     "gz": 9223,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -31
+     ],
+     "key": "99c08e5838f0f4c7",
+     "src": "media/world/jolene/patchg/h_m7_m31.21defca2.bin",
+     "raw": 37292,
+     "gz": 12073,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -30
+     ],
+     "key": "f950a077edd159cd",
+     "src": "media/world/jolene/patchg/h_m7_m30.361a6041.bin",
+     "raw": 7002,
+     "gz": 2352,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -18
+     ],
+     "key": "d47f2548d5004ede",
+     "src": "media/world/jolene/patchg/h_m7_m18.2fbb11d1.bin",
+     "raw": 9332,
+     "gz": 3053,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -11
+     ],
+     "key": "d46ccbaa16b97e77",
+     "src": "media/world/jolene/patchg/h_m7_m11.cfad0887.bin",
+     "raw": 18652,
+     "gz": 5390,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -7
+     ],
+     "key": "12e8d4e11ab6ad58",
+     "src": "media/world/jolene/patchg/h_m7_m7.02bfe3af.bin",
+     "raw": 4672,
+     "gz": 1565,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -6
+     ],
+     "key": "7e4b9b62c954c62a",
+     "src": "media/world/jolene/patchg/h_m7_m6.78ad4720.bin",
+     "raw": 4672,
+     "gz": 1741,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -7,
+      -5
+     ],
+     "key": "6b81a7bf44c6b80b",
+     "src": "media/world/jolene/patchg/h_m7_m5.fa2eee50.bin",
+     "raw": 2342,
+     "gz": 940,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -77
+     ],
+     "key": "be012f43adbff522",
+     "src": "media/world/jolene/patchg/h_m6_m77.cd9dddf1.bin",
+     "raw": 2342,
+     "gz": 919,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -76
+     ],
+     "key": "c213a3a973dbd10d",
+     "src": "media/world/jolene/patchg/h_m6_m76.2d0476bb.bin",
+     "raw": 2342,
+     "gz": 962,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -75
+     ],
+     "key": "1e76e015b0f9f4f3",
+     "src": "media/world/jolene/patchg/h_m6_m75.cb562282.bin",
+     "raw": 18652,
+     "gz": 6555,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -71
+     ],
+     "key": "7f1450c3bd5e216a",
+     "src": "media/world/jolene/patchg/h_m6_m71.6d54cd3f.bin",
+     "raw": 16322,
+     "gz": 7446,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -70
+     ],
+     "key": "3ea4d0eb5aafe480",
+     "src": "media/world/jolene/patchg/h_m6_m70.ea359b22.bin",
+     "raw": 34962,
+     "gz": 15917,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -69
+     ],
+     "key": "154ee5de36a82079",
+     "src": "media/world/jolene/patchg/h_m6_m69.5ebb79b0.bin",
+     "raw": 27972,
+     "gz": 11368,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -48
+     ],
+     "key": "8a87fc0fd0569695",
+     "src": "media/world/jolene/patchg/h_m6_m48.e777c1bf.bin",
+     "raw": 7002,
+     "gz": 3105,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -34
+     ],
+     "key": "e2df1234ef818e4f",
+     "src": "media/world/jolene/patchg/h_m6_m34.9664838a.bin",
+     "raw": 18652,
+     "gz": 2434,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -33
+     ],
+     "key": "75cf200304216093",
+     "src": "media/world/jolene/patchg/h_m6_m33.cf1d1d13.bin",
+     "raw": 37292,
+     "gz": 12036,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -32
+     ],
+     "key": "7e39c348cd05cce6",
+     "src": "media/world/jolene/patchg/h_m6_m32.9c6ad6d3.bin",
+     "raw": 18652,
+     "gz": 6513,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -31
+     ],
+     "key": "4aec6e55d81fb45c",
+     "src": "media/world/jolene/patchg/h_m6_m31.d24a6748.bin",
+     "raw": 23312,
+     "gz": 7489,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -19
+     ],
+     "key": "f874d4815458b1e0",
+     "src": "media/world/jolene/patchg/h_m6_m19.f0bf31b4.bin",
+     "raw": 7002,
+     "gz": 2732,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -11
+     ],
+     "key": "f296c118e610a23f",
+     "src": "media/world/jolene/patchg/h_m6_m11.12406520.bin",
+     "raw": 18652,
+     "gz": 5750,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -10
+     ],
+     "key": "539227eecf031f16",
+     "src": "media/world/jolene/patchg/h_m6_m10.8a4aac93.bin",
+     "raw": 13992,
+     "gz": 3014,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -5
+     ],
+     "key": "0aaae4cf478aac00",
+     "src": "media/world/jolene/patchg/h_m6_m5.c36a5a94.bin",
+     "raw": 2342,
+     "gz": 883,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -4
+     ],
+     "key": "b604320b627e9216",
+     "src": "media/world/jolene/patchg/h_m6_m4.a8646b39.bin",
+     "raw": 13992,
+     "gz": 4720,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -3
+     ],
+     "key": "8e5d0d76a3f400bd",
+     "src": "media/world/jolene/patchg/h_m6_m3.81769f3f.bin",
+     "raw": 16322,
+     "gz": 5199,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -6,
+      -2
+     ],
+     "key": "0b033dbee9ce03cd",
+     "src": "media/world/jolene/patchg/h_m6_m2.7fc5eaf1.bin",
+     "raw": 11662,
+     "gz": 4007,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -77
+     ],
+     "key": "2ebb9ff41ceab2d9",
+     "src": "media/world/jolene/patchg/h_m5_m77.c3a1e34d.bin",
+     "raw": 4672,
+     "gz": 2111,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -75
+     ],
+     "key": "77d5704c09a60f71",
+     "src": "media/world/jolene/patchg/h_m5_m75.ba89e5e7.bin",
+     "raw": 11662,
+     "gz": 4204,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -74
+     ],
+     "key": "f491abf24e5d506a",
+     "src": "media/world/jolene/patchg/h_m5_m74.bd01fe85.bin",
+     "raw": 7002,
+     "gz": 2684,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -72
+     ],
+     "key": "e9af8a068fbf1e6b",
+     "src": "media/world/jolene/patchg/h_m5_m72.18f85f76.bin",
+     "raw": 7002,
+     "gz": 2753,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -71
+     ],
+     "key": "42074d444f76f818",
+     "src": "media/world/jolene/patchg/h_m5_m71.d448247c.bin",
+     "raw": 16322,
+     "gz": 6626,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -70
+     ],
+     "key": "e59d46eba5b9a0a5",
+     "src": "media/world/jolene/patchg/h_m5_m70.dd2bf288.bin",
+     "raw": 9332,
+     "gz": 4112,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -69
+     ],
+     "key": "f17628e1d248fcdf",
+     "src": "media/world/jolene/patchg/h_m5_m69.0d2e72a9.bin",
+     "raw": 18652,
+     "gz": 7771,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -48
+     ],
+     "key": "a595f0bff450b3ce",
+     "src": "media/world/jolene/patchg/h_m5_m48.219b22f8.bin",
+     "raw": 7002,
+     "gz": 3384,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -47
+     ],
+     "key": "b64405fa312d00aa",
+     "src": "media/world/jolene/patchg/h_m5_m47.0ede6de0.bin",
+     "raw": 7002,
+     "gz": 3244,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -46
+     ],
+     "key": "4e2981d6ba70f187",
+     "src": "media/world/jolene/patchg/h_m5_m46.e3e31337.bin",
+     "raw": 4672,
+     "gz": 1772,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -45
+     ],
+     "key": "d0e8df97ae0e73e7",
+     "src": "media/world/jolene/patchg/h_m5_m45.8bc22879.bin",
+     "raw": 7002,
+     "gz": 3097,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -44
+     ],
+     "key": "82539bdb8efd14d7",
+     "src": "media/world/jolene/patchg/h_m5_m44.265746fd.bin",
+     "raw": 2342,
+     "gz": 1222,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -40
+     ],
+     "key": "a43f4c2b48f43aab",
+     "src": "media/world/jolene/patchg/h_m5_m40.bd1daba1.bin",
+     "raw": 2342,
+     "gz": 1421,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -39
+     ],
+     "key": "45e241d63ef001fe",
+     "src": "media/world/jolene/patchg/h_m5_m39.5141c83b.bin",
+     "raw": 9332,
+     "gz": 4696,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -38
+     ],
+     "key": "af07e0dd9c663515",
+     "src": "media/world/jolene/patchg/h_m5_m38.445f6c49.bin",
+     "raw": 2342,
+     "gz": 1226,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -37
+     ],
+     "key": "83856e988af131dd",
+     "src": "media/world/jolene/patchg/h_m5_m37.faf01d95.bin",
+     "raw": 9332,
+     "gz": 4313,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -36
+     ],
+     "key": "da805cb44f4ef261",
+     "src": "media/world/jolene/patchg/h_m5_m36.942d5710.bin",
+     "raw": 7002,
+     "gz": 3355,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -34
+     ],
+     "key": "87071bc4402e3ba0",
+     "src": "media/world/jolene/patchg/h_m5_m34.e8e74cf8.bin",
+     "raw": 20982,
+     "gz": 6955,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -33
+     ],
+     "key": "757825fa85fc206b",
+     "src": "media/world/jolene/patchg/h_m5_m33.5c8ad72b.bin",
+     "raw": 37292,
+     "gz": 16383,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -32
+     ],
+     "key": "4564b83c76e60127",
+     "src": "media/world/jolene/patchg/h_m5_m32.7b8d8d35.bin",
+     "raw": 7002,
+     "gz": 3507,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -19
+     ],
+     "key": "82e3a0469febe427",
+     "src": "media/world/jolene/patchg/h_m5_m19.3a87c7a3.bin",
+     "raw": 7002,
+     "gz": 2935,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -12
+     ],
+     "key": "d01196b750cf2a6e",
+     "src": "media/world/jolene/patchg/h_m5_m12.bc24da17.bin",
+     "raw": 9332,
+     "gz": 3969,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -11
+     ],
+     "key": "da90cfdecc87551d",
+     "src": "media/world/jolene/patchg/h_m5_m11.6d5e0ea0.bin",
+     "raw": 2342,
+     "gz": 981,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -10
+     ],
+     "key": "b86884fb96d63b82",
+     "src": "media/world/jolene/patchg/h_m5_m10.16276281.bin",
+     "raw": 23312,
+     "gz": 5165,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -9
+     ],
+     "key": "55c0419d1728e300",
+     "src": "media/world/jolene/patchg/h_m5_m9.69189a0c.bin",
+     "raw": 16322,
+     "gz": 3877,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -7
+     ],
+     "key": "ed914470a5fca2dd",
+     "src": "media/world/jolene/patchg/h_m5_m7.73aa1eff.bin",
+     "raw": 18652,
+     "gz": 4584,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -6
+     ],
+     "key": "bcb28a2f161b6602",
+     "src": "media/world/jolene/patchg/h_m5_m6.d900bd0f.bin",
+     "raw": 16322,
+     "gz": 4515,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -5
+     ],
+     "key": "811c85132e881d00",
+     "src": "media/world/jolene/patchg/h_m5_m5.3d2c35be.bin",
+     "raw": 13992,
+     "gz": 4061,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -4
+     ],
+     "key": "b0d323d1925a1368",
+     "src": "media/world/jolene/patchg/h_m5_m4.606de7e0.bin",
+     "raw": 4672,
+     "gz": 1470,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -3
+     ],
+     "key": "e39fc7fdf28a3b8b",
+     "src": "media/world/jolene/patchg/h_m5_m3.b96e01a9.bin",
+     "raw": 32632,
+     "gz": 8972,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -2
+     ],
+     "key": "827f6b509df7ba15",
+     "src": "media/world/jolene/patchg/h_m5_m2.327db487.bin",
+     "raw": 34962,
+     "gz": 7353,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -5,
+      -1
+     ],
+     "key": "ec0e57774ac5f383",
+     "src": "media/world/jolene/patchg/h_m5_m1.6e617f23.bin",
+     "raw": 7002,
+     "gz": 1371,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -77
+     ],
+     "key": "4a486de9b0ac1988",
+     "src": "media/world/jolene/patchg/h_m4_m77.9bdab425.bin",
+     "raw": 2342,
+     "gz": 730,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -74
+     ],
+     "key": "7c825d0c7a2d005a",
+     "src": "media/world/jolene/patchg/h_m4_m74.56ba2f10.bin",
+     "raw": 4672,
+     "gz": 1789,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -72
+     ],
+     "key": "25ffa6984e24f067",
+     "src": "media/world/jolene/patchg/h_m4_m72.21c61fde.bin",
+     "raw": 9332,
+     "gz": 4387,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -71
+     ],
+     "key": "fab67121adecdb12",
+     "src": "media/world/jolene/patchg/h_m4_m71.b7e29b4a.bin",
+     "raw": 2342,
+     "gz": 993,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -70
+     ],
+     "key": "76f7cb6382bd076a",
+     "src": "media/world/jolene/patchg/h_m4_m70.ab4456d4.bin",
+     "raw": 9332,
+     "gz": 4215,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -69
+     ],
+     "key": "c48c0bf93d9fe1f4",
+     "src": "media/world/jolene/patchg/h_m4_m69.423ed695.bin",
+     "raw": 4672,
+     "gz": 2064,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -68
+     ],
+     "key": "c0b4c6256bf46f84",
+     "src": "media/world/jolene/patchg/h_m4_m68.363fe692.bin",
+     "raw": 4672,
+     "gz": 1876,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -44
+     ],
+     "key": "e0758e47e9ca4cd9",
+     "src": "media/world/jolene/patchg/h_m4_m44.938f0770.bin",
+     "raw": 7002,
+     "gz": 3466,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -43
+     ],
+     "key": "b6b6c8e221761dda",
+     "src": "media/world/jolene/patchg/h_m4_m43.ffce9ce6.bin",
+     "raw": 4672,
+     "gz": 2062,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -42
+     ],
+     "key": "d606d663c2309309",
+     "src": "media/world/jolene/patchg/h_m4_m42.04418500.bin",
+     "raw": 9332,
+     "gz": 3643,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -41
+     ],
+     "key": "199331946dd0ccd7",
+     "src": "media/world/jolene/patchg/h_m4_m41.fe77dc8a.bin",
+     "raw": 11662,
+     "gz": 4707,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -40
+     ],
+     "key": "82954ef47097406f",
+     "src": "media/world/jolene/patchg/h_m4_m40.7f88018a.bin",
+     "raw": 4672,
+     "gz": 2504,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -35
+     ],
+     "key": "59d046c224c0eb0e",
+     "src": "media/world/jolene/patchg/h_m4_m35.7bc41d3a.bin",
+     "raw": 16322,
+     "gz": 7363,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -34
+     ],
+     "key": "457ffddfc7019940",
+     "src": "media/world/jolene/patchg/h_m4_m34.ae8f16ff.bin",
+     "raw": 23312,
+     "gz": 10941,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -21
+     ],
+     "key": "493b2046376a836d",
+     "src": "media/world/jolene/patchg/h_m4_m21.7fad18ff.bin",
+     "raw": 4672,
+     "gz": 2231,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -20
+     ],
+     "key": "4c163a8810de08ce",
+     "src": "media/world/jolene/patchg/h_m4_m20.ad95ca67.bin",
+     "raw": 2342,
+     "gz": 1074,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -19
+     ],
+     "key": "5959166cc1c654de",
+     "src": "media/world/jolene/patchg/h_m4_m19.b05b5321.bin",
+     "raw": 2342,
+     "gz": 970,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -12
+     ],
+     "key": "323b7aba279b34df",
+     "src": "media/world/jolene/patchg/h_m4_m12.2fb6db16.bin",
+     "raw": 7002,
+     "gz": 2659,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -11
+     ],
+     "key": "126c279bc6594862",
+     "src": "media/world/jolene/patchg/h_m4_m11.1c433269.bin",
+     "raw": 2342,
+     "gz": 910,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -10
+     ],
+     "key": "25f4b2ec4e174db2",
+     "src": "media/world/jolene/patchg/h_m4_m10.d6eaeab8.bin",
+     "raw": 34962,
+     "gz": 8089,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -9
+     ],
+     "key": "55beecb4b587f49d",
+     "src": "media/world/jolene/patchg/h_m4_m9.4786712a.bin",
+     "raw": 13992,
+     "gz": 3028,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -7
+     ],
+     "key": "b8fc358ed733223e",
+     "src": "media/world/jolene/patchg/h_m4_m7.2d61669f.bin",
+     "raw": 18652,
+     "gz": 4406,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -6
+     ],
+     "key": "3d55f497600f7c7b",
+     "src": "media/world/jolene/patchg/h_m4_m6.8961960c.bin",
+     "raw": 23312,
+     "gz": 6972,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -5
+     ],
+     "key": "86554a768681cca6",
+     "src": "media/world/jolene/patchg/h_m4_m5.36c4aa60.bin",
+     "raw": 25642,
+     "gz": 7276,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -4
+     ],
+     "key": "fac25a14589af882",
+     "src": "media/world/jolene/patchg/h_m4_m4.2ec07b69.bin",
+     "raw": 30302,
+     "gz": 8766,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -3
+     ],
+     "key": "2fdc1e01542d2f97",
+     "src": "media/world/jolene/patchg/h_m4_m3.85f5b608.bin",
+     "raw": 23312,
+     "gz": 6475,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -2
+     ],
+     "key": "575cf02a311cf19a",
+     "src": "media/world/jolene/patchg/h_m4_m2.9cdee718.bin",
+     "raw": 30302,
+     "gz": 5447,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      -1
+     ],
+     "key": "3a4b036a88d38dcb",
+     "src": "media/world/jolene/patchg/h_m4_m1.a1874c93.bin",
+     "raw": 34962,
+     "gz": 6962,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -4,
+      0
+     ],
+     "key": "1c59c8b665a1abf1",
+     "src": "media/world/jolene/patchg/h_m4_0.ccf51f73.bin",
+     "raw": 7002,
+     "gz": 2019,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -74
+     ],
+     "key": "73d10edcc26da07c",
+     "src": "media/world/jolene/patchg/h_m3_m74.0dd9661f.bin",
+     "raw": 9332,
+     "gz": 3981,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -73
+     ],
+     "key": "ce88141f09018365",
+     "src": "media/world/jolene/patchg/h_m3_m73.1904ff8f.bin",
+     "raw": 13992,
+     "gz": 5970,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -72
+     ],
+     "key": "f90cd9794276e424",
+     "src": "media/world/jolene/patchg/h_m3_m72.c92de844.bin",
+     "raw": 2342,
+     "gz": 1272,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -70
+     ],
+     "key": "4b892488823034c7",
+     "src": "media/world/jolene/patchg/h_m3_m70.ac61d847.bin",
+     "raw": 2342,
+     "gz": 1114,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -69
+     ],
+     "key": "cd6fdcb98ae4e818",
+     "src": "media/world/jolene/patchg/h_m3_m69.60e96d5f.bin",
+     "raw": 18652,
+     "gz": 8386,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -68
+     ],
+     "key": "958f2d22f4125816",
+     "src": "media/world/jolene/patchg/h_m3_m68.86da3f7e.bin",
+     "raw": 37292,
+     "gz": 17137,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -67
+     ],
+     "key": "0035562e4a5b344c",
+     "src": "media/world/jolene/patchg/h_m3_m67.860e38e2.bin",
+     "raw": 18652,
+     "gz": 8665,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -43
+     ],
+     "key": "b73d637029896e9a",
+     "src": "media/world/jolene/patchg/h_m3_m43.c2f2ea75.bin",
+     "raw": 13992,
+     "gz": 6193,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -42
+     ],
+     "key": "8fa42b4c806af8c6",
+     "src": "media/world/jolene/patchg/h_m3_m42.554ca396.bin",
+     "raw": 23312,
+     "gz": 8931,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -24
+     ],
+     "key": "85035d33fd88b12d",
+     "src": "media/world/jolene/patchg/h_m3_m24.7eef4b43.bin",
+     "raw": 2342,
+     "gz": 1150,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -23
+     ],
+     "key": "24f7288b3c1949a2",
+     "src": "media/world/jolene/patchg/h_m3_m23.2ca91b98.bin",
+     "raw": 2342,
+     "gz": 1300,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -22
+     ],
+     "key": "4d9c4913340489cb",
+     "src": "media/world/jolene/patchg/h_m3_m22.9a4d06c7.bin",
+     "raw": 2342,
+     "gz": 1390,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -12
+     ],
+     "key": "7014f87b413d9d52",
+     "src": "media/world/jolene/patchg/h_m3_m12.8399f585.bin",
+     "raw": 2342,
+     "gz": 791,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -11
+     ],
+     "key": "f0e809534d186168",
+     "src": "media/world/jolene/patchg/h_m3_m11.dbdcbd9d.bin",
+     "raw": 25642,
+     "gz": 8658,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -10
+     ],
+     "key": "337ad44d8c98f135",
+     "src": "media/world/jolene/patchg/h_m3_m10.2b11c515.bin",
+     "raw": 37292,
+     "gz": 10323,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -9
+     ],
+     "key": "79e9e47750bdf202",
+     "src": "media/world/jolene/patchg/h_m3_m9.268c1c10.bin",
+     "raw": 7002,
+     "gz": 1838,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -6
+     ],
+     "key": "8f22eaef825f4e0c",
+     "src": "media/world/jolene/patchg/h_m3_m6.36a5ed76.bin",
+     "raw": 13992,
+     "gz": 4471,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -5
+     ],
+     "key": "ca25185fa173f05c",
+     "src": "media/world/jolene/patchg/h_m3_m5.c22d17f8.bin",
+     "raw": 20982,
+     "gz": 5844,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -4
+     ],
+     "key": "b26235374d6eae42",
+     "src": "media/world/jolene/patchg/h_m3_m4.fa669391.bin",
+     "raw": 20982,
+     "gz": 5865,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -2
+     ],
+     "key": "de8216be8f1f13cd",
+     "src": "media/world/jolene/patchg/h_m3_m2.55005c4a.bin",
+     "raw": 2342,
+     "gz": 342,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      -1
+     ],
+     "key": "e5b8c679480dea39",
+     "src": "media/world/jolene/patchg/h_m3_m1.97e6d8a6.bin",
+     "raw": 34962,
+     "gz": 5738,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      0
+     ],
+     "key": "abdaa1678156bdd4",
+     "src": "media/world/jolene/patchg/h_m3_0.bd89eecd.bin",
+     "raw": 34962,
+     "gz": 10534,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -3,
+      1
+     ],
+     "key": "a88e4a49915ec9f4",
+     "src": "media/world/jolene/patchg/h_m3_1.545fc478.bin",
+     "raw": 4672,
+     "gz": 1754,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -77
+     ],
+     "key": "83751279ad379c66",
+     "src": "media/world/jolene/patchg/h_m2_m77.52e3b02b.bin",
+     "raw": 2342,
+     "gz": 969,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -73
+     ],
+     "key": "03a2a3a03a5973f1",
+     "src": "media/world/jolene/patchg/h_m2_m73.608786d2.bin",
+     "raw": 16322,
+     "gz": 6299,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -72
+     ],
+     "key": "b9cd1a1ac2e7a238",
+     "src": "media/world/jolene/patchg/h_m2_m72.f585af1b.bin",
+     "raw": 7002,
+     "gz": 2816,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -71
+     ],
+     "key": "5a89030c61eeac0e",
+     "src": "media/world/jolene/patchg/h_m2_m71.b0afc114.bin",
+     "raw": 4672,
+     "gz": 2795,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -68
+     ],
+     "key": "6373a0e71a7960b7",
+     "src": "media/world/jolene/patchg/h_m2_m68.b527ad98.bin",
+     "raw": 4672,
+     "gz": 1840,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -67
+     ],
+     "key": "f86d7809baf3bf34",
+     "src": "media/world/jolene/patchg/h_m2_m67.7f1f97f5.bin",
+     "raw": 9332,
+     "gz": 3820,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -42
+     ],
+     "key": "09896f25cc539724",
+     "src": "media/world/jolene/patchg/h_m2_m42.ee54c582.bin",
+     "raw": 4672,
+     "gz": 1822,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -24
+     ],
+     "key": "2a2cbe90a0cbb9e3",
+     "src": "media/world/jolene/patchg/h_m2_m24.720c0e70.bin",
+     "raw": 13992,
+     "gz": 5367,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -23
+     ],
+     "key": "4500b5c6be44f4be",
+     "src": "media/world/jolene/patchg/h_m2_m23.45c5cd85.bin",
+     "raw": 2342,
+     "gz": 738,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -11
+     ],
+     "key": "0a38d47d6ca55b6a",
+     "src": "media/world/jolene/patchg/h_m2_m11.234b332c.bin",
+     "raw": 4672,
+     "gz": 999,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -10
+     ],
+     "key": "48b5691125e4e710",
+     "src": "media/world/jolene/patchg/h_m2_m10.be9b1f6e.bin",
+     "raw": 25642,
+     "gz": 7344,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -6
+     ],
+     "key": "8d4ab98b28d4c513",
+     "src": "media/world/jolene/patchg/h_m2_m6.6f300dcb.bin",
+     "raw": 9332,
+     "gz": 2716,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -5
+     ],
+     "key": "4627aead96fca472",
+     "src": "media/world/jolene/patchg/h_m2_m5.8a58c472.bin",
+     "raw": 11662,
+     "gz": 3514,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      -1
+     ],
+     "key": "d558af786234a9a9",
+     "src": "media/world/jolene/patchg/h_m2_m1.5108eec0.bin",
+     "raw": 7002,
+     "gz": 960,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      0
+     ],
+     "key": "c1e4acbd860d9e68",
+     "src": "media/world/jolene/patchg/h_m2_0.984ad711.bin",
+     "raw": 34962,
+     "gz": 6985,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      1
+     ],
+     "key": "074f8b7673313097",
+     "src": "media/world/jolene/patchg/h_m2_1.2da1ed65.bin",
+     "raw": 30302,
+     "gz": 8695,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -2,
+      2
+     ],
+     "key": "6ad2db163b33d8d1",
+     "src": "media/world/jolene/patchg/h_m2_2.136adbbc.bin",
+     "raw": 7002,
+     "gz": 1849,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -77
+     ],
+     "key": "42c85593adcea585",
+     "src": "media/world/jolene/patchg/h_m1_m77.cb1a8eb3.bin",
+     "raw": 4672,
+     "gz": 1920,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -72
+     ],
+     "key": "d0545ce91c128d76",
+     "src": "media/world/jolene/patchg/h_m1_m72.7039260b.bin",
+     "raw": 9332,
+     "gz": 3592,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -71
+     ],
+     "key": "aa592ae767c3a85c",
+     "src": "media/world/jolene/patchg/h_m1_m71.f3d2ae24.bin",
+     "raw": 7002,
+     "gz": 3305,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -42
+     ],
+     "key": "0408820c8fbca929",
+     "src": "media/world/jolene/patchg/h_m1_m42.b9cac28c.bin",
+     "raw": 9332,
+     "gz": 4078,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -24
+     ],
+     "key": "59a1332a37fdf812",
+     "src": "media/world/jolene/patchg/h_m1_m24.330a7d3a.bin",
+     "raw": 2342,
+     "gz": 1065,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -23
+     ],
+     "key": "8e6dc53ca9d62673",
+     "src": "media/world/jolene/patchg/h_m1_m23.58c605bf.bin",
+     "raw": 25642,
+     "gz": 11082,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -22
+     ],
+     "key": "16e4ba067cd00509",
+     "src": "media/world/jolene/patchg/h_m1_m22.549e0e18.bin",
+     "raw": 13992,
+     "gz": 6615,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -15
+     ],
+     "key": "083b4475a7438a17",
+     "src": "media/world/jolene/patchg/h_m1_m15.32c6bec9.bin",
+     "raw": 4672,
+     "gz": 84,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -10
+     ],
+     "key": "24c1e46b3648a80f",
+     "src": "media/world/jolene/patchg/h_m1_m10.c44bd068.bin",
+     "raw": 18652,
+     "gz": 5965,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -7
+     ],
+     "key": "5e560a2f871328f7",
+     "src": "media/world/jolene/patchg/h_m1_m7.bcb26af9.bin",
+     "raw": 13992,
+     "gz": 3107,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      -6
+     ],
+     "key": "80480acd677d4b67",
+     "src": "media/world/jolene/patchg/h_m1_m6.8bf8d954.bin",
+     "raw": 13992,
+     "gz": 3650,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      0
+     ],
+     "key": "018b8e61b33c8b39",
+     "src": "media/world/jolene/patchg/h_m1_0.81df7215.bin",
+     "raw": 9332,
+     "gz": 2547,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      1
+     ],
+     "key": "e3eaa08426a885c2",
+     "src": "media/world/jolene/patchg/h_m1_1.eae665d5.bin",
+     "raw": 37292,
+     "gz": 9939,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      2
+     ],
+     "key": "925849f62e1a154c",
+     "src": "media/world/jolene/patchg/h_m1_2.0ce89884.bin",
+     "raw": 37292,
+     "gz": 6414,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      -1,
+      3
+     ],
+     "key": "c20f1021224a14ff",
+     "src": "media/world/jolene/patchg/h_m1_3.7cda5ba6.bin",
+     "raw": 16322,
+     "gz": 2764,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -64
+     ],
+     "key": "3c507846851026b1",
+     "src": "media/world/jolene/patchg/h_0_m64.66ab5d8f.bin",
+     "raw": 37292,
+     "gz": 7639,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -63
+     ],
+     "key": "f6cc3049b42efcd5",
+     "src": "media/world/jolene/patchg/h_0_m63.9d6c2c91.bin",
+     "raw": 27972,
+     "gz": 11210,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -62
+     ],
+     "key": "964d92ca2d611b31",
+     "src": "media/world/jolene/patchg/h_0_m62.8a2c057c.bin",
+     "raw": 20982,
+     "gz": 8633,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -42
+     ],
+     "key": "9cf9b7579d670e54",
+     "src": "media/world/jolene/patchg/h_0_m42.a00dc091.bin",
+     "raw": 20982,
+     "gz": 5211,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -36
+     ],
+     "key": "35ed51d5d62e3c9a",
+     "src": "media/world/jolene/patchg/h_0_m36.43d2048e.bin",
+     "raw": 2342,
+     "gz": 65,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -35
+     ],
+     "key": "501ff2cde54a05bd",
+     "src": "media/world/jolene/patchg/h_0_m35.b4e2fd01.bin",
+     "raw": 4672,
+     "gz": 82,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -32
+     ],
+     "key": "ba01f295be1d5aed",
+     "src": "media/world/jolene/patchg/h_0_m32.717f4016.bin",
+     "raw": 13992,
+     "gz": 5491,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -31
+     ],
+     "key": "7ce02fc39c97b947",
+     "src": "media/world/jolene/patchg/h_0_m31.f1b748f8.bin",
+     "raw": 27972,
+     "gz": 9602,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -30
+     ],
+     "key": "5d414862a1816b4e",
+     "src": "media/world/jolene/patchg/h_0_m30.135ad5c8.bin",
+     "raw": 32632,
+     "gz": 13398,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -22
+     ],
+     "key": "3ec389e0aa4b4e4a",
+     "src": "media/world/jolene/patchg/h_0_m22.7b54bf2a.bin",
+     "raw": 4672,
+     "gz": 2239,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -21
+     ],
+     "key": "937591937f1e9918",
+     "src": "media/world/jolene/patchg/h_0_m21.a4a5701a.bin",
+     "raw": 2342,
+     "gz": 1203,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -15
+     ],
+     "key": "86188aa1b7cbeb2c",
+     "src": "media/world/jolene/patchg/h_0_m15.49b8b371.bin",
+     "raw": 4672,
+     "gz": 82,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -10
+     ],
+     "key": "88921065a44059eb",
+     "src": "media/world/jolene/patchg/h_0_m10.f336ebe4.bin",
+     "raw": 16322,
+     "gz": 4996,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -8
+     ],
+     "key": "2135f5d662f97b0b",
+     "src": "media/world/jolene/patchg/h_0_m8.41c9a461.bin",
+     "raw": 11662,
+     "gz": 3354,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      -7
+     ],
+     "key": "f587fffb286b0eb0",
+     "src": "media/world/jolene/patchg/h_0_m7.0274a0cc.bin",
+     "raw": 13992,
+     "gz": 3783,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      1
+     ],
+     "key": "cbfffc60816399c1",
+     "src": "media/world/jolene/patchg/h_0_1.7a5f838d.bin",
+     "raw": 16322,
+     "gz": 4855,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      2
+     ],
+     "key": "b14578e0b0e31087",
+     "src": "media/world/jolene/patchg/h_0_2.9de17c17.bin",
+     "raw": 37292,
+     "gz": 9028,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      0,
+      3
+     ],
+     "key": "a335718f0983444b",
+     "src": "media/world/jolene/patchg/h_0_3.9e8180bb.bin",
+     "raw": 9332,
+     "gz": 1446,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -75
+     ],
+     "key": "003006e97054c3e0",
+     "src": "media/world/jolene/patchg/h_1_m75.5fde34ea.bin",
+     "raw": 2342,
+     "gz": 1041,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -66
+     ],
+     "key": "a243f1f45d503c67",
+     "src": "media/world/jolene/patchg/h_1_m66.b457c431.bin",
+     "raw": 4672,
+     "gz": 2402,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -65
+     ],
+     "key": "c81f71461cd7699e",
+     "src": "media/world/jolene/patchg/h_1_m65.65c3b50a.bin",
+     "raw": 16322,
+     "gz": 7212,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -64
+     ],
+     "key": "a51cf4516061e21f",
+     "src": "media/world/jolene/patchg/h_1_m64.c6a6eee7.bin",
+     "raw": 18652,
+     "gz": 8560,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -63
+     ],
+     "key": "06e1e198506daa5f",
+     "src": "media/world/jolene/patchg/h_1_m63.89eb37e4.bin",
+     "raw": 13992,
+     "gz": 5966,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -62
+     ],
+     "key": "25e098394caeafd3",
+     "src": "media/world/jolene/patchg/h_1_m62.3ca8af9b.bin",
+     "raw": 9332,
+     "gz": 3356,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -36
+     ],
+     "key": "34fd8d38d1d8a2fe",
+     "src": "media/world/jolene/patchg/h_1_m36.1ef94154.bin",
+     "raw": 18652,
+     "gz": 4112,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -35
+     ],
+     "key": "f85b455307032593",
+     "src": "media/world/jolene/patchg/h_1_m35.4f3ad9a7.bin",
+     "raw": 27972,
+     "gz": 9275,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -32
+     ],
+     "key": "cfa0cd204538453f",
+     "src": "media/world/jolene/patchg/h_1_m32.5c1b73cd.bin",
+     "raw": 18652,
+     "gz": 6995,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -31
+     ],
+     "key": "e4fa854e01d72557",
+     "src": "media/world/jolene/patchg/h_1_m31.dfc079d3.bin",
+     "raw": 30302,
+     "gz": 12482,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -30
+     ],
+     "key": "c34020ed8117f5ff",
+     "src": "media/world/jolene/patchg/h_1_m30.710c242c.bin",
+     "raw": 7002,
+     "gz": 2329,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -21
+     ],
+     "key": "cbfa309b9f59bbd3",
+     "src": "media/world/jolene/patchg/h_1_m21.6317df9f.bin",
+     "raw": 2342,
+     "gz": 1235,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -20
+     ],
+     "key": "4d4b3bc49bb79d5e",
+     "src": "media/world/jolene/patchg/h_1_m20.be6f1915.bin",
+     "raw": 7002,
+     "gz": 3234,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -12
+     ],
+     "key": "a5f64322cea9a361",
+     "src": "media/world/jolene/patchg/h_1_m12.a4de197a.bin",
+     "raw": 2342,
+     "gz": 1125,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -11
+     ],
+     "key": "56e25ccb5acb8d1f",
+     "src": "media/world/jolene/patchg/h_1_m11.ce7c255e.bin",
+     "raw": 23312,
+     "gz": 8452,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -10
+     ],
+     "key": "c4f203b910ba48dd",
+     "src": "media/world/jolene/patchg/h_1_m10.f05bb92f.bin",
+     "raw": 23312,
+     "gz": 7187,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -9
+     ],
+     "key": "dab2835debc1f9e1",
+     "src": "media/world/jolene/patchg/h_1_m9.e3e6b16b.bin",
+     "raw": 20982,
+     "gz": 7576,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -8
+     ],
+     "key": "0f4397ed66a22045",
+     "src": "media/world/jolene/patchg/h_1_m8.b57de8c0.bin",
+     "raw": 16322,
+     "gz": 4894,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      -1
+     ],
+     "key": "4d692dc10d9cfc7b",
+     "src": "media/world/jolene/patchg/h_1_m1.2a7d6373.bin",
+     "raw": 9332,
+     "gz": 1450,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      0
+     ],
+     "key": "aa5d73217470a58f",
+     "src": "media/world/jolene/patchg/h_1_0.8bdab9bb.bin",
+     "raw": 23312,
+     "gz": 5788,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      1
+     ],
+     "key": "081e45d9b27a74d5",
+     "src": "media/world/jolene/patchg/h_1_1.2136e4e2.bin",
+     "raw": 34962,
+     "gz": 9224,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      2
+     ],
+     "key": "0378460713cb6a22",
+     "src": "media/world/jolene/patchg/h_1_2.a92f470b.bin",
+     "raw": 27972,
+     "gz": 6981,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      3
+     ],
+     "key": "1210a5974d0a93d3",
+     "src": "media/world/jolene/patchg/h_1_3.a0a005a1.bin",
+     "raw": 30302,
+     "gz": 5700,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      1,
+      4
+     ],
+     "key": "a53e1280776fe174",
+     "src": "media/world/jolene/patchg/h_1_4.f6e67c6f.bin",
+     "raw": 2342,
+     "gz": 674,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -74
+     ],
+     "key": "375758c0a4b5a611",
+     "src": "media/world/jolene/patchg/h_2_m74.64fbe5fd.bin",
+     "raw": 7002,
+     "gz": 3629,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -73
+     ],
+     "key": "56ccc166f9bbfa12",
+     "src": "media/world/jolene/patchg/h_2_m73.3148644c.bin",
+     "raw": 9332,
+     "gz": 4554,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -67
+     ],
+     "key": "aeaaa3d04a164631",
+     "src": "media/world/jolene/patchg/h_2_m67.98564515.bin",
+     "raw": 4672,
+     "gz": 2118,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -36
+     ],
+     "key": "d83bf943860384b0",
+     "src": "media/world/jolene/patchg/h_2_m36.fdaccb18.bin",
+     "raw": 27972,
+     "gz": 7560,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -35
+     ],
+     "key": "ee34e514303cfdc3",
+     "src": "media/world/jolene/patchg/h_2_m35.39da6c22.bin",
+     "raw": 23312,
+     "gz": 6564,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -34
+     ],
+     "key": "9c16f20ce0c8e034",
+     "src": "media/world/jolene/patchg/h_2_m34.bbcb675c.bin",
+     "raw": 7002,
+     "gz": 2972,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -33
+     ],
+     "key": "e0053b77a6c72614",
+     "src": "media/world/jolene/patchg/h_2_m33.c591e85a.bin",
+     "raw": 18652,
+     "gz": 7175,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -32
+     ],
+     "key": "fdf31d91140aa16a",
+     "src": "media/world/jolene/patchg/h_2_m32.72f70e9d.bin",
+     "raw": 16322,
+     "gz": 6524,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -19
+     ],
+     "key": "5315608fa72e9326",
+     "src": "media/world/jolene/patchg/h_2_m19.cb5baead.bin",
+     "raw": 2342,
+     "gz": 1136,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -18
+     ],
+     "key": "1098fd33452dcf8c",
+     "src": "media/world/jolene/patchg/h_2_m18.d3db332c.bin",
+     "raw": 16322,
+     "gz": 7040,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -17
+     ],
+     "key": "3692cfb8e557a141",
+     "src": "media/world/jolene/patchg/h_2_m17.13115fe7.bin",
+     "raw": 9332,
+     "gz": 4056,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -12
+     ],
+     "key": "8480ffb499608354",
+     "src": "media/world/jolene/patchg/h_2_m12.7e56e7ff.bin",
+     "raw": 13992,
+     "gz": 4591,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -11
+     ],
+     "key": "ca91af32073b52f8",
+     "src": "media/world/jolene/patchg/h_2_m11.02348e5b.bin",
+     "raw": 20982,
+     "gz": 7297,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -10
+     ],
+     "key": "455418c4e64a5ce7",
+     "src": "media/world/jolene/patchg/h_2_m10.8711cdea.bin",
+     "raw": 25642,
+     "gz": 8011,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -9
+     ],
+     "key": "b4fe1d8d417ecfa2",
+     "src": "media/world/jolene/patchg/h_2_m9.91c63b1b.bin",
+     "raw": 2342,
+     "gz": 885,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -8
+     ],
+     "key": "25a0771a4f7f0f6c",
+     "src": "media/world/jolene/patchg/h_2_m8.abff4c24.bin",
+     "raw": 9332,
+     "gz": 2715,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -7
+     ],
+     "key": "c35abc6a211d3308",
+     "src": "media/world/jolene/patchg/h_2_m7.9133e904.bin",
+     "raw": 18652,
+     "gz": 5031,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -6
+     ],
+     "key": "b4e01dbe0acc75bc",
+     "src": "media/world/jolene/patchg/h_2_m6.d20b79b9.bin",
+     "raw": 16322,
+     "gz": 5049,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -5
+     ],
+     "key": "a5ceceb80958c746",
+     "src": "media/world/jolene/patchg/h_2_m5.bae22c08.bin",
+     "raw": 18652,
+     "gz": 5079,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -4
+     ],
+     "key": "7c2d8c08888049e9",
+     "src": "media/world/jolene/patchg/h_2_m4.f0e03678.bin",
+     "raw": 11662,
+     "gz": 3611,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -3
+     ],
+     "key": "a5e1493ea1b17a48",
+     "src": "media/world/jolene/patchg/h_2_m3.bc78e16e.bin",
+     "raw": 11662,
+     "gz": 2625,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -2
+     ],
+     "key": "85fe371d21b272aa",
+     "src": "media/world/jolene/patchg/h_2_m2.b123ddb5.bin",
+     "raw": 27972,
+     "gz": 8303,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      -1
+     ],
+     "key": "e6227e906ddaff8d",
+     "src": "media/world/jolene/patchg/h_2_m1.cf0a964e.bin",
+     "raw": 32632,
+     "gz": 7101,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      0
+     ],
+     "key": "259265fb1920bfba",
+     "src": "media/world/jolene/patchg/h_2_0.18920c50.bin",
+     "raw": 18652,
+     "gz": 3690,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      1
+     ],
+     "key": "0ec59b62b3eb88c2",
+     "src": "media/world/jolene/patchg/h_2_1.28b779b8.bin",
+     "raw": 2342,
+     "gz": 619,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      3
+     ],
+     "key": "8ffc74129768d1a6",
+     "src": "media/world/jolene/patchg/h_2_3.107bf699.bin",
+     "raw": 23312,
+     "gz": 5052,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      2,
+      4
+     ],
+     "key": "248a500ac00cc3c2",
+     "src": "media/world/jolene/patchg/h_2_4.9fa86b48.bin",
+     "raw": 16322,
+     "gz": 3695,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -73
+     ],
+     "key": "0b95b8b9bce3c4d2",
+     "src": "media/world/jolene/patchg/h_3_m73.b946f16b.bin",
+     "raw": 9332,
+     "gz": 4887,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -72
+     ],
+     "key": "d0c5136836d79504",
+     "src": "media/world/jolene/patchg/h_3_m72.8a2c19bc.bin",
+     "raw": 11662,
+     "gz": 5223,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -70
+     ],
+     "key": "8ba011524bdb14a3",
+     "src": "media/world/jolene/patchg/h_3_m70.7dc08bd2.bin",
+     "raw": 2342,
+     "gz": 1278,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -69
+     ],
+     "key": "66dadef973fd7fff",
+     "src": "media/world/jolene/patchg/h_3_m69.ea930446.bin",
+     "raw": 9332,
+     "gz": 4873,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -68
+     ],
+     "key": "e279972b8c8d2a6f",
+     "src": "media/world/jolene/patchg/h_3_m68.331462c6.bin",
+     "raw": 4672,
+     "gz": 1908,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -67
+     ],
+     "key": "2dc6100ad9a17f9e",
+     "src": "media/world/jolene/patchg/h_3_m67.bdcc5ef7.bin",
+     "raw": 11662,
+     "gz": 5288,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -36
+     ],
+     "key": "3e99e63ef8d3703f",
+     "src": "media/world/jolene/patchg/h_3_m36.42367a86.bin",
+     "raw": 34962,
+     "gz": 9031,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -35
+     ],
+     "key": "e24da803462771b3",
+     "src": "media/world/jolene/patchg/h_3_m35.74ffcf44.bin",
+     "raw": 16322,
+     "gz": 5172,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -34
+     ],
+     "key": "b600bedeb7872d8e",
+     "src": "media/world/jolene/patchg/h_3_m34.9a0f15e0.bin",
+     "raw": 20982,
+     "gz": 8279,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -17
+     ],
+     "key": "d32977e48c8446d6",
+     "src": "media/world/jolene/patchg/h_3_m17.5b188afe.bin",
+     "raw": 11662,
+     "gz": 5316,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -16
+     ],
+     "key": "fa0bf880af6aa197",
+     "src": "media/world/jolene/patchg/h_3_m16.45855d58.bin",
+     "raw": 20982,
+     "gz": 7853,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -15
+     ],
+     "key": "43780be444831fef",
+     "src": "media/world/jolene/patchg/h_3_m15.f8b195ce.bin",
+     "raw": 4672,
+     "gz": 2008,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -12
+     ],
+     "key": "81d10213c9160451",
+     "src": "media/world/jolene/patchg/h_3_m12.3a74a7df.bin",
+     "raw": 32632,
+     "gz": 5654,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -11
+     ],
+     "key": "95e4d87a3a177aec",
+     "src": "media/world/jolene/patchg/h_3_m11.bf89c799.bin",
+     "raw": 34962,
+     "gz": 12686,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -10
+     ],
+     "key": "eba188d0883430d0",
+     "src": "media/world/jolene/patchg/h_3_m10.b940bd88.bin",
+     "raw": 11662,
+     "gz": 3858,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -5
+     ],
+     "key": "4a0bc9a469e731d9",
+     "src": "media/world/jolene/patchg/h_3_m5.223d7c33.bin",
+     "raw": 7002,
+     "gz": 1506,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -4
+     ],
+     "key": "c60b6a4e557e73fc",
+     "src": "media/world/jolene/patchg/h_3_m4.bbbce5da.bin",
+     "raw": 32632,
+     "gz": 7263,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -3
+     ],
+     "key": "6f314556a559b5c4",
+     "src": "media/world/jolene/patchg/h_3_m3.c97503d9.bin",
+     "raw": 30302,
+     "gz": 8395,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      3,
+      -2
+     ],
+     "key": "5ba1b699a4563ab3",
+     "src": "media/world/jolene/patchg/h_3_m2.07f0e9d3.bin",
+     "raw": 13992,
+     "gz": 3253,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -72
+     ],
+     "key": "1729be5a9e2e14cd",
+     "src": "media/world/jolene/patchg/h_4_m72.19860a7e.bin",
+     "raw": 9332,
+     "gz": 4816,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -71
+     ],
+     "key": "7fdc84041b4c8a78",
+     "src": "media/world/jolene/patchg/h_4_m71.44931d94.bin",
+     "raw": 18652,
+     "gz": 10688,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -70
+     ],
+     "key": "175718fbbe0191ce",
+     "src": "media/world/jolene/patchg/h_4_m70.cb131f66.bin",
+     "raw": 13992,
+     "gz": 7749,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -69
+     ],
+     "key": "d7070782db393f4b",
+     "src": "media/world/jolene/patchg/h_4_m69.daaf9f1f.bin",
+     "raw": 9332,
+     "gz": 4547,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -68
+     ],
+     "key": "0ad4e4b5ccc882d6",
+     "src": "media/world/jolene/patchg/h_4_m68.6739f1dd.bin",
+     "raw": 13992,
+     "gz": 7681,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -67
+     ],
+     "key": "1462674f037c95f9",
+     "src": "media/world/jolene/patchg/h_4_m67.19a94af4.bin",
+     "raw": 27972,
+     "gz": 12480,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -66
+     ],
+     "key": "d2e9bac5f4045e64",
+     "src": "media/world/jolene/patchg/h_4_m66.b689cc97.bin",
+     "raw": 2342,
+     "gz": 1131,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -39
+     ],
+     "key": "7a460d5cd5915323",
+     "src": "media/world/jolene/patchg/h_4_m39.1ca83a02.bin",
+     "raw": 4672,
+     "gz": 2413,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -36
+     ],
+     "key": "4c490158d3db1c96",
+     "src": "media/world/jolene/patchg/h_4_m36.f362781f.bin",
+     "raw": 37292,
+     "gz": 10516,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -35
+     ],
+     "key": "02003c8ee44154cd",
+     "src": "media/world/jolene/patchg/h_4_m35.b1a06437.bin",
+     "raw": 25642,
+     "gz": 8790,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -34
+     ],
+     "key": "d90daeb266d928f6",
+     "src": "media/world/jolene/patchg/h_4_m34.3f3e6899.bin",
+     "raw": 2342,
+     "gz": 1098,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -15
+     ],
+     "key": "02f6e370388bf498",
+     "src": "media/world/jolene/patchg/h_4_m15.7c4b8694.bin",
+     "raw": 16322,
+     "gz": 6610,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -12
+     ],
+     "key": "234325f194c48c55",
+     "src": "media/world/jolene/patchg/h_4_m12.a18d3d37.bin",
+     "raw": 20982,
+     "gz": 3394,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -11
+     ],
+     "key": "e5562ea5f340b429",
+     "src": "media/world/jolene/patchg/h_4_m11.b1a892e4.bin",
+     "raw": 37292,
+     "gz": 13830,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -10
+     ],
+     "key": "fe7cc6a9aa8cc7a5",
+     "src": "media/world/jolene/patchg/h_4_m10.f8946bc3.bin",
+     "raw": 16322,
+     "gz": 6160,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -5
+     ],
+     "key": "1a0205aa5abf5a6c",
+     "src": "media/world/jolene/patchg/h_4_m5.3d38af81.bin",
+     "raw": 11662,
+     "gz": 2400,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      4,
+      -4
+     ],
+     "key": "d87fd54aef81f73c",
+     "src": "media/world/jolene/patchg/h_4_m4.78130f82.bin",
+     "raw": 4672,
+     "gz": 1020,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -67
+     ],
+     "key": "083e83186488c1f7",
+     "src": "media/world/jolene/patchg/h_5_m67.0095c7bc.bin",
+     "raw": 18652,
+     "gz": 7656,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -66
+     ],
+     "key": "44622c690f451ec9",
+     "src": "media/world/jolene/patchg/h_5_m66.01d5bb90.bin",
+     "raw": 18652,
+     "gz": 7256,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -40
+     ],
+     "key": "473ca57fdcbead4a",
+     "src": "media/world/jolene/patchg/h_5_m40.6ed3b7ee.bin",
+     "raw": 7002,
+     "gz": 3564,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -38
+     ],
+     "key": "e2867fa7d85284d0",
+     "src": "media/world/jolene/patchg/h_5_m38.27da0b2f.bin",
+     "raw": 7002,
+     "gz": 2535,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -37
+     ],
+     "key": "bb48826caead56a7",
+     "src": "media/world/jolene/patchg/h_5_m37.1736a27c.bin",
+     "raw": 9332,
+     "gz": 3536,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -36
+     ],
+     "key": "b785b0e607963bc2",
+     "src": "media/world/jolene/patchg/h_5_m36.df0ea10a.bin",
+     "raw": 23312,
+     "gz": 7729,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -35
+     ],
+     "key": "e48fadda08e357b2",
+     "src": "media/world/jolene/patchg/h_5_m35.aa918f21.bin",
+     "raw": 2342,
+     "gz": 658,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -15
+     ],
+     "key": "6eaea786b1ee9311",
+     "src": "media/world/jolene/patchg/h_5_m15.c64343fe.bin",
+     "raw": 13992,
+     "gz": 4851,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -12
+     ],
+     "key": "85b8535b17979824",
+     "src": "media/world/jolene/patchg/h_5_m12.90a61e01.bin",
+     "raw": 11662,
+     "gz": 1461,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -11
+     ],
+     "key": "a91979452def4636",
+     "src": "media/world/jolene/patchg/h_5_m11.034f9821.bin",
+     "raw": 37292,
+     "gz": 11354,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      5,
+      -10
+     ],
+     "key": "27450a9b597bae44",
+     "src": "media/world/jolene/patchg/h_5_m10.2d94b43c.bin",
+     "raw": 9332,
+     "gz": 3328,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -67
+     ],
+     "key": "69f75318c3b21f4f",
+     "src": "media/world/jolene/patchg/h_6_m67.9a2aee29.bin",
+     "raw": 16322,
+     "gz": 7061,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -66
+     ],
+     "key": "f405ec3852ddc143",
+     "src": "media/world/jolene/patchg/h_6_m66.5b850e59.bin",
+     "raw": 18652,
+     "gz": 8530,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -41
+     ],
+     "key": "daa10415883a054b",
+     "src": "media/world/jolene/patchg/h_6_m41.dd269aac.bin",
+     "raw": 7002,
+     "gz": 3227,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -39
+     ],
+     "key": "d9abf1b7967fb013",
+     "src": "media/world/jolene/patchg/h_6_m39.c60a5c41.bin",
+     "raw": 4672,
+     "gz": 1754,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -37
+     ],
+     "key": "34bd98df9c7ab732",
+     "src": "media/world/jolene/patchg/h_6_m37.a333e611.bin",
+     "raw": 18652,
+     "gz": 6629,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      6,
+      -15
+     ],
+     "key": "b5d2a9e3ec17bee1",
+     "src": "media/world/jolene/patchg/h_6_m15.c6848a90.bin",
+     "raw": 9332,
+     "gz": 2894,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -68
+     ],
+     "key": "3f6cca5a1339d09a",
+     "src": "media/world/jolene/patchg/h_7_m68.7577ec49.bin",
+     "raw": 4672,
+     "gz": 2037,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -67
+     ],
+     "key": "d1b102d69b237802",
+     "src": "media/world/jolene/patchg/h_7_m67.36207530.bin",
+     "raw": 16322,
+     "gz": 7746,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -66
+     ],
+     "key": "fa4f7a183f43b674",
+     "src": "media/world/jolene/patchg/h_7_m66.00381f51.bin",
+     "raw": 18652,
+     "gz": 8489,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -41
+     ],
+     "key": "0829c8722beeea7c",
+     "src": "media/world/jolene/patchg/h_7_m41.5f07e260.bin",
+     "raw": 2342,
+     "gz": 1110,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -37
+     ],
+     "key": "dfb1229720f209bf",
+     "src": "media/world/jolene/patchg/h_7_m37.ec8c7954.bin",
+     "raw": 16322,
+     "gz": 5414,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      7,
+      -15
+     ],
+     "key": "53340c48bc7749ee",
+     "src": "media/world/jolene/patchg/h_7_m15.704965cc.bin",
+     "raw": 20982,
+     "gz": 7543,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -69
+     ],
+     "key": "9bfc18aa3842c8f5",
+     "src": "media/world/jolene/patchg/h_8_m69.c5a87011.bin",
+     "raw": 7002,
+     "gz": 96,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -68
+     ],
+     "key": "c2b927bf48da7522",
+     "src": "media/world/jolene/patchg/h_8_m68.b23d7897.bin",
+     "raw": 32632,
+     "gz": 11811,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -67
+     ],
+     "key": "e87836830d4ede1b",
+     "src": "media/world/jolene/patchg/h_8_m67.48f7e7d6.bin",
+     "raw": 16322,
+     "gz": 9282,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -66
+     ],
+     "key": "25023e8fe6afe73b",
+     "src": "media/world/jolene/patchg/h_8_m66.70e173e2.bin",
+     "raw": 30302,
+     "gz": 15083,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -65
+     ],
+     "key": "f5490c7c8e856377",
+     "src": "media/world/jolene/patchg/h_8_m65.6bfc7cdc.bin",
+     "raw": 25642,
+     "gz": 11430,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -64
+     ],
+     "key": "2fac417fc123193f",
+     "src": "media/world/jolene/patchg/h_8_m64.39238800.bin",
+     "raw": 4672,
+     "gz": 2067,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -42
+     ],
+     "key": "5f8149cdcf10bdbb",
+     "src": "media/world/jolene/patchg/h_8_m42.4e3d1064.bin",
+     "raw": 2342,
+     "gz": 1047,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -38
+     ],
+     "key": "e4de39a2ce0a909c",
+     "src": "media/world/jolene/patchg/h_8_m38.c8562675.bin",
+     "raw": 2342,
+     "gz": 1187,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -16
+     ],
+     "key": "89b5f4b0e9e95446",
+     "src": "media/world/jolene/patchg/h_8_m16.111c1330.bin",
+     "raw": 7002,
+     "gz": 2601,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -15
+     ],
+     "key": "c32ba5e44f9c7d15",
+     "src": "media/world/jolene/patchg/h_8_m15.b928a407.bin",
+     "raw": 11662,
+     "gz": 4416,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      8,
+      -14
+     ],
+     "key": "9fffc0d29c8b8363",
+     "src": "media/world/jolene/patchg/h_8_m14.45062358.bin",
+     "raw": 9332,
+     "gz": 4141,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -68
+     ],
+     "key": "39ad22451e9f306b",
+     "src": "media/world/jolene/patchg/h_9_m68.1eb3c1f6.bin",
+     "raw": 16322,
+     "gz": 6516,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -67
+     ],
+     "key": "f9585d8dc2ce32e3",
+     "src": "media/world/jolene/patchg/h_9_m67.92533b43.bin",
+     "raw": 9332,
+     "gz": 4566,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -66
+     ],
+     "key": "48f6ee4b07cc9973",
+     "src": "media/world/jolene/patchg/h_9_m66.95da7577.bin",
+     "raw": 16322,
+     "gz": 8937,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -65
+     ],
+     "key": "f402bf9ea8f6148d",
+     "src": "media/world/jolene/patchg/h_9_m65.ab52469f.bin",
+     "raw": 27972,
+     "gz": 11218,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -64
+     ],
+     "key": "cdc1fbdc501fa7b6",
+     "src": "media/world/jolene/patchg/h_9_m64.abcfd61d.bin",
+     "raw": 20982,
+     "gz": 7608,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -63
+     ],
+     "key": "ce0915cce622f7c1",
+     "src": "media/world/jolene/patchg/h_9_m63.90ec827f.bin",
+     "raw": 9332,
+     "gz": 3728,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -62
+     ],
+     "key": "4e1bb3e110e9455f",
+     "src": "media/world/jolene/patchg/h_9_m62.c1640273.bin",
+     "raw": 2342,
+     "gz": 970,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -42
+     ],
+     "key": "b683c0bd4832d678",
+     "src": "media/world/jolene/patchg/h_9_m42.b302247a.bin",
+     "raw": 4672,
+     "gz": 1877,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -17
+     ],
+     "key": "48eb3da87890e87c",
+     "src": "media/world/jolene/patchg/h_9_m17.89e9fd06.bin",
+     "raw": 4672,
+     "gz": 2398,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -16
+     ],
+     "key": "218ae9b8a8dddeee",
+     "src": "media/world/jolene/patchg/h_9_m16.68100c12.bin",
+     "raw": 2342,
+     "gz": 988,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -14
+     ],
+     "key": "8ee4c643d624d34f",
+     "src": "media/world/jolene/patchg/h_9_m14.dcd0acff.bin",
+     "raw": 4672,
+     "gz": 1940,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      9,
+      -13
+     ],
+     "key": "0a36906fcd55fbb2",
+     "src": "media/world/jolene/patchg/h_9_m13.446cda12.bin",
+     "raw": 4672,
+     "gz": 1929,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -69
+     ],
+     "key": "955193b54901dc10",
+     "src": "media/world/jolene/patchg/h_10_m69.04c19208.bin",
+     "raw": 4672,
+     "gz": 2160,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -68
+     ],
+     "key": "816d5144f3e509fe",
+     "src": "media/world/jolene/patchg/h_10_m68.90233065.bin",
+     "raw": 2342,
+     "gz": 1132,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -65
+     ],
+     "key": "330b4cec4cdbf752",
+     "src": "media/world/jolene/patchg/h_10_m65.098981d0.bin",
+     "raw": 2342,
+     "gz": 1024,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -64
+     ],
+     "key": "0d37a681c416cd33",
+     "src": "media/world/jolene/patchg/h_10_m64.c12d1dc8.bin",
+     "raw": 23312,
+     "gz": 9562,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -63
+     ],
+     "key": "6aac462ffbbcbca2",
+     "src": "media/world/jolene/patchg/h_10_m63.6d02b5af.bin",
+     "raw": 37292,
+     "gz": 14395,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -62
+     ],
+     "key": "124b06ddb13bdf56",
+     "src": "media/world/jolene/patchg/h_10_m62.72e25525.bin",
+     "raw": 25642,
+     "gz": 9231,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -23
+     ],
+     "key": "5dfa76c7e42c17d2",
+     "src": "media/world/jolene/patchg/h_10_m23.f7fe1772.bin",
+     "raw": 7002,
+     "gz": 2496,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -22
+     ],
+     "key": "ce61a69f2b8dcef2",
+     "src": "media/world/jolene/patchg/h_10_m22.00665188.bin",
+     "raw": 20982,
+     "gz": 8527,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -18
+     ],
+     "key": "d5c86ab2821b34ff",
+     "src": "media/world/jolene/patchg/h_10_m18.04cdc817.bin",
+     "raw": 4672,
+     "gz": 1977,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -13
+     ],
+     "key": "b97c50dcf6093dab",
+     "src": "media/world/jolene/patchg/h_10_m13.538d426b.bin",
+     "raw": 7002,
+     "gz": 3032,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -12
+     ],
+     "key": "89196e389c710db4",
+     "src": "media/world/jolene/patchg/h_10_m12.21dd1979.bin",
+     "raw": 23312,
+     "gz": 8281,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      10,
+      -11
+     ],
+     "key": "1d2f246192012872",
+     "src": "media/world/jolene/patchg/h_10_m11.8ed356ba.bin",
+     "raw": 7002,
+     "gz": 923,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -70
+     ],
+     "key": "6519474a7bc2fe00",
+     "src": "media/world/jolene/patchg/h_11_m70.7224b5cc.bin",
+     "raw": 7002,
+     "gz": 3969,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -63
+     ],
+     "key": "c762feee2662a9f1",
+     "src": "media/world/jolene/patchg/h_11_m63.32f9fe20.bin",
+     "raw": 2342,
+     "gz": 934,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -62
+     ],
+     "key": "ffdc72b2f2ef0eaf",
+     "src": "media/world/jolene/patchg/h_11_m62.36b6fe0a.bin",
+     "raw": 7002,
+     "gz": 2449,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -25
+     ],
+     "key": "083e51d02c066b7e",
+     "src": "media/world/jolene/patchg/h_11_m25.a9e8b2ba.bin",
+     "raw": 2342,
+     "gz": 860,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -24
+     ],
+     "key": "0fe75b014b62d14d",
+     "src": "media/world/jolene/patchg/h_11_m24.912d5fd3.bin",
+     "raw": 16322,
+     "gz": 5508,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -23
+     ],
+     "key": "3a6df00227eec77b",
+     "src": "media/world/jolene/patchg/h_11_m23.48507cab.bin",
+     "raw": 2342,
+     "gz": 856,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -22
+     ],
+     "key": "f3d8b6693df7b1e4",
+     "src": "media/world/jolene/patchg/h_11_m22.98b30484.bin",
+     "raw": 7002,
+     "gz": 2552,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -18
+     ],
+     "key": "5f273d2034b7ada9",
+     "src": "media/world/jolene/patchg/h_11_m18.e87f5ae3.bin",
+     "raw": 4672,
+     "gz": 1996,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -12
+     ],
+     "key": "0d0d7ed2f6401202",
+     "src": "media/world/jolene/patchg/h_11_m12.cddeb824.bin",
+     "raw": 30302,
+     "gz": 12043,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      11,
+      -11
+     ],
+     "key": "d61f4a50ad539bfc",
+     "src": "media/world/jolene/patchg/h_11_m11.76a3b7a1.bin",
+     "raw": 27972,
+     "gz": 4746,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -83
+     ],
+     "key": "b8b70fec7abd107c",
+     "src": "media/world/jolene/patchg/h_12_m83.47b446fb.bin",
+     "raw": 9332,
+     "gz": 3046,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -82
+     ],
+     "key": "a82e2fe287844555",
+     "src": "media/world/jolene/patchg/h_12_m82.306fdd94.bin",
+     "raw": 32632,
+     "gz": 9154,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -81
+     ],
+     "key": "28b36b2d3b0a5e51",
+     "src": "media/world/jolene/patchg/h_12_m81.c6069896.bin",
+     "raw": 4672,
+     "gz": 1275,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -71
+     ],
+     "key": "44d23b486e49b22b",
+     "src": "media/world/jolene/patchg/h_12_m71.4298d830.bin",
+     "raw": 7002,
+     "gz": 3206,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -26
+     ],
+     "key": "46e5f560afea2243",
+     "src": "media/world/jolene/patchg/h_12_m26.e6ed4c1f.bin",
+     "raw": 2342,
+     "gz": 856,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -25
+     ],
+     "key": "852ded9441e1f436",
+     "src": "media/world/jolene/patchg/h_12_m25.1086e444.bin",
+     "raw": 32632,
+     "gz": 9848,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -24
+     ],
+     "key": "33d3f3793c0b58f7",
+     "src": "media/world/jolene/patchg/h_12_m24.f8ecce85.bin",
+     "raw": 37292,
+     "gz": 12954,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -23
+     ],
+     "key": "ea60d2bc1c051cca",
+     "src": "media/world/jolene/patchg/h_12_m23.1bfc6b22.bin",
+     "raw": 7002,
+     "gz": 2991,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -19
+     ],
+     "key": "cbc5213445a41444",
+     "src": "media/world/jolene/patchg/h_12_m19.7c51f4ff.bin",
+     "raw": 16322,
+     "gz": 6869,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -12
+     ],
+     "key": "c842e02089e75146",
+     "src": "media/world/jolene/patchg/h_12_m12.4cba06ec.bin",
+     "raw": 18652,
+     "gz": 7876,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      12,
+      -11
+     ],
+     "key": "543e4cf88bd06c65",
+     "src": "media/world/jolene/patchg/h_12_m11.1cca4a61.bin",
+     "raw": 27972,
+     "gz": 10673,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -83
+     ],
+     "key": "e7b29d24228bd877",
+     "src": "media/world/jolene/patchg/h_13_m83.bdeb662d.bin",
+     "raw": 9332,
+     "gz": 3175,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -82
+     ],
+     "key": "6cd2ef8355a0377b",
+     "src": "media/world/jolene/patchg/h_13_m82.57a961bb.bin",
+     "raw": 37292,
+     "gz": 8873,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -81
+     ],
+     "key": "86677f65e1333398",
+     "src": "media/world/jolene/patchg/h_13_m81.6b80dd8c.bin",
+     "raw": 23312,
+     "gz": 6807,
+     "chunks": 10,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -71
+     ],
+     "key": "81c1ecacc79c2b72",
+     "src": "media/world/jolene/patchg/h_13_m71.dcda0078.bin",
+     "raw": 7002,
+     "gz": 2788,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -69
+     ],
+     "key": "cdd4790f7de2bd47",
+     "src": "media/world/jolene/patchg/h_13_m69.cb426501.bin",
+     "raw": 4672,
+     "gz": 2074,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -68
+     ],
+     "key": "a89d7fe909cc21d0",
+     "src": "media/world/jolene/patchg/h_13_m68.b8b59dc8.bin",
+     "raw": 2342,
+     "gz": 1292,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -67
+     ],
+     "key": "ae212be37e1e8bd1",
+     "src": "media/world/jolene/patchg/h_13_m67.97eb3651.bin",
+     "raw": 7002,
+     "gz": 3586,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -26
+     ],
+     "key": "c87568503aeb1ed1",
+     "src": "media/world/jolene/patchg/h_13_m26.7cf107a6.bin",
+     "raw": 13992,
+     "gz": 4851,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -25
+     ],
+     "key": "dd5b061c1afb96e6",
+     "src": "media/world/jolene/patchg/h_13_m25.408814c7.bin",
+     "raw": 34962,
+     "gz": 11294,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -24
+     ],
+     "key": "0f9bacd7e35b7e40",
+     "src": "media/world/jolene/patchg/h_13_m24.b92bdbf1.bin",
+     "raw": 11662,
+     "gz": 4592,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -20
+     ],
+     "key": "9bd88b774c532f87",
+     "src": "media/world/jolene/patchg/h_13_m20.5c9aa208.bin",
+     "raw": 13992,
+     "gz": 6193,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -19
+     ],
+     "key": "4a466e69f0becefd",
+     "src": "media/world/jolene/patchg/h_13_m19.f3bcf409.bin",
+     "raw": 13992,
+     "gz": 5774,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -12
+     ],
+     "key": "74442bff0e9c2b35",
+     "src": "media/world/jolene/patchg/h_13_m12.f8331eb8.bin",
+     "raw": 2342,
+     "gz": 925,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      13,
+      -11
+     ],
+     "key": "dd4a422f8eb763e7",
+     "src": "media/world/jolene/patchg/h_13_m11.d605d1f9.bin",
+     "raw": 4672,
+     "gz": 1810,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -82
+     ],
+     "key": "4aca01cf1e85236b",
+     "src": "media/world/jolene/patchg/h_14_m82.67da292c.bin",
+     "raw": 27972,
+     "gz": 7923,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -81
+     ],
+     "key": "d419a425e5ca9b35",
+     "src": "media/world/jolene/patchg/h_14_m81.86192da9.bin",
+     "raw": 34962,
+     "gz": 9601,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -80
+     ],
+     "key": "13811606c7ae275a",
+     "src": "media/world/jolene/patchg/h_14_m80.9a656cc7.bin",
+     "raw": 7002,
+     "gz": 2859,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -71
+     ],
+     "key": "0c3b3bef8f121958",
+     "src": "media/world/jolene/patchg/h_14_m71.77f90ca8.bin",
+     "raw": 4672,
+     "gz": 2104,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -70
+     ],
+     "key": "ff2811debc1691cb",
+     "src": "media/world/jolene/patchg/h_14_m70.5e211e63.bin",
+     "raw": 4672,
+     "gz": 1976,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -69
+     ],
+     "key": "cc5c1368c99eaf2e",
+     "src": "media/world/jolene/patchg/h_14_m69.b6bb0474.bin",
+     "raw": 2342,
+     "gz": 1081,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -66
+     ],
+     "key": "85166cf5e803f2db",
+     "src": "media/world/jolene/patchg/h_14_m66.0136541d.bin",
+     "raw": 9332,
+     "gz": 4178,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -65
+     ],
+     "key": "339be6b590089f81",
+     "src": "media/world/jolene/patchg/h_14_m65.f80d7f74.bin",
+     "raw": 9332,
+     "gz": 3748,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -25
+     ],
+     "key": "41f974ffaf3b4d6f",
+     "src": "media/world/jolene/patchg/h_14_m25.93c46010.bin",
+     "raw": 2342,
+     "gz": 1057,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -21
+     ],
+     "key": "aef3dd3b93ec6c4e",
+     "src": "media/world/jolene/patchg/h_14_m21.c41f954f.bin",
+     "raw": 13992,
+     "gz": 6763,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      14,
+      -20
+     ],
+     "key": "2845a1475f3d6b80",
+     "src": "media/world/jolene/patchg/h_14_m20.7a4c22fc.bin",
+     "raw": 7002,
+     "gz": 3009,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -82
+     ],
+     "key": "0b2d9530586653e4",
+     "src": "media/world/jolene/patchg/h_15_m82.a332bc27.bin",
+     "raw": 13992,
+     "gz": 4335,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -81
+     ],
+     "key": "47d9ad73c62009c5",
+     "src": "media/world/jolene/patchg/h_15_m81.0f5c50ce.bin",
+     "raw": 37292,
+     "gz": 9496,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -80
+     ],
+     "key": "e065b70158fb3814",
+     "src": "media/world/jolene/patchg/h_15_m80.1e19e1f0.bin",
+     "raw": 32632,
+     "gz": 10516,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -79
+     ],
+     "key": "ef2e9263d40a1f87",
+     "src": "media/world/jolene/patchg/h_15_m79.71fdc6a3.bin",
+     "raw": 11662,
+     "gz": 3992,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -65
+     ],
+     "key": "7c8d142b7687cb32",
+     "src": "media/world/jolene/patchg/h_15_m65.3f5a8a43.bin",
+     "raw": 18652,
+     "gz": 7072,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -64
+     ],
+     "key": "9e8d0fbdda96f4e6",
+     "src": "media/world/jolene/patchg/h_15_m64.3d615f3c.bin",
+     "raw": 2342,
+     "gz": 1041,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -22
+     ],
+     "key": "47db650192d528ec",
+     "src": "media/world/jolene/patchg/h_15_m22.dfac3e70.bin",
+     "raw": 2342,
+     "gz": 1163,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      15,
+      -21
+     ],
+     "key": "db53a609fcc587fd",
+     "src": "media/world/jolene/patchg/h_15_m21.f3a8021b.bin",
+     "raw": 2342,
+     "gz": 1262,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -81
+     ],
+     "key": "49aff331c866c4fb",
+     "src": "media/world/jolene/patchg/h_16_m81.9682a790.bin",
+     "raw": 32632,
+     "gz": 9397,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -80
+     ],
+     "key": "adb3978649c9db04",
+     "src": "media/world/jolene/patchg/h_16_m80.e072a8ea.bin",
+     "raw": 34962,
+     "gz": 10181,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -79
+     ],
+     "key": "9fd301299a7e9235",
+     "src": "media/world/jolene/patchg/h_16_m79.d0fc91cf.bin",
+     "raw": 18652,
+     "gz": 7240,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -65
+     ],
+     "key": "f65d6bd451523e6f",
+     "src": "media/world/jolene/patchg/h_16_m65.7a7ef7df.bin",
+     "raw": 25642,
+     "gz": 10479,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -64
+     ],
+     "key": "2fde1875f3c31ec3",
+     "src": "media/world/jolene/patchg/h_16_m64.4696b288.bin",
+     "raw": 30302,
+     "gz": 11398,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -63
+     ],
+     "key": "eea8c1690c92ef86",
+     "src": "media/world/jolene/patchg/h_16_m63.4b74f789.bin",
+     "raw": 2342,
+     "gz": 1004,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      16,
+      -22
+     ],
+     "key": "b33ce81f979ecbb8",
+     "src": "media/world/jolene/patchg/h_16_m22.97ccc054.bin",
+     "raw": 7002,
+     "gz": 3246,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -81
+     ],
+     "key": "593ec77ac06fa7a2",
+     "src": "media/world/jolene/patchg/h_17_m81.a36ad3fe.bin",
+     "raw": 13992,
+     "gz": 5050,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -80
+     ],
+     "key": "d14be6b30b8a3cbf",
+     "src": "media/world/jolene/patchg/h_17_m80.e10e718f.bin",
+     "raw": 37292,
+     "gz": 9711,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -79
+     ],
+     "key": "d312117e9c01c87c",
+     "src": "media/world/jolene/patchg/h_17_m79.3dbd0316.bin",
+     "raw": 25642,
+     "gz": 10219,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -78
+     ],
+     "key": "568167e91b6509e5",
+     "src": "media/world/jolene/patchg/h_17_m78.b34e1c6e.bin",
+     "raw": 7002,
+     "gz": 3255,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -65
+     ],
+     "key": "8ec3b9acfb0d2301",
+     "src": "media/world/jolene/patchg/h_17_m65.fb272c8e.bin",
+     "raw": 2342,
+     "gz": 961,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -64
+     ],
+     "key": "db9b2fd50a9c6b88",
+     "src": "media/world/jolene/patchg/h_17_m64.f892efc4.bin",
+     "raw": 30302,
+     "gz": 11285,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -63
+     ],
+     "key": "f8628df2bec50167",
+     "src": "media/world/jolene/patchg/h_17_m63.03d79d14.bin",
+     "raw": 27972,
+     "gz": 10411,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      17,
+      -23
+     ],
+     "key": "24244a9dc89ec497",
+     "src": "media/world/jolene/patchg/h_17_m23.94d73e9b.bin",
+     "raw": 7002,
+     "gz": 3511,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -81
+     ],
+     "key": "e5bc9849b5b99378",
+     "src": "media/world/jolene/patchg/h_18_m81.c476dde7.bin",
+     "raw": 2342,
+     "gz": 984,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -80
+     ],
+     "key": "3cf0bb0abb2aa0a4",
+     "src": "media/world/jolene/patchg/h_18_m80.46599987.bin",
+     "raw": 34962,
+     "gz": 10932,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -79
+     ],
+     "key": "48c625bf6b08180a",
+     "src": "media/world/jolene/patchg/h_18_m79.86eff527.bin",
+     "raw": 34962,
+     "gz": 12766,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -78
+     ],
+     "key": "2e916a554a620964",
+     "src": "media/world/jolene/patchg/h_18_m78.acee005a.bin",
+     "raw": 16322,
+     "gz": 5066,
+     "chunks": 7,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -64
+     ],
+     "key": "452832651fefadaa",
+     "src": "media/world/jolene/patchg/h_18_m64.57e42ba6.bin",
+     "raw": 2342,
+     "gz": 637,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -63
+     ],
+     "key": "869c01e639993a20",
+     "src": "media/world/jolene/patchg/h_18_m63.ebdcceac.bin",
+     "raw": 11662,
+     "gz": 4335,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -62
+     ],
+     "key": "6dba01a319ceafb7",
+     "src": "media/world/jolene/patchg/h_18_m62.d30093f1.bin",
+     "raw": 20982,
+     "gz": 6922,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -61
+     ],
+     "key": "dc60ca9e05f74f4a",
+     "src": "media/world/jolene/patchg/h_18_m61.6918ad1f.bin",
+     "raw": 11662,
+     "gz": 4625,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -31
+     ],
+     "key": "97ace0eeb2447c42",
+     "src": "media/world/jolene/patchg/h_18_m31.931bc579.bin",
+     "raw": 2342,
+     "gz": 66,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -30
+     ],
+     "key": "ec339920e51e814d",
+     "src": "media/world/jolene/patchg/h_18_m30.c845f910.bin",
+     "raw": 4672,
+     "gz": 1538,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      18,
+      -24
+     ],
+     "key": "6678d18cda76d44a",
+     "src": "media/world/jolene/patchg/h_18_m24.b80974f4.bin",
+     "raw": 4672,
+     "gz": 2329,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -80
+     ],
+     "key": "304df428708185f1",
+     "src": "media/world/jolene/patchg/h_19_m80.0806fb0d.bin",
+     "raw": 11662,
+     "gz": 4692,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -79
+     ],
+     "key": "780b295101bd7292",
+     "src": "media/world/jolene/patchg/h_19_m79.c1e097c6.bin",
+     "raw": 9332,
+     "gz": 3485,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -78
+     ],
+     "key": "eb9d5b102a43d010",
+     "src": "media/world/jolene/patchg/h_19_m78.e6192366.bin",
+     "raw": 4672,
+     "gz": 926,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -60
+     ],
+     "key": "8c231d8d0ef9631b",
+     "src": "media/world/jolene/patchg/h_19_m60.637de794.bin",
+     "raw": 4672,
+     "gz": 2283,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -59
+     ],
+     "key": "c3ce1cab47931ef4",
+     "src": "media/world/jolene/patchg/h_19_m59.f29d2924.bin",
+     "raw": 4672,
+     "gz": 2244,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -31
+     ],
+     "key": "aa1201ef4109dde0",
+     "src": "media/world/jolene/patchg/h_19_m31.80a53f7a.bin",
+     "raw": 7002,
+     "gz": 1306,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -30
+     ],
+     "key": "97618cf98c36a990",
+     "src": "media/world/jolene/patchg/h_19_m30.dd0f8c6a.bin",
+     "raw": 25642,
+     "gz": 9333,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -29
+     ],
+     "key": "c72a42099eb95441",
+     "src": "media/world/jolene/patchg/h_19_m29.046b7899.bin",
+     "raw": 18652,
+     "gz": 6789,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -28
+     ],
+     "key": "b90a329b83c10cd2",
+     "src": "media/world/jolene/patchg/h_19_m28.8241bdc1.bin",
+     "raw": 9332,
+     "gz": 3482,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -26
+     ],
+     "key": "71b74f23a20c9b2d",
+     "src": "media/world/jolene/patchg/h_19_m26.1cd2e4fa.bin",
+     "raw": 2342,
+     "gz": 1080,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      19,
+      -25
+     ],
+     "key": "cf3d0717a218eb64",
+     "src": "media/world/jolene/patchg/h_19_m25.ecf5f7b3.bin",
+     "raw": 4672,
+     "gz": 2336,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      20,
+      -59
+     ],
+     "key": "7060453ed2e2299e",
+     "src": "media/world/jolene/patchg/h_20_m59.d2ac3884.bin",
+     "raw": 2342,
+     "gz": 1008,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      21,
+      -59
+     ],
+     "key": "2aa991e6dc429379",
+     "src": "media/world/jolene/patchg/h_21_m59.6ffd91cd.bin",
+     "raw": 7002,
+     "gz": 2699,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      22,
+      -59
+     ],
+     "key": "b2f0b86a61901303",
+     "src": "media/world/jolene/patchg/h_22_m59.46285c39.bin",
+     "raw": 9332,
+     "gz": 3316,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      23,
+      -59
+     ],
+     "key": "a5d678999f70d3f6",
+     "src": "media/world/jolene/patchg/h_23_m59.965bdb33.bin",
+     "raw": 4672,
+     "gz": 1935,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      23,
+      -22
+     ],
+     "key": "32efe5822b3f3753",
+     "src": "media/world/jolene/patchg/h_23_m22.10d94104.bin",
+     "raw": 18652,
+     "gz": 6050,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      24,
+      -58
+     ],
+     "key": "4fd5a580ea68cc9a",
+     "src": "media/world/jolene/patchg/h_24_m58.2fd31f40.bin",
+     "raw": 2342,
+     "gz": 1145,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      24,
+      -22
+     ],
+     "key": "7ea1c8a2c2e0c028",
+     "src": "media/world/jolene/patchg/h_24_m22.e766d7c5.bin",
+     "raw": 18652,
+     "gz": 7547,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      25,
+      -58
+     ],
+     "key": "915aa648ddc80fe0",
+     "src": "media/world/jolene/patchg/h_25_m58.62867029.bin",
+     "raw": 2342,
+     "gz": 1119,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      25,
+      -57
+     ],
+     "key": "0acf999a9d0f61b5",
+     "src": "media/world/jolene/patchg/h_25_m57.a6780a85.bin",
+     "raw": 4672,
+     "gz": 2819,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      25,
+      -56
+     ],
+     "key": "2bf8e3db34cfe3b0",
+     "src": "media/world/jolene/patchg/h_25_m56.4e0275fd.bin",
+     "raw": 2342,
+     "gz": 1606,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -63
+     ],
+     "key": "78920f39de6fbc3b",
+     "src": "media/world/jolene/patchg/h_26_m63.c54f44ff.bin",
+     "raw": 7002,
+     "gz": 3462,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -62
+     ],
+     "key": "bab19e84b85ca2c1",
+     "src": "media/world/jolene/patchg/h_26_m62.1149c313.bin",
+     "raw": 27972,
+     "gz": 10067,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -61
+     ],
+     "key": "42670d28cdb8f571",
+     "src": "media/world/jolene/patchg/h_26_m61.451a85b1.bin",
+     "raw": 27972,
+     "gz": 12152,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -60
+     ],
+     "key": "8420e7ddc3ba4547",
+     "src": "media/world/jolene/patchg/h_26_m60.b5ceb714.bin",
+     "raw": 27972,
+     "gz": 8996,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -59
+     ],
+     "key": "ea912409e3aca9f1",
+     "src": "media/world/jolene/patchg/h_26_m59.a97abded.bin",
+     "raw": 20982,
+     "gz": 9376,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      26,
+      -56
+     ],
+     "key": "c299126883cdd423",
+     "src": "media/world/jolene/patchg/h_26_m56.be03f985.bin",
+     "raw": 2342,
+     "gz": 1457,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -63
+     ],
+     "key": "277d1c2b22778c1f",
+     "src": "media/world/jolene/patchg/h_27_m63.b0c2401e.bin",
+     "raw": 9332,
+     "gz": 2583,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -62
+     ],
+     "key": "239548058240a3cf",
+     "src": "media/world/jolene/patchg/h_27_m62.216f2cce.bin",
+     "raw": 37292,
+     "gz": 19126,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -61
+     ],
+     "key": "a05ec6e30178a77d",
+     "src": "media/world/jolene/patchg/h_27_m61.9f0c2145.bin",
+     "raw": 37292,
+     "gz": 18115,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -60
+     ],
+     "key": "7aa97010afe76015",
+     "src": "media/world/jolene/patchg/h_27_m60.23eeec45.bin",
+     "raw": 37292,
+     "gz": 18403,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -59
+     ],
+     "key": "dc561f68f4155056",
+     "src": "media/world/jolene/patchg/h_27_m59.6827af2c.bin",
+     "raw": 30302,
+     "gz": 14490,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -58
+     ],
+     "key": "5a938346dae5b77d",
+     "src": "media/world/jolene/patchg/h_27_m58.c1e7a4bf.bin",
+     "raw": 9332,
+     "gz": 5379,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -57
+     ],
+     "key": "6e70d322b62f29b0",
+     "src": "media/world/jolene/patchg/h_27_m57.2a2afd72.bin",
+     "raw": 9332,
+     "gz": 4843,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      27,
+      -56
+     ],
+     "key": "d59b0baafc93691c",
+     "src": "media/world/jolene/patchg/h_27_m56.9e355c40.bin",
+     "raw": 4672,
+     "gz": 2707,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -63
+     ],
+     "key": "7c3238fef071d1ce",
+     "src": "media/world/jolene/patchg/h_28_m63.84bb87c1.bin",
+     "raw": 9332,
+     "gz": 5080,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -62
+     ],
+     "key": "69af44d845a839e0",
+     "src": "media/world/jolene/patchg/h_28_m62.911fe2b7.bin",
+     "raw": 37292,
+     "gz": 18367,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -61
+     ],
+     "key": "0ded0e5da39b732f",
+     "src": "media/world/jolene/patchg/h_28_m61.fe648904.bin",
+     "raw": 37292,
+     "gz": 18615,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -60
+     ],
+     "key": "a13e2e43f6a8e30b",
+     "src": "media/world/jolene/patchg/h_28_m60.bc9df848.bin",
+     "raw": 37292,
+     "gz": 18839,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -59
+     ],
+     "key": "4ff2509bb6cf61d3",
+     "src": "media/world/jolene/patchg/h_28_m59.7c8244a9.bin",
+     "raw": 32632,
+     "gz": 16603,
+     "chunks": 14,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -58
+     ],
+     "key": "23fbdcfd39c9214a",
+     "src": "media/world/jolene/patchg/h_28_m58.a5314033.bin",
+     "raw": 9332,
+     "gz": 4758,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -57
+     ],
+     "key": "a979644767897b96",
+     "src": "media/world/jolene/patchg/h_28_m57.75b6c96b.bin",
+     "raw": 9332,
+     "gz": 5401,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      -56
+     ],
+     "key": "2853697baf80e3e0",
+     "src": "media/world/jolene/patchg/h_28_m56.37248d58.bin",
+     "raw": 4672,
+     "gz": 2841,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      4
+     ],
+     "key": "978b5aefdf3dcd8d",
+     "src": "media/world/jolene/patchg/h_28_4.a097b2e8.bin",
+     "raw": 27972,
+     "gz": 6554,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      28,
+      5
+     ],
+     "key": "cef1d89078092a6f",
+     "src": "media/world/jolene/patchg/h_28_5.3d5eb739.bin",
+     "raw": 9332,
+     "gz": 1358,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      29,
+      -63
+     ],
+     "key": "2c16a4eed998a321",
+     "src": "media/world/jolene/patchg/h_29_m63.1ed74a3c.bin",
+     "raw": 9332,
+     "gz": 4491,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      29,
+      -62
+     ],
+     "key": "112dc1bd83d317f1",
+     "src": "media/world/jolene/patchg/h_29_m62.964869f2.bin",
+     "raw": 37292,
+     "gz": 17764,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      29,
+      -61
+     ],
+     "key": "43ba70eb1ec7ae58",
+     "src": "media/world/jolene/patchg/h_29_m61.1c96a284.bin",
+     "raw": 37292,
+     "gz": 18383,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      29,
+      -60
+     ],
+     "key": "e19a913c2329e1c7",
+     "src": "media/world/jolene/patchg/h_29_m60.8c9a05df.bin",
+     "raw": 37292,
+     "gz": 18275,
+     "chunks": 16,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      29,
+      -59
+     ],
+     "key": "fcf31e4023044a3b",
+     "src": "media/world/jolene/patchg/h_29_m59.461fef52.bin",
+     "raw": 27972,
+     "gz": 11744,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      -63
+     ],
+     "key": "a1c21da571658a69",
+     "src": "media/world/jolene/patchg/h_30_m63.120b7e74.bin",
+     "raw": 4672,
+     "gz": 2366,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      -62
+     ],
+     "key": "d5c4bff11bb8e645",
+     "src": "media/world/jolene/patchg/h_30_m62.a9ae6087.bin",
+     "raw": 18652,
+     "gz": 8744,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      -61
+     ],
+     "key": "a1496ab001f20749",
+     "src": "media/world/jolene/patchg/h_30_m61.a2c99bf1.bin",
+     "raw": 18652,
+     "gz": 8336,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      -60
+     ],
+     "key": "db7355520eca697b",
+     "src": "media/world/jolene/patchg/h_30_m60.2a05e32b.bin",
+     "raw": 18652,
+     "gz": 9411,
+     "chunks": 8,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      -59
+     ],
+     "key": "fe8d32e24c86b0e7",
+     "src": "media/world/jolene/patchg/h_30_m59.93cb45df.bin",
+     "raw": 13992,
+     "gz": 7321,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      30,
+      1
+     ],
+     "key": "c77c582c2e72fe71",
+     "src": "media/world/jolene/patchg/h_30_1.0c649129.bin",
+     "raw": 2342,
+     "gz": 1121,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      31,
+      -1
+     ],
+     "key": "43cea925d883ba60",
+     "src": "media/world/jolene/patchg/h_31_m1.771cf160.bin",
+     "raw": 2342,
+     "gz": 1209,
+     "chunks": 1,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      31,
+      0
+     ],
+     "key": "bf26940358f062c2",
+     "src": "media/world/jolene/patchg/h_31_0.6b47ed02.bin",
+     "raw": 30302,
+     "gz": 11174,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      31,
+      1
+     ],
+     "key": "0669e140348f84e2",
+     "src": "media/world/jolene/patchg/h_31_1.a7342905.bin",
+     "raw": 11662,
+     "gz": 3470,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      32,
+      -1
+     ],
+     "key": "4f5fcb0ee59651a6",
+     "src": "media/world/jolene/patchg/h_32_m1.bdbc1860.bin",
+     "raw": 4672,
+     "gz": 1989,
+     "chunks": 2,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      32,
+      0
+     ],
+     "key": "eeaefa1041f00685",
+     "src": "media/world/jolene/patchg/h_32_0.aea81916.bin",
+     "raw": 9332,
+     "gz": 2414,
+     "chunks": 4,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      35,
+      -24
+     ],
+     "key": "7bae9426776a5d7f",
+     "src": "media/world/jolene/patchg/h_35_m24.727e703a.bin",
+     "raw": 20982,
+     "gz": 8864,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      35,
+      -23
+     ],
+     "key": "d964b409a6bee3a8",
+     "src": "media/world/jolene/patchg/h_35_m23.ab61b24c.bin",
+     "raw": 13992,
+     "gz": 5834,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      36,
+      -24
+     ],
+     "key": "911fa04105736026",
+     "src": "media/world/jolene/patchg/h_36_m24.feac350f.bin",
+     "raw": 27972,
+     "gz": 10755,
+     "chunks": 12,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      37,
+      -24
+     ],
+     "key": "a2eb2c4e7fef70e4",
+     "src": "media/world/jolene/patchg/h_37_m24.2e286270.bin",
+     "raw": 13992,
+     "gz": 6028,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      38,
+      -46
+     ],
+     "key": "36ae4f19e1879ab6",
+     "src": "media/world/jolene/patchg/h_38_m46.fc1539dc.bin",
+     "raw": 11662,
+     "gz": 3952,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      38,
+      -45
+     ],
+     "key": "91f072dd137f335a",
+     "src": "media/world/jolene/patchg/h_38_m45.82ea6694.bin",
+     "raw": 7002,
+     "gz": 3538,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      39,
+      -47
+     ],
+     "key": "a263465c7518beda",
+     "src": "media/world/jolene/patchg/h_39_m47.c406de68.bin",
+     "raw": 13992,
+     "gz": 5018,
+     "chunks": 6,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      39,
+      -46
+     ],
+     "key": "a42b23a76e970916",
+     "src": "media/world/jolene/patchg/h_39_m46.fba1e5f0.bin",
+     "raw": 34962,
+     "gz": 14561,
+     "chunks": 15,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      39,
+      -45
+     ],
+     "key": "8a45080df476444a",
+     "src": "media/world/jolene/patchg/h_39_m45.e7fd7ea1.bin",
+     "raw": 25642,
+     "gz": 6865,
+     "chunks": 11,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      41,
+      -24
+     ],
+     "key": "e5f3756bcde147f4",
+     "src": "media/world/jolene/patchg/h_41_m24.5b6dfbcb.bin",
+     "raw": 7002,
+     "gz": 3392,
+     "chunks": 3,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      41,
+      -23
+     ],
+     "key": "974e01c770042135",
+     "src": "media/world/jolene/patchg/h_41_m23.3b53e476.bin",
+     "raw": 20982,
+     "gz": 10008,
+     "chunks": 9,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      42,
+      -23
+     ],
+     "key": "5211f557ad5a03d7",
+     "src": "media/world/jolene/patchg/h_42_m23.89bf4a1a.bin",
+     "raw": 30302,
+     "gz": 14399,
+     "chunks": 13,
+     "in": [
+      "default"
+     ]
+    },
+    {
+     "c": [
+      42,
+      -22
+     ],
+     "key": "58a99f243d3be1ca",
+     "src": "media/world/jolene/patchg/h_42_m22.4789728c.bin",
+     "raw": 11662,
+     "gz": 2706,
+     "chunks": 5,
+     "in": [
+      "default"
+     ]
+    }
+   ]
+  }
+ ]
+}

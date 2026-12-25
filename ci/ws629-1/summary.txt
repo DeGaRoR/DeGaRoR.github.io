@@ -1,1 +1,4 @@
-RUNNING ws629-1 on WORKER-4 since 10:34Z
+PARTIAL ws629-1 (WORKER-4, 11:26Z): the cook done (exit 0), the proof running
+PATCHCOOK default: 789 cells, 4987 chunks, 5430843 vertices, exact (shore) 461586, wide chunks 0, 3072 s
+PATCHCOOK files: 789, raw 11.09 MB, gz 3.93 MB
+PATCHCOOK wrote 789 new files, manifest 789 cells
