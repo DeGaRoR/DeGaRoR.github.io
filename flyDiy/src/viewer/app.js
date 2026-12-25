@@ -5533,6 +5533,13 @@
     S.frames++; S.pxM = 0; S.tol = POSE_TOL_MIN; S.why = 'floor';
     let cm = 'cockpit'; try { cm = cam.mode; } catch (er) {}   // (cam is declared further down this file: a pose before it reads the floor)
     S.cm = cm;
+    // WS-596 (A0 25 Dec): FORCED EXACT, the old path's floor and every rig written - 'held': the player's pause or photo mode (a still
+    // picture shows every bit; a future replay passes FLYDIY_POSE_TOL = 0); 'dmg': the frame the damage state moved (vB: a break, a
+    // part off; sS: a yield's permanent set; vD: a bend). The cached state only - the hop (dmgNow) is never run twice a frame
+    let held = false; try { held = !!(userPaused || photoOn); } catch (er) {}   // (declared further down this file: a pose before them reads false)
+    let dk = ''; try { const D = sim && sim.dmgState ? sim.dmgState() : (DMGS.sim === sim ? DMGS.st : null); dk = D ? D.vB + '|' + D.sS + '|' + (D.vD || 0) : ''; } catch (er) {}
+    const dmgMoved = dk !== S.dmgK; S.dmgK = dk;
+    if (held || dmgMoved) { S.why = held ? 'held' : 'dmg'; if (!held) S.dmgN = (S.dmgN || 0) + 1; return S.tol; }
     if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
     if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
     // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the skin's
@@ -5557,7 +5564,7 @@
     if (!(d > 0) || !(h > 0)) { S.why = d > 0 ? 'canvas' : 'inside'; return S.tol; }
     S.why = 'eye';
     S.pxM = (camera.fov * Math.PI / 180) / h * d / (gain || 1);   // metres of node move a pixel (the drawn move is the node's x gain)
-    S.tol = Math.min(POSE_TOL_MAX, Math.max(POSE_TOL_MIN, POSE_TOL_PX * S.pxM));
+    S.tol = Math.min(POSE_TOL_MAX, Math.max(POSE_TOL_MIN, POSE_TOL_PX * S.pxM)) * poseTolX();
     return S.tol;
   }
   function poseTolSkip(err) { const S = poseTolS; S.skipped++; if (S.pxM > 0 && err / S.pxM > S.maxSkipPx) S.maxSkipPx = err / S.pxM; poseTolLog(); }
@@ -5597,15 +5604,17 @@
       let B = r._tolBox; if (B === undefined) { B = null; const a = r.base; if (a && a.length >= 3) { B = new THREE.Box3(); for (let i = 0; i + 2 < a.length; i += 3) { POSE_V.set(a[i], a[i + 1], a[i + 2]); B.expandByPoint(POSE_V); } B.expandByScalar(0.25); } r._tolBox = B; }
       const h = (renderer.domElement && renderer.domElement.height) || 0; if (!B || !(h > 0)) return base;
       const d = B.distanceToPoint(RIG_EYE.v); if (!(d > 0)) return base;
-      return Math.min(POSE_TOL_MAX, Math.max(base, POSE_TOL_PX * (camera.fov * Math.PI / 180) / h * d / (gain || 1)));
+      return Math.min(POSE_TOL_MAX * poseTolX(), Math.max(base, POSE_TOL_PX * (camera.fov * Math.PI / 180) / h * d / (gain || 1) * poseTolX()));
     } catch (er) { return base; } }
+  // (GATE POSETOL's NEGATIVE CONTROL only: window.FLYDIY_POSE_TOLX > 1 widens the eye's tolerance past its bound - the gate must catch it; 1 in the game)
+  function poseTolX() { const k = typeof window !== 'undefined' ? +window.FLYDIY_POSE_TOLX : 0; return k > 1 ? k : 1; }
   function rigWrote(r, dl, gain, surfaces, ctl) { const W = r._pw || (r._pw = { dl: null, gain: 0, P: null, N: null, ang: [] });
     W.dl = dl; W.gain = gain; for (const S of ['P', 'N']) { const a = dl[S]; if (!a) { W[S] = null; continue; } if (!W[S] || W[S].length !== a.length) W[S] = new Float64Array(a.length); W[S].set(a); }
     if (r.hb) for (let si = 0; si < surfaces.length; si++) W.ang[si] = rigAng(surfaces[si], ctl); }
   // a LINK-ONLY pose (Perf Lead's review: a hand or the autopilot moves a link past 1e-4 nearly every frame, and that alone
   // re-posed the whole skin): never with ?posetol=0 / FLYDIY_POSE_TOL = 0 / FLYDIY_POSE_LINKONLY = false, nor while a break
   // is on the page (the wreck's records ride every row)
-  function poseLinkOnlyOk() { return !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && window.FLYDIY_POSE_LINKONLY !== false && !BRK.recs.length; }
+  function poseLinkOnlyOk() { return !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && window.FLYDIY_POSE_LINKONLY !== false && !BRK.recs.length && !/^(held|dmg)$/.test(String(poseTolS.why || '')); }
   function poseTolLog() { const S = poseTolS; if (S.frames % 600 || !window.FLIGHT_REC || !window.FLIGHT_REC.event || inGarage) return;
     window.FLIGHT_REC.event('posetol', null, { frames: S.frames, skipped: S.skipped, linkOnly: S.linkOnly, share: Math.round(1000 * S.skipped / S.frames) / 1000, maxSkipPx: Math.round(S.maxSkipPx * 1000) / 1000, tolMm: Math.round(S.tol * 1e4) / 10, off: POSE_TOL_OFF }); }
   function poseModel(catchUp) {
@@ -5876,7 +5885,7 @@
       const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
       // (the rigs' structure only - the water rudder's pedal state in `same` moves every autopilot frame and is the float rigs' input, not the skin's)
       const rigStruct = !!P && P.nb.length === n3 && P.gain === gain && rows.every((a, i) => a === P.rows[i]);
-      rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
+      rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage|held|dmg)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
       rigForce = !!rigWhy; if (rigWhy) { const F = poseTolS.rigF || (poseTolS.rigF = {}); F[rigWhy] = (F[rigWhy] || 0) + 1; }
       const structOk = same; let linkSame = true;   // (TWIN-OTTER PERF: the links apart from the nodes - a link-only frame below)
       if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { linkSame = false; break; }

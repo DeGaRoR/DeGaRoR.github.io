@@ -911,6 +911,9 @@ const GATES = [
   // the roll-out; the idle garage uploads no more skin than before
   { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
   { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
+  // WS-596 (A0 25 Dec): THE SKIN'S POSE TOLERANCE NEVER SHOWS - three node pages in lockstep (the game, ?posetol=0, the tolerance
+  // widened x30 as the negative control) over a taxi, an orbit -> cockpit switch, a pause, photo mode and a hard landing
+  { id: 'POSETOL', file: '_posetol_check.js', tier: 'full', wall: 900 },
   // THE CONTROL HARDWARE (G241): every control surface's nose turns INSIDE
   // its cove instead of through the wing — measured off the emitted vertices,
   // station by station, which is the clearance at every deflection because a

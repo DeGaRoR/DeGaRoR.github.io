@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// _posetol_check.js - GATE POSETOL (WS-596, A0 25 Dec): THE SKIN'S POSE TOLERANCE NEVER SHOWS. app.js poseTolNow lets a frame keep
+// the skin it last posed while every node is within the eye's tolerance (1/4 px at the aeroplane's nearest point, 0.3-3 mm), and
+// rigTolOf does the same per rig (PER-MESH, from each rig's own nearest point). No other gate names it, so this one holds its rules:
+//   1 BOUNDED   over a taxi, an orbit -> cockpit switch in one frame (and back) and a hard landing, every drawn vertex stays within
+//               its bound of the exact pose: the reference page (?posetol=0, the old path, itself 0.3 mm behind at most) flown
+//               frame for frame beside it - per mesh, the largest vertex gap <= 0.25 px at that mesh's nearest point to the eye
+//               plus the two floors (2 x 0.3 mm), and never past 3 mm + the two floors;
+//   2 DAMAGE    the frame a break, a part coming off or a yield's set moves the damage state is forced exact (poseTolS.why 'dmg':
+//               the floor and every rig written) - that frame's gap within the two floors;
+//   3 HELD      the player's pause and photo mode draw the exact pose ('held') - within the two floors from their first frame;
+//               (the game has no replay; a future one passes window.FLYDIY_POSE_TOL = 0 - a source row below)
+//   4 OFF       ?posetol=0 is the old path: never a skip past the floor, never a link-only frame, every rig written
+//   SEES        the game page really skips (frames kept > 0 in the taxi, rigs kept > 0): the bound is not met by never skipping;
+//   NEGATIVE CONTROL  a last taxi on the game page with window.FLYDIY_POSE_TOLX = 30 (the tolerance widened past its bound) must
+//               break row 1's bound (two pages, not three: a page in node boots in ~6 min).
+// The pages are the page in node (tools/_page_node.js, a seeded Math.random, a virtual clock), inline (?simw=0: one sim, the
+// same steps on every page), the user's Cub, damage on. The pages fly in lockstep: the same controls, the same frames; their
+// nodes must agree to the bit (the pose never feeds the physics) or the comparison means nothing (a row).
+// Usage: node tools/_posetol_check.js [--build cub] [--frames=N (the taxi, default 240)]. Exit 1 on any FAIL. No --help.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const argv = process.argv.slice(2);
+const arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); if (a) return a.slice(k.length + 3); const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
+const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json' };
+const BK = arg('build', 'cub'), TAXI = +arg('frames', 240) || 240;
+if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSETOL_CHILD) {
+  const r = require('child_process').spawnSync(process.execPath, ['--max-old-space-size=8192', __filename].concat(argv), { stdio: 'inherit', env: Object.assign({}, process.env, { POSETOL_CHILD: '1' }) });
+  process.exit(r.status == null ? 1 : r.status);
+}
+let fails = 0;
+const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '  FAIL ') + msg + (detail ? '  [' + detail + ']' : '')); };
+const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
+
+// 4 (static): the old path and the forced reasons, read off app.js as written
+{ const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
+  const fn = name => { const i = src.indexOf('function ' + name + '('); return i < 0 ? '' : src.slice(i, src.indexOf('\n  }\n', i) > 0 ? src.indexOf('\n  }\n', i) : i + 4000); };
+  const now = fn('poseTolNow');
+  ok(/const POSE_TOL_OFF = typeof window !== 'undefined' && \/\[\?&\]posetol=0/.test(src) && /if \(POSE_TOL_OFF \|\| window\.FLYDIY_POSE_TOL === 0 \|\|/.test(now)
+    && /function poseLinkOnlyOk\(\) \{ return !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0/.test(src) && /\/\^\(net\|off\|garage\|held\|dmg\)\$\/\.test/.test(src),
+    '4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)');
+  ok(/held = !!\(userPaused \|\| photoOn\)/.test(now) && /const dmgMoved = dk !== S\.dmgK; S\.dmgK = dk;/.test(now) && now.indexOf('dmgMoved') < now.indexOf('if (POSE_TOL_OFF'),
+    '2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit\'s included)');
+  ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
+    '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
+}
+
+async function open(tag, query, pre) {
+  const { openPage } = require('./_page_node.js');
+  const hooks = { afterScript(name, P) { if (/gfx_settings\.js/.test(name) && P.win.GFX) P.win.GFX.set('preset', 'retro'); if (name === 'src/viewer/app.js' && pre) pre(P.win); } };
+  const P = await openPage({ quiet: true, hooks, query: 'gfx=retro&simw=0&damage=1' + (query || ''), storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILDS[BK] || BK), 'utf8') } });
+  const W = P.win; if (pre) pre(W);
+  await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
+  const n0 = (W.FLYDIY_TRIPS || []).length; W.document.getElementById('bGo').click();
+  const tripDone = () => { const T = W.FLYDIY_TRIPS || []; const t = T[T.length - 1]; return T.length > n0 && !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); };
+  await P.until(tripDone, 900000);
+  const FP = W.FLIGHT_PROBE; for (let i = 0; i < 600 && !(FP.sim() && !FP.over()); i++) await P.frames(1);
+  for (let i = 0; i < 20; i++) await P.frames(1);
+  console.log('  (' + tag + ' page live: ' + !!(FP.sim() && !FP.over()) + ')');
+  return P;
+}
+
+(async () => {
+  const pages = { game: await open('game', ''), ref: await open('reference', '&posetol=0') };
+  const names = Object.keys(pages), W = n => pages[n].win, FP = n => W(n).FLIGHT_PROBE;
+  const all = f => names.forEach(n => f(n, W(n), FP(n)));
+  const step = async k => { for (let i = 0; i < k; i++) { for (const n of names) await pages[n].frames(1); frame(); } };
+  // the meshes' positions in traversal order (the same model on every page)
+  const meshes = n => { const m = FP(n).model(), o = []; if (m && m.grp) m.grp.traverse(x => { if (x.isMesh && x.visible !== false && x.geometry && x.geometry.attributes.position) o.push(x); }); return o; };
+  const T = { phase: 'taxi', rows: {}, nodeGap: 0, frames: 0, worst: null };
+  const row = (ph, a) => { const R = T.rows[ph] || (T.rows[ph] = { n: 0, maxM: 0, maxPx: 0, over: 0, overW: null, forced: 0, forcedMaxM: 0, forcedOver: 0, negOver: 0, negMaxPx: 0, why: {} }); return R; };
+  const V = { x: 0, y: 0, z: 0 };
+  function frame() {
+    T.frames++;
+    const sg = FP('game').sim(), sr = FP('ref').sim(); if (sg && sr && sg.p && sr.p) { let g = 0; for (let i = 0; i < sg.p.length; i++) g = Math.max(g, Math.abs(sg.p[i] - sr.p[i])); T.nodeGap = Math.max(T.nodeGap, g); }
+    const S = W('game').POSE_TOL.S, why = String(S.why || '?'), forced = /^(dmg|held|net|off|garage)$/.test(why);
+    const cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
+    const MG = meshes('game'), MR = meshes('ref'), neg = T.phase === 'negative', R = row(T.phase); R.n++; R.why[why] = (R.why[why] || 0) + 1;
+    if (MG.length !== MR.length) { R.shape = (R.shape || 0) + 1; return; }
+    const e = cam.position;
+    for (let k = 0; k < MG.length; k++) {
+      const a = MG[k].geometry.attributes.position.array, b = MR[k].geometry.attributes.position.array;
+      if (a.length !== b.length) { R.shape = (R.shape || 0) + 1; continue; }
+      let d = 0; for (let i = 0; i < a.length; i++) { const x = Math.abs(a[i] - b[i]); if (x > d) d = x; }
+      // the mesh's nearest point to the eye (world metres), from every 7th vertex
+      const M = MG[k].matrixWorld.elements; let dm = Infinity;
+      for (let i = 0; i + 2 < a.length; i += 21) { const x = a[i], y = a[i + 1], z = a[i + 2];
+        V.x = M[0] * x + M[4] * y + M[8] * z + M[12]; V.y = M[1] * x + M[5] * y + M[9] * z + M[13]; V.z = M[2] * x + M[6] * y + M[10] * z + M[14];
+        const q = Math.hypot(V.x - e.x, V.y - e.y, V.z - e.z); if (q < dm) dm = q; }
+      const mpp = h > 0 && dm < Infinity ? rad / h * Math.max(dm, 0.05) : 0;   // world metres a pixel at that point
+      const px = mpp > 0 ? (d - FLOORS) / mpp : 0, bound = Math.min(MAX + FLOORS, PX * mpp + FLOORS);
+      if (d > R.maxM) R.maxM = d; if (px > R.maxPx) R.maxPx = px;
+      if (d > bound + 1e-6) { R.over++; if (!R.overW || d - bound > R.overW.by) R.overW = { by: d - bound, d, bound, mesh: MG[k].name || k, why, frame: T.frames }; }
+      if (forced) { if (d > R.forcedMaxM) R.forcedMaxM = d; if (d > FLOORS + 1e-6) R.forcedOver++; }
+      if (neg && d > bound + 1e-6) R.negOver++; if (neg && px > R.negMaxPx) R.negMaxPx = px;
+    }
+    if (forced) R.forced++;
+  }
+  all((n, w, fp) => { w.FLYDIY_SKINBREAK = true; w.FLYDIY_WRECK = true; fp.setManual(true); fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); });
+  const S0 = { ...W('game').POSE_TOL.S }, R0 = { ...W('ref').POSE_TOL.S };
+  // A the taxi: a quarter throttle, the chase eye 9 m out
+  T.phase = 'taxi'; all((n, w, fp) => { fp.sim().ctl.thr = 0.35; }); await step(Math.round(TAXI * 0.6));
+  // B the switch: cockpit in one frame, then back to the orbit in one frame
+  T.phase = 'cockpit'; all((n, w, fp) => fp.camMode('cockpit')); await step(60);
+  T.phase = 'back to orbit'; all((n, w, fp) => { fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); }); await step(Math.round(TAXI * 0.4));
+  const SG = W('game').POSE_TOL.S, SR = W('ref').POSE_TOL.S;
+  const seen = { skipped: SG.skipped - (S0.skipped || 0), rigS: (SG.rigS || 0) - (S0.rigS || 0), refSkip: SR.skipped - (R0.skipped || 0), refLink: SR.linkOnly - (R0.linkOnly || 0), refRigS: (SR.rigS || 0) - (R0.rigS || 0), refMax: SR.maxSkipPx };
+  // C held: the player's pause, then photo mode (it holds the flight too)
+  T.phase = 'pause'; all((n, w) => w.document.getElementById('bPause').click()); await step(30); all((n, w) => w.document.getElementById('bPause').click()); await step(30);
+  T.phase = 'photo'; all((n, w) => w.SHOT_MODE && w.SHOT_MODE.enter()); await step(30); all((n, w) => w.FLYDIY_PHOTO && w.FLYDIY_PHOTO.done()); await step(30);
+  // D a hard landing: DMGCRASHUI's staging - 1 m up, 8 m/s down, the throttle closed - on every page at once
+  T.phase = 'hard landing';
+  const placed = names.map(n => { const fp = FP(n), sim = fp.sim(), world = fp.world(), c = sim.cgPos(), g = world.terrainH(c[0], c[2]); let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
+    sim.ctl.thr = 0; return fp.place({ at: [c[0], g + 1 + (c[1] - yMin), c[2]], zeroV: true, dv: [0, -8, 0] }); });
+  await Promise.all(placed);
+  await step(240);
+  // E the NEGATIVE CONTROL: Fly again on both pages, a last taxi with the game page's tolerance widened x30
+  const dmgN0 = W('game').POSE_TOL.S.dmgN || 0;
+  for (const n of names) { const fp = FP(n); if (!fp.over()) fp.endFlight('stopped'); }
+  await step(10); all((n, w) => w.document.getElementById('bGo').click());
+  for (let i = 0; i < 400 && names.some(n => FP(n).over() || (FP(n).damage() && FP(n).damage().crashed)); i++) await step(1);
+  await step(60); all((n, w, fp) => { w.FLYDIY_SKINBREAK = true; w.FLYDIY_WRECK = true; fp.setManual(true); fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); fp.sim().ctl.thr = 0.35; });
+  T.phase = 'negative'; W('game').FLYDIY_POSE_TOLX = 30; await step(180); W('game').FLYDIY_POSE_TOLX = 1;
+  const dmgN = dmgN0, st = FP('game').structural ? FP('game').structural() : null;
+
+  console.log('  (frames ' + T.frames + '; the game page kept ' + seen.skipped + ' frames and ' + seen.rigS + ' rigs; damage moved on ' + dmgN + ' frames; structural ' + JSON.stringify(st && { damaged: st.damaged, broken: st.broken }) + ')');
+  for (const [ph, R] of Object.entries(T.rows)) console.log('  (' + ph + ': ' + R.n + ' frames, largest gap ' + (R.maxM * 1000).toFixed(3) + ' mm / ' + R.maxPx.toFixed(3) + ' px past the floors; forced ' + R.forced + ' (largest ' + (R.forcedMaxM * 1000).toFixed(3) + ' mm); why ' + JSON.stringify(R.why) + '; negative ' + R.negOver + ' over, ' + R.negMaxPx.toFixed(2) + ' px)');
+  ok(T.nodeGap === 0, '  the pages fly the same: their nodes agree to the bit every frame', 'largest node gap ' + T.nodeGap);
+  ok(seen.skipped > 0 && seen.rigS > 0, 'SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)', 'kept ' + seen.skipped + ' frames, ' + seen.rigS + ' rigs');
+  for (const ph of ['taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors, never past 3 mm)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
+  ok((T.rows['hard landing'] || {}).why && (T.rows['hard landing'].why.dmg || 0) > 0 && dmgN > 0, '2 the hard landing moves the damage state and those frames are forced (why dmg)', 'dmg frames ' + dmgN);
+  { let over = 0; for (const [ph, R] of Object.entries(T.rows)) if (ph !== 'negative') over += R.forcedOver; ok(over === 0, '2/3 every forced frame (dmg, held, net) within the two floors of the exact pose', over + ' mesh-frames over'); }
+  for (const ph of ['pause', 'photo']) { const R = T.rows[ph] || {}; ok(R.n > 0 && (R.why.held || 0) >= 25, '3 ' + ph + ': its frames are held (forced exact)', JSON.stringify(R.why || {})); }
+  ok(seen.refLink === 0 && seen.refRigS === 0, '4 ?posetol=0: no link-only frame, no rig kept', 'link-only ' + seen.refLink + ', rigs kept ' + seen.refRigS);
+  { let neg = 0; for (const R of Object.values(T.rows)) neg += R.negOver; ok(neg > 0, 'NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)', neg + ' mesh-frames over'); }
+  const errs = n => pages[n].errors.filter(e => !/impostor bake/.test(e)).length;
+  ok(errs('game') === errs('ref'), '  no new page errors', errs('game') + ' vs ' + errs('ref'));
+  console.log(fails ? 'GATE POSETOL: ' + fails + ' FAIL' : 'GATE POSETOL: PASS');
+  process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e && e.stack || e); process.exit(1); });
