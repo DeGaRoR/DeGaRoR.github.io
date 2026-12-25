@@ -77,6 +77,13 @@ function withSizing(f, Z) {
   const re = o => JSON.stringify(o, null, ind) + (txt.endsWith('\n') ? '\n' : '');
   let out;
   if (re(j) === txt) { j.spec.sizing = Z; out = re(j); }
+  else if (j.spec.sizing) {
+    // FIN-KEEL re-cut (25 Dec): a hand-formatted card that carries a sizing already (the Jodel, the Stearman, the PC-6: the
+    // one-key insert wrote it as one compact line) gets that line replaced, the rest byte for byte
+    const old = JSON.stringify(j.spec.sizing), i = txt.indexOf(old);
+    if (i < 0 || txt.indexOf(old, i + 1) >= 0) throw new Error(f + ': hand-formatted and its spec.sizing is not one inline line: not written');
+    out = txt.slice(0, i) + JSON.stringify(Z) + txt.slice(i + old.length);
+  }
   else {
     const m = txt.match(/"spec":(\s*)\{(\s*)/g);
     if (!m || m.length !== 1 || j.spec.sizing) throw new Error(f + ': hand-formatted and no single unsized "spec" to insert into: not written');
