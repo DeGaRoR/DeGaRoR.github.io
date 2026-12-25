@@ -1,0 +1,2 @@
+job: ws640-1 (* World)
+A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587)
