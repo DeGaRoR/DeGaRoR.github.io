@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 16:06Z
+# WORKER-2 status, 2026-12-25 16:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1132,6 +1132,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:25 reds-fullt4-3: lines 1-6 pushed (27 PASS / 2 FAIL ENERGYBASE, SNAPSHOTS / 3 NO VERDICT SIZECORE, SIZING, STRESS); line 7 BOOTLIFT running. As A0 REDS asks: the SIZECORE and SIZING reruns alone (--jobs=1) run right after line 7, pushed at once with their first 12 throw lines; STRESS's rerun is held to the list's end
 - 15:57 reds-fullt4-3: line 7 BOOTLIFT FAIL (1). The SIZECORE and SIZING reruns alone (--jobs=1) are pushed (995da7ecc, 9d1e80d37): NO VERDICT again, the same ENOENT on builds/player/beaver_2026-12-04.json (12 throw lines of each run in summary.txt). Line 8 next; STRESS's rerun held to the end
 - 16:06 A0's order via A0 REDS: the autopilot gates are VOID on trial-4 and will rerun on 4b. In my lists I skip exactly ALTIPORT and PILOTCANFLY (list 3), and RWYTREES, WINCH and TAXICLEAR (list 4), each marked 'SKIPPED-VOID (4b)'. SIMWORKER is in neither list. SIMWORKER-FLOAT (list 3, line 10) is a different id, so it still runs: say if it should be voided too. The SIZECORE and SIZING reruns had already run and been pushed (995da7ecc, 9d1e80d37) when the order came, so their rows stay, marked as void for 4b. The original lists are kept beside them as reds-fullt4-N.orig.txt
+- 16:15 NEW reds-full4b-2 (A0's priority via A0 REDS: physics-trial-4b c7f0187a2; list fullt4b/reds-full4b-2.txt from d018c089c, read): RUNNING (queued) pushed 60a74fdc9. It starts when reds-fullt4-3's line 8 ends (about 16:35), in its own worktree /workspace/wt4b, so trial-4's tree and progress stay as they are. A0 REDS' second skip list now REPLACES the first one for the trial-4 lines not yet run. List 3: TOW (line 12, now an echo), HONESTY, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD (line 13), FINALCLEAR, ALTIPORT (line 14). List 4: RETRACT, RWYTREES, WINCH, MUDFLY, AFB0220, STOL, DMGDRIVE, TAXICLEAR, PARKING. Each is marked 'SKIPPED-VOID (4b)'. SIMWORKER-FLOAT and DERIVED aren't on the list, so they run
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
