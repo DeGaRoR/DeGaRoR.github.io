@@ -59,7 +59,21 @@ line 09 (rc 0) DERIVED, an aeroplane a process:
   DERIVED list:38        PASS - GATE DERIVED: PASS (exit 0)
   DERIVED list:108       PASS - GATE DERIVED: PASS (exit 0)
   DERIVED list:47        PASS - GATE DERIVED: PASS (exit 0)
-line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
+line 10 (rc 0): WEARTAB SKIN DUST WEATHER RWYLIGHTS WEATHERPLAN WINGSTRUCT PARTS QSCUT STORYPACK SITE WETFX AA STRESS
+  WEARTAB            PASS: GATE WEARTAB: PASS
+  SKIN               PASS: GATE SKIN: PASS
+  DUST               PASS: GATE DUST: PASS
+  WEATHER            PASS: GATE WEATHER: PASS
+  RWYLIGHTS          PASS: GATE RWYLIGHTS: PASS
+  WEATHERPLAN        PASS: GATE WEATHERPLAN: PASS
+  WINGSTRUCT         PASS: GATE WINGSTRUCT: PASS
+  PARTS              PASS: GATE PARTS: PASS
+  QSCUT              PASS: GATE QSCUT: PASS
+  STORYPACK          PASS: GATE STORYPACK: PASS
+  SITE               PASS: GATE SITE: PASS
+  WETFX              PASS: GATE WETFX: PASS
+  AA                 PASS: GATE AA: PASS
+  STRESS             PASS: GATE STRESS: PASS
 
 FAIL rows, word for word (per gate):
 -- WINGFLEX
@@ -77,4 +91,4 @@ FAIL rows, word for word (per gate):
     FAIL c172 level         HOME,w3: completed, h rms 1.2 m (peak 4.99), hands da/dr/de 21.18/42.7/21.85 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.2 s (worst 13.4 m; closing judged), past the plan 3.86 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.87 m (peak 2.79), hands da/dr/de 153.65/58.46/13.49 /min, touch 1.29 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 44 / FAIL 3 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 58 / FAIL 3 / NO VERDICT 0
