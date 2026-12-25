@@ -1,0 +1,658 @@
+tools/flight_core.js (5409.3 KB), index.html (22145.2 KB), dev.html (156.9 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 4fe8a15cac98 (513 named inputs), 2664 ms
+[run_gates] 0/13 jobs done · running WINGFLEX 30 s, PILLAR 30 s
+[run_gates] 0/13 jobs done · running WINGFLEX 60 s, PILLAR 60 s
+[run_gates] 0/13 jobs done · running WINGFLEX 90 s, PILLAR 90 s
+[run_gates] 0/13 jobs done · running WINGFLEX 120 s, PILLAR 120 s
+[run_gates] 0/13 jobs done · running WINGFLEX 150 s, PILLAR 150 s
+[run_gates] 0/13 jobs done · running WINGFLEX 180 s, PILLAR 180 s
+[run_gates] 1/13 jobs done · running WINGFLEX 210 s, GARAGEBUGS 8 s
+[run_gates] 1/13 jobs done · running WINGFLEX 240 s, GARAGEBUGS 38 s
+[run_gates] 1/13 jobs done · running WINGFLEX 270 s, GARAGEBUGS 68 s
+[run_gates] 2/13 jobs done · running WINGFLEX 300 s, JOINPARITY 6 s
+[run_gates] 2/13 jobs done · running WINGFLEX 330 s, JOINPARITY 36 s
+[run_gates] 2/13 jobs done · running WINGFLEX 360 s, JOINPARITY 66 s
+[run_gates] 2/13 jobs done · running WINGFLEX 390 s, JOINPARITY 96 s
+[run_gates] 2/13 jobs done · running WINGFLEX 420 s, JOINPARITY 127 s
+[run_gates] 2/13 jobs done · running WINGFLEX 450 s, JOINPARITY 157 s
+[run_gates] 2/13 jobs done · running WINGFLEX 480 s, JOINPARITY 187 s
+[run_gates] 3/13 jobs done · running WINGFLEX 510 s, GEOPARITY 1 s
+[run_gates] 3/13 jobs done · running WINGFLEX 540 s, GEOPARITY 31 s
+[run_gates] 3/13 jobs done · running WINGFLEX 570 s, GEOPARITY 61 s
+=== MASS ===
+-- the door (B1/B3) --
+  ok     door: totalM follows the drain, live (-20.0 kg for -20)
+  ok     door: cgPos stays exact through a drain (err 0.0e+0)
+  ok     door: reset() restores the design mass (err 0.0e+0)
+-- the fuel record --
+  ok     fuel: the recorded kilos ARE the billed kilos (86.4 of 86.4)
+  ok     fuel: on exactly the four tank nodes, a pair at each spar (4)
+-- the integrator at dry mass (B2) --
+  ok     substeps: sized so the DRY airframe stays under the stability bound (0.449)
+  ok     substeps: a fuel beam stiffens as it drains (x1.16) — the mechanism is real
+  ok     substeps: dry sizing never asks for less than full (78.8 vs 78.8)
+-- the taxi feedforward (B4) --
+  ok     taxi: the feedforward follows the live mass (0.215 -> 0.179)
+-- the sheet at reserves (B5) --
+  ok     reserve: the sheet at reserves exists when there is fuel
+  ok     reserve: it is lighter (452 vs 526 kg)
+  ok     reserve: the CG MOVES with the fuel (0.833 vs 0.848 m) — the single-number plaque was the lie
+  ok     reserve: ...and so does the static margin (0.1906 vs 0.1911)
+  ok     reserve: no sheet when there is no fuel to burn
+-- the CG envelope (2026-09-03) --
+  ok     envelope: the four loading corners exist
+  ok     envelope: the aft corner IS the aft-most (full cabin · full fuel)
+  ok     envelope: the reported margin is the WORST corner's (0.159)
+  ok     envelope: filling the cabin moves the CG aft (73 mm)
+  ok     envelope: the as-drawn loading is never worse than the worst corner
+   solo · full fuel           cg  29% MAC  margin 0.191
+   solo · reserves            cg  28% MAC  margin 0.191
+   full cabin · full fuel     cg  34% MAC  margin 0.175
+   full cabin · reserves      cg  34% MAC  margin 0.159
+-- the twin guard (B8) --
+  ok     twin: a second engine is clamped out until the mounts are real (1)
+GATE MASS: PASS
+=== GARAGEBUGS ===
+GARAGE-CAM the garage opens with the eye in the room
+  ok   app.js has garageEyeFit, and garageFraming calls it in every room  (found)
+  ok   placeCamera still orbits x on cos(az) and z on sin(az) (the axes this row uses)
+  ok   the eye is 1.2 m or more inside every wall, in every shed  (8845 rooms, 0 outside, nearest eye 4.718 m)
+  ok   the club's own framing is as it was  ({"az":-2.5,"el":0.22,"dist":14})
+  ok   CONTROL the old test leaves the room (the row sees the fault)  (4494 of 8845, worst {"clear":-12.63,"HW":24,"HD":5,"gx":0,"gz":0,"span":29})
+  ok   the roll-out shot's eye is inside the shed, not out beside its door  (24 shots, the nearest to the door plane 0.630 m)
+  ok   the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)  (the nearest tip 0.800 m)
+WS-148 the yoke's height, the stick's base
+  ok   WS-148: the Cessna's yoke found (its collar on the panel, its wheel)
+  ok   WS-148: yoke height +0.10 m moves the collar and the wheel up together  (collar 0.100 m, wheel 0.100 m (the master: the collar stayed, and no such row))
+  ok   WS-148: ...and nothing else: the same side, the wheel as far off the collar  (collar to wheel -0.198 -> -0.198 m)
+  ok   WS-148: the row unset (the saved card) is the row at 0 - the yoke where it always was
+  ok   WS-148 guard: the Cub's centre stick found
+  ok   WS-148 guard: a centre stick's `stick up` moves its floor fitting with the grip (the whole stick)  (pivot 0.050 m for 0.05)
+WS-129 the Mini-Max's struts to the wheels
+  ok   WS-129: the strut pillar's 'on the main gear' draws the Mini-Max's struts (2 a side) and the frame is braced by them  (4 drawn, frame strut, spec strutAxle true (the master: none drawn - the wing's preview frame never had the axle foot))
+  ok   WS-129: ...each foot on its side's drawn main axle (outboard of the wheel)  (the worst foot at 0.580 of a limit (out -0.000, up 0.055, fore -0.058 m), 2 axles drawn)
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 285 mm · 2.83 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 29
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 29
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.467 1.467 | strut: snap 243 mm · 2.68 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 7/13 jobs done · running CLIP 12 s, PARTS 5 s
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 350607 queries — 7944 ms (build 4542, trees 145)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 414717 queries — 5686 ms (build 3411, trees 76)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 7113 ms (build 3658, trees 145)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 353253 queries — 5568 ms (build 3415, trees 76)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 373493 queries — 7122 ms (build 4345, trees 107)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 6436 ms (build 4355, trees 107)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  rod: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 16 declared, worst 19.1 mm
+  stock+panel: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 76 lines, not counted
+  wall 39869 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== COMMITHYGIENE ===
+note: 104 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.031/+0.008 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (21 of 288 points) / prop: through the wing (21 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+PASS metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 942.537/942.537 kg, worst 2.18e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21968, y -0.45508 / page -0.45508 (within 5 mm)
+PASS twin floatplane  node = page: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+PASS metal Cessna: the engine nodes as written (the pre-refit file) at x -1.102 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS metal Cessna: GUARD - today's file as written holds the game's engine station: x -0.604 m, in the game at -0.604 (within 0.3 m; CESSNA-REFIT 5a34dcfca4 wrote it)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 942.537/942.537 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (114 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 575.519/575.519 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1072.980 kg, worst 0.00e+0, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+== 7. the page's CG handshake whatever the worker's timing (WS-552) ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1187 rows of 1766)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1187 moved rows
+  ok     save -> load returns all 1187 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1786 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== STRUTOPT ===
+1. absent rows are the old bytes
+  ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cub: no member, ref or param carries the new fields
+  ok   cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cessna: no member, ref or param carries the new fields
+  ok   ruckus: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   ruckus: no member, ref or param carries the new fields
+2-4. every option on the Cub and the Ruckus
+  ok   cub struts 1 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury wing: left / right mass symmetric
+  ok   cub struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury wing: strut drag area +0.0033 m2 (the bill: 0.0033)
+  ok   cub struts 1 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury cabin: strut drag area +0.0115 m2 (the bill: 0.0115)
+  ok   cub struts 1 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 1 tube jury none: left / right mass symmetric
+  ok   cub struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury none: strut drag area +0.3159 m2 (the bill: 0.3159)
+  ok   cub struts 1 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury wing: left / right mass symmetric
+  ok   cub struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury wing: strut drag area +0.3520 m2 (the bill: 0.3520)
+  ok   cub struts 1 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury cabin: left / right mass symmetric
+  ok   cub struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury cabin: strut drag area +0.4427 m2 (the bill: 0.4427)
+  ok   cub struts 2 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury wing: left / right mass symmetric
+  ok   cub struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury wing: strut drag area +0.0064 m2 (the bill: 0.0064)
+  ok   cub struts 2 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury cabin: strut drag area +0.0218 m2 (the bill: 0.0218)
+  ok   cub struts 2 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 2 tube jury none: left / right mass symmetric
+  ok   cub struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury none: strut drag area +0.6694 m2 (the bill: 0.6694)
+  ok   cub struts 2 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury wing: left / right mass symmetric
+  ok   cub struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury wing: strut drag area +0.7403 m2 (the bill: 0.7403)
+  ok   cub struts 2 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury cabin: left / right mass symmetric
+  ok   cub struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury cabin: strut drag area +0.9091 m2 (the bill: 0.9091)
+  ok   ruckus struts 1 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury wing: strut drag area +0.0032 m2 (the bill: 0.0032)
+  ok   ruckus struts 1 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury cabin: strut drag area +0.0083 m2 (the bill: 0.0083)
+  ok   ruckus struts 1 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 1 tube jury none: left / right mass symmetric
+  ok   ruckus struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury none: strut drag area +0.2729 m2 (the bill: 0.2729)
+  ok   ruckus struts 1 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury wing: strut drag area +0.3082 m2 (the bill: 0.3082)
+  ok   ruckus struts 1 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury cabin: strut drag area +0.3641 m2 (the bill: 0.3641)
+  ok   ruckus struts 2 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury wing: strut drag area +0.0063 m2 (the bill: 0.0063)
+  ok   ruckus struts 2 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury cabin: strut drag area +0.0159 m2 (the bill: 0.0159)
+  ok   ruckus struts 2 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 2 tube jury none: left / right mass symmetric
+  ok   ruckus struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury none: strut drag area +0.5763 m2 (the bill: 0.5763)
+  ok   ruckus struts 2 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury wing: strut drag area +0.6456 m2 (the bill: 0.6456)
+  ok   ruckus struts 2 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury cabin: strut drag area +0.7515 m2 (the bill: 0.7515)
+5. keys
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== STORAGE ===
+- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2)
+100 checks
+GATE STORAGE: FAIL (1 of 100)
+(exit code 1)
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84 | CG 0.8 cm ahead of the front spar: rear spar 20 %
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.16 % | 1 g-park 4.5 cm = 0.82 % (band <= 1) | linearity 1.79
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.2 cm = 2.80 % (band <= 2) | linearity 1.82 | CG 11.3 cm ahead of the front spar: rear spar 20 %
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.32 % (band <= 2) | linearity 1.86 | CG 17.9 cm ahead of the front spar: rear spar 20 %
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 1.85 | CG 29.5 cm ahead of the front spar: rear spar 20 %
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 1.85 | CG 0.7 cm ahead of the front spar: rear spar 20 %
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 1.87 | CG 4.5 cm ahead of the front spar: rear spar 20 %
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.4 cm = 0.60 % (band <= 1) | linearity 1.85 | CG 14.3 cm ahead of the front spar: rear spar 20 %
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.80 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 17 findings: 16 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+  223.3 kg on the nose node (ENGL): the CG from x 1.090 to 0.797, the front spar's foremost station 0.847
+  T-RUEX, offset CG, no floor    braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 0 %
+  T-RUEX, offset CG              braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 20 %
+  ok   SELFTEST: the offset CG is red on the split without the floor and holds with it (linearity 1.79 without, 1.79 with)
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+MASS      PASS     8.6 s
+GARAGEBUGS PASS    91.8 s
+PILLAR    PASS   202.0 s
+CLIP      PASS    41.7 s
+COMMITHYGIENE PASS     3.1 s
+GEOPARITY PASS    70.6 s
+JOINPARITY PASS   215.5 s
+SAVE      PASS     1.8 s
+PARTS     PASS    12.2 s
+STRUT     PASS     4.4 s
+STRUTOPT  PASS    11.2 s
+STORAGE   FAIL     2.5 s
+WINGFLEX  FAIL   594.0 s
+total           1259.4 s
+wall             630.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

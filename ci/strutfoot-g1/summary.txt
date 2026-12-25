@@ -1,6 +1,4 @@
-RUNNING strutfoot-g1 (helper 2, 04:41Z): R and step 2 done; B waits for WORKER-3's SHA
-R and step 2 done; B waits for Planes' SHA
-B = e445286453fcb5d3cd34ee089a8ef2c701618eb0 started 05:30Z (then CLIP on W and M)
+strutfoot-g1 (helper 2): R, step 2, B and the CLIP placement
 
 == R = 87d39a4b2e993010cbda64a333ea9a0c803a4c8b (claude/ci-input-strutfoot-g1), HEAD checked, fresh detached worktree; build_R exit 0
 -- gates_R (node tools/run_gates.js --only=GEOPARITY,JOINPARITY,STORAGE,SAVE,PARTS,MASS,PILLAR,STRUT,STRUTOPT,WINGFLEX,GARAGEBUGS,COMMITHYGIENE --jobs=2 --verbose; no --no-build), runner exit 1; the runner asked for no --jobs=1 rerun
@@ -50,7 +48,63 @@ lazair_2026-12-04        SAME     br "def":"39f215785e6f","sh":"d391fb2a6c2e" | 
 Twin_Otter_v2            SAME     br "def":"3eb51bab4e94","sh":"818b38938a6e" | ba "def":"3eb51bab4e94","sh":"818b38938a6e"   br 2cbc0a157361d723bc8003ac7693e26f17756a636d14858782332b66ded29144 ba 2cbc0a157361d723bc8003ac7693e26f17756a636d14858782332b66ded29144
   (probe lines whole: probe_R.log, probe_M.log; all fields identical br vs ba: mass, cgX, Vs, skin, stolV, nf, fences)
 
--- wall per step (steps.log)
+== B = e445286453fcb5d3cd34ee089a8ef2c701618eb0 (claude/a0-brutus-3 head; contains the ready f312373a2), HEAD checked, fresh detached worktree; build_B exit 0
+-- gates_B (the 12 of step 1 + CLIP, --jobs=2 --verbose), runner exit 1; the runner asked for no --jobs=1 rerun
+GATE MASS: PASS
+GATE GARAGEBUGS: PASS
+GATE PILLAR: PASS
+GATE CLIP: PASS
+GATE COMMITHYGIENE: PASS
+GATE GEOPARITY: PASS
+GATE JOINPARITY: PASS
+GATE SAVE: PASS
+GATE PARTS: PASS
+GATE STRUT: PASS
+GATE STRUTOPT: PASS
+GATE STORAGE: FAIL (1 of 100)
+GATE WINGFLEX: FAIL (1)
+-- red rows (word for word):
+- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  (STORAGE's failing check is the row starting '- '; the gate prints no other detail. Whole: - PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2))
+-- extra: STORAGE rerun alone on B (--no-build --only=STORAGE --jobs=1): FAIL (1 of 100) again, the same row (extra_storage_B_rerun.log): reproducible, not a jobs=2 flake. STORAGE alone on M: PASS (extra_storage_M.log). On R it PASSed.
+-- WINGFLEX on B: red is ONLY "arch chinook: 1 g - park 1.12 % ..." (one FAIL row, [NEW]), the same row as on R
+-- B vs R by gate name (R had no CLIP):
+   both PASS: MASS GARAGEBUGS PILLAR COMMITHYGIENE GEOPARITY JOINPARITY SAVE PARTS STRUT STRUTOPT
+   both FAIL: WINGFLEX (the same single row: arch chinook 1.12 %)
+   NEW on B: STORAGE FAIL (1 of 100), the PREM_STORE.spots row (R PASS, M PASS)
+   GONE on B: none
+   CLIP on B only: PASS
+-- summary table:
+──────── summary ────────
+MASS      PASS     8.6 s
+GARAGEBUGS PASS    91.8 s
+PILLAR    PASS   202.0 s
+CLIP      PASS    41.7 s
+COMMITHYGIENE PASS     3.1 s
+GEOPARITY PASS    70.6 s
+JOINPARITY PASS   215.5 s
+SAVE      PASS     1.8 s
+PARTS     PASS    12.2 s
+STRUT     PASS     4.4 s
+STRUTOPT  PASS    11.2 s
+STORAGE   FAIL     2.5 s
+WINGFLEX  FAIL   594.0 s
+total           1259.4 s
+wall             630.2 s  (jobs 2)
+
+== CLIP placement (beacon2-g1's CLIP red: 64 NEW rows, edFit_liftstrut vs edLegL/edLegR on stock, rod, stock+ifr, stock+panel)
+tree                          CLIP   NEW red per build (stock / rod / twin / stock+ifr / stock+panel / c172)   the 64 rows
+B e44528645 (brutus-3)                 PASS  0/0/0/0/0/0            as 64 DECLARED GAP rows (not counted), same text minus the DECLARED note: yes
+W 1c53c0eea (WS-554 B, D1's base)      FAIL  16/16/0/16/16/0        as 64 FAIL rows, same word for word: yes
+M 88761dc5a (master)                   PASS  0/0/0/0/0/0            as 64 DECLARED GAP rows (not counted), same text minus the DECLARED note: yes
+beacon2-g1 e9a70dd91 (D1+fix)          FAIL  16/16/0/16/16/0        as 64 FAIL rows, same word for word: yes
+D1 9d040a745 (beacon2-g1 extra)        FAIL  16/16/0/16/16/0        as 64 FAIL rows, same word for word: yes
+  reading: on W and on D1 / beacon2-g1 the 64 rows are NEW reds; on master and on B the very same 64 rows (same parts, depths, positions) are DECLARED gaps
+  (declaration: "the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared lo...")
+  so beacon2-g1's CLIP red is inherited from W (WS-554 B, D1's base; by inference it lacks the declaration master carries); the beacon fix does not cause it, and it goes once the branch takes master's declaration.
+
+== wall per step (steps.log)
 build_R start 04:29:22
 build_R exit 0 wall 3 s end 04:29:25
 gates_R start 04:29:25
@@ -61,3 +115,16 @@ build_M start 04:40:01
 build_M exit 0 wall 2 s end 04:40:03
 probe_M start 04:40:03
 probe_M exit 0 wall 71 s end 04:41:14
+build_B start 05:30:21
+build_B exit 0 wall 3 s end 05:30:24
+gates_B start 05:30:24
+gates_B exit 1 wall 633 s end 05:40:57
+build_W start 05:41:09
+build_W exit 0 wall 3 s end 05:41:12
+clip_W start 05:41:12
+clip_W exit 1 wall 55 s end 05:42:07
+build_M start 05:42:21
+build_M exit 0 wall 3 s end 05:42:24
+clip_M start 05:42:24
+clip_M exit 0 wall 56 s end 05:43:20
+DONE strutfoot-g1

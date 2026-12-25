@@ -8,3 +8,15 @@ build_M start 04:40:01
 build_M exit 0 wall 2 s end 04:40:03
 probe_M start 04:40:03
 probe_M exit 0 wall 71 s end 04:41:14
+build_B start 05:30:21
+build_B exit 0 wall 3 s end 05:30:24
+gates_B start 05:30:24
+gates_B exit 1 wall 633 s end 05:40:57
+build_W start 05:41:09
+build_W exit 0 wall 3 s end 05:41:12
+clip_W start 05:41:12
+clip_W exit 1 wall 55 s end 05:42:07
+build_M start 05:42:21
+build_M exit 0 wall 3 s end 05:42:24
+clip_M start 05:42:24
+clip_M exit 0 wall 56 s end 05:43:20
