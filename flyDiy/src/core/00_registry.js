@@ -1413,6 +1413,8 @@ const PAR = {
   // G2080 ENGINE-TORQUE: the propeller's four moments (30_solver propMoments), each 1 = on, 0 = off; read once per
   // makeSim, so an A/B sets it before building the sim. All on is the physics; the switch is the evidence's lever.
   propFx: { torque: 1, gyro: 1, pfactor: 1, swirl: 1 },
+  // WS-634 SCRATCH (never to merge): the swirl budget ON by default here; WS634_OLD=1 in a node environment = the old law
+  swirlBudget: (typeof process !== 'undefined' && process.env && process.env.WS634_OLD === '1') ? undefined : { wing: 0.5, tail: 1 },
 };
 
 const CRR = 0.05, MU_LAT = 0.8, MU_BRAKE = 0.45;
