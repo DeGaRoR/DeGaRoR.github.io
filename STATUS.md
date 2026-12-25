@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:09:10Z (UTC)
+- updated: 2026-12-25T08:09:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T08:09:10Z dsk-b-fix: ready, gates next
+- last progress: 2026-12-25T08:09:14Z dsk-b-fix: batch 15 starts
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
