@@ -1,0 +1,1724 @@
+[run_gates] 0/47 jobs done · running WINGFLEX 30 s, PROCURE 30 s
+[run_gates] 0/47 jobs done · running WINGFLEX 60 s, PROCURE 60 s
+[run_gates] 0/47 jobs done · running WINGFLEX 90 s, PROCURE 90 s
+[run_gates] 0/47 jobs done · running WINGFLEX 120 s, PROCURE 120 s
+[run_gates] 0/47 jobs done · running WINGFLEX 150 s, PROCURE 150 s
+[run_gates] 1/47 jobs done · running WINGFLEX 180 s, CANDIDATES 14 s
+[run_gates] 1/47 jobs done · running WINGFLEX 210 s, CANDIDATES 44 s
+[run_gates] 2/47 jobs done · running WINGFLEX 240 s, FREIGHT 16 s
+[run_gates] 2/47 jobs done · running WINGFLEX 270 s, FREIGHT 46 s
+[run_gates] 2/47 jobs done · running WINGFLEX 300 s, FREIGHT 76 s
+[run_gates] 2/47 jobs done · running WINGFLEX 330 s, FREIGHT 106 s
+[run_gates] 3/47 jobs done · running WINGFLEX 360 s, FLEX/0 22 s
+[run_gates] 3/47 jobs done · running WINGFLEX 390 s, FLEX/0 52 s
+[run_gates] 3/47 jobs done · running WINGFLEX 420 s, FLEX/0 82 s
+[run_gates] 4/47 jobs done · running FLEX/0 112 s, FLEX/1 19 s
+[run_gates] 4/47 jobs done · running FLEX/0 142 s, FLEX/1 49 s
+[run_gates] 4/47 jobs done · running FLEX/0 172 s, FLEX/1 79 s
+[run_gates] 4/47 jobs done · running FLEX/0 202 s, FLEX/1 109 s
+[run_gates] 5/47 jobs done · running FLEX/1 139 s, FLEX/2 1 s
+[run_gates] 6/47 jobs done · running FLEX/2 31 s, TANKBAYS 19 s
+[run_gates] 6/47 jobs done · running FLEX/2 61 s, TANKBAYS 49 s
+[run_gates] 7/47 jobs done · running FLEX/2 91 s, LOAD 9 s
+[run_gates] 7/47 jobs done · running FLEX/2 121 s, LOAD 39 s
+[run_gates] 7/47 jobs done · running FLEX/2 151 s, LOAD 69 s
+[run_gates] 7/47 jobs done · running FLEX/2 181 s, LOAD 99 s
+[run_gates] 7/47 jobs done · running FLEX/2 211 s, LOAD 129 s
+[run_gates] 8/47 jobs done · running LOAD 159 s, GPSFACE 21 s
+[run_gates] 8/47 jobs done · running LOAD 190 s, GPSFACE 51 s
+[run_gates] 8/47 jobs done · running LOAD 220 s, GPSFACE 82 s
+[run_gates] 8/47 jobs done · running LOAD 250 s, GPSFACE 112 s
+[run_gates] 8/47 jobs done · running LOAD 280 s, GPSFACE 142 s
+[run_gates] 8/47 jobs done · running LOAD 310 s, GPSFACE 172 s
+[run_gates] 8/47 jobs done · running LOAD 340 s, GPSFACE 202 s
+[run_gates] 8/47 jobs done · running LOAD 370 s, GPSFACE 232 s
+[run_gates] 8/47 jobs done · running LOAD 400 s, GPSFACE 262 s
+[run_gates] 8/47 jobs done · running LOAD 430 s, GPSFACE 292 s
+[run_gates] 8/47 jobs done · running LOAD 460 s, GPSFACE 322 s
+[run_gates] 8/47 jobs done · running LOAD 490 s, GPSFACE 352 s
+[run_gates] 8/47 jobs done · running LOAD 520 s, GPSFACE 382 s
+[run_gates] 9/47 jobs done · running LOAD 550 s, CERTGATES 17 s
+[run_gates] 10/47 jobs done · running LOAD 580 s, ENGTORQUE 13 s
+[run_gates] 11/47 jobs done · running ENGTORQUE 43 s, STAGES 13 s
+[run_gates] 11/47 jobs done · running ENGTORQUE 73 s, STAGES 43 s
+[run_gates] 12/47 jobs done · running STAGES 73 s, TANKTAIL 28 s
+[run_gates] 14/47 jobs done · running STAGES 103 s, MISSIONS 6 s
+[run_gates] 17/47 jobs done · running STAGES 133 s, STORYPACK 17 s
+[run_gates] 18/47 jobs done · running STAGES 163 s, NAMES 26 s
+[run_gates] 18/47 jobs done · running STAGES 193 s, NAMES 56 s
+[run_gates] 20/47 jobs done · running WEARPRICE 25 s, CONTRACTS 7 s
+[run_gates] 26/47 jobs done · running CONTRACTS 37 s, ECON 15 s
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== PERFBENCH ===
+FAIL 1 the game menu's row "Benchmark"
+  selftest wire: red (ok)
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  selftest disarm: red (ok)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  selftest even: red (ok)
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  selftest stopped: red (ok)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  selftest seg: red (ok)
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== STORYPACK ===
+ok   1 a pack with rules { jobs: none } validates  ()
+  ok   1 a pack with no rules validates
+  ok   1 an unknown value is refused  (rules.jobs is generated | none, got "some")
+  ok   1 an unknown rule is refused  (rules.lottery is not a rule (jobs, shady, unflyable))
+  ok   1 rules that are not an object are refused  (rules is not an object)
+  ok   1 the rules are three: jobs, shady, unflyable
+  ok   2 before any pack is in use: no rules
+  ok   2 the built-in pack in use states no rules  ()
+  ok   2 the built-in pack in use: the board of 8 steps is the tables', to the id
+  ok   2 ...and every step of it holds drawn jobs (today's board)  (20 offers at the start)
+  ok   2 ...and a drawn shady job from its second refresh on (the positive control of 3)
+  ok   2 two seeds give two boards: the drawn jobs differ (the control of 3)
+  ok   3 the gate's pack in use: 7 missions, none held, its rules live  ( [])
+  ok   3 no drawn job and no drawn shady job at any step of the walk  (9 steps)
+  ok   3 ...a walk long enough to pass the shady job's second refresh  (8 done)
+  ok   3 three seeds, one board: the walk is the same at every step
+  ok   3 ...and the same career at the end
+  ok   3 at the start: every contract at once (any order) and the project's first step  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   3 below the floor the Trust's loan job still stands (a fixed errand, not a draw)  (loan:field:1)
+  ok   3 shady: true keeps the drawn shady job without the drawn jobs (the rule is its own)  (g.rep,g.p1,shady:1)
+  ok   3 shady: false alone drops only the shady job  (15 drawn)
+  ok   3 a 900 kg carry no validated design can fly is held off the board (today's rule)  (g.a,g.rep,g.p1,g.c)
+  ok   3 unflyable: offer puts it on the board (the player builds the plane)  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   4 at the start both are offered
+  ok   4 done: neither is offered (one other contract since)
+  ok   4 two other contracts later the repeating one is back, the other never
+  ok   4 ...and not while it is accepted
+  ok   4 done a second time: away again
+  ok   5 a new career: the track at 0
+  ok   5 a tick before the step's mission is done moves nothing
+  ok   5 step 1 done: the track at 1, an unlock event names it  ([{"k":"site","id":"gate.site","state":1,"project":"P"},{"k":"unlock","unlock":"observatory:1","project":"P","step":"s1"},{"k":"step","project":"P","step":"s1"}])
+  ok   5 ...and its site at its state
+  ok   5 the composition's key changed; the reveal between the two is this unlock, at its strip  (clients:0,community:0,field:0,heritage:0,home:0,lumber:0,minedock:0,observatory:1,resort:0,survey:0)
+  ok   5 step 2's mission done: its works start, the track still at 1
+  ok   5 the works ready: the track at 2
+  ok   5 a track already there is not moved again (no second reveal); the project done
+  ok   5 no career = the sandbox: every track at its max (the final stage)
+  ok   5 a track that does not exist: refused  (project P step s1: track is <track>:<1..max> (76_stages), got "nowhere:1")
+  ok   5 a track past its max: refused  (project P step s3: track is <track>:<1..max> (76_stages), got "observatory:9")
+  ok   5 a track going down along the steps: refused  (project P step s2: track observatory:1 does not go up)
+  ok   6 a career with a machine shop starts at segment 1
+  ok   6 step 1 gives nothing
+  ok   6 step 2 done: it gives tech:2 - the segment open, an event names it  ([{"k":"gives","what":"tech:2","from":"P:s2"}])
+  ok   6 step 3's mission is on offer and accepted  ()
+  ok   6 the mission flown to its end: its done gives kit:metal  (["sub","stage","gives","done"])
+  ok   6 the project done: its own ability last; each kept once, in the order given  (tech:2,kit:metal,heavy)
+  ok   6 a later tick gives nothing twice
+  ok   6 a segment, a kit or a word that does not exist: refused  (project P step s2: no machine shop segment 7; project P step s2: no hangar kit nope; project P step s2: an ability is a word or <kind>:<id>, got "Not A Word")
+  ok   6 ...the same for what a mission's done gives  (g.p3: gives - no hangar kit nope)
+  ok   8 a pack with a client of its own validates  ()
+  ok   8 validating does not touch the live table
+  ok   8 in use: the client stands in the providers table with its mission, no job table  ([])
+  ok   8 its mission is on the board
+  ok   8 a mission of the client with no client of its own is its person's
+  ok   8 the map's record lists it: its name, its colour, its person  ({"id":"gateclub","name":"Gate club","short":"Club","colour":"#336699","home":"HOME","line":"A client the pack brings.","rep":0,"track":0,"client":{"id":"stig",")
+  ok   8 flown to its end: the reputation earned is the client's  ({"rep":0.5,"arc":0})
+  ok   8 another pack in use: the client left with its pack
+  ok   8 the built-in pack back: the game's five providers, nothing else
+  ok   8 a client named like a provider of the game: refused  (client field: a provider of the game already (72_contract_data.js); g.club: no provider gateclub)
+  ok   8 a client on a field that does not exist: refused  (client gateclub: field w99 is not a field)
+  ok   8 a client on a track that does not exist: refused  (client gateclub: no track nowhere)
+  ok   8 a client whose person is nobody: refused  (client gateclub: its person nobody is not in the people table)
+  ok   8 a client with no short name: refused  (client gatetwo: text key prov.gatetwo.short does not resolve; g.club: no provider gateclub)
+  ok   8 a mission of a client the pack does not declare: refused  (g.club: no provider gateclub; g.club: rep {provider, gain >= 0})
+  ok   9 the story pack validates  ()
+  ok   9 the file is as the mission editor saves it: opened and saved untouched, not a byte moves (nothing the editor does not know is lost)
+  ok   9 its rule: NO DRAWN JOB (the user 13 Nov: "no generated jobs at all")  ({"jobs":"none","shady":false,"unflyable":"offer"})
+  ok   9 in use: every mission installed, none held  ( 91/91 [])
+  ok   9 CONTRACTS IN ANY ORDER: every chapter of every campaign is any-order (no arc)
+  ok   9 ...so no provider holds an arc
+  ok   9 every mission is a contract of one chapter or a step of one project, never both, never neither  ()
+  ok   9 every project has a step; every step has a mission and a SITE that is an aerodrome of the island  (10 projects: hangar:3 heritage:2 mine:4 harbour:2 lumber:3 skyline:3 observatory:6 home:7 community:8 club:2)
+  ok   9 the tutorial's one job is a mission of the pack
+  ok   10 the walk completes EVERY mission of the pack  (99 done in 113 days)
+  ok   10 ...and every project  ()
+  ok   10 no drawn job at any step of it  (113 steps)
+  ok   10 three seeds, one career: the same board at every step, the same document at the end
+  ok   10 at the end the board holds the regular work (the missions that repeat)  (field.round,mine.tour,lumber.run,resort.guests,club.stol,club.spot,club.pylons,club.regular)
+  ok   10 ...and the delivered orders' follow-ups (the client coming back: one per order, GQ26)  (8 follow-ups)
+  ok   11 every step of every project is reached, in its order: its missions on the board only while the project stands at it  (40 steps)
+  ok   11 a project that requires another opens only once that one is done
+  ok   12 every track a project builds ends at its max: the story's end = the sandbox's final state there  (field 3/3 heritage 2/2 minedock 4/4 lumber 3/3 resort 3/3 observatory 3/3 home 6/6 community 7/7 clients 2/2)
+  note 12 tracks the story does not finish (no project builds them to the end): none - at the story's end EVERY track stands at its max
+  ok   12 every step with a world stage unlocked it exactly once  (33 unlocks)
+  ok   12 every kit the start takes out of a hangar is GIVEN by the story's end (nothing is bought, so nothing may stay lost)  (taken: metal,wood | given: kit:metal,tech:2,tech:3,kit:wood,hangar:home)
+  ok   13 the island's aerodromes and the pack's places are both read  (33 aerodromes, 17 places)
+  PARKED (the user, 20 Dec, while the story is paused) 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  ok   13 every scored mission (a lap, a STOL line, a course) is one the runtime runs  (5 scored, 4 of them repeat)
+  ok   14 the Aero Club: six events - a STOL landing, a spot landing, a timed lap, a regularity lap, a three-leg course, a timed gathering  (club.stol=stol:landing club.spot=stol:spot club.pylons=lap club.regular=regularity club.breakfast=flight club.tour=course)
+  ok   14 four of them repeat (one other contract between two tries); the two of the club house project are flown once
+  ok   14 the runtime runs every one; a scored event needs the commercial certificate
+  ok   14 three carry a fixed ghost (the rival's result, the same for every player)  (club.stol,club.pylons,club.tour)
+  ok   15 before the pack is adopted: the hangars as a career has them today (every kit)
+  ok   15 adopted: both hangars start without the metal shop and the wood shop (the bench stays)  (HOME: starts without metal, wood | w1: starts without metal, wood)
+  ok   15 ...so the hangar earns neither verb yet  (park,handwork,composite,avionics,paperwork,store,handling,warm,heavy)
+  ok   15 adopting again changes nothing (the very same document)
+  ok   15 the old hangar restored: the metal shop stands in both hangars, the verb earned, segment 2 open - given, not bought  (park,bench,metal,store,handling,office,comfort,curio,wip)
+  ok   15 ...in the kits' own order
+  ok   15 the new cabin built: the wood shop stands in both  (park,bench,wood,metal,store,handling,comfort,curio,wip)
+  ok   15 the ledger: the home works paid, no kit bought
+  ok   15 a career begun on the built-in pack: the mission the story pack does not hold is dropped and said; the one it holds and an accepted drawn job (kept as offered) stay  (HOME: starts without metal, wood | no longer on any board: field.03)
+  ok   15 the adopted career, its pack in use: a board
+  ok   15 ...another pack in use (its own could not load): NO board for it - never another pack's missions, never a drawn job; a career that adopted none is as before
+  ok   15 a start that takes the bare shed, names no kit or says something else: refused  (start.money is not known (sheds); start.sheds.HOME: the bare shed stays; start.sheds.HOME: no hangar kit laser)
+  ok   16 a new career: home open at its first step; the observatory locked behind the old hangar  (hangar:open heritage:open mine:open harbour:locked lumber:locked skyline:open observatory:locked home:open community:open club:open)
+  ok   16 the first step's missions done: its works run, their end said  ({"id":"strip","state":"works","missions":[{"id":"home.01","done":true},{"id":"home.02","done":true}],"works":{"days":2,"cost":1500},"ready":172900,"track":"home:1","gives":[],"site":"w1"})
+  ok   16 the works done: the next step current - its world stage, what it gives and its site on the record
+  ok   17 build.js names the pack a player's career reads, and the file is there  (story)
+  ok   17 the welcome menu's career: the loader names the story pack and fetches it beside the core  ({"id":"story","text":"{\"pack\":1}","fetched":"src/missions/story.json","core":true})
+  ok   17 the dev career (?career=1) and the map page: no pack - the gates' fixtures keep the built-in tables  ([{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true}])
+  ok   17 the sandbox: nothing asked for at all  ({"text":null,"fetched":"","core":false})
+  ok   17 ?pack=<id> still wins (and ?pack=draft fetches nothing: the editor's draft)  ([{"id":"demo_p1","text":"{\"pack\":1}","fetched":"src/missions/demo_p1.json","core":true},{"id":"draft","text":null,"fetched":"","core":true}])
+  ok   17 dev.html: the same rule (a player's career the story pack, the dev career none, the sandbox nothing), the boot's own value kept  ([{"id":"story","fetched":"src/missions/story.json","boot":"renderer"},{"id":null,"fetched":"","boot":"renderer"},{"fetched":"","boot":"renderer"}])
+  ok   17 app.js takes the loader's pack only outside the dev career
+  ok   17 ...keeps its text for a start with no network, and reads it back then
+  ok   17 the career adopts its pack at the load (a player's career only)
+  ok   17 the projects meet the clock at a flight's end, at the load and on a wait; a step's world stage is noted for the next composition
+  ok   18 the menu's Settings has a "Mission editor" developer line that opens the editor (a light page: the game is left, not loaded); no start-menu row any more
+  ok   18 ...and the options' DEV tab (the editors' section) has an "open the mission editor" button, the work saved first
+  ok   18 the editor has a way back to the game
+  ok   18 ...opens the story pack with one button
+  ok   18 ...and tries the pack being written in the game, on the TEST career (never a player's own)
+  ok   18 the game reads the editor's draft as the editor keeps it ({ file, pack }): before this ?pack=draft was handed a wrapper, never a pack
+  ok   18 ...and that draft, unwrapped the same way, is a pack the game puts in use  ()
+  ok   18 the editor edits the pack's rules
+  ok   18 the editor edits its clients
+  ok   18 the editor edits its projects
+  ok   18 the editor edits a project's steps
+  ok   18 the editor edits what a career starts without
+  ok   18 the editor edits a mission that comes back
+  ok   18 the editor edits what is given
+  ok   18 the story pack's title is a text key the editor can show and edit
+  ok   7 the board draws jobs in one place, behind the rule
+  ok   7 the shady job is offered in one place, behind the rule
+  ok   7 the built-in pack back in use: today's board again (the rules are the pack's, not a switch left on)
+133 checks, 0 failed
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE STORYPACK: PASS
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 216 s
+GATE STAGES: PASS
+=== STORY ===
+ok   the cabin: the strip the user NAMED "Cabin Strip"
+  ok   a role tag wins over a name
+  ok   no cabin and no remote fallback on the island: null (never HOME)
+  ok   no strip named Cabin yet: the remote fallback, East Point Clearing then Tamgas Hill (the user: "the middle of nowhere")
+  ok   home, the owner's strip and the water by their fallbacks
+  ok   T6's route ends on the OTHER water field (never the one 'water' picked; one water field only: null - never HOME's tarmac)
+  ok   v2: T7's end opens the island on the checkpoint; no route, no occasions
+  ok   v2: T2 the swap, T3 the build, T6 ONE job
+  ok   an unknown role: null
+  ok   a career without a story: no rails, jobs open, no mask
+  ok   storyStep refuses a career without a story
+  ok   storyStart: T0, the starter bound
+  ok   storyStart twice: refused
+  ok   T0: the job list held (Q1), the mask "finish"
+  ok   T0: a delivered job does not move the cabin beat  [this beat waits for the player to read it]
+  ok   T0 -> T1 on the read
+  ok   T1: the move
+  ok   T1: a landing elsewhere is refused  [not at the WWII field]
+  ok   T1: a wreck at HOME is refused  [the flight did not end stopped and whole]
+  ok   T1: another plane is refused  [not with the story’s plane]
+  ok   T1: the ultralight stopped at HOME moves the story
+  ok   T1 done: the hangar effect; T2 entered: the client plane effect  [[{"beat":"T1","k":"hangar","at":"home","shell":"club"},{"beat":"T2","k":"clientPlane","at":"home"}]]
+  ok   T2: the page binds the client's plane (its spec as it arrived)
+  ok   T2: the swap is not the build (a certificate is refused)  [this beat waits for the player to read it]
+  ok   T2: the swap done (the tutor's last OK)
+  ok   T3: the mask "checklist"
+  ok   T3: a build one row short (no vortex generators) is refused  [the checklist: wing > devices: 1]
+  ok   T3: the refusal names the missing row  [the checklist: wing > devices: 1]
+  ok   T3: another plane is refused  [not the client’s plane]
+  ok   the build on the delivered Cub (file 2): every row met  []
+  ok   the build on the Cub as it arrived (file 1): every row open
+  ok   T3: the exact build certified moves on (no budget: the rows are the work)
+  ok   T4: HOME is not the owner's strip  [not at the owner's strip]
+  ok   T4: delivered at the owner's strip
+  ok   T5 entered: the gift effect
+  ok   T5: read
+  ok   the gift: the client's Cub is the story's gift plane
+  ok   T6: the one job offered is Tools from the hill (field.02)  [field.02]
+  ok   T6: the one job is OFFERED first and can be accepted (its chain after set aside while the beat holds)  [field.02,field.01,job:field:0:0]
+  ok   T6: the one job moves the story
+  ok   T7: on wheels at the seaplane base is refused  [not on floats]
+  ok   T7: the job list still held
+  ok   T7: the Cub on floats at the seaplane base
+  ok   T7 done: the island opens on the checkpoint (no route, no occasions)  [[{"beat":"T7","k":"open"},{"beat":"T7","k":"checkpoint"}]]
+  ok   the rails end: open, the job list open, no mask
+  ok   every beat done, in order  [T0,T1,T2,T3,T4,T5,T6,T7]
+  ok   an open story refuses steps
+  ok   the start: the cabin's field shed is ours, free, and we are there
+  ok   STORY-1: HOME is yours from the start too - open, a place to go (HOME first, then the cabin)  [HOME,w1]
+  ok   saved and reloaded: the cabin kept, HOME open
+  ok   STORY-1: a story career saved with HOME locked (G2743) gets it back on load (playerNormalise)
+  ok   bring it home before T1: into HOME, the main hangar (STORY-1: yours from the start)  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to HOME before T1: ok (STORY-1)
+  ok   send-to the cabin: ok
+  ok   a cabin with no plot on offer: the start keeps HOME open and says why  [no shed to hold at East Point Clearing]
+  ok   T1 done: HOME is ours too; both hangars open (HOME first)
+  ok   send-to HOME after T1: inside HOME  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to a hangar we do not hold: refused
+  ok   send-to from INSIDE HOME back to the cabin: moved (not "already inside")  [{"kind":"in","hangar":"w1","aero":"w1"}]
+  ok   Tim has a line for every beat (T0-T7)
+  ok   T0: Tim says the structure waits, the click-depth to the top of the tree, and no bench in the shed
+  ok   T1: Tim calls you to the WWII airport, and the autopilot line
+  ok   the editor holds the finish view while the story locks it (Shape / Design refused)
+  ok   the story hands its mask to the editor lock (a story stage: lifted with the mask)
+  ok   the bench is hidden in the small story shed, at every beat (a property of the shed)
+  ok   the bench TOOL (#edBench, the left panel) is hidden in the small shed by a body class editor.css reads
+  ok   the paint-only lock is held to the story mask at boot AND on every tick (a late editor.js still gets it)
+  ok   the cabin is the cozy messy workshop: wood + metal machines, the plane in build (its wings out: the user 21 Nov), store, handling, comfort, curio (G3352)
+  ok   the cabin plot leaves out the big machines and the two wings, and the story cabin shed carries that list (G3353; 21 Nov)
+  ok   the cabin stands two machines and the fuselage in build, no wing; the five left out are reported, not silent (thicknesser, drillpress | loadedRack, loadedRack, loadedRack, loadedRack, stoveCorner, tyreStack, tyreStack, tyreStack, tyreStack, wipBody, wsEngine)
+  ok   the page builds the room with the shed's omit list (app.js -> hangar.js -> hangarFit)
+  ok   the cabin plot hangs a work lamp, and the story cabin shed carries it (G3354)
+  ok   the cabin's five fittings: none over the ultralight's wing - the wing-line three hang ahead of the leading edge, and the story cabin shed carries the cross (G3354)
+  ok   the page hands the work lamp to the room, and the room hangs it with no shadow map (the five fittings' budget)
+  ok   at T0 in the cabin the cage's flood goes on once (the switch, not the build file), at boot or when the garage arrives - once a story is there (a New career after boot: the 26 Oct page run) - and again once after each build load at T0 (the starter file writes its li_flood 0 back: the 27 Oct page run)
+  ok   the flood switch is bench STATE (G3449), so the T0 flip leaves the certificates standing
+  ok   the beat card is off the player page (a body class editor.css reads); ?storycard=1 shows it (a dev view)
+  ok   Tim's band carries the beat: his last line's OK moves an ack beat, the checklist rides under it, the story's messages are his, a closed band leaves a chip
+  ok   the CG / neutral-point marks are off while the story holds the paint-only stage (T0)
+  ok   in the garage the cabin flood is ON in the stand's own load (the boot seed, an aeroplane put on the stand): set between the rows and the build, never a flip + build after it; once per aeroplane, only where fitted and the master on; the boot seed ARMS (a build not in the fleet arms as "stand", only null disarms) (G3358)
+  ok   no bench note in the panel: in the small shed Tim says it, his last line (G3361)
+  ok   Tim band at the bottom; it steps aside in flight when the player takes manual control
+  ok   saved and reloaded: the story unchanged (careerNormalise keeps it)
+  ok   a damaged story normalises (unknown beat -> T0, unknown ids dropped, in order)
+  ok   the sandbox: no story, no rails, cannot start one
+  the island today: cabin = w1, home = HOME, client = w6, water = SEA, harbour = mk_sea
+  -- the page half (G2742-G2749 STORY-PAGE)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   no cabin on the island: the story starts at HOME, the reason on the beat card (never a guessed strip)  [No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at Jolene AFB 13/31.]
+  ok   the page: the welcome's career id is its key (flydiy.career.<id>) and carries the story; ?career=1 the dev career, none; no id (or 'dev') = 'main'  [flydiy.career.cmgz0a1, flydiy.career.dev, flydiy.career.main, flydiy.career.main]
+  ok   a second career gets its own story: its own start at the cabin, its own starter slot, at T0 while the first is at T1  [T1 / T0]
+  ok   the welcome's Continue line counts the story's beats (8 of 8)
+  ok   the story career starts without careerNew's grant (G3359: STORY_GRANT 0, its ledger line gone)  [0]
+  ok   New career -> storyStart at the cabin: the smallest shed (a field shell) at "Cabin Strip", the garage there, the WWII hangar ours and open (STORY-1)  [{"HW":9,"HD":10,"EAVE":4}]
+  ok   the starter: the first file found (builds/ first) written as the slot "Rufus", standing in the cabin's shed  [builds/rufus_2026-10-18_certified.json -> {"hangar":"w9","aero":"w9","kind":"floor"}]
+  ok   builds/ is asked before the archived candidate  [builds/rufus_2026-10-18_certified.json > builds/cub_2026-09-20.json]
+  ok   T0: the client's Cub already waits outside at HOME (bound, its arrival spec kept, the client's row written before the lift), and nothing is said of it yet  [Client Cub {"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   while it waits (T0 / T1) the fleet's drawn set is HOME's apron: the Cub's prop baked in the cabin's garage, stood at HOME by the roll-out
+  ok   a career's fleet is its own planes: a sandbox design on the shelf is not lifted in; buying it in is a purchase (refused short of the cash) that makes the career's OWN copy (its tagged slot, the design it came from) - the sandbox never lists the copy, a second copy is numbered (G3612)  [Rufus | Sandbox Jodel @main | the wallet holds 0, this costs 8000 | 8000]
+  ok   a build saved under a new name in a career garage is the career's own slot (tagged); its own names and the sandbox's saves stay (G3612)
+  ok   an older career is reset to its own planes: a row for a slot it does not own leaves at the lift (G3612)  [["Client Cub","Old Shelf Build"]]
+  ok   every lift is handed the career's own slots (the save just made with them); the purchase writes the copy's own envelope; the rack lists its own, the designs bought in (G3612)
+  ok   window.FLYDIY_STORY: the tech mask's tutorial mode ('finish' at T0), the job list held
+  ok   the beat card: T0's title and brief, no step counter (G3356: dev-facing), the OK (an ack beat), no 'not yours yet' line (STORY-1, the user 29 Oct: both hangars yours from the start)
+  ok   the card writes no italics
+  ok   OK sends { k: 'ack' }: T1 on the card, its goal (the stop at HOME with Rufus), no OK  [T1]
+  ok   Q1: every generated row held on the map ("later in the story" - STORY-HOME-FIX F5: HOME is yours from the start, no move-in to wait for), the story's own goal at the head, no step counter (F4, G3356)  [20 held]
+  ok   the map draws the held rows greyed with their tag, and the story's goal above them, no "1 of 8" on its strip (STORY-HOME-FIX F4)
+  ok   T1 done: the WWII field's hangar ours since the start (STORY-1), nothing handed over - no ledger line (STORY-HOME-FIX F3)
+  ok   T2: the client's Cub is parked outside the WWII hangar (HOME's apron)  [Client Cub {"hangar":null,"aero":"HOME","kind":"outside","slot":0,"left":"HOME","outSince":0}]
+  ok   v2: the swap acknowledged, T3 (the build) on the rails  [T3]
+  ok   the Cub as it arrives: file 1 exactly (TUTORIAL v2), its own battered livery; bound with that spec, the client's  [a65_sensenich74]
+  ok   the handover changes only the name (the Cub's own look kept whole)  []
+  ok   every row of the build is open on it
+  ok   STORY-1: the arrival card does not hand over HOME's hangar - it has been yours since the start
+  ok   the card: T3's build (five rows open, the certificate; no budget)  [6 rows]
+  ok   the card ticks the build rows off the plane on the stand  [5 ticked]
+  ok   the bench's certificate moves T3 (the checklist met, the edit bill on budget): T4 on the card  [T4]
+  ok   (legacy) the occasions effect: three on the market, authored by hand, under the catalogue, flyable where they stand  [occ:fabric4 43100, occ:jodel 18500, occ:cub 14200]
+  ok   bought once, gone for good (one-time)  [occ:jodel]
+  ok   a career without the story: the used market exactly as before
+  ok   T6 (v2): the story's one job offered, every other one held
+  ok   open: nothing held, no card
+  -- the opening (G3380-G3389 STORY-INTRO)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the opening is armed by a New career alone (careerNew -> storyNewCareer in playerLoad; never a skipped one: TUTORIAL-LOCK); a Continue loads its saved document and never arms it
+  ok   it plays as the boot's screen lifts; the loop draws the world from the shed on the cabin's point (no second world)
+  ok   its views linked UNDER THE LOADING SCREEN (a boot step a New career's curtain alone registers: compiled async, every link waited for, then drawn)
+  ok   G3388: the world wears the aeroplane's light signature (zero-intensity stand-ins) while the opening draws it and while its step compiles - the boot's own programs; off at the swap
+  ok   lazy: in build.js's MANIFEST.lazy (FLYDIY_LAZY('story_intro'))
+  ok   the pages carry no byte of it but its name in the lazy map (the sandbox never loads it)
+  ok   the Skip: the bottom edge (never centred), the garage's look (--ed-* tokens, IBM Plex Sans upright)
+  ok   the music: 'Sunset Plains' by Yoiyami (CC0), Ogg Vorbis under 600 KB, in CREDITS.md  [468 KB]
+  ok   the Cabin Strip in the island fixture (runway w1)
+  ok   three shots (the valley, the strip, the cabin), 25-40 s  [valley 11 s, strip 10.5 s, cabin 12.5 s = 34 s]
+  ok   the eye stays over the ground the whole way (a rough terrain)  [lowest 2.8 m at 33.3 s]
+  ok   it ends zoomed on the shed at EYE LEVEL (35 m off its door, 3 m over the ground, the horizon in; G3387) at black  [35.0 m, 3.0 m up, fov 38]
+  ok   G3386's high ending kept as the fallback (ctx.end 'high', ?introend=high)  [45.0 m, 18.0 m over the shed]
+  ok   the near shots see the shed: the sightline clears the ground (a 6 m rise between the last eye and the shed too)  [2.9 m at 33.3 s; with the rise 0.8 m at 32.7 s]
+  ok   out of black, a dip at each cut  []
+  ok   the world's streams keyed on the cabin, never on the eye
+  ok   a New career: the black curtain up under the loading screen (z 60 < the boot's 70), story_intro.js asked for
+  ok   while it plays: the world's exposure, the room's air off, the radio held, the beat card hidden; the arm spent (once)
+  ok   played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed  [34.5 s of world, 35.1 m from the shed]
+  ok   the design flow's "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)  [Rufus]
+  ok   then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card
+  ok   Skip (the button, Esc, a click): straight to the garage (a 0.45 s fade), the story at T0  [13 frames after the press]
+  ok   a Continue: no curtain, no opening
+  ok   on the phone: no opening (no world; no music)
+  ok   the garage-only boot: no opening
+  ok   ?intro=0: no opening
+  -- the tutorial flight (G3370-G3379 TUTO-FLIGHT)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the ladder: 5-6 cards, each a text key for the narrative pack (title, text, an image slot)  [roll, climb, cruise, build, approach, landing]
+  ok   in the flight's order: take-off, climb (the map), cruise (the game's loop), building, the approach, the landing at HOME
+  ok   the basics of the game (the map, the jobs, the money, the hangar) and of building a plane (wing, power, the bench)
+  ok   keyed to the pilot's own phases (43_pilot PILOT_PHASES)  [24 phases]
+  ok   a flight to HOME: every card in turn, none skipped  [roll > climb > cruise > build > approach > landing]
+  ok   a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it  [approach > landing]
+  ok   the skip's final (storyFinalNow) opens the ladder with its jump
+  ok   the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)  [roll > climb > ]
+  ok   the fixture: T1, Rufus in the cabin's shed
+  ok   in the shed at T1: Tim's own T1 lines (no ladder on the ground)
+  ok   in flight on T1: the band shows the ladder's first card (Tim, 'the flight', no counter - G3356, OK), on the transparent ground (.lad)  [lad]
+  ok   Tim's band draws over every game layer (the HUD bar, the rails, the corner cards) and its button says Next, no line counter (G3356)
+  ok   the band follows the flight: the six cards, in order  [Take-off > The map and the route > The work > Building a plane > The approach > The WWII field]
+  ok   a card's OK hides it; the next card shows again
+  ok   'flydiy:manual' (the player takes control): the ladder stops and the band hides
+  ok   the autopilot given back: still off for the rest of this flight
+  ok   the next roll-out is a new flight: the ladder from its first card
+  ok   the source: a roll-out (playerFlightStart) resets it behind the story's guard; the 'flydiy:manual' event ends it
+  ok   no ladder off T1: a T0 or a T2 flight shows none
+  ok   no Skip off T1 (the pill hidden, the skip refused)
+  ok   T1 in the shed: "Skip the flight" shows at the bottom edge (Tim's band above it)
+  ok   the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed  [CLIMB:on INBOUND:off FINAL:off ROLLOUT:off]
+  ok   Skip: T1 complete as a stop at HOME (the hangar ours since the start: no ledger line - STORY-HOME-FIX F3)  [T2]
+  ok   Rufus straight into the HOME hangar, the garage there  [{"kind":"in","hangar":"HOME","aero":"HOME"} here HOME]
+  ok   T2's client Cub effect fired: the Cub parked outside at HOME as it arrives (its own livery, PLANE-LIST), bound  [Client Cub {"kind":"out","hangar":null,"aero":"HOME"}]
+  ok   no money, no logbook row, no contract moved: only what the stop records  [wallet 0, ledger +0]
+  ok   after the skip: the pill gone, the T2 card up (v2: the swap)
+  ok   in flight: the same, then the shed door (the roll-in at HOME); the flight walked away from without an end recorded  [{"ok":true,"why":"","beat":"T2","w":{"kind":"in","hangar":"HOME","aero":"HOME"},"here":"HOME","doors":1,"flEnded":true,"base":"HOME"}]
+  ok   the garage: Tim's band above Roll out, as with the Skip (MENU-NITS)
+  ok   the look: the ladder on a transparent ground; the Skip at the bottom edge (never centred), the garage's look, 48 px on the phone
+  -- Tim, the tutorial (G3580-G3589 STORY-TUTOR)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the tutor: T0, T1 and T2 as steps, each Tim's words (draft English, a line or two)  [14 steps]
+  ok   every waiting step names a predicate the page defines and the one control it allows  [painted, registered, flying, inHangar, storeOpen, clientOnStand, hiredPilot, starterInside]
+  ok   T0: paint Rufus (checked), then its registration (checked, or kept), then the OK that reads the beat  [hello > paint:painted > reg:registered > cert]
+  ok   T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)  [news > ap > roll:flying]
+  ok   T2 (v2: THE SWAP), the WWII arrival: the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Storage, the swap, the ultralight into a visible slot, the OK that ends the swap  [down:inHangar > hangar > contract > store:storeOpen > swap:clientOnStand > park:starterInside > swapped]
+  ok   T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)  [list > row1:build:T3:0 > row2:build:T3:1 > row3:build:T3:2 > row4:build:T3:3 > row5:build:T3:4 > certify]
+  ok   v2: no hire step (the route is gone with it)
+  ok   words wait for Next (a tick moves nothing)
+  ok   a waiting step: Next moves nothing, nor a pass it does not offer
+  ok   the action done: the next step
+  ok   the registration's pass ('Keep N47RF'): on to the OK
+  ok   a new beat: its first step
+  ok   an action already done (a reload in flight): the step passes at once; the beat's steps done
+  ok   Skip on the final: 3 km out (before the pilot's IAF: straight in) on the runway's extended centreline, on a 6 % slope over the field, flying the landing heading at the approach speed, sinking  [{"x":2940,"y":184,"z":-3.6004615894932184e-13}]
+  ok   the final never under 60 m over the ground beneath it (a hill before the field)  [210]
+  ok   the other end's final (way -1): 3 km out past the take-off end's mirror, flying against a.hdg  [{"x":-3840,"hdg":6.283185307179586}]
+  ok   the skip's way is the pilot's scored way: calm and a headwind along the take-off heading +1, 12 kt down it -1 (the other end); nothing to score: +1
+  ok   the skip poses the final on the way the pilot will land it (storyFinalWay -> storyFinalPose's way)
+  ok   Rufus's own registration: N47RF (a fictional US mark, not the generator's F-PGAR) - meta, cosmetic to the bench  [N47RF]
+  ok   meta is one of the bench's cosmetic blocks: the certificate's fingerprint does not move
+  ok   T0's first step: Tim's words with Next; the page locked (body.stTut)
+  ok   while a step stands, a press anywhere else is held at the window (the roll-out, the panel, a key); Tim's band and the loading screens are not
+  ok   a card's drag handle takes its press (the card moves) while a step stands; a click on it, or a control inside it, is still held
+  ok   the game menu - its pill and its panel (resume, Skip the tutorial, the main menu) - is never held: the way out stays a click away
+  ok   the paint step: no Next, the band on its accent edge, the finish panel the one control allowed  [#edWrap]
+  ok   the finish panel works (not its locked tabs), the roll-out does not; the panel is lit
+  ok   unpainted: the step stands
+  ok   painted: on to the registration (only its box allowed; "Keep N47RF" passes it)
+  ok   a registration typed: the last words, with OK
+  ok   the story waits at T0 until that OK
+  ok   the OK reads the beat: T1, Tim's news
+  ok   the tutor's place is kept for this career (a reload resumes it)
+  ok   T1: Roll out (or the Skip) the only way on
+  ok   rolled out: the steps done, the flight is the ladder's (no lock in the air)
+  ok   the fixture: T2, Rufus landed at HOME, the client's Cub parked outside
+  ok   landed: Tim says taxi or The shed - nothing locked (the taxi is the player's), The shed lit
+  ok   ...and he stays on screen with the hand on the controls
+  ok   in the WWII hangar: "there it is" (Rufus on its stand)
+  ok   the new contract: the Cub parked outside
+  ok   Storage: the name menu and its Storage button the only controls (#gStore sits in the hidden #edShelf)
+  ok   Storage open: the swap - the Cub's card and the floor allowed (not its fly / route / send)
+  ok   the Cub's card and the floor work (a drop onto the floor too), its Fly and the close do not
+  ok   the swap: the Cub on the floor, Rufus where the Cub stood (the apron)  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the Cub on the stand: now the ultralight into an inside slot (its card and the INSIDE column)
+  ok   the HOME hangar has an inside slot for it  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   Rufus inside: Tim's last T2 words end the swap (v2), with an OK
+  ok   OK: the swap done, T3 (the build): Tim's words carry the client's checklist  []
+  ok   Next: the first row (the engine) - a waiting step, the row lit, the part tree open  [[data-k="engPreset"], #p_engPreset | #edTree, #edRows .rsecHead, #edTabShape, [data-k="engPreset"], #p_engPreset]
+  ok   the five rows on the plane: Tim's certify words, the client's list ticked
+  ok   OK: the steps done, Tim's chip in the corner (his last words behind it), nothing locked
+  ok   the guard: on the window, in the capture phase, every press, drag and key; never under the opening, nor on the phone
+  ok   the waiting band's accent edge; the story's starter rolls out under a plain 'Roll out' (G3583)
+  ok   no card in a career: the flight's ending is a line of text at the bottom left (no plate, no Log / What went wrong; the story's line is Tim's)
+  ok   Storage shows the stand's aeroplane on the floor (G3587: the Cub was shown on the stand while Rufus stood there)
+  ok   the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved
+  ok   Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip
+  ok   the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)
+  ok   the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)
+  ok   the skip's pilot flies a circuit at the WWII field (a cabin -> HOME route flew to the pattern entry first: 5 min round the circuit, the 25 Oct 20:15 page run)
+  ok   the skip flies the pilot's own plan from the pose, no flip onto the other end (the 27 Oct 11:00 run: the flipped pose flew the circuit too; PILOT's final-cap plans the FINAL, A0 27 Oct)
+  ok   the skip is posed on the fresh pilot's OWN final (ap.finalFrom: d before its aim along u, on its slope gs; re-placed with a fresh pilot in the same call, before any frame), the scored pose the fallback (A0 27 Oct: PILOT's node - the spawn pose sat 225 m off the centreline, 1146 m short, on 6 %)
+  ok   Rufus is a used machine: while the story runs, its landings award no flight certificate (the user 27 Oct), a bench-armed test flight still does
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (cached, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (0.6 s)
+  tigermoth_2026-10.json: loaded (cached, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (0.4 s)
+  camel_2026-10.json: loaded (cached, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (0.2 s)
+  dc3_2026-10.json: loaded (cached, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (0.3 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (cached, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (0.3 s)
+  Twin_busher_floats_4b.json: loaded (cached, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (0.3 s)
+  superpetrel_V4_2.json: loaded (cached, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (0.5 s)
+  ruckus_std_2026-11-09.json: loaded (cached, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (0.2 s)
+  ruckus_2026-11-09.json: loaded (cached, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (0.2 s)
+  ugly_bi.json: loaded (cached, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (0.3 s)
+  mosquito.json: loaded (cached, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (0.4 s)
+  build_v8_pusher_2026-09-11.json: loaded (cached, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (0.5 s)
+  flydiy-build (4).json: loaded (cached, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (0.2 s)
+  B-ITES.json: loaded (cached, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (0.1 s)
+  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (11.4 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (cached, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (0.2 s)
+  carbon_cub_ss.json: loaded (cached, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (0.1 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (13.0 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (14.2 s)
+  jodel_geo.json: loaded (cached, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (0.2 s)
+  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (12.5 s)
+  pc6_drafting_2026-11-11.json: loaded (cached, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (0.2 s)
+  pc6_floats_2026-11-13.json: loaded (cached, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (0.6 s)
+  ls4_2026-11.json: loaded (cached, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (0.4 s)
+  electric_trainer.json: loaded (cached, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (0.3 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== NAMES ===
+GATE NAMES - 19 real names held out of 305 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:582: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 2:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  caught 6 a new strip of the editor, not named yet (6 the runway w99 ("strip 33" in the record) has no name in the table (01_names.js fields))
+  caught 6 a runway named by its id (6 the runway w11 is named by an id: "w11")
+  caught 6 a runway carrying the editor's number (6 the runway w11 carries the editor's number, not a name: "strip 20")
+  caught 6 two runways with one name (6 the contract fields name w11 "Cabin Lake Meadow", the table "The Ridge")
+  caught 6 the map a name behind the table (6 the map names w12 "Ridge Strip", the table "The Ridge")
+  caught 7 the autopilot prints the field id (7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3"))
+  caught 7 the autopilot prints the plot id (7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)"))
+  caught 7 the loading screen prints the strip id (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the loading screen adds the builder's word ("Cove Land (coarse)") (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the empty stand prints the hangar id (7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2"))
+  caught 7 a fallback to the raw id (7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id))
+  caught 7 a job lands at the hill (7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate waits at Ridgeback.")
+  caught 8 the old radio line back on the air (8 the station plays the held line wx.softStrip.1)
+  caught 8 another line of the radio names the old town (8 the radio speaks an old name (wx.softStrip.2: Metlakatla): "The Metlakatla strips will be mushy after the rain, so mind your wheels.")
+  caught 8 the line recorded again, its hold left (8 the held line wx.softStrip.1 names nothing old any more: take it off radio_talk.js HELD)
+  caught 7 a line of the story says HOME (7 src/core/79_story.js:473 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the s)
+  caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
+  green  a real name in a COMMENT (never shown)
+  selftest: 28 of 28 as they must be
+(60.9 s)
+GATE NAMES: PASS
+=== ROUTES ===
+-- the core (78b_routes.js)
+  ok   a career that never signed a route has no `routes` (nothing added)
+  ok   routeOffer: the terms, the document untouched  []
+  ok   the hand-computed case (G3359 table): 5 km, 90 kg payload -> 480 x the pay scale (680) a round trip, a down payment of 6 trips, 2 160 s flown, 14 400 s timetabled  [{"km":5,"kg":90,"pay":680,"down":4080,"fly":2160,"s":14400}]
+  ok   a bigger plane earns more a trip, a faster one flies its trip quicker: the route rewards the design  [1220 / 14400 s]
+  ok   refused: the same field twice, an unknown field, a plane not in the fleet
+  ok   the gear: wheels refused a water end, floats a land end, an amphibian both
+  ok   a plane whose numbers are not known: refused, never guessed
+  ok   routeSign refuses a pilot not hired, another plane than the offer's, no offer
+  ok   routeSign refuses a plane that stands at neither end
+  ok   routeSign: on a clone (the document handed in unchanged)  []
+  ok   the down payment: +4 080 in the wallet, its ledger line (income)  [4080]
+  ok   the route: the plane, the pilot, A <-> B, signed at the career's instant  [{"id":"rt1","plane":"Cub","pilot":"brian","a":"A","b":"B","home":"B","signedAt":212650963200,"trips":0,"settled":212650963200,"km":5,"cruiseKmh":100,"tripS":14400,"flyS":2160,"pay":680,"down":4080,"earned":4080}]
+  ok   locked: the plane's place is "route" (A, B), the pilot marked with it  [{"kind":"route","hangar":null,"aero":"A","slot":null,"route":"rt1","a":"A","b":"B"}]
+  ok   a plane on a route: no second route
+  ok   playerMove refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerMove long-term refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerSendTo refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   bring it home refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   an arrival (it cannot have flown) refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a store refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a flight from where it stands refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   the stand does not take it (playerFloorSync leaves it on its route)
+  ok   the storage settle keeps a plane on its route (a fixpoint)
+  ok   its pilot: not fired, not picked, not flying the player's flights
+  ok   a flight's end never unbinds the route's pilot
+  ok   the storage view at HOME: the Cub is in no column (its ends are A and B)
+  ok   no sim time since the signing: nothing paid  [0]
+  ok   a round trip not yet complete (2 159 s): nothing paid  [0]
+  ok   three round trips: 3 x 680, on a clone  [2040]
+  ok   one ledger line for the settle
+  ok   the arrival card's line  [Route Field A – Field B (Cub): 3 round trips, +2 040]
+  ok   settled twice at that instant, or at an earlier one: nothing more
+  ok   half a trip later nothing; the fourth trip complete: one trip
+  ok   the instant as a day ({ date, utc }): the same count
+  ok   the plane along its route: out, the turn at B, back, the turn at A  [out 0.00, out 0.50, back 0.50, atA 0.00]
+  ok   saved and reloaded: the document unchanged (the route, the lock, the pilot)
+  ok   a route whose plane left the fleet: ended, its pilot freed
+  ok   a fleet row on a route nobody runs: unlocked, placed again  [away]
+  ok   routeEnd on a clone: the trip flown since the last settle paid first  [680]
+  ok   the plane back at the route's home field (B: the end it was not signed at, with no hangar of yours at either)  [{"kind":"away","hangar":null,"aero":"B","slot":null}]
+  ok   the pilot freed
+  ok   no penalty: the ledger line at 0, the wallet only gains the trip flown
+  ok   an ended route pays nothing more
+  ok   after the end: the storage moves it again (no route refusal)
+  ok   ending an ended route: refused
+  ok   a route to HOME ends inside the HOME hangar (as any arrival)  [{"kind":"inside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the sandbox: no route offered, signed or paid; its document untouched
+  ok   the sandbox's document normalises byte for byte; its storage view lists no route
+  -- the story's T6
+  ok   v2: T7 met on floats at the seaplane base ends on the checkpoint, no route
+  ok   storyApply's routeOffer signs a REAL route: the gift Cub, the companion, water to water - Cedar Harbour <-> the seaplane base, the Cub's home where it landed (no stub)  [{"plane":"Client Cub","pilot":"brian","a":"mk_sea","b":"SEA"}]
+  ok   the story records the route and its down payment; the wallet holds it and T6's commitment fee (G3359)  [5940]
+  ok   "the Cub disappears": locked on its route, never flown by the player
+  ok   the line (arrival card, beat card) names the down payment  [Route signed: Client Cub flies Cedar Harbour Seaplane Base – Annette Dock with Brian. The down payment, 5 940, is in the wallet; then 990 a round trip, paid at your landings and waits.]
+  ok   Tim's band at T7 names the route and the down payment first  [Brian flies the Cub on Cedar Harbour Seaplane Base – Greywater Dock now. The client paid 5 940 down, and every round trip pays 990 when you land or wait.]
+  ok   no free pilot: nothing signed, the offer kept with its reason (never a guess)  [no free hired pilot to fly it]
+  ok   T6b: the pilot you hired flies the route (storyRoutePilot: the latest own hire before the companion)  [{"pick":"bryce","why":"","pilot":"bryce"}]
+  -- the page
+  ok   the module is career-lazy (MANIFEST.core and MANIFEST.career, before the story)
+  ok   app.js: the routes' half sits in the career's, before the story's
+  ok   every call into the routes outside the career's half is behind CAREER_DEV  [2 calls]
+  ok   the storage's route doors are published under CAREER_DEV only
+  ok   the landing settles the routes (before the stop's wallet line), its line on the arrival card
+  ok   a wait settles them (the clock's jump of a wait only: never the 30 s save)
+  ok   a plane on a route never rolls out
+  ok   the storage card: "route…" only with the career's doors, the planes "on route A – B" with End route
+  ok   the map: the route's line and its plane from the record's routes (nothing hover-only)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no italics
+  ok   the map: one route line, the Cub on it, the fleet row "flying the route"  [flying the route Greywater Dock – Jolene AFB 13/31 (end it in Storage)]
+  ok   v2: the page's T7 (storyOnFlightEnd) ends on the checkpoint: no route, the wallet fixed, the client's Cub gone back  [{"beat":"open","wallet":12000}]
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (162 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (77 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 83 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+[run_gates] 31/47 jobs done · running PRICE 20 s, HANGAR 2 s
+=== PRICE ===
+Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
+  Rotax 503                                 4700  real 4500-5000      x1.01  zero-time rebuild
+  Rotax 582 + gearbox                       8800  real 8200-9500      x1.00  new (afors.uk, Controller)
+  Rotax 912 UL/ULS                         22000  real 20600-23700    x1.00  new (Motive, Six Chuter)
+  Rotax 915 iS                             51600  real 48500-55000    x1.00  new (Motive)
+  Rotax 916 iS                             55300  real 51000-60000    x1.00  new (flying411)
+  Continental O-200                        43000  real 40000-47500    x1.01  rebuilt / new (Air Power)
+  Lycoming O-320                           52000  real 48000-56000    x1.00  overhaul exchange 2024
+  Lycoming IO-360                          52000  real 48000-56000    x1.00  overhaul / rebuilt exchange
+  Lycoming O-540                           64000  real 61000-67000    x1.00  overhaul exchange 2024
+  DH Gipsy Major                           55000  real 43000-70000    x1.00  GBP 34-55k asking (afors.uk)
+  P&W R-985                                52000  real 45000-60000    x1.00  ESTIMATE
+  P&W R-1830                               78000  real 60000-100000   x0.99  ESTIMATE
+  P&W PT6A-114A                           390000  real 350000-433000  x1.00  P&WC flat-rate overhaul 2025
+  P&W PT6A-34                             420000  real 387000-455000  x1.00  P&WC flat rate 2026
+  P&W PT6A-27                             410000  real 372000-450000  x1.00  P&WC flat rate 2026 (PT6A-27)
+  P&W PT6A-42                             455000  real 420000-489000  x1.00  P&WC flat rate 2026
+  prop: fixed wood, Cub 1.88 m              3900  real 3500-4400      x1.01  Sensenich W72 (Univair)
+  prop: fixed metal, C172 1.91 m            9290  real 8200-10800     x1.01  Sensenich 74DM6 / McCauley 1C160
+  prop: composite 3-blade 1.73 m            3302  real 1300-4400      x0.72  Warp Drive / E-Props / IVO
+  prop: constant speed 2-blade 1.93 m      11085  real 10500-11800    x1.00  Hartzell via Van's + governor
+  prop: PT6A 3-blade 2.69 m (CS)           29239  real 18500-45000    x0.99  Hartzell (ESTIMATE today)
+  airspeed                                   350  real 254-374        x0.88  Swift (experimental)
+  altimeter                                  600  real 429-1200       x1.20  Winter
+  attitude, vacuum                          1900  real 1487-2495      x1.01  Falcon / Sigma-Tek
+  attitude, electric                        2800  real 893-4195       x0.69  non-TSO / TSO
+  turn coordinator                          1260  real 1195-1325      x1.00  RC Allen 82A
+  compass                                    630  real 455-883        x1.01  Airpath C2400
+  vacuum pump                                600  real 553-809        x1.11  Rapco
+  battery, lead                              180  real 183-281        x1.26  Odyssey PC680
+  battery, lithium                           520  real 379-450        x0.79  EarthX
+  alternator 60 A                           1150  real 1057-1287      x1.01  Plane-Power
+  starter                                   1100  real 1086-1120      x1.00  Sky-Tec
+  harness                                   1200  real 500-3000       x1.02  ESTIMATE
+  VHF COM                                   1600  real 1364-2110      x1.06  GTR 200 / Trig TY91
+  Mode-S transponder                        3400  real 3053-3893      x1.01  TT21 / GTX 335
+  VOR nav (used)                            2200  real 1995-3000      x1.11  KX 155 listings
+  portable GPS                               900  real 849-1549       x1.27  aera 660 / 760
+  panel GPS                                 6300  real 4995-7995      x1.00  GPS 175 / GNX 375
+  glass EFIS 7 in                           6500  real 3360-6500      x0.72  G3X Touch / SkyView HDX
+  main wheel + tyre + brake                  790  real 680-900        x0.99  Matco + a tyre
+  tailwheel assembly                        1200  real 1000-1410      x0.99  ABI / Scott 3200
+  bungee set                                 250  real 200-260        x0.91  Univair (ESTIMATE for the set)
+  spring-steel legs                         2200  real 2000-2500      x1.02  Grove class
+  lights (nav/strobe + landing)             1500  real 1190-1900      x1.00  AeroLEDs
+  fuel tank, Cub 44 L (alu)                  806  real 400-2274       x1.18  used J-3 tank / new PA-18 wing tank
+  plans: cub                               35517  real 35000-60000    x1.29  materials + engine + panel (ESTIMATE)
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+[run_gates] 35/47 jobs done · running ENERGY 28 s, TANKMOUNT 24 s
+[run_gates] 35/47 jobs done · running ENERGY 58 s, TANKMOUNT 54 s
+[run_gates] 36/47 jobs done · running TANKMOUNT 84 s, RPM 20 s
+[run_gates] 38/47 jobs done · running TANKMOUNT 114 s, DASH 23 s
+[run_gates] 38/47 jobs done · running TANKMOUNT 144 s, DASH 53 s
+[run_gates] 38/47 jobs done · running TANKMOUNT 174 s, DASH 83 s
+[run_gates] 38/47 jobs done · running TANKMOUNT 204 s, DASH 113 s
+[run_gates] 38/47 jobs done · running TANKMOUNT 234 s, DASH 143 s
+[run_gates] 40/47 jobs done · running TANKMOUNT 264 s, WORLD 18 s
+[run_gates] 40/47 jobs done · running TANKMOUNT 294 s, WORLD 48 s
+[run_gates] 43/47 jobs done · running TANKMOUNT 324 s, SETTLE 3 s
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (2011 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: FAIL
+(exit code 1)
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: stage 0 lod 0 121092 tris 13 draws | lod 1 12804 / 9 | lod 2 3648 / 5 | stage 1 126564 / 16 | stage 2 103592 / 15
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== TANKTAIL ===
+ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  ok   1f the page keeps its worker after the readouts answer (workerDead false)
+  ok   2a one answer each way (worker 1, page 1)
+  ok   2b the worker's balance answer is the page's own, every field but the clock (cgX 0.7421588903070208, npX 1.1446550681385013)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  ok   4b the answer lands: the waiting request is the spec just answered - not posted again (posted 1, deduped 1)
+  ok   4c the posts are told once (1)
+  ok   4d a newer spec while one is out: asked when the answer lands (posted 3)
+  ok   4e the newest aeroplane's answer lands last (answers #1 #2 #3)
+  ok   4f nothing left out or waiting
+  ok   5a floats on: the same-spec request is posted again, as before (posted 2, deduped 0)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: PASS
+[run_gates] 46/47 jobs done · running TANKMOUNT 354 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 384 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 414 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 444 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 474 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 504 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 534 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 564 s
+[run_gates] 46/47 jobs done · running TANKMOUNT 594 s
+=== TANKMOUNT ===
+cub x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pietenpol x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  camel x1           vessels 1  mount meshes 0  shell 185/396  hardware 324/1075 past a skin [straps 324/776 63.9mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 141.4 mm through fuselage sheet
+  camel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  camel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  pittsAlike x1      vessels 1  mount meshes 0  shell 98/396  hardware 148/1075 past a skin [straps 148/776 22.2mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 56.4 mm through fuselage sheet
+  pittsAlike x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pittsAlike x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  sesqui x1          vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.66       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.45       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  jodel x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  jodel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  jodel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  c172 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  chinook x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  caravan x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x1              vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.66           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.45           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  spitfire x1        vessels 1  mount meshes 0  shell 70/396  hardware 34/1075 past a skin [straps 34/776 8.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 25.5 mm through fuselage sheet
+  spitfire x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  spitfire x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x1        vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.66     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.45     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  savannah x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  ul1 x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ul1 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  ul1 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  floatplane x1      vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pusherPod x1       vessels 1  mount meshes 0  shell 0/396  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.66    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.45    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  motorglider x1     vessels 1  mount meshes 0  shell 295/396  hardware 729/926 past a skin [straps 579/776 230.7mm, sender 150/150 88.4mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 317.1 mm through 
+  motorglider x0.66  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  motorglider x0.45  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x1          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x1        vessels 1  mount meshes 0  shell 289/396  hardware 683/926 past a skin [straps 533/776 181.9mm, sender 150/150 77mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 283.3 mm through 
+  etrainer x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x1             vessels 1  mount meshes 0  shell 203/396  hardware 538/1046 past a skin [straps 388/776 189.3mm, sender 150/150 64.9mm]  omitted: sump,outlet,vent  fit NOT  flown ves 4  worst shell 241.7 mm through 
+  mw5 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  archaeopteryx x1   vessels 3  mount meshes 0  shell 180/1221  hardware 174/4331 past a skin [ribs 174/1940 11.6mm]  omitted: terminals,feet,terminals,feet,vent  fit NOT/NOT/NOT  flown ves 5  worst shell 25.2 mm through edSpinner
+  KNOWN archaeopteryx x0.66: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.66 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  KNOWN archaeopteryx x0.45: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.45 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  ENGINELESS ls4: no tank or pack (card nose 5 L, the join none)
+  ls4 x1             vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  twinBush x1        vessels 1  mount meshes 0  shell 106/396  hardware 12/1195 past a skin [straps 12/776 42.1mm]  omitted: vent  fit NOT  flown ves 4  worst shell 116.3 mm through fuselage sheet
+  twinBush x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  twinBush x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  skymaster x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  p38 x1             vessels 1  mount meshes 0  shell 187/396  hardware 324/1118 past a skin [straps 260/776 201.3mm, sump 64/72 130.1mm]  omitted: outlet,vent  fit NOT  flown ves 4  worst shell 292.1 mm through 
+  p38 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  p38 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pushPull x1        vessels 1  mount meshes 0  shell 96/396  hardware 88/1075 past a skin [straps 88/776 21.3mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 93.5 mm through fuselage sheet
+  pushPull x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pushPull x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x1        vessels 1  mount meshes 0  shell 97/396  hardware 64/1075 past a skin [straps 62/776 15.9mm, sump 2/72 1.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 70.2 mm through fuselage sheet
+  trimotor x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  fourEngine x1      vessels 1  mount meshes 0  shell 88/396  hardware 62/1195 past a skin [straps 62/776 17.7mm]  omitted: vent  fit NOT  flown ves 4  worst shell 92.4 mm through fuselage sheet
+  fourEngine x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  fourEngine x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  beaver x1          vessels 1  mount meshes 0  shell 96/396  hardware 113/1075 past a skin [straps 88/776 21mm, sump 25/72 50.5mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 92 mm through fuselage sheet
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 323.2410
+PASS SIGN swirl: the other hand mirrors it (25 %) - -323.2410 vs -323.2410
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 23 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 32.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 32.31 / 0.31 bytes
+  443 checks, 1 failed
+GATE GPSFACE: FAIL
+(exit code 1)
+=== WORLD ===
+perf: 1e6 terrainH calls in 2485 ms (2.48 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== HYDRO ===
+bank slope max 1.371 (bound 2.0)
+wet fraction 53.8%
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 1280 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 7.2 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 1 failed
+  FAIL: surface perf<5us
+GATE BIOME: FAIL
+(exit code 1)
+=== SETTLE ===
+bridges: 1
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 759 ms | 14 checks, 1 failed
+  FAIL: bake budget
+GATE SETTLE: FAIL
+(exit code 1)
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== FLEX ===
+--- shard 0/3 (230.7 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 4130 tube + fabric semispan 5.00 m
+    tip deflection      0.28 % of semispan at 1 g      1.29 % at 3.8 g (EXTRAP)   slope   0.36 %/g   (n measured to 1.4)
+    cruise hold         0.28 % at n=0.98   peak-to-peak 0.02 %   twist 0.14 deg
+    torsion (static)    0.20 deg @200 N.m     0.40 @400   doubling 1.98x  linear
+    torsion (flight)    0.07 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.50 kN   peak strain   0.53 %   A 0.74 cm2   soft x  19 (x11..x149)   load/yield   10.3 %
+    gear     peak load     0.12 kN   peak strain   0.52 %   A 1.34 cm2   soft x 806 (x528..x3384)   load/yield    0.2 %
+    tail     peak load     0.72 kN   peak strain   0.51 %   A 0.16 cm2   soft x  16 (x5..x335)   load/yield    9.9 %
+    wing     peak load     4.12 kN   peak strain   0.16 %   A 0.79 cm2   soft x   3 (x1..x43)   load/yield   11.3 %
+    wire     peak load     2.92 kN   peak strain   0.17 %   A 0.20 cm2   soft x   2 (x2..x2)   load/yield   31.1 %
+  GEN carbon + epoxy     semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      0.97 % at 3.8 g (EXTRAP)   slope   0.25 %/g   (n measured to 1.3)
+    cruise hold         0.25 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -1.13 deg @200 N.m    -2.38 @400   doubling 2.11x  linear
+    torsion (flight)    0.06 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.29 kN   peak strain   0.70 %   A 1.10 cm2   soft x  25 (x12..x205)   load/yield    2.0 %
+    gear     peak load     0.19 kN   peak strain   0.21 %   A 2.45 cm2   soft x 377 (x245..x1571)   load/yield    0.1 %
+    tail     peak load     0.51 kN   peak strain   0.33 %   A 0.26 cm2   soft x  10 (x3..x213)   load/yield    1.3 %
+    wing     peak load     4.05 kN   peak strain   0.10 %   A 1.29 cm2   soft x   1 (x0..x27)   load/yield    2.1 %
+    wire     peak load     0.55 kN   peak strain   0.04 %   A 0.26 cm2   soft x   2 (x2..x2)   load/yield    1.4 %
+  GEN poles + ripstop: never reached cruise
+  softShell: does not reach cruise, as built: the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  stock                    semi  5.00 m  p3  tors   0.20 /   0.40  bend    0.1 %  doubling 1.98x
+  high cantilever          semi  5.00 m  p3  tors   0.40 /   0.82  bend    1.7 %  doubling 2.01x
+  low cantilever           semi  5.00 m  p3  tors   0.41 /   0.83  bend    1.7 %  doubling 1.99x
+  jodel crank              semi  5.00 m  p3  tors   0.23 /   0.47  bend    0.7 %  doubling 2.00x
+  c172ish hybrid           semi  5.00 m  p3  tors   0.36 /   0.72  bend    0.9 %  doubling 2.00x
+  strut panels 2           semi  6.50 m  p2  tors   0.30 /   0.60  bend    0.2 %  doubling 1.99x
+  cantilever span 14       semi  7.00 m  p3  tors   0.83 /   1.73  bend    2.0 %  doubling 2.08x
+  tubeFabric cantilever    semi  6.50 m  p3  tors   0.82 /   1.60  bend    1.9 %  doubling 1.95x
+  carbon cantilever        semi  6.50 m  p3  tors   0.72 /   1.42  bend    1.0 %  doubling 1.99x
+  softShell cantilever     semi  6.50 m  p3  tors  43.07 /  52.26  bend   39.4 %  doubling 1.21x
+  biplane I cantilever     semi  4.50 m  p3  tors   0.11 /   0.22  bend    0.8 %  doubling 2.01x
+  biplane flying wires only semi  4.50 m  p3  tors   0.10 /   0.20  bend    0.6 %  doubling 2.04x
+  12 of 12 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 0/3].
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  negative: 4 strut lower chords cut -> bend 90.6% (must exceed 8%)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the bending net can catch the hinge (strut chords cut -> fold)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (150.5 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN spruce + ply       semispan 5.00 m
+    tip deflection      0.60 % of semispan at 1 g      2.21 % at 3.8 g (EXTRAP)   slope   0.58 %/g   (n measured to 1.4)
+    cruise hold         0.57 % at n=0.98   peak-to-peak 0.00 %   twist 0.11 deg
+    torsion (static)    0.03 deg @200 N.m     0.05 @400   doubling 2.01x  linear
+    torsion (flight)    0.08 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.80 kN   peak strain   1.64 %   A 11.11 cm2   soft x  37 (x13..x343)   load/yield    8.8 %
+    gear     peak load     0.25 kN   peak strain   0.26 %   A 26.67 cm2   soft x 271 (x178..x1143)   load/yield    0.2 %
+    tail     peak load     0.44 kN   peak strain   0.58 %   A 2.58 cm2   soft x  10 (x3..x217)   load/yield    4.3 %
+    wing     peak load     4.59 kN   peak strain   0.28 %   A 12.89 cm2   soft x   2 (x0..x56)   load/yield    9.1 %
+    wire     peak load     0.53 kN   peak strain   0.05 %   A 2.58 cm2   soft x   2 (x2..x2)   load/yield    5.3 %
+  GEN 6061 tube + Dacron semispan 5.00 m
+    tip deflection      0.79 % of semispan at 1 g      2.97 % at 3.8 g (EXTRAP)   slope   0.78 %/g   (n measured to 1.3)
+    cruise hold         0.73 % at n=0.99   peak-to-peak 0.01 %   twist 0.37 deg
+    torsion (static)    0.42 deg @200 N.m     0.83 @400   doubling 1.96x  linear
+    torsion (flight)    0.36 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.45 kN   peak strain   1.03 %   A 1.56 cm2   soft x  23 (x9..x209)   load/yield    8.0 %
+    gear     peak load     0.13 kN   peak strain   0.92 %   A 2.78 cm2   soft x1130 (x761..x4621)   load/yield    0.2 %
+    tail     peak load     0.63 kN   peak strain   1.17 %   A 0.30 cm2   soft x  20 (x6..x418)   load/yield    7.8 %
+    wing     peak load     3.72 kN   peak strain   0.47 %   A 1.48 cm2   soft x   6 (x2..x107)   load/yield    9.1 %
+    wire     peak load     2.90 kN   peak strain   0.20 %   A 0.30 cm2   soft x   1 (x1..x1)   load/yield   35.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  cargo bay + 60 kg        semi  5.00 m  p3  tors   0.17 /   0.34  bend    0.1 %  doubling 1.98x
+  mid wing                 semi  5.00 m  p3  tors   0.41 /   0.82  bend    1.7 %  doubling 2.01x
+  parasol                  semi  5.00 m  p3  tors  -0.01 /  -0.03  bend    0.0 %  the root turns with the ring: the box, not the wing — not rated
+  crank + cantilever       semi  5.00 m  p3  tors   0.38 /   0.75  bend    1.7 %  doubling 1.99x
+  strut span 7             semi  3.50 m  p3  tors  -0.21 /  -0.43  bend    0.1 %  the root turns with the ring: the box, not the wing — not rated
+  strut panels 5           semi  6.50 m  p5  tors   0.59 /   1.18  bend    0.3 %  doubling 1.99x
+  cantilever panels 2      semi  6.50 m  p2  tors   1.22 /   2.45  bend    1.9 %  doubling 2.01x
+  wood cantilever          semi  6.50 m  p3  tors   0.17 /   0.34  bend    1.7 %  doubling 2.04x
+  aluTube cantilever       semi  6.50 m  p3  tors   1.87 /   3.76  bend    6.0 %  doubling 2.01x
+  biplane N + wires        semi  4.50 m  p3  tors   0.05 /   0.10  bend    0.2 %  doubling 2.00x
+  biplane panels 5         semi  4.50 m  p5  tors   0.03 /   0.06  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  8 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 1/3].
+  negative: 12 wires cut -> bend 0.81% (was 0.21%, must be 3x or more)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the wires carry the wing (wires cut -> bend x3 or more)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (219.8 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 2024 alloy sheet   semispan 5.00 m
+    tip deflection      0.33 % of semispan at 1 g      1.19 % at 3.8 g (EXTRAP)   slope   0.31 %/g   (n measured to 1.4)
+    cruise hold         0.32 % at n=0.99   peak-to-peak 0.00 %   twist 0.03 deg
+    torsion (static)   -0.37 deg @200 N.m    -0.74 @400   doubling 2.01x  linear
+    torsion (flight)    0.04 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.85 kN   peak strain   1.05 %   A 1.80 cm2   soft x  31 (x20..x235)   load/yield    6.2 %
+    gear     peak load     0.17 kN   peak strain   0.22 %   A 3.96 cm2   soft x 313 (x202..x1328)   load/yield    0.1 %
+    tail     peak load     0.50 kN   peak strain   0.27 %   A 0.40 cm2   soft x   7 (x2..x138)   load/yield    3.6 %
+    wing     peak load     4.93 kN   peak strain   0.10 %   A 1.98 cm2   soft x   1 (x0..x18)   load/yield    7.2 %
+    wire     peak load     0.20 kN   peak strain   0.03 %   A 0.40 cm2   soft x   4 (x4..x4)   load/yield    1.5 %
+  GEN glass + epoxy      semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      1.01 % at 3.8 g (EXTRAP)   slope   0.26 %/g   (n measured to 1.4)
+    cruise hold         0.26 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -0.16 deg @200 N.m    -0.31 @400   doubling 2.02x  linear
+    torsion (flight)    0.05 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.68 kN   peak strain   0.75 %   A 2.00 cm2   soft x   6 (x3..x53)   load/yield    6.1 %
+    gear     peak load     0.25 kN   peak strain   0.14 %   A 4.37 cm2   soft x  47 (x30..x200)   load/yield    0.2 %
+    tail     peak load     0.39 kN   peak strain   0.69 %   A 0.45 cm2   soft x   3 (x1..x53)   load/yield    2.9 %
+    wing     peak load     4.74 kN   peak strain   0.11 %   A 2.26 cm2   soft x   0 (x0..x7)   load/yield    7.0 %
+    wire     peak load     0.47 kN   peak strain   0.03 %   A 0.45 cm2   soft x   1 (x1..x1)   load/yield    3.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  tricycle                 semi  5.00 m  p3  tors   0.21 /   0.41  bend    0.2 %  doubling 1.98x
+  low wing                 semi  5.00 m  p3  tors   0.19 /   0.38  bend    0.1 %  doubling 2.02x
+  winglet                  semi  5.00 m  p3  tors   0.25 /   0.49  bend    0.1 %  doubling 1.99x
+  crank + strut stations   semi  5.00 m  p3  tors   0.34 /   0.69  bend    0.8 %  doubling 2.00x
+  strut span 14            semi  7.00 m  p3  tors   0.64 /   1.28  bend    0.3 %  doubling 1.99x
+  cantilever span 7        semi  3.50 m  p3  tors  -0.10 /  -0.20  bend    1.2 %  the root turns with the ring: the box, not the wing — not rated
+  cantilever panels 5      semi  6.50 m  p5  tors   0.34 /   0.66  bend    2.6 %  doubling 1.94x
+  alloy cantilever         semi  6.50 m  p3  tors  -0.15 /  -0.11  bend    0.8 %  the root turns with the ring: the box, not the wing — not rated
+  glass cantilever         semi  6.50 m  p3  tors  -0.01 /  -0.01  bend    0.9 %  the root turns with the ring: the box, not the wing — not rated
+  sesquiplane              semi  4.50 m  p3  tors   0.00 /   0.00  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  biplane 14 m             semi  7.00 m  p3  tors   0.31 /   0.63  bend    0.2 %  doubling 2.00x
+  7 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 2/3].
+
+TAIL ARM — the stab tips under the stab's 1 g share, the rest of the aeroplane on trestles
+  stock (conventional)               sag     4 mm   rise   1.55 % of 4.01 m   roll  2.88 deg   76 substeps
+  twin boom (matrix row)             sag     3 mm   rise   0.17 % of 3.58 m   roll  0.27 deg   103 substeps
+  twin boom (the user's fixture)     sag     4 mm   rise   0.26 % of 3.49 m   roll  0.43 deg   101 substeps
+  twin boom (the fixture, drawn root) sag     4 mm   rise   0.24 % of 4.04 m   roll  0.47 deg   100 substeps
+    negative: twin boom as a truss, twinBoomK 1, no tube sag   357 mm   rise  18.69 % of 3.58 m   roll 32.07 deg   103 substeps
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    tail arm: the stock tail is measured
+  ok    tail arm: the twin boom holds its tail (sag <= 40 mm, rise <= 2.5 %, roll <= 4 deg)
+  ok    tail arm: the twin boom does not buy its stiffness past 130 substeps
+  ok    tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+=== LOAD ===
+LOAD — the sandbag test. FAR 23 normal category: LIMIT +3.8 g (no permanent
+set), ULTIMATE +5.7 g (no failure). Load laid out over the wing strips in
+proportion to their area, applied against the aeroplane's own inertia, and
+measured from the FREE-FALL jig shape. Deflection is % of semispan.
+
+Real light aircraft, for scale: ~0.3-1 % of semispan at 1 g, ~2-4 % at limit.
+
+airframe                     1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric strut         0.18 %      0.68 %        1.02 %     37% of yield (wing)   ok
+  GEN tubeFabric cantilever    2.86 %     10.85 %       16.25 %    125% of yield (wing)   over yield
+  GEN wood strut               0.22 %      0.82 %        1.23 %     37% of yield (wing)   ok
+  GEN wood cantilever          2.11 %      7.91 %       11.73 %     99% of yield (wing)   ok
+  GEN alloy strut              0.08 %      0.29 %        0.44 %     29% of yield (wing)   ok
+  GEN alloy cantilever         1.01 %      3.81 %        5.70 %     83% of yield (wing)   ok
+  GEN carbon strut             0.08 %      0.32 %        0.48 %      9% of yield (wing)   ok
+  GEN carbon cantilever        1.10 %      4.15 %        6.21 %     24% of yield (wing)   ok
+  GEN aluTube strut            0.52 %      2.00 %        3.01 %     38% of yield (wing)   ok
+  GEN aluTube cantilever       6.90 %     25.32 %       37.26 %    105% of yield (wing)   over yield
+  GEN glass strut              0.09 %      0.36 %        0.54 %     29% of yield (wing)   ok
+  GEN glass cantilever         1.23 %      4.67 %        6.99 %     82% of yield (wing)   ok
+  GEN softShell strut          0.76 %      2.88 %        4.34 %     35% of yield (wing)   ok
+  GEN softShell cantilever    17.22 %     82.19 %       83.11 %     46% of yield (wing)   folds, as built (the soft shell: a cantilever wing on its poles folds (the user 12 Nov: "it should crumble"))
+  GEN tubeFabric biplane       0.23 %      1.16 %        1.79 %    164% of yield (wire)   over yield
+  GEN wood biplane             0.20 %      1.01 %        1.57 %     15% of yield (wing)   ok
+
+OVER YIELD AT ULTIMATE — reported, deliberately NOT gated:
+    GEN tubeFabric cantilever — 125% of yield
+    GEN aluTube cantilever — 105% of yield
+    GEN tubeFabric biplane — 164% of yield
+  The load is right and the force is right (the root bending moment
+  checks out by hand), but the ALLOWABLE is coarse: `A = lin/rho` gives
+  ONE area for the whole wing class, and the worst member here is not a
+  spar cap — it is the 3.4 m LIFT STRUT, which a real aeroplane sizes
+  separately. The wood row is the loud case because it pairs a big
+  section (12.9 cm2) with a small allowable (39 MPa crushing), i.e. a
+  WOODEN lift strut, which nobody builds: wooden aeroplanes use steel
+  struts, and the Jodel is a cantilever precisely to avoid the joint.
+  Gating this would be gating the proxy, not the aeroplane. What it is
+  really saying is that strut sizing wants its own area, and that is a
+  materials-model change, not a load-test result.
+
+STOCK BUILD, right wing seen from the front, root -> tip.
+Full height = 1.02 % of semispan (5.1 cm at the tip).
+  5.7 g ULTIMATE   tip 1.02 % = 5.1 cm
+                         ===
+                     =======
+                  ==========
+               =============
+             ===============
+       =====================
+    ========================
+  3.8 g LIMIT   tip 0.68 % = 3.4 cm
+                            
+                            
+                        ====
+                   =========
+               =============
+         ===================
+    ========================
+  1.0 g level   tip 0.18 % = 0.9 cm
+                            
+                            
+                            
+                            
+                            
+                ============
+    ========================
+
+  spanwise profile (% of semispan), station z in metres:
+    z           0.36   1.91   3.45   5.00
+    1.0 g       0.00   0.04   0.12   0.18
+    3.8 g       0.00   0.15   0.47   0.68
+    5.7 g       0.00   0.23   0.71   1.02
+
+THE TAIL — the stab under bags, the fin on its side, on every material
+airframe                     surface   1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric             stab     1.14 %      4.24 %        6.07 %     25% of yield (tail)   ok
+  GEN tubeFabric             fin     -0.21 %     -0.79 %       -1.18 %      9% of yield (wire)   ok
+  GEN wood                   stab     0.86 %      3.24 %        4.74 %     26% of yield (tail)   ok
+  GEN wood                   fin     -3.11 %    -11.67 %      -17.27 %     20% of yield (tail)   ok
+  GEN alloy                  stab     0.55 %      2.10 %        3.14 %     20% of yield (tail)   ok
+  GEN alloy                  fin     -0.75 %     -2.86 %       -4.28 %      5% of yield (tail)   ok
+  GEN carbon                 stab     0.60 %      2.30 %        3.41 %      6% of yield (tail)   ok
+  GEN carbon                 fin     -0.45 %     -1.69 %       -2.54 %      1% of yield (tail)   ok
+  GEN aluTube                stab     1.90 %      6.58 %        8.83 %     23% of yield (tail)   ok
+  GEN aluTube                fin     -0.51 %     -1.95 %       -2.93 %      1% of yield (tail)   ok
+  GEN glass                  stab     0.68 %      2.58 %        3.82 %     20% of yield (tail)   ok
+  GEN glass                  fin     -2.40 %     -9.04 %      -13.43 %     14% of yield (tail)   ok
+  GEN softShell              stab     1.95 %      6.73 %        9.00 %     21% of yield (tail)   ok
+  GEN softShell              fin     -0.71 %     -2.68 %       -4.02 %      2% of yield (tail)   ok
+  TWIN BOOM tubeFabric       stab    -2.13 %     -6.41 %       -8.30 %     37% of yield (tail)   ok
+  TWIN BOOM tubeFabric       fin     -0.41 %     -1.57 %       -2.35 %      4% of yield (tail)   ok
+  V-TAIL tubeFabric          stab   *** NOT MEASURABLE: no HF/HR spar stations (the stab has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+  V-TAIL tubeFabric          fin    *** NOT MEASURABLE: no VF/VR spar stations (the fin has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+
+THE FIN'S SIDE DEFLECTION IS REPORTED, NOT GATED — the lattice has two
+chords where the real fin has a skin (see the note in this file):
+    tubeFabric fin — -1 % of its height at ultimate
+    wood fin — -17 % of its height at ultimate
+    alloy fin — -4 % of its height at ultimate
+    carbon fin — -3 % of its height at ultimate
+    aluTube fin — -3 % of its height at ultimate
+    glass fin — -13 % of its height at ultimate
+    softShell fin — -4 % of its height at ultimate
+    twin fin — -2 % of its height at ultimate
+  GEN tubeFabric strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+
+  ok    every airframe survived the ultimate load
+  ok    D4: the rig refuses the V-tail's stab and fin, naming the missing tag
+  ok    P4: every tail surface survived its ultimate case
+  ok    P4: the stab stays inside 10 % of its semispan at ultimate
+  ok    deflection grows with load on every airframe
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84 | CG 0.7 cm ahead of the front spar: rear spar 20 %
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.2 cm = 2.80 % (band <= 2) | linearity 1.82 | CG 11.3 cm ahead of the front spar: rear spar 20 %
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.32 % (band <= 2) | linearity 1.86 | CG 17.9 cm ahead of the front spar: rear spar 20 %
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 1.85 | CG 29.5 cm ahead of the front spar: rear spar 20 %
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 1.85 | CG 0.7 cm ahead of the front spar: rear spar 20 %
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 1.87 | CG 4.5 cm ahead of the front spar: rear spar 20 %
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.4 cm = 0.60 % (band <= 1) | linearity 1.85 | CG 14.3 cm ahead of the front spar: rear spar 20 %
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.80 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 17 findings: 16 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+  223.3 kg on the nose node (ENGL): the CG from x 1.090 to 0.797, the front spar's foremost station 0.847
+  T-RUEX, offset CG, no floor    braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 0 %
+  T-RUEX, offset CG              braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 20 %
+  ok   SELFTEST: the offset CG is red on the split without the floor and holds with it (linearity 1.79 without, 1.79 with)
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+CONTRACTS PASS    47.1 s
+MISSIONS  PASS    12.0 s
+PERFBENCH PASS     0.9 s
+PROJECTS  PASS     0.8 s
+STORYPACK PASS    21.3 s  [1 row PARKED]
+MISSIONPROPS PASS     0.9 s
+MISSIONLIVE PASS     1.3 s
+STAGES    PASS   216.1 s
+STORY     PASS     6.0 s
+CANDIDATES PASS    58.0 s
+CERTGATES PASS    33.8 s
+NAMES     PASS    61.0 s
+ROUTES    PASS     1.2 s
+TECH      PASS     2.1 s
+ECON      PASS    36.8 s
+PRICE     PASS    21.8 s
+WEARTAB   PASS     4.7 s
+WEARPRICE PASS    34.0 s
+PROCURE   PASS   166.4 s
+SNAPSHOTS PASS     0.1 s
+FREIGHT   PASS   114.2 s
+PILOTS    PASS     0.5 s
+NODUMMY   FAIL     0.8 s
+HANGAR    PASS     1.9 s
+DERELICT  PASS     6.5 s
+ENERGYBASE PASS     0.4 s
+ENERGY    PASS    67.6 s
+TANKTAIL  PASS    29.2 s
+TANKMOUNT PASS   594.2 s
+TANKBAYS  PASS    69.3 s
+RPM       PASS    24.8 s
+ENGTORQUE PASS    74.4 s
+HEADING   PASS    23.1 s
+PANEL     PASS     2.5 s
+DASH      PASS   150.7 s
+ELEC      PASS     5.0 s
+GPSFACE   FAIL   395.3 s
+WORLD     PASS    50.1 s
+HYDRO     PASS    10.1 s
+BIOME     FAIL    14.4 s
+SETTLE    FAIL    11.9 s
+AERO      PASS    10.5 s
+FLEX      PASS   230.7 s  [3 shards]
+LOAD      PASS   596.8 s
+WINGFLEX  FAIL   431.4 s
+total           3642.6 s
+wall            2131.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1
