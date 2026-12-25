@@ -1,1 +1,38 @@
-RUNNING w26-g: started 2026-12-25T13:47:38Z on WORKER-7 (own container, no helper); ref b46bec74f3ccef465dd78af975f7a41e01b39eb0
+DONE w26-g (the stdout ends with DONE-W26G)
+ref b46bec74f3ccef465dd78af975f7a41e01b39eb0; the stdout is out_w26g.log, tools/w26/outg/ is in outg/
+start 2026-12-25T13:47:42Z HEAD b46bec74f3ccef465dd78af975f7a41e01b39eb0 (want b46bec74f3ccef465dd78af975f7a41e01b39eb0) nproc 4 kills 0
+cmd rc=0 end 2026-12-25T13:57:46Z HEAD b46bec74f3ccef465dd78af975f7a41e01b39eb0 kills 1
+job: w26-g (* Planes · seaplanes, for A0); from flyDiy/ of a fresh worktree at the ref: bash tools/w26/jobg.sh; built there, never committed; WORKER-7 alone, no helper
+
+START 13:47:42
+== FLOATS
+-- old
+GATE FLOATS: PASS
+rc 0
+-- new
+FAIL no frame adds more than 0.572 W (bound 0.35)
+GATE FLOATS: FAIL (1)
+rc 1
+== TOURS
+LEG new twinf ok   SEA > mk_sea           416 s | dep: turned 0 deg, roll 33.2 m in, lift-off 291.6 m | final 996.1 m / 140.1 m, clear 32.6 m (ground) | td sink 1.41 m/s, 28.8 m/s, run 280 m, off 0.5 m | fuel 111.2 L
+LEG new twinf ok   mk_sea > SEA           356 s | dep: turned 1.2 deg, roll 637.7 m in, lift-off 291.1 m | final 1060.5 m / 66.3 m, clear 32.1 m (ground) | td sink 1.37 m/s, 28.2 m/s, run 267 m, off -0.8 m | fuel 108.7 L
+EVENTS new twinf LO t 23.22 V 93.6 km/h | TD t 351.12 V 103.9 km/h, float from 3 m: 1 s 28 m | LO t 455.62 V 93.7 km/h | TD t 707.42 V 101.6 km/h, float from 3 m: 1 s 28 m
+DAMAGE new twinf game cert {"breaks":0,"yields":0}
+TOUR new twinf DONE 2 legs, fuel 108.7 L, 533 s wall
+LEG old twinf ok   SEA > mk_sea           416 s | dep: turned 0 deg, roll 33.2 m in, lift-off 284.6 m | final 996.1 m / 140.1 m, clear 32.6 m (ground) | td sink 1.11 m/s, 28.7 m/s, run 274 m, off 0.4 m | fuel 111.2 L
+LEG old twinf ok   mk_sea > SEA           356 s | dep: turned 1.2 deg, roll 642.7 m in, lift-off 284.7 m | final 1060.5 m / 66.3 m, clear 32.1 m (ground) | td sink 1.03 m/s, 28 m/s, run 260 m, off -0.7 m | fuel 108.7 L
+EVENTS old twinf LO t 23.12 V 94.3 km/h | TD t 351.42 V 103.3 km/h, float from 3 m: 1.2 s 34 m | LO t 455.62 V 94.5 km/h | TD t 707.52 V 100.7 km/h, float from 3 m: 1.2 s 33 m
+DAMAGE old twinf game cert {"breaks":0,"yields":0}
+TOUR old twinf DONE 2 legs, fuel 108.7 L, 532 s wall
+LEG new works ok   SEA > mk_sea           436 s | dep: turned 0 deg, roll 34.3 m in, lift-off 356.2 m | final 1717.6 m / 148.2 m, clear 21.6 m (ground) | td sink 0.47 m/s, 37 m/s, run 365 m, off 1.9 m | fuel 20.7 L
+LEG new works ok   mk_sea > SEA           549 s | dep: turned 4.5 deg, roll 712 m in, lift-off 355.3 m | final 1717 m / 140.4 m, clear 21.1 m (ground) | td sink 0.56 m/s, 35.7 m/s, run 349 m, off -1.1 m | fuel 15.3 L
+EVENTS new works LO t 23.82 V 101.1 km/h | TD t 364.02 V 133.1 km/h, float from 3 m: 2.2 s 81 m | LO t 477.12 V 101.1 km/h | TD t 913.12 V 128.3 km/h, float from 3 m: 2.1 s 75 m
+DAMAGE new works game cert {"breaks":0,"yields":0}
+TOUR new works DONE 2 legs, fuel 15.3 L, 501 s wall
+LEG old works ok   SEA > mk_sea           435 s | dep: turned 0 deg, roll 34.3 m in, lift-off 334.2 m | final 1717.6 m / 148.3 m, clear 21.5 m (ground) | td sink 0.39 m/s, 36.2 m/s, run 358 m, off 0.9 m | fuel 20.7 L
+LEG old works ok   mk_sea > SEA           543 s | dep: turned 4.5 deg, roll 692.4 m in, lift-off 333.1 m | final 1717 m / 140.4 m, clear 21.1 m (ground) | td sink 0.48 m/s, 35 m/s, run 343 m, off -0.5 m | fuel 15.3 L
+EVENTS old works LO t 22.92 V 101.2 km/h | TD t 363.42 V 130.4 km/h, float from 3 m: 2.6 s 94 m | LO t 475.52 V 101.4 km/h | TD t 907.42 V 126.2 km/h, float from 3 m: 2.2 s 77 m
+DAMAGE old works game cert {"breaks":0,"yields":0}
+TOUR old works DONE 2 legs, fuel 15.3 L, 479 s wall
+END 13:57:46
+DONE-W26G

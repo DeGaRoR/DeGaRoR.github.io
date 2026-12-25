@@ -1,0 +1,8 @@
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG old twinf ok   SEA > mk_sea           416 s | dep: turned 0 deg, roll 33.2 m in, lift-off 284.6 m | final 996.1 m / 140.1 m, clear 32.6 m (ground) | td sink 1.11 m/s, 28.7 m/s, run 274 m, off 0.4 m | fuel 111.2 L
+LEG old twinf ok   mk_sea > SEA           356 s | dep: turned 1.2 deg, roll 642.7 m in, lift-off 284.7 m | final 1060.5 m / 66.3 m, clear 32.1 m (ground) | td sink 1.03 m/s, 28 m/s, run 260 m, off -0.7 m | fuel 108.7 L
+EVENTS old twinf LO t 23.12 V 94.3 km/h | TD t 351.42 V 103.3 km/h, float from 3 m: 1.2 s 34 m | LO t 455.62 V 94.5 km/h | TD t 707.52 V 100.7 km/h, float from 3 m: 1.2 s 33 m
+DAMAGE old twinf game cert {"breaks":0,"yields":0}
+TOUR old twinf DONE 2 legs, fuel 108.7 L, 532 s wall
