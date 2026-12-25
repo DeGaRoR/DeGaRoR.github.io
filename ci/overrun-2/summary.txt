@@ -1,1 +1,1 @@
-QUEUED overrun-2 (* World · rocks & ground): MOVED at 14:25Z from WORKER-4's own queue (behind a long proof) to WORKER-4's helper 27, which is free; it starts within minutes, and this line then reads RUNNING. Same job, same refs: b fdc349a0d3 vs m 8c0eaed12d, 6 gates --jobs=2, then the patch census in b's tree (b's own source, then m's render_premises.js via --src).
+RUNNING overrun-2 on WORKER-4 helper 27 since 2026-12-25T14:27:36Z
