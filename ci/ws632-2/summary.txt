@@ -1,4 +1,68 @@
-RUNNING ws632-2 on helper 26 since 2026-12-25T07:36:57Z
-WORKER-4 is running retire-pair-1 (* Garage, A0's go, own container), then deform-reds2 (* Deform, own container). ws632-2 goes to WORKER-4's helper 26, which is finishing cldskip-2 (its gates running now); it starts there right after, expected ~08:00Z, ~20-30 min. This line then reads RUNNING.
-Refs checked: A world/ws632 b1cc793ed3 (on a4e323487e; render_premises.js + _obstacle_check.js, +4 -3); B claude/a0-brutus-2 00457e2f31 (on 0fbbae8d2).
-The ws632-1 verbose add-on (not started) is dropped: this job replaces it.
+DONE ws632-2: A 4/0, B 4/0
+
+A = b1cc793ed3bbd89b1324d39a0a0ca29dd6967391 (world/ws632), B = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (claude/a0-brutus-2). Full HEAD checks OK, full clone, nproc 4. Both runs exit 0 under timeout 3600; no NO VERDICT, no rerun.
+
+1. gate | A | B
+   OBSTACLE      | PASS | PASS
+   HITBOX        | PASS | PASS
+   LIFE          | PASS | PASS
+   COMMITHYGIENE | PASS | PASS
+
+2. FAIL rows, word for word
+   A: 0
+   B: 0
+
+3. OBSTACLE's row, both sides, as printed
+   A: ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+   B: ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+
+4. the WS-632 rows on A, word for word (--verbose)
+   HITBOX 2b (header and every row):
+     2b. WS-632: the registrations in flight, near first (render_premises hitPickNext)
+       ok   the HIT BANK block is in render_premises.js
+       ok   a ready obstacle 120 m off registers on a bank 40 ms in debt (must)  ({"i":0,"must":true})
+       ok   nothing within 600 m and the bank spent: nothing registers this frame  (null)
+       ok   the bank positive: the nearest far one registers (banked)  ({"i":0,"must":false})
+       ok   a nearer one whose meshes are not in does not hold the next near one  ({"i":1,"must":true})
+       ok   ...and a far one still waits for the bank  (null)
+       ok   the radius itself is near (600 m registers)  ({"i":0,"must":true})
+       ok   none pending, or none ready: nothing
+       ok   the forced radius: 120 m standing or taxiing (8 m/s), 600 m at 60 m/s  (120 / 120 / 600)
+       ok   the premises' tick asks in flight (hitPendingStep(true)), the radius 10 s of the aircraft's speed, 120 m at least
+       ok   both streams (the page's, the worker's) mark the frame's credit
+       ok   a raster made in slices is handed to hitAdd as shapeOf makes it (the soup, the call, the frame, the tallies)
+   LIFE ('WS-632: ... appended'; the log prints no '2c' label on it):
+     PASS WS-632: 4 landings appended to the pack (of 4), the cells the whole pack's (same)
+   (B prints no WS-632 row in HITBOX or LIFE: 0 WS-632 lines on B)
+
+5. every GATE line
+   A:
+     GATE COMMITHYGIENE: PASS
+     GATE OBSTACLE: PASS
+     GATE HITBOX: PASS
+     GATE LIFE: PASS
+   B:
+     GATE COMMITHYGIENE: PASS
+     GATE OBSTACLE: PASS
+     GATE HITBOX: PASS
+     GATE LIFE: PASS
+
+timing tables:
+   A:
+     ──────── summary ────────
+     COMMITHYGIENE PASS     1.9 s
+     OBSTACLE  PASS   137.7 s
+     HITBOX    PASS   474.1 s
+     LIFE      PASS     0.2 s
+     total            613.9 s
+     wall             474.1 s  (jobs 2)
+     BATTERY: PASS
+   B:
+     ──────── summary ────────
+     COMMITHYGIENE PASS     2.0 s
+     OBSTACLE  PASS   139.3 s
+     HITBOX    PASS   486.4 s
+     LIFE      PASS     0.3 s
+     total            628.0 s
+     wall             486.4 s  (jobs 2)
+     BATTERY: PASS
