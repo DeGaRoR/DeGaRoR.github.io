@@ -1678,8 +1678,9 @@ function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
 // A DECISION, not a side effect (Engines 25 Dec): certStrip also drops the MINOR blocks (systems, cargo, the fuel aboard),
 // the BOLT-ON (the belly pod), the cabin's measured keys and the floats' station. The certificate's cases read the build
 // AS LOADED (def.nodes' masses: the fuel aboard and a pod are in them, genCertPodMounts), so the map was cut for the
-// card's own loading; fitting a pod or changing the fuel keeps the map exactly as it keeps the certificate (R2: a
-// loading is an operating limit, not a withdrawal). The SEAT TYPE (outfit.seats, GEN_SEATS 3-15 kg a seat) weighs: a major row, it drops the map
+// card's own loading; changing the fuel or the cargo aboard keeps the map exactly as it keeps the certificate (R2: a
+// loading is an operating limit, not a withdrawal). A cargo bay's LENGTH or a POD adds members to the frame (structure):
+// the stamp's frame half moves and the map drops - the garage sizes it again (GATE SIZECORE E, 25 Dec). The SEAT TYPE (outfit.seats, GEN_SEATS 3-15 kg a seat) weighs: a major row, it drops the map
 function genSizeSpecKey(spec) {
   if (!spec || typeof spec !== 'object') return '-';
   const c = typeof certStrip === 'function' ? certStrip(spec) : JSON.parse(JSON.stringify(spec));
