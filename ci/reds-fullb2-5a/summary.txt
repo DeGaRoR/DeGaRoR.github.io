@@ -1,4 +1,4 @@
-IN PROGRESS (6 of 14 lines done) - PASS 29 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by line 00 of the list, never committed)
+IN PROGRESS (7 of 14 lines done) - PASS 33 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -35,3 +35,7 @@ DESIGNCHECK      FAIL   | GATE DESIGNCHECK: FAIL
 TANKMOUNT        PASS
 GARAGETAPS       SKIPPED-BROWSER (spawns plane_shot.js: headless Chrome)
 COVERBOOT        PASS
+COVERBLOCKS      PASS
+ACCEPT           PASS
+DMGCERT          PASS
+FLIGHTSCRIPT     PASS
