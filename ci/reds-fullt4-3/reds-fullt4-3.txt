@@ -10,7 +10,7 @@ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCK
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD,SOFTGROUND,MICRO,COOL,FENCES
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+echo "SKIPPED-VOID (4b): TOW"   # SKIPPED-VOID (4b): TOW (A0 via A0 REDS 25 Dec, the second list: void on trial-4, rerun on 4b)
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGSCUFF,LIVERYSET,SOFTGROUND,MICRO,COOL,FENCES   # SKIPPED-VOID (4b): HONESTY,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD (A0 via A0 REDS 25 Dec, the second list: void on trial-4, rerun on 4b)
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT   # SKIPPED-VOID (4b): FINALCLEAR,ALTIPORT (A0 via A0 REDS 25 Dec, the second list: void on trial-4, rerun on 4b)
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087

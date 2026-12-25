@@ -1,5 +1,5 @@
-reds-fullt4-3: rerun of SIZING alone done 15:57:16
-so far: 27 PASS / 3 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
+reds-fullt4-3: line 8/15 done 16:19:43
+so far: 32 PASS / 3 FAIL / 3 NO VERDICT (+ 8 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 15; not run yet: CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, PHONELAND, BRAKEDRAW, DMGSCUFF, LIVERYSET, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
 ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
@@ -9,8 +9,8 @@ start: 2026-12-25T14:50:56Z
 each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
-SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || GATE SIZECORE: NO VERDICT (alone again too)
-SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || GATE SIZING: NO VERDICT (alone again too)
+SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || GATE SIZECORE: NO VERDICT (alone again too)   [A0 via A0 REDS: void on trial-4, SIZECORE/SIZING come on 4b; the rerun alone had already run when that came]
+SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || GATE SIZING: NO VERDICT (alone again too)   [A0 via A0 REDS: void on trial-4, SIZECORE/SIZING come on 4b; the rerun alone had already run when that came]
 CERTGATES        PASS       (line 3) GATE CERTGATES: PASS
 SCENERYLIGHTS    PASS       (line 4) GATE SCENERYLIGHTS: PASS
 LIVERYREACH      PASS       (line 4) GATE LIVERYREACH: PASS
@@ -42,6 +42,19 @@ WETFX            PASS       (line 6) GATE WETFX: PASS
 AA               PASS       (line 6) GATE AA: PASS
 STRESS           NO VERDICT (line 6) GATE STRESS: NO VERDICT (THROW / no GATE line)
 BOOTLIFT         FAIL       (line 7) GATE BOOTLIFT: FAIL (1)
+BENCHTORN        PASS       (line 8) GATE BENCHTORN: PASS
+COCKPITCTL       PASS       (line 8) GATE COCKPITCTL: PASS
+GARAGEIDS        PASS       (line 8) GATE GARAGEIDS: PASS || GATE GARAGEIDS: PASS
+PANELRULES       PASS       (line 8) GATE PANELRULES: PASS
+ENGN             PASS       (line 8) GATE ENGN: PASS
+TOW              SKIPPED    (line 12) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+HONESTY          SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+PETRELTRIM       SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+PILOTCANFLY      SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+SEAPLANE         SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+TESTFIELD        SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+FINALCLEAR       SKIPPED    (line 14) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
+ALTIPORT         SKIPPED    (line 14) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
 
 -- every FAIL row, word for word
 SIZECORE THROW, its run (its first 12 lines)
