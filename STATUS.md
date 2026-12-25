@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T20:37:58Z
+2026-12-25T20:42:08Z
 RUNNING: recut2-base (Pilot reds helper) since 19:13Z
-QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, Pilot reds helper, A0's booking from 20:00Z: d99873f0c9, 30 gates --jobs=2 + TOUR alone; starts when reds-b3node-1 ends, 20:00Z at the latest) / 3 HELD: floatcg-p1 (* Planes fleet fixes, for A0's reds release by tomorrow 14:00: 3d7f361376 + base 4ca2120cbf, ~2 h, own container asked) - WORKER-4 is the Pilot reds helper's from 20:00Z; starts when A0/the Pilot reds helper release it, or at once on an idle helper if the owner allows a helper / 4 helper 27: idle (tmsplit-1 DONE 19ce3c25e) / 5 helper 26: idle and disconnected; takes no work / 6 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 7 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7)
+QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, Pilot reds helper, A0's booking from 20:00Z: d99873f0c9, 30 gates --jobs=2 + TOUR alone; starts when reds-b3node-1 ends, 20:00Z at the latest) / 3 helper 27: idle (tmsplit-1 DONE 19ce3c25e) / 4 helper 26: idle and disconnected; takes no work / 5 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 6 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 08:20Z WORKER-4 CONTAINER RESTART (right after cldskip-3's gamer probe: Chrome OOM-killed, anon-rss ~6.5 GB at 480x270). cldskip-3: retro ERROR (page_rig 150 s page-call limit), overcast SAME (STILL held, 0 px off vs on), gamer OOM -> stopped as asked; retro retry restarted 08:22Z, then ws635-air-1
 - 08:36Z deform-trim received (* Deform, own container): run.sh + trim.js read; QUEUED line pushed; chained after ws635-air-1
 - cldskip-3 DONE (WORKER-4, 39f4a3908): CLOUDGHOST PASS 37/37 (cldskip-2's 3 reds gone); retro SAME on its one retry (first ERROR: page_rig 150 s), overcast SAME (STILL held, 0 px), gamer NO VERDICT (Chrome OOM ~6.5 GB at 480x270; container restart)
 - 08:58Z fmcut-1 received (* World airfields): ref checked; QUEUED line b2061f164; to helper 19 after deform-sz2core M
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - tmsplit-1 DONE (helper 27, 19ce3c25e): TERRAINMATCH FAIL/FAIL; only on V1: 'grass one's cells round a strip split' row; w18 strip p95 9.43->8.66, creased 130->51; w16/w17 same; HOME rows same
 - reds-b3node-1 DONE 19:13Z (A0 REDS, 7136ece73+): PASS 9 / FAIL 1 (PILOTPAGE (4): 'no page target', a page that never came up) / NO VERDICT 0
 - 20:37Z engmix-1 DROPPED (Engines heat: moved to WORKER-10 as engmix-1b); never started; worktrees removed
+- 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
