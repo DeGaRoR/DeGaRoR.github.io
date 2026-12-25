@@ -1,0 +1,585 @@
+DRFT builds/cub_2026-09-20_corrected.json  v8 | f->A changed 17 dropped 26 added 290 (silent 43, on the banner 0) | A->B 0
+       ~ cage.wgChordTip  1.75 -> 1.7  (cage)
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ cabin.seatsX[1]  2.00283456 -> 2.03253456
+       ~ controls.elevator.chord  0.4182469258 -> 0.4149985942
+       ~ tail.vAngle  33 -> null
+       ~ tail.hChord  0.8663951088 -> 0.872865796  (field)
+       ~ tail.hX  5.070024421 -> 5.066873528  (field)
+       ~ tail.hTaper  0.5564609795 -> 0.5515186373
+       ~ tail.vSweep  0 -> 5.030838231  (field)
+       ~ tail.stabH  0 -> -0.03939881684
+       ~ tail.vX  5.068657629 -> 5.009629254  (field)
+       ~ tail.Sh  2.459813535 -> 2.478184696  (field)
+       ~ tail.vTaper  0.5881591309 -> 0.5910730849
+       ~ v  8 -> 10
+       ~ energy.vessels[0].along  null -> -0.17
+       ~ energy.vessels[0].lv  0.9 -> 0.5999
+       ~ energy.vessels[0].form  "box" -> "deck"
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  1  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  -0.015  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.01  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/jodel_2026-09-20_corrected.json  v8 | f->A changed 19 dropped 28 added 295 (silent 47, on the banner 0) | A->B 0
+       ~ v  8 -> 10
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ cabin.seatsX[0]  0.46625 -> 0.39175
+       ~ cabin.seatsX[1]  0.46625 -> 0.39175
+       ~ fuel.litres  45 -> 50
+       ~ controls.elevator.chord  0.4487992317 -> 0.4272417373
+       ~ tail.vAngle  33 -> null
+       ~ tail.hChord  0.8329211702 -> 0.8135936487  (field)
+       ~ tail.hX  3.940170714 -> 3.938701115  (field)
+       ~ tail.hTaper  0.9754593175 -> 0.9654961194
+       ~ tail.vSweep  0 -> 14.18233898  (field)
+       ~ tail.stabH  0.178612479 -> 0.1797969315
+       ~ tail.vX  4.493375094 -> 3.942802813  (field)
+       ~ tail.Sh  2.260293972 -> 2.207844974  (field)
+       ~ tail.vTaper  0.6861910821 -> 0.6934710605
+       ~ energy.vessels[0].capacity  45 -> 50
+       ~ energy.vessels[0].along  null -> -0.2569
+       ~ energy.vessels[0].lv  0.9 -> 0.6464
+       ~ energy.vessels[0].form  "box" -> "deck"
+       - cage.leanPaxDeg  30  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  1  (cage)
+       - cage.ringCabW  0.005  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  -0.015  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0  (cage)
+       - cage.ringCabTop  0.005  (cage)
+       - cage.ringCabBot  0.005  (cage)
+       - cage.ringNoseTop  0.105  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.01  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+       - cabin.seatsX[2]  1.115800941
+       - cabin.seatsX[3]  1.115800941
+DRFT builds/player/chinook_modified_2026-12-04.json  v10 | f->A changed 6 dropped 5 added 5 (silent 11, on the banner 0) | A->B 0
+       ~ fuselage.profile[0].w  0.3062743339 -> 0.3057795911
+       ~ fuselage.profile[1].w  0.1661053125 -> 0.162343381
+       ~ fuselage.profile[1].yb  0.1904212378 -> 0.193085399
+       ~ fuselage.profile[1].yt  0.6604333176 -> 0.6845296029
+       ~ systems.noRoom[0]  "asi" -> "alt"
+       ~ systems.noRoom[1]  "alt" -> "tacho"
+       - cage.frLeanCap  0  (cage)
+       - cage.boomRound  0  (cage)
+       - cage.boomRoundAt  0.5  (cage)
+       - cage.finVentralLand  0  (cage)
+       - systems.noRoom[2]  "tacho"
+DRFT builds/candidates/stearman_2026-10.json  v10 | f->A changed 1 dropped 17 added 85 (silent 18, on the banner 0) | A->B 0
+       ~ tail.vTaper  0.512881527 -> 0.512000691
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  1  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.dumHandsApart  0  (cage)
+       - cage.dumFistL  0.5  (cage)
+       - cage.dumFistR  0.5  (cage)
+       - cage.dumGripL  0.075  (cage)
+       - cage.dumGripR  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/candidates/tigermoth_2026-10.json  v10 | f->A changed 42 dropped 19 added 132 (silent 61, on the banner 0) | A->B 0
+       ~ controls.elevator.chord  0.4 -> 0.2764297145
+       ~ controls.rudder.chord  0.42 -> 0.4875357499
+       ~ wings[0].place.dx  -0.35 -> 0
+       ~ wings[0].xLE  null -> -0.11595
+       ~ wings[0].yRoot  null -> 1.51661161
+       ~ wings[1].yRoot  null -> -0.02
+       ~ wings[1].place.dy  0.07 -> 0
+       ~ fuselage.shape  "straight" -> "waisted"
+       ~ fuselage.tailArm  null -> 5.1405  (field)
+       ~ fuselage.postGap  0.67 -> 0.126412175
+       ~ fuselage.tailW  0.1 -> 0.09040904426
+       ~ fuselage.tailBot  0.2 -> 0.456760741
+       ~ fuselage.tailTop  0.38 -> 0.7222962789
+       ~ fuselage.cowlDeck  null -> 0.999316016  (field)
+       ~ cabin.halfW  null -> 0.3882154786  (field)
+       ~ cabin.h  null -> 0.9266116097  (field)
+       ~ cabin.len  null -> 0.9387  (field)
+       ~ cabin.noseGap  0.62 -> 1.21435
+       ~ gear.legFair  "none" -> "fair"
+       ~ gear.track  null -> 1.38
+       ~ gear.x  null -> 0.3906762048
+       ~ gear.y  null -> -0.5972443216  (field)
+       ~ gear.wheelR  0.2 -> 0.22
+       ~ gear.twX  null -> 5.574912175
+       ~ gear.twY  null -> 0.1930715954
+       ~ gear.twR  0.1 -> 0.07
+       ~ tail.vAngle  33 -> null
+       ~ tail.Sh  null -> 2.802558659  (field)
+       ~ tail.Sv  null -> 0.9924104934  (field)
+       ~ tail.hSpan  null -> 3.188116314  (field)
+       ~ tail.hChord  null -> 0.8790641189  (field)
+       ~ tail.hX  null -> 5.18726291  (field)
+       ~ tail.hTaper  1 -> 0.6332922424
+       ~ tail.vSweep  null -> 22.73825564  (field)
+       ~ tail.stabH  0 -> 0.1356924266
+       ~ tail.dorsal.area  null -> 0
+       ~ tail.vHeight  null -> 1.28529812  (field)
+       ~ tail.vChord  null -> 0.7721247528  (field)
+       ~ tail.vX  null -> 5.203282157  (field)
+       ~ tail.vTaper  1 -> 0.5914896584
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  1  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.dumHandsApart  0  (cage)
+       - cage.dumFistL  0.5  (cage)
+       - cage.dumFistR  0.5  (cage)
+       - cage.dumGripL  0.075  (cage)
+       - cage.dumGripR  0.075  (cage)
+       - cage.paxSize  1  (cage)
+       - fuselage.profile  null
+       - cabin.seatsX  null
+DRFT builds/candidates/camel_2026-10.json  v10 | f->A changed 46 dropped 20 added 144 (silent 66, on the banner 0) | A->B 0
+       ~ wings[0].place.dx  -0.4 -> 0
+       ~ wings[0].xLE  null -> -0.233
+       ~ wings[0].yRoot  null -> 1.57248496
+       ~ wings[1].yRoot  null -> 0.06
+       ~ wings[1].place.dy  0.15 -> 0
+       ~ controls.elevator.chord  0.4 -> 0.3704112381
+       ~ controls.rudder.chord  0.42 -> 0.6064840306
+       ~ fuselage.shape  "straight" -> "waisted"
+       ~ fuselage.tailArm  null -> 4.1869  (field)
+       ~ fuselage.postGap  0.67 -> 0.126412175
+       ~ fuselage.tailW  0.1 -> 0.04561365213
+       ~ fuselage.tailBot  0.2 -> 0.2762010839
+       ~ fuselage.tailTop  0.38 -> 0.6215980863
+       ~ fuselage.cowlDeck  null -> 0.9890149209  (field)
+       ~ cabin.halfW  null -> 0.426480275  (field)
+       ~ cabin.h  null -> 0.9824849599  (field)
+       ~ cabin.len  null -> 0.149  (field)
+       ~ cabin.noseGap  0.62 -> 1.15475
+       ~ gear.legFair  "none" -> "fair"
+       ~ gear.track  null -> 1.05
+       ~ gear.x  null -> 0.1767990331
+       ~ gear.y  null -> -0.7060818541  (field)
+       ~ gear.wheelR  0.2 -> 0.35
+       ~ gear.twX  null -> 4.621312175
+       ~ gear.twY  null -> 0.0126330494
+       ~ gear.twR  0.1 -> 0.07
+       ~ fuel.litres  136 -> 100
+       ~ energy.vessels[0].capacity  45 -> 100
+       ~ energy.vessels[0].along  null -> 0.1282
+       ~ energy.vessels[0].lv  null -> 0.6603
+       ~ energy.vessels[0].form  "box" -> "deck"
+       ~ tail.vAngle  33 -> null
+       ~ tail.Sh  null -> 2.202224406  (field)
+       ~ tail.Sv  null -> 0.6968545865  (field)
+       ~ tail.hSpan  null -> 2.458538864  (field)
+       ~ tail.hChord  null -> 0.895745208  (field)
+       ~ tail.hX  null -> 4.293749805  (field)
+       ~ tail.vSweep  null -> 19.78362324  (field)
+       ~ tail.stabH  0 -> 0.2727174338
+       ~ tail.dorsal.area  null -> 0
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  1  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.dumHandsApart  0  (cage)
+       - cage.dumFistL  0.5  (cage)
+       - cage.dumFistR  0.5  (cage)
+       - cage.dumGripL  0.075  (cage)
+       - cage.dumGripR  0.075  (cage)
+       - cage.paxSize  1  (cage)
+       - fuselage.profile  null
+       - cabin.seatsX  null
+       - energy.vessels[0].dims  null
+ok   builds/candidates/dc3_2026-10.json  v10 | f->A changed 0 dropped 0 added 7 (silent 0, on the banner 0) | A->B 0
+DRFT builds/pa18_floats_2026-10-23.json  v10 | f->A changed 2 dropped 17 added 98 (silent 19, on the banner 0) | A->B 0
+       ~ cabin.seatsX[1]  2.00283456 -> 2.03253456
+       ~ tail.vTaper  0.5881591309 -> 0.5910730849
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.01  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.dumHandsApart  0  (cage)
+       - cage.dumFistL  0.5  (cage)
+       - cage.dumFistR  0.5  (cage)
+       - cage.dumGripL  0.075  (cage)
+       - cage.dumGripR  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/candidates/superpetrel_V4_2.json  v10 | f->A changed 11 dropped 11 added 29 (silent 22, on the banner 0) | A->B 0
+       ~ controls.rudder.chord  0.3217940269 -> 0.323610939
+       ~ engines[0].y  1.446012589 -> 1.446012699
+       ~ cabin.seatsX[0]  0.4241 -> 0.81759
+       ~ cabin.seatsX[1]  0.4241 -> 0.81759
+       ~ cabin.glazedM2  1.375 -> 2.006
+       ~ energy.vessels[2].along  null -> 2.565772017
+       ~ energy.vessels[2].lv  0 -> 0.2142857143
+       ~ tail.Sv  1.173713801 -> 1.16712399  (field)
+       ~ tail.hTaper  0.8551908693 -> 0.7299356318
+       ~ tail.vChord  0.6995439666 -> 0.6956163802  (field)
+       ~ tail.vTaper  0.5267927779 -> 0.234666278
+       - cage.eng_bmepK  1  (cage)
+       - cage.eng_massK  1  (cage)
+       - cage.cw_keelShoulder  null  (cage)
+       - cage.cw_keelRound  null  (cage)
+       - cage.cw_deckShoulder  null  (cage)
+       - cage.cw_deckRound  null  (cage)
+       - cage.cw_lidRW  null  (cage)
+       - cage.cw_lidRTop  null  (cage)
+       - cage.cw_lidRBot  null  (cage)
+       - cage.cw_waistF  null  (cage)
+       - cage.cw_lobeT2  null  (cage)
+DRFT builds/candidates/ruckus_std_2026-11-09.json  v10 | f->A changed 5 dropped 10 added 61 (silent 15, on the banner 0) | A->B 0
+       ~ engines[0].custom.mass  20.00402536 -> 20.52872536
+       ~ fuselage.shape  "straight" -> "boom"
+       ~ cabin.seatsX[0]  0.69115 -> 0.69413
+       ~ cabin.glazedM2  0.502 -> 0.459
+       ~ tail.stabH  0.07550302378 -> 0.07902626681
+       - cage.cw_keelShoulder  null  (cage)
+       - cage.cw_keelRound  null  (cage)
+       - cage.cw_deckShoulder  null  (cage)
+       - cage.cw_deckRound  null  (cage)
+       - cage.cw_lidRW  null  (cage)
+       - cage.cw_lidRTop  null  (cage)
+       - cage.cw_lidRBot  null  (cage)
+       - cage.cw_waistF  null  (cage)
+       - cage.cw_lobeT2  null  (cage)
+       - fuselage.profile  null
+DRFT builds/candidates/ruckus_2026-11-09.json  v10 | f->A changed 4 dropped 12 added 61 (silent 16, on the banner 0) | A->B 0
+       ~ fuselage.shape  "straight" -> "boom"
+       ~ cabin.seatsX[0]  0.69115 -> 0.69413
+       ~ cabin.glazedM2  0.502 -> 0.459
+       ~ tail.stabH  0.07550302378 -> 0.07902626681
+       - cage.eng_bmepK  1  (cage)
+       - cage.eng_massK  1  (cage)
+       - cage.cw_keelShoulder  null  (cage)
+       - cage.cw_keelRound  null  (cage)
+       - cage.cw_deckShoulder  null  (cage)
+       - cage.cw_deckRound  null  (cage)
+       - cage.cw_lidRW  null  (cage)
+       - cage.cw_lidRTop  null  (cage)
+       - cage.cw_lidRBot  null  (cage)
+       - cage.cw_waistF  null  (cage)
+       - cage.cw_lobeT2  null  (cage)
+       - fuselage.profile  null
+DRFT builds/candidates/carbon_cub_ss.json  v10 | f->A changed 32 dropped 0 added 26 (silent 32, on the banner 0) | A->B 0
+       ~ cabin.halfW  0.3719116556 -> 0.3719089225  (field)
+       ~ cabin.h  1.304881818 -> 1.304919374  (field)
+       ~ cabin.seatsX[1]  2.00283456 -> 2.03253456
+       ~ cabin.glazedM2  1.876 -> 1.589
+       ~ fuselage.tailBot  0.5717755396 -> 0.5718130949
+       ~ fuselage.tailTop  0.9649556884 -> 0.9649932437
+       ~ fuselage.profile[0].yb  0.1851634292 -> 0.1852009845
+       ~ fuselage.profile[0].yt  1.085347639 -> 1.085385194
+       ~ fuselage.profile[1].yb  0.2333562633 -> 0.2333938186
+       ~ fuselage.profile[1].yt  1.070759093 -> 1.070796649
+       ~ fuselage.profile[2].yb  0.2817356283 -> 0.2817731836
+       ~ fuselage.profile[2].yt  1.055633768 -> 1.055671324
+       ~ fuselage.profile[3].yb  0.3301149933 -> 0.3301525486
+       ~ fuselage.profile[3].yt  1.040508443 -> 1.040545999
+       ~ fuselage.profile[4].yb  0.3784943583 -> 0.3785319136
+       ~ fuselage.profile[4].yt  1.025383118 -> 1.025420674
+       ~ fuselage.profile[5].yb  0.4268737233 -> 0.4269112786
+       ~ fuselage.profile[5].yt  1.010257793 -> 1.010295349
+       ~ fuselage.profile[6].yb  0.4752530883 -> 0.4752906436
+       ~ fuselage.profile[6].yt  0.9951324683 -> 0.9951700236
+       ~ fuselage.profile[7].yb  0.5236324533 -> 0.5236700086
+       ~ fuselage.profile[7].yt  0.9800071433 -> 0.9800446986
+       ~ fuselage.profile[8].yb  0.5717755396 -> 0.5718130949
+       ~ fuselage.profile[8].yt  0.9649556884 -> 0.9649932437
+       ~ fuselage.cowlDeck  0.7077394004 -> 0.7077478116  (field)
+       ~ engines[0].x  -0.980615985 -> -0.9806159999
+       ~ engines[0].y  0.5956767556 -> 0.5634787794
+       ~ wings[0].yRoot  1.214881818 -> 1.214919374
+       ~ gear.suspension  "spring" -> "bungee"
+       ~ gear.x  0.3257120416 -> 0.3256840695
+       ~ gear.y  -0.5330995196 -> -0.5333586391  (field)
+       ~ gear.twY  0.4161345006 -> 0.4161720559
+DRFT builds/cessna172r_2026-11-08.json  v10 | f->A changed 8 dropped 26 added 14 (silent 34, on the banner 0) | A->B 0
+       ~ cage.hgFinish  -1 -> 0  (cage)
+       ~ controls.rudder.chord  0.4467256064 -> 0.4529284522
+       ~ cabin.seatsX[0]  0.4986 -> 1.14675
+       ~ cabin.seatsX[1]  0.4986 -> 1.14675
+       ~ cabin.seatsX[2]  1.5231 -> 1.97755
+       ~ cabin.seatsX[3]  1.5231 -> 1.97755
+       ~ tail.Sv  1.50762213 -> 1.486975276  (field)
+       ~ tail.vChord  0.8726764511 -> 0.8607251651  (field)
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  0.84  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  0  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0.04  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  2  (cage)
+       - cage.copWho  5  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/candidates/electric_trainer.json  v10 | f->A changed 86 dropped 3 added 14 (silent 89, on the banner 0) | A->B 0
+       ~ wings[0].span  9 -> 10.7
+       ~ wings[0].chord  1.4 -> 0.95
+       ~ wings[0].taper  0.6214285714 -> 0.7473684211
+       ~ wings[0].dihedral  0 -> 2
+       ~ wings[0].tip  "hoerner" -> "drooped"
+       ~ wings[0].crankAt  0.2 -> 0.56
+       ~ wings[0].dihedralOut  7 -> 2
+       ~ wings[0].crankChord  1.45 -> 0.95
+       ~ wings[0].tipX  0 -> 0.204
+       ~ wings[0].centre  "solid" -> "open"
+       ~ wings[0].xLE  0.187 -> 0.3515
+       ~ wings[0].yRoot  1.150534333 -> 0.9966922028
+       ~ controls.elevator.chord  0.3933109471 -> 0.2718422323
+       ~ controls.rudder.chord  0.2688491495 -> 0.4862583123
+       ~ engines[0].x  -0.7465106338 -> -0.8434651318
+       ~ engines[0].y  0.4672749727 -> 0.3244323943
+       ~ cabin.pilots  1 -> 2
+       ~ cabin.halfW  0.4145456132 -> 0.5177234286  (field)
+       ~ cabin.h  1.140534333 -> 1.014692203  (field)
+       ~ cabin.len  0.149 -> 0.0894  (field)
+       ~ cabin.noseGap  1.13985 -> 0.927525
+       ~ cabin.seatsX[0]  0.68485 -> 0.672525
+       ~ cabin.seatsX[1]  0.68485 -> 0.672525
+       ~ cabin.occupied[1]  0 -> 1
+       ~ cabin.glazedM2  1.394 -> 1.732
+       ~ gear.suspension  "oleo" -> "spring"
+       ~ gear.fairing  "spat" -> "none"
+       ~ gear.twFairing  "spat" -> "none"
+       ~ gear.twLegFair  "none" -> "fair"
+       ~ gear.x  1.293414295 -> 0.820214295
+       ~ gear.y  -0.3389560792 -> -0.4169169542  (field)
+       ~ gear.twX  -0.178585705 -> -0.585585705
+       ~ gear.twY  -0.4667927041 -> -0.4618626284
+       ~ energy.vessels[0].capacity  11 -> 10.7
+       ~ energy.vessels[1].capacity  11 -> 10.7
+       ~ fuselage.tailArm  4.2167 -> 4.600375  (field)
+       ~ fuselage.tailW  0.0495718045 -> 0.06691121606
+       ~ fuselage.tailBot  0.6235697044 -> 0.4103342878
+       ~ fuselage.tailTop  0.9052114887 -> 0.5696953521
+       ~ fuselage.profile[0].w  0.4568547937 -> 0.5235135987
+       - wings[0].cuts[0]  1.495
+       - wings[0].cuts[1]  1.835
+       - wings[0].tipShape  null
+DRFT bugReports/cessnaFloatsWOrks.json  v10 | f->A changed 13 dropped 26 added 291 (silent 39, on the banner 0) | A->B 0
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ gear.floats.volDeck  1.887071425 -> 1.012089707
+       ~ tail.vAngle  33 -> null
+       ~ tail.Sv  1.457916665 -> 1.547830715  (field)
+       ~ tail.hSpan  2.723933935 -> 2.704854354  (field)
+       ~ tail.hChord  0.9721193126 -> 0.9789764765  (field)
+       ~ tail.vSweep  0 -> 38.17512113  (field)
+       ~ tail.stabH  0.04673885555 -> 0.04828709161
+       ~ tail.vChord  1.038276392 -> 1.102309981  (field)
+       ~ tail.vX  5.821198722 -> 5.340068191  (field)
+       ~ tail.vTaper  0.6733361264 -> 0.6972513005
+       ~ tail.boomIncl  0 -> null
+       ~ tail.boomDy  0 -> null
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  0.84  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  0  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0.04  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  2  (cage)
+       - cage.copWho  5  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/rufus_2026-10-18_certified.json  v10 | f->A changed 0 dropped 1 added 75 (silent 1, on the banner 0) | A->B 0
+       - fuselage.profile  null
+DRFT builds/cub_2026-09-20.json  v8 | f->A changed 17 dropped 26 added 290 (silent 43, on the banner 0) | A->B 0
+       ~ cage.wgChordTip  1.75 -> 1.7  (cage)
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ cabin.seatsX[1]  2.00283456 -> 2.03253456
+       ~ controls.elevator.chord  0.4182469258 -> 0.4149985942
+       ~ tail.vAngle  33 -> null
+       ~ tail.hChord  0.8663951088 -> 0.872865796  (field)
+       ~ tail.hX  5.070024421 -> 5.066873528  (field)
+       ~ tail.hTaper  0.5564609795 -> 0.5515186373
+       ~ tail.vSweep  0 -> 5.030838231  (field)
+       ~ tail.stabH  0 -> -0.03939881684
+       ~ tail.vX  5.068657629 -> 5.009629254  (field)
+       ~ tail.Sh  2.459813535 -> 2.478184696  (field)
+       ~ tail.vTaper  0.5881591309 -> 0.5910730849
+       ~ v  8 -> 10
+       ~ energy.vessels[0].along  null -> -0.17
+       ~ energy.vessels[0].lv  0.9 -> 0.5999
+       ~ energy.vessels[0].form  "box" -> "deck"
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  1  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  -0.015  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.01  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT tools/fixtures/test_copies/cessnaMetal (1).json  v10 | f->A changed 10 dropped 26 added 262 (silent 36, on the banner 0) | A->B 0
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ tail.vAngle  33 -> null
+       ~ tail.hSpan  2.723933935 -> 2.704854354  (field)
+       ~ tail.hChord  0.9721193126 -> 0.9789764765  (field)
+       ~ tail.vSweep  0 -> 38.17512113  (field)
+       ~ tail.stabH  0.04673885555 -> 0.04828709161
+       ~ tail.vX  5.821198722 -> 5.340068191  (field)
+       ~ tail.vTaper  0.6733361264 -> 0.6972513005
+       ~ tail.boomIncl  0 -> null
+       ~ tail.boomDy  0 -> null
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  0.84  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  0  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0.04  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  2  (cage)
+       - cage.copWho  5  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+DRFT builds/candidates/Twin_busher_floats_4b.json  v10 | f->A changed 7 dropped 0 added 55 (silent 7, on the banner 0) | A->B 0
+       ~ wings[0].cuts[0]  1.0605 -> 1.649
+       ~ wings[0].cuts[1]  1.4005 -> 1.989
+       ~ tail.hX  6.064281931 -> 6.06428202  (field)
+       ~ tail.vHeight  1.299217864 -> 1.299217869  (field)
+       ~ tail.vChord  0.8038340176 -> 0.8038340144  (field)
+       ~ tail.vTaper  0.6882789218 -> 0.6910037486
+       ~ tail.boomX0  1.356092165 -> 1.356092185
+DRFT builds/candidates/stol_cub_showcase.json  v10 | f->A changed 3 dropped 17 added 97 (silent 20, on the banner 0) | A->B 0
+       ~ cage.dashStyle  0 -> 1  (cage)
+       ~ cabin.seatsX[1]  2.00283456 -> 2.03253456
+       ~ tail.vTaper  0.5881591309 -> 0.5910730849
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.01  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  0  (cage)
+       - cage.copWho  0  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.dumHandsApart  0  (cage)
+       - cage.dumFistL  0.5  (cage)
+       - cage.dumFistR  0.5  (cage)
+       - cage.dumGripL  0.075  (cage)
+       - cage.dumGripR  0.075  (cage)
+       - cage.paxSize  1  (cage)
