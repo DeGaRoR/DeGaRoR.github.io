@@ -136,7 +136,8 @@ line 18 (rc 0): WEARTAB SKIN DUST WEATHER RWYLIGHTS WEATHERPLAN WINGSTRUCT PARTS
 line 19 (rc 0): PATCHWORKER DMGWALL
   PATCHWORKER        PASS: GATE PATCHWORKER: PASS
   DMGWALL            PASS: GATE DMGWALL: PASS
-line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+line 20 (rc 0): CLOUD
+  CLOUD              PASS: GATE CLOUD: PASS
 line 21 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 FAIL rows, word for word (per gate):
@@ -161,4 +162,4 @@ FAIL rows, word for word (per gate):
 -- BOOTLIFT
     FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 108 / FAIL 6 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 109 / FAIL 6 / NO VERDICT 0
