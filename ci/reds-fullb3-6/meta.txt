@@ -13,3 +13,8 @@ out: claude/ci-results-reds-fullb3-6 (claude/ci-results/<id> cannot be pushed: c
 16:39:02 line 7 exit 0 1080 s
 16:41:41 line 8 exit 0 155 s
 17:01:09 line 9 exit 1 1164 s
+17:01:21 STOPPED by WORKER-3 before line 10 (A0 REDS: run up to and including line 9; lines 10-14 moved to reds-fullb3-6t on W10); line 10 killed within seconds of its start
+17:01:21 launch (resume after line 9 of 9)
+17:01:21 early start (go file: )
+17:01:22 tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (git rev-parse HEAD)
+17:01:22 resumed: run_gates_long.js re-made (exit 0)

@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 9 of 14
+REDS FULL B3 6 STOPPED after line 9 of 14 (A0 REDS re-split): lines 10-14 moved to reds-fullb3-6t (W10); reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 9 of 14
 
 == line_1.log: node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build  [exit 0 4 s]
 == line_2.log: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"  [exit 0 0 s]
@@ -17,6 +17,7 @@ HULL | GATE HULL: PASS
 COVER | GATE COVER GATE COVER: PASS 
 DASH | GATE DASH: PASS 
 FLIGHTQ | GATE FLIGHTQ: FAIL (1) 
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
 BIPLANE | GATE BIPLANE: PASS 
 VILLAGE | GATE VILLAGE: PASS 
 AUDIOENG | GATE AUDIOENG: PASS 
@@ -26,6 +27,9 @@ TAILSKIN | GATE TAILSKIN: PASS
 DMGFLOATTO | GATE DMGFLOATTO: PASS 
 HITBOX | GATE HITBOX: PASS 
 ANGLEDLEG | GATE ANGLEDLEG: FAIL 
+      FAIL the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 61fae3ee70d3), gear 2f48ef863f1c (pin 2f48ef863f1c))
+      FAIL the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 9769a935e5cb), gear 6c9ace20333a (pin 6c9ace20333a))
+      FAIL the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0))
 CERTPACE | GATE CERTPACE: PASS 
 FLYTANK | GATE FLYTANK: PASS 
 MOUNTMATCH | GATE MOUNTMATCH: PASS 
@@ -62,29 +66,15 @@ LODS | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >
 TOWNKIT | GATE TOWNKIT: PASS 
 SOAR | GATE SOAR: PASS 
 CONTACT | GATE CONTACT: FAIL 
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
 ENGUNITS | GATE ENGUNITS: PASS 
 PLAN | GATE PLAN: PASS 
-PROFILE | NO VERDICT (not run yet)
-PHONELAND | NO VERDICT (not run yet)
-BRAKEDRAW | NO VERDICT (not run yet)
-DMGMEMBERS | NO VERDICT (not run yet)
-HONESTY | NO VERDICT (not run yet)
-DMGSCUFF | NO VERDICT (not run yet)
-LIVERYSET | NO VERDICT (not run yet)
-PETRELTRIM | NO VERDICT (not run yet)
-PILOTCANFLY | NO VERDICT (not run yet)
-SEAPLANE | NO VERDICT (not run yet)
-TESTFIELD | NO VERDICT (not run yet)
-SOFTGROUND | NO VERDICT (not run yet)
-MICRO | NO VERDICT (not run yet)
-COOL | NO VERDICT (not run yet)
-FENCES | NO VERDICT (not run yet)
-SKIP-AMPHIB | NO VERDICT (not run yet)
-COVERBLOCKS | NO VERDICT (not run yet)
-ACCEPT | NO VERDICT (not run yet)
-DMGCERT | NO VERDICT (not run yet)
-FLIGHTSCRIPT | NO VERDICT (not run yet)
-SKISEL | NO VERDICT (not run yet)
 
 == meta:
 sha: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
@@ -102,3 +92,8 @@ out: claude/ci-results-reds-fullb3-6 (claude/ci-results/<id> cannot be pushed: c
 16:39:02 line 7 exit 0 1080 s
 16:41:41 line 8 exit 0 155 s
 17:01:09 line 9 exit 1 1164 s
+17:01:21 STOPPED by WORKER-3 before line 10 (A0 REDS: run up to and including line 9; lines 10-14 moved to reds-fullb3-6t on W10); line 10 killed within seconds of its start
+17:01:21 launch (resume after line 9 of 9)
+17:01:21 early start (go file: )
+17:01:22 tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (git rev-parse HEAD)
+17:01:22 resumed: run_gates_long.js re-made (exit 0)
