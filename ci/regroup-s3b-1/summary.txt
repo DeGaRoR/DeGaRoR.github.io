@@ -1,0 +1,30 @@
+regroup-s3b-1 on 03166b1faf572021689fd4efe9f6765649625634 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 10 lines done; updated 08:05:15Z
+
+line 00 (cd .. && node flyDiy/tools/build.js): pending
+WEARPRICE pending (line 01)
+LIVERYSET pending (line 01)
+CLIP pending (line 01)
+FIN pending (line 01)
+GEOPARITY pending (line 02)
+STOL pending (line 02)
+DESIGNCHECK pending (line 02)
+LOAD pending (line 02)
+FLEX pending (line 03)
+BENCH pending (line 03)
+MUDCOAT pending (line 03)
+CONTRACTS pending (line 04)
+MISSIONS pending (line 04)
+PILOTCANFLY pending (line 04)
+TAXICLEAR pending (line 04)
+FINALCLEAR pending (line 05)
+NEWPLANE pending (line 05)
+BUILT pending (line 05)
+COMMITHYGIENE pending (line 06)
+DERIVED pending (line 07)
+UISMOKE pending (line 08)
+line 09 (node -e "const f=require('fs');const a=f): pending
+
+SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
