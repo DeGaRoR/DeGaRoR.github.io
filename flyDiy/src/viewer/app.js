@@ -9300,7 +9300,7 @@
       const V = Math.hypot(vK[0], vK[2]);
       // G2834: the water level the spray is thrown from - the hydro pass's (the worker sends it); never NaN (a missing level
       // drew every particle at y = NaN: no splash, no spray under the worker)
-      if (!Number.isFinite(fx.h)) fx.h = world.waterH ? (world.waterHLive || world.waterH)(eK[0], eK[2]) : 0;
+      if (!Number.isFinite(fx.h)) fx.h = world.waterH ? world.waterH(eK[0], eK[2]) : 0;   // (BOX-LIVE: the build read here - the spray is drawn, and it falls on the drawn water, which both reads keep)
       if (!Number.isFinite(fx.h)) { waterFx.wasWet[k] = true; continue; }
       // THE FIELD'S EMITTERS (H7, G460.8) - the hydro's own numbers, never authored:
       if (WT) {
