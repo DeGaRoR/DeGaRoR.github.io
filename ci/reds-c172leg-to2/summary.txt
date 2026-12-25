@@ -1,9 +1,106 @@
 reds-c172leg-to2 (WORKER-8, from * A0 REDS on A0's word): torun2.sh @ claude/reds-full-jobs d26c83595 (physics-trial-3 51b0cbf4a: t3, pf3 = t3 + liftground.patch, live 00457e2f3 kept from torun; then t3map); testing only, never committed.
-STATUS: RUNNING (updated 12:49Z)
+STATUS: FIRST THREE DONE, t3map flying (updated 13:32Z)
 out dir given as the absolute /workspace/c172out/ci/reds-c172leg-to2 (torun2.sh cd's into each tree before writing).
 
 to2_rc.txt:
+  tree live 00457e2f319d5690143eb84f28a4b85997a1b7a4
+  tree t3 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+  tree pf3 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+  pf3: liftground.patch applied
+  live src diff: 
+  t3 src diff: 
+  pf3 src diff:  1 file changed, 20 insertions(+), 1 deletion(-)
+  build live: kept (torun.sh's)
+  build pf3 rc 0
+  build t3 rc 0
+  to live rc 0
+  to pf3 rc 0
+  to t3 rc 0
+  first three done
 
 the TO lines:
+  TO {"label":"t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"gLandMax":2.35}
+  TO {"label":"pf3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.04,"medianClr":-0.02,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":2,"offStripTour":2,"stopped":8,"latMaxMax":3.15,"gLandMax":2.36}
+  TO {"label":"live","head":"00457e2f319d5690143eb84f28a4b85997a1b7a4","nokeel":false,"map":"as the host","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.28,"medianClr":-0.22,"strikes":7,"crashes":6,"errors":0,"landed":2,"offStrip":0,"offStripTour":0,"stopped":2,"latMaxMax":0.72,"gLandMax":2.5}
 
 to2_t3.log's windows (the take-off for nudge 0; the landing for nudge 0 and every off-strip nudge):
+    nudge 0, the take-off, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
+     20.5 ROLL 1.14 25.51 0.32 22.98 0.86 3.19 0.98 {"thr":1,"de":0.02,"flap":0.25}
+     21 ROLL 1.15 25.9 0.29 23.48 0.77 2.7 1.01 {"thr":1,"de":0.02,"flap":0.25}
+     21.5 ROLL 1.16 26.35 0.3 23.95 0.85 2.83 0.94 {"thr":1,"de":0.02,"flap":0.25}
+     22 ROLL 1.16 26.75 0.31 24.44 0.79 2.71 0.95 {"thr":1,"de":0.02,"flap":0.25}
+     22.5 ROLL 1.15 27.13 0.28 24.94 0.74 1.85 1 {"thr":1,"de":0.02,"flap":0.25}
+     23 ROLL 1.16 27.51 0.29 25.42 0.77 1.71 0.95 {"thr":1,"de":0.02,"flap":0.25}
+     23.5 ROLL 1.16 27.83 0.31 25.95 0.52 1.95 0.92 {"thr":1,"de":0.02,"flap":0.25}
+     24 ROLL 1.17 28.14 0.32 26.46 0.62 2 0.99 {"thr":1,"de":0.14,"flap":0.25}
+     24.5 ROLL 1.19 28.43 0.37 26.96 0.51 3.04 0.92 {"thr":1,"de":0.21,"flap":0.25}
+     25 ROLL 1.17 28.71 0.41 27.42 0.49 5.26 0.98 {"thr":1,"de":0.22,"flap":0.25}
+     25.5 ROLL 1.19 28.99 0.5 27.83 0.49 7.15 0.92 {"thr":1,"de":0.24,"flap":0.25}
+     26 ROLL 1.21 29.25 0.54 28.17 0.64 8.25 1 {"thr":1,"de":0.29,"flap":0.25}
+     26.5 LIFTOFF 1.31 29.56 0.65 28.44 0.98 8.62 1.03 {"thr":1,"de":0.26,"flap":0.25}
+     27 LIFTOFF 1.57 29.81 0.92 28.7 1.12 8.43 1 {"thr":1,"de":0.22,"flap":0.25}
+     27.5 LIFTOFF 1.9 30.06 1.23 28.94 1.18 7.92 0.97 {"thr":1,"de":0.19,"flap":0.25}
+     28 LIFTOFF 2.19 30.36 1.5 29.21 1.11 7.38 0.95 {"thr":1,"de":0.18,"flap":0.25}
+     28.5 LIFTOFF 2.58 30.48 1.93 29.49 1.08 7.41 0.97 {"thr":1,"de":0.17,"flap":0.25}
+     29 LIFTOFF 3.14 30.48 2.49 29.74 1.16 7.6 0.99 {"thr":1,"de":0.15,"flap":0.25}
+     29.5 LIFTOFF 3.75 30.48 3.1 29.97 1.28 7.65 0.99 {"thr":1,"de":0.14,"flap":0.25}
+     30 LIFTOFF 3.53 31.86 2.39 30.19 1.39 7.58 0.99 {"thr":1,"de":0.12,"flap":0.25}
+     30.5 LIFTOFF 1.13 34.65 0.28 30.35 2.06 6.19 1.38 {"thr":1,"de":0.18,"flap":0.25}
+     31 LIFTOFF 1.93 34.96 1.28 30.47 2.16 6.67 0.84 {"thr":1,"de":0.1,"flap":0.25}
+     31.5 LIFTOFF 3.28 34.54 2.67 30.66 1.77 7.05 0.91 {"thr":1,"de":0.11,"flap":0.25}
+     32 LIFTOFF 4.61 34.08 3.99 30.86 1.67 7.11 0.96 {"thr":1,"de":0.1,"flap":0.25}
+     32.5 LIFTOFF 5.78 33.72 5.16 31.06 1.62 6.9 0.97 {"thr":1,"de":0.09,"flap":0.25}
+     33 LIFTOFF 7.03 33.27 6.4 31.26 1.56 6.52 0.96 {"thr":1,"de":0.08,"flap":0.25}
+     33.5 LIFTOFF 8.02 33.06 7.35 31.49 1.45 6.02 0.95 {"thr":1,"de":0.07,"flap":0.25}
+     34 LIFTOFF 9.1 32.65 8.43 31.75 1.29 5.41 0.94 {"thr":1,"de":0.07,"flap":0.25}
+     34.5 LIFTOFF 10 32.41 9.24 32.04 1.11 4.29 0.94 {"thr":1,"de":0.02,"flap":0.25}
+     35 LIFTOFF 10.29 32.49 9.5 32.44 0.45 2.27 0.85 {"thr":1,"de":0.04,"flap":0.25}
+     35.5 LIFTOFF 10.55 32.29 9.76 32.93 -0.09 1.85 0.89 {"thr":1,"de":0.05,"flap":0.25}
+     36 LIFTOFF 10.73 32 9.95 33.43 -0.26 2.11 0.96 {"thr":1,"de":0.07,"flap":0.25}
+     36.5 LIFTOFF 10.81 31.85 10.02 33.88 -0.09 2.76 1.03 {"thr":1,"de":0.07,"flap":0.25}
+     37 LIFTOFF 10.93 31.76 10.17 34.27 0.26 3.36 1.06 {"thr":1,"de":0.07,"flap":0.25}
+     37.5 LIFTOFF 11.25 31.7 10.49 34.6 0.71 4 1.07 {"thr":1,"de":0.07,"flap":0.25}
+     38 LIFTOFF 11.64 31.81 10.87 34.85 1.18 4.64 1.08 {"thr":1,"de":0.07,"flap":0.25}
+    nudge 0, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 23.92 0.78 21.36 3.73 1.23 -0.64 0 {"dr":0.03,"da":-0.02,"brake":0.3,"thr":0}
+     388.5 ROLLOUT 34.42 0.71 20.46 2.07 3.83 -0.3 2 {"dr":0.07,"da":-0.01,"brake":0.3,"thr":0}
+     389 ROLLOUT 44.27 1.37 19.24 1.71 6.43 3.77 3 {"dr":0.13,"da":-0.19,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 53.56 2.24 18.18 1.3 4.76 0.64 3 {"dr":0.14,"da":0.01,"brake":0.3,"thr":0}
+     390 ROLLOUT 62.35 2.88 17.21 0.8 0.99 0.51 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 70.73 3.02 16.33 0.48 3.47 0.8 3 {"dr":0.04,"da":-0.01,"brake":0.3,"thr":0}
+    nudge 2, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 23.04 0.79 21.44 3.95 0.88 -0.77 0 {"dr":0.03,"da":-0.01,"brake":0.3,"thr":0}
+     388.5 ROLLOUT 33.59 0.71 20.68 1.77 3.65 -0.13 2 {"dr":0.07,"da":-0.01,"brake":0.3,"thr":0}
+     389 ROLLOUT 43.5 1.32 19.37 1.62 6.5 3.72 3 {"dr":0.13,"da":-0.19,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 52.83 2.2 18.28 1.38 4.99 1.01 3 {"dr":0.14,"da":-0.01,"brake":0.3,"thr":0}
+     390 ROLLOUT 61.67 2.87 17.29 0.81 1.24 0.52 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 70.1 3.04 16.42 0.44 3.22 0.71 3 {"dr":0.04,"da":0,"brake":0.3,"thr":0}
+    nudge 4, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 22.36 0.8 21.49 4.11 0.61 -0.88 0 {"dr":0.03,"da":0,"brake":0.3,"thr":0}
+     388.5 ROLLOUT 32.93 0.7 20.79 1.68 3.47 0.14 2 {"dr":0.06,"da":-0.01,"brake":0.3,"thr":0}
+     389 ROLLOUT 42.89 1.28 19.44 1.64 6.82 3.51 3 {"dr":0.13,"da":-0.17,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 52.26 2.18 18.35 1.4 5.39 1.29 3 {"dr":0.15,"da":-0.02,"brake":0.3,"thr":0}
+     390 ROLLOUT 61.12 2.88 17.34 0.89 1.55 0.58 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 69.57 3.1 16.49 0.34 3.06 0.72 3 {"dr":0.05,"da":0,"brake":0.3,"thr":0}
+    nudge 5, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 24.21 0.78 21.37 3.63 1.05 -0.51 0 {"dr":0.03,"da":-0.03,"brake":0.3,"thr":0}
+     388.5 ROLLOUT 34.71 0.75 20.26 2.79 4.04 -0.09 2 {"dr":0.07,"da":0,"brake":0.3,"thr":0}
+     389 ROLLOUT 44.56 1.43 19.22 1.67 7.47 3.89 3 {"dr":0.15,"da":-0.2,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 53.83 2.36 18.13 1.45 5.13 0.23 3 {"dr":0.15,"da":0.04,"brake":0.3,"thr":0}
+     390 ROLLOUT 62.61 3.03 17.19 0.76 0.96 0.78 3 {"dr":0.11,"da":-0.01,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 70.99 3.17 16.33 0.38 4.04 0.95 3 {"dr":0.03,"da":-0.01,"brake":0.3,"thr":0}
+    nudge 6, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 15.93 0.86 22.89 3.04 2.04 -1.34 3 {"dr":-0.04,"da":0.01,"brake":0.3,"thr":0.72}
+     388.5 ROLLOUT 26.79 0.76 21.26 3.01 1.76 -0.11 0 {"dr":0.04,"da":-0.04,"brake":0.3,"thr":0}
+     389 ROLLOUT 37.15 0.91 20 2.65 5.63 1.08 1 {"dr":0.1,"da":-0.02,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 46.89 1.68 18.85 2.14 7.38 3.48 3 {"dr":0.16,"da":-0.18,"brake":0.3,"thr":0}
+     390 ROLLOUT 56.07 2.58 17.88 1.5 4.2 -0.56 2 {"dr":0.14,"da":0.07,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 64.78 3.15 17.03 0.68 0.64 0.61 3 {"dr":0.09,"da":-0.01,"brake":0.3,"thr":0}
+     391 ROLLOUT 73.08 3.11 16.2 0.21 5.28 1 3 {"dr":0.01,"da":-0.02,"brake":0.3,"thr":0}
+    nudge 7, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+     388 ROLLOUT 23.15 0.79 21.45 3.91 0.73 -0.69 0 {"dr":0.03,"da":-0.02,"brake":0.3,"thr":0}
+     388.5 ROLLOUT 33.69 0.71 20.57 2.16 3.53 -0.24 2 {"dr":0.06,"da":0,"brake":0.3,"thr":0}
+     389 ROLLOUT 43.6 1.35 19.37 1.62 7.25 3.71 3 {"dr":0.14,"da":-0.19,"brake":0.3,"thr":0}
+     389.5 ROLLOUT 52.93 2.26 18.29 1.34 5.36 0.73 3 {"dr":0.15,"da":0,"brake":0.3,"thr":0}
+     390 ROLLOUT 61.76 2.95 17.27 0.88 1.36 0.7 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
+     390.5 ROLLOUT 70.18 3.15 16.43 0.37 3.53 0.96 3 {"dr":0.04,"da":-0.01,"brake":0.3,"thr":0}

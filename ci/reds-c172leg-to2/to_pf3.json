@@ -1,0 +1,413 @@
+{
+ "sum": {
+  "label": "pf3",
+  "head": "51b0cbf4a9574768a69fbe7121626a27aa786ef8",
+  "nokeel": false,
+  "map": "as the host",
+  "sizing": "{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX",
+  "pose": {
+   "x": -654.345,
+   "z": -2439.005,
+   "hdg": 2.8679218911710107
+  },
+  "n": 8,
+  "minClr": -0.04,
+  "medianClr": -0.02,
+  "strikes": 0,
+  "crashes": 0,
+  "errors": 0,
+  "landed": 8,
+  "offStrip": 2,
+  "offStripTour": 2,
+  "stopped": 8,
+  "latMaxMax": 3.15,
+  "gLandMax": 2.36
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "liftT": 26.2,
+   "liftD": 372.15,
+   "minClr": -0.02,
+   "minAtS": 7.77,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.22,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 389.1,
+    "V": 23.31,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.31,
+    "across": 0.87,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.15,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 391.57,
+    "along": 62.89,
+    "across": 3.01,
+    "Vg": 17.18
+   },
+   "offStripTour": {
+    "t": 391.57,
+    "ph": "ROLLOUT",
+    "along": 62.89,
+    "across": 3.01,
+    "Vg": 17.18
+   },
+   "gLand": 2.29,
+   "stop": {
+    "t": 392.18,
+    "along": 73.15,
+    "across": 3.05
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 678 m (planned 677)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "liftT": 26.12,
+   "liftD": 371.03,
+   "minClr": -0.01,
+   "minAtS": 3.73,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 7.98,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 388.98,
+    "V": 23.31,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.25,
+    "across": 0.87,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.14,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 391.47,
+    "along": 63.12,
+    "across": 3.01,
+    "Vg": 17.14
+   },
+   "offStripTour": {
+    "t": 391.47,
+    "ph": "ROLLOUT",
+    "along": 63.12,
+    "across": 3.01,
+    "Vg": 17.14
+   },
+   "gLand": 2.31,
+   "stop": {
+    "t": 392.07,
+    "along": 73.08,
+    "across": 3.04
+   },
+   "says": [
+    "rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 678 m (planned 677)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "liftT": 26.15,
+   "liftD": 369.88,
+   "minClr": -0.03,
+   "minAtS": 7.77,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.27,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 353.98,
+    "V": 23.29,
+    "Vg": 23.17,
+    "vy": 2.32,
+    "along": 15.25,
+    "across": 0.69,
+    "hdgErrDeg": -1.53,
+    "crabVsRwyDeg": 2.17
+   },
+   "hops": 2,
+   "latMax": 0.69,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.22,
+   "stop": {
+    "t": 357.03,
+    "along": 74.06,
+    "across": 0.08
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 33 m",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 383 m (planned 382)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 533 m (planned 531)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m"
+   ]
+  },
+  {
+   "i": 3,
+   "along": -4,
+   "across": 0,
+   "dhDeg": 0,
+   "liftT": 26.02,
+   "liftD": 369.67,
+   "minClr": -0.02,
+   "minAtS": 3.85,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.09,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 388.88,
+    "V": 23.32,
+    "Vg": 23.21,
+    "vy": 2.31,
+    "along": 14.09,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.83,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.36,
+   "stop": {
+    "t": 391.97,
+    "along": 72.99,
+    "across": 2.73
+   },
+   "says": [
+    "rising-ground: rising ground 130 m ahead (4.5 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 678 m (planned 676)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 4,
+   "along": 4,
+   "across": 0,
+   "dhDeg": 0,
+   "liftT": 26.13,
+   "liftD": 369.67,
+   "minClr": -0.04,
+   "minAtS": 7.68,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.31,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 354.05,
+    "V": 23.27,
+    "Vg": 23.16,
+    "vy": 2.31,
+    "along": 15.57,
+    "across": 0.68,
+    "hdgErrDeg": -1.54,
+    "crabVsRwyDeg": 2.18
+   },
+   "hops": 2,
+   "latMax": 0.68,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.19,
+   "stop": {
+    "t": 357.1,
+    "along": 74.39,
+    "across": 0.1
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.1 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 33 m",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 383 m (planned 382)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 533 m (planned 531)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m"
+   ]
+  },
+  {
+   "i": 5,
+   "along": 0,
+   "across": -0.5,
+   "dhDeg": 0,
+   "liftT": 26.17,
+   "liftD": 371.91,
+   "minClr": -0.02,
+   "minAtS": 7.77,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.19,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 389.07,
+    "V": 23.31,
+    "Vg": 23.19,
+    "vy": 2.31,
+    "along": 14.41,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.34,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.34,
+   "stop": {
+    "t": 392.13,
+    "along": 73.15,
+    "across": 2.17
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 678 m (planned 677)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 6,
+   "along": 0,
+   "across": 0.5,
+   "dhDeg": 0,
+   "liftT": 26.13,
+   "liftD": 370.11,
+   "minClr": -0.04,
+   "minAtS": 7.73,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.49,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 353.9,
+    "V": 23.26,
+    "Vg": 23.14,
+    "vy": 2.31,
+    "along": 15.99,
+    "across": 0.76,
+    "hdgErrDeg": -1.55,
+    "crabVsRwyDeg": 2.19
+   },
+   "hops": 1,
+   "latMax": 0.8,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.18,
+   "stop": {
+    "t": 356.95,
+    "along": 74.77,
+    "across": -0.8
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (3.7 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 33 m",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 378 m (planned 377)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 526 m (planned 525)",
+    "slope: rolling up a 13.0 % grade - power on to the top, 60 m"
+   ]
+  },
+  {
+   "i": 7,
+   "along": 1,
+   "across": 0,
+   "dhDeg": 0.3,
+   "liftT": 26.18,
+   "liftD": 371.15,
+   "minClr": -0.02,
+   "minAtS": 7.75,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 8.18,
+   "phase": "STOPPED",
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 389.15,
+    "V": 23.32,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.03,
+    "across": 0.89,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.53,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.35,
+   "stop": {
+    "t": 392.22,
+    "along": 72.68,
+    "across": 2.4
+   },
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 678 m (planned 677)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  }
+ ]
+}

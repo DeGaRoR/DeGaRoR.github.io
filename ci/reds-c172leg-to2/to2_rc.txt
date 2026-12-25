@@ -1,0 +1,14 @@
+tree live 00457e2f319d5690143eb84f28a4b85997a1b7a4
+tree t3 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+tree pf3 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+pf3: liftground.patch applied
+live src diff: 
+t3 src diff: 
+pf3 src diff:  1 file changed, 20 insertions(+), 1 deletion(-)
+build live: kept (torun.sh's)
+build pf3 rc 0
+build t3 rc 0
+to live rc 0
+to pf3 rc 0
+to t3 rc 0
+first three done
