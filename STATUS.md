@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T14:10:02Z (UTC)
+- updated: 2026-12-25T14:29:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-4 then -5, -6 (from * A0 REDS; brutus-3 4ca2120cb, one lane)
-- last progress: 14:10Z reds-fullb3-4 running; topdir-1 closed (compare by name)
-- queue: 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
+- last progress: 14:29Z list 4 line 4 (DERIVED, 15 aeroplanes); hblb-1 armed for the gap after it. Disk filled by old C172 trees at ~14:3xZ, freed (no write failed)
+- queue: 0. hblb-1 (from * World for A0 via REDS): JOINPARITY,HITBOX,COMMITHYGIENE on A dd211dead and B cecfdc487, ALONE in the gap after reds-fullb3-4 line 4 (line 5 waits for it)
+1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -92,4 +93,4 @@
 - skinflip-1 (from * Livery, bc4c137c5): DROPPED, replaced by skinflip-2 before it started (the sender: 'if skinflip-1 hasn't started, drop it'). Nothing run or pushed.
 - skinflip-2 (from * Livery): STOPPED on Livery's word (A0's ruling) at 11:46Z - candidate run stopped, base helper archived, no verdicts; 'stopped' line on claude/ci-results-skinflip-2
 - reds-c172leg-to3: DROPPED by * A0 REDS (moved to another worker) before it started
-- ws632-5b (from * World, A0's request, 'only if free'): SKIPPED as its message asked - the box goes to * A0 REDS' Brutus-3 count lists right after torun2, so it could not have the box to itself; nothing written to its branch, WORKER-5 runs it
+- ws632-5b (from * World): CANCELLED by its sender before it started (never run here, nothing written)
