@@ -1,0 +1,1 @@
+RUNNING gliders-sl6: sha d9105ac13ecb38f438cb679d70f62c2fb0f4f143, started 00:24:11 UTC; 4 probes (archae self --trace --dt=1, archae self HOME, ls4 winch, ls4 cartow), alone, same machine as prC-sl5
