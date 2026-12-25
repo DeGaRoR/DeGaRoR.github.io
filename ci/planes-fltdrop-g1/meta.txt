@@ -1,2 +1,5 @@
 job: planes-fltdrop-g1 (* Planes, A0's priority)
 claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69)
+P: worktree /workspace/pfd_P, git rev-parse HEAD = cde2cda99d26c1de1e20ec1ea3561e2ea0383c24
+P build exit 0 (3 s)
+P gates: 621 s

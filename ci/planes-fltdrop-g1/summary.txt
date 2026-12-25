@@ -1,1 +1,30 @@
-RUNNING planes-fltdrop-g1: started 04:34 UTC (step 1 P then B)
+RUNNING planes-fltdrop-g1: step 1 P done
+
+job: planes-fltdrop-g1 (* Planes, A0's priority)
+claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69)
+P: worktree /workspace/pfd_P, git rev-parse HEAD = cde2cda99d26c1de1e20ec1ea3561e2ea0383c24
+P build exit 0 (3 s)
+P gates: 621 s
+
+gate          | P cde2cda99 (fltdrop) | B 6eb230f69 (brutus-3)
+STOL          | PASS                  | not run yet
+ENGCONFIG     | FAIL                  | not run yet
+FLOATKIT      | PASS                  | not run yet
+COMMITHYGIENE | PASS                  | not run yet
+
+P: GATE lines and every FAIL line, word for word:
+  STOL:
+    GATE STOL: PASS
+  ENGCONFIG:
+    GATE ENGCONFIG: FAIL
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+    FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+  FLOATKIT:
+    GATE FLOATKIT: PASS
+  COMMITHYGIENE:
+    GATE COMMITHYGIENE: PASS
+
+B: GATE lines and every FAIL line, word for word:
+
+red rows that differ between P and B:
