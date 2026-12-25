@@ -1,1 +1,7 @@
 GATE OPENORDER [shard 1/4]: 40 rows
+  the page up, 304 s
+     53 Ruckus Solo 103 after the page's own: 27 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 26 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 40 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 45 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 34 s, 0 errors, 10 layers drawn

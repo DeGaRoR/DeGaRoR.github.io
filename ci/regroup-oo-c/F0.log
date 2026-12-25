@@ -1,1 +1,8 @@
 GATE OPENORDER [shard 0/4]: 40 rows
+  the page up, 303 s
+      1 Piper Cub after the page's own: 25 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 36 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 34 s, 0 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 38 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 45 s, 0 errors, 14 layers drawn
+exit 137

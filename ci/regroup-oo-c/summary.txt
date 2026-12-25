@@ -1,5 +1,5 @@
-RUNNING regroup-oo-c: M3 FAIL (7), F0 RUNNING, F1 RUNNING
-(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:33Z)
+RUNNING regroup-oo-c: M3 FAIL (7), F0 KILLED (exit 137, no GATE line), F1 RUNNING
+(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:42Z)
 
 == M3: FAIL (7)
   1:GATE OPENORDER [shard 3/4]: 40 rows
@@ -22,7 +22,7 @@ RUNNING regroup-oo-c: M3 FAIL (7), F0 RUNNING, F1 RUNNING
   29:  FAIL a card that states no strut pillar flies no bracing.strutAt, whatever was open before (16 visits) - 126 Baron after Twin Otter v2: strutAt 0.9089; 125 The Bee after Baron: strutAt 1.2292; 124 Dart 40 after The Bee: strutAt 1.2292; 123 Dart 20 after Dart 40: strutAt 1.2292; 111 Risen after Dart 20: strutAt 1.2292; 109 PA-28 Cherokee after Risen: strutAt 0.9089
   31:GATE OPENORDER: FAIL (7)
 
-== F0: RUNNING
+== F0: KILLED (exit 137, no GATE line)
   1:GATE OPENORDER [shard 0/4]: 40 rows
 
 == F1: RUNNING
