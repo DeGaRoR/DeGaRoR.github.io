@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T03:00:11Z (UTC)
+- updated: 2026-12-25T03:00:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-25T03:00:11Z reds-fullb2-1b finished
+- running: none: reds-fullb2-1b finished (the reruns alone follow by hand); dsk-b-fix waits till morning (A0)
+- last progress: 2026-12-25T03:00:13Z reds-fullb2-1b list finished
 
 ## Queue (in order)
 PRIORITY (A0's go, 22:1xZ): reds-fullb2-1b (* A0 REDS; 3d854a84c, the 14 lines of fullb2/reds-fullb2-1b.txt, ~2.5 h; out claude/ci-results-reds-fullb2-1b) starts as soon as dsk-b-fix finishes batch 14 (it is PAUSED there, then resumes from batch 15). Alone in this container. A0: 'your other jobs wait till morning', so the deform jobs resume at 06:00Z unless A0 says otherwise.
