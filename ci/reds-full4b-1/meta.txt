@@ -1,0 +1,11 @@
+job reds-full4b-1, WORKER-10
+ref c7f0187a2332d50d4abb3b749067c5e837ca3852 (git rev-parse HEAD: c7f0187a2332d50d4abb3b749067c5e837ca3852)
+list: claude/reds-full-jobs d018c089c fullt4b/reds-full4b-1.txt; start 2026-12-25T18:46:38Z; nproc 4; node v22.24.0
+commands run, in order, from flyDiy/ (the list's lines; browser and timing ids taken out of their --only lists, see skipped.txt):
+     1	node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build (sources only: BUILT expected red)
+     2	node tools/build.js   # physics-trial-4b is SOURCES ONLY: build here, testing only, NEVER commit the build
+     3	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the 3 h timer copy
+     4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOUR   # FIRST (A0 25 Dec)
+     5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,PILOT,SIMWORKER-PAGE,MUDFLY,RETRACT
+     6	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEAPLANE,STORESPOT,TAXICLEAR,TAKEOFF,ENGCONFIG,DESIGNCHECK
+     7	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULL,GAMEPREM,STORAGE,STAGES,SIMWORKER-START,STRIPSURF

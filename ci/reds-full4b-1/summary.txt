@@ -1,1 +1,30 @@
-RUNNING reds-full4b-1 (WORKER-10, re-queued 16:21:07Z): A0's order now puts Brutus-3's lists 2a and 6t first; this list starts right after them (TOUR first). SKIPPED-BROWSER: FLIGHTSCRIPT.
+reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 7 lines done; updated 18:46:38Z
+
+BUILT pending (line 00)
+COMMITHYGIENE pending (line 00)
+line 01 (node tools/build.js   # physics-trial-4b): pending
+line 02 (node -e "const f=require('fs');const a=f): pending
+TOUR pending (line 03)
+DESTTO pending (line 04)
+PILOT pending (line 04)
+SIMWORKER-PAGE pending (line 04)
+MUDFLY pending (line 04)
+RETRACT pending (line 04)
+SEAPLANE pending (line 05)
+STORESPOT pending (line 05)
+TAXICLEAR pending (line 05)
+TAKEOFF pending (line 05)
+ENGCONFIG pending (line 05)
+DESIGNCHECK pending (line 05)
+HULL pending (line 06)
+GAMEPREM pending (line 06)
+STORAGE pending (line 06)
+STAGES pending (line 06)
+SIMWORKER-START pending (line 06)
+STRIPSURF pending (line 06)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+  FLIGHTSCRIPT SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
