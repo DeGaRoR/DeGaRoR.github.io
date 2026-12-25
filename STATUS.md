@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T22:20:11Z (UTC)
+- updated: 2026-12-25T22:20:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullt4-7 (* A0 REDS (A0's assignment, 25 Dec ~14:3xZ): Brutus-3's full count on physics-trial-4, lists 7-8 of 9; ref 62f3d143a)
-- last progress: 2026-12-25T22:20:11Z reds-fullt4-7: DONE
+- running: none
+- last progress: 2026-12-25T22:20:13Z reds-fullt4-7 finished
 
 ## Queue (in order)
 RUNNING: reds-fullt4-7 (let to end) || SAVING MODE until 26 Dec 19:00 local, HELD: (stopped at 20:48Z, 2 s into line 10; resumes at line 10) (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
@@ -107,6 +107,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-b3gap-1 (* A0 REDS, d99873f0c): DONE 20:2xZ 25 Dec, HISTPENDING PASS; BENCHTIME, BIOME, DUST, PREMISES, LOOKS SKIPPED-TIMING (DECLINED: the user's brief refuses timing gates) -> claude/ci-results-reds-b3gap-1 @5f9a008
 - rufus-cabin-b3 (* Pilot, A0/REDS' order; moved from WORKER-3): DONE 20:41Z 25 Dec. The literal command failed on both trees (unknown aerodrome w1, as on WORKER-3); with --world jolene (Pilot's correction, sent afterwards, is the same command): B d99873f0c and L 00457e2f3 both completed, t 646.2, 0 go-arounds, ROLL at 52.9; sheet DIFF KEYS 0; (3) not run -> claude/ci-results-rufus-cabin-b3 @310b0005a
 - reds-pc6sheet-1 (* A0 REDS; pc6sheet.sh): REDS PC6SHEET DONE ~21:0xZ 25 Dec. DERIVED --planes 57 (PC-6 Turbo Porter) PASS on c7f0187a2, 9e64b7af1 and 00457e2f3; both diffs (timing lines stripped) empty -> claude/ci-results-reds-pc6sheet-1 @dd0327b37
+- reds-fullt4-7: DONE reds-fullt4-7 on 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR -> claude/ci-results-reds-fullt4-7
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
