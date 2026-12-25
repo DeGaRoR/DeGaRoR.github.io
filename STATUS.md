@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T20:57:14Z (UTC)
+- updated: 2026-12-25T21:09:33Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE (the worker restarted at ~20:23Z; every process was gone, the scratchpad and worktrees survived; the lane was relaunched at 20:24Z), BUSY: deform-sp (from its top) -> wallride-s1 -> fullt4-9 from line 05. Nothing beside the lane. Replayed job messages from before the restart are history, not new jobs. Helpers: roster-cards free; baron-1 stood down; heads-1 finishing gliders (49 of 51 at 20:22Z); garageids-2 idle; nine63-d never woke.
+- state: ALIVE (a worker restart at ~20:23Z killed every process; the lane was relaunched at 20:24Z). BUSY: wallride-s1 (RUNNING since 21:00:34Z) -> deform-comp (A0 REDS, ahead of the rest; QUEUED line pushed; master guard checked at its start) -> fullt4-9 from line 05. Nothing beside the lane. Replayed job messages from before the restart are history, not new jobs. heads-1 and roster-cards are free.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,9 +58,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- deform-comp (from * A0 REDS, A0's priority: it decides item 1) ref 701d611c5 (HEAD checked in its worktree), cmd bash ci_tools/deform-comp/run.sh -> claude/ci-results-deform-comp. QUEUED behind wallride-s1 (3 x 6 GiB: nothing fits beside it), ahead of fullt4-9. GUARD at the start: origin/master must be 00457e2f31 (it is at 21:10Z), else 'MASTER MOVED to <sha>, not run'.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- deform-sp (from * Deform, A0 REDS's order) DONE 21:00:32Z -> claude/ci-results-deform-sp, first line 'DONE deform-sp' (run.sh exit 0). Ref f62377ad9a. Re-run from its top after the 20:23Z restart (first-run partials under restart1/; WORKER-7's files under worker7/). Steps: build 0, probe 0 (20:37Z), cut 0 (20:58Z), probe-map 0. BALANCE superpetrel_V4_2 worst corner as drawn 0.0114, with the map -0.1475: HELD - the map would make it unstable.
+- gliders-gates2 MERGED DONE 20:58Z -> claude/ci-results-gliders-gates2 (bb614ce7b): PASS 433 / FAIL 40 / NO VERDICT 0 / SKIPPED-BROWSER 20 / SKIPPED-TIMING 8 / NOT RUN 3.
 - reds-fullb3-7m2 (from * A0 REDS) STOPPED by REDS at 19:52:57Z: ROUNDTRIP was read on the box -> claude/ci-results-reds-fullb3-7m2. Ref 4ca2120cb. PASS 4 (BENCHTORN, COCKPITCTL, PANELRULES, ENGN) / FAIL 0. ROUNDTRIP was stopped here after 36 min with no GATE line; its partial log is kept.
 - reds-angledpins-1 (from * A0 REDS) MOVED to W6 by A0 REDS at ~19:12Z; not run here; a MOVED line is on claude/ci-results-reds-angledpins-1.
 - (baron-1) deform-sizedgates2 F share 04-19 DONE 18:55Z -> claude/ci-results-deform-sizedgates2-f (c68a6794e), first line 'DONE deform-sizedgates2 F share 04-19': 233 PASS / 47 FAIL lines. SIZING (b06) NO VERDICT on both runs ('SIZING PASS 21', exit 0, no GATE line). STRIPWORKER and STRIPINC PASS alone. JOINPARITY FAIL (5). My stop messages reached it after it ended, so its b20-b32 are marked DUPLICATES. baron-1 has stood down.
