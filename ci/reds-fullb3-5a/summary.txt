@@ -1,4 +1,4 @@
-reds-fullb3-5a: line 8/8 done 17:28:54
+REDS FULL B3 5a DONE: 43 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below)
 so far: 43 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 8; not run yet: -
 
 job: reds-fullb3-5a (* A0 REDS, A0's assignment)
@@ -7,6 +7,7 @@ git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 list: fullb3s/fullb3-5a.txt from claude/reds-full-jobs 6fb5c4125 (8 lines); README.txt (fullb3/) beside it
 start: 2026-12-25T16:22:57Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+end: 2026-12-25T17:28:57Z
 
 -- one row per gate (its own GATE line; a rerun alone after)
 SINKVIS          PASS       (line 3) GATE SINKVIS: PASS
@@ -71,3 +72,5 @@ PERFBENCH
     FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
     FAIL 6 cold AND warm: a second launch with the cache kept
 
+
+REDS FULL B3 5a DONE: 43 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b)
