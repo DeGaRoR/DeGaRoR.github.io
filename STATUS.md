@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T18:29:05Z (UTC)
+- updated: 2026-12-25T18:40:57Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY: REDS lane: reds-fullt4-9 (since 18:03Z; line 02 all PASS) -> wallride-s1. Nothing beside it. Helpers: roster-cards free; baron-1 told to stop at F 19; heads-1 on gliders (3 stop notes); garageids-2 idle; nine63-d never woke.
+- state: ALIVE, BUSY: reds-fullt4-9 line 05 (since 18:29Z), then paused -> reds-fullb3-7m2 -> reds-angledpins-1 -> deform-sp -> wallride-s1 -> fullt4-9 lines 06-13. Nothing beside the lane. Helpers: roster-cards free; baron-1 told to stop at F 19; heads-1 on gliders (44 of 51 at 18:28Z); garageids-2 idle; nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -46,7 +46,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- reds-fullt4-9 (from * A0 REDS) RUNNING here since 18:03:45Z, ONE lane; own tree at 62f3d143a (claude/physics-trial-4); list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9.
+- reds-fullt4-9 (from * A0 REDS) RUNNING here since 18:03:45Z, ONE lane; PAUSED at the end of its line 05 (by A0 REDS's order of ~18:40Z) for the four jobs below, then it resumes at line 06; own tree at 62f3d143a (claude/physics-trial-4); list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9.
   - SKIPPED-VOID (4b), by A0's order: UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES.
   - SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS (and PILOTPAGE).
   - SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96).
@@ -57,7 +57,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- wallride-s1 (from * Planes, A0's placement; moved from W4) after reds-fullt4-9. A0 REDS's order (Brutus-3 and trial-4 lists before every other job) puts it there. Planes asked for 'behind Brutus-3's last list, before trial-4's leftovers': A0, say if it should go before fullt4-9. HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
+- reds-fullb3-7m2 (from * A0 REDS, 'at once'; moved off W1) at fullt4-9's line-05 end: ref 4ca2120cb, list claude/reds-full-jobs 2d996593e fullb3s/fullb3-7m2.txt (BENCHTORN, COCKPITCTL, PANELRULES, ENGN; ROUNDTRIP alone) -> claude/ci-results-reds-fullb3-7m2 (QUEUED pushed)
+- reds-angledpins-1 (from * A0 REDS) next: 5 refs, checkout -f + build + _angledleg_check.js --pins . -> claude/ci-results-reds-angledpins-1 (QUEUED pushed)
+- deform-sp (from * Deform via A0 REDS, A0's word) next: ref f62377ad9a, bash ci_tools/deform-sp/run.sh (read: build, size_cards cut, probe.js; node) -> claude/ci-results-deform-sp. WORKER-7's stopped run is kept under worker7/ (QUEUED pushed)
+- wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge and the gliders merge.
 ## Finished
 - reds-b3x5 (from * A0 REDS) REDS B3X5 DONE 18:03Z -> claude/ci-results-reds-b3x5. Ref d99873f0c9. PASS 9 (COMMITHYGIENE, FLEET, PLANEFICHE, CANDIDATES, GAMEPREM, MEDIA, NAMES, PLANELISTS, WEARPRICE) / FAIL 1 (BUILT, expected: before the build) / NO VERDICT 0 / SKIPPED-BROWSER 1 (BETA).
