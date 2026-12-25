@@ -1,0 +1,54 @@
+relrules-2 P5 on claude/relrules-2 6355db2594096a84e2a0c364fa643830b83b9b69
+HEAD 6355db2594096a84e2a0c364fa643830b83b9b69 ok
+build exit 0
+run_gates exit 1 (9300 s)
+
+== GATE lines per DERIVED shard (from rr2_p5.log, --jobs=2)
+[shard 0/18] | GATE DERIVED: PASS
+[shard 1/18] | GATE DERIVED: PASS
+[shard 2/18] | GATE DERIVED: PASS
+[shard 3/18] | GATE DERIVED: PASS
+[shard 4/18] | GATE DERIVED: PASS
+[shard 5/18] | GATE DERIVED: PASS
+[shard 6/18] | (no GATE line: exit code null, [spawn error] ETIMEDOUT after 1800000 ms)
+[shard 7/18] | GATE DERIVED: PASS
+[shard 8/18] | (no GATE line: exit code null, [spawn error] ETIMEDOUT after 1800000 ms)
+[shard 9/18] | GATE DERIVED: PASS
+[shard 10/18] | GATE DERIVED: FAIL
+[shard 11/18] | GATE DERIVED: PASS
+[shard 12/18] | GATE DERIVED: FAIL
+[shard 13/18] | GATE DERIVED: PASS
+[shard 14/18] | GATE DERIVED: PASS
+[shard 15/18] | GATE DERIVED: PASS
+[shard 16/18] | GATE DERIVED: PASS
+[shard 17/18] | GATE DERIVED: PASS
+GATE COMMITHYGIENE: PASS
+[shard 6/18] ALONE rerun | (still running)
+[shard 8/18] ALONE rerun | (still running)
+
+== FAIL rows (whole)
+  FAIL list:27 Ultralight twin on floats
+  FAIL list:41 Super Petrel LS
+  FAIL list:126 Baron
+  FAIL list:58 PC-6 on Wiplines
+
+== DERIVED rows naming the DC-3 (dc3), the Petrel or the Cub
+  == list:1 Piper Cub  derived reads on: engOn engFree engMount engAim
+  list:1 Piper Cub: ok
+  == list:13 STOL Cub  derived reads on: engOn engFree engMount engAim
+  list:13 STOL Cub: ok
+  == list:12 DC-3-alike  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+  list:12 DC-3-alike: ok
+  == list:41 Super Petrel LS  derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X
+  FAIL list:41 Super Petrel LS
+  == list:47 Carbon Cub SS  derived reads on: engOn engFree engMount engAim
+  list:47 Carbon Cub SS: ok
+  == list:26 Client Cub  derived reads on: engOn engFree engMount engAim
+  list:26 Client Cub: ok
+
+== summary table
+──────── summary ────────
+DERIVED   FAIL  1800.0 s  [18 shards]
+COMMITHYGIENE PASS     0.9 s
+total           1800.9 s
+wall            9299.5 s  (jobs 2)
