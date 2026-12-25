@@ -1,12 +1,14 @@
-RUNNING labw-bootlift-1: s1 not run yet; s1_seedwarm0 not run yet; s2 not run yet
+RUNNING labw-bootlift-1: s1 exit 0; s1_seedwarm0 exit 0; s2 not run yet
 sides (each fetched, checkout -f, HEAD checked, built in flyDiy, never committed; run as labw-bootlift-1.txt writes, claude/a0-hp3-jobs 01e630310f): s1 = claude/ready/lab-workers-3 e8a37d976a, s2 = claude/ready/lab-workers-2 cbb9f096ae
-s1: not checked out yet
+s1: HEAD e8a37d976ab271f36f4ba03f912349c94c5ddc6c (short=10 e8a37d976a checked; claude/ready/lab-workers-3's tip on origin is e8a37d976ab271f36f4ba03f912349c94c5ddc6c: the same)
 s2: not checked out yet
 each run under timeout 3300; its log whole beside this file (<run>.log, stdout and stderr together as the job file writes it).
 
-s1 (s1 = claude/ready/lab-workers-3 e8a37d976a, node tools/_bootlift_check.js --child hard): not run yet
+s1 (s1 = claude/ready/lab-workers-3 e8a37d976a, node tools/_bootlift_check.js --child hard): exit 0; its LAST output line word for word:
+  {"which":"hard","errors":[],"looks":3,"end":{"state":"gone","ready":false,"fails":["hard timeout"],"steps":["treeBins","aircraft","garage","editor","seed","world","town","parking","trees","ring","settle"],"vS":8},"renders":{"world":0,"shed":7,"other":1486}}
 
-s1_seedwarm0 (s1, BOOTLIFT_QUERY='seedwarm=0' node tools/_bootlift_check.js --child hard): not run yet
+s1_seedwarm0 (s1, BOOTLIFT_QUERY='seedwarm=0' node tools/_bootlift_check.js --child hard): exit 0; its LAST output line word for word:
+  {"which":"hard","errors":[],"looks":3,"end":{"state":"gone","ready":false,"fails":["hard timeout"],"steps":["treeBins","aircraft","garage","editor","seed","world","town","parking","trees","ring","settle"],"vS":8},"renders":{"world":0,"shed":7,"other":1486}}
 
 s2 (s2 = claude/ready/lab-workers-2 cbb9f096ae, node tools/_bootlift_check.js --child hard): not run yet
 

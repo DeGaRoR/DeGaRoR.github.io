@@ -1,0 +1,3 @@
+s1: HEAD e8a37d976ab271f36f4ba03f912349c94c5ddc6c (short=10 e8a37d976a checked; claude/ready/lab-workers-3's tip on origin is e8a37d976ab271f36f4ba03f912349c94c5ddc6c: the same)
+s1: build exit 0 2026-12-25T02:59:59Z
+s1 bootlift end 2026-12-25T03:06:01Z
