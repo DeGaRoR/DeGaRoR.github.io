@@ -1,1 +1,1 @@
-RUNNING ws641-1: queued at 10:41 UTC behind ws640-1 (its step 1 runs two page processes at once, so it runs alone); about 1-1.5 h after the job ahead
+RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
