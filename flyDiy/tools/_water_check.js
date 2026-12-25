@@ -372,6 +372,18 @@ console.log('\n3. THE LAWS');
           && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
           'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
       }
+      // MIR-MASK (re-cut 25 Dec on the cull; Perf Lead's 7182abf9be of 15 Dec never landed): a DISTANCE rule in the cull's visit, after the cut's - the houses'
+      // wall sets, guard rails, power lines and the prop library past maskSmall, the forest's impostor cards past maskFar, by the material's owner; never terrain,
+      // runways, aircraft, lots, cover, grass or water. ?mirmask=1 / =0
+      { const M = W.mirror, cu = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
+        const RS = (/MASK_SMALL = (\/\^[^\n]*?\/), MASK_FAR = (\/\^[^\n]*?\/);/.exec(w) || []), MS = RS[1] ? eval(RS[1]) : null, MF = RS[2] ? eval(RS[2]) : null;
+        const small = ['town / houses / walls', 'town / houses / kit walls', 'town / houses / texture-array walls', 'town / guard rails / rail', 'town / power lines / cable', 'props / prop library / baked record', 'props / prop library / texture array'];
+        const never = ['terrain / patches', 'premises / runway', 'craft / skin', 'cover / ring', 'grass / field', 'water / lakes', 'forest / impostors / shadow depth', 'forest / rungs'];
+        verdict(M.mask === false && M.maskSmall === 600 && M.maskFar === 1500 && !!MS && !!MF && small.every(n => MS.test(n)) && MF.test('forest / impostors / cards')
+          && !never.some(n => MS.test(n) || MF.test(n)) && /\{ const c = \(\/\[\?&\]mirmask=\(\[01\]\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; if \(c != null\) MIR\.mask = c === '1'; \}/.test(w)
+          && /mask: maskKind\(o\), cut: MIR_CUT\.test/.test(cu) && cu.indexOf('if (MIR.cut && K.cut) return out(o, 4);') < cu.indexOf('if (MIR.mask && K.mask)')
+          && /if \(dx \* dx \+ dz \* dz > \(D \+ r\) \* \(D \+ r\)\) \{ MIR\.maskN\+\+; return out\(o, 3\); \}/.test(cu),
+          'mirror mask: off by default (?mirmask=1 on); the houses\' walls, guard rails, power lines and the prop library past 600 m, the forest\'s impostor cards past 1500 m, whole spheres, after the cut; terrain, runways, aircraft, cover, grass and water never named'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;

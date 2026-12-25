@@ -1292,6 +1292,11 @@ const WATER = (() => {
     // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
     // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
+    // MIR-MASK (re-cut 25 Dec on the cull; Perf Lead's of 15 Dec, 7182abf9be, never landed - A0's branch sweep): a DISTANCE rule for what the size test cannot
+    // reach - the houses' wall sets (merged per chunk: their sphere is too big for cutPx), guard rails, power lines, the prop library past maskSmall m, and the
+    // forest's impostor chunks past maskFar m, out of the capture by the layers mask like the rest. Never named: terrain, runways, aircraft, lots, cover,
+    // grass, water. ?mirmask=1 on / =0 off; maskN: the last capture's count
+    mask: false, maskSmall: 600, maskFar: 1500, maskN: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1309,7 +1314,8 @@ const WATER = (() => {
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
-    { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
+    { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }
+    { const c = (/[?&]mirmask=([01])(?:&|$)/.exec(S) || [])[1]; if (c != null) MIR.mask = c === '1'; }   // MIR-MASK's switch   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -1848,6 +1854,10 @@ const WATER = (() => {
   //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
   //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
   // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
+  // MIR-MASK's kinds, by the material's owner (program_id's progOwner, the census's word): 1 = a small built thing (maskSmall), 2 = the forest's impostors (maskFar)
+  const MASK_SMALL = /^(town \/ (houses \/ (walls|kit walls|texture-array walls)|guard rails|power lines)|props \/ prop library \/)/, MASK_FAR = /^forest \/ impostors \/ cards/;
+  const maskKind = o => { const m = Array.isArray(o.material) ? o.material[0] : o.material, p = m && m.userData ? m.userData.progOwner : null, w = Array.isArray(p) ? p[0] : p;
+    return typeof w !== 'string' ? 0 : MASK_SMALL.test(w) ? 1 : MASK_FAR.test(w) ? 2 : 0; };
   const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
   // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
   // (all: an array that takes each lake's own rectangle - PER LAKE, below)
@@ -1875,7 +1885,7 @@ const WATER = (() => {
     return { R: wide(R), all: all && all.length && all.length <= 8 ? all.map(wide) : null };
   }
   function mirrorCull(scene, camera, mc, waterY, G, h, RB) {
-    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; CULLED.length = 0;
+    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; MIR.maskN = 0; CULLED.length = 0;
     if (!RB) RB = mirrorRect(camera, waterY, G); const R = RB.R; let L = null;
     if (R) {
       const A = mc.projectionMatrix.elements, B = mc.matrixWorldInverse.elements, at = (r, c) => A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
@@ -1893,9 +1903,13 @@ const WATER = (() => {
     // regexes kept per mesh (MIR_KIND, again when the name changes) and no Math.hypot: the culled set is unchanged)
     const visit = o => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
       if (!o.isMesh || !o.layers.mask) return; N[0]++;
-      let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
+      let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), mask: maskKind(o), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
+      if (MIR.mask && K.mask) { const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere);   // (MIR-MASK: the whole sphere past its distance)
+        if (s) { const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14], D = K.mask === 2 ? MIR.maskFar : MIR.maskSmall;
+          const r = s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[8] * e[8] + e[9] * e[9] + e[10] * e[10])), dx = x - cx, dz = z - cz;
+          if (dx * dx + dz * dz > (D + r) * (D + r)) { MIR.maskN++; return out(o, 3); } } }
       const own = CRAFT && CRAFT.has(o); if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
       const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
