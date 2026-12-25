@@ -116,8 +116,19 @@ else (async () => {
   const snap = () => run('(() => { window.__DCP = JSON.stringify(CAGE_UI.P); return 1; })()');
   const restore = () => run('(() => { const P = CAGE_UI.P, S = JSON.parse(window.__DCP); for (const k of Object.keys(P)) if (!(k in S)) delete P[k]; Object.assign(P, S); CAGE_UI.syncSliders(); return 1; })()');
   // one walk (the header's): put back, the mode, a plain build, the drag to v, the release; the scene and the spec
+  // (ci input ws404-diag-1, not for merging: DERIVED_DIAG=1 records every aeroSetDecals of the release - the list, the scene's
+  // box and each top-level child's box at that moment - and prints where the two modes part)
+  const DIAG = process.env.DERIVED_DIAG === '1';
+  const DGI = `(() => { const A = window.AEROSKIN; if (!A || A.__dg) return 0; A.__dg = 1; const f = A.aeroSetDecals; window.__DG = [];
+    const bx = o => { const q = new THREE.Box3().setFromObject(o); return q.isEmpty() ? 'empty' : [q.min.x, q.min.y, q.min.z, q.max.x, q.max.y, q.max.z].map(x => x.toFixed(4)).join(','); };
+    A.aeroSetDecals = function (T, list) { try { const S = window.CAGE_UI_SCENE; const ch = window.CAGE_CHAIN;
+      window.__DG.push({ list: (list || []).map(d => [d.page, +(+d.sL || 0).toFixed(5), +(+d.sC || 0).toFixed(5), +(+d.w || 0).toFixed(4), +(+d.h || 0).toFixed(4), d.id || d.kind || d.name || '']),
+        box: S ? bx(S) : 'no scene', kids: S ? S.children.map((o, i) => i + ' ' + (o.name || o.type) + ' ' + bx(o)) : [], crewSeq: ch && ch.layers ? (Array.from(ch.layers).find(l => l.name === 'crew') || {}).seq : null }); }
+      catch (e) { window.__DG.push({ err: String(e && e.message || e) }); }
+      return f.apply(this, arguments); }; return 1; })()`;
   const walk = async (k, v, off) => {
     const Ev = W.Event, PE = W.PointerEvent || W.Event;
+    if (DIAG) run(DGI);
     restore();
     CH.derivedOff = !!off;
     U.build();
@@ -133,12 +144,14 @@ else (async () => {
       await P.until(() => false, 30);
     }
     U.dragSettleMs = 350;
+    if (DIAG) run('(() => { window.__DG = []; return 1; })()');
     el.dispatchEvent(new Ev('change')); W.dispatchEvent(new PE('pointerup'));
     if (U.releaseFlush) U.releaseFlush();
     await P.until(() => false, SETTLE);
     // (the beacon's rotor turns on the page's clock, and the clock moves with the work done: at rest for the picture)
     run('(() => { const S = window.CAGE_SCENE; if (S) S.traverse(o => { if (/^liRotor/.test(o.name || "")) { o.rotation.set(0, 0, 0); o.updateMatrix(); o.updateMatrixWorld(true); } }); return 1; })()');
-    const out = { h: hash(), fp: JSON.parse(run(FP)), crew, ticks, x: +el.value, rel: U.release && U.release.last ? (U.release.last.whole ? 'whole (' + U.release.last.whole + ')' : 'planned') : '?' };
+    const dg = DIAG ? JSON.parse(run('JSON.stringify(window.__DG || [])')) : null;
+    const out = { dg, h: hash(), fp: JSON.parse(run(FP)), crew, ticks, x: +el.value, rel: U.release && U.release.last ? (U.release.last.whole ? 'whole (' + U.release.last.whole + ')' : 'planned') : '?' };
     CH.derivedOff = false;
     return out;
   };
@@ -235,6 +248,15 @@ else (async () => {
           walks++; if (dk.includes(k)) { dwalks++; if (B.crew > A.crew) { moded++; saved += B.crew - A.crew; } }
           log('   ' + k.padEnd(10) + ' -> ' + String(+A.x.toFixed(4)).padEnd(8) + ' objects ' + A.fp.out.length + '/' + B.fp.out.length + '  ' + (same ? 'same' : 'DIFFER ' + diffs.length + (specBad ? ' + spec ' + A.h + ' vs ' + B.h : '')) +
             (noise ? '  (noise ' + noise + ')' : '') + (specNoise ? '  (spec noise)' : '') + '  crew runs in the ticks: on ' + A.crew + '/' + A.ticks + ', off ' + B.crew + '/' + B.ticks + '  release: on ' + A.rel + ', off ' + B.rel);
+          if (DIAG && A.dg && B.dg) {
+            log('     DIAG aeroSetDecals calls in the release: on ' + A.dg.length + ', off ' + B.dg.length);
+            for (let j = 0; j < Math.max(A.dg.length, B.dg.length); j++) { const a = A.dg[j] || {}, b = B.dg[j] || {};
+              log('     DIAG call ' + j + ': crew seq on ' + a.crewSeq + ' off ' + b.crewSeq + '; scene box on ' + a.box + ' | off ' + b.box + (a.err || b.err ? ' ERR ' + a.err + ' / ' + b.err : ''));
+              const la = a.list || [], lb = b.list || [];
+              for (let q = 0; q < Math.max(la.length, lb.length); q++) if (JSON.stringify(la[q]) !== JSON.stringify(lb[q])) log('       decal ' + q + ': on ' + JSON.stringify(la[q]) + '  off ' + JSON.stringify(lb[q]));
+              const ka = a.kids || [], kb = b.kids || [];
+              for (let q = 0; q < Math.max(ka.length, kb.length); q++) if (ka[q] !== kb[q]) log('       child ' + q + ': on ' + ka[q] + '  |  off ' + kb[q]); }
+          }
           for (const i of diffs.slice(0, 3)) { const a = A.fp.out[i] || '(none)', b = B.fp.out[i] || '(none)'; let c = 0; while (c < a.length && a[c] === b[c]) c++;
             log('     @' + i + ' on:  ' + a.slice(0, 50) + ' ..@' + c + ': ' + a.slice(Math.max(0, c - 60), c + 120) + '\n       off: ' + b.slice(0, 50) + ' ..@' + c + ': ' + b.slice(Math.max(0, c - 60), c + 120)); }
         }
