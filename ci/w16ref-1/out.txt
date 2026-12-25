@@ -1,0 +1,161 @@
+w16ref-1 (* World · rocks & ground) — tree 9d00e2401dd911fd037f9b8b0b518a75f5fc602c (claude/terrainmatch-green-1); nproc 4; attempt 3 start 2026-12-25T22:28:50Z; edits made with node (split/join on the exact text, LF kept)
+NOTE on (2): sent as node -e "...". Under node -e, process.argv = [node] (no script entry), so the pushed '--none' is argv[1], and ground_drawn.js reads argv.slice(2): it never saw --none and ran its whole battery (lattice + stands + taxi).
+  Attempt 1 (out_attempt1.txt): V0 (1) 21:23:49Z-21:25:19Z exit 0; V0 (2) ran the whole battery 21:25:19Z-21:59:50Z (34.5 min), exit 0, and did print: tris strip:w16 78720 strip:w2 1506960 strip:w7 469732 all strips 10645254
+    Va (1) 21:59:54Z-22:02:13Z exit 0; Va (2) started 22:02:13Z and was cut at ~22:23Z by my 1 h background limit, with no tris line: NO VERDICT for attempt 1 Va (2). Vb and Vc were not reached.
+    The (1) lines of attempt 1 (V0, then Va):
+      w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+      w16 strip                n    347  p50    0.5  p95     3.0  worst      6.8 at -631, -17265 on strip:grass   strip:grass 347
+  Attempt 2 (body in a scratch file wrapped in path.resolve; out_attempt2_stopped.txt) was stopped by me during Va to match WORKER-4's ask exactly; its lines are not used.
+  Attempt 3 (below): the body unchanged, in tris.js at the worktree's repo root (untracked, never committed there), run from the root as: timeout 900 node tris.js
+tris.js:
+process.argv.push('--none');const G=require('./flyDiy/tools/ground_drawn.js');const t=n=>{const M=G.MESHES.find(m=>m.name===n);return M?M.idx.length/3:0};let s=0;for(const M of G.MESHES)if(/^strip:/.test(M.name))s+=M.idx.length/3;console.log('tris strip:w16',t('strip:w16'),'strip:w2',t('strip:w2'),'strip:w7',t('strip:w7'),'all strips',s)
+
+pavement.js lines 628-629 BEFORE (V0):
+      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMin);
+      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
+  Attempt 1 (out_attempt1.txt): V0 (1) 21:23:49Z-21:25:19Z exit 0; V0 (2) ran the whole battery 21:25:19Z-21:59:50Z (34.5 min), exit 0, and did print: tris strip:w16 78720 strip:w2 1506960 strip:w7 469732 all strips 10645254
+    Va (1) 21:59:54Z-22:02:13Z exit 0; Va (2) started 22:02:13Z and was cut at ~22:23Z by my 1 h background limit, with no tris line: NO VERDICT for attempt 1 Va (2). Vb and Vc were not reached.
+    The (1) lines of attempt 1 (V0, then Va):
+      w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+      w16 strip                n    347  p50    0.5  p95     3.0  worst      6.8 at -631, -17265 on strip:grass   strip:grass 347
+================ V0 ================
+HEAD 9d00e2401dd911fd037f9b8b0b518a75f5fc602c MATCH
+--- git diff --stat (src)
+--- git diff (src)
+$ node flyDiy/tools/build.js  (output in build log, not pushed) exit 0 | 2026-12-25T22:29:18Z -> 2026-12-25T22:29:22Z
+$ node flyDiy/tools/terrain_match.js --preset gamer --site "w16 strip" --nowheels --brief
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+  w16 strip rim            n    536  p50   24.8  p95    56.5  worst     62.4 at -577.7, -17159.8 on strip:grass rim   strip:grass rim 429, tier (patch) 107   | off 180 creased / stepped points: p95 56.5, worst 61.9 at -580.4,-17166.3 on strip:grass rim
+TERRAIN MATCH gamer: 0 of 1 sites within 10 mm (p95 and worst); over: w16 strip -15
+(exit 0 | 2026-12-25T22:29:22Z -> 2026-12-25T22:30:50Z)
+$ timeout 900 node tris.js  (repo root; the node -e body unchanged, in a file: see the head note)
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 232 pavement meshes, 4991 patch chunks
+tris strip:w16 78720 strip:w2 1506960 strip:w7 469732 all strips 10645254
+(exit 0 | 2026-12-25T22:30:50Z -> 2026-12-25T22:32:24Z)
+
+================ Va ================
+HEAD 9d00e2401dd911fd037f9b8b0b518a75f5fc602c MATCH
+edited flyDiy/src/core/26b_strip_micro.js
+--- git diff --stat (src)
+ flyDiy/src/core/26b_strip_micro.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- git diff (src)
+diff --git a/flyDiy/src/core/26b_strip_micro.js b/flyDiy/src/core/26b_strip_micro.js
+index a4556081..33e74e77 100644
+--- a/flyDiy/src/core/26b_strip_micro.js
++++ b/flyDiy/src/core/26b_strip_micro.js
+@@ -366,7 +366,7 @@ const STRIP_MICRO = (() => {
+   // the drawn ribbon's finest rows (pavement.js refineAxis): 0.3 m along (the lumps' 1.8 m), 5 cm across (a rut's wall: 8 cm drew the
+   // walls 2 cm off the wheels' ground, p99 20 mm on w7 at chaos 0.8; 5 cm halves the spans to 4.7 cm there, p99 8 mm, 283 k vertices
+   // on that 1020 m strip against 196 k, +0.3 s to build it - the cost named, a strip with chaos only)
+-  const REFINE_MIN = 0.3, REFINE_MIN_V = 0.05;
++  const REFINE_MIN = 0.15, REFINE_MIN_V = 0.05;
+   // a stone's body over the ground, x its R (1.1 R tall, a third buried: 0.733); stoneAt(x, z): the published strips' (the viewer's)
+   const STONE_H = 1.1 * (1 - 1 / 3);
+   const BAND_V = 3.0, BAND_H = 0.06;   // the Pilot 10 Nov (L37a, smooth w3): the lowest rolling prop clearance 0.118 m, the C172's braking nose dip on the centreline, less 5 cm; BAND_V the C172's half track 1.15 m + 1.5
+$ node flyDiy/tools/build.js  (output in build log, not pushed) exit 0 | 2026-12-25T22:32:24Z -> 2026-12-25T22:32:28Z
+$ node flyDiy/tools/terrain_match.js --preset gamer --site "w16 strip" --nowheels --brief
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w16 strip                n    347  p50    0.5  p95     3.0  worst      6.8 at -631, -17265 on strip:grass   strip:grass 347
+  w16 strip rim            n    536  p50   24.8  p95    56.2  worst     62.4 at -577.7, -17159.8 on strip:grass rim   strip:grass rim 429, tier (patch) 107   | off 180 creased / stepped points: p95 56.2, worst 61.9 at -580.4,-17166.3 on strip:grass rim
+TERRAIN MATCH gamer: 1 of 1 sites within 10 mm (p95 and worst)
+(exit 0 | 2026-12-25T22:32:28Z -> 2026-12-25T22:34:35Z)
+$ timeout 900 node tris.js  (repo root; the node -e body unchanged, in a file: see the head note)
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 232 pavement meshes, 4991 patch chunks
+tris strip:w16 152928 strip:w2 2560804 strip:w7 892652 all strips 18690446
+(exit 0 | 2026-12-25T22:34:35Z -> 2026-12-25T22:37:14Z)
+
+================ Vb ================
+HEAD 9d00e2401dd911fd037f9b8b0b518a75f5fc602c MATCH
+edited flyDiy/src/viewer/pavement.js
+edited flyDiy/src/viewer/pavement.js
+--- git diff --stat (src)
+ flyDiy/src/viewer/pavement.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+--- git diff (src)
+diff --git a/flyDiy/src/viewer/pavement.js b/flyDiy/src/viewer/pavement.js
+index 1f2e439c..552c1813 100644
+--- a/flyDiy/src/viewer/pavement.js
++++ b/flyDiy/src/viewer/pavement.js
+@@ -625,8 +625,8 @@ const PAVEMENT = (() => {
+     if (o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null && o.refine !== false) {   // G2115: the rows where the ground curves
+       const H = memo2((u, v) => { const w = F.toWorld(u, v); return o.heightAt(w[0], w[1]); }), Hv = (v, u) => H(u, v);
+       // (DIRT-STRIP) a bumpy strip (o.refineMin, render_world: STRIP_MICRO.has) earns rows down to its bumps' scale
+-      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMin);
+-      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
++      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMin);
++      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
+       if (o.reuseRefine !== undefined ? o.reuseRefine : REFINE.reuseHeight) refinedHeight = H;
+     }
+     const nV = V.length, nU = U.length, n = nU * nV;
+$ node flyDiy/tools/build.js  (output in build log, not pushed) exit 0 | 2026-12-25T22:37:14Z -> 2026-12-25T22:37:18Z
+$ node flyDiy/tools/terrain_match.js --preset gamer --site "w16 strip" --nowheels --brief
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+  w16 strip rim            n    536  p50   24.8  p95    59.5  worst     62.6 at -652.3, -17306.5 on strip:grass rim   strip:grass rim 429, tier (patch) 107   | off 180 creased / stepped points: p95 59.7, worst 62.6 at -652.3,-17306.5 on strip:grass rim
+TERRAIN MATCH gamer: 0 of 1 sites within 10 mm (p95 and worst); over: w16 strip -15
+(exit 0 | 2026-12-25T22:37:18Z -> 2026-12-25T22:38:58Z)
+$ timeout 900 node tris.js  (repo root; the node -e body unchanged, in a file: see the head note)
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 232 pavement meshes, 4991 patch chunks
+tris strip:w16 81312 strip:w2 1660614 strip:w7 481360 all strips 13501996
+(exit 0 | 2026-12-25T22:38:58Z -> 2026-12-25T22:40:44Z)
+
+================ Vc ================
+HEAD 9d00e2401dd911fd037f9b8b0b518a75f5fc602c MATCH
+edited flyDiy/src/core/26b_strip_micro.js
+edited flyDiy/src/viewer/pavement.js
+edited flyDiy/src/viewer/pavement.js
+--- git diff --stat (src)
+ flyDiy/src/core/26b_strip_micro.js | 2 +-
+ flyDiy/src/viewer/pavement.js      | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+--- git diff (src)
+diff --git a/flyDiy/src/core/26b_strip_micro.js b/flyDiy/src/core/26b_strip_micro.js
+index a4556081..33e74e77 100644
+--- a/flyDiy/src/core/26b_strip_micro.js
++++ b/flyDiy/src/core/26b_strip_micro.js
+@@ -366,7 +366,7 @@ const STRIP_MICRO = (() => {
+   // the drawn ribbon's finest rows (pavement.js refineAxis): 0.3 m along (the lumps' 1.8 m), 5 cm across (a rut's wall: 8 cm drew the
+   // walls 2 cm off the wheels' ground, p99 20 mm on w7 at chaos 0.8; 5 cm halves the spans to 4.7 cm there, p99 8 mm, 283 k vertices
+   // on that 1020 m strip against 196 k, +0.3 s to build it - the cost named, a strip with chaos only)
+-  const REFINE_MIN = 0.3, REFINE_MIN_V = 0.05;
++  const REFINE_MIN = 0.15, REFINE_MIN_V = 0.05;
+   // a stone's body over the ground, x its R (1.1 R tall, a third buried: 0.733); stoneAt(x, z): the published strips' (the viewer's)
+   const STONE_H = 1.1 * (1 - 1 / 3);
+   const BAND_V = 3.0, BAND_H = 0.06;   // the Pilot 10 Nov (L37a, smooth w3): the lowest rolling prop clearance 0.118 m, the C172's braking nose dip on the centreline, less 5 cm; BAND_V the C172's half track 1.15 m + 1.5
+diff --git a/flyDiy/src/viewer/pavement.js b/flyDiy/src/viewer/pavement.js
+index 1f2e439c..552c1813 100644
+--- a/flyDiy/src/viewer/pavement.js
++++ b/flyDiy/src/viewer/pavement.js
+@@ -625,8 +625,8 @@ const PAVEMENT = (() => {
+     if (o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null && o.refine !== false) {   // G2115: the rows where the ground curves
+       const H = memo2((u, v) => { const w = F.toWorld(u, v); return o.heightAt(w[0], w[1]); }), Hv = (v, u) => H(u, v);
+       // (DIRT-STRIP) a bumpy strip (o.refineMin, render_world: STRIP_MICRO.has) earns rows down to its bumps' scale
+-      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMin);
+-      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
++      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMin);
++      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
+       if (o.reuseRefine !== undefined ? o.reuseRefine : REFINE.reuseHeight) refinedHeight = H;
+     }
+     const nV = V.length, nU = U.length, n = nU * nV;
+$ node flyDiy/tools/build.js  (output in build log, not pushed) exit 0 | 2026-12-25T22:40:44Z -> 2026-12-25T22:40:48Z
+$ node flyDiy/tools/terrain_match.js --preset gamer --site "w16 strip" --nowheels --brief
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w16 strip                n    347  p50    0.5  p95     3.0  worst      6.8 at -631, -17265 on strip:grass   strip:grass 347
+  w16 strip rim            n    536  p50   24.8  p95    59.2  worst     62.4 at -652.3, -17306.5 on strip:grass rim   strip:grass rim 428, tier (patch) 108   | off 180 creased / stepped points: p95 59.7, worst 62.4 at -652.3,-17306.5 on strip:grass rim
+TERRAIN MATCH gamer: 1 of 1 sites within 10 mm (p95 and worst)
+(exit 0 | 2026-12-25T22:40:48Z -> 2026-12-25T22:43:19Z)
+$ timeout 900 node tris.js  (repo root; the node -e body unchanged, in a file: see the head note)
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 232 pavement meshes, 4991 patch chunks
+tris strip:w16 161840 strip:w2 3037500 strip:w7 959552 all strips 24620982
+(exit 0 | 2026-12-25T22:43:19Z -> 2026-12-25T22:46:20Z)
+
+pavement.js lines 628-629 AFTER (Vb, Vc), from the Vb diff above:
+      U = refineAxis(U, V, H, (u, v) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMin);
+      V = refineAxis(V, U, Hv, (v, u) => sdBox(u, v, halfL, halfW, len) >= 0, o.refineMin ? 0.0025 : 0, o.refineMinV || o.refineMin);   // (DIRT-STRIP: finer across - a rut's wall)
+end 2026-12-25T22:46:39Z; no 900 s cap was hit.

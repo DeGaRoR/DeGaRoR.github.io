@@ -1,1 +1,2 @@
-RUNNING w16ref-1 on WORKER-4 helper 27 since 2026-12-25T21:23:34Z
+DONE w16ref-1: w16 strip p95/worst V0 7.1/-14.6, Va 3.0/6.8, Vb 7.1/-14.6, Vc 3.0/6.8; tris strip:w16 V0 78720, Va 152928, Vb 81312, Vc 161840; all strips 10645254 / 18690446 / 13501996 / 24620982
+(see out.txt)
