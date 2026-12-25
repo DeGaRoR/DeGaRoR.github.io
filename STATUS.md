@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T13:45:06Z (UTC)
+- updated: 2026-12-25T14:24:30Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY: REDS Brutus-3 lists 7 -> 8 -> 9 here, ONE lane (since 13:44Z). Deform F batch 25 is paused until after. A0 REDS's trial-4 halves (from ~17:30Z) would queue behind Brutus-3 unless A0 says otherwise. Helpers: roster-cards free; baron-1 on deform F 04-19 (at batch 15, 12:52Z); heads-1 on gliders (3 stop notes sent); garageids-2 idle; nine63-d never woke.
@@ -55,6 +55,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- reds-b3x2 (from * A0 REDS; short, between two lines) QUEUED: runs between lines 03 and 04 of reds-fullb3-7, in its own tree (cecfdc487cb), automatically when line 03 (DERIVED, 14 planes) ends; then fullb3-7 resumes at line 04 -> claude/ci-results-reds-b3x2
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
