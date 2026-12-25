@@ -1,4 +1,4 @@
-RUNNING (partial, 2026-12-25T02:36:37Z) - steps run one at a time
+RUNNING (partial, 2026-12-25T02:38:02Z) - steps run one at a time
 JOB planes-stabtype-g3 (from * Planes via WORKER-9; replaces g1/g2, never run), run by WORKER-9's helper.
 P = claude/planes-stabtype-1 8f3bbfa53bfe353b78a7318e09e795ecda60b0b1 (build 06558d761534); B = claude/a0-brutus-3 at the asked 1540cf487b37dde5f868c53bbe738e30af601c21 (build 0ad05774c26b; the branch head has since moved to 88fda5ec4, not used). Fresh detached worktrees, HEAD checked, built there only (never committed); P then B; nproc 4, node v22.24.0.
 CARDS, PHONETAP = SKIPPED-BROWSER; SHEETWORKER = SKIPPED-TIMING (line 441 waits up to 20 s of real time). GARAGEBUGS runs as --only=node. The 15 run gates and config_matrix.js checked node (gate file + the tools it spawns).
@@ -7,10 +7,12 @@ P's first step started while the last ARCHETYPES shard of planes-cruci-g1 was st
 P step s_P_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGN,NEWPLANE,TECH,ENGCONFIG,MONOWHEEL,STOL,JOIN,GEOPARITY,GARAGEBUGS,RETRACT,CANDIDATES,STORAGE,STORY,COMMITHYGIENE (from sP/flyDiy)
     2026-12-25T02:15:56Z -> 2026-12-25T02:36:23Z exit 1
 P step s_P_2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=NACLAG (from sP/flyDiy)
-    2026-12-25T02:36:23Z -> running exit 
-P step s_P_3: pending
+    2026-12-25T02:36:23Z -> 2026-12-25T02:37:42Z exit 0
+P step s_P_3: node tools/config_matrix.js (from sP/flyDiy)
+    2026-12-25T02:37:42Z -> 2026-12-25T02:37:45Z exit 0
 
-B step s_B_1: pending
+B step s_B_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGN,NEWPLANE,TECH,ENGCONFIG,MONOWHEEL,STOL,JOIN,GEOPARITY,GARAGEBUGS,RETRACT,CANDIDATES,STORAGE,STORY,COMMITHYGIENE (from sB/flyDiy)
+    2026-12-25T02:37:45Z -> running exit 
 B step s_B_2: pending
 B step s_B_3: pending
 
@@ -29,7 +31,7 @@ CANDIDATES     | PASS                                         | pending/not in l
 STORAGE        | PASS                                         | pending/not in log                          
 STORY          | PASS                                         | pending/not in log                          
 COMMITHYGIENE  | PASS                                         | pending/not in log                          
-NACLAG         | pending/not in log                           | pending/not in log                          
+NACLAG         | PASS                                         | pending/not in log                          
 CARDS          | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 SHEETWORKER    | SKIPPED-TIMING                               | SKIPPED-TIMING                              
