@@ -2,3 +2,6 @@
 13:59:07 P2 build exit 0
 13:59:07 box free (labw7-1 D ended): P2 start
 14:02:57 P2 b_lens exit 1 230 s
+14:03:00 P1 tree HEAD 6355db2594096a84e2a0c364fa643830b83b9b69
+14:03:04 P1 build exit 0
+14:23:02 P1 rr2_instant exit 0 1198 s
