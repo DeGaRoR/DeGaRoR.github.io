@@ -1,0 +1,4 @@
+job hblb-1 (from * World for A0 via REDS; WORKER-8, own container, no helper): run alone in the gap between reds-fullb3-4 lines 4 and 5
+A = world/hitbox-lb dd211dead49d14277b3bbd326ece1fcc005c2faf; B = claude/a0-brutus-3 cecfdc487cbd421cccc9f9b6a0acfb2d1ede2784
+start 2026-12-25T15:18:18Z; nproc 4; node v22.24.0
+cmd per side (from flyDiy/): node tools/build.js; timeout 3600 node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY,HITBOX,COMMITHYGIENE
