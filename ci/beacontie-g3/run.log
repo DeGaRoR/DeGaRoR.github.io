@@ -29,3 +29,11 @@ same   list:116 Boat lab: Pylon tractor  (builds/boatlab/pylonTractor.json)  sli
 same   list:117 Boat lab: Twin on the hull  (builds/boatlab/be103.json)  slices 3  lamps 35  444 s
 same   list:118 Boat lab: Tandem pylon push-pull  (builds/boatlab/tandem.json)  slices 3  lamps 35  398 s
 same   list:119 Boat lab: Rod boat  (builds/boatlab/rodBoat.json)  slices 3  lamps 35  402 s
+same   list:120 Boat lab: Two-step hull  (builds/boatlab/twoStep.json)  slices 3  lamps 35  456 s
+same   list:121 Boat lab: Four bare engines  (builds/boatlab/fourBare.json)  slices 3  lamps 35  419 s
+same   list:122 Boat lab: Twin-boom pusher  (builds/boatlab/pushAft.json)  slices 6  lamps 37  331 s
+same   list:123 Dart 20  (builds/player/blue_plane_2026-12-20.json)  slices 6  lamps 25  324 s
+same   list:124 Dart 40  (builds/player/blue_plane_4_2026-12-20.json)  slices 6  lamps 29  338 s
+same   list:125 The Bee  (builds/player/the_bee_2026-12-21.json)  slices 3  lamps 23  309 s
+same   list:126 Baron  (builds/player/baron_2026-12-20.json)  slices 3  lamps 43  323 s
+TIEFLEET: 0 card(s) moved, 0 failed
