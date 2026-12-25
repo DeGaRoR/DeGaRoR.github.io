@@ -15,12 +15,12 @@ WEIGHT PASS
 MATLIB PASS
 ENGDRAWN PASS
 DMGSCAR FAIL | FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 20.7 m2 of hull) inside the grass's cull (82.7 m2, its 4 hull(s) with it) - 2142 points, 1 out: -116.83,-0.58 (+1 more FAIL rows in G5.log)
-GFX (not run yet)
-ATMO (not run yet)
-GLLOSS (not run yet)
-PHONEFX (not run yet)
-DMGPAGEW (not run yet)
-DMGOCCUPANT (not run yet)
+GFX PASS
+ATMO PASS
+GLLOSS PASS
+PHONEFX PASS
+DMGPAGEW PASS
+DMGOCCUPANT PASS
 EDBUGS (not run yet)
 BUGPILL (not run yet)
 SKINMAT (not run yet)
@@ -70,7 +70,7 @@ SNAPSAME SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, th
 LOOKS SKIPPED SKIPPED-TIMING (tools/_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 GAMEPREM SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, the replacing list: on physics-trial-4 these gates are void and run on trial-4b instead)
 
-totals: PASS 14 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 / not run yet 39 of 70
+totals: PASS 20 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 / not run yet 33 of 70
 
 == every FAIL / NO VERDICT row, word for word:
 --- NODUMMY: FAIL
