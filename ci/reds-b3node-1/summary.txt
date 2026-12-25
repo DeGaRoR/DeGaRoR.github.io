@@ -1,0 +1,1 @@
+QUEUED reds-b3node-1 (* A0 REDS) on WORKER-4 since 17:21Z: next, right after reds-fullb3-3 (now on its line 9 of 9, OPENORDER). HARD STOP at 20:00Z (then WORKER-4 is Pilot's helper's). Ref d99873f0c9 checked present.
