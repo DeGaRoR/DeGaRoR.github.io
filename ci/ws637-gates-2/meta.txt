@@ -1,0 +1,7 @@
+ref: claude/perf-ws637-1
+sha: 1b152811dfd4def5a2c2e9dd2bfe9c8ddd3b2bec
+cmd: node flyDiy/tools/run_gates.js --only=CLOUD --jobs=1 > gates.out 2>&1
+start: 2026-12-25T09:52:25Z
+end: 2026-12-25T10:12:52Z
+node: v22.24.0
+build: run_gates built locally (no --no-build), not committed
