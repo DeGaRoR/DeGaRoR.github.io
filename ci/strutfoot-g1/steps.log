@@ -1,0 +1,10 @@
+build_R start 04:29:22
+build_R exit 0 wall 3 s end 04:29:25
+gates_R start 04:29:25
+gates_R exit 1 wall 558 s end 04:38:43
+probe_R start 04:38:43
+probe_R exit 0 wall 66 s end 04:39:49
+build_M start 04:40:01
+build_M exit 0 wall 2 s end 04:40:03
+probe_M start 04:40:03
+probe_M exit 0 wall 71 s end 04:41:14

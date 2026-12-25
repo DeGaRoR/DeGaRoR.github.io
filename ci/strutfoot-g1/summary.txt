@@ -1,1 +1,61 @@
-RUNNING strutfoot-g1 (helper 2, 04:29Z): R 87d39a4b2e993010cbda64a333ea9a0c803a4c8b and step 2 (R + M 88761dc5ad6603124e130cdbaa07d5c7babbafe1) one at a time; B waits for WORKER-3
+RUNNING strutfoot-g1 (helper 2, 04:41Z): R and step 2 done; B waits for WORKER-3's SHA
+
+== R = 87d39a4b2e993010cbda64a333ea9a0c803a4c8b (claude/ci-input-strutfoot-g1), HEAD checked, fresh detached worktree; build_R exit 0
+-- gates_R (node tools/run_gates.js --only=GEOPARITY,JOINPARITY,STORAGE,SAVE,PARTS,MASS,PILLAR,STRUT,STRUTOPT,WINGFLEX,GARAGEBUGS,COMMITHYGIENE --jobs=2 --verbose; no --no-build), runner exit 1; the runner asked for no --jobs=1 rerun
+GATE MASS: PASS
+GATE GARAGEBUGS: PASS
+GATE PILLAR: PASS
+GATE COMMITHYGIENE: PASS
+GATE GEOPARITY: PASS
+GATE JOINPARITY: PASS
+GATE SAVE: PASS
+GATE PARTS: PASS
+GATE STRUT: PASS
+GATE STRUTOPT: PASS
+GATE STORAGE: PASS
+GATE WINGFLEX: FAIL (1)
+-- red rows (word for word):
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+WINGFLEX  FAIL   544.7 s
+BATTERY: FAIL — never deliver red.
+-- (not a red row: JOINPARITY's notice "the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means ..." ; JOINPARITY PASS)
+-- WINGFLEX: its red is ONLY "arch chinook: 1 g - park 1.12 % ..." (the one FAIL row, marked [NEW] by the gate itself); no other row
+-- summary table:
+──────── summary ────────
+MASS      PASS     7.3 s
+GARAGEBUGS PASS    79.8 s
+PILLAR    PASS   193.0 s
+COMMITHYGIENE PASS     1.0 s
+GEOPARITY PASS    54.3 s
+JOINPARITY PASS   199.9 s
+SAVE      PASS     1.2 s
+PARTS     PASS    10.4 s
+STRUT     PASS     4.2 s
+STRUTOPT  PASS     9.1 s
+STORAGE   PASS     2.2 s
+WINGFLEX  FAIL   544.7 s
+total           1107.1 s
+wall             555.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+== step 2: probe2 on R (label br) and on M = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (label ba, probe2.js and Twin_Otter_v2.json from R's tree), HEAD checked; build_M exit 0; out dir = scratchpad ps/ (not /tmp/ps)
+card                     cmp      probe def/sh (br = ba)      sha256 def_br = def_ba
+cessna172r_2026-11-08    SAME     br "def":"523f27705176","sh":"a5a19b7df2f7" | ba "def":"523f27705176","sh":"a5a19b7df2f7"   br f7a58045f74d4aedd5193089264ca150650d657743ea581272acd4cbea5f3905 ba f7a58045f74d4aedd5193089264ca150650d657743ea581272acd4cbea5f3905
+cessna_stol_2026-12-07   SAME     br "def":"4a5fc30278c7","sh":"c472d9fb44eb" | ba "def":"4a5fc30278c7","sh":"c472d9fb44eb"   br cce4b4105b949e2d2806f34074d49aa96916290d3667be077551ddf49ea3e71b ba cce4b4105b949e2d2806f34074d49aa96916290d3667be077551ddf49ea3e71b
+lazair_2026-12-04        SAME     br "def":"39f215785e6f","sh":"d391fb2a6c2e" | ba "def":"39f215785e6f","sh":"d391fb2a6c2e"   br 2290786c03003b679feb8d5245e30e61e5b5ee3b777e365345b88822cf1056ab ba 2290786c03003b679feb8d5245e30e61e5b5ee3b777e365345b88822cf1056ab
+Twin_Otter_v2            SAME     br "def":"3eb51bab4e94","sh":"818b38938a6e" | ba "def":"3eb51bab4e94","sh":"818b38938a6e"   br 2cbc0a157361d723bc8003ac7693e26f17756a636d14858782332b66ded29144 ba 2cbc0a157361d723bc8003ac7693e26f17756a636d14858782332b66ded29144
+  (probe lines whole: probe_R.log, probe_M.log; all fields identical br vs ba: mass, cgX, Vs, skin, stolV, nf, fences)
+
+-- wall per step (steps.log)
+build_R start 04:29:22
+build_R exit 0 wall 3 s end 04:29:25
+gates_R start 04:29:25
+gates_R exit 1 wall 558 s end 04:38:43
+probe_R start 04:38:43
+probe_R exit 0 wall 66 s end 04:39:49
+build_M start 04:40:01
+build_M exit 0 wall 2 s end 04:40:03
+probe_M start 04:40:03
+probe_M exit 0 wall 71 s end 04:41:14
