@@ -1,0 +1,9 @@
+# JOB reds-fullb3-8b: ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, the count ref) cmd= (list 8 second half: its lines 9-14; each line one command from flyDiy/, in order)
+node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE,FLAPS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
