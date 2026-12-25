@@ -1,1 +1,20 @@
-lightkey-1 branch run done (rc 1); red: PROGRAMS; base run next
+lightkey-1: branch 2fa3cc9094e491e0e0c6b9b93ddbcad1b0197cd1 rc 1; base 00457e2f319d5690143eb84f28a4b85997a1b7a4 rc 1 (run only for: PROGRAMS); start 2026-12-25T14:25:08Z end 2026-12-25T14:58:16Z; run_gates built locally each side, not committed; alone on the box
+GATE           | branch 2fa3cc909       | base 00457e2f3
+LIGHTKEY       | PASS                   | -
+PROGRAMS       | FAIL (1)               | FAIL (1)
+LIGHT          | PASS                   | -
+SKINMAT        | PASS                   | -
+LIVERY         | PASS                   | -
+GARAGEFIRST    | PASS                   | -
+FRAMECOST      | PASS                   | -
+ROUNDTRIP      | PASS                   | -
+SNAPSHOTS      | PASS                   | -
+COMMITHYGIENE  | PASS                   | -
+rc: branch 1, base 1
+
+== PROGRAMS: FAIL rows, word for word ==
+-- branch:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- base:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+verdict: the one red (PROGRAMS row 3, rock map) is on the base too, word for word: pre-existing, as expected; nothing new is red.
