@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T14:30:11Z (UTC)
+- updated: 2026-12-25T14:54:26Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (step 2 of 4: DERIVED)
-- last progress: 2026-12-25T14:30:11Z queued probematch-fc (Livery), reds-fullt4-7/8 (A0 REDS); 11 SKIPPED-BROWSER/TIMING in t4-7/8 noted
+- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
+- last progress: 2026-12-25T14:54:26Z regroup-oo-b: batch 2 done
 
 ## Queue (in order)
 RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> probematch-fc (* Livery, Brutus-2 batch 2; 4d6481077, FRAMECOST,PROGRAMS,BUILT,COMMITHYGIENE; out claude/ci-results-probematch-fc) -> reds-fullt4-7 -> reds-fullt4-8 (* A0 REDS, A0's assignment: Brutus-3's full count on physics-trial-4 62f3d143a; 7 + 4 skipped, browser/timing) -> then Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
