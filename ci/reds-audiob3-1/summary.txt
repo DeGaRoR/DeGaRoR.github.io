@@ -1,4 +1,4 @@
-reds-audiob3-1 (WORKER-8, from * A0 REDS): AUDIO three times per ref (--jobs=1), live 00457e2f3 then Brutus-3 4ca2120cb, each built (never committed), one worktree (/workspace/wt-audiob3, git checkout -f per ref); alone between reds-fullb3-4 and reds-fullb3-5b; RUNNING (updated 16:45Z)
+reds-audiob3-1 (WORKER-8, from * A0 REDS): AUDIO three times per ref (--jobs=1), live 00457e2f3 then Brutus-3 4ca2120cb, each built (never committed), one worktree (/workspace/wt-audiob3, git checkout -f per ref); alone between reds-fullb3-4 and reds-fullb3-5b; RUNNING (updated 16:48Z)
 
 == live run 1 (00457e2f319d5690143eb84f28a4b85997a1b7a4): exit 0
   GATE AUDIO: PASS
@@ -11,6 +11,11 @@ reds-audiob3-1 (WORKER-8, from * A0 REDS): AUDIO three times per ref (--jobs=1),
   report:   info the radio's update() under a talk of TAKES: heap +5320 B over 100 000 frames, 0 GC
 
 == live run 3 (00457e2f319d5690143eb84f28a4b85997a1b7a4): exit 0
+  GATE AUDIO: PASS
+  report:   info the radio's update() under a talk: heap +7176 B over 100 000 frames, 0 GC
+  report:   info the radio's update() under a talk of TAKES: heap +5320 B over 100 000 frames, 0 GC
+
+== b3 run 1 (4ca2120cbf4b71b94dc0e3b45f92245196ed9684): exit 0
   GATE AUDIO: PASS
   report:   info the radio's update() under a talk: heap +7176 B over 100 000 frames, 0 GC
   report:   info the radio's update() under a talk of TAKES: heap +5320 B over 100 000 frames, 0 GC
