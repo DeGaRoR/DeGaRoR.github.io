@@ -1,0 +1,5 @@
+start 2026-12-25T05:33:53Z nproc 4 kills 0
+rc=0 end 2026-12-25T05:43:49Z kills 0
+job: livery-diffs-2 (* Livery); ran on WORKER-7 alone, no helper
+script: claude/livery-jobs @ 88bbb43dfcc2c830c61e7deca944f93ff41e2c13, jobs/livery_diffs_2.sh, from the root of that checkout (HEAD checked); the 10 short SHAs resolved via the GitHub API and fetched first (shallow clone); trees built in ../livery-diffs2-wt (removed after), nothing committed
+cmd: bash jobs/livery_diffs_2.sh
