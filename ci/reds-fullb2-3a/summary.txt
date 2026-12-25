@@ -1,4 +1,4 @@
-PARTIAL (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 14/14 done)
+DONE (reds-fullb2-3a on 3d854a84c27e3d19210c3d96f2d6763cb9284177; line 14/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -107,3 +107,6 @@ PILOTMATRIX FAIL (GATE PILOTMATRIX: FAIL (6 regressed))
       FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
       FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+
+first run: 43 PASS / 7 FAIL / 0 NO VERDICT (gates), DERIVED 5 PASS / 0 FAIL / 0 NO VERDICT of 5 aeroplanes
+REDS FULL B2 3a DONE: 48 PASS / 7 FAIL / 0 NO VERDICT (after retries; DERIVED a row per aeroplane)
