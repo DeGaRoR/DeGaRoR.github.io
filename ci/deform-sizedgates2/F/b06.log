@@ -1,0 +1,616 @@
+[run_gates] 0/21 jobs done · running FINALCLEAR 30 s, TOW/0 30 s
+[run_gates] 0/21 jobs done · running FINALCLEAR 60 s, TOW/0 60 s
+[run_gates] 0/21 jobs done · running FINALCLEAR 90 s, TOW/0 90 s
+[run_gates] 1/21 jobs done · running TOW/0 120 s, TOW/1 15 s
+[run_gates] 1/21 jobs done · running TOW/0 150 s, TOW/1 45 s
+[run_gates] 1/21 jobs done · running TOW/0 180 s, TOW/1 75 s
+[run_gates] 1/21 jobs done · running TOW/0 210 s, TOW/1 105 s
+[run_gates] 1/21 jobs done · running TOW/0 240 s, TOW/1 135 s
+[run_gates] 1/21 jobs done · running TOW/0 270 s, TOW/1 165 s
+[run_gates] 1/21 jobs done · running TOW/0 300 s, TOW/1 195 s
+[run_gates] 1/21 jobs done · running TOW/0 330 s, TOW/1 225 s
+[run_gates] 2/21 jobs done · running TOW/1 255 s, TOW/2 5 s
+[run_gates] 2/21 jobs done · running TOW/1 285 s, TOW/2 35 s
+[run_gates] 2/21 jobs done · running TOW/1 315 s, TOW/2 65 s
+[run_gates] 2/21 jobs done · running TOW/1 345 s, TOW/2 95 s
+[run_gates] 2/21 jobs done · running TOW/1 375 s, TOW/2 125 s
+[run_gates] 2/21 jobs done · running TOW/1 405 s, TOW/2 155 s
+[run_gates] 3/21 jobs done · running TOW/2 185 s, DESTTO/0 11 s
+[run_gates] 3/21 jobs done · running TOW/2 215 s, DESTTO/0 41 s
+[run_gates] 3/21 jobs done · running TOW/2 245 s, DESTTO/0 71 s
+[run_gates] 3/21 jobs done · running TOW/2 275 s, DESTTO/0 101 s
+[run_gates] 3/21 jobs done · running TOW/2 305 s, DESTTO/0 131 s
+[run_gates] 3/21 jobs done · running TOW/2 335 s, DESTTO/0 161 s
+[run_gates] 3/21 jobs done · running TOW/2 365 s, DESTTO/0 191 s
+[run_gates] 3/21 jobs done · running TOW/2 395 s, DESTTO/0 221 s
+[run_gates] 3/21 jobs done · running TOW/2 425 s, DESTTO/0 251 s
+[run_gates] 3/21 jobs done · running TOW/2 455 s, DESTTO/0 281 s
+[run_gates] 3/21 jobs done · running TOW/2 485 s, DESTTO/0 311 s
+[run_gates] 4/21 jobs done · running DESTTO/0 341 s, DESTTO/1 5 s
+[run_gates] 4/21 jobs done · running DESTTO/0 371 s, DESTTO/1 35 s
+[run_gates] 4/21 jobs done · running DESTTO/0 401 s, DESTTO/1 65 s
+[run_gates] 4/21 jobs done · running DESTTO/0 431 s, DESTTO/1 95 s
+[run_gates] 4/21 jobs done · running DESTTO/0 461 s, DESTTO/1 125 s
+[run_gates] 4/21 jobs done · running DESTTO/0 491 s, DESTTO/1 155 s
+[run_gates] 4/21 jobs done · running DESTTO/0 521 s, DESTTO/1 185 s
+[run_gates] 4/21 jobs done · running DESTTO/0 551 s, DESTTO/1 215 s
+[run_gates] 4/21 jobs done · running DESTTO/0 581 s, DESTTO/1 245 s
+[run_gates] 4/21 jobs done · running DESTTO/0 611 s, DESTTO/1 275 s
+[run_gates] 4/21 jobs done · running DESTTO/0 641 s, DESTTO/1 305 s
+[run_gates] 4/21 jobs done · running DESTTO/0 671 s, DESTTO/1 335 s
+[run_gates] 4/21 jobs done · running DESTTO/0 701 s, DESTTO/1 365 s
+[run_gates] 4/21 jobs done · running DESTTO/0 731 s, DESTTO/1 395 s
+[run_gates] 5/21 jobs done · running DESTTO/1 425 s, DESTTO/2 13 s
+[run_gates] 5/21 jobs done · running DESTTO/1 455 s, DESTTO/2 43 s
+[run_gates] 5/21 jobs done · running DESTTO/1 485 s, DESTTO/2 73 s
+[run_gates] 5/21 jobs done · running DESTTO/1 515 s, DESTTO/2 103 s
+[run_gates] 5/21 jobs done · running DESTTO/1 545 s, DESTTO/2 133 s
+[run_gates] 5/21 jobs done · running DESTTO/1 575 s, DESTTO/2 163 s
+[run_gates] 5/21 jobs done · running DESTTO/1 605 s, DESTTO/2 193 s
+[run_gates] 5/21 jobs done · running DESTTO/1 635 s, DESTTO/2 223 s
+[run_gates] 5/21 jobs done · running DESTTO/1 665 s, DESTTO/2 253 s
+[run_gates] 5/21 jobs done · running DESTTO/1 695 s, DESTTO/2 283 s
+[run_gates] 5/21 jobs done · running DESTTO/1 725 s, DESTTO/2 313 s
+[run_gates] 5/21 jobs done · running DESTTO/1 755 s, DESTTO/2 343 s
+[run_gates] 5/21 jobs done · running DESTTO/1 785 s, DESTTO/2 373 s
+[run_gates] 5/21 jobs done · running DESTTO/1 815 s, DESTTO/2 403 s
+[run_gates] 5/21 jobs done · running DESTTO/1 845 s, DESTTO/2 433 s
+[run_gates] 5/21 jobs done · running DESTTO/1 875 s, DESTTO/2 463 s
+[run_gates] 5/21 jobs done · running DESTTO/1 905 s, DESTTO/2 493 s
+[run_gates] 6/21 jobs done · running DESTTO/1 935 s, ULTRALIGHT 11 s
+[run_gates] 6/21 jobs done · running DESTTO/1 965 s, ULTRALIGHT 41 s
+[run_gates] 6/21 jobs done · running DESTTO/1 995 s, ULTRALIGHT 71 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1025 s, ULTRALIGHT 101 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1055 s, ULTRALIGHT 131 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1086 s, ULTRALIGHT 161 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1116 s, ULTRALIGHT 191 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1146 s, ULTRALIGHT 221 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1176 s, ULTRALIGHT 251 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1206 s, ULTRALIGHT 281 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1236 s, ULTRALIGHT 311 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1266 s, ULTRALIGHT 341 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1296 s, ULTRALIGHT 371 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1326 s, ULTRALIGHT 401 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1356 s, ULTRALIGHT 432 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1386 s, ULTRALIGHT 462 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1416 s, ULTRALIGHT 492 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1446 s, ULTRALIGHT 522 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1476 s, ULTRALIGHT 552 s
+[run_gates] 6/21 jobs done · running DESTTO/1 1506 s, ULTRALIGHT 582 s
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.08 g at wing0R:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+[run_gates] 7/21 jobs done · running DESTTO/1 1536 s, FLIGHTQ 6 s
+[run_gates] 7/21 jobs done · running DESTTO/1 1566 s, FLIGHTQ 37 s
+[run_gates] 8/21 jobs done · running DESTTO/1 1596 s, WATERTANK 2 s
+[run_gates] 8/21 jobs done · running DESTTO/1 1626 s, WATERTANK 32 s
+[run_gates] 9/21 jobs done · running DESTTO/1 1656 s, SAILPLANE 23 s
+[run_gates] 10/21 jobs done · running DESTTO/1 1686 s, SIZECORE 18 s
+[run_gates] 11/21 jobs done · running DESTTO/1 1716 s, SIZING 18 s
+[run_gates] 11/21 jobs done · running DESTTO/1 1746 s, SIZING 48 s
+[run_gates] 11/21 jobs done · running DESTTO/1 1776 s, SIZING 78 s
+[run_gates] 11/21 jobs done · running DESTTO/1 1806 s, SIZING 108 s
+[run_gates] 11/21 jobs done · running DESTTO/1 1836 s, SIZING 138 s
+[run_gates] 12/21 jobs done · running DESTTO/1 1866 s, TRAILER 22 s
+[run_gates] 12/21 jobs done · running DESTTO/1 1896 s, TRAILER 52 s
+[run_gates] 12/21 jobs done · running DESTTO/1 1926 s, TRAILER 82 s
+[run_gates] 12/21 jobs done · running DESTTO/1 1956 s, TRAILER 112 s
+[run_gates] 12/21 jobs done · running DESTTO/1 1986 s, TRAILER 142 s
+[run_gates] 12/21 jobs done · running DESTTO/1 2016 s, TRAILER 172 s
+[run_gates] 12/21 jobs done · running DESTTO/1 2046 s, TRAILER 202 s
+[run_gates] 13/21 jobs done · running TRAILER 232 s, ROUTE/0 29 s
+[run_gates] 13/21 jobs done · running TRAILER 262 s, ROUTE/0 59 s
+[run_gates] 13/21 jobs done · running TRAILER 292 s, ROUTE/0 89 s
+[run_gates] 14/21 jobs done · running ROUTE/0 119 s, ROUTE/1 27 s
+[run_gates] 14/21 jobs done · running ROUTE/0 149 s, ROUTE/1 57 s
+[run_gates] 14/21 jobs done · running ROUTE/0 179 s, ROUTE/1 87 s
+[run_gates] 14/21 jobs done · running ROUTE/0 209 s, ROUTE/1 117 s
+[run_gates] 14/21 jobs done · running ROUTE/0 239 s, ROUTE/1 147 s
+[run_gates] 14/21 jobs done · running ROUTE/0 269 s, ROUTE/1 177 s
+[run_gates] 14/21 jobs done · running ROUTE/0 299 s, ROUTE/1 207 s
+[run_gates] 14/21 jobs done · running ROUTE/0 329 s, ROUTE/1 237 s
+[run_gates] 14/21 jobs done · running ROUTE/0 359 s, ROUTE/1 267 s
+[run_gates] 14/21 jobs done · running ROUTE/0 389 s, ROUTE/1 297 s
+[run_gates] 14/21 jobs done · running ROUTE/0 419 s, ROUTE/1 327 s
+[run_gates] 14/21 jobs done · running ROUTE/0 449 s, ROUTE/1 357 s
+[run_gates] 14/21 jobs done · running ROUTE/0 479 s, ROUTE/1 387 s
+[run_gates] 14/21 jobs done · running ROUTE/0 509 s, ROUTE/1 417 s
+[run_gates] 15/21 jobs done · running ROUTE/1 447 s, ROUTE/2 28 s
+[run_gates] 15/21 jobs done · running ROUTE/1 477 s, ROUTE/2 58 s
+[run_gates] 15/21 jobs done · running ROUTE/1 507 s, ROUTE/2 88 s
+[run_gates] 15/21 jobs done · running ROUTE/1 537 s, ROUTE/2 119 s
+[run_gates] 16/21 jobs done · running ROUTE/2 149 s, ENGINELESS 21 s
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 124.5 kg against 201.0 with the engine (the motor alone 53)
+  ok   B the bill 21657 cr against 59524 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.6 m/s), hands off, 10 s: finite true, the CG at 285.9 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.18 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.2, bank 4.7, vs 0.25, att 24 / 7 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  FAIL   the user's Cub's row is what it was: 13.63 kt, full rudder holds 19.68 deg of sideslip at 74.94 km/h
+GATE FLIGHTQ: FAIL (2)
+(exit code 1)
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 37.5 -> 43.6 kg, the fuselage 27.2 -> 30.4, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the ratings: normal 3.8, microlight 3.0, sailplane 5.3, aerobatic 6.0, utility 4.4, transport 2.5-3.8 - the row's order (WS-524, USER 23 Dec: the old four at their indices, utility and transport appended)
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 192.3 -> 579.3 N, the L/D 24.4 -> 8.0
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== SIZECORE ===
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: 5e44ddc9 / 24de2836
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.69 kg, 6 short, 19.7 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out waits; SIZE_STATE for the bar
+GATE SIZECORE: PASS
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.79 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.85 kg, 12 short
+PASS dc3_2026-10                              101 members, +47.68 kg, 4 short
+PASS stearman_2026-10                         79 members, +6.64 kg, 0 short
+PASS camel_2026-10                            69 members, +19.65 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 75 members, +1.76 kg, 8 short
+PASS pc6_drafting_2026-11-11                  153 members, +17.72 kg, 3 short
+PASS beaver_2026-12-04                        168 members, +14.69 kg, 8 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      98 members, +11.94 kg, 1 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.66 kg, 0 short
+PASS pipistrel_starter_2026-12-04             23 members, +0.17 kg, 1 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  161 members, +32.70 kg, 3 short
+PASS ls4_2026-11                              unsized (USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu))
+SIZING PASS 21
+(exit code 0)
+[run_gates] 17/21 jobs done · running ROUTE/2 179 s, DRIVE-TRIP 25 s
+[run_gates] 17/21 jobs done · running ROUTE/2 209 s, DRIVE-TRIP 55 s
+[run_gates] 17/21 jobs done · running ROUTE/2 239 s, DRIVE-TRIP 85 s
+[run_gates] 17/21 jobs done · running ROUTE/2 269 s, DRIVE-TRIP 115 s
+[run_gates] 19/21 jobs done · running ROUTE/2 299 s
+[run_gates] 19/21 jobs done · running ROUTE/2 329 s
+[run_gates] 19/21 jobs done · running ROUTE/2 359 s
+[run_gates] 19/21 jobs done · running ROUTE/2 389 s
+[run_gates] 19/21 jobs done · running ROUTE/2 419 s
+[run_gates] 19/21 jobs done · running ROUTE/2 449 s
+[run_gates] 20/21 jobs done · running PROFILE 30 s
+[run_gates] 20/21 jobs done · running PROFILE 60 s
+[run_gates] 20/21 jobs done · running PROFILE 90 s
+[run_gates] 20/21 jobs done · running PROFILE 120 s
+[run_gates] 20/21 jobs done · running PROFILE 150 s
+[run_gates] 20/21 jobs done · running PROFILE 180 s
+[run_gates] 20/21 jobs done · running PROFILE 210 s
+[run_gates] 20/21 jobs done · running PROFILE 240 s
+[run_gates] 20/21 jobs done · running PROFILE 270 s
+[run_gates] 20/21 jobs done · running PROFILE 300 s
+[run_gates] 20/21 jobs done · running PROFILE 330 s
+[run_gates] 20/21 jobs done · running PROFILE 360 s
+[run_gates] 20/21 jobs done · running PROFILE 390 s
+[run_gates] 20/21 jobs done · running PROFILE 420 s
+[run_gates] 20/21 jobs done · running PROFILE 450 s
+[run_gates] 20/21 jobs done · running PROFILE 480 s
+[run_gates] 20/21 jobs done · running PROFILE 510 s
+[run_gates] 20/21 jobs done · running PROFILE 540 s
+[run_gates] 20/21 jobs done · running PROFILE 570 s
+[run_gates] 20/21 jobs done · running PROFILE 600 s
+[run_gates] 20/21 jobs done · running PROFILE 630 s
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.24 Vs (22.6 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.43 Vs (26.9 m/s, CLIMB 40.9 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.1 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.3 s), Vs 16, Vy 22.6
+  PASS  1 cub: the attitude never over the type's cap - max 6.2 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.2 deg at 24.8 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.9 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.2 m/s, CLIMB 44.4 s), Vs 25.9, Vy 36.6
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.7
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 6.8 deg at 40.2 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 775 m, top of climb 8169 m, top of descent 15043 m of 18330 m, plan clears -14 m, climb-limited at 5878 m
+  FAIL  2 cessnaMetal: altitude reversals in the cruise near zero - 3 in 499 s (0.36 / min); the reactive guard fired 1x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 337 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - 617 m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 684 m, top of climb 7075 m, top of descent 15845 m of 17340 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 165 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 255 s, highest 282.2 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.5 m (611 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(647 s)
+GATE PROFILE: FAIL (1)
+(exit code 1)
+=== DESTTO ===
+--- shard 0/3 (748.8 s) ---
+ltd:cub: ok (400 s) [shard 0/3]
+  air:cub: ok (91 s) [shard 0/3]
+  air:metal: ok (249 s) [shard 0/3]
+DESTTO: 0 failure(s), 748 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (2047.5 s) ---
+ltd:metal: ok (1436 s) [shard 1/3]
+  ltd:jodel: ok (360 s) [shard 1/3]
+  store:cub: 1 failed (251 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 2047 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (512.0 s) ---
+ltd:floats: ok (293 s) [shard 2/3]
+  ltd:twinFloats: ok (218 s) [shard 2/3]
+DESTTO: 0 failure(s), 512 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 97 s
+GATE FINALCLEAR: PASS
+=== ROUTE ===
+--- shard 0/3 (510.9 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.2
+  fly:cub: ok (155 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 986 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.2
+  fly:dest: ok (171 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 173, +4.2 m
+  fly:cub/student: WP2 165 m of 258, -6.0 m
+  fly:cub/student: WP3 33 m of 150, -0.0 m
+  fly:cub/student: WP4 21 m of 150, -0.7 m
+  fly:cub/student: WP5 0 m of 150, +1.6 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.11 m/s past); route 81-632 s, min 151 m agl, reversals 52.8/44.0
+  persona:student: ok (167 s) [shard 0/3]
+ROUTE: 0 failure(s), 510 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (545.9 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.2 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.55 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (177 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 986 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.2
+  fly:dest-air: ok (191 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -6.1 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.8 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.2 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.8 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.49 m/s past); route 82-632 s, min 149 m agl, reversals 102.9/87.7
+  persona:hamfist: ok (178 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 546 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (449.1 s) ---
+fly:metal: WP1 110 m of 181, +5.1 m
+  fly:metal: WP2 323 m of 431, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.3 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 85-431 s, min 151 m agl, reversals 2.3/23.5
+  fly:metal: 2 failed (301 s) [shard 2/3]
+  fly:cub/club: WP1 75 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.4 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.09 m/s past); route 81-630 s, min 151 m agl, reversals 5.3/3.9
+  persona:club: ok (148 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.5 /min over 345 s
+ROUTE: 2 failure(s), 449 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== VEHICLE ===
+ok   DEF       wb 3.0143 m, track 1.4123 m, r 0.3501 m, 1850 kg (56.0 % front), rMin 5.01 m at the rear axle, steer 31.0 deg (bicycle); parked 2 s: 0.028 mm
+ok   ACCEL     0-100 km/h 11.9 s, 150 km/h at 40 s (80 kW at the wheels, F0 7.2 kN)
+ok   COAST     from 24.7 m/s, the throttle closed: 0.55 m/s2 over 10 s
+ok   BRAKE     from 99 km/h: 47.7 m in 3.48 s (0.81 g), 5 mm off the line
+ok   REVERSE   full throttle in reverse 8 s: -7.38 m/s (the gear 8), -43.1 m
+ok   AIRBORNE  dropped at full throttle: 20 frames off the ground, drive 0 N, dv 0.0 mm/s; the rear axle over a ledge: 8 frames, drive 0 N (the fronts on: 9)
+ok   TURN      full lock at 2.5 m/s: kerb-to-kerb 13.01 m right, 13.01 m left; the rear axle on 5.00 m (kinematic 5.01); inner 35.0 deg, outer 27.8 deg (Ackermann)
+ok   HILL      10 % up: parked 0.08 mm in 10 s, released -0.85 m/s after 1 s; hill start 0 mm back, 5 m/s in 2.5 s; down from 15 m/s: stopped in 16.7 m (2.6 s), held 1.25 mm in 10 s
+ok   ROAD      290 m (R 60 m, R 40 m): 32.4 s, 12.1 m/s at most; cross-track 0.27 m max, 0.14 m rms; stopped 0.05 m from B
+ok   UTURN     3 m road + 9 m apron right: re-routed "uturn", nose-in (2 moves, tracked within 2 cm), body outside the road + apron 0.000 m, home in 51.4 s facing 180.0 deg back, 0.04 m from S | 6 m road + 5 m apron left: re-routed "uturn", back-in (2 moves, tracked within 3 cm), body outside the road + apron 0.000 m, home in 50.3 s facing 180.0 deg back, 0.04 m from S | parked 0.3 m short of / 2.5 m past an apron, a To behind: U-turn, home / U-turn, home
+ok   LONG      road 0 of the world (3957 m, the first 2.6 km, 84 vertices, graded, gravel): 5.02 km in 5.6 min (73 km/h at most); setDest replan / uturn / uturn; U-turns back-in at MID, back-in at HOME; 5 windows (1500 m); cross-track 0.27 m max, 0.04 m rms; at END 0.04 m; body on the ground 0 frames; 5.5 s
+ok   FORD      road 0 s 2 450 -> 2 950 across the stream: ARRIVED at 47.5 s (in the water 249 frames, 6.5 m/s at the least, the body on the ground 0 frames) - never a silent stop: the road's grade must win at a crossing (world)
+ok   TRAPS     a traced road round R 150 m (2.5 m vertices, ~1 deg each): patternPath (bends < 2 deg are dots) strays 62.9 m off it, its curvature 0.0000; vehPath 0.002 m; the world's road 3 (9650 m) as one pattern path: 3196 samples at 3.02 m (GP_MAXPTS) - the driver samples 1500 m windows at 1 m
+ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (a989400a7516045a) - the aeroplane's core is not touched
+ok   LIST      every garage-built row in the Vehicles category (4 validated + 2 candidate of 6), each a car by VEHICLE_KIND (car car car car car car)
+ok   LIST      no vehicle among the planes (the candidates index, plane_lists.json)
+ok   LIST      the switches: showVehicles false -> 0 rows; showCandidates false -> 0 candidates, 4 validated kept
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 356 nodes / 423 spans -> 32281 vertices / 32397 edges in 666 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 95 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 145.18 km (132 roads), next 7.13 km, 4.97 km; 429 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, mn_strip, w5, w6, w7, w4, w8, w1, cb_sea, w11, w12, w14, w16, w20, w21, w23, w24, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+ok   TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 3.9 m off the rounded r59, Pacific Airfield)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.2 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.358 ms (4 substeps), the driver 0.005 ms (60903 frames); setDest 169 ms / 303 ms / 61 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 66 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 104 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 94 s, 0.16 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 548 s, 0.06 m off, 0 U-turns, x-track 3.69 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 550 s, 0.62 m off, 0 U-turns, x-track 3.53 m; 91 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 20 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w4 -> r66 20.6 m, w1 -> r46 56.8 m, w11 -> r63 19 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 15 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 212 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.1 min, 0.24 m from the stop, 66 km/h at most, 0.00 m off the road at worst
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+ok   CAR-SWITCH return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals
+ok   CAR-LIVERY the normal decal projector uses the moving car mesh in the garage axes
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+=== TOW ===
+--- shard 0/3 (355.7 s) ---
+ok   LAUNCH   the motorglider (engine off, 301 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.6 s, 25.1 m/s, 188 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.80 kN at most (weak link 6.0 kN, k 2500 N/m, c 868 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.1-34.9 m/s, bank 0.4 deg at most, 354 m at the end
+ok   RELEASE  the key at 100 m: off at 100.2 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 302 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 2.8 deg (13.6 s at 25.1 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.5 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.9 (0.9), 3.5 deg (14.5 s at 26.0 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.6 m/s, 261 m down the slope; to Glider Field (divert Glider Field 598 m, burn 430 m, downwind 195 m, base 100 m, final 63 m); landed OFF it 318 m in, 1.3 m off the centreline, -130 m left (completed)
+FAIL PERF     the glider's frame 4.539 ms without the line, 7.740 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (424.6 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 103 m, final 66 m; landed on the runway, 879 m in (366 past the aim), 2.4 m off the centreline, sink 0.23 m/s, 1039 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (510.4 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 10 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (903 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.2 s on at 26.7 m/s (1.11 VRot), 181 m down; off the bunks 16.0 s, 230 m up; the car stopped 500 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 16.807 ms on the runway, 18.500 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 18.0 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.258 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 370 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 296 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2976 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 96 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 156 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 29 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+
+──────── summary ────────
+ULTRALIGHT PASS   605.2 s
+ENGINELESS PASS    26.6 s
+WATERTANK PASS    38.8 s
+FLIGHTQ   FAIL    64.8 s
+SAILPLANE PASS    34.7 s
+SIZECORE  PASS    30.4 s
+SIZING    FAIL   145.7 s
+PROFILE   FAIL   647.1 s
+DESTTO    FAIL  2047.5 s  [3 shards]
+FINALCLEAR PASS   105.0 s
+ROUTE     FAIL   545.9 s  [3 shards]
+VEHICLE   PASS    11.1 s
+DRIVE-TRIP PASS   115.7 s
+TOW       FAIL   510.4 s  [3 shards]
+TRAILER   PASS   295.7 s
+total           5224.6 s
+wall            4520.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
