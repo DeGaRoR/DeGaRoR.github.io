@@ -1,1 +1,4 @@
-RUNNING gliders-tab3 (helper 7, 2026-12-25T00:14:29Z)
+PARTIAL gliders-tab3 (helper 7): base scan done, new scan running (started 00:14:29Z)
+base = ba48bc7c08a1150ea1980c9c004dacf84d338406 (ba48bc7c08a1150ea1980c9c004dacf84d338406)
+base scanned: 59 builds in 1754 s
+new = 094161f00c2cdf38fd9ec035dc51b4ff71d20833 (094161f00c2cdf38fd9ec035dc51b4ff71d20833)
