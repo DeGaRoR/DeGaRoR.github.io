@@ -1002,3 +1002,21 @@ GATE RADIALDIV: FAIL (2)
 [run_gates] 398/510 jobs done · running PREMRASTER 26 s, TOWNKIT 8 s
 [run_gates] 399/510 jobs done · running PREMRASTER 56 s, KITHOST 10 s
 [run_gates] 400/510 jobs done · running PREMRASTER 86 s, CITYHOST 13 s
+[run_gates] 401/510 jobs done · running PREMRASTER 116 s, METKIT 19 s
+[run_gates] 403/510 jobs done · running PREMRASTER 146 s, OBSTACLE 6 s
+[run_gates] 403/510 jobs done · running PREMRASTER 176 s, OBSTACLE 36 s
+[run_gates] 403/510 jobs done · running PREMRASTER 206 s, OBSTACLE 66 s
+[run_gates] 404/510 jobs done · running PREMRASTER 236 s, HYDRODYN 8 s
+[run_gates] 404/510 jobs done · running PREMRASTER 266 s, HYDRODYN 38 s
+[run_gates] 407/510 jobs done · running HYDRODYN 68 s, WETFX 15 s
+[run_gates] 408/510 jobs done · running HYDRODYN 98 s, PAVEMENT 22 s
+[run_gates] 422/510 jobs done · running CONTRACTS 6 s, ECON 1 s
+[run_gates] 427/510 jobs done · running PRICE 7 s, HANGAR 1 s
+[run_gates] 431/510 jobs done · running ENERGY 24 s, TANKMOUNT 22 s
+[run_gates] 434/510 jobs done · running TANKMOUNT 52 s, DASH 8 s
+[run_gates] 434/510 jobs done · running TANKMOUNT 82 s, DASH 38 s
+[run_gates] 434/510 jobs done · running TANKMOUNT 112 s, DASH 68 s
+[run_gates] 438/510 jobs done · running TANKMOUNT 142 s, BIOME 1 s
+[run_gates] 443/510 jobs done · running TANKMOUNT 172 s, PLANELISTS 7 s
+[run_gates] 459/510 jobs done · running TANKMOUNT 202 s
+[run_gates] 459/510 jobs done · running TANKMOUNT 232 s
