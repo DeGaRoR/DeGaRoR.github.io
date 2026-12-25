@@ -1,0 +1,23 @@
+t2-joint-2 BRANCH side: RWYTREES rerun alone, uncapped. Ran on helper 26's machine (cloud session, helper 26 of WORKER-4).
+sha=187143573f6b47e8f4e89b6e050e48e82363412d
+HEAD check: git rev-parse HEAD = 187143573f6b47e8f4e89b6e050e48e82363412d
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+outputs written by absolute path to ci/t2-joint-2/ of the results worktree
+kills_before: 0
+start_utc: 2026-12-25T03:48:47Z
+cmd 1 (repo root): node flyDiy/tools/build.js > ci/t2-joint-2/branch_rr_build.log 2>&1
+  exit: 0
+cmd 2: sed 's/1800_000/10800_000/g' flyDiy/tools/run_gates.js > flyDiy/tools/run_gates_long.js
+  exit: 0
+cmd 3: node flyDiy/tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES > ci/t2-joint-2/branch_rerun_RWYTREES.log 2>&1
+  exit: 0  (2026-12-25T04:45:40Z)
+run_gates_long.js deleted
+end_utc: 2026-12-25T04:45:40Z
+kills_after: 0
+worktree removed
+T2DONE
+
+RESULT: GATE RWYTREES: PASS (single GATE line; run_gates summary 'RWYTREES  PASS  3409.0 s', BATTERY: PASS).
+NOTE: with --jobs=1, run_gates does not shard (tools/run_gates.js:1823: shards only when jobs > 1 or shardAlone), so this rerun ran the WHOLE gate in one process, shard 1's checks included, and printed one GATE line, not five.
