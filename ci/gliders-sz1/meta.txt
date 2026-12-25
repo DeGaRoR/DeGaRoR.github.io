@@ -1,0 +1,3 @@
+job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
+git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
+start: 2026-12-25T01:25:16Z
