@@ -1,7 +1,9 @@
-reds-b3x3 (WORKER-8, from * A0 REDS): ref 0c84ead24 (claude/a0-brutus-3, exception 3: garage-joinfix-1), run alone in the gap between two reds-fullb3-4 lines; RUNNING (updated 15:34Z)
+reds-b3x3 (WORKER-8, from * A0 REDS): ref 0c84ead24 (claude/a0-brutus-3, exception 3: garage-joinfix-1), run alone in the gap between two reds-fullb3-4 lines; RUNNING (updated 15:40Z)
 
 step 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE -> exit 0
   GATE COMMITHYGIENE: PASS
 
 step 2: node tools/build.js   # testing only, NEVER commit -> exit 0
-step 3: not run yet
+
+step 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOIN -> exit 0
+  GATE JOIN: PASS
