@@ -1,3 +1,9 @@
 HEADCHECK git rev-parse HEAD = 51b0cbf4a9574768a69fbe7121626a27aa786ef8 = the job's ref 51b0cbf4a9574768a69fbe7121626a27aa786ef8
 MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:59:53Z)
 === CMD 2026-12-25T11:59:53Z: W=$PWD; O=$W/ci/reds-tour3-a; mkdir -p $O; bash /tmp/claude-0/s/347597138356/scratchpad/q/tour_sum.sh $O "started $(date -u +%T): checkout of the two gate files, build"; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W reds-tour3-a RUNNING; cd flyDiy; echo "LINE 1/3 $(date -u +%T): git checkout 621598793 -- tools/_tour_check.js tools/_tour_lib.js; node tools/build.js" >> $O/lines.txt; git checkout 62159879304289e29911ccfe9f9874163b623bac -- tools/_tour_check.js tools/_tour_lib.js; e1=$?; node tools/build.js > $O/build.txt 2>&1; e2=$?; echo "LINE 1 checkout exit $e1, build exit $e2" | tee -a $O/lines.txt; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/q/tour_sum.sh $O "built; shard 0 next"; [ $e1 = 0 ] && [ $e2 = 0 ]
+pushed (RUNNING): e7d7520056
+LINE 1 checkout exit 0, build exit 0
+=== CMD exit=0 2026-12-25T12:00:00Z
+=== CMD 2026-12-25T12:00:00Z: W=$PWD; O=$W/ci/reds-tour3-a; cd flyDiy; echo "LINE 2/3 start $(date -u +%T): timeout 3600 node tools/_tour_check.js --show --shard=0/4" | tee -a $O/lines.txt; K0=$(dmesg | grep -c "Killed process"); timeout 3600 node tools/_tour_check.js --show --shard=0/4 > $O/shard0.log 2>&1; e=$?; echo "LINE 2 shard 0 exit $e | $(date -u +%T) | memory kills $(( $(dmesg | grep -c "Killed process") - K0 )) | $(grep -E '^GATE TOUR' $O/shard0.log | tail -1)" | tee -a $O/lines.txt; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/q/tour_sum.sh $O "shard 0 done; shard 1 running"; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W reds-tour3-a "shard 0"
+LINE 2/3 start 12:00:00: timeout 3600 node tools/_tour_check.js --show --shard=0/4
+LINE 2 shard 0 exit 0 | 12:28:28 | memory kills 0 | GATE TOUR: PASS

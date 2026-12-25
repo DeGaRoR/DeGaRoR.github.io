@@ -88,7 +88,7 @@ function flyLeg(C, W, sim, def, a, b, opt) {
   const trunk0 = sim.trunkHits ? sim.trunkHits() : 0;
   const fuel0 = sim.fuel ? sim.fuel.litres : null;
   // the departure's ground run: heading turned, lateral excursion, the roll
-  let hdgPrev = null, turned = 0, maxTurned = 0, latMax = 0, rollAt = null, liftAt = null, rollT = null;
+  let hdgPrev = null, turned = 0, maxTurned = 0, latMax = 0, rollAt = null, liftAt = null, rollT = null, rollNose = null;
   // the arrival: the final's start, the lowest clearance under it, the touchdown, the stop
   let finalAt = null, finalH = null, apprMin = { c: Infinity }, tdAt = null, stopAt = null;
   let gLoop = 0, offStrip = 0, obstSteps = 0, obstMax = 0, airborne = false, nan = false;
@@ -121,7 +121,7 @@ function flyLeg(C, W, sim, def, a, b, opt) {
         hdgPrev = nose;
         if (Math.abs(FA.s(cg[0], cg[2])) < a.len / 2 + 5) latMax = Math.max(latMax, Math.abs(FA.c(cg[0], cg[2])));
       }
-      if (ph === 'ROLL' && !rollAt) { rollAt = [cg[0], cg[2]]; rollT = L.t; }
+      if (ph === 'ROLL' && !rollAt) { rollAt = [cg[0], cg[2]]; rollT = L.t; rollNose = nose; }
       if ((ph === 'LIFTOFF' || ph === 'CLIMB') && !liftAt && rollAt) liftAt = [cg[0], cg[2]];
       if (liftAt && cg[1] - W.terrainH(cg[0], cg[2]) > 15) airborne = true;
       if (ph === 'ROLL' && Vg > 5) {
@@ -188,6 +188,16 @@ function flyLeg(C, W, sim, def, a, b, opt) {
     rollFromEnd: rollAt ? r1(Math.min(FA.s(rollAt[0], rollAt[1]) + a.len / 2, a.len / 2 - FA.s(rollAt[0], rollAt[1]))) : null,
     toDist: rollAt && liftAt ? r1(Math.hypot(liftAt[0] - rollAt[0], liftAt[1] - rollAt[1])) : null,
     taxiT: rollT !== null ? r1(rollT) : null,
+    // TOUR-SCOPE (A0 25 Dec via REDS, GATE TOUR 5's one-way row): where along the strip the roll began (signed, +hdg from the
+    // centre), the way it rolled (+1 along hdg, -1 against) and the nose's heading then; and the run HOLD asks before it will
+    // go from where it stands - 43_pilot's own fitTO (0.85 x the sheet's TORun + reserveOf: the style's reserve, x (L/300)^2
+    // under 300 m), the same expression as HOLD's backtrack test, read off the def the leg flew. Records only: nothing flies differently
+    rollSs: rollAt ? r1(FA.s(rollAt[0], rollAt[1])) : null,
+    rollDir: rollNose !== null ? (Math.cos(rollNose - a.hdg) >= 0 ? 1 : -1) : null,
+    rollHdg: rollNose !== null ? r1(((rollNose * 57.29578) % 360 + 360) % 360) : null,
+    fitTO: (() => { const ST = (C.PILOT_STYLES && C.PILOT_STYLES[o.style || 'normal']) || null, Lr = a.len || 1100;
+      const TOR = def.params && def.params.ap && def.params.ap.TORun != null ? def.params.ap.TORun : 500;
+      return ST ? r1(0.85 * TOR + (Lr >= 300 ? ST.reserve : ST.reserve * (Lr / 300) * (Lr / 300))) : null; })(),
   };
   L.arr = {
     final: finalAt ? { d: r1(Math.hypot(finalAt[0] - b.x, finalAt[1] - b.z) - b.len / 2), h: r1(finalH) } : null,

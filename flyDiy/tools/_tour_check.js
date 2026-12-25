@@ -9,6 +9,8 @@
 //   node tools/_tour_check.js               -> "GATE TOUR: PASS|FAIL" (full tier: ~20 min a shard)
 //   node tools/_tour_check.js --show        -> every line, passed ones too
 //   node tools/_tour_check.js --strips      -> the strips' block alone (~30 s)
+//   node tools/_tour_check.js --selftest    -> section 5's one-way departure row on doctored legs (no flight, ~20 s): East Point
+//                                              and an altiport still held to their end, 02/20 the way it is named (TOUR-SCOPE)
 //
 // THE STRIPS (shard 0; tools/_approach_lib.js, 25_airfield.js turnPadNodes, tools/turn_pads.js):
 //   1 THE APPROACH CENSUS: every land strip of Jolene, every direction it is landed in and taken off in (a one-way
@@ -56,6 +58,7 @@ const check = (ok, what, detail) => {
 const FX = path.join(T, 'fixtures', 'island_jolene.json');
 
 // (G2530: ISLAND-TOUR's capability - its src or its fixture - read once: the strips' block and the known reds below ask it)
+if (process.argv.includes('--selftest')) { selftestOneWay(); }   // (TOUR-SCOPE, below: exits)
 const ISLAND = typeof C.turnPadNodes === 'function' || JSON.parse(fs.readFileSync(FX, 'utf8')).layers.surface.some(e => /^tp_y_|^mn_y_apron$/.test(e.id));
 if (SHD.first) {
   const txt = fs.readFileSync(FX, 'utf8'), REC = JSON.parse(txt);
@@ -257,6 +260,80 @@ function knownRed(b, L2, R) {
   return 'JOIN-PARITY\'s load-door float Cessna (G1970.4) - ' + (L2.verdicts.find(v => v.startsWith('vref-raised')) || '') + '; the touch ' + (ld ? ld.V + ' m/s, sink ' + ld.sink + ' m/s, run ' + ld.run + ' m' : '-') +
     '; ' + L2.faults.map(f => f.k + (f.k === 'yield' ? ' (' + f.note.split(' (')[0] + ')' : '')).join(', ') + '; no break, no crash (' + (R.game ? R.game.mass + ' kg' : '') + ')';
 }
+// TOUR-SCOPE (A0's grant, 25 Dec via REDS - the w2 row): A ONE-WAY STRIP IS LEFT FROM ITS END WHERE THE END IS THE LAW. G2450
+// (EAST-POINT-DEPART, "a short strip is left from its very end") wrote section 5's row for the one-way strips it had: East Point's
+// 150 m and the altiports. c62e85305 (1 Dec, the user's SCENERY-CLEANUP-3: "the tree-blocked approaches closed - w5 end 0, w2 end 1
+// one-way") gave 02/20 (1757.8 m, rough) its departure end, so the row met a long strip: the user's Cub, stopped on its landing roll
+// 508 m short of the far end, turns on the spot and rolls the named way (286 deg; 294 named) with those 508 m ahead for a 90 m lift-off (HOLD's fit asks 214) - STRIP-LANE 2's law
+// (d158a4773, 11 Nov: a rough strip over 300 m turns round where it stands when the run it needs is ahead; the lane U-turn struck
+// a stone) - and the row read 509 m from the nearer end, red. The SAME departure was flown before the edit (f9b6ddaff: U-turn 172.6
+// deg, roll 619.4 m in, the row not asked - no takeoffHdg) and after it (c62e85305: 172.5 deg, 516.6 m in, red): the strip changed,
+// not the pilot. So the end is held where the pilot's own law holds it: a strip under 300 m (43_pilot tightS), an altiport, or
+// where the run does not fit from where the aeroplane stood - HOLD's own backtrack test, fitTO (0.85 x TORun + reserveOf, the
+// leg's dep.fitTO, _tour_lib) against the strip ahead of its stop in the named way. Elsewhere the row asks the way: the roll on the
+// named departure heading within 30 deg (the tour's own ground-loop line). An unknown fit (no stop, no fitTO) keeps the end
+function wrapD(d) { d = ((d % 360) + 360) % 360; return d > 180 ? d - 360 : d; }
+function holdInOf(a) {
+  const P = C.sitePattern(a, C.siteOf(a.id), {}), R = C.siteRunway(a);
+  return Math.max(...(P.stops || []).map(h => { const q = P.nodes.find(n => n.id === h); return q ? Math.min(Math.hypot(q.x - R.end0.x, q.z - R.end0.z), Math.hypot(q.x - R.end1.x, q.z - R.end1.z)) : 0; }));
+}
+function endLawOf(a, L2, prev) {
+  const named = typeof a.takeoffHdg === 'number' ? (Math.cos(a.takeoffHdg - a.hdg) >= 0 ? 1 : -1) : null, dir = named || L2.dep.rollDir || 1;
+  // where it stood: the previous leg's stop on this strip (its own To, landed on), else where the roll began
+  const stood = prev && prev.to === a.id && prev.landedOn === a.id && prev.arr && prev.arr.stopS != null ? prev.arr.stopS : L2.dep.rollSs;
+  const ahead = stood != null ? Math.round((a.len / 2 - dir * stood) * 10) / 10 : null, fit = L2.dep.fitTO;
+  const tight = (a.len || 1100) < 300, noFit = fit != null && ahead != null && fit > ahead, unknown = fit == null || ahead == null;
+  const law = tight || !!a.altiport || noFit || unknown;
+  const why = tight ? 'a strip under 300 m (' + a.len + ' m)' : a.altiport ? 'an altiport' : unknown ? 'the fit unknown' :
+    noFit ? 'the run does not fit from where it stood (' + fit + ' m asked, ' + ahead + ' m ahead)' : 'none: ' + fit + ' m asked, ' + ahead + ' m ahead of where it stood';
+  return { law, why, named, dir, ahead, fit };
+}
+function oneWayDep(a, L2, prev, id, chk) {
+  chk(L2.dep.uturn, id + ': turned round on the ground before the roll (a one-way strip)', L2.dep.turned + ' deg');
+  // the strip's own hold: the pad's r + 9 m, or an authored pattern's (Jumbo Mine's 55 m, G522) - the roll began
+  // there or nearer the end (+ 15 m: the aeroplane brakes to a stop past the hold node, its CG measured - the Cub 13 m past Tamgas Hill's)
+  const holdIn = holdInOf(a), E = endLawOf(a, L2, prev);
+  if (SHOW) console.log('  (' + id + ': the end is the law - ' + (E.law ? 'yes, ' : 'no, ') + E.why + ')');
+  if (E.law) return chk(L2.dep.rollFromEnd !== null && L2.dep.rollFromEnd <= holdIn + 15, id + ': the roll began at the strip\'s hold or nearer the end', L2.dep.rollFromEnd + ' m (the hold ' + holdIn.toFixed(0) + ' m in)');
+  const err = L2.dep.rollHdg != null ? Math.abs(wrapD(L2.dep.rollHdg - a.takeoffHdg * 57.29578)) : null;
+  return chk(L2.dep.rollDir === E.dir && err !== null && err <= 30, id + ': a long one-way strip, its run fitting where it stood, is left the way it is named (the departure heading, 30 deg)',
+    'rolled ' + L2.dep.rollHdg + ' deg, named ' + (((a.takeoffHdg * 57.29578) % 360 + 360) % 360).toFixed(1) + ' deg; ' + E.why + '; ' + L2.dep.rollFromEnd + ' m from the nearer end');
+}
+// --selftest: the row on doctored legs, no flight - each case names the verdict the row must give
+function selftestOneWay() {
+  const W = IN.islandWorld('jolene', { premises: fs.readFileSync(FX, 'utf8') }), A_ = id => W.aerodromes.find(q => q.id === id);
+  const leg = (a, d) => ({ from: a.id, dep: Object.assign({ uturn: true, turned: 175, rollFromEnd: null, rollSs: null, rollDir: null, rollHdg: null, fitTO: 150 }, d) });
+  const at = (a, s, dir) => ({ rollSs: s, rollFromEnd: Math.round(Math.min(s + a.len / 2, a.len / 2 - s) * 10) / 10, rollDir: dir });
+  const ep = A_('nv_strip'), al = A_('tw_ski'), w2 = A_('w2'), hEP = holdInOf(ep), hAL = holdInOf(al), hW2 = holdInOf(w2);
+  const dW2 = Math.cos(w2.takeoffHdg - w2.hdg) >= 0 ? 1 : -1, tko = ((w2.takeoffHdg * 57.29578) % 360 + 360) % 360;
+  // the Cub's real 02/20 (the tour, shard 0): stopped and rolled 509 m short of the end ahead the named way, 508 m of strip ahead
+  const w2s = dW2 * (w2.len / 2 - 509), prevW2 = { to: 'w2', landedOn: 'w2', arr: { stopS: w2s } };
+  const epS = s => -(Math.cos(ep.takeoffHdg - ep.hdg) >= 0 ? 1 : -1) * (ep.len / 2 - s), dEP = Math.cos(ep.takeoffHdg - ep.hdg) >= 0 ? 1 : -1;
+  const alDir = 1, alS = s => -alDir * (al.len / 2 - s);
+  const cases = [
+    ['East Point (150 m) rolled 40 m past its hold - red (NEG)', false, ep, leg(ep, Object.assign(at(ep, epS(hEP + 40), dEP), { rollHdg: 0, fitTO: 30 })), null],
+    ['East Point from its hold - green', true, ep, leg(ep, Object.assign(at(ep, epS(hEP), dEP), { rollHdg: 0 })), null],
+    ['the altiport (Skyline, tw_ski) rolled 40 m past its hold, the run fitting - red (NEG)', false, al, leg(al, Object.assign(at(al, alS(hAL + 40), alDir), { rollHdg: 0, fitTO: 30 })), null],
+    ['the altiport from its hold - green', true, al, leg(al, Object.assign(at(al, alS(hAL), alDir), { rollHdg: 0 })), null],
+    ['02/20 the named way, 509 m short of the end ahead (the Cub as flown) - green (NEW row)', true, w2, leg(w2, Object.assign(at(w2, w2s, dW2), { rollHdg: tko })), prevW2],
+    ['02/20 rolled AGAINST its named way - red (NEW row)', false, w2, leg(w2, Object.assign(at(w2, w2s, -dW2), { rollHdg: (tko + 180) % 360 })), prevW2],
+    ['02/20 the named way but 40 deg off it - red (NEW row)', false, w2, leg(w2, Object.assign(at(w2, w2s, dW2), { rollHdg: (tko + 40) % 360 })), prevW2],
+    ['02/20 where the run does NOT fit from its stop (fitTO 5000 m) and not from the hold - red (the end is the law)', false, w2, leg(w2, Object.assign(at(w2, w2s, dW2), { rollHdg: tko, fitTO: 5000 })), prevW2],
+    ['02/20, the fit unknown, not from the hold - red (the end kept)', false, w2, leg(w2, Object.assign(at(w2, w2s, dW2), { rollHdg: tko, fitTO: null })), prevW2],
+    ['02/20 not turned round - red', false, w2, leg(w2, Object.assign(at(w2, w2s, dW2), { rollHdg: tko, uturn: false, turned: 20 })), prevW2],
+  ];
+  let miss = 0;
+  console.log('  (holds: East Point ' + hEP.toFixed(0) + ' m, Skyline ' + hAL.toFixed(0) + ' m, 02/20 ' + hW2.toFixed(0) + ' m in; 02/20 named ' + tko.toFixed(1) + ' deg)');
+  for (const [name, want, a, L2, prev] of cases) {
+    const rows = [], chk = (ok, what, detail) => { rows.push({ ok, what, detail }); return ok; };
+    oneWayDep(a, L2, prev, '5 selftest ' + a.id, chk);
+    const got = rows.every(q => q.ok), fired = rows.filter(q => !q.ok);
+    if (got !== want) miss++;
+    console.log('  selftest ' + (got === want ? (want ? 'held' : 'caught') : 'MISSED') + ': ' + name + (fired.length ? ' - FAIL ' + fired.map(q => q.what + '  (' + q.detail + ')').join(' | FAIL ') : ''));
+  }
+  console.log('GATE TOUR: ' + (miss ? 'FAIL (selftest ' + miss + ' missed)' : 'PASS'));
+  process.exit(miss ? 1 : 0);
+}
 // G3914, rule (b), THE USER'S RULING 5 Nov (via A0): EAST POINT EXPECTS THE DIVERT, the Cub only, this strip only. East Point: 150 m, one way in, the game's day 8 kt from 250 deg (3.3 m/s behind). The Cub's landing
 // run is 135 m with no flaps to steepen the slope (0.119 needed): it arrives 5 m high at the 46 m gate, goes round twice and diverts, and that is the pilot being right. Held: exactly two go-arounds, said, then
 // a clean landing on the strip it chose (HOME > East Point: Ridgeback, t 2149 s, 18.7 m/s, sink 0.53, run 139 m, no damage). A landing at East Point still passes. The leg is longer than the 1800 s limit
@@ -307,14 +384,8 @@ if (!STRIPS) {
       check(L2.landedOn === (L2.declined || L2.heldOff || L2.to), id + ': landed on its To' + (L2.declined || L2.heldOff ? ' (not landed there: on the strip diverted to, ' + (L2.declined || L2.heldOff) + ')' : '') + ' (the landing judged on ' + L2.landedOn + ')');
       const a = TW.W.aerodromes.find(q => q.id === L2.from);
       const oneWay = typeof a.takeoffHdg === 'number' || a.altiport;
-      if (oneWay && L2.from !== order[0]) {
-        check(L2.dep.uturn, id + ': turned round on the ground before the roll (a one-way strip)', L2.dep.turned + ' deg');
-        // the strip's own hold: the pad's r + 9 m, or an authored pattern's (Jumbo Mine's 55 m, G522) - the roll began
-        // there or nearer the end (+ 15 m: the aeroplane brakes to a stop past the hold node, its CG measured - the Cub 13 m past Tamgas Hill's)
-        const P = C.sitePattern(a, C.siteOf(a.id), {}), R = C.siteRunway(a);
-        const holdIn = Math.max(...(P.stops || []).map(h => { const q = P.nodes.find(n => n.id === h); return q ? Math.min(Math.hypot(q.x - R.end0.x, q.z - R.end0.z), Math.hypot(q.x - R.end1.x, q.z - R.end1.z)) : 0; }));
-        check(L2.dep.rollFromEnd !== null && L2.dep.rollFromEnd <= holdIn + 15, id + ': the roll began at the strip\'s hold or nearer the end', L2.dep.rollFromEnd + ' m (the hold ' + holdIn.toFixed(0) + ' m in)');
-      }
+      // TOUR-SCOPE (above): the end where it is the law, else the named way (oneWayDep)
+      if (oneWay && L2.from !== order[0]) oneWayDep(a, L2, R.legs[R.legs.indexOf(L2) - 1] || null, id, check);
       if (L2.arr.apprClear) check(L2.arr.apprClear.c >= 3, id + ': the final\'s lowest node 3 m over the ground and the forest', L2.arr.apprClear.c + ' m (' + L2.arr.apprClear.what + ', ' + L2.arr.apprClear.d + ' m out)');
       check(L2.fuel && L2.fuel.litres > 0, id + ': fuel left', L2.fuel ? L2.fuel.litres + ' L' : '-');
     }
