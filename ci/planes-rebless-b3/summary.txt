@@ -1,4 +1,7 @@
-DONE planes-rebless-b3: after 3 of 3 PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78
+DONE planes-rebless-b3 (bisect B: b6e680b924 NOT as expected): after 3 of 3 PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78
+
+WORKER-2 reading: steps 2 and 3 matched the expected values exactly (7 defs; 3 spec hashes, 3 gear hashes unchanged); CR count 0 -> 0; after: SKIS, ANGLEDLEG, COMMITHYGIENE PASS. Bisect (B): 88761dc5ad prints the OLD pins as expected, but b6e680b924 does NOT print the new spec hashes: it prints cub da41676b0d68, c172r 845c3d595a85, c172r-retract 4d7e818994bf (gear 83930e1c2fc0 / 2f48ef863f1c / 6c9ace20333a, unchanged). So the spec moves twice between 88761dc5ad and d99873f0c: once by b6e680b924 and once after it. That goes back to REDS.
+
 
 job: planes-rebless-b3; W /workspace/prb3_wt HEAD d99873f0c9d704122ad291e5aefc232ecc959616 (claude/a0-brutus-3 on origin now: 5392c4c15cc3248666ce5401b7644670759b940f; pinned d99873f0c)
 build exit 0
@@ -62,6 +65,6 @@ GATE ANGLEDLEG: PASS
 
 -- 5. tree
 git write-tree (HEAD d99873f0c + the two files, never committed): b05764f54bb56077c1ae502cf881ba50892d0c78
-rebless.patch = git diff of the two files only (the tree also holds this build's uncommitted built files, left out)
+rebless.patch = git diff of the two files only. The build's uncommitted built files are in neither the patch nor the tree (only the two files were staged).
 
 DONE planes-rebless-b3
