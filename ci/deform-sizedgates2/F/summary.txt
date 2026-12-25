@@ -1,0 +1,64 @@
+DONE deform-sizedgates2 F share 04-19
+baron-1; F SHA f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2, build 299e9c5c100a, nproc 4; batches 04-19 ran 03:40Z-15:31Z 25 Dec
+
+F share 04-19: GATE lines 233 PASS, 47 FAIL (counted per shard line, batch logs only; re-run logs not counted)
+rc per batch (04-19): 04=1 05=1 06=1 07=1 08=0 09=1 10=1 11=1 12=1 13=1 14=1 15=0 16=1 17=0 18=1 19=0
+ABSENT-ON-F: none. ETIMEDOUT cuts: none.
+FAIL ids 04-19:
+  b04: STOL: FAIL
+  b04: TAKEOFF: FAIL
+  b04: RADIALDIV: FAIL (3)
+  b04: TAXICLEAR: FAIL (9)
+  b04: TAXICLEAR: FAIL (1)
+  b04: TAXICLEAR: FAIL (1)
+  b04: ALTIPORT: FAIL (2)
+  b04: ALTIPORT: FAIL (2)
+  b04: ALTIPORT: FAIL (4)
+  b05: UNIFY: FAIL
+  b05: UNIFY: FAIL
+  b05: UNIFY: FAIL
+  b05: UNIFY: FAIL
+  b05: LINEUP: FAIL (6)
+  b05: TAILWHEEL: FAIL (1)
+  b06: FLIGHTQ: FAIL (2)
+  b06: PROFILE: FAIL (1)
+  b06: DESTTO: FAIL
+  b06: ROUTE: FAIL
+  b06: ROUTE: FAIL
+  b06: TOW: FAIL
+  b07: UISMOKE: FAIL
+  b09: TREECRASH: FAIL
+  b09: TREECRASH: FAIL
+  b09: DMGMEMBERS: FAIL
+  b09: DMGCERT: FAIL
+  b09: DMGGEAR: FAIL
+  b09: SKIS: FAIL (6)
+  b10: DMGCLUSTERS: FAIL
+  b10: DMGINST: FAIL
+  b10: DMGINTEGRITY: FAIL
+  b10: DMGSKIN: FAIL
+  b11: DMGWALL: FAIL
+  b11: DMGDAMP: FAIL (7)
+  b11: DMGTYRE: FAIL (5)
+  b11: DMGFABRIC: FAIL
+  b11: DMGSCAR: FAIL (3 of 112)
+  b12: FRAMECOST: FAIL (15)
+  b12: HOUSEWORKER: FAIL (2)
+  b12: STRIPWORKER: FAIL
+  b13: PATCHWORKER: FAIL
+  b14: REALBAND: FAIL
+  b14: CONTACT: FAIL
+  b14: TERRAINMATCH: FAIL
+  b16: DERIVED: FAIL
+  b18: DESIGNCHECK: FAIL
+  b18: JOINPARITY: 5 FAIL
+
+Re-runs (each alone, --jobs=1, same runner):
+  b06 SIZING: no GATE PASS/FAIL line in the batch nor in b06_rerun_SIZING.log (it prints 'SIZING PASS 21', exit 0; the runner summary says FAIL) -> NO VERDICT
+  b12 STRIPWORKER: batch FAIL came with an OOM-SIGKILLed child -> alone: GATE STRIPWORKER: PASS (b12_rerun_STRIPWORKER.log)
+  b13 STRIPINC: killed in batch (exit code null) -> alone: GATE STRIPINC: PASS (b13_rerun_STRIPINC.log)
+  b18 JOINPARITY: re-run not needed (my check missed the counted form 'GATE JOINPARITY: 5 FAIL'); FAIL (5) in both logs
+
+DUPLICATES: b20.log-b32.log here are DUPLICATES of batches not in this share (WORKER-9's split messages reached this session only at 18:56Z, after ALL END). Not for the merge; F 20-32 come from WORKER-9 / roster-cards. For reference only: 154 PASS, 12 FAIL lines.
+
+M side correction (already in STATUS): JOINPARITY 'GATE JOINPARITY: 2 FAIL' -> M had 41 FAIL lines; M re-runs STRIPINC PASS, STRIPWORKER PASS (claude/ci-results-deform-sizedgates2-m).
