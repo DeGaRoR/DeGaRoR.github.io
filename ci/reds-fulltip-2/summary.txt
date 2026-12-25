@@ -140,3 +140,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE ENGHEADS-PAGE: PASS
 
 counts so far: PASS 109 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 106 = PASS 103 / FAIL 3 (MISSIONFEAS, WINGFLEX, BOOTLIFT) / NO VERDICT 0 / SKIPPED-BROWSER 4
+not on this list (run by Pilot as fulltip2-p, WORKER-1, same ref): SKIS, UNIFY, WS109, SLOPE, GLIDE, APSMOOTH.
+REDS FULL TIP 2 DONE - by gate: PASS 103 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4; by GATE line (shards apart): PASS 109 / FAIL 3 / NO VERDICT 0
