@@ -4,7 +4,7 @@ DONE livery-ws615-1: ws615 8741c959e: 16 PASS / 2 FAIL / 0 NO VERDICT of 18 gate
     FAIL projector: the three projection modes are not declared
     FAIL a turned registration: the far flank / the underside must turn the other way (the face's mirror sign), else the two faces lean opposite ways in space (the user 21 Nov: "they drift in orientation")
   partprobe exit 0 but nothing probed: both cards 'no aeroPartBake in this tree'; kitErr TypeError: Cannot read properties of undefined (reading 'AERO_DEC_DEF') (partprobe.json/.err)
-  built here for testing only, never committed; FLYDIY_PROCURE_NOCACHE/JOIN_NOCACHE as the script sets; on WORKER-7 21:13Z-21:40Z
+  built here for testing only, never committed; FLYDIY_PROCURE_NOCACHE/JOIN_NOCACHE as the script sets; on WORKER-7 21:13Z-21:34Z
 
 == the script's own summary (script_summary.txt) follows
 ws615: HEAD 8741c959ee053beed7d30aef8d249b7810074cdc (want 8741c959ee053beed7d30aef8d249b7810074cdc)
