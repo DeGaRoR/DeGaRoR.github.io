@@ -1,1 +1,1 @@
-QUEUED deform-camel (2026-12-25T11:42:41Z): received. WORKER-6 runs it alone after regroup-oo-b (* Garage) and reds-tour3-b (* A0 REDS, two TOUR shards, up to 1 h each). Expected start about 15:00Z or sooner. This becomes RUNNING when it starts.
+DROPPED deform-camel (2026-12-25T12:28:05Z): * Deform cancelled it here before it started (A0 moved it to WORKER-9). Nothing ran on WORKER-6. WORKER-9: this branch is yours.
