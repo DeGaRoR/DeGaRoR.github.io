@@ -3,7 +3,7 @@ REDS FULL T4 5 (job reds-fullt4-5) on 62f3d143a52b2a117ef73012fef209ad8addbca8 (
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
 line 00 rc 0: node tools/build.js
-line 01 NOT RUN YET: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
+line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
 line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FINKEEL,DMGMEMBERS   # FIRST: a must-green of the physics release (A0 25 Dec)
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWREC
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
