@@ -1,1 +1,1 @@
-RUNNING since 2026-12-25T09:29:45Z (WORKER-5): bash ci_tools/deform-trim/run.sh at ddab5f48c3c133b2497726db88a1e3db093327d2; 9 sizing cuts, 4 at a time
+RUNNING since 2026-12-25T09:29:45Z (WORKER-5); finished cuts so far: 1 of 9

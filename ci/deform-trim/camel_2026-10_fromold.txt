@@ -1,0 +1,2 @@
+fromold round 0 under 0 kg 19.63 53 s
+RESULT {"card":"camel_2026-10.json","mode":"fromold","kg":19.63,"short":0,"members":69,"byClass":{"fuselage":8,"fittings":38,"wing":18,"tail":5},"s":53.348}
