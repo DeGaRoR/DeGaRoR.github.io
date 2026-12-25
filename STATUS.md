@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 10:07Z
+# WORKER-2 status, 2026-12-25 10:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1103,6 +1103,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:51 DONE planes-stolkeel-c1 (see its summary): step 1 FAIL = 4 builds (cub, jodel, metal, floats: keys MOVED only) + 19 cards (section 1); re-pinned all 23 by the job's rule; after: STOL still FAIL - cub, jodel, metal now keys the same but def/4 s/drawing/check DIFFER (the capture's hashes are not the gate's on this tree); floats and the cards pass. deform-grpc CANCELLED by * Deform (moved to WORKER-1; never started here, nothing pushed). ws634-b STARTED 09:51
 - 10:00 DONE planes-stolkeel-d1 (e69c8ac20, run beside ws634-b, 32 s): for cub, jodel, metal, preStol drops tail.ctl/stabUp/stabDn + 22 neutral cage rows; J's genSizeSig equals J.sizing.of but P's does not (cub c93afd8a vs c5210461; jodel 32a7d96e vs 911316c3; metal d84d17a8 vs 9df70dcb), empty mass J vs P cub 355.36/354.56, jodel 343.62/343.47, metal 723.53/716.72 kg; genSizeSpecKey(J) != (P) for all three; no applied/stale flag found in d.spec.sizing (keys v, of, rating, kg, short, under, rounds, pass, map, cut, user)
 - 10:07 DONE ws634-b: out SHA c72aab5068e3b7422c122a6c1968b3d489dba616 on claude/ci-results-ws634-b (one commit on 1f6c0affe: out_B.log + out_B/, 10 files, nothing else); last line of out_B.log: DONE-B (job.sh B exit 0, 959 s). Note: split.js also wrote tools/ws634/split_{works,cubF,c172F,c172r}.json beside out_B (not asked for, not committed). (* Planes · seaplanes can't be messaged from here: this is the reply.) labw-gates-6 INSTANTREL rerun (gate file alone) STARTED 10:07
+- 10:15 NEW ws634-e (* Planes · seaplanes, TEST branch claude/ws634-scratch-2 f90605f85: job2.sh new = build + 19 certificates + run_gates --jobs=2 6 gates; read first) queued after the INSTANTREL rerun (running)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
