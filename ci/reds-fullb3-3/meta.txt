@@ -1,0 +1,3 @@
+job reds-fullb3-3 (* A0 REDS, A0's right of way); WORKER-4 own container, nproc 4, 15 GiB, alone; start 2026-12-25T15:26:31Z
+ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+each non-# line of list.txt run with bash from flyDiy/, in order; a gate with no GATE line (OOM, cut, throw) gets one run alone with --jobs=1 right after its line (tools/run_gates_long.js)
