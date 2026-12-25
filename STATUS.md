@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:45:47Z (UTC)
+- updated: 2026-12-25T12:53:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-a + brutus2-short-2 HERE
-- last progress: 12:45Z brutus2-short-2 started
+- running job: w26-a + brutus2-short-2 + w26-d HERE
+- last progress: 12:53Z w26-d started
 - queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z
-brutus2-short-2 (* Livery; PM 2bb84bb97 + SF 103a6283f): RUNNING HERE beside w26-a since 12:45Z
+brutus2-short-2 (* Livery; PM 2bb84bb97 + SF 103a6283f): RUNNING HERE beside w26-a since 12:52Z
 hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after brutus2-short-2
+w26-d (* Planes · seaplanes; 63fc01461; light): RUNNING HERE beside w26-a since 12:53Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
