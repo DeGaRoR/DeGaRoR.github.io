@@ -1,0 +1,16 @@
+DONE todir-census-1: CENSUS 135 cases: 0 ways change, 0 refusals
+!! WARNING: VACUOUS CENSUS. All 135 rows in BOTH trees have hdg null, why null, ref null (every plane, every strip, calm/w0/w1). So the '0 ways change, 0 refusals' compares null to null and says nothing about the change. The pilot's fields exist in the source (43_pilot.js: takeoffDir, dirWhy on B and P; toNearRefuse on P only), but right after ap.setRoute() in the census, ap.takeoffDir is unset and P's ap.toNearRefuse() returns null (or is not reached). Not debugged, as the job says: the tool needs a look (e.g. takeoffDir may only be set once the pilot steps).
+
+trees: P = claude/pilot-liftground-1 @ 065b206c47d7d6feda8bf662ccdd6f660f481159, B = claude/a0-physics-1 @ 4df4d06d4f92e02a3cd82843a3dbc29a621a6fbe (B is an ancestor of P); two fresh worktrees, HEADs checked, both builds exit 0 (uncommitted)
+B runs P's tools/_to_dir_census.js (git show 065b206c4:..., not committed)
+Twin Otter amendment: done BEFORE the start (no census had begun), the same way in both trees: builds/player/twin_otter_v2_2026-12-24.json from 18e6ff3054; line 27 of _to_dir_census.js extended with ['twinotter', 'builds/player/twin_otter_v2_2026-12-24.json']; diff: the two tools are byte-identical, the two Twin Otter files byte-identical. Both trees ran the full census with it (no append). The Twin Otter loaded: no 'err: build' rows (its 27 rows look like every other plane's: all null).
+runs: both in parallel, one process each: B exit 0 wall 97 s end 12:44:51;P exit 0 wall 97 s end 12:44:51;
+
+== diff.txt (whole; run in P's flyDiy: --diff census_B.jsonl census_P.jsonl, exit 0)
+CENSUS 135 cases: 0 ways change, 0 refusals
+
+== ERROR rows: none (no ERROR line in diff.txt; no 'err' field in either jsonl)
+== stderr: census_B.err 0 bytes, census_P.err 0 bytes (both empty)
+== rows per tree (wc -l): census_B.jsonl 135, census_P.jsonl 135 (5 planes x 9 strips x 3 winds = 135 each)
+== per plane (both trees the same): cub, c172, jodel, dc3, twinotter: 27 rows each, all hdg null / why null / ref null
+== sample rows: {"id":"HOME:cub:calm","hdg":null,"why":null,"ref":null} {"id":"HOME:c172:calm","hdg":null,"why":null,"ref":null} 
