@@ -8,6 +8,12 @@ note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the j
   GATE COMMITHYGIENE: PASS
   FAIL rows (word for word):
 
-== (b): not run yet
+== (b) its parent (base): 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 - build exit 0 gates exit 1
+  GATE PROGRAMS: FAIL (1)
+  GATE ROCKMAP: PASS
+  GATE ROCKDARK: PASS
+  GATE COMMITHYGIENE: PASS
+  FAIL rows (word for word):
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
 
 == (c): not run yet
