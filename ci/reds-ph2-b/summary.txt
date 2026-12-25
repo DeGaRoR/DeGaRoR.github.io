@@ -7,13 +7,13 @@ ROUTE FAIL | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 
 STRUTOPT FAIL | FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
 DMGFABRIC FAIL | FAIL  cub trunk0: the covering is tied across the parting (0 ties) (+8 more FAIL rows in G9.log)
 MISSIONFEAS FAIL | FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED) (+1 more FAIL rows in G10.log)
-DMGSETTLE (not run yet)
+DMGSETTLE PASS
 SIZING (not run yet)
 SOFTGROUND (not run yet)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 3 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 / not run yet 4 of 13
+totals: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 / not run yet 3 of 13
 
 == every FAIL / NO VERDICT row, word for word:
 --- DMGWALL: FAIL
