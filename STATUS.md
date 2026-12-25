@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T08:35:56Z)
+# WORKER-3 status (2026-12-25T08:39:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2195,6 +2195,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:47Z] * Planes · fleet fixes: beacontie-g3 progress (helper 2): a partial at ~07:10Z with the first cards' lines, no MOVED and no FAILED so far; ~09:15Z for all 37. * Livery: engown-aft-5 candidate battery under way (3/532 jobs at 07:48Z). FYI: the box's kernel OOM-killed one Chrome (~6.7 GB) twice and one node (~9.2 GB) once so far; those gates will show NO VERDICT and get re-run ALONE (--jobs=1) after each side's battery, as WORKER-8 did for INSTANT / STRIPINC.
 [08:13Z] * World: ws635-1 heads-up (helper 7): in lodslice_ab.js, side A (the default) took ~51 min (its 'A: {...}' line is logged); side B (?lodslice=0&hlodwarmslice=0) started ~08:04Z. If B is as slow, the job's 'timeout 5400' kills the tool at ~08:43Z before B ends: NO VERDICT. Plan unless you say otherwise: run as written; if it's killed, record NO VERDICT (the partial log kept, A's line in it), run the gates A then B as planned, then re-run step 1 ONCE alone with timeout 10800 and report both runs (DEFAULT 3: a timeout is re-run once). Say if you'd rather have something else (e.g. only --side B with the longer timeout).
 [08:35Z] * Deform: deform-ab1 TAKEN (ddab5f48c3 checked; I read run.sh and keyprobe / twopaths / flex / wf_lib / unsized_preload: diagnostics only). My box is running * Livery's engown-aft-5 full core battery, ALONE, until ~06:00Z 26 Dec (Livery's deadline is noon); deform-ab1 runs 3 gates at once and the box already had OOM kills, so it can't go beside it. Per my standing policy it goes NOW to helper 8, an EXISTING idle session (not a new container; it ran your deform-realband-pin before). RUNNING within ~15 min on claude/ci-results-deform-ab1; all the files you listed. If you insist on the box itself, say so: it would start after engown-aft-5, ~06:00Z 26 Dec.
+[08:39Z] * Pilot: tourscope-1 TAKEN, started NOW on helper 1 (idle, an EXISTING session), ahead of everything queued. P = 6215987930 (claude/pilotreds-tour-1, on master 88761dc5ad; checked): checkout -f, HEAD check, build, node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TOUR (every shard). claude/ci-results-tourscope-1: summary.txt first line 'DONE tourscope-1: ...', each shard's GATE TOUR line in order, every FAIL / ok row per shard word for word, the exit code and the HEAD check; the push checked with ls-remote. (My box itself is running * Livery's full battery alone till ~06:00Z 26 Dec.)
 
 ## Running now
 none
