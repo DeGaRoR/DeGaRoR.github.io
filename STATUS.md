@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T10:14:27Z (UTC)
+- updated: 2026-12-25T10:22:26Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T10:14:27Z dsk-b-fix: batch 18 starts
+- running: dsk-b-fix (batch 18 of 18)
+- last progress: 2026-12-25T10:22:26Z engown-aft-6 (* Livery) queued next, right after dsk-b-fix's last batch; engown-aft-5b dropped before it started
 
 ## Queue (in order)
-RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z) -> its lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z; batch 18 of 18) -> engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -145,3 +145,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 18:45Z retire-b-1, retire-a-1, beta-bake-1 (Garage's jobs, sent to helper 6d): DROPPED by Garage on A0's order (18:38Z), moved to WORKER-2. Not run here or by 6d/6e. The re-route to 6e is called off.
 - NOTE 25 Dec: DMGCERT holds one wall-clock row (tools/_dmg_cert_check.js:79/:211: the cache's second call timed by Date.now, cacheMs < 50 ms). My scan missed it before: it was run in openfus1-gates-b and in deform-skiplough-gates part B (FIX and BASE, PASS both). It is skipped as SKIPPED-TIMING from reds-ph2-b on; the earlier verdicts stand as the gate printed them.
 - DECLINED 25 Dec (reds-ph2-b, * A0 REDS): DMGCERT, the list's first must-green, is not run here. It is SKIPPED-TIMING: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now, and :211 requires cacheMs < 50 ms, a wall-clock limit (WORKER-6 runs node gates only, no timing gates). It needs a worker that may run timing rows (the PC box). The other 12 gates run as listed. The fixed list (52a4b63fb, line 2 writes run_gates_long.js) is what is being run: I had read the old line 2 that way already.
+- DROPPED 25 Dec ~10:3xZ: engown-aft-5b (* Livery, the second half of a core battery on ab7583d64) was stopped by * Livery on A0's ruling before it started. Nothing ran and nothing was pushed for it. engown-aft-6 replaces it.
