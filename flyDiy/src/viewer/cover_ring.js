@@ -246,6 +246,9 @@ var COVER_RING = (() => {
   // LEDGER_MS - and the cover's cell is built over as many frames as it takes (cellGen below). The frame is the rAF's
   // (document.timeline.currentTime, one value for every callback of a frame); none in node, where every update is its own frame.
   const LEDGER_MS = 6, LEDGER = { at: null, spent: 0 };
+  // STREAM-CAP (Perf Lead 25 Dec, A0; WS-475): the share of its per-frame streaming budget this job takes - 1, or less while the physics
+  // runs behind the wall (app.js sets window.FLYDIY_STREAM_K each frame of a flight: the worker shares the cores with this work)
+  const streamK = () => { const k = typeof window !== 'undefined' ? +window.FLYDIY_STREAM_K : 1; return k > 0 && k < 1 ? k : 1; };
   // PLANT-CALM (A0 20 Dec; the user: '30 FPS comfortable at home', the Cub's climb-out at 5120 x 1440): from lift-off the cover and the field planted
   // 4 + 3 ms on EVERY frame, for cells at the far edge of their rings, on top of the frame that redraws the world's sun map (5 ms, one frame in
   // three). A ring whose nearest missing cell is past `far` of its reach is calm: it plants on `k` of its budget, and not at all on a sun map's
@@ -261,7 +264,7 @@ var COVER_RING = (() => {
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
-  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
+  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS * streamK(); };   // (STREAM-CAP: the shared ledger shrinks with the physics behind)
   const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
   // density" and WS-221 "Grass and flower density too high: cut"). gfx_settings apply reads it for the cover ring (ring) and the

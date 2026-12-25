@@ -4953,6 +4953,9 @@ function make(THREE, scene, world, rec0, opts) {
       if (k >= 1) { for (const [m, pb, pa] of R.hooks) { m.onBeforeRender = pb; m.onAfterRender = pa; } RISE.list.splice(i, 1); }
     }
   }
+  // STREAM-CAP (Perf Lead 25 Dec, A0; WS-475): the share of its per-frame streaming budget this job takes - 1, or less while the physics
+  // runs behind the wall (app.js sets window.FLYDIY_STREAM_K each frame of a flight: the worker shares the cores with this work)
+  const streamK = () => { const k = typeof window !== 'undefined' ? +window.FLYDIY_STREAM_K : 1; return k > 0 && k < 1 ? k : 1; };
   const STREAM = { reach: 6000, budget: 3, cap: 12, resort: 60, bank: 0, cx: NaN, cz: NaN, near: 0, ms: 0, built: 0, slow: [] };   // slow: the last builds over 60 ms [id, ms]
   function stream(cx, cz) {
     if (ktWait()) return 0;   // (C3c: nothing of the town before the kit is known - the town step waited for it)
@@ -4965,7 +4968,7 @@ function make(THREE, scene, world, rec0, opts) {
       sortFrom(cx, cz); S.cx = cx; S.cz = cz;
       let k = 0; while (k < queue.length && queue[k]._d <= S.reach) k++; S.near = k;
     }
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget * streamK());   // (STREAM-CAP)
     if (!(queue[0]._d <= S.reach) || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;
@@ -5226,7 +5229,7 @@ function make(THREE, scene, world, rec0, opts) {
     const take = []; while (queue.length && queue[0]._d <= S.reach) take.push(queue.shift());
     if (take.length) hwDispatch(take);
     S.near = HWQ.order.length;
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget * streamK());   // (STREAM-CAP)
     if (!HWQ.order.length || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;

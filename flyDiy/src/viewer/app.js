@@ -338,6 +338,17 @@
   if (typeof ATMO !== 'undefined' && !PHONE_FLY) ATMO.init(renderer);   // (PHONE-LIGHT, WS-391: render_field.js has its own plain sky - no tables, no splice in every shader)
   renderer.shadowMap.enabled = !PHONE_FLY;
   renderer.shadowMap.type = THREE.PCFShadowMap;   // PCFSoft is gone in r186 (W0.5a): PCF, the fallback it names
+  // STREAM-CAP (Perf Lead 25 Dec, A0; WS-475): WHILE THE PHYSICS RUNS BEHIND THE WALL, THE WORLD STREAMS ON A SMALLER SHARE. The physics
+  // worker shares the processor with the page: the HP's DC-3 step was 13 ms in the circuit and 20-24 ms on the roll right after the world
+  // came up and over the town while it streamed (the Cub's 17 ms against 6-8 ms on the same roll) - the step itself 2.9 ms in node. Each
+  // frame of a flight the worker's dilation under 0.97 (the slow note's threshold) gives the streaming jobs (render_world: the town's
+  // geometry, the far tree planting; render_premises: the houses' bank; cover_ring: the plants' ledger; scenery_life: the houses'
+  // parts) STREAMCAP.k of their per-frame milliseconds: the town arrives a little later, the physics keeps more of real time. An urgent
+  // tree chunk and the town's geometry near the eye keep their own floors (no hole near the eye). Never in the garage, on a rig, or with
+  // the flight stopped. ?streamcap=0 = off (the A/B), ?streamcap=0.3 = another share.
+  const STREAMCAP = (() => { let k = 0.5; try { const m = /[?&]streamcap=([0-9.]+)/.exec(location.search || ''); if (m) k = +m[1]; } catch (e) {}
+    return { on: k > 0 && k < 1, k: k > 0 && k < 1 ? k : 1, frames: 0, capped: 0 }; })();
+  if (typeof window !== 'undefined') window.FLYDIY_STREAMCAP = STREAMCAP;
   if (window.SHADOW_NEAR && SHADOW_NEAR.hook && !PHONE_FLY) SHADOW_NEAR.hook(renderer);   // G1125: the shadow pass wrapped - what the near map's viewports and the far map hide for their walks is shown again as it ends (shadow_near.js)
   // THE RESOLVE PASS (G144) takes the main render off the default framebuffer
   // so it can have eight MSAA samples instead of the four `antialias: true`
@@ -24890,6 +24901,12 @@
     // the cabin's point (null: no opening, the shed as always)
     const introAt = CAREER_DEV && STORY_PAGE && inGarage ? storyIntroFrame(fdt) : null;
     const inShed = inGarage && !introAt;
+    { let k = 1;   // STREAM-CAP: this frame's share of the streaming budgets (render_world / render_premises / cover_ring / scenery_life read it)
+      if (STREAMCAP.on && !inShed && !introAt && running && SIMW && SIMW.live && SIMW.live()) {
+        try { const st = PACE.state(); if (!st.legacy && st.dilation != null && st.dilation < 0.97) k = STREAMCAP.k; } catch (e) {}
+        STREAMCAP.frames++; if (k < 1) STREAMCAP.capped++;
+      }
+      if (typeof window !== 'undefined') window.FLYDIY_STREAM_K = k; }
     if (introAt && WF) WF.worldUpdate(introAt);
     else if (!inGarage && WF) WF.worldUpdate((DEVCAM_ACTIVE || PREM.open)
       ? [camera.position.x, camera.position.y, camera.position.z] : cg);
