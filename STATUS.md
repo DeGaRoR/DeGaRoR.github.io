@@ -1,13 +1,16 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T15:52:43Z (UTC)
+- updated: 2026-12-25T16:22:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-4 then -5 (from * A0 REDS; brutus-3 4ca2120cb, one lane; -6 moved to WORKER-3; then FREE for REDS' next list - Brutus-3 and physics-trial-4 lists go before every other job)
-- last progress: 15:52Z polefar-1a done in its gap; list 4 line 6+
-- queue: 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
-2. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1, --jobs=1 - ONLY after 'FREE after fullb3-5' is up (REDS' trial-4 lists still go first)
+- running job: reds-fullb3-4 (from * A0 REDS; brutus-3 4ca2120cb, one lane), then reds-audiob3-1 and reds-fullb3-5b (the re-split)
+- last progress: 16:22Z list 4 line 12+; REDS re-split: 5b replaces lists 5/6 here; audiob3 + 5b armed after list 4
+- queue: 1. reds-audiob3-1 (from * A0 REDS): AUDIO x3 on live 00457e2f3 and Brutus-3 4ca2120cb - armed, right after reds-fullb3-4
+2. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after reds-audiob3-1. (lists 5 whole and 6 are NOT run here: REDS re-split)
+3. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
+4. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
+5. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
