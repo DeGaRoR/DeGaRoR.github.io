@@ -1,1 +1,1 @@
-# reds-fullt4-1 on WORKER-10: STARTED 14:50:22Z (25 Dec). See summary.txt (RUNNING line, then after every line).
+# reds-fullt4-1 on WORKER-10: PAUSED 16:31Z after line 07, on A0's priority (Brutus-3 lists 2a and 6t first, then reds-full4b-1, then this list resumes at line 08). Void ids (A0 REDS, Pilot withdrew the climb law): SKIPPED-VOID (4b); TOUR and PLAN had already run and are shown, not counted.

@@ -6,8 +6,8 @@ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOUR   # FIRST
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE
 # ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+# ALL SKIPPED-VOID: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,ANIMALS
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,DMGCERT
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL

@@ -1,11 +1,11 @@
 reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 6 of 11 lines done; updated 16:31:34Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 10 lines done; updated 16:31:40Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
 line 01 (node tools/build.js   # physics-trial-4 ): exit 0
 line 02 (node -e "const f=require('fs');const a=f): exit 0
-TOUR FAIL  | GATE TOUR: PASS ; GATE TOUR: FAIL (3) ; GATE TOUR: PASS ; GATE TOUR: PASS
+TOUR SKIPPED-VOID (4b)  | it had run before the void (not counted): GATE TOUR: PASS ; GATE TOUR: FAIL (3) ; GATE TOUR: PASS ; GATE TOUR: PASS
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 911))
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
     FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
@@ -22,8 +22,7 @@ CONTACT FAIL  | GATE CONTACT: FAIL
     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
     FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
 ENGUNITS PASS  | GATE ENGUNITS: PASS
-PLAN PASS  | GATE PLAN: PASS
-PILOTMATRIX pending (line 08)
+PLAN SKIPPED-VOID (4b)  | it had run before the void (not counted): GATE PLAN: PASS
 WORLDRAIL pending (line 09)
 CAGEFIT pending (line 09)
 SWAY pending (line 09)
@@ -37,19 +36,20 @@ WIRES pending (line 09)
 ANIMALS pending (line 09)
 SIMWORKER-PLACE pending (line 10)
 COVERBLOCKS pending (line 11)
-ACCEPT pending (line 11)
 DMGCERT pending (line 11)
 GAUGECULL pending (line 12)
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   IMPSHARE SKIPPED-BROWSER
   PRECISE SKIPPED-BROWSER
-  JOINPARITY SKIPPED-BROWSER
+  JOINPARITY SKIPPED-VOID (4b) (also a page gate: SKIPPED-BROWSER)
   GARAGEBUGS-PAGE SKIPPED-BROWSER
   NOCONES SKIPPED-BROWSER
   COOKWAIT SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
   FLIGHTREC SKIPPED-BROWSER
-  FLIGHTSCRIPT SKIPPED-BROWSER
+  FLIGHTSCRIPT SKIPPED-VOID (4b) (also a page gate: SKIPPED-BROWSER)
+  PILOTMATRIX SKIPPED-VOID (4b)
+  ACCEPT SKIPPED-VOID (4b)
 
-counts so far: PASS 7 / FAIL 3 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 6 / FAIL 2 / NO VERDICT 0 / SKIPPED 13
