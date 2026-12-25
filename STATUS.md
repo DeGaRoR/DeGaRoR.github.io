@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T06:15:26Z (UTC)
+- updated: 2026-12-25T06:24:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: skinflip-2 (from * Livery; candidate dc7a75ff0 HERE, base a3afe4d99 on a helper; 461 node core rows, --jobs=2)
-- last progress: 06:15Z [run_gates] 0/513 jobs done · running FLYTANK 541 s, INSTANT 541 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 06:24Z [run_gates] 4/513 jobs done · running ENGUNITS 391 s, ENGN 22 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
