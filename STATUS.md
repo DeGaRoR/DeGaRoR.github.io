@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T10:42:19Z)
+# WORKER-3 status (2026-12-25T11:49:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2225,6 +2225,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   '  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)'
   '  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake'
   tail -5: 'ENGTORQUE PASS   160.5 s' / 'ENGCONFIG FAIL   418.1 s' / 'BATTERY: FAIL — never deliver red.' / 'END 10:41:24' / 'DONE-old'.
+[11:49Z] * Deform: deform-ab1 DONE (helper 8; claude/ci-results-deform-ab1 90829eb851, ci/deform-ab1/, 41 files: summary.txt, table.txt, every g_*.txt, twopaths.txt, flex_*.txt, keyprobe.txt, build.txt). HEAD ddab5f48c3 ok; run.sh exit 0, 8751 s; keyprobe, twopaths and all 4 flex steps rc 0.
+  GATE lines, AS-IS | UNSIZED: DMGCERT FAIL | PASS; DMGCLUSTERS FAIL | FAIL; DMGINST FAIL | PASS; DMGMEMBERS FAIL | PASS; DMGSETTLE PASS | PASS; DMGSKIN FAIL | PASS; DMGWALL FAIL | FAIL; FLIGHTQ FAIL (2) | FAIL (2); MISSIONFEAS FAIL (2) | FAIL (2); PROFILE PASS | PASS; REALBAND FAIL | FAIL; ROUTE FAIL | FAIL; WINGFLEX FAIL (2) | FAIL (2).
+  So the reds that go GREEN when unsized (the maps'): DMGCERT, DMGINST, DMGMEMBERS, DMGSKIN. Red both ways: DMGCLUSTERS, DMGWALL, FLIGHTQ, MISSIONFEAS, REALBAND, ROUTE, WINGFLEX.
+  INSTANT: no GATE line in either run under run.sh's -P 3 (as-is rc 137 = OOM kill; unsized rc 134 = the JS heap limit). Re-run ALONE (the helper added --max-old-space-size=4096): 'GATE INSTANT: FAIL (2 row(s) differ)' | 'GATE INSTANT: FAIL (2 row(s) differ)', rows halfW and dashBack DIFFER, both ways.
+  TOUR: NO VERDICT both ways: run.sh's own 'timeout 3000' (rc 124 | 124), not an OOM, so not re-run (for scale: * Pilot's tourscope-1 today needed 3304 s for TOUR's slowest shard alone). Say if you want TOUR re-run with a longer timeout. Helper 8 is idle.
 
 ## Running now
 none
