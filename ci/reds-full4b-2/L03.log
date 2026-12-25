@@ -1,1 +1,253 @@
-===== LINE 3/6 2026-12-25T18:26:38Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE,SIZING,CERTGATES   # FIRST (A0 25 Dec)
+===== LINE 3/6 2026-12-25T20:44:53Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE,SIZING,CERTGATES   # FIRST (A0 25 Dec)
+=== SIZECORE ===
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: aa05f3a6 / 1f54bb43
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.7 kg, 6 short, 23.5 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.68,"total":0.7}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out never waits, and kills a running sizing job
+ok   D the job starts only after 30 s of an idle garage
+ok   D out of the garage the job dies (never in a flight)
+ok   D an edit kills the running job
+ok   D the shipped index first; no job on the phone rung; SIZE_STATE
+E. THE STAMP IS THE CERTIFICATE'S DESIGN (the shipped Cub card)
+ok   E the card's v6 map is this design's and applied (aa05f3a6)
+ok   E the engine's sound changed: the map stays
+ok   E the engine's sound row removed: the map stays
+ok   E the cooling verdicts (ring / band, and per unit): the map stays
+ok   E a new livery (paint and finish): the map stays
+ok   E a new registration: the map stays
+ok   E the wear: the map stays
+ok   E the fuel aboard (45 -> 20 l): the map stays
+ok   E the cargo aboard (15 kg): the map stays
+ok   E a cargo bay (0.4 m long: structure): members added (404 -> 420), the map goes
+ok   E a belly pod fitted (its mounts: structure): members added (404 -> 426), the map goes
+ok   E a spar (the root spar cap x 1.5): the map goes (stale, the unsized build)
+ok   E the rating (utility): the map goes (stale, the unsized build)
+F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)
+ok   F cub_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F jodel_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F cessna172r_2026-11-08: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F dc3_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F stearman_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F tigermoth_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F archaeopteryx_2026-11-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_modified_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_stol_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F christen_eagle_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F lazair_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F minimax_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pa28_cherokee_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F risen_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F spitfire_wip_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F ls4_2026-11: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F camel_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F twin_otter_v2_2026-12-24: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F beaver_c-iyuk_2026-12-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F race_jojo_2026-12-24: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F every sized card read (20)
+ok   F no stale map on any list plane's path (0 new)
+ok   F (strict) the span (x 1.05): the stamp moves, the map goes
+ok   F (strict) the chord (x 1.05): the stamp moves, the map goes
+ok   F (strict) the struts (2 -> 1): the stamp moves, the map goes
+ok   F (strict) the engine (another type): the stamp moves, the map goes
+ok   F (strict) the fuselage material: the stamp moves, the map goes
+G. THE PLAYER'S LOADING NEVER DROPS THE MAP (GEN_SIZE_V 6)
+ok   G cub_2026-09-20_corrected: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G jodel_2026-09-20_corrected: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G cessna172r_2026-11-08: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G dc3_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G stearman_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G tigermoth_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G archaeopteryx_2026-11-10: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G chinook_modified_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G chinook_stol_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G christen_eagle_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G lazair_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G minimax_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G pa28_cherokee_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G risen_2026-12-04: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G spitfire_wip_2026-12-04: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G camel_2026-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G twin_otter_v2_2026-12-24: 10 loadings - the map applied, the card's stamp, the same members and sections
+ok   G beaver_c-iyuk_2026-12-10: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G race_jojo_2026-12-24: 8 loadings - the map applied, the card's stamp, the same members and sections
+ok   G every sized card read (20): a passenger x20, fuel to 15 % x20, both (full cabin, 15 %) x20, baggage +20 kg x20, a seat toggled in the garage x20, refuelled (15 % then full) x20, the balance panel (half fuel, full cabin, +10 kg) x20, cargo aboard (+15 kg) x20, water ballast half x4, water ballast dumped x4
+ok   G no stale map at any loading (0 new)
+ok   G (strict) the tank bigger (45 -> 54 l design): the stamp moves, the map goes
+ok   G (strict) the tank bigger, its design capacity kept beside a drained one (designCap 45 -> 54): the stamp moves, the map goes
+ok   G (strict) the tank moved (nose -> wing root): the stamp moves, the map goes
+ok   G (strict) the LS4's water tank bigger (x 1.2): the stamp moves, the map goes
+H. STRENGTHENING NEVER MAKES A PLANE UNSTABLE
+ok   H the PC-6 with its fleet-cut map (149 members, +19.71 kg): worst corner 0.0065 as drawn -> -0.0139 with the map (full cabin · reserves): held
+ok   H the pass itself (genSize from that map) answers HELD, no map ({"why":"balance","at":"full cabin · reserves","smDrawn":0.0065,"smSized":-0.0139})
+ok   H the held design builds as drawn (every section the unsized one) and reads held
+ok   H the fiche reads held (null)
+ok   H the garage starts no job on a held design (app.js sizeSigNow: applied or held -> no signature, no job)
+ok   H the structure line says why (fiche_physics sizingRow)
+ok   H the Cub's map keeps it stable (0.0292 -> 0.0285): sized as before
+I. A MERGE NEVER SILENTLY UNSIZES A PLANE (every listed aeroplane: map stamp vs build stamp)
+      1 Piper Cub                  map aa05f3a6 build aa05f3a6  MATCH
+      2 Jodel D112                 map 122c380f build 122c380f  MATCH
+      8 Chinook                    map f071f9dc build f071f9dc  MATCH
+      9 Stearman-alike             map c9e00f55 build c9e00f55  MATCH
+     10 Tiger Moth-alike           map dc79c4c6 build dc79c4c6  MATCH
+     12 DC-3-alike                 map fe6fd683 build fe6fd683  MATCH
+     50 Cessna 172                 map ca78a533 build ca78a533  MATCH
+     85 Archaeopteryx-alike        map 438b8e6a build 438b8e6a  MATCH
+     97 LS4-alike                  map 9116ac6f build 9116ac6f  MATCH
+    103 Christen Eagle             map 9ea1b9a0 build 9ea1b9a0  MATCH
+    104 Lazair                     map 99dd27cb build 99dd27cb  MATCH
+    105 Mini-Max                   map 7da91d25 build 7da91d25  MATCH
+    106 Spitfire (WIP)             map f0494420 build f0494420  MATCH
+    107 Chinook STOL               map b1b67de5 build b1b67de5  MATCH
+    109 PA-28 Cherokee             map 3d95848a build 3d95848a  MATCH
+    111 Risen                      map 21c6ebad build 21c6ebad  MATCH
+    128 Twin Otter v2              map b9ce9b6c build b9ce9b6c  MATCH
+    129 Beaver C-IYUK              map 24edfb0d build 24edfb0d  MATCH
+    131 race Jojo                  map d2e0d220 build d2e0d220  MATCH
+ok   I every listed aeroplane that carries a map flies it: {"match":19,"held":0,"none":21,"stale":0}
+GATE SIZECORE: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (f3da0f06, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (269651f1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (7c14dfd1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (eb504fe4, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+      twin_otter_v2_2026-12-24                 re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +112.51 (the same map, short 8)
+PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+      beaver_c-iyuk_2026-12-10                 re-cut by its recipe: the production pass +10.53 kg, trimmed +9.29 kg vs the card +9.29 (the same map, short 1)
+PASS beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg, 1 short
+      race_jojo_2026-12-24                     re-cut by its recipe: the production pass +0.06 kg, trimmed +0.06 kg vs the card +0.06 (the same map, short 0)
+PASS race_jojo_2026-12-24                     17 members, +0.06 kg, 0 short
+PASS pc6_drafting_2026-11-11                  unsized (its cut under the balance rule is running (trial-4b -2, A0 25 Dec): back in CARDS with its map or its HELD answer; till then the garage sizes it under the rule)
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+GATE SIZING: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+SIZECORE  PASS   172.1 s
+SIZING    PASS  2367.6 s
+CERTGATES PASS    23.3 s
+total           2563.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-25T21:27:36Z
