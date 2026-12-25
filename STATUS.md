@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T02:13:26Z
-RUNNING: t2-joint-2 base side (rerun) since 02:12Z (* Garage with * World)
+2026-12-25T02:26:28Z
+RUNNING: reds-fullph-3b since 02:26Z (* A0 REDS, URGENT, A0's go, PHYSICS battery)
 QUEUE PLACES: 1 WORKER-4: t2-joint-2 base side rerun since 02:12Z (fd1af7502; then RWYTREES uncapped reruns alone where a shard had no verdict) / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 3 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 4 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) then slaunch-1 (Pilot: TOW,GLIDE,SAILPLANE, P 9bbfddf65 final (was 627c9b134, 98dc35570, 5327d6050, 6c250cbde) vs B ba48bc7c0) / 5 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
