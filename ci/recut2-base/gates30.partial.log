@@ -1,0 +1,321 @@
+[run_gates] 0/56 jobs done · running SKISARDENT 30 s, SKISFLY 30 s
+[run_gates] 0/56 jobs done · running SKISARDENT 60 s, SKISFLY 60 s
+[run_gates] 0/56 jobs done · running SKISARDENT 90 s, SKISFLY 90 s
+[run_gates] 0/56 jobs done · running SKISARDENT 120 s, SKISFLY 120 s
+[run_gates] 0/56 jobs done · running SKISARDENT 150 s, SKISFLY 150 s
+[run_gates] 0/56 jobs done · running SKISARDENT 180 s, SKISFLY 180 s
+[run_gates] 0/56 jobs done · running SKISARDENT 210 s, SKISFLY 210 s
+[run_gates] 1/56 jobs done · running SKISARDENT 240 s, RADIALDIV 0 s
+[run_gates] 1/56 jobs done · running SKISARDENT 270 s, RADIALDIV 30 s
+[run_gates] 1/56 jobs done · running SKISARDENT 300 s, RADIALDIV 60 s
+[run_gates] 1/56 jobs done · running SKISARDENT 330 s, RADIALDIV 90 s
+[run_gates] 1/56 jobs done · running SKISARDENT 360 s, RADIALDIV 120 s
+[run_gates] 1/56 jobs done · running SKISARDENT 390 s, RADIALDIV 150 s
+[run_gates] 1/56 jobs done · running SKISARDENT 420 s, RADIALDIV 180 s
+[run_gates] 1/56 jobs done · running SKISARDENT 450 s, RADIALDIV 210 s
+[run_gates] 1/56 jobs done · running SKISARDENT 480 s, RADIALDIV 240 s
+[run_gates] 1/56 jobs done · running SKISARDENT 510 s, RADIALDIV 270 s
+[run_gates] 1/56 jobs done · running SKISARDENT 540 s, RADIALDIV 300 s
+[run_gates] 1/56 jobs done · running SKISARDENT 571 s, RADIALDIV 330 s
+[run_gates] 1/56 jobs done · running SKISARDENT 601 s, RADIALDIV 360 s
+[run_gates] 2/56 jobs done · running RADIALDIV 391 s, TOW/0 16 s
+[run_gates] 2/56 jobs done · running RADIALDIV 421 s, TOW/0 46 s
+[run_gates] 2/56 jobs done · running RADIALDIV 451 s, TOW/0 76 s
+[run_gates] 2/56 jobs done · running RADIALDIV 481 s, TOW/0 106 s
+[run_gates] 2/56 jobs done · running RADIALDIV 511 s, TOW/0 136 s
+[run_gates] 2/56 jobs done · running RADIALDIV 541 s, TOW/0 166 s
+[run_gates] 2/56 jobs done · running RADIALDIV 571 s, TOW/0 196 s
+[run_gates] 2/56 jobs done · running RADIALDIV 601 s, TOW/0 226 s
+[run_gates] 2/56 jobs done · running RADIALDIV 631 s, TOW/0 256 s
+[run_gates] 3/56 jobs done · running RADIALDIV 661 s, TOW/1 5 s
+[run_gates] 3/56 jobs done · running RADIALDIV 691 s, TOW/1 36 s
+[run_gates] 3/56 jobs done · running RADIALDIV 721 s, TOW/1 66 s
+[run_gates] 3/56 jobs done · running RADIALDIV 751 s, TOW/1 96 s
+[run_gates] 3/56 jobs done · running RADIALDIV 781 s, TOW/1 126 s
+[run_gates] 3/56 jobs done · running RADIALDIV 811 s, TOW/1 156 s
+[run_gates] 3/56 jobs done · running RADIALDIV 841 s, TOW/1 186 s
+[run_gates] 3/56 jobs done · running RADIALDIV 871 s, TOW/1 216 s
+[run_gates] 3/56 jobs done · running RADIALDIV 901 s, TOW/1 246 s
+[run_gates] 4/56 jobs done · running RADIALDIV 931 s, TOW/2 15 s
+[run_gates] 4/56 jobs done · running RADIALDIV 961 s, TOW/2 45 s
+[run_gates] 4/56 jobs done · running RADIALDIV 991 s, TOW/2 75 s
+[run_gates] 4/56 jobs done · running RADIALDIV 1021 s, TOW/2 105 s
+[run_gates] 4/56 jobs done · running RADIALDIV 1051 s, TOW/2 135 s
+[run_gates] 4/56 jobs done · running RADIALDIV 1081 s, TOW/2 165 s
+[run_gates] 4/56 jobs done · running RADIALDIV 1111 s, TOW/2 195 s
+[run_gates] 5/56 jobs done · running TOW/2 225 s, DESTTO/0 30 s
+[run_gates] 5/56 jobs done · running TOW/2 255 s, DESTTO/0 60 s
+[run_gates] 5/56 jobs done · running TOW/2 285 s, DESTTO/0 90 s
+[run_gates] 5/56 jobs done · running TOW/2 315 s, DESTTO/0 120 s
+[run_gates] 6/56 jobs done · running DESTTO/0 150 s, DESTTO/1 6 s
+[run_gates] 6/56 jobs done · running DESTTO/0 180 s, DESTTO/1 36 s
+[run_gates] 6/56 jobs done · running DESTTO/0 210 s, DESTTO/1 66 s
+[run_gates] 6/56 jobs done · running DESTTO/0 240 s, DESTTO/1 96 s
+[run_gates] 6/56 jobs done · running DESTTO/0 270 s, DESTTO/1 126 s
+[run_gates] 6/56 jobs done · running DESTTO/0 300 s, DESTTO/1 156 s
+[run_gates] 6/56 jobs done · running DESTTO/0 330 s, DESTTO/1 186 s
+[run_gates] 6/56 jobs done · running DESTTO/0 360 s, DESTTO/1 216 s
+[run_gates] 6/56 jobs done · running DESTTO/0 390 s, DESTTO/1 246 s
+[run_gates] 6/56 jobs done · running DESTTO/0 420 s, DESTTO/1 276 s
+[run_gates] 7/56 jobs done · running DESTTO/1 306 s, DESTTO/2 6 s
+[run_gates] 7/56 jobs done · running DESTTO/1 336 s, DESTTO/2 36 s
+[run_gates] 7/56 jobs done · running DESTTO/1 366 s, DESTTO/2 66 s
+[run_gates] 7/56 jobs done · running DESTTO/1 396 s, DESTTO/2 96 s
+[run_gates] 7/56 jobs done · running DESTTO/1 426 s, DESTTO/2 126 s
+[run_gates] 7/56 jobs done · running DESTTO/1 456 s, DESTTO/2 156 s
+[run_gates] 7/56 jobs done · running DESTTO/1 486 s, DESTTO/2 186 s
+[run_gates] 7/56 jobs done · running DESTTO/1 516 s, DESTTO/2 216 s
+[run_gates] 7/56 jobs done · running DESTTO/1 546 s, DESTTO/2 246 s
+[run_gates] 7/56 jobs done · running DESTTO/1 576 s, DESTTO/2 276 s
+[run_gates] 7/56 jobs done · running DESTTO/1 606 s, DESTTO/2 306 s
+[run_gates] 7/56 jobs done · running DESTTO/1 636 s, DESTTO/2 336 s
+[run_gates] 7/56 jobs done · running DESTTO/1 666 s, DESTTO/2 366 s
+[run_gates] 7/56 jobs done · running DESTTO/1 697 s, DESTTO/2 396 s
+[run_gates] 8/56 jobs done · running DESTTO/1 727 s, STOL 6 s
+[run_gates] 8/56 jobs done · running DESTTO/1 757 s, STOL 36 s
+[run_gates] 8/56 jobs done · running DESTTO/1 787 s, STOL 66 s
+[run_gates] 8/56 jobs done · running DESTTO/1 817 s, STOL 96 s
+[run_gates] 8/56 jobs done · running DESTTO/1 847 s, STOL 126 s
+[run_gates] 8/56 jobs done · running DESTTO/1 877 s, STOL 156 s
+[run_gates] 8/56 jobs done · running DESTTO/1 907 s, STOL 186 s
+[run_gates] 8/56 jobs done · running DESTTO/1 937 s, STOL 216 s
+[run_gates] 8/56 jobs done · running DESTTO/1 967 s, STOL 246 s
+[run_gates] 8/56 jobs done · running DESTTO/1 997 s, STOL 276 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(140 checks)
+GATE STOL: PASS
+[run_gates] 9/56 jobs done · running DESTTO/1 1027 s, SEAPLANE 15 s
+[run_gates] 9/56 jobs done · running DESTTO/1 1057 s, SEAPLANE 45 s
+[run_gates] 9/56 jobs done · running DESTTO/1 1087 s, SEAPLANE 75 s
+[run_gates] 9/56 jobs done · running DESTTO/1 1117 s, SEAPLANE 105 s
+[run_gates] 10/56 jobs done · running DESTTO/1 1147 s, ARCHETYPES/0 22 s
+[run_gates] 10/56 jobs done · running DESTTO/1 1177 s, ARCHETYPES/0 52 s
+[run_gates] 10/56 jobs done · running DESTTO/1 1207 s, ARCHETYPES/0 82 s
+[run_gates] 10/56 jobs done · running DESTTO/1 1237 s, ARCHETYPES/0 112 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 142 s, ARCHETYPES/1 27 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 172 s, ARCHETYPES/1 57 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 202 s, ARCHETYPES/1 88 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 232 s, ARCHETYPES/1 118 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 262 s, ARCHETYPES/1 148 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 292 s, ARCHETYPES/1 178 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 322 s, ARCHETYPES/1 208 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 352 s, ARCHETYPES/1 238 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 382 s, ARCHETYPES/1 268 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 412 s, ARCHETYPES/1 298 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 442 s, ARCHETYPES/1 328 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 472 s, ARCHETYPES/1 358 s
+[run_gates] 11/56 jobs done · running ARCHETYPES/0 502 s, ARCHETYPES/1 388 s
+[run_gates] 12/56 jobs done · running ARCHETYPES/1 418 s, ARCHETYPES/2 13 s
+[run_gates] 12/56 jobs done · running ARCHETYPES/1 448 s, ARCHETYPES/2 43 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 73 s, ARCHETYPES/3 10 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 103 s, ARCHETYPES/3 40 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 133 s, ARCHETYPES/3 70 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 163 s, ARCHETYPES/3 100 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 193 s, ARCHETYPES/3 130 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 223 s, ARCHETYPES/3 160 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 253 s, ARCHETYPES/3 190 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 283 s, ARCHETYPES/3 220 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 313 s, ARCHETYPES/3 250 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 343 s, ARCHETYPES/3 280 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 373 s, ARCHETYPES/3 310 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 403 s, ARCHETYPES/3 340 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 433 s, ARCHETYPES/3 370 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 463 s, ARCHETYPES/3 400 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 493 s, ARCHETYPES/3 430 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 523 s, ARCHETYPES/3 460 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 553 s, ARCHETYPES/3 490 s
+[run_gates] 13/56 jobs done · running ARCHETYPES/2 583 s, ARCHETYPES/3 520 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 550 s, ULTRALIGHT 9 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 580 s, ULTRALIGHT 39 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 610 s, ULTRALIGHT 70 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 640 s, ULTRALIGHT 100 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 670 s, ULTRALIGHT 130 s
+[run_gates] 14/56 jobs done · running ARCHETYPES/3 701 s, ULTRALIGHT 160 s
+[run_gates] 15/56 jobs done · running ULTRALIGHT 190 s, PILOT/0 18 s
+[run_gates] 15/56 jobs done · running ULTRALIGHT 220 s, PILOT/0 48 s
+[run_gates] 15/56 jobs done · running ULTRALIGHT 250 s, PILOT/0 78 s
+[run_gates] 15/56 jobs done · running ULTRALIGHT 280 s, PILOT/0 108 s
+[run_gates] 15/56 jobs done · running ULTRALIGHT 310 s, PILOT/0 138 s
+[run_gates] 16/56 jobs done · running ULTRALIGHT 340 s, PILOT/1 27 s
+[run_gates] 16/56 jobs done · running ULTRALIGHT 370 s, PILOT/1 57 s
+[run_gates] 16/56 jobs done · running ULTRALIGHT 400 s, PILOT/1 87 s
+[run_gates] 16/56 jobs done · running ULTRALIGHT 430 s, PILOT/1 117 s
+[run_gates] 17/56 jobs done · running ULTRALIGHT 460 s, PILOT/2 29 s
+[run_gates] 17/56 jobs done · running ULTRALIGHT 490 s, PILOT/2 59 s
+[run_gates] 18/56 jobs done · running PILOT/2 89 s, TAKEOFF 17 s
+[run_gates] 18/56 jobs done · running PILOT/2 119 s, TAKEOFF 47 s
+[run_gates] 18/56 jobs done · running PILOT/2 149 s, TAKEOFF 77 s
+=== PILOT ===
+--- shard 0/3 (140.7 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 28 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (118.1 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (154.2 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 19/56 jobs done · running TAKEOFF 107 s, UNIFY/0 25 s
+[run_gates] 19/56 jobs done · running TAKEOFF 137 s, UNIFY/0 55 s
+[run_gates] 19/56 jobs done · running TAKEOFF 167 s, UNIFY/0 85 s
+[run_gates] 19/56 jobs done · running TAKEOFF 197 s, UNIFY/0 115 s
+[run_gates] 19/56 jobs done · running TAKEOFF 227 s, UNIFY/0 145 s
+[run_gates] 19/56 jobs done · running TAKEOFF 257 s, UNIFY/0 175 s
+[run_gates] 20/56 jobs done · running UNIFY/0 205 s, UNIFY/1 11 s
+[run_gates] 20/56 jobs done · running UNIFY/0 235 s, UNIFY/1 41 s
+[run_gates] 20/56 jobs done · running UNIFY/0 266 s, UNIFY/1 71 s
+[run_gates] 20/56 jobs done · running UNIFY/0 296 s, UNIFY/1 101 s
+[run_gates] 20/56 jobs done · running UNIFY/0 326 s, UNIFY/1 131 s
+[run_gates] 20/56 jobs done · running UNIFY/0 356 s, UNIFY/1 161 s
+[run_gates] 20/56 jobs done · running UNIFY/0 386 s, UNIFY/1 191 s
+[run_gates] 20/56 jobs done · running UNIFY/0 416 s, UNIFY/1 221 s
+[run_gates] 20/56 jobs done · running UNIFY/0 446 s, UNIFY/1 251 s
+[run_gates] 21/56 jobs done · running UNIFY/0 476 s, UNIFY/2 16 s
+[run_gates] 21/56 jobs done · running UNIFY/0 506 s, UNIFY/2 46 s
+[run_gates] 22/56 jobs done · running UNIFY/2 76 s, UNIFY/3 1 s
+[run_gates] 22/56 jobs done · running UNIFY/2 106 s, UNIFY/3 31 s
+[run_gates] 23/56 jobs done · running UNIFY/3 61 s, WATERTANK 4 s
+[run_gates] 24/56 jobs done · running UNIFY/3 91 s, WS109/0 8 s
+[run_gates] 24/56 jobs done · running UNIFY/3 121 s, WS109/0 38 s
+[run_gates] 25/56 jobs done · running WS109/0 68 s, WS109/1 22 s
+[run_gates] 25/56 jobs done · running WS109/0 98 s, WS109/1 52 s
+[run_gates] 25/56 jobs done · running WS109/0 128 s, WS109/1 82 s
+[run_gates] 25/56 jobs done · running WS109/0 158 s, WS109/1 112 s
+[run_gates] 25/56 jobs done · running WS109/0 188 s, WS109/1 142 s
+[run_gates] 26/56 jobs done · running WS109/1 172 s, WS109/2 11 s
+[run_gates] 26/56 jobs done · running WS109/1 202 s, WS109/2 41 s
+[run_gates] 26/56 jobs done · running WS109/1 232 s, WS109/2 71 s
+[run_gates] 26/56 jobs done · running WS109/1 262 s, WS109/2 101 s
+[run_gates] 26/56 jobs done · running WS109/1 292 s, WS109/2 131 s
+[run_gates] 26/56 jobs done · running WS109/1 322 s, WS109/2 161 s
+[run_gates] 26/56 jobs done · running WS109/1 352 s, WS109/2 191 s
+[run_gates] 26/56 jobs done · running WS109/1 382 s, WS109/2 221 s
+[run_gates] 26/56 jobs done · running WS109/1 412 s, WS109/2 251 s
+[run_gates] 26/56 jobs done · running WS109/1 442 s, WS109/2 282 s
+[run_gates] 26/56 jobs done · running WS109/1 472 s, WS109/2 312 s
+[run_gates] 26/56 jobs done · running WS109/1 502 s, WS109/2 342 s
+[run_gates] 27/56 jobs done · running WS109/2 372 s, WS109/3 6 s
+[run_gates] 27/56 jobs done · running WS109/2 402 s, WS109/3 36 s
+[run_gates] 28/56 jobs done · running WS109/3 66 s, LINEUP 19 s
+[run_gates] 28/56 jobs done · running WS109/3 96 s, LINEUP 49 s
+[run_gates] 28/56 jobs done · running WS109/3 126 s, LINEUP 79 s
+[run_gates] 28/56 jobs done · running WS109/3 156 s, LINEUP 109 s
+[run_gates] 28/56 jobs done · running WS109/3 186 s, LINEUP 139 s
+[run_gates] 28/56 jobs done · running WS109/3 216 s, LINEUP 169 s
+[run_gates] 28/56 jobs done · running WS109/3 246 s, LINEUP 199 s
+[run_gates] 29/56 jobs done · running LINEUP 229 s, SKIS 26 s
+[run_gates] 29/56 jobs done · running LINEUP 259 s, SKIS 56 s
+[run_gates] 30/56 jobs done · running SKIS 86 s, ALTIPORT/0 16 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 46 s, ALTIPORT/1 27 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 76 s, ALTIPORT/1 57 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 106 s, ALTIPORT/1 87 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 136 s, ALTIPORT/1 117 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 166 s, ALTIPORT/1 147 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 196 s, ALTIPORT/1 177 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 226 s, ALTIPORT/1 207 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 256 s, ALTIPORT/1 237 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 286 s, ALTIPORT/1 267 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 316 s, ALTIPORT/1 297 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 346 s, ALTIPORT/1 327 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 376 s, ALTIPORT/1 357 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 406 s, ALTIPORT/1 387 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 436 s, ALTIPORT/1 417 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 466 s, ALTIPORT/1 448 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 496 s, ALTIPORT/1 478 s
+[run_gates] 31/56 jobs done · running ALTIPORT/0 527 s, ALTIPORT/1 508 s
+[run_gates] 32/56 jobs done · running ALTIPORT/1 538 s, ALTIPORT/2 22 s
+[run_gates] 33/56 jobs done · running ALTIPORT/2 52 s, ALTIPORT/3 26 s
+[run_gates] 33/56 jobs done · running ALTIPORT/2 82 s, ALTIPORT/3 56 s
+[run_gates] 33/56 jobs done · running ALTIPORT/2 112 s, ALTIPORT/3 86 s
+[run_gates] 34/56 jobs done · running ALTIPORT/2 142 s, GLIDE/0 17 s
+[run_gates] 34/56 jobs done · running ALTIPORT/2 172 s, GLIDE/0 47 s
+[run_gates] 34/56 jobs done · running ALTIPORT/2 202 s, GLIDE/0 77 s
+[run_gates] 35/56 jobs done · running ALTIPORT/2 232 s, GLIDE/1 17 s
+[run_gates] 36/56 jobs done · running GLIDE/1 47 s, GLIDE/2 23 s
+[run_gates] 36/56 jobs done · running GLIDE/1 78 s, GLIDE/2 53 s
+[run_gates] 36/56 jobs done · running GLIDE/1 108 s, GLIDE/2 83 s
+[run_gates] 36/56 jobs done · running GLIDE/1 138 s, GLIDE/2 113 s
+[run_gates] 37/56 jobs done · running GLIDE/1 168 s, GLIDE/3 29 s
+[run_gates] 38/56 jobs done · running GLIDE/3 59 s, ROUTE/0 29 s
+[run_gates] 38/56 jobs done · running GLIDE/3 89 s, ROUTE/0 59 s
+[run_gates] 38/56 jobs done · running GLIDE/3 119 s, ROUTE/0 89 s
+[run_gates] 38/56 jobs done · running GLIDE/3 149 s, ROUTE/0 119 s
+[run_gates] 39/56 jobs done · running ROUTE/0 149 s, ROUTE/1 12 s
+[run_gates] 39/56 jobs done · running ROUTE/0 180 s, ROUTE/1 42 s
+[run_gates] 39/56 jobs done · running ROUTE/0 210 s, ROUTE/1 72 s
+[run_gates] 39/56 jobs done · running ROUTE/0 240 s, ROUTE/1 102 s
+[run_gates] 40/56 jobs done · running ROUTE/1 132 s, ROUTE/2 17 s
+[run_gates] 40/56 jobs done · running ROUTE/1 162 s, ROUTE/2 47 s
+[run_gates] 40/56 jobs done · running ROUTE/1 192 s, ROUTE/2 77 s
+[run_gates] 40/56 jobs done · running ROUTE/1 222 s, ROUTE/2 107 s
+[run_gates] 40/56 jobs done · running ROUTE/1 252 s, ROUTE/2 137 s
+[run_gates] 41/56 jobs done · running ROUTE/2 167 s, TAXICLEAR/0 8 s
+[run_gates] 41/56 jobs done · running ROUTE/2 197 s, TAXICLEAR/0 38 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 68 s, TAXICLEAR/1 22 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 98 s, TAXICLEAR/1 52 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 128 s, TAXICLEAR/1 82 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 158 s, TAXICLEAR/1 112 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 188 s, TAXICLEAR/1 142 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 218 s, TAXICLEAR/1 172 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 248 s, TAXICLEAR/1 202 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 278 s, TAXICLEAR/1 232 s
+[run_gates] 42/56 jobs done · running TAXICLEAR/0 308 s, TAXICLEAR/1 262 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 338 s, TAXICLEAR/2 28 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 368 s, TAXICLEAR/2 58 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 398 s, TAXICLEAR/2 88 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 428 s, TAXICLEAR/2 118 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 458 s, TAXICLEAR/2 148 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 488 s, TAXICLEAR/2 178 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 518 s, TAXICLEAR/2 208 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 548 s, TAXICLEAR/2 238 s
+[run_gates] 43/56 jobs done · running TAXICLEAR/0 578 s, TAXICLEAR/2 268 s
+[run_gates] 44/56 jobs done · running TAXICLEAR/0 608 s, TAXICLEAR/3 1 s
+[run_gates] 45/56 jobs done · running TAXICLEAR/3 31 s, SLOPE 13 s
+[run_gates] 45/56 jobs done · running TAXICLEAR/3 61 s, SLOPE 43 s
+[run_gates] 45/56 jobs done · running TAXICLEAR/3 91 s, SLOPE 73 s
+[run_gates] 45/56 jobs done · running TAXICLEAR/3 121 s, SLOPE 103 s
+[run_gates] 47/56 jobs done · running TAXICLEAR/3 151 s, PILOTCANFLY 13 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (14.8 s)
+GATE PILOTCANFLY: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 15.3 s CPU, 14.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+GATE RADIALDIV: FAIL (2)
+(exit code 1)
+[run_gates] 48/56 jobs done · running TAXICLEAR/3 181 s, TOWNKIT 21 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 212 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 242 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 272 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 302 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 332 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 362 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 392 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 422 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 452 s
+[run_gates] 50/56 jobs done · running TAXICLEAR/3 482 s
+[run_gates] 51/56 jobs done · running TAILWHEEL 11 s
+[run_gates] 51/56 jobs done · running TAILWHEEL 41 s
+[run_gates] 51/56 jobs done · running TAILWHEEL 71 s
+[run_gates] 51/56 jobs done · running TAILWHEEL 101 s
+[run_gates] 51/56 jobs done · running TAILWHEEL 131 s

@@ -1,1 +1,3 @@
-RUNNING recut2-base (* Pilot, Pilot reds helper) on WORKER-4 since 19:13Z
+RUNNING recut2-base on WORKER-4 (progress at 21:34Z): alive since 19:13:57Z, no restart, no kernel kill; the 30-gate run is at '51/56 jobs done · ru' (the 30 gates are 56 jobs with their shards); TOUR has NOT started yet (it runs alone right after the 30, ~1 h); NO VERDICT so far: none (the runner prints the rest of the gates' sections and GATE lines as they complete; a missing one is only known at the end).
+GATE lines printed so far: GATE PILOT: PASS;GATE PILOTCANFLY: PASS;GATE RADIALDIV: FAIL (2);GATE STOL: PASS;GATE TAKEOFF: FAIL;
+build exit 0; ref d99873f0c9 HEAD checked (meta.txt).
