@@ -23101,6 +23101,9 @@
       const H = B.hidden; H.length = 0; let wN = 0;
       for (const g of B.groups.values()) { if (!g.mesh) continue;
         g.mesh.matrixWorld.copy(g.members[0].matrixWorld); wN++;
+        // (GARAGE-BATCH 9: and its local matrix - the shed now swaps BEFORE three's own matrix pass (shed_shadow's walk), which with
+        // the shadow cache off walks the scene again: the group undoes the root, so the copy's world matrix is made back the same)
+        g.mesh.matrix.copy(g.mesh.matrixWorld);
         for (const o of g.members) { o.visible = false; H.push(o); } }
       // THE MEMBERS' CHILDREN STILL DRAW (Perf Lead, 24 Dec): hiding a member hides its subtree, and the editor's part highlight
       // hangs its fill and edges ON the layer mesh (editor.js hiBuild: o.add(m)) - the hover / selection would vanish. For this
@@ -25333,7 +25336,16 @@
     // out of the shed its static depths are let go
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
+    // GARAGE-BATCH 9: in the shed the batch swaps inside pre(), after its matrix update and before its walk (shed_shadow.js) - once
+    // a frame, the shadow cache and the glass pass then list the merged copies, not their hidden members; the scene's hook stands down
+    const gbOn = inGarage && !introAt;   // GARAGE-BATCH: the still meshes drawn merged, for this render only
+    let gbSwapped = false;
+    if (gbOn && inShed && !studioOn && window.SHED_SHADOW) {
+      GARAGE_BATCH.arm(garageScene(), window.CAGE_UI_SCENE || null);
+      SHED_SHADOW.beforeWalk = sc => { const B = GARAGE_BATCH; if (B.want) { B.begin(B.want, sc); B.want = null; gbSwapped = true; } };
+    }
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
+    if (window.SHED_SHADOW) SHED_SHADOW.beforeWalk = null;
     // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
     // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again
     if (inShed && !studioOn && window.SHED_SHADOW && inGarage && !introAt && matOnceHold(garageScene(), false)) MAT1.shed++;
@@ -25345,8 +25357,7 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
-    const gbOn = inGarage && !introAt;   // GARAGE-BATCH: the still meshes drawn merged, for this render only
-    if (gbOn) GARAGE_BATCH.arm(garageScene(), window.CAGE_UI_SCENE || null); else { GARAGE_BATCH.want = null; if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset(); }
+    if (gbOn) { if (!gbSwapped) GARAGE_BATCH.arm(garageScene(), window.CAGE_UI_SCENE || null); } else { GARAGE_BATCH.want = null; if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset(); }
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk

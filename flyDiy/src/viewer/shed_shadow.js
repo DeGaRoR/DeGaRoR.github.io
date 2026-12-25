@@ -333,6 +333,11 @@ var SHED_SHADOW = (function () {
     if (SC && SC !== scene) release();
     R = renderer; SC = scene; CAM = camera; frame++;
     scene.updateMatrixWorld();
+    // GARAGE-BATCH 9 (SHEDSHADOW 9 + 10 red on the batch): ONE SWAP A FRAME, BEFORE THIS WALK. The batch swapped its merged copies in
+    // the scene's onBeforeRender, AFTER this walk: the casters here were its hidden members (each bake drew them into the static
+    // depths), its copies unknown (drawn live into every lamp's map, every frame), and the glass pass met objects its walk never
+    // saw. The app hands the swap here (api.beforeWalk, one-shot): the world matrices just made, the walk then sees what is drawn
+    if (typeof api.beforeWalk === 'function') { const bw = api.beforeWalk; api.beforeWalk = null; try { bw(scene); } catch (e) { console.warn('shed shadow beforeWalk:', e && e.message); } }
     casters.length = 0; lights.length = 0; glass.length = 0; walk(scene);
     const sh = preShadow(scene);
     const gl = preGlass(scene, camera, room);
@@ -396,7 +401,7 @@ var SHED_SHADOW = (function () {
     if (g !== r.g) d.push('geo'); if (posVer(g) !== r.pv) d.push('pos'); if ((g && g.index ? g.index.version : -1) !== r.iv) d.push('idx');
     if (g && (g.drawRange.start !== r.ds || g.drawRange.count !== r.dc)) d.push('range'); if (matSig(o.material) !== r.ms) d.push('mat ' + r.ms + ' -> ' + matSig(o.material));
     return { name: o.name || (o.parent && o.parent.name) || o.type, still: r.still, moves: r.moves, live: r.live, need: need(r), diff: d.join(' ') }; });
-  const api = { S, G, pre, post, release, held, stat, liveList, glassStat: () => Object.assign({}, GST) };
+  const api = { S, G, pre, post, release, held, stat, liveList, glassStat: () => Object.assign({}, GST), beforeWalk: null };
   if (typeof window !== 'undefined') window.SHED_SHADOW = api;
   return api;
 })();
