@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-25T08:42:15Z
+# WORKER-1 status, 2026-12-25T08:56:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- skitable-2 since 07:29:28Z
+- reds-ph2-c since 08:42:39Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -847,6 +848,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:28Z A0 REDS: REDS FULL B2 4b DONE (claude/ci-results-reds-fullb2-4b; 3d854a84c built, never committed): PASS 47 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 0 (50 gates + DERIVED 4; memory kills 0; no retry needed). FAIL: PROGRAMS (1: the rock map's sprite bake and map link each program once, 0 links), DMGCLUSTERS (the FIN pulled sideways x2, SEVERE for the twin: worst cut 0.913 ROD root), TAILWHEEL (1: I down and out: takes off, flies HOME's circuit and lands, roll-out 0 deg), DMGGEAR (touchdowns at 1.0 / 1.5 / 2.27 m/s: gear FLD-S2TR tension 0.78 / 1.06, tail VF-S4TR 0.69, airframe 0.91), TAXICLEAR (9+1+1+PASS: chinook footprint row 1, the w11 Cessna 172 turn-arounds, ...), DMGDETERMINISM (the census: 2 STRAY builtin sin at 43_pilot.js:3986 hAt; Chromium vs node hashes differ on cub/taxi, noseover, trunk0), DERIVED list:126 Baron. Every FAIL row word for word in summary.txt. Now running: reds-fullph-4b (03:25Z; RUNNING pushed).
 - 07:31Z A0 REDS: REDS FULL PH 4b DONE (claude/ci-results-reds-fullph-4b; f1b796d93 claude/physics-trial-1 built, never committed): PASS 44 / FAIL 10 / NO VERDICT 0 / SKIPPED-BROWSER 0 (memory kills 0; no retry needed). Against B2 4b (3d854a84c) by name the SAME 7 reds (PROGRAMS, DMGCLUSTERS, TAILWHEEL, DMGGEAR, TAXICLEAR, DMGDETERMINISM, DERIVED list:126 Baron) plus 3 PH-ONLY reds: DMGMEMBERS (G1894 the release rule: a group lets go at the member past 0.33 of its capacity, eng:mount 5/12...; the bench to destruction: first yield 7.74 g, first broken 9.59 g, first GROUP 42.56 g wing0R:strut), SOFTGROUND (9: A the legacy roll tri:0..5 ends where master left it - moved by up to ~0.26 m), STOL (every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172, caravan, rv, roadster... differ; cub / jodel / metal joined to master's spec DIFFERS). Timings slower on PH: DMGGEAR 1900 s (B2 ~1000), TAXICLEAR 924 s. Now running: skitable-2 (07:29Z, cb427b87a).
 - 08:42Z A0 REDS: JOB reds-ph2-c taken (ff5a4dd65, fullph2/reds-ph2-c.txt at 9d213fefc, 9 gates one by one). It starts right after the line skitable-2 is on (step 4, down8): skitable-2 then PAUSES before its step 5 and resumes after. ONE CHANGE, said here and in its summary: the list's line 2 writes the 3 h copy OVER tools/run_gates.js while lines 3-11 call tools/run_gates_long.js (they would all fail, 9 NO VERDICTs); I run line 2 as fullb2/README.txt says - the same node -e writing tools/run_gates_long.js, run_gates.js untouched. Say if you want it literally.
+- 08:56Z A0 REDS: reds-ph2-c correction seen (52a4b63fb): already done that way from the start - tools/run_gates_long.js made per the README, tools/run_gates.js unchanged (checked: git diff clean); nothing to re-run. Line 3 (INSTANTREL alone) running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
