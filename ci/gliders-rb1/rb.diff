@@ -1,0 +1,170 @@
+diff --git a/flyDiy/tools/realband_baseline.json b/flyDiy/tools/realband_baseline.json
+index b819ae4e11..30e75de05a 100644
+--- a/flyDiy/tools/realband_baseline.json
++++ b/flyDiy/tools/realband_baseline.json
+@@ -338,6 +338,43 @@
+    "figures": [
+     "dc3r mtow.sm 7.39453 -> 6.25998"
+    ]
++  },
++  {
++   "date": "2026-12-25",
++   "reason": "GLIDERS (WS-524, gliders-2, * Game): the Archaeopteryx (archaeo) flies the real Ruppert 10.5 kW drive, the maker's nose hook and launch wheel, and the stab tie stTieK 10 (user yes 23 Dec); the LS4 (ls4) flies its laminar wing, doubled spar caps, fillet, drawn tail and full water (user ruling 23 Dec: launches full, dumps before landing). archaeo + ls4 ONLY re-taken, on gliders-wip 44f6632a3 (PHYSICS ba48bc7c0 + gliders-2). Deform's sizing maps move both again and re-take on their own tree",
++   "core": "07245ccb884e2cad",
++   "moved": [
++    "archaeo",
++    "ls4"
++   ],
++   "figures": [
++    "archaeo min.Vmax 123.823 -> 120.881",
++    "archaeo typ.Vmax 124.321 -> 120.775",
++    "archaeo mtow.Vmax 123.764 -> 120.295",
++    "archaeo min.roc 2.53343 -> 3.38418",
++    "archaeo typ.roc 2.41709 -> 3.23813",
++    "archaeo mtow.roc 2.01257 -> 2.73254",
++    "archaeo min.TOgrass 52 -> 37",
++    "archaeo typ.TOgrass 57 -> 40",
++    "archaeo mtow.TOgrass 79 -> 56",
++    "archaeo min.sm 19.9934 -> 19.4928",
++    "ls4 empty 237.774 -> 274.567",
++    "ls4 min.mass 477.774 -> 514.567",
++    "ls4 typ.mass 487.774 -> 524.567",
++    "ls4 min.Vs 76.5164 -> 79.8626",
++    "ls4 typ.Vs 77.3233 -> 80.6349",
++    "ls4 min.LD 34.719 -> 49.5751",
++    "ls4 typ.LD 34.719 -> 49.5751",
++    "ls4 mtow.LD 34.719 -> 49.5751",
++    "ls4 min.TOgrass 1957 -> 2101",
++    "ls4 typ.TOgrass 1999 -> 2142",
++    "ls4 min.cgMAC 29.0637 -> 30.9307",
++    "ls4 typ.cgMAC 27.1892 -> 29.1521",
++    "ls4 mtow.cgMAC 23.5778 -> 29.1521",
++    "ls4 min.sm 31.7607 -> 29.2761",
++    "ls4 typ.sm 33.9853 -> 31.3792",
++    "ls4 mtow.sm 38.8669 -> 31.3792"
++   ]
+   }
+  ],
+  "planes": {
+@@ -1098,8 +1135,8 @@
+   "archaeo": {
+    "stamp": {
+     "file": "builds/archaeopteryx_2026-11-10.json",
+-    "blob": "7164d86bb27e4e3a8463ff00a1682e56eb0e47cd",
+-    "core": "ea7daad8996024c8"
++    "blob": "7f99fb1fc3ce474950fd37ba5f409b3fcd63f82f",
++    "core": "07245ccb884e2cad"
+    },
+    "facts": {
+     "empty": 81.1626,
+@@ -1122,21 +1159,21 @@
+      "mass": 160.076,
+      "Vs": 39.9428,
+      "V75": 110.141,
+-     "Vmax": 123.823,
+-     "roc": 2.53343,
++     "Vmax": 120.881,
++     "roc": 3.38418,
+      "LD": 17.2815,
+-     "TOgrass": 52,
++     "TOgrass": 37,
+      "cgMAC": 50.1642,
+-     "sm": 19.9934
++     "sm": 19.4928
+     },
+     "typ": {
+      "mass": 166.163,
+      "Vs": 40.6951,
+      "V75": 109.921,
+-     "Vmax": 124.321,
+-     "roc": 2.41709,
++     "Vmax": 120.775,
++     "roc": 3.23813,
+      "LD": 17.2815,
+-     "TOgrass": 57,
++     "TOgrass": 40,
+      "cgMAC": 48.5807,
+      "sm": 21.7682
+     },
+@@ -1144,10 +1181,10 @@
+      "mass": 191,
+      "Vs": 43.6307,
+      "V75": 108.904,
+-     "Vmax": 123.764,
+-     "roc": 2.01257,
++     "Vmax": 120.295,
++     "roc": 2.73254,
+      "LD": 17.2815,
+-     "TOgrass": 79,
++     "TOgrass": 56,
+      "cgMAC": 49.7423,
+      "sm": 21.283
+     }
+@@ -1156,11 +1193,11 @@
+   "ls4": {
+    "stamp": {
+     "file": "builds/candidates/ls4_2026-11.json",
+-    "blob": "7a39b2efecbab6d3d3548d059b972bee150eeb26",
+-    "core": "1500e9041e7aee3e"
++    "blob": "44546321a02a70e9a00ee9b592931608b7fe5414",
++    "core": "07245ccb884e2cad"
+    },
+    "facts": {
+-    "empty": 237.774,
++    "empty": 274.567,
+     "fuelKg": 0
+    },
+    "dims": {
+@@ -1177,26 +1214,26 @@
+    },
+    "cases": {
+     "min": {
+-     "mass": 477.774,
+-     "Vs": 76.5164,
++     "mass": 514.567,
++     "Vs": 79.8626,
+      "V75": null,
+      "Vmax": null,
+      "roc": 0,
+-     "LD": 34.719,
+-     "TOgrass": 1957,
+-     "cgMAC": 29.0637,
+-     "sm": 31.7607
++     "LD": 49.5751,
++     "TOgrass": 2101,
++     "cgMAC": 30.9307,
++     "sm": 29.2761
+     },
+     "typ": {
+-     "mass": 487.774,
+-     "Vs": 77.3233,
++     "mass": 524.567,
++     "Vs": 80.6349,
+      "V75": null,
+      "Vmax": null,
+      "roc": 0,
+-     "LD": 34.719,
+-     "TOgrass": 1999,
+-     "cgMAC": 27.1892,
+-     "sm": 33.9853
++     "LD": 49.5751,
++     "TOgrass": 2142,
++     "cgMAC": 29.1521,
++     "sm": 31.3792
+     },
+     "mtow": {
+      "mass": 525,
+@@ -1204,10 +1241,10 @@
+      "V75": null,
+      "Vmax": null,
+      "roc": 0,
+-     "LD": 34.719,
++     "LD": 49.5751,
+      "TOgrass": 2179,
+-     "cgMAC": 23.5778,
+-     "sm": 38.8669
++     "cgMAC": 29.1521,
++     "sm": 31.3792
+     }
+    }
+   },

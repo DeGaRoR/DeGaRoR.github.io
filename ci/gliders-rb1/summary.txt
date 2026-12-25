@@ -1,0 +1,38 @@
+DONE gliders-rb1: GATE REALBAND: PASS after the write, on 44f6632a3 (HEAD checked before and after)
+
+GATE line (gate.log): GATE REALBAND: PASS
+FAIL rows in gate.log: 0
+
+what the write changed (realband_baseline.json, parsed old vs new, every key compared):
+  planes: only archaeo and ls4 changed (the other 16 of 18 identical)
+  history: 26 -> 27 entries, the 26 old ones unchanged; one new entry dated 2026-12-25 with the job's --reason
+  _note: unchanged
+  git diff --stat: 1 file changed, 67 insertions(+), 30 deletions(-)
+
+the write's own lines (write.log, last rows):
+    archaeo min.Vmax 123.823 -> 120.881
+    archaeo typ.Vmax 124.321 -> 120.775
+    archaeo mtow.Vmax 123.764 -> 120.295
+    archaeo min.roc 2.53343 -> 3.38418
+    archaeo typ.roc 2.41709 -> 3.23813
+    archaeo mtow.roc 2.01257 -> 2.73254
+    archaeo min.TOgrass 52 -> 37
+    archaeo typ.TOgrass 57 -> 40
+    archaeo mtow.TOgrass 79 -> 56
+    archaeo min.sm 19.9934 -> 19.4928
+    ls4 empty 237.774 -> 274.567
+    ls4 min.mass 477.774 -> 514.567
+    ls4 typ.mass 487.774 -> 524.567
+    ls4 min.Vs 76.5164 -> 79.8626
+    ls4 typ.Vs 77.3233 -> 80.6349
+    ls4 min.LD 34.719 -> 49.5751
+    ls4 typ.LD 34.719 -> 49.5751
+    ls4 mtow.LD 34.719 -> 49.5751
+    ls4 min.TOgrass 1957 -> 2101
+    ls4 typ.TOgrass 1999 -> 2142
+    ls4 min.cgMAC 29.0637 -> 30.9307
+    ls4 typ.cgMAC 27.1892 -> 29.1521
+    ls4 mtow.cgMAC 23.5778 -> 29.1521
+    ls4 min.sm 31.7607 -> 29.2761
+    ls4 typ.sm 33.9853 -> 31.3792
+    ls4 mtow.sm 38.8669 -> 31.3792

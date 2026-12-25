@@ -1,0 +1,3 @@
+start 2026-12-25T08:14:13Z nproc 4 kills 0 HEAD 44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce
+cmd rc=0 end 2026-12-25T08:21:44Z kills 0 HEAD 44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce
+job: gliders-rb1 (* Game); ref 44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce; WORKER-7 alone, no helper; the job's cmd run verbatim from the worktree root (copy: cmd.sh); the baseline written only in the throwaway worktree (removed after), nothing committed
