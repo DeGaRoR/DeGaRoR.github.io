@@ -13,3 +13,6 @@
 04:36:08 static_trio A exit 1
 04:36:22 B tree HEAD d1c3741e28fb126e33327cc71117e512046eb19b
 04:36:24 build B exit 0
+05:46:01 gates B exit 1 4177 s
+05:46:01 static_trio B exit 1
+05:46:01 ALL DONE cooked=yes A=239ddd5d2d925867f672f36533b47e35d77447c4

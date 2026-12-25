@@ -1,6 +1,110 @@
-PARTIAL t2c-cook-1: cooked=yes, A = 239ddd5d2d925867f672f36533b47e35d77447c4; A gates done (exit 1, 4154 s); B running
+DONE t2c-cook-1: A = 239ddd5d2d925867f672f36533b47e35d77447c4 (cooked=yes), B = d1c3741e28
 
-GATE lines A:
+== the cook
+239ddd5d2d925867f672f36533b47e35d77447c4 t2c-cook-1 cook (WORKER-3)
+
+ .../media/world/jolene/premises/p_2_0.5666c523.bin | Bin 0 -> 198 bytes
+ .../media/world/jolene/premises/p_2_0.7d26f0e3.bin | Bin 201 -> 0 bytes
+ .../world/jolene/premises/p_31_0.7f1e2a7c.bin      | Bin 572 -> 0 bytes
+ .../world/jolene/premises/p_31_0.b21e8e8f.bin      | Bin 0 -> 572 bytes
+ .../world/jolene/premises/p_4_m36.2c8753ff.bin     | Bin 379 -> 0 bytes
+ .../world/jolene/premises/p_4_m36.561970a2.bin     | Bin 0 -> 378 bytes
+ .../world/jolene/premises/p_m16_m93.d1ef663c.bin   | Bin 0 -> 5301 bytes
+ .../world/jolene/premises/p_m16_m93.e0657ad2.bin   | Bin 5302 -> 0 bytes
+ .../world/jolene/premises/p_m1_2.4329d9a2.bin      | Bin 8642 -> 0 bytes
+ .../world/jolene/premises/p_m1_2.a66bb2fc.bin      | Bin 0 -> 8638 bytes
+ .../world/jolene/premises/p_m20_m53.21b7e647.bin   | Bin 0 -> 3967 bytes
+ .../world/jolene/premises/p_m20_m53.9cf509c1.bin   | Bin 3969 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.4cb03eb4.bin   | Bin 5635 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.584a8d77.bin   | Bin 0 -> 5633 bytes
+ .../world/jolene/premises/p_m3_m68.5dc13d9e.bin    | Bin 0 -> 531 bytes
+ .../world/jolene/premises/p_m3_m68.a2d47283.bin    | Bin 533 -> 0 bytes
+ .../world/jolene/premises/p_m6_m69.44cff578.bin    | Bin 0 -> 577 bytes
+ .../world/jolene/premises/p_m6_m69.691e0f9d.bin    | Bin 583 -> 0 bytes
+ .../world/jolene/premises/p_m7_m31.adf2c386.bin    | Bin 0 -> 279 bytes
+ .../world/jolene/premises/p_m7_m31.f61b14e2.bin    | Bin 280 -> 0 bytes
+ .../world/jolene/premises/t_default.0d296fa2.bin   | Bin 10459 -> 0 bytes
+ .../world/jolene/premises/t_default.7a5a50d5.bin   | Bin 0 -> 10464 bytes
+ .../world/jolene/premises/t_town.a84905f5.bin      | Bin 37379 -> 0 bytes
+ .../world/jolene/premises/t_town.db243e1a.bin      | Bin 0 -> 37386 bytes
+ flyDiy/src/core/premises_packs.json                | 150 ++++++++++-----------
+ flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
+ 26 files changed, 76 insertions(+), 76 deletions(-)
+hygiene: GATE COMMITHYGIENE: PASS
+push:    e4b496bf..239ddd5d  HEAD -> world/t2-archretire-c
+ls-remote world/t2-archretire-c after: 239ddd5d2d925867f672f36533b47e35d77447c4
+
+cook_other_changes.txt (in full; uncommitted, for World):
+ M dev.html
+ M index.html
+ M lab/index.html
+ M lab/sw.js
+ M sw.js
+ M tools/flight_core.js
+ M version.json
+
+== parked_feet output (feet.log):
+list:1	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Piper Cub
+list:2	[4.2,1.3,4.4]	(4.150 / 1.286 / 4.346)	Jodel D112
+list:8	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook
+list:9	[4.9,1.3,6.3]	(4.900 / 1.201 / 6.273)	Stearman-alike
+list:10	[4.5,1.4,5.7]	(4.470 / 1.362 / 5.654)	Tiger Moth-alike
+list:11	[4.3,1,4.7]	(4.265 / 0.909 / 4.621)	Camel-alike
+list:12	[14.5,0.3,17.2]	(14.500 / 0.300 / 17.176)	DC-3-alike
+list:25	[5.4,2.1,5.4]	(5.350 / 2.072 / 5.363)	PA-18 on floats
+list:41	[4.5,1.1,5.3]	(4.440 / 1.007 / 5.249)	Super Petrel LS
+list:53	[4.4,1.2,4.5]	(4.330 / 1.138 / 4.437)	Ruckus Solo 103
+list:54	[4.4,1.3,4.5]	(4.330 / 1.238 / 4.437)	Ruckus Back-Country
+list:47	[5.3,1.3,5.5]	(5.220 / 1.281 / 5.488)	Carbon Cub SS
+list:50	[5.5,1,6.4]	(5.500 / 0.904 / 6.353)	Cessna 172
+list:61	[5.4,1.2,5]	(5.350 / 1.143 / 4.950)	Electric trainer
+list:4	[5.5,2.5,6.3]	(5.500 / 2.497 / 6.245)	Cessna 172 floats (career)
+list:7	[4.9,1.1,5.3]	(4.900 / 1.081 / 5.207)	Rufus
+list:26	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Client Cub
+list:6	[5.4,0.8,6.4]	(5.350 / 0.760 / 6.341)	Twin busher floats 4b
+list:13	[5.4,1.2,5.5]	(5.350 / 1.183 / 5.488)	STOL Cub
+list:17	[4,1.4,4.5]	(4.000 / 1.392 / 4.413)	ugly bi
+list:18	[4.7,1.1,5.1]	(4.650 / 1.081 / 5.035)	mosquito
+list:21	[4.6,0.6,5.5]	(4.600 / 0.512 / 5.460)	pusherLight
+list:22	[4.5,1.1,5]	(4.500 / 1.048 / 4.958)	twinBoomFail
+list:23	[4.9,1.3,4.7]	(4.900 / 1.285 / 4.659)	B-ITES
+list:27	[5.9,1.5,5.3]	(5.900 / 1.452 / 5.207)	Ultralight twin on floats
+list:24	[4.9,2.3,3.4]	(4.900 / 2.284 / 3.346)	Pawnee
+list:38	[5,1.4,4.9]	(5.000 / 1.399 / 4.807)	sailPlane
+list:56	[5.5,1.3,5.6]	(5.500 / 1.285 / 5.518)	Skymaster
+list:85	[6.5,0.4,5.8]	(6.500 / 0.360 / 5.785)	Archaeopteryx-alike
+list:57	[8,3,7.5]	(7.935 / 2.905 / 7.491)	PC-6 Turbo Porter
+list:58	[8,3.7,7.5]	(7.935 / 3.685 / 7.457)	PC-6 on Wiplines
+list:97	[7.5,0.8,6.1]	(7.500 / 0.786 / 6.054)	LS4-alike
+list:102	[7.4,1.2,7.6]	(7.315 / 1.128 / 7.576)	Beaver
+list:103	[3.3,1.7,3.1]	(3.250 / 1.613 / 3.023)	Christen Eagle
+list:104	[5.6,0.3,4]	(5.600 / 0.300 / 3.963)	Lazair
+list:105	[3.9,0.9,4]	(3.810 / 0.817 / 3.973)	Mini-Max
+list:106	[5.7,2.8,5.6]	(5.615 / 2.763 / 5.543)	Spitfire (WIP)
+list:107	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook STOL
+list:108	[5.5,1.4,5.4]	(5.500 / 1.308 / 5.370)	Garage Touring Prototype
+list:109	[4.5,1.7,5.3]	(4.450 / 1.656 / 5.297)	PA-28 Cherokee
+list:110	[4.5,1.1,4.6]	(4.500 / 1.047 / 4.567)	Pipistrel Starter
+list:111	[4.5,1.2,6.3]	(4.500 / 1.123 / 6.235)	Risen
+list:113	[5.5,1.1,6.3]	(5.500 / 1.073 / 6.290)	Cessna STOL
+list:114	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.384)	Boat lab: Aft blade pusher
+list:115	[5.5,1,6.5]	(5.500 / 0.965 / 6.434)	Boat lab: Fin tractor on tip floats
+list:116	[5.5,1.6,6.4]	(5.500 / 1.565 / 6.371)	Boat lab: Pylon tractor
+list:117	[5.5,1.1,6.4]	(5.500 / 1.002 / 6.385)	Boat lab: Twin on the hull
+list:118	[5.5,1.1,6.4]	(5.500 / 1.081 / 6.380)	Boat lab: Tandem pylon push-pull
+list:119	[5.5,1.1,7.1]	(5.500 / 1.026 / 7.092)	Boat lab: Rod boat
+list:120	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.371)	Boat lab: Two-step hull
+list:121	[5.5,1.6,6.4]	(5.500 / 1.526 / 6.371)	Boat lab: Four bare engines
+list:122	[5.5,0.8,5.8]	(5.500 / 0.776 / 5.742)	Boat lab: Twin-boom pusher
+list:123	[4.7,0.5,6]	(4.650 / 0.478 / 5.939)	Dart 20
+list:124	[5,0.5,6.2]	(4.950 / 0.478 / 6.177)	Dart 40
+list:125	[3.3,1.2,3.3]	(3.250 / 1.185 / 3.253)	The Bee
+list:126	[4.5,1.2,6.1]	(4.450 / 1.138 / 6.079)	Baron
+cards 56 of 56; envelope [14.5,3.7,17.2]
+
+spots: no spot moved (spots_before/after diff empty, exit 0)
+
+== GATE lines A:
 GATE TAXICLEAR: FAIL (8)
 GATE TAXICLEAR: PASS
 GATE TAXICLEAR: PASS
@@ -21,7 +125,28 @@ GATE RWYTREES: PASS
 GATE GAMEPREM: PASS
 GATE STAGES: PASS
 
-FAIL rows A:
+== GATE lines B:
+GATE TAXICLEAR: FAIL (9)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (4)
+GATE COMMITHYGIENE: PASS
+GATE DESIGN: PASS
+GATE PREMISES: PASS
+GATE SCENERYED: PASS
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+GATE HITBOX: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE GAMEPREM: PASS
+GATE STAGES: PASS
+
+== FAIL rows A:
   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
@@ -35,8 +160,189 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 
-static_trio A: NO VERDICT, the script threw (SyntaxError: Unexpected end of input at _static_trio_check.js:14, runInContext 'globalThis.testFleetOn=fleetOn;'); see trio_A.log
+== FAIL rows B:
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 
+SKIPs: none on either side. Every gate printed its GATE line on both sides (no NO VERDICT). TAXICLEAR is sharded (4 GATE lines a side): red on both.
+
+== by-name table
+gate | A | B | NEW (only on A) | master's (on both) | GONE (only on B)
+HITBOX | PASS | PASS | 42 | 43 | 42
+TAXICLEAR | FAIL (8) [4 shards] | FAIL (9) [4 shards] | 0 | 8 | 1
+LINEUP | FAIL (4) | FAIL (4) | 0 | 4 | 0
+PARKED | PASS | PASS | no ok/FAIL rows printed (verdict only)
+DESIGN | PASS | PASS | no ok/FAIL rows printed (verdict only)
+SCENERYED | PASS | PASS | no ok/FAIL rows printed (verdict only)
+PREMCOOK | PASS | PASS | 2 | 31 | 2
+PREMISES | PASS | PASS | no ok/FAIL rows printed (verdict only)
+GAMEPREM | PASS | PASS | no ok/FAIL rows printed (verdict only)
+RWYTREES | PASS | PASS | 0 | 44 | 0
+STAGES | PASS | PASS | no ok/FAIL rows printed (verdict only)
+COMMITHYGIENE | PASS | PASS | no ok/FAIL rows printed (verdict only)
+
+(rows matched by name: the text before its first '(' with numbers masked; timings masked)
+
+NEW / GONE rows:
+NEW  [HITBOX] ok   list:1 captured
+NEW  [HITBOX] ok   list:1 stands its spec shape  (63 pieces)
+NEW  [HITBOX] ok   list:1 a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+NEW  [HITBOX] ok   list:1 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+NEW  [HITBOX] ok   list:1 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+NEW  [HITBOX] ok   list:1 b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+NEW  [HITBOX] ok   list:1 c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+NEW  [HITBOX] ok   list:1 c: fuselage within 30.0 cm of the shape  (45504 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+NEW  [HITBOX] ok   list:1 c: hardware within 45.0 cm of the shape  (138522 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+NEW  [HITBOX] ok   list:1 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+NEW  [HITBOX] ok   list:1 c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+NEW  [HITBOX] ok   list:1 c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+NEW  [HITBOX] ok   list:1 c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+NEW  [HITBOX] ok   list:50 captured
+NEW  [HITBOX] ok   list:50 stands its spec shape  (47 pieces)
+NEW  [HITBOX] ok   list:50 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+NEW  [HITBOX] ok   list:50 a: the ailerons' and flaps' parts inside to 6 cm (their horns hang off the skin) - the generator's horn rule, 0.085 m reach, on its section: true to type, validated card, not edited  (worst 5.8 cm)
+NEW  [HITBOX] ok   list:50 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (984329 samples, worst 1.7 cm at 1.165,1.906,5.461)
+NEW  [HITBOX] ok   list:50 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+NEW  [HITBOX] ok   list:50 c: tail within 45.0 cm of the shape  (29196 vertices, worst 20.3 cm at -1.738,1.439,0.000)
+NEW  [HITBOX] ok   list:50 c: fuselage within 30.0 cm of the shape  (85644 vertices, worst 10.9 cm at 2.647,1.743,-0.000)
+NEW  [HITBOX] ok   list:50 c: hardware within 45.0 cm of the shape  (146700 vertices, worst 20.9 cm at 0.824,1.819,0.000)
+NEW  [HITBOX] ok   list:50 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.7 cm at 1.601,0.263,1.199)
+NEW  [HITBOX] ok   list:50 c: legs within 35.0 cm of the shape  (48462 vertices, worst 30.9 cm at 1.134,0.305,1.078)
+NEW  [HITBOX] ok   list:50 c: struts within 45.0 cm of the shape  (12912 vertices, worst 6.7 cm at 2.414,1.626,-2.271)
+NEW  [HITBOX] ok   list:50 c: engine within 20.0 cm of the shape  (124368 vertices, worst 18.9 cm at 4.472,1.313,0.000)
+NEW  [HITBOX] ok   list:2 captured
+NEW  [HITBOX] ok   list:2 stands its spec shape  (45 pieces)
+NEW  [HITBOX] ok   list:2 a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+NEW  [HITBOX] ok   list:2 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+NEW  [HITBOX] ok   list:2 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+NEW  [HITBOX] ok   list:2 b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+NEW  [HITBOX] ok   list:2 c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+NEW  [HITBOX] ok   list:2 c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+NEW  [HITBOX] ok   list:2 c: hardware within 45.0 cm of the shape  (145500 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+NEW  [HITBOX] ok   list:2 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+NEW  [HITBOX] ok   list:2 c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+NEW  [HITBOX] ok   list:2 c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+NEW  [HITBOX] ok   stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+NEW  [HITBOX] ok   stock build d: 1 cm into list:1's drawn wing - contact  (10 node-steps)
+NEW  [HITBOX] ok   Cub d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+NEW  [HITBOX] ok   Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)
+GONE [HITBOX] ok   arch:cub captured
+GONE [HITBOX] ok   arch:cub stands its spec shape  (63 pieces)
+GONE [HITBOX] ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+GONE [HITBOX] ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+GONE [HITBOX] ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+GONE [HITBOX] ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+GONE [HITBOX] ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+GONE [HITBOX] ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+GONE [HITBOX] ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+GONE [HITBOX] ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+GONE [HITBOX] ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+GONE [HITBOX] ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+GONE [HITBOX] ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+GONE [HITBOX] ok   arch:c172 captured
+GONE [HITBOX] ok   arch:c172 stands its spec shape  (46 pieces)
+GONE [HITBOX] ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+GONE [HITBOX] ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+GONE [HITBOX] ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.966,2.122,5.461)
+GONE [HITBOX] ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+GONE [HITBOX] ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.121,2.556,-0.000)
+GONE [HITBOX] ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 10.4 cm at 2.382,1.842,-0.000)
+GONE [HITBOX] ok   arch:c172 c: hardware within 45.0 cm of the shape  (137568 vertices, worst 17.9 cm at 2.323,1.712,1.918)
+GONE [HITBOX] ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.113,0.226,1.359)
+GONE [HITBOX] ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.709,0.191,1.270)
+GONE [HITBOX] ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.321,1.733,-2.460)
+GONE [HITBOX] ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+GONE [HITBOX] ok   arch:jodel captured
+GONE [HITBOX] ok   arch:jodel stands its spec shape  (45 pieces)
+GONE [HITBOX] ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+GONE [HITBOX] ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+GONE [HITBOX] ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+GONE [HITBOX] ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+GONE [HITBOX] ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+GONE [HITBOX] ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+GONE [HITBOX] ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+GONE [HITBOX] ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+GONE [HITBOX] ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+GONE [HITBOX] ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+GONE [HITBOX] ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+GONE [HITBOX] ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+GONE [HITBOX] ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+GONE [HITBOX] ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+GONE [TAXICLEAR] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+NEW  [PREMCOOK] ok   default: the placements hash as cooked - 568 things, 6dfbde7032a14c0d / 6dfbde7032a14c0d
+NEW  [PREMCOOK] ok   town: the placements hash as cooked - 1052 things, 9679979898db5dc0 / 9679979898db5dc0
+GONE [PREMCOOK] ok   default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 68874e9d5e5172fe
+GONE [PREMCOOK] ok   town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 6329ac294ab9bf36
+(HITBOX's NEW/GONE are its subjects renamed: A checks the listed builds list:1 / list:2 / list:50 where B checked arch:cub / arch:jodel / arch:c172; PREMCOOK's are the two placement hashes, re-cooked.)
+
+== HITBOX rows on A with ' d: ' or ' a: '
+  ok   list:1 a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   list:1 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   list:50 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   list:50 a: the ailerons' and flaps' parts inside to 6 cm (their horns hang off the skin) - the generator's horn rule, 0.085 m reach, on its section: true to type, validated card, not edited  (worst 5.8 cm)
+  ok   list:2 a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   list:2 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (list:1's drawn wing reaches 4.857 m out at that height (that band stood 0.071 m up to meet the tip: the nearest parked wing))
+  ok   stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into list:1's drawn wing - contact  (10 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (list:1's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)
+
+== _static_trio_check.js, A vs B: NO VERDICT on either side, the script threw the same error on both:
+-- A:
+evalmachine.<anonymous>:2
+globalThis.testFleetOn=fleetOn;
+                               
+
+SyntaxError: Unexpected end of input
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at Object.<anonymous> (/workspace/t2c_A/flyDiy/tools/_static_trio_check.js:14:83)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+-- B:
+evalmachine.<anonymous>:2
+globalThis.testFleetOn=fleetOn;
+                               
+
+SyntaxError: Unexpected end of input
+    at new Script (node:vm:117:7)
+    at createScript (node:vm:269:10)
+    at Object.runInContext (node:vm:300:10)
+    at Object.<anonymous> (/workspace/t2c_B/flyDiy/tools/_static_trio_check.js:12:83)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+
+== wall times
+step 1 (build + cook + push): 03:11:17 -> 03:26:54 (15 min 37 s)
+gates A: 4154 s (69 min); gates B: 4177 s (70 min); whole script 03:11:17 -> 05:46:01 (2 h 34 min)
+
+== meta.txt
 03:11:17 ls-remote world/t2-archretire-c = e4b496bfdc54ac649b0b644a03d80292516800c4 (checked at start)
 03:11:28 A tree HEAD e4b496bfdc54ac649b0b644a03d80292516800c4 (git rev-parse HEAD)
 03:11:32 build A exit 0
@@ -52,3 +358,6 @@ static_trio A: NO VERDICT, the script threw (SyntaxError: Unexpected end of inpu
 04:36:08 static_trio A exit 1
 04:36:22 B tree HEAD d1c3741e28fb126e33327cc71117e512046eb19b
 04:36:24 build B exit 0
+05:46:01 gates B exit 1 4177 s
+05:46:01 static_trio B exit 1
+05:46:01 ALL DONE cooked=yes A=239ddd5d2d925867f672f36533b47e35d77447c4

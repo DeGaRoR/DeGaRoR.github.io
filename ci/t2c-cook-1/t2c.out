@@ -1,0 +1,18 @@
+03:11:17 ls-remote world/t2-archretire-c = e4b496bfdc54ac649b0b644a03d80292516800c4 (checked at start)
+03:11:28 A tree HEAD e4b496bfdc54ac649b0b644a03d80292516800c4 (git rev-parse HEAD)
+03:11:32 build A exit 0
+03:19:30 parked_feet exit 0
+03:19:41 fleet_spots (before) exit 0
+03:26:28 premises_cook --island jolene exit 0
+03:26:38 fleet_spots --cook exit 0
+03:26:48 fleet_spots (after) exit 0
+03:26:48 spots before/after diff exit 0 (0 = same)
+03:26:54 cook commit 239ddd5d2d925867f672f36533b47e35d77447c4; push ok=1; world/t2-archretire-c now 239ddd5d2d925867f672f36533b47e35d77447c4
+03:26:54 STEP 1 done: cooked=yes A=239ddd5d2d925867f672f36533b47e35d77447c4 (other changed files, built ones included, listed in cook_other_changes.txt, uncommitted)
+04:36:08 gates A exit 1 4154 s on 239ddd5d2d925867f672f36533b47e35d77447c4
+04:36:08 static_trio A exit 1
+04:36:22 B tree HEAD d1c3741e28fb126e33327cc71117e512046eb19b
+04:36:24 build B exit 0
+05:46:01 gates B exit 1 4177 s
+05:46:01 static_trio B exit 1
+05:46:01 ALL DONE cooked=yes A=239ddd5d2d925867f672f36533b47e35d77447c4
