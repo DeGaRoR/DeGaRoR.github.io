@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T18:30:50Z)
+# WORKER-3 status (2026-12-25T18:36:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2411,6 +2411,10 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
   == a6ee96595 hotfix-r2d (built): '1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand ..., 0 walks compared (0 aeroplanes with a derived read), 0 failures' / 'GATE DERIVED: PASS' - no derived read, 0 'D58 build' lines, nothing to drift.
   == d47160ec8 ENGINES (engunits-6): ten 'spec.gear.floats.x' steps 0.8260298701338535 -> 0.8258985213671775 (-1.31e-4), -2.35e-5, -4.21e-6, -7.54e-7, -1.35e-7, -2.42e-8, -4.33e-9, -7.75e-10, -1.39e-10, ... -> 0.8258698740292973 (-2.48e-11) (each step ~0.18 of the one before); '(settled: NOT the same after 6 builds)'; 'the stand   objects 878/878  same  (noise 2)  layers that read every row: on [], off []'; '1 aeroplanes looked at: 0 call neither ..., 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures' / 'GATE DERIVED: PASS'; DONE-SUM.
 So the floats.x drift (and the PC-6's derived read) START at engunits-6 d47160ec8; both GATE DERIVED PASS here. Helper 1 idle.
+[18:36Z] * A0 REDS: reds-full4b-4 line 3 of 6 DONE and pushed (claude/ci-results-reds-full4b-4 97b9333119; c7f0187a23, --jobs=2, exit 1, 2660 s): PASS: GEN (4 shards, all PASS), SKISFLY, DMGHULL, DMGPLOUGH. FAIL: 'GATE PILOTPAGE: FAIL (4)', 'GATE APSMOOTH: FAIL'. NO VERDICT 0.
+  PILOTPAGE rows (all four are PAGE errors, not flight results): 'FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at .../tools/rollout_perf.js:418:19 ...)'; 'FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at .../tools/tour_real.js:187:19 ...)'; 'FAIL metal_expert (HOME,w2, ...): no leg recorded ([   24.4 s] *** Error: no page target ...) [known: g...'; 'FAIL floats_expert (SEA,mk_sea, ...): no leg recorded ([   24.4 s] *** Error: no page target ...)'. It ran beside APSMOOTH's pages (--jobs=2, as the list says); a lone re-run would tell env from red. A0's call: I don't add one beside the list.
+  APSMOOTH rows: 'FAIL cub level          HOME,w3: completed, h rms 1.5 m (peak 4.99), hands da/dr/de 19.17/14.08/10.49 /min, ... before the capture 2.8 s (worst 9.46 m; closing judged), past the plan 0.81 m (<= 10)'; 'FAIL jodel level        HOME,HOME: completed, h rms 50.08 m (peak 121.94), ... before the capture 24.6 s (worst 59.3 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)'; 'FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 22.44/41.86/22.44 /min, ... before the capture 2.45 s (worst 9.59 m ...), past the plan 3.77 m (<= 10)'; 'FAIL mosquito level     HOME,w3: completed, h rms 0.87 m (peak 2.78), hands da/dr/de 156.72/56.99/9 /min, touch 1.29 Vs ...'.
+Line 4 (PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN) running.
 
 ## Running now
 none
