@@ -1,0 +1,14 @@
+== metal unsized applied false
+  fin:attach    16 members, cap 178.3 kN, fu 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 | kink m396 VF-TPT (fu 11.1 kN = 0.063 of the group): groups [], broken 1
+  stab:attach   32 members, cap 369.4 kN, fu 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 14.4 14.4 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 11.1 14.4 14.4 11.1 11.1 | kink m331 HTL-TPT (fu 14.4 kN = 0.039 of the group): groups [], broken 1
+  wing0R:strut  6 members, cap 673.9 kN, fu 112.3 112.3 112.3 112.3 112.3 112.3 | kink m164 SFTR-WF (fu 112.3 kN = 0.167 of the group): groups [], broken 1
+  wing0R:root   8 members, cap 898.6 kN, fu 112.3 112.3 112.3 112.3 112.3 112.3 112.3 112.3 | kink m136 WF-S1TR (fu 112.3 kN = 0.125 of the group): groups [], broken 1
+  eng:mount     12 members, cap 759.9 kN, fu 63.3 63.3 63.3 63.3 63.3 63.3 63.3 63.3 63.3 63.3 63.3 63.3 | kink m120 MNTTL-S0TL (fu 63.3 kN = 0.083 of the group): groups [], broken 1
+  WF-WF wing members: 9 fu min / median 97.7 / 97.7 kN; fc0 min 71.7 kN
+== metal sized applied true
+  fin:attach    16 members, cap 322.5 kN, fu 11.2 11.2 11.2 11.2 11.2 11.2 11.2 11.2 11.2 50.8 18.1 36.5 11.2 50.8 36.5 18.1 | kink m405 VX-TPB (fu 50.8 kN = 0.158 of the group): groups [{"key":"fin:attach","how":"root-member","by":396}], broken 16
+  stab:attach   32 members, cap 659.5 kN, fu 11.2 11.2 23.0 35.7 11.2 23.0 11.2 13.6 11.2 11.2 20.4 12.5 14.4 14.4 46.1 59.7 11.2 11.2 23.0 35.7 11.2 23.0 11.2 13.6 11.2 11.2 20.4 12.5 14.4 14.4 46.1 59.7 | kink m334 HTL-S6BL (fu 59.7 kN = 0.090 of the group): groups [], broken 1
+  wing0R:strut  6 members, cap 728.5 kN, fu 112.6 112.6 112.6 112.6 165.4 112.6 | kink m199 SFTR-WB (fu 165.4 kN = 0.227 of the group): groups [], broken 1
+  wing0R:root   8 members, cap 901.0 kN, fu 112.6 112.6 112.6 112.6 112.6 112.6 112.6 112.6 | kink m136 WF-S1TR (fu 112.6 kN = 0.125 of the group): groups [], broken 1
+  eng:mount     12 members, cap 1309.5 kN, fu 112.1 108.9 100.9 112.1 108.9 100.9 112.1 108.7 112.1 112.1 108.7 112.1 | kink m120 MNTTL-S0TL (fu 112.1 kN = 0.086 of the group): groups [], broken 1
+  WF-WF wing members: 9 fu min / median 97.9 / 97.9 kN; fc0 min 71.9 kN
