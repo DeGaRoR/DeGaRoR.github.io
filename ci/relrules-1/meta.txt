@@ -17,3 +17,4 @@ rr: rerun alone (split-and-retry once after the OOM kill); HEAD cc98cd4a20f4142d
 rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T14:08:04Z [alone]
 rr: rr_instantrel.log rc=0 end 2026-12-25T14:34:30Z OOM kills during 0
 rr: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,DERIVED,UISMOKE,COMMITHYGIENE > rr_core.log  start 2026-12-25T14:34:32Z [alone]
+STOPPED on request 14:56Z (* Garage · phone UI on A0's word, and * A0 REDS: physics first): WORKER-7 killed only this job's own processes (the P2 core run in its DERIVED shards; P2 INSTANT-alone retry and P3 never started)

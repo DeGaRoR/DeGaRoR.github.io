@@ -1,4 +1,4 @@
-RUNNING relrules-1 (14:46Z): P1 RED INSTANTREL FAIL (3 rows differ), GREEN FAIL (1 row differs: seed); P2 instant_rel alone PASS; P2 core running (its INSTANT was OOM-killed beside DERIVED: no verdict there, retried alone next); P3 only if it can start before 15:30Z
+STOPPED on request 14:56Z - relrules-1 partial: P1 RED INSTANTREL FAIL (3 rows differ), GREEN FAIL (1 row differs: seed; the wgSpan rows are gone); P2 instant_rel (alone) PASS; P2 core CUT in DERIVED (its INSTANT OOM-killed beside DERIVED at --jobs=2 = NO VERDICT; UISMOKE PASS; DERIVED and COMMITHYGIENE no verdict); P3 not run
 
 == P1 RED claude/ready/lab-workers-6 05f77b3827 : _instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff (red_c3.log)
   GATE INSTANTREL: FAIL (3 row(s) differ)
@@ -125,3 +125,4 @@ RUNNING relrules-1 (14:46Z): P1 RED INSTANTREL FAIL (3 rows differ), GREEN FAIL 
   rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T14:08:04Z [alone]
   rr: rr_instantrel.log rc=0 end 2026-12-25T14:34:30Z OOM kills during 0
   rr: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,DERIVED,UISMOKE,COMMITHYGIENE > rr_core.log  start 2026-12-25T14:34:32Z [alone]
+  STOPPED on request 14:56Z (* Garage · phone UI on A0's word, and * A0 REDS: physics first): WORKER-7 killed only this job's own processes (the P2 core run in its DERIVED shards; P2 INSTANT-alone retry and P3 never started)
