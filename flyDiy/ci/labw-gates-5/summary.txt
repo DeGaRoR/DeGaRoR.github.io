@@ -1,4 +1,4 @@
-RUNNING labw-gates-5: branch PASS 6 / FAIL 4; base PASS 8 / FAIL 1 / NOT RUN 1
+DONE labw-gates-5: branch PASS 6 / FAIL 4; base PASS 9 / FAIL 1
 sides (each fetched, checkout -f, HEAD checked, built in flyDiy, never committed; run as labw-gates-5.txt writes, claude/a0-hp3-jobs 01e630310f): branch = claude/ready/lab-workers-5 5f7bbe4da3, base = claude/ready/lab-workers-2 cbb9f096ae
 branch: HEAD 5f7bbe4da30ae988097d60177f549f58fc30e083 (short=10 5f7bbe4da3 checked; claude/ready/lab-workers-5's tip on origin is 5f7bbe4da30ae988097d60177f549f58fc30e083: the same)
 base: HEAD cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (short=10 cbb9f096ae checked; claude/ready/lab-workers-2's tip on origin is cbb9f096ae8fd752621a4c036185bdca8b1e5bf9: the same)
@@ -14,7 +14,7 @@ STAGES        | PASS                              | PASS
 LABEND        | PASS                              | PASS
 COMMITHYGIENE | PASS                              | PASS
 CREWSEATS     | PASS                              | PASS
-INSTANTREL    | FAIL                              | NOT RUN
+INSTANTREL    | FAIL                              | PASS
 
 branch (5f7bbe4da3): GATE lines and every FAIL row word for word:
   BOOTLIFT:
@@ -61,7 +61,10 @@ base (cbb9f096ae): GATE lines and every FAIL row word for word:
     GATE COMMITHYGIENE: PASS
   CREWSEATS:
     GATE CREWSEATS: PASS
+  INSTANTREL:
+    GATE INSTANTREL: PASS
 
 rows that differ between sides (a FAIL row on one side only, matched without its timing):
   INSTANT: branch FAIL | base PASS
   UISMOKE: branch FAIL | base PASS
+  INSTANTREL: branch FAIL | base PASS
