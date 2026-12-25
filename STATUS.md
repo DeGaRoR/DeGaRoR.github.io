@@ -1079,6 +1079,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:15 check: reds-fullph-5b line 6 (DESTTO, ARCHETYPES, TUTORFLY) running since 02:57 (1 of 8 jobs done); 5 of 11 lines pushed. No OOM kill. labw-gates-6 after it, not before 05:00 (labw-gates-5's base logs are on its branch, a95e5005a)
 - 03:54 reds-fullph-5b 6 of 11 lines (c93b4ef3d): 33 PASS / 6 FAIL / 0 NO VERDICT; line 6 the same as brutus-2's word for word (DESTTO 1 shard 'store:cub outside: took off', ARCHETYPES 3: Caravan-alike x2, Archaeopteryx-alike rejected-takeoff; TUTORFLY PASS). Third task started 03:55 (WS087, SKISEL, DERIVED, last two lines)
 - 04:03 NEW planes-fltdrop-g1 (* Planes, A0's priority: blocks the Brutus-3 publish; P cde2cda99 vs B 6eb230f69, STOL/ENGCONFIG/FLOATKIT/COMMITHYGIENE --jobs=1 in fresh worktrees; step 2 on 4 merges only if STOL is red on P, with a read-only cub diff probe) goes in at the next break of reds-fullph-5b (its README allows a short a0 job between two lines; the current task ends ~04:40 after DERIVED), then reds-fullph-5b's last lines, then labw-gates-6
+- 04:03 NEW planes-keelscan-1 (* Planes for Deform: claude/scratch-keelscan fecf84132, node tools/_keelscan.js, read first: it only prints) queued right after planes-fltdrop-g1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
