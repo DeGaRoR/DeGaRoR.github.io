@@ -5874,7 +5874,10 @@
       // (G1869: a WRECK is re-posed past WRECK_STILL - a lying wreck's nodes jitter past 0.3 mm for ever, and every frame
       // re-posed the whole snapshot riding: 25-29 ms a frame on the box; 3 mm is not seen at a wreck's distances)
       const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
-      rigTol = tolS; rigForce = !same || BRK.recs.length > 0 || window.FLYDIY_POSE_PERMESH === false || /^(net|off|garage)$/.test(String(poseTolS.why || ''));
+      // (the rigs' structure only - the water rudder's pedal state in `same` moves every autopilot frame and is the float rigs' input, not the skin's)
+      const rigStruct = !!P && P.nb.length === n3 && P.gain === gain && rows.every((a, i) => a === P.rows[i]);
+      rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
+      rigForce = !!rigWhy; if (rigWhy) { const F = poseTolS.rigF || (poseTolS.rigF = {}); F[rigWhy] = (F[rigWhy] || 0) + 1; }
       const structOk = same; let linkSame = true;   // (TWIN-OTTER PERF: the links apart from the nodes - a link-only frame below)
       if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { linkSame = false; break; }
       same = same && linkSame;
