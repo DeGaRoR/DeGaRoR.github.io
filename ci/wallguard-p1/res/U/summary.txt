@@ -1,0 +1,92 @@
+wallride-1: metal Cessna trunk-2.5, the wall riding its covering (ride) vs DMGWALL_WALLRIDE=0 (noride), one tree
+== steps
+build exit 0
+sizing stripped (had one: false)
+probe sizing unsized beams 495
+chunk all start 20:58:52
+ride 0-3 exit 0
+ride 4-7 exit 0
+ride 8-11 exit 0
+noride 4-7 exit 0
+noride 0-3 exit 0
+noride 8-11 exit 0
+ride 12-15 exit 0
+ride 16-19 exit 0
+ride 20-23 exit 0
+noride 12-15 exit 0
+noride 16-19 exit 0
+noride 20-23 exit 0
+chunk all end 21:07:21
+
+== noride (24 members)
+  #0   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 283 removed 21810 followed 0 tns 215  by 
+  #1   broken   73  1mm   0.832 %  1cm   0.192 %  5cm   0.002 %  worst 0.0598 m  torn 10118 removed 43917 followed 11974 tns 3589  by joint 0.491%, doorPanel 0.302%, windshield 0.029%, paneEdge 0.004%
+  #2   broken   36  1mm   0.124 %  1cm   0.006 %  5cm   0.000 %  worst 0.0477 m  torn 802 removed 22222 followed 56 tns 342  by joint 0.109%, windshield 0.014%, paneEdge 0.001%
+  #3   broken   89  1mm   0.166 %  1cm   0.000 %  5cm   0.000 %  worst 0.0065 m  torn 8521 removed 44193 followed 10120 tns 3359  by joint 0.166%
+  #4   broken  135  1mm   0.221 %  1cm   0.065 %  5cm   0.002 %  worst 0.0567 m  torn 10003 removed 44503 followed 10390 tns 3534  by joint 0.136%, doorPanel 0.083%, reveal 0.001%, toele 0.001%
+  #5   broken   34  1mm   0.060 %  1cm   0.001 %  5cm   0.000 %  worst 0.0475 m  torn 365 removed 21784 followed 0 tns 257  by joint 0.058%, windshield 0.002%, paneEdge 0.000%
+  #6   broken   58  1mm   0.213 %  1cm   0.021 %  5cm   0.000 %  worst 0.0477 m  torn 6309 removed 19968 followed 2573 tns 1134  by joint 0.168%, windshield 0.027%, doorPanel 0.016%, paneEdge 0.002%
+  #7   broken   97  1mm   0.049 %  1cm   0.008 %  5cm   0.000 %  worst 0.0361 m  torn 5753 removed 40720 followed 9021 tns 1521  by joint 0.024%, windshield 0.012%, doorPanel 0.005%, drawnPane 0.004%
+  #8   broken   88  1mm   0.825 %  1cm   0.385 %  5cm   0.033 %  worst 0.0626 m  torn 9167 removed 44595 followed 10229 tns 3296  by doorPanel 0.515%, joint 0.297%, windshield 0.005%, fireProof 0.003%
+  #9   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 371 removed 25395 followed 77 tns 220  by 
+  #10  broken   50  1mm   0.088 %  1cm   0.007 %  5cm   0.000 %  worst 0.0477 m  torn 4520 removed 25844 followed 1275 tns 975  by joint 0.061%, windshield 0.013%, drawnPane 0.004%, reveal 0.004%
+  #11  broken   38  1mm   0.041 %  1cm   0.001 %  5cm   0.000 %  worst 0.0476 m  torn 1102 removed 22597 followed 17 tns 484  by joint 0.039%, windshield 0.002%, paneEdge 0.000%
+  #12  broken  115  1mm   0.216 %  1cm   0.031 %  5cm   0.000 %  worst 0.0518 m  torn 10440 removed 44382 followed 11193 tns 3105  by joint 0.147%, doorPanel 0.050%, windshield 0.016%, paneEdge 0.001%
+  #13  broken   57  1mm   7.581 %  1cm   3.818 %  5cm   0.105 %  worst 0.0916 m  torn 12819 removed 38954 followed 17224 tns 3536  by doorPanel 5.498%, joint 1.861%, fireProof 0.077%, reveal 0.060%
+  #14  broken   62  1mm   0.130 %  1cm   0.058 %  5cm   0.000 %  worst 0.0452 m  torn 9401 removed 43826 followed 3618 tns 3777  by doorPanel 0.096%, joint 0.031%, windshield 0.003%, paneEdge 0.000%
+  #15  broken  103  1mm   0.054 %  1cm   0.006 %  5cm   0.000 %  worst 0.05 m  torn 4132 removed 39008 followed 741 tns 1401  by joint 0.045%, doorPanel 0.009%
+  #16  broken   46  1mm   0.012 %  1cm   0.000 %  5cm   0.000 %  worst 0.0029 m  torn 722 removed 22216 followed 680 tns 366  by joint 0.012%
+  #17  broken   89  1mm   0.112 %  1cm   0.000 %  5cm   0.000 %  worst 0.0095 m  torn 9280 removed 45104 followed 8504 tns 3614  by joint 0.110%, drawnPane 0.001%, reveal 0.001%
+  #18  broken   69  1mm   0.360 %  1cm   0.066 %  5cm   0.000 %  worst 0.0447 m  torn 6698 removed 41390 followed 9836 tns 2639  by joint 0.197%, doorPanel 0.154%, windshield 0.008%, paneEdge 0.000%
+  #19  broken  136  1mm   1.600 %  1cm   0.638 %  5cm   0.132 %  worst 0.081 m  torn 10933 removed 45033 followed 2274 tns 4386  by doorPanel 0.818%, joint 0.691%, windshield 0.043%, fireProof 0.026%
+  #20  broken   41  1mm   0.109 %  1cm   0.009 %  5cm   0.000 %  worst 0.047 m  torn 933 removed 23305 followed 610 tns 275  by joint 0.095%, windshield 0.014%, paneEdge 0.000%
+  #21  broken   51  1mm   0.047 %  1cm   0.002 %  5cm   0.000 %  worst 0.0323 m  torn 3366 removed 26696 followed 893 tns 764  by joint 0.040%, windshield 0.003%, drawnPane 0.001%, reveal 0.001%
+  #22  broken   57  1mm   0.249 %  1cm   0.003 %  5cm   0.000 %  worst 0.0477 m  torn 6890 removed 28480 followed 2781 tns 1456  by joint 0.224%, windshield 0.006%, drawnPane 0.006%, reveal 0.006%
+  #23  broken   38  1mm   0.072 %  1cm   0.003 %  5cm   0.000 %  worst 0.0315 m  torn 976 removed 22484 followed 38 tns 635  by joint 0.061%, windshield 0.010%, drawnPane 0.000%, reveal 0.000%
+  DOOR-PAD-OUT group (past 1 cm over 0.1 %): 4/24   doorPanel leak >= 0.1 %: 5/24
+  mm     median 0.118 %  p10 0.021 %  p90 0.830 %  members over the gate limit 1/24
+  cm     median 0.007 %  p10 0.000 %  p90 0.328 %  members over the gate limit 4/24
+  cm5    median 0.000 %  p10 0.000 %  p90 0.024 %  members over the gate limit 3/24
+  broken median 57.5  p10 36  p90 111.39999999999999
+
+== ride (24 members)
+  #0   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 283 removed 21810 followed 0 tns 215  MIRROR worst 0.2150 mm over 95200 (ghosts 3437)  by 
+  #1   broken   73  1mm   0.246 %  1cm   0.012 %  5cm   0.000 %  worst 0.0446 m  torn 10670 removed 44035 followed 11715 tns 3589  MIRROR worst 0.2495 mm over 119000 (ghosts 3437)  by joint 0.213%, windshield 0.027%, reveal 0.003%, drawnPane 0.003%
+  #2   broken   36  1mm   0.116 %  1cm   0.003 %  5cm   0.000 %  worst 0.0477 m  torn 937 removed 22357 followed 56 tns 342  MIRROR worst 0.2117 mm over 119000 (ghosts 3437)  by joint 0.104%, windshield 0.011%, paneEdge 0.001%
+  #3   broken   89  1mm   0.009 %  1cm   0.000 %  5cm   0.000 %  worst 0.0025 m  torn 8492 removed 44191 followed 10134 tns 3359  MIRROR worst 1.0982 mm over 119000 (ghosts 3437)  by joint 0.009%
+  #4   broken  135  1mm   0.048 %  1cm   0.000 %  5cm   0.000 %  worst 0.0043 m  torn 10440 removed 44578 followed 10135 tns 3534  MIRROR worst 0.2110 mm over 119000 (ghosts 3437)  by joint 0.048%, drawnPane 0.000%, reveal 0.000%
+  #5   broken   34  1mm   0.060 %  1cm   0.001 %  5cm   0.000 %  worst 0.0475 m  torn 365 removed 21784 followed 0 tns 257  MIRROR worst 0.2148 mm over 119000 (ghosts 3437)  by joint 0.058%, windshield 0.002%, paneEdge 0.000%
+  #6   broken   58  1mm   0.116 %  1cm   0.012 %  5cm   0.000 %  worst 0.0475 m  torn 7773 removed 21006 followed 2330 tns 1134  MIRROR worst 0.2164 mm over 119000 (ghosts 3437)  by joint 0.093%, windshield 0.011%, doorPanel 0.011%, paneEdge 0.001%
+  #7   broken   97  1mm   0.042 %  1cm   0.005 %  5cm   0.000 %  worst 0.0361 m  torn 5993 removed 40718 followed 8920 tns 1521  MIRROR worst 1.1966 mm over 119000 (ghosts 3437)  by joint 0.023%, windshield 0.012%, drawnPane 0.003%, reveal 0.003%
+  #8   broken   88  1mm   0.074 %  1cm   0.004 %  5cm   0.000 %  worst 0.0378 m  torn 9845 removed 44591 followed 9979 tns 3296  MIRROR worst 0.8196 mm over 119000 (ghosts 3437)  by joint 0.070%, doorPanel 0.005%, fireProof 0.000%, fireSeal 0.000%
+  #9   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 539 removed 25395 followed 77 tns 220  MIRROR worst 0.2080 mm over 119000 (ghosts 3437)  by 
+  #10  broken   50  1mm   0.080 %  1cm   0.006 %  5cm   0.000 %  worst 0.0477 m  torn 4800 removed 26110 followed 1261 tns 975  MIRROR worst 0.2126 mm over 119000 (ghosts 3437)  by joint 0.056%, windshield 0.010%, drawnPane 0.004%, reveal 0.004%
+  #11  broken   38  1mm   0.034 %  1cm   0.001 %  5cm   0.000 %  worst 0.0476 m  torn 1101 removed 22596 followed 17 tns 484  MIRROR worst 0.2165 mm over 119000 (ghosts 3437)  by joint 0.032%, windshield 0.002%, paneEdge 0.000%
+  #12  broken  115  1mm   0.038 %  1cm   0.001 %  5cm   0.000 %  worst 0.0345 m  torn 11481 removed 44382 followed 10865 tns 3105  MIRROR worst 0.5646 mm over 119000 (ghosts 3437)  by joint 0.035%, windshield 0.002%, fireProof 0.000%, fireSeal 0.000%
+  #13  broken   57  1mm   1.540 %  1cm   0.590 %  5cm   0.025 %  worst 0.0916 m  torn 15940 removed 40517 followed 15780 tns 3536  MIRROR worst 0.3307 mm over 119000 (ghosts 3437)  by doorPanel 1.072%, joint 0.443%, reveal 0.013%, toele 0.007%
+  #14  broken   62  1mm   0.017 %  1cm   0.000 %  5cm   0.000 %  worst 0.0452 m  torn 9547 removed 43826 followed 3618 tns 3777  MIRROR worst 0.6637 mm over 119000 (ghosts 3437)  by joint 0.016%, windshield 0.000%, paneEdge 0.000%
+  #15  broken  103  1mm   0.027 %  1cm   0.005 %  5cm   0.000 %  worst 0.05 m  torn 4252 removed 39013 followed 740 tns 1401  MIRROR worst 0.2084 mm over 119000 (ghosts 3437)  by joint 0.020%, doorPanel 0.007%
+  #16  broken   46  1mm   0.005 %  1cm   0.000 %  5cm   0.000 %  worst 0.0029 m  torn 726 removed 22218 followed 678 tns 366  MIRROR worst 0.2259 mm over 119000 (ghosts 3437)  by joint 0.005%
+  #17  broken   89  1mm   0.079 %  1cm   0.000 %  5cm   0.000 %  worst 0.0095 m  torn 9385 removed 45099 followed 8508 tns 3614  MIRROR worst 0.9031 mm over 119000 (ghosts 3437)  by joint 0.077%, drawnPane 0.001%, reveal 0.001%
+  #18  broken   69  1mm   0.121 %  1cm   0.000 %  5cm   0.000 %  worst 0.0071 m  torn 6945 removed 41442 followed 9663 tns 2639  MIRROR worst 1.1771 mm over 119000 (ghosts 3437)  by joint 0.113%, windshield 0.007%, drawnPane 0.000%, reveal 0.000%
+  #19  broken  136  1mm   0.366 %  1cm   0.021 %  5cm   0.002 %  worst 0.081 m  torn 11489 removed 45379 followed 2214 tns 4386  MIRROR worst 0.2703 mm over 119000 (ghosts 3437)  by joint 0.318%, windshield 0.042%, fireProof 0.004%, fireSeal 0.003%
+  #20  broken   41  1mm   0.038 %  1cm   0.000 %  5cm   0.000 %  worst 0.009 m  torn 972 removed 23325 followed 594 tns 275  MIRROR worst 0.2101 mm over 119000 (ghosts 3437)  by joint 0.038%
+  #21  broken   51  1mm   0.025 %  1cm   0.000 %  5cm   0.000 %  worst 0.0088 m  torn 3636 removed 26943 followed 870 tns 764  MIRROR worst 0.3331 mm over 119000 (ghosts 3437)  by joint 0.022%, drawnPane 0.001%, reveal 0.001%, toele 0.001%
+  #22  broken   57  1mm   0.133 %  1cm   0.000 %  5cm   0.000 %  worst 0.0453 m  torn 7342 removed 28746 followed 2593 tns 1456  MIRROR worst 0.2110 mm over 119000 (ghosts 3437)  by joint 0.113%, drawnPane 0.006%, reveal 0.006%, toele 0.006%
+  #23  broken   38  1mm   0.043 %  1cm   0.000 %  5cm   0.000 %  worst 0.0245 m  torn 985 removed 22493 followed 38 tns 635  MIRROR worst 0.2133 mm over 119000 (ghosts 3437)  by joint 0.041%, windshield 0.002%, drawnPane 0.000%, reveal 0.000%
+  DOOR-PAD-OUT group (past 1 cm over 0.1 %): 1/24   doorPanel leak >= 0.1 %: 1/24
+  mm     median 0.045 %  p10 0.006 %  p90 0.212 %  members over the gate limit 0/24
+  cm     median 0.001 %  p10 0.000 %  p90 0.012 %  members over the gate limit 1/24
+  cm5    median 0.000 %  p10 0.000 %  p90 0.000 %  members over the gate limit 1/24
+  broken median 57.5  p10 36  p90 111.39999999999999
+
+== ride vs noride (Mann-Whitney, two-sided)
+  mm     z -2.19  p 0.029
+  cm     z -2.38  p 0.017
+  cm5    z -1.57  p 0.116
+  broken z 0.00  p 1.000
+  removed z 0.12  p 0.902
+  broken identical by seed (the drawing never moves the physics): 24 of 24
+  paired by seed: ride worse past 1 cm in 0, better in 17 of 24
+
+DONE-SUM members noride 24 ride 24

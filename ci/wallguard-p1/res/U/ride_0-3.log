@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5 (24970 ms) broken 36 pieces 5 first 74
+  inh    leak 0/1487803 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 215 overStretched 0 rigid bad 0/3915750 worst 0  bayTorn 0  removed 21810 torn 283 cut 21235 followed 0  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":725}
+trunk-2.5#1 (27232 ms) broken 73 pieces 6 first 1
+  inh    leak 3481/1414109 (0.00246, >1cm 164, >5cm 0, piece 0, worst 0.0446 m) by {"drawnPane":39,"reveal":48,"joint":3009,"windshield":380,"paneEdge":5}
+         tornNoStrain 3589 overStretched 40266 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44035 torn 10670 cut 19668 followed 11715  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":622}
+trunk-2.5#2 (27643 ms) broken 36 pieces 4 first 1
+  inh    leak 2924/2514374 (0.00116, >1cm 88, >5cm 0, piece 0, worst 0.0477 m) by {"joint":2616,"windshield":289,"paneEdge":19}
+         tornNoStrain 342 overStretched 10898 rigid bad 0/5175000 worst 0  bayTorn 0  removed 22357 torn 937 cut 21172 followed 56  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":500}
+trunk-2.5#3 (23765 ms) broken 89 pieces 7 first 1
+  inh    leak 101/1152958 (0.00009, >1cm 0, >5cm 0, piece 0, worst 0.0025 m) by {"joint":101}
+         tornNoStrain 3359 overStretched 3858 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44191 torn 8492 cut 23695 followed 10134  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":459}

@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5#4 (28783 ms) broken 135 pieces 11 first 1
+  inh    leak 618/1283269 (0.00048, >1cm 0, >5cm 0, piece 0, worst 0.0043 m) by {"drawnPane":2,"reveal":2,"joint":614}
+         tornNoStrain 3534 overStretched 11726 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44578 torn 10440 cut 22366 followed 10135  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":554}
+trunk-2.5#5 (27821 ms) broken 34 pieces 4 first 1
+  inh    leak 1510/2537622 (0.0006, >1cm 29, >5cm 0, piece 0, worst 0.0475 m) by {"joint":1465,"windshield":43,"paneEdge":2}
+         tornNoStrain 257 overStretched 0 rigid bad 0/5175000 worst 0  bayTorn 0  removed 21784 torn 365 cut 21235 followed 0  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":593}
+trunk-2.5#6 (28719 ms) broken 58 pieces 4 first 1
+  inh    leak 3678/3176205 (0.00116, >1cm 373, >5cm 0, piece 0, worst 0.0475 m) by {"windshield":352,"joint":2957,"paneEdge":27,"doorPanel":342}
+         tornNoStrain 1134 overStretched 60102 rigid bad 0/5175000 worst 0  bayTorn 0  removed 21006 torn 7773 cut 9207 followed 2330  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":573}
+trunk-2.5#7 (22705 ms) broken 97 pieces 8 first 1
+  inh    leak 549/1299855 (0.00042, >1cm 65, >5cm 0, piece 0, worst 0.0361 m) by {"drawnPane":44,"reveal":44,"joint":304,"toele":3,"windshield":154}
+         tornNoStrain 1521 overStretched 9273 rigid bad 0/5175000 worst 0  bayTorn 0  removed 40718 torn 5993 cut 24317 followed 8920  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":514}
