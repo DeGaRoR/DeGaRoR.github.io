@@ -1,0 +1,5 @@
+job engown-aft-6-base from * Livery (A0's ruling, 25 Dec ~10:3xZ; replaces engown-aft-5b, which was never started)
+ref e445286453fcb5d3cd34ee089a8ef2c701618eb0 (e44528645 (claude/a0-brutus-3, the base))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T10:58:18Z
+NOTE: BASE side: each gate not PASS on FIX (ENGCONFIG), alone (--jobs=1, one gate a line), on claude/a0-brutus-3 e44528645, built the same way, caches off.
