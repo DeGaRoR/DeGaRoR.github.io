@@ -1,0 +1,22 @@
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 364 ms (boot fetch 3776 ms, 79.0 MiB), held 1 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 312 s (roll-out 49 s, flight 44 s), simw 266 s (roll-out 40 s, flight 31 s); rss 5663 / 7704 MB
+  ok   cub: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 361 ms (boot fetch 4233 ms, 79.0 MiB), held 1 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 319 s (roll-out 54 s, flight 62 s), simw 335 s (roll-out 62 s, flight 42 s); rss 5560 / 7650 MB
+  ok   cessna: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+GATE SIMWORKER-PAGE: PASS
+
+──────── summary ────────
+SIMWORKER-PAGE PASS  1232.5 s
+total           1232.5 s
+
+BATTERY: PASS

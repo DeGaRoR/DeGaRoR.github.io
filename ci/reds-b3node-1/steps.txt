@@ -7,3 +7,4 @@ TUTORLOCK exit 0 start 2026-12-25T18:05:12Z end 2026-12-25T18:05:22Z; kills duri
 FLIGHTSCRIPT exit 0 start 2026-12-25T18:05:27Z end 2026-12-25T18:15:18Z; kills during it 0
 CITYHOST exit 0 start 2026-12-25T18:15:23Z end 2026-12-25T18:15:45Z; kills during it 0
 TUTORWALK exit 0 start 2026-12-25T18:15:50Z end 2026-12-25T18:16:00Z; kills during it 0
+SIMWORKER-PAGE exit 0 start 2026-12-25T18:16:04Z end 2026-12-25T18:36:37Z; kills during it 0
