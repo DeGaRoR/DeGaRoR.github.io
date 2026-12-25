@@ -11,7 +11,8 @@
 //   --hash      sha1 of waterH(x, z) and waterHBuild(x, z) on a 20 m grid over the island: equal on both refs = the builds
 //               read the same water (split A changes no plant, no cook)
 //   --w5        the flown case: a C172 rolling 30 m past w5's end over the phantom pool (old wet, new dry)
-//   --crashtrace the arrivals that crashed (SEA->w22, w19->w22, w22->w19): first touch, the crash, the 4 s before (place, sink, speed, attitude)
+//   --crashtrace the arrivals that crashed (SEA->w22, w19->w22, w22->w19): first touch, the crash, the 4 s before (place, sink, speed, attitude);
+//               the pilot at FLARE (phase before, heights, the To's ground and water, rpm, status) and its says from DOWNWIND / the last 60 s
 //   --takeoff   one take-off per water lane: the float Cessna (the tour's), a leg to the nearest other water lane, its
 //               departure verdict, the lift-off, the faults
 //   node tools/water_phantom.js [--census] [--lost] [--walls] [--hash] [--takeoff] [--w5] [--crashtrace [--legs=SEA:w22,...]]
@@ -169,6 +170,7 @@ if (has('crashtrace')) {
   const PT = require(path.join(T, 'pilot_trace.js')), wl = W.waterHLive || W.waterH, deg = v => +(v * 57.2958).toFixed(1);
   const legs = (argv.find(s => s.startsWith('--legs=')) || '--legs=SEA:w22,w19:w22,w22:w19').slice(7).split(',').map(s => s.split(':'));
   const mk0 = C.makeSim;
+  const mp0 = C.makePilot;   // (the pilot, for its says and its state at FLARE: * Pilot, 25 Dec)
   for (const [from, to] of legs) {
     const b = W.aerodromes.find(q => q.id === to), FB = TR.stripFrame(b); let rec = null;
     C.makeSim = (d, w) => { const sim = mk0(d, w), st = sim.step.bind(sim); let t = 0, up = false;
@@ -185,12 +187,24 @@ if (has('crashtrace')) {
         if (!R.crash && (Math.round(t * 60) % 3 === 0)) { R.ring.push(snap()); if (R.ring.length > 40) R.ring.shift();
           const D = sim.damage ? sim.damage() : null; if (D && (D.crashed || (D.gPeak || 0) > 8)) R.crash = Object.assign(snap(), { gPeak: +(D.gPeak || 0).toFixed(1), before: R.ring.filter((q, k) => k % 10 === 0 || k === R.ring.length - 1) }); }
       }; return sim; };
+    let PA = null, simR = null; C.makePilot = (sm, d, w, o) => { const ap = mp0(sm, d, w, o); PA = { ap, sim: sm, prev: null, flare: null }; simR = sm; return ap; };
+    { const mk1 = C.makeSim; C.makeSim = (d, w) => { const sm = mk1(d, w), st = sm.step; sm.step = dt => { st.call(sm, dt); const P = PA; if (!P || P.sim !== sm) return; const ph = P.ap.phase;
+      if (ph === 'FLARE' && !P.flare) { const cg = sm.cgPos(), p = sm.p, r = sm.r; let lo = Infinity; for (let i = 0; i < sm.n; i++) lo = Math.min(lo, p[i * 3 + 1] - (r[i] || 0));
+        const pick = q => { try { return JSON.parse(JSON.stringify(q, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v)); } catch (e) { return String(e && e.message); } };
+        P.flare = { t: +P.ap.t.toFixed(2), before: P.prev, cgY: +cg[1].toFixed(2), cgOverLowest: +(cg[1] - lo).toFixed(2), groundUnder: +W.terrainH(cg[0], cg[2]).toFixed(2), waterUnder: +wl(cg[0], cg[2]).toFixed(2),
+          toElev: b.elev, toGround: +W.terrainH(b.x, b.z).toFixed(2), toWater: +wl(b.x, b.z).toFixed(2), s: +FB.s(cg[0], cg[2]).toFixed(1), c: +FB.c(cg[0], cg[2]).toFixed(1),
+          rpm: sm.out && sm.out.rpm, status: pick(P.ap.status), tdInfo: pick(P.ap.tdInfo), restAlt: P.ap.restAlt, refAlt: P.ap.refAlt, altRef: P.ap.altRef, dbg: JSON.stringify(pick(P.ap.dbg)).slice(0, 600) }; }
+      if (ph === 'DOWNWIND' && P.dw == null) P.dw = P.ap.t; if (ph !== 'FLARE') P.prev = ph; }; return sm; }; }
     let Rr = null, err = null; const t0 = Date.now();
     try { Rr = TR.flyTour(C, W, TR.defOf(C, PT, TR.BUILDS.floats.key), [from, to], {}); } catch (e) { err = String(e && e.message || e).slice(0, 160); }
-    C.makeSim = mk0;
+    C.makeSim = mk0; C.makePilot = mp0;
     const L = Rr && Rr.legs[0];
     console.log(`CRASH ${from} -> ${to}: ${err ? 'THREW ' + err : (L.ok ? 'ok' : 'NOT ok') + ', outcome ' + L.outcome + ', landed on ' + L.landedOn + ', phases ' + (L.phases || []).join('>') + ', arr ' + JSON.stringify(L.arr) + ', damage ' + JSON.stringify(L.damage)} [${((Date.now() - t0) / 1000).toFixed(0)} s]`);
     console.log(`CRASH ${from} -> ${to} FIRST TOUCH ${JSON.stringify(rec && rec.touch)}`);
+    console.log(`CRASH ${from} -> ${to} AT FLARE ${JSON.stringify(PA && PA.flare)}`);
+    if (PA) { const V = PA.ap.report.verdicts, tE = PA.ap.t, iD = (PA.ap.report.phases || []).indexOf('DOWNWIND'); const mo = V.filter(v => /motor-off|engine|glide|flare-guard|starv/.test(v.code + ' ' + (v.note || '')));
+      console.log(`CRASH ${from} -> ${to} SAYS ${V.length} in all, motor-off/engine/glide/flare-guard/starved: ${mo.length ? JSON.stringify(mo) : 'none'}`);
+      for (const v of V.filter(v => v.t >= Math.min(tE - 60, PA.dw == null ? Infinity : PA.dw))) console.log(`CRASH ${from} -> ${to}   say ${JSON.stringify(v)}`); }
     console.log(`CRASH ${from} -> ${to} AT THE CRASH ${JSON.stringify(rec && rec.crash && Object.assign({}, rec.crash, { before: undefined }))}`);
     if (rec && rec.crash) for (const q of rec.crash.before) console.log(`CRASH ${from} -> ${to}   before ${JSON.stringify(q)}`);
   }
