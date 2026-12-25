@@ -1,0 +1,30 @@
+diff --git a/flyDiy/tools/_derived_check.js b/flyDiy/tools/_derived_check.js
+index 0ce16ebbd5..463717f87f 100644
+--- a/flyDiy/tools/_derived_check.js
++++ b/flyDiy/tools/_derived_check.js
+@@ -203,6 +203,25 @@ else (async () => {
+       // after build, and ON, the first of the three, read as 458 objects off OFF on an aeroplane with no derived read and
+       // no overlay at all. The three are compared from a SETTLED aeroplane: plain builds until two in a row are the same
+       // scene and spec, six at most)
++      // (ci input d58-diag-1, not for merging: DERIVED_DIAG58=1 - what moves from one plain build to the next while the stand
++      // does not settle: the spec's numbers by path, the page's craft state, the objects by name; ten builds)
++      const D58 = process.env.DERIVED_DIAG58 === '1';
++      const d58snap = () => { let sp = null, pg = null; try { sp = JSON.parse(JSON.stringify(W.CAGE_JOIN.export())); } catch (e) { sp = { err: e.message }; }
++        try { pg = JSON.parse(run(`JSON.stringify((() => { const U = window.CAGE_UI || {}, o = {}; for (const k of Object.keys(U)) { const v = U[k]; if (v == null || typeof v === 'function') continue; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') o[k] = v; else if (Array.isArray(v) && v.length < 64 && v.every(x => typeof x === 'number')) o[k] = v; else if (typeof v === 'object' && !v.isObject3D) { try { const j = JSON.stringify(v); if (j && j.length < 4000) o[k] = JSON.parse(j); } catch (e) {} } }
++          const S = window.CAGE_SCENE; if (S) { o.__sceneKids = S.children.map(c => (c.name || c.type) + '@' + [c.position.x, c.position.y, c.position.z].map(x => x.toFixed(6)).join(',')); }
++          return o; })())`)); } catch (e) { pg = { err: e.message }; }
++        return { sp, pg }; };
++      const d58diff = (a, b, p, out) => { if (out.length > 40) return out;
++        if (typeof a === 'number' && typeof b === 'number') { if (a !== b) out.push(p + ': ' + a + ' -> ' + b + ' (' + (b - a).toExponential(2) + ')'); return out; }
++        if (a && b && typeof a === 'object' && typeof b === 'object') { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) d58diff(a[k], b[k], p + '.' + k, out); return out; }
++        if (JSON.stringify(a) !== JSON.stringify(b)) out.push(p + ': ' + String(JSON.stringify(a)).slice(0, 120) + ' -> ' + String(JSON.stringify(b)).slice(0, 120)); return out; };
++      if (D58) { let prev = await stand(false), ps = d58snap();
++        for (let i = 1; i <= 10; i++) { const cur = await stand(false), cs = d58snap();
++          const fd = []; for (let j = 0; j < Math.max(prev.fp.out.length, cur.fp.out.length); j++) if (prev.fp.out[j] !== cur.fp.out[j]) fd.push(j);
++          log('   D58 build ' + i + ': spec ' + prev.h + ' -> ' + cur.h + ', objects differing ' + fd.length + ' (' + fd.slice(0, 12).map(j => j + ':' + String(cur.fp.out[j]).slice(0, 40).replace(/\s+/g, ' ')).join(' | ') + ')');
++          for (const l of d58diff(ps.sp, cs.sp, 'spec', [])) log('     ' + l);
++          for (const l of d58diff(ps.pg, cs.pg, 'page', [])) log('     ' + l);
++          prev = cur; ps = cs; } }
+       { let w0 = await stand(false), n = 1, eq = false;
+         for (; n < 6 && !eq; n++) { const w1 = await stand(false); eq = w1.h === w0.h && w1.fp.out.length === w0.fp.out.length && w1.fp.out.every((o, j) => o === w0.fp.out[j]); w0 = w1; }
+         if (n > 2 || !eq) log('   (settled: ' + (eq ? 'two builds the same after ' + n : 'NOT the same after ' + n) + ' builds)'); }
