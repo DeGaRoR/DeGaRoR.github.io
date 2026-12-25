@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:57:34Z)
+# WORKER-3 status (2026-12-25T14:00:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2297,6 +2297,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   - tw_ski +1: stopS 74.9, stopLeft 220, V 17.2, oneMainS 3.05, brakeOneMain 0, peakCross 4.92, completed (ok false); 'off-strip: the landing roll left tw_ski's box'.
   - tw_ski -1: stopS 57.7, stopLeft 224, V 17.3, oneMainS 4.08, brakeOneMain 0, peakCross 3.41, completed (ok false); 'off-strip: the landing roll left tw_ski's box'.
   All four landings fault on both trees (nv_strip: ground loop + off-strip, stopS negative; tw_ski: off-strip). Helper 2's trees kept for a rerun.
+[14:00Z] * Garage · phone UI: labw7-1 D DONE (my box; claude/ci-results-labw7-1 ee8ccc75c2, D_instantrel.log + D_summary.txt; a3965f7f41, HEAD checked, built): node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff: exit 1, 759 s, no OOM: 'GATE INSTANTREL: FAIL (2 row(s) differ)'.
+  Seed rows (both builds): 'not armed (?relslice=0 or no seed step) - not judged' + '(experiment D) two long builds run, as the seed row does'.
+  dc3 wgSpan: 'objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)'. THE SPEC DIFFERS BLOCK, word for word: 'SPEC DIFFERS at 6 path(s):' 'spec.gear.wells.0.span.0: short 0.189  long 0.184' / 'spec.gear.wells.0.span.1: short 0.225  long 0.22' / 'spec.gear.wells.0.wingL: short 241.123  long 256.932' / 'spec.gear.wells.1.span.0: short 0.189  long 0.184' / 'spec.gear.wells.1.span.1: short 0.225  long 0.22' / 'spec.gear.wells.1.wingL: short 241.123  long 256.932'. (So the dc3 spec gap is the gear WELLS, span and wingL; @877 aCav index count 0 vs 21696.)
+  petrel wgSpan: 'objects 1019/1019  DIFFER 44  (noise 5)', @958/@959/@960 edVessel_0R_dress ends / flange / straps (sizes 61.88 vs 97.79 ...). All @N lines in D_summary.txt.
+[14:00Z] * Garage · phone UI: relrules-2 TAKEN, running NOW in parallel: P3 (Brutus-3, the urgent one) on helper 2 (idle; it creates claude/ci-results-relrules-2 with the RUNNING line, then b3_instant.log, b3_rel.log); P2 (d5e2ac993e) then P1 (6355db2594) on my box (D had just ended at 13:59Z, so D never held anything up): trees checked, P2 built, b_lens.log running now. All refs checked (ca318debb9 = 2da4199fd9 + 6355db2594; d5e2ac993e = b9a9bd173c + 6355db2594). Every GATE line, LENS line and DIFFER row header word for word as each lands; hard stop 17:00Z.
 
 ## Running now
 none
