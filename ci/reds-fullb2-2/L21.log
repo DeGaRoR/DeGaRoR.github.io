@@ -1,0 +1,12 @@
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+  PASS 8 boot 2: the build the page writes back carries the heads' colour
+GATE ENGHEADS-PAGE: PASS
+
+──────── summary ────────
+ENGHEADS-PAGE PASS   489.5 s
+total            489.5 s
+
+BATTERY: PASS
