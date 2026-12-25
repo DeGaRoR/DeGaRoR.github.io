@@ -1,4 +1,4 @@
-RUNNING REDS FULL PH 4b (so far: PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL PH 4b (so far: PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullph-4b (A0 REDS, the physics-trial full count, list 4b): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 28680d132 fullph/reds-fullph-4b.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = f1b796d932502ced5fb1470778828672a2f813b5 (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 03:25:25: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -6,6 +6,8 @@ LINE 2/14 start 03:25:32: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/14 start 03:25:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,G
 LINE 3 exit 1 | memory kills 0 | GATE lines: 14
+LINE 4/14 start 03:27:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEA
+LINE 4 exit 1 | memory kills 0 | GATE lines: 14
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   GROUNDLIB        PASS
@@ -23,20 +25,214 @@ LINE 3 exit 1 | memory kills 0 | GATE lines: 14
   PRICE            PASS
   CITYCOOK         PASS
   FLOATSCLASSIC    PASS
-  PHONELAND        NOT RUN YET
-  BRAKEDRAW        NOT RUN YET
-  DMGMEMBERS       NOT RUN YET
-  HONESTY          NOT RUN YET
-  DMGSCUFF         NOT RUN YET
-  LIVERYSET        NOT RUN YET
-  PETRELTRIM       NOT RUN YET
-  PILOTCANFLY      NOT RUN YET
-  SEAPLANE         NOT RUN YET
-  TESTFIELD        NOT RUN YET
-  SOFTGROUND       NOT RUN YET
-  MICRO            NOT RUN YET
-  COOL             NOT RUN YET
-  FENCES           NOT RUN YET
+  PHONELAND        PASS
+  BRAKEDRAW        PASS
+      FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+      FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+      FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+      FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+      FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+      FAIL  heel drums on 8" (R 0.10): no rotor
+      FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+      FAIL  heel drums, cable on 8" (R 0.10): no rotor
+      FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+      FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+      FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+      FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+      FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+      FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+      FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+      FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+      FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+      FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+      FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+      FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+      FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+      FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+      FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+      FAIL  heel drums on 26" tundra (R 0.33): no rotor
+      FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+      FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+      FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+      FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+      FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+      FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+      FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+      FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+      FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+      FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+      FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+      FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+      FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+      FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+      FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+      FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+      FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+      FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+      FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+      FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+      FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+      FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+      FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+      FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+      FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+      FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+      FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+      FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+      FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+      FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+      FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+      FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+      FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+      FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+      FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+      FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+      FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+      FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+      FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+      FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+      FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+      FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+      FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+      FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+      FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+      FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+      FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+      FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  DMGMEMBERS       FAIL   GATE: FAIL
+      FAIL  G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 3/6, wing0L:root 3/8, wing0L:strut 3/6, stab:attach 19/32
+      FAIL  the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.56 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+  HONESTY          PASS
+  DMGSCUFF         PASS
+  LIVERYSET        PASS
+  PETRELTRIM       PASS
+  PILOTCANFLY      PASS
+  SEAPLANE         PASS
+  TESTFIELD        PASS
+  SOFTGROUND       FAIL   GATE: FAIL (9)
+      FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.25170291450295,1.2810407651086966,16.45344508663329]
+      FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.516408715206886,1.2813466445993091,14.719096678045469]
+      FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.869326068914932,1.280137581578841,6.440702036798]
+      FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+      FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.060164640320404,1.2735789761329794,-0.09353313438322668]
+      FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.470424384390544,1.301738511505182,20.329486785580375]
+      FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.620171929758676,1.2806581133314905,17.64471552642907]
+      FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+      FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 8 / 16
+  MICRO            PASS
+  COOL             PASS
+  FENCES           PASS
   COVERIDLE        NOT RUN YET
   GARAGEVIEW       NOT RUN YET
   APHONEST         NOT RUN YET
