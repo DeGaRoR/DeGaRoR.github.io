@@ -1,0 +1,120 @@
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298150 queries — 4797 ms (build 2872, trees 108)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356658 queries — 3712 ms (build 2167, trees 63)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4255 ms (build 1862, trees 104)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299276 queries — 3026 ms (build 1739, trees 58)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322946 queries — 3167 ms (build 1913, trees 55)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4147 ms (build 2537, trees 75)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 23104 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== DUST ===
+1. the wiring
+  ok   dust.js is in the viewer's scripts, before app.js
+  ok   synced in the frame beside the spray, on the frame's own time (paused: drawn, not stepped)
+  ok   the batch is made with the world and parked (worldSettle): linked by the roll-out's compile, never in flight
+  ok   ?dust=0 makes none (the A/B's lever)
+  ok   the soil reaches the pavement and the puddles by typeof (a top-level const is never on window: window.PAVEMENT would read nothing)
+  ok   the shader carries the log depth chunks (the renderer's logarithmic depth buffer)
+2. the weather
+  ok   a dry take-off raises a cloud that outlives 30 s (463 puffs emitted, 50 alive at 40 s)
+  ok   it HANGS: visible 25 s after the lift-off, optical depth 0.34 at 40 s > 0.05 (a low layer thins as 1/r)
+  ok   then it GOES: thinning (0.18 at 60 s), nothing left 2.5 x linger (30 s) after the roll
+  ok   never stretched: the widest puff 2.00x its height (aspect 2)
+  ok   a low layer: the tallest puff 5.5 m half-height
+  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.6 vs 1048.0 optical m^2 at 20 s)
+  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11232 mud particle-frames)
+3. the sources
+  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (94 puffs)
+  ok   a landing raises less than a take-off (110.6 vs 1079.8)
+  ok   paved: next to none (0.25)
+  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (46738 mud particle-frames)
+  ok   per surface: dirt the dustiest, sand less dust and more grit, dry grass little
+  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 67 vs the 20 m/s roll: 768 over 10 s
+3c. paved under the wheels (Pacific, every paved strip, road and apron of Jolene)
+  ok   the page's own class lookup (app.js dustMake env.cls) and its tables found
+  ok   Pacific Airfield (w20, asphalt): all 201 of its points the wheels feel paved raise the paved class
+  ok   the row bites: without the PAVED line the same lookup read 201 of them as 201 sand (the user's report)
+  ok   every paved strip, road and apron of Jolene: 6081 points the wheels feel paved, 0 raise another class
+       (the fix changes 1561 of them, on 111 pavements: w14 243, w2 228, w20 201, r50 71, r59 62, xw_a_core15~d 14, xw_a_core16~d 14, xw_a_core17~d 14, xw_a_core18~d 14, xw_a_core22~d 14)
+  ok   Pacific's centre line (paved): no grit thrown by a take-off, a touch-down or a run-up's prop wash (0, 0, 0 grit)
+  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.26 vs 1075.6, touch-down 0.00 vs 110.7, prop wash 0.00 vs 918.8 optical m^2
+4. the pools
+  ok   phone: never past the pools (64/64 puffs, 56/160 grit)
+  ok   potato: never past the pools (80/80 puffs, 54/240 grit)
+  ok   retro: never past the pools (160/160 puffs, 50/400 grit)
+  ok   gamer: never past the pools (191/256 puffs, 49/700 grit)
+  ok   old puffs merge: a 60 s take-off peaks at 189 live puffs (274 merges)
+  ok   a trail stays a trail: the widest puff at 60 s is 11 m (no merge past 20 m)
+  ok   a full pool tops up the nearest puff, never deletes one (phone: 594 absorbed, the cloud alive at 40 s)
+  ok   the gfx presets map to the tiers (laptop = the phone's)
+4b. the splash
+  ok   4b no flying grit or clod overwritten by a splash: two mains through 2 cm, every tier, dirt and mud, 6 / 9 / 15 m/s
+  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 62/64, potato 90/96, retro 154/160, gamer 274/280)
+  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 51 % of the drops)
+  ok   4b every class's puddle sprays by splashRun (the dirt's, and in projWheel the mud's and the slush's)
+5. the draw
+  ok   one batch: every live particle drawn (43)
+  ok   far to near
+  ok   inside the cloud the cover (2.6 screens, budget 6) moves the near fade out (0.0 m)
+  ok   nothing alive: nothing drawn (the mesh hidden)
+  ok   the billow texture is made in code (no file)
+  ok   the batch takes its ground colour (setGround; no colour: the row kept)
+5b. the look (the user, 10 Nov: "the color of the dirt cloud is not well matched to the ground at all ... and maybe a lower cloud density")
+  ok   the dust is its ground hue (0.213, 0.139, 0.092 off the strip 0.17, 0.111, 0.074)
+  ok   a shade lighter than its ground, never a pale tan (luminance 0.151 vs the ground 0.121)
+  ok   on the dark strip it is darker than the 9 Nov fixed tan (0.151 vs 0.343)
+  ok   held to a soil range (0.05 .. 0.32)
+  ok   backlit at a low sun it glows, never blows out: the peak 20 % of the 9 Nov puff (forward cap 1.8, was 4)
+  ok   a lower drawn density (0.45 of the 9 Nov optical depth)
+  ok   the shader draws them (uDens on the optical depth, uFwdMax on the lobe)
+  ok   the page hands the drawn surface colour (PAVEMENT.surfaceColor -> the batch setGround)
+5c. V2 (the user, 10 Nov: "vortices ... zones where they are more and less dense ... the sprites ... really old school")
+  ok   the eddies fold the cloud: divergence 3.2e-16 /s, speed up to 0.88 x the set (curl noise)
+  ok   the puff thins over its life (coverage 0.26 -> 0.18, centre depth 12.3 -> 3.6)
+  ok   the lobes shade themselves: a pixel lit from one side vs the other differs by 0.42 (x), 0.47 (y)
+  ok   backlit, the edges glow and the core is dark (rim 0.82 vs core 0.03)
+       the bake: 256x256 x2 atlases, 16 frames, 2044 ms in node - the page never pays it: shipped
+  ok   the page loads the atlas baked, never bakes it (dust_atlas.js sig 80d143dda1e10bf8 = this bake 80d143dda1e10bf8; re-run tools/dust_atlas_bake.js after a sixWay change)
+  ok   no hard circle: the baked body still covers 0.90 at the quad edge, so the shader soft-caps the puff depth (1.6) and fades depth and alpha from 0.45 r
+  ok   a crash-dense puff (centre depth 6) is never a flat disc: alpha 0.81 at the centre, 0.03 at 0.8 r
+  ok   the build loads the atlas table before dust.js
+  ok   the cloud shades itself: the puff behind another from the sun gets 69 % of the sun, the front one 100 %
+  ok   the draw's sync with the shadow, a full gamer pool (256 puffs): median 0.92 ms (node)
+6. the cost
+       the simulation a frame over a 60 s take-off: median 27 us, p99 310 us
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 6.0 s
+GATE DUST: PASS
+
+──────── summary ────────
+CLIP      PASS    24.7 s
+DUST      PASS     6.1 s
+total             30.8 s
+wall              24.7 s  (jobs 2)
+
+BATTERY: PASS
+exit 0

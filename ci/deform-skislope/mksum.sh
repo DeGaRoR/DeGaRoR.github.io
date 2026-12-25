@@ -7,5 +7,5 @@ NFO=$(sed -n 's/.*FIX-only red rows: \([0-9]*\).*/\1/p' ctable.txt | head -1)
   echo "   NOT RUN: 28 SKIPPED-BROWSER ($(grep -P '\tBROWSER' class_fix.txt | cut -f1 | tr '\n' ' '))"
   echo "   and 6 SKIPPED-TIMING ($(grep -P '\tTIMING' class_fix.txt | cut -f1 | tr '\n' ' ')): the verdict compares a real clock to a ceiling."
   echo "   Run: 10 chunks of ~45 gates (C_chunk_*), both trees at once, --jobs=2 each; INSTANT alone --jobs=1, one side at a time (PASS on both: 981 s / ~16 min);"
-  echo "   the gates whose child was OOM-killed or CUT in the chunks re-run --jobs=1 (R_*.log), and that verdict replaces the chunk's."
-  echo; cat ctable.txt; } > summary.txt
+  echo "   the gates whose child was OOM-killed or CUT in the chunks re-run --jobs=1 (R1_*.log both trees at once, then R2_*.log one tree at a time), and that verdict replaces the chunk's."
+  echo; cat cnotes.txt; echo; cat ctable.txt; } > summary.txt

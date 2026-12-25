@@ -1,0 +1,30 @@
+C NOTES (read with the table below)
+- FIX-only red rows in the core node battery: NONE. Every gate red on FIX is red on BASE with the same verdict.
+  The 2 TERRAINMATCH rows in the chunks were from a BASE run whose child was OOM-killed. In re-run 2 (one tree at a time) TERRAINMATCH is FAIL on both sides, with 0 lines differing.
+- Re-runs:
+  - R1 (out/R1_*.log; --jobs=1, both trees at once) still had the page children OOM-killed. dmesg: 23 cgroup kills of node processes at 3.5-5.5 GB anon-rss each.
+  - R2 (out/R2_*.log; --jobs=1, ONE tree at a time) ran all 17 of the gates left with no OOM kill. The verdicts are identical on both sides:
+    - PASS: DMGPAGEW, CABINFAR, GAUGECULL, PAVEXACT, STRIPWORKER, STRIPINC, PATCHWORKER, COMPSTEPS, SHEDSHADOW, ROOMMERGE, APHONEST, PREMCOOK, COOKRETRY, PARKED.
+    - FAIL: FRAMECOST (15), ROUNDTRIP (1), TERRAINMATCH.
+- NO VERDICT (2):
+  - DMGGEAR: CUT at 1800 s on both sides, three times (twice in the chunks, once alone in R1). CUT is not FAIL.
+  - DERIVED: per-plane children are SIGKILLed (OOM) on a different plane every run, on both sides. Every plane with a verdict on both sides reads "0 differ". Not re-run.
+- DIFFERING LINES (54 gates):
+  - Verified noise:
+    - Wall or CPU timings and ratios: SCENEDETAIL, POSTFX, DMGCERT, DMGSCAR, HYDRODYN 1.10x / 2.25x, TESTFIELD, PROGRAMS, OBSTACLE, DEPOSITCOST, PAVEMENT, SCENERYED, SIMWORKER, CREWLOAD, CREWSEATS, DMGSCUFF ticks, INSTANT slow-row order, GARAGEFIRST join order.
+    - Heap, RSS or MB prints: AUDIO, AUDIOENG, FRAMECOST, DMGOCCUPANT, DMGPAGEW, APHONEST, COVERBLOCKS.
+    - Build hash, commit or path: BUILT, PAVEXACT, STRIPWORKER, STRIPINC, PATCHWORKER, COMPSTEPS, PARKED, VEHICLE, PILOTACT, COWL, COMMITHYGIENE, MEDIA, PREMRASTER timings.
+    - Random ids and timestamps: GFX, HWCOV.
+    - Already nondeterministic on BASE alone: DUST (two BASE runs: 463 / 470 puffs, optical depth 0.34) and CLIP (298150 / 298162 queries). FIX: 459 puffs and 298100 queries. Same verdicts.
+  - Count lines NOT proven noise, though all of them come from page-timed runs (frame-dependent):
+    - DMGWALL "rigid past 1 % base 5283432 -> 5280619" (red on both sides).
+    - QSCUT kept tris 107528 / 107554.
+    - COVER grass events 3 / 2.
+    - WORLDRENDER 163 / 166 frames.
+    - LAWN near-grass ms; MIXLEAD ambience LUFS -47.2 / -47.8.
+    - DMGLOOK print format; ROUNDTRIP worker JSON.
+    - GPSFACE: BASE FAIL (G2812 track-up 32.31 B, an allocation spike) / FIX PASS.
+    - SNOWMUDFX p99 (BASE FAIL, timing).
+- BIT-IDENTITY CAVEAT: the gates print summary figures, not internal state. "0 differing lines" shows only that the printed numbers agree to their printed precision.
+  This is no bit-for-bit proof for non-ski aeroplanes or flat-ground skis. It says nothing at all for the 28 SKIPPED-BROWSER, the 6 SKIPPED-TIMING, the CUT gate (DMGGEAR) or the killed planes of DERIVED.
+  The heavy flight gates (TAXICLEAR, ALTIPORT, UNIFY, DESTTO, ROUTE, RADIALDIV, TAKEOFF, LINEUP, TAILWHEEL...) are red on both sides with 0 differing lines.
