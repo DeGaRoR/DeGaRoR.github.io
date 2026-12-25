@@ -6,3 +6,4 @@ LINE 1/1 start 19:24:48: bash archb3/armfly.sh /workspace/DeGaRoR.github.io /wor
 HEAD checked (the jobs commit + only my own ci/ commits)
 pushed after step 1 (19:25:11): build 0
 pushed after step 2 (19:26:34): card caravan rc 0
+pushed after step 3 (19:26:57): card archaeopteryx rc 1
