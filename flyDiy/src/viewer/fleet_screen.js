@@ -87,6 +87,8 @@
     if (!model) model = { rows: [], bring: [], stand: '', storage: false };
     return model;
   }
+  // (A0 25 Dec: "reference to add" is the developer's note on a Real row still waiting for its figures - the player reads the class alone)
+  const devPage = () => { const g = GS(); return !!(g && g.isDev && g.isDev()); };
   function askLists() {
     if (listsAsked) return; listsAsked = true;
     const g = GS(); if (!g) return;
@@ -391,7 +393,7 @@
       if (r.flown) rows.push(['Last flight', r.flown]);
       if (r.sale) rows.push(['Used price', r.sale.text]);
     } else {
-      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.p && t.p.refToAdd ? ' (reference to add)' : '') + (t.n != null ? ' · #' + t.n : '')]);
+      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.p && t.p.refToAdd && devPage() ? ' (reference to add)' : '') + (t.n != null ? ' · #' + t.n : '')]);
       if (d) {
         const s = d.specs || {}, D = d.dims || {};
         if (s.engine || d.engine) rows.push(['Engine', s.engine || d.engine]);

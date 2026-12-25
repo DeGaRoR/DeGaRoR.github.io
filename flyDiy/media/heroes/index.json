@@ -1,7 +1,7 @@
 {
  "what": "flydiy-heroes",
  "v": 1,
- "baked": "2026-12-24",
+ "baked": "2026-12-25",
  "view": "hero:38/-12/35/0.84/1000x800",
  "heroes": {
   "arch:c172": "arch_c172.webp",
@@ -98,6 +98,48 @@
   "list:124": "list_124.webp",
   "list:128": "list_128.webp",
   "list:129": "list_129.webp",
-  "list:131": "list_131.webp"
+  "list:131": "list_131.webp",
+  "list:114": "list_114.webp",
+  "list:115": "list_115.webp",
+  "list:116": "list_116.webp",
+  "list:117": "list_117.webp",
+  "list:118": "list_118.webp",
+  "list:119": "list_119.webp",
+  "list:120": "list_120.webp",
+  "list:121": "list_121.webp"
+ },
+ "from": {
+  "list:114": {
+   "file": "builds/boatlab/aftBlade.json",
+   "blob": "e1f8de1e0bcba790b7d489f00f8b6294dce7575c"
+  },
+  "list:115": {
+   "file": "builds/boatlab/seawind.json",
+   "blob": "2b0cf2259f8b6cf07c66051500ff0316f35e901a"
+  },
+  "list:116": {
+   "file": "builds/boatlab/pylonTractor.json",
+   "blob": "6cd98a689e12ddf812f1999da16eccf1da52e059"
+  },
+  "list:117": {
+   "file": "builds/boatlab/be103.json",
+   "blob": "c13bcecfad5856a213e9ded6d69212c5974dd415"
+  },
+  "list:118": {
+   "file": "builds/boatlab/tandem.json",
+   "blob": "171cc3e1c6b21b00d9fb9c3a0be342e2ee4635eb"
+  },
+  "list:119": {
+   "file": "builds/boatlab/rodBoat.json",
+   "blob": "ac9b188eafcf40fe4eab9f943f929e4e6f386866"
+  },
+  "list:120": {
+   "file": "builds/boatlab/twoStep.json",
+   "blob": "244dcf3b65f71ac3700ac5c4a50ed7552d13e975"
+  },
+  "list:121": {
+   "file": "builds/boatlab/fourBare.json",
+   "blob": "4156f7adcc02339224d010c517a1b1ede6541654"
+  }
  }
 }
