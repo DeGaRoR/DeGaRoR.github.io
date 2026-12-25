@@ -1,4 +1,4 @@
-RUNNING ws640-1: step 1 and A's gates done
+DONE ws640-1: LIFEMAST AB: PASS | gates A LIFE PASS PREMISES PASS CITYHOST PASS SCENERYED PASS COMMITHYGIENE PASS | B LIFE PASS PREMISES PASS CITYHOST PASS SCENERYED PASS COMMITHYGIENE PASS
 
 job: ws640-1 (* World)
 A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587)
@@ -9,6 +9,10 @@ step 2 (gates) in its own task from 13:12:49 (the first task was stopped after s
 A: git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (step 2)
 A build exit 0
 A gates: 104 s
+B: git rev-parse HEAD = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (step 2)
+B build exit 0
+B gates: 106 s
+end 2026-12-25T13:16:39Z
 
 -- step 1 (A only, lifemast.log): the A:/B: lines, every ok/FAIL row and the "LIFEMAST AB:" line, verbatim:
   A: {"side":"A","runs":[{"ms":2359.1,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":34.35000003199093},{"ms":2549.3,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.470000026514754},{"ms":2664.5,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.590000026626512}],"idx":{"built":1100,"cells":448,"spots":14300,"edgeSpots":6600,"mismatches":0}}
@@ -24,11 +28,11 @@ A gates: 104 s
   ok   the 64 m index against the scan (A0): 14300 spots (6600 on cell edges, the rest 40 m round every plot, item and object; a plot of any size is its centroid) over 1100 built points in 448 cells - mismatches 0
 
 gate          | A                          | B 00457e2f3 (brutus-2)
-LIFE          | PASS                       | not run yet
-PREMISES      | PASS                       | not run yet
-CITYHOST      | PASS                       | not run yet
-SCENERYED     | PASS                       | not run yet
-COMMITHYGIENE | PASS                       | not run yet
+LIFE          | PASS                       | PASS
+PREMISES      | PASS                       | PASS
+CITYHOST      | PASS                       | PASS
+SCENERYED     | PASS                       | PASS
+COMMITHYGIENE | PASS                       | PASS
 
 A: GATE lines and every FAIL row, verbatim:
   GATE LIFE: PASS
@@ -38,3 +42,10 @@ A: GATE lines and every FAIL row, verbatim:
   GATE COMMITHYGIENE: PASS
 
 B: GATE lines and every FAIL row, verbatim:
+  GATE LIFE: PASS
+  GATE PREMISES: PASS
+  GATE CITYHOST: PASS
+  GATE SCENERYED: PASS
+  GATE COMMITHYGIENE: PASS
+
+DONE ws640-1
