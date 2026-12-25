@@ -1,0 +1,3 @@
+branch: HEAD 5f7bbe4da30ae988097d60177f549f58fc30e083 (short=10 5f7bbe4da3 checked; claude/ready/lab-workers-5's tip on origin is 5f7bbe4da30ae988097d60177f549f58fc30e083: the same)
+branch: build exit 0 2026-12-24T23:04:48Z
+branch gates end 2026-12-25T00:00:15Z

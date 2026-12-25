@@ -1,22 +1,42 @@
-RUNNING labw-gates-5: branch NOT RUN 10; base NOT RUN 10
+RUNNING labw-gates-5: branch PASS 6 / FAIL 3 / NOT RUN 1; base NOT RUN 10
 sides (each fetched, checkout -f, HEAD checked, built in flyDiy, never committed; run as labw-gates-5.txt writes, claude/a0-hp3-jobs 01e630310f): branch = claude/ready/lab-workers-5 5f7bbe4da3, base = claude/ready/lab-workers-2 cbb9f096ae
-branch: not checked out yet
+branch: HEAD 5f7bbe4da30ae988097d60177f549f58fc30e083 (short=10 5f7bbe4da3 checked; claude/ready/lab-workers-5's tip on origin is 5f7bbe4da30ae988097d60177f549f58fc30e083: the same)
 base: not checked out yet
 run: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOTLIFT,INSTANT,BOOT,UISMOKE,FLYPOSE,STAGES,LABEND,COMMITHYGIENE,CREWSEATS > <side>.log, then INSTANTREL alone > <side>_instantrel.log (each under timeout 6600, the 2 h cap); a NO VERDICT gate once more alone > <side>_alone_<G>.log. CREWLOAD and LAZY left out on purpose (the job file).
 
 gate          | branch                            | base
-BOOTLIFT      | NOT RUN                           | NOT RUN
-INSTANT       | NOT RUN                           | NOT RUN
-BOOT          | NOT RUN                           | NOT RUN
-UISMOKE       | NOT RUN                           | NOT RUN
-FLYPOSE       | NOT RUN                           | NOT RUN
-STAGES        | NOT RUN                           | NOT RUN
-LABEND        | NOT RUN                           | NOT RUN
-COMMITHYGIENE | NOT RUN                           | NOT RUN
-CREWSEATS     | NOT RUN                           | NOT RUN
+BOOTLIFT      | FAIL                              | NOT RUN
+INSTANT       | FAIL                              | NOT RUN
+BOOT          | PASS                              | NOT RUN
+UISMOKE       | FAIL                              | NOT RUN
+FLYPOSE       | PASS                              | NOT RUN
+STAGES        | PASS                              | NOT RUN
+LABEND        | PASS                              | NOT RUN
+COMMITHYGIENE | PASS                              | NOT RUN
+CREWSEATS     | PASS                              | NOT RUN
 INSTANTREL    | NOT RUN                           | NOT RUN
 
 branch (5f7bbe4da3): GATE lines and every FAIL row word for word:
+  BOOTLIFT:
+    GATE BOOTLIFT: FAIL (1)
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  INSTANT:
+    GATE INSTANT: FAIL (1 row(s) differ)
+  BOOT:
+    GATE BOOT: PASS
+  UISMOKE:
+    GATE UISMOKE: FAIL
+  FLYPOSE:
+    GATE FLYPOSE: PASS
+  STAGES:
+    GATE STAGES: PASS
+  LABEND:
+    GATE LABEND: the Lab test field, the take-off way from the stand
+    GATE LABEND: PASS
+  COMMITHYGIENE:
+    GATE COMMITHYGIENE: PASS
+  CREWSEATS:
+    GATE CREWSEATS: PASS
 
 base (cbb9f096ae): GATE lines and every FAIL row word for word:
 
