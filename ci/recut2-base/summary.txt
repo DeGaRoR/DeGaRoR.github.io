@@ -1,4 +1,4 @@
-RUNNING recut2-base on WORKER-4: the 30 done, TOUR next: PASS 15 / FAIL 15 / NO VERDICT 0 / not run yet 1
+RUNNING recut2-base on WORKER-4: TOUR done, reruns next if any: PASS 15 / FAIL 15 / NO VERDICT 0 / not run yet 1
 
 gate | its own GATE line (log)
 TAXICLEAR            GATE TAXICLEAR: FAIL (13)  (4 shards: GATE TAXICLEAR: FAIL (13), GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS)   [gates30.log]
