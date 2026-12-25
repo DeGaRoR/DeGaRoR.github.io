@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 14:09Z
+# WORKER-2 status, 2026-12-25 14:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-b3x1**, started 14:09Z
+- **reds-b3x1**, started 14:09Z: RUNNING reds-b3x1: line3 done; job: reds-b3x1 (* A0 REDS); W /workspace/rb3x_wt, git rev-parse HEAD = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (claude/a0-brutus-3 on origin now: 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2); line1 (BUILT,COMMITHYGIENE): 12 s; line 2 build: exit 0 (4 s; testing only, nev
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1125,6 +1125,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:00 DONE planes-pc6cg-2 (70564a92f): CABIN-1 merge 6f3555491 vs df5e50ba9: 4 of 36 cards shift over 0.5 % MAC (table, kg column and the PC-6 ledgers side by side in its summary). NEW reds-b3x1 (* A0 REDS: brutus-3 2da4199fd, 3 lines, must end before 17:00 UTC) queued right after deform-v6c (running); then ws641-1 (restart)
 - 14:09 DONE deform-v6c: 6 gates PASS (SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES); SIZING says 'SIZING PASS 21' with exit 0, but run_gates marks it FAIL because size_cards.js --check prints no 'GATE SIZING: PASS' line (run_gates line 1917). Trees: builds 4262db4f3, core 90cb8b2a2; 21 cards in cards/. reds-b3x1 STARTED 14:08 (must end by 17:00 UTC); then ws641-1
 - 14:09 reds-b3x1 STARTED 14:09:41 (RUNNING pushed). Note: it waited 1 min on the lane lock, held by a 'sleep 600' left by deform-v6c's snapshot loop (my own; stopped); the loop now closes the lock fds
+- 14:18 NEW deform-v6d (* Deform: SIZING alone through run_gates on sizing-6), planes-stolkeel-c3 (the FINAL STOL re-take on deform-sizing-6 c50cf8d9c + FINKEEL/COMMITHYGIENE) and planes-wbstudy-1 (study e74331019 on c50cf8d9c), all read first; queued in that order after reds-b3x1 (line 4 running); then ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
