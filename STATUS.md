@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T12:10:42Z (UTC)
+- updated: 2026-12-25T12:28:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (step 2 of 4: DERIVED; resumed after the restart)
-- last progress: 2026-12-25T12:10:42Z reds-tour3-b dropped; deform reruns held for tonight's Brutus-3 count
+- running: regroup-oo-b (step 2 of 4: DERIVED)
+- last progress: 2026-12-25T12:28:13Z deform-camel dropped (moved to WORKER-9)
 
 ## Queue (in order)
-RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> deform-camel (* Deform, A0's order; 36311b376, ~25 min; out claude/ci-results-deform-camel) -> HELD (start only if they end before ~15:30Z; Brutus-3's full count from ~17:30 A0 REDS' time): dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> HELD (start only if they end before ~15:30Z; Brutus-3's full count from ~17:30 A0 REDS' time): dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 TONIGHT (A0's split, via * A0 REDS): from ~17:30 (their time) 3 halves of Brutus-3's full count. Nothing long starts after ~15:30Z.
@@ -155,3 +155,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DROPPED 25 Dec: deform-bis (* Deform) cancelled by its sender before it started (A0 holds the bisect); CANCELLED line on claude/ci-results-deform-bis. reds-tourv5 (* A0 REDS) replaced by reds-tour3-b on A0's ruling before it started; nothing ran.
 - NOTE 25 Dec ~11:43Z: the container restarted (uptime 0, every process gone) inside a turn. regroup-oo-b lost step 2's progress (DERIVED, 3 of 21 jobs, no GATE line printed yet) and resumed from step 2 at 11:45Z in the same worktree and build. Step 1's logs were already pushed.
 - DROPPED 25 Dec ~12:1xZ: reds-tour3-b (* A0 REDS) before it started (WORKER-1 runs all 4 TOUR shards); DROPPED line on its branch. * A0 REDS: from ~17:30 (read as 16:30Z at the latest) WORKER-6 carries 3 halves of Brutus-3's full count, so nothing long starts after ~15:30Z. dsk-b-fix's lone reruns (~1.5 h) and A-fix2 (~1 h) are HELD and start only if they can end by then.
+- DROPPED 25 Dec ~12:3xZ: deform-camel (* Deform) before it started (A0 moved it to WORKER-9); DROPPED line on its branch.
