@@ -1,28 +1,43 @@
-PARTIAL ws635-1: step 1 (timeout 5400) NO VERDICT (exit 124, killed at 5400 s; no LODSLICE AB line); gates A and B done; step 1 re-running alone with timeout 10800
+ws635-1 (WORKER-3 helper 7): A = 3e4f476852702447f85fb959a8406a2fb8575094 (world/ws635), B = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (claude/a0-brutus-2); A contains B; fresh worktree per side, HEADs checked, built uncommitted
 
-GATE lines A:
-GATE WORLDRENDER: PASS
-GATE TREEHIT: PASS
-GATE COMMITHYGIENE: PASS
-GATE PREMISES: PASS
-GATE SCENERYED: PASS
-GATE PREMCOOK: PASS
-GATE CITYHOST: PASS
-GATE HITBOX: PASS
-GATE LIFE: PASS
-GATE SCENES: PASS
-GATE lines B:
-GATE WORLDRENDER: PASS
-GATE TREEHIT: PASS
-GATE COMMITHYGIENE: PASS
-GATE PREMISES: PASS
-GATE SCENERYED: PASS
-GATE PREMCOOK: PASS
-GATE CITYHOST: PASS
-GATE HITBOX: PASS
-GATE LIFE: PASS
-GATE SCENES: PASS
+== step 1, LODSLICE (A only)
+run 1, as written (timeout 5400): NO VERDICT - killed by the timeout at 5400 s (exit 124) with only A's JSON line printed; kept as lodslice_t5400.log:
+A: {"side":"A","walk":{"on":true,"open":false,"walks":347,"cuts":196,"gen":347},"sig":"7e8763ef:2600","census":[52,44,273],"hlodWarm":{"on":true,"cut":0,"left":0},"settle":{"n":1231,"ms":19300,"why":"rest","lodHeld":196}}
 
+run 2, the same command with the LONGER timeout 10800 (WORKER-3's instruction), run alone after the gates: exit 0 in 5159 s; lodslice.log verbatim:
+A: {"side":"A","walk":{"on":true,"open":false,"walks":347,"cuts":196,"gen":347},"sig":"7e8763ef:2600","census":[52,44,273],"hlodWarm":{"on":true,"cut":0,"left":0},"settle":{"n":1231,"ms":19300,"why":"rest","lodHeld":196}}
+B: {"side":"B","walk":{"on":false,"open":false,"walks":0,"cuts":0,"gen":0},"sig":"7e8763ef:2600","census":[52,44,273],"hlodWarm":{"on":false,"cut":0,"left":0},"settle":{"n":1500,"ms":14582,"why":"cap 1500 updates","lodHeld":0}}
+  ok   the same trees dealt: sliced 7e8763ef:2600 / whole 7e8763ef:2600
+  ok   the sliced walk is finished at the roll-out (on true, open false)
+  ok   the walk was cut under the slice (cuts 196 over 347 walks) - else nothing was proved
+  ok   ?lodslice=0 walks whole (on false, cuts 0)
+  ok   the town's links: none left at the roll-out (A cut 0, left 0; B on false)
+  ok   census (instances by rung) A [52,44,273] / B [52,44,273]; settle A {"n":1231,"ms":19300,"why":"rest","lodHeld":196} / B {"n":1500,"ms":14582,"why":"cap 1500 updates","lodHeld":0}
+LODSLICE AB: PASS
+
+== step 2, gates
+gate | A | B
+WORLDRENDER | PASS | PASS
+PREMISES | PASS | PASS
+PREMCOOK | PASS | PASS
+HITBOX | PASS | PASS
+LIFE | PASS | PASS
+SCENES | PASS | PASS
+CITYHOST | PASS | PASS
+SCENERYED | PASS | PASS
+TREEHIT | PASS | PASS
+COMMITHYGIENE | PASS | PASS
+every id exists on both sides (no ENV drop); no SKIP; no NO VERDICT; COMMITHYGIENE gave no 'no merge-base'
+
+FAIL rows: none on A, none on B.
+
+== wall times
+builds: A and B 07:13 (a few s each)
+step 1 run 1: 07:13:13 -> 08:43:13 (5400 s, killed)
+gates A: 593 s (08:43 -> 08:53:06); gates B: 602 s (08:53 -> 09:03:08)
+step 1 run 2: 09:03:25 -> 10:29:24 (5159 s)
+
+== run.log
 07:13:10 build A exit 0
 07:13:13 build B exit 0
 08:43:13 lodslice A exit 124 5400 s
@@ -30,3 +45,7 @@ GATE SCENES: PASS
 09:03:08 gates B exit 0 602 s
 09:03:08 ALLDONE
 09:03:25 lodslice RERUN started (timeout 10800)
+10:29:24 lodslice A RERUN (timeout 10800) exit 0 5159 s
+10:29:24 RERUNDONE
+
+DONE ws635-1

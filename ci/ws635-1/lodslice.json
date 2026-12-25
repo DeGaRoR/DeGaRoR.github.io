@@ -1,0 +1,67 @@
+{
+ "res": {
+  "A": {
+   "side": "A",
+   "walk": {
+    "on": true,
+    "open": false,
+    "walks": 347,
+    "cuts": 196,
+    "gen": 347
+   },
+   "sig": "7e8763ef:2600",
+   "census": [
+    52,
+    44,
+    273
+   ],
+   "hlodWarm": {
+    "on": true,
+    "cut": 0,
+    "left": 0
+   },
+   "settle": {
+    "n": 1231,
+    "ms": 19300,
+    "why": "rest",
+    "lodHeld": 196
+   }
+  },
+  "B": {
+   "side": "B",
+   "walk": {
+    "on": false,
+    "open": false,
+    "walks": 0,
+    "cuts": 0,
+    "gen": 0
+   },
+   "sig": "7e8763ef:2600",
+   "census": [
+    52,
+    44,
+    273
+   ],
+   "hlodWarm": {
+    "on": false,
+    "cut": 0,
+    "left": 0
+   },
+   "settle": {
+    "n": 1500,
+    "ms": 14582,
+    "why": "cap 1500 updates",
+    "lodHeld": 0
+   }
+  }
+ },
+ "rows": [
+  "  ok   the same trees dealt: sliced 7e8763ef:2600 / whole 7e8763ef:2600",
+  "  ok   the sliced walk is finished at the roll-out (on true, open false)",
+  "  ok   the walk was cut under the slice (cuts 196 over 347 walks) - else nothing was proved",
+  "  ok   ?lodslice=0 walks whole (on false, cuts 0)",
+  "  ok   the town's links: none left at the roll-out (A cut 0, left 0; B on false)",
+  "  ok   census (instances by rung) A [52,44,273] / B [52,44,273]; settle A {\"n\":1231,\"ms\":19300,\"why\":\"rest\",\"lodHeld\":196} / B {\"n\":1500,\"ms\":14582,\"why\":\"cap 1500 updates\",\"lodHeld\":0}"
+ ],
+ "pass": true
+}
