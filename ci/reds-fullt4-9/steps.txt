@@ -1,0 +1,2 @@
+line 00 start 18:03:45Z: node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 00 exit 0 18:03:49Z
