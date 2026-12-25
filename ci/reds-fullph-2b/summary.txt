@@ -1,5 +1,5 @@
 reds-fullph-2b (WORKER-8): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built by line 1, never committed), list fullph/reds-fullph-2b.txt @ 28680d132 (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 11 of 13; updated 2026-12-25T05:33Z)
+STATUS: RUNNING (lines done: 12 of 13; updated 2026-12-25T05:52Z)
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES (plane_shot.js / page_rig.js / own Chrome).
 
 line 1: exit 0 | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -13,7 +13,7 @@ line 8: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
 line 9: exit 0 | for n in 25 18 102 124 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a proc
 line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
 line 11: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
-line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 Per gate (its own GATE line; FAIL rows word for word under it):
@@ -88,5 +88,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE PATCHWORKER: PASS
   GATE DMGWALL: FAIL
       FAIL  metal trunk-2.5: past 1 cm, the median 0.133 % <= 0.1 % (p90 1.035 %)
+  GATE CLOUD: PASS
 
-counts so far: PASS 50 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+counts so far: PASS 51 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
