@@ -972,7 +972,13 @@ function genShakedown(def, opts) {
         // G180: a corner is "the first N seats", so the drawn seat-by-seat
         // occupancy steps aside for it — left in place it would win
         cs.cabin.occupied = null;
-        const sh = genShakedown(buildGen(cs), { slim: true });
+        // A CORNER IS THE SAME AEROPLANE LOADED OTHERWISE (Deform 25 Dec, deform-cg5: every sized card's corners flew
+        // STALE - the occupants and the drained tanks are rows the sizing stamp reads - so the game's own CG envelope read
+        // the sized aeroplane's corners unsized: the PC-6's worst +0.6 % where its map gives -1.4): it flies the parent's
+        // map as built (a tool's override, when one is set, already rules every build)
+        const pm = P && P.sizing && P.sizing.applied && S.sizing && S.sizing.map ? S.sizing.map : null, prevO = GEN_SIZE_OVERRIDE;
+        if (pm && prevO === undefined) GEN_SIZE_OVERRIDE = pm;
+        let sh; try { sh = genShakedown(buildGen(cs), { slim: true }); } finally { GEN_SIZE_OVERRIDE = prevO; }
         return { label, occupants, litres: L, mass: sh.mass, cgX: sh.cgX,
                  npX: sh.npX, cgPct: pct(sh.cgX), npPct: pct(sh.npX),
                  staticMargin: sh.staticMargin };
