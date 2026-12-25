@@ -1,0 +1,164 @@
+cub_2026-09-20_corrected:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+jodel_2026-09-20_corrected:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+cessna172r_2026-11-08:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+dc3_2026-10:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+stearman_2026-10:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+tigermoth_2026-10:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+archaeopteryx_2026-11-10:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+pc6_drafting_2026-11-11:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+beaver_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+chinook_modified_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+chinook_stol_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+christen_eagle_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+garage_touring_prototype_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+lazair_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+minimax_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+pa28_cherokee_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+pipistrel_starter_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+risen_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+spitfire_wip_2026-12-04:
+  def.spec applied
+  a passenger applied
+  fuel 15 % applied
+  both applied
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % applied
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (286836eb, v6): flown UNSIZED
+ls4_2026-11:
+  def.spec applied
+  a passenger applied
+  fuel 15 % STALE [.fuelCapL: 0 -> 4]
+  both STALE [.fuelCapL: 0 -> 4]
+  baggage +20 applied
+  balance panel at() applied
+  raw card, fuel 15 % STALE [.fuelCapL: 0 -> 4]
+
+KEY ROWS THAT MOVED (count over cards x variants):
+  3  .fuelCapL

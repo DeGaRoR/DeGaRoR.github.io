@@ -1,1 +1,26 @@
-RUNNING deform-v6: started 12:52 UTC (HEAD a6495747481dc8a041eddfd497ea1c62fc78b533)
+DONE deform-v6
+== build rc 0 12:52:49
+== restamp rc 0 12:56:12
+== index rc 0 12:56:13
+== build2 rc 0 12:56:17
+== check rc 0 12:59:54
+== sizecore rc 1 13:01:04
+== keydiff rc 0 13:01:24
+== corners rc 0 13:03:24
+== gates rc 1 13:12:27
+FAIL G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections - fuel to 15 %: STALE; both (full cabin, 15 %): STALE; refuelled (15 % then full): STALE
+FAIL G no stale map at any loading (1 new)
+GATE SIZECORE: FAIL (2)
+GATE FLIGHTQ: FAIL (2)
+GATE FINKEEL: PASS (14 ok, 0 failed)
+GATE REALBAND: FAIL
+GATE SPECFIX: PASS
+GATE CGBAND: PASS
+GATE FLOWNBAKE: PASS
+GATE PLANEFICHE: PASS
+GATE CERTGATES: PASS
+GATE PROCURE: PASS
+GATE AUDIOENG: PASS
+pc6_drafting_2026-11-11                applied true | sm 8.98 | worst -1.39 (full cabin · reserves) | aft 52.48 % MAC | solo · full fuel 8.98, solo · reserves 7.76, full cabin · full fuel 0.9, full cabin · reserves -1.39 | same members (517)
+beaver_2026-12-04                      applied true | sm 23.35 | worst 17.81 (full cabin · reserves) | aft 40.81 % MAC | solo · full fuel 23.35, solo · reserves 21.14, full cabin · full fuel 19.74, full cabin · reserves 17.81 | same members (465)
+-- WORKER-2: claude/scratch-deform-v6 HEAD a6495747481dc8a041eddfd497ea1c62fc78b533; bash ci_tools/deform-v6/run.sh exit 0 (1181 s); end 2026-12-25T13:12:27Z; OOM kills (whole night): 0
