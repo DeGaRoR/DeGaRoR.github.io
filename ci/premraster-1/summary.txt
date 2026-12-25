@@ -3,8 +3,22 @@ build: exit 0   gates: exit 0
   GATE PREMRASTER: PASS
   GATE COMMITHYGIENE: PASS
 
-PREMRASTER's rows (word for word, the advisory line included):
+PREMRASTER's rows (word for word, its whole section, the (advisory) line included):
+  PASS the raster is on when asked for (groundRaster)
+  PASS and off by default (the analytic ground, the same bits)
+  PASS the raster and the analytic ground both answer, a number at every one of 178941 points
+  PARKED (the user, 20 Dec) the raster against the analytic ground (limits 2 / 10 / 60 mm), 178941 points: p50 0.000 mm, p99 2.42 mm, p99.9 10.0 mm, worst 106.1 mm (ramp w6:standpad)
+  PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+    the raster: 18932 tiles baked (0.25 m 4769, 1 m 9411, 0.5 m 1681, 0.2222222222222222 m 2581, 0.8888888888888888 m 431, 0.4444444444444444 m 59), 80828 tiles the ground itself, 50.3 MB, 16518 evicted, 2.30 ms a tile
+  PASS the ceiling bounds the raster's ground: 284 rectangles, 509940 points, 0 above it
+  PASS a composition takes its own cap (rasterCap 2097152 B)
+  PASS the 2 MB cache answers as the 48 MB one, bit for bit: 66792 reads, 0 differ (24865 evicted, 2.04 MB held)
+  PASS the cache is an LRU: the stand's OWN tile, read between every two of a sweep's reads (15180 reads, 7162 evictions), is made 1 time(s) (at most once: its first read)
+  PASS and the row sees the old cache: oldest-in first (the core's hit path without its move to the head), the stand's tile is made 149 time(s) (> 10)
     (advisory) the sweep alone makes 7262 tiles, with the stand's reads 7266: 4 more (live 00457e2f31: 0 more of 7120; the stand's first make + 3 moved evictions since zones-1 dd4e5fe868's 13 strip stands)
+  PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+    surfaceAt 144 -> 29 ms, excludeAt 450 -> 21 ms (90 k points, 4 m round the stand)
+  PARKED ROWS: 1 (the user, 20 Dec 2026)
   GATE PREMRASTER: PASS
 
 FAIL rows (word for word):
