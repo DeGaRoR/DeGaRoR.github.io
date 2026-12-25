@@ -879,7 +879,6 @@ function makePilot(sim, def, world, opts) {
   // circuit planned from there), 'land' (the nearest strip this gear lands on with room)
   ap.drawn = null;
   let routeGo = false, routePerfV = null;
-  const LG_FLOOR_K = 1.1;    // LIFTOFF-GROUND 2: the floor of a climb begun at once for rising ground (x the stall in the flap as set)
   const TO_SCREEN_K = 1.2;   // TAKEOFF-SCREEN: the floor under the 15 m screen, x the stall in the flap as set (the POH's 56 KIAS at 10 deg)
   ap.routePerf = () => routePerfV || (routePerfV = (typeof routePerf === 'function' ? routePerf(sheetOf(), A, bankLim) : null));
   // a drawn leg's speed: the point's own, inside the aeroplane's Vmin..Vmax; none, the cruise (the leg is flown AND
@@ -913,7 +912,7 @@ function makePilot(sim, def, world, opts) {
   // `report.trimDe` for the bench's trim advisor — the test flight is a real
   // flight on THIS pilot now, so the reading has to come from here
   let trimAcc = { n: 0, de: 0 };
-  let thFlare0 = 0, thLift0 = 0, brakeRamp = 0, mainsT = 0, mainsLost = false;   // (HOP-BRAKE: the mains' time down, a hop seen)
+  let thFlare0 = 0, thLift0 = 0, brakeRamp = 0;
   // THE FEEL STOP (the user, 9 Nov - the technique given to the first Cub, written down at last): a taildragger's short-field
   // roll-out flown by feel. A.tailStop 'feel' turns it on (the G1936 law stays the default until it is proven - branch
   // claude/practical-cerf-7fjpwp). The state: the stick and the brake as the hands hold them, the touchdown speed
@@ -5005,7 +5004,7 @@ function makePilot(sim, def, world, opts) {
         if (thRest === null) thRest = th;
         if (rollS0 === null) {
           rollS0 = sAl; committedTO = false; humpR = humpPk = 0; humpPast = false; wrUp = false; rotPull = false; rotStuckT = 0; humpBack = true; humpThPk = null; humpEase = 0;
-          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; ap.toAgl0 = null; ap.toGround = null; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
+          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
           // P1.C: THE DEPARTURE PLAN (PILOT-ROADMAP C.3-C.4), the approach
           // plan's twin: 'short' when the strip is under 2 x the sheet's
           // take-off run (an accelerate-stop wants about two runs) — the
@@ -5439,35 +5438,11 @@ function makePilot(sim, def, world, opts) {
           // TAKEOFF-SCREEN-2 (A0 23 Nov, L40J's GATE PROFILE: the climb from 15 m never under 1.3 Vs in the flap flown - the Jodel
           // 1.28, the C172 1.23 once its flap came up): the screen's speeds are the RUN-UP's only. From the climb's start
           // (toAccelDone) the 1.3 Vs kit is flown again, so the speed is built over the climb to the screen, not after it
-          const K = ap.toGround ? climbKit(LG_FLOOR_K) : (valley || toAccelDone) ? K0 : Object.assign({}, K0, (({ Vfloor, Vx }) => ({ Vfloor, Vx }))(climbKit(TO_SCREEN_K)));
+          const K = (valley || toAccelDone) ? K0 : Object.assign({}, K0, (({ Vfloor, Vx }) => ({ Vfloor, Vx }))(climbKit(TO_SCREEN_K)));
           const Vt = valley ? K.Vfloor : K.Vx;   // STOL-PILOT: a STOL departure accelerates to Vx only
           // (to the climb speed itself: the ground effect is where the speed is cheap - and where a rotation from 4 to 16
           // deg at the floor speed sent the Jodel back under it)
           const obstTO = Vt === K.Vx && K.Vx < K.Vy;
-          // LIFTOFF-GROUND (REDS' c172leg, physics-trial-2: the C172 off w3 for tw_ski lifted off 355 m in at 28 m/s, ran up level
-          // in ground effect at 0.5-0.9 m/s of climb - the wheels 0.1-1.1 m over ground rising 1.4 m - and 4 s later its propeller
-          // met a 2.2 m bank 120 m on, 9 g): THE RUN-UP SEES THE GROUND AHEAD. The level run to Vx is for ground it clears: where the
-          // run-up's own path (the height now, rising at its vsUp) passes under the ground of the next 5 s of flight + the wheels'
-          // height at the lift-off + 0.5 m, the run-up ends there and the climb at Vx begins - as a pilot pulls for the bank he sees.
-          // On level ground (or a slope under the run-up's climb, ~3 %) nothing changes; the valley departure keeps its own way.
-          // LIFTOFF-GROUND 2 (REDS' to.js, 8 nudges on trial-2: no prop strike, but the say came and the nose went DOWN - de -0.22,
-          // pitch to -3.4 deg - the wheels on the bank, 12 m up, 6-7 g: the climb that followed flew the 1.3 Vs kit's Vx, 32 m/s,
-          // over the 28 it had, so it dived for speed): THE CLIMB FOR THE GROUND IS FLOWN AT THE SPEED IT HAS. From the say the
-          // floor is 1.1 Vs in the flap as set (the POH's lift-off margin) and the climb holds the speed it lifted off at, between
-          // that floor and Vx, on the full throttle - every metre of the power's surplus goes into height; CLIMB takes over at hSafe
-          if (!toAccelDone && !valley && onG === 0) {
-            if (ap.toAgl0 == null) ap.toAgl0 = Math.max(0.3, aglL);
-            const vsR = 0.6 + (obstTO ? 0.25 : 0) + Math.max(0, (obstTO ? 0.6 : 0.5) * tClimbMax - (obstTO ? 0.25 : 0)) * clamp(V - K.Vfloor, 0, 1);
-            const ux = F.ux * ap.dirX, uz = F.uz * ap.dirX, Vg = Math.max(V, 10);
-            for (let d = 20; d <= 5 * Vg; d += 10) {
-              const gH = groundH(cg[0] + ux * d, cg[2] + uz * d);
-              if (cg[1] + vsR * d / Vg < gH + ap.toAgl0 + 0.5) {
-                toAccelDone = true; SV.Ith = Math.min(SV.Ith, 0); ap.toGround = { V };
-                say('rising-ground', 'rising ground ' + Math.round(d) + ' m ahead (' + (gH + ap.toAgl0 + 0.5 - cg[1]).toFixed(1) + ' m over the run-up) - climbing at once');
-                break;
-              }
-            }
-          }
           if (!toAccelDone && (V >= (obstTO ? Vt : Vt + 0.5) || aglL > A.hSafe)) {
             toAccelDone = true;
             // (the level run in ground effect wound the servo's integrator to ITS trim, +0.10 of up elevator on the Jodel;
@@ -5487,7 +5462,7 @@ function makePilot(sim, def, world, opts) {
             if (aglG >= 1.5) toLowT += dt;
             engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: K.cap, thrFull: true,
                                             thMin: Math.min(K.cap, thLift0) - 0.035 * toLowT, flc: null, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
-          } else engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.toGround ? clamp(ap.toGround.V, 1.02 * K.Vfloor, K.Vx) : valley ? Math.max(K.Vx, K.Vfloor) : Vt, wK: null, vFloor: K.Vfloor, toCap: K.cap, thrFull: null, thMin: null, thMax: null, flc: true, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
+          } else engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: valley ? Math.max(K.Vx, K.Vfloor) : Vt, wK: null, vFloor: K.Vfloor, toCap: K.cap, thrFull: null, thMin: null, thMax: null, flc: true, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           ap.climbKit = K;
         }
         flapTgt = fTOd;
@@ -6732,23 +6707,7 @@ function makePilot(sim, def, world, opts) {
         // wheels are back.
         if (onG === 0 && phaseT < 6 && AF.lat === 'RWY') { AF.lat = 'DECRAB'; ap.trackHold = true; }
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
-        // HOP-BRAKE (A0 25 Dec, TOUR on trial-3: the user's C172 onto Skyline's 6 m strip, calm, touched 0.9 m off the line at
-        // 22.5 m/s and hopped a few cm over the crest - under bounceH, so the 0.3 of brake stayed on in the air; it came back
-        // down on ONE main, braked, the track swung 5 deg and it ran 3.07 m off the line, out of the box): NO BRAKE ON ONE
-        // MAIN. The brake waits for both mains on the ground (the tailwheel and the nosewheel are not asked), and after a hop
-        // for 0.3 s of both down (the re-contact settled). The ramp keeps its value - only what reaches the pedals waits
-        if (phaseT < 0.05) { mainsT = 0; mainsLost = false; }
-        let brakeHold = false;
-        if (!sim.hydro && typeof sim.wheelContacts === 'function') {
-          const WCh = sim.wheelContacts(), M = WCh && WCh.mains;
-          if (M && M.length >= 2 && !WCh.water) {
-            const both = M.every(Boolean);
-            if (!both && mainsT > 0) mainsLost = true;
-            mainsT = both ? mainsT + dt : 0;
-            brakeHold = !both || (mainsLost && mainsT < (A.hopBrakeSettle ?? 0.3));
-          }
-        }
-        c.brake = brakeHold ? 0 : brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
+        c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
         const landRep = () => {
