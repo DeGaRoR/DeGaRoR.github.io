@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T07:54:43Z
-RUNNING: cldskip-3 since 07:54Z (* World airfields, A0 batch 2)
-QUEUE PLACES: 1 helper 26: ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose), RUNNING since 07:37Z (bb54ecba5) / 2 helper 26 next: cldskip-3 (* World airfields, A0 batch 2: fb5cea2fe, CLOUDGHOST then 3 probes, STILL verdict; QUEUED line f9fc1599b) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+2026-12-25T07:55:42Z
+RUNNING: cldskip-3 since 07:55Z (* World airfields)
+QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 helper 26: ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose), RUNNING since 07:37Z (bb54ecba5) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 22:42Z heatfix-wd CANCELLED by its owner * Engines heat (moved to another worker as heat5-wd); never started, nothing pushed
 - 22:45Z sceditopen-1: A switched again to e42dd6d2d (re-pins SCENERYED row 41), not started; NEW sceditopen-b-1 (* World): A world/sceditopen-b 1aa29c724 vs B e42dd6d2d, SCENERYED,STRIPINC,UISMOKE,COMMITHYGIENE --jobs=2, queued after sceditopen-1
 - 22:57Z b3-cook-1 RE-POINTED by A0 Assist to brutus-3 f205b49a8 (job file a0-hp3-jobs @ 27b1689f6); helper 26 told. phys-stabtie-1 on helper 26: branch side 6 of 21 jobs (running, connected)
 - slaunch-1 (* Pilot ~23:10Z): TOW,GLIDE,SAILPLANE --jobs=2, P 6c250cbde (selflaunch-ph) vs B ba48bc7c0 (a0-physics-1), both built; queued on helper 20 after b3trio-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - retire-pair-1 DONE (WORKER-4, 4b94ee40c): T 8dce16395 15/0, B 23bfe0771 14/0, A 580ae4425 3/0; no FAIL row anywhere; nothing rerun. deform-reds2 started after it
 - 07:52Z cldskip-3 received (* World airfields): ref checked; QUEUED line pushed (f9fc1599b); sent to helper 26 after ws632-2
 - deform-reds2 DONE (WORKER-4, 07:50-07:52Z): 7/7 points; etrainer 579.626 -> 571.051 kg and carbon base 411.970 -> 408.377 kg first at c4a525f10c (composite wing shear = its skin), with ENERGYBASE rc 1 (4 carbon FAIL rows) there, at bee9695fa4, 9b2a3586f1, f1b796d93; 275d762ee and 4d0145d13 = brutus-1
+- cldskip-3 moved to WORKER-4 (freed at 07:52Z; helper 26 told to drop it); a 07:53Z start ran nothing (results folder not a worktree), restarted 07:55Z; CLOUDGHOST PASS 37/37 (PARTIAL pushed)
