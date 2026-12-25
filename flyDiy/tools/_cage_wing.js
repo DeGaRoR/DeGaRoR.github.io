@@ -1798,6 +1798,11 @@ const wingPost = ctx => {
   const { scene, spec, mesh, P, stat } = ctx;
   dispose(group); group = null;
   dispose(group2); group2 = null;
+  // OPENORDER (25 Dec, regroup-1 S3: Baron, The Bee, the Darts, Risen, PA-28 opened after the Twin Otter v2, the
+  // Christen Eagle after the PC-6 on Wiplines - each flew a bracing.strutAt it never stated): the picked strut pillar is
+  // THIS build's. It was cleared only where the struts are drawn, so a strut-less or cantilever build kept the last
+  // aeroplane's pick in CAGE_WING.strutPil and the join wrote its station into the new spec. Every build starts with none.
+  STRUT_PIL = null;
   // G133: no wing, no contract — a stale CAGE_WING would hand the gear
   // layer an underside probe for a wing that is no longer there
   if (!P.wingOn) { window.CAGE_WING = null; drawBooms(scene, P, null, null); return; }
