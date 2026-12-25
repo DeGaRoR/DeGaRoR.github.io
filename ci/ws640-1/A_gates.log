@@ -1,0 +1,115 @@
+===== 2026-12-25T13:13:00Z: node tools/run_gates.js --no-build --jobs=2 --verbose --only=LIFE,PREMISES,CITYHOST,SCENERYED,COMMITHYGIENE
+[run_gates] 0/5 jobs done · running PREMISES 30 s, SCENERYED 30 s
+[run_gates] 0/5 jobs done · running PREMISES 60 s, SCENERYED 60 s
+[run_gates] 1/5 jobs done · running PREMISES 90 s, CITYHOST 20 s
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 00457e2f3)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 165 ms; 25000 cover / surface / tree samples 161 ms (the walk 15431 ms); the drag's edit 135 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 104 ms, traffic changed 39 ms, a point dragged 23 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.4 ms (editor) vs 34 ms (editor + the composition a rebuild runs); road keys 47 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3794 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 223 ms, with the town 3794 ms; load 196, select 7, roadDrag 156, areaDrag 160, siteDrag 168, objectDrag 0, traffic 244, rotate 1, deleteUndo 1, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (7.1 s)
+  318 checks
+GATE SCENERYED: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (2.1 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 549 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 727 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (21.8 s)
+GATE CITYHOST: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+PREMISES  PASS   104.6 s
+SCENERYED PASS    70.0 s
+CITYHOST  PASS    31.9 s
+LIFE      PASS     0.3 s
+total            207.7 s
+wall             104.6 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-25T13:14:44Z

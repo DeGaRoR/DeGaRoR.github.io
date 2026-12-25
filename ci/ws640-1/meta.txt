@@ -3,3 +3,7 @@ A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (o
 A build exit 0
 step 1 lifemast_ab exit 0 (4745 s); OOM kills so far: 0
 step 1's task stopped by me at 12:22:50 (its A gates had just begun; their log dropped) so * Planes' PHYSICS jobs go first; step 2 runs in its own task later
+step 2 (gates) in its own task from 13:12:49 (the first task was stopped after step 1 so * Planes' PHYSICS jobs could go first)
+A: git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (step 2)
+A build exit 0
+A gates: 104 s
