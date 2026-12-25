@@ -1,13 +1,13 @@
-RUNNING - PASS 1 / FAIL 1 / NO VERDICT 0 (by [CLOUD] WORKER-9, own container, its own tree, after reds-fullb3-7 stopped at its line 9 and after reds-b3x2 (A0 REDS re-split order); ref d99873f0c9d7, claude/a0-brutus-3 garage-boatlab-pics-1; built here after step 1, never committed) / SKIPPED 1
+REDS B3X5 DONE - PASS 9 / FAIL 1 / NO VERDICT 0 (by [CLOUD] WORKER-9, own container, its own tree, after reds-fullb3-7 stopped after its line 03 and after reds-b3x2 (A0 REDS re-split order); ref d99873f0c9d7, claude/a0-brutus-3 garage-boatlab-pics-1; built here after step 1, never committed) / SKIPPED 1
 BUILT          FAIL | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js)
 COMMITHYGIENE  PASS | GATE COMMITHYGIENE: PASS
-FLEET          not run yet
-PLANEFICHE     not run yet
-CANDIDATES     not run yet
-GAMEPREM       not run yet
-MEDIA          not run yet
-NAMES          not run yet
-PLANELISTS     not run yet
-WEARPRICE      not run yet
+FLEET          PASS | GATE FLEET: PASS
+PLANEFICHE     PASS | GATE PLANEFICHE: PASS
+CANDIDATES     PASS | GATE CANDIDATES: PASS
+GAMEPREM       PASS | GATE GAMEPREM: PASS
+MEDIA          PASS | GATE MEDIA: PASS
+NAMES          PASS | GATE NAMES: PASS
+PLANELISTS     PASS | GATE PLANELISTS: PASS
+WEARPRICE      PASS | GATE WEARPRICE: PASS
 BETA           SKIPPED-BROWSER (step 4 not run: _beta_check.js boots the real garage in Chrome, via plane_shot.js; this cloud runner is node only)
 (BUILT is expected red before the build: the ref is sources only.)
