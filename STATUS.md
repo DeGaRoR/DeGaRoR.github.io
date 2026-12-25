@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T16:11:11Z (UTC)
+- updated: 2026-12-25T16:28:13Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY: REDS lane: fullb3-7 (line 03, DERIVED 14 planes) -> reds-b3x2 between 03 and 04 -> rest of fullb3-7 -> fullb3-8 -> fullt4-9. Nothing beside it. Paused until after: deform F batch 25 and the deform/gliders merges. Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 on gliders (3 stop notes sent); garageids-2 idle; nine63-d never woke.
+- state: ALIVE, BUSY: REDS lane: fullb3-7 line 4 (DERIVED, 14 planes, 8 done at 16:20Z) ... line 9, then STOP (re-split) -> reds-b3x2 -> reds-b3x5 -> reds-fullt4-9 -> wallride-s1. Nothing beside it. Helpers: roster-cards free; baron-1 told to stop at F 19 (it was on 20); heads-1 on gliders (3 stop notes); garageids-2 idle; nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -46,7 +46,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- reds-fullb3-7, then -8, then reds-fullt4-9 (from * A0 REDS, by A0's word: Brutus-3's and physics-trial-4's lists before every other job; reds-fullb3-9 MOVED to WORKER-6, not started here) RUNNING here since 13:44:27Z, ONE lane, own container, no helper; ref 4ca2120cb (claude/a0-brutus-3) built here (never committed); lists claude/reds-full-jobs 288cb6fbd fullb3/ -> claude/ci-results-reds-fullb3-7 / -8 / -9 (summary after every line).
+- reds-fullb3-7 (from * A0 REDS; RE-SPLIT by A0 REDS: it runs to its line 9 (1-based = ROUNDTRIP) and then STOPS; lines 10-14 moved to reds-fullb3-7t (W2). Lists 8 (to W5/W7) and 9 (W6) are NOT run here) RUNNING here since 13:44:27Z, ONE lane, own container, no helper; ref 4ca2120cb (claude/a0-brutus-3) built here (never committed); lists claude/reds-full-jobs 288cb6fbd fullb3/ -> claude/ci-results-reds-fullb3-7 / -8 / -9 (summary after every line).
   - SKIPPED-BROWSER (for the README's 'say so in STATUS at once'): FLOATDUP, HBPHONE (list 7), TREESHEETS, PILOTPAGE (list 8), [NOCONES, GARAGETAPS were list 9, now WORKER-6's]. This cloud runner's standing rule from its user is node only, and it overrides the README's 'don't skip it'. These six need a PC session or the box.
   - SKIPPED-TIMING: CREWLOAD (list 8) [PREMISES, BENCHTIME were list 9]. They are taken out of their --only lists; every other id runs as written.
 - deform-sizedgates2 F side, SPLIT at 07:50Z: baron-1 runs 04-19 -> claude/ci-results-deform-sizedgates2-f (04-09 done at 09:39Z; SIZING b06 = NO VERDICT: prints "SIZING PASS 21" with exit 0 but no GATE line, and the runner calls it FAIL; same on its re-run alone); WORKER-9 runs 20-25 HERE (batch 20 exit 0 at 09:07Z; paused for reds-ph2-d; 21-25 resumed 10:57Z: 21 exit 1, 22 exit 0; 23 INTERRUPTED 11:40Z for reds-core3 (and stopped again at 12:04Z for its DMGSKIN re-run); 23-25 resumed 12:09Z: 23 exit 1, 24 exit 1; 25 INTERRUPTED 13:43Z at 15 of 19 for Brutus-3, re-runs whole after; still to merge with baron-1 04-19 + roster-cards 26-32 + M); roster-cards ran 26-32: DONE 12:25Z -> claude/ci-results-deform-sizedgates2-f3 (0ae4f1527): b26 POD FAIL; b27 CERTGATES FAIL (1); b28 SNAPSHOTS, ENERGYBASE FAIL; b29 WINGFLEX (4), ENGCONFIG, AUDIOENG (3) FAIL [AUDIOENG has a wall-clock row: not a cloud verdict]; b30 5 PASS; b31 ROUNDTRIP FAIL (5); b32 INSTANT FAIL (5 rows differ); no re-run needed (ROUNDTRIP, INSTANT included; re-run alone for a missing GATE line or a killed child) -> claude/ci-results-deform-sizedgates2 F/ (b01-03 there already)
@@ -55,11 +55,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- reds-b3x5 (from * A0 REDS; short, between two lines) QUEUED right after reds-b3x2, in the same gap (fullb3-7 lines 03/04), own tree d99873f0c9 -> claude/ci-results-reds-b3x5. BETA (step 4) = SKIPPED-BROWSER (plane_shot.js boots the real garage in Chrome): needs a PC session or the box.
-- reds-fullt4-9 (from * A0 REDS) after reds-fullb3-8, same lane, own tree at 62f3d143a (claude/physics-trial-4), list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9. Its SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS, PILOTPAGE. Its SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96). WETFX-PAGE runs: its page is node (_page_node.js). SKIPPED-VOID (4b), by A0's order (A0 REDS's second, full list; physics-trial-4 only): UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES. Those are the nine of its 75 ids that list 9 holds.
-- reds-b3x2 (from * A0 REDS; short, between two lines) QUEUED: runs between lines 03 and 04 of reds-fullb3-7, in its own tree (cecfdc487cb), automatically when line 03 (DERIVED, 14 planes, one process each, ~18 min a plane, 4 of 14 done at 15:31Z: ETA ~18:30Z) ends. It is not run inside the line: the README says between two lines, never beside one. A0: if you want it sooner, say so in a message; then fullb3-7 resumes at line 04 -> claude/ci-results-reds-b3x2
-- planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
-
+- reds-b3x2 (from * A0 REDS, Brutus-3 exception) right after fullb3-7 stops (by the re-split order); own tree cecfdc487cb -> claude/ci-results-reds-b3x2 (QUEUED line pushed)
+- reds-b3x5 (from * A0 REDS) after reds-b3x2; own tree d99873f0c9 -> claude/ci-results-reds-b3x5 (QUEUED line pushed). BETA (step 4) = SKIPPED-BROWSER (plane_shot.js boots the real garage in Chrome).
+- reds-fullt4-9 (from * A0 REDS) after reds-b3x5; own tree at 62f3d143a (claude/physics-trial-4); list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9.
+  - SKIPPED-VOID (4b), by A0's order: UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES.
+  - SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS (and PILOTPAGE).
+  - SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96).
+  - WETFX-PAGE runs: its page is node (_page_node.js).
+- wallride-s1 (from * Planes, A0's placement; moved from W4) after reds-fullt4-9. A0 REDS's order (Brutus-3 and trial-4 lists before every other job) puts it there. Planes asked for 'behind Brutus-3's last list, before trial-4's leftovers': A0, say if it should go before fullt4-9. HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
+- AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge and the gliders merge.
 ## Finished
 - (baron-1, 16:04Z) CORRECTION to deform-sizedgates2 M: JOINPARITY prints 'GATE JOINPARITY: 2 FAIL', so M has 41 FAIL lines, not 40, and JOINPARITY FAIL (2) belongs in M's list. F share 04-19 is pushed to claude/ci-results-deform-sizedgates2-f. On F: SIZING (b06) NO VERDICT on both runs; STRIPWORKER (b12, OOM) and STRIPINC (b13) both PASS alone; JOINPARITY (b18) FAIL (5).
 - deform-v6b (from * Deform) CANCELLED 13:32Z by * Deform on A0's word (W9 needed for Brutus-3's count). Nothing ran; a CANCELLED line + the node/skip plan (502 node, 28 browser/timing, ~20 h wall here) are on claude/ci-results-deform-v6b.
