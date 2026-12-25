@@ -1,1 +1,2 @@
-RUNNING cldskip-3 on WORKER-4 since 07:55Z (restarted: the 07:53Z start ran nothing, its results folder was not a git worktree)
+PARTIAL cldskip-3 (WORKER-4, 07:55Z): CLOUDGHOST done, probes running
+GATE CLOUDGHOST: PASS

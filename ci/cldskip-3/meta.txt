@@ -2,3 +2,5 @@ job cldskip-3 (* World airfields, A0 batch 2); WORKER-4 own container, nproc 4, 
 ref fb5cea2fe4a9b90f4d2b8be3379264d4049f002a HEAD fb5cea2fe4a9b90f4d2b8be3379264d4049f002a
 cmd (as given, in separate steps, same order), from the worktree's top: cd flyDiy && node tools/build.js && mkdir -p ../ci/cldskip-3 && node tools/run_gates.js --no-build --only=CLOUDGHOST --jobs=1 > ../ci/cldskip-3/gates.log 2>&1; node tools/_cldskip_probe.js --q 'gfx=retro&cloud=0.5' > ../ci/cldskip-3/probe_retro.txt 2>&1; node tools/_cldskip_probe.js --q 'gfx=retro&cloud=0.95,st' > ../ci/cldskip-3/probe_overcast.txt 2>&1; node tools/_cldskip_probe.js --q 'gfx=gamer&cloud=0.5' --size 480x270 > ../ci/cldskip-3/probe_gamer.txt 2>&1
 Chrome: /usr/bin/google-chrome = wrapper adding --no-sandbox as root (exec /opt/pw-browsers/chromium), as on cldskip-1; the probe also passes it itself at this ref
+build exit 0 07:55:06Z
+CLOUDGHOST exit 0 07:55:06-07:55:06Z
