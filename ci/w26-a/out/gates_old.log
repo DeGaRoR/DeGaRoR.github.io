@@ -1,3 +1,28 @@
 [run_gates] 0/1 jobs done · running GE 30 s
 [run_gates] 0/1 jobs done · running GE 60 s
 [run_gates] 0/1 jobs done · running GE 90 s
+[run_gates] 0/1 jobs done · running GE 120 s
+[run_gates] 0/1 jobs done · running GE 150 s
+=== GE ===
+h/b= 0.05  L= 2994 N ( 20.0%)  D= 287.2 N (-10.8%)
+h/b= 0.10  L= 2752 N ( 10.3%)  D= 310.1 N ( -3.7%)
+h/b= 0.25  L= 2569 N (  2.9%)  D= 321.0 N ( -0.3%)
+h/b= 0.50  L= 2515 N (  0.8%)  D= 321.9 N ( -0.0%)
+h/b= 1.00  L= 2500 N (  0.2%)  D= 322.0 N ( -0.0%)
+h/b= 5.00  L= 2496 N (  0.0%)  D= 322.0 N ( -0.0%)
+h/b=20.00  L= 2496 N (  0.0%)  D= 322.1 N (  0.0%)
+drag cut @h/b=0.05: 10.8%  lift gain: 20.0%  far-field converged: true
+pad identity: 59704 points, 0 mismatches, 0 negative zeros
+slope: measured 4.44 at the steepest 0.25 m probe, declared bound 12
+cone A/B 40 s: identical | CLIMB, 1494 airborne frames, 99.3 % of airborne samples skipped
+negative control: a lying slope bound DIVERGED at frame 95
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+
+──────── summary ────────
+GE        PASS   175.6 s
+total            175.6 s
+wall             175.6 s  (jobs 2)
+
+BATTERY: PASS

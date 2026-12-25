@@ -1,1 +1,129 @@
-RUNNING w26-a: 20 min in, 12:59:27Z; last line: RUNS-END 12:54:42
+DONE w26-a (the job's stdout ends with DONE-W26)
+ref ac248de72e4d0e5c2922c80c32185ac3b5682a10, run from flyDiy/: bash tools/w26/job.sh (built there, never committed); everything under flyDiy/tools/w26/out/ is in out/, the job's stdout in out_w26a.log
+start 2026-12-25T12:39:25Z HEAD ac248de72e4d0e5c2922c80c32185ac3b5682a10 (want ac248de72e4d0e5c2922c80c32185ac3b5682a10) nproc 4 kills 0
+job.sh rc=0 end 2026-12-25T13:00:45Z HEAD ac248de72e4d0e5c2922c80c32185ac3b5682a10 kills 0
+
+START 12:39:25
+4
+PASS dry parity, still sea independent of bed depth, elevated water, legacy control [ 178.1691608815943, 2664.0843330415614, -1.199040866595169e-14 ]
+CALL land HOME        terrainH 0.486 us, terrainH + aeroSurfaceH 0.600 us, the reference alone 0.114 us 
+CALL lake cb_sea      terrainH 0.309 us, terrainH + aeroSurfaceH 0.297 us, the reference alone -0.012 us 
+CALL sea SEA          terrainH 0.226 us, terrainH + aeroSurfaceH 0.236 us, the reference alone 0.010 us  
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (27aff68, v5): flown UNSIZED
+CALLS dc3 146.00 reference calls a frame (V 28.7 m/s at the end)
+FRAME dc3 median ms a frame: old 17.165, new 15.506 (-9.7 %); rounds old 17.214/15.461/17.165 new 15.506/13.156/16.930
+CALLS works 120.00 reference calls a frame (V 2.6 m/s at the end)
+FRAME works median ms a frame: old 14.084, new 13.731 (-2.5 %); rounds old 14.084/13.742/14.381 new 13.620/14.938/13.731
+COST-END 12:43:17
+cubF gear floats fltKit 0 pitch cruise fltDrop 0.55 fits []
+cubL gear taildragger fltKit 0 pitch cruise fltDrop 0.55 fits [{"s1Drop":0.424}]
+c172F gear floats fltKit 0 pitch standard fltDrop 0.55 fits []
+c172L gear tricycle fltKit 0 pitch standard fltDrop 0.55 fits [{"s1Z":1.4,"s1Drop":0.462,"s2Drop":0.522},{"s1Z":1.554}]
+RUNS-END 12:54:42
+== STEPS
+bounds {"x0":-13824,"z0":-29591,"x1":25371,"z1":9604} -> -13824 25371 -29591 9604
+edge cells 26374 of 3837681 in 5 s
+fine-scanned 26374 cells, 10 s
+STEPS (2 m neighbours, reference jump not made by the ground): >= 0.1 m: 1024902, >= 0.25 m: 772199, >= 0.5 m: 360156, >= 1 m: 137960, >= 2 m: 130065, >= 5 m: 73743
+TOP {"j":23.99,"x":6602,"z":-5107,"ground":35.23,"groundJump":0.31,"level":59.22} near w19 1091 m
+TOP {"j":23.95,"x":6600,"z":-5107,"ground":35.27,"groundJump":0.28,"level":59.22} near w19 1091 m
+TOP {"j":23.87,"x":6604,"z":-5107,"ground":35.35,"groundJump":0.35,"level":59.22} near w19 1092 m
+TOP {"j":23.82,"x":6598,"z":-5107,"ground":35.4,"groundJump":0.25,"level":59.22} near w19 1090 m
+TOP {"j":23.75,"x":6606,"z":-5107,"ground":35.47,"groundJump":0.38,"level":59.22} near w19 1092 m
+TOP {"j":23.65,"x":6596,"z":-5107,"ground":35.57,"groundJump":0.22,"level":59.22} near w19 1090 m
+TOP {"j":23.65,"x":6596,"z":-5107,"ground":35.57,"groundJump":0.22,"level":59.22} near w19 1090 m
+TOP {"j":23.38,"x":6594,"z":-5107,"ground":35.84,"groundJump":0.19,"level":59.22} near w19 1089 m
+TOP {"j":23.37,"x":6608,"z":-5107,"ground":35.85,"groundJump":0.39,"level":59.22} near w19 1093 m
+TOP {"j":23.1,"x":6592,"z":-5107,"ground":36.12,"groundJump":0.15,"level":59.22} near w19 1089 m
+TOP {"j":23,"x":6610,"z":-5107,"ground":36.22,"groundJump":0.4,"level":59.22} near w19 1093 m
+TOP {"j":22.83,"x":6590,"z":-5107,"ground":36.39,"groundJump":0.1,"level":59.22} near w19 1088 m
+TOP {"j":22.58,"x":6612,"z":-5107,"ground":36.64,"groundJump":0.37,"level":59.22} near w19 1094 m
+TOP {"j":22.56,"x":6588,"z":-5107,"ground":36.66,"groundJump":0.05,"level":59.22} near w19 1088 m
+TOP {"j":22.34,"x":6586,"z":-5107,"ground":36.88,"groundJump":0.01,"level":59.22} near w19 1087 m
+== TOURS
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG new c172F FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.3 m in, lift-off - | final -, clear - | td - | fuel 45 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS new c172F 
+TOUR new c172F NOT DONE 1 legs, fuel 45 L, 26 s wall
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG old c172F FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.3 m in, lift-off - | final -, clear - | td - | fuel 45 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS old c172F 
+TOUR old c172F NOT DONE 1 legs, fuel 45 L, 33 s wall
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG new cubF FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.4 m in, lift-off - | final -, clear - | td - | fuel 21 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS new cubF 
+TOUR new cubF NOT DONE 1 legs, fuel 21 L, 26 s wall
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG old cubF FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.4 m in, lift-off - | final -, clear - | td - | fuel 21 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS old cubF 
+TOUR old cubF NOT DONE 1 legs, fuel 21 L, 24 s wall
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG new works ok   SEA > mk_sea           436 s | dep: turned 0 deg, roll 34.3 m in, lift-off 356.2 m | final 1717.6 m / 148.2 m, clear 21.6 m (ground) | td sink 0.47 m/s, 37 m/s, run 365 m, off 1.9 m | fuel 20.7 L
+LEG new works ok   mk_sea > SEA           549 s | dep: turned 4.5 deg, roll 712 m in, lift-off 355.3 m | final 1717 m / 140.4 m, clear 21.1 m (ground) | td sink 0.56 m/s, 35.7 m/s, run 349 m, off -1.1 m | fuel 15.3 L
+EVENTS new works LO t 23.82 V 101.1 km/h | TD t 364.02 V 133.1 km/h, float from 3 m: 2.2 s 81 m | LO t 477.12 V 101.1 km/h | TD t 913.12 V 128.3 km/h, float from 3 m: 2.1 s 75 m
+TOUR new works DONE 2 legs, fuel 15.3 L, 205 s wall
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG old works ok   SEA > mk_sea           435 s | dep: turned 0 deg, roll 34.3 m in, lift-off 334.2 m | final 1717.6 m / 148.3 m, clear 21.5 m (ground) | td sink 0.39 m/s, 36.2 m/s, run 358 m, off 0.9 m | fuel 20.7 L
+LEG old works ok   mk_sea > SEA           543 s | dep: turned 4.5 deg, roll 692.4 m in, lift-off 333.1 m | final 1717 m / 140.4 m, clear 21.1 m (ground) | td sink 0.48 m/s, 35 m/s, run 343 m, off -0.5 m | fuel 15.3 L
+EVENTS old works LO t 22.92 V 101.2 km/h | TD t 363.42 V 130.4 km/h, float from 3 m: 2.6 s 94 m | LO t 475.52 V 101.4 km/h | TD t 907.42 V 126.2 km/h, float from 3 m: 2.2 s 77 m
+TOUR old works DONE 2 legs, fuel 15.3 L, 239 s wall
+== CERTS
+CERT cub        SAME (bit for bit) | ms 34929 7678
+CERT archaeo    SAME (bit for bit) | ms 64981 33958
+CERT works      MOVED: 514 member values of 1086, worst 28.87 % (member 439) | ms 25106 24343
+CERT hcsf ERR ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json' ENOENT: no such file or directory, open '/tmp/cl
+CERT pa18f      MOVED: 292 member values of 972, worst 48.35 % (member 405) | ms 27055 17396
+CERT cubf       MOVED: 257 member values of 990, worst 39.86 % (member 404) | ms 30301 19788
+CERT pa18c160   MOVED: 264 member values of 972, worst 29.81 % (member 387) | ms 24086 17122
+CERT pc6f       MOVED: 366 member values of 1234, worst 46.57 % (member 497) | ms 46794 34199
+CERT twinf      MOVED: 412 member values of 1298, worst 85.84 % (member 551) | ms 46429 40047
+CERT ulf        MOVED: 357 member values of 1000, worst 27.50 % (member 391) | ms 33009 27179
+SIZE new works rounds 4, 67 members sized, short 0, 156 s
+SIZE new pa18f rounds 5, 44 members sized, short 0, 126 s
+SIZE old works rounds 4, 67 members sized, short 0, 200 s
+SIZE old pa18f rounds 5, 44 members sized, short 0, 122 s
+SIZEMAP works MOVED 37 members, worst 2.2 %
+SIZEMAP pa18f MOVED 32 members, worst 8.1 %
+== GATES
+PASS the take-off stays finite
+PASS a hump of R/W 0.155 at 11.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.161 at most (at 14.8 m/s; bound 0.35), the trim between 2.3 and 4.1 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (8.6 s)
+PASS roll under 5 deg through the run (2.25)
+PASS the landing stays finite
+PASS the touch at 1.41 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 6 frames to its first peak (bound 3)
+FAIL no frame adds more than 0.572 W (bound 0.35)
+PASS the touchdown peaks at 1.550 W (bound 2)
+PASS an idle taxi 20 s after the touch: 3.0 m/s (bound 5)
+GATE FLOATS: FAIL (1)
+GE        PASS   187.5 s
+FLOATKIT  PASS    39.4 s
+FLOATS    FAIL    32.8 s
+BATTERY: FAIL — never deliver red.
+GATE GE: PASS
+GE        PASS   175.6 s
+BATTERY: PASS
+END 13:00:45
+DONE-W26
