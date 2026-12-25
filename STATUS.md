@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:12:35Z (UTC)
+- updated: 2026-12-25T13:15:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: hideck-1b + relrules-1 + w26-e HERE
-- last progress: 13:12Z relrules-1 started
+- running job: hideck-1b + relrules-1 HERE
+- last progress: 13:15Z w26-e DONE
 - queue: hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HERE beside w26-a since 13:00Z
 relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green, P2 master fix, P3 brutus-3 fix)
-w26-e (* Planes · seaplanes; 379278db8; light): RUNNING HERE since 13:12Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -115,6 +114,7 @@ w26-e (* Planes · seaplanes; 379278db8; light): RUNNING HERE since 13:12Z
 - w26-d (* Planes · seaplanes; 63fc01461; HERE 12:53Z): DONE-W26D printed, walls.js threw (the peer's LAKE_BED bug); out claude/ci-results-w26-d
 - w26-d2 (* Planes · seaplanes; d402d5a19; HERE 12:59Z): DONE-W26D, walls census; out claude/ci-results-w26-d2
 - w26-a (* Planes · seaplanes; ac248de72; HERE 12:39Z-13:01Z): DONE-W26; FLOATS FAIL (1) (no frame adds more than 0.572 W, bound 0.35), GE PASS (new and old), FLOATKIT PASS; hcsf tours ENOENT builds/cessna172r_floats_2026-11-08.json; c172F/cubF tours NOT DONE 1 leg; SIZEMAP works 37 moved worst 2.2 %, pa18f 32 worst 8.1 %; out claude/ci-results-w26-a
+- w26-e (* Planes · seaplanes; 379278db8; HERE 13:11Z-13:15Z): DONE-W26E; codex test PASS; GATE GE PASS; out claude/ci-results-w26-e
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
