@@ -1,0 +1,1 @@
+RUNNING deform-scar2h3 (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-scar2h3 60f3bb3ecf7d80a71a17f151d1c65a4369488980; cmd (from the repo root): bash ci_tools/deform-scar2h3/run.sh; start 2026-12-25T22:25:38Z
