@@ -1,6 +1,31 @@
-PARTIAL ws635-air-2 (WORKER-4, 10:05Z): gates_a done, gates_b running
-GATE RAIN: PASS
-GATE ROADLOD: PASS
-  FAIL 1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (8 sites)
-GATE GARAGEFIRST: FAIL (1)
-GATE STORY: PASS
+FAILED ws635-air-2: GARAGEFIRST NEW (1 row; the base passes it); RAIN, ROADLOD, STORY, ROUNDTRIP, FRAMECOST PASS (5 PASS / 1 FAIL of 6)
+(* World · airfields, A0 batch 2) ref 4e735930648338b3c42f3eb7689ffa4f9be8ed66 (claude/ws635-test-3), HEAD checked; base claude/a0-brutus-2 00457e2f319d5690143eb84f28a4b85997a1b7a4 (GARAGEFIRST alone, --jobs=1, uncapped). WORKER-4 own container (4 CPUs), alone, 10:04-10:25Z 25 Dec. Commands as given (both runs --jobs=1). Every gate printed its GATE line; nothing rerun; 0 kernel kills.
+
+gate        | ws635-air-2 | base 00457e2f31 | verdict
+RAIN        | PASS        | -               | 
+GARAGEFIRST | FAIL (1)    | PASS            | NEW (the base passes it)
+ROADLOD     | PASS        | -               | 
+STORY       | PASS        | -               | 
+ROUNDTRIP   | PASS        | -               | 
+FRAMECOST   | PASS        | -               | 
+
+ws635-air-1's two reds are fixed: RAIN 6c now passes; ROUNDTRIP passes (no "ran weather roads" row).
+FRAMECOST PASS (263.8 s): no boot/garage:weather or boot/garage:roads row failed.
+
+Every GATE line: gates_a.log
+  GATE RAIN: PASS
+  GATE ROADLOD: PASS
+  GATE GARAGEFIRST: FAIL (1)
+  GATE STORY: PASS
+gates_b.log
+  GATE FRAMECOST: PASS
+  GATE ROUNDTRIP: PASS
+base_GARAGEFIRST.log
+  GATE GARAGEFIRST: PASS
+
+Every FAIL row, whole (ws635-air-2):
+  GARAGEFIRST: FAIL 1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (8 sites)
+(base: no FAIL row)
+
+Note: the row counts 8 boot sites that leave the world out where it wants 7 "and no other"; ws635-air-2 adds the two new steps to the old boot, which looks like the eighth site.
+Timings (s): RAIN      PASS     0.2 s; ROADLOD   PASS     1.2 s; GARAGEFIRST FAIL     0.2 s; STORY     PASS     2.7 s; FRAMECOST PASS   263.8 s; ROUNDTRIP PASS   907.1 s
