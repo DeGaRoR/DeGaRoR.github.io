@@ -16,3 +16,5 @@ line 07 start 2026-12-24T23:22:18Z: node tools/run_gates_long.js --no-build --jo
 line 07 exit 0 end 2026-12-24T23:33:50Z kills so far 0
 line 08 start 2026-12-24T23:33:53Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
 line 08 exit 0 end 2026-12-24T23:42:06Z kills so far 0
+line 09 start 2026-12-24T23:42:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+line 09 exit 0 end 2026-12-25T00:16:12Z kills so far 0
