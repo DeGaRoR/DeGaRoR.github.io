@@ -8,3 +8,5 @@ probe retro exit 1 07:55:08-08:03:52Z; kills during it 0
 probe overcast exit 0 08:03:55-08:15:19Z; kills during it 0
 probe gamer (--size 480x270) started 08:15:2xZ; NO exit: Chrome OOM-killed during the world's load (last line 08:19:45Z "laying out the world: Pacific Airfield Gravel"); WORKER-4's watch caught the kernel line (cut at 110 chars by the watch): "[18716.832570] Memory cgroup out of memory: Killed process 26614 (chrome) total-vm:1536658076kB, anon-rss:6532..."
 then the WHOLE CONTAINER RESTARTED (~08:20Z; uptime 0 at 08:21:21Z): the job script died with it, so probe_gamer.txt ends without a PROBE line and dmesg is gone. As asked: OOM again -> stopped there, gamer not retried.
+retry: HEAD fb5cea2fe4a9b90f4d2b8be3379264d4049f002a, build exit 0
+probe retro RETRY (A0 default 3: the first ERRORed on page_rig's 150 s page-call limit while 'compiling the world'; once, alone, same command) exit 0 08:25:27-08:36:37Z; kills during it 0

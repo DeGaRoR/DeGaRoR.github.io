@@ -1,2 +1,36 @@
-PARTIAL cldskip-3 (WORKER-4, 07:55Z): CLOUDGHOST done, probes running
-GATE CLOUDGHOST: PASS
+DONE cldskip-3: CLOUDGHOST PASS (37/37); probes retro SAME (on its one retry; the first try ERROR), overcast SAME, gamer NO VERDICT (Chrome OOM-killed, not retried, as asked)
+ref fb5cea2fe4a9b90f4d2b8be3379264d4049f002a (claude/cldskip-test-3), HEAD checked; WORKER-4 own container (4 CPUs, 15 GiB), alone; 25 Dec 07:55-08:37Z. CLOUD not rerun (as asked).
+Chrome: the probe passes --no-sandbox itself at this ref; /usr/bin/google-chrome (wrapper adding --no-sandbox as root) also present.
+
+1. GATE lines and FAIL rows (gates.log):
+   37/37 checks
+   GATE CLOUDGHOST: PASS
+   (no FAIL row) - cldskip-2's 3 CLOUDGHOST FAIL rows are gone: all 37 checks ok.
+
+2. Probes (the verdict is STILL: the last frame's render call repeated in one task, skip off/on/off, byte for byte):
+
+ retro (gfx=retro&cloud=0.5), FIRST TRY - ERROR, no verdict (no kill; page_rig's 150 s page-call limit while the cover read "compiling the world"):
+   ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+   PROBE CLDSKIP: ERROR
+
+ retro, the ONE RETRY (A0 default 3; alone, same command; probe_retro_retry.txt):
+   clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.5}
+   still 0: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still 1: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still 2: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   STILL held: true | off vs on equal, byte for byte: true (lit pixels 230400, 230400, 230400)
+   PROBE CLDSKIP: SAME
+
+ overcast (gfx=retro&cloud=0.95,st):
+   clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.95}
+   still 0: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still 1: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still 2: {"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   STILL held: true | off vs on equal, byte for byte: true (lit pixels 230400, 230400, 230400)
+   PROBE CLDSKIP: SAME
+
+ gamer (gfx=gamer&cloud=0.5, --size 480x270) - NO VERDICT: Chrome OOM-killed during the world's load (its last line 08:19:45Z "laying out the world: Pacific Airfield Gravel"; no clouds:/still/PROBE line).
+   kernel line, as WORKER-4's watch caught it (cut by the watch): "[18716.832570] Memory cgroup out of memory: Killed process 26614 (chrome) total-vm:1536658076kB, anon-rss:6532..." (~6.5 GB, like cldskip-1/-2's 6.07-6.5 GB at 640x360: the smaller size did not help)
+   then WORKER-4's whole container restarted (~08:20Z), so dmesg is gone. As asked: OOM again -> stopped there; gamer not retried.
+
+Logs: gates.log, probe_retro.txt, probe_retro_retry.txt, probe_overcast.txt, probe_gamer.txt, build.log; meta.txt (times, exit codes, the restart).
