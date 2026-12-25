@@ -9,3 +9,9 @@ pushed after step 2 (19:26:34): card caravan rc 0
 pushed after step 3 (19:26:57): card archaeopteryx rc 1
 pushed after step 4 (19:33:00): listed archaeopteryx_2026-11-10 rc 0
 pushed after step 5 (19:34:03): listed beaver_c-iyuk_2026-12-10 rc 0
+pushed after step 6 (19:49:27): gates rc 1
+armfly.sh exit 0 | memory kills 0
+== arm1 HEAD f024437eb0f9780ef149c443eb1bdda43375330c start 19:25:02Z
+arm HEAD checked = f024437eb0f9780ef149c443eb1bdda43375330c
+/tmp/arm_arm1 removed
+=== CMD exit=0 2026-12-25T19:49:30Z

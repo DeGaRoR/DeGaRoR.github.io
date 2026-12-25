@@ -33,3 +33,18 @@ gates rc 1
    GATE ARCHETYPES: PASS
 end 19:49:20Z
 REDS ARM arm1 DONE
+
+reds-arm1 (A0 REDS): claude/reds-full-jobs 7e8de750a, archb3/armfly.sh as written on f024437eb (claude/pilot-ws565-b3-1), the repo clone /workspace/DeGaRoR.github.io; files arm_arm1.txt, build_arm1.log, card_arm1_*.log, lf_arm1_*.log, gates_arm1.log (all in full). Built in /tmp/arm_arm1, never committed; the worktree removed after.
+HEADCHECK git rev-parse HEAD = 7e8de750a3da1b4032da74ace0fdac498810fd91 = the job's ref 7e8de750a3da1b4032da74ace0fdac498810fd91
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T19:24:45Z)
+LINE 1/1 start 19:24:48: bash archb3/armfly.sh /workspace/DeGaRoR.github.io /workspace/wt-job-reds-arm1/ci/reds-arm1 f024437eb0f9780ef149c443eb1bdda43375330c arm1
+HEAD checked (the jobs commit + only my own ci/ commits)
+pushed after step 1 (19:25:11): build 0
+pushed after step 2 (19:26:34): card caravan rc 0
+pushed after step 3 (19:26:57): card archaeopteryx rc 1
+pushed after step 4 (19:33:00): listed archaeopteryx_2026-11-10 rc 0
+pushed after step 5 (19:34:03): listed beaver_c-iyuk_2026-12-10 rc 0
+pushed after step 6 (19:49:27): gates rc 1
+armfly.sh exit 0 | memory kills 0
+arm HEAD checked = f024437eb0f9780ef149c443eb1bdda43375330c
+/tmp/arm_arm1 removed
