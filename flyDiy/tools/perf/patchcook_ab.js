@@ -53,7 +53,7 @@ async function side(name) {
     const before = cells.map(c => world.patchCookKey(c.c[0], c.c[1], KP));
     out.keysMatch = before.filter((k, i) => k === cells[i].key).length; out.keysN = cells.length;
     // the edit: a raise under the middle of the first cell's chunks
-    const c0 = cells[Math.floor(cells.length / 2)], R0 = PR.record(), F = world.premises.overlay.frame;
+    const c0 = cells[Math.floor(cells.length / 2)], R0 = typeof PR.record === 'function' ? PR.record() : PR.record, F = world.premises.overlay.frame;
     const wx = (c0.c[0] + 0.5) * 256, wz = (c0.c[1] + 0.5) * 256, L = F.toLocal(wx, wz), h = 30;
     const far = cells.find(c => Math.hypot(c.c[0] - c0.c[0], c.c[1] - c0.c[1]) * 256 > 1000);
     const R1 = JSON.parse(JSON.stringify(R0));
