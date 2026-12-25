@@ -1,0 +1,7 @@
+start 2026-12-25T08:55:20Z nproc 4 kills 0
+rc=0 end 2026-12-25T08:57:22Z kills 0
+clone start 2026-12-25T08:55:17Z
+clone rc=0 2026-12-25T08:55:20Z
+checkout rc=0 HEAD eaa33dfc063bb9ccc999a8c5513607a60b5b0f47 shallow false 2026-12-25T08:55:20Z
+job: livery-diffs-6 (* Livery), moved from WORKER-2 (its RUNNING line replaced); ran on WORKER-7 alone beside gliders-sz2's single-core probes, no helper
+script: claude/livery-jobs @ eaa33dfc063bb9ccc999a8c5513607a60b5b0f47, jobs/livery_diffs_6.sh + jobs/tailprobe.js, unchanged, from the root of a blobless full-history clone (not shallow; HEAD checked); the one-line TAILPROBE patch lived only in ../livery-diffs6-wt (restored by the script, then removed); nothing committed but this results branch
