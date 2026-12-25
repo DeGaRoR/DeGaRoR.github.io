@@ -186,6 +186,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       else if (!si.sliced || !si.done) { bad++; log('seed         ARMED BUT ' + (!si.sliced ? 'NOTHING SLICED' : 'ITS SLICES NEVER FINISHED (' + si.sliced + ')')); }
       else {
         await noseSettled();
+        if (BONEDIFF) log('   SP2 boot timeline:\n' + run('(window.__GELOG || []).map(s => "     T " + s).join("\\n")'));
         const hA = hash(), A = JSON.parse(run(FP));
         let X = null, bnA = null, bnX = null;
         if (BONEDIFF) { bnA = JSON.parse(run(BONES)); run('(() => { CAGE_UI.armSeedCut(); CAGE_UI.build(); CAGE_UI.sliceFlush(); return 1; })()'); await noseSettled(); X = JSON.parse(run(FP)); bnX = JSON.parse(run(BONES)); log('   SP seedInfo after the re-cut ' + JSON.stringify(U.seedCutInfo())); }

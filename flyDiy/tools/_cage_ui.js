@@ -1582,6 +1582,10 @@ function geBegin() {
 function geEnd(how, key) {
   if (GE.on <= 0) return;
   if (--GE.on > 0) return;
+  try { // SEEDPROBE-2 (scratch): the boot's timeline - every build, release and slice, with what the crew waits for
+    const W = window, CC = W.CAGE_CHAR, k = CC && (W.FLYDIY_CREW_PILOT || CC.RACER), PR = typeof PROP_REG !== 'undefined' ? PROP_REG : W.PROP_REG;
+    (W.__GELOG || (W.__GELOG = [])).push([Math.round(geNow()), how, key || GE.key, GE.path, 'char:' + (CC && CC.ready ? !!CC.ready(k) : '?'), 'nosePend:' + !!(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 'commitPend:' + !!(W.TANK_COMMIT_PENDING && W.TANK_COMMIT_PENDING()), 'slice:' + (SLICE ? (SLICE.seed ? 'seed ' : '') + SLICE.left.join('/') : '-'), 'stale:' + ((W.CAGE_CHAIN && W.CAGE_CHAIN.layers) || []).filter(l => l.stale).map(l => l.name).join('/')].join(' '));
+  } catch (e) {}
   geDone(how, key || GE.key, geNow() - GE.t0);
 }
 function geDone(how, key, ms) {

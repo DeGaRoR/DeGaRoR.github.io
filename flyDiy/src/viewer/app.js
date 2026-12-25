@@ -25407,7 +25407,7 @@
     const W = window, G = W.GARAGE_SPEC, onBuild = W.CAGE_ON_BUILD, upd = G && G.update, realST = W.setTimeout;
     const later = []; let open = true;
     W.CAGE_ON_BUILD = () => {};
-    if (upd) G.update = () => (G.get ? G.get() : null);
+    if (upd) G.update = () => { try { (window.__GELOG || (window.__GELOG = [])).push(Math.round(performance.now()) + ' HOLD refused a GARAGE_SPEC.update'); } catch (e) {} return (G.get ? G.get() : null); };   // SEEDPROBE-2
     return {
       run: fn => {
         W.setTimeout = function (cb, ms) { const a = Array.prototype.slice.call(arguments, 2);
@@ -25417,6 +25417,7 @@
       release: () => {
         if (!open) return;
         open = false;
+        try { (window.__GELOG || (window.__GELOG = [])).push(Math.round(performance.now()) + ' HOLD released, ' + later.length + ' timer(s) held'); } catch (e) {}   // SEEDPROBE-2
         W.CAGE_ON_BUILD = onBuild; if (upd) G.update = upd;
         try { if (onBuild) onBuild(); } catch (e) { console.error('editor seed (on build):', e); }
         for (const f of later.splice(0)) realST.call(W, f, 0);
@@ -25450,7 +25451,7 @@
     return sliced(held(), 'seed', 'your aeroplane on the stand')
       // LAB-WORKERS 4: ...then the detail layers it left, a task each (CAGE_UI.seedCutRun), still under the hold
       .then(() => { const U = window.CAGE_UI; return U && U.seedCutRun ? U.seedCutRun(8000, warm) : null; })
-      .then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
+      .then(() => { try { (window.__GELOG || (window.__GELOG = [])).push(Math.round(performance.now()) + ' SEED slices finished'); } catch (e) {} H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
   });
   // ...AND THE AEROPLANE BEHIND THE CAGE IS THE CAGE. Until now the first
   // build of a session had no snapshot, so `buildModel('gen')` fell back to
