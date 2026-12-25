@@ -1,5 +1,6 @@
-RUNNING reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 0 of 14
+RUNNING reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 1 of 14
 
+== line_1.log: node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build  [exit 0 4 s]
 
 METKIT | NO VERDICT (not run yet)
 HINGE | NO VERDICT (not run yet)
@@ -81,3 +82,6 @@ sha: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 list: claude/reds-full-jobs b7b11c3226 fullb3/reds-fullb3-6.txt (14 lines)
 14:49:09 launch (resume after line 0 of 14)
 15:50:10 the box free (relrules-2 P5 done): start
+out: claude/ci-results-reds-fullb3-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+15:50:15 tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (git rev-parse HEAD)
+15:50:19 line 1 exit 0 4 s
