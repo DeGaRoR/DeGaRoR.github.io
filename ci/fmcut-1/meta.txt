@@ -4,3 +4,4 @@ cmd as given, in steps, same order, from the worktree's top: cd flyDiy && node t
 build exit 0 09:31:33Z
 gates exit 0 09:31:33-09:47:37Z
 ceil exit 0 09:47:37-09:48:10Z
+probe retro try 1 exit 1 09:48:12-09:56:57Z; kills during it 0 

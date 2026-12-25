@@ -1,0 +1,30 @@
+[09:48:13] fmcut: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[09:48:13] fmcut: load http://localhost:36065/flyDiy/index.html?gfx=retro
+[09:49:13] fmcut: boot gone after 60 s
+[09:49:15] fmcut: PAGE_RIG ok
+[09:49:22] fmcut: Go pressed (1 of 8)
+[09:49:28] fmcut: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[09:49:44] fmcut: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[09:50:01] fmcut: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its geometry"}
+[09:52:11] fmcut: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 118"}
+[09:52:36] fmcut: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 12 / 330"}
+[09:53:03] fmcut: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"uploading the textures 144 / 409"}
+[09:54:29] fmcut: fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+[09:54:31] fmcut: Go pressed (2 of 8), the cover up 90 s so far
+[09:54:42] fmcut: fly check after press 2: sim t 0.11666666666666609 -> 0.16666666666666838, body fl2 mode-fly
+[09:55:17] fmcut: flying; the aircraft (cgPos) at [-152.14,31.73,618.16]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+  gl: "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  hook: hooked
+  clouds: {"active":true,"fmCut":1,"temporal":1,"mode":"half","fmA":true,"ceilY":true} | mist lanes: {"on":0,"k":[0,0,0],"base":1125,"rho":0.000750000006519258,"reach":3500,"fmCut":1}
+  still day 0: {"force":false,"lift":0,"eyeY":33.7,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still day 1: {"force":false,"lift":0,"eyeY":33.6,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still day 2: {"force":false,"lift":0,"eyeY":33.6,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still forced 0: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still forced 1: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still forced 2: {"force":true,"lift":0,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+  still forced +1200 m 0: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2738,"max":160},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2738,"max":160}}
+  still forced +1200 m 1: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2529,"max":166},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2529,"max":166}}
+  still forced +1200 m 2: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2375,"max":168},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2375,"max":168}}
+  STILL held: true | off vs on equal, byte for byte: false (lit pixels 230400, 230400, 230400, 230400, 230400, 230400, 230400, 230400, 230400)
+  after: {"on":0,"k":[0,0,0],"base":1125,"rho":0.000750000006519258,"reach":3500,"fmCut":1}, page errors: []
+PROBE FMCUT: DIFFERENT
