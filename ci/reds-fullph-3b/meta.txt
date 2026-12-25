@@ -9,3 +9,6 @@ line 03 start 2026-12-25T02:26:41Z: node tools/run_gates_long.js --no-build --jo
 line 03 exit 0 end 2026-12-25T02:28:01Z kills so far 0
 line 04 start 2026-12-25T02:28:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT
 line 04 exit 1 end 2026-12-25T02:55:19Z kills so far 0
+line 05 start 2026-12-25T02:55:21Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+CONTAINER RESTART ~03:07Z (uptime 0, every process gone; worktree, build and logs kept) during line 05: its partial log is line05_LOST_restart.log. RESUME 2026-12-25T03:10:10Z from line 05 on the same ref, HEAD f1b796d932502ced5fb1470778828672a2f813b5; per the README, run_gates_long.js made again first (line 02's command, log line02_restart.log)
+line 02 (again) exit 0 2026-12-25T03:10:10Z
