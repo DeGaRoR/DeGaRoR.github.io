@@ -1,1 +1,1 @@
-RUNNING deform-cgfix-base: queued at 12:15 UTC; after ws640-1's step 1 (running) and * Planes' two PHYSICS jobs (~35 min)
+CANCELLED deform-cgfix-base: * Deform cancelled it at 12:30 UTC before it started (replaced by deform-cgfix2-fix); nothing was run
