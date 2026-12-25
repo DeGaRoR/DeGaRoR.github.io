@@ -1,0 +1,55 @@
+ws615: HEAD 8741c959ee053beed7d30aef8d249b7810074cdc (want 8741c959ee053beed7d30aef8d249b7810074cdc)
+ws615 gates exit 1 (HEAD after 8741c959ee)
+partprobe exit 0
+non-PASS on ws615: PROGRAMS,SKINMAT
+base: HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 (want 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462)
+base gates exit 1 (HEAD after 8c0eaed12d)
+-- ws615:
+GATE SKIN: PASS
+GATE PROGRAMS
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+GATE PROGRAMS: FAIL (1)
+GATE MATONCE: PASS
+  FAIL projector: the three projection modes are not declared
+  FAIL a turned registration: the far flank / the underside must turn the other way (the face's mirror sign), else the two faces lean opposite ways in space (the user 21 Nov: "they drift in orientation")
+GATE SKINMAT: FAIL
+GATE TAILSKIN: PASS
+GATE LIVERYREACH: PASS
+GATE LIVERY: PASS
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYTEXT: PASS
+GATE LIVERYSTICKERS: PASS
+GATE LIVERYSTROKE: PASS
+GATE LIVERY10: PASS
+GATE COMMITHYGIENE: PASS
+GATE PARKED: PASS
+GATE FLOATLETTERS: PASS
+GATE BUILT: PASS
+-- base 8c0eaed12 (non-PASS only):
+GATE PROGRAMS
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+GATE PROGRAMS: FAIL (1)
+GATE SKINMAT: PASS
+-- partprobe:
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [],
+   "others": 0,
+   "err": "no aeroPartBake in this tree"
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [],
+   "others": 0,
+   "err": "no aeroPartBake in this tree"
+  }
+ ],
+ "kitErr": "TypeError: Cannot read properties of undefined (reading 'AERO_DEC_DEF')\n    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/lw/repo/jobs/ws615_partprobe.js:55:33)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/
+}
+livery-ws615-1 DONE

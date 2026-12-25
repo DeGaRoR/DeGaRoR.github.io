@@ -1,0 +1,19 @@
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [],
+   "others": 0,
+   "err": "no aeroPartBake in this tree"
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [],
+   "others": 0,
+   "err": "no aeroPartBake in this tree"
+  }
+ ],
+ "kitErr": "TypeError: Cannot read properties of undefined (reading 'AERO_DEC_DEF')\n    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/lw/repo/jobs/ws615_partprobe.js:55:33)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:inter"
+}
