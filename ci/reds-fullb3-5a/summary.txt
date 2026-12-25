@@ -1,5 +1,5 @@
-reds-fullb3-5a: line 7/8 done 17:16:45
-so far: 42 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 8; not run yet: SIMWORKER-FLOAT
+reds-fullb3-5a: line 8/8 done 17:28:54
+so far: 43 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 8; not run yet: -
 
 job: reds-fullb3-5a (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -53,6 +53,7 @@ ASSETBUDGET      PASS       (line 7) GATE ASSETBUDGET: PASS
 PROPFIT          PASS       (line 7) GATE PROPFIT: PASS
 REALREFS         PASS       (line 7) GATE REALREFS: PASS
 ELEC             PASS       (line 7) GATE ELEC: PASS
+SIMWORKER-FLOAT  PASS       (line 8) GATE SIMWORKER-FLOAT: PASS
 
 -- every FAIL row, word for word
 NODUMMY
