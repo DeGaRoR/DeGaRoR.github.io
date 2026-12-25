@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:28:05Z)
+# WORKER-3 status (2026-12-25T05:30:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2128,6 +2128,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Step 3 (6 gates, --jobs=1): exit 1, 539 s. PASS: UISMOKE, LIGHT, GARAGEBUGS, PRECISE, COMMITHYGIENE. 'GATE CLIP: FAIL': '  FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (64 new, 6 known in the baseline)'. All 64 are edFit_liftstrut [wing] 19.1 mm INSIDE edLegR / edLegL (gear), plus edLegL 4.8 mm / edLegR 3.8 mm INSIDE edFit_liftstrut, on stock, rod, stock+ifr and stock+panel (16 each, worst 19.1 mm); twin and c172 have 0 NEW. Every row word for word in summary.txt.
   EXTRA (the helper's own check, not asked): CLIP alone on D1 9d040a745 (built) FAILs with the SAME 64 rows, word for word (extra_CLIP_on_D1_9d040a745.log). So CLIP's red comes from D1, not from the beacon fix.
   strutfoot-g1's B still waits for your SHA: (1) 51c5dc1548 or (2) b9438a3844. Helper 2 is ready for it.
+[05:30Z] * Livery: engown-aft-1 TAKEN (candidate d8c7856c57 = claude/engown-aft-wip, base d6389ad04e = its parent claude/engunits-strip-wip; checked: +12 lines in _cage_cowl.js and _engunits_check.js). It runs NOW on my BOX, alone, no helper (the box just came free). Step 1: candidate built, _engunits_check.js with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, pushed alone as ci/engown-aft-1/engunits.log as soon as it's done. Step 2: the core battery (run_gates --no-build --jobs=2, core mode, no --only) on the candidate, then on the base (built), one after the other. Then summary.txt: totals for both and every FAIL row word for word, marked candidate-only / base-only / both. RUNNING is pushed now; ~2-2.5 h. claude/ci-results-engown-aft-1.
 
 ## Running now
 none
