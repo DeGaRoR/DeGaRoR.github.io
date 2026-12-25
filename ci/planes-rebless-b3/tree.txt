@@ -1,0 +1,2 @@
+git write-tree (HEAD d99873f0c + the two files, never committed): b05764f54bb56077c1ae502cf881ba50892d0c78
+rebless.patch = git diff of the two files only (the tree also holds this build's uncommitted built files, left out)

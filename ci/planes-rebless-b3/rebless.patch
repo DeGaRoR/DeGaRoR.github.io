@@ -1,0 +1,80 @@
+diff --git a/flyDiy/tools/_angledleg_check.js b/flyDiy/tools/_angledleg_check.js
+index ab6b1b5ad..40718c774 100644
+--- a/flyDiy/tools/_angledleg_check.js
++++ b/flyDiy/tools/_angledleg_check.js
+@@ -62,10 +62,11 @@ if (PINS) { for (const [k, hs, hg] of fixHashes()) console.log("  ['" + k + "',
+ // (planes-brutusreds-2). Before -> after: cub d92d1422205a -> 9e384aa7b439, c172r c2871a28a89f -> 61fae3ee70d3,
+ // c172r-retract 4243cc8915e8 -> 9769a935e5cb. The door on master prints ce63164cd629 / b8d1931e43b6 / 1298a6a49630; the
+ // gap to brutus-1 is its own core (CABIN-1's drawn cabin and the merges with it), not the leg, which draws the same.)
++// RE-PINNED 25 Dec (A0's grant, REDS): floatkit-props-4 (merged at b6e680b924) writes the float kit's undo memory cage.fltKitPrevDrop = 0 into every joined spec - inert, read only by the editor's float page. Before -> after: cub 9e384aa7b439 -> 1092943d9a09, c172r 61fae3ee70d3 -> 7a87678e72ea, c172r-retract 9769a935e5cb -> 49f771d56d66; the gear records unchanged.
+ const PIN = [
+-  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+-  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+-  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
++  ['cub', '1092943d9a09', '83930e1c2fc0'],
++  ['c172r', '7a87678e72ea', '2f48ef863f1c'],
++  ['c172r-retract', '49f771d56d66', '6c9ace20333a'],
+ ];
+ 
+ // (the fixtures FIRST: the layers keep their module state across builds in one process, as the page does across drags -
+diff --git a/flyDiy/tools/fixtures/skis/base.json b/flyDiy/tools/fixtures/skis/base.json
+index a5859a1e1..c2240490a 100644
+--- a/flyDiy/tools/fixtures/skis/base.json
++++ b/flyDiy/tools/fixtures/skis/base.json
+@@ -4,49 +4,49 @@
+  "base": "6a8d705c",
+  "builds": {
+   "builds/cub_2026-09-20_corrected.json": {
+-   "def": "229dd079f18c",
++   "def": "9b4e6f9ae124",
+    "sh": "92c4c3242a44",
+    "sim": "4ca749961afd",
+    "nodes": 97,
+    "ski": false
+   },
+   "builds/jodel_2026-09-20_corrected.json": {
+-   "def": "3f26a87af3e7",
++   "def": "ae2a9653fa8f",
+    "sh": "c9f7b25e9ea7",
+    "sim": "d2c30578b0e1",
+    "nodes": 115,
+    "ski": false
+   },
+   "tools/fixtures/test_copies/cessnaMetal (1).json": {
+-   "def": "d2a8825d0915",
++   "def": "f85bae2422f1",
+    "sh": "c33d8615ccd9",
+    "sim": "b3eee10f3a7a",
+    "nodes": 107,
+    "ski": false
+   },
+   "bugReports/cessnaFloatsWOrks.json": {
+-   "def": "794c035fa013",
++   "def": "1231ff1689fe",
+    "sh": "244a6e8a1bfb",
+    "sim": "7ce539e0067b",
+    "nodes": 134,
+    "ski": false
+   },
+   "tools/fixtures/build_v7_ultralight_2026-09-05.json": {
+-   "def": "2c9a9cf687e9",
++   "def": "2c3738deac86",
+    "sh": "388c961209c3",
+    "sim": "d3aee65b3f44",
+    "nodes": 123,
+    "ski": false
+   },
+   "tools/fixtures/test_copies/superpetrel_V4_1.json": {
+-   "def": "ca02248bb6d2",
++   "def": "b4cfb007c969",
+    "sh": "92c375c98868",
+    "sim": "c23f52c66f3b",
+    "nodes": 184,
+    "ski": false
+   },
+   "builds/candidates/carbon_cub_ss.json": {
+-   "def": "9d9d6af171c1",
++   "def": "2d7f501008ab",
+    "sh": "924834f2cdda",
+    "sim": "fb7e5546378d",
+    "nodes": 95,

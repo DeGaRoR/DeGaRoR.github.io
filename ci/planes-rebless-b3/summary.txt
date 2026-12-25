@@ -1,1 +1,67 @@
-RUNNING planes-rebless-b3: started 18:16 UTC
+DONE planes-rebless-b3: after 3 of 3 PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78
+
+job: planes-rebless-b3; W /workspace/prb3_wt HEAD d99873f0c9d704122ad291e5aefc232ecc959616 (claude/a0-brutus-3 on origin now: 5392c4c15cc3248666ce5401b7644670759b940f; pinned d99873f0c)
+build exit 0
+bless: blessed 7 builds into tools/fixtures/skis/base.json ===== EXIT 0 
+
+-- 1. before: GATE lines and every FAIL line
+  FAIL builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+  FAIL builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+  FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+  FAIL bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+  FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+  FAIL builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
+GATE SKIS: FAIL (7)
+  FAIL the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  FAIL the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 61fae3ee70d3), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  FAIL the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 9769a935e5cb), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: FAIL
+
+-- 2. SKIS field diff, old vs new
+bugReports/cessnaFloatsWOrks.json                       changed: def            def 794c035fa013 -> 1231ff1689fe
+builds/candidates/carbon_cub_ss.json                    changed: def            def 9d9d6af171c1 -> 2d7f501008ab
+builds/cub_2026-09-20_corrected.json                    changed: def            def 229dd079f18c -> 9b4e6f9ae124
+builds/jodel_2026-09-20_corrected.json                  changed: def            def 3f26a87af3e7 -> ae2a9653fa8f
+tools/fixtures/build_v7_ultralight_2026-09-05.json      changed: def            def 2c9a9cf687e9 -> 2c3738deac86
+tools/fixtures/test_copies/cessnaMetal (1).json         changed: def            def d2a8825d0915 -> f85bae2422f1
+tools/fixtures/test_copies/superpetrel_V4_1.json        changed: def            def ca02248bb6d2 -> b4cfb007c969
+field check: only defs moved, all seven at the expected values
+
+-- 3. ANGLEDLEG pins: old (the PIN array at d99873f0c) / new (--pins)
+const PIN = [
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+];
+  ['cub', '1092943d9a09', '83930e1c2fc0'],
+  ['c172r', '7a87678e72ea', '2f48ef863f1c'],
+  ['c172r-retract', '49f771d56d66', '6c9ace20333a'],
+pin check: the three gear hashes unchanged, the three spec hashes at the expected values
+inserted: // RE-PINNED 25 Dec (A0's grant, REDS): floatkit-props-4 (merged at b6e680b924) writes the float kit's undo memory cage.fltKitPrevDrop = 0 into every joined spec - inert, read only by the editor's float page. Before -> after: cub 9e384aa7b439 -> 1092943d9a09, c172r 61fae3ee70d3 -> 7a87678e72ea, c172r-retract 9769a935e5cb -> 49f771d56d66; the gear records unchanged.
+edit exit 0; CR count before 0, after 0
+
+-- B. bisect pins
+88761dc5ad6603124e130cdbaa07d5c7babbafe1: HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+  build exit 0
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+b6e680b924652c02ba51e8eb3eebc2f98ab0c19d: HEAD b6e680b924652c02ba51e8eb3eebc2f98ab0c19d
+  build exit 0
+  ['cub', 'da41676b0d68', '83930e1c2fc0'],
+  ['c172r', '845c3d595a85', '2f48ef863f1c'],
+  ['c172r-retract', '4d7e818994bf', '6c9ace20333a'],
+88761dc5ad: prints 9e384aa7b439 / 61fae3ee70d3 / 9769a935e5cb: AS EXPECTED (expected the OLD pins)
+b6e680b924: prints da41676b0d68 / 845c3d595a85 / 4d7e818994bf: NOT as expected (expected the NEW spec hashes)
+
+-- 4. after: verdict lines verbatim
+GATE SKIS: PASS
+GATE COMMITHYGIENE: PASS
+GATE ANGLEDLEG: PASS
+
+-- 5. tree
+git write-tree (HEAD d99873f0c + the two files, never committed): b05764f54bb56077c1ae502cf881ba50892d0c78
+rebless.patch = git diff of the two files only (the tree also holds this build's uncommitted built files, left out)
+
+DONE planes-rebless-b3

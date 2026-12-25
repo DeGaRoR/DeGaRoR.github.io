@@ -1,0 +1,3 @@
+pin check: the three gear hashes unchanged, the three spec hashes at the expected values
+inserted: // RE-PINNED 25 Dec (A0's grant, REDS): floatkit-props-4 (merged at b6e680b924) writes the float kit's undo memory cage.fltKitPrevDrop = 0 into every joined spec - inert, read only by the editor's float page. Before -> after: cub 9e384aa7b439 -> 1092943d9a09, c172r 61fae3ee70d3 -> 7a87678e72ea, c172r-retract 9769a935e5cb -> 49f771d56d66; the gear records unchanged.
+edit exit 0; CR count before 0, after 0

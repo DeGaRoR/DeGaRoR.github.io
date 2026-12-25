@@ -1,0 +1,8 @@
+bugReports/cessnaFloatsWOrks.json                       changed: def            def 794c035fa013 -> 1231ff1689fe
+builds/candidates/carbon_cub_ss.json                    changed: def            def 9d9d6af171c1 -> 2d7f501008ab
+builds/cub_2026-09-20_corrected.json                    changed: def            def 229dd079f18c -> 9b4e6f9ae124
+builds/jodel_2026-09-20_corrected.json                  changed: def            def 3f26a87af3e7 -> ae2a9653fa8f
+tools/fixtures/build_v7_ultralight_2026-09-05.json      changed: def            def 2c9a9cf687e9 -> 2c3738deac86
+tools/fixtures/test_copies/cessnaMetal (1).json         changed: def            def d2a8825d0915 -> f85bae2422f1
+tools/fixtures/test_copies/superpetrel_V4_1.json        changed: def            def ca02248bb6d2 -> b4cfb007c969
+field check: only defs moved, all seven at the expected values

@@ -1,0 +1,12 @@
+88761dc5ad6603124e130cdbaa07d5c7babbafe1: HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+  build exit 0
+  ['cub', '9e384aa7b439', '83930e1c2fc0'],
+  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
+  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+b6e680b924652c02ba51e8eb3eebc2f98ab0c19d: HEAD b6e680b924652c02ba51e8eb3eebc2f98ab0c19d
+  build exit 0
+  ['cub', 'da41676b0d68', '83930e1c2fc0'],
+  ['c172r', '845c3d595a85', '2f48ef863f1c'],
+  ['c172r-retract', '4d7e818994bf', '6c9ace20333a'],
+88761dc5ad: prints 9e384aa7b439 / 61fae3ee70d3 / 9769a935e5cb: AS EXPECTED (expected the OLD pins)
+b6e680b924: prints da41676b0d68 / 845c3d595a85 / 4d7e818994bf: NOT as expected (expected the NEW spec hashes)
