@@ -13,8 +13,10 @@ const PT = require(path.join(T, 'pilot_trace.js')); PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js'));
 const IN = require(path.join(T, 'island_node.js'));
 const TR = require(path.join(T, '_tour_lib.js'));
+// --gamecert: the certificate stamped on the flight AS THE GAME MAKES IT (a float build certified on makeWorld(), bench_worker.js)
+if (argv.includes('--gamecert')) { process.env.FLYDIY_CERT = '1'; const CT = require(path.join(T, '_cert.js')); CT.attachCert = (C0, d) => { d.cert = null; return C0.genCertAttach(d, { world: C0.makeWorld() }); }; }
 const PLANE = opt('plane', 'works'), LAW = process.env.W26_OLD === '1' ? 'old' : 'new';
-const FILES = { works: 'bugReports/cessnaFloatsWOrks.json', hcsf: 'builds/cessna172r_floats_2026-11-08.json', pa18: 'builds/pa18_floats_2026-10-23.json', cubf: 'builds/client_cub_floats_2026-11-13.json' };
+const FILES = { twinf: 'builds/candidates/Twin_busher_floats_4b.json', works: 'bugReports/cessnaFloatsWOrks.json', hcsf: 'builds/cessna172r_floats_2026-11-08.json', pa18: 'builds/pa18_floats_2026-10-23.json', cubf: 'builds/client_cub_floats_2026-11-13.json' };
 function defOf() {
   if (FILES[PLANE] || /\.json$/.test(PLANE)) return TR.defOf(C, PT, path.join(TREE, FILES[PLANE] || PLANE));
   const S = JSON.parse(fs.readFileSync(path.resolve(opt('specs')), 'utf8'))[PLANE];
@@ -29,8 +31,8 @@ for (const id of order) { const a = W.aerodromes.find(q => q.id === id); if (!a)
 const def = defOf();
 // the rig's own sampler on top of the tour's: the lift-off and the flare's float (the CG over the still water)
 const rows = [];
-const mk0 = C.makeSim;
-C.makeSim = function (d, w) { const s = mk0(d, w); const st0 = s.step; let n = 0;
+const mk0 = C.makeSim; let lastSim = null;
+C.makeSim = function (d, w) { const s = mk0(d, w); lastSim = s; const st0 = s.step; let n = 0;
   s.step = function (dt) { st0(dt); if ((n++ % 6) === 0) { const cg = s.cgPos(), o = s.out || {}, fl = s.hydro && s.hydro.floats ? s.hydro.floats : [];
     const wet = fl.some(f => (+f.wet || 0) > 0.01), lv = W.waterH(cg[0], cg[2]);
     rows.push([+(+s.t || 0).toFixed(2), +(+o.V || 0).toFixed(2), Number.isFinite(lv) ? +(cg[1] - lv).toFixed(2) : null, wet ? 1 : 0, +cg[0].toFixed(1), +cg[2].toFixed(1)]); } };
@@ -48,5 +50,6 @@ for (let i = 0; i < rows.length; i++) { const [t, V, h, wet, x, z] = rows[i];
   if (air && h !== null && h <= 3 && (i === 0 || rows[i - 1][2] > 3)) at3 = rows[i];
 }
 console.log('EVENTS', LAW, PLANE, ev.join(' | '));
+{ const D = lastSim && lastSim.damage ? lastSim.damage() : null; console.log('DAMAGE', LAW, PLANE, argv.includes('--gamecert') ? 'game cert' : 'no cert', D ? JSON.stringify({ breaks: D.breaks, yields: D.yields, worst: D.worst }).slice(0, 300) : 'n/a'); }
 console.log('TOUR', LAW, PLANE, R.done ? 'DONE' : 'NOT DONE', R.legs.length + ' legs, fuel ' + R.fuel + ' L, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s wall');
 if (opt('out', null)) fs.writeFileSync(opt('out'), JSON.stringify({ plane: PLANE, law: LAW, legs: R.legs, ev, rows }));
