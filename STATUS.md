@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T07:31:24Z (UTC)
+- updated: 2026-12-25T07:31:30Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullph-1b (* A0 REDS, with A0's go (25 Dec ~02:2xZ): right after reds-fullb2-1b; ref f1b796d93)
-- last progress: 2026-12-25T07:31:24Z reds-fullph-1b: DONE
+- running: none
+- last progress: 2026-12-25T07:31:30Z reds-fullph-1b finished
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the same 14 lines; out claude/ci-results-reds-fullph-1b) and its lone reruns -> gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
@@ -77,6 +77,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - pp2-ident-1 (A0 Integration for * Perf Lead; run by helper 6e; A 88761dc5a, B c4040323c, both built locally): DONE 17:4xZ. PHYS2 IDENT: ALL 8 SAME (exit 0). B: SNAPSAME, ROUNDTRIP, COMMITHYGIENE PASS; FRAMECOST FAIL (9), CONTACT FAIL (6 rows), FLIGHTQ FAIL (1), each with every row the same word for word on A, so the branch adds no red. ACCEPT SKIPPED-TIMING (_accept_check.js:213-216, hrtime, ok(ms < 50)). No gate killed. -> claude/ci-results-pp2-ident-1 @59b1996
 - reds-fullb2-1b: DONE reds-fullb2-1b on 3d854a84c: PASS 50 / FAIL 6 / NO VERDICT 0 / SKIPPED 4 of 60; red: MEDIA,NODUMMY,LINEUP,DMGSCAR,RADIALDIV,TOUR -> claude/ci-results-reds-fullb2-1b
 - reds-fullb2-1b (* A0 REDS, A0's priority; 3d854a84c, the 14 lines of fullb2/reds-fullb2-1b.txt): DONE 03:0xZ 25 Dec. REDS FULL B2 1b DONE: PASS 50 / FAIL 6 / NO VERDICT 0 of 60 (+4 skipped: SHEETWORKER, GARAGEBUGS browser; HYDRODYN, CLIMATE timing); DERIVED 5/46 PASS 5. Red: MEDIA, NODUMMY, LINEUP, DMGSCAR, RADIALDIV, TOUR. No kills, no reruns needed. -> claude/ci-results-reds-fullb2-1b @8db69c0
+- reds-fullph-1b: DONE reds-fullph-1b on f1b796d93: PASS 47 / FAIL 9 / NO VERDICT 0 / SKIPPED 4 of 60; red: ENGINEDIALS,MEDIA,NODUMMY,DMGINST,LINEUP,DMGSCAR,RADIALDIV,TOUR,ANGLEDLEG -> claude/ci-results-reds-fullph-1b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
