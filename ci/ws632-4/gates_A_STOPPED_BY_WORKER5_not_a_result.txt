@@ -1,0 +1,45 @@
+[run_gates] 0/5 jobs done · running PATCHWORKER 30 s, COMPSTEPS 30 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 60 s, COMPSTEPS 60 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 90 s, COMPSTEPS 90 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 120 s, COMPSTEPS 120 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 150 s, COMPSTEPS 150 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 180 s, COMPSTEPS 180 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 210 s, COMPSTEPS 210 s
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+  FAIL the inline child: exit null 
+GATE PATCHWORKER: FAIL
+(exit code 1)
+[run_gates] 1/5 jobs done · running COMPSTEPS 240 s, PREMCOOK 1 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 270 s, PREMCOOK 31 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 300 s, PREMCOOK 61 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 330 s, PREMCOOK 91 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 360 s, PREMCOOK 121 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 390 s, PREMCOOK 151 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 420 s, PREMCOOK 181 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 450 s, PREMCOOK 211 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 480 s, PREMCOOK 241 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 510 s, PREMCOOK 271 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 540 s, PREMCOOK 301 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 570 s, PREMCOOK 331 s
+=== COMPSTEPS ===
+GATE COMPSTEPS - build fe80822c7826; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+   pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e2f75b4512c0be4c, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 4f1e60d510fe5e2b, 3095x3920 48529600 782babf5679def1c)
+4. REPORT (node ms): inline, the one task 11692.8 ms | in steps: 572 steps, 9737 ms in all, the longest 318 ms (a site), 118 over 20 ms, 13 over 50 ms
+   by label (n, sum, longest): a site 153 / 2197 / 318 | the roads 1 / 317 / 317 | a station 6 / 1049 / 212 | the swap 1 / 160 / 160 | the shelves 1 / 129 / 129 | plots 186 / 1849 / 53 | a wood 209 / 3926 / 50 | the overlay 1 / 20 / 20 | the built links 7 / 54 / 17 | the renderer (make) 1 / 16 / 16 | the runways 1 / 11 / 11 | the records 1 / 6 / 6 | the parks 1 / 2 / 2 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0
+GATE COMPSTEPS: PASS
+[run_gates] 2/5 jobs done · running PREMCOOK 361 s, PREMISES 24 s
