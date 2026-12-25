@@ -1,4 +1,4 @@
-IN PROGRESS (8 of 11 lines done) - PASS 0 / FAIL 6 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+IN PROGRESS (9 of 11 lines done) - PASS 0 / FAIL 7 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -19,3 +19,11 @@ WINGFLEX         FAIL   | GATE WINGFLEX: FAIL (2)
 FLIGHTQ          FAIL   | GATE FLIGHTQ: FAIL (2)
     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
     FAIL   the user's Cub's row is what it was: 13.7 kt, full rudder holds 19.8 deg of sideslip at 74.91 km/h
+SKIS             FAIL   | GATE SKIS: FAIL (7)
+    FAIL builds/cub_2026-09-20_corrected.json: def 42135e78c100, sheet 4a6623c8ec08, 300 steps 7bef9d954411 (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+    FAIL builds/jodel_2026-09-20_corrected.json: def 828d60f7bb87, sheet ceb5cf3a7101, 300 steps 0b6b6a7ceb78 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+    FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 182b30dd73c7, sheet af9253455000, 300 steps e70e8b46e530 (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+    FAIL bugReports/cessnaFloatsWOrks.json: def eed91e6d20e1, sheet ab7ea62c7c86, 300 steps 86ad6b8fbe33 (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+    FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def bf078af93694, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+    FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def c2d0cadc032b, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+    FAIL builds/candidates/carbon_cub_ss.json: def cd3c1c9a681f, sheet 656708ea22a2, 300 steps c2b02330b303 (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
