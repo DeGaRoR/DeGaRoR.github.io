@@ -1,4 +1,4 @@
-PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 6/14 done)
+PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 7/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -46,7 +46,7 @@ ENGUNITS FAIL (GATE ENGUNITS: FAIL (3))
     FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 365 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
     FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
 PLAN PASS
-STRIPINC PENDING (not run yet)
+STRIPINC PASS
 BETA PENDING (not run yet)
 ROUNDTRIP PENDING (not run yet)
 TREESHEETS PENDING (not run yet)

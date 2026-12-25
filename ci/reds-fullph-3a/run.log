@@ -1318,3 +1318,18 @@ wall             923.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### line 6 exit 1
+##### line 7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+=== STRIPINC ===
+GATE STRIPINC - build 6f1d65116df2; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 6621 ms; the full repaint 34770 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 8305 ms; the full repaint 34729 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   347.7 s
+total            347.7 s
+
+BATTERY: PASS
+##### line 7 exit 0
