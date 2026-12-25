@@ -123,7 +123,7 @@ for (let i = 0; i < N; i++) {
   console.log('  ' + JSON.stringify(row));
   if (i === 0) { console.log('  nudge 0, the take-off, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl'); for (const w of win) { const tt = Number(w.split(' ')[0]); if (row.liftT == null || tt >= row.liftT - 6) console.log('   ' + w); } }
   if (FULL && (i === 0 || row.offStrip || row.offStripTour)) { console.log('  nudge ' + i + ', the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl'); for (const w of roll) console.log('   ' + w); }
-  if (FULL && (row.offStrip || row.marginCross < 0.5)) { console.log('  nudge ' + i + ', 0.1 s from the touch to the peak cross (' + row.latMaxT + ' s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr'); const t0 = row.td ? row.td.t : 0; for (const w of fine) { const tt = Number(w.split(' ')[0]); if (tt >= t0 - 0.2 && (row.latMaxT == null || tt <= row.latMaxT + 1)) console.log('   ' + w); } }
+  if (FULL && (process.env.TO_ROWS === '1' || row.offStrip || row.marginCross < 0.5)) { console.log('  nudge ' + i + ', 0.1 s from the touch to the peak cross (' + row.latMaxT + ' s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr'); const t0 = row.td ? row.td.t : 0; for (const w of fine) { const tt = Number(w.split(' ')[0]); if (tt >= t0 - 0.2 && (row.latMaxT == null || tt <= row.latMaxT + 1)) console.log('   ' + w); } }
 }
 const ok = rows.filter(r => typeof r.minClr === 'number' && isFinite(r.minClr)).map(r => r.minClr).sort((a, b) => a - b);
 const med = ok.length ? (ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2) : null;
