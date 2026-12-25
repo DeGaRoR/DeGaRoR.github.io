@@ -19607,7 +19607,6 @@
     if (edSeeded || !E || !E.applySpecSteps || !genSpec || !genSpec.cage || !Object.keys(genSpec.cage).length) { seedEditor(); return; }
     edSeeded = true;
     try {
-      if (E.armSeedCut) E.armSeedCut();   // LAB-WORKERS 4: its whole build leaves the detail layers to the slices (the seed step runs them)
       let g; try { garageFloodArm(slotOnStand() || ''); g = E.applySpecSteps(genSpec); } finally { garageFloodArm(null); }   // (G3358)
       yield* g;
     }
