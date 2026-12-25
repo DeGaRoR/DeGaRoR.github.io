@@ -1,0 +1,536 @@
+core gates 481   PASS 430   FAIL 50   NO VERDICT 1
+FAIL:
+  GATE CLOUDSOFT: FAIL   [core_F.txt]
+  GATE STOL: FAIL   [core_F.txt]
+  GATE TAKEOFF: FAIL   [core_F.txt]
+  GATE RADIALDIV: FAIL (2)   [core_F.txt]
+  GATE UNIFY: FAIL   [core_F.txt]
+  GATE LINEUP: FAIL (6)   [core_F.txt]
+  GATE TAILWHEEL: FAIL (1)   [core_F.txt]
+  GATE FLIGHTQ: FAIL (1)   [core_F.txt]
+  GATE ROUTE: FAIL   [core_F.txt]
+  GATE PHONETAP: FAIL (2)   [core_F.txt]
+  GATE TREECRASH: FAIL   [core_F.txt]
+  GATE DMGGEAR: FAIL   [rerun_F_batch_b00.txt]
+  GATE SKIS: FAIL (4)   [rerun_F_batch_b00.txt]
+  GATE DMGCLUSTERS: FAIL   [rerun_F_batch_b00.txt]
+  GATE DMGPAGEW: FAIL   [rerun_F_batch_b00.txt]
+  GATE DMGDAMP: FAIL (4)   [rerun_F_batch_b01.txt]
+  GATE DMGTYRE: FAIL (5)   [rerun_F_batch_b01.txt]
+  GATE DMGSCAR: FAIL (2 of 111)   [rerun_F_batch_b01.txt]
+  GATE DMGDETERMINISM: FAIL   [rerun_F_batch_b01.txt]
+  GATE PROGRAMS: FAIL (1)   [rerun_F_batch_b01.txt]
+  GATE FRAMECOST: FAIL (9)   [rerun_F_batch_b01.txt]
+  GATE ROUNDTRIP: FAIL (1)   [rerun_F_batch_b02.txt]
+  GATE PAVEXACT: FAIL   [rerun_F_batch_b02.txt]
+  GATE STRIPWORKER: FAIL   [rerun_F_batch_b02.txt]
+  GATE CARDS: FAIL   [rerun_F_batch_b02.txt]
+  GATE REALBAND: FAIL   [rerun_F_batch_b03.txt]
+  GATE CONTACT: FAIL   [rerun_F_batch_b03.txt]
+  GATE TERRAINMATCH: FAIL   [rerun_F_batch_b03.txt]
+  GATE MEDIA: FAIL   [rerun_F_batch_b03.txt]
+  GATE BETA: FAIL   [rerun_F_batch_b04.txt]
+  GATE DESIGNCHECK: FAIL   [rerun_F_batch_b06.txt]
+  GATE PROPCLEAR: FAIL   [rerun_F_batch_b06.txt]
+  GATE ENGINEDIALS: FAIL (1)   [rerun_F_batch_b06.txt]
+  GATE BENCHTIME: FAIL   [rerun_F_batch_b06.txt]
+  GATE ENGUNITS: FAIL (3)   [rerun_F_batch_b07.txt]
+  GATE FLOWNBAKE: FAIL   [rerun_F_batch_b09.txt]
+  GATE SNOWMUDFX: FAIL (2)   [rerun_F_batch_b09.txt]
+  GATE WATERDAMP: FAIL (1)   [rerun_F_batch_b10.txt]
+  GATE NOCONES: FAIL   [rerun_F_batch_b10.txt]
+  GATE TREESHEETS: FAIL   [rerun_F_batch_b10.txt]
+  GATE IMPSHARE: FAIL   [rerun_F_batch_b10.txt]
+  GATE POD: FAIL   [rerun_F_batch_b11.txt]
+  GATE CERTGATES: FAIL (1)   [rerun_F_batch_b11.txt]
+  GATE FREIGHT: FAIL (1 of 2570)   [rerun_F_batch_b12.txt]
+  GATE NODUMMY: FAIL   [rerun_F_batch_b12.txt]
+  GATE ENERGYBASE: FAIL   [rerun_F_batch_b12.txt]
+  GATE TANKTAIL: FAIL   [rerun_F_batch_b12.txt]
+  GATE WINGFLEX: FAIL (2)   [rerun_F_batch_b13.txt]
+  GATE ENGCONFIG: FAIL   [rerun_F_batch_b13.txt]
+  GATE LAZY: FAIL (1)   [rerun_F_batch_b13.txt]
+NO VERDICT:
+  SIZING   [rerun_F_SIZING.txt]
+PER-GATE SOURCE:
+  COVERIDLE              core_F.txt                   PASS
+  NIGHTVISIBILITY        core_F.txt                   PASS
+  NIGHTEXPOSURE          core_F.txt                   PASS
+  INTROSCENE             core_F.txt                   PASS
+  INTROSTATE             core_F.txt                   PASS
+  PACKINPUTS             core_F.txt                   PASS
+  HULLWARM               core_F.txt                   PASS
+  COOKWAIT               core_F.txt                   PASS
+  FLIGHTEVIDENCE         core_F.txt                   PASS
+  WINDRASTER             core_F.txt                   PASS
+  SCENEDETAIL            core_F.txt                   PASS
+  GROUNDQUERY            core_F.txt                   PASS
+  PLOTQUERY              core_F.txt                   PASS
+  PATCHBOUNDS            core_F.txt                   PASS
+  PACECADENCE            core_F.txt                   PASS
+  EVENWAIT               core_F.txt                   PASS
+  STEADY20               core_F.txt                   PASS
+  SCENERYLIGHTS          core_F.txt                   PASS
+  AA                     core_F.txt                   PASS
+  POSTFX                 core_F.txt                   PASS
+  INPUT                  core_F.txt                   PASS
+  ATMOS                  core_F.txt                   PASS
+  HYPOT                  core_F.txt                   PASS
+  BEAMSIMD               core_F.txt                   PASS
+  SUBSTEP                core_F.txt                   PASS
+  PACE                   core_F.txt                   PASS
+  FLIGHTREC              core_F.txt                   PASS
+  AUDIO                  core_F.txt                   PASS
+  BOOMBOX                core_F.txt                   PASS
+  MIXLEAD                core_F.txt                   PASS
+  DAY                    core_F.txt                   PASS
+  CLOCK                  core_F.txt                   PASS
+  CLOCKBAKE              core_F.txt                   PASS
+  CLIMATE                core_F.txt                   PASS
+  WEATHERPLAN            core_F.txt                   PASS
+  WXMENU                 core_F.txt                   PASS
+  SOILWET                core_F.txt                   PASS
+  FOG                    core_F.txt                   PASS
+  ATMO                   core_F.txt                   PASS
+  FMIST                  core_F.txt                   PASS
+  CLOUD                  core_F.txt                   PASS
+  CLOUDSOFT              core_F.txt                   FAIL
+  CLOUDGHOST             core_F.txt                   PASS
+  FARSLOTS               core_F.txt                   PASS
+  RAIN                   core_F.txt                   PASS
+  SWAY                   core_F.txt                   PASS
+  GE                     core_F.txt                   PASS
+  FLAPS                  core_F.txt                   PASS
+  STOL                   core_F.txt                   FAIL
+  STRESS                 core_F.txt                   PASS
+  FLIGHTSCRIPT           core_F.txt                   PASS
+  GEN                    core_F.txt                   PASS
+  PILOT                  core_F.txt                   PASS
+  PILOTCANFLY            core_F.txt                   PASS
+  NAV                    core_F.txt                   PASS
+  STRIPSURF              core_F.txt                   PASS
+  SOFTGROUND             core_F.txt                   PASS
+  TAKEOFF                core_F.txt                   FAIL
+  RADIALDIV              core_F.txt                   FAIL (2)
+  PILOTACT               core_F.txt                   PASS
+  TAXICLEAR              core_F.txt                   PASS
+  ALTIPORT               core_F.txt                   PASS
+  GLIDE                  core_F.txt                   PASS
+  UNIFY                  core_F.txt                   FAIL
+  PLAN                   core_F.txt                   PASS
+  LINEUP                 core_F.txt                   FAIL (6)
+  SLOPE                  core_F.txt                   PASS
+  SPAWNSEAT              core_F.txt                   PASS
+  SIMWORKER-START        core_F.txt                   PASS
+  ONEWAYLAND             core_F.txt                   PASS
+  TAILWHEEL              core_F.txt                   FAIL (1)
+  LEAVES                 core_F.txt                   PASS
+  MONOWHEEL              core_F.txt                   PASS
+  HUB                    core_F.txt                   PASS
+  NACELLE                core_F.txt                   PASS
+  LIGHTWING              core_F.txt                   PASS
+  RODROW                 core_F.txt                   PASS
+  ULTRALIGHT             core_F.txt                   PASS
+  ENGINELESS             core_F.txt                   PASS
+  WATERTANK              core_F.txt                   PASS
+  FLIGHTQ                core_F.txt                   FAIL (1)
+  SAILPLANE              core_F.txt                   PASS
+  SIZECORE               core_F.txt                   PASS
+  SIZING                 rerun_F_SIZING.txt           NO VERDICT
+  PROFILE                core_F.txt                   PASS
+  DESTTO                 core_F.txt                   PASS
+  FINALCLEAR             core_F.txt                   PASS
+  ROUTE                  core_F.txt                   FAIL
+  VEHICLE                core_F.txt                   PASS
+  DRIVE-TRIP             core_F.txt                   PASS
+  DRIVETRAFFIC           core_F.txt                   PASS
+  TOW                    core_F.txt                   PASS
+  TRAILER                core_F.txt                   PASS
+  STABILATOR             core_F.txt                   PASS
+  WINCH                  core_F.txt                   PASS
+  DEFAULT                core_F.txt                   PASS
+  HONEST                 core_F.txt                   PASS
+  WEIGHT                 core_F.txt                   PASS
+  DRAG                   core_F.txt                   PASS
+  BIPLANE                core_F.txt                   PASS
+  MASS                   core_F.txt                   PASS
+  TREE                   core_F.txt                   PASS
+  SKIN                   core_F.txt                   PASS
+  UISMOKE                core_F.txt                   PASS
+  UISMOKE-PHONE          core_F.txt                   PASS
+  UISMOKE-PHONEFLY       core_F.txt                   PASS
+  CTXRESTORE             core_F.txt                   PASS
+  GLLOSS                 core_F.txt                   PASS
+  PHONEFX                core_F.txt                   PASS
+  PHONEBENCH             core_F.txt                   PASS
+  PHONETRIP              core_F.txt                   PASS
+  PHONELAND              core_F.txt                   PASS
+  PHONETAP               core_F.txt                   FAIL (2)
+  HBPHONE                core_F.txt                   PASS
+  TESTFIELD              core_F.txt                   PASS
+  LABEND                 core_F.txt                   PASS
+  BOOT                   core_F.txt                   PASS
+  MAPBAKE                core_F.txt                   PASS
+  HWCOV                  core_F.txt                   PASS
+  WORLDRENDER            core_F.txt                   PASS
+  PROPS                  core_F.txt                   PASS
+  LOADS                  core_F.txt                   PASS
+  TOTEM                  core_F.txt                   PASS
+  SCENERY                core_F.txt                   PASS
+  CARS                   core_F.txt                   PASS
+  NAVAID                 core_F.txt                   PASS
+  ASSETBUDGET            core_F.txt                   PASS
+  ANIMALS                core_F.txt                   PASS
+  ANIMOTION              core_F.txt                   PASS
+  CHARS                  core_F.txt                   PASS
+  CABIN                  core_F.txt                   PASS
+  SEATS                  core_F.txt                   PASS
+  TREES                  core_F.txt                   PASS
+  TREEHIT                core_F.txt                   PASS
+  TREECRASH              core_F.txt                   FAIL
+  DMGMEMBERS             rerun_F_batch_b00.txt        PASS
+  DMGCERT                rerun_F_batch_b00.txt        PASS
+  DMGGEAR                rerun_F_batch_b00.txt        FAIL
+  GEARFALL               rerun_F_batch_b00.txt        PASS
+  WILGAGEAR              rerun_F_batch_b00.txt        PASS
+  SKIS                   rerun_F_batch_b00.txt        FAIL (4)
+  DMGCERTCOST            rerun_F_batch_b00.txt        PASS
+  WORKSHOP               rerun_F_batch_b00.txt        PASS
+  EXPERIENCE             rerun_F_batch_b00.txt        PASS
+  CERTPACE               rerun_F_batch_b00.txt        PASS
+  DMGWIND                rerun_F_batch_b00.txt        PASS
+  DMGNOSE                rerun_F_batch_b00.txt        PASS
+  DMGFALL                rerun_F_batch_b00.txt        PASS
+  DMGCLUSTERS            rerun_F_batch_b00.txt        FAIL
+  DMGINST                rerun_F_batch_b00.txt        PASS
+  DMGFPS                 rerun_F_batch_b00.txt        PASS
+  DMGINTEGRITY           rerun_F_batch_b00.txt        PASS
+  DMGSKIN                rerun_F_batch_b00.txt        PASS
+  DMGSETTLE              rerun_F_batch_b00.txt        PASS
+  DMGDRIVE               rerun_F_batch_b00.txt        PASS
+  DMGNOSEOVER            rerun_F_batch_b00.txt        PASS
+  DMGSKINGPU             rerun_F_batch_b00.txt        PASS
+  DMGPAGEW               rerun_F_batch_b00.txt        FAIL
+  DMGWRECK               rerun_F_batch_b00.txt        PASS
+  DMGWALL                rerun_F_batch_b01.txt        PASS
+  DMGLOOK                rerun_F_batch_b01.txt        PASS
+  DMGHEAL                rerun_F_batch_b01.txt        PASS
+  DMGDAMP                rerun_F_batch_b01.txt        FAIL (4)
+  DMGTYRE                rerun_F_batch_b01.txt        FAIL (5)
+  DMGFABRIC              rerun_F_batch_b01.txt        PASS
+  DMGCOMPOSITE           rerun_F_batch_b01.txt        PASS
+  DMGSCAR                rerun_F_batch_b01.txt        FAIL (2 of 111)
+  DMGGLASS               rerun_F_batch_b01.txt        PASS
+  DMGOCCUPANT            rerun_F_batch_b01.txt        PASS
+  DMGDETERMINISM         rerun_F_batch_b01.txt        FAIL
+  DMGSCUFF               rerun_F_batch_b01.txt        PASS
+  GFX                    rerun_F_batch_b01.txt        PASS
+  BACKGUARD              rerun_F_batch_b01.txt        PASS
+  PROGRAMS               rerun_F_batch_b01.txt        FAIL (1)
+  CUTFOLD                rerun_F_batch_b01.txt        PASS
+  COVER                  rerun_F_batch_b01.txt        PASS
+  COVERGROW              rerun_F_batch_b01.txt        PASS
+  COVERBLOCKS            rerun_F_batch_b01.txt        PASS
+  WORLDRAIL              rerun_F_batch_b01.txt        PASS
+  TREEPACKJS             rerun_F_batch_b01.txt        PASS
+  GRASSSIDES             rerun_F_batch_b01.txt        PASS
+  GREENGRASS             rerun_F_batch_b01.txt        PASS
+  LAWN                   rerun_F_batch_b01.txt        PASS
+  FRAMECOST              rerun_F_batch_b01.txt        FAIL (9)
+  CABINFAR               rerun_F_batch_b02.txt        PASS
+  GAUGECULL              rerun_F_batch_b02.txt        PASS
+  ROUNDTRIP              rerun_F_batch_b02.txt        FAIL (1)
+  HOUSEWORKER            rerun_F_batch_b02.txt        PASS
+  PAVEXACT               rerun_F_batch_b02.txt        FAIL
+  STRIPWORKER            rerun_F_batch_b02.txt        FAIL
+  ROADLOD                rerun_F_batch_b02.txt        PASS
+  MATONCE                rerun_F_batch_b02.txt        PASS
+  SMALLFAR               rerun_F_batch_b02.txt        PASS
+  STRIPINC               rerun_F_STRIPINC.txt         PASS
+  PATCHWORKER            rerun_F_batch_b02.txt        PASS
+  COMPSTEPS              rerun_F_batch_b02.txt        PASS
+  GARAGEFIRST            rerun_F_batch_b02.txt        PASS
+  FETCHQUIET             rerun_F_batch_b02.txt        PASS
+  FLYTANK                rerun_F_batch_b02.txt        PASS
+  FLYPOSE                rerun_F_batch_b02.txt        PASS
+  STAND                  rerun_F_batch_b02.txt        PASS
+  ROLLANIM               rerun_F_batch_b02.txt        PASS
+  ROLLSND                rerun_F_batch_b02.txt        PASS
+  PWA                    rerun_F_batch_b02.txt        PASS
+  WINGSMITH              rerun_F_batch_b02.txt        PASS
+  UPDATE                 rerun_F_batch_b02.txt        PASS
+  UILAYER                rerun_F_batch_b02.txt        PASS
+  CARDS                  rerun_F_batch_b02.txt        FAIL
+  PLANETHUMB             rerun_F_batch_b02.txt        PASS
+  PLANELISTS             rerun_F_batch_b03.txt        PASS
+  BOATLAB                rerun_F_batch_b03.txt        PASS
+  REALREFS               rerun_F_batch_b03.txt        PASS
+  REALBAND               rerun_F_batch_b03.txt        FAIL
+  CARDDRAG               rerun_F_batch_b03.txt        PASS
+  FADES                  rerun_F_batch_b03.txt        PASS
+  CONTACT                rerun_F_batch_b03.txt        FAIL
+  TERRAINMATCH           rerun_F_batch_b03.txt        FAIL
+  SHADOWSKY              rerun_F_batch_b03.txt        PASS
+  LOOKS                  rerun_F_batch_b03.txt        PASS
+  RWYKIT                 rerun_F_batch_b03.txt        PASS
+  RWYLIGHTS              rerun_F_batch_b03.txt        PASS
+  LAKEBED                rerun_F_batch_b03.txt        PASS
+  MEDIA                  rerun_F_batch_b03.txt        FAIL
+  ASSETS                 rerun_F_batch_b03.txt        PASS
+  MATLIB                 rerun_F_batch_b03.txt        PASS
+  GEO                    rerun_F_batch_b03.txt        PASS
+  SPLAT                  rerun_F_batch_b03.txt        PASS
+  GROUNDLIB              rerun_F_batch_b03.txt        PASS
+  KTX2                   rerun_F_batch_b03.txt        PASS
+  BUILD                  rerun_F_batch_b03.txt        PASS
+  SKINMAT                rerun_F_batch_b03.txt        PASS
+  TAILSKIN               rerun_F_batch_b03.txt        PASS
+  LIVERYREACH            rerun_F_batch_b03.txt        PASS
+  LIVERY                 rerun_F_batch_b03.txt        PASS
+  LIVERYFRAME            rerun_F_batch_b04.txt        PASS
+  STICKERFIT             rerun_F_batch_b04.txt        PASS
+  LIVERYSET              rerun_F_batch_b04.txt        PASS
+  LIVERYTEXT             rerun_F_batch_b04.txt        PASS
+  LIVERYSTICKERS         rerun_F_batch_b04.txt        PASS
+  LIVERYSTROKE           rerun_F_batch_b04.txt        PASS
+  LIVERY10               rerun_F_batch_b04.txt        PASS
+  WEATHER                rerun_F_batch_b04.txt        PASS
+  SURF                   rerun_F_batch_b04.txt        PASS
+  LIGHT                  rerun_F_batch_b04.txt        PASS
+  CABINLAMP              rerun_F_batch_b04.txt        PASS
+  EDBUGS                 rerun_F_batch_b04.txt        PASS
+  GARAGEBUGS             rerun_F_batch_b04.txt        PASS
+  GARAGEBUGS-PAGE        rerun_F_batch_b04.txt        PASS
+  BETA                   rerun_F_batch_b04.txt        FAIL
+  HISTORY                rerun_F_batch_b04.txt        PASS
+  PRECISE                rerun_F_batch_b04.txt        PASS
+  BUGPILL                rerun_F_batch_b04.txt        PASS
+  GARAGETAPS             rerun_F_batch_b04.txt        PASS
+  REFLOCK                rerun_F_batch_b04.txt        PASS
+  FIT                    rerun_F_batch_b04.txt        PASS
+  HANDLE                 rerun_F_batch_b04.txt        PASS
+  PILLAR                 rerun_F_batch_b04.txt        PASS
+  FITMANUAL              rerun_F_batch_b04.txt        PASS
+  RAYINDEX               rerun_F_batch_b04.txt        PASS
+  INSTANT                rerun_F_INSTANT.txt          PASS
+  DERIVED                rerun_F_batch_b05.txt        PASS
+  PANELGEAR              rerun_F_batch_b05.txt        PASS
+  COCKPITCTL             rerun_F_batch_b05.txt        PASS
+  SHEDSHADOW             rerun_F_batch_b05.txt        PASS
+  ROOMMERGE              rerun_F_batch_b05.txt        PASS
+  HANGARVIEW             rerun_F_batch_b05.txt        PASS
+  GARAGEVIEW             rerun_F_batch_b05.txt        PASS
+  HINGE                  rerun_F_batch_b05.txt        PASS
+  CLIP                   rerun_F_batch_b05.txt        PASS
+  WINGSPLIT              rerun_F_batch_b05.txt        PASS
+  CAGEFIT                rerun_F_batch_b05.txt        PASS
+  FRAMES                 rerun_F_batch_b05.txt        PASS
+  KNIFE                  rerun_F_batch_b05.txt        PASS
+  INTERIORCUT            rerun_F_batch_b05.txt        PASS
+  BUGBATCH               rerun_F_batch_b05.txt        PASS
+  HANDBOOK               rerun_F_batch_b05.txt        PASS
+  DRAFTING               rerun_F_batch_b05.txt        PASS
+  QSPARITY               rerun_F_batch_b05.txt        PASS
+  QSCUT                  rerun_F_batch_b05.txt        PASS
+  WORKBENCH              rerun_F_batch_b05.txt        PASS
+  COMMITHYGIENE          rerun_F_batch_b05.txt        PASS
+  QUADWIN                rerun_F_batch_b05.txt        PASS
+  FIN                    rerun_F_batch_b05.txt        PASS
+  COWL                   rerun_F_batch_b05.txt        PASS
+  NACLAG                 rerun_F_batch_b06.txt        PASS
+  ENGMESH                rerun_F_batch_b06.txt        PASS
+  JOIN                   rerun_F_batch_b06.txt        PASS
+  GEOPARITY              rerun_F_batch_b06.txt        PASS
+  WINGROWS               rerun_F_batch_b06.txt        PASS
+  TIPROW                 rerun_F_batch_b06.txt        PASS
+  DESIGNCHECK            rerun_F_batch_b06.txt        FAIL
+  PROPCLEAR              rerun_F_batch_b06.txt        FAIL
+  SPECFIX                rerun_F_batch_b06.txt        PASS
+  JOINPARITY             rerun_F_batch_b06.txt        PASS
+  CREWLOAD               rerun_F_batch_b06.txt        PASS
+  CREWSEATS              rerun_F_batch_b06.txt        PASS
+  CREWSYM                rerun_F_batch_b06.txt        PASS
+  ENGINE                 rerun_F_batch_b06.txt        PASS
+  ENGID                  rerun_F_batch_b06.txt        PASS
+  ENGINEDIALS            rerun_F_batch_b06.txt        FAIL (1)
+  STARTER                rerun_F_batch_b06.txt        PASS
+  FLOATKIT               rerun_F_batch_b06.txt        PASS
+  SAVE                   rerun_F_batch_b06.txt        PASS
+  CARDCORPUS             rerun_F_batch_b06.txt        PASS
+  CARDFUTURE             rerun_F_batch_b06.txt        PASS
+  CARDFUZZ               rerun_F_batch_b06.txt        PASS
+  CARDNAME               rerun_F_batch_b06.txt        PASS
+  BENCH                  rerun_F_batch_b06.txt        PASS
+  BENCHTIME              rerun_F_batch_b06.txt        FAIL
+  BENCHREPORT            rerun_F_batch_b07.txt        PASS
+  CGBAND                 rerun_F_batch_b07.txt        PASS
+  AIDS                   rerun_F_batch_b07.txt        PASS
+  COOL                   rerun_F_batch_b07.txt        PASS
+  SIMWORKER              rerun_F_batch_b07.txt        PASS
+  SHEETWORKER            rerun_F_batch_b07.txt        PASS
+  POSEBACK               rerun_F_batch_b07.txt        PASS
+  APHONEST               rerun_F_batch_b07.txt        PASS
+  WS087                  rerun_F_batch_b07.txt        PASS
+  WS109                  rerun_F_batch_b07.txt        PASS
+  GEAR                   rerun_F_batch_b07.txt        PASS
+  BRAKEDRAW              rerun_F_batch_b07.txt        PASS
+  RETRACT                rerun_F_batch_b07.txt        PASS
+  HOUSE                  rerun_F_batch_b07.txt        PASS
+  LODS                   rerun_F_batch_b07.txt        PASS
+  VILLAGE                rerun_F_batch_b07.txt        PASS
+  BAY                    rerun_F_batch_b07.txt        PASS
+  BEACON                 rerun_F_batch_b07.txt        PASS
+  PARTS                  rerun_F_batch_b07.txt        PASS
+  ENGUNITS               rerun_F_batch_b07.txt        FAIL (3)
+  MOUNTMATCH             rerun_F_batch_b07.txt        PASS
+  ENGN                   rerun_F_batch_b07.txt        PASS
+  SHOULDER               rerun_F_batch_b07.txt        PASS
+  DESIGN                 rerun_F_batch_b07.txt        PASS
+  SPITFIX                rerun_F_batch_b07.txt        PASS
+  NEWPLANE               rerun_F_batch_b08.txt        PASS
+  FLEET                  rerun_F_batch_b08.txt        PASS
+  STARTCHOOSER           rerun_F_batch_b08.txt        PASS
+  VIEW                   rerun_F_batch_b08.txt        PASS
+  STRUT                  rerun_F_batch_b08.txt        PASS
+  STRUTOPT               rerun_F_batch_b08.txt        PASS
+  WIRES                  rerun_F_batch_b08.txt        PASS
+  PROPFIT                rerun_F_batch_b08.txt        PASS
+  IDLEPROP               rerun_F_batch_b08.txt        PASS
+  DRAGROWS               rerun_F_batch_b08.txt        PASS
+  REF                    rerun_F_batch_b08.txt        PASS
+  BLUEPRINT              rerun_F_batch_b08.txt        PASS
+  REFBLOCK               rerun_F_batch_b08.txt        PASS
+  SITE                   rerun_F_batch_b08.txt        PASS
+  HONESTY                rerun_F_batch_b08.txt        PASS
+  PREMISES               rerun_F_batch_b08.txt        PASS
+  BLDLIGHT               rerun_F_batch_b08.txt        PASS
+  PARKING                rerun_F_batch_b08.txt        PASS
+  FENCES                 rerun_F_batch_b08.txt        PASS
+  ROCKS                  rerun_F_batch_b08.txt        PASS
+  WATERRAMP              rerun_F_batch_b08.txt        PASS
+  PIERS                  rerun_F_batch_b08.txt        PASS
+  SCENERYED              rerun_F_batch_b08.txt        PASS
+  PATCHFAR               rerun_F_batch_b08.txt        PASS
+  GROUNDBOX              rerun_F_batch_b08.txt        PASS
+  PREMRASTER             rerun_F_batch_b09.txt        PASS
+  PREMCOOK               rerun_F_batch_b09.txt        PASS
+  COOKRETRY              rerun_F_batch_b09.txt        PASS
+  TARR                   rerun_F_batch_b09.txt        PASS
+  BC7                    rerun_F_batch_b09.txt        PASS
+  TOWNKIT                rerun_F_batch_b09.txt        PASS
+  KITHOST                rerun_F_batch_b09.txt        PASS
+  CITYHOST               rerun_F_batch_b09.txt        PASS
+  METKIT                 rerun_F_batch_b09.txt        PASS
+  CITYCOOK               rerun_F_batch_b09.txt        PASS
+  PARKED                 rerun_F_PARKED.txt           PASS
+  FLOWNBAKE              rerun_F_batch_b09.txt        FAIL
+  OBSTACLE               rerun_F_batch_b09.txt        PASS
+  HITBOX                 rerun_F_batch_b09.txt        PASS
+  HYDRODYN               rerun_F_batch_b09.txt        PASS
+  WATER                  rerun_F_batch_b09.txt        PASS
+  DRYHULL                rerun_F_batch_b09.txt        PASS
+  DUST                   rerun_F_batch_b09.txt        PASS
+  SNOWMUDFX              rerun_F_batch_b09.txt        FAIL (2)
+  SINKVIS                rerun_F_batch_b09.txt        PASS
+  MUDCOAT                rerun_F_batch_b09.txt        PASS
+  DEPOSITCOST            rerun_F_batch_b09.txt        PASS
+  MIRROWN                rerun_F_batch_b09.txt        PASS
+  HULLOVER               rerun_F_batch_b09.txt        PASS
+  MUDDEPOSIT             rerun_F_batch_b09.txt        PASS
+  GFXLOOK                rerun_F_batch_b10.txt        PASS
+  WHEELSIZE              rerun_F_batch_b10.txt        PASS
+  ROUGHWHEEL             rerun_F_batch_b10.txt        PASS
+  MUDLADDER              rerun_F_batch_b10.txt        PASS
+  WATERDAMP              rerun_F_batch_b10.txt        FAIL (1)
+  WETFX                  rerun_F_batch_b10.txt        PASS
+  PAVEMENT               rerun_F_batch_b10.txt        PASS
+  MICRO                  rerun_F_batch_b10.txt        PASS
+  AFB0220                rerun_F_batch_b10.txt        PASS
+  RWYTREES               rerun_F_batch_b10.txt        PASS
+  COVERBOOT              rerun_F_batch_b10.txt        PASS
+  ROCKMAP                rerun_F_batch_b10.txt        PASS
+  TREEWALK               rerun_F_batch_b10.txt        PASS
+  ROCKDARK               rerun_F_batch_b10.txt        PASS
+  IMPHOLD                rerun_F_batch_b10.txt        PASS
+  NOCONES                rerun_F_batch_b10.txt        FAIL
+  TREESHEETS             rerun_F_batch_b10.txt        FAIL
+  IMPSHARE               rerun_F_batch_b10.txt        FAIL
+  LIFE                   rerun_F_batch_b10.txt        PASS
+  FLOATS                 rerun_F_batch_b10.txt        PASS
+  WIPLINE                rerun_F_batch_b10.txt        PASS
+  HULL                   rerun_F_batch_b10.txt        PASS
+  FLOATSCLASSIC          rerun_F_batch_b10.txt        PASS
+  ANGLEDLEG              rerun_F_batch_b10.txt        PASS
+  PETRELTRIM             rerun_F_batch_b10.txt        PASS
+  FLOATLETTERS           rerun_F_batch_b11.txt        PASS
+  PLANEFICHE             rerun_F_batch_b11.txt        PASS
+  WINGSTRUCT             rerun_F_batch_b11.txt        PASS
+  PLAYER                 rerun_F_batch_b11.txt        PASS
+  GAMEPREM               rerun_F_batch_b11.txt        PASS
+  WS156                  rerun_F_batch_b11.txt        PASS
+  STORAGE                rerun_F_batch_b11.txt        PASS
+  STOREDRAW              rerun_F_batch_b11.txt        PASS
+  ACCEPT                 rerun_F_batch_b11.txt        PASS
+  POD                    rerun_F_batch_b11.txt        FAIL
+  PODEDITOR              rerun_F_batch_b11.txt        PASS
+  DMGPOD                 rerun_F_batch_b11.txt        PASS
+  CONTRACTS              rerun_F_batch_b11.txt        PASS
+  MISSIONS               rerun_F_batch_b11.txt        PASS
+  PERFBENCH              rerun_F_batch_b11.txt        PASS
+  PROJECTS               rerun_F_batch_b11.txt        PASS
+  STORYPACK              rerun_F_batch_b11.txt        PASS
+  TUTORWALK              rerun_F_batch_b11.txt        PASS
+  MISSIONPROPS           rerun_F_batch_b11.txt        PASS
+  MISSIONLIVE            rerun_F_batch_b11.txt        PASS
+  STAGES                 rerun_F_batch_b11.txt        PASS
+  STORY                  rerun_F_batch_b11.txt        PASS
+  TUTORLOCK              rerun_F_batch_b11.txt        PASS
+  CANDIDATES             rerun_F_batch_b11.txt        PASS
+  CERTGATES              rerun_F_batch_b11.txt        FAIL (1)
+  NAMES                  rerun_F_batch_b12.txt        PASS
+  ROUTES                 rerun_F_batch_b12.txt        PASS
+  TECH                   rerun_F_batch_b12.txt        PASS
+  ECON                   rerun_F_batch_b12.txt        PASS
+  PRICE                  rerun_F_batch_b12.txt        PASS
+  WEARTAB                rerun_F_batch_b12.txt        PASS
+  WEARPRICE              rerun_F_batch_b12.txt        PASS
+  PROCURE                rerun_F_batch_b12.txt        PASS
+  SNAPSHOTS              rerun_F_batch_b12.txt        PASS
+  FREIGHT                rerun_F_batch_b12.txt        FAIL (1 of 2570)
+  PILOTS                 rerun_F_batch_b12.txt        PASS
+  NODUMMY                rerun_F_batch_b12.txt        FAIL
+  HANGAR                 rerun_F_batch_b12.txt        PASS
+  DERELICT               rerun_F_batch_b12.txt        PASS
+  ENERGYBASE             rerun_F_batch_b12.txt        FAIL
+  ENERGY                 rerun_F_batch_b12.txt        PASS
+  TANKTAIL               rerun_F_batch_b12.txt        FAIL
+  TANKMOUNT              rerun_F_batch_b12.txt        PASS
+  TANKBAYS               rerun_F_batch_b12.txt        PASS
+  RPM                    rerun_F_batch_b12.txt        PASS
+  ENGTORQUE              rerun_F_batch_b12.txt        PASS
+  HEADING                rerun_F_batch_b12.txt        PASS
+  PANEL                  rerun_F_batch_b12.txt        PASS
+  DASH                   rerun_F_batch_b12.txt        PASS
+  ELEC                   rerun_F_batch_b12.txt        PASS
+  GPSFACE                rerun_F_batch_b13.txt        PASS
+  PANELRULES             rerun_F_batch_b13.txt        PASS
+  WORLD                  rerun_F_batch_b13.txt        PASS
+  HYDRO                  rerun_F_batch_b13.txt        PASS
+  BIOME                  rerun_F_batch_b13.txt        PASS
+  SETTLE                 rerun_F_batch_b13.txt        PASS
+  AERO                   rerun_F_batch_b13.txt        PASS
+  PAGERIG                rerun_F_batch_b13.txt        PASS
+  FLEX                   rerun_F_batch_b13.txt        PASS
+  LOAD                   rerun_F_batch_b13.txt        PASS
+  WINGFLEX               rerun_F_batch_b13.txt        FAIL (2)
+  LINKFLEX               rerun_F_batch_b13.txt        PASS
+  MOUNT                  rerun_F_batch_b13.txt        PASS
+  ENGCONFIG              rerun_F_batch_b13.txt        FAIL
+  ENGDRAWN               rerun_F_batch_b13.txt        PASS
+  AUDIOENG               rerun_F_batch_b13.txt        PASS
+  OBSTFRAME              rerun_F_batch_b13.txt        PASS
+  SCENES                 rerun_F_batch_b13.txt        PASS
+  STRIPGROUND            rerun_F_batch_b13.txt        PASS
+  GENPAIRS               rerun_F_batch_b13.txt        PASS
+  BUILT                  rerun_F_batch_b13.txt        PASS
+  LAZY                   rerun_F_batch_b13.txt        FAIL (1)

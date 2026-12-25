@@ -21,10 +21,121 @@ THE RERUN (WORKER-4 agreed): ONE run of the 347 gates with no GATE line (names i
   (GATES_CORE=1 is exported because --only alone would leave it unset; run_gates.js sets it itself in the core tier, so the gates scope as in the core run.)
   A gate the rerun loses (kill/cut) gets one more run alone, --jobs=1, uncapped, into rerun_F_<GATE>.txt; still nothing = NO VERDICT.
 So F's verdicts come from TWO runs (core_F.txt for 134 gates, rerun_F_rest.txt for the rest), where M's come from one.
+SECOND REBOOT: the machine rebooted again at ~09:16Z (uptime 0 at 09:16:31Z) and killed rerun_F_rest at "223/373 jobs done · running CONTACT 209 s, HINGE 19 s". The runner holds verdicts in memory and prints them in list order, so the cut log has 0 GATE lines. It was pushed as cut at d078a3efa and gives no verdicts.
+THE BATCHES (WORKER-4 approved): the same 347 gates in 14 batches of 25 (b13: 22) in list order (batch lists = split -l 25 of rerun_F_rest_gates.txt), each into rerun_F_batch_bNN.txt and pushed when it ended:
+  GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<the batch> > ../ci/deform-sz2core/rerun_F_batch_bNN.txt 2>&1
+RUNS ALONE (one each, uncapped copy, --jobs=1) for the 4 gates the batches left without a GATE line:
+  SIZING   (b00: its section ends "SIZING FAIL 20", no GATE line)   -> rerun_F_SIZING.txt: again "SIZING FAIL 20", runner row "SIZING    FAIL     0.2 s", no "GATE SIZING:" line = NO VERDICT
+  STRIPINC (b02: "(exit code null)" after 315.8 s, killed)          -> rerun_F_STRIPINC.txt: "GATE STRIPINC: PASS"
+  INSTANT  (b05: "(exit code null)" after 708.3 s, killed)          -> rerun_F_INSTANT.txt: "GATE INSTANT: PASS"
+  PARKED   (b09: "(exit code null)" after 536.6 s, killed)          -> rerun_F_PARKED.txt: "GATE PARKED: PASS"
+  GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<GATE> > ../ci/deform-sz2core/rerun_F_<GATE>.txt 2>&1
+WHERE F's VERDICTS COME FROM: 134 gates from core_F.txt; 343 from the batch logs; STRIPINC, INSTANT, PARKED from their runs alone; SIZING NO VERDICT. So they come from several runs, where M's come from one. Every gate's source and line is in tally_F.txt (from a script matching "^GATE <ID>: (PASS|FAIL)" in each file; the runner's own summary rows were not used).
+OOM kills after the 09:16Z boot (dmesg, cgroup; the kernel log from 05:36Z to 09:16Z was lost to the second reboot):
+  [11160.088370] Memory cgroup out of memory: Killed process 28531 (node) total-vm:72745652kB, anon-rss:8116728kB, file-rss:36812kB, shmem-rss:0kB, UID:0 pgtables:61652kB oom_score_adj:0
+  [12281.104877] Memory cgroup out of memory: Killed process 28679 (node) total-vm:71727080kB, anon-rss:6994888kB, file-rss:36776kB, shmem-rss:0kB, UID:0 pgtables:44616kB oom_score_adj:0
+  [12516.426520] Memory cgroup out of memory: Killed process 28729 (node) total-vm:71743844kB, anon-rss:7044360kB, file-rss:36740kB, shmem-rss:0kB, UID:0 pgtables:43860kB oom_score_adj:0
+  [12733.137341] Memory cgroup out of memory: Killed process 28770 (node) total-vm:71827156kB, anon-rss:7168000kB, file-rss:36604kB, shmem-rss:0kB, UID:0 pgtables:42076kB oom_score_adj:0
+  [12857.809286] Memory cgroup out of memory: Killed process 28784 (node) total-vm:73353684kB, anon-rss:8655180kB, file-rss:36660kB, shmem-rss:0kB, UID:0 pgtables:53848kB oom_score_adj:0
+  [17814.306701] Memory cgroup out of memory: Killed process 32639 (node) total-vm:114735844kB, anon-rss:8992036kB, file-rss:34120kB, shmem-rss:0kB, UID:0 pgtables:70124kB oom_score_adj:0
+  [22921.795424] Memory cgroup out of memory: Killed process 3898 (node) total-vm:61679856kB, anon-rss:8458028kB, file-rss:34416kB, shmem-rss:0kB, UID:0 pgtables:88356kB oom_score_adj:0
+  [23993.320524] Memory cgroup out of memory: Killed process 4583 (chrome) total-vm:1536658100kB, anon-rss:5740612kB, file-rss:2120kB, shmem-rss:141904kB, UID:0 pgtables:30576kB oom_score_adj:300
 UTC (times.txt of this side):
   build start 2026-12-24T20:38:31Z
   build end 2026-12-24T20:38:34Z exit 0
   core start 2026-12-24T20:38:34Z
   core KILLED by machine reboot (worker restart; uptime 0 at 05:36:55Z); log stops at '524/532 jobs done · running DMGWRECK 14 s'; no summary block
   rerun_F_rest start (347 core gates without a GATE line; GATES_CORE=1 exported so the gates scope as in the core run; uncapped copy; --jobs=2) 2026-12-25T05:37:57Z
+  rerun_F_rest KILLED by a second machine reboot (uptime 0 at 09:16:31Z); log stops at '223/373 jobs done · running CONTACT 209 s, HINGE 19 s'; 0 GATE lines printed
+  batch b00 start (25 gates) 2026-12-25T09:16:46Z
+  batch b00 end 2026-12-25T10:56:49Z exit 1
+  batch b01 start (25 gates) 2026-12-25T10:56:58Z
+  batch b01 end 2026-12-25T12:15:32Z exit 1
+  batch b02 start (25 gates) 2026-12-25T12:15:35Z
+  batch b02 end 2026-12-25T13:24:05Z exit 1
+  batch b03 start (25 gates) 2026-12-25T13:24:09Z
+  batch b03 end 2026-12-25T13:45:18Z exit 1
+  batch b04 start (25 gates) 2026-12-25T13:45:21Z
+  batch b04 end 2026-12-25T14:01:23Z exit 1
+  batch b05 start (25 gates) 2026-12-25T14:01:26Z
+  batch b05 end 2026-12-25T14:34:12Z exit 1
+  batch b06 start (25 gates) 2026-12-25T14:34:15Z
+  batch b06 end 2026-12-25T14:42:51Z exit 1
+  batch b07 start (25 gates) 2026-12-25T14:42:53Z
+  batch b07 end 2026-12-25T15:25:46Z exit 1
+  batch b08 start (25 gates) 2026-12-25T15:25:49Z
+  batch b08 end 2026-12-25T15:29:23Z exit 0
+  batch b09 start (25 gates) 2026-12-25T15:29:25Z
+  batch b09 end 2026-12-25T15:51:43Z exit 1
+  batch b10 start (25 gates) 2026-12-25T15:51:46Z
+  batch b10 end 2026-12-25T16:37:00Z exit 1
+  batch b11 start (25 gates) 2026-12-25T16:37:03Z
+  batch b11 end 2026-12-25T16:46:49Z exit 1
+  batch b12 start (25 gates) 2026-12-25T16:46:51Z
+  batch b12 end 2026-12-25T16:56:47Z exit 1
+  batch b13 start (22 gates) 2026-12-25T16:56:49Z
+  batch b13 end 2026-12-25T17:24:45Z exit 1
+  alone SIZING start 2026-12-25T17:25:15Z
+  alone SIZING end 2026-12-25T17:25:15Z exit 1
+  alone STRIPINC start 2026-12-25T17:25:18Z
+  alone STRIPINC end 2026-12-25T17:32:11Z exit 0
+  alone INSTANT start 2026-12-25T17:32:13Z
+  alone INSTANT end 2026-12-25T17:52:54Z exit 0
+  alone PARKED start 2026-12-25T17:52:57Z
+  alone PARKED end 2026-12-25T18:03:02Z exit 0
 nproc: 4   node -v: v22.24.0
+
+core gates 481   PASS 430   FAIL 50   NO VERDICT 1
+FAIL:
+  GATE CLOUDSOFT: FAIL   [core_F.txt]
+  GATE STOL: FAIL   [core_F.txt]
+  GATE TAKEOFF: FAIL   [core_F.txt]
+  GATE RADIALDIV: FAIL (2)   [core_F.txt]
+  GATE UNIFY: FAIL   [core_F.txt]
+  GATE LINEUP: FAIL (6)   [core_F.txt]
+  GATE TAILWHEEL: FAIL (1)   [core_F.txt]
+  GATE FLIGHTQ: FAIL (1)   [core_F.txt]
+  GATE ROUTE: FAIL   [core_F.txt]
+  GATE PHONETAP: FAIL (2)   [core_F.txt]
+  GATE TREECRASH: FAIL   [core_F.txt]
+  GATE DMGGEAR: FAIL   [rerun_F_batch_b00.txt]
+  GATE SKIS: FAIL (4)   [rerun_F_batch_b00.txt]
+  GATE DMGCLUSTERS: FAIL   [rerun_F_batch_b00.txt]
+  GATE DMGPAGEW: FAIL   [rerun_F_batch_b00.txt]
+  GATE DMGDAMP: FAIL (4)   [rerun_F_batch_b01.txt]
+  GATE DMGTYRE: FAIL (5)   [rerun_F_batch_b01.txt]
+  GATE DMGSCAR: FAIL (2 of 111)   [rerun_F_batch_b01.txt]
+  GATE DMGDETERMINISM: FAIL   [rerun_F_batch_b01.txt]
+  GATE PROGRAMS: FAIL (1)   [rerun_F_batch_b01.txt]
+  GATE FRAMECOST: FAIL (9)   [rerun_F_batch_b01.txt]
+  GATE ROUNDTRIP: FAIL (1)   [rerun_F_batch_b02.txt]
+  GATE PAVEXACT: FAIL   [rerun_F_batch_b02.txt]
+  GATE STRIPWORKER: FAIL   [rerun_F_batch_b02.txt]
+  GATE CARDS: FAIL   [rerun_F_batch_b02.txt]
+  GATE REALBAND: FAIL   [rerun_F_batch_b03.txt]
+  GATE CONTACT: FAIL   [rerun_F_batch_b03.txt]
+  GATE TERRAINMATCH: FAIL   [rerun_F_batch_b03.txt]
+  GATE MEDIA: FAIL   [rerun_F_batch_b03.txt]
+  GATE BETA: FAIL   [rerun_F_batch_b04.txt]
+  GATE DESIGNCHECK: FAIL   [rerun_F_batch_b06.txt]
+  GATE PROPCLEAR: FAIL   [rerun_F_batch_b06.txt]
+  GATE ENGINEDIALS: FAIL (1)   [rerun_F_batch_b06.txt]
+  GATE BENCHTIME: FAIL   [rerun_F_batch_b06.txt]
+  GATE ENGUNITS: FAIL (3)   [rerun_F_batch_b07.txt]
+  GATE FLOWNBAKE: FAIL   [rerun_F_batch_b09.txt]
+  GATE SNOWMUDFX: FAIL (2)   [rerun_F_batch_b09.txt]
+  GATE WATERDAMP: FAIL (1)   [rerun_F_batch_b10.txt]
+  GATE NOCONES: FAIL   [rerun_F_batch_b10.txt]
+  GATE TREESHEETS: FAIL   [rerun_F_batch_b10.txt]
+  GATE IMPSHARE: FAIL   [rerun_F_batch_b10.txt]
+  GATE POD: FAIL   [rerun_F_batch_b11.txt]
+  GATE CERTGATES: FAIL (1)   [rerun_F_batch_b11.txt]
+  GATE FREIGHT: FAIL (1 of 2570)   [rerun_F_batch_b12.txt]
+  GATE NODUMMY: FAIL   [rerun_F_batch_b12.txt]
+  GATE ENERGYBASE: FAIL   [rerun_F_batch_b12.txt]
+  GATE TANKTAIL: FAIL   [rerun_F_batch_b12.txt]
+  GATE WINGFLEX: FAIL (2)   [rerun_F_batch_b13.txt]
+  GATE ENGCONFIG: FAIL   [rerun_F_batch_b13.txt]
+  GATE LAZY: FAIL (1)   [rerun_F_batch_b13.txt]
+NO VERDICT:
+  SIZING   [rerun_F_SIZING.txt]
