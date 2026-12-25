@@ -171,9 +171,18 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       else {
         await noseSettled();
         const hA = hash(), A = JSON.parse(run(FP));
+        // LAB-WORKERS 7 (A0 25 Dec, labw-gates-6: the -6 seed drew the Cub's needles in the skin's material): THE NEEDLES ROW - right
+        // after the seed, before any whole build, as many meshes wear the panel's needle material (userData.panelSet 'needle') as
+        // after the long build; an aeroplane whose long build has none is not judged
+        const NDL = `(() => { const S = window.CAGE_SCENE; if (!S) return -1; let n = 0; S.traverse(o => { if (!o.isMesh) return;
+          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.userData && m.userData.panelSet === 'needle') n++; }); return n; })()`;
+        const nA = run(NDL);
         const longS = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
         longS(); await noseSettled();
-        const hB = hash(), B = JSON.parse(run(FP));
+        const hB = hash(), B = JSON.parse(run(FP)), nB = run(NDL);
+        if (!(nB > 0)) log('needles      none after the long build (' + nB + ') - not judged');
+        else if (nA !== nB) { bad++; log('needles      DIFFER: ' + nA + ' wear the needle material right after the seed, ' + nB + ' after the long build'); }
+        else log('needles      same: ' + nA + ' right after the seed and after the long build');
         longS(); await noseSettled();
         const C = JSON.parse(run(FP));
         const diffs = []; let noise = 0;
