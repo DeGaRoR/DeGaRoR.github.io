@@ -1,0 +1,1 @@
+RUNNING reds-fullt4-3: queued 14:26 UTC; order here: reds-b3x1 (line 4 running) > deform-v6d (~13 min) > planes-stolkeel-c3 + planes-wbstudy-1 (~40 min, queued before this) > reds-fullt4-3 > reds-fullt4-4; list 3 expected to start about 15:40 UTC
