@@ -1,0 +1,6 @@
+id: reds-ph2-d
+ref: ff5a4dd65917dabe7637416c909072abcb68999a
+list: claude/reds-full-jobs 9d213fefc6281854f2827c33f1be6b969ea4930c fullph2/reds-ph2-d.txt
+start UTC: 2026-12-25T09:07:40Z
+nproc: 4
+runner: [CLOUD] WORKER-9, worktree w_ph2, every line run with bash from flyDiy/; all 9 gates node (checked)
