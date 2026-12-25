@@ -1,4 +1,4 @@
-RUNNING: 11 of 13 lines done; so far PASS 32 / FAIL 8 / NO VERDICT 1
+RUNNING: 12 of 13 lines done; so far PASS 32 / FAIL 8 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -81,3 +81,7 @@ PROFILE | line 8 | GATE PROFILE: FAIL (1)
 DMGCRASHUI | line 9 | GATE DMGCRASHUI: PASS
 WALKSKIP | line 10 | GATE WALKSKIP: PASS
 OPENORDER | line 11 | GATE OPENORDER: PASS
+DERIVED list:41 (Super Petrel LS) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:21 (pusherLight) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:103 (Christen Eagle) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:125 (The Bee) | line 12 | exit 0 | GATE DERIVED: PASS

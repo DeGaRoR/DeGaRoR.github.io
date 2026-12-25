@@ -26,3 +26,5 @@ line 10 start 2026-12-25T04:44:27Z: node tools/run_gates_long.js --no-build --jo
 line 10 exit 0 end 2026-12-25T04:50:05Z kills so far 0
 line 11 start 2026-12-25T04:50:08Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 line 11 exit 0 end 2026-12-25T05:41:33Z kills so far 0
+line 12 start 2026-12-25T05:41:36Z: for n in 41 21 103 125; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 4 of 46; a row per aeroplane in summary.txt
+line 12 exit 0 end 2026-12-25T06:19:26Z kills so far 0
