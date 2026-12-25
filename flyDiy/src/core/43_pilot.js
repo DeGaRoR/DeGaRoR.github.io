@@ -6399,6 +6399,19 @@ function makePilot(sim, def, world, opts) {
           feelS = { Vtd: Math.max(V, 1), Vmt: (A.feelVmtK ?? 0.6) * Math.max(V, 1), de0, de: de0, b: 0, light: false, lastT: 0 };
         }
         if (feelS) feelS.lastT = phaseT;
+        // HOP-BRAKE's hold, for every brake the roll-out sets below - the slope roll's too (HOP-BRAKE 2: REDS' torun4, Skyline is an
+        // altiport, its roll-out is the slope roll, which set its own 0.3 and left before the hold: the brake stayed on in the hop)
+        if (phaseT < 0.05) { mainsT = 0; mainsLost = false; }
+        let brakeHold = false;
+        if (!sim.hydro && typeof sim.wheelContacts === 'function') {
+          const WCh = sim.wheelContacts(), M = WCh && WCh.mains;
+          if (M && M.length >= 2 && !WCh.water) {
+            const both = M.every(Boolean);
+            if (!both && mainsT > 0) mainsLost = true;
+            mainsT = both ? mainsT + dt : 0;
+            brakeHold = !both || (mainsLost && mainsT < (A.hopBrakeSettle ?? 0.3));
+          }
+        }
         if (flatRoll) {
           // G630.1: the slow roll to the level part (see the stop below)
           const dRem = (flatRoll.x - cg[0]) * flatRoll.ux + (flatRoll.z - cg[2]) * flatRoll.uz;
@@ -6452,7 +6465,7 @@ function makePilot(sim, def, world, opts) {
             // 0.3 of brake - 1.1 g of stop and the Jodel stood on its nose, both personas capsized; the hill and the closing
             // throttle slow it to the tail-down speed first)
             const tailUp = !trike && V > (A.VTailUp ?? 0.6 * (A.VRot || 18));
-            c.brake = !tailUp && flatRoll.thr < cap - 0.02 && Vg > Math.sqrt(2 * aStop * Math.max(0, dRem - 1.5)) + 1.5 ? 0.3 : 0;
+            c.brake = !brakeHold && !tailUp && flatRoll.thr < cap - 0.02 && Vg > Math.sqrt(2 * aStop * Math.max(0, dRem - 1.5)) + 1.5 ? 0.3 : 0;
             setStatus('rolling up to the top of the strip', [cond('to the top', Math.round(Math.max(0, dRem)), 2, dRem < 2, 'm'), cond('ground speed', Vg, gsp, Vg >= gsp - 0.5, 'm/s')]);
             if (dRem < 2 || (dRem < 6 && Vg < 0.3) || ap.t - flatRoll.t0 > 120) {
               if (dRem < 6) say('slope-top', 'at the top of the strip');
@@ -6618,17 +6631,7 @@ function makePilot(sim, def, world, opts) {
         // down on ONE main, braked, the track swung 5 deg and it ran 3.07 m off the line, out of the box): NO BRAKE ON ONE
         // MAIN. The brake waits for both mains on the ground (the tailwheel and the nosewheel are not asked), and after a hop
         // for 0.3 s of both down (the re-contact settled). The ramp keeps its value - only what reaches the pedals waits
-        if (phaseT < 0.05) { mainsT = 0; mainsLost = false; }
-        let brakeHold = false;
-        if (!sim.hydro && typeof sim.wheelContacts === 'function') {
-          const WCh = sim.wheelContacts(), M = WCh && WCh.mains;
-          if (M && M.length >= 2 && !WCh.water) {
-            const both = M.every(Boolean);
-            if (!both && mainsT > 0) mainsLost = true;
-            mainsT = both ? mainsT + dt : 0;
-            brakeHold = !both || (mainsLost && mainsT < (A.hopBrakeSettle ?? 0.3));
-          }
-        }
+        // (brakeHold: worked out at the top of ROLLOUT, for the slope roll's brake as well)
         c.brake = brakeHold ? 0 : brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
