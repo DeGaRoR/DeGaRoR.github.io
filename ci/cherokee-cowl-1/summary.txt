@@ -1,1 +1,1 @@
-RUNNING cherokee-cowl-1: queued 21:11 UTC, ready; after deform-dmg8d (which starts when reds-full4b-2's line 3 ends), before 4b goes on
+RUNNING cherokee-cowl-1: started 21:31 UTC
