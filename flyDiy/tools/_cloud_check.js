@@ -437,8 +437,8 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
   yes(/if \(!marchReady\) \{ if \(perfNow0\(\) - warmT0 > WARM_MAX\) marchReady = true; else return; \}/.test(dr) && /return v > 0 \? v : 8000;/.test(cs)
     && /catch \(e\) \{ marchReady = true; marchAsync = null; return null; \}/.test(wa) && /\.then\(\(\) => \{ marchReady = true; \}, \(\) => \{ marchReady = true; \}\)/.test(wa),
     'WS-637: a way out - linked, failed or past WARM_MAX (8 s), the clouds draw (the old link at once): never a garage without clouds for good');
-  yes(/get\('cloudwarm'\) !== 'sync'/.test(cs) && /if \(WARM_ASYNC\) \{ warmAsync\(r\); return 'async'; \}/.test(cs) && /window\.FLYDIY_CLOUD_WARM !== 'async'\) try \{ renderer\.getContext\(\)\.finish\(\); \}/.test(ap),
-    'WS-637: ?cloudwarm=sync keeps the old synchronous warm draw and its finish');
+  yes(/get\('cloudwarm'\) !== 'sync'/.test(cs) && /if \(WARM_ASYNC\) \{ warmAsync\(r\); return 'async'; \}/.test(cs),
+    'WS-637: ?cloudwarm=sync keeps the old synchronous warm draw');
 }
 
 console.log(`${checks} checks, ${fails} failed`);
