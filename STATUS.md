@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T08:10:19Z
-RUNNING: cldskip-3 since 07:55Z (* World airfields)
+2026-12-25T08:23:29Z
+RUNNING: cldskip-3 retro retry since 08:23Z (after the container restart)
 QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 WORKER-4 next: ws635-air-1 (* World airfields, A0 batch 2, renamed from ws635-1 by its owner: dcd033aaa; QUEUED line 4e8a7d345; chained after cldskip-3) / 3 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 23:40Z slaunch-1 AMENDED again by * Pilot: P = 98dc35570; helper 20 told
 - b3trio-1 REF A DONE (helper 20, b0f425db6, checked): 2ae6f0be1 3/4/0 of 7; FAIL ARCHETYPES (1 shard), TAKEOFF, PILOTMATRIX (6 regressed), UNIFY x4; C started 23:45Z
 - 00:00Z b3-cook-1 RE-POINTED again to brutus-3 c8461963d; helper 26 told; QUEUED.txt updated with ETA ~00:30Z start (phys-stabtie-1 base at 5/21 at 23:29Z)
 - phys-stabtie-1 DONE (helper 26, a44742d7b, checked): a0-physics-1 ba48bc7c0 12/3/0 vs master 88761dc5a 12/3/0 of 15; same GATE lines, FAIL rows identical (ARCHETYPES s2, CARDS, DESIGNCHECK = on master); only differing rows: PARTS 1785 vs 1784 rows (stTieK row), COMMITHYGIENE 1 vs 0 commits; no card/hash/flight row moves. Helper 26 -> b3-cook-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 07:59Z ws632-3 received (* World): QUEUED line 965346c73; to helper 26
 - 08:07Z ws635-1 (airfields) received: out claude/ci-results-ws635-1-af (the -1 branch is WORKER-3 helper 7's own ws635-1); QUEUED line aa71e4308; chained after cldskip-3
 - 08:10Z ws635-1 (airfields) renamed ws635-air-1 by its owner before it started: out claude/ci-results-ws635-air-1 (QUEUED 4e8a7d345); claude/ci-results-ws635-1-af carries only a MOVED note (ae097ed6b); nothing pushed to claude/ci-results-ws635-1
+- 08:20Z WORKER-4 CONTAINER RESTART (right after cldskip-3's gamer probe: Chrome OOM-killed, anon-rss ~6.5 GB at 480x270). cldskip-3: retro ERROR (page_rig 150 s page-call limit), overcast SAME (STILL held, 0 px off vs on), gamer OOM -> stopped as asked; retro retry restarted 08:22Z, then ws635-air-1
