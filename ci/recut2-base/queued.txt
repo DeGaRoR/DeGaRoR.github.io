@@ -1,0 +1,1 @@
+QUEUED recut2-base (* Pilot, for the Pilot reds helper; A0's booking of WORKER-4 from 20:00Z) on WORKER-4 since 17:39Z: next, right after reds-b3node-1 (* A0 REDS, running since 17:38Z, hard stop 20:00Z), so it starts at 20:00Z at the latest, earlier if b3node ends sooner. Ref d99873f0c9 (the same tree as reds-b3node-1).
