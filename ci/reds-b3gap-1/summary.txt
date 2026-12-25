@@ -1,9 +1,9 @@
 RUNNING reds-b3gap-1: batch 1 of 1 since 2026-12-25T20:14:58Z
-HISTPENDING (not run yet)
+HISTPENDING PASS
 BENCHTIME SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: _benchtime_check.js:75-78 (a wall-clock benchmark)
 BIOME SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: test_biome.js:133 (us < 5)
 DUST SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: _dust_check.js:387 (ms99 < 1.0, hrtime at :77-79)
 PREMISES SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: _premises_check.js:231 (ms < 500) and :529 (< 8 s)
 LOOKS SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: _looks_check.js:86 (ms < 1500)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 / not run yet 1 of 6
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 of 6
