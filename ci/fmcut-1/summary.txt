@@ -1,3 +1,1 @@
-QUEUED fmcut-1 (* World · airfields, A0 batch 2) since 08:58Z 25 Dec (not running yet).
-Every runner is busy: WORKER-4 runs ws635-air-1, with deform-trim (arrived earlier, hours long) queued next; helper 26 runs ws632-3 (towngeo, long); helpers 9 and 19 run deform-sz2core's two halves. fmcut-1 goes to helper 19 as soon as its half is done (439/530 at 08:55Z, the slow tail ahead), so ~10:00-11:00Z; this line then reads RUNNING.
-Ref checked: claude/fmcut-test-1 = c360bd27e7, on cldskip-test-3 fb5cea2fe4 (clouds.js, forest_mist.js, tools/_fmcut_ceil_test.js new, tools/_fmcut_probe.js new; +170 -7); the probe passes --no-sandbox itself as root.
+RUNNING fmcut-1 on WORKER-4 since 09:31Z (moved from helper 19 when WORKER-4 freed)
