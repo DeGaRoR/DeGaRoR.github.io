@@ -2419,7 +2419,7 @@ function editorInit(api) {
         const H = window.EDIT_HISTORY, ok = !!(H && H.canUndo());
         const L = ok && H.list().filter(s => s.on)[0];
         return { off: !ok,
-          title: ok ? 'Undo: ' + L.name + ' (Ctrl+Z) - hold for the history' : 'Nothing to undo',
+          title: ok ? 'Undo: ' + (L ? L.name : 'current edit') + ' (Ctrl+Z) - hold for the history' : 'Nothing to undo',
           icon: '<path d="M6.6 4.6 3.6 7.6l3 3"/><path d="M3.9 7.6h6.5a3.9 3.9 0 0 1 0 7.8H8.1"/>' };
       },
       act: () => { if (window.EDIT_HISTORY) window.EDIT_HISTORY.undo(); },

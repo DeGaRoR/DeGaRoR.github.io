@@ -45,7 +45,7 @@
       ? label(diffs[0].k) + ' ' + fmt(diffs[0].k, diffs[0].b) + ' → ' + fmt(diffs[0].k, diffs[0].a)
       : (group || 'Edit') + (diffs.length > 1 ? ' (' + diffs.length + ' rows)' : ' — ' + label(diffs[0].k)); };
     // the base: the snapshot every later diff is taken against (a load, the first press after a boot)
-    H.loaded = () => { snap = null; steps = []; at = 0; tell(); };
+    H.loaded = () => { if (o.takeGroup) o.takeGroup(); snap = null; steps = []; at = 0; tell(); };
     H.base = () => { if (!snap) snap = take(); return !!snap; };
     // THE END OF AN EDIT: P against the snapshot; a step when anything moved (group: the press's own words)
     H.record = group => {
@@ -78,16 +78,34 @@
       try { o.apply(pairs.map(p => p[0])); } catch (e) {}
       return true;
     };
-    H.canUndo = () => at > 0;
-    H.canRedo = () => at < steps.length;
-    H.undo = () => H.jump(at - 1);
-    H.redo = () => H.jump(at + 1);
-    // THE JUMP: to the state after step n-1 (n = how many steps stand; 0 = the loaded design), ONE build however far
+    // No recording or repaint while the toolbar is reading state.
+    H.pending = () => {
+      if (!snap || (o.foreign && o.foreign())) return false;
+      const P = o.P(); if (!P) return false;
+      for (const k of Object.keys(P)) {
+        if (o.view && o.view(k)) continue;
+        if (!same(snap.get(k), P[k])) return true;
+      }
+      for (const [k, v] of snap) if (!(k in P) && v !== undefined) return true;
+      return false;
+    };
+    H.canUndo = () => at > 0 || H.pending();
+    H.canRedo = () => at < steps.length && !H.pending();
+    const relative = delta => {
+      if (o.foreign && o.foreign()) return false;
+      // Recording can append, merge, drop a redo branch, or evict the oldest row.
+      H.record(o.takeGroup && o.takeGroup());
+      return move(at + delta);
+    };
+    H.undo = () => relative(-1);
+    H.redo = () => relative(1);
     H.jump = n => {
+      H.record(o.takeGroup && o.takeGroup());
+      return move(n);
+    };
+    const move = n => {
       n = Math.max(0, Math.min(steps.length, n | 0));
       if (n === at) return false;
-      H.record();                                       // (an edit not yet taken is a step first)
-      n = Math.min(n, steps.length);
       const vals = new Map();
       if (n < at) { for (let i = at - 1; i >= n; i--) for (const d of steps[i].diffs) vals.set(d.k, d.b); }
       else { for (let i = at; i < n; i++) for (const d of steps[i].diffs) vals.set(d.k, d.a); }
@@ -142,7 +160,14 @@
   };
   const num = v => { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); };
   let view = null;   // (LAB-HIST: the Workshop's history view host, H.into below)
+  let quickShown = false;   // (the toolbar already shows this edit as undoable: quickPending below)
   const H = makeHistory({
+    foreign: () => foreign(),
+    takeGroup: () => {
+      if (pend) clearTimeout(pend);
+      const group = pendName; pend = tries = 0; pendName = null;
+      return group;
+    },
     P: () => { const c = C(); return c && c.P; },
     view: k => k in VK(),
     // (the first row moved on one engine writes the engines' list too, as they stood: the step is named by the row alone)
@@ -161,7 +186,7 @@
     },
     apply: () => { const c = C(); if (!c) return; try { c.syncSliders(); } catch (e) {} try { c.build(); } catch (e) { console.warn('history: the build', e); } },
     confirm: t => (typeof W.confirm === 'function' ? W.confirm(t) : false),
-    changed: () => { paint(); try { if (W.EDITOR_QUICK_SYNC) W.EDITOR_QUICK_SYNC(); } catch (e) {} },
+    changed: () => { quickShown = false; paint(); try { if (W.EDITOR_QUICK_SYNC) W.EDITOR_QUICK_SYNC(); } catch (e) {} },
   });
   W.EDIT_HISTORY = H;
 
@@ -192,6 +217,21 @@
   document.addEventListener('pointerdown', arm, true);
   document.addEventListener('keydown', arm, true);
   document.addEventListener('focusin', arm, true);
+  // Wait for the control's own handler, without committing every drag tick.
+  // (* Garage · phone UI, the port onto Brutus-3, 25 Dec: ONE repaint an edit. syncQuick rewrites every toolbar button and
+  // reads canUndo + canRedo, each a walk of P (H.pending, ~0.7 ms in node on the DC-3's card): once the toolbar shows the
+  // edit as undoable it stays so until the history moves (changed() clears quickShown), so a drag's later ticks cost nothing;
+  // a press that has not moved P yet repaints nothing)
+  let quickQueued = false;
+  const quickPending = e => {
+    if (quickQueued || quickShown || (H.at() && H.at() === H.size())) return;
+    if (!W.EDITOR_QUICK_SYNC || ours(e.target) || foreign() || !editing()) return;
+    quickQueued = true;
+    Promise.resolve().then(() => { quickQueued = false;
+      if (quickShown || !editing() || foreign() || !W.EDITOR_QUICK_SYNC || !H.pending()) return;
+      quickShown = true; W.EDITOR_QUICK_SYNC(); });
+  };
+  for (const event of ['input', 'change', 'click']) document.addEventListener(event, quickPending, true);
   document.addEventListener('change', e => { if (editing() && !ours(e.target)) later((e.target.dataset && e.target.dataset.edit) || null); }, true);
   document.addEventListener('click', e => {
     if (!editing() || ours(e.target)) return;
