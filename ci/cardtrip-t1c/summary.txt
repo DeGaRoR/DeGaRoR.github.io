@@ -1,4 +1,4 @@
-PART cardtrip-t1c (17:23Z): 1196 log lines so far
+PART cardtrip-t1c (17:41Z): 2209 log lines so far
 HEAD after build: de44a39f238c8c77fea50b2ac69df87ba63888e6 (= de44a39f238c8c77fea50b2ac69df87ba63888e6); build exit 0 (uncommitted); FLYDIY_JOIN_NOCACHE=1 node --max-old-space-size=6144 tools/cardtrip_trace.js --out=../cardtrip.json --max=40
 
 == SUMMARY line
