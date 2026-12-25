@@ -1,0 +1,97 @@
+==== cub_2026-09-20_corrected
+(1) keys present in J and absent in P: 
+  tail.ctl = null
+  tail.stabUp = null
+  tail.stabDn = null
+  cage.aeroAftOver = 0
+  cage.brkHold = 0
+  cage.bpStrutK = 1
+  cage.bpCabDraw = 1
+  cage.bpCabPylon = 0
+  cage.wgSlat = 0
+  cage.wgSlatSpan = 1
+  cage.wgVG = 0
+  cage.wgFence = 0
+  cage.wgCuff = 0
+  cage.wgCuffSpan = 0.4
+  cage.wgDroop = 0
+  cage.wgFowlerGrow = 0
+  cage.engPylonFair = 0
+  cage.engPylonForm = 0
+  cage.engPylonAt = 0
+  cage.engPylonAft = 0.15
+  cage.engPylonFwd = 0
+  cage.engFinAt = 0.55
+  cage.engFinFwd = 0
+  cage.engNacOver = 0
+  cage.engNacLift = 0
+(2) J.sizing.of = "c93afd8a"
+(3) J: genSizeSig "c93afd8a" | equals J.sizing.of: true | empty mass 355.3569746257256 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(3) P: genSizeSig "c5210461" | equals J.sizing.of: false | empty mass 354.55930393873757 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(4) genSizeSpecKey(J) === genSizeSpecKey(P): false (J "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"struts\":2,\"type\":\"strut\",\"wires\":\"both\"},\"cabin\":{\"baggage\":10,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,\"lid\":1,\"reach\":n...(23697 chars), P "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"struts\":2,\"type\":\"strut\",\"wires\":\"both\"},\"cabin\":{\"baggage\":10,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,\"lid\":1,\"reach\":n...(23652 chars))
+==== jodel_2026-09-20_corrected
+(1) keys present in J and absent in P: 
+  tail.ctl = null
+  tail.stabUp = null
+  tail.stabDn = null
+  cage.aeroAftOver = 0
+  cage.brkHold = 0
+  cage.bpStrutK = 1
+  cage.bpCabDraw = 1
+  cage.bpCabPylon = 0
+  cage.wgSlat = 0
+  cage.wgSlatSpan = 1
+  cage.wgVG = 0
+  cage.wgFence = 0
+  cage.wgCuff = 0
+  cage.wgCuffSpan = 0.4
+  cage.wgDroop = 0
+  cage.wgFowlerGrow = 0
+  cage.engPylonFair = 0
+  cage.engPylonForm = 0
+  cage.engPylonAt = 0
+  cage.engPylonAft = 0.15
+  cage.engPylonFwd = 0
+  cage.engFinAt = 0.55
+  cage.engFinFwd = 0
+  cage.engNacOver = 0
+  cage.engNacLift = 0
+(2) J.sizing.of = "32a7d96e"
+(3) J: genSizeSig "32a7d96e" | equals J.sizing.of: true | empty mass 343.62137271752607 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(3) P: genSizeSig "911316c3" | equals J.sizing.of: false | empty mass 343.46845364634316 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(4) genSizeSpecKey(J) === genSizeSpecKey(P): false (J "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"struts\":2,\"type\":\"cantilever\",\"wires\":\"both\"},\"cabin\":{\"baggage\":10,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,\"lid\":1,\"reac...(23646 chars), P "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"struts\":2,\"type\":\"cantilever\",\"wires\":\"both\"},\"cabin\":{\"baggage\":10,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,\"lid\":1,\"reac...(23601 chars))
+==== cessna172r_2026-11-08
+(1) keys present in J and absent in P: 
+  tail.ctl = null
+  tail.stabUp = null
+  tail.stabDn = null
+  cage.aeroAftOver = 0
+  cage.brkHold = 0
+  cage.bpStrutK = 1
+  cage.bpCabDraw = 1
+  cage.bpCabPylon = 0
+  cage.wgSlat = 0
+  cage.wgSlatSpan = 1
+  cage.wgVG = 0
+  cage.wgFence = 0
+  cage.wgCuff = 0
+  cage.wgCuffSpan = 0.4
+  cage.wgDroop = 0
+  cage.wgFowlerGrow = 0
+  cage.engPylonFair = 0
+  cage.engPylonForm = 0
+  cage.engPylonAt = 0
+  cage.engPylonAft = 0.15
+  cage.engPylonFwd = 0
+  cage.engFinAt = 0.55
+  cage.engFinFwd = 0
+  cage.engNacOver = 0
+  cage.engNacLift = 0
+(2) J.sizing.of = "d84d17a8"
+(3) J: genSizeSig "d84d17a8" | equals J.sizing.of: true | empty mass 723.5260171400679 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(3) P: genSizeSig "9df70dcb" | equals J.sizing.of: false | empty mass 716.7200129060209 kg | flags: none | d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] | d.sizing keys: undefined
+(4) genSizeSpecKey(J) === genSizeSpecKey(P): false (J "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"strutFoot\":0.6851,\"struts\":1,\"type\":\"strut\",\"wires\":\"both\"},\"cabin\":{\"baggage\":40,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,...(24877 chars), P "{\"bracing\":{\"cabane\":\"N\",\"interplane\":\"none\",\"interplaneAt\":0.62,\"jury\":null,\"section\":null,\"strutFoot\":0.6851,\"struts\":1,\"type\":\"strut\",\"wires\":\"both\"},\"cabin\":{\"baggage\":40,\"canopy\":{\"bubble\":0.7,\"facet\":false,\"height\":0,\"joint\":\"square\",\"jointRun\":3,...(24832 chars))
+
+-- WORKER-2: deform-sizing-4 HEAD 62e82484c10b0e96b2f9f599303e03e24f919c45 (stol fixture as in git: yes); build exit 0; probe exit 0 (32 s); probe.js beside this (* Planes' spec)
+
+DONE planes-stolkeel-d1
