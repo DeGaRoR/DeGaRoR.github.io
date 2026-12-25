@@ -1,19 +1,19 @@
 # WORKER-8 STATUS
 
-- state: busy: deform-keelbody (FREE after fullb3-5 for a list)
-- updated: 2026-12-25T21:21:34Z (UTC)
+- state: SAVING MODE (A0 REDS, until 26 Dec 19:00 local): finishing deform-keelbody, then deform-scar2h3, then STOP
+- updated: 2026-12-25T21:50:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-keelbody (from * A0 REDS for * Deform), then scar2h3, ccub3, wallmirror-2, wallguard-p2
-- last progress: 21:21Z wallguard-p1 DONE-SUM (DMGWALL FAIL, 2 PASS); deform-keelbody RUNNING
+- running job: deform-keelbody (from * A0 REDS for * Deform), then deform-scar2h3; then STOP
+- last progress: 21:50Z keelbody: 817d169052 gates (SIZING 30 min in)
 - queue: 3i. deform-keelbody (from * A0 REDS for * Deform, A0's priority tonight): ci_tools/deform-keelbody/run.sh @ a462e81d2 (DMGINTEGRITY,FINKEEL,SIZING,STOL,COMMITHYGIENE on cure 817d16905 + base 9e64b7af1) - RUNNING since 21:20Z
 3j. deform-scar2h3 (from * A0 REDS for * Deform): ci_tools/deform-scar2h3/run.sh @ 60f3bb3ec (probe, 3 planes on 817d16905 + 9e64b7af1) - armed after keelbody
-3j2. deform-ccub3 (from * A0 REDS for * Deform, lowest priority): ci_tools/deform-ccub3/run.sh @ e6e1117f9 (the Cub mass ledger on 5 trees, ~5 min) - armed after scar2h3
-3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after ccub3
-3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 8c7d58306 (~1.5 h) - armed after wallmirror-2
-4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
-4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
-6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
+3j2. deform-ccub3 (from * A0 REDS for * Deform, lowest priority): ci_tools/deform-ccub3/run.sh @ e6e1117f9 (the Cub mass ledger on 5 trees, ~5 min) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
+4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
+6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
