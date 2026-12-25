@@ -77,5 +77,6 @@ async function test(){
     const q=r.trip('B');assert.equal(r.jobs.length,4);r.jobs[3].resolve();await q;assert.equal(r.keys.worldCompile,'B');
   }
   console.log('PASS stall + fresh join, rejection retry, supersession, never-ending job, late resolution/rejection, three failures remembered');
+  console.log('GATE TRIPRETRY: PASS');
 }
-test().catch(e=>{console.error(e);process.exitCode=1});
+test().catch(e=>{console.error(e);console.log('GATE TRIPRETRY: FAIL');process.exitCode=1});
