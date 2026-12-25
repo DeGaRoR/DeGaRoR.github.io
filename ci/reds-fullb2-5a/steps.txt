@@ -20,3 +20,5 @@ line 08 exit 0 01:34:03Z
 line 09 ALL SKIPPED 01:34:05Z
 line 10 start 01:34:05Z: for n in 10 6 57 111; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 4 of 46; a row per aeroplane in summary.txt
 line 10 exit 0 02:08:30Z
+line 11 start 02:08:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+line 11 exit 1 02:22:02Z
