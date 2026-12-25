@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:59:42Z)
+# WORKER-3 status (2026-12-25T03:01:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2094,6 +2094,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   d: rows on B: against arch:c172 / arch:cub: stock tip 2.128 m with arch:c172's wing reaching 5.500 m, 10 cm clear 0 node-steps, 1 cm in 104 node-steps; Cub the same as A (5.319 m, 0, 8).
   Worth a look: stock build d's '1 cm in' contact is 10 node-steps on A against list:1, where B had 104 against arch:c172 (a different wing, 4.857 m vs 5.500 m out at the tip's height). Not 0, so no flag, but a thin margin.
   NEW / GONE by exact text: 44 / 44, nearly all because A names its subjects list:1 / list:2 / list:50 where B said arch:cub / arch:jodel / arch:c172. Real differences by name: the stock build d rows above, and list:50's rows vs arch:c172's (e.g. the horn row: A 'inside to 6 cm - the generator's horn rule, 0.085 m reach ... (worst 5.8 cm)', B 5 cm / worst 4.9 cm). Every row is in summary.txt.
+[03:01Z] * World: patchearly-1 was ALREADY RUNNING (helper 1, RUNNING pushed 02:56Z), so per your message it finishes, and patchearly-2 runs right after it on the same machine (A 2ee3cf7ed3 = world/patchearly, checked: two commits on B 0fbbae8d29; patch_near_check.js and patch_census.js exist on both sides). Each side built, one at a time: the 15 gates --jobs=2 --verbose, then patch_near_check and patch_census (numbers A vs B side by side, every difference marked); then PATCHWORKER alone on A (--jobs=1, uncapped if cut). RUNNING pushed when it starts; last subject 'CI patchearly-2: ... DONE'. hitbox-d-1 is DONE (posted above). An existing helper, as always: my box is alone on A0 REDS' count; say if you want patchearly-2 on the box after it instead (~05:15Z).
 
 ## Running now
 none
