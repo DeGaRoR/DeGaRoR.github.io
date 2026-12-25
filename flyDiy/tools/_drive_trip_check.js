@@ -335,8 +335,13 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const zoneMode = VI.viZoneMode(REC, O), AR = (REC.layers && REC.layers.areas && REC.layers.areas.length) ? REC.layers.areas : (O && O.areas) || [];
   const lotIds = new Set(AR.filter(a => a && a.props && a.props.marks && a.props.marks.kind === 'parking').map(a => a.id));
   const must = parks.filter(p => p.lot.areas.some(id => lotIds.has(id))), mustOn = must.filter(p => G.places[p.id]);
-  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length : onNet.length === parks.length) && parks.length >= 3 && ok,
-    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; ' : '') +
+  // (REDS: count, don't drop) every car-park zone OFF the network must be one no road comes within its reach of (viCarParks'
+  // max, 80 m: vehicle_island.js places a stop only that close) - so none falls off by a fault; the ones on a road network of
+  // their own (no way from HOME by road: Copperhead's streets, the mountain strips' tracks) are counted apart
+  const offNet = parks.filter(p => !G.places[p.id]).map(p => ({ p, d: Dr.vehGraphLocate(G, p.lot.c[0], p.lot.c[1], 0).d, max: p.max != null ? p.max : 80 }));
+  const offBad = offNet.filter(o => !(o.d > o.max)), apart = parks.filter(p => G.places[p.id] && !isFinite(km(p.id)));
+  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length && !offBad.length : onNet.length === parks.length) && parks.length >= 3 && ok,
+    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from a road than its reach: ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on a road network of their own (no road from HOME) ' + apart.length + ' (' + apart.map(p => p.name).join(', ') + '); ' : '') +
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
 // ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
