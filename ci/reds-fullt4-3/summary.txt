@@ -1,5 +1,5 @@
-reds-fullt4-3: line 6/15 done 15:10:36
-so far: 27 PASS / 2 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6] of 15; not run yet: BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
+reds-fullt4-3: line 7/15 done 15:50:28
+so far: 27 PASS / 3 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
 ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
@@ -40,13 +40,42 @@ STORYPACK        PASS       (line 6) GATE STORYPACK: PASS
 SITE             PASS       (line 6) GATE SITE: PASS
 WETFX            PASS       (line 6) GATE WETFX: PASS
 AA               PASS       (line 6) GATE AA: PASS
-STRESS           NO VERDICT (line 6) GATE STRESS: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
+STRESS           NO VERDICT (line 6) GATE STRESS: NO VERDICT (THROW / no GATE line)
+BOOTLIFT         FAIL       (line 7) GATE BOOTLIFT: FAIL (1)
 
 -- every FAIL row, word for word
+SIZECORE THROW, its run (its first 12 lines)
+    node:fs:440
+        return binding.readFileUtf8(path, stringToFlags(options.flag));
+                       ^
+    
+    Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+        at Object.readFileSync (node:fs:440:20)
+        at rawOf (/workspace/wt/flyDiy/tools/_load_build.js:87:48)
+        at Object.loadBuild (/workspace/wt/flyDiy/tools/_load_build.js:123:13)
+        at Object.<anonymous> (/workspace/wt/flyDiy/tools/_size_core_check.js:132:18)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+
 SIZING
     FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
     FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
     FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+
+SIZING THROW, its run (its first 12 lines)
+    node:fs:440
+        return binding.readFileUtf8(path, stringToFlags(options.flag));
+                       ^
+    
+    Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+        at Object.readFileSync (node:fs:440:20)
+        at indexOf (/workspace/wt/flyDiy/tools/size_cards.js:284:53)
+        at Object.<anonymous> (/workspace/wt/flyDiy/tools/size_cards.js:312:17)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+        at Function._load (node:internal/modules/cjs/loader:1309:12)
 
 ENERGYBASE
     FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
@@ -56,4 +85,21 @@ ENERGYBASE
 
 SNAPSHOTS
     FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped 78f57a0df9712358, the files 3e7755dc0d51970c - run node tools/snapshots.js --write
+
+STRESS THROW, its run (its first 12 lines)
+    /workspace/wt/flyDiy/tools/flight_core.js:31840
+        const t = world.terrainH(x, z);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'terrainH')
+        at groundH (/workspace/wt/flyDiy/tools/flight_core.js:31840:21)
+        at ap.update (/workspace/wt/flyDiy/tools/flight_core.js:35794:26)
+        at stress (/workspace/wt/flyDiy/tools/test_stress.js:14:51)
+        at Object.<anonymous> (/workspace/wt/flyDiy/tools/test_stress.js:42:11)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+
+BOOTLIFT
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
