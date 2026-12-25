@@ -1,8 +1,17 @@
-PARTIAL gliders-tab1: the new --full scan done, the base scan running
+DONE
+== wall times and exits
 ref HEAD f0397c55d9d1bdee9e4784aa16c4fbb6a98a0938; base HEAD ba48bc7c08a1150ea1980c9c004dacf84d338406
 new: build+scan exit 0 (2220 s)
 base build exit 0
-tab_new.log lines: 60
-builds/player/spitfire_wip_2026-12-04.json                2488.5 kg  SM    9.6  cg -0.552 np -0.348  vTaper 0.63 hTaper 0.74 postGap 0.13  Vs 33.5 climb 22.03 L/D 11.1 cert 6.00 / 9.00
-builds/player/the_bee_2026-12-21.json                      414.4 kg  SM   16.5  cg 0.519 np 0.737  vTaper 0.62 hTaper 0.84 postGap 0.40  Vs 20.9 climb 5.86 L/D 7.4 cert 3.80 / 5.70
-59 builds in 2217 s
+base: build+scan exit 0 (2327 s)
+diff exit 0
+== scan counts
+new (ref): 59 builds in 2217 s
+base: 59 builds in 2323 s
+== tab_diff.md (inline)
+| build | why | mass kg | margin % MAC | stall m/s | climb m/s | best glide | cert limit / ult g | sizing kg |
+|---|---|---|---|---|---|---|---|---|
+| archaeopteryx_2026-11-10.json | climb | 166.1 -> 166.2 | 21.8 -> 21.3 | 11.5 | 2.18 -> 2.95 | 17.3 | 3.80 / 5.70 | - |
+| candidates/ls4_2026-11.json | margin | 487.8 -> 524.6 | 34.0 -> 31.4 | 21.4 -> 22.2 | 0.12 | 24.4 -> 29.8 | 5.30 / 7.95 | - |
+
+2 of 59 builds moved

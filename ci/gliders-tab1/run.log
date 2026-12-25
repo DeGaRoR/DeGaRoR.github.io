@@ -1,3 +1,5 @@
 ref HEAD f0397c55d9d1bdee9e4784aa16c4fbb6a98a0938; base HEAD ba48bc7c08a1150ea1980c9c004dacf84d338406
 new: build+scan exit 0 (2220 s)
 base build exit 0
+base: build+scan exit 0 (2327 s)
+diff exit 0
