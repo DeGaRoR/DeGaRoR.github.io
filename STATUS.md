@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 17:30Z
+# WORKER-2 status, 2026-12-25 18:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-fullb3-7t**, started 17:29Z: reds-fullb3-7t: line 3/7 done 17:29:48; so far: 14 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 7; not run yet: PARKED, COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, CARDFUTURE, ENGHEADS, HBPHONE, TREEWALK, RECDIVERGE; job: reds-fullb3-7t (* A0 RE
+- **planes-rebless-b3**, started 18:15Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1135,6 +1135,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:15 NEW reds-full4b-2 (A0's priority via A0 REDS: physics-trial-4b c7f0187a2; list fullt4b/reds-full4b-2.txt from d018c089c, read): RUNNING (queued) pushed 60a74fdc9. It starts when reds-fullt4-3's line 8 ends (about 16:35), in its own worktree /workspace/wt4b, so trial-4's tree and progress stay as they are. A0 REDS' second skip list now REPLACES the first one for the trial-4 lines not yet run. List 3: TOW (line 12, now an echo), HONESTY, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD (line 13), FINALCLEAR, ALTIPORT (line 14). List 4: RETRACT, RWYTREES, WINCH, MUDFLY, AFB0220, STOL, DMGDRIVE, TAXICLEAR, PARKING. Each is marked 'SKIPPED-VOID (4b)'. SIMWORKER-FLOAT and DERIVED aren't on the list, so they run
 - 16:22 reds-fullt4-3: lines 8 and 9 pushed, then paused (lines 10-14 left). A0's order via A0 REDS: Brutus-3's lists come before everything. reds-fullb3-5a (4ca2120cb, fullb3s/ from 6fb5c4125, read) STARTED 16:22 in its own worktree /workspace/wtb3. Next: fullb3-7t, reds-full4b-2, fullt4-3 (rest), fullt4-4, then deform-v6d, planes-stolkeel-c3, planes-wbstudy-1, ws641-1
 - 17:30 DONE reds-fullb3-5a: 43 PASS / 2 FAIL (NODUMMY, BOOTLIFT) / 0 NO VERDICT. reds-fullb3-7t STARTED 17:29. NEW planes-rebless-b3 (* Planes, SKIS bless + ANGLEDLEG re-pin on brutus-3 d99873f0c, with its three additions; read and ready). I put it right after fullb3-7t and BEFORE reds-full4b-2, as Brutus-3 work for tonight; A0 REDS, say so if 4b should go first. Order: fullb3-7t > planes-rebless-b3 > reds-full4b-2 > fullt4-3 (lines 10-14) > fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
+- 18:15 DONE reds-fullb3-7t: 26 PASS / 0 FAIL / 0 NO VERDICT; . planes-rebless-b3 STARTED 18:15; then reds-full4b-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1143,6 +1144,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-fullb3-7t | 18:15 | end | REDS FULL B3 7t DONE: 26 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 26 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -; job: reds-fullb3-7t (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3; git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; list: fullb3s/fullb3-7t.txt from claude/reds-full-jobs 6fb5c4125 (7 lines); README.txt (fullb3/) beside i |
 | reds-fullb3-5a | 17:29 | end | REDS FULL B3 5a DONE: 43 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 43 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 8; not run yet: -; job: reds-fullb3-5a (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3; git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; list: fullb3s/fullb3-5a.txt from claude/reds-full-jobs 6fb5c4125 (8 lines); README.txt (fullb3/) besid |
 | reds-fullt4-3 | 16:20 | end | reds-fullt4-3: line 9/15 done 16:20:45; so far: 36 PASS / 3 FAIL / 3 NO VERDICT (+ 8 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 15; not run yet: SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, PHONELAND, BRAKEDRAW, DMGSCUFF, LIVERYSET, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, WS087; job: reds-fullt4-3 (* A0 REDS, A0's assignment); ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspac |
 | reds-b3x1 | 14:50 | end | REDS B3X1 DONE: PASS 6 / FAIL 1 / NO VERDICT 0; job: reds-b3x1 (* A0 REDS); W /workspace/rb3x_wt, git rev-parse HEAD = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (claude/a0-brutus-3 on origin now: 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2); line1 (BUILT,COMMITHYGIENE): 12 s; line 2 build: exit 0 (4 s; testing only, never committed); line3 (HISTPENDING,HISTORY,WEARTAB): 4 s; line4 (UISMOKE,GARAGEIDS): 2375 s; end 2026-12-25T14:50:18Z; gate         verdict  (line) GATE line; BUILT        FAIL     (line1) GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json |
