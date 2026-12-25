@@ -1,0 +1,1 @@
+QUEUED wallride-u1 on WORKER-8 (2026-12-25T16:22:37Z): claude/ci-input-wallride-1 @ d9c28f5b24; behind the Brutus-3 lists (reds-fullb3-4, reds-audiob3-1, reds-fullb3-5b) and World's ws6352-1, not before ~21:00 local nor before anything named 4b.
