@@ -2260,6 +2260,43 @@ const GEN_COOL = {
   engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
+  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3 and 3.5b, solved as one fixed sequence): every opening an orifice between the bay and the air AT ITS OWN
+  // local pressure, p = p_local + q_local x Cp(facing); starting values from the NACA cowling reports and Hoerner, to be
+  // replaced per engine by the makers' cooling data (H1c):
+  //   Cd        an opening's discharge coefficient (sharp to rounded edges 0.6-0.8)
+  //   etaR      a mouth facing the local flow recovers etaR of its dynamic pressure (clean lip 0.8-0.95)
+  //   cpFlush   a flush opening along the mid-body, Cp (-0.05 to -0.15)
+  //   cpShoulder a flush opening on the cowl's propeller-end shoulder, the forward 30 % (-0.3 to -0.6)
+  //   cpBase    an opening facing aft, the base pressure (-0.1 to -0.25)
+  //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
+  //   dpNeed    (H1a's one figure, kept for an engine the law below cannot read) the fins' pressure drop, Pa
+  //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
+  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the air the HOT climb needs (the installation figure is what
+  // the airframe must give in its certification cooling test, judged hot-day corrected; impact table 2, 22 Dec):
+  //   an engine's own GEN_COOL.engines row's dpNeed when a maker gives one; else
+  //   AIR-COOLED HEADS: dpRef x (power per cylinder / cylRef) ^ dpExp - anchored on Lycoming's installation figure for
+  //     the O-320, 5.5 in H2O = 1370 Pa at 40 hp a cylinder (the O-360's 6.5 in at 45 hp a cylinder gives the exponent
+  //     between 1.1 and 1.4; 1.1 is what the fins' own scaling gives - heat per cylinder over a fin area growing with
+  //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
+  //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
+  // H1f, THE ANCHOR ON THE MAKERS' OWN FIGURES (the real-type check, 23 Dec, plans/heat/realtype-check_2026-12-23.md;
+  // advisory network only - today's law and every certificate read none of these):
+  //   needAir   the network's air need for AIR-COOLED heads x this. Lycoming's IO-360-N1A Installation and Operation
+  //             Manual (Feb 2016), Fig. C-4 "Cooling Air Requirements": 180 bhp on a 100 F day holding 500 F CHT takes
+  //             1.8 lb/s = 0.8165 kg/s; the heat sheet (cool.air 0.45 x 134 kW) over cp x the air path's rise (36.7 K
+  //             at 38 C) reads 1.64 kg/s - the air leaves the fins about twice as warm as the path's eps says, so the
+  //             need is 0.8165 / 1.64 = 0.50 of it (the product decides; which of heat or rise is off, the chart does not)
+  //   dpRef/dpExp/cylKnee/dpExpHi  the fins' drop at RATED power per cylinder, carried down the fins' own square law to
+  //             the hot climb's air (the drop goes with the air squared, and the air with the power): the same chart,
+  //             4.7 in H2O = 1170 Pa at 1.8 lb/s for 180 hp on 4 cylinders (33.5 kW each) - so dpRef 1030 at cylRef
+  //             with the law's exponent 1.1 below that cylinder (the A-65 / O-320 side keeps its shape, scaled), and
+  //             above it the growth flattened (dpExpHi) to NACA ARR 3H16 (Silverstein & Kinghorn, 1943): an R-1830-43
+  //             (14 cylinders, 64 kW each) cooled on 4.5 in = 1120 Pa near its rating. (The old anchor - AOPA's 5.5 /
+  //             6.5 in quoting Lycoming for the O-320 / O-360 - sits on the same chart's 435 F CHT, 135 bhp curve: the
+  //             cooler cruise CHT, not the climb's limit.)
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
+         dpRef: 1030, cylRef: 29830, dpExp: 1.1, cylKnee: 33500, dpExpHi: -0.066, dpLiquid: 500, finZ: 0.5,
+         needAir: 0.50 },
 };
 
 const GEN_GAUGE = {
@@ -4597,6 +4634,16 @@ const GEN_RULES = {
   // featherweight build: no construction row for it yet). reports/evidence/MASS-SCALE-2026-11-09/biplane_sweep.txt
   trussSparK:  [0.35, 1],
   trussBoxK:   1,
+  // HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md): the cowl as an AIR NETWORK
+  // (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_COOL.net). OFF: the series law as it was, bit for
+  // bit; on only after the impact table has gone to the user. DECISIVE: the network decides the certificate - OFF until
+  // the plane roster is validated (the user, 23 Dec: "advisory only for now, with the new model. I don't want to roughly
+  // add many intakes. We'll do that proper once we validate the plane roster")
+  heatNet:     false,
+  // ADVISORY (23 Dec): with heatNet off, genCooling also solves the network and hangs its verdict on the answer
+  // (C.advice: margin, what limits, the hint; genCoolRows' cool.climb row carries it as row.advice) - it never moves a
+  // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
+  heatAdvice:  true,
 };
 
 // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their

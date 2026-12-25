@@ -1469,26 +1469,36 @@
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     },
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     },
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     },
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     }
    ],
    "headsOut": 0,
-   "headsAll": 0.09665
+   "headsAll": 0.09665,
+   "ring": 0,
+   "band": 0
   },
   "tail": {
    "hSpan": 2.6496656489372254,

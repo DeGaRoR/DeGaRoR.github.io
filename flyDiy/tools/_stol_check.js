@@ -245,6 +245,40 @@ console.log('1. OFF IS THE BITS (' + Object.keys(CARDS).length + ' cards against
         ok(Object.keys(NEU).length > 0 && Object.keys(C.genStolCageOff(Object.assign({}, NEU))).length === 0,
            'the neutral engine dials here are the core\'s (genStolCageOff drops all ' + Object.keys(NEU).length + ')');
       for (const r of Object.keys(NEU)) if (J2.cage && J2.cage[r] === NEU[r]) delete J2.cage[r];
+      // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys the join measures for the advisory air model
+      // alone (ring, band, gill plate) go as the STOL rows go - through the core's own genHeatAdviceOff, the same function
+      // the certificate store's key leaves them out with (so the key check below stays strict: it hashes the spec as joined)
+      if (k === Object.keys(BUILDS)[0] && typeof C.genHeatAdviceOff === 'function') {
+        // THE GATE'S OWN LIST (A0 23 Dec: the gate must not follow a core mistake): the keys it lets go, BY NAME - the ring,
+        // the gap's band, the gill plate, on the cowl and on each unit. The core's list must be exactly these, and the core's
+        // function must drop exactly these and nothing else, on a block that carries a real key beside each
+        const HEAT_ADVICE_EXPECT = ['band', 'gillsPlate', 'ring'];
+        const probe = { face: 0.02, exit: 0.01, gills: 0.006, scoop: 0.003, ring: 0.03, band: 0.01, gillsPlate: 0.06,
+                        units: [{ face: 0.01, exit: 0.005, ring: 0.02, band: 0.004, gillsPlate: 0.03 }] };
+        const dropsOnly = () => { const o = C.genHeatAdviceOff(probe), gone = b => Object.keys(b).filter(r => r !== 'units' && !(r in (b === probe ? o : o.units[0]))).sort().join();
+          return C.GEN_HEAT_ADVICE_KEYS.slice().sort().join() === HEAT_ADVICE_EXPECT.join()
+            && gone(probe) === HEAT_ADVICE_EXPECT.join() && gone(probe.units[0]) === HEAT_ADVICE_EXPECT.join(); };
+        ok(dropsOnly(), 'the advisory air model\'s measured keys are the gate\'s own list (' + HEAT_ADVICE_EXPECT.join(', ') +
+           '), on the cowl and on each unit; the core drops these and nothing else (the core: ' + C.GEN_HEAT_ADVICE_KEYS.join(', ') + ')');
+        // NEGATIVE-VERIFIED: a real key slipped into the core's drop list (the face, a radiator-sized inlet) turns the row red -
+        // and that same mistake would have let a real cooling change through the certificate key unseen
+        C.GEN_HEAT_ADVICE_KEYS.push('face');
+        const caught = !dropsOnly();
+        const blind = JSON.stringify(C.genCertKeySpec({ cooling: probe })) === JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { face: 0.05 }) }));
+        C.GEN_HEAT_ADVICE_KEYS.pop();
+        ok(caught && blind && dropsOnly(), 'NEG: the face added to the core\'s drop list turns the row above red (and would have hidden a real inlet change from the certificate key); restored');
+        // the decisive network: once GEN_RULES.heatNet is on, the ring, band and gill plate ARE the certificate's - hashed
+        const R = C.GEN_RULES, was = R.heatNet;
+        R.heatNet = true;
+        const onKeys = JSON.stringify(C.genCertKeySpec({ cooling: probe })) !== JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { ring: 0.04 }) }));
+        R.heatNet = was;
+        const offKeys = JSON.stringify(C.genCertKeySpec({ cooling: probe })) === JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { ring: 0.04 }) }));
+        ok(onKeys && offKeys && R.heatNet === was, 'heatNet ON: a ring change moves the certificate key; advisory (off): it does not (restored to ' + was + ')');
+        const cj = J.cooling || {}, off = C.genHeatAdviceOff(cj);
+        ok(Object.keys(cj).filter(r => !(r in off)).every(r => HEAT_ADVICE_EXPECT.indexOf(r) >= 0),
+           k + '\'s own cooling block as joined loses only those (' + Object.keys(cj).filter(r => !(r in off)).join(', ') + ')');
+      }
+      if (J2.cooling && typeof C.genHeatAdviceOff === 'function') J2.cooling = C.genHeatAdviceOff(J2.cooling);
       const sameSpec = atDef && JSON.stringify(J2) === JSON.stringify(B.spec);
       // G2827: EVERY key the game hashes a build by is master's - the certificate (against the page's defaults), the
       // parked fleet's bakes (no defaults: parked.js fleetSig), the certificate store's (genCertKey), the procurement's

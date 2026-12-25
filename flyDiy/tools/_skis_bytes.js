@@ -16,9 +16,15 @@ const file = process.argv[2];
 const v = Object.values(LB.VALIDATED).find(x => x.build === file);
 const spec = v ? LB.loadValidated(Object.keys(LB.VALIDATED).find(k => LB.VALIDATED[k] === v)).spec : LB.loadBuild(file).spec;
 const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
+// HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the def's digest is taken off the spec without the keys the
+// join measures for the advisory air model alone (ring, band, gill plate - the core's genHeatAdviceOff, the certificate
+// key's own drop; a no-op once GEN_RULES.heatNet decides). The sheet and the 300 steps still fly the def built WITH them:
+// those stay to the bit, which is the proof no physics reads them. The list is pinned in GATE SKIS section 1.
+const defKey = spec && spec.cooling && typeof C.genHeatAdviceOff === 'function'
+  ? C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(Object.assign({}, spec, { cooling: C.genHeatAdviceOff(spec.cooling) }))))) : def;
 const sh = C.genShakedown(def, { corners: false, slim: true });
 const sim = C.makeSim(def, C.makeWorld()); sim.reset(0); if (sim.stance) sim.stance();
 for (let k = 0; k < 300; k++) sim.step(1 / 60);
 const round = a => Array.from(a, x => +x.toPrecision(15));
-console.log(JSON.stringify({ def: dig(safe(def)), sh: dig(safe(sh)), sim: dig(JSON.stringify(round(sim.p))), nodes: def.nodes.length,
+console.log(JSON.stringify({ def: dig(safe(defKey)), sh: dig(safe(sh)), sim: dig(JSON.stringify(round(sim.p))), nodes: def.nodes.length,
                              ski: !!(def.parts && def.parts.ski) || !!(spec.gear && 'ski' in spec.gear) }));
