@@ -9,3 +9,6 @@ stage 1 first bad: c4a7fe190e72895db5b8b677213d94569e679e9a 2026-12-23 brutus-1:
 == stage 2: inside the merge, a6ee965958bdf3d24f2915ca654c11f664f730fb..c4a7fe190e72895db5b8b677213d94569e679e9a
 Bisecting: 12 revisions left to test after this (roughly 4 steps)
 [581cd9a0303297d1dd5d3c210a6d6aa17cc4d8d3] cut 3: merge openfus-1 (94675a5e9, WS-009/489/006/035)
+stage 2 first bad: d47160ec8bbd12921c883c78c389b3212c865cef 2026-12-21 ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch
+done 2026-12-25T06:56:43Z
+END 0

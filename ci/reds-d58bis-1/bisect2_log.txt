@@ -1,0 +1,14 @@
+# bad: [c4a7fe190e72895db5b8b677213d94569e679e9a] brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
+# good: [a6ee965958bdf3d24f2915ca654c11f664f730fb] hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+git bisect start 'c4a7fe190e72895db5b8b677213d94569e679e9a' 'a6ee965958bdf3d24f2915ca654c11f664f730fb'
+# good: [581cd9a0303297d1dd5d3c210a6d6aa17cc4d8d3] cut 3: merge openfus-1 (94675a5e9, WS-009/489/006/035)
+git bisect good 581cd9a0303297d1dd5d3c210a6d6aa17cc4d8d3
+# bad: [ae4c2dff63bc3995e84da1c38f29a6bd576b580b] cut 3: merge sharkmouth-1 (8a612af28)
+git bisect bad ae4c2dff63bc3995e84da1c38f29a6bd576b580b
+# good: [8a612af288df0597456b978297283fc82731891b] LIVERY (sharkmouth-1): HANDOVER - the shark mouth pattern and the kit's index rule
+git bisect good 8a612af288df0597456b978297283fc82731891b
+# bad: [1d4cde922b815e020999082dbf7db770decbc6aa] ENGINES (engunits-6) (built): index.html, dev.html, sw.js, version.json, flight_core.js (build 09b69f4b31ca)
+git bisect bad 1d4cde922b815e020999082dbf7db770decbc6aa
+# bad: [d47160ec8bbd12921c883c78c389b3212c865cef] ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch
+git bisect bad d47160ec8bbd12921c883c78c389b3212c865cef
+# first bad commit: [d47160ec8bbd12921c883c78c389b3212c865cef] ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch

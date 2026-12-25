@@ -11,3 +11,76 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [d47160ec8bbd12921c883c78c389b3212c865cef] ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch
 running 'bash' '/tmp/reds-bis/step.sh'
+d47160ec8bbd12921c883c78c389b3212c865cef is the first bad commit
+commit d47160ec8bbd12921c883c78c389b3212c865cef
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Mon Dec 21 18:35:18 2026 +0100
+
+    ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch
+    
+    The user, 21 Dec: "consider it done with the propeller fix ... the push-pull is validated".
+    Squashed from claude/engunits-6-wip (566371fb4), on release 9e1e85e75.
+    
+    - one entry per engine (GATES ENGUNITS, ENGN, PARTS); a nose engine added after others keeps its number on the levers,
+      keys and dials; each engine its own height; a nose engine beside others stands on a mount that holds it, its cowl
+      fits the body; the Lazair's engines on their short tubes to the spar (the user, 20 Dec: engSparMount)
+    - Propeller n: switch "identical to Propeller 1" (edPropSame); off, Propeller n keeps its own diameter, blades,
+      material and pitch (eu<n>_propPitch; Propeller 1's pitch stays spec.prop.pitch); 'auto' pitch fitted per own prop
+    - the history names the first row moved on one engine by that row
+    
+    Gates on 566371fb4 (38): 34 PASS. Reds are the base's own: ENGTORQUE and ENGCONFIG identical row for row with
+    9e1e85e75; JOINPARITY 3 and REALBAND 3 are a subset of the base's 6 and 4, same values.
+    Browser click-through on the user's Skymaster copy: 25/25 PASS, 0 page errors.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                          |  57 ++++
+ flyDiy/builds/player/lazair_2026-12-04.json |   1 +
+ flyDiy/src/core/30_solver.js                |  83 ++++--
+ flyDiy/src/core/50_model_codec.js           |  33 ++-
+ flyDiy/src/core/60_gen_spec.js              |  80 ++++-
+ flyDiy/src/core/61_gen_frame.js             |  72 +++--
+ flyDiy/src/core/62_gen_aero.js              |  32 +-
+ flyDiy/src/core/64_gen_build.js             |  16 +-
+ flyDiy/src/core/64c_gen_aids.js             |   2 +-
+ flyDiy/src/viewer/app.js                    |  87 ++++--
+ flyDiy/src/viewer/audio/audio_params.js     |  56 +++-
+ flyDiy/src/viewer/audio/prop_config.js      |   2 +
+ flyDiy/src/viewer/audio/space.js            |  13 +-
+ flyDiy/src/viewer/audio/src_engine.js       |   2 +-
+ flyDiy/src/viewer/audio/src_prop.js         |   4 +-
+ flyDiy/src/viewer/body.html                 |   1 +
+ flyDiy/src/viewer/cockpit.js                |  19 +-
+ flyDiy/src/viewer/design_flow.js            |  11 +-
+ flyDiy/src/viewer/edit_history.js           |  15 +-
+ flyDiy/src/viewer/editor.css                |  21 ++
+ flyDiy/src/viewer/editor.js                 | 199 ++++++++++---
+ flyDiy/src/viewer/flight.css                |  13 +
+ flyDiy/src/viewer/input.js                  |  39 ++-
+ flyDiy/src/viewer/rollanim.js               |   8 +-
+ flyDiy/src/viewer/wing_struct.js            |   8 +-
+ flyDiy/tools/_cage_chain.js                 |   2 +-
+ flyDiy/tools/_cage_cowl.js                  | 239 ++++++++++++---
+ flyDiy/tools/_cage_crew.js                  |  30 +-
+ flyDiy/tools/_cage_design.js                |  10 +-
+ flyDiy/tools/_cage_energy.js                |   6 +-
+ flyDiy/tools/_cage_eng.js                   | 207 +++++++++++--
+ flyDiy/tools/_cage_gen.js                   |   4 +-
+ flyDiy/tools/_cage_join.js                  |  68 ++++-
+ flyDiy/tools/_cage_panel.js                 |  39 +++
+ flyDiy/tools/_cage_parts.js                 | 442 ++++++++++++++++++++++++----
+ flyDiy/tools/_cage_ui.js                    |  50 +++-
+ flyDiy/tools/_cool_check.js                 |   9 +
+ flyDiy/tools/_cowl_gen.js                   |   9 +-
+ flyDiy/tools/_eng_mesh.js                   |   9 +-
+ flyDiy/tools/_engn_check.js                 | 176 +++++++++++
+ flyDiy/tools/_engunits_check.js             | 336 ++++++++++++++++++---
+ flyDiy/tools/_mountmatch_check.js           |  89 ++++++
+ flyDiy/tools/_panel_gen.js                  |   6 +-
+ flyDiy/tools/_parts_check.js                |  23 +-
+ flyDiy/tools/run_gates.js                   |   5 +
+ flyDiy/tools/test_input.js                  |  14 +-
+ 46 files changed, 2269 insertions(+), 378 deletions(-)
+ create mode 100644 flyDiy/tools/_engn_check.js
+ create mode 100644 flyDiy/tools/_mountmatch_check.js
+bisect found first bad commit
