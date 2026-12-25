@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-8b: 15 PASS / 0 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER / 18 PENDING of 35 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 5 of 8
+RUNNING reds-fullb3-8b: 17 PASS / 2 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER / 14 PENDING of 35 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 6 of 8
 
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip (the count ref); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: fullb3s/fullb3-8b.txt @ 6fb5c4125f (claude/reds-full-jobs); node-only box: TREESHEETS (L03) and PILOTPAGE (L08) open a page = SKIPPED-BROWSER, not run, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): TREESHEETS (require('./page_rig.js') (P.start)), PILOTPAGE (browser-based flying (its own run_gates comment: G3320 "actual browser-based flying")) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -21,10 +21,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   INTROSTATE         | PASS            | PASS
   EVENWAIT           | PASS            | PASS
   HOUSEWORKER        | PASS            | PASS
-  STOL               | PENDING         | 
-  DMGDRIVE           | PENDING         | 
-  DMGGEAR            | PENDING         | 
-  TAXICLEAR          | PENDING         | 
+  STOL               | PASS            | PASS
+  DMGDRIVE           | PASS            | PASS
+  DMGGEAR            | FAIL            | FAIL
+  TAXICLEAR          | FAIL            | FAIL (13)/PASS/PASS/PASS
   STEADY20           | PENDING         | 
   TREEPACKJS         | PENDING         | 
   ENGID              | PENDING         | 
@@ -44,3 +44,24 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 == DERIVED (tools/_derived_check.js --planes list:N, one process each)
 
 == every FAIL row, word for word, by gate
+-- DMGGEAR (FAIL)
+   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+   FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+   FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+-- TAXICLEAR (FAIL (13)/PASS/PASS/PASS)
+   FAIL 1 list:128 (Twin Otter v2) has a footprint row
+   FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+   FAIL 1 list:131 (race Jojo) has a footprint row
+   FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+   FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
