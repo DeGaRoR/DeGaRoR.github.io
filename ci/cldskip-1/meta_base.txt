@@ -1,0 +1,15 @@
+base=80cca29619b41a84d366ece297d1d1118b398b68 (brutus-2 80cca29619): each gate that FAILed on ref, alone, same command; CHROME=<the no-sandbox wrapper>
+HEAD check: git rev-parse HEAD = 80cca29619b41a84d366ece297d1d1118b398b68
+nproc: 4
+kills_before: 1
+start_utc: 2026-12-25T06:05:14Z
+cmd: node tools/build.js > /tmp/claude-0/s/165745269853/scratchpad/cldb_build.log 2>&1
+  exit: 0  (2026-12-25T06:05:18Z)
+cmd: node tools/run_gates.js --no-build --only=CLOUDGHOST --jobs=2 > ../ci/cldskip-1/base_CLOUDGHOST.log 2>&1
+  exit: 0  (2026-12-25T06:05:18Z)
+cmd: node tools/run_gates.js --no-build --only=PROGRAMS --jobs=2 > ../ci/cldskip-1/base_PROGRAMS.log 2>&1
+  exit: 1  (2026-12-25T06:05:24Z)
+end_utc: 2026-12-25T06:05:24Z
+kills_after: 1
+worktree removed
+CLD2DONE

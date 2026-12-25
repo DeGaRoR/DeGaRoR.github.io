@@ -1,0 +1,11 @@
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+
+──────── summary ────────
+CLOUDGHOST PASS     0.3 s
+total              0.3 s
+wall               0.3 s  (jobs 2)
+
+BATTERY: PASS

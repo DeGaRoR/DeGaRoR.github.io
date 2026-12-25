@@ -1,7 +1,76 @@
-PARTIAL cldskip-1: the probes are done, the gates are running (helper 26)
+FAILED cldskip-1: both probes end 'PROBE CLDSKIP: ERROR' (no SAME/DIFFERENT verdict); CLOUDGHOST FAIL (5) and NEW (PASS on base 80cca29619); PROGRAMS FAIL (1), the same on base; CLOUD PASS; CLOUDSOFT PASS (with the no-sandbox wrapper)
 
-== probe_retro: last line ==
-Node.js v22.24.0
+ref  = f5192af126129e3a354704b73c470b5c5fe0f556 (claude/cldskip-test-1, tip unchanged), HEAD check OK
+base = 80cca29619b41a84d366ece297d1d1118b398b68 (brutus-2), HEAD check OK
+Full clone; nproc 4. Times, commands and exit codes are in meta.txt.
 
-== probe_gamer: last line ==
-Node.js v22.24.0
+ENVIRONMENT: the box runs as root, and tools/page_rig.js starts Chrome without --no-sandbox, so with CHROME=/opt/pw-browsers/chromium Chrome exits at once
+  ('Running as root without --no-sandbox is not supported'), and page_rig reports 'Chrome never opened its debugging port'. The first run (probe_*.txt, cloudsoft.log) failed that way.
+  Run 2 (*_wrapper.*) used CHROME=<scratch wrapper: exec /opt/pw-browsers/chromium --no-sandbox "$@">; no source edited, nothing installed. The base runs used the wrapper too.
+
+== PROBES (each one's last line) ==
+-- gfx=retro --
+  run 1 (no wrapper): Node.js v22.24.0  <- page_rig: Chrome never opened its debugging port
+  run 2 (wrapper):    PROBE CLDSKIP: ERROR
+-- gfx=gamer --
+  run 1 (no wrapper): Node.js v22.24.0  <- page_rig: Chrome never opened its debugging port
+  run 2 (wrapper):    PROBE CLDSKIP: ERROR
+  A/B lines: NONE on either probe; neither probe reached its A/B comparison.
+  retro (wrapper): flew; gl = SwiftShader; 'hook: hooked'; then 'ERROR Error: page: TypeError: C.active is not a function' at _cldskip_probe.js:43
+     (the clouds read: C.active && C.active() - this build's window.CLOUDS.active is not a function): a PROBE BUG, before any capture.
+  gamer (wrapper): boot gone after 95 s, Go pressed, then 'ERROR Error: page_rig: a page call took over 150 s' - the kernel OOM-killed Chrome
+     (dmesg: 'Memory cgroup out of memory: Killed process 15640 (chrome) ... anon-rss:6545876kB'), the only kill of the job (kills 0 -> 1).
+
+== GATES ==
+gate        | ref                          | base 80cca29619
+CLOUD       | PASS                         | (not run: passed on ref)
+CLOUDGHOST  | FAIL                         | PASS  -> NEW
+PROGRAMS    | FAIL (1)                     | FAIL (1), the same row  -> same on base
+CLOUDSOFT   | run 1 FAIL (env: no Chrome) / run 2 PASS (wrapper) | (not run: passed on ref)
+
+== every GATE line ==
+-- gates.log --
+  GATE CLOUD: PASS
+  GATE CLOUDGHOST: FAIL
+  GATE PROGRAMS
+  GATE PROGRAMS: FAIL (1)
+-- cloudsoft.log --
+  GATE CLOUDSOFT: FAIL
+-- cloudsoft_wrapper.log --
+  GATE CLOUDSOFT: PASS
+-- base_CLOUDGHOST.log --
+  GATE CLOUDGHOST: PASS
+-- base_PROGRAMS.log --
+  GATE PROGRAMS
+  GATE PROGRAMS: FAIL (1)
+
+== every FAIL row, whole ==
+-- ref, gates.log [CLOUDGHOST] (NEW: none on base) --
+    FAIL the march and the composite share the uniforms
+    FAIL the march and the three composites share uRPNear
+    FAIL the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+    FAIL the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+    FAIL 19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+-- ref, gates.log [PROGRAMS] --
+    FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- base, base_PROGRAMS.log (the same text) --
+    FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- ref, cloudsoft.log, run 1 (ENV, see above) --
+    FAIL [potato] 4 the boot: page_rig: Chrome never opened its debugging port
+    FAIL [aaoff] 4 the boot: page_rig: Chrome never opened its debugging port
+-- ref, cloudsoft_wrapper.log, run 2: none --
+
+== timing tables ==
+-- gates.log --
+  ──────── summary ────────
+  CLOUD     PASS  1587.7 s
+  CLOUDGHOST FAIL     0.3 s
+  PROGRAMS  FAIL     6.8 s
+  total           1594.8 s
+  wall            1587.7 s  (jobs 2)
+  BATTERY: FAIL — never deliver red.
+-- cloudsoft_wrapper.log --
+  ──────── summary ────────
+  CLOUDSOFT PASS  1259.2 s
+  total           1259.2 s
+  BATTERY: PASS
