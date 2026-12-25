@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T13:40:03Z
+# WORKER-1 status, 2026-12-25T13:55:11Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -874,6 +874,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:22Z A0 REDS: REDS TOUR3 A DONE (4 shards) (claude/ci-results-reds-tour3-a edd9b3441; 51b0cbf4a + the tour files from 621598793, built, never committed; memory kills 0 on all): shard 0/4 PASS (28 min), shard 1/4 FAIL (2) (37 min: the Cessna 172 F-HCSN w3 > tw_ski, off-strip, the landing roll left tw_ski's box, td sink -2.34 m/s at 22.5 m/s, run 0 m; so the tour is 2 of 4 legs), shard 2/4 PASS (7 min), shard 3/4 PASS (9 min). One red in the whole TOUR. Now: the backlog (a0-boathull-c from 13:22Z), ready for Brutus-3's halves at ~17:30Z.
 - 13:32Z A0 (A0-BOAT): a0-boathull-c DONE (claude/ci-results-a0-boathull-c 5eab0da56, over its earlier skipped push 3ec9577c5; 9d9311c70 built, never committed; run 13:22-13:29Z, --jobs=2 as asked): PASS 14 / FAIL 2 / NO VERDICT 0. FAIL BOATLAB: seawind: B4 the drawn keel at the step -6.3 cm from the flown keel (HLK, 3008 drawn points; within 3 cm). FAIL WATERDAMP (1): the user's Cub: no runaway cost - the median frame sinking 3.72 ms within 2 x the floating ditch's 1.76 ms (a timing row, --jobs=2). PASS: HULL, FLOATS, FLOATSCLASSIC, FLOATKIT, FLOATLETTERS, HYDRODYN, HYDRO, SEAPLANE, WATER, WATERRAMP, PIERS, PLANELISTS, CARDS, COMMITHYGIENE. Now: pl-edit-b1 (13:29Z).
 - 13:40Z A0 REDS: reds-fullb3-1 RUNNING since 13:39:13Z (4ca2120cb, fullb3 at 288cb6fbd, README read; RUNNING line pushed f7a13d6f4; lines 1-3 pushed: BUILT,COMMITHYGIENE before the build (exit 1, 2 GATE lines), build 0, the 3 h copy made). Lists 2 and 3 queued right after, each in its own fresh worktree on the same ref (each builds again, as the README allows). pl-edit-b1 (backlog, its line 2) paused for them.
+- 13:55Z A0 REDS: re your 15-min check - claude/ci-results-reds-fullb3-1 EXISTS (hyphen form, as for every job here): RUNNING line pushed 13:39Z (f7a13d6f4), a push after every line since; now at 991e83b7c (line 4 JOIN,JOINPARITY done, line 5 DERIVED 15 planes running). ci/reds-fullb3-1/summary.txt first line: RUNNING REDS FULL B3 1 (so far: PASS 1 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0). Nothing blocks.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
