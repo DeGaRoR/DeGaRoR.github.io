@@ -1,1 +1,67 @@
-RUNNING since 2026-12-25T19:28:36Z: 3 step line(s) in steps.txt
+DONE deform-m2b
+build rc 0
+check rc 0
+sizecore rc 0
+      twin_otter_v2_2026-12-24                 re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +112.51 (the same map, short 8)
+PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+PASS pc6_drafting_2026-11-11                  HELD: strengthening would make it unstable (full cabin · reserves: 0.0065 -> -0.011), flies as drawn
+GATE SIZING: PASS
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (f3da0f06, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (269651f1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (7c14dfd1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (eb504fe4, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+ok   H the pass itself (genSize from that map) answers HELD, no map ({"why":"balance","at":"full cabin · reserves","smDrawn":0.0065,"smSized":-0.0139})
+     57 PC-6 Turbo Porter          map ac8ed471 build ac8ed471  HELD
+GATE SIZECORE: PASS
+4b-2b: node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module './tools/flight_core.js'
+Require stack:
+- /tmp/pc6m.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/tmp/pc6m.js:1:9)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/tmp/pc6m.js' ]
+}
+
+Node.js v22.23.5
+before: node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module './tools/flight_core.js'
+Require stack:
+- /tmp/pc6m.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/tmp/pc6m.js:1:9)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/tmp/pc6m.js' ]
+}
+
+Node.js v22.23.5
