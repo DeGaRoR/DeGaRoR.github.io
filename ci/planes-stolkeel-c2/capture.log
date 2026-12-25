@@ -1,0 +1,22 @@
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (acfbe0b5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2bce494f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (a8a031fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cee71ad2, v5): flown UNSIZED
+cub        def 740dbfc6730aa622 fly a9ada680b82b90c3 draw 2f9a85e47a09c4d3 check d83f70ab4403e444 (warn Vref 67.31 km/h, Vs0 51.78, TO 158 m) lap b47a1afa16e20e52 (completed, 363.08 s, 10 phases, lift-off 105.34 m, landing 93.00 m)  [57 s]
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (6bdeb51a, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (d71d6e04, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (39e6c170, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (3486409f, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (342a83db, v5): flown UNSIZED
+jodel      def 3bc2c845eef9450c fly f533e6ac435618ce draw c9231e045d09dd89 check aa2df87f8fc23ac6 (warn Vref 80.21 km/h, Vs0 61.70, TO 211 m) lap d974a99164a81984 (completed, 388.62 s, 10 phases, lift-off 178.68 m, landing 144.00 m)  [116 s]
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+metal      def a01cba00f534261f fly df97be7370acb3e9 draw b89e2c64cf63f7de check 1d1085479c157583 (pass Vref 102.54 km/h, Vs0 78.88, TO 415 m) lap b690065ccac54ff0 (completed, 372.83 s, 10 phases, lift-off 300.42 m, landing 215.00 m)  [156 s]
+floats     def 2f134273d35d01c6 fly 83b6d5a95ecead5f draw ae6f6ea20c70c8d1 check 23fc3ebb616ab35f (pass Vref 113.43 km/h, Vs0 87.25, TO 204 m) lap d53e08a4b55d44b9 (completed, 377.02 s, 10 phases, lift-off 333.10 m, landing 345.00 m)  [175 s]
+twinFloats def 9b6c981895179aef fly cd73903733a6bf9e draw 1880365b3ef37ace check 2337a7e874026014 (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) lap 9707d3f4ef2ad166 (completed, 354.30 s, 10 phases, lift-off 75.50 m, landing 115.00 m)  [104 s]
+rufus      def db9cfc1526e64384 fly fc49882c73d79e29 draw 135ea4918911678f check 1ce129715c42b22e (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m) lap 448244becaa13717 (completed, 326.13 s, 10 phases, lift-off 58.17 m, landing 143.00 m)  [50 s]
+captured 34 cards + 6 builds from /workspace/psk2_wt/flyDiy (437c381bc) -> tools/fixtures/stol_baseline.json.gz
