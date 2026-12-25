@@ -13,9 +13,9 @@
 //   node tools/size_cards.js --index           src/core/sizing_index.json: the cards' maps by signature (the page's)
 //   node tools/size_cards.js --into=<dir>      the cuts --cut wrote (sizing_<card>.json) written into the cards, each
 //                                              refused unless its 'of' is the card's signature now (the fleet cut)
-//   node tools/size_cards.js --restamp         GEN_SIZE_V 3 -> 4 (A0 25 Dec): each card's v3 stamp PROVEN on its own
-//                                              design and frame (the v3 key, frozen below), then 'of' re-signed with
-//                                              the core's key and v 4 - the map, kg, under and short byte for byte (no
+//   node tools/size_cards.js --restamp         an old stamp (v3, v4, v5) -> the core's GEN_SIZE_V (A0 25 Dec): each card's
+//                                              stamp PROVEN on its own design and frame (that version's key, frozen
+//                                              below), then 'of' re-signed with the core's key and version - the map, kg, under and short byte for byte (no
 //                                              re-cut: the key's change moves no load); refused on any mismatch
 //   node tools/size_cards.js --cut=<card> --out=<file.json> [--rule=k=v ...] [--rounds=5] [--cap=8] [--capfit=N]
 //                                              ONE card cut by the core's own pass (66_gen_cert genSize) on the game's
@@ -204,6 +204,31 @@ function sizeSigV4(beams, spec, cat) {
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }
+// GEN_SIZE_V 6 (A0 25 Dec, Planes' W&B sweep): the player's loading out of the key (66_gen_cert genSizeLoadOut). No load
+// moved: each card's v5 stamp is proven on this spec and frame with the v5 key as it shipped (437c381bcc, frozen here: the
+// canon - the loading list, the 'auto' pitch read back, the resolve, the gear's inputs - then certStrip, less sizing,
+// cooling, the engines' sound, the propeller's write-backs, tidied), and only then re-signed
+const SIZE_V5_LOADING = ['fuel', 'cargo', 'systems', 'pod', 'sizing', 'cooling', 'paint', 'finish', 'meta', 'aging'];
+const SIZE_V5_WRITEBACK = ['Vtop', 'Vd', 'etaD', 'V1', 'cs', 'maker', 'Pcap', 'pitchAuto', 'pitchAutoV'];
+function sizeKeyV5(spec) {
+  const c0 = JSON.parse(JSON.stringify(spec));
+  for (const k of SIZE_V5_LOADING) delete c0[k];
+  if (c0.prop && typeof c0.prop === 'object' && (c0.prop.autoPitch === true || (c0.prop.pitchAuto != null && c0.prop.pitch === c0.prop.pitchAuto))) c0.prop.pitch = 'auto';
+  const S = C.resolveSpec(c0).spec, F = S._frame && typeof S._frame === 'object' ? S._frame.gearIn : null;
+  if (F && typeof F === 'object' && S.gear) for (const q of ['x', 'track', 'twX', 'twY']) if (q in F) S.gear[q] = F[q];
+  const c = C.certStrip(S); delete c.sizing; delete c.cooling;
+  if (Array.isArray(c.engines)) for (const e of c.engines) if (e && typeof e === 'object') delete e.sound;
+  if (c.prop && typeof c.prop === 'object') for (const k of SIZE_V5_WRITEBACK) delete c.prop[k];
+  return C.certCanon(C.genSizeTidy(c));
+}
+function sizeSigV5(beams, spec, cat) {
+  let h = 0x811c9dc5;
+  const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
+  mix('size5:' + beams.length + ':' + (cat || 'normal') + ':' + sizeKeyV5(spec));
+  mix(':cert' + C.GEN_CERT_V + JSON.stringify(C.GEN_CERT) + ':phys' + C.PHYSICS_V);
+  for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
+  return h.toString(16);
+}
 if (args.includes('--restamp')) {
   let bad = 0;
   const refuse = (f, why) => { bad++; console.log('REFUSED', base(f).padEnd(40), why); };
@@ -212,13 +237,13 @@ if (args.includes('--restamp')) {
       const txt = fs.readFileSync(path.join(ROOT, f), 'utf8'), j = JSON.parse(txt), Z = j.spec && j.spec.sizing;
       if (!Z || !Z.map) { refuse(f, 'no spec.sizing'); continue; }
       if (Z.v === C.GEN_SIZE_V) { console.log('already', base(f).padEnd(40), 'v' + Z.v + ' of ' + Z.of); continue; }
-      if (Z.v !== 3 && Z.v !== 4) { refuse(f, 'v' + Z.v + ': only a v3 or v4 stamp is re-signed'); continue; }
+      if (Z.v !== 3 && Z.v !== 4 && Z.v !== 5) { refuse(f, 'v' + Z.v + ': only a v3, v4 or v5 stamp is re-signed'); continue; }
       const spec = gameSpec(f), d0 = build(spec, null), cat = d0.spec.category;
-      const vOld = (Z.v === 3 ? sizeSigV3 : sizeSigV4)(d0.beams, spec, cat);
+      const vOld = (Z.v === 3 ? sizeSigV3 : Z.v === 4 ? sizeSigV4 : sizeSigV5)(d0.beams, spec, cat);
       if (vOld !== Z.of) { refuse(f, 'the v' + Z.v + ' stamp ' + Z.of + ' is not this design (v' + Z.v + ' key ' + vOld + '): cut it again'); continue; }
       const Z4 = Object.assign({}, Z, { v: C.GEN_SIZE_V, of: C.genSizeSig(d0.beams, spec, cat) });
       Z4.restamp = 'v' + Z.v + ' ' + Z.of + ' proven on this design, re-signed v' + C.GEN_SIZE_V + ' (A0 25 Dec: ' +
-        (C.GEN_SIZE_V >= 5 ? 'the key read on what the builder reads' : 'the certificate\'s design key') + '; no re-cut)';
+        (C.GEN_SIZE_V >= 6 ? 'the player\'s loading out of the key' : C.GEN_SIZE_V >= 5 ? 'the key read on what the builder reads' : 'the certificate\'s design key') + '; no re-cut)';
       const inline = JSON.stringify(Z);
       let out;
       if (txt.split(inline).length === 2) out = txt.replace(inline, () => JSON.stringify(Z4));   // (a hand-formatted card: the one key, in place)
