@@ -1,0 +1,1 @@
+RUNNING gliders-twA: started 2026-12-25T02:37:06Z on WORKER-7 (own container, no helper; between two lines of reds-fullph-1a, that lane held); ref ba48bc7c08a1150ea1980c9c004dacf84d338406 (claude/a0-physics-1); build in a throwaway worktree, never committed; then TAILWHEEL
