@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T09:35:44Z (UTC)
+- updated: 2026-12-25T09:55:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: engconfig-heads-1 HERE: cand + base lanes (464 gates each, ~15-20 h)
-- last progress: 09:35Z gliders-tow2t DONE; engconfig-heads-1 started
-- queue: engconfig-heads-1 (* Livery; cand c68a92c9b vs base 400129cde; core battery node-only, 464 gates x 2): RUNNING HERE since 09:34Z, two lanes; expected ~15-20 h (deadline 26 Dec noon)
+- running job: engconfig-heads-1 HERE (cand + base lanes)
+- last progress: 09:55Z resumed after a container reboot
+- queue: engconfig-heads-1 (* Livery; cand c68a92c9b vs base 400129cde; 464 core gates each, node only): RUNNING HERE since 09:34Z; container rebooted 09:54Z, both lanes resumed 09:55Z at the interrupted line; 3 lanes (cand --jobs=2, base --jobs=1: the 14.3 GB limit); ETA ~06Z 26 Dec
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
