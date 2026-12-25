@@ -1,5 +1,5 @@
-RUNNING regroup-oo-c: M3 FAIL (7), F0 RUNNING (1st run KILLED, exit 137), F1 PASS
-(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:50Z)
+RUNNING regroup-oo-c: M3 FAIL (7), F0 PASS (1st run KILLED, exit 137), F1 PASS
+(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 13:08Z)
 
 == M3: FAIL (7)
   1:GATE OPENORDER [shard 3/4]: 40 rows
@@ -25,8 +25,20 @@ RUNNING regroup-oo-c: M3 FAIL (7), F0 RUNNING (1st run KILLED, exit 137), F1 PAS
 == F0_killed: KILLED (exit 137, no GATE line)
   1:GATE OPENORDER [shard 0/4]: 40 rows
 
-== F0: RUNNING
+== F0: PASS
   1:GATE OPENORDER [shard 0/4]: 40 rows
+  13:  PASS 50 Cessna 172: the same after Carbon Cub SS and after Cessna 172
+  14:  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Cessna 172
+  15:  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  16:  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+  17:  PASS 12 DC-3-alike: the same after Tiger Moth-alike and after PA-18 on floats
+  18:  PASS 10 Tiger Moth-alike: the same after Stearman-alike and after DC-3-alike
+  19:  PASS 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike
+  20:  PASS 8 Chinook: the same after Jodel D112 and after Stearman-alike
+  21:  PASS 2 Jodel D112: the same after Piper Cub and after Chinook
+  22:  PASS 1 Piper Cub: the same after the page's own and after Jodel D112
+  23:  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (18 visits)
+  25:GATE OPENORDER: PASS
 
 == F1: PASS
   1:GATE OPENORDER [shard 1/4]: 40 rows
