@@ -7,7 +7,21 @@ line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_g
 line 02 (rc 0): FINKEEL DMGMEMBERS
   FINKEEL            PASS: GATE FINKEEL: PASS
   DMGMEMBERS         PASS: GATE DMGMEMBERS: PASS
-line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWREC
+line 03 (rc 1): METKIT HINGE LIVERYFRAME HULL COVER DASH FLIGHTQ BIPLANE VILLAGE AUDIOENG DMGINTEGRITY DMGWRECK TAILSKIN DMGFLOATTO
+  METKIT             PASS: GATE METKIT: PASS
+  HINGE              PASS: GATE HINGE: PASS
+  LIVERYFRAME        PASS: GATE LIVERYFRAME: PASS
+  HULL               PASS: GATE HULL: PASS
+  COVER              PASS: GATE COVER: PASS
+  DASH               PASS: GATE DASH: PASS
+  FLIGHTQ            FAIL: GATE FLIGHTQ: FAIL (2)
+  BIPLANE            PASS: GATE BIPLANE: PASS
+  VILLAGE            PASS: GATE VILLAGE: PASS
+  AUDIOENG           PASS: GATE AUDIOENG: PASS
+  DMGINTEGRITY       FAIL: GATE DMGINTEGRITY: FAIL
+  DMGWRECK           PASS: GATE DMGWRECK: PASS
+  TAILSKIN           PASS: GATE TAILSKIN: PASS
+  DMGFLOATTO         PASS: GATE DMGFLOATTO: PASS
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
@@ -22,5 +36,20 @@ line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
 
 FAIL rows, word for word (per gate):
+-- FLIGHTQ
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+    FAIL   the user's Cub's row is what it was: 13.7 kt, full rudder holds 19.8 deg of sideslip at 74.91 km/h
+-- DMGINTEGRITY
+    FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+    FAIL  a trunk at 30 m/s, the centreline: after each of the 43 frames with a new break, no live strip on two pieces (first at 1.78 s: 28); 141 broken, 3 strips dropped (the old rule: 9), 1 split; CRASHED (a fus member broke)
+    FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+    FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+    FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 2.68 s: 28); 22 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+    FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+    FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 2 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 2 / NO VERDICT 0
