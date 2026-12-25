@@ -3,3 +3,6 @@ build exit 0
 step1 INSTANT exit 1 (1166 s)
 step2 INSTANTREL (gate file alone) exit 1 (1664 s)
 step3 core exit 1 (2138 s)
+specdiff rerun: fresh worktree HEAD b9a9bd173c79c488eb2662faa70644f8c5265e4d ok
+rebuild exit 0
+step2b INSTANTREL rerun: node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff exit 1 (1661 s)

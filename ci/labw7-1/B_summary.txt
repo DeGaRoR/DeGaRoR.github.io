@@ -49,4 +49,20 @@ DIFFER rows with their @N lines:
 FAIL row:   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
 dmesg: no OOM lines (only the boot's mount lines are visible)
-DONE-B: all 3 steps finished; verdicts above (B_summary.txt; summary.txt is helper 7's)
+
+== B_instantrel_specdiff.log (step 2 re-run, Garage's addition; it reached me after DONE)
+command: node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff (no timer), fresh worktree at b9a9bd173c, rebuilt (exit 0)
+step2b INSTANTREL rerun: node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff exit 1 (1661 s)
+GATE lines:
+GATE INSTANTREL: FAIL (1 row(s) differ)
+DIFFER rows with their @N lines:
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.6 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+ran with --specdiff, 8192; no DIFFER + spec row printed. (In _instant_check.js the --specdiff block logs '   SPEC DIFFERS at N path(s)' only when the resolved spec's hash differs short vs long (hA !== hB); no such line appears, so the wgSpan DIFFER 19 is with the same resolved spec.)
+note: the first step 2 (B_instantrel.log) ran as 'node tools/_instant_rel_check.js' - without --specdiff and the 8192 heap.
+all B steps finished.
