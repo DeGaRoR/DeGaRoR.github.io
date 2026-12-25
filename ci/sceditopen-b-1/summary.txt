@@ -1,1 +1,78 @@
-RUNNING sceditopen-b-1 (helper 26, claimed 2026-12-25T03:26:45Z)
+DONE sceditopen-b-1: A 4/4 PASS | B 4/4 PASS (SCENERYED STRIPINC UISMOKE COMMITHYGIENE); no FAIL, no '!' row, no SKIP
+
+A = 1aa29c7244491fe3aff90d984180658872b1b244 (world/sceditopen-b; the tip at the start = A)
+B = e42dd6d2de84a5afb8b698765c31acbbe59513c3 (world/sceditopen)
+Full HEAD checks OK on both sides; the clone is not shallow; CHROME=/opt/pw-browsers/chromium set for the page gates (no browser trouble).
+
+gate          | A     | B
+SCENERYED     | PASS  | PASS
+STRIPINC      | PASS  | PASS
+UISMOKE       | PASS  | PASS
+COMMITHYGIENE | PASS  | PASS
+
+SKIP: none. SCENERYED: 318 checks on both sides, its passing checks silent. The status rows: 1 SAME, none NEW, none GONE. The whole-section diff below shows UISMOKE identical line for line; every other line that differs is a measured time, a build id or COMMITHYGIENE's commit count (4 against 3).
+
+
+################ SCENERYED,STRIPINC,UISMOKE,COMMITHYGIENE ################
+-- GATE lines, A (A.log) --
+  GATE UISMOKE: PASS
+  GATE STRIPINC: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SCENERYED: PASS
+  BATTERY: PASS
+-- GATE lines, B (B.log) --
+  GATE UISMOKE: PASS
+  GATE STRIPINC: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SCENERYED: PASS
+  BATTERY: PASS
+-- FAIL rows, word for word, A: 0 line(s) --
+-- FAIL rows, word for word, B: 0 line(s) --
+-- '!' rows, word for word, A: 0 line(s) --
+-- '!' rows, word for word, B: 0 line(s) --
+-- rows by name (numbers masked to match): NEW (only on A) 0, GONE (only on B) 0, SAME 1 (of which 0 differ in status or numbers) --
+-- full by-name table: status A | status B | gate | row (A text where present) --
+  SAME skip  | skip  | UISMOKE       | to line-up: 125 m from the taxi to the hold, pilot in HOLD, the button stands down
+-- whole gate sections compared line by line (every line, not only status rows; paired by text with numbers masked) --
+  [STRIPINC]
+    only on A: GATE STRIPINC - build b3c3678edc30; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+    numbers differ  A: a strip's length (w2): incremental yes, 3 of 27 strips stood in 10472 ms; the full repaint 55603 ms; 27 of 27 strips the same
+                    B: a strip's length (w2): incremental yes, 3 of 27 strips stood in 10464 ms; the full repaint 56259 ms; 27 of 27 strips the same
+    numbers differ  A: a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13530 ms; the full repaint 52207 ms; 27 of 27 strips the same
+                    B: a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 14491 ms; the full repaint 54205 ms; 27 of 27 strips the same
+    only on B: GATE STRIPINC - build 592e56e24cc7; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  [COMMITHYGIENE]
+    numbers differ  A: note: 4 commit(s) since origin/master (merge-base 88761dc5a)
+                    B: note: 3 commit(s) since origin/master (merge-base 88761dc5a)
+  [SCENERYED]
+    numbers differ  A: 9 two island roads (4779 + 4400 drawn points): compose 93 ms; 25000 cover / surface / tree samples 126 ms (the walk 13066 ms); the drag's edit 82 ms
+                    B: 9 two island roads (4779 + 4400 drawn points): compose 118 ms; 25000 cover / surface / tree samples 131 ms (the walk 13660 ms); the drag's edit 66 ms
+    numbers differ  A: 10 the user scenery: load 100 ms, traffic changed 47 ms, a point dragged 30 ms (headless: the record and its composition)
+                    B: 10 the user scenery: load 94 ms, traffic changed 39 ms, a point dragged 28 ms (headless: the record and its composition)
+    numbers differ  A: 14 PLACER-FAST: an object released 0.3 ms (editor) vs 144 ms (editor + the composition a rebuild runs); road keys 39 ms for 138 roads
+                    B: 14 PLACER-FAST: an object released 0.4 ms (editor) vs 54 ms (editor + the composition a rebuild runs); road keys 40 ms for 138 roads
+    numbers differ  A: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 4601 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+                    B: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3647 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+    numbers differ  A: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 220 ms, with the town 4601 ms; load 273, select 10, roadDrag 163, areaDrag 188, siteDrag 187, objectDrag 0, traffic 171, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+                    B: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 236 ms, with the town 3647 ms; load 189, select 18, roadDrag 136, areaDrag 175, siteDrag 145, objectDrag 0, traffic 137, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+    numbers differ  A: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (7.9 s)
+                    B: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (8.4 s)
+-- run_gates timing table, A --
+  ──────── summary ────────
+  UISMOKE   PASS   210.5 s
+  STRIPINC  PASS   551.2 s
+  COMMITHYGIENE PASS     1.1 s
+  SCENERYED PASS    79.5 s
+  total            842.3 s
+  wall             551.2 s  (jobs 2)
+  BATTERY: PASS
+-- run_gates timing table, B --
+  ──────── summary ────────
+  UISMOKE   PASS   211.4 s
+  STRIPINC  PASS   556.8 s
+  COMMITHYGIENE PASS     0.9 s
+  SCENERYED PASS    74.1 s
+  total            843.2 s
+  wall             556.8 s  (jobs 2)
+  BATTERY: PASS
+
