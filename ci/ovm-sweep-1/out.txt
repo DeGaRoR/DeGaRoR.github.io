@@ -11,3 +11,14 @@ build rc=0 (never pushed), HEAD after build fdc349a0d33621bb5a512cf23bc7c5343e8c
   view HOME stand tris 473632
   view HOME taxi tris 455696
   view w3 stand tris 553584
+-- m 56: 1 line(s) set
+== m 56 (default tolpx)  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_m56.js, patchTolPx 1): 348 blocks, 4965 chunks, built in 17885 ms
+  view HOME stand tris 1239280
+  view HOME taxi tris 1267104
+  view w3 stand tris 1424896
+== m 56 --tolpx 6  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_m56.js, patchTolPx 6): 348 blocks, 4965 chunks, built in 19115 ms
+  view HOME stand tris 472624
+  view HOME taxi tris 454688
+  view w3 stand tris 550448
