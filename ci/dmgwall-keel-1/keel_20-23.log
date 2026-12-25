@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5#20 (30512 ms) broken 51 pieces 6 first 1
+  inh    leak 2929/1826014 (0.0016, >1cm 297, >5cm 0, piece 0, worst 0.0475 m) by {"drawnPane":3,"reveal":3,"joint":2300,"toele":2,"windshield":534,"paneEdge":87}
+         tornNoStrain 884 overStretched 530 rigid bad 0/5175000 worst 0  bayTorn 0  removed 31708 torn 2148 cut 21207 followed 7647  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":763}
+trunk-2.5#21 (30274 ms) broken 52 pieces 5 first 1
+  inh    leak 65/2215899 (0.00003, >1cm 0, >5cm 0, piece 0, worst 0.0047 m) by {"joint":65}
+         tornNoStrain 640 overStretched 380 rigid bad 0/5175000 worst 0  bayTorn 0  removed 28922 torn 3290 cut 24274 followed 96  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":707}
+trunk-2.5#22 (31596 ms) broken 72 pieces 6 first 1
+  inh    leak 36457/1394338 (0.02615, >1cm 15423, >5cm 899, piece 0, worst 0.0887 m) by {"joint":17437,"paneEdge":69,"windshield":533,"doorPanel":17899,"reveal":130,"toele":130,"drawnPane":259}
+         tornNoStrain 3524 overStretched 76156 rigid bad 0/5175000 worst 0  bayTorn 0  removed 42313 torn 8963 cut 20523 followed 10896  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":821}
+trunk-2.5#23 (34815 ms) broken 60 pieces 6 first 1
+  inh    leak 7080/1599809 (0.00443, >1cm 606, >5cm 0, piece 0, worst 0.0187 m) by {"drawnPane":56,"reveal":108,"joint":4044,"toele":108,"windshield":198,"paneEdge":5,"doorPanel":2561}
+         tornNoStrain 2590 overStretched 57145 rigid bad 0/5175000 worst 0  bayTorn 0  removed 39485 torn 7027 cut 21176 followed 9636  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":681}

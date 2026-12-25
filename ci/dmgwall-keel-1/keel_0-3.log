@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5 (27743 ms) broken 57 pieces 6 first 72
+  inh    leak 14668/719978 (0.02037, >1cm 7515, >5cm 244, piece 0, worst 0.1234 m) by {"drawnPane":65,"reveal":76,"joint":3730,"toele":28,"windshield":396,"doorPanel":10361,"paneEdge":12}
+         tornNoStrain 2718 overStretched 12832 rigid bad 0/3950250 worst 0  bayTorn 0  removed 37130 torn 6149 cut 22272 followed 7944  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":987}
+trunk-2.5#1 (31230 ms) broken 69 pieces 7 first 1
+  inh    leak 23359/1498551 (0.01559, >1cm 9400, >5cm 1387, piece 0, worst 0.075 m) by {"drawnPane":139,"reveal":269,"joint":10853,"windshield":67,"toele":71,"doorPanel":11932,"paneEdge":28}
+         tornNoStrain 3651 overStretched 59381 rigid bad 0/5175000 worst 0  bayTorn 0  removed 43945 torn 10484 cut 18856 followed 13086  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":872}
+trunk-2.5#2 (27178 ms) broken 39 pieces 4 first 1
+  inh    leak 1188/2223288 (0.00053, >1cm 0, >5cm 0, piece 0, worst 0.009 m) by {"drawnPane":1,"reveal":1,"joint":1186}
+         tornNoStrain 454 overStretched 3684 rigid bad 0/5175000 worst 0  bayTorn 0  removed 25354 torn 902 cut 24073 followed 56  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":859}
+trunk-2.5#3 (25607 ms) broken 88 pieces 6 first 1
+  inh    leak 1478/1132295 (0.00131, >1cm 0, >5cm 0, piece 0, worst 0.0086 m) by {"joint":1478}
+         tornNoStrain 3097 overStretched 5406 rigid bad 0/5175000 worst 0  bayTorn 0  removed 43227 torn 7698 cut 23617 followed 10163  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":745}

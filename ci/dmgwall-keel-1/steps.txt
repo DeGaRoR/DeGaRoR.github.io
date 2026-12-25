@@ -10,3 +10,11 @@ nokeel 0-3 exit 0
 nokeel 4-7 exit 0
 nokeel 8-11 exit 0
 chunk 1 end 11:29:21
+chunk 2 start 11:29:23
+keel 16-19 exit 0
+keel 12-15 exit 0
+keel 20-23 exit 0
+nokeel 12-15 exit 0
+nokeel 20-23 exit 0
+nokeel 16-19 exit 0
+chunk 2 end 11:34:34

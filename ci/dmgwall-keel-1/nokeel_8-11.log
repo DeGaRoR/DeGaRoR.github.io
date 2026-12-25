@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5#8 (30649 ms) broken 106 pieces 7 first 1
+  inh    leak 489/1154015 (0.00042, >1cm 0, >5cm 0, piece 0, worst 0.007 m) by {"windshield":2,"joint":477,"drawnPane":2,"reveal":4,"toele":4}
+         tornNoStrain 4181 overStretched 11480 rigid bad 0/5175000 worst 0  bayTorn 0  removed 45864 torn 9916 cut 22924 followed 10601  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":832}
+trunk-2.5#9 (27612 ms) broken 63 pieces 5 first 1
+  inh    leak 18371/1395285 (0.01317, >1cm 11057, >5cm 2110, piece 0, worst 0.0749 m) by {"joint":4346,"windshield":44,"paneEdge":27,"doorPanel":13366,"drawnPane":7,"reveal":7,"toele":7,"fireProof":374,"fireSeal":193}
+         tornNoStrain 3332 overStretched 35106 rigid bad 0/5175000 worst 0  bayTorn 0  removed 43564 torn 8956 cut 22571 followed 9952  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":645}
+trunk-2.5#10 (27514 ms) broken 60 pieces 5 first 1
+  inh    leak 25458/2355585 (0.01081, >1cm 5416, >5cm 1403, piece 0, worst 0.0746 m) by {"windshield":300,"joint":16634,"drawnPane":680,"reveal":731,"toele":228,"doorPanel":6746,"paneEdge":139}
+         tornNoStrain 2990 overStretched 51906 rigid bad 0/5175000 worst 0  bayTorn 0  removed 38754 torn 7273 cut 26648 followed 3764  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":732}
+trunk-2.5#11 (26906 ms) broken 62 pieces 5 first 1
+  inh    leak 2206/1701389 (0.0013, >1cm 8, >5cm 0, piece 0, worst 0.0168 m) by {"drawnPane":40,"reveal":40,"joint":1891,"toele":16,"windshield":166,"paneEdge":53}
+         tornNoStrain 1065 overStretched 4690 rigid bad 0/5175000 worst 0  bayTorn 0  removed 34148 torn 2899 cut 22143 followed 7901  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":725}
