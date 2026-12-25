@@ -1,1 +1,283 @@
-RUNNING ws631-g1 (WORKER-3 helper 2, 09:45Z)
+HELD by A0 (stopped at 09:56Z), cards done: base: Twin_Otter_v2.json baron_2026-12-20.json build_v10_engcfg_four_2026-10-22.json build_v10_engcfg_trimotor_2026-10-22.json dc3_2026-10.json build_v7_twin_2026-09-04.json lazair_2026-12-04.json (7 of 8; be103.json had not finished); rule: none (never started)
+ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1), HEAD checked; build exit 0; worktree kept; waiting for "GO ws631-g1" (then chunks, one card per step, base then rule)
+census_base.log first line: VARIANT base mountHeavyKg 500 mountRefKg 59
+err / ERR fields or lines so far: none
+
+== tables for the cards complete so far (base only; rule = NO JSON LINE, not run yet)
+
+== Twin_Otter_v2.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       3801.1467                          -                                 
+  cgX                        3.2734                             -                                 
+  Vs                         28.8296                            -                                 
+  engLayout                  pair                               -                                 
+  engMounts                  wing,wing                          -                                 
+  certKey                    bd5820a0                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   bd5820a0                           -                                 
+  cert.nb                    484                                -                                 
+  cert.nN                    114                                -                                 
+  cert.limit                 3.8                                -                                 
+  cert.ult                   5.7                                -                                 
+  cert.neg                   -1.52                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                2.1499                             -                                 
+  cert.flownNz               4.0266                             -                                 
+  cert.flownReached          True                               -                                 
+  engNodes                   [{"tag": "ENGL", "m": 51.8495}, {"tag": "ENGR", "m": 51.8495}] -                                 
+  posts: base 2, rule 0
+  post 1                     ENGL-MNTL L 1.9018 A 0.0001 fc 3645.3173 fy 33987.2611 -                                 
+  post 2                     ENGR-MNTR L 1.9018 A 0.0001 fc 3645.3173 fy 33987.2611 -                                 
+  park.firstYield            ENGL-MNTL t 0.124                  -                                 
+  park.yields                8048                               -                                 
+  park.members               12                                 -                                 
+  park.setMax                0.0224                             -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               ENGL-WR, ENGL-WR, ENGL-MNTL, CGE-WF, CGE-WR, CGE-WR, ENGR-WR, ENGR-WR, ENGR-MNTR, CGE-WF, CGE-WR, CGE-WR -                                 
+  bench.verdict              BROKE AT 6.02 g                    -                                 
+  bench.yieldAt              0.8788                             -                                 
+  bench.breakAt              5.9454                             -                                 
+  bench.brokeAt              6.0246                             -                                 
+  bench.brokeKey             wing0R:root                        -                                 
+  bench.firstYield           CGE-WF                             -                                 
+  bench.firstBreak           WR-S2TL how tension                -                                 
+
+== baron_2026-12-20.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       1264.6263                          -                                 
+  cgX                        1.2528                             -                                 
+  Vs                         31.85                              -                                 
+  engLayout                  pair                               -                                 
+  engMounts                  wing,wing                          -                                 
+  certKey                    ecc71aa5                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   ecc71aa5                           -                                 
+  cert.nb                    530                                -                                 
+  cert.nN                    118                                -                                 
+  cert.limit                 5.3                                -                                 
+  cert.ult                   7.95                               -                                 
+  cert.neg                   -2.12                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                1.9722                             -                                 
+  cert.flownNz               4.5688                             -                                 
+  cert.flownReached          False                              -                                 
+  engNodes                   [{"tag": "ENGL", "m": 15.2996}, {"tag": "ENGR", "m": 15.2996}] -                                 
+  posts: base 2, rule 0
+  post 1                     ENGL-MNTL L 0.6526 A 0.0001 fc 30959.0028 fy 27535.7183 -                                 
+  post 2                     ENGR-MNTR L 0.6526 A 0.0001 fc 30959.0028 fy 27535.7183 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE AT 5.99 g                    -                                 
+  bench.yieldAt              3.325                              -                                 
+  bench.breakAt              5.9217                             -                                 
+  bench.brokeAt              5.9929                             -                                 
+  bench.brokeKey             wing0R:root                        -                                 
+  bench.firstYield           WF-WB                              -                                 
+  bench.firstBreak           WB-WB how tension                  -                                 
+
+== build_v10_engcfg_four_2026-10-22.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       924.9207                           -                                 
+  cgX                        0.8978                             -                                 
+  Vs                         24.7928                            -                                 
+  engLayout                  quad                               -                                 
+  engMounts                  wing,wing,wing,wing                -                                 
+  certKey                    a8cf4732                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   a8cf4732                           -                                 
+  cert.nb                    413                                -                                 
+  cert.nN                    96                                 -                                 
+  cert.limit                 3.8                                -                                 
+  cert.ult                   5.7                                -                                 
+  cert.neg                   -1.52                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                2.171                              -                                 
+  cert.flownNz               3.9948                             -                                 
+  cert.flownReached          True                               -                                 
+  engNodes                   [{"tag": "ENGL", "m": 26.2461}, {"tag": "ENGR", "m": 26.2461}, {"tag": "ENGL", "m": 21.3737}, {"tag": "ENGR", "m": 21.3737}] -                                 
+  posts: base 4, rule 0
+  post 1                     ENGL-MNTL L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 -                                 
+  post 2                     ENGR-MNTR L 0.8708 A 0.0001 fc 17387.7813 fy 33987.2611 -                                 
+  post 3                     ENGL-MNTL L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 -                                 
+  post 4                     ENGR-MNTR L 0.8332 A 0.0001 fc 18989.7775 fy 33987.2611 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE UP                           -                                 
+  bench.yieldAt              6.2779                             -                                 
+  bench.breakAt              11.7483                            -                                 
+  bench.brokeAt              -                                  -                                 
+  bench.brokeKey             -                                  -                                 
+  bench.firstYield           WF-WR                              -                                 
+  bench.firstBreak           WF-WF how kink                     -                                 
+
+== build_v10_engcfg_trimotor_2026-10-22.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       814.3128                           -                                 
+  cgX                        0.83                               -                                 
+  Vs                         23.256                             -                                 
+  engLayout                  tri                                -                                 
+  engMounts                  nose,wing,wing                     -                                 
+  certKey                    5956fb54                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   5956fb54                           -                                 
+  cert.nb                    408                                -                                 
+  cert.nN                    97                                 -                                 
+  cert.limit                 3.8                                -                                 
+  cert.ult                   5.7                                -                                 
+  cert.neg                   -1.52                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                2.1043                             -                                 
+  cert.flownNz               3.8089                             -                                 
+  cert.flownReached          True                               -                                 
+  engNodes                   [{"tag": "ENGL", "m": 12.7543}, {"tag": "ENGR", "m": 12.7543}, {"tag": "ENGL", "m": 21.2622}, {"tag": "ENGR", "m": 21.2622}] -                                 
+  posts: base 6, rule 0
+  post 1                     MNTTL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
+  post 2                     MNTBL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
+  post 3                     MNTTR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
+  post 4                     MNTBR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
+  post 5                     ENGL-MNTL L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 -                                 
+  post 6                     ENGR-MNTR L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE AT 5.97 g                    -                                 
+  bench.yieldAt              5.9692                             -                                 
+  bench.breakAt              5.9692                             -                                 
+  bench.brokeAt              5.9692                             -                                 
+  bench.brokeKey             wing0R:strut                       -                                 
+  bench.firstYield           WF-WF                              -                                 
+  bench.firstBreak           S1BR-WF how tension                -                                 
+
+== dc3_2026-10.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       10989.6136                         -                                 
+  cgX                        4.7147                             -                                 
+  Vs                         33.969                             -                                 
+  engLayout                  pair                               -                                 
+  engMounts                  wing,wing                          -                                 
+  certKey                    595e556                            -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   595e556                            -                                 
+  cert.nb                    621                                -                                 
+  cert.nN                    140                                -                                 
+  cert.limit                 3.8                                -                                 
+  cert.ult                   5.7                                -                                 
+  cert.neg                   -1.52                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                1.7342                             -                                 
+  cert.flownNz               3.9779                             -                                 
+  cert.flownReached          True                               -                                 
+  engNodes                   [{"tag": "ENGL", "m": 84.5553}, {"tag": "ENGR", "m": 84.5553}] -                                 
+  posts: base 2, rule 0
+  post 1                     ENGL-MNTL L 2.1162 A 0.0011 fc 511554.4967 fy 255777.2483 -                                 
+  post 2                     ENGR-MNTR L 2.1162 A 0.0011 fc 511554.4967 fy 255777.2483 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE AT 13.41 g                   -                                 
+  bench.yieldAt              3.8475                             -                                 
+  bench.breakAt              6.0008                             -                                 
+  bench.brokeAt              13.4108                            -                                 
+  bench.brokeKey             wing0R:root                        -                                 
+  bench.firstYield           WB-WB                              -                                 
+  bench.firstBreak           WF-S3BR how tension                -                                 
+
+== build_v7_twin_2026-09-04.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       403.1279                           -                                 
+  cgX                        0.7962                             -                                 
+  Vs                         17.4774                            -                                 
+  engLayout                  pair                               -                                 
+  engMounts                  wing,wing                          -                                 
+  certKey                    7e7ed824                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   7e7ed824                           -                                 
+  cert.nb                    409                                -                                 
+  cert.nN                    96                                 -                                 
+  cert.limit                 3.8                                -                                 
+  cert.ult                   5.7                                -                                 
+  cert.neg                   -1.52                              -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                1.7071                             -                                 
+  cert.flownNz               3.7588                             -                                 
+  cert.flownReached          False                              -                                 
+  engNodes                   [{"tag": "ENGL", "m": 14.7965}, {"tag": "ENGR", "m": 14.7965}] -                                 
+  posts: base 2, rule 0
+  post 1                     ENGL-MNTL L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 -                                 
+  post 2                     ENGR-MNTR L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE UP                           -                                 
+  bench.yieldAt              6.8242                             -                                 
+  bench.breakAt              7.3546                             -                                 
+  bench.brokeAt              -                                  -                                 
+  bench.brokeKey             -                                  -                                 
+  bench.firstYield           WF-WF                              -                                 
+  bench.firstBreak           WF-WF how kink                     -                                 
+
+== lazair_2026-12-04.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+  field                      base                               rule                              
+  mass                       275.8349                           -                                 
+  cgX                        0.8198                             -                                 
+  Vs                         15.3919                            -                                 
+  engLayout                  pair                               -                                 
+  engMounts                  wing,wing                          -                                 
+  certKey                    cfe1d1f2                           -                                 
+  cert.v                     7                                  -                                 
+  cert.key                   cfe1d1f2                           -                                 
+  cert.nb                    456                                -                                 
+  cert.nN                    97                                 -                                 
+  cert.limit                 3                                  -                                 
+  cert.ult                   4.5                                -                                 
+  cert.neg                   -1.2                               -                                 
+  cert.m                     1.05                               -                                 
+  cert.sink                  3.048                              -                                 
+  cert.dropNz                1.9854                             -                                 
+  cert.flownNz               3.1896                             -                                 
+  cert.flownReached          True                               -                                 
+  engNodes                   [{"tag": "ENGL", "m": 4.7946}, {"tag": "ENGR", "m": 4.7946}] -                                 
+  posts: base 2, rule 0
+  post 1                     ENGL-MNTL L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 -                                 
+  post 2                     ENGR-MNTR L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 -                                 
+  park.firstYield            -                                  -                                 
+  park.yields                0                                  -                                 
+  park.members               0                                  -                                 
+  park.setMax                0                                  -                                 
+  park.breaks                0                                  -                                 
+  park.yielded               (none)                             -                                 
+  bench.verdict              BROKE AT 9.73 g                    -                                 
+  bench.yieldAt              4.2987                             -                                 
+  bench.breakAt              5.1537                             -                                 
+  bench.brokeAt              9.7296                             -                                 
+  bench.brokeKey             wing0R:strut                       -                                 
+  bench.firstYield           WB-WB                              -                                 
+  bench.firstBreak           S1BR-WB how tension                -                                 
+
+== steps
+build exit 0
+base start 09:45:46
+base killed (HELD by A0) at 09:56Z after 614 s; 7 of 8 JSON lines; rule never started

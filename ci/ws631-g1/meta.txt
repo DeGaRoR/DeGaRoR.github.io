@@ -1,0 +1,1 @@
+tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1), HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb checked; fresh detached worktree; alone; each variant its own node process, one after the other
