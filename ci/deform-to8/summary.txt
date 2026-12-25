@@ -1,1 +1,22 @@
-RUNNING deform-to8 (WORKER-3 helper 1, 15:49Z)
+DONE deform-to8
+build rc 0 15:49:17
+cut rc 0 16:10:40
+round 0/8 under 113 18 s
+round 1/8 under 57 51 s
+round 2/8 under 39 81 s
+round 3/8 under 25 114 s
+round 4/8 under 12 143 s
+round 5/8 under 10 173 s
+round 6/8 under 10 202 s
+round 7/8 under 8 231 s
+round 8/8 under 8 264 s
+trim 0: 58 members taken back
+  the pass from it: 105 members, +112.46 kg, short 8, 5 rounds
+trim 1: 35 members taken back
+  the pass from it: 103 members, +104.9 kg, short 6, 5 rounds
+trim 2: 31 members taken back
+  the pass from it: 99 members, +99.75 kg, short 6, 5 rounds
+trim 3: 20 members taken back
+  the pass from it: 101 members, +109.84 kg, short 8, 5 rounds
+BALANCE twin_otter_v2_2026-12-24 worst corner as drawn 0.1904, with the map 0.1894 (full cabin · reserves): ok
+short 8 under [["MNTL-WR","fittings",1.24,"taxiRough"],["MNTR-WR","fittings",1.24,"taxiRough"],["VX-TPB","fittings",1.21,"flownRud"],["VX-TPB","fittings",1.21,"flownRud"],["ENGL-MNTL","fuselage",1.16,"taxiRough"],["ENGR-MNTR","fuselage",1.16,"taxiRough"],["MNTL-WF","fittings",1.06,"taxiRough"],["MNTR-WF","fittings",1.06,"taxiRough"]] kg {"fittings":79.93,"tail":5.34,"wing":6.52,"fuselage":17.97,"total":109.84}
