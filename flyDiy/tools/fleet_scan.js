@@ -55,11 +55,14 @@ if (opt('diff')) {
       };
       walk(A, B, ''); const L = [...out]; return L.length ? L.slice(0, 12).join(', ') + (L.length > 12 ? ' (+' + (L.length - 12) + ')' : '') : 'card unchanged (the physics moved)';
     };
+    // (a note is the card's own change: it stands only when the card moved between the trees - tab3: PHYSICS vs finkeel-2 printed
+    //  the gliders' design notes on cards finkeel never touched)
+    const what = k => { const cd = cardDiff(k); return NOTES[k] && !/^card unchanged/.test(cd) ? NOTES[k] : (cd || NOTES[k] || ''); };
     console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | fin keel m2 / yaw stiffness | what changed |');
     console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [k, why, x, y] of rows) console.log('| ' + k.replace(/^builds\//, '') + ' | ' + why + ' | ' + ba(x, y, 'mass', 1) + ' | ' + ba(x, y, 'sm', 1) +
       ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'roc', 2) + ' | ' + ba(x, y, 'Vmax', 1) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
-      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(NOTES[k] || cardDiff(k)).replace(/\|/g, '/') + ' |');
+      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(what(k)).replace(/\|/g, '/') + ' |');
     console.log('\n' + rows.length + ' of ' + Object.keys(b).length + ' builds moved');
     // (FIN-KEEL: the release either flies keel tabs or it does not - said in one line, whichever)
     { const kN = o => Object.values(o).filter(r => r && r.keelS > 0).length, kA = kN(a), kB = kN(b);
