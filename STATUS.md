@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:46:48Z)
+# WORKER-3 status (2026-12-25T02:51:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2079,6 +2079,13 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   HITBOX on A, 'a: the ailerons'' rows: list:1 ok (worst 1.8 cm, to 5 cm); list:50 ok 'to 6 cm ... the generator's horn rule, 0.085 m reach ... (worst 5.8 cm)'; list:2 ok (worst 4.2 cm, to 5 cm).
   SKIPs: none (my 'SKIP lines' section only caught rows with the word 'skip' in them). Every FAIL row on A word for word, both GATE line sets, the feet table and the cook status are in summary.txt. parked_feet: cards 56 of 56, envelope [14.5,3.7,17.2]; since TAXICLEAR row 1's chinook row is red on B only, the cooked base agrees with GP_PARKED_FOOT where master didn't.
 [02:46Z] * World: hitbox-d-1 TAKEN (57133567671 = claude/garage-hitbox-d-1, checked: one commit on my cook 26c2071f4, _hitbox_check.js +9/-1). It runs NOW on helper 7 (an existing, idle helper; my box is alone on A0 REDS' reds-fullph-3a until ~05:15Z, and its README lets only a short a0-/reds- job go between lines). RUNNING pushed within 15 min. A then B 88761dc5a, each built, HITBOX --jobs=1 --verbose. Summary: line 2 flags any '1 cm into ... contact' row with 0 node-steps; each GATE HITBOX line, every FAIL row, every 'd:' row in full A then B, the rows only on A as NEW. Last subject 'CI hitbox-d-1: ... DONE'. ~20 min.
+[02:51Z] * Planes · fleet fixes: ws610a-g2 DONE (helper 1; claude/ci-results-ws610a-g2 aa4c65478c, 19 files under ci/ws610a-g2/; summary.txt's last line 'DONE ws610a-g2', the only line starting DONE). Tree 29894e790 and master 88761dc5a both HEAD checked, each built (uncommitted).
+  Wall times: build 3 s; page2 rc 0 1155 s; diag rc 0 239 s; qs_gear rc 0 32 s; qs_mid rc 0 32 s; WINGFLEX tree rc 1 480 s (alone); WINGFLEX master rc 1 665 s, which RAN ALONGSIDE page2 (so page2's 1155 s and master's 665 s are inflated by the overlap).
+  page2: 3 lines (base / gear / mid), quoted whole in summary.txt. base: strutPil B zNode 1.4049, rows wgStrutPil 2; gear: strutPil G 'main gear frame' zNode -1.534, strutFoot 3.9074, wgStrutSta 0.586; mid: M3 'mid pillar 4' zNode -0.7444, strutFoot 3.1178, wgStrutSta 0.4287.
+  diag: 3 JSON lines, WHOLE in summary.txt and diag.log (1.3 to 4.3 kB each), 0 other lines, 0 errors. Key fields: base mass 3801.16 cgX 3.2732, park 8057 yields setMax 0.0224 breaks 0, bench 'BROKE AT 6.10 g' (yieldAt 0.8788, breakAt 6.0246, brokeKey wing0R:root). gear mass 3794.11 cgX 3.3124, park 7443 yields setMax 0.0223 breaks 0, bench 'BROKE AT 8.83 g' (yieldAt 1.5675, breakAt 5.32, brokeKey engL:mount). mid mass 3793.83 cgX 3.3022, park 7596 yields setMax 0.0222 breaks 0, bench 'BROKE AT 16.52 g' (yieldAt 1.5675, breakAt 5.51, brokeKey engL:mount).
+  quickshot: rc 0 both; quickshot wrote flat files (qs_gear_side.png, qs_gear_qb.png, qs_mid_side.png, qs_mid_qb.png), not folders; gear and mid give identical tris (sheet 114816, layers 575214) and identical frames, but all four PNGs and the cards differ by md5.
+  WINGFLEX: tree GATE WINGFLEX: FAIL (1) and master GATE WINGFLEX: FAIL (1), the same single row on both, word for word: 'FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]' (plus its RED echo). So on this tree: nothing new vs master; the chinook row is master's (its [NEW] tag is against the gate's own pin, not against master).
+  Committed: the 3 card_*_m.json, the 4 PNGs, the logs. No built files.
 
 ## Running now
 none
