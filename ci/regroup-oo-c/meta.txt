@@ -1,2 +1,3 @@
 RUNNING regroup-oo-c (WORKER-8, from * Garage on A0's go; 2026-12-25T11:55:37Z): trees M 064b3ddb1 and F e7ae60574 building now; the OPENORDER runs start when * A0 REDS' short take-off batch (reds-c172leg-to, already queued, 4 x 3 GB flights) frees the memory - M3 first.
 M3 start 2026-12-25T12:15:30Z: (cd /workspace/wt-roo-M/flyDiy) node --max-old-space-size=6144 tools/_openorder_check.js --shard=3/4   [HEAD 064b3ddb1a9ffe9e32a355c6aaedd7594f043e2c]
+M3 end 2026-12-25T12:33:38Z exit 1

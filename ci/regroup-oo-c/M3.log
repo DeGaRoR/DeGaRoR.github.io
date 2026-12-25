@@ -1,1 +1,33 @@
 GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 328 s
+    107 Chinook STOL after the page's own: 39 s, 0 errors, 10 layers drawn
+    109 PA-28 Cherokee after Chinook STOL: 51 s, 0 errors, 12 layers drawn
+    111 Risen after PA-28 Cherokee: 40 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 35 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 38 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 22 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 38 s, 0 errors, 12 layers drawn
+    128 Twin Otter v2 after Baron: 57 s, 0 errors, 12 layers drawn
+    129 Beaver C-IYUK after Twin Otter v2: 38 s, 0 errors, 12 layers drawn
+    131 race Jojo after Beaver C-IYUK: 41 s, 0 errors, 12 layers drawn
+  PASS 131 race Jojo: the same after Beaver C-IYUK and after race Jojo
+  PASS 129 Beaver C-IYUK: the same after Twin Otter v2 and after race Jojo
+  PASS 128 Twin Otter v2: the same after Baron and after Beaver C-IYUK
+  FAIL 126 Baron: the same after The Bee and after Twin Otter v2 - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 0.9089
+  FAIL 125 The Bee: the same after Dart 40 and after Baron - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 1.2292
+  FAIL 124 Dart 40: the same after Dart 20 and after The Bee - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 1.2292
+  FAIL 123 Dart 20: the same after Risen and after Dart 40 - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 1.2292
+  FAIL 111 Risen: the same after PA-28 Cherokee and after Dart 20 - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 1.2292
+  FAIL 109 PA-28 Cherokee: the same after Chinook STOL and after Risen - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.bracing.strutAt: absent | 0.9089
+  PASS 107 Chinook STOL: the same after the page's own and after PA-28 Cherokee
+  FAIL a card that states no strut pillar flies no bracing.strutAt, whatever was open before (16 visits) - 126 Baron after Twin Otter v2: strutAt 0.9089; 125 The Bee after Baron: strutAt 1.2292; 124 Dart 40 after The Bee: strutAt 1.2292; 123 Dart 20 after Dart 40: strutAt 1.2292; 111 Risen after Dart 20: strutAt 1.2292; 109 PA-28 Cherokee after Risen: strutAt 0.9089
+  1088 s
+GATE OPENORDER: FAIL (7)
+SHARD 3/4: 1 of 4 heavy jobs
+exit 1
