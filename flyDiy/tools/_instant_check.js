@@ -54,6 +54,16 @@ const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord',
 const LENS = `(() => { const S = window.CAGE_UI_SCENE; if (!S) return -1; let n = 0;
   S.traverse(o => { if (!o.isMesh || o.visible === false) return; for (const m of [].concat(o.material || [])) { const u = m && m.userData; if (u && (u.lampKey || u.lampCup)) { n++; break; } } });
   return n; })()`;
+// LENSTRAP (scratch, * Garage · phone UI 25 Dec, NOT for a ready): LENSTRAP=1 records every Mesh material set on a geometry of
+// the panel bead's size (80 verts, 360 indices) from the row's drag to its compare, with the stack - who skins the lens
+const LENSTRAP_ON = `(() => { const T = window.THREE; if (!T || T.Mesh.prototype.__lt) return 0; const L = window.__LT = [];
+  Object.defineProperty(T.Mesh.prototype, 'material', { configurable: true, get() { return this.__ltm; }, set(m) {
+    try { const g = this.geometry, p = g && g.attributes && g.attributes.position, ix = g && g.index;
+      if (window.__LTon && p && p.count === 80 && ix && ix.count === 360) { const mm = Array.isArray(m) ? m[0] : m, u = (mm && mm.userData) || {};
+        L.push({ t: Math.round(performance.now()), type: mm && mm.type, col: mm && mm.color && mm.color.getHexString(), lamp: u.lampKey || u.lampCup || '', skin: !!(mm && mm.defines && 'AEROSKIN_SURF' in mm.defines), had: this.__ltm ? (this.__ltm.userData && this.__ltm.userData.lampKey) || this.__ltm.type : 'new', name: this.name, uuid: this.uuid.slice(0, 8), stack: (new Error().stack || '').split('\\n').slice(2, 9).map(x => x.trim()).join(' < ') }); } } catch (e) {}
+    this.__ltm = m; } });
+  T.Mesh.prototype.__lt = 1; return 1; })()`;
+const LENSTRAP = !!process.env.LENSTRAP;
 const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
   const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
   S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
@@ -238,6 +248,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const tR = Date.now();
       const el = D.getElementById('p_' + k);
       if (!el || el.type !== 'range' || el.offsetParent === null || el.disabled) { log(k.padEnd(12) + ' (no visible slider)'); continue; }
+      if (LENSTRAP) { run(LENSTRAP_ON); run('if (window.__LT) window.__LT.length = 0; window.__LTon = true'); }
       const lo = +el.min, hi = +el.max, x0 = +el.value, st = +el.step || 0.001, dir = (hi - x0) > (x0 - lo) ? 1 : -1;
       const d = Math.max(st, (hi - lo) * 0.012);
       const pv0 = U.preview ? U.preview.n : 0, df0 = U.preview ? U.preview.deform : 0, ps0 = U.preview ? (U.preview.pose || 0) : 0;
@@ -276,6 +287,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
       if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
       const hA = hash(), A = JSON.parse(run(FP)), lensA = run(LENS);
+      if (LENSTRAP) { const L = JSON.parse(run('JSON.stringify((window.__LT || []).splice(0))')); run('window.__LTon = false'); log(k.padEnd(12) + ' LENSTRAP ' + L.length + ' set(s) on bead-sized meshes in the drag + release:'); for (const e of L) log('   LT ' + JSON.stringify(e)); }
       const sA = SPECDIFF ? specNow() : null;
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
