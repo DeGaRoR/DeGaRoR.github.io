@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [1d4cde922b815e020999082dbf7db770decbc6aa] ENGINES (engunits-6) (built): index.html, dev.html, sw.js, version.json, flight_core.js (build 09b69f4b31ca)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[d47160ec8bbd12921c883c78c389b3212c865cef] ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n with its own pitch
+running 'bash' '/tmp/reds-bis/step.sh'
