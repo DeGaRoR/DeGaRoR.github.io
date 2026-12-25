@@ -1,6 +1,6 @@
-2026-12-25T13:13:46Z
-RUNNING: ws632-4 since 10:01Z (* World): its gates, side B now (side A done again from the start; PATCHWORKER's child killed for memory on A - rerun alone next); towngeo SKIPPED, superseded by ws632-5 (World/A0: the rig was broken) - the runs already made are kept for the record only | DONE since: deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6 | CANCELLED/DROPPED at the owner's word, never started: reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
-QUEUE PLACES: 1 ws632-4 (here, gates) / 2 ws632-5 (* World, A0's priority: FIRST after ws632-4; 2c4f7ab4f; part 1 here, part 2 here only if ws632-5b has no RUNNING commit then) / 3 w26-b (* Planes · seaplanes) / 4 w26-f (same, 9a54459dc) / 5 w26-c (same, 286bbdc6ff) / 6 liftground-1 (* Pilot, P 193b449a6 vs B 4df4d06d4) / 7 retro2x-1 (* World · airfields)
+2026-12-25T13:33:41Z
+RUNNING: ws632-4 since 10:01Z (* World): gates both sides done; the two gates whose child was killed for memory run once more alone --jobs=1 (PATCHWORKER side A: rerun PASS; COMPSTEPS side B: rerun now); then DONE. towngeo SKIPPED, superseded by ws632-5 | DONE since: deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6 | CANCELLED/DROPPED at the owner's word, never started: reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
+QUEUE PLACES: 1 ws632-4 (here, last rerun) / 2 ws632-5 (* World, A0's priority; 2c4f7ab4f) / 3 w26-b / 4 w26-f / 5 w26-c (* Planes · seaplanes) / 6 liftground-1 (* Pilot, final P e5d44b72f vs B 4df4d06d4; TOUR, ALTIPORT, DMGTYRE, PILOTMATRIX first) / 7 retro2x-1 (* World · airfields)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
