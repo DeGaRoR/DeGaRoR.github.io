@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 06:49Z
+# WORKER-2 status, 2026-12-25 07:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1094,6 +1094,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:40 DONE t2e-1: A world/t2-archretire-d and B brutus-3 both PLANELISTS PASS, COMMITHYGIENE PASS; the 'bad' list is empty on both; the row 'core: the career, the Market and the contracts must not read the lists' does not appear on A (nor B). livery-diffs-5 STARTED 06:40 (RUNNING fc9af69c6)
 - 06:41 livery-diffs-5 ran (pushed): NO VERDICT - both builds ok, but jobs/tailprobe.js threw 'CAGE2 not loaded' (_cage_design.js:3983, via engconfig_fixtures.js bake) on both sides before printing; the script's own diff then failed on empty JSON. Needs a fix in tailprobe.js (load the cage modules first) by * Livery. labw-gates-6 part 2 STARTED 06:41
 - 06:49 NEW livery-diffs-6 (* Livery, WS-626, due 26 Dec noon: v2 probe at eaa33dfc0; read first: it patches one log line into _cage_design.js in its own disposable worktree only) queued after labw-gates-6 part 2 (not beside BOOTLIFT's 6 GB)
+- 07:21 NEW patchf0-1 (* World, WS-629 step 0: a timing MEASURE, world/patchf0 7177da8f5; read first: node only, writes only its --out) queued to run ALONE after labw-gates-6 part 2; then livery-diffs-6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
