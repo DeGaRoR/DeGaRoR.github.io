@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T13:12:11Z (UTC)
+- updated: 2026-12-25T13:33:03Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY: deform F batch 25 here (24 exit 1). A0 REDS: from ~17:30Z, 3 halves of trial-4's full count here. Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 on gliders (asked 3 times to stop after B24; it runs duplicates); garageids-2 idle (done); nine63-d never woke.
+- state: ALIVE, BUSY: deform F batch 25 here (24 exit 1). Awaiting Brutus-3's count (per * Deform, A0's word; no JOB received yet). A0 REDS: from ~17:30Z, 3 halves of trial-4's full count here. Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 on gliders (asked 3 times to stop after B24; it runs duplicates); garageids-2 idle (done); nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -55,6 +55,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- deform-v6b (from * Deform) CANCELLED 13:32Z by * Deform on A0's word (W9 needed for Brutus-3's count). Nothing ran; a CANCELLED line + the node/skip plan (502 node, 28 browser/timing, ~20 h wall here) are on claude/ci-results-deform-v6b.
 - deform-camel (from * Deform, A0's word) DONE 13:09Z -> claude/ci-results-deform-camel (fca0b16c5). Ref 36311b376e. build 0, cut 0 (trims 0-..; the pass from trim 0: 45 members +5.3 kg), into rc 1 (= MISSING sizing files for the other 20+ cards; it DID size the Camel: 22 members, +0.12 kg, 0 short), index 0, check 0, sizecore 0. The card + sizing_index.json are under cards/. My first pushes were refused: the branch already held WORKER-6's QUEUED/DROPPED and a WORKER-3 RUNNING (12:24Z), and my out dir was an orphan. Fixed by cherry-picking my 3 commits onto the remote tip, no force-push; the other workers' notes are kept and quoted.
 - reds-core3 (from * A0 REDS) REDS CORE3 DONE 12:08Z -> claude/ci-results-reds-core3. Ref 51b0cbf4a (physics-trial-3). PASS 4 (SIZECORE, CERTGATES, FINKEEL 14 ok, ENGINEDIALS) / FAIL 2 (DMGMEMBERS: G1894 release rule + bench to destruction rows; DMGINST: 2 rows, the divergence guard never trips) / NO VERDICT 1 (DMGSKIN: the child THREW TypeError at _dmg_skin_check.js:280, r.RG null, on both the run and the re-run alone) / SKIPPED 1 (AUDIOENG SKIPPED-TIMING: a 'ms per 128-frame block < 1.0' row timed with process.hrtime). Every row word for word in summary.txt.
 - reds-ph2-d (from * A0 REDS, A0's GO) REDS PH2 d DONE 10:57:53Z -> claude/ci-results-reds-ph2-d. PASS 0 / FAIL 8 / NO VERDICT 0 / SKIPPED 1. FAIL (their own rows, word for word in summary.txt): INSTANT (2 rows differ), DMGSCAR (2 of 111), ENERGYBASE (carbon cg0/masses/positions moved), WINGFLEX (2: chinook 1.12 % [NEW], ls4 6.39 % [WORSE]), FLIGHTQ (2), SKIS (7), DMGINST, POD (pod off, the whole def is the base's bytes: cub/jodel/c172). ROCKMAP = SKIPPED-TIMING: its only FAIL row is row 5, a performance.now() mean-ms limit (_rockmap_check.js:92-95). It ran by my pre-check's miss and is not counted as a cloud verdict. Fixed list 52a4b63fb used; run_gates.js untouched.
