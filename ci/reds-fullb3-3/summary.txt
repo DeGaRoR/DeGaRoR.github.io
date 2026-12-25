@@ -1,22 +1,22 @@
-RUNNING reds-fullb3-3 on WORKER-4: line 03 of 14 done; so far PASS 1 / FAIL 0 / NO VERDICT 0
+RUNNING reds-fullb3-3 on WORKER-4: line 04 of 14 done; so far PASS 14 / FAIL 1 / NO VERDICT 0
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip), list fullb3/reds-fullb3-3.txt @ b7b11c3226; WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
 CABINFAR                 GATE CABINFAR: PASS   [line03.log]
-MUDLADDER                (not run yet)
-CONTRACTS                (not run yet)
-PHONEBENCH               (not run yet)
-BUGBATCH                 (not run yet)
-MUDDEPOSIT               (not run yet)
-POSEBACK                 (not run yet)
-CABINLAMP                (not run yet)
-SPECFIX                  (not run yet)
-SLOPE                    (not run yet)
-DMGSKIN                  (not run yet)
-INPUT                    (not run yet)
-SKIS                     (not run yet)
-ENGTORQUE                (not run yet)
-HANDLE                   (not run yet)
+MUDLADDER                GATE MUDLADDER: PASS   [line04.log]
+CONTRACTS                GATE CONTRACTS: PASS   [line04.log]
+PHONEBENCH               GATE PHONEBENCH: PASS   [line04.log]
+BUGBATCH                 GATE BUGBATCH: PASS   [line04.log]
+MUDDEPOSIT               GATE MUDDEPOSIT: PASS   [line04.log]
+POSEBACK                 GATE POSEBACK: PASS   [line04.log]
+CABINLAMP                GATE CABINLAMP: PASS   [line04.log]
+SPECFIX                  GATE SPECFIX: PASS   [line04.log]
+SLOPE                    GATE SLOPE: PASS   [line04.log]
+DMGSKIN                  GATE DMGSKIN: PASS   [line04.log]
+INPUT                    GATE INPUT: PASS   [line04.log]
+SKIS                     GATE SKIS: FAIL (7)   [line04.log]
+ENGTORQUE                GATE ENGTORQUE: PASS   [line04.log]
+HANDLE                   GATE HANDLE: PASS   [line04.log]
 GLIDE                    (not run yet)
 GEN                      (not run yet)
 MISSIONFEAS              (not run yet)
@@ -71,4 +71,11 @@ LABEND                   (not run yet)
 WORKSHOP                 (not run yet)
 
 FAIL rows, word for word:
-   (none)
+SKIS (line04.log):
+     FAIL builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+     FAIL builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+     FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+     FAIL bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+     FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+     FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+     FAIL builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
