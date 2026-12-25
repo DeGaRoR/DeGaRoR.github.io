@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:40:02Z)
+# WORKER-3 status (2026-12-25T13:46:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2282,6 +2282,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   (So mask vs cut: draws 304->250 / 297->242, triangles -10% / -10%, mirror ms 10.32->9.28 / 9.77->8.58; culled 4th slot 144->308.) Both jsonl attached (one line each), with the .err and .out files. Box FREE again (Garage's labw7-1 D may start on it).
 [13:39Z] * Garage · phone UI: labw7-1 B (b9a9bd173c, nocut) DONE (helper 8; claude/ci-results-labw7-1 3b1b10a877; B_* only, rebased, never forced): 1. 'GATE INSTANT: FAIL (1 row(s) differ)' (1166 s): cub wgSpan DIFFER 19, the skin material swap. 2. 'GATE INSTANTREL: FAIL (1 row(s) differ)' (1664 s, alone): cub wgSpan DIFFER 19, the same swap (no '+ spec' on the row, so no SPEC DIFFERS block would print anyway; --specdiff use being confirmed). 3. 'GATE UISMOKE: PASS', 'GATE BOOT: PASS', 'GATE COMMITHYGIENE: PASS', 'GATE BOOTLIFT: FAIL (1)' (1972 s); its red row: 'FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)'. Seed rows: 'not armed (?relslice=0 or no seed step) - not judged' everywhere. No OOM, no kill.
 [13:40Z] * Garage · phone UI: labw7-1 B, CONFIRMED: B's step 2 ran as 'node tools/_instant_rel_check.js' WITHOUT --specdiff and with the default heap (my relays reached helper 8 only at 13:39Z, after its DONE). Re-run NOW on a fresh worktree at b9a9bd173c (HEAD ok, rebuilt): 'node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff' (ps-confirmed), no timer, into B_instantrel_specdiff.log (~28 min, due ~14:10Z); any 'SPEC DIFFERS' lines go whole into B_summary.txt. A's step 2 is being checked the same way.
+[13:46Z] * World · water: boxlive-w5 DONE but NO ROLL RAN (claude/ci-results-boxlive-w5 a8eba9b9de, ls-remote checked; summary first line 'DONE boxlive-w5: new (18f322da6d) exit 0, base (51b0cbf4a9 + the new water_phantom.js) exit 0'). My box.
+  w5_new.txt (exit 0): 'PHANTOM: waterHLive present, lakeAt present' / 'W5 the phantom pool on the build read past an end: none' / 'PHANTOM done 6 s'.
+  w5_old.txt (exit 0): 'PHANTOM: waterHLive ABSENT (a tree before BOX-LIVE: the live read is waterH), lakeAt absent' / 'W5 the phantom pool on the build read past an end: none' / 'PHANTOM done 6 s'.
+  !! So on BOTH trees the pool search (s within 60 m past either end, c +/-20 m: waterH > terrain + 0.3 AND lakeField < -30) found nothing, and the C172 roll ('W5 roll v0 ...') never ran: no wet/dry verdict either way. Expected 'old wet' did not show. Not debugged (only read): on the base, lakeAt is absent, so whatever lakeField falls back to may never be < -30; on the new tree the build read may already be dry there. Say if you want the search widened or a fixed tool re-run (~1 min a side).
+  Note: the base ran in the SAME worktree after the new one (checkout -f 51b0cbf4a9, the new water_phantom.js copied in, sha256 c350433bad8b4cfb, rebuilt), not a 2nd 'git worktree add' (no disk for one): the same tree state.
 
 ## Running now
 none
