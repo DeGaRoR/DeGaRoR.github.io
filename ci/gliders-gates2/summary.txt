@@ -1,4 +1,4 @@
-IN PROGRESS (19 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (20 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -195,7 +195,7 @@ LAWN                   PASS
 FRAMECOST              FAIL             FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
 CABINFAR               PASS
 GAUGECULL              PASS
-ROUNDTRIP              PENDING
+ROUNDTRIP              FAIL             FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER            PENDING
 PAVEXACT               PENDING
 STRIPWORKER            PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 292, PASS: 164, FAIL: 24, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 291, PASS: 164, FAIL: 25, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -645,3 +645,5 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- ROUNDTRIP --
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
