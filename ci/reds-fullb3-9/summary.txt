@@ -1,5 +1,5 @@
 RUNNING reds-fullb3-9: batch 3 of 13 since 2026-12-25T15:22:17Z
-SIMWORKER-EDGES (not run yet)
+SIMWORKER-EDGES PASS
 BOOT (not run yet)
 STAND (not run yet)
 BEACON (not run yet)
@@ -71,4 +71,4 @@ BIOME SKIPPED SKIPPED-TIMING (tools/test_biome.js:133 checks['surface perf<5us']
 BENCHTIME SKIPPED SKIPPED-TIMING (tools/_benchtime_check.js:75-78 the bench check / density altitude / wing loading within ms ceilings)
 GARAGETAPS SKIPPED SKIPPED-BROWSER (_garagetaps_check.js > plane_shot.js, the real garage in Chrome; node-only worker)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 64 of 71
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 63 of 71
