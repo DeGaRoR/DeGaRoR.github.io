@@ -1,4 +1,5 @@
 RUNNING strutfoot-g1 (helper 2, 04:41Z): R and step 2 done; B waits for WORKER-3's SHA
+R and step 2 done; B waits for Planes' SHA
 
 == R = 87d39a4b2e993010cbda64a333ea9a0c803a4c8b (claude/ci-input-strutfoot-g1), HEAD checked, fresh detached worktree; build_R exit 0
 -- gates_R (node tools/run_gates.js --only=GEOPARITY,JOINPARITY,STORAGE,SAVE,PARTS,MASS,PILLAR,STRUT,STRUTOPT,WINGFLEX,GARAGEBUGS,COMMITHYGIENE --jobs=2 --verbose; no --no-build), runner exit 1; the runner asked for no --jobs=1 rerun
