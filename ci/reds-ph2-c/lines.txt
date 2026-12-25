@@ -16,3 +16,5 @@ LINE 8/12 start 09:38:47: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 8 exit 0 | memory kills 0 | GATE lines: 1
 LINE 9/12 start 09:39:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
 LINE 9 exit 1 | memory kills 0 | GATE lines: 1
+LINE 10/12 start 09:41:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCH
+LINE 10 exit 1 | memory kills 0 | GATE lines: 1
