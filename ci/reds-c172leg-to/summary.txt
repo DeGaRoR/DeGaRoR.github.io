@@ -1,0 +1,7 @@
+reds-c172leg-to (WORKER-8, from * A0 REDS): torun.sh @ claude/reds-full-jobs 6f0f32c32 (replaces the LEG_RING 'plain nokeel' batch, which was NOT run); reuses /tmp/c172leg/t2 and nk, adds live 00457e2f3 and pf (t2 + liftground.patch); testing only, never committed.
+STATUS: RUNNING (updated 12:04Z)
+out dir given as the absolute /workspace/c172out/ci/reds-c172leg-to (torun.sh cd's into each tree before writing).
+
+to_rc.txt:
+
+to_t2.log's nudge 0 window:
