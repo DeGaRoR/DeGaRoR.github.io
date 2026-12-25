@@ -1,0 +1,1 @@
+reds-audiob3-1 (WORKER-8, from * A0 REDS): AUDIO three times per ref (--jobs=1), live 00457e2f3 then Brutus-3 4ca2120cb, each built (never committed), one worktree (/workspace/wt-audiob3, git checkout -f per ref); alone between reds-fullb3-4 and reds-fullb3-5b; RUNNING (updated 16:36Z)
