@@ -1,0 +1,1 @@
+RUNNING deform-grpc (started 09:58:44): 8fa922da0 (claude/scratch-deform-grpc), bash ci_tools/deform-grpc/run.sh (read first: build, then DMGWALL metal as is + unsized, then DMGCLUSTERS as is + unsized, 2 at a time; the unsized preload only calls genSizeMapSet(null))
