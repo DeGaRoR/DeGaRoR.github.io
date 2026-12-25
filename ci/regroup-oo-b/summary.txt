@@ -1,9 +1,129 @@
 RUNNING regroup-oo-b: batch 2 of 4 since 2026-12-25T11:45:29Z
-JOIN (not run yet)
+JOIN PASS
 PILLAR PASS
-JOINPARITY (not run yet)
-DERIVED (not run yet)
+JOINPARITY PASS
+DERIVED NO VERDICT [18 shards: PASS,PASS,PASS,PASS,FAIL,none,none,PASS,none,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS] | CUT (runner timeout); CUT (runner timeout); CUT (runner timeout)
 UISMOKE (not run yet)
 GARAGEIDS (not run yet)
 
-totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 6
+totals: PASS 3 / FAIL 0 / NO VERDICT 1 / SKIPPED 0 / not run yet 2 of 6
+
+== every FAIL / NO VERDICT row, word for word:
+--- DERIVED: NO VERDICT (CUT (runner timeout); CUT (runner timeout); CUT (runner timeout))
+   shard 0: GATE DERIVED: PASS
+   shard 1: GATE DERIVED: PASS
+   shard 2: GATE DERIVED: PASS
+   shard 3: GATE DERIVED: PASS
+   shard 4: GATE DERIVED: FAIL
+      FAIL list:126 Baron
+   shard 5: no GATE line: CUT (runner timeout)
+      FAIL list:27 Ultralight twin on floats
+   shard 6: no GATE line: CUT (runner timeout)
+    (no FAIL-shaped row; the last lines:)
+           seatH      -> 1.2      objects 1249/1249  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+           (1321 s, peak memory 5.9 GB)
+        1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 9 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 17
+        list:12 DC-3-alike: ok
+      [spawn error] ETIMEDOUT after 1800000 ms
+      (exit code null)
+   shard 7: GATE DERIVED: PASS
+   shard 8: no GATE line: CUT (runner timeout)
+    (no FAIL-shaped row; the last lines:)
+           seatH      -> 1.2      objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+           (1444 s, peak memory 6.1 GB)
+        1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+        list:41 Super Petrel LS: ok
+      [spawn error] ETIMEDOUT after 1800000 ms
+      (exit code null)
+   shard 9: GATE DERIVED: FAIL
+      FAIL list:58 PC-6 on Wiplines
+   shard 10: GATE DERIVED: PASS
+   shard 11: GATE DERIVED: PASS
+   shard 12: GATE DERIVED: PASS
+   shard 13: GATE DERIVED: PASS
+   shard 14: GATE DERIVED: PASS
+   shard 15: GATE DERIVED: PASS
+   shard 16: GATE DERIVED: PASS
+   shard 17: GATE DERIVED: PASS
+
+== DERIVED: its last 80 lines (of 663), verbatim, from G2.log:
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 15/18: 2 of 44 heavy jobs
+--- shard 16/18 (914.1 s) ---
+GATE DERIVED [shard 16/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 755/755  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (493 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:109 PA-28 Cherokee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 807/807  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (420 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:109 PA-28 Cherokee: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 44 heavy jobs
+--- shard 17/18 (917.7 s) ---
+GATE DERIVED [shard 17/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:13 STOL Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 548/548  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (355 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:13 STOL Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:111 Risen  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 768/768  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 740/740  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (562 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:111 Risen: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 17/18: 2 of 44 heavy jobs
+(shard partition disagrees: 3/44 3/44 3/44 3/44 3/44 none none 3/44 none 2/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 — a heavy job was dropped or flown twice)
+[run_gates] 19/21 jobs done · running JOINPARITY 120 s, JOIN 8 s
+[run_gates] 19/21 jobs done · running JOINPARITY 150 s, JOIN 38 s
+[run_gates] 19/21 jobs done · running JOINPARITY 180 s, JOIN 68 s
+[run_gates] 20/21 jobs done · running JOIN 98 s
+[run_gates] 20/21 jobs done · running JOIN 128 s
+[run_gates] 20/21 jobs done · running JOIN 158 s
+[run_gates] 20/21 jobs done · running JOIN 188 s
+[run_gates] 20/21 jobs done · running JOIN 218 s
+[run_gates] 20/21 jobs done · running JOIN 248 s
+[run_gates] 20/21 jobs done · running JOIN 278 s
+[run_gates] 20/21 jobs done · running JOIN 308 s
+[run_gates] 20/21 jobs done · running JOIN 338 s
+[run_gates] 20/21 jobs done · running JOIN 368 s
+[run_gates] 20/21 jobs done · running JOIN 398 s
+[run_gates] 20/21 jobs done · running JOIN 428 s
+[run_gates] 20/21 jobs done · running JOIN 458 s
