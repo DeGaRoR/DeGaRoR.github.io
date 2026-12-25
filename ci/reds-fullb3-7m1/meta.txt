@@ -6,3 +6,4 @@ NOTE: List: fullb3s/fullb3-7m1.txt at claude/reds-full-jobs 2902b88401 (build, t
 S1-fetch: 2026-12-25T17:34:19Z -> 2026-12-25T17:34:46Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 && (git worktree remove --force /workspace/wt-reds-fullb3-7m1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullb3-7m1 4ca2120cbf4b71b94dc0e3b45f92245196ed9684)
 S2-head: 2026-12-25T17:34:46Z -> 2026-12-25T17:34:46Z exit 0: test "$(git rev-parse HEAD)" = "4ca2120cbf4b71b94dc0e3b45f92245196ed9684" && echo "HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked
+G1: 2026-12-25T17:34:54Z -> 2026-12-25T17:34:58Z exit 0: cd flyDiy && node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
