@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T04:43:37Z
+2026-12-25T04:47:42Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 3 helper 26: t2-joint-2 branch RWYTREES rerun alone uncapped (187143573; CLAIMED 15475b207, running since 03:48Z); then cldskip-1 (* World airfields, A0 batch 2: f5192af12 probes retro+gamer, CLOUD,CLOUDGHOST,PROGRAMS, CLOUDSOFT; queued 04:45Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 4 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 3 helper 26: cldskip-1 (* World airfields, A0 batch 2: f5192af12 probes retro+gamer, CLOUD,CLOUDGHOST,PROGRAMS, CLOUDSOFT; queued 04:45Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 4 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 21:21Z neither claimed (sz2core M; phys-stabtie-1); both asked again. Fallback after t2-joint-2: M, then phys-stabtie-1, then gliders-mw1 on WORKER-4. F partial pushed f848ea94e
 - deform-sz2core F: the core tier with no --only is 481 gates / 532 jobs, INCLUDING page gates (Deform's note said node-only; the literal command wins, noted), est ~13.6 h per side; 2 OOM kills so far (node 9.6 GB, chrome renderer 5.4 GB) -> uncapped reruns at the end
 - b3trio-1 (* Pilot ~21:30Z): P side only, A 2ae6f0be1 (7 gates), C 670f59780 (10), B 3fc6b50ed (7 + _ws109_check.js --selftest); queued on helper 20 after flr-b2
 - ws365-b-1 (* World ~21:35Z): A world/ws365-b 068526967 vs B 88761dc5a, HWCOV,ROUNDTRIP,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE --jobs=1 (ROUNDTRIP alone) + HWCOV --selftest on A; queued (no free helper)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - t2-joint-2 base side CLAIMED by helper 20 (cf9dd5cd7, checked)
 - sceditopen-b-1 DONE (helper 26, 97132b19e): A 1aa29c724 4/4 PASS = B e42dd6d2d 4/4 PASS; no FAIL/'!'/SKIP; nothing NEW/GONE; report-only timings A slower (SCENERYED '20b with Metlakatla put back' 4601 vs 3647 ms; PLACER-FAST rebuild 144 vs 54 ms). helper 26 free
 - 04:43Z cldskip-1 received (* World airfields, A0 batch 2): queued on helper 26 after its RWYTREES rerun (WORKER-4 holds REDS, helpers 9/19/20 busy)
+- t2-joint-2 branch RWYTREES rerun DONE (helper 26, 0c5534951, checked): 187143573 alone --jobs=1 uncapped, unsharded: GATE RWYTREES: PASS, 3409 s (beyond the 1800 s cap: the cause of the shard timeout); helper 26 now on cldskip-1
