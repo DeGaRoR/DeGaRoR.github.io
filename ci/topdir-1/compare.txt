@@ -1,0 +1,38 @@
+topdir-1 - the comparison by name (WORKER-8, 2026-12-25T14:09:52Z)
+Candidate 935e36e34 (summary.txt here, from the helper): 459 node core gates, 430 PASS (2 on retry: INSTANT, STRIPINC) / 29 FAIL / 0 NO VERDICT; 19 SKIPPED-BROWSER + BENCHTIME SKIPPED-TIMING.
+Its own base 88761dc5a was STOPPED on * Livery's word (A0: topdir-1 accepted into Brutus-3) at 483/510 jobs (claude/ci-results-topdir-1-base): only 58 sections printed - TAKEOFF FAIL and RADIALDIV FAIL (2) there too; the rest not reached.
+So the 29 are compared by NAME against the nearest full batteries this worker holds:
+  - livery-defmap-gates' base (brutus-1 6a2fe4595, 466 PASS / 44 FAIL, claude/ci-results-livery-defmap-gates ci/livery-defmap-gates-base/): ALL 29 are FAIL there too (sharded gates: a FAIL shard on both).
+  - reds-fulltip-2 (88761dc5a itself, 106 gates): WINGFLEX FAIL there too; PATCHWORKER PASS there.
+PATCHWORKER on the candidate: its only row is 'FAIL the worker child: exit null' - the child was KILLED (exit null = SIGKILL; kernel OOM kills were seen during this run), not a row of the change; the same 'child: exit null' FAIL is in the defmap base. Not re-run alone: the base side was stopped and topdir-1 accepted before this compare.
+No candidate-only red by gate name.
+
+  ALTIPORT: candidate FAIL | defmap base:  1 GATE ALTIPORT: FAIL (1); 1 GATE ALTIPORT: FAIL (2); 1 GATE ALTIPORT: FAIL (3); 1 GATE ALTIPORT: PASS;
+  CONTACT: candidate FAIL | defmap base: FAIL
+  DESIGNCHECK: candidate FAIL | defmap base: FAIL
+  DESTTO: candidate FAIL | defmap base:  1 GATE DESTTO: FAIL; 2 GATE DESTTO: PASS;
+  DMGCLUSTERS: candidate FAIL | defmap base: FAIL
+  DMGDAMP: candidate FAIL | defmap base: FAIL
+  DMGGEAR: candidate FAIL | defmap base: FAIL
+  DMGSCAR: candidate FAIL | defmap base: FAIL
+  DMGTYRE: candidate FAIL | defmap base: FAIL
+  ENGCONFIG: candidate FAIL | defmap base: FAIL
+  ENGUNITS: candidate FAIL | defmap base: FAIL
+  FLIGHTQ: candidate FAIL | defmap base: FAIL
+  FRAMECOST: candidate FAIL | defmap base: FAIL
+  FREIGHT: candidate FAIL | defmap base: FAIL
+  LINEUP: candidate FAIL | defmap base: FAIL
+  NODUMMY: candidate FAIL | defmap base: FAIL
+  PATCHWORKER: candidate FAIL | defmap base: FAIL
+  PROGRAMS: candidate FAIL | defmap base: FAIL
+  RADIALDIV: candidate FAIL | defmap base: FAIL
+  ROUTE: candidate FAIL | defmap base:  2 GATE ROUTE: FAIL; 1 GATE ROUTE: PASS;
+  TAILWHEEL: candidate FAIL | defmap base: FAIL
+  TAKEOFF: candidate FAIL | defmap base: FAIL
+  TANKTAIL: candidate FAIL | defmap base: FAIL
+  TAXICLEAR: candidate FAIL | defmap base:  1 GATE TAXICLEAR: FAIL (1); 1 GATE TAXICLEAR: FAIL (2); 1 GATE TAXICLEAR: FAIL (9); 1 GATE TAXICLEAR: PASS;
+  TERRAINMATCH: candidate FAIL | defmap base: FAIL
+  TOW: candidate FAIL | defmap base:  1 GATE TOW: FAIL; 2 GATE TOW: PASS;
+  TREECRASH: candidate FAIL | defmap base:  2 GATE TREECRASH: FAIL; 1 GATE TREECRASH: PASS;
+  UNIFY: candidate FAIL | defmap base:  4 GATE UNIFY: FAIL;
+  WINGFLEX: candidate FAIL | defmap base: FAIL
