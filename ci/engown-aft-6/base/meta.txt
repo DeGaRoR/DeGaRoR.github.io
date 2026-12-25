@@ -3,3 +3,6 @@ ref e445286453fcb5d3cd34ee089a8ef2c701618eb0 (e44528645 (claude/a0-brutus-3, the
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T10:58:18Z
 NOTE: BASE side: each gate not PASS on FIX (ENGCONFIG), alone (--jobs=1, one gate a line), on claude/a0-brutus-3 e44528645, built the same way, caches off.
+S1-fetch: 2026-12-25T10:58:22Z -> 2026-12-25T10:58:43Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin e445286453fcb5d3cd34ee089a8ef2c701618eb0 && (git worktree remove --force /workspace/wt-engown-aft-6-base 2>/dev/null; git worktree add -q --detach /workspace/wt-engown-aft-6-base e445286453fcb5d3cd34ee089a8ef2c701618eb0)
+S2-head: 2026-12-25T10:58:43Z -> 2026-12-25T10:58:43Z exit 0: test "$(git rev-parse HEAD)" = "e445286453fcb5d3cd34ee089a8ef2c701618eb0" && echo "HEAD e445286453fcb5d3cd34ee089a8ef2c701618eb0, checked" || { echo WRONG HEAD; exit 9; }
+HEAD e445286453fcb5d3cd34ee089a8ef2c701618eb0, checked
