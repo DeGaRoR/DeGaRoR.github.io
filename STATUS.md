@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T06:14:26Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T06:20:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-diffs-4 HERE (git bisect ~6 + A/B)
-- last progress: 06:14Z livery-diffs-4 started
+- running job: nothing running
+- last progress: 06:20Z livery-diffs-4 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -92,6 +92,7 @@
 - livery-diffs-1 (* Livery; livery-jobs 003fa9a9a; HERE 05:27Z-05:29Z): DONE, 3 builds clean, A/B/C exit 0; out claude/ci-results-livery-diffs-1
 - livery-diffs-2 (* Livery; livery-jobs 88bbb43df; HERE 05:33Z-05:43Z): DONE, 10 builds clean; heads fields first differ at a6ee965958 (before it, 90a50484c4 and older, 113 different rows but no heads rows); out claude/ci-results-livery-diffs-2
 - livery-diffs-3 (* Livery; livery-jobs c6341600f; HERE 05:50Z-06:10Z, blobless full-history clone): DONE, 16 builds clean; first moving c3c35c5d26 (hp-test-3: merge the hp-test gate tree 73ecdd7c5), 1st parent 8dec759d6; trimotor digits first at 90a50484c4 (walk); out claude/ci-results-livery-diffs-3
+- livery-diffs-4 (* Livery; livery-jobs 0d66cb3cc; HERE 06:14Z-06:20Z): as written bisect never started (bisect start -q); fixed copy (only -q dropped): first bad 4ecdcd9a17 (ENGINES width-1, big-bore makers' widths), A/B 0 -> 2 heads rows; width-1-2 not the cause (2 rows on both sides); out claude/ci-results-livery-diffs-4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
