@@ -1,11 +1,12 @@
-# WORKER-2 status, 2026-12-25 12:15Z
+# WORKER-2 status, 2026-12-25 12:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **ws640-1**, started 11:03Z: RUNNING ws640-1: started 11:03 UTC (step 1 A: lifemast_ab, then the gates A and B)
+- **ws640-1**, started 11:03Z: RUNNING ws640-1: step 1 done (LIFEMAST AB: PASS); the gates (step 2) run after * Planes' and * Deform's jobs; job: ws640-1 (* World); A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587); A build exit 0; step 1 lifema
+- **planes-wbsweep-1**, started 12:22Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1110,6 +1111,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:03 ws634-e gates (in out2_new/gates.log): GATE CERTGATES: PASS;GATE CERTPACE: PASS;GATE ENGCONFIG: FAIL;GATE ENGTORQUE: PASS;GATE FLOATKIT: PASS;GATE REALBAND: PASS;
 - 11:43 NEW planes-wbsweep-1 (scratch-wbsweep 5cf8b0a3f, _wb_sweep.js, prints only) and planes-stolkeel-c2 (deform-sizing-5 pinned at its head 437c381bccd5: the job wrote 437c381bccb, which names no commit) from * Planes, PHYSICS priority: queued right after ws640-1 (running, step 1 at ~11 GB), before ws641-1
 - 12:15 NEW deform-cgfix-base (* Deform for A0's trial-4 tonight: scratch-deform-cgfix 04178d760, base arm; the core battery at --jobs=4; read first) queued after * Planes' two jobs. Plan: when ws640-1's step 1 ends, stop that task (its step 1 kept) and run wbsweep, stolkeel-c2, cgfix-base, then ws640-1's gates and ws641-1
+- 12:23 ws640-1 step 1 pushed (63f3469e6): LIFEMAST AB: PASS (4745 s, no OOM); the row 'the 64 m index against the scan' is ok (quoted in summary). I stopped that task just after step 1 so * Planes' PHYSICS jobs go first; its gates (step 2) run later in their own task (wsab/gates.sh). planes-wbsweep-1 STARTED 12:23, then planes-stolkeel-c2, then deform-cgfix-base, ws640-1 step 2, ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
