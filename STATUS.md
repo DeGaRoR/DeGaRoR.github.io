@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:56:27Z (UTC)
+- updated: 2026-12-25T08:57:42Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-ph2-b (* A0 REDS, A0's GO (25 Dec ~08:5xZ): start now if idle, else right after the line you're on; ref ff5a4dd65)
-- last progress: 2026-12-25T08:56:27Z reds-ph2-b: batch 4 starts
+- running: reds-ph2-b (* A0 REDS, A0's GO; alone; started 08:56Z)
+- last progress: 2026-12-25T08:57:42Z reds-ph2-b running (fixed list 52a4b63fb = what runs; DMGCERT SKIPPED-TIMING, see DECLINED); dsk-b-fix paused at 16|17
 
 ## Queue (in order)
 PRIORITY (A0's GO, 25 Dec ~08:5xZ): reds-ph2-b (* A0 REDS; ff5a4dd65, the 15 lines of fullph2/reds-ph2-b.txt; out claude/ci-results-reds-ph2-b) starts when dsk-b-fix finishes batch 16 (the line it is on). Line 2 is read as in fullb2 (run_gates_long.js is written; run_gates.js untouched). DMGCERT is SKIPPED-TIMING (_dmg_cert_check.js:79/:211, Date.now cacheMs < 50).
@@ -142,3 +142,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 12:24Z note: kit commit f38b12b carries a wrong Claude-Session line (the helper's session id, not this one). It is not rewritten, since force-push is forbidden.
 - 18:45Z retire-b-1, retire-a-1, beta-bake-1 (Garage's jobs, sent to helper 6d): DROPPED by Garage on A0's order (18:38Z), moved to WORKER-2. Not run here or by 6d/6e. The re-route to 6e is called off.
 - NOTE 25 Dec: DMGCERT holds one wall-clock row (tools/_dmg_cert_check.js:79/:211: the cache's second call timed by Date.now, cacheMs < 50 ms). My scan missed it before: it was run in openfus1-gates-b and in deform-skiplough-gates part B (FIX and BASE, PASS both). It is skipped as SKIPPED-TIMING from reds-ph2-b on; the earlier verdicts stand as the gate printed them.
+- DECLINED 25 Dec (reds-ph2-b, * A0 REDS): DMGCERT, the list's first must-green, is not run here. It is SKIPPED-TIMING: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now, and :211 requires cacheMs < 50 ms, a wall-clock limit (WORKER-6 runs node gates only, no timing gates). It needs a worker that may run timing rows (the PC box). The other 12 gates run as listed. The fixed list (52a4b63fb, line 2 writes run_gates_long.js) is what is being run: I had read the old line 2 that way already.
