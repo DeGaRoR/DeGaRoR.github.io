@@ -404,12 +404,26 @@ async function run(S) {
       checks++; if (!(Array.isArray(d.rows) && d.rows.length && Array.isArray(d.steps) && d.steps.length === 4 && d.mtow > 0 && d.bal && Array.isArray(d.xNodes))) fails.push('MASS the baked weights of ' + k + ' are not in the data\'s shape');
     }
   }
+  // FIGURES-1 (the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): every plane of the
+  // official list carries its figures on its baked fiche (fiche_bake.js --figures-only, off its card by the game's own functions), so
+  // the Fleet's details never read "not flown yet" for a listed plane. A figure the core cannot give (a glider's top speed, the range
+  // of a plane without fuel) stays null with its key written; the price always exists (the Market prices every ledger)
+  {
+    const IDX = (S.IDX && S.IDX.fiches) || {}, by = {}, gone = new Set(((S.LISTS && S.LISTS.planes) || []).filter(p => p && p.deleted).map(p => p.n)), none = [];
+    for (const e of Object.values(IDX)) if (e && e.listRow) by[e.listRow] = e;
+    for (const n of ((S.OFF && S.OFF.rows) || []).map(Number).filter(n => !gone.has(n))) {
+      checks++; const e = by['list:' + n], d = e && e.data, sp = d && d.specs;
+      if (!d || !sp || !('Vmax' in sp) || !('rangeKm' in sp) || d.price == null) none.push(n + (d && d.name ? ' ' + d.name : ' (no fiche)'));
+    }
+    if (!(S.OFF && Array.isArray(S.OFF.rows) && S.OFF.rows.length)) fails.push('FIGURES the official list is not there');
+    else if (none.length) fails.push('FIGURES every listed plane carries its figures (price, top speed, range) on its fiche - none on ' + none.join(', '));
+  }
   return { fails, checks };
 }
 (async () => {
   const S = { F: rd('src/viewer/plane_fiche.js'), B: rd('tools/build.js'), FB: rd('src/viewer/fiche_board.js'), BE: rd('src/viewer/bench.js'),
               G: rd('src/viewer/garage.js'), CD: rd('src/viewer/card_drag.js'), N: rd('src/core/01_names.js'), M: rd('src/viewer/fiche_mass.js'),
-              IDX: JSON.parse(rd('media/fiches/index.json')), LISTS: JSON.parse(rd('builds/lists/plane_lists.json')),
+              IDX: JSON.parse(rd('media/fiches/index.json')), LISTS: JSON.parse(rd('builds/lists/plane_lists.json')), OFF: JSON.parse(rd('builds/lists/official_planes.json')),
               GB: rd('src/core/64_gen_build.js'), AP: rd('src/viewer/app.js') };
   const F = S.F, FB = S.FB;
   const base = await run(S);
@@ -462,6 +476,7 @@ async function run(S) {
     ['RULE: the cutaway always top right', 'FB', FB.replace('if (p) g.drawImage(im, 60 + p.x, 60 + p.y, p.w, p.h);', 'if (p) g.drawImage(im, 1560, 60, p.w, p.h);')],
     ['R3 freeze: no compile after the build-back', 'F', F.replace('await P.compileScreen(root, S); tm.backCompileMs', 'tm.backCompileMs')],
     ['R3 freeze: the compile after the hold lifts', 'F', F.replace(/(\s*if \(held && P\.compileScreen\) \{[\s\S]*?\n      \}\n)(\s*if \(held\) hold\(false\);)/, '$2$1')],
+    ['FIGURES: a listed plane without its figures', 'IDX', (() => { const c = JSON.parse(JSON.stringify(S.IDX)), n = S.OFF.rows[0]; for (const e of Object.values(c.fiches || {})) if (e && e.listRow === 'list:' + n && e.data) { delete e.data.price; if (e.data.specs) delete e.data.specs.Vmax; } return c; })()],
     ['RULE: the shared index without files', 'IDX', JSON.parse(JSON.stringify(S.IDX, (k, v) => (k === 'file' ? undefined : v)))],
     ['FICHE-WATER: the land roll on floats', 'F', F.replace('data.specs.TORun = done && h.ok && h.lift ? h.lift.dist : null;', '')],
     ['FICHE-WATER: a hull on its land figure', 'F', F.replace(' || +(spec.cage && spec.cage.hullOn) > 0', '')],
