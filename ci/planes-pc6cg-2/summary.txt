@@ -1,1 +1,173 @@
-RUNNING planes-pc6cg-2: started 13:34 UTC (2 points: 6f35554915^1 = df5e50ba9, and 6f35554915)
+DONE planes-pc6cg-2
+
+shift = 6f35554915 (the CABIN-1 merge) minus df5e50ba9 (its first parent), % MAC (empty mass in kg), unsized; * = |shift| > 0.5 % MAC; sorted by the largest |shift| in % MAC
+card                                                           layoutV  empty CG  drawn CG  most aft  worst SM  empty kg
+builds/player/beaver_2026-12-04.json                           1->1    +3.72*    +3.44*    +2.47*    -2.25*    +31.18
+builds/candidates/pc6_floats_2026-11-13.json                   1->1    +2.98*    +2.33*    +2.04*    -1.86*    +15.63
+builds/candidates/dc3_2026-10.json                             1->1    +1.75*    +1.28*    +1.31*    -0.98*    +89.91
+builds/candidates/pc6_drafting_2026-11-11.json                 1->1    +1.62*    +1.18*    +0.97*    -0.86*    +11.93
+builds/player/spitfire_wip_2026-12-04.json                     1->1    -0.12     -0.11     -0.11     +0.02      +1.49
+builds/archaeopteryx_2026-11-10.json                           1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/B-ITES.json                                  1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/Twin_busher_floats_4b.json                   1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/build_v8_pusher_2026-09-11.json              1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/carbon_cub_ss.json                           1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/electric_trainer.json                        1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/flydiy-build (4).json                        1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/ls4_2026-11.json                             1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/mosquito.json                                1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/ruckus_2026-11-09.json                       1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/ruckus_std_2026-11-09.json                   1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/stearman_2026-10.json                        1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/stol_cub_showcase.json                       1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/superpetrel_V4_2.json                        1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/tigermoth_2026-10.json                       1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/candidates/ugly_bi.json                                 1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/cessna172r_2026-11-08.json                              1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/cub_2026-09-20.json                                     1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/cub_2026-09-20_corrected.json                           1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/jodel_2026-09-20_corrected.json                         1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/pa18_floats_2026-10-23.json                             1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/chinook_modified_2026-12-04.json                 1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/chinook_stol_2026-12-04.json                     1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/christen_eagle_2026-12-04.json                   1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/garage_touring_prototype_2026-12-04.json         1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/lazair_2026-12-04.json                           1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/minimax_2026-12-04.json                          1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/pa28_cherokee_2026-12-04.json                    1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/pipistrel_starter_2026-12-04.json                1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+builds/player/risen_2026-12-04.json                            1->1    +0.00     +0.00     +0.00     +0.00      +0.00
+4 of 36 cards have a shift over 0.5 % MAC
+
+the PC-6 ledgers (the 25 heaviest lines), side by side: df5e50ba9 (first parent) | 6f35554915 (merge)
+  fuel 393.6 kg (payload)                                                | fuel 393.6 kg (payload)
+  wings 308.6 kg                                                         | wings 309.3 kg
+  engines 200.5 kg                                                       | fuselage 209.7 kg
+  fuselage 198.6 kg                                                      | engines 200.5 kg
+  furnish 113.6 kg                                                       | furnish 114.3 kg
+  outfit 87.9 kg                                                         | outfit 88.5 kg
+  gear 86.0 kg                                                           | gear 83.6 kg
+  cabin 80.0 kg (payload)                                                | cabin 80.0 kg (payload)
+  tail 61.4 kg                                                           | tail 62.1 kg
+  bracing 60.8 kg                                                        | bracing 61.0 kg
+  cargo 40.0 kg (payload)                                                | cargo 40.0 kg (payload)
+  elec 22.8 kg                                                           | elec 22.8 kg
+  vessel 16.2 kg                                                         | vessel 16.2 kg
+  paint 12.4 kg                                                          | paint 12.7 kg
+  panel 6.4 kg                                                           | panel 6.4 kg
+  avionics 3.3 kg                                                        | avionics 3.3 kg
+
+job: planes-pc6cg-2 (* Planes, A0); probe: git show e9a02fc089f2851a2365e9edd684fd30939d42a7:flyDiy/tools/_pc6_cgprobe.js
+df5e50ba969b87d2500f7e4d505e6557bae449c3: HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3; build exit 0; probe (all) exit 0 (635 s)
+6f35554915a9ba88fa7156eb83de3ab207616972: HEAD 6f35554915a9ba88fa7156eb83de3ab207616972; build exit 0; probe (all) exit 0 (645 s)
+
+==== point df5e50ba969b87d2500f7e4d505e6557bae449c3 (df5e50ba9 2026-12-23 brutus-1: merge stone-lod-1 (14d3da637))
+builds/archaeopteryx_2026-11-10.json                           L1 | empty 166.1 kg 48.6 % | drawn 166.1 kg 48.6 % SM 21.8 | most aft 48.6 % | worst solo · full fuel SM 21.8
+builds/candidates/B-ITES.json                                  L1 | empty 512.0 kg 0.1 % | drawn 551.5 kg 1.1 % SM 33.9 | most aft 3.2 % | worst full cabin · reserves SM 32.2
+builds/candidates/Twin_busher_floats_4b.json                   L1 | empty 652.7 kg 66.5 % | drawn 814.8 kg 54.8 % SM 27.6 | most aft 66.1 % | worst solo · reserves SM 14.3
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   L1 | empty 470.7 kg 32.2 % | drawn 474.6 kg 31.3 % SM 10.2 | most aft 31.3 % | worst solo · full fuel SM 10.2
+builds/candidates/build_v8_pusher_2026-09-11.json              L1 | empty 316.1 kg 56.1 % | drawn 340.4 kg 52.1 % SM -4.4 | most aft 55.2 % | worst solo · reserves SM -7.7
+builds/candidates/carbon_cub_ss.json                           L1 | empty 485.2 kg 15.8 % | drawn 562.1 kg 20.0 % SM 24.6 | most aft 31.0 % | worst full cabin · full fuel SM 13.9
+builds/candidates/dc3_2026-10.json                             L1 | empty 7768.1 kg 56.8 % | drawn 10899.6 kg 52.9 % SM 13.5 | most aft 60.8 % | worst full cabin · reserves SM 5.7
+builds/candidates/electric_trainer.json                        L1 | empty 499.6 kg 27.1 % | drawn 579.6 kg 28.3 % SM 20.1 | most aft 28.3 % | worst solo · full fuel SM 19.1
+builds/candidates/flydiy-build (4).json                        L1 | empty 416.4 kg 34.9 % | drawn 434.7 kg 35.6 % SM -0.4 | most aft 35.6 % | worst solo · full fuel SM -0.4
+builds/candidates/ls4_2026-11.json                             L1 | empty 487.8 kg 27.2 % | drawn 487.8 kg 27.2 % SM 34.0 | most aft 27.2 % | worst solo · full fuel SM 34.0
+builds/candidates/mosquito.json                                L1 | empty 579.9 kg 22.4 % | drawn 680.3 kg 35.4 % SM 21.0 | most aft 35.4 % | worst solo · full fuel SM 21.0
+builds/candidates/pc6_drafting_2026-11-11.json                 L1 | empty 1249.4 kg 35.4 % | drawn 1692.0 kg 37.8 % SM 12.4 | most aft 49.5 % | worst full cabin · reserves SM 1.5
+    ledger fuel 393.6 kg (payload)
+    ledger wings 308.6 kg
+    ledger engines 200.5 kg
+    ledger fuselage 198.6 kg
+    ledger furnish 113.6 kg
+    ledger outfit 87.9 kg
+    ledger gear 86.0 kg
+    ledger cabin 80.0 kg (payload)
+    ledger tail 61.4 kg
+    ledger bracing 60.8 kg
+    ledger cargo 40.0 kg (payload)
+    ledger elec 22.8 kg
+    ledger vessel 16.2 kg
+    ledger paint 12.4 kg
+    ledger panel 6.4 kg
+    ledger avionics 3.3 kg
+builds/candidates/pc6_floats_2026-11-13.json                   L1 | empty 1658.0 kg 22.5 % | drawn 2101.0 kg 27.1 % SM 24.4 | most aft 37.8 % | worst full cabin · reserves SM 15.2
+builds/candidates/ruckus_2026-11-09.json                       L1 | empty 281.9 kg 26.9 % | drawn 309.2 kg 27.6 % SM 26.5 | most aft 27.6 % | worst solo · reserves SM 25.9
+builds/candidates/ruckus_std_2026-11-09.json                   L1 | empty 236.1 kg 35.3 % | drawn 249.8 kg 35.3 % SM 15.5 | most aft 35.3 % | worst solo · reserves SM 14.8
+builds/candidates/stearman_2026-10.json                        L1 | empty 951.9 kg 27.1 % | drawn 1207.3 kg 31.0 % SM 3.4 | most aft 32.7 % | worst full cabin · reserves SM 1.7
+builds/candidates/stol_cub_showcase.json                       L1 | empty 471.0 kg 26.4 % | drawn 500.6 kg 26.4 % SM 17.8 | most aft 38.6 % | worst full cabin · reserves SM 6.1
+builds/candidates/superpetrel_V4_2.json                        L1 | empty 445.8 kg 35.9 % | drawn 599.4 kg 28.2 % SM 11.5 | most aft 37.8 % | worst solo · full fuel SM 1.1
+builds/candidates/tigermoth_2026-10.json                       L1 | empty 601.4 kg 31.3 % | drawn 767.5 kg 30.6 % SM 3.4 | most aft 33.4 % | worst solo · reserves SM 0.4
+builds/candidates/ugly_bi.json                                 L1 | empty 572.1 kg 23.2 % | drawn 672.7 kg 22.4 % SM 12.7 | most aft 23.6 % | worst solo · reserves SM 10.1
+builds/cessna172r_2026-11-08.json                              L1 | empty 788.7 kg 28.3 % | drawn 1069.5 kg 32.5 % SM 21.2 | most aft 40.5 % | worst full cabin · reserves SM 14.3
+builds/cub_2026-09-20.json                                     L1 | empty 433.7 kg 24.6 % | drawn 477.3 kg 23.1 % SM 17.0 | most aft 37.7 % | worst full cabin · reserves SM 2.8
+builds/cub_2026-09-20_corrected.json                           L1 | empty 433.7 kg 24.6 % | drawn 477.3 kg 23.1 % SM 17.0 | most aft 37.7 % | worst full cabin · reserves SM 2.8
+builds/jodel_2026-09-20_corrected.json                         L1 | empty 422.3 kg 27.6 % | drawn 469.7 kg 25.2 % SM 5.5 | most aft 27.9 % | worst solo · reserves SM 3.2
+builds/pa18_floats_2026-10-23.json                             L1 | empty 608.5 kg 19.5 % | drawn 734.9 kg 23.7 % SM 16.7 | most aft 31.5 % | worst full cabin · full fuel SM 9.1
+builds/player/beaver_2026-12-04.json                           L1 | empty 1186.8 kg 22.4 % | drawn 1267.8 kg 25.0 % SM 30.0 | most aft 35.8 % | worst full cabin · reserves SM 22.6
+builds/player/chinook_modified_2026-12-04.json                 L1 | empty 267.5 kg 42.5 % | drawn 385.7 kg 39.9 % SM 8.3 | most aft 42.5 % | worst solo · reserves SM 2.7
+builds/player/chinook_stol_2026-12-04.json                     L1 | empty 300.1 kg 33.8 % | drawn 344.7 kg 29.9 % SM 22.7 | most aft 33.6 % | worst solo · reserves SM 19.3
+builds/player/christen_eagle_2026-12-04.json                   L1 | empty 626.8 kg 23.1 % | drawn 716.9 kg 23.1 % SM 4.8 | most aft 26.4 % | worst solo · reserves SM 1.4
+builds/player/garage_touring_prototype_2026-12-04.json         L1 | empty 600.3 kg 12.8 % | drawn 664.0 kg 17.1 % SM 35.8 | most aft 29.4 % | worst full cabin · reserves SM 24.2
+builds/player/lazair_2026-12-04.json                           L1 | empty 261.4 kg 41.3 % | drawn 275.8 kg 41.6 % SM 13.4 | most aft 41.6 % | worst solo · full fuel SM 13.4
+builds/player/minimax_2026-12-04.json                          L1 | empty 268.5 kg 31.0 % | drawn 284.4 kg 28.4 % SM 13.0 | most aft 30.5 % | worst solo · reserves SM 10.4
+builds/player/pa28_cherokee_2026-12-04.json                    L1 | empty 683.5 kg 38.4 % | drawn 778.4 kg 39.4 % SM 16.7 | most aft 49.1 % | worst full cabin · reserves SM 7.1
+builds/player/pipistrel_starter_2026-12-04.json                L1 | empty 362.0 kg 43.0 % | drawn 379.3 kg 44.7 % SM -0.7 | most aft 44.7 % | worst solo · full fuel SM -0.7
+builds/player/risen_2026-12-04.json                            L1 | empty 367.0 kg 36.2 % | drawn 439.9 kg 30.4 % SM 25.0 | most aft 47.8 % | worst solo · reserves SM 12.4
+builds/player/spitfire_wip_2026-12-04.json                     L1 | empty 2225.3 kg 28.5 % | drawn 2487.0 kg 28.9 % SM 9.6 | most aft 29.1 % | worst solo · reserves SM 9.5
+
+==== point 6f35554915a9ba88fa7156eb83de3ab207616972 (6f3555491 2026-12-23 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a)
+builds/archaeopteryx_2026-11-10.json                           L1 | empty 166.1 kg 48.6 % | drawn 166.1 kg 48.6 % SM 21.8 | most aft 48.6 % | worst solo · full fuel SM 21.8
+builds/candidates/B-ITES.json                                  L1 | empty 512.0 kg 0.1 % | drawn 551.5 kg 1.1 % SM 33.9 | most aft 3.2 % | worst full cabin · reserves SM 32.2
+builds/candidates/Twin_busher_floats_4b.json                   L1 | empty 652.7 kg 66.5 % | drawn 814.8 kg 54.8 % SM 27.6 | most aft 66.1 % | worst solo · reserves SM 14.3
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   L1 | empty 470.7 kg 32.2 % | drawn 474.6 kg 31.3 % SM 10.2 | most aft 31.3 % | worst solo · full fuel SM 10.2
+builds/candidates/build_v8_pusher_2026-09-11.json              L1 | empty 316.1 kg 56.1 % | drawn 340.4 kg 52.1 % SM -4.4 | most aft 55.2 % | worst solo · reserves SM -7.7
+builds/candidates/carbon_cub_ss.json                           L1 | empty 485.2 kg 15.8 % | drawn 562.1 kg 20.0 % SM 24.6 | most aft 31.0 % | worst full cabin · full fuel SM 13.9
+builds/candidates/dc3_2026-10.json                             L1 | empty 7858.0 kg 58.6 % | drawn 10989.6 kg 54.2 % SM 12.4 | most aft 62.1 % | worst full cabin · reserves SM 4.7
+builds/candidates/electric_trainer.json                        L1 | empty 499.6 kg 27.1 % | drawn 579.6 kg 28.3 % SM 20.1 | most aft 28.3 % | worst solo · full fuel SM 19.1
+builds/candidates/flydiy-build (4).json                        L1 | empty 416.4 kg 34.9 % | drawn 434.7 kg 35.6 % SM -0.4 | most aft 35.6 % | worst solo · full fuel SM -0.4
+builds/candidates/ls4_2026-11.json                             L1 | empty 487.8 kg 27.2 % | drawn 487.8 kg 27.2 % SM 34.0 | most aft 27.2 % | worst solo · full fuel SM 34.0
+builds/candidates/mosquito.json                                L1 | empty 579.9 kg 22.4 % | drawn 680.3 kg 35.4 % SM 21.0 | most aft 35.4 % | worst solo · full fuel SM 21.0
+builds/candidates/pc6_drafting_2026-11-11.json                 L1 | empty 1261.3 kg 37.0 % | drawn 1703.9 kg 39.0 % SM 11.4 | most aft 50.5 % | worst full cabin · reserves SM 0.6
+    ledger fuel 393.6 kg (payload)
+    ledger wings 309.3 kg
+    ledger fuselage 209.7 kg
+    ledger engines 200.5 kg
+    ledger furnish 114.3 kg
+    ledger outfit 88.5 kg
+    ledger gear 83.6 kg
+    ledger cabin 80.0 kg (payload)
+    ledger tail 62.1 kg
+    ledger bracing 61.0 kg
+    ledger cargo 40.0 kg (payload)
+    ledger elec 22.8 kg
+    ledger vessel 16.2 kg
+    ledger paint 12.7 kg
+    ledger panel 6.4 kg
+    ledger avionics 3.3 kg
+builds/candidates/pc6_floats_2026-11-13.json                   L1 | empty 1673.6 kg 25.4 % | drawn 2116.7 kg 29.5 % SM 22.2 | most aft 39.9 % | worst full cabin · reserves SM 13.4
+builds/candidates/ruckus_2026-11-09.json                       L1 | empty 281.9 kg 26.9 % | drawn 309.2 kg 27.6 % SM 26.5 | most aft 27.6 % | worst solo · reserves SM 25.9
+builds/candidates/ruckus_std_2026-11-09.json                   L1 | empty 236.1 kg 35.3 % | drawn 249.8 kg 35.3 % SM 15.5 | most aft 35.3 % | worst solo · reserves SM 14.8
+builds/candidates/stearman_2026-10.json                        L1 | empty 951.9 kg 27.1 % | drawn 1207.3 kg 31.0 % SM 3.4 | most aft 32.7 % | worst full cabin · reserves SM 1.7
+builds/candidates/stol_cub_showcase.json                       L1 | empty 471.0 kg 26.4 % | drawn 500.6 kg 26.4 % SM 17.8 | most aft 38.6 % | worst full cabin · reserves SM 6.1
+builds/candidates/superpetrel_V4_2.json                        L1 | empty 445.8 kg 35.9 % | drawn 599.4 kg 28.2 % SM 11.5 | most aft 37.8 % | worst solo · full fuel SM 1.1
+builds/candidates/tigermoth_2026-10.json                       L1 | empty 601.4 kg 31.3 % | drawn 767.5 kg 30.6 % SM 3.4 | most aft 33.4 % | worst solo · reserves SM 0.4
+builds/candidates/ugly_bi.json                                 L1 | empty 572.1 kg 23.2 % | drawn 672.7 kg 22.4 % SM 12.7 | most aft 23.6 % | worst solo · reserves SM 10.1
+builds/cessna172r_2026-11-08.json                              L1 | empty 788.7 kg 28.3 % | drawn 1069.5 kg 32.5 % SM 21.2 | most aft 40.5 % | worst full cabin · reserves SM 14.3
+builds/cub_2026-09-20.json                                     L1 | empty 433.7 kg 24.6 % | drawn 477.3 kg 23.1 % SM 17.0 | most aft 37.7 % | worst full cabin · reserves SM 2.8
+builds/cub_2026-09-20_corrected.json                           L1 | empty 433.7 kg 24.6 % | drawn 477.3 kg 23.1 % SM 17.0 | most aft 37.7 % | worst full cabin · reserves SM 2.8
+builds/jodel_2026-09-20_corrected.json                         L1 | empty 422.3 kg 27.6 % | drawn 469.7 kg 25.2 % SM 5.5 | most aft 27.9 % | worst solo · reserves SM 3.2
+builds/pa18_floats_2026-10-23.json                             L1 | empty 608.5 kg 19.5 % | drawn 734.9 kg 23.7 % SM 16.7 | most aft 31.5 % | worst full cabin · full fuel SM 9.1
+builds/player/beaver_2026-12-04.json                           L1 | empty 1218.0 kg 26.1 % | drawn 1299.1 kg 28.4 % SM 26.7 | most aft 38.3 % | worst full cabin · reserves SM 20.3
+builds/player/chinook_modified_2026-12-04.json                 L1 | empty 267.5 kg 42.5 % | drawn 385.7 kg 39.9 % SM 8.3 | most aft 42.5 % | worst solo · reserves SM 2.7
+builds/player/chinook_stol_2026-12-04.json                     L1 | empty 300.1 kg 33.8 % | drawn 344.7 kg 29.9 % SM 22.7 | most aft 33.6 % | worst solo · reserves SM 19.3
+builds/player/christen_eagle_2026-12-04.json                   L1 | empty 626.8 kg 23.1 % | drawn 716.9 kg 23.1 % SM 4.8 | most aft 26.4 % | worst solo · reserves SM 1.4
+builds/player/garage_touring_prototype_2026-12-04.json         L1 | empty 600.3 kg 12.8 % | drawn 664.0 kg 17.1 % SM 35.8 | most aft 29.4 % | worst full cabin · reserves SM 24.2
+builds/player/lazair_2026-12-04.json                           L1 | empty 261.4 kg 41.3 % | drawn 275.8 kg 41.6 % SM 13.4 | most aft 41.6 % | worst solo · full fuel SM 13.4
+builds/player/minimax_2026-12-04.json                          L1 | empty 268.5 kg 31.0 % | drawn 284.4 kg 28.4 % SM 13.0 | most aft 30.5 % | worst solo · reserves SM 10.4
+builds/player/pa28_cherokee_2026-12-04.json                    L1 | empty 683.5 kg 38.4 % | drawn 778.4 kg 39.4 % SM 16.7 | most aft 49.1 % | worst full cabin · reserves SM 7.1
+builds/player/pipistrel_starter_2026-12-04.json                L1 | empty 362.0 kg 43.0 % | drawn 379.3 kg 44.7 % SM -0.7 | most aft 44.7 % | worst solo · full fuel SM -0.7
+builds/player/risen_2026-12-04.json                            L1 | empty 367.0 kg 36.2 % | drawn 439.9 kg 30.4 % SM 25.0 | most aft 47.8 % | worst solo · reserves SM 12.4
+builds/player/spitfire_wip_2026-12-04.json                     L1 | empty 2226.8 kg 28.4 % | drawn 2488.5 kg 28.8 % SM 9.6 | most aft 29.0 % | worst solo · reserves SM 9.6
+
+DONE planes-pc6cg-2
