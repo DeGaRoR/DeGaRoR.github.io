@@ -1,0 +1,9 @@
+reds-c172leg-to2 (WORKER-8, from * A0 REDS on A0's word): torun2.sh @ claude/reds-full-jobs d26c83595 (physics-trial-3 51b0cbf4a: t3, pf3 = t3 + liftground.patch, live 00457e2f3 kept from torun; then t3map); testing only, never committed.
+STATUS: RUNNING (updated 12:49Z)
+out dir given as the absolute /workspace/c172out/ci/reds-c172leg-to2 (torun2.sh cd's into each tree before writing).
+
+to2_rc.txt:
+
+the TO lines:
+
+to2_t3.log's windows (the take-off for nudge 0; the landing for nudge 0 and every off-strip nudge):
