@@ -1,4 +1,4 @@
-RUNNING deform-settle-2 (21:32:44): 59 cards settled so far
+RUNNING deform-settle-2 (21:33:17): 61 cards settled so far
 origin/master built 00457e2f31 20:45:59
 origin/master done 21:15:07
 9e64b7af19 built 9e64b7af19 21:15:10
@@ -22,6 +22,8 @@ origin/master done 21:15:07
 13 RESULT stol_cub_showcase.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 201 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":389,"tags":"TW-TPB","cls":"gear","mat":"tubeFabric","seam":"fitting","t":0.617,"fy0":1932.1,"fc0":1759.3,"key":"28,94","r":null}
 17 RESULT ugly_bi.json | nb 730 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 18 RESULT mosquito.json | nb 481 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
+21 RESULT build_v8_pusher_2026-09-11.json | nb 400 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
+22 oduleLoad (node:internal/modules/cjs/loader:254:19)     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {   errno: -2,   code: 'ENOENT',   syscall: 'open',   path: '/workspace/wt-job-deform-settle-2-run/flyDiy/builds/candidates/flydiy-build' }  Node.js v22.23.5 
 == settle_origin_master.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
