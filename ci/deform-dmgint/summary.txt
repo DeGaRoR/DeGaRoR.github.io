@@ -59,3 +59,5 @@ GATE DMGINTEGRITY: FAIL
   FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
   FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
 GATE DMGINTEGRITY: FAIL
+
+NOTE (WORKER-5): NO VERDICT at all 6 points. Each GATE DMGINTEGRITY: FAIL line above comes only from child crashes: every FAIL row is 'the child ran:' with a stack at tools/_core_fresh.js:26 (assertFresh, STALE CORE). run.sh runs 'git checkout -q -f $c' AFTER its build, which puts the committed tools/flight_core.js back over the fresh build. In the tree after the last point, _core_fresh.fresh(tools/flight_core.js) gives {"ok":false,"judged":true,"header":"c3718a886a104c59","now":"6a715da20fa0b647"}. Run as sent, not fixed here: the script is * Deform's to change.
