@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T09:54:57Z (UTC)
+- updated: 2026-12-25T10:14:23Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (deform part B FIX, resumed from batch 17 of 18)
-- last progress: 2026-12-25T09:54:57Z reds-ph2-b DONE (4/7/1, DMGCERT skipped); dsk-b-fix resumed
+- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
+- last progress: 2026-12-25T10:14:23Z dsk-b-fix: batch 17 done
 
 ## Queue (in order)
 RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z) -> its lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
