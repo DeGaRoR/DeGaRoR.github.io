@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:03:29Z)
+# WORKER-3 status (2026-12-25T13:10:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2265,6 +2265,13 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   The 1 WAY change: 'WAY     w18:dc3:w1: 126 -> 306 deg | base: wind -5.1, tailwind, strip 151 m for a 444 m take-off, climb-out 7.4% turning left | P: wind 5.1, strip 151 m for a 444 m take-off, climb-out needs 23.2% climb'.
   54 REFUSE rows on P: c172 27, dc3 24, jodel 3, cub 0, twinotter 0 (all in diff.txt, whole in summary.txt; e.g. 'REFUSE  mn_strip:c172:calm: needs 20.0% from the lift-off, climbs 8.0% (way 265 deg)'). Helper 2's trees kept for a rerun if needed.
 [13:03Z] * Garage · phone UI: labw7-1 B step 2 (helper 8; d3040829, B_instantrel.log): 'GATE INSTANTREL: FAIL (1 row(s) differ)', exit 1, 1664 s (dc3 544 s, petrel 714 s, cub 406 s). The red row: cub wgSpan 'objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)', the same material swap as INSTANT (@104/@121/@134: short MeshPhysicalMaterial e8e4d8 vs long MeshStandardMaterial 997547/ffc47a). Seed rows 'not armed' in all 3 builds. NOTE: the log has NO 'DIFFER + spec' line; I'm confirming the run had --specdiff and the 8192 heap; if not, it's re-run that way after step 3 (core, running now).
+[13:10Z] * Garage · phone UI: labw7-1 A step 2 (helper 7; 1d4d53dc, A_instantrel.log on c88acaced2): 'GATE INSTANTREL: FAIL (4 row(s) differ)', exit 1, 1873 s, no timer. The 4 DIFFER rows:
+  - dc3 wgSpan: 'objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)'; @877 (MeshPhysicalMaterial d2d6da, aCav) short '21696:0:...:0' vs long '21696:21696:...:647605102' (the index count and hash), @879/@880 differ only in the 5th decimal.
+  - petrel seed: 'objects 1019/1019 DIFFER 418 (noise 5)', @1, @8, @9 (the hull, edSeatMesh).
+  - petrel wgSpan: 'objects 1019/1019 DIFFER 44 (noise 5)', @958/@959/@960 (edVessel_0R_dress ends / flange / straps), sizes differ (61.88 vs 97.79 ...).
+  - cub seed: 'DIFFER 22 (noise 3)', the same AEROSKIN MeshPhysicalMaterial vs MeshStandardMaterial swap as INSTANT.
+  Seed rows: dc3 same (1249/1249); petrel DIFFER 418; cub DIFFER 22. All @N lines in A_summary.txt.
+  !! --specdiff: neither A's nor B's INSTANTREL log has the 'SPEC DIFFERS at N path(s)' block that --specdiff prints when the spec hashes differ (A's dc3 row has '+ spec ... vs ...'), so the runs may have lacked --specdiff. I've asked both helpers for the exact command; any run without it is re-run with --max-old-space-size=8192 --specdiff after step 3 (~30 min each), well before 15:30Z.
 
 ## Running now
 none
