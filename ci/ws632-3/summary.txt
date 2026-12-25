@@ -1,7 +1,11 @@
-DONE ws632-3: TOWNGEO AB NO VERDICT; A 10/0, B 10/0
+DONE ws632-3: towngeo stopped (superseded); A 10/0, B 10/0
+(First line set by WORKER-4 at 11:02Z on World's word; it read "DONE ws632-3: TOWNGEO AB NO VERDICT; A 10/0, B 10/0". A and B are counted on their verdict runs: the two OOM-killed gates passed on their reruns alone.)
 (A and B each counted on their verdict runs: on each side one gate's first run lost its inline child to an OOM kill = NO VERDICT, and its rerun alone at --jobs=1 PASSED. TOWNGEO: timeout 7200, exit 124.)
 
 A = dbf65058bd6bee1f3de9780f6bed6cc101328504 (world/ws632), B = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (claude/a0-brutus-2). Full HEAD checks OK, full clone, nproc 4.
+
+towngeo: stopped on World's word (superseded by ws632-4)
+(it had already run to timeout 7200, exit 124 at 10:01:06Z, before the stop reached the runner; one JSON line, A's ERROR, quoted below. A retry started at 11:01:29Z was stopped at 11:02:12Z after 43 s with no output; nothing from it is committed.)
 
 1. TOWNGEO (step 1, A only, alone): timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
    exit 124 at 10:01:06Z (started 08:01Z) = NO VERDICT. No 'TOWNGEO AB:' last line, no towngeo.json, no OOM kill during it.
