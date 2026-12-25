@@ -10,12 +10,12 @@
 //   B  the history on (the game's own path): frames differ by the jitter alone, so off vs on is judged against off vs off (no larger).
 // Each comparison: the pixels that differ, the largest channel step, the mean step. Verdict line: PROBE CLDSKIP: SAME | DIFFERENT.
 //
-//   node tools/_cldskip_probe.js [--q gfx=retro] [--size 640x360] [--settle 4] [--hist 24] [--cap 1500]
+//   node tools/_cldskip_probe.js [--q gfx=retro&cloud=0.5] [--size 640x360] [--settle 4] [--hist 24] [--cap 1500]
 'use strict';
 const path = require('path');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
 const P = require(path.join(__dirname, 'page_rig.js'));
-const Q = opt('q', 'gfx=retro'), SIZE = opt('size', '640x360'), SETTLE = +opt('settle', 4), HIST = +opt('hist', 24), CAP = +opt('cap', 1500);
+const Q = opt('q', 'gfx=retro&cloud=0.5'), SIZE = opt('size', '640x360'), SETTLE = +opt('settle', 4), HIST = +opt('hist', 24), CAP = +opt('cap', 1500);
 // the page's half: one frame's pixels after FLYDIY_AA.render, kept by name; diff(a, b) in the page (no PNG round trip)
 const HOOK = `(() => {
   if (window.__CSK) return 'ok (again)';
@@ -34,13 +34,13 @@ const HOOK = `(() => {
   return 'hooked';
 })()`;
 (async () => {
-  const rig = await P.start({ needGpu: false, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], q: Q, cap: CAP, size: SIZE, name: 'cldskip' });
+  const rig = await P.start({ needGpu: false, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'].concat(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []), q: Q, cap: CAP, size: SIZE, name: 'cldskip' });
   let verdict = 'DIFFERENT';
   try {
     await rig.fly(); await rig.pause();
     console.log('  gl: ' + JSON.stringify(rig.gpu));
     console.log('  hook: ' + await rig.ev(HOOK));
-    const st = await rig.J("(() => { const C = window.CLOUDS; return C ? { active: !!(C.active && C.active()), skip: C.S.skip, temporal: C.S.temporal, mode: C.S.mode, driftK: C.S.driftK } : null; })()");
+    const st = await rig.J("(() => { const C = window.CLOUDS; return C ? { active: !!C.active, skip: C.S.skip, temporal: C.S.temporal, mode: C.S.mode, driftK: C.S.driftK, cover: (window.FLIGHT_PROBE && FLIGHT_PROBE.world && FLIGHT_PROBE.world().day || {}).cloudCover } : null; })()");
     console.log('  clouds: ' + JSON.stringify(st));
     if (!st || st.skip === undefined) throw new Error('this build has no CLOUDS.S.skip (CLOUD-SKIP)');
     await rig.ev('(CLOUDS.S.driftK = 0, CLOUDS.S.shimmer = 0, 1)');
