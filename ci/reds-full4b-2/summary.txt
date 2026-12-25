@@ -1,0 +1,1 @@
+RUNNING reds-full4b-2: queued 16:14 UTC (A0's priority, via A0 REDS): it starts when reds-fullt4-3's current line 8 ends (about 16:35 UTC), in its own worktree; then fullt4-3/-4 resume
