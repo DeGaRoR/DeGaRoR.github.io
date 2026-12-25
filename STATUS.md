@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:46:28Z)
+# WORKER-3 status (2026-12-25T13:57:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2289,6 +2289,14 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Note: the base ran in the SAME worktree after the new one (checkout -f 51b0cbf4a9, the new water_phantom.js copied in, sha256 c350433bad8b4cfb, rebuilt), not a 2nd 'git worktree add' (no disk for one): the same tree state.
 [13:46Z] * Garage · phone UI: labw7-1 A (c88acaced2) steps 1-3 DONE (helper 7; claude/ci-results-labw7-1 f2ee668a): 'GATE INSTANT: FAIL (1 row(s) differ)' (cub seed DIFFER 22, the AEROSKIN Physical vs Standard swap @104/@121/@134; 1261 s); 'GATE INSTANTREL: FAIL (4 row(s) differ)' (dc3 wgSpan DIFFER 371 + spec; petrel seed DIFFER 418; petrel wgSpan DIFFER 44; cub seed DIFFER 22; 1873 s); 'GATE BOOTLIFT: FAIL (1)': 'FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)' (the same row as B); 'GATE UISMOKE: PASS'; 'GATE BOOT: PASS'; 'GATE COMMITHYGIENE: PASS'. Core 2148 s; no OOM, every gate a verdict.
   CONFIRMED: A's step 2 also ran WITHOUT --specdiff and the 8192 heap (my relays reached helper 7 only at 13:45Z). Re-run NOW on c88acaced2, alone: 'node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff' into A_instantrel_specdiff.log (~31 min, due ~14:17Z; its dc3 row should print the SPEC DIFFERS paths), then A2_instant on aee556b12a (~21 min, due ~14:40Z). B's --specdiff re-run is due ~14:10Z. D starts now on my box (A_core and B_core are both up). All due well before 15:30Z.
+[13:57Z] * Pilot: xwcost-1 DONE (helper 2; claude/ci-results-xwcost-1 497d9dfa6, ls-remote checked, no force; first line 'DONE xwcost-1'). P 1435de7494 / B 193b449a62, HEADs checked, built 0; B ran P's tool (byte-identical). Both exit 0, ~25 min each; 4 rows per tree; .err empty; no err field.
+  !! RESULT: xw_B.jsonl and xw_P.jsonl are BYTE-IDENTICAL (I diffed them myself): HOP-BRAKE changes NOTHING in these 4 flights, and brakeOneMain is 0 in every flight on both trees (the brake never acted with one main up).
+  Table (B = P for every field):
+  - nv_strip +1: stopS -16, stopLeft 77, V 15.9, oneMainS 0.18, brakeOneMain 0, peakCross 26.32, outcome completed (ok false); faults 'ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 10.7 m/s' | 'off-strip: the landing roll left nv_strip's box'.
+  - nv_strip -1: stopS -4.4, stopLeft 79, V 16.1, oneMainS 0.23, brakeOneMain 0, peakCross 17.17, completed (ok false); faults 'off-strip: the landing roll left nv_strip's box' | 'ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 9.9 m/s'.
+  - tw_ski +1: stopS 74.9, stopLeft 220, V 17.2, oneMainS 3.05, brakeOneMain 0, peakCross 4.92, completed (ok false); 'off-strip: the landing roll left tw_ski's box'.
+  - tw_ski -1: stopS 57.7, stopLeft 224, V 17.3, oneMainS 4.08, brakeOneMain 0, peakCross 3.41, completed (ok false); 'off-strip: the landing roll left tw_ski's box'.
+  All four landings fault on both trees (nv_strip: ground loop + off-strip, stopS negative; tw_ski: off-strip). Helper 2's trees kept for a rerun.
 
 ## Running now
 none
