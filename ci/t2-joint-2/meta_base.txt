@@ -1,0 +1,14 @@
+t2-joint-2, BASE side (helper 20)
+base: fd1af7502cf651051f9069f0218d74db209d7205; HEAD check (a fresh detached worktree, full clone): fd1af7502cf651051f9069f0218d74db209d7205 shallow=false
+This side ran on helper 20's container (nproc 4, 15 GB memory). The branch side ran on WORKER-4.
+Commands, from the REPO ROOT, as the job wrote them:
+  1. node flyDiy/tools/build.js > ci/t2-joint-2/base_build.log 2>&1   (exit=0; never committed) start 2026-12-25T03:30:17Z
+  2. node flyDiy/tools/run_gates.js --jobs=2 --only=DESIGN,DEFAULT,NEWPLANE,PLANELISTS,CANDIDATES,FLEET,DRAFTING,HANDLE,NACLAG,TANKMOUNT,STORY,STORAGE,TECH,SHEETWORKER,NAMES,MEDIA,PLANETHUMB,INPUT,BOOT,PARTS,COMMITHYGIENE,TAXICLEAR,PARKED,HITBOX,GAMEPREM,RWYTREES,STAGES,LINEUP,PREMCOOK > ci/t2-joint-2/base_gates.log 2>&1
+     (no --no-build, so run_gates did its own build step too) 2026-12-25T03:30:20Z -> 2026-12-25T05:06:36Z, exit=1
+  3. node flyDiy/tools/run_gates.js --jobs=1 --only=UISMOKE > ci/t2-joint-2/base_uismoke.log 2>&1   2026-12-25T05:06:36Z -> 2026-12-25T05:09:31Z, exit=0
+  Shards with no GATE line in step 2: RWYTREES shard 1/5 only ("[spawn error] ETIMEDOUT after 1800000 ms", "(exit code null)"); the other 4 RWYTREES shards had theirs.
+  4. RWYTREES rerun alone, uncapped: run_gates.js copied to flyDiy/tools/run_gates_long.js with 1800_000 -> 10800_000 (5 places), then
+     node flyDiy/tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES > ci/t2-joint-2/base_rerun_RWYTREES.log
+     2026-12-25T05:09:56Z -> 2026-12-25T05:53:00Z, exit=0; "GATE RWYTREES: PASS" (2584.0 s). The copy was deleted after (checked gone).
+dmesg OOM kills during this side: none (0 kill lines since boot).
+Note for MEDIA's red: the rows say index.html grew 0.60 MiB over HEAD and names career_core.eb215d47.js / handbook.77c5e16d.js, which git does not track. That is this worktree's own rebuild (the built files are never committed); git status after the run shows them modified/untracked.
