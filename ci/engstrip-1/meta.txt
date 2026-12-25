@@ -1,0 +1,6 @@
+job engstrip-1 (from * Livery: GATE ENGUNITS alone on claude/engunits-strip-wip d6389ad04)
+ref d6389ad04e547654a0d7c2d3c1fb4238ca850a99  worktree /workspace/wt-engstrip-1 (built there only, never committed)
+start 2026-12-25T02:21:45Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/engstrip-1 && cd flyDiy && node tools/build.js > ../ci/engstrip-1/build.log 2>&1 && node tools/_engunits_check.js --verbose --jobs=2 > ../ci/engstrip-1/engunits.log 2>&1
+end 2026-12-25T02:36:14Z

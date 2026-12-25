@@ -1,0 +1,18 @@
+engstrip-1 (WORKER-8, from * Livery): GATE ENGUNITS alone on claude/engunits-strip-wip d6389ad04 (one commit on 88761dc5a: tools/_engunits_check.js +8). Built, then node tools/_engunits_check.js --verbose --jobs=2.
+
+GATE ENGUNITS: FAIL (2)   (exit 1)
+
+FAIL rows, word for word:
+  FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+  FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 50 of 53 (40 official planes + 13 engine layouts), 637 s  <- #124 Dart 40
+
+Against the expectation sent ('check 5 "53 of 53" and 5 E1m PASS; 4d stays red'):
+  4d: red as expected (the one row above).
+  5 E1m: PASS - the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else
+  5 the official cards: NOT 53 of 53 - 50 of 53. The three that differ:
+    #124 Dart 40: 85a157e935 != 322658140e
+    layout pylon on the fuselage: 3ffe7cfca6 != d11dddea20
+    layout rear fuselage stubs: 7a18717522 != e13c41ced1
+    The two layouts are the pair E1m explains (pylon and rear stubs, mountX only); #124 Dart 40 is not among them.
+
+Full log: engunits.log; build: build.log.
