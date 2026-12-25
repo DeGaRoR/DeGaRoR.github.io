@@ -369,6 +369,14 @@ const GATES = [
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
+  // PERF-FLYLOAD (b) (Perf Lead 23 Dec): the garage's snapshot handed to the test field (app.js FLY_HAND) - the garage writes it,
+  // the field page takes it only on the same inputs (a hit; the flag 'flydiy.flyhand' = '0' off), the flown visual, spec, CG,
+  // mass, bench and trip keys byte-identical with and without it, a changed build rebuilds; and (c) (app.js seatFresh): the
+  // snapshot after the pilot's seat wait on the export as it settled - one visual, the recheck runs nothing. Five pages in node
+  { id: 'FLYHAND', file: '_flyhand_check.js', tier: 'core', wall: 900 },
+  // ...and (c) in the FULL game (A0 23 Dec): the desktop page's boot snapshot, its recheck and the first roll-out with seatFresh on
+  // and off - one snapshot, nothing built again at Go, the visual that flies identical. Two pages in node
+  { id: 'FLYHAND-DESKTOP', file: '_flyhand_check.js', argv: ['--desktop'], tier: 'core', wall: 600 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets

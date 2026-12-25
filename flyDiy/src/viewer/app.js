@@ -15027,7 +15027,7 @@
         phoneFlyNote('bad', 'Could not keep the build for the test flight, so nothing flew. Try again.'); return false; }
       phoneFlyNote('go', phoneFlyGoing());
       let went = false;
-      try { went = !!(window.PROFILE && window.PROFILE.flyStart && window.PROFILE.flyStart(card ? { alt: card.alt || null, V: card.V || null, fp: card.fp || null } : null)); } catch (e) { went = false; }
+      try { went = !!(window.PROFILE && window.PROFILE.flyStart && window.PROFILE.flyStart(card ? { alt: card.alt || null, V: card.V || null, fp: card.fp || null } : null, FLY_HAND.flushed())); } catch (e) { went = false; }   // (PERF-FLYLOAD (b): the reload after the snapshot's record has landed)
       if (!went) phoneFlyNote('bad', 'Could not start the test flight: this browser would not open the test field. Try again, or reload the page.');
       return went;
     }
@@ -18454,6 +18454,32 @@
   // null when nothing is pending (the step runs as before, in the same task); else a promise of { waited, timedOut }
   const CREW_SEAT_CAP_MS = 3000;
   const crewUndressed = () => /:-(,|$)/.test(String(window.CAGE_CREW && window.CAGE_CREW.bodies || ''));
+  // PERF-FLYLOAD (c) (Perf Lead 23 Dec 2026): A WAITED-FOR PILOT IS SNAPSHOTTED ON THE BUILD AS IT SETTLED. The step's key - and
+  // the export it snapshots (tripSync) - was read BEFORE the wait; the body that lands during it rebuilds the crew, and that
+  // very build lets the energy layer shape a body tank it had refused to shape against a crew on the wire (G1985: the Cub's
+  // nose tank, dims null -> its box) and the crew's stamp dresses. The snapshot then froze the old export: the export moved
+  // under it, and the next look at the keys (the boot's recheck, or the roll-out - the HP's first test flight: 6.5 s of a
+  // second snapshot, spec and craft after the field's compile) took it all again, now right. After a wait, the editor's
+  // pending detail layers are built (CAGE_UI.sliceFlush, the snapshot's own first act) and the export is read again: the
+  // ONE snapshot is the settled one, the one the second used to be. r.fresh: whether the export moved meanwhile.
+  // Off for a paired A/B: sessionStorage 'flydiy.seatfresh' = '0' or ?seatfresh=0 (the page of before). GATE FLYHAND
+  const SEAT_FRESH = (() => { try { if (/[?&]seatfresh=0(&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { if (window.sessionStorage && window.sessionStorage.getItem('flydiy.seatfresh') === '0') return false; } catch (e) {} return true; })();
+  // (the HP A/B's measurement: after the wait, is any body still pending - CAGE_CREW_PENDING, which the energy layer reads
+  // before it keeps a body tank's shape - and what the crew's stamp says; r.ran: seatFresh ran, r.fresh: the export moved)
+  function crewAfter(r) {
+    try { r.pendAfter = !!(typeof window.CAGE_CREW_PENDING === 'function' && window.CAGE_CREW_PENDING());
+      r.bodies = String(window.CAGE_CREW && window.CAGE_CREW.bodies || ''); r.t = Math.round(perfNow()); } catch (e) {}
+  }
+  function seatFresh(r) {
+    if (r) r.ran = !!(SEAT_FRESH && tripSync);
+    if (!SEAT_FRESH || !r || !tripSync) return;
+    try {
+      if (window.CAGE_UI && typeof window.CAGE_UI.sliceFlush === 'function') window.CAGE_UI.sliceFlush();
+      const x = tripExport();
+      if (x) { r.fresh = x.key !== tripSync.key || null; tripSync = x; }
+    } catch (e) { console.warn('seat fresh:', e && e.message); }
+  }
   function crewSeatWait(pending, phase, capMs) {
     if (!pending()) return null;
     const t0 = Date.now();
@@ -18500,7 +18526,9 @@
     { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),   // (FLY-TANK (b): snapKey reads null for a stale one = take it again)
       // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
       fn: () => {
-        const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        const go0 = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        // PERF-FLYLOAD (b): on the test field, the garage's record still being read is waited for (4 s at most; null elsewhere)
+        const go = () => { const h = FLY_HAND.wait(); return h ? h.then(go0) : go0(); };
         // FLY-TANK (b): ...and a tank still being shaped, 8 s at most (then it goes as it is, marked stale: a later trip takes it again)
         const tank = () => {
           const w = crewSeatWait(tankPending, f => BOOT.phase('snapshot', 'fitting the fuel tank\u2026', f), TANK_WAIT_CAP_MS);
@@ -18511,9 +18539,15 @@
         };
         // only a SEAT STILL UNDRESSED (the crew's stamp: 'edCrew1:-') with a character on the wire: CAGE_CREW_PENDING alone stays
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
-        const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
-          f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return tank(); }) : tank();
+        const seat = () => {
+          const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
+            f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
+          return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); crewAfter(r); return tank(); }) : tank();   // (PERF-FLYLOAD (c): seatFresh, above)
+        };
+        // KEY-BEFORE-BODY (FLY_HAND.early): the garage's record before the body lands, else the wait and the take as before
+        const e = FLY_HAND.early(() => tripSync || (tripSync = tripExport()),
+          () => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed());
+        return e ? e.then(hit => { if (!hit) return seat(); window.FLYDIY_CREW_WAIT = { waited: 0, early: true }; }) : seat();
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -19466,6 +19500,211 @@
     yield* syncSnapshotSteps(x);
     return syncApply(x);
   }
+  // ---- PERF-FLYLOAD (b) (Perf Lead, 23 Dec 2026; the user on the HP laptop: "I want the weak spots fixed, not acknowledged"):
+  // THE GARAGE'S SNAPSHOT HANDED TO THE TEST FIELD. The phone's Fly reloads the page onto the test field (profile.js flyStart),
+  // and that page seeded the editor and took the very snapshot the garage page had just taken (6 s of the HP's 13 s rebuild:
+  // the view neutralised - a build -, the merge, the view put back - a build). The garage now keeps a copy of each snapshot it
+  // takes (IndexedDB, structured-cloned AT the snapshot, before the flown model wraps and poses its arrays) under its EXACT
+  // inputs, and the field page takes it instead of snapshotting only when its own inputs, read after its own seed, are the
+  // same string: the game's build id, the spec version, the eye sheet's variant, the trip's snapshot key (the canonical
+  // export + the registration + the crew's job and bodies: snapKey), the flown spec (GARAGE_SPEC.preview's merge, which
+  // the capture calibrates on) and a census of the editor's mount (every object's name and local matrix, every mesh's
+  // position bits, every bone: what snapshotAt reads). Anything else - another build, a body still on the wire, a missing
+  // record, no IndexedDB - is a miss, and the field page snapshots as it always did. What the snapshot did around the
+  // capture is kept on a hit: the release's pending detail layers built (CAGE_UI.sliceFlush) and FLOWN_BAKE.note.
+  // The editor, its seed and the spec applied still run on the field page (the export, the decal atlas and the model are
+  // that page's own). OFF for a paired A/B: sessionStorage 'flydiy.flyhand' = '0' (set before the field page loads; it
+  // survives the reload) or ?flyhand=0 - then neither page reads nor writes, the page of before.
+  // State: window.FLYDIY_FLYHAND { on, role, wrote, writeMs, writeErr, read, hit, why, parts }. GATE FLYHAND.
+  const FLY_HAND = (() => {
+    const W = window, DBN = 'flydiy.flyhand', ST = 'snap', REC = 'last', V = 'fh1';
+    let off = false;
+    try { if (/[?&]flyhand=0(&|$)/.test(location.search || '')) off = true; } catch (e) {}
+    try { if (W.sessionStorage && W.sessionStorage.getItem('flydiy.flyhand') === '0') off = true; } catch (e) {}
+    const P = W.PROFILE;
+    // the writer: the phone garage that flies by a reload (profile.js trip 'reload', fly 'testfield'); the reader: its field page
+    const role = !P || P.name !== 'phone' ? null : P.flight ? 'read' : (P.is('boot', 'garage') && !P.is('trip', 'page') && !P.is('fly', 'none')) ? 'write' : null;
+    const hasDB = (() => { try { return typeof indexedDB !== 'undefined' && !!indexedDB && typeof indexedDB.open === 'function'; } catch (e) { return false; } })();
+    const S = { on: !off && !!role && hasDB, off, role, wrote: 0, writeMs: null, writeErr: null, read: null, hit: 0, why: null, parts: null, capturedOwn: 0 };   // capturedOwn: the page's own snapshots (any role)
+    W.FLYDIY_FLYHAND = S;
+    let dbP = null, rec = null, readP = null, readDone = true, writeP = null;
+    const db = () => dbP || (dbP = new Promise((res, rej) => {
+      try { const rq = indexedDB.open(DBN, 1);
+        rq.onupgradeneeded = () => { const d = rq.result; if (!d.objectStoreNames.contains(ST)) d.createObjectStore(ST); };
+        rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); } catch (e) { rej(e); } }));
+    let dbNow = null;   // the garage's database once open: a snapshot's record is then put (and cloned) in the snapshot's own task
+    if (S.on && role === 'write') db().then(d => { dbNow = d; }, e => { S.writeErr = 'open: ' + String(e && e.message || e); });
+    // the field page reads the record as the page starts (it lands under the aircraft / editor / seed steps)
+    if (S.on && role === 'read') {
+      readDone = false;
+      readP = db().then(d => new Promise(res => { let r = null;
+        try { const tx = d.transaction(ST, 'readonly'), q = tx.objectStore(ST).get(REC);
+          q.onsuccess = () => { r = q.result || null; }; tx.oncomplete = () => res(r); tx.onerror = tx.onabort = () => res(null); } catch (e) { res(null); } }))
+        .catch(() => null).then(r => { rec = r && r.v === V && r.visual && r.parts ? r : null; S.read = rec ? 'found' : 'none'; readDone = true; });
+    }
+    // what the capture reads off the editor, as one short string (FNV-1a over the bits)
+    // (one hash a object - its name, type, visibility, local matrix, position bits, index length - and the list of them: the
+    // record carries the list, so a miss on the census says WHICH objects differ: FLYDIY_FLYHAND.censusDiff)
+    let lastList = null, lastNC = null;
+    const census = () => {
+      let h = 0x811c9dc5 | 0, all = 0x811c9dc5 | 0, allNC = 0x811c9dc5 | 0, n = 0, nv = 0;
+      const u = new Uint32Array(1), f = new Float32Array(u.buffer), list = [];
+      const num = x => { f[0] = x; h = Math.imul(h ^ u[0], 16777619); };
+      const str = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ 0x2f, 16777619); };
+      edSitP.updateMatrixWorld(true);
+      const walk = (o, path, crew) => {
+        if (o.userData && o.userData.edHi) return;   // (the editor's highlight: snapshotAt skips it too)
+        crew = crew || o.name === 'cageLayer:crew';   // (KEY-BEFORE-BODY: the crew layer's own objects, out of censusNC)
+        n++; h = 0x811c9dc5 | 0; str(o.name || ''); str(o.type || ''); num(o.visible ? 1 : 0);
+        // (THE BEACON'S MIRROR turns with the wall clock - _cage_light.js liRotor_*, driveRotor: beaconPhase(performance.now()) - and
+        // a snapshot bakes it at whatever angle the clock had: two captures of one build differ there and nowhere else, so its
+        // own turn is no input; tools/_draw_hash_probe.js and GATE DERIVED leave it out the same way)
+        const m = o.matrix && o.matrix.elements; if (m && !/^liRotor_/.test(o.name || '')) for (let i = 0; i < 16; i++) num(m[i]);
+        const g = o.isMesh && o.geometry, p = g && g.attributes && g.attributes.position;
+        if (p) {
+          const a = p.isInterleavedBufferAttribute ? p.data.array : p.array; nv += p.count;
+          if (a && a.BYTES_PER_ELEMENT === 4 && a.byteOffset % 4 === 0) { const b = new Uint32Array(a.buffer, a.byteOffset, a.length); for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619); }
+          else if (a) for (let i = 0; i < a.length; i++) num(a[i]);
+          const ix = g.index && g.index.array; num(ix ? ix.length : -1);
+        }
+        list.push(path + (o.name || o.type || '?') + ':' + (o.visible ? 1 : 0) + ':' + (p ? p.count : '-') + ':' + (h >>> 0).toString(16));
+        all = Math.imul(all ^ h, 16777619);
+        if (!crew) allNC = Math.imul(allNC ^ h, 16777619);
+        const pre = path.length < 120 ? path + (o.name || '') + '/' : path;
+        for (const c of o.children) walk(c, pre, crew);
+      };
+      walk(edSitP, '', false);
+      lastList = list; lastNC = (allNC >>> 0).toString(16);
+      return n + 'o' + nv + 'v' + (all >>> 0).toString(16);
+    };
+    // KEY-BEFORE-BODY: a crew stamp's characters with their asset files ('edCrew1:ch20' -> 'ch20=media/chars/...'), '' for none
+    const crewAssets = stamp => { try { const L = W.CAGE_CHAR && W.CAGE_CHAR.list ? W.CAGE_CHAR.list() : [], by = {};
+      for (const ch of L) if (ch && ch.key) by[ch.key] = ch.bin || '?';
+      return stamp.split(',').filter(Boolean).map(e => { const k = e.slice(e.indexOf(':') + 1); return k + '=' + (k === '-' ? '-' : (by[k] || '?')); }).join(','); } catch (e) { return '?'; } };
+    // the inputs, part by part (null: the hand-over is off on this page)
+    const key = (x, flown) => {
+      if (!S.on || !x || x.key == null) return null;
+      try {
+        if (W.CAGE_UI && typeof W.CAGE_UI.sliceFlush === 'function') W.CAGE_UI.sliceFlush();   // (snapshotAt's own first act)
+        return { build: String(W.FLYDIY_BUILD || 'dev') + '|' + (typeof GEN_SPEC_V !== 'undefined' ? GEN_SPEC_V : '-'),
+                 eye: String(typeof W.CAGE_EYE_VARIANT_OF === 'function' ? W.CAGE_EYE_VARIANT_OF() : '-'),
+                 snap: snapKey(x.key), flown: specKey(flown), census: census(), censusNC: lastNC,
+                 crewAssets: crewAssets(String(W.CAGE_CREW && W.CAGE_CREW.bodies || '')) };
+      } catch (e) { S.why = 'key: ' + (e && e.message); return null; }
+    };
+    const same = (a, b) => !!a && !!b && a.build === b.build && a.eye === b.eye && a.snap === b.snap && a.flown === b.flown && a.census === b.census;
+    // ---- KEY-BEFORE-BODY (A0 23 Dec 2026, after the HP A/B: a hit still waited 3.25 s for the pilot's body before its key).
+    // On the test field, while the pilot's seat is still undressed with its character on the wire, the record is compared
+    // NOW: the build, the eye, the flown spec, the export and the crew's job as today; the census WITHOUT the crew layer's
+    // own objects (censusNC); the crew by the characters each seat WILL wear (CAGE_CREW.wants) against the ones the garage's
+    // seats wore (its snapshot key's bodies), every one dressed there, with the same asset files (crewAssets), none failed
+    // here (CAGE_CREW_CHAR_STATE). A match flies the garage's capture with no wait, and the trip records the garage's
+    // dressed snapshot key (handedSnap, read by syncApply): when this page's body lands its key IS that key and nothing is
+    // taken again; a body that fails here leaves the seat undressed, the key differs, and the next look at the keys (the
+    // boot's recheck) captures this page's own - the page of before's result. Anything else: the wait and take() as before.
+    // OFF: sessionStorage 'flydiy.keyfirst' = '0' or ?keyfirst=0 (set before the field page loads). GATE FLYHAND (KBB rows)
+    let keyFirst = !off;
+    try { if (/[?&]keyfirst=0(&|$)/.test(location.search || '')) keyFirst = false; } catch (e) {}
+    try { if (W.sessionStorage && W.sessionStorage.getItem('flydiy.keyfirst') === '0') keyFirst = false; } catch (e) {}
+    S.keyFirst = keyFirst;
+    let handed = null;   // { xkey, snap }: the export the early hit flew, and the garage's dressed snapshot key for it
+    const snapNoBodies = k => k + (W.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(W.FLYDIY_CREW_JOB) : '');
+    const early = (getX, undressed) => {
+      if (!S.on || !keyFirst || role !== 'read' || S.hit || !undressed()) return null;
+      const t0 = perfNow();
+      const go = () => {
+        try {
+          if (!rec || !rec.parts || rec.parts.censusNC == null) { S.earlyWhy = rec ? 'an old record' : 'no record'; return false; }
+          const x = getX(); if (!x || x.key == null || x.failed) { S.earlyWhy = 'no export'; return false; }
+          const flown = W.GARAGE_SPEC.preview ? W.GARAGE_SPEC.preview(x.spec) : x.spec;
+          const k = key(x, flown); if (!k) { S.earlyWhy = S.why; return false; }
+          const wants = String(W.CAGE_CREW && W.CAGE_CREW.wants || ''), R = rec.parts;
+          const st = typeof W.CAGE_CREW_CHAR_STATE === 'function' ? W.CAGE_CREW_CHAR_STATE : () => 'idle';
+          const keys = wants.split(',').filter(Boolean).map(e => e.slice(e.indexOf(':') + 1));
+          const bad = [];
+          if (R.build !== k.build) bad.push('build'); if (R.eye !== k.eye) bad.push('eye'); if (R.flown !== k.flown) bad.push('flown');
+          if (R.censusNC !== k.censusNC) bad.push('censusNC');
+          if (!wants || /:-(,|$)/.test(wants)) bad.push('a seat with no character');
+          if (R.snap !== snapNoBodies(x.key) + '|bodies ' + wants) bad.push('snap or bodies');
+          if (R.crewAssets !== crewAssets(wants)) bad.push('crew assets');
+          if (keys.some(q => st(q) === 'fail')) bad.push('a character failed here');
+          S.earlyMs = Math.round(perfNow() - t0);
+          if (bad.length) { S.earlyWhy = bad.join(', '); return false; }
+          x.flown = flown;
+          W.CAGE_VISUAL = rec.visual; handed = { xkey: x.key, snap: R.snap };
+          if (W.FLOWN_BAKE) W.FLOWN_BAKE.note(W.CAGE_VISUAL);
+          rec = null; S.hit++; S.why = 'hit'; S.parts = []; S.early = true; S.earlyWhy = null;
+          return true;
+        } catch (e) { S.earlyWhy = 'error: ' + (e && e.message); return false; }
+      };
+      const h = (readDone || !readP) ? null : Promise.race([readP, new Promise(res => setTimeout(res, 4000))]);
+      return h ? h.then(go) : Promise.resolve(go());
+    };
+    return {
+      S, key, early,
+      // syncApply: the snapshot key a key-before-body hit stands for (the garage's, its bodies dressed), once, for that export
+      handedSnap: xkey => { if (!handed || handed.xkey !== xkey) return null; const k = handed.snap; handed = null; return k; },
+      // the field page: a promise while the record is still being read (the snapshot step waits on it, 4 s at most), else null
+      wait: () => (readDone || !readP) ? null : Promise.race([readP, new Promise(res => setTimeout(res, 4000))]),
+      // the field page: the garage's visual for exactly these inputs, or null (why in S.why / S.parts)
+      take: k => {
+        if (!k || role !== 'read') return null;
+        if (!rec) { if (!S.hit) S.why = readDone ? 'no record' : 'the record not read yet'; return null; }   // (a hit took it: a later capture on this page is its own)
+        if (!same(rec.parts, k)) { S.why = 'inputs differ'; S.parts = Object.keys(k).filter(p => rec.parts[p] !== k[p]);
+          S.recWrites = rec.writes || null;
+          S.diffAt = S.parts.map(p => { const a = String(rec.parts[p]), b = String(k[p]);
+            if (a.length < 80 && b.length < 80) return { p, garage: a, field: b };
+            let i = 0; while (i < a.length && i < b.length && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+            return { p, at: i, len: [a.length, b.length], garage: a.slice(Math.max(0, i - 80), i + 160), field: b.slice(Math.max(0, i - 80), i + 160) }; });
+          if (S.parts.indexOf('census') >= 0 && rec.list && lastList) { const had = new Set(rec.list), now = new Set(lastList);
+            // (an entry is path:visible:count:hash - its path is the object; ONE SIDE ONLY first, by path, counted as a multiset,
+            // up to 40 a side; then the same paths with another value, up to 12 a side)
+            const pathOf = e => e.split(':').slice(0, -3).join(':');
+            const bag = L => { const m = new Map(); for (const e of L) { const p = pathOf(e); m.set(p, (m.get(p) || 0) + 1); } return m; };
+            const only = (L, other) => { const m = new Map(other), out = []; for (const e of L) { const p = pathOf(e), c = m.get(p) || 0; if (c > 0) m.set(p, c - 1); else out.push(e); } return out; };
+            const gB = bag(rec.list), fB = bag(lastList), gOnly = only(rec.list, fB), fOnly = only(lastList, gB);
+            const gOnlyS = new Set(gOnly), fOnlyS = new Set(fOnly);
+            S.censusDiff = { n: [rec.list.length, lastList.length],
+              garageOnly: gOnly.slice(0, 40), fieldOnly: fOnly.slice(0, 40), onlyN: [gOnly.length, fOnly.length],
+              garage: rec.list.filter(e => !now.has(e) && !gOnlyS.has(e)).slice(0, 12), field: lastList.filter(e => !had.has(e) && !fOnlyS.has(e)).slice(0, 12) }; }
+          return null; }
+        const v = rec.visual; rec = null; S.hit++; S.why = 'hit'; S.parts = [];
+        return v;
+      },
+      // the garage: the snapshot just taken, kept under the inputs it was taken on (k0 before, the snapshot key again after)
+      keep: (k0, x, vis) => {
+        if (!k0 || role !== 'write' || !vis || !vis.cage) return;
+        if (snapKey(x.key) !== k0.snap) { S.why = 'the crew moved under the snapshot'; return; }
+        // FLY-TANK (c): NOR A CAPTURE OF A TANK STILL BEING SHAPED - the energy layer draws nothing of an 'auto' nose tank until its
+        // shaping ends (TANK_NOSE_PENDING), and the HP's boot record (692 objects) lacked the Cub's tank the Fly record held (697):
+        // the field page compared against a record it could never match. Refused while a shaping is pending, or when the snapshot
+        // was frozen during one (FLYDIY_SNAP_TANK.stale, app.js FLY-TANK (b)); the capture after it keeps the record
+        { const ST2 = W.FLYDIY_SNAP_TANK, pend = typeof W.TANK_NOSE_PENDING === 'function' && !!W.TANK_NOSE_PENDING();
+          if (pend || (ST2 && ST2.stale)) { S.why = 'a tank still being shaped under the snapshot'; S.tankRefused = (S.tankRefused || 0) + 1; return; } }
+        // THE COPY IS TAKEN NOW, in the snapshot's task: the spec applied next builds the flown model on these very arrays
+        // (mkGeo wraps them) and its poses write into them. IndexedDB's put clones synchronously; before the database is
+        // open (a first snapshot racing the open) the copy is a structuredClone of its own, put when the database opens
+        const t0 = perfNow(), rq = { v: V, at: Date.now(), parts: k0, list: lastList, visual: null, writes: null };
+        // (the log of the captures this page kept: which one the field page compares against - FLYDIY_FLYHAND.writes / .recWrites)
+        S.writes = (S.writes || []).concat([{ t: Math.round(perfNow()), boot: !!(W.BOOT && W.BOOT.state && W.BOOT.state !== 'gone'),
+          snap: k0.snap.length, flown: k0.flown.length, census: k0.census, bodies: String(W.CAGE_CREW && W.CAGE_CREW.bodies || '') }]).slice(-8);
+        rq.writes = S.writes;
+        const put = d => new Promise(res => {
+          try { const tx = d.transaction(ST, 'readwrite');
+            tx.objectStore(ST).put(rq, REC);
+            tx.oncomplete = () => { S.wrote++; S.writeErr = null; res(true); }; tx.onerror = tx.onabort = () => { S.writeErr = String(tx.error && tx.error.message || 'aborted'); res(false); };
+          } catch (e) { S.writeErr = String(e && e.message || e); res(false); } });
+        try {
+          if (dbNow) { rq.visual = vis; writeP = put(dbNow); rq.visual = null; }
+          else if (typeof structuredClone === 'function') { rq.visual = structuredClone(vis); writeP = db().then(put).catch(e => { S.writeErr = String(e && e.message || e); return false; }); }
+          else S.writeErr = 'no structuredClone before the database opened';
+        } catch (e) { S.writeErr = String(e && e.message || e); writeP = null; }
+        S.writeMs = Math.round(perfNow() - t0);
+      },
+      // the garage's Fly: the last write landed (profile.js flyStart reloads after it, 3 s at most), or null
+      flushed: () => writeP,
+    };
+  })();
   function* syncSnapshotSteps(x) {
     if (!x || !window.CAGE_JOIN) return;
     try {
@@ -19479,7 +19718,14 @@
         const flown = x.flown = window.GARAGE_SPEC.preview ? window.GARAGE_SPEC.preview(x.spec) : x.spec;
         // FLY-TANK (b): a snapshot frozen while a tank is still being shaped is stale (the shaping draws nothing until it ends)
         SNAP_TANK.stale = tankPending(); SNAP_TANK.taken++; if (SNAP_TANK.stale) SNAP_TANK.staleTaken++;
-        window.CAGE_VISUAL = window.CAGE_JOIN.snapshotSteps ? yield* window.CAGE_JOIN.snapshotSteps(flown) : window.CAGE_JOIN.snapshot(flown);
+        // PERF-FLYLOAD (b): the garage's own capture of exactly these inputs, on the test field (FLY_HAND above), else the capture
+        const hk = FLY_HAND.key(x, flown), handed = FLY_HAND.take(hk);
+        if (handed) window.CAGE_VISUAL = handed;
+        else {
+          window.CAGE_VISUAL = window.CAGE_JOIN.snapshotSteps ? yield* window.CAGE_JOIN.snapshotSteps(flown) : window.CAGE_JOIN.snapshot(flown);
+          if (window.FLYDIY_FLYHAND) window.FLYDIY_FLYHAND.capturedOwn++;
+          FLY_HAND.keep(hk, x, window.CAGE_VISUAL);
+        }
         // C4a (G870): the baked buckets' rest positions, before any pose writes them (flown_bake.js)
         if (window.FLOWN_BAKE) window.FLOWN_BAKE.note(window.CAGE_VISUAL);
       }
@@ -19491,6 +19737,7 @@
       if (x.failed) return ['export failed: ' + x.failed];
       (window.GARAGE_SPEC.update || window.GARAGE_SPEC.set)(x.spec);
       tripKeys.snapshot = snapKey(x.key); tripKeys.spec = x.key;   // (G2715: the snapshot took the crew's job too)
+      { const hs = FLY_HAND.handedSnap(x.key); if (hs) tripKeys.snapshot = hs; }   // (KEY-BEFORE-BODY: the garage's dressed key, FLY_HAND.early)
       if (!inTrip) delete tripKeys.bake;   // a sync outside the steps (the bench's test, a load) baked nothing: the next roll-out bakes
       return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     } catch (e) {
