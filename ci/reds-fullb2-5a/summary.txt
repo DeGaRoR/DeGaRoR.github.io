@@ -1,4 +1,4 @@
-IN PROGRESS (8 of 14 lines done) - PASS 35 / FAIL 3 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by line 00 of the list, never committed)
+IN PROGRESS (9 of 14 lines done) - PASS 36 / FAIL 3 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 3d854a84c27e3d19210c3d96f2d6763cb9284177, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -51,3 +51,4 @@ ALTIPORT         FAIL   | GATE ALTIPORT: FAIL (1); GATE ALTIPORT: FAIL (2); GATE
     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
+RECDIVERGE       PASS
