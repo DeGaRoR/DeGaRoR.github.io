@@ -1,5 +1,5 @@
-reds-fullph-5b: line 4/11 done 02:45:11
-so far: 26 PASS / 2 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4] of 11; not run yet: NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+reds-fullph-5b: line 5/11 done 02:57:02
+so far: 32 PASS / 4 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5] of 11; not run yet: DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
 
 job: reds-fullph-5b (* A0 REDS, A0's go)
 ref: f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: line 1 builds, never committed) in /workspace/wt
@@ -37,6 +37,14 @@ DMGTYRE          FAIL       (line 4) GATE DMGTYRE: FAIL (6)
 DMGDAMP          FAIL       (line 4) GATE DMGDAMP: FAIL (7)
 PREMRASTER       PASS       (line 4) GATE PREMRASTER: PASS
 ROLLSND          PASS       (line 4) GATE ROLLSND: PASS
+NIGHTEXPOSURE    PASS       (line 5) GATE NIGHTEXPOSURE: PASS
+PHONETAP         FAIL       (line 5) GATE PHONETAP: FAIL (2)   [the cloud has no GPU (SwiftShader): page_rig refuses; the gate wants the box]
+FMIST            PASS       (line 5) GATE FMIST: PASS
+LIGHT            PASS       (line 5) GATE LIGHT: PASS
+ROLLANIM         PASS       (line 5) GATE ROLLANIM: PASS
+DMGSETTLE        FAIL       (line 5) GATE DMGSETTLE: FAIL
+SHEDSHADOW       PASS       (line 5) GATE SHEDSHADOW: PASS
+LINKFLEX         PASS       (line 5) GATE LINKFLEX: PASS
 
 -- every FAIL row, word for word
 DMGTYRE
@@ -55,4 +63,11 @@ DMGDAMP
     FAIL metal Cessna pitch: |L - L0| / L0 over 10 s = 1.12e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
     FAIL metal Cessna yaw: |L - L0| / L0 over 10 s = 2.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0074)
     FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+
+PHONETAP
+    [1.1s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    [1.7s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+DMGSETTLE
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-29.0 cm; within +2 / -25)
 
