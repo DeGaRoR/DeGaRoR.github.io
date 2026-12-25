@@ -1,1 +1,38 @@
-RUNNING reds-fullb3-2a (WORKER-10, queued 16:21:07Z): first in line here (A0's order: Brutus-3 before everything); starts the moment fullt4-1's line 07 (since 16:04Z) ends. Worktree 4ca2120cb ready. SKIPPED-BROWSER: GLLOSS, SHEETWORKER, GARAGEBUGS (classify2 on the tree).
+reds-fullb3-2a on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 8 lines done; updated 16:31:42Z
+
+line 00 (node tools/build.js   # brutus-3 is SOUR): pending
+line 01 (node -e "const f=require('fs');const a=f): pending
+RETRACT pending (line 02)
+RWYTREES pending (line 03)
+GFX pending (line 04)
+ATMO pending (line 04)
+PHONEFX pending (line 04)
+DMGPAGEW pending (line 04)
+DMGOCCUPANT pending (line 04)
+WINGFLEX pending (line 05)
+UNIFY pending (line 05)
+WS109 pending (line 05)
+APSMOOTH pending (line 05)
+TECH pending (line 06)
+STORY pending (line 06)
+PLOTQUERY pending (line 06)
+GEO pending (line 06)
+DEPOSITCOST pending (line 06)
+SETTLE pending (line 06)
+BLDLIGHT pending (line 06)
+WINGSMITH pending (line 06)
+WATER pending (line 06)
+CLOCK pending (line 06)
+CGBAND pending (line 06)
+LEAVES pending (line 06)
+SNOWMUDFX pending (line 06)
+ANIMOTION pending (line 06)
+ENGHEADS-PAGE pending (line 07)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+  GLLOSS SKIPPED-BROWSER
+  SHEETWORKER SKIPPED-BROWSER
+  GARAGEBUGS SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 3
