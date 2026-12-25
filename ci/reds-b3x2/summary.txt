@@ -1,7 +1,7 @@
-RUNNING - PASS 1 / FAIL 1 / NO VERDICT 0 (by [CLOUD] WORKER-9, own container, its own tree, after reds-fullb3-7 stopped at its line 9 (A0 REDS re-split order); ref cecfdc487cbd, claude/a0-brutus-3 garage-figures-1; built here after step 1, never committed)
+REDS B3X2 DONE - PASS 4 / FAIL 1 / NO VERDICT 0 (by [CLOUD] WORKER-9, own container, its own tree, after reds-fullb3-7 stopped at its line 9 (A0 REDS re-split order); ref cecfdc487cbd, claude/a0-brutus-3 garage-figures-1; built here after step 1, never committed)
 BUILT          FAIL | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js)
 COMMITHYGIENE  PASS | GATE COMMITHYGIENE: PASS
-PLANEFICHE     not run yet
-FLEET          not run yet
-MEDIA          not run yet
+PLANEFICHE     PASS | GATE PLANEFICHE: PASS
+FLEET          PASS | GATE FLEET: PASS
+MEDIA          PASS | GATE MEDIA: PASS
 (BUILT is expected red before the build: the ref is sources only.)
