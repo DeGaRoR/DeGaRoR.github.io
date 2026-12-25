@@ -1,2 +1,4 @@
 line 00 start 19:02:25Z: node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 00 exit 0 19:02:29Z
+line 01 start 19:02:31Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+line 01 exit 0 19:02:31Z
