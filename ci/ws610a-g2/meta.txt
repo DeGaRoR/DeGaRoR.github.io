@@ -1,0 +1,4 @@
+sha: 29894e790c0cb1239461b33b6478805e64ef3ffb (tree, claude/ci-input-ws610a-g2), HEAD checked, fresh detached worktree
+master side: 88761dc5ad6603124e130cdbaa07d5c7babbafe1, HEAD checked, fresh detached worktree
+both built in flyDiy/ with node tools/build.js, uncommitted, never pushed
+container: 4 cores, 15 GB, SwiftShader (no GPU)
