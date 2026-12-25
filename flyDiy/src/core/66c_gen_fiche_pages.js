@@ -284,6 +284,7 @@ function genFicheSizing(def) {
   if (!Z) return null;
   const kg = Z.kg && typeof Z.kg === 'object' ? Z.kg : {}, by = {};
   let tot = 0; for (const k of ['fittings', 'tail', 'wing', 'fuselage']) { by[k] = +(+kg[k] || 0).toFixed(2); tot += by[k]; }
+  if (Z.held) return { held: true, why: Z.why, at: Z.at, smDrawn: Z.smDrawn, smSized: Z.smSized, kg: by, kgTot: +(+kg.total || tot).toFixed(2) };   // (A0 25 Dec: kept as drawn)
   return Z.stale ? { stale: true, kg: by, kgTot: +tot.toFixed(2) }
     : { applied: true, n: Z.n || 0, kg: by, kgTot: +(+kg.total || tot).toFixed(2), under: Z.short > 0 ? Z.short : Array.isArray(Z.under) ? Z.under.length : 0 };
 }
