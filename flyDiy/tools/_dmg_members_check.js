@@ -22,6 +22,18 @@
 //      carry FAR 23's 1.15, the member fails first): nothing breaks before 1.5 x the category's limit g and a group
 //      follows - its NEG the same bench with every material weakened to put the first break at 0.7 of that line (the break
 //      g scales with strength: measured 0.48-0.53 at half); the first break and group are reported, never pinned
+//   8d. THE 15 % BETWEEN THE JOINT AND ITS MEMBERS on a SIZED card (A0 25 Dec, read by REDS; GEN_CERT's ruling: a joint
+//      lets go at the card's broke-at, 1.5 F_l m x uFit 1, every member 1.15 x further, uMember): on the stamped sim (sim.cert())
+//      every fitting a certified case loads breaks at >= 1.0 x its certified ultimate, and every member BESIDE a loaded
+//      fitting (sharing a node; not a seam, a gear or an engine member) at >= 1.15 x its own (tension fu / 1.5 F_l m Ft,
+//      compression fc0 / 1.5 F_l m Fc, the lower). A member under 1.15 is one its physics caps (certStamp: min(the
+//      certificate, the physics)): each is NAMED in PIN8D per plane, by its size key; a new one is red, the pin only
+//      shrinks (A0's ruling). The lowest fitting and the lowest member ratio printed per plane. Its NEGs on the SOURCE:
+//      the strongest loaded fitting set on the sim under its ultimate (x0.99), and the strongest unpinned member beside a
+//      fitting set to exactly its certified load (x1.0) - each re-read through the same path must go red. (8691a30471's
+//      sentence that a sized card's fittings carry FAR 23's 1.15 was wrong: the 15 % is on the members, by the ruling)
+//   8. (2) narrowed (A0 + REDS 25 Dec): a sized card keeps the unsized order too - the first group a fitting's, the first
+//      member a fitting, a seam, a fold or a brittle one - on top of nothing before 1.5 x the limit and a group following
 //   2b. G1894's kink row kinks the strongest member NOT on a cluster cut (a cut member parts its cut by G1840: its own row,
 //      the excluded case still held); its NEG the fraction cut to 0.02
 // Run: node tools/_dmg_members_check.js   (one final `GATE DMGMEMBERS: PASS|FAIL`; the builds in parallel children)
@@ -31,6 +43,47 @@ const argv = process.argv.slice(2);
 const L = require('./_treecrash_lib.js');
 
 const SEAMS = [null, 'fitting', 'rivet', 'bond', 'opening'];
+// 8d's pin (A0 25 Dec: named, by size key; it only shrinks without A0's ruling): the members beside a loaded fitting that
+// stand under 1.15 x their certified ultimate, per validated build key, each with its cause (deform-dmge-3, the first run
+// with the certificate stamped: 23 members - 22 at 1.126-1.149, the sizing pass's own tolerance; one at the map's cap)
+const PIN8D_TOL = 'the sizing pass\'s tolerance (GEN_SIZE_PASS tol 1.02: a member is accepted down to 1.15 / 1.02 = 1.128 x its certified load) and its last round\'s load shift';
+const PIN8D_CAP = 'the map\'s cap r 8: the card\'s own named short member (sizing.under HB-HB tail 1.29, elevUpD) - its tail drawing, after the release (the C172 trims)';
+const PIN8D = {
+  cub: [{ key: '2,4', at: 'S0TL-S1BL', f: 1.131, how: 'compression', why: PIN8D_TOL },
+    { key: '3,5', at: 'S0TR-S1BR', f: 1.131, how: 'compression', why: PIN8D_TOL },
+    { key: '63,75', at: 'HB-HB', f: 1.131, how: 'compression', why: PIN8D_TOL },
+    { key: '56,63', at: 'HB-HF', f: 1.132, how: 'compression', why: PIN8D_TOL },
+    { key: '68,75', at: 'HB-HF', f: 1.132, how: 'compression', why: PIN8D_TOL },
+    { key: '4,8', at: 'S1BL-S2BL', f: 1.137, how: 'compression', why: PIN8D_TOL },
+    { key: '5,9', at: 'S1BR-S2BR', f: 1.137, how: 'compression', why: PIN8D_TOL },
+    { key: '55,67', at: 'HF-HF', f: 1.142, how: 'tension', why: PIN8D_TOL }],
+  jodel: [{ key: '80,85', at: 'HB-HF', f: 1.13, how: 'compression', why: PIN8D_TOL },
+    { key: '89,94', at: 'HB-HF', f: 1.13, how: 'compression', why: PIN8D_TOL },
+    { key: '85,94', at: 'HB-HB', f: 1.132, how: 'compression', why: PIN8D_TOL },
+    { key: '82,91', at: 'HR-HR', f: 1.138, how: 'compression', why: PIN8D_TOL },
+    { key: '80,82', at: 'HR-HF', f: 1.14, how: 'compression', why: PIN8D_TOL },
+    { key: '89,91', at: 'HR-HF', f: 1.14, how: 'compression', why: PIN8D_TOL }],
+  metal: [{ key: '81,93', at: 'HB-HB', f: 0.888, how: 'compression', why: PIN8D_CAP },
+    { key: '73,85', at: 'HF-HF', f: 1.126, how: 'tension', why: PIN8D_TOL },
+    { key: '77,89', at: 'HR-HR', f: 1.13, how: 'compression', why: PIN8D_TOL },
+    { key: '77,78', at: 'HR-HR', f: 1.131, how: 'compression', why: PIN8D_TOL },
+    { key: '89,90', at: 'HR-HR', f: 1.131, how: 'compression', why: PIN8D_TOL },
+    { key: '81,82', at: 'HB-HB', f: 1.138, how: 'compression', why: PIN8D_TOL },
+    { key: '93,94', at: 'HB-HB', f: 1.138, how: 'compression', why: PIN8D_TOL },
+    { key: '73,74', at: 'HF-HF', f: 1.149, how: 'tension', why: PIN8D_TOL },
+    { key: '85,86', at: 'HF-HF', f: 1.149, how: 'tension', why: PIN8D_TOL }],
+};
+const PIN8D_SPREAD = 0.005;   // (a pinned member read under its pin by more is red: the bench is deterministic, measured 0 - deform-dmge-3)
+// (2) MEMBER FIRST (A0 + REDS 25 Dec): a sized card whose bench breaks a MEMBER first (no fitting, no seam, ductile) passes
+// (2) only when pinned here - by name, its first member (the tags) and its factor = the bench g at that break / the
+// card's ultimate g (1.5 x the limit) - and the run reads the same member at no less than the pin less SPREAD (the
+// bench's run-to-run spread, measured: deform-dmge-3). A card not listed, another first member, or a factor under
+// pin - SPREAD is red; a re-pin needs a named cause. The row prints the list every run. The real cure is the spar's
+// section per station (board row, after the release).
+// metal: the C172R's spar lattice member at the strut station kinks at 9.59 g = 1.68 x 5.70 (DMGCERT the same member)
+const MEMBER_FIRST = { metal: { at: 'WF-WF', f: 1.68, why: 'the spar lattice member at the strut station kinks (one section root to tip, DMG-D2)' } };
+const MF_SPREAD = 0.01, MF_FLOOR = 1.15;   // (the spread MEASURED 0: the metal bench 3 times, each its own process, WF-WF at 9.595 g, x1.6833 each - deform-dmge-3; 0.01 kept as REDS asked)
+//   // (REDS: a pin under the floor is red - PIN UNDER THE FLOOR - whatever the card reads)
 // the bench to destruction: the garage's rig, the bags ramped at twice its own rate to `ult`; stops 0.5 s after the
 // first group has let go
 function destroy(k, weak) {
@@ -174,8 +227,31 @@ if (argv[0] === '--build') {
   // the card's own first break (capped 0.9), so it aims under the line whatever the card's margin - a fixed half strength
   // left the Cub at 14.9 g, far over 5.7: no test at all)
   out.sized = !!(def.parts.sizing && def.parts.sizing.applied);
-  out.limN = (typeof C.genCertLim === 'function' && C.genCertLim(def)) || (typeof C.genCatNz === 'function' && C.genCatNz(def.spec)) || 3.8;
-  if (out.sized && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
+  // (the limit g: the certificate's own, else the category's - which one is printed; neither is a FAIL, never a quiet 3.8)
+  { const a = typeof C.genCertLim === 'function' ? C.genCertLim(def) : null, c = typeof C.genCatNz === 'function' ? C.genCatNz(def.spec) : null;
+    out.limN = a > 0 ? a : c > 0 ? c : null; out.limSrc = a > 0 ? 'genCertLim' : c > 0 ? 'genCatNz (the category)' : 'none'; }
+  // 8d. the 15 % between the joint and its members, on the stamped sim (sim.cert() is the certificate certStamp used)
+  // (the 8d rows on their own sim, stamped with the card's certificate as the bench's is - L.certOf, sim.certStamp; the
+  //  child's plain sim carries none: dmge's first run read "NO CERTIFICATE STAMPED" on every sized card)
+  if (out.sized) { const s8 = C.makeSim(def, null); s8.reset(0); const stamped = s8.certStamp(L.certOf(k)), Cc = stamped ? s8.cert() : null, m = C.GEN_CERT.m, isEng = j => /^(ENG|CGE)/.test(def.nodes[j].tag || '');
+    const tg = i => def.nodes[def.beams[i].a].tag + '-' + def.nodes[def.beams[i].b].tag;
+    const read = () => { const fit = [], mem = [], at = new Set(); if (!(Cc && Cc.Ft)) return { fit, mem };
+      s8.beams.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) { fit.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]) }); at.add(b.a); at.add(b.b); } });
+      s8.beams.forEach((b, i) => { if (b.seam || b.cls === 'gear' || (isEng(b.a) && isEng(b.b)) || !(at.has(b.a) || at.has(b.b))) return;
+        const ft = Cc.Ft[i] > 0 ? b.fu / (1.5 * m * Cc.Ft[i]) : Infinity, fc = !b.tens && Cc.Fc[i] > 0 && b.fc0 > 0 ? b.fc0 / (1.5 * m * Cc.Fc[i]) : Infinity;
+        if (Math.min(ft, fc) < Infinity) mem.push({ i, f: Math.min(ft, fc), how: ft <= fc ? 'tension' : 'compression', key: C.genSizeKey(def.beams[i]) }); });
+      fit.sort((x, y) => x.f - y.f); mem.sort((x, y) => x.f - y.f); return { fit, mem }; };
+    const R0 = read(), low = A => A.filter(x => x.f < 1.15 * (1 - 1e-9));
+    out.d8 = { cert: !!(Cc && Cc.Ft), nFit: R0.fit.length, nMem: R0.mem.length, fitMin: R0.fit.length ? R0.fit[0].f : null, fitMinAt: R0.fit.length ? tg(R0.fit[0].i) : '-', fitUnder: R0.fit.filter(x => x.f < 1 - 1e-9).map(x => tg(x.i) + ' x' + x.f.toFixed(3)),
+      memMin: R0.mem.length ? R0.mem[0].f : null, memMinAt: R0.mem.length ? tg(R0.mem[0].i) + ' (' + R0.mem[0].how + ')' : '-', capped: low(R0.mem).map(x => ({ key: x.key, at: tg(x.i), f: +x.f.toFixed(3), how: x.how })) };
+    // its NEGs on the source: set on the sim, re-read through read(), put back, the sim reset
+    out.d8neg = { fit: null, mem: null };
+    if (R0.fit.length) { const j = R0.fit[R0.fit.length - 1].i, bj = s8.beams[j], keep = bj.fu; bj.fu = 0.99 * 1.5 * m * Cc.Ft[j];
+      try { const G = read(); out.d8neg.fit = { at: tg(j), under: G.fit.filter(x => x.f < 1 - 1e-9).length, base: out.d8.fitUnder.length }; } finally { bj.fu = keep; s8.reset(0); } }
+    const pin = new Set((PIN8D[k] || []).map(x => x.key)), free = R0.mem.filter(x => !pin.has(x.key) && x.f >= 1.15);
+    if (free.length) { const x = free[free.length - 1], bj = s8.beams[x.i], q = x.how === 'tension' ? 'fu' : 'fc0', keep = bj[q]; bj[q] = 1.5 * m * (x.how === 'tension' ? Cc.Ft[x.i] : Cc.Fc[x.i]);
+      try { const G = read(); out.d8neg.mem = { at: tg(x.i) + ' (' + x.how + ')', fresh: low(G.mem).filter(y => !pin.has(y.key)).length }; } finally { bj[q] = keep; s8.reset(0); } } }
+  if (out.sized && out.limN && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
   if (!/floats/i.test(k)) {
     out.trunk = [0, 2.5].map(off => { const r = L.atTrunk(k, { D: 40, agl: 4, V: 30, thr: 0, secs: 5, off }), s = L.lastRun.sim, X = s.damage(), fb = X.firstBreak, b = fb ? s.beams[fb.beam] : null;
       // 6. the kink floors: how close each kinked member's ends came, from its crushed length on
@@ -265,10 +341,31 @@ const f2 = x => (x == null ? '-' : (+x).toFixed(2)), rg = a => (a ? f2(a[0]) + '
     // first and no group parts (the box shreds inside, never separates), an interaction of train 39 (TUNE) x DMG-BUNDLE-GREEN
     // (each green alone; their merge 8b9d055d0 red; not the joined spec). Damage on only. Owner Deform, G2399, opened
     // 2026-10-10: printed, never counted, until the next damage session lands; any other build's failure counts as ever
-    const benchOk = r.sized ? bo.finite && bo.nAtB != null && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
+    if (r.sized) {
+      yes(r.limN > 0, '(sized) the limit g: ' + f2(r.limN) + ' from ' + r.limSrc);
+      yes(bo.nAtB != null, '(sized) something breaks on the bench to 60 g' + (bo.nAtB != null ? ' (first at ' + f2(bo.nAtB) + ' g)' : ': NOTHING broke - the sized arm and its NEG would read nothing'));
+      const d = r.d8 || {}, pin = PIN8D[k] || [], pinK = new Set(pin.map(x => x.key)), capK = new Set((d.capped || []).map(x => x.key));
+      const fresh = (d.capped || []).filter(x => !pinK.has(x.key)), holds = pin.filter(x => !capK.has(x.key)), pinF = {}; for (const x of pin) pinF[x.key] = x.f;
+      const sank = (d.capped || []).filter(x => pinK.has(x.key) && x.f < pinF[x.key] - PIN8D_SPREAD);
+      yes(d.cert && d.nFit > 0 && !d.fitUnder.length, '8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: ' + (d.cert ? d.nFit + ' fittings, the lowest x' + (d.fitMin != null ? d.fitMin.toFixed(3) : '-') + ' (' + d.fitMinAt + ')' + (d.fitUnder.length ? ' | UNDER: ' + d.fitUnder.join(', ') : '') : 'NO CERTIFICATE STAMPED on a sized card'));
+      yes(d.cert && !fresh.length && !sank.length, '8d. every member beside a loaded fitting at >= 1.15 x its own: ' + d.nMem + ' members, the lowest x' + (d.memMin != null ? d.memMin.toFixed(3) : '-') + ' (' + d.memMinAt + '); under 1.15 ' + (d.capped || []).length + ', pinned ' + pin.length + (sank.length ? ' | UNDER ITS PIN: ' + sank.map(x => x.at + ' x' + x.f + ' [' + x.key + '] (pin x' + pinF[x.key] + ')').join(', ') : '')
+        + (fresh.length ? ' | NEW, not pinned: ' + fresh.map(x => x.at + ' x' + x.f + ' ' + x.how + ' [' + x.key + ']').join(', ') : ''));
+      if (holds.length) console.log('  REPORT  8d: pinned but now at >= 1.15 - shrink the pin: ' + holds.map(x => x.at + ' [' + x.key + ']').join(', '));
+      const nf = (r.d8neg || {}).fit, nm = (r.d8neg || {}).mem;
+      yes(!!nf && nf.under > nf.base, '8d NEG the strongest loaded fitting' + (nf ? ' (' + nf.at + ')' : '') + ' set on the sim under its ultimate (x0.99): the row counts ' + (nf ? nf.under + ' under 1.0 against ' + nf.base : 'nothing') + ' - it sees it');
+      yes(!!nm && nm.fresh > fresh.length, '8d NEG the strongest unpinned member beside a fitting' + (nm ? ' (' + nm.at + ')' : '') + ' set on the sim to its certified load (x1.0): the row counts ' + (nm ? nm.fresh + ' new under 1.15' : 'nothing') + ' - it sees it');
+    }
+    // ((2) narrowed, A0 + REDS 25 Dec: a sized card keeps the unsized order too - its first group a fitting's, its first member
+    //  a fitting, a seam, a fold or a brittle one; 8691a30471's own reading of the sized Cessna, a spar member at 9.59 g before
+    //  the strut group at 42.75 g, is the order the design forbids)
+    const mfPin = MEMBER_FIRST[k], mfF = bo.nAtB != null && r.limN > 0 ? bo.nAtB / (1.5 * r.limN) : null;
+    const mfFloor = !mfPin || mfPin.f >= MF_FLOOR, mfOk = !!(r.sized && mfPin && mfFloor && bo.fb && !fbOk(bo.fb) && bo.fb.tags === mfPin.at && mfF != null && mfF >= mfPin.f - MF_SPREAD);
+    const orderOk = (((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb)) || mfOk;
+    const benchOk = r.sized ? bo.finite && bo.nAtB != null && r.limN > 0 && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 && orderOk : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
     if (!benchOk && k === 'jodel') console.log('  OPEN  the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + '; no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]');
     else yes(benchOk,
-      (r.sized ? '(sized: nothing breaks before 1.5 x ' + f2(r.limN) + ' = ' + f2(1.5 * r.limN) + ' g, a group follows) ' : '') + (linkFirst ? '(no group let go: the wing parted at its root\'s own link, brittle) ' : '') + 'the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + ' ' + (bo.fb ? bo.fb.tags : '') + '; the first GROUP at ' + f2(bo.nAtG) + ' g: ' + (bo.g0 ? bo.g0.key : 'none') + '; ' + bo.breaks + ' broken, groups ' + bo.groups.join(', '));
+      (r.sized ? '(sized: nothing breaks before 1.5 x ' + f2(r.limN) + ' = ' + f2(1.5 * r.limN) + ' g, a group follows, a fitting or a seam first) ' : '') + (linkFirst ? '(no group let go: the wing parted at its root\'s own link, brittle) ' : '') + 'the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + ' ' + (bo.fb ? bo.fb.tags : '') + '; the first GROUP at ' + f2(bo.nAtG) + ' g: ' + (bo.g0 ? bo.g0.key : 'none') + '; ' + bo.breaks + ' broken, groups ' + bo.groups.join(', '));
+    if (r.sized && (mfPin || (bo.fb && !fbOk(bo.fb)))) console.log('  (2) MEMBER FIRST, the pinned list: ' + Object.keys(MEMBER_FIRST).map(q => q + ' ' + MEMBER_FIRST[q].at + ' x' + MEMBER_FIRST[q].f.toFixed(2) + ' (' + MEMBER_FIRST[q].why + ')').join('; ') + ' - spread ' + MF_SPREAD + ', floor ' + MF_FLOOR + '; this card: ' + (bo.fb ? bo.fb.tags : '-') + ' x' + (mfF != null ? mfF.toFixed(3) : '-') + ' - ' + (mfOk ? 'as pinned' : !mfPin ? 'NOT LISTED' : !mfFloor ? 'PIN UNDER THE FLOOR (' + MF_FLOOR + ')' : bo.fb && bo.fb.tags !== mfPin.at ? 'ANOTHER FIRST MEMBER than its pin' : fbOk(bo.fb) ? 'a fitting / seam first now (the pin may go)' : 'UNDER ITS PIN'));
     if (r.sized && r.benchNeg) { const bn = r.benchNeg; yes(!(bn.finite && bn.nAtB != null && bn.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bn.g0), 'NEG the sized bench weakened (x' + f2(r.negW) + ', aimed at 0.7 of the line): the first member broken at ' + f2(bn.nAtB) + ' g (under ' + f2(1.5 * r.limN) + ') - the row goes red'); }
     if (bo.fb && !bo.fb.seam) console.log('  REPORT  the bench\'s first member is not a fitting or a seam: ' + fbTxt(bo.fb) + ' ' + bo.fb.tags + ' at z ' + bo.fb.z.map(f2).join(' / ') + (bo.fb.t1 ? ' (a pair\'s own link: the carry-through)' : '') + ' - ' + (bo.fb.ductile ? 'DUCTILE' : 'brittle') + '; the lattice\'s spar has one section root to tip (DMG-D2\'s per-member envelope)');
     for (const t of r.trunk || []) {
