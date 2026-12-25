@@ -1,4 +1,4 @@
-RUNNING reds-fullt4-7
+RUNNING reds-fullt4-7: batch 3 of 12 since 2026-12-25T19:19:54Z
 FREIGHT (not run yet)
 INSTANTREL (not run yet)
 MONOWHEEL PASS
