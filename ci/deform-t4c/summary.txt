@@ -1,0 +1,1 @@
+RUNNING deform-t4c: started 2026-12-25T15:49:01Z on WORKER-7 (own container, no helper); ref 11bb3c027c7ea85c5b163d637bd5e70f422e48a6; the script's ci/deform-t4c/ is mirrored to run/ at every push (every 15 min)
