@@ -1,1 +1,7 @@
-RUNNING ws635-air-1 (* World · airfields) on WORKER-4 since 08:37Z
+PARTIAL ws635-air-1 (WORKER-4, 08:53Z): gates_a done, gates_b running
+GATE CLOUD: PASS
+  FAIL  6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+GATE RAIN: FAIL (1 of 47)
+GATE ROADLOD: PASS
+GATE GARAGEFIRST: PASS
+GATE STORY: PASS

@@ -1,3 +1,5 @@
 job ws635-air-1 (* World · airfields, A0 batch 2; was ws635-1); WORKER-4 own container, nproc 4, alone; start 2026-12-25T08:37:20Z
 ref dcd033aaa4a5f9fadc3a92b2cc02f0c7a95937c6 HEAD dcd033aaa4a5f9fadc3a92b2cc02f0c7a95937c6
 cmd as given, in steps, from the worktree's top: cd flyDiy && node tools/build.js && mkdir -p ../ci/ws635-air-1 && node tools/run_gates.js --no-build --only=CLOUD,RAIN,ROADLOD,GARAGEFIRST,STORY --jobs=2 > ../ci/ws635-air-1/gates_a.log 2>&1; node tools/run_gates.js --no-build --only=ROUNDTRIP,FRAMECOST,FLIGHTREC,PROGRAMS --jobs=1 > ../ci/ws635-air-1/gates_b.log 2>&1
+build exit 0 08:37:25Z
+gates_a exit 1 start 2026-12-25T08:37:25Z end 2026-12-25T08:53:24Z

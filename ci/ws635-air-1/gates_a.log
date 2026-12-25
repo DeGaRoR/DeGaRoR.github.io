@@ -1,0 +1,108 @@
+[run_gates] 4/5 jobs done · running CLOUD 30 s
+[run_gates] 4/5 jobs done · running CLOUD 60 s
+[run_gates] 4/5 jobs done · running CLOUD 90 s
+[run_gates] 4/5 jobs done · running CLOUD 120 s
+[run_gates] 4/5 jobs done · running CLOUD 150 s
+[run_gates] 4/5 jobs done · running CLOUD 180 s
+[run_gates] 4/5 jobs done · running CLOUD 210 s
+[run_gates] 4/5 jobs done · running CLOUD 240 s
+[run_gates] 4/5 jobs done · running CLOUD 270 s
+[run_gates] 4/5 jobs done · running CLOUD 300 s
+[run_gates] 4/5 jobs done · running CLOUD 330 s
+[run_gates] 4/5 jobs done · running CLOUD 360 s
+[run_gates] 4/5 jobs done · running CLOUD 390 s
+[run_gates] 4/5 jobs done · running CLOUD 420 s
+[run_gates] 4/5 jobs done · running CLOUD 450 s
+[run_gates] 4/5 jobs done · running CLOUD 480 s
+[run_gates] 4/5 jobs done · running CLOUD 511 s
+[run_gates] 4/5 jobs done · running CLOUD 541 s
+[run_gates] 4/5 jobs done · running CLOUD 571 s
+[run_gates] 4/5 jobs done · running CLOUD 601 s
+[run_gates] 4/5 jobs done · running CLOUD 631 s
+[run_gates] 4/5 jobs done · running CLOUD 661 s
+[run_gates] 4/5 jobs done · running CLOUD 691 s
+[run_gates] 4/5 jobs done · running CLOUD 721 s
+[run_gates] 4/5 jobs done · running CLOUD 751 s
+[run_gates] 4/5 jobs done · running CLOUD 781 s
+[run_gates] 4/5 jobs done · running CLOUD 811 s
+[run_gates] 4/5 jobs done · running CLOUD 841 s
+[run_gates] 4/5 jobs done · running CLOUD 871 s
+[run_gates] 4/5 jobs done · running CLOUD 901 s
+[run_gates] 4/5 jobs done · running CLOUD 931 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== RAIN ===
+ok    1a rain 0, missing, negative or NaN: 0 everywhere, every type  (worst 0)
+  ok    1b the map takes no rain: its bytes are a function of (seed, cover, type) alone
+  ok    2a cuh (fair-weather cumulus) never rains  (max A 0)
+  ok    2a ac (altocumulus) never rains  (max A 0)
+  ok    2b st rains under its whole sheet: A = 0.6 x coverage  (err 3.6e-8, 60 % of the map wet)
+  ok    2b sc rains under its whole sheet: A = 0.8 x coverage  (err 4.8e-8, 60 % of the map wet)
+  ok    2b as rains under its whole sheet: A = 1 x coverage  (err 0.0e+0, 60 % of the map wet)
+  ok    2c cu rains only in the dense, tall columns: none at coverage x height <= 0.45, full at >= 0.85  (414 full texels)
+  ok    2c cb rains only in the dense, tall columns: none at coverage x height <= 0.3, full at >= 0.7  (627 full texels)
+  ok    2d a cumulonimbus rains over more of the map than a cumulus at the same cover  (22 % vs 11 %)
+  ok    3a the A channel stays in [0, 1] for every type, cover 0 / 0.3 / 1  (0 outside)
+  ok    3b no cloud, no rain (cover 0)
+  ok    4 the mean rate is d.rain x the mean potential (rain 0.25 / 0.5 / 1)  (0.0421 / 0.0841 / 0.1683 of 0.1683)
+  ok    5a below the base the rain is read up-wind by wind x (base - h) / vFall  (at 400 m: 0.5005 = the base column 0.5005, 1052 m of slant)
+  ok    5b at the base, or with no wind: no shift
+  ok    5c above the deck none; inside it the potential
+  ok    5d the deck's drift moves the rain with the cloud
+  ok    6a CLOUDS.rainAt: a dry day returns 0 before any map is read
+  ok    6b it reads the drawn decks (the fitted maps, their drifts); the cloud pass off: the day's rain, uniform
+  FAIL  6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+  ok    7a the boxes' offsets stay in [0, L) at any clock and eye; the field falls vFall a second  (0 out, 6.500 m/s)
+  ok    7b the drops: full 18 000 / 3 boxes, lean 4 000 / 2, half rain half, a dry eye or the off tier none  (18000 / 4000 / 9000 / 0 / 0)
+  ok    7c the density: the local rain; in the cockpit at speed down to cockpitK (the windscreen carries the rest), parked whole
+  ok    7d the program: no texture, no sampler; made by MATLIB (GLSL3, the drops from gl_InstanceID)
+  ok    7e each streak: cut in the cabin box and under a roof, clamped in the world and on screen, at least minPx wide
+  ok    7g the streaks take the log-depth chunks (after the final gl_Position) and declare their GLSL3 output
+  ok    7h the streak quads are drawn DOUBLE-SIDED: their winding follows the streak on screen (a falling drop winds clockwise - FrontSide culled every one, 17 Nov)
+  ok    7f the program is made on a day that rains (since 21 Nov: ahead of the shower, linked off the frame - 12), never on a dry day or under ?rain=0; synced each frame out of the shed
+  ok    8a the rain block carries every numeric LOOK key (13)  (missing:  extra: )
+  ok    8b it is saved in THE LOOK, applied on import / reset, listed in the changes, and mounted in air & map
+  ok    9a uRain.x 0 (a dry day, ?rain=0, the tier off) or the dome / the sky fit (gPix 0): no segment - the early return and the decks as before
+  ok    9b the shafts read only the decks' weather map (no new sampler, no noise)
+  ok    9c the extinction is the game's own law (07d: R = 12 rain^1.5 mm/h, 0.25 R^0.63 per km)
+  ok    9d the shafts slant: read up-wind by the fall from each base, the wind at the base / vFall (the CPU rainAt's law)
+  ok    9e the uniform: the day's rain, 0 under ?rain=0 or the tier off; 4 steps on the lean tier
+  ok    9f the shafts' four dials are in the world editor's rain block and THE LOOK
+  ok    10a the drops are cells in the glass program, gated by the wetness (0 = dry: skipped), no texture, no sampler
+  ok    10b the flow: the airflow (craft +y, aft) blended with gravity by airspeed, projected on the pane
+  ok    10c the glass shades them; the page sets the wetness (rises in rain, dries after), the airspeed and gravity each frame; ?rain=0 keeps the glass dry
+  ok    11a how overcast a deck is: 0 below cover 0.70, full from 0.90 (RAIN 15, the user's look 23 Nov), x the dial (S.overcast, 1); the deck's cover rides uDriftA.z
+  ok    11b an overcast's base stays solid (the erosion fades) and it is lit by the light diffused down through the deck above (RAIN 13: 1 / (1 + 0.75 tau (1 - g)), g 0.85)
+  ok    11c the dial is in the world editor's rain block and THE LOOK
+  ok    11d the overcast's light is neutral and its law reads right: a 300 m stratus passes 0.787, a 4 km storm 0.217 of the light on its top
+  ok    11g under a full deck the air is lit by the deck: the haze before the cloud and the rain veil take its diffused neutral light, not the clear sky's blue (RAIN 13b)
+  ok    11e on a full deck the haze is taken at the deck's entry, not kilometres inside it (the opaque storm deck read blue, 18:05 shoot); a fair sky keeps the mean distance
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: FAIL (1 of 47)
+(exit code 1)
+=== ROADLOD ===
+PASS 10c. a slow flight, 240 frames (144 m, 60 deg) + rollanim's draws: 0 bytes of bufferData; 3 frames wrote, 237 wrote nothing and sent 0 bytes; 458.3 KB sent for 2065.0 KB written (1.91 KB a frame); 0 stale draws
+PASS 10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: 0 stale draws (every range written while it was out of view sent), 138.8 KB sent for it, under its whole buffers (256.5 KB), no buffer made
+GATE ROADLOD: PASS
+=== GARAGEFIRST ===
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+
+──────── summary ────────
+CLOUD     PASS   959.8 s
+RAIN      FAIL     0.2 s
+ROADLOD   PASS     1.2 s
+GARAGEFIRST PASS     0.2 s
+STORY     PASS     2.9 s
+total            964.3 s
+wall             959.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
