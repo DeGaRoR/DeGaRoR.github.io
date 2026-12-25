@@ -1,1 +1,1 @@
-RUNNING: base side rerun since 02:12Z (branch side done)
+PAUSED: base side aborted again at 2/36 for the urgent reds-fullph-3b; branch side done; base reruns after it
