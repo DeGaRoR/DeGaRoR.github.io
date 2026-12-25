@@ -8,12 +8,12 @@ STRUTOPT FAIL | FAIL cub struts 2 tube jury none: same nodes and mass (a section
 DMGFABRIC FAIL | FAIL  cub trunk0: the covering is tied across the parting (0 ties) (+8 more FAIL rows in G9.log)
 MISSIONFEAS FAIL | FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED) (+1 more FAIL rows in G10.log)
 DMGSETTLE PASS
-SIZING (not run yet)
+SIZING NO VERDICT | NO GATE LINE (exit 0)
 SOFTGROUND (not run yet)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 / not run yet 3 of 13
+totals: PASS 4 / FAIL 5 / NO VERDICT 1 / SKIPPED 1 / not run yet 2 of 13
 
 == every FAIL / NO VERDICT row, word for word:
 --- DMGWALL: FAIL
@@ -43,6 +43,14 @@ totals: PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 / not run yet 3 of 13
    GATE MISSIONFEAS: FAIL (2)
     FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
       FAIL 3d ...and stops on the stand  (910.2 m)
+--- SIZING: NO VERDICT (NO GATE LINE (exit 0))
+    (no FAIL-shaped row; the last lines:)
+      PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+      PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      PASS camel_2026-10                            unsized (held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec))
+      PASS src/core/sizing_index.json               the cards' maps by signature
+      SIZING PASS 21
+      (exit code 0)
 
 == MISSIONFEAS: its last 60 lines (of 6), verbatim, from G10.log:
 
@@ -51,6 +59,33 @@ FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL
   (356 s)
 GATE MISSIONFEAS: FAIL (2)
 (exit code 1)
+
+== SIZING: its last 60 lines (of 25), verbatim, from G12.log:
+
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS pc6_drafting_2026-11-11                  149 members, +19.71 kg, 9 short
+PASS beaver_2026-12-04                        157 members, +14.74 kg, 15 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      94 members, +9.82 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS pipistrel_starter_2026-12-04             21 members, +0.16 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            unsized (held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec))
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+(exit code 0)
 
 == DMGWALL: its last 60 lines (of 151), verbatim, from G6.log:
   ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)

@@ -1024,3 +1024,38 @@ total             95.9 s
 BATTERY: PASS
 
 ##### G11 exit 0 (2026-12-25T09:39:57Z)
+
+##### G12 (2026-12-25T09:40:06Z): cd /workspace/wt-reds-ph2-b && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZING
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS pc6_drafting_2026-11-11                  149 members, +19.71 kg, 9 short
+PASS beaver_2026-12-04                        157 members, +14.74 kg, 15 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      94 members, +9.82 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS pipistrel_starter_2026-12-04             21 members, +0.16 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            unsized (held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec))
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+(exit code 0)
+
+──────── summary ────────
+SIZING    FAIL   167.6 s
+total            167.6 s
+
+BATTERY: FAIL — never deliver red.
+
+##### G12 exit 1 (2026-12-25T09:42:53Z)
