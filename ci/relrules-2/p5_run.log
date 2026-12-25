@@ -1,3 +1,5 @@
 HEAD 6355db2594096a84e2a0c364fa643830b83b9b69 ok
 build exit 0
 run_gates exit 1 (9300 s)
+DERIVED shard 8/18 alone (gate file direct, --shard=8/18, no run_gates 1800 s cut) exit 1 (1878 s)
+DERIVED shard 6/18 alone (gate file direct, --shard=6/18, no run_gates 1800 s cut) exit 1 (1956 s)

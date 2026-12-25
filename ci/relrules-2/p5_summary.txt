@@ -2,6 +2,8 @@ relrules-2 P5 on claude/relrules-2 6355db2594096a84e2a0c364fa643830b83b9b69
 HEAD 6355db2594096a84e2a0c364fa643830b83b9b69 ok
 build exit 0
 run_gates exit 1 (9300 s)
+DERIVED shard 8/18 alone (gate file direct, --shard=8/18, no run_gates 1800 s cut) exit 1 (1878 s)
+DERIVED shard 6/18 alone (gate file direct, --shard=6/18, no run_gates 1800 s cut) exit 1 (1956 s)
 
 == GATE lines per DERIVED shard (from rr2_p5.log, --jobs=2)
 [shard 0/18] | GATE DERIVED: PASS
@@ -23,14 +25,16 @@ run_gates exit 1 (9300 s)
 [shard 16/18] | GATE DERIVED: PASS
 [shard 17/18] | GATE DERIVED: PASS
 GATE COMMITHYGIENE: PASS
-[shard 6/18] ALONE rerun | (still running)
-[shard 8/18] ALONE rerun | (still running)
+[shard 6/18] ALONE rerun | GATE DERIVED: FAIL
+[shard 8/18] ALONE rerun | GATE DERIVED: FAIL
 
 == FAIL rows (whole)
   FAIL list:27 Ultralight twin on floats
   FAIL list:41 Super Petrel LS
   FAIL list:126 Baron
   FAIL list:58 PC-6 on Wiplines
+  FAIL list:27 Ultralight twin on floats
+  FAIL list:41 Super Petrel LS
 
 == DERIVED rows naming the DC-3 (dc3), the Petrel or the Cub
   == list:1 Piper Cub  derived reads on: engOn engFree engMount engAim
@@ -45,6 +49,10 @@ GATE COMMITHYGIENE: PASS
   list:47 Carbon Cub SS: ok
   == list:26 Client Cub  derived reads on: engOn engFree engMount engAim
   list:26 Client Cub: ok
+  == list:12 DC-3-alike  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+  list:12 DC-3-alike: ok
+  == list:41 Super Petrel LS  derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X
+  FAIL list:41 Super Petrel LS
 
 == summary table
 ──────── summary ────────
@@ -52,3 +60,9 @@ DERIVED   FAIL  1800.0 s  [18 shards]
 COMMITHYGIENE PASS     0.9 s
 total           1800.9 s
 wall            9299.5 s  (jobs 2)
+
+== verdict
+DERIVED: FAIL - 14 shards PASS; shards 10 and 12 FAIL in the run; shards 6 and 8 cut at run_gates' 1800 s (no GATE line), then run ALONE as the gate file with no timer (node tools/_derived_check.js --shard=N/18): both GATE DERIVED: FAIL (shard 6: FAIL list:27 Ultralight twin on floats, 1956 s; shard 8: FAIL list:41 Super Petrel LS, 1878 s).
+COMMITHYGIENE: PASS.
+(The FAIL rows above repeat list:27 and list:41 because the main log printed them before the cut and the alone runs printed them again.)
+P5 finished.
