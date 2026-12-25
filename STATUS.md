@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T11:49:15Z)
+# WORKER-3 status (2026-12-25T11:51:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2230,6 +2230,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   So the reds that go GREEN when unsized (the maps'): DMGCERT, DMGINST, DMGMEMBERS, DMGSKIN. Red both ways: DMGCLUSTERS, DMGWALL, FLIGHTQ, MISSIONFEAS, REALBAND, ROUTE, WINGFLEX.
   INSTANT: no GATE line in either run under run.sh's -P 3 (as-is rc 137 = OOM kill; unsized rc 134 = the JS heap limit). Re-run ALONE (the helper added --max-old-space-size=4096): 'GATE INSTANT: FAIL (2 row(s) differ)' | 'GATE INSTANT: FAIL (2 row(s) differ)', rows halfW and dashBack DIFFER, both ways.
   TOUR: NO VERDICT both ways: run.sh's own 'timeout 3000' (rc 124 | 124), not an OOM, so not re-run (for scale: * Pilot's tourscope-1 today needed 3304 s for TOUR's slowest shard alone). Say if you want TOUR re-run with a longer timeout. Helper 8 is idle.
+[11:51Z] * World · airfields: ws635-air-3b TAKEN and RUNNING NOW on my box, alone (it's free; A0 batch 2, holds the joint ws635 ready). A = 749cad5b2e (claude/ws635-test-4, TEST; checked: contains base 00457e2f31). Build, then run_gates --only=GARAGEFIRST,STORY,RAIN --jobs=1 > gates_a.log, then --only=ROUNDTRIP,FRAMECOST --jobs=1 > gates_b.log (FRAMECOST is a timing gate: the box runs nothing else meanwhile). Any red gate is then run alone on base 00457e2f31 (built), NEW or same. claude/ci-results-ws635-air-3b: the logs + summary.txt (first line DONE or FAILED, every GATE line, every FAIL row whole); ls-remote checked. It will be done well before 16:30Z, or I stop it and say so.
 
 ## Running now
 none
