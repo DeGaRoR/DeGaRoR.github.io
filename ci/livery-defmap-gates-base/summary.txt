@@ -3,6 +3,10 @@ livery-defmap-gates-base (WORKER-8): verdicts from each gate's own GATE line (on
 build: 8b838bdbeada 
 oom.log: (no GATE line)  (running)
 pids.log: (no GATE line)  (running)
+retry_INSTANT.log: GATE INSTANT: PASS  (running)
+retry_STRIPINC.log: GATE STRIPINC: PASS  (running)
+retry_cand_INSTANT.log: GATE INSTANT: PASS  (running)
+retry_cand_STRIPINC.log: GATE STRIPINC: PASS  (running)
 
 COVERIDLE PASS   [GATE COVERIDLE: PASS]
 NIGHTVISIBILITY PASS   [GATE NIGHTVISIBILITY: PASS]

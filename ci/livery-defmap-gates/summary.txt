@@ -1,8 +1,13 @@
 livery-defmap-gates: CANDIDATE claude/defmap-on-wip 1fb6a79f6 vs BASE 6a2fe4595 (WORKER-8; candidate here, base on a helper; both built, then GATES_CORE=1 run_gates --no-build --jobs=2 --only=<the same 459 node core rows>).
 
 VERDICT: no candidate-only red. Every gate and shard has the same verdict on both trees (510 rows each, compared line by line).
-  candidate: 464 PASS / 44 FAIL / 2 NO VERDICT;  base: 464 PASS / 44 FAIL / 2 NO VERDICT.
-  NO VERDICT on both = INSTANT and STRIPINC: no GATE line, '(exit code null)' (OOM kills, also in dmesg on both machines). Retries, each alone with --jobs=1 on both trees, are running on the helper (A0 default 3): ci/livery-defmap-gates-base/retry_*.log; this file is updated when they land.
+  FINAL (with the retries): candidate 466 PASS / 44 FAIL / 0 NO VERDICT;  base 466 PASS / 44 FAIL / 0 NO VERDICT.
+  battery runs: candidate 464 PASS / 44 FAIL / 2 NO VERDICT;  base 464 PASS / 44 FAIL / 2 NO VERDICT.
+  NO VERDICT on both = INSTANT and STRIPINC: no GATE line, '(exit code null)' (OOM kills, also in dmesg on both machines). RETRIED each alone (--jobs=1, runner uncapped) on both trees by the helper (A0 default 3) - all four PASS:
+    candidate INSTANT: GATE INSTANT: PASS   (ci/livery-defmap-gates-base/retry_cand_INSTANT.log)
+    candidate STRIPINC: GATE STRIPINC: PASS (retry_cand_STRIPINC.log, build 9102b5bb4421)
+    base INSTANT: GATE INSTANT: PASS        (retry_INSTANT.log)
+    base STRIPINC: GATE STRIPINC: PASS      (retry_STRIPINC.log, build 8b838bdbeada)
   (the battery reader printed these two as PENDING and left them out of its totals line; corrected here.)
 
 FAIL rows by name (shards merged): 40 of the 44 failing gates have the same rows word for word on both. The other 4 differ only in measured numbers, nothing else:
