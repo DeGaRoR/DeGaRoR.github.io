@@ -1,0 +1,17 @@
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now 44922b31d0249d40) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
