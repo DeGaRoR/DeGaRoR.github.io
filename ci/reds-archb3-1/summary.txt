@@ -1,0 +1,1 @@
+RUNNING REDS ARCHB3 (started 19:17:44): claude/reds-full-jobs 83d2b7f82, bash archb3/arch_bisect.sh /workspace/DeGaRoR.github.io <out> (read first: 12 refs, worktrees in /tmp/archb3, build + _arch_check.js --only=caravan / archaeopteryx each, 3 at a time); a push about every 4 min as the arch_*.txt land
