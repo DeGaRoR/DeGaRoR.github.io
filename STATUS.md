@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:00:32Z (UTC)
+- updated: 2026-12-25T13:01:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-a + hideck-1b HERE
-- last progress: 13:00Z w26-d2 DONE
-- queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z (runs done 12:54Z, gates now)
-hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HERE beside w26-a since 13:00Z
+- running job: hideck-1b HERE
+- last progress: 13:01Z w26-a DONE
+- queue: hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HERE beside w26-a since 13:00Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -113,6 +112,7 @@ hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HE
 - brutus2-short-2 (* Livery; PM 2bb84bb97, SF 103a6283f; HERE 12:53Z-12:58Z): PM PROGRAMS FAIL(1) row 3 = master's, FRAMECOST FAIL(2) uniforms bytes (for A0); SF SKINMAT PASS, PROGRAMS row 3 = master's; out claude/ci-results-brutus2-short-2
 - w26-d (* Planes · seaplanes; 63fc01461; HERE 12:53Z): DONE-W26D printed, walls.js threw (the peer's LAKE_BED bug); out claude/ci-results-w26-d
 - w26-d2 (* Planes · seaplanes; d402d5a19; HERE 12:59Z): DONE-W26D, walls census; out claude/ci-results-w26-d2
+- w26-a (* Planes · seaplanes; ac248de72; HERE 12:39Z-13:01Z): DONE-W26; FLOATS FAIL (1) (no frame adds more than 0.572 W, bound 0.35), GE PASS (new and old), FLOATKIT PASS; hcsf tours ENOENT builds/cessna172r_floats_2026-11-08.json; c172F/cubF tours NOT DONE 1 leg; SIZEMAP works 37 moved worst 2.2 %, pa18f 32 worst 8.1 %; out claude/ci-results-w26-a
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
