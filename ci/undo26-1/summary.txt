@@ -1,1 +1,1 @@
-QUEUED undo26-1 (* Garage · phone UI, A0's order, due 15:30Z) on WORKER-4 since 12:10Z: behind ws629-1 (its last step running, ends by 12:56Z at the latest); then this line reads RUNNING. Refs checked: card claude/undo-26-port = 4ab742e16a (2 commits on ebe73204f9); base = ebe73204f9 as named (note: claude/a0-brutus-3 has since moved to 8c0eaed12d; the job's SHA is used).
+RUNNING undo26-1 (* Garage · phone UI) on WORKER-4 since 12:58Z

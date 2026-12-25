@@ -1,0 +1,4 @@
+job undo26-1 (* Garage · phone UI, A0's order); WORKER-4 own container, nproc 4, alone; start 2026-12-25T12:58:32Z
+card 4ab742e16aa93de1dc23c70dd5f8166a516e5017 HEAD 4ab742e16aa93de1dc23c70dd5f8166a516e5017
+base ebe73204f9d9fe3eb3278945325fd47d3ba2594a HEAD ebe73204f9d9fe3eb3278945325fd47d3ba2594a
+cmds as given, in each side's flyDiy, sides one after the other (card first): node tools/build.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=HISTORY,WEARTAB,UISMOKE,BUILT,COMMITHYGIENE,PHONETAP > <side>_core.log; node tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEIDS > <side>_ids.log; card only: node tools/run_gates.js --no-build --jobs=1 --verbose --only=HISTPENDING > card_histpending.log; node tools/_history_pending_check.js > card_pending_raw.log (stderr into each log too)
