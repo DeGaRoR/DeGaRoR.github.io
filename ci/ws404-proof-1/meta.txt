@@ -12,3 +12,7 @@ out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: c
 22:51:10 tree /workspace/wt-weld-g1 HEAD aed5799b48f2ab9f9942de30d49d939a41581f0d
 22:51:13 step 3 main run already done (kept; FIX rebuilt exit 0; the parser fixed: verdicts are 'GATE DERIVED: X', not the shard's header line)
 23:23:50 shard 6 alone 1955 s
+23:23:53 red or no-verdict shards on FIX: 5 9
+23:23:53 base tree HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+23:23:56 base build exit 0
+23:50:30 base shard 5 1594 s
