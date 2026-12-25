@@ -1,4 +1,0 @@
-job: gliders-tab2 (* Game, per A0's spread)
-git rev-parse HEAD (/workspace/wtfix): 499ffb94303bf38f62d041950dbaf2ff551c1755
-cmd (from the repo root): bash flyDiy/tools/physics_table.sh ba48bc7c08a1150ea1980c9c004dacf84d338406 499ffb94303bf38f62d041950dbaf2ff551c1755 ../tab2_out flyDiy/tools/physics_table_notes.json
-start: 2026-12-25T00:49:11Z
