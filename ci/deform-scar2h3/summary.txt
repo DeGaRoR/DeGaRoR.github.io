@@ -1,1 +1,92 @@
-RUNNING deform-scar2h3 (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-scar2h3 60f3bb3ecf7d80a71a17f151d1c65a4369488980; cmd (from the repo root): bash ci_tools/deform-scar2h3/run.sh; start 2026-12-25T22:25:38Z
+DONE deform-scar2h3
+817d169052 HEAD 817d16905   (added by W8 after the checkout: git rev-parse --short HEAD)
+817d1690526f5a9fc5397660a8cdfffed333dec8 cub RESULT 2H in 22:26:04
+817d1690526f5a9fc5397660a8cdfffed333dec8 jodel RESULT 2H in 22:26:34
+817d1690526f5a9fc5397660a8cdfffed333dec8 metal RESULT 2H in 22:27:15
+9e64b7af19 HEAD 9e64b7af1   (added by W8 after the checkout: git rev-parse --short HEAD)
+9e64b7af1940a2feee767913483556e6fb1428d2 cub RESULT 2H OUT 1 22:27:40
+9e64b7af1940a2feee767913483556e6fb1428d2 jodel RESULT 2H in 22:28:10
+9e64b7af1940a2feee767913483556e6fb1428d2 metal RESULT 2H in 22:28:52
+== p_817d1690526f5a9fc5397660a8cdfffed333dec8_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 50 crashed true prims 14 hulls 4 rec {"hits":504281,"frames":578,"seals":3,"ms":4.207499000003736}
+scar rest states: 0.02 null seals 0 rests 0 | 4.75 waiting seals 1 rests 0 | 6.73 waiting seals 2 rests 0 | 9.83 null seals 3 rests 1
+sim beams ? def beams 404 broken 50
+END fastest node 45 WF v 0.017 | node 45 WF | node 92 AXLEL
+keel strips 28:TPT#29=0.614,TPB#28=0.106,S6BL#24=0.140,S6BR#25=0.140
+piece 0 62 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes in
+hulls: 8pts m0.76 first -89.46,-5.01 | 4pts m0.76 first -87.71,-5.05 | 4pts m0.76 first -85.99,-5.48 | 1pts m0.76 first -116.75,-0.17
+RESULT 2H in
+== p_817d1690526f5a9fc5397660a8cdfffed333dec8_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 62 crashed true prims 16 hulls 5 rec {"hits":1129591,"frames":635,"seals":3,"ms":5.844269000001077}
+scar rest states: 0.02 null seals 0 rests 0 | 5.22 waiting seals 1 rests 0 | 6.82 waiting seals 2 rests 0 | 10.40 null seals 3 rests 1
+sim beams ? def beams 502 broken 62
+END fastest node 97 FIN v 0.003 | node 45 WR | node 92 HR
+keel strips 28:TPT#29=0.624,TPB#28=0.105,S6BL#24=0.136,S6BR#25=0.136
+piece 0 93 nodes in
+piece 1 9 nodes in
+piece 2 2 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 10pts m0.76 first -102.66,-11.3 | 9pts m0.76 first -50.05,-5.7 | 2pts m0.76 first -49.72,-4.68 | 1pts m0.76 first -140.34,-12.01 | 1pts m0.76 first -142.57,-12.51
+RESULT 2H in
+== p_817d1690526f5a9fc5397660a8cdfffed333dec8_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 88 crashed true prims 25 hulls 7 rec {"hits":2093286,"frames":645,"seals":2,"ms":5.979357000000164}
+scar rest states: 0.02 null seals 0 rests 0 | 1.38 waiting seals 1 rests 0 | 9.03 waiting seals 2 rests 0 | 10.07 null seals 2 rests 0
+sim beams ? def beams 495 broken 88
+END fastest node 92 HR v 0.004 | node 45 WR | node 92 HR
+keel strips 33:TPT#29=0.568,TPB#28=0.300,S6BL#24=0.066,S6BR#25=0.066
+piece 0 44 nodes in
+piece 1 37 nodes in
+piece 2 17 nodes in
+piece 3 16 nodes in
+piece 4 1 nodes in
+piece 5 1 nodes in
+piece 6 1 nodes in
+hulls: 8pts m0.76 first -79.78,2.33 | 8pts m0.76 first -79.02,-1.14 | 7pts m0.76 first -79.19,2.32 | 7pts m0.76 first -74.92,0.48 | 1pts m0.76 first -95.1,-27.12 | 1pts m0.76 first -95.87,-25.69 | 1pts m0.76 first -99.78,-35.1
+RESULT 2H in
+== p_9e64b7af1940a2feee767913483556e6fb1428d2_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 49 crashed true prims 14 hulls 4 rec {"hits":477667,"frames":578,"seals":2,"ms":4.315918000000238}
+scar rest states: 0.02 null seals 0 rests 0 | 4.73 waiting seals 1 rests 0 | 6.55 waiting seals 2 rests 0
+sim beams ? def beams 404 broken 49
+END fastest node 45 WF v 0.714 | node 45 WF | node 92 AXLEL
+keel strips 28:TPT#29=0.347,TPB#28=0.443,VR#81=0.211
+piece 0 62 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes 1 OUT
+  OUT node 92  m 7.837252382463037 at -116.83,-0.58 nearest hull corner 4.40 m
+hulls: 9pts m0.76 first -89.57,-5.07 | 4pts m0.76 first -87.29,-5.33 | 4pts m0.76 first -85.02,-4.52 | 1pts m0.76 first -112.69,-2.06
+RESULT 2H OUT 1
+  its track (t x y z |v|): 0.25 -7.08 304.24 -0.89 29.65 ; 0.75 -21.74 304.17 -0.89 29 ; 1.25 -36.09 303.96 -0.89 28.43 ; 1.75 -49.85 303.01 -0.61 27.09 ; 2.25 -63.11 301.51 0.15 26.08 ; 2.75 -73.86 301.45 -1.16 16.96 ; 3.25 -81.95 301.58 -2.86 16.43 ; 3.75 -89.54 300.26 -4.5 14.57 ; 4.25 -96.24 300.24 -5.47 12.42 ; 4.75 -101.82 300.24 -5.51 9.92 ; 5.25 -106.04 300.24 -4.47 7.62 ; 5.75 -109.18 300.24 -3.33 5.8 ; 6.25 -111.56 300.24 -2.47 4.36 ; 6.75 -113.33 300.24 -1.83 3.22 ; 7.25 -114.63 300.24 -1.37 2.32 ; 7.75 -115.54 300.24 -1.04 1.61 ; 8.25 -116.16 300.24 -0.82 1.04 ; 8.75 -116.54 300.24 -0.68 0.61 ; 9.25 -116.74 300.24 -0.61 0.26 ; 9.75 -116.81 300.24 -0.59 0.06 ; 10.25 -116.82 300.24 -0.58 0.01 ; 10.75 -116.83 300.24 -0.58 0 ; 11.25 -116.83 300.24 -0.58 0 ; 11.75 -116.83 300.24 -0.58 0
+== p_9e64b7af1940a2feee767913483556e6fb1428d2_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 62 crashed true prims 16 hulls 5 rec {"hits":1129172,"frames":635,"seals":3,"ms":5.234425000002375}
+scar rest states: 0.02 null seals 0 rests 0 | 5.20 waiting seals 1 rests 0 | 6.90 waiting seals 2 rests 0 | 10.48 null seals 3 rests 1
+sim beams ? def beams 502 broken 62
+END fastest node 111 AXLER v 0.001 | node 45 WR | node 92 HR
+keel strips 28:TPT#29=0.342,TPB#28=0.429,VR#99=0.229
+piece 0 93 nodes in
+piece 1 9 nodes in
+piece 2 2 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 9pts m0.76 first -102.66,-11.3 | 9pts m0.76 first -50.06,-5.64 | 2pts m0.76 first -49.78,-4.61 | 1pts m0.76 first -140.34,-11.99 | 1pts m0.76 first -142.57,-12.5
+RESULT 2H in
+== p_9e64b7af1940a2feee767913483556e6fb1428d2_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 72 crashed true prims 19 hulls 6 rec {"hits":1666391,"frames":645,"seals":2,"ms":4.854027000001224}
+scar rest states: 0.02 null seals 0 rests 0 | 1.38 waiting seals 1 rests 0 | 8.23 waiting seals 2 rests 0 | 9.27 null seals 2 rests 0
+sim beams ? def beams 495 broken 72
+END fastest node 111 VR v 0.000 | node 45 WR | node 92 HR
+keel strips 33:TPT#29=0.400,TPB#28=0.456,VR#99=0.144
+piece 0 47 nodes in
+piece 1 29 nodes in
+piece 2 16 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+piece 5 1 nodes in
+hulls: 7pts m0.76 first -78.83,3.1 | 10pts m0.76 first -77.84,-2.51 | 7pts m0.76 first -74.44,0.38 | 1pts m0.76 first -95,-24.8 | 1pts m0.76 first -95.81,-23.25 | 1pts m0.76 first -100.21,-31.98
+RESULT 2H in
+
+DONE deform-scar2h3 (W8): 2 HEAD lines in steps.txt: 817d169052 HEAD 817d16905;9e64b7af19 HEAD 9e64b7af1;
