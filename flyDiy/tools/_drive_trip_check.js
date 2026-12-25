@@ -223,9 +223,12 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const DMs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), RPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8');
   const shared = /makeDriver\(car, G, \{[^}]*lane: window\.PREMISES_GEN/.test(DMs) && /off = PG\.laneOff\(t\.w\)/.test(RPs);
   const Pl = G.places.mk_hall, dLane = D.stopAt ? Math.hypot(D.stopAt[0] - Pl.x, D.stopAt[1] - Pl.z) : 0;
+  // (the stop's neighbourhood, printed: the final leg's last 3 points and the places within 20 m of the town hall's)
+  const near20 = Object.values(G.places).filter(q => q.id !== 'mk_hall' && Math.hypot(q.x - Pl.x, q.z - Pl.z) < 20).map(q => q.id + ' ' + f(Math.hypot(q.x - Pl.x, q.z - Pl.z), 2) + ' m');
+  const tail3 = D.leg && D.leg.poly ? D.leg.poly.slice(-3).map(p => f(Math.hypot(p[0] - Pl.x, p[1] - Pl.z), 2)).join(' / ') : 'none';
   row('LANE', shared && laneS.two.length > 200 && Math.abs(m2) < 0.15 && s2 >= 0.9 && (laneS.one.length < 20 || (m1 < 0.15 && s1 >= 0.9)) && D.stopAt && Math.abs(dLane - (LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0)) < 0.3,
     'on the two-way roads (' + laneS.two.length + ' samples) the body ' + f(m2, 2) + ' m off its lane (the traffic\'s quarter-width, 0.9-1.6 m right of the centreline) at the median, ' + f(s2 * 100, 0) + ' % within 0.3 m (>= 90 %); ' +
-    'on the single-track roads (' + laneS.one.length + ') ' + f(m1, 2) + ' m off the middle at the median, ' + f(s1 * 100, 0) + ' % within 0.3 m; the stop in the lane ' + f(dLane, 2) + ' m right of ' + TOWN.name + '\'s place (its road ' + Pl.w + ' m: ' + f(LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0, 2) + '); one rule: the drive mode passes it, the AI traffic reads it: ' + (shared ? 'yes' : 'NO'));
+    'on the single-track roads (' + laneS.one.length + ') ' + f(m1, 2) + ' m off the middle at the median, ' + f(s1 * 100, 0) + ' % within 0.3 m; the stop in the lane ' + f(dLane, 2) + ' m right of ' + TOWN.name + '\'s place (its road ' + Pl.w + ' m: ' + f(LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0, 2) + '; the leg\'s last 3 points from the town hall\'s place ' + tail3 + ' m; places within 20 m: ' + (near20.join(', ') || 'none') + '); one rule: the drive mode passes it, the AI traffic reads it: ' + (shared ? 'yes' : 'NO'));
 }
 // ---- PERF ----
 {
