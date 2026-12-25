@@ -13,3 +13,4 @@ G4: 2026-12-25T18:14:03Z -> 2026-12-25T18:23:05Z exit 0: cd flyDiy && node tools
 G5: 2026-12-25T18:23:14Z -> 2026-12-25T18:29:29Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 G6: 2026-12-25T18:29:37Z -> 2026-12-25T19:01:54Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
 G7: 2026-12-25T19:02:01Z -> 2026-12-25T19:02:42Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+end 2026-12-25T19:02:45Z
