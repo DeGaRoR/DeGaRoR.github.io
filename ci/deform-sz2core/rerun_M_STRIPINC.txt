@@ -1,0 +1,15 @@
+##### rerun alone: STRIPINC (core_M: no GATE line) start 2026-12-25T15:04:37Z: (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC   [local copy, default timeout 1800_000 -> 10800_000; never committed]
+=== STRIPINC ===
+GATE STRIPINC - build 1a7cd965404e; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 13088 ms; the full repaint 60526 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 14910 ms; the full repaint 60431 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   598.3 s
+total            598.3 s
+
+BATTERY: PASS
+##### end STRIPINC exit 0 2026-12-25T15:04:37Z -> 2026-12-25T15:14:35Z
