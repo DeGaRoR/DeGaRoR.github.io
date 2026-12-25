@@ -25,6 +25,7 @@ for (const f of process.argv.slice(4)) {
       engMounts: (def.spec.engines || []).map(e => e.mount + (e.pylonAt ? '/' + e.pylonAt : '')).join(',') });
     const c = def.cert || def.certificate || null;
     out.cert = c ? Object.fromEntries(Object.entries(c).filter(([k, v]) => typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && isFinite(v))).map(([k, v]) => [k, typeof v === 'number' ? r4(v) : v])) : null;
+    out.certKey = C.genCertKey(def);   // (the store's key: spec + GEN_CERT + PHYSICS_V - GEN_RULES is not in it)
     const sim0 = C.makeSim(def, null); sim0.reset(0);
     const eng = new Set(def.nodes.map((n, i) => /^ENG/.test(n.tag || '') ? i : -1).filter(i => i >= 0));
     out.engNodes = [...eng].map(i => ({ tag: tagOf(def, i), m: r4(def.nodes[i].m) }));
