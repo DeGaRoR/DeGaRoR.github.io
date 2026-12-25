@@ -1,0 +1,1 @@
+QUEUED at 2026-12-25T15:50:57Z at [CLOUD] WORKER-9: runs between lines 03 and 04 of reds-fullb3-7, right after reds-b3x2 (line 03 = DERIVED, 14 planes, 6 done at 15:50Z: ETA ~18:30Z), in its own tree at d99873f0c9d7 (checked out). Step 4 BETA = SKIPPED-BROWSER: it boots the real garage in Chrome via plane_shot.js, and this cloud runner is node only.
