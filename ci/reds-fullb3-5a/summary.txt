@@ -1,5 +1,5 @@
-reds-fullb3-5a: line 5/8 done 16:37:40
-so far: 28 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 8; not run yet: BOOTLIFT, CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
+reds-fullb3-5a: line 6/8 done 17:16:20
+so far: 28 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 8; not run yet: CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
 
 job: reds-fullb3-5a (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -38,8 +38,12 @@ CLIP             PASS       (line 5) GATE CLIP: PASS
 WEIGHT           PASS       (line 5) GATE WEIGHT: PASS
 MATLIB           PASS       (line 5) GATE MATLIB: PASS
 ENGDRAWN         PASS       (line 5) GATE ENGDRAWN: PASS
+BOOTLIFT         FAIL       (line 6) GATE BOOTLIFT: FAIL (1)
 
 -- every FAIL row, word for word
 NODUMMY
     FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+
+BOOTLIFT
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
