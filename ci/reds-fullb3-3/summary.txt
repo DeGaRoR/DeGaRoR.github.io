@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-3 on WORKER-4: line 04 of 14 done; so far PASS 14 / FAIL 1 / NO VERDICT 0
+RUNNING reds-fullb3-3 on WORKER-4: line 05 of 9 done; so far PASS 17 / FAIL 2 / NO VERDICT 0
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip), list fullb3/reds-fullb3-3.txt @ b7b11c3226; WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -17,10 +17,10 @@ INPUT                    GATE INPUT: PASS   [line04.log]
 SKIS                     GATE SKIS: FAIL (7)   [line04.log]
 ENGTORQUE                GATE ENGTORQUE: PASS   [line04.log]
 HANDLE                   GATE HANDLE: PASS   [line04.log]
-GLIDE                    (not run yet)
-GEN                      (not run yet)
-MISSIONFEAS              (not run yet)
-STORESPOT                (not run yet)
+GLIDE                    GATE GLIDE: PASS   [line05.log]
+GEN                      GATE GEN: PASS   [line05.log]
+MISSIONFEAS              GATE MISSIONFEAS: FAIL (2)   [line05.log]
+STORESPOT                GATE STORESPOT: PASS   [line05.log]
 STRIPINC                 (not run yet)
 SNOWFLY                  (not run yet)
 LOAD                     (not run yet)
@@ -28,47 +28,6 @@ TAKEOFF                  (not run yet)
 FLOATSCLASSIC-WATER      (not run yet)
 TREECRASH                (not run yet)
 OPENORDER                (not run yet)
-RAYINDEX                 (not run yet)
-STRUTOPT                 (not run yet)
-PLAYER                   (not run yet)
-ENERGY                   (not run yet)
-UISMOKE-PHONE            (not run yet)
-GRASSSIDES               (not run yet)
-ASSETS                   (not run yet)
-ENGMESH                  (not run yet)
-CREWSEATS                (not run yet)
-SUBSTEP                  (not run yet)
-ROCKS                    (not run yet)
-DRAGROWS                 (not run yet)
-IMPHOLD                  (not run yet)
-DMGPOD                   (not run yet)
-DMGDETERMINISM           (not run yet)
-MAPBAKE                  (not run yet)
-GREENGRASS               (not run yet)
-NACELLE                  (not run yet)
-SCENERYED                (not run yet)
-ONEWAYLAND               (not run yet)
-HOTHIGH                  (not run yet)
-NEWPLANE-BUILDS          (not run yet)
-WILGAGEAR                (not run yet)
-DMGPLOUGH                (not run yet)
-CANDIDATES               (not run yet)
-DMGTYRE                  (not run yet)
-DMGDAMP                  (not run yet)
-PREMRASTER               (not run yet)
-ROLLSND                  (not run yet)
-NIGHTEXPOSURE            (not run yet)
-PHONETAP                 (not run yet)
-FMIST                    (not run yet)
-LIGHT                    (not run yet)
-ROLLANIM                 (not run yet)
-DMGSETTLE                (not run yet)
-SHEDSHADOW               (not run yet)
-LINKFLEX                 (not run yet)
-CARDFUZZ                 (not run yet)
-FETCHQUIET               (not run yet)
-LABEND                   (not run yet)
-WORKSHOP                 (not run yet)
 
 FAIL rows, word for word:
 SKIS (line04.log):
@@ -79,3 +38,6 @@ SKIS (line04.log):
      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
      FAIL builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
+MISSIONFEAS (line05.log):
+   FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+     FAIL 3d ...and stops on the stand  (923.8 m)
