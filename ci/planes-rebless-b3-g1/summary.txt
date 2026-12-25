@@ -1,1 +1,1 @@
-RUNNING planes-rebless-b3-g1: queued 18:34 UTC, ready. A0's order (via A0 REDS) is that Brutus-3's list 3t goes first, so it started at 18:40 (about 1 h); g1 runs straight after it, then reds-full4b-2 (paused) resumes
+RUNNING planes-rebless-b3-g1: started 19:23 UTC
