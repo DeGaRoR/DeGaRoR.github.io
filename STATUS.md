@@ -1,14 +1,16 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T16:36:56Z (UTC)
+- updated: 2026-12-25T16:54:57Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-audiob3-1 (from * A0 REDS), then reds-trailerz-1, then reds-fullb3-5b
-- last progress: 16:36Z REDS FULL B3 4 DONE (45/4/0, 4 SKIPPED-BROWSER); audiob3 running
+- running job: reds-trailerz-1 (from * A0 REDS), then reds-nodummy-1, then reds-fullb3-5b
+- last progress: 16:54Z audiob3 DONE (6/6 PASS); trailerz running
 - queue: 2. reds-trailerz-1 (from * A0 REDS): TRAILER on world/trailer-zones c115a52f0 - armed after audiob3
-3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after reds-trailerz-1. (lists 5 whole and 6 are NOT run here: REDS re-split)
+2b. reds-nodummy-1 (from * A0 REDS): NODUMMY,COMMITHYGIENE on 815153671 - armed after trailerz
+3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after reds-nodummy-1. (lists 5 whole and 6 are NOT run here: REDS re-split)
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
+4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
 
@@ -90,6 +92,7 @@
 - reds-b3x4 (from * A0 REDS; 0c84ead24, b3x3's tree, in the same gap): SNAPSHOTS PASS, ENERGYBASE PASS - REDS B3X4 DONE. out: claude/ci-results-reds-b3x4
 - polefar-1a (from * A0 Assist; a0-polefar-src-1 0f73d6da8c built, in a list gap): SCENERYED PASS, PREMISES PASS, BUILT PASS, COMMITHYGIENE PASS; IMPSHARE SKIPPED-BROWSER. out: claude/ci-results-polefar-1a (flyDiy/ci/polefar-1a/)
 - reds-fullb3-4 (from * A0 REDS; Brutus-3 4ca2120cb, list fullb3/reds-fullb3-4.txt): REDS FULL B3 4 DONE - by gate 49 = PASS 45 / FAIL 4 (DERIVED list:126 Baron: engNacAt DIFFER, TRAILER: drive_mode PAGE THREW TypeError, ROUTE: jodel/metal hands reversals + metal WP1 climb, DESIGNCHECK: 200 N sideways 4.2 mm vs 1.8) / NO VERDICT 0 / SKIPPED-BROWSER 4 (DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA). out: claude/ci-results-reds-fullb3-4 @ 1ddac3145
+- reds-audiob3-1 (from * A0 REDS): AUDIO x3 on live 00457e2f3 and Brutus-3 4ca2120cb: all 6 runs GATE AUDIO: PASS, the same report each run (radio update() under a talk: heap +7176 B / 100 000 frames, 0 GC; of TAKES +5320 B, 0 GC) - REDS AUDIOB3 DONE. out: claude/ci-results-reds-audiob3-1
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
