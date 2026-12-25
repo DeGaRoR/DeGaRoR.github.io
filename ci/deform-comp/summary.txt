@@ -1,0 +1,1 @@
+QUEUED 2026-12-25T21:09:05Z - deform-comp at [CLOUD] WORKER-9: starts the moment wallride-s1 (running since 21:00Z, 3 x 6 GiB, nothing fits beside it) ends, ahead of fullt4-9; the master guard is checked at the start.
