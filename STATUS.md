@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T04:57:09Z
+2026-12-25T05:26:46Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 3 helper 26: cldskip-1 (* World airfields, A0 batch 2: f5192af12 probes retro+gamer, CLOUD,CLOUDGHOST,PROGRAMS, CLOUDSOFT; CLAIMED 82e79b1e6, running since 04:48Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 4 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: ws632-1 (* World, A0 WS-632 batch 2, OWN container: A world/ws632 a4e323487 vs B a0-brutus-2 0fbbae8d2, each built; 14 gates --jobs=2 + HOUSEWORKER --jobs=1; QUEUED line pushed) / 3 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 4 helper 26: cldskip-1 (* World airfields, A0 batch 2: f5192af12 probes retro+gamer, CLOUD,CLOUDGHOST,PROGRAMS, CLOUDSOFT; CLAIMED 82e79b1e6, running since 04:48Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 5 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws365-b-1 (* World ~21:35Z): A world/ws365-b 068526967 vs B 88761dc5a, HWCOV,ROUNDTRIP,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE --jobs=1 (ROUNDTRIP alone) + HWCOV --selftest on A; queued (no free helper)
 - phys-stabtie-1 CLAIMED by helper 26 (534fb832d, 21:39Z, checked); dropped from WORKER-4's fallback
 - t2-joint-2 branch gates done 21:45Z (exit 1): 22 PASS / 6 FAIL (HITBOX, LINEUP 6, MEDIA, PLANELISTS, TAXICLEAR 3 shards red) / RWYTREES shard 1 ETIMEDOUT 1800 s (others PASS) = NO VERDICT so far -> one uncapped rerun alone at the end (both sides if needed)
 - heatfix-wd (* Engines heat ~22:00Z): WATERDAMP --jobs=1 alone, B 3f14612bb / M 30bc6dbc9 x4 alternating, both built; queued on WORKER-4 (timing job: machine must be otherwise idle)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - t2-joint-2 branch RWYTREES rerun DONE (helper 26, 0c5534951, checked): 187143573 alone --jobs=1 uncapped, unsharded: GATE RWYTREES: PASS, 3409 s (beyond the 1800 s cap: the cause of the shard timeout); helper 26 now on cldskip-1
 - cldskip-1 CLAIMED by helper 26 (82e79b1e6, checked)
 - cldskip-1 PARTIAL (helper 26): both probes crashed 'Chrome never opened its debugging port' (root, no --no-sandbox); told to rerun with the same --no-sandbox wrapper WORKER-4 uses (/usr/bin/google-chrome), both tries kept
+- 05:26Z ws632-1 received (* World): must run on WORKER-4 itself; QUEUED line pushed to its branch (behind reds-fullph-3b, start ~06:45Z)
