@@ -40,6 +40,8 @@ const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0d
 const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
 // (WS-482's angled-leg rows at their default: the A/B strip below; agSusp has no per-station copy on the gear page)
 const WS482_AG = { agIn: 0.4, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0 };
+// (WS-610a's strut-foot station at its default, 58942f5c1 via planes-strutfoot-1: the same strip, one key, no per-station copy)
+const WS610A_DEF = { wgStrutSta: 0.5 };
 // WS-518 (A0's ruling 25 Dec, via * A0 REDS): #124 Dart 40 is scoop 2's demo plane (c47b43359, 22 Dec: a mirrored pair of
 // the scoop turned to the flanks), a row the base's layers cannot draw. It stays in check 5's count by an EXACT rule:
 //  (1) its scoop-2 rows off (cw_scoop2On 0), this tree's spec is byte-identical to the base's of the same card;
@@ -71,6 +73,9 @@ if (process.argv.includes('--worker')) {
     // still shows. The BASE stays c1d0e0def: a new base would re-zero every other layer difference since then.
     const sp = r.spec && r.spec.cage;
     if (sp) for (const k in WS482_AG) for (const p of ['', 's1_', 's2_']) if (sp[p + k] === WS482_AG[k]) delete sp[p + k];
+    // WS-610a STRIP (25 Dec, brutus-3): the lift strut foot's station (58942f5c1) joined the same default-strip table, so its
+    // default leaks from the base's layers the same way - off both sides, only while it holds that default
+    if (sp) for (const k in WS610A_DEF) if (sp[k] === WS610A_DEF[k]) delete sp[k];
     // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys this tree's cowl measures for the advisory air
     // model alone (ring, band, gill plate) cannot come out of the BASE's cowl layer, which has no such measure - they leave
     // both sides through the core's own genHeatAdviceOff, the function the certificate store's key drops them with (a no-op
