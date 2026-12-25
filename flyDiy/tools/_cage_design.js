@@ -178,6 +178,10 @@ const stolLock = opt => {
 // rewritten - its engine notice is the join's error row). designApply is untouched: a birth composes its whole
 // recipe and may pass through a state on its way. docs/CONFIG-MATRIX.md section 11 is the table.
 const aftEng = P => [1, 4].includes(Math.round(+P.engMount || 0));
+// WS-503: the Empennage row reads a cruciform from the measured tail.stabH at and above this. The 68 stored cards
+// split cleanly: every stab seated on its cone measures 0.10-0.224 (the highest: boatlab rodBoat, a thin rod boom),
+// the Super Petrel 0.287-0.298 (the user's photos: ~0.27). The spec keeps no cone height, so the line sits in that gap.
+const EMP_CRUCI_STABH = 0.25;
 const CM_OFF = {
   loftSingle: P => aftEng(P) && !+P.boomTwin
     ? 'a lofted body runs to the tail: no aft bulkhead for the pusher (twin booms first, or another mount)' : null,
@@ -1859,10 +1863,20 @@ const DESIGN_ROWS = [
     // V is live: the stab layer cants its panels (stCant), roots them on the
     // boom deck at the centreline and the fin goes; the join writes
     // tail.type 'v' from the cant, the ruddervator mix is the solver's own
-    read: P => Math.round(P.stMount) === 4 ? ['iv', 'ivOut', 'bvIn', 'bvOut'][Math.max(0, Math.min(3, Math.round(+P.stIvDir || 0)))]
-             : Math.abs(+P.stCant) >= 20 ? 'v'     // (LAZAIR: a V canted down, its cant below -20, is still a V)
-             : (Math.round(P.stMount) === 2 || +P.stY >= 1.8) ? 't'
-             : +P.stY >= 0.75 ? 'cruci' : 'conv',
+    // WS-503 (the user's Super Petrel photos, 24 Dec): conventional or cruciform is read on the card's OWN fin
+    // - the join's measured tail.stabH = (stab - cone mid) / (fin top - cone mid). A stab seated on the cone
+    // reads 0.10-0.22 (the Conventional option measured 0.10 above), so EMP_CRUCI_STABH (0.25) and up is a stab
+    // above the cone's top with the fin running on below it: a cruciform. The fixed stY 0.75 was fitted on the page's fin and read
+    // the Petrel (stY 0.65, stabH 0.298 = the photo's ~0.27) as conventional. With no measured stabH (a page
+    // write before the join, a rod or pod with no tail rings) the old stY rule stands.
+    read: (P, S) => {
+      if (Math.round(P.stMount) === 4) return ['iv', 'ivOut', 'bvIn', 'bvOut'][Math.max(0, Math.min(3, Math.round(+P.stIvDir || 0)))];
+      if (Math.abs(+P.stCant) >= 20) return 'v';    // (LAZAIR: a V canted down, its cant below -20, is still a V)
+      if (Math.round(P.stMount) === 2 || +P.stY >= 1.8) return 't';
+      const sh = S && S.tail && typeof S.tail.stabH === 'number' && isFinite(S.tail.stabH) ? S.tail.stabH : null;
+      if (sh != null && !+P.boomTwin) return sh >= EMP_CRUCI_STABH ? 'cruci' : 'conv';
+      return +P.stY >= 0.75 ? 'cruci' : 'conv';
+    },
     options: [
       { value: 'conv', label: 'Conventional',
         icon: iconSide({ canopy: 'none', gear: 'none', tail: 'conv' }),
