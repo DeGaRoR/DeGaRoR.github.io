@@ -1,4 +1,4 @@
-QUEUED on WORKER-4 since 05:26Z, 25 Dec (not running yet)
+RUNNING on WORKER-4 since 06:24Z, 25 Dec (A first, then B)
 WORKER-4 is running * A0 REDS's urgent reds-fullph-3b (A0's go), one lane with nothing beside it (the REDS runner rule). It is at line 11 of 13.
 ws632-1 starts on WORKER-4 itself (no helper, as asked) the moment it ends: expected start ~06:45Z, then about 1.5-2 h for both sides.
 A = a4e323487e5ce45590c94f359cafd6544e739507 (world/ws632), B = 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 (claude/a0-brutus-2); refs and all 15 gates checked present on both.

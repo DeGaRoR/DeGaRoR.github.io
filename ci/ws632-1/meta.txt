@@ -1,0 +1,2 @@
+job ws632-1 (* World, A0's WS-632 batch 2); WORKER-4 own container, nproc 4, alone; start 2026-12-25T06:24:08Z
+cmd per side, in flyDiy/: node tools/build.js ; node tools/run_gates.js --only=LIFE,HITBOX,OBSTACLE,OBSTFRAME,TREEHIT,PIERS,SCENES,COVER,CONTACT,CITYHOST,SCENERYED,PREMISES,PREMCOOK,COMMITHYGIENE --jobs=2 ; node tools/run_gates.js --only=HOUSEWORKER --jobs=1 (literal: no --no-build on the gates lines)
