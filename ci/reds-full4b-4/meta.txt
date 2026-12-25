@@ -1,0 +1,8 @@
+sha: c7f0187a2332d50d4abb3b749067c5e837ca3852
+list: claude/reds-full-jobs 6fb5c4125f fullt4b/reds-full4b-4.txt (6 lines)
+16:29:13 launch (resume after line 0 of 6)
+17:02:10 launch (resume after line 0 of 6)
+17:50:10 the box free (reds-towz-1 done): start
+out: claude/ci-results-reds-full4b-4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+17:50:45 tree /workspace/wt-weld-g1 HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852 (git rev-parse HEAD)
+17:50:49 line 1 exit 0 4 s

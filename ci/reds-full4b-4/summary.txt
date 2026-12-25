@@ -1,1 +1,33 @@
-CANCELLED reds-full4b-4 on WORKER-4 at 16:28Z by A0 REDS (A0's order): another worker takes it. Never started here: nothing was run; only the QUEUED note and list.txt were pushed.
+RUNNING reds-full4b-4 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-3 box, one lane); lines done 1 of 6
+
+== line_1.log: node tools/build.js   # physics-trial-4b is SOURCES ONLY: build here, testing only, NEVER commit the build  [exit 0 4 s]
+
+PILOTPAGE | NO VERDICT (not run yet)
+DMGHULL | NO VERDICT (not run yet)
+GEN | NO VERDICT (not run yet)
+DMGPLOUGH | NO VERDICT (not run yet)
+SKISFLY | NO VERDICT (not run yet)
+APSMOOTH | NO VERDICT (not run yet)
+PROFILE | NO VERDICT (not run yet)
+AFB0220 | NO VERDICT (not run yet)
+PLAN | NO VERDICT (not run yet)
+FLOATSCLASSIC-WATER | NO VERDICT (not run yet)
+PILOTACT | NO VERDICT (not run yet)
+DMGSKIN | NO VERDICT (not run yet)
+TESTFIELD | NO VERDICT (not run yet)
+TRAILER | NO VERDICT (not run yet)
+PARKING | NO VERDICT (not run yet)
+BENCH | NO VERDICT (not run yet)
+SNAPSAME | NO VERDICT (not run yet)
+ROLLANIM | NO VERDICT (not run yet)
+HONESTY | NO VERDICT (not run yet)
+
+== meta:
+sha: c7f0187a2332d50d4abb3b749067c5e837ca3852
+list: claude/reds-full-jobs 6fb5c4125f fullt4b/reds-full4b-4.txt (6 lines)
+16:29:13 launch (resume after line 0 of 6)
+17:02:10 launch (resume after line 0 of 6)
+17:50:10 the box free (reds-towz-1 done): start
+out: claude/ci-results-reds-full4b-4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+17:50:45 tree /workspace/wt-weld-g1 HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852 (git rev-parse HEAD)
+17:50:49 line 1 exit 0 4 s
