@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:38:17Z)
+# WORKER-3 status (2026-12-25T12:38:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2255,6 +2255,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   be103: posts 0 on both sides, NOTHING moves; parked firstYield CGE-S3BR t 0.078, yields 21332, 10 members (ENGx-S3/S4, CGE-S3/S4); bench 'BROKE AT 5.90 g', brokeKey wing0L:strut, firstBreak SPD-WF tension.
   PER CARD, THE RULE: MOVES Twin_Otter_v2 (post A doubles, fc 3645->28645, fy 33987->65799; parked yields 8048->507, members 12->2; bench yieldAt 0.88->3.18 g, breakAt 5.945->5.930, brokeAt 6.02 the same). Moves baron, engcfg_four, engcfg_trimotor ONLY in post fc/fy (nothing yields parked, bench identical). Changes NOTHING on dc3_2026-10, v7_twin, lazair, be103.
   CAVEAT (open, your call): every rule certificate was read from the store ('how':'disk', the same certKey, GEN_RULES not in the key), so the rule side's cert.* fields are base's certificates; the posts, parked and bench are live. Files: census_base.log (the 09:45 partial), chunk_base_be103.log, census_rule.log, each chunk_rule_<card>.log, steps.log (per-chunk HEAD checks and walls). Helper 2 is free.
+[12:38Z] * Garage · phone UI: labw7-1 A (c88acaced2, crewin) step 1 (helper 7; claude/ci-results-labw7-1 edbfa3a0, A_instant.log + A_summary.txt): 'GATE INSTANT: FAIL (1 row(s) differ)', exit 1, 1261 s. The one DIFFER row: cub 'seed sliced [access light energy hinge] objects 686/686 DIFFER 22 (noise 3)'; @104, @121, @134: the seed has the mesh with MeshPhysicalMaterial (e8e4d8, AEROSKIN) where the long path has MeshStandardMaterial (997547 / ffc47a, STANDARD), same transform (full lines in A_summary.txt). Seed rows: cub DIFFER 22; metal 'objects 943/943 same'. All other rows (both planes) 'same'. No OOM. So A and B both red on the cub only, on the same skin-material swap (A DIFFER 22 on the seed row, B DIFFER 19 on wgSpan). Step 2 INSTANTREL (no timer) running on both.
 
 ## Running now
 none
