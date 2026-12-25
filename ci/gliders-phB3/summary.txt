@@ -1,4 +1,4 @@
-RUNNING gliders-phB3: batch 1 of 1 since 2026-12-25T07:51:03Z
+DONE gliders-phB3 on 4d0145d13: PASS 4 / FAIL 2 / NO VERDICT 0 of 6; red: UNIFY,REALBAND
 COCKPITCTL PASS
 PLANELISTS PASS
 UNIFY FAIL [4 shards: FAIL,FAIL,FAIL,FAIL] | FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal) (+4 more FAIL rows in G1.log)
