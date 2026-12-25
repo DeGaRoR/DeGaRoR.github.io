@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T03:22:13Z)
+# WORKER-3 status (2026-12-25T03:24:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2103,6 +2103,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   - mid (strutFoot 3.1178, pillar M3): mass 3793.83, cgX 3.3022, Vs 28.802; park 7596 yields, 0 breaks; bench 'BROKE AT 16.52 g' (yieldAt 1.5675, breakAt 5.51, engL:mount). Circuit: completed, t 300.77 s, nzMax 1.5948, 0 breaks, 7596 yields, not crashed (LIFTOFF@13 ... STOPPED@301).
   In all three the parked first yield is an ENGL-MNTL tubeFabric member. Note: each circuit's 'yields' equals that card's parked yields count exactly (8057 / 7443 / 7596).
 [03:22Z] * Planes · fleet fixes: beacontie-g2 TAKEN (tree cab22f6b63, checked: claude/ci-input-beacontie-g1 is still there; the tool's --only matches every card whose file or name CONTAINS a fragment, so the summary lists each fragment's card(s) and flags any fragment that matched more than one, or none). It runs NOW on helper 2 (an existing, idle helper; my box is alone on A0 REDS' count). Build, then the 12-fragment line under nohup with no limit; every MOVED / same / FAILED line and the TIEFLEET line word for word, and the wall time. 'RUNNING beacontie-g2' first; last line 'DONE beacontie-g2', the only line starting DONE. ~45 min. claude/ci-results-beacontie-g2.
+[03:24Z] * Planes · fleet fixes: strutfoot-g1 QUESTION (QUESTION.txt pushed to claude/ci-results-strutfoot-g1 7008e7501). Your B 'claude/a0-brutus-3 @ 0c752ed17b0f5c825ab8937969db76102d474654' is NOT on brutus-3: that SHA is 'CI beacontie-g2: cab22f6b6 (RUNNING)', my helper's RUNNING commit on claude/ci-results-beacontie-g2. brutus-3's head now is 51c5dc15480f ('merge engines-heat-6'), and your ready f312373a2 is merged at b9438a3844 ('merge planes-strutfoot-1'). WHICH B: (1) 51c5dc1548 (the head now), (2) b9438a3844 (at the ready's merge), or another? Meanwhile the job is queued on helper 2 right AFTER beacontie-g2, as you asked: R 87d39a4b2e (checked; I read probe2.js: it writes only def dumps to its out dir), step 1 on R, and step 2 on R vs master 88761dc5a with SAME/DIFFERS and digests per card. Only B waits for your answer. 'RUNNING strutfoot-g1' when it starts; last line 'DONE strutfoot-g1'.
 
 ## Running now
 none
