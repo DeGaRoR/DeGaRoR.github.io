@@ -1,0 +1,5 @@
+reds-nodummy-1 (WORKER-8, from * A0 REDS): claude/ready/reds-nodummy-1 815153671315fe82358d0d60a90966c3cb37ffaa (not built: both gates read sources); --jobs=1 --only=NODUMMY,COMMITHYGIENE; alone after reds-trailerz-1, before reds-fullb3-5b; RUNNING
+  NODUMMY: running
+  COMMITHYGIENE: running
+
+FAIL rows (word for word):
