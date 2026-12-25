@@ -4,3 +4,6 @@ RUNNING reds-b3tree-1 on d99873f0c9d704122ad291e5aefc232ecc959616 (WORKER-3 box,
 
 == meta:
 sha: d99873f0c9d704122ad291e5aefc232ecc959616
+out: claude/ci-results-reds-b3tree-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+20:07:59 tree /workspace/wt-weld-g1 HEAD d99873f0c9d704122ad291e5aefc232ecc959616
+20:08:02 build exit 0
