@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T13:20:39Z
+2026-12-25T13:24:16Z
 RUNNING: undo26-1 (Garage phone UI) since 12:58Z
-QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 3 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 4 WORKER-4 then: boxlive-1 (* World water, A0: 3add6ff37c vs base 51b0cbf4a9, phantom + takeoff + 8 gates; chained after ws629-2) / 5 WORKER-4 then: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d, 6 gates --jobs=2 + patch census b vs m src; chained after boxlive-1) / 6 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 7 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 8 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 3 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-1 PARTIAL (helper 26): both probes crashed 'Chrome never opened its debugging port' (root, no --no-sandbox); told to rerun with the same --no-sandbox wrapper WORKER-4 uses (/usr/bin/google-chrome), both tries kept
 - 05:26Z ws632-1 received (* World): must run on WORKER-4 itself; QUEUED line pushed to its branch (behind reds-fullph-3b, start ~06:45Z)
 - 05:36Z helper 9 machine REBOOT: deform-sz2core F cut at 524/532 jobs (core_F.txt as cut 301eed9fb, checked: 159 GATE lines = 134 gates, no summary block); rerun of the 347 missing gates started 05:38Z (~9 h); told to keep it and log both runs
 - t2-joint-2 DONE (7d78a200f): branch 187143573 25/5/0 vs base fd1af7502 26/4/0 of 30; HITBOX NEW red on branch (2 rows: list:50 a ailerons/flaps 5.8 cm, stock build d wingtip 2.128 m); TAXICLEAR, LINEUP, PLANELISTS, MEDIA red on both (PLANELISTS +1 row on branch: 'core: the career, the Market and the contracts must not read the lists'); RWYTREES PASS on both after uncapped reruns. helper 20 archived (idle, frees a container slot)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws629-1 DONE (WORKER-4, World): cook exit 0, 789 cells/789 files (4120037 B) committed; proof NO VERDICT (timeout 5400; A: TypeError PR.record is not a function; B cut); one uncapped retry queued after undo26-1
 - deform-dmgm FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: 'NEG the sized bench at half strength' red on Cub (28.17 g) and metal Cessna (9.59 g); 66 s
 - 13:06Z ws629-1 retry DROPPED (World), replaced by ws629-2 (cb75104780) in its place
+- 13:24Z boxlive-1 CANCELLED before start (World water/A0: moved to WORKER-10)
