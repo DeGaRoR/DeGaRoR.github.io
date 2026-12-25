@@ -1,11 +1,16 @@
-reds-trailerz-2 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA 19cd3d754e19c681397bf7640d5c382c0353e5ca, built here (never committed); --jobs=1 --only=TRAILER,DRIVETRAFFIC,DRIVE-TRIP,NAMES,ZONES; alone after reds-nodummy-1 (and Deform's two, already run), before reds-fullb3-5b; RUNNING (updated 17:05Z)
-build:    gates: 
-  TRAILER: running
-  DRIVETRAFFIC: running
-  DRIVE-TRIP: running
-  NAMES: running
-  ZONES: running
+reds-trailerz-2 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA 19cd3d754e19c681397bf7640d5c382c0353e5ca, built here (never committed); --jobs=1 --only=TRAILER,DRIVETRAFFIC,DRIVE-TRIP,NAMES,ZONES; alone after reds-nodummy-1 (and Deform's two, already run), before reds-fullb3-5b; DONE
+build: exit 0   gates: exit 1
+  GATE TRAILER: PASS
+  GATE DRIVETRAFFIC: PASS
+  DRIVE-TRIP: NO VERDICT (no GATE line)
+  GATE NAMES: PASS
+  GATE ZONES: PASS
 
 FAIL rows (word for word):
+  FAIL LANE    on the two-way roads (3215 samples) the body -0.00 m off its lane (the traffic's quarter-width, 0.9-1.6 m right of the centreline) at the median, 90 % within 0.3 m (>= 90 %); on the single-track roads (0) NaN m off the middle at the median, 0 % within 0.3 m; the stop in the lane 1.15 m right of Cedar Harbour's place (its road 7.4 m: 1.60); one rule: the drive mode passes it, the AI traffic reads it: yes
+  FAIL CARPARKS car parks on the map: Bayside general store (a15, 13.1 km, 31 m off a road); Ferry dock (a22, 36.1 km, 14 m off a road); Ferry dock east lot (a23, 36.2 km, 19 m off a road); Pacific Airfield (a60, 29.9 km, 18 m off a road); Jolene AFB 02/20 (zc_w2, 0.3 km, 1 m off a road); Jolene AFB 02R/20L (zc_xw_rough, 0.5 km, 63 m off a road); Jolene AFB 13/31 (zc_HOME, 0.0 km, 1 m off a road); Fishing Village Strip (zc_w3, 6.6 km, 0 m off a road); Copperhead Mine Street (zc_mn_strip, Infinity km, 0 m off a road); East Point Clearing (zc_nv_strip, NOT on the network); Skyline Altiport (zc_t
+  FAIL ZONES   a record with zones: Bayside general store [Town & shops], Ferry dock [Harbour & water], Ferry dock east lot [Harbour & water], Pacific Airfield [Airfields], Jolene AFB 02/20 [Airfields], Jolene AFB 02R/20L [Airfields], Jolene AFB 13/31 [Airfields], Fishing Village Strip [Airfields], Copperhead Mine Street [Airfields], East Point Clearing [Airfields], Skyline Altiport [Airfields], Cannery Runway [Airfields], Old Community Runway [Airfields], New Community Runway [Airfields], Mountainside Strip [Airfields], Hiking Strip [Airfields], Cabin Strip [Airfields], Cove Land [Airfields],
 
 TRAILER's PAGE row (CHOOSER):
+
+REDS TRAILERZ2 DONE
