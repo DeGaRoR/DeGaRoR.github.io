@@ -4,7 +4,9 @@ One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDIC
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
-line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FINKEEL,DMGMEMBERS   # FIRST: a must-green of the physics release (A0 25 Dec)
+line 02 (rc 0): FINKEEL DMGMEMBERS
+  FINKEEL            PASS: GATE FINKEEL: PASS
+  DMGMEMBERS         PASS: GATE DMGMEMBERS: PASS
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWREC
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
@@ -21,4 +23,4 @@ line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 2 / FAIL 0 / NO VERDICT 0
