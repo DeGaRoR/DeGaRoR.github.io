@@ -1,6 +1,6 @@
-2026-12-25T16:26:54Z
-RUNNING: reds-fullb3-8a since 16:25Z (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb claude/a0-brutus-3, built here; list fullb3s/fullb3-8a.txt): line 2 PAVEXACT now | then reds-full4b-3 (RUNNING line pushed, paused before its line 0), then the rest of reds-fullt4-5 (paused after line 4) and -6 | DONE since: reds-dmgint-1 4d69d9910 (DMGINTEGRITY: physics-trial-3 FAIL, Brutus-3 2da4199fd PASS, trial-4 FAIL), ws632-5 ebb0519ac (* World), ws632-4 9313c58ca | CANCELLED/DROPPED at the owner's word, never started: polefar-1, w26-b, w26-c (+c2), w26-f, reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1 | no helpers running
-QUEUE PLACES: 1 reds-fullb3-8a (here) / 2 reds-full4b-3 (* A0 REDS) / 3 reds-fullt4-5, lines 5-15 / 4 reds-fullt4-6 / 5 liftground-1 (* Pilot, P 51ca99bda vs B 51b0cbf4a9; 4 gates) / 6 retro2x-1 (* World · airfields)
+2026-12-25T16:56:12Z
+RUNNING: reds-fullb3-8a since 16:25Z (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb): line 4 of 7 (LINEUP, DMGSCAR, RADIALDIV, TOUR) now; lines 2-3: 15 gates PASS | then deform-dmgint (* Deform via A0 REDS; 38eab1c70f bisect, ~30-40 min), then reds-full4b-3 (RUNNING line pushed, paused before its line 0), then the rest of reds-fullt4-5 (paused after line 4) and -6 | DONE since: reds-dmgint-1 4d69d9910, ws632-5 ebb0519ac (* World), ws632-4 9313c58ca | CANCELLED/DROPPED at the owner's word, never started: polefar-1, w26-b, w26-c (+c2), w26-f, reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1 | no helpers running
+QUEUE PLACES: 1 reds-fullb3-8a (here) / 2 deform-dmgint (* Deform) / 3 reds-full4b-3 (* A0 REDS) / 4 reds-fullt4-5, lines 5-15 / 5 reds-fullt4-6 / 6 liftground-1 (* Pilot, P 51ca99bda vs B 51b0cbf4a9; 4 gates) / 7 retro2x-1 (* World · airfields)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
