@@ -1,5 +1,5 @@
 reds-fullph-4a on f1b796d932502ced5fb1470778828672a2f813b5 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 12 of 14 lines done; updated 05:08:07Z
+RUNNING (WORKER-10, its own container, one lane): 13 of 14 lines done; updated 05:39:14Z
 
 line 00 (node tools/build.js   # claude/physics-t): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -61,7 +61,12 @@ HOUSEWORKER PASS  | GATE HOUSEWORKER: PASS
 SIMWORKER-PLACE PASS  | GATE SIMWORKER-PLACE: PASS
 TOW FAIL  | GATE TOW: FAIL ; GATE TOW: PASS ; GATE TOW: PASS
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.3 s, 16.0 m/s, 251 m down the slope; to Glider Field (divert Glider Field 603 m, burn 437 m, downwind 178 m, base 99 m, final 63 m); landed on the runway 43 m in, 4.2 m off the centreline, 64 m left (completed)
-DERIVED (7 aeroplanes) pending
+DERIVED list:9 PASS  | GATE DERIVED: PASS
+DERIVED list:26 PASS  | GATE DERIVED: PASS
+DERIVED list:85 PASS  | GATE DERIVED: PASS
+DERIVED list:110 PASS  | GATE DERIVED: PASS
+DERIVED list:27 FAIL  | GATE DERIVED: FAIL
+    FAIL list:27 Ultralight twin on floats
 GEARFALL pending (line 13)
 WATERRAMP pending (line 13)
 DMGSKINGPU pending (line 13)
@@ -83,4 +88,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 34 / FAIL 4 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 38 / FAIL 5 / NO VERDICT 0 / SKIPPED 4
