@@ -1,0 +1,19 @@
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+  ok   HOME > w3              686 s | dep: turned 259.5 deg (U-turn), roll 323.9 m in, lift-off 262.8 m | final 1445.8 m / 131.2 m, clear 15.6 m (ground) | td sink 1.17 m/s, 24.5 m/s, run 191 m, off -0.6 m | fuel 207.8 L
+  FAIL w3 > tw_ski            589 s | dep: turned 391.4 deg (U-turn), roll 109 m in, lift-off 370.7 m | final 1600.9 m / 755.7 m, clear 19.4 m (ground) | td sink -2.34 m/s, 22.5 m/s, run 0 m, off 0.9 m | fuel 202.8 L | FAULTS off-strip (the landing roll left tw_ski's box) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - NOT DONE, 2 legs, fuel left 202.8 L (2220 s)
+  ok   5 the Cessna 172 (F-HCSN): the damage is ON
+  ok   5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":0,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  ok   5 the Cessna 172 (F-HCSN): the load door's aeroplane flies  (1076.2 kg (the game spec's 1076.2), 212 L at the start (the file says 212 L))
+  ok   5 the Cessna 172 (F-HCSN) HOME > w3: stopped at its To with no fault  (DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the Cessna 172 (F-HCSN) HOME > w3: landed on its To (the landing judged on w3)
+  ok   5 the Cessna 172 (F-HCSN) HOME > w3: the final's lowest node 3 m over the ground and the forest  (15.6 m (ground, 42.5 m out))
+  ok   5 the Cessna 172 (F-HCSN) HOME > w3: fuel left  (207.8 L)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (off-strip: the landing roll left tw_ski's box)
+  ok   5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on tw_ski)
+  ok   5 the Cessna 172 (F-HCSN) w3 > tw_ski: the final's lowest node 3 m over the ground and the forest  (19.4 m (ground, 42.1 m out))
+  ok   5 the Cessna 172 (F-HCSN) w3 > tw_ski: fuel left  (202.8 L)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  ([shard 1/4])
+GATE TOUR: FAIL (2)
+SHARD 1/4: 1 of 4 heavy jobs
