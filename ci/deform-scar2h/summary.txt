@@ -147,3 +147,5 @@ piece 3 1 nodes in
 piece 4 1 nodes in
 hulls: 8pts m0.76 first -82.18,-2.19 | 5pts m0.76 first -79.61,-1.48 | 1pts m0.76 first -91.15,-14.58 | 1pts m0.76 first -93.54,-13.84 | 1pts m0.76 first -105.94,-21.54
 RESULT 2H in
+
+NOTE (WORKER-5): NO VERDICT for c7f0187a23 and 906746f11d (all 6 probes): each p_ file is 'STALE CORE' from tools/_core_fresh.js:26. run.sh runs 'git checkout -q -f $c' after its build, which puts the committed (stale) tools/flight_core.js back; the same happened in deform-dmgint and deform-ccub. The 3 origin/master probes ran (master 00457e2f319d5690143eb84f28a4b85997a1b7a4 has built files that match its sources). Run as sent, not fixed here.

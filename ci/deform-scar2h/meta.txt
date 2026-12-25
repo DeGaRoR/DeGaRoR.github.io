@@ -5,3 +5,4 @@ origin/master (fetched when the job started; used only if run.sh names it): 0045
 start 2026-12-25T20:27:18Z; end 2026-12-25T20:29:45Z; run.sh exit 0
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
+NOTE (WORKER-5): NO VERDICT for c7f0187a23 and 906746f11d (all 6 probes): each p_ file is 'STALE CORE' from tools/_core_fresh.js:26. run.sh runs 'git checkout -q -f $c' after its build, which puts the committed (stale) tools/flight_core.js back; the same happened in deform-dmgint and deform-ccub. The 3 origin/master probes ran (master 00457e2f319d5690143eb84f28a4b85997a1b7a4 has built files that match its sources). Run as sent, not fixed here.
