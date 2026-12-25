@@ -1,1 +1,49 @@
-labw7-1 D: run done, summary by hand
+labw7-1 D DONE: GATE INSTANTREL: FAIL (2 row(s) differ) on a3965f7f41 (claude/labw-7-nocut-long2), WORKER-3 box; exit 1, 759 s; no OOM (dmesg clean)
+
+cmd (in flyDiy, tree checked + built): node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff > D_instantrel.log
+
+GATE INSTANTREL: FAIL (2 row(s) differ)
+
+== seed rows:
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         (experiment D) two long builds run, as the seed row does
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         (experiment D) two long builds run, as the seed row does
+
+== DIFFER rows (headers):
+  wgSpan       previews 4/4 (deformed 0)  objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (26.5 s)
+     SPEC DIFFERS at 6 path(s):
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  DIFFER 44  (noise 5)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (46.7 s)
+
+== the DIFFER + spec block (dc3 wgSpan), word for word:
+     SPEC DIFFERS at 6 path(s):
+     spec.gear.wells.0.span.0: short 0.189  long 0.184
+     spec.gear.wells.0.span.1: short 0.225  long 0.22
+     spec.gear.wells.0.wingL: short 241.123  long 256.932
+     spec.gear.wells.1.span.0: short 0.189  long 0.184
+     spec.gear.wells.1.span.1: short 0.225  long 0.22
+     spec.gear.wells.1.wingL: short 241.123  long 256.932
+
+== every @N line (word for word, as the tool cuts them):
+     @877 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:0:13673.40876:54694.86454:0:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|false|0|true
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:21696:13673.40849:54694.86344:647605102:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|
+     @879 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@114: 853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 480:2640:346.97163:1386.90168:4429165:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@114: 853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 480:2640:346.97162:1386.90167:4429165:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"
+     @880 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@119: .15104,0,0,-2.69141,2.761,2.46528,1 # 41:120:18.12685:71.97179:11666:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@119: .15104,0,0,-2.69141,2.761,2.46528,1 # 41:120:18.12685:71.9718:11666:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}
+     @958 short: Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:61.87733:243.65156:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
+     long:  Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:97.78504:384.96548:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
+     @959 short: Mesh # edVessel_0R_dress_flange # true # 0 # 0,0,1 ..@119: 8,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 192:1152:349.41821:1394.91147:768610:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true
+     long:  Mesh # edVessel_0R_dress_flange # true # 0 # 0,0,1 ..@119: 8,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 192:1152:552.19018:2204.11353:768610:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true
+     @960 short: Mesh # edVessel_0R_dress_straps # true # 0 # 0,0,1 ..@118: 28,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 128:768:232.66529:929.33283:342803:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true|
+     long:  Mesh # edVessel_0R_dress_straps # true # 0 # 0,0,1 ..@118: 28,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 128:768:367.7657:1467.90515:342803:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true|
+
+== meta:
+12:21:13 tree /workspace/wt-weld-g1 HEAD a3965f7f41e356e024f13995e3ed46871c178071 (git rev-parse HEAD)
+12:21:16 build exit 0
+12:21:16 waiting for A_core.log and B_core.log on claude/ci-results-labw7-1
+13:24:15 relaunched 2 (waits also for box.busy); tree HEAD a3965f7f41e356e024f13995e3ed46871c178071
+13:24:15 build kept from 12:21Z (exit 0)
+13:24:15 waiting for A_core.log and B_core.log on claude/ci-results-labw7-1
+13:46:23 A_core.log and B_core.log present, box free: start
+13:59:02 D_instantrel exit 1 759 s (timeout = until 15:30Z, 6217 s)
