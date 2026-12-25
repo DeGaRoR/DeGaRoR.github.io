@@ -6,3 +6,5 @@ line 02 start 18:03:53Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 02 exit 0 18:05:55Z
 line 03 start 18:05:58Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,FRAMECOST
 line 03 exit 0 18:27:01Z
+line 04 start 18:27:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
+line 04 exit 1 18:29:21Z

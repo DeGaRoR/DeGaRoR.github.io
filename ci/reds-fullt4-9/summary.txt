@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (4 of 14 lines done) - PASS 16 / FAIL 0 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (5 of 14 lines done) - PASS 29 / FAIL 1 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
@@ -20,20 +20,21 @@ SPLAT              SKIPPED-BROWSER (google-chrome --headless)
 DMGGLASS           SKIPPED-BROWSER (require('playwright'), chromium.launch)
 WETFX-PAGE         PASS
 FRAMECOST          PASS
-BOOT               not run yet
-STAND              not run yet
-BEACON             not run yet
-SHADOWSKY          not run yet
-WS156              not run yet
-RAIN               not run yet
-ENGINEDIALS        not run yet
-COWL               not run yet
-STOREDRAW          not run yet
-GEAR               not run yet
-PANEL              not run yet
-HANGAR             not run yet
-OBSTFRAME          not run yet
-MEDIA              not run yet
+BOOT               PASS
+STAND              PASS
+BEACON             PASS
+SHADOWSKY          PASS
+WS156              PASS
+RAIN               PASS
+ENGINEDIALS        PASS
+COWL               PASS
+STOREDRAW          PASS
+GEAR               PASS
+PANEL              PASS
+HANGAR             PASS
+OBSTFRAME          PASS
+MEDIA              FAIL   | GATE MEDIA: FAIL
+    FAIL index.html names career_core.1aebdacc.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
 WINGFLEX           not run yet
 UNIFY              SKIPPED-VOID (4b)
 WS109              not run yet
