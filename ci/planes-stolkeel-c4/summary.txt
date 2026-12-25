@@ -1,1 +1,1 @@
-QUEUED planes-stolkeel-c4 (WORKER-10, 20:25:54Z): right after REDS' reds-b3skisel-1 (A0's order), before anything else queued; tree c50cf8d9c pinned (origin's claude/deform-sizing-6 head is c50cf8d9c, not moved).
+RUNNING planes-stolkeel-c4 (WORKER-10, 20:44:31Z): HEAD c50cf8d9c998ff73101b0943d3d9785d5838dff9; build, then step 1 (STOL before)

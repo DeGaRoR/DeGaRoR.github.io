@@ -1,0 +1,4 @@
+planes-stolkeel-c4 (* Planes, on A0's order), WORKER-10, its own container, no helper, node only
+tree claude/deform-sizing-6 pinned at c50cf8d9c998ff73101b0943d3d9785d5838dff9; origin's head at start: c50cf8d9c998ff73101b0943d3d9785d5838dff9 (not moved)
+fresh detached worktree /workspace/wt/stk, HEAD c50cf8d9c998ff73101b0943d3d9785d5838dff9
+start 2026-12-25T20:44:31Z; nproc 4; node v22.24.0
