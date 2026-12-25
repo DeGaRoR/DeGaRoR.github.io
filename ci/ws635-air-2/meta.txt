@@ -4,3 +4,7 @@ cmd as given, in steps, from the worktree's top: cd flyDiy && node tools/build.j
 build exit 0 10:05:03Z
 gates_a exit 1 start 2026-12-25T10:05:03Z end 2026-12-25T10:05:07Z
 gates_b exit 0 start 2026-12-25T10:05:09Z end 2026-12-25T10:24:40Z
+base 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
+base build exit 0
+base: --only=GARAGEFIRST alone --jobs=1 uncapped exit 0 start 2026-12-25T10:24:56Z end 2026-12-25T10:24:56Z
+end 2026-12-25T10:24:58Z; kernel kills 0

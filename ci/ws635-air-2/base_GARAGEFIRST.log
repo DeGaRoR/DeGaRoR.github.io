@@ -1,0 +1,10 @@
+=== GARAGEFIRST ===
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+
+──────── summary ────────
+GARAGEFIRST PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS
