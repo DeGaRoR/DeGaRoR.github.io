@@ -1,4 +1,4 @@
-reds-fullb3-7t: line 7/7 done 18:15:16
+REDS FULL B3 7t DONE: 26 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below)
 so far: 26 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -
 
 job: reds-fullb3-7t (* A0 REDS, A0's assignment)
@@ -7,6 +7,7 @@ git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 list: fullb3s/fullb3-7t.txt from claude/reds-full-jobs 6fb5c4125 (7 lines); README.txt (fullb3/) beside it
 start: 2026-12-25T17:29:27Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+end: 2026-12-25T18:15:19Z
 
 -- one row per gate (its own GATE line; a rerun alone after)
 COOKWAIT         PASS       (line 3) GATE COOKWAIT: PASS
@@ -51,3 +52,5 @@ ENGHEADS
     FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
     FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
 
+
+REDS FULL B3 7t DONE: 26 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b)
