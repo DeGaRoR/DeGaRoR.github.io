@@ -1,0 +1,12 @@
+RERUN ALONE STRIPINC start 2026-12-25T00:49:50Z HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13690 ms; the full repaint 48513 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   454.0 s
+total            454.0 s
+
+BATTERY: PASS
+RERUN STRIPINC exit 0 end 2026-12-25T00:57:24Z

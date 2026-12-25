@@ -1,0 +1,12 @@
+RERUN ALONE HOUSEWORKER start 2026-12-25T01:33:10Z HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+=== HOUSEWORKER ===
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: PASS
+
+──────── summary ────────
+HOUSEWORKER PASS   839.1 s
+total            839.1 s
+
+BATTERY: PASS
+RERUN HOUSEWORKER exit 0 end 2026-12-25T01:47:09Z

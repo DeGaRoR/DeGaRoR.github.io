@@ -1,0 +1,12 @@
+RERUN ALONE COMPSTEPS start 2026-12-25T01:57:41Z HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+=== COMPSTEPS ===
+4. REPORT (node ms): inline, the one task 7669.2 ms | in steps: 572 steps, 8125 ms in all, the longest 255 ms (the roads), 85 over 20 ms, 12 over 50 ms
+   by label (n, sum, longest): the roads 1 / 255 / 255 | a site 153 / 1662 / 243 | a station 6 / 926 / 187 | the shelves 1 / 183 / 183 | the swap 1 / 153 / 153 | plots 186 / 1555 / 56 | a wood 209 / 3283 / 46 | the overlay 1 / 18 / 18 | the renderer (make) 1 / 17 / 17 | the built links 7 / 52 / 15 | the runways 1 / 13 / 13 | the records 1 / 8 / 8 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+COMPSTEPS PASS   438.7 s
+total            438.7 s
+
+BATTERY: PASS
+RERUN COMPSTEPS exit 0 end 2026-12-25T02:04:59Z

@@ -1,0 +1,21 @@
+DONE dsk-b-base OOM retry on 9bc7a13a5 (WORKER-6d): each memory-hit gate re-run ONCE, ALONE, same worktree and build, GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<ID>. The B-base verdicts stay as recorded; these are the solo reruns.
+Why each was picked (from the B-base batch logs; the kernel OOM-killed 7 node processes during batches 11-13):
+  STRIPINC   B-base NO VERDICT, KILLED (signal, no GATE line)  [G12]
+  INSTANT    B-base NO VERDICT, KILLED (signal, no GATE line)  [G13]
+  ROUNDTRIP  B-base FAIL, rows "the page booted and made its five trips (exit null: )" for cub and cessna  [G11]
+  HOUSEWORKER B-base FAIL, row "cold: the child failed (null)" (ran beside ROUNDTRIP in the kill window)  [G11]
+  STRIPWORKER B-base FAIL, "CHILD load ended: exit code null, signal SIGKILL"  [G12]
+  COMPSTEPS  B-base FAIL, row "the inline child: exit null"  [G12]
+
+== solo results (each gate's own GATE line) ==
+STRIPINC     GATE STRIPINC: PASS   | RERUN STRIPINC exit 0 end 2026-12-25T00:57:24Z
+INSTANT      GATE INSTANT: PASS   | RERUN INSTANT exit 0 end 2026-12-25T01:14:11Z
+ROUNDTRIP    GATE ROUNDTRIP: FAIL (1)   | RERUN ROUNDTRIP exit 1 end 2026-12-25T01:33:10Z
+HOUSEWORKER  GATE HOUSEWORKER: PASS   | RERUN HOUSEWORKER exit 0 end 2026-12-25T01:47:09Z
+STRIPWORKER  GATE STRIPWORKER: PASS   | RERUN STRIPWORKER exit 0 end 2026-12-25T01:57:41Z
+COMPSTEPS    GATE COMPSTEPS: PASS   | RERUN COMPSTEPS exit 0 end 2026-12-25T02:04:59Z
+
+ROUNDTRIP still FAIL alone, its row word for word:
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+No OOM kill during the solo reruns (dmesg count stayed at 7).
+Not re-run: JOINPARITY (B-base NO VERDICT = THROW, exit code 1, not a kill).

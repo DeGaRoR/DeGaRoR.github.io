@@ -1,0 +1,12 @@
+RERUN ALONE INSTANT start 2026-12-25T00:57:24Z HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+=== INSTANT ===
+  wall metal: 587 s (boot 300 s; slowest rows wgSpan 15 s, seatH 15 s, rimW 14 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+
+──────── summary ────────
+INSTANT   PASS  1006.7 s
+total           1006.7 s
+
+BATTERY: PASS
+RERUN INSTANT exit 0 end 2026-12-25T01:14:11Z
