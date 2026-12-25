@@ -4,3 +4,4 @@ TUTORFLY exit 0 start 2026-12-25T17:38:14Z end 2026-12-25T18:04:12Z; kills durin
 WINGSMITH exit 0 start 2026-12-25T18:05:02Z end 2026-12-25T18:05:02Z; kills during it 0
 COOKWAIT exit 0 start 2026-12-25T18:05:07Z end 2026-12-25T18:05:07Z; kills during it 0
 TUTORLOCK exit 0 start 2026-12-25T18:05:12Z end 2026-12-25T18:05:22Z; kills during it 0
+FLIGHTSCRIPT exit 0 start 2026-12-25T18:05:27Z end 2026-12-25T18:15:18Z; kills during it 0

@@ -1,0 +1,36 @@
+=== FLIGHTSCRIPT ===
+ok   1 the library holds the home circuit and the standard flights  (altiport, cub_home_taxi, east_point, float_circuit, high_final_cessna, high_final_cub, high_final_rufus, home_circuit, rufus_cabin, rufus_cabin_trees, strip_jumbo)
+  ok   1 altiport: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 cub_home_taxi: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 east_point: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 float_circuit: well formed, its plane list:4 there  (bugReports/cessnaFloatsWOrks.json)
+  ok   1 high_final_cessna: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 high_final_cub: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 high_final_rufus: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 home_circuit: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 rufus_cabin: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 rufus_cabin_trees: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 strip_jumbo: well formed, its plane list:2 there  (builds/jodel_2026-09-20_corrected.json)
+  ok   2 a bad scenario is refused, each fault said  (trees: a list of [x, z, r, h]; step 3 (taxi to the hold): until.phse unknown; step 4 (take-off): a step that waits needs its capS; step 8 (a leg nowhere): a leg needs its to; step 9 (a lift of nothing): a lift needs its by (metres))
+  ok   3 the capped taxi fails its own step with the WHY  (taxi to the hold: the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL | phase TAXI, following the taxi route to the hold)
+  ok   3 no step after it ran, the log ends on it  (3 step lines, end {"step":2,"name":"taxi to the hold","what":"the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL"})
+  ok   4 board  (t 0 > 0 s )
+  ok   4 start-up  (t 0 > 0 s )
+  ok   4 taxi to the hold  (t 0 > 224.7 s TAXI>STOP>HOLD)
+  ok   4 take-off  (t 224.7 > 323.5 s HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF)
+  ok   4 climb to 150 m  (t 323.5 > 359.4 s LIFTOFF>CLIMB)
+  ok   4 the circuit to the final  (t 359.4 > 573.2 s CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL)
+  ok   4 land and stop on HOME  (t 573.2 > 660.6 s FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   4 the home circuit flew every step, stopped on HOME  (660.6 s flown, 561 s wall)
+  ok   5 the JSONL parses, a run line first, an ok end line last  (669 lines)
+  ok   5 a step line per step, each flown one with its solver ms  (board; start-up; taxi to the hold p50 22.76/p99 45.39; take-off p50 22.38/p99 31.78; climb to 150 m p50 7.56/p99 10.61; the circuit to the final p50 4.02/p99 9.33; land and stop on HOME p50 6.02/p99 20.13)
+  ok   5 the landing step flight figures: least air speed, most sink, the touch  ({"iasMin":24.1,"sinkMax":-3.1,"hMax":158.4,"hMin":35.6,"touch":{"t":634.3,"sink":-1.13,"Va":23.5,"pitch":4.3,"ph":"FLARE"}})
+  ok   5 a sample a second, each with its phase, height and speed  (660 samples for 660.6 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+
+──────── summary ────────
+FLIGHTSCRIPT PASS   591.3 s
+total            591.3 s
+
+BATTERY: PASS
