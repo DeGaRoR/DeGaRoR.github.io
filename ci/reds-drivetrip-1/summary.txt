@@ -1,4 +1,4 @@
-reds-drivetrip-1 (WORKER-8, from * A0 REDS, A0's order; as amended twice: the third ref is 3688644b08 (replaces 19cd3d754e), with TRAILER,DRIVETRAFFIC,NAMES,VEHICLE,ZONES also on it; the check file run DIRECTLY, from flyDiy/: node tools/build.js && timeout 2400 node tools/_drive_trip_check.js > dt_<label>.log; each log pushed IN FULL, PERF row included); one worktree, git checkout -f per ref, builds never committed; alone between two reds-fullb3-5b lines; RUNNING
+reds-drivetrip-1 (WORKER-8, from * A0 REDS, A0's order; as amended twice: the third ref is 3688644b08 (replaces 19cd3d754e), with TRAILER,DRIVETRAFFIC,NAMES,VEHICLE,ZONES also on it; the check file run DIRECTLY, from flyDiy/: node tools/build.js && timeout 2400 node tools/_drive_trip_check.js > dt_<label>.log; each log pushed IN FULL, PERF row included); one worktree, git checkout -f per ref, builds never committed; alone between two reds-fullb3-5b lines; DONE
 
 == live: 00457e2f319d5690143eb84f28a4b85997a1b7a4 - rc 0
   GATE DRIVE-TRIP: PASS
@@ -40,3 +40,5 @@ reds-drivetrip-1 (WORKER-8, from * A0 REDS, A0's order; as amended twice: the th
   FAIL rows (word for word):
   TRAILER's PAGE row:
     ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 43 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.4 min; trailer.js, trailer_model.js lazy
+
+REDS DRIVETRIP DONE
