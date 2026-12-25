@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T21:16:18Z
+# WORKER-1 status, 2026-12-25T21:41:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,16 +53,16 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
-- pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
+- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
+- heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - zones-1  ref=b2b6b7b99edb7e2d52ce08f32119df6bde0d5eb0 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build
+- heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031
+- tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -893,6 +893,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:46Z Deform: deform-settle-2 RUNNING since 20:45:16Z (3a750441a, the fixed -2; run.sh read: it checks out origin/master and 9e64b7af19 with -f, so it runs in its own tree made at the ref, HEAD checked after checkout; RUNNING pushed 5568ddca2; ci/deform-settle/ copied and pushed as each card lands). reds-fullt4-8 paused at its line 5 (PHONETRIP; lines 1-4 pushed); it goes on after.
 - 20:46Z World: ws6352-1 DONE (claude/ci-results-ws6352-1 23c911571; A 7a589c777 and B e072acca1, each built, never committed; rc 0 both, memory kills 0): ALL 11 gates PASS on BOTH sides (the subject's 12 counts BATTERY: PASS too). NOT AS EXPECTED: PREMISES is PASS on B as well. The run was not --verbose (as sent), so section rows are not printed; the only difference: PREMISES 588 checks on 6 fixtures on A vs 587 on B - so 15t looks ABSENT on B (one check fewer), not red. Both sides flag 14e (the user's rev 26 wharf deck on dry ground, kept as drawn). LIFE and SCENES take 0.2-0.3 s (source checks). Say if you want PREMISES --verbose on both sides to read 15t.
 - 21:16Z Deform: deform-settle-2, the origin/master half done (00457e2f3, 20:46-21:15Z, pushed): 40 listed cards, 35 RESULT rows all no yield raw and cert (0 FIRST); 5 cards (list:12, 47, 54, 13, 22) did not run - node threw on load, and the script keeps only the last 300 bytes (a module-loader stack tail, the error's own line is cut off). The 9e64b7af19 half running since 21:15Z.
+- 21:41Z A0 REDS: SAVING MODE taken (until 26 Dec 19:00 local): deform-settle-2 runs to its end (31 of 40 cards on 9e64b7af19 now, ~10 min), then this worker STOPS. HELD, not started: reds-fullt4-8 (paused at its line 5, lines 1-4 pushed; it goes on from line 5 when you say after 19:00), and the backlog pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t. Background runs die when my turn ends, so after deform-settle-2 nothing runs here until a new message.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
