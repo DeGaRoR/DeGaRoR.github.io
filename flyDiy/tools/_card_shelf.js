@@ -56,7 +56,7 @@ function shelf(opts) {
   });
   gbox.window = { localStorage: store, requestAnimationFrame: f => f(), addEventListener() {}, removeEventListener() {} };
   if (!o.coreInVm) vm.createContext(gbox);
-  vm.runInContext(SRC, gbox, { filename: 'garage.js' });
+  vm.runInContext(o.src || SRC, gbox, { filename: 'garage.js' });   // (src: a doctored garage.js - GATE CARDESC's selftest)
   let applied = null;
   gbox.garageInit(Object.assign({ defaults: () => JSON.parse(JSON.stringify(C.GEN_DEFAULT)), apply(s) { applied = s; }, resolved: () => null, isGen: () => true, inGarage: () => true }, o.api || {}));
   const G = gbox.window.GARAGE_SPEC;

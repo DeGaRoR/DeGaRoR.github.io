@@ -428,7 +428,7 @@ function plaqueSheet() {
       out.push('<div class="pr' + (r.cls ? ' ' + r.cls : '') + (tip ? ' has' : '') + '"' +
         (tip ? ' data-tip="' + plaqueEsc(tip) + '"' : '') + '>' +
         '<span class="pl">' + plaqueEsc(r.label) + '</span>' +
-        '<b class="pv">' + r.val + (r.bnd ? ' <i>' + plaqueEsc(r.bnd.text) + '</i>' : '') + '</b>' +
+        '<b class="pv">' + plaqueEsc(r.val) + (r.bnd ? ' <i>' + plaqueEsc(r.bnd.text) + '</i>' : '') + '</b>' +
         (bp ? '<div class="pb ' + bp.order + '"><i style="left:' +
               (bp.pos * 100).toFixed(1) + '%"></i></div>' : '') +
         '</div>');
