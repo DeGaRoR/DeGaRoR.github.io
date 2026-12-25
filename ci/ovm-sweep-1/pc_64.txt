@@ -1,5 +1,0 @@
-PATCH CENSUS (../../tmp/render_premises_m64.js, patchTolPx 1): 349 blocks, 4991 chunks, built in 17412 ms
-  triangles by level (every block): 2 m 10642688, 4 m 2765952, 8 m 744128, 16 m 212352; the 2 m level 10642688
-  HOME stand   the patch drawn: 1250672 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 7 / 11 / 311)
-  HOME taxi    the patch drawn: 1288032 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 9 / 11 / 309)
-  w3 stand     the patch drawn: 1432064 triangles (blocks at 2 / 4 / 8 / 16 m: 22 / 11 / 19 / 297)
