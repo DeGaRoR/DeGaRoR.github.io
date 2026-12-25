@@ -36,7 +36,7 @@ LINEUP FAIL | FAIL jolene w17: no drop and no bounce after the first second - 0.
 DMGSCAR FAIL | FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar (+1 more FAIL rows in G6.log)
 RADIALDIV FAIL | FAIL mosquito: FLIGHT airborne inside 300 s (+1 more FAIL rows in G6.log)
 TOUR FAIL [4 shards: FAIL,FAIL,PASS,PASS] | FAIL 5 the user's Cub: the load door's aeroplane flies  (477.4 kg (the game spec's 478.1), 45 L at the start (the file says 45 L)) (+2 more FAIL rows in G6.log)
-HITBOX (not run yet)
+HITBOX PASS
 SIMWORKER-PAGE (not run yet)
 RWYTREES (not run yet)
 ANGLEDLEG (not run yet)
@@ -60,7 +60,7 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 29 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 19 of 60
+totals: PASS 30 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 18 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- ENGINEDIALS: FAIL
