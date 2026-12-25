@@ -1,1 +1,61 @@
-RUNNING since 2026-12-25T20:24:18Z: 6 step line(s) in steps.txt
+DONE deform-dmgint
+4117ae1b5b WS-524 THE PHYSICS MAPS: spec.sizing on the 21 cards, cut on the PHYSI :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:25
+f06b365286 WS-524 GEN_SIZE_V 4: the sizing stamp keys the certificate's own desig :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:29
+9b66214209 FIN-KEEL (WS-448): the fin's keel tab flies where it is drawn, under t :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:32
+e897ad086f WS-524 FIN-KEEL null: a card without a keel keeps its certificate key  :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:35
+62e82484c1 WS-524 FIN-KEEL re-cut: the 13 keel cards' maps (bench take2 on 26ca1e :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:38
+437c381bcc SPECFIX: GEN_FIELDS 'cabin.canopy.x1' clamp [0, 9] -> [0, 14] - the DC :: GATE DMGINTEGRITY: FAIL :: 8 FAIL lines 20:24:42
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_4117ae1b5b.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_437c381bcc.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_62e82484c1.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_9b66214209.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_e897ad086f.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/ci/deform-dmgint/gate_f06b365286.txt
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+GATE DMGINTEGRITY: FAIL
