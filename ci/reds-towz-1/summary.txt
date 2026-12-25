@@ -1,4 +1,4 @@
-RUNNING reds-towz-1 (WORKER-3 box, own worktree, one lane): GATE TOW per ref (3 shards, --jobs=1)
+REDS TOWZ DONE reds-towz-1 (WORKER-3 box, own worktree, one lane): GATE TOW per ref (3 shards, --jobs=1)
 
 == 1 3688644b084513c3ddfe6fc1fedff62f36f48a3c  [build 0, exit 1 813 s]
   GATE TOW: FAIL
