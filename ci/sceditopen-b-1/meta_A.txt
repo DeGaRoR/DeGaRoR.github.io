@@ -1,0 +1,16 @@
+side=A sha=1aa29c7244491fe3aff90d984180658872b1b244
+HEAD check: git rev-parse HEAD = 1aa29c7244491fe3aff90d984180658872b1b244
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+results dir (O) = ci/sceditopen-b-1 of the results worktree
+kills_before: 0
+start_utc: 2026-12-25T03:27:09Z
+cmd: node tools/build.js > $O/A_build.log 2>&1
+  exit: 0
+cmd: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SCENERYED,STRIPINC,UISMOKE,COMMITHYGIENE > $O/A.log 2>&1
+  exit: 0  (2026-12-25T03:36:24Z)
+end_utc: 2026-12-25T03:36:24Z
+kills_after: 0
+worktree removed
+SIDEDONE
