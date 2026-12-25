@@ -1,0 +1,27 @@
+DONE b3-cook-1: 1 file changed (flyDiy/src/core/premises_packs.json: the jolene "cooked" date 2026-12-24 -> 2026-12-25 only; no cooked data moved)
+
+TREE claude/a0-brutus-3 c8461963de (HEAD check OK). Job file read at the claude/a0-hp3-jobs tip 3caa0fb1b3, which names c8461963de.
+
+== cook_stat.txt ==
+ flyDiy/src/core/premises_packs.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+check: no built file and no source .js in the stat (only the premises manifest).
+fleet_spots --cook rewrote src/viewer/fleet_spots_pack.js byte-identical (not in the patch); premises media unchanged (no media file in git status).
+The patch is not empty, but its only change is the cooked date. Note: premises.log has 18 'premises dress site:sNN/i1 Cannot read properties of null (reading '0')' lines (sites s36 s41 s54 s56 s57 s58 s67 s68 s83, once per variant), yet the tool exited 0.
+
+== build: exit 0; last 5 lines ==
+tools/flight_core.js (5362.7 KB), index.html (22070.1 KB), dev.html (156.9 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 9acf5d584e69 (513 named inputs), 4339 ms
+
+== fleet: exit 0; last 5 lines ==
+w24        2 spots aa            refused {"field":0,"runway":45,"solid":0,"route":0,"flat":112,"water":0,"overlap":1,"plot":0}
+    apron:58:135           (-4726.0, -15512.3) ry 0.802  box 8.00 x 2.10 / 7.10
+    apron:70:135           (-4734.3, -15503.6) ry 0.802  box 8.00 x 2.10 / 7.10
+53549 census rows, 0 failing, 7.4 s
+cooked src/viewer/fleet_spots_pack.js: w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2
+
+== premises: exit 0; last 5 lines ==
+  raster fetched by a default page: 776 cells, raw 650.33 MB -> ship 103.91 MB
+  raster fetched by a town page: 800 cells, raw 757.20 MB -> ship 116.86 MB
+  manifest: src/core/premises_packs.json
+
+next: node tools/_premcook_check.js && node tools/_media_check.js

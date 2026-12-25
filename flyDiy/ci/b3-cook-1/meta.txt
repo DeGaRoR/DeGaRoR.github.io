@@ -1,0 +1,16 @@
+TREE sha=c8461963de1e4e06093f90a345a1b003b8f49fd2 (claude/a0-brutus-3)
+HEAD check: rev-parse --short=10 HEAD = c8461963de (expected c8461963de)
+shallow: false
+nproc: 4
+kills_before: 0
+start_utc: 2026-12-25T00:20:15Z
+cmd: node tools/build.js > $O/build.log 2>&1
+build_exit: 0
+cmd: node tools/fleet_spots.js --cook > $O/fleet.log 2>&1
+fleet_exit: 0
+cmd: node tools/premises_cook.js --island jolene > $O/premises.log 2>&1
+premises_exit: 0
+cmd: git add -A -- . ':!dev.html' ':!index.html' ':!lab' ':!sw.js' ':!tools/flight_core.js' ':!version.json' ':!handbook.*.js' ':!career_core.*.js' ':!route_draw.*.js' ':!ci'; git diff --cached --binary > $O/cook.patch; git diff --cached --stat > $O/cook_stat.txt; git reset -q
+end_utc: 2026-12-25T00:32:01Z
+kills_after: 0
+COOKDONE

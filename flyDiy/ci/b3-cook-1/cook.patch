@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/core/premises_packs.json b/flyDiy/src/core/premises_packs.json
+index b99d0024a1..5dc9399370 100644
+--- a/flyDiy/src/core/premises_packs.json
++++ b/flyDiy/src/core/premises_packs.json
+@@ -3,7 +3,7 @@
+   {
+    "id": "jolene",
+    "fixture": "tools/fixtures/island_jolene.json",
+-   "cooked": "2026-12-24",
++   "cooked": "2026-12-25",
+    "variants": [
+     {
+      "name": "default",
