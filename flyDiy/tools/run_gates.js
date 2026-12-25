@@ -711,6 +711,9 @@ const GATES = [
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
+  // (Astra retry-26, A0 25 Dec): the trip's pending-job join - one job per step + key, a failure forgets the key, late results consumed or
+  // dropped (tools/_trip_retry_check.js, the shipped step run on a fake clock)
+  { id: 'TRIPRETRY', file: '_trip_retry_check.js', tier: 'core' },
   { id: 'FETCHQUIET', file: '_fetchquiet_check.js', tier: 'core', wall: 600 },   // WS-566 (23 Dec): the asset door fails a silent request (15 s, the door quiet too), never a slow one; 3 tries, then the failure; the service worker's answers and the phone garage's pilot
   // FLY-TANK (PERF-FLYLOAD, 23 Dec): the flown aeroplane carries its nose tank however slow the machine - the field page
   // shapes it at once under its screen, every snapshot waits for a pending shaping (a stale one is taken again); the

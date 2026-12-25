@@ -69,6 +69,13 @@ async function test(){
     const next=r.trip();assert.equal(r.jobs.length,fails?2:1);
     if(fails)r.jobs[1].resolve();await next;assert.equal(r.keys.worldCompile,'A');
   }
-  console.log('PASS stall + fresh join, rejection retry, supersession, never-ending job, late resolution/rejection');
+  {
+    // (A0 25 Dec) three failures on the same key: remembered as failed - the 4th trip runs nothing; a new key runs again
+    const r=rig();
+    for(let i=0;i<3;i++){const p=r.trip();r.jobs[i].reject(Error('driver'));await assert.rejects(p,/driver/);}
+    assert.equal(r.keys.worldCompile,'A');assert.equal(r.trip(),undefined);assert.equal(r.jobs.length,3);
+    const q=r.trip('B');assert.equal(r.jobs.length,4);r.jobs[3].resolve();await q;assert.equal(r.keys.worldCompile,'B');
+  }
+  console.log('PASS stall + fresh join, rejection retry, supersession, never-ending job, late resolution/rejection, three failures remembered');
 }
 test().catch(e=>{console.error(e);process.exitCode=1});

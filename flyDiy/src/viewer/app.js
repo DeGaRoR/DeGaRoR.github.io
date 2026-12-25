@@ -18734,6 +18734,11 @@
   // The job owns the unbounded work. Each trip owns only its progress UI and
   // stall timer. Remove stalled subscribers even when the driver never answers.
   const tripAttempt = new Map();
+  // (A0 25 Dec, the retry's safety net: a step failing 3 times in a session on the SAME key is remembered as failed - a player whose
+  // driver breaks it is not slowed at every roll-out; a new key, or a success, starts the count again)
+  const tripFails = new Map(), TRIP_FAILS_MAX = 3;
+  function tripFailed(s, key, row) { const f = tripFails.get(s.id); const n = f && f.key === key ? f.n + 1 : 1; tripFails.set(s.id, { key, n });
+    if (n >= TRIP_FAILS_MAX && key !== null) { tripKeys[s.id] = key; if (row) row.gaveUp = n; } }
   function tripRun(s, t) {
     const n = tripNeed(s, t.ran), row = { id: s.id, ran: n.need, key: n.key, why: n.why, was: tripKeys[s.id] };
     t.steps.push(row);
@@ -18755,7 +18760,7 @@
         job.promise = Promise.resolve(s.fn(t));
         const settle = (ok, value) => {
           job.settled = true;
-          if (!ok && current()) { tripAttempt.delete(s.id); delete tripKeys[s.id]; }
+          if (!ok && current()) { tripAttempt.delete(s.id); delete tripKeys[s.id]; tripFailed(s, job.key, row); }
           for (const pair of job.listeners) (ok ? pair.resolve : pair.reject)(value);
           job.listeners.clear();
         };
@@ -18778,7 +18783,8 @@
       if (status === 'ok') {
         // Dynamic non-shader steps can intentionally change their own key.
         try { tripKeys[s.id] = s.wait ? n.key : s.key(); } catch (e) { delete tripKeys[s.id]; }
-      } else delete tripKeys[s.id];
+        tripFails.delete(s.id);
+      } else { delete tripKeys[s.id]; if (status === 'failed') tripFailed(s, n.key, row); }
       row.after = tripKeys[s.id];
       return value;
     };
