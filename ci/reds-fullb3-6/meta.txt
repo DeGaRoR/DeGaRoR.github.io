@@ -1,0 +1,5 @@
+sha: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+list: claude/reds-full-jobs b7b11c3226 fullb3/reds-fullb3-6.txt (14 lines)
+14:49:09 launch (resume after line 0 of 14)
+15:50:10 the box free (relrules-2 P5 done): start
+out: claude/ci-results-reds-fullb3-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
