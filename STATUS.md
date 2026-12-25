@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:11:52Z (UTC)
+- updated: 2026-12-25T08:39:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (deform-skiplough-gates part B FIX, resumed from batch 15 of 18)
-- last progress: 2026-12-25T08:11:52Z gliders-phA3/B3 DONE; dsk-b-fix resumed 08:09Z
+- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
+- last progress: 2026-12-25T08:39:08Z dsk-b-fix: batch 15 done
 
 ## Queue (in order)
 RUNNING then NEXT: the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
