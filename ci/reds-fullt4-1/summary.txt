@@ -1,10 +1,10 @@
 reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 11 lines done; updated 14:50:38Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 11 lines done; updated 14:50:40Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
 line 01 (node tools/build.js   # physics-trial-4 ): exit 0
-line 02 (node -e "const f=require('fs');const a=f): pending
+line 02 (node -e "const f=require('fs');const a=f): exit 0
 TOUR pending (line 03)
 NACLAG pending (line 05)
 DMGHEAL pending (line 05)
