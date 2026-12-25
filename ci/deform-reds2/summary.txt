@@ -1,0 +1,3 @@
+QUEUED deform-reds2 on WORKER-4 since 07:03Z 25 Dec (not running yet)
+WORKER-4 runs one job at a time in its own container: ws632-1 (* World, running, ~07:45Z end), then retire-pair-1 (* Garage, A0's go, arrived first), then this one. Expected start ~09:15Z, ~30-40 min.
+Ref checked: claude/scratch-deform-reds2 = 9b6ff2caa8; run.sh and kg.js read (build + read-only probes at 7 points, writes only ci/deform-reds2/); all 7 points and _energy_base.js present; full clone (not shallow).
