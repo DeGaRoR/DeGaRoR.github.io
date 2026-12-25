@@ -1,1 +1,13 @@
-RUNNING ovm-sweep-1: started 2026-12-25T21:08:27Z on WORKER-7 (own container, no helper)
+ovm-sweep-1 (* World · rocks & ground): tree b fdc349a0d33621bb5a512cf23bc7c5343e8c2422 (want fdc349a0d33621bb5a512cf23bc7c5343e8c2422); 2026-12-25T21:08:30Z; nproc 4
+build rc=0 (never pushed), HEAD after build fdc349a0d33621bb5a512cf23bc7c5343e8c2422
+-- m 64: 1 line(s) set
+== m 64 (default tolpx)  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_m64.js, patchTolPx 1): 349 blocks, 4991 chunks, built in 17412 ms
+  view HOME stand tris 1250672
+  view HOME taxi tris 1288032
+  view w3 stand tris 1432064
+== m 64 --tolpx 6  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_m64.js, patchTolPx 6): 349 blocks, 4991 chunks, built in 19377 ms
+  view HOME stand tris 473632
+  view HOME taxi tris 455696
+  view w3 stand tris 553584
