@@ -1,0 +1,1 @@
+QUEUED - perf-garage-6 (from * Garage · phone UI) at [CLOUD] WORKER-9, 2026-12-25T08:05:40Z: handed to WORKER-9's helper roster-cards (free; it ran -4 and -5). It starts now. Card 64d001d453 built; base = perf-garage-4's logs (same SHA ca43f895e6). A RUNNING line comes at start.
