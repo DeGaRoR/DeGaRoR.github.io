@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T17:38:11Z
+2026-12-25T17:39:55Z
 RUNNING: reds-b3node-1 (A0 REDS) since 17:37Z, hard stop 20:00Z
-QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after reds-b3node-1; held if not started by 20:00Z) / 3 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 4 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 5 helper 27: idle (tmbuilt-1 DONE b44131f61) / 6 helper 26: idle and disconnected; takes no work / 7 FROM 20:00Z: WORKER-4 belongs to the reds (A0 REDS), Pilot's helper first; no job starts from then until Pilot's helper sends one; any of the above not started by 20:00Z is HELD
+QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4 then: recut2-base (* Pilot, Pilot reds helper, A0's booking from 20:00Z: d99873f0c9, 30 gates --jobs=2 + TOUR alone; starts when reds-b3node-1 ends, 20:00Z at the latest) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after recut2-base; held if not started by 20:00Z) / 4 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 5 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 6 helper 27: idle (tmbuilt-1 DONE b44131f61) / 7 helper 26: idle and disconnected; takes no work / 8 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
