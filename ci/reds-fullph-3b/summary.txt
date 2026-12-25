@@ -1,4 +1,4 @@
-RUNNING: 4 of 13 lines done; so far PASS 24 / FAIL 3 / NO VERDICT 1
+RUNNING: 5 of 13 lines done; so far PASS 28 / FAIL 6 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -60,3 +60,13 @@ REALBAND | line 4 | GATE REALBAND: FAIL
     FAIL ls4 moved, its build file changed (7a39b2efe -> de0da4dd9): empty 237.774 -> 259.096; min mass 477.774 -> 499.096; min Vs 76.5164 -> 78.6769; min LD 34.719 -> 49.4985; min cgMAC 29.0637 -> 30.4148; min sm 31.7607 -> 29.9828; typ mass 487.774 -> 509.096; typ Vs 77.3233 -> 79.4612; typ LD 34.719 -> 49.4985; typ cgMAC 27.1892 -> 28.5923; typ sm 33.9853 -> 32.1423; mtow LD 34.719 -> 49.4985; mtow cgMAC 23.5778 -> 27.0069; mtow sm 38.8669 -> 34.2484
     FAIL c172v2 moved, its build file changed (9d37d4caf -> ee1f923c3): empty 716.973 -> 723.689; min mass 841.835 -> 848.534; min cgMAC 27.7199 -> 29.2863; min sm 24.8693 -> 23.3349; typ mass 886.365 -> 893.064; typ cgMAC 28.5437 -> 30.0258; typ sm 24.1555 -> 22.7086; mtow mass 1115.13 -> 1121.85; mtow cgMAC 40.5135 -> 41.6206; mtow sm 14.4033 -> 13.3479
 STICKERFIT | line 4 | GATE STICKERFIT: PASS
+PAGERIG | line 5 | GATE PAGERIG: PASS
+CARDS | line 5 | GATE CARDS: FAIL
+    FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+GARAGERES | line 5 | GATE GARAGERES: PASS
+LAZY | line 5 | GATE LAZY: FAIL (1)
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+TREEHIT | line 5 | GATE TREEHIT: PASS
+CTXRESTORE | line 5 | GATE CTXRESTORE: PASS
+ROCKMAP | line 5 | GATE ROCKMAP: FAIL
+    FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.61 ms (max 5.8), total 2605 ms, instances 66428]
