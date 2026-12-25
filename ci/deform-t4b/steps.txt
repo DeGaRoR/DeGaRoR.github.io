@@ -4,3 +4,7 @@
 == cut race_jojo_2026-12-24 rc 0 15:20:02
 == cut beaver_c-iyuk_2026-12-10 rc 0 15:39:09
 == cut twin_otter_v2_2026-12-24 rc 0 15:40:39
+== cut pc6_drafting_2026-11-11 rc 0 16:03:40
+== into rc 1 16:03:42
+== index rc 0 16:03:42
+== build2 rc 0 16:03:45
