@@ -6,14 +6,14 @@ DMGWALL FAIL | FAIL  metal trunk-2.5: past 1 cm, the median 0.332 % <= 0.1 % (p9
 ROUTE FAIL | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G7.log)
 STRUTOPT FAIL | FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
 DMGFABRIC FAIL | FAIL  cub trunk0: the covering is tied across the parting (0 ties) (+8 more FAIL rows in G9.log)
-MISSIONFEAS (not run yet)
+MISSIONFEAS FAIL | FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED) (+1 more FAIL rows in G10.log)
 DMGSETTLE (not run yet)
 SIZING (not run yet)
 SOFTGROUND (not run yet)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 3 / FAIL 4 / NO VERDICT 0 / SKIPPED 1 / not run yet 5 of 13
+totals: PASS 3 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 / not run yet 4 of 13
 
 == every FAIL / NO VERDICT row, word for word:
 --- DMGWALL: FAIL
@@ -39,6 +39,18 @@ totals: PASS 3 / FAIL 4 / NO VERDICT 0 / SKIPPED 1 / not run yet 5 of 13
       FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7373ed3a8987)
       FAIL  metal t0: damage OFF - the base's bits (6e39377b229c), no tie store
       FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ee09c4b9530f)
+--- MISSIONFEAS: FAIL
+   GATE MISSIONFEAS: FAIL (2)
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      FAIL 3d ...and stops on the stand  (910.2 m)
+
+== MISSIONFEAS: its last 60 lines (of 6), verbatim, from G10.log:
+
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (910.2 m)
+  (356 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
 
 == DMGWALL: its last 60 lines (of 151), verbatim, from G6.log:
   ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)

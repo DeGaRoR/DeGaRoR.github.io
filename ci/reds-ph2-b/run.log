@@ -903,3 +903,19 @@ total             95.7 s
 BATTERY: FAIL — never deliver red.
 
 ##### G9 exit 1 (2026-12-25T09:32:10Z)
+
+##### G10 (2026-12-25T09:32:17Z): cd /workspace/wt-reds-ph2-b && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MISSIONFEAS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (910.2 m)
+  (356 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MISSIONFEAS FAIL   356.6 s
+total            356.6 s
+
+BATTERY: FAIL — never deliver red.
+
+##### G10 exit 1 (2026-12-25T09:38:14Z)
