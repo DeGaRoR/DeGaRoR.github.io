@@ -4,7 +4,10 @@ One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDIC
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
-line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRODYN,WATER,LAKEBED   # FIRST (A0 25 Dec)
+line 02 (rc 0): HYDRODYN WATER LAKEBED
+  HYDRODYN           PASS: GATE HYDRODYN: PASS
+  WATER              PASS: GATE WATER: PASS
+  LAKEBED            PASS: GATE LAKEBED: PASS
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-EDGES,DMGDRIVE,RWYTREES,ALTIPORT,GLIDE,RADIALDIV
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINCH,LABEND,DMGFPS,ROUTE,DMGFLOATTO,LINEUP
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,MOUNT,GE,POSEBACK,SIMWORKER,JOINPARITY
@@ -12,4 +15,4 @@ line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 3 / FAIL 0 / NO VERDICT 0
