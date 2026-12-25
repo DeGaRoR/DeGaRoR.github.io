@@ -1,4 +1,4 @@
-RUNNING regroup-oo-b: batch 1 of 4 since 2026-12-25T11:03:55Z
+RUNNING regroup-oo-b: batch 2 of 4 since 2026-12-25T11:20:03Z
 JOIN (not run yet)
 PILLAR (not run yet)
 JOINPARITY (not run yet)
