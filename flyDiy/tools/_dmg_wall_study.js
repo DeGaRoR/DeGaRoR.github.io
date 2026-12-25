@@ -110,7 +110,7 @@ function run(P, caseId) {
   const [cid, sd] = caseId.split('#'), c = Object.assign({}, CASES[cid], { seed: +(sd || 0) });
   const C = L.core(), G = go(P.k, c), sim = G.sim, n = sim.n;
   const core = P.def.refs.noseFrame[0], hop = SH.simDmgHop0(), D = SV.simViewDmgState(n, P.def.beams.length);
-  if (SB.wallGuard) Object.assign(SB.wallGuard, { frames: 0, part: 0, out: 0 });   // (WALLGUARD: the run's own count - only the riding scheme reaches wallAt)
+  if (SB.wallGuard) Object.assign(SB.wallGuard, { frames: 0, part: 0, out: 0, hist: true, qh: null });   // (WALLGUARD: the run's own count - only the riding scheme reaches wallAt)
   const schemes = (opt('schemes', 'base,g1858,inh')).split(',').map(name => ({ name, recs: null, NF: {}, E: null, inhSt: null, wallKey: null,
     m: { frames: 0, tubeTris: 0, tubeBad: 0, tubeWorst: 0, nonFinite: 0, tnsBy: {}, tornNoStrain: 0, overStretched: 0, leak1cm: 0, leak5cm: 0, leakPiece: 0, leakBy: {}, leak: 0, tested: 0, worstLeak: 0, rigidTris: 0, rigidBad: 0, rigidWorst: 0, bayTorn: 0, removed: 0, torn: 0, cut: 0, followed: 0 } }));
   const X = (R) => ({ Mi: [1, 0, 0, 0, 1, 0, 0, 0, 1], B: [1, 0, 0, 0, 1, 0, 0, 0, 1], cg: [0, 0, 0], o: [0, 0, 0], w: R.w, n: null, nB: null });
@@ -280,7 +280,7 @@ function run(P, caseId) {
       if (R.dead) for (let t = 0; t < R.nt; t++) if (R.dead[t] === 2) { const ix = R.idx0;
         let h = false; for (let q = 0; q < 3 && !h; q++) { const v = ix[t*3+q]; for (let k = 0; k < R.K; k++) if (R.ww[v * R.K + k] > 0.05 && hotEnd[R.wi[v * R.K + k]]) { h = true; break; } }
         if (!h && g.cv[ix[t*3]] === SB.INH.cover) m.bayTorn++; } });
-    out.schemes[sc.name] = Object.assign({}, m, { guard: SB.wallGuard && sc.name === 'inh' ? Object.assign({}, SB.wallGuard) : null, sheet: sheetOf(sc), leakShare: m.tested ? +(m.leak / m.tested).toFixed(5) : 0, worstLeak: +m.worstLeak.toFixed(4), rigidWorst: +m.rigidWorst.toFixed(4), inh: sc.inhSt });
+    out.schemes[sc.name] = Object.assign({}, m, { guard: SB.wallGuard && sc.name === 'inh' ? Object.assign({}, SB.wallGuard, { qh: SB.wallGuard.qh ? SB.wallGuard.qh.slice() : null }) : null, sheet: sheetOf(sc), leakShare: m.tested ? +(m.leak / m.tested).toFixed(5) : 0, worstLeak: +m.worstLeak.toFixed(4), rigidWorst: +m.rigidWorst.toFixed(4), inh: sc.inhSt });
   }
   return out;
 }

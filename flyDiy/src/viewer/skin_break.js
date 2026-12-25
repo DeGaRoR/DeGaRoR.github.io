@@ -811,18 +811,21 @@
   // an intact aeroplane is not touched. The GPU's riding packs the three covering places' texels (skin_gpu.js layout) and
   // poses them in the same pass (RIDE_VS ride(), rideMirror line for line). OPT.wallRide false: the old riding (the A/B)
   const WALL_AREA = 1e-12;    // m^2 (|edge x edge|): a live covering triangle with less has no plane - the place rides as before
-  // WALLGUARD (Deform 25 Dec): a SLIVER frame. Near a degenerate triangle the cross product loses ~1/sine of its digits and
-  // the edge frame turns on a position's rounding over the triangle's height: float32 (the GPU) and float64 (the CPU) part
-  // by mm (wallride-u1: 1.97 mm, the row allows 0.1). The place leaves its covering for its old riding over a RAMP of the
-  // frame's sine (|u x v| / |u||v|) and of its height over the first edge (|u x v| / |u|): weight 1 above both tops, 0
-  // under either foot, linear between - so the two paths, the same test on both sides, part by no more than the ramp's
-  // slope times a rounding at a threshold. The same weight in wallPrep (at rest: a wall place only on a full-weight frame),
-  // wallAt (the CPU), rideMirror and RIDE_VS (skin_gpu.js WALL_SIN_GL / WALL_H_GL - the same numbers as text)
-  const WALL_SIN = [0.05, 0.10], WALL_H = [1e-3, 2e-3];   // sine, m
-  const wallW = (nl, ul, vl) => { if (!(nl > WALL_AREA) || !(ul > 0) || !(vl > 0)) return 0;
-    const a = Math.min(1, Math.max(0, (nl / (ul * vl) - WALL_SIN[0]) / (WALL_SIN[1] - WALL_SIN[0]))), b = Math.min(1, Math.max(0, (nl / ul - WALL_H[0]) / (WALL_H[1] - WALL_H[0])));
-    return a * b; };
-  const wallGuard = { frames: 0, part: 0, out: 0 };   // (per wallAt call: a place on a ramp, a place off its covering by the guard)
+  // WALLGUARD (Deform 25 Dec): a SLIVER frame. A barycentric ride's rounding moves the place by ~eps |offset| / h_min (the
+  // triangle's least height: twice its area over its longest edge) - near a degenerate triangle float32 (the GPU) and
+  // float64 (the CPU) part by mm (wallride-u1: 1.97 mm on a rest sliver, sine 0.00028, h_min 0.02 mm under a 9 mm offset;
+  // 1.23 mm on a bay crushed to h 1.7 mm under 128 mm). The place leaves its covering for its old riding over a RAMP of the
+  // conditioning q = h_min / max(|offset|, WALL_OFF0): weight 1 above the top, 0 under the foot, linear between - the two
+  // paths, the same test on both sides, part by no more than the ramp's slope times a rounding at a threshold. (wallguard-p1:
+  // the first cut, a ramp of the SINE 0.05-0.10 and the height over the first edge, guarded ~10 % of a crushed door's
+  // place-frames and gave back its leak - honest crushed bays are thick against their offset; the sine was a proxy.) The same
+  // weight in wallPrep (at rest: a wall place only on a full-weight frame), wallAt (the CPU), rideMirror and RIDE_VS
+  // (skin_gpu.js WALL_Q_GL / WALL_OFF0_GL - the same numbers as text)
+  const WALL_Q = [0.02, 0.04], WALL_OFF0 = 1e-3;          // h_min / |offset|, m
+  const wallW = (nl, lm, ol) => { if (!(nl > WALL_AREA) || !(lm > 0)) return 0;
+    return Math.min(1, Math.max(0, (nl / lm / Math.max(ol, WALL_OFF0) - WALL_Q[0]) / (WALL_Q[1] - WALL_Q[0]))); };
+  const wallGuard = { frames: 0, part: 0, out: 0, hist: false, qh: null };   // (per wallAt call: a place on a ramp, a place off its covering by the guard; hist: q's histogram, 0.25 dex from 1e-4 - the study's)
+  const wallQh = q => { const H = wallGuard.qh || (wallGuard.qh = new Array(22).fill(0)); H[Math.max(0, Math.min(21, Math.floor((Math.log10(Math.max(q, 1e-9)) + 4) * 4) + 1))]++; };
   // the rest side, once a binding: R.wtri the three covering PLACES (welded firsts) a wall place rides (-1: none), R.wre its
   // rest offset off its foot in the covering triangle's rest frame (along the first edge, the normal, normal x edge)
   function wallPrep(R) {
@@ -835,10 +838,12 @@
       const a = u[0] * 3, b = u[1] * 3, c = u[2] * 3;
       const ux = B[b] - B[a], uy = B[b + 1] - B[a + 1], uz = B[b + 2] - B[a + 2], wx = B[c] - B[a], wy = B[c + 1] - B[a + 1], wz = B[c + 2] - B[a + 2];
       let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
-      if (!(wallW(nl, ul, Math.hypot(wx, wy, wz)) >= 1)) continue;   // (WALLGUARD: a sliver at rest never binds)
+      if (!(nl > WALL_AREA) || !(ul > 0)) continue;
       nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
       const b0 = ob[v * 3], b1 = ob[v * 3 + 1], b2 = ob[v * 3 + 2];
       const dx = P[v * 3] - (b0 * B[a] + b1 * B[b] + b2 * B[c]), dy = P[v * 3 + 1] - (b0 * B[a + 1] + b1 * B[b + 1] + b2 * B[c + 1]), dz = P[v * 3 + 2] - (b0 * B[a + 2] + b1 * B[b + 2] + b2 * B[c + 2]);
+      const lm = Math.max(ul, Math.hypot(wx, wy, wz), Math.hypot(wx - ux, wy - uy, wz - uz));
+      if (!(wallW(nl, lm, Math.hypot(dx, dy, dz)) >= 1)) continue;   // (WALLGUARD: a sliver at rest never binds)
       e[v * 3] = dx * e1x + dy * e1y + dz * e1z; e[v * 3 + 1] = dx * nx + dy * ny + dz * nz; e[v * 3 + 2] = dx * e2x + dy * e2y + dz * e2z;
       tri[v * 3] = u[0]; tri[v * 3 + 1] = u[1]; tri[v * 3 + 2] = u[2];
     }
@@ -855,7 +860,9 @@
       _wp[q * 3] = p[0] + h * down[0]; _wp[q * 3 + 1] = p[1] + h * down[1]; _wp[q * 3 + 2] = p[2] + h * down[2]; }
     const ux = _wp[3] - _wp[0], uy = _wp[4] - _wp[1], uz = _wp[5] - _wp[2], wx = _wp[6] - _wp[0], wy = _wp[7] - _wp[1], wz = _wp[8] - _wp[2];
     let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
-    const sw = wallW(nl, ul, Math.hypot(wx, wy, wz)); wallGuard.frames++;
+    const ol = Math.hypot(R.wre[o], R.wre[o + 1], R.wre[o + 2]), lm = Math.max(ul, Math.hypot(wx, wy, wz), Math.hypot(wx - ux, wy - uy, wz - uz));
+    const sw = wallW(nl, lm, ol); wallGuard.frames++;
+    if (wallGuard.hist && nl > WALL_AREA && lm > 0) wallQh(nl / lm / Math.max(ol, WALL_OFF0));
     if (!(sw > 0)) { wallGuard.out++; return null; }
     if (sw < 1) wallGuard.part++;
     nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
@@ -1077,11 +1084,10 @@
     return [F(F(x + F(q[3] * tx)) + F(F(q[1] * tz) - F(q[2] * ty))), F(F(y + F(q[3] * ty)) + F(F(q[2] * tx) - F(q[0] * tz))), F(F(z + F(q[3] * tz)) + F(F(q[0] * ty) - F(q[1] * tx)))];
   }
   const _rq = [0, 0, 0, 0], _rqc = [0, 0, 0, 0];
-  function wallWF(nl, ul, vl, F) {                      // (WALLGUARD in the shader's arithmetic: RIDE_VS wallW)
-    if (!(nl > WALL_AREA) || !(ul > 0) || !(vl > 0)) return 0;
-    const sn = F(nl / F(ul * vl)), h = F(nl / ul);
-    const a = Math.min(1, Math.max(0, F(F(sn - WALL_SIN[0]) / F(WALL_SIN[1] - WALL_SIN[0])))), b = Math.min(1, Math.max(0, F(F(h - WALL_H[0]) / F(WALL_H[1] - WALL_H[0]))));
-    return F(a * b);
+  function wallWF(nl, lm, ol, F) {                      // (WALLGUARD in the shader's arithmetic: RIDE_VS)
+    if (!(nl > WALL_AREA) || !(lm > 0)) return 0;
+    const q = F(F(nl / lm) / Math.max(ol, F(WALL_OFF0)));
+    return Math.min(1, Math.max(0, F(F(q - F(WALL_Q[0])) / F(F(WALL_Q[1]) - F(WALL_Q[0])))));
   }
   function rideMirror(TX, ND, p, n0x, n0y, n0z, U, P, N, o3, F) {
     F = F || ID;
@@ -1094,7 +1100,8 @@
       const u = [F(b[0] - a[0]), F(b[1] - a[1]), F(b[2] - a[2])], v = [F(c[0] - a[0]), F(c[1] - a[1]), F(c[2] - a[2])];
       const cr = (x, y) => [F(F(x[1] * y[2]) - F(x[2] * y[1])), F(F(x[2] * y[0]) - F(x[0] * y[2])), F(F(x[0] * y[1]) - F(x[1] * y[0]))];
       const n = cr(u, v), nl = F(Math.hypot(n[0], n[1], n[2])), ul = F(Math.hypot(u[0], u[1], u[2])), vl = F(Math.hypot(v[0], v[1], v[2]));
-      const sw = wallWF(nl, ul, vl, F);                  // (WALLGUARD: RIDE_VS's wallW, line for line)
+      const wl = F(Math.hypot(F(v[0] - u[0]), F(v[1] - u[1]), F(v[2] - u[2]))), lm = Math.max(ul, Math.max(vl, wl));
+      const sw = ul > 0 ? wallWF(nl, lm, F(Math.hypot(Dd[t + 1], Dd[t + 2], Dd[t + 3])), F) : 0;   // (WALLGUARD: RIDE_VS's, line for line)
       if (sw > 0) {
         const nn = [F(n[0] / nl), F(n[1] / nl), F(n[2] / nl)], e1 = [F(u[0] / ul), F(u[1] / ul), F(u[2] / ul)], e2 = cr(nn, e1);
         const b0 = C[t + 3], b1 = Dd[t], b2 = F(F(1 - b0) - b1), ea = Dd[t + 1], en = Dd[t + 2], ec = Dd[t + 3];
@@ -1773,7 +1780,7 @@
     return out;
   }
   const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
-                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, wallPrep, wallAt, wallOf, packWall, WALL_AREA, WALL_SIN, WALL_H, wallW, wallWF, wallGuard, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
+                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, wallPrep, wallAt, wallOf, packWall, WALL_AREA, WALL_Q, WALL_OFF0, wallW, wallWF, wallGuard, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_BREAK = API;
 })();

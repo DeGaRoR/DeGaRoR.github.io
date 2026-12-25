@@ -27,7 +27,7 @@
   const PW_W = 2048;                                     // = skin_break.js GPU_W: the place textures' width
   const TXK = ['PA', 'PW0', 'PW1', 'PI0', 'PI1', 'PC', 'PD'];   // the place textures (skin_break.js placeArrays), units 1-7 (PC / PD: DMGWALL-RIDE)
   const WALL_AREA_GL = '1e-12';                        // = skin_break.js WALL_AREA (GLSL text)
-  const WALL_SIN_GL = ['0.05', '0.10'], WALL_H_GL = ['0.001', '0.002'];   // = skin_break.js WALL_SIN / WALL_H (WALLGUARD: the sliver ramp)
+  const WALL_Q_GL = ['0.02', '0.04'], WALL_OFF0_GL = '0.001';   // = skin_break.js WALL_Q / WALL_OFF0 (WALLGUARD: the sliver ramp)
   const SB_placeArrays = rows => { const n = rows * PW_W * 4, o = {}; for (const k of TXK) o[k] = new Float32Array(n); return o; };
 
   // THE RIDING, per vertex: skin_break.js rideMirror is this, line for line. aPl: the vertex's place (texel aPl % 2048,
@@ -79,11 +79,10 @@
     '  if (WC.x > 0.5) {',
     '    vec4 WD = texelFetch(uPD, c, 0);',
     '    vec3 ta = ride(uint(WC.x + 0.5) - 1u), tb = ride(uint(WC.y + 0.5) - 1u), tc = ride(uint(WC.z + 0.5) - 1u);',
-    '    vec3 u = tb - ta, v = tc - ta, nw = cross(u, v); float nl = length(nw), ul = length(u), vl = length(v);',
-    // (WALLGUARD: skin_break.js wallWF - a sliver frame mixes back to the old riding over the ramp of its sine and height)
+    '    vec3 u = tb - ta, v = tc - ta, nw = cross(u, v); float nl = length(nw), ul = length(u), lm = max(ul, max(length(v), length(v - u)));',
+    // (WALLGUARD: skin_break.js wallWF - a sliver frame mixes back to the old riding over the ramp of h_min / |offset|)
     '    float sw = 0.0;',
-    '    if (nl > ' + WALL_AREA_GL + ' && ul > 0.0 && vl > 0.0) sw = clamp((nl / (ul * vl) - ' + WALL_SIN_GL[0] + ') / (' + WALL_SIN_GL[1] + ' - ' + WALL_SIN_GL[0] + '), 0.0, 1.0)',
-    '      * clamp((nl / ul - ' + WALL_H_GL[0] + ') / (' + WALL_H_GL[1] + ' - ' + WALL_H_GL[0] + '), 0.0, 1.0);',
+    '    if (nl > ' + WALL_AREA_GL + ' && ul > 0.0 && lm > 0.0) sw = clamp(((nl / lm) / max(length(WD.yzw), ' + WALL_OFF0_GL + ') - ' + WALL_Q_GL[0] + ') / (' + WALL_Q_GL[1] + ' - ' + WALL_Q_GL[0] + '), 0.0, 1.0);',
     '    if (sw > 0.0) { vec3 nn = nw / nl, e1 = u / ul, e2 = cross(nn, e1);',
     '      vec3 pw = ((WC.w * ta + WD.x * tb) + (1.0 - WC.w - WD.x) * tc) + ((WD.y * e1 + WD.z * nn) + WD.w * e2);',
     '      p = mix(p, pw, sw); }',
