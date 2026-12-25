@@ -403,10 +403,13 @@
       // REGROUP (the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): the plane's
       // baked fiche's figures (fiche_bake.js figuresOf: the Market's price by its own rule, the Performance page's top speed,
       // the bench's range), in the fiche's units; a plane with no figures on its fiche is "not flown yet" (its price "not priced yet") - nothing computed here
+      // FIGURES-1 (25 Dec): a figure the bench WROTE as null is one the core cannot give (a sailplane has no top speed and no range
+      // under power) - said as such, never "not flown yet", which stays for a fiche the figures never reached
       const s2 = (d && d.specs) || {}, nf = 'not flown yet';
+      const none = k => (k in s2 && s2[k] == null ? (/^none/.test(String(s2.engine || '')) ? 'none (a glider)' : 'none given by the bench') : null);
       rows.push(['Price', d && d.price != null ? money(d.price) : 'not priced yet']);
-      rows.push(['Max speed', s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf]);
-      rows.push(['Range', s2.rangeKm != null ? Math.round(s2.rangeKm) + ' km' : nf]);
+      rows.push(['Max speed', none('Vmax') || (s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf)]);
+      rows.push(['Range', none('rangeKm') || (s2.rangeKm != null ? Math.round(s2.rangeKm) + ' km' : nf)]);
     }
     h += '<dl class="flFacts">' + rows.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>';
     h += '<div class="flPeekActs" data-k="' + esc(t.k) + '">' + ficheBtn(t, 'Open fiche') +

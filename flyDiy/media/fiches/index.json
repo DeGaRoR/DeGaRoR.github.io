@@ -29,7 +29,10 @@
      "TORun": 153,
      "engine": "Continental A-65",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 39.404,
+     "rangeKm": 374.5,
+     "cost": 44446
     },
     "sea": false,
     "heroProp": "disc",
@@ -253,7 +256,8 @@
       5.488
      ],
      "v": 1
-    }
+    },
+    "price": 51100
    },
    "pics": {
     "hero": "design_cub/hero.webp",
@@ -292,7 +296,10 @@
      "TORun": 205,
      "engine": "Continental A-65",
      "propD": 1.83,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 44.106,
+     "rangeKm": 466.6,
+     "cost": 46039
     },
     "sea": false,
     "heroProp": "disc",
@@ -516,7 +523,8 @@
       4.346
      ],
      "v": 1
-    }
+    },
+    "price": 52900
    },
    "pics": {
     "hero": "design_jodel/hero.webp",
@@ -556,7 +564,10 @@
      "engine": "Rotax 916 iS",
      "propD": 1.91,
      "propBlades": 3,
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 52.169,
+     "rangeKm": 570.4,
+     "cost": 134500
     },
     "sea": true,
     "heroProp": "disc",
@@ -777,7 +788,8 @@
      "t": 23.4,
      "V": 26.2,
      "dist": 305
-    }
+    },
+    "price": 154700
    },
    "pics": {
     "hero": "cand_Twin_busher_floats_4b.json/hero.webp",
@@ -816,7 +828,10 @@
      "TORun": 77,
      "engine": "Rotax 912 UL",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 42.608,
+     "rangeKm": 113.2,
+     "cost": 47475
     },
     "sea": false,
     "heroProp": "disc",
@@ -1024,7 +1039,8 @@
       5.207
      ],
      "v": 1
-    }
+    },
+    "price": 54600
    },
    "pics": {
     "hero": "list_7/hero.webp",
@@ -1063,7 +1079,10 @@
      "TORun": 109,
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.73,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 41.816,
+     "rangeKm": 204,
+     "cost": 25693
     },
     "sea": false,
     "heroProp": "disc",
@@ -1279,7 +1298,8 @@
       5.192
      ],
      "v": 1
-    }
+    },
+    "price": 29500
    },
    "pics": {
     "hero": "stock_chinook/hero.webp",
@@ -1318,7 +1338,10 @@
      "TORun": 52,
      "engine": "Rotax 915 iS",
      "propD": 1.8,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 48.073,
+     "rangeKm": 92.7,
+     "cost": 93077
     },
     "sea": false,
     "heroProp": "disc",
@@ -1550,7 +1573,8 @@
       5.488
      ],
      "v": 1
-    }
+    },
+    "price": 107000
    },
    "pics": {
     "hero": "cand_stol_cub_showcase.json/hero.webp",
@@ -1590,7 +1614,10 @@
      "engine": "Lycoming O-320-E2D",
      "propD": 1.91,
      "propBlades": 2,
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 48.615,
+     "rangeKm": 601.3,
+     "cost": 142273
     },
     "sea": true,
     "heroProp": "disc",
@@ -1819,7 +1846,8 @@
       5.363
      ],
      "v": 1
-    }
+    },
+    "price": 163600
    },
    "pics": {
     "hero": "list_25/hero.webp",
@@ -1858,7 +1886,10 @@
      "TORun": 164,
      "engine": "Continental A-65",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 39.404,
+     "rangeKm": 374.5,
+     "cost": 44446
     },
     "sea": false,
     "heroProp": "disc",
@@ -2082,7 +2113,8 @@
       5.488
      ],
      "v": 1
-    }
+    },
+    "price": 51100
    },
    "pics": {
     "hero": "list_26/hero.webp",
@@ -2122,7 +2154,10 @@
      "TORun": 289,
      "engine": "Continental W-670-6A",
      "propD": 2.5,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 51.695,
+     "rangeKm": 559.6,
+     "cost": 121781
     },
     "sea": false,
     "heroProp": "disc",
@@ -2346,7 +2381,8 @@
       6.273
      ],
      "v": 1
-    }
+    },
+    "price": 140000
    },
    "pics": {
     "hero": "cand_stearman_2026-10.json/hero.webp",
@@ -2385,7 +2421,10 @@
      "TORun": 227,
      "engine": "DH Gipsy Major 1",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 49.22,
+     "rangeKm": 456.9,
+     "cost": 87263
     },
     "sea": false,
     "heroProp": "disc",
@@ -2609,7 +2648,8 @@
       5.654
      ],
      "v": 1
-    }
+    },
+    "price": 100400
    },
    "pics": {
     "hero": "cand_tigermoth_2026-10.json/hero.webp",
@@ -2648,7 +2688,10 @@
      "TORun": 193,
      "engine": "Clerget 9B",
      "propD": 2.59,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 50.279,
+     "rangeKm": 547.7,
+     "cost": 71598
     },
     "sea": false,
     "heroProp": "disc",
@@ -2872,7 +2915,8 @@
       4.621
      ],
      "v": 1
-    }
+    },
+    "price": 82300
    },
    "pics": {
     "hero": "cand_camel_2026-10.json/hero.webp",
@@ -2911,7 +2955,10 @@
      "TORun": 437,
      "engine": "P&W R-1830 Twin Wasp",
      "propD": 3,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 90.265,
+     "rangeKm": 4405,
+     "cost": 772622
     },
     "sea": false,
     "heroProp": "disc",
@@ -3143,7 +3190,8 @@
       17.176
      ],
      "v": 1
-    }
+    },
+    "price": 888500
    },
    "pics": {
     "hero": "cand_dc3_2026-10.json/hero.webp",
@@ -3183,7 +3231,10 @@
      "engine": "Rotax 912 iS",
      "propD": 1.6,
      "propBlades": 3,
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 54.764,
+     "rangeKm": 560.9,
+     "cost": 87285
     },
     "sea": true,
     "heroProp": "disc",
@@ -3412,7 +3463,8 @@
       5.142
      ],
      "v": 1
-    }
+    },
+    "price": 100400
    },
    "pics": {
     "hero": "list_41/hero.webp",
@@ -3451,7 +3503,10 @@
      "TORun": 79,
      "engine": "custom Flat (boxer) 4-cyl 5.6 L",
      "propD": 2.03,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 53.902,
+     "rangeKm": 336.1,
+     "cost": 92243
     },
     "sea": false,
     "heroProp": "disc",
@@ -3683,7 +3738,8 @@
       5.488
      ],
      "v": 1
-    }
+    },
+    "price": 106100
    },
    "pics": {
     "hero": "list_47/hero.webp",
@@ -3722,7 +3778,10 @@
      "TORun": 407,
      "engine": "custom Flat (boxer) 4-cyl 5.9 L",
      "propD": 1.905,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 64.301,
+     "rangeKm": 1233.4,
+     "cost": 121824
     },
     "sea": false,
     "heroProp": "disc",
@@ -3946,7 +4005,8 @@
       6.353
      ],
      "v": 1
-    }
+    },
+    "price": 140100
    },
    "pics": {
     "hero": "list_50/hero.webp",
@@ -3986,7 +4046,10 @@
      "engine": "Lycoming O-540-B2C5",
      "propD": 2.06,
      "propBlades": 2,
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 63.327,
+     "rangeKm": 97.8,
+     "cost": 164569
     },
     "sea": true,
     "heroProp": "disc",
@@ -4215,7 +4278,8 @@
      "t": 23.7,
      "V": 28.4,
      "dist": 350
-    }
+    },
+    "price": 189300
    },
    "pics": {
     "hero": "design_c172f/hero.webp",
@@ -4254,7 +4318,10 @@
      "TORun": 147,
      "engine": "Lycoming O-540-B2C5",
      "propD": 2.06,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 69.137,
+     "rangeKm": 90.5,
+     "cost": 137849
     },
     "sea": false,
     "heroProp": "disc",
@@ -4478,7 +4545,8 @@
       6.245
      ],
      "v": 1
-    }
+    },
+    "price": 158500
    },
    "pics": {
     "hero": "list_40/hero.webp",
@@ -4517,7 +4585,10 @@
      "TORun": 197,
      "engine": "Continental O-200-A",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 44.622,
+     "rangeKm": 746.3,
+     "cost": 86447
     },
     "sea": false,
     "heroProp": "disc",
@@ -4741,7 +4812,8 @@
       4.413
      ],
      "v": 1
-    }
+    },
+    "price": 99400
    },
    "pics": {
     "hero": "cand_ugly_bi.json/hero.webp",
@@ -4780,7 +4852,10 @@
      "TORun": 68,
      "engine": "Vedeneyev M-14P",
      "propD": 2.34,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 86.263,
+     "rangeKm": 299.5,
+     "cost": 113244
     },
     "sea": false,
     "heroProp": "disc",
@@ -5004,7 +5079,8 @@
       5.035
      ],
      "v": 1
-    }
+    },
+    "price": 130200
    },
    "pics": {
     "hero": "cand_mosquito.json/hero.webp",
@@ -5043,7 +5119,10 @@
      "TORun": 115,
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.59,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 46.729,
+     "rangeKm": 112,
+     "cost": 37001
     },
     "sea": false,
     "heroProp": "disc",
@@ -5267,7 +5346,8 @@
       5.46
      ],
      "v": 1
-    }
+    },
+    "price": 42600
    },
    "pics": {
     "hero": "cand_build_v8_pusher_2026-09-11.json/hero.webp",
@@ -5306,7 +5386,10 @@
      "TORun": 150,
      "engine": "Pipistrel E-811 (certified)",
      "propD": 1.62,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 46.921,
+     "rangeKm": 6.4,
+     "cost": 57657
     },
     "sea": false,
     "heroProp": "disc",
@@ -5506,7 +5589,8 @@
       4.958
      ],
      "v": 1
-    }
+    },
+    "price": 66300
    },
    "pics": {
     "hero": "cand_flydiy-build_4_.json/hero.webp",
@@ -5545,7 +5629,10 @@
      "TORun": 117,
      "engine": "Lycoming IO-360-L2A",
      "propD": 1.69,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 71.11,
+     "rangeKm": 100.6,
+     "cost": 95677
     },
     "sea": false,
     "heroProp": "disc",
@@ -5769,7 +5856,8 @@
       4.659
      ],
      "v": 1
-    }
+    },
+    "price": 110000
    },
    "pics": {
     "hero": "cand_B-ITES.json/hero.webp",
@@ -5809,7 +5897,10 @@
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.91,
      "propBlades": 2,
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 47.584,
+     "rangeKm": 46.4,
+     "cost": 75865
     },
     "sea": true,
     "heroProp": "disc",
@@ -6030,7 +6121,8 @@
       5.207
      ],
      "v": 1
-    }
+    },
+    "price": 87200
    },
    "pics": {
     "hero": "design_twinf/hero.webp",
@@ -6324,7 +6416,10 @@
      "TORun": 73,
      "engine": "custom Inline 1-cyl 0.3 L",
      "propD": 1.6,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 25.445,
+     "rangeKm": 109.3,
+     "cost": 27111
     },
     "sea": false,
     "heroProp": "disc",
@@ -6532,7 +6627,8 @@
       4.437
      ],
      "v": 1
-    }
+    },
+    "price": 31200
    },
    "pics": {
     "hero": "list_53/hero.webp",
@@ -6571,7 +6667,10 @@
      "TORun": 68,
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.73,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 31.121,
+     "rangeKm": 152.5,
+     "cost": 32102
     },
     "sea": false,
     "heroProp": "disc",
@@ -6779,7 +6878,8 @@
       4.437
      ],
      "v": 1
-    }
+    },
+    "price": 36900
    },
    "pics": {
     "hero": "list_54/hero.webp",
@@ -6819,7 +6919,10 @@
      "engine": "Pipistrel E-811 (certified)",
      "propD": 1.62,
      "propBlades": 3,
-     "landing": "without its flap (the flap will not trim)"
+     "landing": "without its flap (the flap will not trim)",
+     "Vmax": 53.966,
+     "rangeKm": 85.3,
+     "cost": 97356
     },
     "sea": false,
     "heroProp": "disc",
@@ -7035,7 +7138,8 @@
       4.95
      ],
      "v": 1
-    }
+    },
+    "price": 112000
    },
    "pics": {
     "hero": "list_61/hero.webp",
@@ -7331,7 +7435,10 @@
      "engine": "e-PPG 12 kW direct drive",
      "propD": 0.95,
      "propBlades": 2,
-     "landing": "without its flap (the flap will not trim)"
+     "landing": "without its flap (the flap will not trim)",
+     "Vmax": 34.364,
+     "rangeKm": 20.1,
+     "cost": 17521
     },
     "sea": false,
     "heroProp": "disc",
@@ -7523,7 +7630,8 @@
       5.785
      ],
      "v": 1
-    }
+    },
+    "price": 20100
    },
    "pics": {
     "hero": "list_85/hero.webp",
@@ -7563,7 +7671,10 @@
      "engine": "P&W PT6A-27",
      "propD": 2.54,
      "propBlades": 3,
-     "landing": "65 % flap (more will not trim)"
+     "landing": "65 % flap (more will not trim)",
+     "Vmax": 79.628,
+     "rangeKm": 772,
+     "cost": 551868
     },
     "sea": false,
     "heroProp": "disc",
@@ -7787,7 +7898,8 @@
       7.491
      ],
      "v": 1
-    }
+    },
+    "price": 634600
    },
    "pics": {
     "hero": "cand_pc6_drafting_2026-11-11.json/hero.webp",
@@ -7828,7 +7940,10 @@
      "propD": 2.54,
      "propBlades": 3,
      "landing": "70 % flap (more will not trim)",
-     "TOWater": null
+     "TOWater": null,
+     "Vmax": 67.724,
+     "rangeKm": 848.6,
+     "cost": 689467
     },
     "sea": true,
     "heroProp": "disc",
@@ -8065,7 +8180,8 @@
      "t": 24.9,
      "V": 29.1,
      "dist": 170
-    }
+    },
+    "price": 792900
    },
    "pics": {
     "hero": "cand_pc6_floats_2026-11-13.json/hero.webp",
@@ -8104,7 +8220,10 @@
      "TORun": 2899,
      "engine": "none (sailplane)",
      "propD": 1.91,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": null,
+     "rangeKm": null,
+     "cost": 39318
     },
     "sea": false,
     "heroProp": "blades",
@@ -8296,7 +8415,8 @@
       6.054
      ],
      "v": 1
-    }
+    },
+    "price": 45200
    },
    "pics": {
     "hero": "cand_ls4_2026-11.json/hero.webp",
@@ -8336,7 +8456,10 @@
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.5,
      "propBlades": 3,
-     "landing": "50 % flap (more will not trim)"
+     "landing": "50 % flap (more will not trim)",
+     "Vmax": 41.819,
+     "rangeKm": 204,
+     "cost": 25691
     },
     "sea": false,
     "heroProp": "disc",
@@ -8536,7 +8659,8 @@
       5.46
      ],
      "v": 1
-    }
+    },
+    "price": 29500
    },
    "pics": {
     "hero": "list_8/hero.webp",
@@ -8838,7 +8962,10 @@
      "TORun": 581,
      "engine": "Lycoming IO-360-L2A",
      "propD": 1.78,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 56.379,
+     "rangeKm": 412.3,
+     "cost": 111258
     },
     "sea": false,
     "heroProp": "disc",
@@ -9062,7 +9189,8 @@
       3.023
      ],
      "v": 1
-    }
+    },
+    "price": 127900
    },
    "pics": {
     "hero": "list_103/hero.webp",
@@ -9101,7 +9229,10 @@
      "TORun": 91,
      "engine": "Rotax 277 (pusher)",
      "propD": 1.05,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 25.397,
+     "rangeKm": 188.6,
+     "cost": 24720
     },
     "sea": false,
     "heroProp": "disc",
@@ -9309,7 +9440,8 @@
       3.963
      ],
      "v": 1
-    }
+    },
+    "price": 28400
    },
    "pics": {
     "hero": "list_104/hero.webp",
@@ -9349,7 +9481,10 @@
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.72,
      "propBlades": 2,
-     "trimFail": "out of reach"
+     "trimFail": "out of reach",
+     "Vmax": 38.578,
+     "rangeKm": 119.9,
+     "cost": 24534
     },
     "sea": false,
     "heroProp": "disc",
@@ -9549,7 +9684,8 @@
       3.973
      ],
      "v": 1
-    }
+    },
+    "price": 28200
    },
    "pics": {
     "hero": "list_105/hero.webp",
@@ -9588,7 +9724,10 @@
      "TORun": 167,
      "engine": "Rolls-Royce Merlin 66",
      "propD": 3.11,
-     "propBlades": 4
+     "propBlades": 4,
+     "Vmax": 132.293,
+     "rangeKm": 236.9,
+     "cost": 370551
     },
     "sea": false,
     "heroProp": "disc",
@@ -9836,7 +9975,8 @@
       5.543
      ],
      "v": 1
-    }
+    },
+    "price": 426100
    },
    "pics": {
     "hero": "list_106/hero.webp",
@@ -9875,7 +10015,10 @@
      "TORun": 70,
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.5,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 37.206,
+     "rangeKm": 232.6,
+     "cost": 32191
     },
     "sea": false,
     "heroProp": "disc",
@@ -10091,7 +10234,8 @@
       5.46
      ],
      "v": 1
-    }
+    },
+    "price": 37000
    },
    "pics": {
     "hero": "list_107/hero.webp",
@@ -10396,7 +10540,10 @@
      "engine": "Lycoming IO-360-L2A",
      "propD": 1.91,
      "propBlades": 2,
-     "landing": "10 % flap (more will not trim)"
+     "landing": "10 % flap (more will not trim)",
+     "Vmax": 69.346,
+     "rangeKm": 350.9,
+     "cost": 120171
     },
     "sea": false,
     "heroProp": "disc",
@@ -10620,7 +10767,8 @@
       5.297
      ],
      "v": 1
-    }
+    },
+    "price": 138200
    },
    "pics": {
     "hero": "list_109/hero.webp",
@@ -10899,7 +11047,10 @@
      "engine": "Rotax 912 iS",
      "propD": 1.24,
      "propBlades": 2,
-     "landing": "without its flap (the flap will not trim)"
+     "landing": "without its flap (the flap will not trim)",
+     "Vmax": 63.571,
+     "rangeKm": 689.5,
+     "cost": 68605
     },
     "sea": false,
     "heroProp": "disc",
@@ -11123,7 +11274,8 @@
       6.235
      ],
      "v": 1
-    }
+    },
+    "price": 78900
    },
    "pics": {
     "hero": "list_111/hero.webp",
@@ -11162,7 +11314,10 @@
      "TORun": 168,
      "engine": "Lycoming O-540-B2C5",
      "propD": 1.85,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 59.657,
+     "rangeKm": 743.6,
+     "cost": 156335
     },
     "sea": false,
     "heroProp": "disc",
@@ -11394,7 +11549,8 @@
       6.29
      ],
      "v": 1
-    }
+    },
+    "price": 179800
    },
    "pics": {
     "hero": "list_113/hero.webp",
@@ -11434,7 +11590,10 @@
      "engine": "Lycoming IO-360-L2A",
      "propD": 1.6,
      "propBlades": 2,
-     "landing": "without its flap (the flap will not trim)"
+     "landing": "without its flap (the flap will not trim)",
+     "Vmax": 72.115,
+     "rangeKm": 530.9,
+     "cost": 179247
     },
     "sea": false,
     "heroProp": "disc",
@@ -11658,7 +11817,8 @@
       5.518
      ],
      "v": 1
-    }
+    },
+    "price": 206100
    },
    "pics": {
     "hero": "list_56/hero.webp",
@@ -11697,7 +11857,10 @@
      "TORun": 289,
      "engine": "Rotax 916 iS",
      "propD": 1.5,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 61.084,
+     "rangeKm": 664.2,
+     "cost": 103403
     },
     "sea": false,
     "heroProp": "disc",
@@ -11921,7 +12084,8 @@
       5.939
      ],
      "v": 1
-    }
+    },
+    "price": 118900
    },
    "pics": {
     "hero": "list_123/hero.webp",
@@ -11960,7 +12124,10 @@
      "TORun": 159,
      "engine": "Rotax 915 iS",
      "propD": 1.25,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 58.061,
+     "rangeKm": 163,
+     "cost": 81502
     },
     "sea": false,
     "heroProp": "disc",
@@ -12192,7 +12359,8 @@
       3.253
      ],
      "v": 1
-    }
+    },
+    "price": 93700
    },
    "pics": {
     "hero": "list_125/hero.webp",
@@ -12231,7 +12399,10 @@
      "TORun": 382,
      "engine": "Rotax 915 iS",
      "propD": 1.38,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 69.537,
+     "rangeKm": 1096,
+     "cost": 183816
     },
     "sea": false,
     "heroProp": "disc",
@@ -12455,7 +12626,8 @@
       6.079
      ],
      "v": 1
-    }
+    },
+    "price": 211400
    },
    "pics": {
     "hero": "list_126/hero.webp",
@@ -12494,7 +12666,10 @@
      "TORun": 275,
      "engine": "Continental IO-550-N",
      "propD": 1.5,
-     "propBlades": 3
+     "propBlades": 3,
+     "Vmax": 72.204,
+     "rangeKm": 490.2,
+     "cost": 119075
     },
     "sea": false,
     "heroProp": "disc",
@@ -12718,7 +12893,8 @@
       6.177
      ],
      "v": 1
-    }
+    },
+    "price": 136900
    },
    "pics": {
     "hero": "list_124/hero.webp",
@@ -13049,7 +13225,10 @@
      "TORun": 247,
      "engine": "P&W R-985 Wasp Junior",
      "propD": 2.54,
-     "propBlades": 2
+     "propBlades": 2,
+     "Vmax": 75.023,
+     "rangeKm": 757.9,
+     "cost": 154023
     },
     "sea": false,
     "heroProp": "disc",
@@ -13273,7 +13452,8 @@
       7.994
      ],
      "v": 1
-    }
+    },
+    "price": 177100
    },
    "pics": {
     "hero": "list_129/hero.webp",
@@ -13313,7 +13493,10 @@
      "engine": "Rotax 915 iS",
      "propD": 1.65,
      "propBlades": 2,
-     "landing": "65 % flap (more will not trim)"
+     "landing": "65 % flap (more will not trim)",
+     "Vmax": 62.141,
+     "rangeKm": 718.8,
+     "cost": 100874
     },
     "sea": false,
     "heroProp": "disc",
@@ -13545,7 +13728,8 @@
       4.522
      ],
      "v": 1
-    }
+    },
+    "price": 116000
    },
    "pics": {
     "hero": "list_131/hero.webp",
