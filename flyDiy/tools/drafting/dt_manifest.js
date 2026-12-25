@@ -24,7 +24,9 @@
     '_vessel_mesh.js', '_cage_energy.js', '_cage_ui.js', '_cage_hinge.js', '_cage_access.js', '_cage_light.js',
     '_cage_join.js'];
   const THREE_JS = 'vendor/three.min.js';
-  const OWN = ['tools/drafting/dt_build.js', 'tools/drafting/dt_core.js'];
+  // (the test planes - the cards a drafting starts from - are tools only since the archetypes retired, 24 Dec: loaded here
+  // after the design file, never in the game's bundle)
+  const OWN = ['tools/_test_planes.js', 'tools/drafting/dt_build.js', 'tools/drafting/dt_core.js'];
   const api = { CORE, VIEWER, EDITOR, LEFT_OUT, THREE_JS, OWN, ALL: [THREE_JS].concat(CORE, VIEWER, EDITOR, OWN) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DT_MANIFEST = api;

@@ -529,7 +529,10 @@ async function shoot(o) {
       // PLANE-RENDERS R1: 'arch:<key>' is a design card's plane as the new-aeroplane card bakes it (CAGE_DESIGN.designBake),
       // the authored recreations' pictures
       if (/^arch:/.test(file)) {
-        const k = file.slice(5), sp = await J('(() => { const D = window.CAGE_DESIGN, a = D && D.ARCHETYPES && D.ARCHETYPES.find(x => x.key === ' + JSON.stringify(k) + '); return a && D.designBake ? D.designBake(a.sel, a.over) : null; })()');
+        // (the archetypes retired from the game, 24 Dec: the cards are the TEST PLANES, tools only - tools/_test_planes.js is
+        // laid in the page once, after its design file, and publishes window.CAGE_TEST_PLANES)
+        await C.ev('(() => { if (!window.CAGE_TEST_PLANES) { (0, eval)(' + JSON.stringify(fs.readFileSync(path.join(__dirname, '_test_planes.js'), 'utf8')) + '); } return 1; })()');
+        const k = file.slice(5), sp = await J('(() => { const D = window.CAGE_DESIGN, T = D && window.CAGE_TEST_PLANES ? window.CAGE_TEST_PLANES.of(D) : null, a = T && T.testPlane(' + JSON.stringify(k) + '); return a && D.designBake ? D.designBake(a.sel, a.over) : null; })()');
         if (!sp || !sp.cage) { log('no design card', JSON.stringify(k)); continue; }
         file = path.join(o.out, 'arch_' + k.replace(/[^\w.-]+/g, '-') + '.json');
         fs.writeFileSync(file, JSON.stringify({ what: 'flydiy-build', arch: k, spec: sp }));

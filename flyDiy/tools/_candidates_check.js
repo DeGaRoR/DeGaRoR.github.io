@@ -124,7 +124,10 @@ function sourceRows(S) {
   // WS-551 PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the menu has
   // no "export all" button any more, its comment stands in its place (the handler above stays, bound to nothing)
   need('body', /^(?![\s\S]*<button id="gExportAll")[\s\S]*EXPORT ALL: PARKED \(WS-551/, 'export all PARKED (WS-551): no #gExportAll button in the menu, the parked note in its place');
-  need('flow', /dfKindH dfCandH[\s\S]{0,900}?g\.openCandidate\(c\)/, "the new-aeroplane cards list the pool and open it");
+  // (the archetypes retired, the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between."):
+  // the new-aeroplane screens list no pool any more - the pool is the Fleet's group above, and neither birth screen opens it
+  need('flow', /^(?![\s\S]*openCandidate)/, 'the birth flow lists no candidate pool (the Fleet does)');
+  need('np', /^(?![\s\S]*openCandidate)(?![\s\S]*officialPool)/, 'the new-aeroplane chooser lists no candidate or official pool (the Fleet does)');
   // G3800 (PLANE_THUMB, AIRCRAFT-LOOKS's VIGNETTE): every plane card asks for its picture under the build's own key
   // FLEET (13 Nov): the hangar's rows name their picture (garage.js fleetModel: 'mine:' slot, 'mine:' buy-in), the pool's
   // tiles theirs ('cand:' + file), and the screen draws each through PLANE_THUMB and redraws when a picture lands
@@ -132,8 +135,6 @@ function sourceRows(S) {
   need('fleet', /const key = 'cand:' \+ c\.file[\s\S]{0,200}?thumb: key/, "the pool's tiles carry their picture key ('cand:' + file)");
   need('fleet', /W\.PLANE_THUMB\.get\(t\.thumb\)/, 'a tile draws its picture through PLANE_THUMB');
   need('fleet', /W\.addEventListener\('plane-thumb', \(\) => \{ if \(isOpen\(\)\) soon\(\); \}\)/, 'the open Fleet redraws when a picture lands');
-  need('flow', /b\.dataset\.thumb = 'cand:' \+ c\.file; dfThumb\(b\)/, "the new-aeroplane candidate cards carry their picture ('cand:' + file)");
-  need('np', /b\.dataset\.thumb = 'cand:' \+ c\.file; npThumb\(b\)/, "the chooser's candidate cards carry their picture ('cand:' + file)");
   // CHOOSER-NOTES (the user 4 Nov): a career's player reads no developer's note or file, on any of the three cards
   const rowIn = (mode, dev) => {
     const m = /const candRow = c => \{[\s\S]*?\n  \};/.exec(S.garage);
@@ -236,7 +237,8 @@ if (SELF) {
   // (re-pinned REDS 6 Dec: LOAD-WAIT 76b1fd236 wraps the load in w.go(() => ...), so the call now ends 'g.ref)); })' - the one site)
   red('the candidate opened without its reference', () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref)); })", "w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g))); })") })));
   red("a career's row keeps the note", () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("note: dev ? c.note : ''", 'note: c.note') })));
-  red('a tooltip reads the file', () => sourceRows(Object.assign({}, S, { np: S.np.replace('b.title = c.tip;', 'b.title = c.file;') })));
+  red('a tooltip reads the file', () => sourceRows(Object.assign({}, S, { np: S.np + '\nb.title = c.file;' })));
+  red('the chooser lists the pool again', () => sourceRows(Object.assign({}, S, { np: S.np + '\ng.candidates().then(l => l.forEach(c => g.openCandidate(c)));' })));
   red('a map row without its picture', () => sourceRows(Object.assign({}, S, { map: S.map.replace("planeIc('design:' + L.design, ", "planeIc('', ") })));
   red('the Fleet pool group gone', () => sourceRows(Object.assign({}, S, { fleet: S.fleet.replace("'Candidates: built here, not yet certified'", "''") })));
   red('the core names the pool', () => sourceRows(Object.assign({}, S, { core: S.core + "\nconst X = 'builds/candidates/a.json';" })));

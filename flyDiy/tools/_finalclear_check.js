@@ -22,7 +22,7 @@ const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).sp
 const WHY = {};
 const WHEELS = 2, CIRCLE = 30, OUT0 = 100, STEP = 25;
 const CARDS = { cub: 'cub_2026-09-20_corrected.json', c172: 'cessna172r_2026-11-08.json', jodel: 'jodel_2026-09-20_corrected.json', stol: 'cessna_stol_2026-12-07.json',
-  chinook: 'chinook_2026-09-21_corrected.json', beaver: 'player/beaver_2026-12-04.json', rufus: 'rufus_2026-10-18_certified.json', dc3: 'candidates/dc3_2026-10.json' };
+  chinook: 'chinook_2026-09-21_corrected.json', beaver: '../tools/fixtures/test_copies/beaver_2026-12-04.json', rufus: 'rufus_2026-10-18_certified.json', dc3: 'candidates/dc3_2026-10.json' };
 let fails = 0;
 const check = (ok, what, info) => { if (!ok) fails++; if (!ok || SHOW) console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + what + (info ? '  (' + info + ')' : '')); };
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });

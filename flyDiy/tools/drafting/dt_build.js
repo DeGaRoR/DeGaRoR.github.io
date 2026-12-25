@@ -5,7 +5,7 @@
 // (dt_worker.js). Nothing here makes geometry: the body is CAGE2.cageSheet, every other part is a garage layer drawn by
 // CAGE_PAGE.post, exactly as the garage draws them (the same files, the same order). This file only reads the result.
 //
-//   DT_BUILD.birth(W, key)                 -> spec        an archetype card's birth spec (CAGE_DESIGN.designBake)
+//   DT_BUILD.birth(W, key)                 -> spec        a test plane's birth spec (CAGE_TEST_PLANES, CAGE_DESIGN.designBake)
 //   DT_BUILD.build(W, spec, over, opts)    -> { P, tris, parts, frame, ms, errors }
 //       spec  a plane file's spec ({cage, ...}) - the cage rows are its source of truth
 //       over  rows laid over the cage (a slider being tried)
@@ -34,9 +34,12 @@
     fin: 'fin', stab: 'stab', pod: 'body' };
 
   function birth(W, key) {
-    const D = W.CAGE_DESIGN;
-    const a = D.ARCHETYPES.find(x => x.key === key);
-    if (!a) throw new Error('no archetype ' + key + ' (one of: ' + D.ARCHETYPES.map(x => x.key).join(' ') + ')');
+    // the test planes are TOOLS ONLY (tools/_test_planes.js, loaded by dt_manifest OWN for the table's worker and node
+    // context); the game inlines this file for its blueprint view, which never births - there it says so
+    if (!W.CAGE_TEST_PLANES) throw new Error('no test planes here: they are tools only (load tools/_test_planes.js)');
+    const D = W.CAGE_DESIGN, T = W.CAGE_TEST_PLANES.of(D);
+    const a = T.testPlane(key);
+    if (!a) throw new Error('no archetype ' + key + ' (one of: ' + T.keys().join(' ') + ')');
     return D.designBake(a.sel, a.over);
   }
 

@@ -50,15 +50,12 @@ const CLASSES = {
   "Carbon Cub SS": ["reproduction", "builds/candidates/carbon_cub_ss.json", "N340SS"],
   // USER 4 Dec: the beta set includes the red Chinook and the authored cards.
   "Chinook": ["original","builds/player/chinook_modified_2026-12-04.json","C-ICHK"],
-  "Beaver": ["original","builds/player/beaver_2026-12-04.json","F-PGAR"],
   "Christen Eagle": ["original","builds/player/christen_eagle_2026-12-04.json","D-EAGL"],
   "Lazair": ["original","builds/player/lazair_2026-12-04.json","C-LAZA"],
   "Mini-Max": ["original","builds/player/minimax_2026-12-04.json","MINI86"],
   "Spitfire (WIP)": ["wip","builds/player/spitfire_wip_2026-12-04.json","RA   GE"],
   "Chinook STOL": ["original","builds/player/chinook_stol_2026-12-04.json","C-IEKP"],
-  "Garage Touring Prototype": ["original","builds/player/garage_touring_prototype_2026-12-04.json","F-GARA"],
   "PA-28 Cherokee": ["original","builds/player/pa28_cherokee_2026-12-04.json","K96NR"],
-  "Pipistrel Starter": ["original","builds/player/pipistrel_starter_2026-12-04.json","F-PIPT"],
   "Risen": ["wip","builds/player/risen_2026-12-04.json","N86DN"],
   "Super Petrel LS": ["reproduction", "builds/candidates/superpetrel_V4_2.json", "PU-PTL"],
   "Ruckus Solo 103": ["reproduction", "builds/candidates/ruckus_std_2026-11-09.json", "103"],
@@ -73,7 +70,6 @@ const CLASSES = {
   "Rufus": ["story", "builds/rufus_2026-10-18_certified.json", "N47RF"],
   "Client Cub": ["story", "builds/cub_2026-09-20.json", "N1938J"],
   // ("Cessna 172 (career)", list:40 B-CESS: retired by the user 13 Nov, "one official Cessna" - list:50; now a test copy)
-  "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
   "Dart 20": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],        // (the user 20 Dec: their own design, not a recreation; named "Dart 20" 22 Dec)
   "Dart 40": ["original", "builds/player/blue_plane_4_2026-12-20.json", "DART40"],      // (the user 20 Dec: its four-seat sister; named "Dart 40" 22 Dec, WS-517)
   "The Bee": ["original", "builds/player/the_bee_2026-12-21.json", "D-BEPE"],         // (the user 21 Dec: their own, after the bumblebee)
@@ -87,16 +83,28 @@ const CLASSES = {
   "mosquito": ["original", "builds/candidates/mosquito.json", "B-MOSQ"],
   "B-ITES": ["original", "builds/candidates/B-ITES.json", "B-ITES"],
   "ugly bi": ["original", "builds/candidates/ugly_bi.json", "U-GLYB"],
-  "Pawnee": ["wip", "builds/candidates/pawnee (1).json", "F-HPAW"],
-  "sailPlane": ["wip", "builds/candidates/sailPlane.json", "F-CSWS"],
   "Cessna 172 on floats (draft)": ["wip", "builds/cessna172r_floats_2026-11-08.json", "F-HCSF"],
-  "Spitfire": ["wip", "shape:spitfire", ""],
   "Skymaster": ["wip", "builds/player/skymaster_2026-12-21.json", "S-MAST"],   // (the user 22 Dec: "replace the skymaster with the latest I provided": their own card on the row, its registration; the row was a shape row until then)
   "PC-6 Turbo Porter": ["wip", "builds/candidates/pc6_drafting_2026-11-11.json", "HB-FDY"],
   "PC-6 on Wiplines": ["wip", "builds/candidates/pc6_floats_2026-11-13.json", "PT-ZPO"],
   // (the Ruckus x2 join as reproductions with REAL-FIGURES' cards - Solo 103 = ruckus_std, Back-Country = ruckus_2026-11-09;
-  //  the Spitfire: a shape row, the chooser's shape - no file, a registration at birth; the Skymaster has the user's card since 22 Dec)
+  //  the Spitfire shape row was deleted, the user 24 Dec: "delete 55, 32 and 37, and keep 52"; the Skymaster has the user's card since 22 Dec)
+  // REGROUP (the user 24 Dec, the plane-list review page - D:/Dev/flydiy-notes/plans/PLANE-LIST-CHOICES-2026-12-24.md): out of the
+  // player's list: DROP 24 Pawnee, 38 sailPlane, 122 the twin-boom pusher (archived), 102 the 4 Dec Beaver, 110 the Pipistrel Starter
+  // (test copies); NOT SELECTABLE 4 the career's float Cessna and 108 the Garage Touring Prototype; NEW, kept:
+  "Twin Otter v2": ["original", "builds/player/twin_otter_v2_2026-12-24.json", "C-LOTR"],
+  "Beaver C-IYUK": ["original", "builds/player/beaver_c-iyuk_2026-12-10.json", "C-IYUK"],
+  "race Jojo": ["original", "builds/player/race_jojo_2026-12-24.json", "C-CRTY"],
 };
+// REAL / FANTASY (the user 24 Dec: "reclassify them into Real (built on blueprints with accurate numbers) and Fantasy (fantasy builds
+// without a blueprint nor reference figures). We'll drop the WIP series and all the other"): every shown row's cls, the user's answers
+// per number (Garage's proposal where the user kept it); REF_TO_ADD = the Real ones with no REAL-FIGURES row and no blueprint on record
+// ("Real, reference to add" - the user's call stands)
+const CLS = {
+  real: [1, 2, 8, 9, 10, 11, 12, 25, 26, 41, 47, 50, 53, 54, 57, 58, 61, 85, 97, 104, 105, 106, 107, 109, 111, 113, 128, 129],
+  fantasy: [6, 7, 13, 17, 18, 21, 22, 23, 27, 56, 103, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 131],
+};
+const REF_TO_ADD = [104, 105, 106, 107, 109, 111, 113, 128, 129];
 // THE CHOOSER'S REAL PLANES (the user 10 Nov, Q5): archetype key -> the row its "-alike" tile opens
 const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chinook: 'Chinook', tigermoth: 'Tiger Moth-alike',
   stearman: 'Stearman-alike', camel: 'Camel-alike', floatplane: 'Ultralight twin on floats', ls4: 'LS4-alike',
@@ -125,7 +133,8 @@ function listRows(lists, index, thumbs, exists, contractFiles, refs = RF, archKe
     if (!p.name || names.has(p.name)) bad.push('name missing or twice: ' + id); names.add(p.name);
     if (!ALL.includes(p.list)) bad.push(id + ': no class (' + p.list + ')');
     if ((p.file ? 1 : 0) + (p.stock ? 1 : 0) + (p.gen ? 1 : 0) + (p.shape ? 1 : 0) !== (p.deleted ? 0 : 1)) bad.push(id + ': not exactly one door' + (p.deleted ? ' (a deleted row has none)' : ''));
-    if (p.shape && (p.list !== 'wip' || !archKeys.includes(p.shape))) bad.push(id + ': shape ' + p.shape + ' is not a WIP row of a chooser shape that exists');
+    // (THE SHAPE ROWS DELETED, the user 24 Dec: "delete 55, 32 and 37, and keep 52" - a row without a card is none of the list's)
+    if (p.shape) bad.push(id + ': a shape row (shape ' + p.shape + ', no card) - the shape rows were deleted with the archetypes');
     if (p.alike && (!p.file || !PLAYER.includes(p.list) || ALIKES[p.alike] !== p.name || !archKeys.includes(p.alike))) bad.push(id + ': alike ' + p.alike + ' is not the chooser\'s shape for this plane');
     if (p.file) {
       if (!exists(p.file)) { if (p.rides) named.push(id + ': ' + p.file + ' rides ' + p.rides); else bad.push(id + ': ' + p.file + ' is not there'); }
@@ -138,6 +147,15 @@ function listRows(lists, index, thumbs, exists, contractFiles, refs = RF, archKe
   for (const k of Object.keys(ALIKES)) { const on = P.filter(p => p.alike === k); if (on.length !== 1) bad.push('chooser: the ' + k + ' shape opens ' + on.length + ' rows, not its real plane'); }
   for (const n of Object.keys(CLASSES)) { const r = P.find(p => p.name === n), [c, f, g] = CLASSES[n]; if (!r || r.list !== c || (r.file || (r.shape ? 'shape:' + r.shape : undefined)) !== f) bad.push(c + ': ' + n + ' is not ' + f); else if ((r.reg || '') !== g) bad.push(c + ': ' + n + '\'s registration is not ' + g); }
   for (const r of P.filter(p => PLAYER.includes(p.list))) if (!CLASSES[r.name]) bad.push(r.list + ': ' + r.name + ' is not on the table');
+  // REGROUP: every row a player sees has its cls, the user's per number; no other row has one; refToAdd exactly on the table's
+  { const want = n => (CLS.real.includes(n) ? 'real' : CLS.fantasy.includes(n) ? 'fantasy' : null);
+    for (const p of P) {
+      const shown = PLAYER.concat(['boatlab']).includes(p.list) && !p.deleted && !p.rides, w = want(p.n);
+      if (shown && p.cls !== w) bad.push('class: ' + p.n + ' ' + p.name + ' is ' + (p.cls || 'unclassed') + ', the user\'s answer is ' + (w || 'none (not on the class table)'));
+      if (!shown && p.cls) bad.push('class: ' + p.n + ' ' + p.name + ' carries cls ' + p.cls + ' but no player sees it');
+      if (!!p.refToAdd !== REF_TO_ADD.includes(p.n)) bad.push('class: ' + p.n + ' ' + p.name + (p.refToAdd ? ' says' : ' does not say') + ' "reference to add"');
+    }
+    for (const n of CLS.real.concat(CLS.fantasy)) if (!P.some(p => p.n === n && p.cls)) bad.push('class: the user\'s row ' + n + ' is not on the list as a shown row'); }
   // THE CANON (the user 12 Nov, "yes to all"): (a) the reproductions are the planes REAL-FIGURES tests, both ways; (b) one name
   // and one registration per player plane; (c) "official" and "Metal" are retired as names, a test plane's name says so
   { const known = Object.values(refs).filter(e => e && e.file && !e.dropped), live = known.filter(e => !e.supersededBy);
@@ -184,12 +202,17 @@ function pageRows(S) {
   if (/gfStock/.test(S.garage)) bad.push("garage: the stock-designs shelf is back (the user 10 Nov: no duplicated planes)");
   need('garage', /\.filter\(p => p && p\.official && labOk\(p\)\)/, 'a lab row is off the official pool (SEA-OFF)');
   need('garage', /planeLists, openListed, officialPool,/, 'GARAGE_SPEC carries the lists');
-  need('np', /for \(const p of l \|\| \[\]\) if \(p && p\.alike && p\.file\) m\[p\.alike\] = p;/, "the chooser reads each shape's real plane off the lists (Q5)");
-  need('np', /else realTile\(b, a, real, \(\) => generateCard\(a\)\);/, "an authored shape with a real plane opens that plane (Q5)");
-  need('garage', /if \(p\.shape\) \{ const why = window\.NEW_PLANE && window\.NEW_PLANE\.openShape \? window\.NEW_PLANE\.openShape\(p\.shape\)/, "the garage's list door builds a shape row from its shape (the FLEET screen's door)");
-  need('np', /window\.NEW_PLANE = \{ open, close, isOpen, LOG, openShape, shapeWhy,/, 'the chooser exports its shape door and its pure query');
-  need('np', /realTile\(b, a, real, \(\) => \{ choices = g\.complete\(g\.fromArchetype\(a\)\)\.choices;/, "a shed's shape with a real plane opens that plane (Q5: the Twin-582 floatplane)");
-  need('np', /poolCards\(g0\.officialPool, 'official', 'official'\)/, "the chooser's official group (the user 4 Nov: \"yes, both on the chooser\")");
+  // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default list.
+  // Nothing in between."): the chooser has no shape tile, no "-alike" tile (Q5's real planes) and no pool; its second door is
+  // the Fleet's every-plane list. The last shape row (55 Spitfire) was deleted (the user 24 Dec), its greyed door with it
+  need('np', /^(?![\s\S]*realTile)(?![\s\S]*openShape)(?![\s\S]*officialPool)(?![\s\S]*\.alike\b)/, 'the chooser has no shape tile, no "-alike" tile and no pool');
+  // (the user 24 Dec: "on the new screen, we need to directly show the available planes, rather than a button"): the NEW
+  // button's screen is the list itself - the Fleet's open({ design: true }), the design door its first tile (GATE FLEET)
+  need('np', /if \(!\(opts && \(opts\.offer \|\| opts\.design\)\) && window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\) return !!window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\);/,
+    'the NEW button opens the default list directly (the Fleet\'s NEW screen), no button to it');
+  need('np', /dataset\.start = 'list';[\s\S]{0,300}?window\.FLEET_SCREEN\.open\(\{ tab: 'all', design: true \}\)/, "the empty stand's offer page: its list door opens the same NEW screen");
+  need('fleet', /if \(mode === 'new'\) h = designHtml\(\) \+ h;/, "the NEW screen draws the design door first, then the list");
+  need('garage', /^(?![\s\S]*SHAPE_WHY)(?![\s\S]*openShape)/, 'the garage has no shape door (the shape rows deleted)');
   // FLEET (13 Nov): the All planes tab of the full-screen Fleet; the chooser's old door forwards to it
   need('fleet', /data-tab="all">All planes</, "the Fleet's All planes tab");
   need('np', /if \(opts && opts\.all\) return !!\(window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\(\{ tab: 'all' \}\)\)/, 'the chooser\'s All planes door forwards to the Fleet');
@@ -204,7 +227,11 @@ function pageRows(S) {
   // RE-PINNED (WS-550, 23 Dec): the load may sit inside fleet_screen.js guarded() - ONE question over unsaved work on the stand
   // (A0: "losing a build silently is a bug"; GATE FLEET runs the question, Cancel and go on) - the same load, behind the spinner
   need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return (?:guarded\(t, 'Load', \(\) => )?loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
-  need('fleet', /const CLASSES = \[\['reproduction', 'Reproductions'\], \['story', 'Story'\], \['original', 'Originals'\], \['wip', 'Work in progress'\],/, "the player's four classes first, in the list's order");
+  // RE-PINNED (REGROUP, the user 24 Dec: "reclassify them into Real ... and Fantasy ... We'll drop the WIP series and all the other"):
+  // the player's two groups, Real then Fantasy (the four classes before); a list tile's group is its row's cls; the pool the developer's
+  need('fleet', /const CLASSES = \[\['real', 'Real'\], \['fantasy', 'Fantasy'\],/, "the player's two groups first, Real then Fantasy (REGROUP)");
+  need('fleet', /const groupOf = p => \(p\.cls === 'real' \|\| p\.cls === 'fantasy' \? p\.cls : p\.rides \? 'rides' : p\.list\);[\s\S]*cls: groupOf\(p\),/, "a list tile groups by its row's cls (REGROUP)");
+  need('fleet', /if \(g\.candidates && g\.isDev && g\.isDev\(\)\) g\.candidates\(\)/, "the candidate pool is the developer's page's only (REGROUP: its player tiles were rows 13, 6 and 47 twice)");
   if (/plane_lists/.test(S.core)) bad.push('core: the career, the Market and the contracts must not read the lists');
   // internal + notes: the dev's, the garage's own filter on stubs
   const m = /const LISTS_FILE = [\s\S]*?const planeLists = \(\) => \{[\s\S]*?\n  \};/.exec(S.garage);
@@ -235,6 +262,7 @@ const TEST_COPIES = 'tools/fixtures/test_copies/';
 const HELD = {
   'tools/fixtures/build_v7_ultralight_2026-09-05.json': "the career's twin floatplane (CONTRACT_DESIGNS.twinf) - until the career flies list:27",
   'builds/chinook_2026-09-21_corrected.json': 'the benchmark retained by REAL-FIGURES and the flight gates after the user replaced list:8',
+  'bugReports/cessnaFloatsWOrks.json': "the career's float Cessna (CONTRACT_DESIGNS.c172f, the Market's until the re-derived float Cessna replaces it - A0 24 Dec) and ~80 tools read it by name; list:4 is a test plane since the user 24 Dec (\"Keep this one only for test purposes, not as a selectable plane\")",
 };
 // a file the career reads BY NAME, the same aeroplane as a list row's (declared, not a copy): the Client Cub's base - src/core/79_story.js
 // storyClientSpec unfinishes it (TUTORIAL-CUBS, L40d); the list's row 1 flies the validated Cub in its own file
@@ -244,7 +272,8 @@ function canonFiles(L, files, read) {
   const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x));
   const planes = [], seen = {};
   for (const fl of files) {
-    if (!/\.json$/.test(fl) || /^reports\//.test(fl) || /^(package|version)\.json$/.test(fl)) continue;
+    // (archive/: the retired things kept, never built, shipped or read - archive/2026-12-24-retired/README.md; the user's dropped planes since 24 Dec)
+    if (!/\.json$/.test(fl) || /^(reports|archive)\//.test(fl) || /^(package|version)\.json$/.test(fl)) continue;
     let j; try { j = JSON.parse(read(fl)); } catch (e) { continue; }
     const s = j && (j.spec || j);
     if (!s || typeof s !== 'object' || Array.isArray(s) || !Array.isArray(s.wings) || !(s.cage || s.engines)) continue;
@@ -288,6 +317,11 @@ function canonFiles(L, files, read) {
     const edit = fn => { const o = JSON.parse(lists); fn(o); return JSON.stringify(o); };
     const rows = (l, i) => listRows(l, i || index, thumbs, exists, contractFiles);
     await red('a sheet number deleted', rows(edit(o => { o.planes = o.planes.filter(p => p.n !== 31); })));
+    await red('class: a shown row loses its cls', rows(edit(o => { delete o.planes.find(p => p.n === 1).cls; })), /^class: 1 /);
+    await red('class: Real turned Fantasy against the user', rows(edit(o => { o.planes.find(p => p.n === 128).cls = 'fantasy'; })), /^class: 128 /);
+    await red('class: a WIP class back', rows(edit(o => { o.planes.find(p => p.n === 57).cls = 'wip'; })), /^class: 57 /);
+    await red('class: reference to add dropped', rows(edit(o => { delete o.planes.find(p => p.n === 104).refToAdd; })), /^class: 104 /);
+    await red('class: a test plane with a class', rows(edit(o => { o.planes.find(p => p.n === 4).cls = 'real'; })), /^class: 4 /);
     await red('a file not there', rows(edit(o => { o.planes.find(p => p.n === 9).file = 'builds/nope.json'; })));
     await red('a reproduction names another file', rows(edit(o => { o.planes.find(p => p.n === 50).file = 'builds/cessna172_2026-09-20.json'; })));
     await red('a test plane back on a player class', rows(edit(o => { o.planes.find(p => p.n === 3).list = 'reproduction'; })));
@@ -302,7 +336,6 @@ function canonFiles(L, files, read) {
     await red('the Fleet offers a rides row as loadable (WS-498)', pageRows(Object.assign({}, S, { fleet: S.fleet.replace(/      if \(p\.rides\) why = [^\n]*\n/, '') })));
     await red('the stock shelf back', pageRows(Object.assign({}, S, { garage: S.garage + '\n<div class="gfStock"></div>' })));
     await red('the Fleet without its All planes tab', pageRows(Object.assign({}, S, { fleet: S.fleet.replace('data-tab="all">All planes<', 'data-tab="all"><') })));
-    await red('the chooser without its official group', pageRows(Object.assign({}, S, { np: S.np.replace("poolCards(g0.officialPool, 'official', 'official')", '0') })));
     await red('R1 undone', pageRows(Object.assign({}, S, { css: S.css.replace('--ws-right:0px !important', '--ws-right:0px') })));
     await red('R2 undone', pageRows(Object.assign({}, S, { app: S.app.replace('!!(window.NEW_PLANE && window.NEW_PLANE.isOpen && window.NEW_PLANE.isOpen())', 'false') })));
     const rf = fn => { const o = Object.assign({}, RF); fn(o); return o; };
@@ -321,9 +354,10 @@ function canonFiles(L, files, read) {
     await red('chooser: a shape opening two rows', rows(edit(o => { o.planes.find(p => p.n === 3).alike = 'cub'; })), /^chooser: the cub shape opens 2 rows/);
     await red('chooser: a real plane without its shape', rows(edit(o => { delete o.planes.find(p => p.n === 9).alike; })), /^chooser: the stearman shape opens 0 rows/);
     await red('chooser: an alike on the wrong plane', rows(edit(o => { o.planes.find(p => p.n === 10).alike = 'camel'; o.planes.find(p => p.n === 11).alike = 'tigermoth'; })), /alike camel is not the chooser/);
-    await red('chooser: a shape row of a shape that does not exist', rows(edit(o => { o.planes.find(p => p.n === 55).shape = 'nope'; })), /shape nope is not a WIP row/);
+    await red('a shape row back', rows(edit(o => { const p = o.planes.find(q => q.n === 55); delete p.deleted; p.list = 'wip'; p.shape = 'spitfire'; })), /^55 Spitfire: a shape row \(shape spitfire, no card\)/);
     await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 55).file = 'builds/cub_2026-09-20.json'; })), /^55 Spitfire: not exactly one door/);   // (row 56, the Skymaster, has the user's file since 22 Dec: the Spitfire is the shape row left)
-    await red('chooser: the shape tile builds the shape again', pageRows(Object.assign({}, S, { np: S.np.replace('else realTile(b, a, real, () => generateCard(a));', "else b.addEventListener('click', () => generateCard(a));") })), /authored shape with a real plane/);
+    await red('chooser: a shape tile back on the start page', pageRows(Object.assign({}, S, { np: S.np + "\nrealTile(b, a, real, () => generateCard(a));" })), /no shape tile, no "-alike" tile/);
+    await red('garage: a shape door built again', pageRows(Object.assign({}, S, { garage: S.garage + "\nif (p.shape) { window.NEW_PLANE.openShape(p.shape); }" })), /no shape door/);
     { const L0 = JSON.parse(lists), plain = TRACKED.filter(fl => !/^reports\//.test(fl));
       const tc = L0.planes.find(r => r.file && r.file.startsWith(TEST_COPIES));
       await red('files: a plane file on no row', canonFiles(L0, plain.concat(['builds/stray_selftest.json']), fl => (fl === 'builds/stray_selftest.json' ? readT('builds/cub_2026-09-20_corrected.json').replace('"name"', '"nm"') : readT(fl))), /stray_selftest\.json is a plane file on no list row|same aeroplane/);

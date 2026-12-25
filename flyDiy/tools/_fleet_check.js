@@ -37,6 +37,11 @@ function sourceRows(S) {
   if (/\b(confirm|alert|prompt)\s*\(/.test(strip(S.fleet))) bad.push('fleet: a browser pop-up (confirm / alert / prompt) - the tile asks');
   need('css', /#flWrap \{ position:fixed; inset:0; z-index:62;/, 'the screen is full-screen, the chooser\'s layer');
   need('css', /html\.phone #flWrap \.flGrid \{ grid-template-columns:repeat\(2, minmax\(0,1fr\)\)/, 'the phone shows two tiles across');
+  // (T2's NEW screen hides the tabs by the hidden attribute; .flSeg's display:flex beat it - REGROUP's 24 Dec still showed them)
+  need('css', /\.flSeg\[hidden\] \{ display:none; \}/, 'a hidden tab row is not drawn (the NEW screen: no tabs)');
+  // (REGROUP 24 Dec, A0: the bug pill floats bottom left over the phone list - the list keeps room under its last row; the pill itself stays where the user drags it)
+  need('css', /html\.phone #flWrap \.flGrid \{ padding-bottom:calc\(56px \+ env\(safe-area-inset-bottom, 0px\)\); \}/, 'the phone list keeps room under its last row for the bug pill');
+  need('css', /@media \(max-width:700px\) \{[^@]*#flWrap \.flGrid \{ padding-bottom:calc\(56px/, 'a narrow window too');
   return bad;
 }
 
@@ -57,7 +62,9 @@ function makeDom() {
   return doc;
 }
 
-async function flow(fleetSrc) {
+async function flow(fleetSrc, opt) {
+  // (REGROUP, 24 Dec: the candidate pool is the developer's page's - opt.dev false runs the player's page: Real and Fantasy only)
+  const DEV = !(opt && opt.dev === false);
   const bad = [], t = (ok, what) => { if (!ok) bad.push(what); };
   const doc = makeDom(), store = new Map(), winOn = {};
   let extra = [], unsavedNow = false;
@@ -70,12 +77,12 @@ async function flow(fleetSrc) {
       { slot: 'Twin', name: 'Twin', reg: 'F-FORE', cur: false, meta: '', place: null, away: false, broken: true, cert: 'grounded', flights: 0, hours: 0, flown: '', sale: null, home: false, thumb: 'mine:Twin', liveries: 0 },
       { slot: 'Roadster', name: 'Roadster', reg: '28', cur: false, meta: '', place: null, away: false, broken: false, cert: 'none', flights: 0, hours: 0, flown: '2026-11-13', sale: null, home: false, thumb: 'mine:Roadster', liveries: 0, kind: 'car' },
     ] });
-  const LISTS = [{ n: 6, list: 'original', name: 'Twin busher floats 4b', reg: 'F-FORE', file: 'builds/candidates/Twin_busher_floats_4b.json', thumb: 'cand:Twin_busher_floats_4b.json' },
-                 { n: 1, list: 'reproduction', name: 'Piper Cub', reg: 'F-BCUB', file: 'builds/cub.json', thumb: 'design:cub' },
-                 { n: 7, list: 'story', name: 'Rufus', reg: 'N47RF', file: 'builds/rufus.json' },
-                 { n: 55, list: 'wip', name: 'Spitfire', shape: 'spitfire', thumb: 'arch:spitfire' }];
+  const LISTS = [{ n: 6, list: 'original', cls: 'fantasy', name: 'Twin busher floats 4b', reg: 'F-FORE', file: 'builds/candidates/Twin_busher_floats_4b.json', thumb: 'cand:Twin_busher_floats_4b.json' },
+                 { n: 1, list: 'reproduction', cls: 'real', refToAdd: true, name: 'Piper Cub', reg: 'F-BCUB', file: 'builds/cub.json', thumb: 'design:cub' },
+                 { n: 7, list: 'story', cls: 'fantasy', name: 'Rufus', reg: 'N47RF', file: 'builds/rufus.json' },
+                 { n: 52, list: 'wip', name: 'Floats draft', reg: 'F-HCSF', file: 'builds/floats.json', rides: 'claude/cessna-final' }];
   const CANDS = [{ file: 'c.json', name: 'Cand C', note: 'a note', tip: 't' }];
-  const FICHES = { 'design:cub': { name: 'Piper Cub', data: { seats: 2, gear: 'taildragger', dims: { span: 10.7 }, specs: { engine: 'Continental A-65', empty: 354.8, TORun: 157 } } }, 'list:7': { name: 'Rufus', data: {} } };
+  const FICHES = { 'design:cub': { name: 'Piper Cub', data: { seats: 2, gear: 'taildragger', dims: { span: 10.7 }, specs: { engine: 'Continental A-65', empty: 354.8, TORun: 157, Vmax: 39.404, rangeKm: 374.5, cost: 44446 }, price: 51100 } }, 'list:7': { name: 'Rufus', data: {} } };
   const W = {
     localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) },
     matchMedia: () => ({ matches: false }),
@@ -84,12 +91,11 @@ async function flow(fleetSrc) {
     PLANE_THUMB: { get: k => (k === 'design:cub' || k === 'mine:Cub' ? 'media/thumbs/' + k.replace(':', '_') + '.webp' : null), hero: k => (k === 'design:cub' ? 'media/heroes/design_cub.webp' : null) },
     PLANE_FICHE: { names: () => Promise.resolve(['Cub']) },
     FICHE_BOARD: { show: k => calls.show.push(k), drawOpen: k => calls.drawOpen.push(k) },
-    NEW_PLANE: { shapeWhy: k => (k === 'spitfire' ? 'elliptic wing not in this build' : null) },
     GARAGE_SPEC: {
       fleet: () => { calls.fleet++; const m = MODEL(); m.rows = m.rows.concat(extra); return m; }, unsaved: () => unsavedNow,
       fleetDo: { load: n => calls.load.push(n), sell: n => { calls.sell.push(n); return sellAnswer; }, del: n => { calls.del.push(n); return { ok: true }; },
                  home: n => calls.home.push(n), buyIn: n => { calls.buy.push(n); return { ok: true }; }, candidate: c => calls.cand.push(c.file) },
-      planeLists: () => Promise.resolve(LISTS), candidates: () => Promise.resolve(CANDS),
+      planeLists: () => Promise.resolve(LISTS), candidates: () => Promise.resolve(CANDS), isDev: () => DEV,
       openListed: p => calls.listed.push(p.n), openCandidate: c => calls.cand.push(c.file), openVehicle: v => calls.veh.push(v.file),
     },
   };
@@ -103,6 +109,16 @@ async function flow(fleetSrc) {
   const tick = () => new Promise(r => setTimeout(r, 0));
   const settle = async () => { for (let i = 0; i < 100 && F._state().busy; i++) await new Promise(r => setTimeout(r, 5)); await tick(); };
   const names = () => F._tiles().map(x => x.name).join(',');
+  // ---- THE PLAYER'S PAGE (REGROUP, the user 24 Dec: "reclassify them into Real ... and Fantasy ... We'll drop the WIP series and
+  // all the other"): All planes in two groups, Real then Fantasy; no candidates, no other heading
+  if (!DEV) {
+    F.open({ tab: 'all' }); await tick(); await tick();
+    const HP = F._html();
+    t(!/Cand C/.test(names()) && names().indexOf('Piper Cub') === 0, "the player's All planes: no candidate, the Real one first: " + names());
+    t(HP.indexOf('>Real<') >= 0 && HP.indexOf('>Real<') < HP.indexOf('>Fantasy<'), "the player's headings: Real, then Fantasy");
+    t(!/>(Reproductions|Story|Originals|Work in progress|Boat lab)<|Candidates: built here/.test(HP), "the player's page: no other group (no Story, Originals, Work in progress, Boat lab or Candidates)");
+    return bad;
+  }
   const tile = (k) => { const h = F._html(), i = h.indexOf('data-k="' + k + '"'); if (i < 0) return ''; const s = h.lastIndexOf('<div class="flTile', i), j = h.indexOf('<div class="flTile', i); return h.slice(s, j < 0 ? h.length : j); };
 
   // ---- open: Your hangar ----
@@ -160,19 +176,32 @@ async function flow(fleetSrc) {
   F._query('');
   // ---- All planes ----
   F._tab('all'); await tick(); await tick();
-  t(names() === 'Piper Cub,Rufus,Twin busher floats 4b,Spitfire,Cand C', "All planes in the list's class order, the candidates last: " + names());
+  // RE-PINNED (REGROUP, the user 24 Dec): the groups are the row's cls - Real, Fantasy - then the developer's candidates and a row
+  // riding a branch (was: Reproductions, Story, Originals, Work in progress, the candidates last)
+  t(names() === 'Piper Cub,Twin busher floats 4b,Rufus,Cand C,Floats draft', "All planes by group: Real, Fantasy, the developer's candidates, a row riding a branch: " + names());
   const H = F._html();
-  t(H.indexOf('>Reproductions<') >= 0 && H.indexOf('>Reproductions<') < H.indexOf('>Story<') && H.indexOf('>Originals<') < H.indexOf('Candidates: built here, not yet certified'), 'the class headings, in order');
+  t(H.indexOf('>Real<') >= 0 && H.indexOf('>Real<') < H.indexOf('>Fantasy<') && H.indexOf('>Fantasy<') < H.indexOf('Candidates: built here, not yet certified') && H.indexOf('Candidates: built here, not yet certified') < H.indexOf('>Waiting on a branch<'), 'the group headings, in order');
   t(/#1</.test(tile('list:1')) && /F-BCUB/.test(tile('list:1')) && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')), 'a list tile: its number, its registration, its picture');
   t(!calls.listed.length && !calls.cand.length, 'nothing loaded before Load');
-  t(/flBlocked/.test(tile('list:55')) && /elliptic wing not in this build/.test(tile('list:55')) && /data-a="load" disabled/.test(tile('list:55')), 'a shape row the build cannot make: greyed, its reason on the tile, no Load');
-  F._act('list:55', 'load'); await settle();
-  t(!calls.listed.length && F.isOpen(), 'a blocked shape row loads nothing');
+  // (the shape row that stood here, 55 Spitfire, was deleted - the user 24 Dec: "delete 55, 32 and 37, and keep 52"); a row
+  // whose file rides an unlanded branch (WS-498, the dev's list: 52) is greyed, its branch named, no Load
+  t(/flBlocked/.test(tile('list:52')) && /Waits on branch claude\/cessna-final: its file has not landed/.test(tile('list:52')) && /data-a="load" disabled/.test(tile('list:52')), 'a row riding a branch: greyed, its branch on the tile, no Load');
+  t(!/shape only/.test(F._html()), 'no shape row greyed any more (the last one deleted)');
+  F._act('list:52', 'load'); await settle();
+  t(!calls.listed.length && F.isOpen(), 'a blocked row loads nothing');
   F._act('list:1', 'fiche'); F._act('list:7', 'fiche');
   t(calls.show.slice(-2).join() === 'design:cub,list:7', "Fiche opens FICHE_BOARD with the list's key (the picture key, else list:N): " + calls.show.slice(-2).join());
   t(/data-a="fiche"[^>]*disabled/.test(tile('cand:c.json')), 'no baked fiche: the button is disabled');
   F._act('list:1', null);
   t(/Continental A-65/.test(F._peek()) && /media\/heroes\/design_cub\.webp/.test(F._peek()) && /157 m/.test(F._peek()), "the peek: the hero and the numbers of the plane's fiche");
+  t(/Real \(reference to add\) · #1/.test(F._peek()), 'the peek names the class, and "reference to add" on a Real row without its reference (REGROUP)');
+  // REGROUP (the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): the fiche's figures
+  t(/<dt>Price<\/dt><dd>51 100<\/dd>/.test(F._peek()) && /<dt>Max speed<\/dt><dd>142 km\/h<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>375 km<\/dd>/.test(F._peek()),
+    "the peek: the fiche's price, top speed (km/h) and range (km): " + (F._peek().match(/<dt>(Price|Max speed|Range)<\/dt><dd>[^<]*/g) || []).join(' | '));
+  F._act('list:7', null);
+  t(/<dt>Price<\/dt><dd>not priced yet<\/dd>/.test(F._peek()) && /<dt>Max speed<\/dt><dd>not flown yet<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>not flown yet<\/dd>/.test(F._peek()),
+    'a fiche without the figures: "not flown yet" / "not priced yet", no number made up');
+  F._act('list:1', null);
   F._facet('cand');
   t(!/Cand C/.test(names()), 'the class filter hides the candidates');
   F._facet('cand');
@@ -227,6 +256,30 @@ async function flow(fleetSrc) {
   F._act('mine:Pipit', 'load'); await settle();
   t(calls.load.slice(nl3).join() === 'Pipit' && !F._state().ask, 'NO BUILD LOST: nothing unsaved, no question - Load loads at once');
   extra = []; unsavedNow = false;
+  // ---- THE NEW SCREEN (the user 24 Dec 2026: "on the new screen, we need to directly show the available planes, rather than a
+  // button 'choose existing'"): open({ design: true }) = NEW AEROPLANE, no tabs, the design door first, the default list drawn
+  {
+    const wrap = () => doc.body.children.find(c => c.id === 'flWrap');
+    const tabBefore = F._state().ui.tab;
+    let designed = null; W.NEW_PLANE = { open: o => { designed = o; return true; } };
+    t(F.open({ design: true }) === true && F.isOpen(), 'the NEW screen opens');
+    await tick(); await tick();
+    const HN = F._html(), iD = HN.indexOf('data-design="1"');
+    t(F._state().mode === 'new' && F._state().tab === 'all' && F._state().ui.tab === tabBefore, 'the NEW screen: the default list (tab all), the remembered tab untouched');
+    t(wrap().querySelector('.flTitle').textContent === 'NEW AEROPLANE' && wrap().querySelector('.flSeg').hidden === true, 'the NEW screen: titled NEW AEROPLANE, no tabs');
+    t(iD >= 0 && iD < HN.indexOf('data-k="list:1"') && /Design a new aeroplane/.test(HN) && /data-a="design"/.test(HN), 'its first tile is the design door, the list after it');
+    t(names() === 'Piper Cub,Twin busher floats 4b,Rufus,Cand C,Floats draft' && /media\/thumbs\/design_cub\.webp/.test(tile('list:1')) && /data-a="load"/.test(tile('list:1')) && /data-a="fiche"/.test(tile('list:1')),
+      'the whole default list drawn on it directly: pictures, Load and Fiche - no button to a list');
+    const nl = calls.listed.length; F._act('list:1', 'load'); await settle();
+    t(calls.listed.slice(nl).join() === '1' && !F.isOpen(), 'a Load on the NEW screen loads that plane (openListed), the screen closes');
+    F.open({ design: true }); await tick();
+    const nb = calls.listed.length + calls.load.length; F._design();
+    t(designed && designed.design === true && !F.isOpen() && calls.listed.length + calls.load.length === nb, 'the design door: the screen closes, NEW_PLANE opens at its choices ({ design: true }), nothing loaded');
+    F.open({ tab: 'all' }); await tick();
+    t(F._state().mode === null && wrap().querySelector('.flTitle').textContent === 'FLEET' && wrap().querySelector('.flSeg').hidden === false && F._html().indexOf('data-design') < 0,
+      'the Fleet itself (LOAD): FLEET, its tabs, no design door');
+    F.close(); delete W.NEW_PLANE;
+  }
   // Escape
   F.open(); await tick();
   for (const f of winOn.keydown || []) f({ key: 'Escape', stopPropagation() {}, preventDefault() {} });
@@ -237,7 +290,7 @@ async function flow(fleetSrc) {
 (async () => {
   const S = { fleet: read('src/viewer/fleet_screen.js'), garage: read('src/viewer/garage.js'), app: read('src/viewer/app.js'), fiche: read('src/viewer/fiche_board.js'),
     css: read('src/viewer/editor.css'), build: read('tools/build.js') };
-  const bad = sourceRows(S).concat(await flow(S.fleet));
+  const bad = sourceRows(S).concat(await flow(S.fleet)).concat(await flow(S.fleet, { dev: false }));
   for (const b of bad) console.log('  FAIL ' + b);
   if (SELF) {
     const red = async (what, src, fn) => { const r = src ? await flow(src) : fn(); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
@@ -247,7 +300,12 @@ async function flow(fleetSrc) {
     await red('Load away without asking', S.fleet.replace('if (t.r.away) return askOn(', 'if (false) return askOn('));
     await red('Sell without asking', S.fleet.replace("else if (a === 'sell') askOn(t,", "else if (a === 'sell') (() => result(t, GS().fleetDo.sell(t.r.slot)))(t,"));
     await red('no spinner before the load', S.fleet.replace('    if (typeof requestAnimationFrame === \'function\') requestAnimationFrame(() => requestAnimationFrame(go)); else go();', '    fn(); busy = false; sp.hidden = true; close();'));
-    await red('the candidates first', S.fleet.replace("['wip', 'Work in progress'],\n    ['cand', 'Candidates'],", "['wip', 'Work in progress'],\n    ['cand0', 'Candidates'],"));
+    await red('the candidates first', S.fleet.replace("['fantasy', 'Fantasy'],\n    ['cand', 'Candidates'],", "['fantasy', 'Fantasy'],\n    ['cand0', 'Candidates'],"));
+    await red('the figures computed in the page', S.fleet.replace("s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf", "Math.round((s2.Vmax || 30) * 3.6) + ' km/h'"));
+    // (REGROUP: the player's page)
+    const pr = async (what, src) => { const r = await flow(src, { dev: false }); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
+    await pr('the candidates back on the player\'s page', S.fleet.replace('if (g.candidates && g.isDev && g.isDev()) g.candidates()', 'if (g.candidates) g.candidates()'));
+    await pr('a tile grouped by its list again (the old classes)', S.fleet.replace("cls: groupOf(p),", "cls: p.list,").replace("const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],", "const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['real', 'Real'], ['fantasy', 'Fantasy'],"));
     await red('a confirm() back', null, () => sourceRows(Object.assign({}, S, { fleet: S.fleet + '\nconfirm("x");' })));
     await red('the old popup back', null, () => sourceRows(Object.assign({}, S, { garage: S.garage + "\nconst gFleet = 1;" })));
   }

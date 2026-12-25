@@ -122,7 +122,8 @@ const boot = query => {
 };
 // THE BOAT LAB (15 Dec, the user on the nine flying-boat prototypes: "I'll test them, and they should not appear in the beta"):
 // rows 114-122 have a section of their own on the normal page, class 'boatlab' - not 'wip', and nothing else may take it
-const BOATS = [114, 115, 116, 117, 118, 119, 120, 121, 122], isBoat = n => BOATS.includes(n);
+// (REGROUP, the user 24 Dec: list:122, the twin-boom pusher, dropped - the boat lab is 114-121, eight)
+const BOATS = [114, 115, 116, 117, 118, 119, 120, 121], isBoat = n => BOATS.includes(n);
 const firstCub = (P, who) => ok(P.cub && P.cub.n === 1 && P.row1 && P.cub.file === P.row1.file,
   who + ': a fresh profile stands the plane list\'s row 1 itself (its own file, through the list\'s door)', 'opened ' + JSON.stringify(P.cub) + ' / row 1 ' + JSON.stringify(P.row1 && P.row1.file));
 
@@ -175,7 +176,9 @@ console.log('BETA the beta boot (?beta=1)');
     const fleet = P.fleet || [];
     ok(fleet.map(t => t.key).join() === want.map(n => 'list:' + n).join(),
       'BETA: the Fleet displays the authored order', P.fleetErr || fleet.map(t => t.key).join());
-    ok(fleet.some(t => t.key === 'list:111' && t.cls === 'wip'), 'BETA: Risen is displayed as work in progress');
+    // REGROUP (the user 24 Dec: "reclassify them into Real ... and Fantasy ... We'll drop the WIP series"): the Fleet groups a
+    // player's plane by its cls, and the user classed Risen Real (row 111, its reference still to add) - shown with the Real planes
+    ok(fleet.some(t => t.key === 'list:111' && t.cls === 'real'), 'BETA: Risen is displayed with the Real planes, its class (REGROUP: no WIP group)');
     ok(JSON.stringify(P.fileBoats) === JSON.stringify(BOATS) && (P.list || []).length > 0 && fleet.length > 0 && P.boats && !P.boats.length && !P.list.some(isBoat) &&
        !fleet.some(t => t.cls === 'boatlab' || isBoat(+String(t.key).replace('list:', ''))),
        'BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)', 'file ' + JSON.stringify(P.fileBoats) + ', list ' + JSON.stringify(P.boats) + ', Fleet ' + fleet.filter(t => t.cls === 'boatlab').length);
@@ -202,9 +205,9 @@ console.log('BETA the normal page (no flag)');
     ok(L.has('reproduction') && L.has('original') && L.has('wip'), 'the full list includes reproductions, originals and WIP', JSON.stringify(P.lists));
     ok(Array.isArray(P.file) && JSON.stringify((P.list || []).slice(0, P.file.length)) === JSON.stringify(P.file) &&
        P.extra && P.extra.length > 0 && P.extra.every(row => row[1] === (isBoat(row[0]) ? 'boatlab' : 'wip')),
-       'the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab\'s nine as their own',
+       'the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab\'s eight as their own',
        (P.extra || []).filter(row => row[1] !== (isBoat(row[0]) ? 'boatlab' : 'wip')).map(row => row.join(' ')).join(', '));
-    ok(JSON.stringify((P.boats || []).slice().sort((a, b) => a - b)) === JSON.stringify(BOATS), 'the boat lab is rows 114-122, all nine and no other row', JSON.stringify(P.boats));
+    ok(JSON.stringify((P.boats || []).slice().sort((a, b) => a - b)) === JSON.stringify(BOATS), 'the boat lab is rows 114-121, all eight and no other row', JSON.stringify(P.boats));
     ok(P.cands > 0 && P.pool > 0, 'BETA: the normal page offers the candidates and the official pool', 'candidates ' + P.cands + ', pool ' + P.pool);
     firstCub(P, 'BETA (normal)');
   }

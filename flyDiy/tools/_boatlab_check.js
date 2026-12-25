@@ -35,7 +35,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
 // the twin-boom pusher: its engine and booms put the CG aft of what this hull carries (the hull fit ends at the stops:
 // "rests 25.0 deg bow UP with the afterbody at its shallowest"); it sits on its tail and goes over
-const OVER = { pushAft: 'turns over on the water' };
+// (REGROUP, the user 24 Dec on the plane-list review page: list:122, the twin-boom pusher, DROPPED - its card archived in
+// archive/2026-12-24-retired/planes/pushAft.json; the boat lab holds eight since. The rule stays for the next card that goes over.)
+const OVER = {};
 // B4's OPEN RESIDUALS, each with its board item and its measured bound (A0, 22 Dec: the ready lands the 59-65 cm fix for all
 // nine and leaves this one open): the row holds it within its bound, says it is open, and turns red the day it reads
 // within 3 cm (stale: take it out) or past its bound (worse)
@@ -75,7 +77,7 @@ if (process.argv[2] === '--keel') {
   console.log('KEEL ' + JSON.stringify(out));
   process.exit(0);
 }
-const CARDS = ['aftBlade', 'seawind', 'pylonTractor', 'be103', 'tandem', 'rodBoat', 'twoStep', 'fourBare', 'pushAft'];
+const CARDS = ['aftBlade', 'seawind', 'pylonTractor', 'be103', 'tandem', 'rodBoat', 'twoStep', 'fourBare'];   // (REGROUP: pushAft dropped by the user 24 Dec)
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const OFF = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/official_planes.json'), 'utf8')).rows.map(Number);
 const rows = L.filter(p => p.list === 'boatlab');

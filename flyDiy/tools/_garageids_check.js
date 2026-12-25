@@ -30,7 +30,7 @@ const check = (ok, label, why) => { console.log((ok ? '  PASS ' : '  FAIL ') + l
 
 const PLANES = [
   ['piston (the Christen Eagle, Lycoming IO-360)', 'builds/player/christen_eagle_2026-12-04.json', 'piston'],
-  ['electric (the Pipistrel starter)', 'builds/player/pipistrel_starter_2026-12-04.json', 'electric'],
+  ['electric (the Pipistrel starter)', 'tools/fixtures/test_copies/pipistrel_starter_2026-12-04.json', 'electric'],
 ];
 const VIEWS = ['shape', 'finish', 'design', 'wear'];
 const dupIds = D => { const n = {}; for (const e of D.querySelectorAll('[id]')) if (e.id) n[e.id] = (n[e.id] || 0) + 1; return Object.keys(n).filter(k => n[k] > 1); };

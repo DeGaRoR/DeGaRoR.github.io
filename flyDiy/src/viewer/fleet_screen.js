@@ -22,6 +22,10 @@
 // The desktop peek (the right column) shows the selected plane's hero on the fiche's cream sheet and its numbers from
 // its baked fiche; the phone has no peek - its tile's Fiche opens the board. Filters and sort are remembered per tab on
 // this device (flydiy.fleet.ui). GATE FLEET checks the screen and its doors (tools/_fleet_check.js).
+// THE NEW SCREEN (the user 24 Dec 2026: "on the new screen, we need to directly show the available planes, rather than a
+// button 'choose existing'. We have room there."): open({ design: true }) is the NEW button's screen - titled NEW AEROPLANE,
+// no tabs, the default list ('all') drawn as here with the one door to a new design as its first tile (NEW_PLANE's
+// fourteen choices, opened at its first step). The list, its pictures, Load and Fiche stay this screen's: no second copy.
 'use strict';
 (function () {
   const W = typeof window !== 'undefined' ? window : null;
@@ -31,10 +35,15 @@
   const PREF = 'flydiy.fleet.ui';
   // the list's classes, in the list's order; next / legacy / archive reach the developer only (GARAGE_SPEC.planeLists filters)
   // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes in their own section, the normal game's, never the beta's)
-  const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['wip', 'Work in progress'],
-    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['boatlab', 'Boat lab'], ['archive', 'Archive']];
-  const CLASS_WORD = { reproduction: 'Reproduction', story: 'Story', original: 'Original', wip: 'Work in progress', cand: 'Candidate',
-    next: 'Next version', legacy: 'Test plane', boatlab: 'Boat lab prototype', archive: 'Archived' };
+  // REGROUP (the user 24 Dec: "reclassify them into Real (built on blueprints with accurate numbers) and Fantasy (fantasy builds
+  // without a blueprint nor reference figures). We'll drop the WIP series and all the other"): a player's row groups by its cls,
+  // Real then Fantasy - no other group; the row's list stays an internal role (story = the career's fleet). The developer's rows
+  // without a cls (next / legacy / archive) and the candidate pool keep their own groups, on the developer's page only.
+  const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],
+    ['cand', 'Candidates'], ['rides', 'Waiting on a branch'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['archive', 'Archive']];
+  const CLASS_WORD = { real: 'Real', fantasy: 'Fantasy', cand: 'Candidate', rides: 'Waiting on a branch',
+    next: 'Next version', legacy: 'Test plane', archive: 'Archived' };
+  const groupOf = p => (p.cls === 'real' || p.cls === 'fantasy' ? p.cls : p.rides ? 'rides' : p.list);
   const CERT = [['certified', 'Certified', 'ok'], ['changed', 'Changed since cert', 'warn'], ['tested', 'Tested', ''],
     ['none', 'No certificate', ''], ['grounded', 'Broken, grounded', 'bad']];
   const CERT_OF = {}; for (const c of CERT) CERT_OF[c[0]] = c;
@@ -47,6 +56,7 @@
   const LOG = { opened: 0, renders: 0, loads: 0, asked: 0 };
 
   let el = null, tab = 'mine', sel = { mine: null, all: null }, busy = false, sheet = false;
+  let mode = null;           // 'new': the NEW button's screen (open({ design: true })) - the list with the design door first
   let ask = null;            // { k, text, yes, go } - the one tile asking a question
   let menu = null;           // the key of the tile whose ⋯ is open
   let model = null;          // GARAGE_SPEC.fleet(), read on open and on refresh
@@ -83,7 +93,8 @@
     const redraw = () => { if (isOpen()) render(); };
     if (g.planeLists) g.planeLists().then(l => { lists = l || []; redraw(); }, () => { lists = []; redraw(); });
     else lists = [];
-    if (g.candidates) g.candidates().then(l => { cands = l || []; redraw(); }, () => { cands = []; redraw(); });
+    // (REGROUP: the candidate pool is the developer's - its three player tiles were rows 13, 6 and 47 shown twice)
+    if (g.candidates && g.isDev && g.isDev()) g.candidates().then(l => { cands = l || []; redraw(); }, () => { cands = []; redraw(); });
     else cands = [];
     // the vehicles: the garage's door when it has one, else the car session's file itself
     const vOk = l => (l || []).filter(v => v && typeof v.file === 'string');
@@ -119,15 +130,14 @@
     const out = [];
     for (const p of lists || []) {
       const fk = bakedOf(listKey(p), p.n);
-      // CHOOSER-ALIKES (FLAGSHIP): a SHAPE row (a design card, no file) the build cannot make here says why, greyed (NEW_PLANE.shapeWhy:
-      // null = it builds; its Load goes through openListed -> NEW_PLANE.openShape like any row)
-      let why = null; try { why = p.shape && W.NEW_PLANE && W.NEW_PLANE.shapeWhy ? W.NEW_PLANE.shapeWhy(p.shape) : null; } catch (e) { why = null; }
-      // WS-498: a row whose file rides another branch (the dev's list only) is greyed the same way, its branch named
+      // WS-498: a row whose file rides another branch (the dev's list only) is greyed, its branch named (the shape rows that
+      // were greyed here went with the archetypes: the last, 55 Spitfire, deleted - the user 24 Dec)
+      let why = null;
       if (p.rides) why = 'Waits on branch ' + p.rides + ': its file has not landed';
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
       // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
-      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list, note: p.say || '',   // (BOAT-LAB: a row's `say` is its line for the player; its `note` stays the developer's)
+      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: groupOf(p), note: p.say || '',   // (BOAT-LAB: a row's `say` is its line for the player; its `note` stays the developer's)
         fiche: fk ? fk.key : null, baked: fk ? fk.rec : null, why: why || null });
     }
     for (const c of cands || []) {
@@ -164,8 +174,10 @@
   };
   function sorted(ts) {
     const s = sortOf();
-    if (betaOrder() || (tab === 'all' && s === 'official')) return ts;
+    if (betaOrder()) return ts;
     const a = ts.slice();
+    // (REGROUP: the official order in its two groups - Real, then Fantasy - each in the official order: a stable sort by group)
+    if (tab === 'all' && s === 'official') return a.sort((x, y) => clsIdx(x.cls) - clsIdx(y.cls));
     if (tab === 'mine') {
       // the bought-in shelf stays last whatever the sort
       const k = t => (t.kind === 'bring' ? 2 : t.car ? 1 : 0);
@@ -192,7 +204,7 @@
     // (A0 for the user, 15 Nov: the vehicles in two layers, each hidden by its switch in vehicles.json - the garage's
     // vehicleLists door hands each row its `layer`; a row without one, read off the file directly, is validated)
     if (tab === 'veh') return t.v && t.v.layer === 'candidate' ? 'Candidates: built here, not yet validated' : 'Validated';
-    if (betaOrder() || sortOf() !== 'class') return '';
+    if (betaOrder() || (sortOf() !== 'class' && sortOf() !== 'official')) return '';   // (REGROUP: the official order is headed too)
     const c = CLASSES.find(x => x[0] === t.cls);
     return c ? (t.cls === 'cand' ? 'Candidates: built here, not yet certified' : c[1]) : '';
   }
@@ -298,6 +310,17 @@
     }
     return h + '</div>';
   }
+  // THE DESIGN DOOR (the NEW screen's first tile): a new aeroplane from NEW_PLANE's fourteen choices - nothing built here
+  function designHtml() {
+    return '<div class="flTile flDesign" data-design="1"><div class="flPic"><span class="flGlyph">✚</span></div>' +
+      '<div class="flMeta"><b class="flName">Design a new aeroplane</b><span class="flNote">fourteen short choices, then one build</span></div>' +
+      '<div class="flActs"><button type="button" class="flBtn flPri" data-a="design">Design</button></div></div>';
+  }
+  function design() {
+    if (busy) return;
+    close();
+    if (W.NEW_PLANE && W.NEW_PLANE.open) W.NEW_PLANE.open({ design: true });
+  }
   // THE FICHE'S BUTTON (WS-550): live with a fiche, or for a certified plane that has none here yet (drawn at its open);
   // greyed only when there is nothing to draw, saying why
   function ficheBtn(t, label) {
@@ -352,6 +375,7 @@
     else { const i = U.off.indexOf(f); if (i >= 0) U.off.splice(i, 1); else U.off.push(f); }
     keep(); render();
   }
+  const money = v => Math.round(+v || 0).toLocaleString('en-GB').replace(/,/g, ' ');   // (the garage's money: app.js ecFmt)
   function peekHtml() {
     const t = find(sel[tab]);
     if (!t || phone()) return '<div class="flPeekNone">Select a plane to see its fiche here.</div>';
@@ -367,7 +391,7 @@
       if (r.flown) rows.push(['Last flight', r.flown]);
       if (r.sale) rows.push(['Used price', r.sale.text]);
     } else {
-      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.n != null ? ' · #' + t.n : '')]);
+      rows.push(['Class', (CLASS_WORD[t.cls] || t.cls) + (t.p && t.p.refToAdd ? ' (reference to add)' : '') + (t.n != null ? ' · #' + t.n : '')]);
       if (d) {
         const s = d.specs || {}, D = d.dims || {};
         if (s.engine || d.engine) rows.push(['Engine', s.engine || d.engine]);
@@ -376,6 +400,13 @@
         if (s.empty) rows.push(['Empty', Math.round(s.empty) + ' kg']);
         if (s.TORun != null) rows.push(['Take-off run', Math.round(s.TORun) + ' m' + (d.sea ? ' on water' : '')]);
       } else if ((t.kind === 'cand' || t.kind === 'list') && t.note) rows.push(['Note', t.note]);
+      // REGROUP (the user 24 Dec through A0: "Add the price of the plane, its max speed and range in the details"): the plane's
+      // baked fiche's figures (fiche_bake.js figuresOf: the Market's price by its own rule, the Performance page's top speed,
+      // the bench's range), in the fiche's units; a plane with no figures on its fiche is "not flown yet" (its price "not priced yet") - nothing computed here
+      const s2 = (d && d.specs) || {}, nf = 'not flown yet';
+      rows.push(['Price', d && d.price != null ? money(d.price) : 'not priced yet']);
+      rows.push(['Max speed', s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf]);
+      rows.push(['Range', s2.rangeKm != null ? Math.round(s2.rangeKm) + ' km' : nf]);
     }
     h += '<dl class="flFacts">' + rows.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>';
     h += '<div class="flPeekActs" data-k="' + esc(t.k) + '">' + ficheBtn(t, 'Open fiche') +
@@ -390,7 +421,11 @@
     const ts = sorted(shown()); last = tilesOf(tab);
     if (sel[tab] && !last.some(t => t.k === sel[tab])) sel[tab] = null;
     if (!sel[tab] && ts.length && !phone()) sel[tab] = ts[0].k;
-    // the bar
+    // the bar (the NEW screen: its own title, no tabs - the default list only)
+    el.classList.toggle('flNew', mode === 'new');
+    el.querySelector('.flTitle').textContent = mode === 'new' ? 'NEW AEROPLANE' : 'FLEET';
+    el.setAttribute('aria-label', mode === 'new' ? 'New aeroplane' : 'Fleet');
+    el.querySelector('.flSeg').hidden = mode === 'new';
     for (const b of el.querySelectorAll('.flSeg button')) {
       const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
       const n = b.dataset.tab === 'mine' ? (model ? model.rows.length : 0) : b.dataset.tab === 'veh' ? (vehicles ? vehicles.length : 0)
@@ -421,6 +456,7 @@
       h += tileHtml(t);
     }
     if (!ts.length) h = '<div class="flEmpty">' + esc(emptyLine()) + '</div>';
+    if (mode === 'new') h = designHtml() + h;
     grid.innerHTML = h;
     el.querySelector('.flPeek').innerHTML = peekHtml();
     const sh = el.querySelector('.flSheet'); sh.hidden = !sheet;
@@ -442,6 +478,7 @@
   function onGrid(e) {
     const b = e.target.closest && e.target.closest('button');
     const holder = e.target.closest && e.target.closest('[data-k]');
+    if (e.target.closest && e.target.closest('[data-design]')) { if (!b || b.dataset.a === 'design') design(); return; }
     const t = holder ? find(holder.dataset.k) : null;
     if (!t) return;
     if (!b) {   // a click on the tile selects it (the peek follows); on the phone the picture opens the fiche
@@ -528,8 +565,9 @@
   function open(opts) {
     if (!GS()) return false;
     if (!el) build();
-    const t = opts && TABS.indexOf(opts.tab) >= 0 ? opts.tab : ui.tab;
-    tab = ui.tab = t; ask = null; menu = null; sheet = false; busy = false; modelFresh = false;
+    mode = opts && opts.design ? 'new' : null;
+    const t = mode ? 'all' : opts && TABS.indexOf(opts.tab) >= 0 ? opts.tab : ui.tab;
+    tab = t; if (!mode) ui.tab = t; ask = null; menu = null; sheet = false; busy = false; modelFresh = false;
     el.hidden = false;
     document.documentElement.classList.add('flOpen');
     LOG.opened++;
@@ -549,12 +587,13 @@
   function refresh() { modelFresh = false; if (isOpen()) render(); }
 
   W.FLEET_SCREEN = { open, close, isOpen, refresh, LOG,
-    _state: () => ({ tab, sel: Object.assign({}, sel), ask: ask && { k: ask.k, text: ask.text }, menu, ui: JSON.parse(JSON.stringify(ui)), busy }),
+    _state: () => ({ mode, tab, sel: Object.assign({}, sel), ask: ask && { k: ask.k, text: ask.text }, menu, ui: JSON.parse(JSON.stringify(ui)), busy }),
     _tiles: () => sorted(shown()).map(t => ({ k: t.k, kind: t.kind, name: t.name, reg: t.reg, state: t.state || null, cls: t.cls || null, fiche: t.fiche || null, draw: t.draw || null })),
     // GATE FLEET's hands (tools/_fleet_check.js): a press on a tile's button (or on the tile: a = null), a filter, the tab, the search,
     // the sort - through the same handlers the clicks reach
     _act: (k, a, pic) => onGrid({ target: { closest: s => (s === 'button' ? (a ? { dataset: { a }, disabled: false } : null) : s === '[data-k]' ? { dataset: { k } } : s === '.flPic' ? (pic ? {} : null) : null) } }),
     _facet: f => onFacet({ target: { closest: () => ({ dataset: { f } }) } }),
+    _design: () => design(),
     _tab: t => setTab(t), _query: q => { ui[tab].q = q; render(); }, _sort: s => { ui[tab].sort = s; keep(); render(); },
     _html: () => (el ? el.querySelector('.flGrid').innerHTML : ''), _peek: () => (el ? el.querySelector('.flPeek').innerHTML : '') };
 })();

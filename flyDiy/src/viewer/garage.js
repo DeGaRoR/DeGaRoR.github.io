@@ -808,6 +808,9 @@ function garageInit(api) {
   // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes, "I'll test them, and they should not appear in the beta" - the
   // normal game shows them in their own section; the beta never does: it lists the official rows only)
   const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip', 'boatlab'];
+  // the developer's page (dev.html, or the welcome's dev mode): the lists' next / legacy / archive rows and the candidate pool
+  // (REGROUP, 24 Dec: the Fleet asks it too - the player's pickers show Real and Fantasy only, the candidates the developer's)
+  const isDev = () => /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
   let listsP = null;
   const planeLists = () => {
     if (!listsP) {
@@ -815,7 +818,7 @@ function garageInit(api) {
         .then(j => (j && Array.isArray(j.planes) ? j.planes : []), () => []);
       listsP.then(l => { if (!l.length) listsP = null; });
     }
-    const dev = /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
+    const dev = isDev();
     const visible = l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides)));
     const publicRow = (p, official) => Object.assign({}, p, { official, note: '', tip: '' });
     if (dev && !isBeta()) return listsP.then(l => visible(l).map(p => Object.assign({}, p, { note: p.note, tip: p.file || '' })));
@@ -848,8 +851,8 @@ function garageInit(api) {
     return vehP;
   };
   const openListed = p => {
-    // a SHAPE ROW (list:55 Spitfire, list:56 Skymaster: `shape`, no file) is built from its chooser shape (new_plane.js openShape)
-    if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
+    // (the last SHAPE ROW, 55 Spitfire - no card - was deleted with the archetypes, the user 24 Dec: "delete 55, 32 and 37,
+    // and keep 52"; GATE PLANELISTS refuses a shape row)
     if (p.stock) { loadStock(p.stock); return; }
     if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
     // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file RIDES
@@ -922,7 +925,7 @@ function garageInit(api) {
   // FIRST LOAD = THE PLANE LIST'S CUB (3 Dec, the user: "on first load, what's loading in the garage? Should be the Cub";
   // then "The wrong Cub is loaded by default, we need the exact one from the plane list"): a FIRST load (no working build
   // saved on this device) stands THE canon Piper Cub - the plane list's row 1 (F-BCUB), through the list's own door
-  // (openListed: the load card, the join), in the beta AND the game. G770's Cub archetype stays the synchronous boot default
+  // (openListed: the load card, the join), in the beta AND the game. G770's boot default (the same card, inlined by build.js) stands
   // (and the core's GEN_DEFAULT the rigs' and gates'), shown until the file lands. A saved working build always wins. Not on
   // a rig (webdriver / headless, or an ?intro=0 rig address): their own build is imported over a fresh profile - unless the
   // address asks for it (?firstcub=1, GATE BETA's). window.GARAGE_FIRST_CUB: the row and file it opened
@@ -1919,6 +1922,19 @@ function garageInit(api) {
       // design is a cage and nothing else; `whole` fills the rest), as a copy.
       stockSpec: n => { const st = stockByName(n);
                         return st ? JSON.parse(JSON.stringify(whole(st.spec))) : null; },
+      // THE DEFAULT LIST'S ROW n, the same way (the archetypes retired, 24 Dec: * World's parked 'list:<n>' keys, the world
+      // editor's menu, parked_cook.js): a Promise of the WHOLE spec openListed would load - the raw list's row with a file
+      // (not riding a branch, not deleted), its file fetched and unwrapped, the row's `over` laid on, `whole` - as a copy,
+      // or null. It opens nothing: no loadSpec, no editor seed, no drawing
+      listSpec: n => { planeLists();
+                       return listsP.then(l => {
+                         const p = (l || []).find(q => q && q.n === +n && q.file && !q.rides && !q.deleted);
+                         if (!p || typeof fetch !== 'function') return null;
+                         return fetch(p.file.split('/').map(encodeURIComponent).join('/')).then(r => (r.ok ? r.text() : null)).then(t => {
+                           if (!t) return null;
+                           const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]);
+                           return JSON.parse(JSON.stringify(whole(g.spec))); });
+                       }).catch(() => null); },
       // PREM-S2 (G2230, GQ7): ...WEARING ITS OUTSIDE WEAR (the airframe stationed outside chalks with the flown hours:
       // playerWearSpec's copy, `finish.weather` raised, quantised - visual only), so a parked prop signed by its
       // finish shows it; `{ bare: true }` is the saved spec as it was saved
@@ -1962,7 +1978,7 @@ function garageInit(api) {
       touch, commit, onCommit, exportFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
-      planeLists, openListed, officialPool, isBeta, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
+      planeLists, openListed, officialPool, isBeta, isDev, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
       // THE FLEET (fleet_screen.js): the saved builds as data and their doors
       fleet: fleetModel, fleetDo: fleetVerbs,
       // THE VEHICLES (A0 for the user, 15 Nov): builds/lists/vehicles.json in its two layers (VEHICLE_KIND.layers; each row's

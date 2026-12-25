@@ -211,39 +211,60 @@ async function flowCheck(np) {
   delete require.cache[require.resolve('../src/viewer/new_plane.js')];
   require('../src/viewer/new_plane.js');
   const UI = W.NEW_PLANE;
-  // THE VIGNETTE (PLANE_THUMB's hook; NEW-PLANE-THUMB's row, cloud session 01RorUqE6GL185zmnCrbumTb): a candidate tile wears
-  // the baked side profile when the module answers, ONE picture, and is today's tile when it does not
+  // THE TWO DOORS (the archetypes retired, the user 24 Dec 2026: "It's only new plane, or pick a plane from the default
+  // list. Nothing in between."; the random-choices tile: "Remove it"; and "on the new screen, we need to directly show the
+  // available planes, rather than a button 'choose existing'"): the NEW button's screen IS the default list (the Fleet's
+  // open({ design: true }), GATE FLEET draws it) with the design door first; that door opens this chooser at its first
+  // choice and back returns to the list; the empty stand's offer page keeps Design + the list's door - nothing else, even
+  // when the garage offers candidates, an official pool and plane lists (the doors that used to fill it)
   {
-    store.candidates = () => Promise.resolve([{ file: 'x_2026-11.json', name: 'X' }]);
-    store.openCandidate = () => {};
-    const picsOf = () => {
-      const host = doc.body.children.find(c => c.id === 'npWrap') || doc.body.children[doc.body.children.length - 1];
-      const tiles = tilesIn(host.querySelector('.npBody')).filter(b => b.dataset && b.dataset.thumb === 'cand:x_2026-11.json');
-      return tiles.length ? tiles[0].children.filter(ch => ch.tagName === 'IMG' && ch.className === 'npThumb' && ch.src === 'media/thumbs/cand_x.webp').length : null;
-    };
-    W.PLANE_THUMB = { get: k => (k === 'cand:x_2026-11.json' ? 'media/thumbs/cand_x.webp' : null) };
-    UI.open(); await new Promise(r => setTimeout(r, 0));
-    const withPic = picsOf(); UI.close();
-    delete W.PLANE_THUMB;
-    UI.open(); await new Promise(r => setTimeout(r, 0));
-    const without = picsOf(); UI.close();
-    delete store.candidates; delete store.openCandidate;
-    t(withPic === 1 && without === 0, 'a candidate tile wears PLANE_THUMB\'s one picture when it answers, today\'s tile without it (with ' + withPic + ', without ' + without + ')');
-  }
-  // THE OFFICIAL GROUP (the user 4 Nov: "yes, both on the chooser"): the pool's official rows on the first screen, the candidate door
-  {
-    const opened = [];
-    store.officialPool = () => Promise.resolve([{ file: 'o.json', name: 'O', tip: 'official' }]);
+    let fwd = null, opened = 0;
     store.candidates = () => Promise.resolve([{ file: 'c.json', name: 'C', tip: 't' }]);
-    store.openCandidate = c => { opened.push(c.file); };
+    store.officialPool = () => Promise.resolve([{ file: 'o.json', name: 'O', tip: 'official' }]);
+    store.openCandidate = () => { opened++; };
+    store.planeLists = () => Promise.resolve([{ n: 1, list: 'reproduction', name: 'Real Cub', file: 'c.json', alike: 'cub' }]);
+    store.openListed = () => { opened++; };
+    W.FLEET_SCREEN = { open: o => { fwd = o; return true; } };
+    const r = UI.open();
+    t(r === true && fwd && fwd.tab === 'all' && fwd.design === true && !UI.isOpen() && cnt.set === 0 && cnt.bake === 0 && opened === 0,
+      'the NEW button: its screen is the default list (the Fleet, open({ design: true })), the chooser itself shut, nothing built');
+    fwd = null;
+    UI.open({ design: true });
+    t(UI.isOpen() && UI._state().page === 'step' && UI._state().stepI === 0 && !fwd, 'the design door opens the chooser at its first choice');
+    UI._back();
+    t(!UI.isOpen() && fwd && fwd.design === true && cnt.set === 0 && cnt.bake === 0, 'back from the first choice returns to the NEW screen (the list), nothing built');
+    fwd = null;
+    UI.open({ offer: { title: 'The stand is empty', line: 'choose', rows: [{ name: 'Rufus', where: 'in the shed' }], bring: () => {}, buy: null } });
+    await new Promise(r => setTimeout(r, 0));
+    const tiles = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody')).filter(b => !b.dataset.offer);
+    const words = tiles.map(b => (/<b>([^<]*)<\/b>/.exec(b.innerHTML) || [])[1] || '?');
+    t(tiles.length === 2 && words.join('|') === 'Design a new aeroplane|Pick from the default list' && tiles[1].dataset.start === 'list',
+      'the empty stand\'s offer page: Design a new aeroplane and the list\'s door - nothing else, no random-choices tile (' + words.join(' | ') + ')');
+    t(!tiles.some(b => /^(cand|arch|list|design):/.test(b.dataset.thumb || '') || b.dataset.real), 'no candidate, official, shape or "-alike" tile on it');
+    tiles[1].click();
+    t(fwd && fwd.tab === 'all' && fwd.design === true && !UI.isOpen() && cnt.set === 0 && cnt.bake === 0 && opened === 0,
+      'its list door: the chooser closed, the NEW screen (the list) opened, nothing built or loaded here');
+    t(UI.openShape === undefined && UI.shapeWhy === undefined, 'the shape door (openShape / shapeWhy) left with the archetypes');
+    delete W.FLEET_SCREEN; delete store.candidates; delete store.officialPool; delete store.openCandidate; delete store.planeLists; delete store.openListed;
     UI.open(); await new Promise(r => setTimeout(r, 0));
-    const pool = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody')).filter(b => b.dataset && /^cand:/.test(b.dataset.thumb || ''));
-    t(pool.length === 2 && pool[0].dataset.thumb === 'cand:o.json' && />official</.test(pool[0].innerHTML) && pool[1].dataset.thumb === 'cand:c.json' && /candidate official/.test(pool[1].innerHTML), 'the chooser: the official group first, then the candidates, each its word');
-    pool[0].click();
-    for (let i = 0; i < 200 && UI.isOpen(); i++) await new Promise(r => setTimeout(r, 5));
-    t(opened.join() === 'o.json' && !UI.isOpen() && cnt.set === 0 && cnt.bake === 0, 'an official card opens through the candidate door, once');
-    delete store.officialPool; delete store.candidates; delete store.openCandidate;
+    const solo = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
+    t(solo.length === 1 && /Design a new aeroplane/.test(solo[0].innerHTML), 'no Fleet (a bench): the start page is the design door alone');
+    UI.close();
     UI.LOG.generated = 0; cnt.view = null;
+  }
+  // THE VIGNETTE (PLANE_THUMB's hook): one of yours on the empty stand's offer wears its baked side profile when the module
+  // answers ('mine:' + its name), ONE picture, and is today's tile when it does not
+  {
+    const offer = { offer: { title: 'The stand is empty', line: 'choose', rows: [{ name: 'Rufus', where: 'in the shed' }], bring: () => {}, buy: null } };
+    const picsOf = () => {
+      const tl = tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody')).filter(b => b.dataset && b.dataset.thumb === 'mine:Rufus');
+      return tl.length ? tl[0].children.filter(ch => ch.tagName === 'IMG' && ch.className === 'npThumb' && ch.src === 'media/thumbs/rufus.webp').length : null;
+    };
+    W.PLANE_THUMB = { get: k => (k === 'mine:Rufus' ? 'media/thumbs/rufus.webp' : null) };
+    UI.open(offer); const withPic = picsOf(); UI.close();
+    delete W.PLANE_THUMB;
+    UI.open(offer); const without = picsOf(); UI.close();
+    t(withPic === 1 && without === 0, 'a plane of yours on the offer wears PLANE_THUMB\'s one picture when it answers, today\'s tile without it (with ' + withPic + ', without ' + without + ')');
   }
   // Cancel: nothing touched
   UI.open();
@@ -279,33 +300,6 @@ async function flowCheck(np) {
     UI.open();
     t(UI._state().page === 'start', 'the NEW button still opens the chooser');
     UI.close();
-    UI.LOG.generated = 0; cnt.view = null;
-  }
-  // THE REAL PLANES BEHIND THE SHAPES (PLANE-LIST Q5, the user 10 Nov): a shape whose type has a real plane opens that plane
-  // through the garage's list door, nothing built; on All planes a shape row is built from its shape, a blocked one greyed
-  {
-    const opened = [], spec0 = store.spec, n0 = { bake: cnt.bake, set: cnt.set, get: cnt.get };
-    store.planeLists = () => Promise.resolve([{ n: 1, list: 'reproduction', name: 'Real Cub', file: 'c.json', alike: 'cub', thumb: 'cand:a.json' },
-      { n: 55, list: 'wip', name: 'Spit', shape: 'spitfire' }, { n: 56, list: 'wip', name: 'Sky', shape: 'skymaster' }]);
-    store.openListed = p => { opened.push(p.name); };
-    const tiles = () => tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
-    UI.open(); await new Promise(r => setTimeout(r, 0));
-    const realT = tiles().filter(b => b.dataset.real);
-    t(realT.length === 1 && realT[0].dataset.real === '1' && /Real Cub/.test(realT[0].innerHTML) && /the real plane/.test(realT[0].innerHTML) && realT[0].dataset.thumb === 'cand:a.json',
-      'the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)');
-    t(tiles().some(b => b.dataset.thumb === 'arch:tigermoth' && !b.dataset.real), 'the chooser: a shape whose plane is not on the lists stays a shape');
-    if (realT.length) realT[0].click();
-    for (let i = 0; i < 200 && UI.isOpen(); i++) await new Promise(r => setTimeout(r, 5));
-    t(opened.join() === 'Real Cub' && !UI.isOpen() && cnt.bake === n0.bake && cnt.set === n0.set, 'the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)');
-    { const n1 = { bake: cnt.bake, set: cnt.set };
-      t(typeof UI.shapeWhy('spitfire') === 'string' && UI.shapeWhy('skymaster') === null && UI.shapeWhy('nope') === 'not in this build' && cnt.bake === n1.bake, 'the shape query: the reason or null, nothing built (the FLEET greys with it)');
-      const w1 = UI.openShape('spitfire');
-      t(typeof w1 === 'string' && w1.length > 0 && cnt.bake === n1.bake && cnt.set === n1.set, 'the shape door: a blocked shape answers its reason, nothing built');
-      const w2 = UI.openShape('skymaster');
-      t(w2 === null && cnt.bake === n1.bake + 1 && cnt.set === n1.set + 1 && !UI.isOpen(), 'the shape door: the Skymaster built once with the panel closed (the FLEET screen\'s door)'); }
-    if (UI.isOpen()) UI.close();
-    delete store.planeLists; delete store.openListed;
-    store.spec = spec0; cnt.bake = n0.bake; cnt.set = n0.set; cnt.get = n0.get;
     UI.LOG.generated = 0; cnt.view = null;
   }
   // the walk: start, then every step's first offered tile, row by row

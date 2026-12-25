@@ -231,7 +231,7 @@
         try { v = L && JSON.parse(L.getItem(PREF + key) || 'null'); } catch (e) {}
         const url = v && v.url || null; cache.set(key, url); return url;
       }
-      // the bake's pictures ('stock:<name>', 'cand:<file stem>', 'design:<id>', 'arch:<key>'): its index fetched once, on the first ask;
+      // the bake's pictures ('stock:<name>', 'cand:<file stem>', 'design:<id>', 'list:<n>'): its index fetched once, on the first ask;
       // the cards hear 'plane-thumb' (key '*') when it lands and draw again. The player's own retaken shot first
       { const o = own(key); if (o) return o; }
       if (api.baked == null) { loadBaked(); return null; }
@@ -239,7 +239,7 @@
       return f ? BAKED + f : null;
     },
     forget(name) { cache.delete('mine:' + name); const L = prefs(); try { L && L.removeItem(PREF + 'mine:' + name); } catch (e) {} },
-    // the hero of a baked key ('stock:', 'cand:', 'design:', 'arch:'): a URL, or null (none, or its index not landed yet)
+    // the hero of a baked key ('stock:', 'cand:', 'design:', 'list:'): a URL, or null (none, or its index not landed yet)
     hero(key) {
       if (!key || key.startsWith('mine:')) return null;
       { const o = own(key); if (o) return o; }   // RETAKE-PICTURE: the player's shot over the baked hero (it is the newer)
