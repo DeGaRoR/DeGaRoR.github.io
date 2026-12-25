@@ -1,4 +1,4 @@
-IN PROGRESS (43 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (44 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -431,16 +431,16 @@ WINGSTRUCT             PASS
 FLOATSCLASSIC-WATER    PASS
 SEAPLANE               PASS
 HYDROTRIM              PASS
-PLAYER                 PENDING
-GAMEPREM               PENDING
-WS156                  PENDING
-STORAGE                PENDING
-STORESPOT              PENDING
-STOREDRAW              PENDING
-ACCEPT                 PENDING
-POD                    PENDING
-PODEDITOR              PENDING
-DMGPOD                 PENDING
+PLAYER                 PASS
+GAMEPREM               PASS
+WS156                  PASS
+STORAGE                PASS
+STORESPOT              PASS
+STOREDRAW              PASS
+ACCEPT                 PASS
+POD                    PASS
+PODEDITOR              PASS
+DMGPOD                 PASS
 CONTRACTS              PENDING
 MISSIONS               PENDING
 PERFBENCH              PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 369, PENDING: 71, FAIL: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 379, PENDING: 61, FAIL: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
