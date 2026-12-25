@@ -12,3 +12,5 @@ LINE 6/14 start 04:00:05: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 6 exit 1 | memory kills 0 | GATE lines: 5
 LINE 7/14 start 04:33:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
 LINE 7 exit 0 | memory kills 0 | GATE lines: 1
+LINE 8/14 start 04:48:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+LINE 8 exit 0 | memory kills 0 | GATE lines: 1

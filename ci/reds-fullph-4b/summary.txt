@@ -1,4 +1,4 @@
-RUNNING REDS FULL PH 4b (so far: PASS 34 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL PH 4b (so far: PASS 35 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullph-4b (A0 REDS, the physics-trial full count, list 4b): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 28680d132 fullph/reds-fullph-4b.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = f1b796d932502ced5fb1470778828672a2f813b5 (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 03:25:25: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -14,6 +14,8 @@ LINE 6/14 start 04:00:05: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 6 exit 1 | memory kills 0 | GATE lines: 5
 LINE 7/14 start 04:33:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
 LINE 7 exit 0 | memory kills 0 | GATE lines: 1
+LINE 8/14 start 04:48:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+LINE 8 exit 0 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   GROUNDLIB        PASS
@@ -254,7 +256,7 @@ LINE 7 exit 0 | memory kills 0 | GATE lines: 1
   TAILWHEEL        FAIL   GATE: FAIL (1)
       FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
   SKIP-AMPHIB      PASS
-  STRIPWORKER      NOT RUN YET
+  STRIPWORKER      PASS
   CLOUDSOFT        NOT RUN YET
   CARDFUTURE       NOT RUN YET
   ENGHEADS         NOT RUN YET
