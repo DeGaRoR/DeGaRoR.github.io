@@ -2,6 +2,7 @@ labw7-1 variant B (claude/labw-7-nocut b9a9bd173c79c488eb2662faa70644f8c5265e4d)
 B HEAD b9a9bd173c79c488eb2662faa70644f8c5265e4d ok
 build exit 0
 step1 INSTANT exit 1 (1166 s)
+step2 INSTANTREL (gate file alone) exit 1 (1664 s)
 
 == B_instant.log
 GATE lines:
@@ -18,7 +19,21 @@ DIFFER rows with their @N lines:
      @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
      long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
 
-== B_instantrel.log: still running or not started
+== B_instantrel.log
+GATE lines:
+GATE INSTANTREL: FAIL (1 row(s) differ)
+seed rows:
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         not armed (?relslice=0 or no seed step) - not judged
+DIFFER rows with their @N lines:
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.9 s)
+     @104 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@152: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @121 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@153: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
+     @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
 
 == B_core.log: still running or not started
 
