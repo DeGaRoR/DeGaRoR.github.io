@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 18:34Z
+# WORKER-2 status, 2026-12-25 19:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 18:26Z: PAUSED for fullb3-3t (A0 via A0 REDS, 18:33 UTC): lines 1-2 done; line 3 (SIZECORE,SIZING,CERTGATES) was stopped mid-run and reruns whole on resume (its partial log L03.log is kept); so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 6; not run yet: SIZECORE, SIZING
-- **reds-fullb3-3t**, started 18:34Z: reds-fullb3-3t: line 2/7 done 18:34:29; so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 7; not run yet: RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, DMGDETERMINISM, MAPBAKE, 
+- **reds-fullb3-3t**, started 18:34Z: reds-fullb3-3t: line 4/7 done 18:59:53; so far: 14 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 7; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1139,6 +1139,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:15 DONE reds-fullb3-7t: 26 PASS / 0 FAIL / 0 NO VERDICT; . planes-rebless-b3 STARTED 18:15; then reds-full4b-2
 - 18:26 DONE planes-rebless-b3: the SKIS defs and the ANGLEDLEG pins all at the expected values; after: SKIS, ANGLEDLEG, COMMITHYGIENE PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78 (not committed). Bisect: 88761dc5ad gives the old pins as expected, but b6e680b924 gives other spec hashes (da41676b0d68 / 845c3d595a85 / 4d7e818994bf) than the new ones, so the spec moves again after b6e680b924. reds-full4b-2 STARTED 18:26 in /workspace/wt4b
 - 18:34 A0's order via A0 REDS: reds-full4b-2 STOPPED mid line 3 and pushed 'PAUSED for fullb3-3t' (8fb6e9c10; lines 1-2 done, line 3 reruns whole on resume). reds-fullb3-3t (4ca2120cb, fullb3s/fullb3-3t.txt from 2d996593e, read) STARTED 18:40 in /workspace/wtb3. NEW planes-rebless-b3-g1 (* Planes: 0951209498, SKIS + COMMITHYGIENE, ~10 min) runs straight after 3t: * Planes asked for it first, but A0's order puts 3t first. Order: fullb3-3t > planes-rebless-b3-g1 > reds-full4b-2 (resume) > fullt4-3 (lines 10-14) > fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
+- 19:21 NEW planes-angledpins-g1 (* Planes: ca65ef917, ANGLEDLEG + COMMITHYGIENE, ~5 min, cut-off 20:30 UTC). * Planes says REDS agrees their two short checks go before 3t, so at 3t's next line boundary (its first task stops after line 5) I run planes-rebless-b3-g1, then planes-angledpins-g1, then resume 3t at line 6, never restarting it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
