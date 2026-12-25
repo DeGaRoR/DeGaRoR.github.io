@@ -1,5 +1,5 @@
 reds-fullb2-4a on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 9 of 14 lines done; updated 00:39:37Z
+RUNNING (WORKER-10, its own container, one lane): 10 of 14 lines done; updated 00:58:29Z
 
 line 00 (node tools/build.js   # brutus-2 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -56,7 +56,7 @@ ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 POSEHIDDEN PASS  | GATE POSEHIDDEN: PASS
 PARKED PASS  | GATE PARKED: PASS
-HOUSEWORKER pending (line 09)
+HOUSEWORKER PASS  | GATE HOUSEWORKER: PASS
 SIMWORKER-PLACE pending (line 10)
 TOW pending (line 11)
 DERIVED (7 aeroplanes) pending
@@ -81,4 +81,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 33 / FAIL 2 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 34 / FAIL 2 / NO VERDICT 0 / SKIPPED 4
