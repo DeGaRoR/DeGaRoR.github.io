@@ -252,12 +252,14 @@ function houseWorkerBody(G, port) {
   // the patch under its pavements (m.sink). Answered m.batch chunks at a time: g dense (Float64), q1 / q2 SPARSE (the
   // vertex's offset in the batch + the answer's six fields). The page applies its own laws to them; nothing is decided here.
   function patch(m) {
-    const W = st.world, per = (m.n + 1) * (m.n + 1);
+    const per = (m.n + 1) * (m.n + 1);
+    // (WS-629: the world read when each batch RUNS, not when the ask arrives - a patch hand is asked straight after its init,
+    //  while that init still fetches the island: the ask's moment has no world yet; the queue runs init and compose first)
     // (WS-629 PATCH-EARLY: m.b0s - the batches this worker answers, the page's patch hands sharing one list; every batch else)
     const B0 = []; if (Array.isArray(m.b0s)) for (const b of m.b0s) B0.push(b); else for (let b = 0; b < m.chunks.length; b += m.batch) B0.push(b);
     const one = b0 => {
       if (m.epoch !== st.epoch || !st.O) { port.post({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, miss: 'stale' }); return; }
-      const t0 = now(), O = st.O, cs = m.chunks.slice(b0, b0 + m.batch), g = new Float64Array(cs.length * per);
+      const W = st.world, t0 = now(), O = st.O, cs = m.chunks.slice(b0, b0 + m.batch), g = new Float64Array(cs.length * per);
       const mk = () => ({ idx: [], d: [], dPre: [], halfW: [], cls: [], kind: [], id: [] });
       const put = (Q, k, a) => { Q.idx.push(k); Q.d.push(a.d); Q.dPre.push(a.dPre); Q.halfW.push(a.halfW); Q.cls.push(a.cls); Q.kind.push(a.kind); Q.id.push(a.id); };
       const pack = Q => ({ idx: Uint32Array.from(Q.idx), d: Float64Array.from(Q.d), dPre: Float64Array.from(Q.dPre), halfW: Float64Array.from(Q.halfW), cls: Q.cls, kind: Q.kind, id: Q.id });
