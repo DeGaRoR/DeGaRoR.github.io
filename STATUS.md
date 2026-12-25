@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T11:46:18Z (UTC)
+- updated: 2026-12-25T11:56:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg (from * A0 REDS on A0's word; c172leg/run.sh, 5 C172 flights HOME > w3 > tw_ski in 2 batches, own container)
-- last progress: 11:46Z c172leg batch 2 flying; skinflip-2 STOPPED (Livery/A0)
+- last progress: 11:56Z c172leg batch 2 (cardmap) flying; topdir-1 base STOPPED (Livery/A0)
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 4. reds-c172leg-to (from * A0 REDS): torun.sh @ 6f0f32c32 after batch 2 (replaces the LEG_RING batch, not run)
+5. regroup-oo-c (from * Garage on A0's go): OPENORDER shard 3/4 on M 064b3ddb1 and F e7ae60574, then F 0/4 + 1/4 (trees built; RUNNING pushed); starts when the take-off batch frees the memory
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
