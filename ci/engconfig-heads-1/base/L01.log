@@ -1,0 +1,5 @@
+$ (flyDiy/) node tools/build.js   # built here for testing only, never committed
+# as listed: node tools/build.js   # built here for testing only, never committed
+# HEAD 400129cdedf87ce6f6f40ac0b70271c247a3253c checked; UTC start 2026-12-25T09:34:55Z
+tools/flight_core.js (5415.0 KB), index.html (22202.9 KB), dev.html (156.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 8b51567ac5c2 (513 named inputs), 3482 ms
+# rc=0 end 2026-12-25T09:34:58Z; OOM kills during: 0
