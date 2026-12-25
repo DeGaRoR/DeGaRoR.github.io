@@ -1,0 +1,4 @@
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (910.2 m)
+  (496 s)
+GATE MISSIONFEAS: FAIL (2)

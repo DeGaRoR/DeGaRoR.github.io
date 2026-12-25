@@ -7,3 +7,16 @@ _dmg_instruments_check.js as-is rc 1 | unsized rc 0
 _dmg_wall_check.js as-is rc 1 | unsized rc 1
 _dmg_clusters_check.js as-is rc 1 | unsized rc 1
 _realband_check.js as-is rc 1 | unsized rc 1
+_dmg_cert_check.js as-is rc 1 | unsized rc 0
+_flightq_check.js as-is rc 1 | unsized rc 1
+_wingflex_check.js as-is rc 1 | unsized rc 1
+_profile_check.js as-is rc 0 | unsized rc 0
+_missionfeas_check.js as-is rc 1 | unsized rc 1
+_route_check.js as-is rc 1 | unsized rc 1
+_instant_check.js as-is rc 137 | unsized rc 134
+_tour_check.js as-is rc 124 | unsized rc 124
+flex_all rc 0
+flex_ls4 rc 0
+flex_hk4 rc 0
+flex_ls4_hk12 rc 0
+_instant_check.js ALONE rerun (after OOM under -P 3; --max-old-space-size=4096) as-is rc 1 (1194 s) | unsized rc 1 (1167 s)

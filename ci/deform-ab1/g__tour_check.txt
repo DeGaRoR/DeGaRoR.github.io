@@ -116,3 +116,6 @@
   INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
   INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
   INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 34.1 L (1755 s)
+  FAIL 5 the user's Cub: the load door's aeroplane flies  (477 kg (the game spec's 477.8), 45 L at the start (the file says 45 L))
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (512.7 m (the hold 110 m in))

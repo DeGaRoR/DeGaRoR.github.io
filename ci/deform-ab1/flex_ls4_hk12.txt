@@ -1,0 +1,1 @@
+settle x12 (park 2880 steps, each hold 5760 + 60)

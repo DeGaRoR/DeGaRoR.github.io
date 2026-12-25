@@ -1,0 +1,4 @@
+settle x1 (park 240 steps, each hold 480 + 60)
+Cub                                braced     1g-park cm 1.37 -> 1.36 | % 0.26 -> 0.25 | park-jig % -0.04 -> -0.04 | lin 1.82 -> 1.82 | M 476.96 -> 477.76 | sized: applied
+Jodel                              cantilever 1g-park cm 5.74 -> 5.74 | % 1.38 -> 1.38 | park-jig % -0.25 -> -0.25 | lin 1.81 -> 1.81 | M 469.47 -> 469.62 | sized: applied
+metal Cessna                       braced     1g-park cm 4.98 -> 4.78 | % 0.91 -> 0.87 | park-jig % -0.10 -> -0.10 | lin 1.88 -> 1.88 | M 1069.36 -> 1076.17 | sized: applied

@@ -1,4 +1,4 @@
-PARTIAL deform-ab1 (09:39Z): run.sh still running
+DONE deform-ab1
 keyprobe rc 0
 twopaths rc 0
 _dmg_members_check.js as-is rc 1 | unsized rc 0
@@ -8,3 +8,39 @@ _dmg_instruments_check.js as-is rc 1 | unsized rc 0
 _dmg_wall_check.js as-is rc 1 | unsized rc 1
 _dmg_clusters_check.js as-is rc 1 | unsized rc 1
 _realband_check.js as-is rc 1 | unsized rc 1
+_dmg_cert_check.js as-is rc 1 | unsized rc 0
+_flightq_check.js as-is rc 1 | unsized rc 1
+_wingflex_check.js as-is rc 1 | unsized rc 1
+_profile_check.js as-is rc 0 | unsized rc 0
+_missionfeas_check.js as-is rc 1 | unsized rc 1
+_route_check.js as-is rc 1 | unsized rc 1
+_instant_check.js as-is rc 137 | unsized rc 134
+_tour_check.js as-is rc 124 | unsized rc 124
+flex_all rc 0
+flex_ls4 rc 0
+flex_hk4 rc 0
+flex_ls4_hk12 rc 0
+_instant_check.js ALONE rerun (after OOM under -P 3; --max-old-space-size=4096) as-is rc 1 (1194 s) | unsized rc 1 (1167 s)
+
+== GATE lines: gate | as-is | unsized (from g_*.txt)
+_dmg_cert_check | GATE DMGCERT: FAIL | GATE DMGCERT: PASS
+_dmg_clusters_check | GATE DMGCLUSTERS: FAIL | GATE DMGCLUSTERS: FAIL
+_dmg_instruments_check | GATE DMGINST: FAIL | GATE DMGINST: PASS
+_dmg_members_check | GATE DMGMEMBERS: FAIL | GATE DMGMEMBERS: PASS
+_dmg_settle_check | GATE DMGSETTLE: PASS | GATE DMGSETTLE: PASS
+_dmg_skin_check | GATE DMGSKIN: FAIL | GATE DMGSKIN: PASS
+_dmg_wall_check | GATE DMGWALL: FAIL | GATE DMGWALL: FAIL
+_flightq_check | GATE FLIGHTQ: FAIL (2) | GATE FLIGHTQ: FAIL (2)
+_instant_check | (no GATE line) | (no GATE line)
+_missionfeas_check | GATE MISSIONFEAS: FAIL (2) | GATE MISSIONFEAS: FAIL (2)
+_profile_check | GATE PROFILE: PASS | GATE PROFILE: PASS
+_realband_check | GATE REALBAND: FAIL | GATE REALBAND: FAIL
+_route_check | GATE ROUTE: FAIL | GATE ROUTE: FAIL
+_tour_check | (no GATE line) | (no GATE line)
+_wingflex_check | GATE WINGFLEX: FAIL (2) | GATE WINGFLEX: FAIL (2)
+_instant_check ALONE rerun | GATE INSTANT: FAIL (2 row(s) differ) | GATE INSTANT: FAIL (2 row(s) differ)
+
+notes:
+- _instant_check under xargs -P 3: as-is rc 137 (the kernel killed it for lack of memory, no GATE line); unsized rc 134 ('FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory', default heap). The pair was rerun alone afterwards with --max-old-space-size=4096 (g__instant_check_alone*.txt): both FAIL (2 row(s) differ), rows halfW and dashBack DIFFER 2.
+- _tour_check: as-is rc 124 | unsized rc 124 - both hit run.sh's own 3000 s timeout, no GATE line: NO VERDICT (timeout, not OOM; not rerun).
+- run.sh exit 0, 8751 s wall; HEAD ddab5f48c3c133b2497726db88a1e3db093327d2 checked.
