@@ -1,5 +1,5 @@
-reds-fullb3-5a: line 4/8 done 16:33:22
-so far: 15 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 8; not run yet: INTROSCENE, GROUNDQUERY, CLOUDGHOST, SMALLFAR, VIEW, HYDRODYN, NODUMMY, CLIMATE, LIVERY, BATTPLACE, CLIP, WEIGHT, MATLIB, ENGDRAWN, BOOTLIFT, CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
+reds-fullb3-5a: line 5/8 done 16:37:40
+so far: 28 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 8; not run yet: BOOTLIFT, CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
 
 job: reds-fullb3-5a (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -24,6 +24,22 @@ WORLDRENDER      PASS       (line 3) GATE WORLDRENDER: PASS
 VEHICLE          PASS       (line 3) GATE VEHICLE: PASS
 PLANEFICHE       PASS       (line 3) GATE PLANEFICHE: PASS
 IMPSHARE         PASS       (line 4) GATE IMPSHARE: PASS
+INTROSCENE       PASS       (line 5) GATE INTROSCENE: PASS
+GROUNDQUERY      PASS       (line 5) GATE GROUNDQUERY: PASS
+CLOUDGHOST       PASS       (line 5) GATE CLOUDGHOST: PASS
+SMALLFAR         PASS       (line 5) GATE SMALLFAR: PASS
+VIEW             PASS       (line 5) GATE VIEW: PASS
+HYDRODYN         PASS       (line 5) GATE HYDRODYN: PASS
+NODUMMY          FAIL       (line 5) GATE NODUMMY: FAIL
+CLIMATE          PASS       (line 5) GATE CLIMATE: PASS
+LIVERY           PASS       (line 5) GATE LIVERY: PASS
+BATTPLACE        PASS       (line 5) GATE BATTPLACE: PASS
+CLIP             PASS       (line 5) GATE CLIP: PASS
+WEIGHT           PASS       (line 5) GATE WEIGHT: PASS
+MATLIB           PASS       (line 5) GATE MATLIB: PASS
+ENGDRAWN         PASS       (line 5) GATE ENGDRAWN: PASS
 
 -- every FAIL row, word for word
-(none)
+NODUMMY
+    FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+
