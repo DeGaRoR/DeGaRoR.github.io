@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 05:18Z
+# WORKER-2 status, 2026-12-25 05:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **labw-gates-6**, started 05:10Z: RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
+- **storespots-1**, started 05:50Z: RUNNING storespots-1: started 05:50 UTC (A then B)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1087,6 +1088,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:06 DONE reds-fullph-5b (ded81de1a): 40 PASS / 6 FAIL / 0 NO VERDICT + DERIVED 3 PASS / 1 FAIL (list:58 PC-6, as on brutus-2). FAIL DMGTYRE (6), DMGDAMP (7), PHONETAP (no GPU), DMGSETTLE (1), DESTTO (1 shard), ARCHETYPES (3). Against brutus-2 5b on the same list: DMGSETTLE turned red, DMGTYRE +1 row (metal Cessna parked CG 3.9463 mm vs <= 1), DMGDAMP +3 rows (metal Cessna roll/pitch/yaw); all else the same. Wall 02:24-05:05. No OOM kill. planes-keelscan-1 STARTED 05:06, then labw-gates-6
 - 05:10 DONE planes-keelscan-1 (b4e8f4c96, 214 s): 21 cards; 14 get a keel (tail.keel written), 7 none; in every card the same beams and nodes, members common, 0 gone / 0 added (node indices kept: a sizing map's '<a>,<b>' keys hold); 'moved' = sections changed in the 5th-6th digit (e.g. cub 295, Stearman 688, Jodel 0). labw-gates-6 STARTED 05:10, RUNNING pushed 0ce7be095
 - 05:18 check: labw-gates-6 branch (lab-workers-6) running since 05:10: UISMOKE PASS (it failed on -5), LABEND PASS, BOOT PASS so far. No OOM kill. Nothing else queued on this box
+- 05:51 NEW storespots-1 (* World: a brutus-3 red, small and urgent; A world/storespots a0e555dcc vs B brutus-3 e44528645, 6 gates --jobs=2) STARTED 05:50, RUNNING pushed fb3abb44b. To make room I STOPPED labw-gates-6's branch run (40 min in; batch 2): its 3 verdicts are kept (UISMOKE, LABEND, BOOT PASS) and only the other 6 gates + INSTANTREL run after storespots-1 (lw6/run2.sh)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
