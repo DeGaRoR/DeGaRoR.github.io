@@ -18,3 +18,5 @@ LINE 9/14 start 05:01:25: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 9 exit 0 | memory kills 0 | GATE lines: 1
 LINE 10/14 start 05:19:34: for n in 53 22 104 126; do echo '## DERIVED list:$n'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo '## exit $?'; done
 LINE 10 exit 0 | memory kills 0 | GATE lines: 4
+LINE 11/14 start 05:46:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,HBPHONE,TREEWALK
+LINE 11 exit 0 | memory kills 0 | GATE lines: 4
