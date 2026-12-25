@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T09:30:23Z (UTC)
+- updated: 2026-12-25T10:30:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ph2-a (from * A0 REDS, A0's GO; physics-trial-2 ff5a4dd65, 3 lines: build, timer, TOUR alone) - skinflip-2's candidate battery FROZEN (SIGSTOP) meanwhile, resumed after
-- last progress: 09:30Z CONTAINER RESTART ~09:28Z: reds-ph2-a resumed (rebuild + TOUR again); the frozen skinflip-2 battery was lost and restarts after
+- running job: skinflip-2 (from * Livery; candidate dc7a75ff0 HERE (2nd start), base a3afe4d99 on a helper; 461 node core rows, --jobs=2)
+- last progress: 10:30Z reds-ph2-a DONE (TOUR FAIL 6); skinflip-2 candidate restarted
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
-3. skinflip-2 candidate dc7a75ff0 (from * Livery): its battery (frozen at 46/513 for reds-ph2-a) was LOST in a container restart at ~09:28Z; it starts again FROM THE BEGINNING here when reds-ph2-a is DONE (~1.5 h). Base a3afe4d99 keeps running on its helper.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -77,6 +76,7 @@
 - reds-fulltip-2 (from * A0 REDS with A0's go; brutus-1 tip 88761dc5a, list fulltip/reds-fulltip-2.txt @ e8c6f5ee7, no build, one lane, 19 lines): REDS FULL TIP 2 DONE - by gate 106 = 103 PASS / 3 FAIL (MISSIONFEAS 2 rows, WINGFLEX 1 'arch chinook ... 1.12 %', BOOTLIFT 1 'hard ... never lifted') / 0 NO VERDICT / 4 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST); by GATE line 109 / 3 / 0. DERIVED 10 of 10 aeroplanes PASS. out: claude/ci-results-reds-fulltip-2 @ 3d89ad4bf
 - engstrip-1 (from * Livery; ENGUNITS alone on d6389ad04): GATE ENGUNITS: FAIL (2) - 4d red (known); check 5 '50 of 53', not 53: #124 Dart 40 differs, plus the two layouts E1m explains (E1m PASS). out: claude/ci-results-engstrip-1 @ 47427073da6d
 - reds-fullph-2b (from * A0 REDS, A0's go; physics-trial-1 f1b796d93 built, list fullph/reds-fullph-2b.txt @ 28680d132, one lane, 13 lines): REDS FULL PH 2b DONE - by gate 52 = 45 PASS / 7 FAIL (DMGSKIN - a TypeError in its cub child, SKIS 6, JOINPARITY 3, MISSIONFEAS 2, BOOTLIFT 1, INSTANT 1 row (cub seatH, edLamp_beacon), DMGWALL 1) / 0 NO VERDICT / 3 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES); DERIVED 5 of 5 PASS. out: claude/ci-results-reds-fullph-2b @ 925aa7f41
+- reds-ph2-a (from * A0 REDS, A0's GO; physics-trial-2 ff5a4dd65 built, list fullph2/reds-ph2-a.txt @ 9d213fefc, TOUR alone): REDS PH2 a DONE - GATE TOUR: FAIL (6) (Cub: load door's aeroplane flies, w2>HOME roll began at the hold; Cessna 172: load door, w3>tw_ski crash 9 g + prop-strike, not landed on its To, tour 2 of 4 legs) / 0 NO VERDICT. Line 3's first try = RUNNER FAULT of the list (no run_gates_long.js; REDS fixed it at 52a4b63fb); the retry was cut once by a container restart (~09:28Z) and run again on run_gates_long.js after a rebuild. out: claude/ci-results-reds-ph2-a @ eb2d1190b
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
