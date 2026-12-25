@@ -20,3 +20,10 @@ trim2 round 3 under 9 kg 13.33 550 s
 trim2 round 4 under 9 kg 13.33 578 s
 trim2 round 5 under 9 kg 13.33 607 s
 trim 3: 20 members taken back
+trim3 round 0 under 21 kg 13.27 667 s
+trim3 round 1 under 11 kg 13.30 696 s
+trim3 round 2 under 9 kg 13.31 727 s
+trim3 round 3 under 9 kg 13.31 755 s
+trim3 round 4 under 9 kg 13.31 784 s
+trim3 round 5 under 9 kg 13.31 812 s
+RESULT {"card":"beaver_2026-12-04.json","mode":"trim","kg":13.31,"short":9,"members":130,"byClass":{"fuselage":11,"fittings":44,"tail":75},"s":812.117}
