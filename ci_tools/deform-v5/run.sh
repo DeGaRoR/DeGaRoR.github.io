@@ -16,4 +16,6 @@ node tools/_certgates_check.js --selftest > $O/certgates.txt 2>&1; st certgates 
 node tools/_finkeel_check.js > $O/finkeel.txt 2>&1; st finkeel $?
 node tools/_flown_bake_check.js > $O/flownbake.txt 2>&1; st flownbake $?
 node tools/audio/_engine_check.js > $O/audioeng.txt 2>&1; st audioeng $?
-{ echo "DONE deform-v5"; cat $O/steps.txt; grep -h "^FAIL" $O/sizecore.txt; grep -h "^GATE \|PASS\b" $O/check.txt $O/finkeel.txt $O/flownbake.txt $O/audioeng.txt | tail -8; } > $O/summary.txt
+node tools/_specfix_check.js > $O/specfix.txt 2>&1; st specfix $?
+node tools/_joinparity_check.js > $O/joinparity.txt 2>&1; st joinparity $?
+{ echo "DONE deform-v5"; cat $O/steps.txt; grep -h "^FAIL" $O/sizecore.txt; grep -h "^GATE \|PASS\b" $O/specfix.txt $O/joinparity.txt $O/check.txt $O/finkeel.txt $O/flownbake.txt $O/audioeng.txt | tail -8; } > $O/summary.txt

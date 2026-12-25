@@ -1702,7 +1702,10 @@ const GEN_SIZE_WRITEBACK = { prop: ['Vtop', 'Vd', 'etaD', 'V1', 'cs', 'maker', '
 function genSizeCanon(spec) {
   const c0 = JSON.parse(JSON.stringify(spec));
   for (const k of GEN_SIZE_LOADING) delete c0[k];
-  if (c0.prop && typeof c0.prop === 'object' && c0.prop.autoPitch === true) c0.prop.pitch = 'auto';
+  // ('auto' read back: the builder's choice under autoPitch, and a rebuilt spec's - resolveSpec re-derives autoPitch from the
+  //  class the builder wrote, so a build of def.spec flies it fixed (a resolve bug, filed for after the release: A0 25 Dec, a
+  //  hand-picked class must stay fixed); a pitch equal to its own pitchAuto is the same thrust that day, one design)
+  if (c0.prop && typeof c0.prop === 'object' && (c0.prop.autoPitch === true || (c0.prop.pitchAuto != null && c0.prop.pitch === c0.prop.pitchAuto))) c0.prop.pitch = 'auto';
   if (typeof resolveSpec !== 'function') return c0;
   const S = resolveSpec(c0).spec, F = S._frame && typeof S._frame === 'object' ? S._frame.gearIn : null;
   if (F && typeof F === 'object' && S.gear) for (const q of ['x', 'track', 'twX', 'twY']) if (q in F) S.gear[q] = F[q];
