@@ -1,0 +1,18 @@
+  ok   SEA > mk_sea           435 s | dep: turned 0 deg, roll 34.3 m in, lift-off 328.2 m | final 1717.4 m / 148.1 m, clear 21.5 m (ground) | td sink 0.41 m/s, 36.2 m/s, run 358 m, off 0.7 m | fuel 20.7 L
+  ok   mk_sea > SEA           543 s | dep: turned 4.5 deg, roll 693.7 m in, lift-off 326.7 m | final 1716.8 m / 140.3 m, clear 21.2 m (ground) | td sink 0.48 m/s, 35 m/s, run 342 m, off -0.3 m | fuel 15.3 L
+  the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 15.3 L (380 s)
+  ok   5 the float Cessna: the damage is ON
+  ok   5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":0,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  ok   5 the float Cessna: the load door's aeroplane flies  (942.2 kg (the game spec's 942.2), 25 L at the start (the file says 25 L))
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.41 m/s, run 358 m; ; no break, no crash (942.2 kg)
+  ok   5 the float Cessna SEA > mk_sea: landed on its To (the landing judged on mk_sea)
+  ok   5 the float Cessna SEA > mk_sea: the final's lowest node 3 m over the ground and the forest  (21.5 m (ground, 41.8 m out))
+  ok   5 the float Cessna SEA > mk_sea: fuel left  (20.7 L)
+  ok   5 the float Cessna mk_sea > SEA: stopped at its To with no fault  (DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the float Cessna mk_sea > SEA: landed on its To (the landing judged on SEA)
+  ok   5 the float Cessna mk_sea > SEA: the final's lowest node 3 m over the ground and the forest  (21.2 m (ground, 42 m out))
+  ok   5 the float Cessna mk_sea > SEA: fuel left  (15.3 L)
+  ok   5 the float Cessna: the tour is complete, back at SEA  (2 of 2 legs)
+  ([shard 2/4])
+GATE TOUR: PASS
+SHARD 2/4: 1 of 4 heavy jobs
