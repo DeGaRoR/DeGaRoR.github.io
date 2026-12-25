@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T15:18:41Z (UTC)
+- updated: 2026-12-25T15:28:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-4 then -5 (from * A0 REDS; brutus-3 4ca2120cb, one lane; -6 moved to WORKER-3; then FREE for REDS' next list - Brutus-3 and physics-trial-4 lists go before every other job)
-- last progress: 15:18Z list 4: lines 1-4 done (DERIVED 14 PASS / 1 FAIL list:126 Baron); in the gap: hblb-1 running, then reds-b3x3; line 5 waits
-- queue: 0. hblb-1 (from * World for A0 via REDS): JOINPARITY,HITBOX,COMMITHYGIENE on A dd211dead and B cecfdc487, ALONE in the gap after reds-fullb3-4 line 4 (line 5 waits for it); then reds-b3x3 (from * A0 REDS: COMMITHYGIENE, build, JOIN on 0c84ead24) in the same gap
+- last progress: 15:28Z hblb-1 side A done (3 PASS), side B running; then b3x3, b3x4; polefar-1a after line 5
+- queue: 0. in the gap after list-4 line 4, one after another: hblb-1 (World) -> reds-b3x3 -> reds-b3x4 (REDS); in the gap after line 5: polefar-1a (A0 Assist; IMPSHARE SKIPPED-BROWSER)
 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 2. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1, --jobs=1 - ONLY after 'FREE after fullb3-5' is up (REDS' trial-4 lists still go first)
 
@@ -96,3 +96,4 @@
 - reds-c172leg-to3: DROPPED by * A0 REDS (moved to another worker) before it started
 - ws632-5b (from * World): CANCELLED by its sender before it started (never run here, nothing written)
 - reds-fullb3-6: MOVED to WORKER-3 by * A0 REDS before it started (nothing run or pushed here)
+- polefar-1b (from * A0 Assist): DECLINED - TREESHEETS alone is a browser gate (tools/page_rig.js opens a real page); this worker runs node only. It needs the box (--gpu set) or a worker with a browser
