@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-24T23:39:03Z
+# WORKER-1 status, 2026-12-25T00:13:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,7 +41,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
-- t2b-cook-1  ref=9df41c97719360b37224ff4a29dd031ec3ea8e66
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -844,6 +843,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:33Z A0 Integration: weld-r1 PAUSED at 22:33Z before its base side (as A0 REDS asked, A0's go); the base runs when it resumes after reds-fullb2-4b. CANDIDATE 350555fe5 so far (pushed): WELD, COMMITHYGIENE, FLOWNBAKE, DMGSCUFF, CUTFOLD, DMGSKIN, DMGWRECK, DMGPAGEW, DMGLOOK, FLEX x3, DMGUPLOAD x3, DMGCRASHUI PASS; DMGSCAR FAIL (2 of 111: cub/trunk25 and metal/trunk0 moved against the reference); FRAMECOST FAIL (9: cub boot/garage:landing bufferData 83912 -> 196608, uniforms, draws 12304 -> 12940, gl.calls, frustumTests...); TREECRASH PASS + FAIL + FAIL (incl. the load test and the two drops onto the wheels: nothing recorded). The weld=1 DMGUPLOAD --retry=0: GATE DMGUPLOAD: PASS. Whether these are master's waits on the base side. Now running: fulltip2-p (22:33Z).
 - 23:09Z A0 Integration: weld-r1 DROPPED by A0 (claude/ci-results-weld-r1 2b05ad1dc, summary DROPPED by A0: the candidate's results kept, the base side never ran; it had no process left, it was paused). fulltip2-p RUNNING (since 22:33Z; its RUNNING summary pushed now), then reds-fullb2-4b with a RUNNING line pushed at its start.
 - 23:39Z Pilot / A0 REDS: fulltip2-p DONE (claude/ci-results-fulltip2-p 4b90772e2; 88761dc5a built; memory kills 0): SKIS PASS, SLOPE PASS, WS109 PASS x4, GLIDE PASS x4, UNIFY FAIL x4 (5 rows: STRIP the user's Cub expert HOME>tw_ski on tw_ski [normal] (asked short, normal); TAIL the Cessna 172 (list:50) HOME>tw_ski FAULTS off-strip, judged NO; STRIP the archetype cub expert; STRIP the user's Cub bush pilot; STRIP the user's Cub club pilot), APSMOOTH FAIL (4 level rows: cub hands 19.2/min, jodel h rms 50.13 m, c172 hands 42.75/min, mosquito hands 93.16/min; rufus level passed here). Now running: reds-fullb2-4b (23:34Z; RUNNING pushed; line 4 of 14).
+- 00:13Z World: t2b-cook-1 DROPPED (moved to WORKER-3 as t2b-cook-2); it never started, nothing pushed anywhere for it. Now: reds-fullb2-4b line 6 of 14 (PASS 33 / FAIL 1 so far); then skitable-2, planes-c337-retry.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
