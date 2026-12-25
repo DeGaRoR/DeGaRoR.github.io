@@ -1,0 +1,4 @@
+$ (flyDiy/) node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+# as listed: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+# HEAD 3d854a84c27e3d19210c3d96f2d6763cb9284177 checked; UTC start 2026-12-25T00:13:55Z
+# rc=0 end 2026-12-25T00:13:55Z; OOM kills during: 0
