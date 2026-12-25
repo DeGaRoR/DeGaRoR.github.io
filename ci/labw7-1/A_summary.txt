@@ -81,3 +81,25 @@ GATE COMMITHYGIENE: PASS
 == wall times: build 12:17:00; INSTANT 1261 s; INSTANTREL 1873 s; core 2148 s; total 12:16 -> 13:45:02Z
 
 A DONE (helper 7)
+
+== step 2b INSTANTREL re-run WITH Garage's addition (WORKER-3's messages of 12:15-13:10Z reached me only at 13:45Z): the first step 2 ran as 'node tools/_instant_rel_check.js' (no --specdiff, default heap). Re-run on c88acaced2, rebuilt, alone, no timer: node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff > A_instantrel_specdiff.log: exit 1, 1698 s
+GATE INSTANTREL: FAIL (4 row(s) differ)
+the same 4 DIFFER rows as step 2 (dc3 wgSpan 371 + spec; petrel seed 418; petrel wgSpan 44; cub seed 22)
+
+the dc3 'DIFFER + spec' row and its SPEC DIFFERS block, whole:
+  wgSpan       previews 4/4 (deformed 0)  objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (26.1 s)
+     SPEC DIFFERS at 6 path(s):
+     spec.gear.wells.0.span.0: short 0.189  long 0.184
+     spec.gear.wells.0.span.1: short 0.225  long 0.22
+     spec.gear.wells.0.wingL: short 241.123  long 256.932
+     spec.gear.wells.1.span.0: short 0.189  long 0.184
+     spec.gear.wells.1.span.1: short 0.225  long 0.22
+     spec.gear.wells.1.wingL: short 241.123  long 256.932
+     footwell, crew: short {"xHalf":1.234,"yLip":-4.523,"zTop":0.092,"zFloor":-0.574}  long {"xHalf":1.234,"yLip":-4.523,"zTop":0.092,"zFloor":-0.574}
+   writes, short:
+     -4.523/0.092/-0.574  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -4.523/0.092/-0.574  republishCrew (_cage_ui.js:5255:30) < releaseSteps (_cage_ui.js:2621:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -4.523/0.092/-0.574  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+
+logs by SHA: A_instant / A_instantrel / A_instantrel_specdiff / A_core = c88acaced2; A2_instant = aee556b12a (running)
