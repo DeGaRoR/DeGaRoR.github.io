@@ -1,8 +1,9 @@
 DONE
+helper 1 (WORKER-3's helper) ran all 11 phB gates in one run; this summary covers the 7 gates Game kept here, and quotes the other 4 as "also run (covered by the other worker's L1)".
 gliders-phB: sha 4d0145d131edd0d0c5a30c831283d94ec007f433 (HEAD checked, fresh detached worktree; run_gates built it uncommitted)
 run_gates rc=1 wall=6439s end=Fri Dec 25 00:31:17 UTC 2026
 
-== runner table ==
+== runner table (all 11) ==
 GLIDE     PASS   324.0 s  [4 shards]
 ULTRALIGHT PASS   877.4 s
 ENGINELESS PASS    29.8 s
@@ -24,8 +25,11 @@ GATE GLIDE: PASS
 GATE GLIDE: PASS
 GATE GLIDE: PASS
 
-== ULTRALIGHT: GATE line(s) (every shard) and red rows, word for word, uncut ==
-GATE ULTRALIGHT: PASS
+== WINCH: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE WINCH: PASS
+
+== SAILPLANE: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE SAILPLANE: PASS
 
 == ENGINELESS: GATE line(s) (every shard) and red rows, word for word, uncut ==
 GATE ENGINELESS: PASS
@@ -33,27 +37,9 @@ GATE ENGINELESS: PASS
 == WATERTANK: GATE line(s) (every shard) and red rows, word for word, uncut ==
 GATE WATERTANK: PASS
 
-== SAILPLANE: GATE line(s) (every shard) and red rows, word for word, uncut ==
-GATE SAILPLANE: PASS
-
-== TOW: GATE line(s) (every shard) and red rows, word for word, uncut ==
-FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 603 m, burn 439 m, downwind 194 m, base 107 m, final 71 m); landed OFF it 334 m in, 0.1 m off the centreline, -126 m left (completed)
-FAIL PERF     the glider's frame 6.212 ms without the line, 10.760 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
-GATE TOW: FAIL
-GATE TOW: PASS
-GATE TOW: PASS
-
-== WINCH: GATE line(s) (every shard) and red rows, word for word, uncut ==
-GATE WINCH: PASS
-
-== ARCHETYPES: GATE line(s) (every shard) and red rows, word for word, uncut ==
-GATE ARCHETYPES: PASS
-GATE ARCHETYPES: PASS
-  FAIL   Caravan-alike: the circuit completes — null
-  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
-  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-GATE ARCHETYPES: FAIL (3)
-GATE ARCHETYPES: PASS
+== SOAR: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE SOAR: PASS
+gates.log committed beside this file. No built files committed; no gate or baseline edited.
 
 == PILOTMATRIX: GATE line(s) (every shard) and red rows, word for word, uncut ==
   X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
@@ -68,14 +54,32 @@ GATE ARCHETYPES: PASS
   REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
 GATE PILOTMATRIX: FAIL (6 regressed)
 
-== APSMOOTH: GATE line(s) (every shard) and red rows, word for word, uncut ==
+== ALSO RUN (covered by the other worker's L1): APSMOOTH, ARCHETYPES, ULTRALIGHT, TOW ==
+
+== also run (covered by the other worker's L1): APSMOOTH: GATE line(s) (every shard) and red rows, word for word, uncut ==
   FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
   FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
   FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
   FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 GATE APSMOOTH: FAIL
 
-== SOAR: GATE line(s) (every shard) and red rows, word for word, uncut ==
-GATE SOAR: PASS
+== also run (covered by the other worker's L1): ARCHETYPES: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
 
-gates.log committed beside this file. No built files committed; no gate or baseline edited.
+== also run (covered by the other worker's L1): ULTRALIGHT: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE ULTRALIGHT: PASS
+
+== also run (covered by the other worker's L1): TOW: GATE line(s) (every shard) and red rows, word for word, uncut ==
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 603 m, burn 439 m, downwind 194 m, base 107 m, final 71 m); landed OFF it 334 m in, 0.1 m off the centreline, -126 m left (completed)
+FAIL PERF     the glider's frame 6.212 ms without the line, 10.760 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+
+gates.log (the whole 11-gate run) committed beside this file. No built files committed; no gate or baseline edited.
