@@ -18494,6 +18494,11 @@
   };
   // the snapshot in hand was frozen while a tank was still being shaped, and that shaping has landed since: take it again
   const snapTankStale = SNAP_TANK.isStale = () => SNAP_TANK.stale && !tankPending();   // (snapKey reads it)
+  // WS-635: the 'weather' and 'roads' steps ride the GARAGE-FIRST run only (GF_IDS: the page's default boot), where the boot's
+  // background run records their keys before roll-out 1. The old boot (no garage-first) keeps the world exactly as it was - no
+  // eighth boot site (GARAGEFIRST 1c), nothing for roll-out 1 to run (ROUNDTRIP): the work lands at the first frame there, as
+  // under ?ws635air=0. (GF_BOOT is declared later in this scope: a call before it reads false)
+  const ws635On = () => { try { if (!GF_BOOT) return false; } catch (e) { return false; } return !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')); };
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
@@ -18604,7 +18609,7 @@
     // (CLOUDS.update -> mapsFor -> CLOUD_FIELD.weatherMap). Made here in slices under the screen (CLOUDS.prepMaps: rows of one deck a
     // call, the rows per slice sized to the slice's own time); mapsFor then only thresholds it - the same maps to the bit. Its key
     // is the day's seed: a cache already holding it returns at once. ?ws635air=0: neither this step nor 'roads' (the A/B: the first frame makes them, as before)
-    { id: 'weather', part: 'world', label: 'the weather', w: 2, when: () => !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')), key: () => (world && world.day ? 'seed ' + world.day.cloudSeed : null), deps: ['world'], fn: () => {
+    { id: 'weather', part: 'world', label: 'the weather', w: 2, when: ws635On, key: () => (world && world.day ? 'seed ' + world.day.cloudSeed : null), deps: ['world'], fn: () => {
       if (typeof CLOUDS === 'undefined' || !CLOUDS.ready || !CLOUDS.prepMaps || !world || !world.day) return;   // (no clouds: the phone's field, PHONE-LIGHT)
       let rows = 2;
       return new Promise(res => {
@@ -18623,7 +18628,7 @@
     // slices of chunks under the screen (PAVEMENT.roadLodPrep, the chunks per slice sized to the slice's own time); the tick then finds
     // it built - the same index to the bit (roadLodBuild resumes on the same text). Only while the LOD will be on (render_world's rule:
     // 'coarse', or 'auto' with a finite reach): a road held FULL keeps no far index
-    { id: 'roads', part: 'world', label: 'the far roads', w: 2, when: () => !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')), key: () => (WF ? 'at ' + anchorStr() : null), deps: ['world'], fn: () => {
+    { id: 'roads', part: 'world', label: 'the far roads', w: 2, when: ws635On, key: () => (WF ? 'at ' + anchorStr() : null), deps: ['world'], fn: () => {
       const PV = typeof PAVEMENT !== 'undefined' ? PAVEMENT : null; if (!PV || !PV.roadLodPrep || !PV.ROADLOD) return;
       const pm = window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full';
       if (!(pm === 'coarse' || (pm === 'auto' && isFinite(PV.ROADLOD.auto)))) return;
@@ -25395,9 +25400,6 @@
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
   if (!GARAGE_ONLY && !GF_BOOT) for (const id of ['world', 'town', 'parking', 'trees', 'ring', 'settle']) bootTripStep(id);   // G2100
-  // WS-635: the weather's noise and the far roads' index, sliced under the screen, are trip steps too - booted here (as 'restore'
-  // below) so their keys are recorded by the boot and roll-out 1 finds them unchanged (ROUNDTRIP: it ran them, "ran weather roads")
-  if (!GARAGE_ONLY && !GF_BOOT) { bootTripStep('weather'); bootTripStep('roads'); }
   // ROUNDTRIP (22 Dec): the roll-out's 'restore' step (RESTORE, 13 Nov: the side hangars at their stages) joined TRIP_STEPS
   // but never this list, so its key was first recorded by roll-out 1, which ran it ("ran restore"); recorded here, the first
   // roll-out finds it unchanged (garage-first's GF_IDS always had it; the phone's trip turns it off by its own `when`)
