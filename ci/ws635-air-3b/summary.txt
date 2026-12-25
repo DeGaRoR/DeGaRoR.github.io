@@ -1,1 +1,29 @@
-RUNNING ws635-air-3b (WORKER-3 box, alone, started 11:51Z)
+DONE ws635-air-3b: 5 PASS / 0 FAIL / 0 NO VERDICT on 749cad5b2e (claude/ws635-test-4, TEST); no red, so no base run
+
+tree /workspace/wt-weld-g1 HEAD 749cad5b2effa9707720bb21d4c215d7b643cdcb (git rev-parse HEAD); built (exit 0); WORKER-3 box, alone (FRAMECOST is a timing gate)
+
+== gates_a.log: run_gates --no-build --only=GARAGEFIRST,STORY,RAIN --jobs=1 (exit 0, 5 s)
+GATE RAIN: PASS
+GATE GARAGEFIRST: PASS
+GATE STORY: PASS
+
+== gates_b.log: run_gates --no-build --only=ROUNDTRIP,FRAMECOST --jobs=1 (exit 0, 1613 s)
+GATE FRAMECOST: PASS
+GATE ROUNDTRIP: PASS
+
+FAIL rows: none (no FAIL row in either log).
+RAIN      PASS     0.4 s
+GARAGEFIRST PASS     0.2 s
+STORY     PASS     4.6 s
+FRAMECOST PASS   413.8 s
+ROUNDTRIP PASS  1199.2 s
+
+== meta:
+sha: 749cad5b2effa9707720bb21d4c215d7b643cdcb
+start 2026-12-25T11:51:29Z; WORKER-3 box, alone
+out: claude/ci-results-ws635-air-3b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+11:51:42 tree /workspace/wt-weld-g1 HEAD 749cad5b2effa9707720bb21d4c215d7b643cdcb (git rev-parse HEAD)
+11:51:52 build exit 0
+11:51:57 gates_a exit 0 5 s
+12:18:52 gates_b exit 0 1613 s
+12:18:55 reds: none; no GATE line: none
