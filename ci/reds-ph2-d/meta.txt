@@ -4,3 +4,4 @@ list: claude/reds-full-jobs 52a4b63fb83b50e3a8804540646a85fdc0079287 fullph2/red
 start UTC: 2026-12-25T09:07:40Z
 nproc: 4
 runner: [CLOUD] WORKER-9, worktree w_ph2, every line run with bash from flyDiy/; all 9 gates node (checked)
+end UTC: 2026-12-25T10:57:56Z
