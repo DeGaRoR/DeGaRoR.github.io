@@ -4,3 +4,4 @@ line 01 start 13:44:33Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 13:44:33Z
 line 02 start 13:44:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS   # FIRST: never run on the plane list yet (A0 25 Dec)
 line 02 exit 0 14:19:31Z
+line 03 start 14:19:33Z: for n in 8 11 41 47 7 13 21 27 57 103 106 111 124 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 14 of 44; a row per aeroplane in summary.txt

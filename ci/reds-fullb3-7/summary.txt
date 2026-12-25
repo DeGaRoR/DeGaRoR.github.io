@@ -1,9 +1,20 @@
-RUNNING - IN PROGRESS (3 of 14 lines done) - PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+RUNNING - IN PROGRESS (3 of 14 lines done) - PASS 10 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: FLOATDUP, HBPHONE.
 
 GARAGEIDS          PASS
-DERIVED (its planes) not run yet
+DERIVED list:8     PASS
+DERIVED list:11    PASS
+DERIVED list:41    PASS
+DERIVED list:47    PASS
+DERIVED list:7     PASS
+DERIVED list:13    PASS
+DERIVED list:21    PASS
+DERIVED list:27    FAIL   | GATE DERIVED: FAIL
+    FAIL list:27 Ultralight twin on floats
+DERIVED list:57    PASS
+DERIVED list:103   PASS
+DERIVED (its planes) RUNNING
 FREIGHT            not run yet
 CESSNAVREF         not run yet
 INSTANTREL         not run yet
@@ -41,3 +52,4 @@ ENGHEADS           not run yet
 HBPHONE            SKIPPED-BROWSER (page_rig.js)
 TREEWALK           not run yet
 RECDIVERGE         not run yet
+WHERE (at 16:57:54Z): in line 03, the DERIVED loop. 10 of 14 planes are done; list:106 has run since 16:40Z. By A0 REDS's order of ~16:57Z, list 7 stops after line 03. A plane silent over 30 min is skipped as hung. The summary is pushed after each plane. Then reds-b3x2, reds-b3x5, the rest of the queue.
