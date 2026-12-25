@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T08:36:16Z
-RUNNING: cldskip-3 retro retry since 08:23Z (after the container restart)
+2026-12-25T08:36:52Z
+RUNNING: ws635-air-1 (airfields) since 08:36Z
 QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 WORKER-4 next: ws635-air-1 (* World airfields, A0 batch 2, renamed from ws635-1 by its owner: dcd033aaa; QUEUED line 4e8a7d345; chained after cldskip-3) / 3 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 4 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
