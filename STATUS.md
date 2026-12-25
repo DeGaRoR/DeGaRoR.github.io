@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 13:21Z
+# WORKER-2 status, 2026-12-25 13:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **planes-pc6cg-1**, started 12:38Z: RUNNING planes-pc6cg-1: started 12:38 UTC (7 points)
+- **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1118,6 +1118,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:08 ws641-1 AMENDED by * World (not started yet): world/ws641 now f3cb8c5f7; its summary will also quote finedup_ab's 'guards:' block (exit 0 PASS / 1 FAIL / 2 NO VERDICT)
 - 13:12 DONE deform-v6 (pushed; 1181 s, no OOM): restamp/index/check/keydiff/corners rc 0; SIZECORE FAIL (2: ls4 STALE at 3 fuel loadings; 'no stale map at any loading (1 new)'); gates: FLIGHTQ FAIL (2), REALBAND FAIL; FINKEEL, SPECFIX, CGBAND, FLOWNBAKE, PLANEFICHE, CERTGATES, PROCURE, AUDIOENG PASS; 21 re-signed card files in ci/deform-v6/cards/. ws640-1 step 2 (gates A, B) STARTED 13:12; planes-pc6cg-1 at 3 of 7 points; then ws641-1 (f3cb8c5f7)
 - 13:21 DONE ws640-1: LIFEMAST AB: PASS; gates A (world/ws640 056f0c374) and B (brutus-2 00457e2f3) all PASS: LIFE, PREMISES, CITYHOST, SCENERYED, COMMITHYGIENE. ws641-1 (f3cb8c5f7) starts when planes-pc6cg-1 ends (its page runs take ~11 GB, so not beside it)
+- 13:26 DONE planes-pc6cg-1 (all 7 points built and probed, exit 0): the probe reads layoutV 1 for all 36 cards at all 4 --all points, and 77f32de9ea and 1b9c6913e0 give byte-identical JSON, so the shift table is all 0.00 (0 of 36 over 0.5). PC-6 empty CG 35.4 % (77f3/1b9c) -> 37.0 % (master) -> 36.9 % (deform-sizing-5); worst SM 1.5 -> 0.6 -> 0.7. ws641-1 STARTED 13:26 (alone)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1127,6 +1128,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | deform-v6 | 13:12 | end | DONE deform-v6; FAIL G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections - fuel to 15 %: STALE; both (full cabin, 15 %): STALE; refuelled (15 % then full): STALE; FAIL G no stale map at any loading (1 new); GATE SIZECORE: FAIL (2); GATE FLIGHTQ: FAIL (2); GATE FINKEEL: PASS (14 ok, 0 failed); GATE REALBAND: FAIL; GATE SPECFIX: PASS; GATE CGBAND: PASS; GATE FLOWNBAKE: PASS; GATE PLANEFICHE: PASS; GATE CERTGATES: PASS; GATE PROCURE: PASS; GATE AUDIOENG: PASS |
+| planes-pc6cg-1 | 13:25 | end | WORKER-2 note: the probe reports layoutV 1 (S.layoutV // 1) for all 36 cards at all four --all points (77f32de9ea, 1b9c6913e0, 00457e2f319, 437c381bcc), and the 77f32de9ea and 1b9c6913e0 JSONs are byte-identical, so every shift in the table is 0.00. The PC-6 moves later: empty CG 35.4 % (77f3, 1b9c) -> 37.0 % (master 00457e2f3) -> 36.9 % (deform-sizing-5); drawn 37.8 -> 39.0 -> 39.0 %; worst SM 1.5 -> 0.6 -> 0.7 (full cabin, reserves). All 7 builds and probes exited 0.; DONE planes-pc6cg-1; shift = 1b9c6913e0 (WS-553) minus 77f32de9ea (before), % MAC, unsized; * = /shift/ > 0.5; sorted by the  |
 | planes-stolkeel-c2 | 12:52 | end | DONE planes-stolkeel-c2: after the re-pin GATE STOL: PASS; step 1 FAIL rows read: 5; builds replaced: cub, jodel, metal, floats; cards replaced: c172, caravan, rv, roadster, pusherPod, motorglider, etrainer, ttail, vtail, mw5, archaeopteryx, ls4, da62, twinBu; job: planes-stolkeel-c2 (* Planes, A0's priority); W /workspace/psk2_wt, git rev-parse HEAD = 437c381bccd59870d164273b7a3c1f6a2f5862c5 (claude/deform-sizing-5 on origin now: 437c381bccd59870d164273b7a3c1f6a2f5862c5; pinned); build exit 0; step 1 STOL before: 422 s; GATE STOL: FAIL; step 2 capture exit 0 (821 s): captured 34 cards + 6 bui |
 | planes-wbsweep-1 | 12:25 | end | SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED; -- sized: sizing applied true / xLE 0.413 cBar 1.910 / seats 8 / baggage 40 kg / fuel 492 L / as drawn: mass 1723.3 cg 4 |
 | ws640-1 | 13:17 | end | DONE ws640-1: LIFEMAST AB: PASS / gates A LIFE PASS PREMISES PASS CITYHOST PASS SCENERYED PASS COMMITHYGIENE PASS / B LIFE PASS PREMISES PASS CITYHOST PASS SCENERYED PASS COMMITHYGIENE PASS; job: ws640-1 (* World); A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587); A build exit 0; step 1 lifemast_ab exit 0 (4745 s); OOM kills so far: 0; step 1's task stopped by me at 12:22:50 (its A gates had just begun; their log dropped) so * Planes' PHYSICS jobs go first; step 2 runs in its own task later; step 2 (gates) i |
