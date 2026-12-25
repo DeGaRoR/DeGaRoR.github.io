@@ -28,7 +28,7 @@ for (const f of set) {
   try {
     const s = LB.gameSpecFull(JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))).spec, sha = crypto.createHash('sha1').update(canon(s)).digest('hex').slice(0, 16);
     const def = C.buildGen(JSON.parse(JSON.stringify(s)));
-    let key = '-'; try { key = crypto.createHash('sha1').update(String(C.genCertKey(def.spec || s))).digest('hex').slice(0, 12); } catch (e) { key = 'no key'; }
+    let key = '-'; try { key = crypto.createHash('sha1').update(String(C.genCertKey(def))).digest('hex').slice(0, 12); } catch (e) { key = 'no key'; }
     l = f + ' | ' + sha + ' | ' + def.params.gen.mass.toFixed(6) + ' kg | ' + key;
   } catch (e) { l = f + ' | ERR ' + String(e && e.message || e).slice(0, 160); }
   lines.push(l); console.log(l);
