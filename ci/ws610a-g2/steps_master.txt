@@ -1,0 +1,2 @@
+master_build rc=0 wall=3s end=02:18:16Z
+wingflex_master rc=1 wall=665s end=02:29:21Z

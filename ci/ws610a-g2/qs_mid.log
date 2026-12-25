@@ -1,0 +1,6 @@
+tris: sheet 114816, layers 575214 (14 skinned meshes - the occupants, 26 painted maps) (29.4 s build, 3 builds)
+livery: 9 decal(s) (side, plan, field, side, side, side, side letters, side letters, plan letters); the registration C-LOTR in the stand-in face (no font rasteriser in node)
+frame side: [-4.7588,10.3462,-1.6469,4.1479]
+wrote /tmp/w2/qs_mid_side.png 1400x602 (30.4 s)
+frame qb: [-5.661,8.9649,-2.7778,5.0986]
+wrote /tmp/w2/qs_mid_qb.png 1400x802 (31.6 s)

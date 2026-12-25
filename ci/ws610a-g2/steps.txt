@@ -1,0 +1,6 @@
+build rc=0 wall=3s end=02:18:16Z
+page2 rc=0 wall=1155s end=02:37:31Z
+diag rc=0 wall=239s end=02:41:30Z
+qs_gear rc=0 wall=32s end=02:42:02Z
+qs_mid rc=0 wall=32s end=02:42:34Z
+wingflex_tree rc=1 wall=480s end=02:50:34Z
