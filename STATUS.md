@@ -1,18 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T18:14:47Z (UTC)
+- updated: 2026-12-25T18:30:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-8b L06 HERE
-- last progress: 18:14Z floatkit + walls dropped; w16dump-1 queued
-- queue: reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
-reds-c172leg-to6 (* A0 REDS, A0 order: FIN-KEEL; jobs 2d996593e, nk = 906746f11d (27d380e001 withdrawn, never used)): right after fullb3-8b, chained
-deform-sp (* Deform; f62377ad9, swapped from 966e94775 before start; probe.txt pushed as soon as the probe ends): after to6, chained (A0 REDS on A0's order: 8b, then to6, before Deform's slot)
+- running job: reds-c172leg-to6 HERE
+- last progress: 18:30Z fullb3-8b DONE; to6 started
+- queue: reds-c172leg-to6 (* A0 REDS, A0 order: FIN-KEEL; jobs 2d996593e, nk = 906746f11d (27d380e001 withdrawn, never used)): RUNNING HERE since 18:28Z (~60-80 min)
+deform-sp (* Deform; f62377ad9): after to6, chained - it had started out of order at 18:21Z through my runner error (to6's script was not executable); I stopped it at 18:28Z and pushed a STOPPED line; it restarts from scratch
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
-ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after livery-ws615-1, chained (not an a0-/reds- job, so not between 8b's lines)
+ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after livery-ws615-1, chained
 w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
-(floatkit-tpl-1 + planes-walls-1: DROPPED by * Planes · seaplanes before they started (W3 ran floatkit green). deform-t4c: the DROP came after it had finished - DONE 16:10Z and pushed, claude/ci-results-deform-t4c. Cancelled/dropped before start: reds-full4b-4, deform-dmgd both refs, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
+(DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1 (* Planes · seaplanes), reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished (pushed 16:10Z). relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -132,6 +131,7 @@ w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
 - reds-c172leg-to4 (* A0 REDS; 932b18515; HERE 14:57Z-15:48Z): C172TO4 DONE; leg HOME>w3 ok, w3>tw_ski crash 9 g + prop-strike; out claude/ci-results-reds-c172leg-to4
 - deform-t4c (* Deform; 11bb3c027; HERE 15:49Z-16:10Z): DONE; sizecore-before rc 1, resign rc 0, check rc 1, sizecore rc 1, list rc 0; out claude/ci-results-deform-t4c
 - reds-c172leg-to5 (* A0 REDS; 5de7334f9; HERE 16:10Z-17:04Z): C172TO5 DONE, 8 flights rc 0; out claude/ci-results-reds-c172leg-to5
+- reds-fullb3-8b (* A0 REDS; 4ca2120cb; HERE 17:04Z-18:20Z): REDS FULL B3 8b DONE 31 PASS / 2 FAIL (DMGGEAR, TAXICLEAR shard 0 FAIL (13)) / 0 NV / 2 SKIPPED-BROWSER (TREESHEETS, PILOTPAGE); out claude/ci-results-reds-fullb3-8b
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
