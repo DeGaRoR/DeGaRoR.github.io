@@ -1,0 +1,5 @@
+job reds-fullb3-9 from * A0 REDS, in A0's name (25 Dec ~15:0xZ): Brutus-3's full count, list 9; before every other job
+ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (4ca2120cb (claude/a0-brutus-3; SOURCES ONLY: the list's first line builds, testing only, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T15:20:03Z
+NOTE: fullb3/reds-fullb3-9.txt (claude/reds-full-jobs b7b11c322; README.txt read first): every non-# line one command, with bash from flyDiy/, in order. A line whose gates are all skipped is not run. Skips re-checked on this ref (file:line below). CITYHOST runs (it only reads rollout_perf.js as text, _cityhost_check.js:466). After a container restart: resume at the last pushed line, same worktree, run_gates_long.js made again.
