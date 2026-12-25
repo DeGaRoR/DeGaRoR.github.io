@@ -1,1 +1,206 @@
-RUNNING planes-wbsweep-1: started 12:23 UTC
+==== builds/candidates/pc6_drafting_2026-11-11.json  envelope [{"kg":1450,"fwd":11,"aft":38},{"kg":2800,"fwd":32,"aft":38}] datumLE 3000 mm, MTOW undefined
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED
+-- sized: sizing applied true | xLE 0.413 cBar 1.910 | seats 8 | baggage 40 kg | fuel 492 L | as drawn: mass 1723.3 cg 41.4 % 3790 mm SM 9.0 %
+   corner solo · full fuel           mass 1707.2 cg 39.1 % 3746 mm SM 11.3 % OUT (15.0-38.0 %)
+   corner solo · reserves            mass 1372.7 cg 40.1 % 3765 mm SM 10.6 % OUT (11.0-38.0 %)
+   corner full cabin · full fuel     mass 2267.2 cg 48.2 % 3922 mm SM 2.6 % OUT (23.7-38.0 %)
+   corner full cabin · reserves      mass 1932.7 cg 50.5 % 3965 mm SM 0.6 % OUT (18.5-38.0 %)
+   sweep full fuel  1 aboard: mass 1703.6 cg 39.0 % 3745 mm SM 11.4 % OUT (14.9-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (c825e412, v5): flown UNSIZED
+   sweep full fuel  2 aboard: mass 1783.6 cg 37.0 % 3706 mm SM 13.5 % LEGAL
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (bb319aff, v5): flown UNSIZED
+   sweep full fuel  3 aboard: mass 1863.6 cg 37.6 % 3719 mm SM 13.0 % LEGAL
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (b14a2630, v5): flown UNSIZED
+   sweep full fuel  4 aboard: mass 1943.6 cg 38.3 % 3731 mm SM 12.4 % OUT (18.7-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (fa1fd47d, v5): flown UNSIZED
+   sweep full fuel  5 aboard: mass 2023.6 cg 40.4 % 3771 mm SM 10.4 % OUT (19.9-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e0084be6, v5): flown UNSIZED
+   sweep full fuel  6 aboard: mass 2103.6 cg 42.4 % 3809 mm SM 8.4 % OUT (21.2-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (2efb7de3, v5): flown UNSIZED
+   sweep full fuel  7 aboard: mass 2183.6 cg 45.4 % 3867 mm SM 5.4 % OUT (22.4-38.0 %)
+   sweep full fuel  8 aboard: mass 2263.6 cg 48.2 % 3921 mm SM 2.7 % OUT (23.7-38.0 %)
+   sweep reserves   1 aboard: mass 1369.1 cg 40.0 % 3763 mm SM 10.7 % OUT (11.0-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (4f7608f6, v5): flown UNSIZED
+   sweep reserves   2 aboard: mass 1449.1 cg 37.4 % 3715 mm SM 13.4 % LEGAL
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (5b396bf7, v5): flown UNSIZED
+   sweep reserves   3 aboard: mass 1529.1 cg 38.2 % 3730 mm SM 12.7 % OUT (12.2-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e268082c, v5): flown UNSIZED
+   sweep reserves   4 aboard: mass 1609.1 cg 38.9 % 3744 mm SM 12.1 % OUT (13.5-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (b33e400d, v5): flown UNSIZED
+   sweep reserves   5 aboard: mass 1689.1 cg 41.5 % 3792 mm SM 9.6 % OUT (14.7-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (3073fa7a, v5): flown UNSIZED
+   sweep reserves   6 aboard: mass 1769.1 cg 43.7 % 3836 mm SM 7.4 % OUT (16.0-38.0 %)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (6b90673b, v5): flown UNSIZED
+   sweep reserves   7 aboard: mass 1849.1 cg 47.3 % 3903 mm SM 3.9 % OUT (17.2-38.0 %)
+   sweep reserves   8 aboard: mass 1929.1 cg 50.5 % 3964 mm SM 0.7 % OUT (18.5-38.0 %)
+   payload cabin                  640.0 kg 
+   payload fuel                   393.6 kg 
+   payload cargo                  40.0 kg 
+   empty (ledger, non-payload) 1190.0 kg; payload 1073.6 kg
+-- unsized: sizing applied false | xLE 0.413 cBar 1.910 | seats 8 | baggage 40 kg | fuel 492 L | as drawn: mass 1703.6 cg 39.0 % 3745 mm SM 11.4 %
+   corner solo · full fuel           mass 1703.6 cg 39.0 % 3745 mm SM 11.4 % OUT (14.9-38.0 %)
+   corner solo · reserves            mass 1369.1 cg 40.0 % 3763 mm SM 10.7 % OUT (11.0-38.0 %)
+   corner full cabin · full fuel     mass 2263.6 cg 48.2 % 3921 mm SM 2.7 % OUT (23.7-38.0 %)
+   corner full cabin · reserves      mass 1929.1 cg 50.5 % 3964 mm SM 0.7 % OUT (18.5-38.0 %)
+   sweep full fuel  1 aboard: mass 1703.6 cg 39.0 % 3745 mm SM 11.4 % OUT (14.9-38.0 %)
+   sweep full fuel  2 aboard: mass 1783.6 cg 37.0 % 3706 mm SM 13.5 % LEGAL
+   sweep full fuel  3 aboard: mass 1863.6 cg 37.6 % 3719 mm SM 13.0 % LEGAL
+   sweep full fuel  4 aboard: mass 1943.6 cg 38.3 % 3731 mm SM 12.4 % OUT (18.7-38.0 %)
+   sweep full fuel  5 aboard: mass 2023.6 cg 40.4 % 3771 mm SM 10.4 % OUT (19.9-38.0 %)
+   sweep full fuel  6 aboard: mass 2103.6 cg 42.4 % 3809 mm SM 8.4 % OUT (21.2-38.0 %)
+   sweep full fuel  7 aboard: mass 2183.6 cg 45.4 % 3867 mm SM 5.4 % OUT (22.4-38.0 %)
+   sweep full fuel  8 aboard: mass 2263.6 cg 48.2 % 3921 mm SM 2.7 % OUT (23.7-38.0 %)
+   sweep reserves   1 aboard: mass 1369.1 cg 40.0 % 3763 mm SM 10.7 % OUT (11.0-38.0 %)
+   sweep reserves   2 aboard: mass 1449.1 cg 37.4 % 3715 mm SM 13.4 % LEGAL
+   sweep reserves   3 aboard: mass 1529.1 cg 38.2 % 3730 mm SM 12.7 % OUT (12.2-38.0 %)
+   sweep reserves   4 aboard: mass 1609.1 cg 38.9 % 3744 mm SM 12.1 % OUT (13.5-38.0 %)
+   sweep reserves   5 aboard: mass 1689.1 cg 41.5 % 3792 mm SM 9.6 % OUT (14.7-38.0 %)
+   sweep reserves   6 aboard: mass 1769.1 cg 43.7 % 3836 mm SM 7.4 % OUT (16.0-38.0 %)
+   sweep reserves   7 aboard: mass 1849.1 cg 47.3 % 3903 mm SM 3.9 % OUT (17.2-38.0 %)
+   sweep reserves   8 aboard: mass 1929.1 cg 50.5 % 3964 mm SM 0.7 % OUT (18.5-38.0 %)
+==== builds/player/beaver_2026-12-04.json  (no published envelope)
+SIZING STALE: the card's map (of 46085261, v5) is not this build (48200828, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (2cc8b8e0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (465658, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (afdfa74b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (6a6a8273, v5): flown UNSIZED
+-- sized: sizing applied true | xLE 0.858 cBar 1.600 | seats 6 | baggage 40 kg | fuel 45 L | as drawn: mass 1313.4 cg 31.8 %  SM 23.4 %
+   corner solo · full fuel           mass 1301.2 cg 28.5 %  SM 26.6 % 
+   corner solo · reserves            mass 1273.7 cg 30.5 %  SM 24.4 % 
+   corner full cabin · full fuel     mass 1701.2 cg 36.7 %  SM 22.1 % 
+   corner full cabin · reserves      mass 1673.7 cg 38.3 %  SM 20.3 % 
+   sweep full fuel  1 aboard: mass 1298.6 cg 28.4 %  SM 26.7 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (edaa9c07, v5): flown UNSIZED
+   sweep full fuel  2 aboard: mass 1378.6 cg 26.1 %  SM 29.8 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (99fd1ab6, v5): flown UNSIZED
+   sweep full fuel  3 aboard: mass 1458.6 cg 27.7 %  SM 28.9 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (a197ee35, v5): flown UNSIZED
+   sweep full fuel  4 aboard: mass 1538.6 cg 29.1 %  SM 28.3 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (baa9c274, v5): flown UNSIZED
+   sweep full fuel  5 aboard: mass 1618.6 cg 33.0 %  SM 25.0 % 
+   sweep full fuel  6 aboard: mass 1698.6 cg 36.6 %  SM 22.2 % 
+   sweep reserves   1 aboard: mass 1271.1 cg 30.4 %  SM 24.5 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (c6764f, v5): flown UNSIZED
+   sweep reserves   2 aboard: mass 1351.1 cg 27.9 %  SM 27.8 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (5b87567e, v5): flown UNSIZED
+   sweep reserves   3 aboard: mass 1431.1 cg 29.4 %  SM 27.0 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (e3feecd, v5): flown UNSIZED
+   sweep reserves   4 aboard: mass 1511.1 cg 30.8 %  SM 26.4 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (b0ce5bfc, v5): flown UNSIZED
+   sweep reserves   5 aboard: mass 1591.1 cg 34.7 %  SM 23.1 % 
+   sweep reserves   6 aboard: mass 1671.1 cg 38.3 %  SM 20.3 % 
+   payload cabin                  480.0 kg 
+   payload fuel                   32.4 kg 
+   payload cargo                  40.0 kg 
+   empty (ledger, non-payload) 1146.2 kg; payload 552.4 kg
+-- unsized: sizing applied false | xLE 0.858 cBar 1.600 | seats 6 | baggage 40 kg | fuel 45 L | as drawn: mass 1298.6 cg 28.4 %  SM 26.7 %
+   corner solo · full fuel           mass 1298.6 cg 28.4 %  SM 26.7 % 
+   corner solo · reserves            mass 1271.1 cg 30.4 %  SM 24.5 % 
+   corner full cabin · full fuel     mass 1698.6 cg 36.6 %  SM 22.2 % 
+   corner full cabin · reserves      mass 1671.1 cg 38.3 %  SM 20.3 % 
+   sweep full fuel  1 aboard: mass 1298.6 cg 28.4 %  SM 26.7 % 
+   sweep full fuel  2 aboard: mass 1378.6 cg 26.1 %  SM 29.8 % 
+   sweep full fuel  3 aboard: mass 1458.6 cg 27.7 %  SM 28.9 % 
+   sweep full fuel  4 aboard: mass 1538.6 cg 29.1 %  SM 28.3 % 
+   sweep full fuel  5 aboard: mass 1618.6 cg 33.0 %  SM 25.0 % 
+   sweep full fuel  6 aboard: mass 1698.6 cg 36.6 %  SM 22.2 % 
+   sweep reserves   1 aboard: mass 1271.1 cg 30.4 %  SM 24.5 % 
+   sweep reserves   2 aboard: mass 1351.1 cg 27.9 %  SM 27.8 % 
+   sweep reserves   3 aboard: mass 1431.1 cg 29.4 %  SM 27.0 % 
+   sweep reserves   4 aboard: mass 1511.1 cg 30.8 %  SM 26.4 % 
+   sweep reserves   5 aboard: mass 1591.1 cg 34.7 %  SM 23.1 % 
+   sweep reserves   6 aboard: mass 1671.1 cg 38.3 %  SM 20.3 % 
+==== builds/player/garage_touring_prototype_2026-12-04.json  (no published envelope)
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (fcecbe67, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (88bc6c83, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (ac84ec2d, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (31a5c1b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (614ba572, v5): flown UNSIZED
+-- sized: sizing applied true | xLE 0.468 cBar 1.319 | seats 4 | baggage 40 kg | fuel 21 L | as drawn: mass 662.0 cg 20.4 %  SM 32.4 %
+   corner solo · full fuel           mass 653.8 cg 16.5 %  SM 36.4 % 
+   corner solo · reserves            mass 641.6 cg 17.9 %  SM 35.1 % 
+   corner full cabin · full fuel     mass 893.8 cg 27.9 %  SM 25.7 % 
+   corner full cabin · reserves      mass 881.6 cg 29.1 %  SM 24.5 % 
+   sweep full fuel  1 aboard: mass 652.2 cg 16.3 %  SM 36.6 % 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (48c7c12e, v5): flown UNSIZED
+   sweep full fuel  2 aboard: mass 732.2 cg 15.5 %  SM 37.6 % 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (1c713aa5, v5): flown UNSIZED
+   sweep full fuel  3 aboard: mass 812.2 cg 22.3 %  SM 31.1 % 
+   sweep full fuel  4 aboard: mass 892.2 cg 27.8 %  SM 25.8 % 
+   sweep reserves   1 aboard: mass 639.9 cg 17.7 %  SM 35.2 % 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (ecab4c80, v5): flown UNSIZED
+   sweep reserves   2 aboard: mass 719.9 cg 16.7 %  SM 36.4 % 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (1991adcf, v5): flown UNSIZED
+   sweep reserves   3 aboard: mass 799.9 cg 23.5 %  SM 29.9 % 
+   sweep reserves   4 aboard: mass 879.9 cg 29.0 %  SM 24.6 % 
+   payload cabin                  320.0 kg 
+   payload fuel                   15.1 kg 
+   payload cargo                  40.0 kg 
+   empty (ledger, non-payload) 517.1 kg; payload 375.1 kg
+-- unsized: sizing applied false | xLE 0.468 cBar 1.319 | seats 4 | baggage 40 kg | fuel 21 L | as drawn: mass 652.2 cg 16.3 %  SM 36.6 %
+   corner solo · full fuel           mass 652.2 cg 16.3 %  SM 36.6 % 
+   corner solo · reserves            mass 639.9 cg 17.7 %  SM 35.2 % 
+   corner full cabin · full fuel     mass 892.2 cg 27.8 %  SM 25.8 % 
+   corner full cabin · reserves      mass 879.9 cg 29.0 %  SM 24.6 % 
+   sweep full fuel  1 aboard: mass 652.2 cg 16.3 %  SM 36.6 % 
+   sweep full fuel  2 aboard: mass 732.2 cg 15.5 %  SM 37.6 % 
+   sweep full fuel  3 aboard: mass 812.2 cg 22.3 %  SM 31.1 % 
+   sweep full fuel  4 aboard: mass 892.2 cg 27.8 %  SM 25.8 % 
+   sweep reserves   1 aboard: mass 639.9 cg 17.7 %  SM 35.2 % 
+   sweep reserves   2 aboard: mass 719.9 cg 16.7 %  SM 36.4 % 
+   sweep reserves   3 aboard: mass 799.9 cg 23.5 %  SM 29.9 % 
+   sweep reserves   4 aboard: mass 879.9 cg 29.0 %  SM 24.6 % 
+==== builds/cessna172r_2026-11-08.json  (no published envelope)
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+-- sized: sizing applied true | xLE 0.603 cBar 1.496 | seats 4 | baggage 40 kg | fuel 212 L | as drawn: mass 1076.2 cg 33.7 %  SM 20.1 %
+   corner solo · full fuel           mass 990.5 cg 32.2 %  SM 20.6 % 
+   corner solo · reserves            mass 860.8 cg 31.4 %  SM 21.6 % 
+   corner full cabin · full fuel     mass 1230.5 cg 40.3 %  SM 15.8 % 
+   corner full cabin · reserves      mass 1100.8 cg 40.5 %  SM 14.3 % 
+   sweep full fuel  1 aboard: mass 989.4 cg 32.2 %  SM 20.6 % 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (ae30c50e, v5): flown UNSIZED
+   sweep full fuel  2 aboard: mass 1069.4 cg 32.5 %  SM 21.3 % 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (aa6397a1, v5): flown UNSIZED
+   sweep full fuel  3 aboard: mass 1149.4 cg 36.6 %  SM 18.2 % 
+   sweep full fuel  4 aboard: mass 1229.4 cg 40.2 %  SM 15.8 % 
+   sweep reserves   1 aboard: mass 859.6 cg 31.3 %  SM 21.6 % 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (939fa3ea, v5): flown UNSIZED
+   sweep reserves   2 aboard: mass 939.6 cg 31.7 %  SM 21.5 % 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (5bd684a9, v5): flown UNSIZED
+   sweep reserves   3 aboard: mass 1019.6 cg 36.5 %  SM 17.4 % 
+   sweep reserves   4 aboard: mass 1099.6 cg 40.5 %  SM 14.4 % 
+   payload cabin                  320.0 kg 
+   payload fuel                   152.6 kg 
+   payload cargo                  40.0 kg 
+   empty (ledger, non-payload) 716.7 kg; payload 512.6 kg
+-- unsized: sizing applied false | xLE 0.603 cBar 1.496 | seats 4 | baggage 40 kg | fuel 212 L | as drawn: mass 1069.4 cg 32.5 %  SM 21.3 %
+   corner solo · full fuel           mass 989.4 cg 32.2 %  SM 20.6 % 
+   corner solo · reserves            mass 859.6 cg 31.3 %  SM 21.6 % 
+   corner full cabin · full fuel     mass 1229.4 cg 40.2 %  SM 15.8 % 
+   corner full cabin · reserves      mass 1099.6 cg 40.5 %  SM 14.4 % 
+   sweep full fuel  1 aboard: mass 989.4 cg 32.2 %  SM 20.6 % 
+   sweep full fuel  2 aboard: mass 1069.4 cg 32.5 %  SM 21.3 % 
+   sweep full fuel  3 aboard: mass 1149.4 cg 36.6 %  SM 18.2 % 
+   sweep full fuel  4 aboard: mass 1229.4 cg 40.2 %  SM 15.8 % 
+   sweep reserves   1 aboard: mass 859.6 cg 31.3 %  SM 21.6 % 
+   sweep reserves   2 aboard: mass 939.6 cg 31.7 %  SM 21.5 % 
+   sweep reserves   3 aboard: mass 1019.6 cg 36.5 %  SM 17.4 % 
+   sweep reserves   4 aboard: mass 1099.6 cg 40.5 %  SM 14.4 % 
+
+-- WORKER-2:
+job: planes-wbsweep-1 (* Planes, PHYSICS release priority; A0 needs it before 26 Dec noon)
+worktree /workspace/pwb_wt, git rev-parse HEAD = 5cf8b0a3fb13491219e87f2f0d00c6bdf395237d (claude/scratch-wbsweep on origin: 5cf8b0a3fb13491219e87f2f0d00c6bdf395237d)
+start: 2026-12-25T12:23:24Z
+build exit 0 (4 s)
+_wb_sweep.js exit 0 (139 s; 124 = cut)
+end: 2026-12-25T12:25:49Z
+
+DONE planes-wbsweep-1
