@@ -1,4 +1,4 @@
-reds-rocksgr-1 (WORKER-8, from * A0 REDS for World · rocks & ground): one fresh worktree, git checkout -f per ref; from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=<set>; alone after reds-fullb3-5b; RUNNING
+reds-rocksgr-1 (WORKER-8, from * A0 REDS for World · rocks & ground): one fresh worktree, git checkout -f per ref; from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=<set>; alone after reds-fullb3-5b; DONE
 note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the job names, 9d00e2401d (the literal text).
 
 == (a) claude/programs-row3-1: 6870c5f7bf4bfd020628aeea7c5a56f4148441a5 - build exit 0 gates exit 0
@@ -31,3 +31,5 @@ note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the j
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
   TERRAINMATCH's parks row in full:
+
+REDS ROCKSGR DONE
