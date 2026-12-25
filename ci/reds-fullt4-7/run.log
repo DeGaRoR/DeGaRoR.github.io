@@ -1804,3 +1804,22 @@ wall             481.6 s  (jobs 2)
 BATTERY: PASS
 
 ##### G8 exit 0 (2026-12-25T20:37:31Z)
+
+##### G9 (2026-12-25T20:37:39Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+=== POSEHIDDEN ===
+(reference: the hidden model posed every frame; the game: skipped)
+  PASS 1 the flown model stands hidden behind the cage in the garage  [hidden true / true]
+  PASS 1 the idle garage uploads no more than before (buffer bytes over 120 frames)  [0.16 MB -> 0.16 MB]
+  PASS 2 shown for a call: the reference skin within the pose thresholds (positions 1 mm, normals 0.01)  [max position diff 0.00e+0 m, normal 1.88e-3]
+  PASS 3 rolled out: the same skin on the stand, frame for frame (10 frames)  [91c8abc0788b3d2a (576 arrays)]
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+
+──────── summary ────────
+POSEHIDDEN PASS   650.5 s
+total            650.5 s
+
+BATTERY: PASS
+
+##### G9 exit 0 (2026-12-25T20:48:29Z)
