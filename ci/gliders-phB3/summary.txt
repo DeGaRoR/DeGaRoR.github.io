@@ -1,4 +1,4 @@
-RUNNING gliders-phB3
+RUNNING gliders-phB3: batch 1 of 1 since 2026-12-25T07:51:03Z
 COCKPITCTL (not run yet)
 PLANELISTS (not run yet)
 UNIFY (not run yet)
