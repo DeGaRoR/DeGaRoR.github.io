@@ -1,36 +1,27 @@
 // tailprobe.js (* Livery, WS-626): the trimotor's 1-ulp stSpan/stChord/elevator.chord. stSpan = sqrt(R.Sh / rows.Sh)
-// (_cage_design.js designTailSeed: R = resolveSpec(spec0).spec.tail, rows = _tail_headless tailRows). This records, at full
-// precision, every R (the resolved tail block) and every rows a designTailSeed call sees during engconfig_fixtures.js's bake
-// of one layout, plus the resolved mass/CG/wing figures beside it, so two trees can be compared input by input.
-//   node tailprobe.js <tree>/flyDiy [key]     (prints one JSON line)
+// (_cage_design.js designTailSeed: R = resolveSpec(spec0).spec.tail, rows = _tail_headless tailRows).
+// v2: no wrapping of anything (v1's global traps broke the cage layers' loading). It PATCHES the tree's own
+// _cage_design.js - the job's disposable worktree, restored by the job's checkout - with ONE log line after
+// `const rows = TH.tailRows(t);`, behind env TAILPROBE, then bakes the layout and prints every logged R, rows and the
+// resolved spec's mass / CG / wing figures at full precision, as one JSON line.
+//   node tailprobe.js <tree>/flyDiy [key]
 'use strict';
-const path = require('path');
+const fs = require('fs'), path = require('path');
 const ROOT = process.argv[2], KEY = process.argv[3] || 'trimotor', T = path.join(ROOT, 'tools');
-const FC = require(path.join(T, 'flight_core.js'));
-const TH = require(path.join(T, '_tail_headless.js'));
-const rec = { R: [], rows: [], other: [] };
-const fromSeed = () => /designTailSeed/.test(new Error().stack);
-const pick = s => s && { tail: s.tail, mass: s.mass, cg: s.cg, wing: s.wing && { S: s.wing.S, span: s.wing.span, mac: s.wing.mac, chord: s.wing.chord },
-                         massTotal: s.massTotal, emptyMass: s.emptyMass, xcg: s.xcg };
-const wrapRS = (o, name) => { const f = o && o[name]; if (typeof f !== 'function' || f.__tp) return;
-  const w = function () { const r = f.apply(this, arguments); try { if (fromSeed()) rec.R.push(pick(r && r.spec)); } catch (e) {} return r; };
-  w.__tp = 1; o[name] = w; };
-wrapRS(FC, 'resolveSpec'); wrapRS(globalThis, 'resolveSpec');
-// (a global set LATER by the headless scene - resolveSpec, or a TAIL_HEADLESS other than the module above - is wrapped on
-// assignment, on globalThis and on a window object if one appears)
-const trap = (obj, name, wrapFn) => { let v = obj[name];
-  try { Object.defineProperty(obj, name, { configurable: true, enumerable: true, get: () => v, set: x => { v = x; try { wrapFn(x); } catch (e) {} } }); } catch (e) {} };
-const wrapTH = G => { if (!G || G === TH || typeof G.tailRows !== 'function' || G.tailRows.__tp) return; const f = G.tailRows;
-  G.tailRows = function () { const r = f.apply(this, arguments); try { if (fromSeed()) rec.rows.push(r); } catch (e) {} return r; }; G.tailRows.__tp = 1; };
-const trapAll = obj => { trap(obj, 'resolveSpec', () => wrapRS(obj, 'resolveSpec')); trap(obj, 'TAIL_HEADLESS', x => wrapTH(x)); };
-trapAll(globalThis);
-trap(globalThis, 'window', w => { if (w && w !== globalThis) trapAll(w); });
-{ const f = TH.tailRows; TH.tailRows = function () { const r = f.apply(this, arguments); try { if (fromSeed()) rec.rows.push(r); } catch (e) {} return r; }; }
-if (globalThis.TAIL_HEADLESS && globalThis.TAIL_HEADLESS !== TH) { const G = globalThis.TAIL_HEADLESS, f = G.tailRows;
-  G.tailRows = function () { const r = f.apply(this, arguments); try { if (fromSeed()) rec.rows.push(r); } catch (e) {} return r; }; }
+const F = path.join(T, '_cage_design.js');
+const ANCHOR = '  const rows = TH.tailRows(t);\n';
+let src = fs.readFileSync(F, 'utf8');
+if (src.split(ANCHOR).length !== 2) { console.log(JSON.stringify({ err: 'anchor not found once in _cage_design.js' })); process.exit(2); }
+const LINE = "  if (typeof process !== 'undefined' && process.env.TAILPROBE) { let Z = null; try { Z = RS(JSON.parse(JSON.stringify(spec0))).spec; } catch (e) {}\n" +
+  "    process.stderr.write('TAILPROBE ' + JSON.stringify({ R: R, rows: rows, mass: Z && Z.mass, cg: Z && Z.cg, wing: Z && Z.wing, massTotal: Z && Z.massTotal, engines: Z && Z.engines }) + '\\n'); }\n";
+if (!src.includes('process.env.TAILPROBE')) { src = src.replace(ANCHOR, () => ANCHOR + LINE); fs.writeFileSync(F, src); }
+process.env.TAILPROBE = '1';
+const got = [];
+const w0 = process.stderr.write.bind(process.stderr);
+process.stderr.write = (s, ...a) => { const t = String(s); if (t.startsWith('TAILPROBE ')) { try { got.push(JSON.parse(t.slice(10))); } catch (e) { got.push({ bad: t.slice(0, 200) }); } return true; } return w0(s, ...a); };
 const EF = require(path.join(T, 'engconfig_fixtures.js'));
 const b = EF.bake(KEY);
-rec.out = { stSpan: b.spec && b.spec.cage && b.spec.cage.stSpan, stChord: b.spec && b.spec.cage && b.spec.cage.stChord,
-            elevChord: b.spec && b.spec.controls && b.spec.controls.elevator && b.spec.controls.elevator.chord };
-rec.n = { R: rec.R.length, rows: rec.rows.length };
-console.log(JSON.stringify(rec));
+process.stderr.write = w0;
+const c = (b.spec && b.spec.cage) || {};
+console.log(JSON.stringify({ probes: got, n: got.length,
+  out: { stSpan: c.stSpan, stChord: c.stChord, elevChord: b.spec && b.spec.controls && b.spec.controls.elevator && b.spec.controls.elevator.chord } }));
