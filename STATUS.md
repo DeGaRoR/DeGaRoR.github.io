@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T11:42:01Z (UTC)
+- updated: 2026-12-25T11:53:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: gliders-sz3 HERE
-- last progress: 11:42Z gliders-sz3 started
-- queue: 
+- running job: brutus2-short HERE
+- last progress: 11:53Z gliders-sz3 DONE
+- queue: brutus2-short (* Livery; PM 8fe98d82e + SF bf59108a3, base master 00457e2f3): RUNNING HERE since 11:53Z
+hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): queued behind brutus2-short
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -103,6 +104,7 @@
 - gliders-tow2t (* Game; 407c79538; HERE 09:24Z-09:31Z): GATE TOW: PASS shard 0/3, ALTIPORT ok, ALTNEG ok; out claude/ci-results-gliders-tow2t
 - engconfig-heads-1 (* Livery): STOPPED 10:26Z on * Livery's word (A0's ruling), replaced by engconfig-heads-2; partial on claude/ci-results-engconfig-heads-1 (cand 36 PASS of 464, base 0)
 - engconfig-heads-2 (* Livery; cand c68a92c9b; HERE 10:26Z-10:59Z): cand 8 PASS / 2 FAIL (TAILWHEEL 1, ENGUNITS 3), ENGCONFIG PASS; base alone: same 2 reds, same rows; out claude/ci-results-engconfig-heads-2
+- gliders-sz3 (* Game; physics-trial-3 51b0cbf4a; HERE 11:42Z-11:53Z): scans sizing applied; archae self ON w23 19 m; ls4 winch ON, line max 5.57 kN; out claude/ci-results-gliders-sz3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
