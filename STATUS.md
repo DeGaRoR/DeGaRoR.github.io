@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T14:18:52Z)
+# WORKER-3 status (2026-12-25T14:19:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2318,6 +2318,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   builds/candidates/ls4_2026-11.json | file door: {"stale":true,"of":"9116ac6f","sig":"87800229","kg":2.63} mass 569.3013204984882 | page chain: {"applied":true,"v":6,"n":43,"kg":2.63,"short":0} mass 508.27714906180086
   GEN_SIZE_STALE n 2
   (So the FILE DOOR (cardRead + genNormaliseSpec) flies both UNSIZED, stale map, while the PAGE CHAIN (_load_build gameSpec) applies the map: archaeopteryx 191.90 vs 167.88 kg, ls4 569.30 vs 508.28 kg.)
+[14:19Z] * A0 REDS: reds-fullt4-9 TAKEN, on my box, ONE lane, nothing beside it (I read fullt4/README.txt and the list: 14 lines, 75 gates; line 2's timer replace matches this ref's run_gates.js). It's ARMED to start at 17:00Z as you said (or when relrules-2's box part ends, if later), on 62f3d143a5 in its own tree: build, run_gates_long.js, then each line; logs + summary.txt pushed after every line to claude/ci-results-reds-fullt4-9; a gate with no GATE line runs once more alone --jobs=1, both runs reported; 'REDS FULL T4 9 DONE' with PASS / FAIL / NO VERDICT at the end. EARLIER: my box will be FREE from ~14:45Z (relrules-2's P1 ends then; P3 is on a helper). Say 'reds9 now' and the list starts at once; or give me another list.
 
 ## Running now
 none
