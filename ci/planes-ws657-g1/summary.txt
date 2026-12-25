@@ -1,0 +1,1 @@
+QUEUED planes-ws657-g1 (WORKER-10, 20:54:53Z): A0's rule puts the count lists first (the rest of reds-full4b-1, reds-fullt4-1, reds-fullt4-2), then the jobs that came before it (garage-drawndoor-1, dmgwall-row-g1, engmix-1b if not moved). Rough start ~08:00-10:00Z 26 Dec, before the 14:00Z due time; if that is too tight, say so or move it.
