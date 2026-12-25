@@ -3,3 +3,6 @@ ref 4d0145d131edd0d0c5a30c831283d94ec007f433 (4d0145d13 (B: * Game gliders-2) (b
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T07:50:40Z
 NOTE: A/B: PHYSICS against * Game's gliders-2 branch, on the gates that read the cards. The command as sent (build, then run_gates). All 6 gates are node (no browser launch; their Date.now() only prints durations, no verdict on time). Alone in WORKER-6's own container, after reds-fullb2-1b.
+S1-fetch: 2026-12-25T07:50:45Z -> 2026-12-25T07:50:58Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 4d0145d131edd0d0c5a30c831283d94ec007f433 && (git worktree remove --force /workspace/wt-gliders-phB3 2>/dev/null; git worktree add -q --detach /workspace/wt-gliders-phB3 4d0145d131edd0d0c5a30c831283d94ec007f433)
+S2-head: 2026-12-25T07:50:58Z -> 2026-12-25T07:50:58Z exit 0: test "$(git rev-parse HEAD)" = "4d0145d131edd0d0c5a30c831283d94ec007f433" && echo "HEAD 4d0145d131edd0d0c5a30c831283d94ec007f433, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 4d0145d131edd0d0c5a30c831283d94ec007f433, checked
