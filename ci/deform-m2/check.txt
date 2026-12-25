@@ -16,3 +16,4 @@ PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
 PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
       camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
 PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+FAIL twin_otter_v2_2026-12-24                 TRIM re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +109.84 (another map, short 8)
