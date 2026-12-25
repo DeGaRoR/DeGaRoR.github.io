@@ -103,3 +103,34 @@ the dc3 'DIFFER + spec' row and its SPEC DIFFERS block, whole:
      -4.523/0.092/-0.574  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
 
 logs by SHA: A_instant / A_instantrel / A_instantrel_specdiff / A_core = c88acaced2; A2_instant = aee556b12a (running)
+
+== A2: INSTANT on aee556b12a7d6b7721bb423282725b726447f418 (git checkout -f --detach in the same worktree, HEAD checked; no rebuild, run_gates did not complain): exit 1, 1237 s
+GATE INSTANT: FAIL (1 row(s) differ)
+
+needles and seed rows:
+  needles      same: 14 right after the seed and after the long build
+  seed         sliced [access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+  needles      same: 17 right after the seed and after the long build
+  seed         sliced [access light energy hinge]  objects 943/943  same  (noise 3)
+
+DIFFER rows with their @N lines (word for word):
+  seed         sliced [access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+     @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""
+     @121 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":"
+     @134 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.12697,1.42105,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKI
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.12697,1.42105,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD"
+
+== logs by SHA: A_instant / A_instantrel / A_instantrel_specdiff / A_core = c88acaced2; A2_instant = aee556b12a
+== all A GATE lines:
+A_instant: GATE INSTANT: FAIL (1 row(s) differ)
+A_instantrel: GATE INSTANTREL: FAIL (4 row(s) differ)
+A_instantrel_specdiff: GATE INSTANTREL: FAIL (4 row(s) differ)
+A_core: GATE UISMOKE: PASS
+A_core: GATE BOOT: PASS
+A_core: GATE BOOTLIFT: FAIL (1)
+A_core: GATE COMMITHYGIENE: PASS
+A2_instant: GATE INSTANT: FAIL (1 row(s) differ)
+
+A DONE incl. additions (helper 7), 14:35:45Z
