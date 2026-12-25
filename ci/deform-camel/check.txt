@@ -1,0 +1,24 @@
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS pc6_drafting_2026-11-11                  149 members, +19.71 kg, 9 short
+PASS beaver_2026-12-04                        157 members, +14.74 kg, 15 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      94 members, +9.82 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS pipistrel_starter_2026-12-04             21 members, +0.16 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21

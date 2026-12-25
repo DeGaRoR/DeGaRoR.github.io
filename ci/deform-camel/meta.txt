@@ -1,3 +1,6 @@
-sha: 36311b376ea9b752b96cd889a21940aaf052ad1e
-start 2026-12-25T12:24:59Z; WORKER-3 box (labw7-1 D waits on the same box, idle)
-out: claude/ci-results-deform-camel (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+id: deform-camel
+ref: 36311b376ea9b752b96cd889a21940aaf052ad1e
+start UTC: 2026-12-25T12:30:10Z
+end UTC: 2026-12-25T13:08:51Z
+nproc: 4
+cmd (repo root): bash ci_tools/deform-camel/run.sh (exit 1)

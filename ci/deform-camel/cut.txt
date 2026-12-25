@@ -1,0 +1,45 @@
+round 0/5 under 24 53 s
+round 1/5 under 113 109 s
+round 2/5 under 4 163 s
+round 3/5 under 0 223 s
+trim 0: 109 members taken back
+  the pass from it: 45 members, +5.3 kg, short 0, 1 rounds
+trim 1: 35 members taken back
+  the pass from it: 55 members, +17.64 kg, short 0, 1 rounds
+trim 2: 51 members taken back
+  the pass from it: 32 members, +2.46 kg, short 0, 2 rounds
+trim 3: 10 members taken back
+  the pass from it: 22 members, +0.12 kg, short 0, 0 rounds
+{
+ "card": "builds/candidates/camel_2026-10.json",
+ "of": "19e3a018",
+ "rating": "normal",
+ "members": 22,
+ "short": 0,
+ "under": [],
+ "rounds": 0,
+ "kg": {
+  "fittings": 0.04,
+  "tail": 0.08,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.12
+ },
+ "empty": [
+  556.54,
+  556.66
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 728.54,
+   "x": 0.3974,
+   "z": 0.4935
+  },
+  "after": {
+   "m": 728.66,
+   "x": 0.3978,
+   "z": 0.4935
+  }
+ },
+ "s": 890.644
+}

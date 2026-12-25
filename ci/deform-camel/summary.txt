@@ -1,1 +1,39 @@
-RUNNING since 2026-12-25T12:29:03Z - deform-camel at [CLOUD] WORKER-9, own container; ref claude/scratch-deform-camel 36311b376ea9b752b96cd889a21940aaf052ad1e; cmd: bash ci_tools/deform-camel/run.sh (read first: build, size_cards --cut/--into/--index/--check, _size_core_check; node only). Built in the worktree, never committed.
+DONE deform-camel
+== build rc 0 12:30:14
+== cut rc 0 12:45:26
+== into rc 1 12:45:27
+== index rc 0 12:45:27
+== check rc 0 13:07:11
+== sizecore rc 0 13:08:51
+trim 0: 109 members taken back
+  the pass from it: 45 members, +5.3 kg, short 0, 1 rounds
+trim 1: 35 members taken back
+  the pass from it: 55 members, +17.64 kg, short 0, 1 rounds
+trim 2: 51 members taken back
+  the pass from it: 32 members, +2.46 kg, short 0, 2 rounds
+trim 3: 10 members taken back
+  the pass from it: 22 members, +0.12 kg, short 0, 0 rounds
+MISSING cub_2026-09-20_corrected /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_cub_2026-09-20_corrected.json
+MISSING jodel_2026-09-20_corrected /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_jodel_2026-09-20_corrected.json
+MISSING cessna172r_2026-11-08 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_cessna172r_2026-11-08.json
+MISSING dc3_2026-10 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_dc3_2026-10.json
+MISSING stearman_2026-10 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_stearman_2026-10.json
+MISSING tigermoth_2026-10 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_tigermoth_2026-10.json
+MISSING archaeopteryx_2026-11-10 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_archaeopteryx_2026-11-10.json
+MISSING pc6_drafting_2026-11-11 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_pc6_drafting_2026-11-11.json
+MISSING beaver_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_beaver_2026-12-04.json
+MISSING chinook_modified_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_chinook_modified_2026-12-04.json
+MISSING chinook_stol_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_chinook_stol_2026-12-04.json
+MISSING christen_eagle_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_christen_eagle_2026-12-04.json
+MISSING garage_touring_prototype_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_garage_touring_prototype_2026-12-04.json
+MISSING lazair_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_lazair_2026-12-04.json
+MISSING minimax_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_minimax_2026-12-04.json
+MISSING pa28_cherokee_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_pa28_cherokee_2026-12-04.json
+MISSING pipistrel_starter_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_pipistrel_starter_2026-12-04.json
+MISSING risen_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_risen_2026-12-04.json
+MISSING spitfire_wip_2026-12-04 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_spitfire_wip_2026-12-04.json
+MISSING ls4_2026-11 /tmp/claude-0/s/877877209957/scratchpad/w_camel/ci/deform-camel/sizing_ls4_2026-11.json
+sized camel_2026-10                            22 members, +0.12 kg {"fittings":0.04,"tail":0.08,"wing":0,"fuselage":0,"total":0.12} 0 short, of 19e3a018
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+SIZING PASS 21
