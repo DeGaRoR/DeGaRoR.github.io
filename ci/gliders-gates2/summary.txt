@@ -1,4 +1,4 @@
-IN PROGRESS (44 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (45 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -441,16 +441,16 @@ ACCEPT                 PASS
 POD                    PASS
 PODEDITOR              PASS
 DMGPOD                 PASS
-CONTRACTS              PENDING
-MISSIONS               PENDING
-PERFBENCH              PENDING
-PROJECTS               PENDING
-STORYPACK              PENDING
-TUTORWALK              PENDING
-TUTORFLY               PENDING
-MISSIONFEAS            PENDING
-MISSIONPROPS           PENDING
-MISSIONLIVE            PENDING
+CONTRACTS              PASS
+MISSIONS               PASS
+PERFBENCH              PASS             FAIL 1 the game menu's row "Benchmark"
+PROJECTS               PASS
+STORYPACK              PASS
+TUTORWALK              PASS
+TUTORFLY               PASS
+MISSIONFEAS            FAIL             FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+MISSIONPROPS           PASS
+MISSIONLIVE            PASS
 STAGES                 PENDING
 STORY                  PENDING
 TUTORLOCK              PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 379, PENDING: 61, FAIL: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 388, PENDING: 51, FAIL: 41, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -713,3 +713,6 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
   FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
 -- ROCKMAP --
 FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.69 ms (max 8.4), total 2732 ms, instances 66428]
+-- MISSIONFEAS --
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
