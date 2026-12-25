@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T05:29:24Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T05:33:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 05:29Z livery-diffs-1 DONE
+- running job: livery-diffs-2 HERE (10 builds + node diffs)
+- last progress: 05:33Z livery-diffs-2 started
 - queue: 
 
 ## With helpers / alongside
