@@ -11,3 +11,4 @@ G2: 2026-12-25T15:22:09Z -> 2026-12-25T15:22:09Z exit 0: cd flyDiy && node -e "c
 G3: 2026-12-25T15:22:26Z -> 2026-12-25T15:58:36Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 G4: 2026-12-25T15:58:44Z -> 2026-12-25T15:59:52Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
 G5: 2026-12-25T16:00:01Z -> 2026-12-25T16:01:44Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,MATONCE,WXMENU   # registered since 22 Dec
+G6: 2026-12-25T16:01:51Z -> 2026-12-25T16:03:28Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
