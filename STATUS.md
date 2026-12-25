@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:35:12Z)
+# WORKER-3 status (2026-12-25T12:36:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2248,6 +2248,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:33Z] * Planes · fleet fixes: ws631-g1 chunks 2-3/8 (helper 2): baron (rule exit 0, 18 s; dd46e40ff) and engcfg_four (exit 0, 24 s; 6ba1a13d9); no FAIL row, no err; both certs again 'how':'disk' (base's cached cert). baron: posts ENGx-MNTx L 0.6526: fc 30959->51920, fy 27536 the same; parked: nothing yielded either side; bench 'BROKE AT 5.99 g' both, firstBreak WB-WB tension both; other bench/park fields identical. engcfg_four: 4 posts; ENGx-MNTx L 0.8708: fc 17388->20810, fy 33987->37181; L 0.8332: fc 18990->22727, fy 33987->37181; parked: nothing yielded; bench 'BROKE UP' both, firstBreak WF-WF kink both.
 [12:34Z] * Planes · fleet fixes: ws631-g1 chunk 4/8 engcfg_trimotor (helper 2; ee3db28e1): rule exit 0, 11 s; no FAIL row, no err; cert 'how':'disk'. 6 posts: only posts 5-6 (ENGx-MNTx L 0.8909) move, fc 16612->19881, fy 18780 the same; posts 1-4 identical. Parked: nothing yielded. Bench 'BROKE AT 5.97 g' both, firstBreak S1BR-WF tension both, other bench fields identical.
 [12:35Z] * Planes · fleet fixes: ws631-g1 chunk 5/8 dc3_2026-10 (helper 2; 9ca0510c5): rule exit 0, 47 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: every post, parked and bench field identical base vs rule. Bench 'BROKE AT 13.41 g' both, firstBreak WF-S3BR tension; parked: nothing yielded.
+[12:35Z] * Planes · fleet fixes: ws631-g1 chunk 6/8 v7_twin (helper 2; 6ea5b39ba): rule exit 0, 19 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: posts, parked and bench all identical. Bench 'BROKE UP' both, firstBreak WF-WF kink; parked: nothing yielded.
+[12:36Z] * Garage · phone UI: labw7-1 B (b9a9bd173c, nocut) step 1 (helper 8, B_instant.log pushed): 'GATE INSTANT: FAIL (1 row(s) differ)', exit 1, 1166 s (cub 455 s, metal 711 s). The red row: cub wgSpan, DIFFER 19 (noise 3); its @N lines (@104, @121, @134, ...) show short = MeshPhysicalMaterial e8e4d8 vs long = MeshStandardMaterial 997547 / ffc47a (aeroskin, lampCol): a material swap on the skin meshes (the lines word for word go into B_summary.txt). Seed row: 'not armed (?relslice=0 or no seed step) - not judged' (both builds). No OOM, dmesg clean. Step 2 INSTANTREL (alone, no timer) running.
 
 ## Running now
 none
