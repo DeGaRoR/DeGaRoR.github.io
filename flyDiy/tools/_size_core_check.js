@@ -85,7 +85,8 @@ console.log('D. THE WIRING');
 // E  THE STAMP IS THE CERTIFICATE'S DESIGN (GEN_SIZE_V 4, A0 25 Dec; GATE AUDIOENG section 8 found the sound row moving it):
 //    what does not withdraw the certificate keeps the map - the engine's sound, the join's cooling verdicts (Brutus-3's
 //    ring / band, top level and per unit), the livery (paint, finish: the seat cloth's look is a finish section), the
-//    registration (meta), the wear; a design row drops it - a spar, the rating
+//    registration (meta), the wear, the loading (fuel, cargo, a pod: the certificate's minor blocks and bolt-on); a design
+//    row drops it - a spar, the rating
 console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
 { const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec;
   const d = C.buildGen(clone(card)), sig = s => C.genSizeSig(d.beams, s, d.spec.category), s0 = sig(card);
@@ -98,6 +99,11 @@ console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
   keep('a new livery (paint and finish)', s => { s.paint = Object.assign({}, s.paint, { base: '#123456', trim: '#abcdef' }); s.finish = Object.assign({}, s.finish, { sections: { seat: { tint: '#802020' } } }); });
   keep('a new registration', s => { s.meta = Object.assign({}, s.meta, { reg: 'F-TEST', name: 'another name' }); });
   keep('the wear', s => { s.aging = { years: 40, hours: 1500 }; });
+  // the loading keeps it, as it keeps the certificate (certStrip's MINOR blocks and BOLT-ON; Engines 25 Dec: refuelling or
+  // loading cargo must never make a sized card fly unsized)
+  keep('the fuel aboard (45 -> 20 l)', s => { s.fuel = Object.assign({}, s.fuel, { litres: 20 }); });
+  keep('the cargo (15 kg)', s => { s.cargo = Object.assign({}, s.cargo, { kg: 15, len: 0.4 }); });
+  keep('a belly pod fitted', s => { s.pod = { on: 1, loadKg: 20 }; });
   const drop = (what, f) => { const s = clone(card); f(s); const b = C.buildGen(s); ok(sig(s) !== s0 && b.parts.sizing && b.parts.sizing.stale, 'E ' + what + ': the map goes (stale, the unsized build)'); };
   drop('a spar (the root spar cap x 1.5)', s => { s.wings[0].sparCap = 1.5; });
   drop('the rating (utility)', s => { s.cage = Object.assign({}, s.cage, { certCat: 4 }); });
