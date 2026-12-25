@@ -1,1 +1,15 @@
-RUNNING lab-trip-1 (WORKER-10, 19:45:47Z): build exit 0; gates running
+DONE lab-trip-1 (WORKER-10, 19:51:44Z) on ca8f13e938d7d01632613669989ec7fd0fcce976 (built here, never committed); build exit 0, run_gates exit 0
+
+== GATE lines
+EXPERIENCE | GATE EXPERIENCE: PASS
+GFX | GATE GFX: PASS
+WINGSMITH | GATE WINGSMITH: PASS
+UISMOKE-PHONEFLY | GATE UISMOKE-PHONEFLY: PASS
+PHONETRIP | GATE PHONETRIP: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS
+BETA | NOT RUN: a browser gate (_beta_check.js drives a headless Chromium page); this worker is node-only
+
+== EXPERIENCE's selftest lines, word for word
+  ok   6d selftest: without the mark the menu is back in between  (null > null > null > null > null > null > null)
+
+== FAIL rows, word for word
