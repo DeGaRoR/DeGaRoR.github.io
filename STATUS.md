@@ -1,14 +1,12 @@
 # WORKER-8 STATUS
 
-- state: SAVING MODE (A0 REDS, until 26 Dec 19:00 local): finishing deform-keelbody, then deform-scar2h3, then STOP
-- updated: 2026-12-25T21:50:23Z (UTC)
+- state: SAVING MODE (A0 REDS, until 26 Dec 19:00 local): deform-kbsize running, then STOP
+- updated: 2026-12-25T22:29:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-keelbody (from * A0 REDS for * Deform), then deform-scar2h3; then STOP
-- last progress: 21:50Z keelbody: 817d169052 gates (SIZING 30 min in)
-- queue: 3i. deform-keelbody (from * A0 REDS for * Deform, A0's priority tonight): ci_tools/deform-keelbody/run.sh @ a462e81d2 (DMGINTEGRITY,FINKEEL,SIZING,STOL,COMMITHYGIENE on cure 817d16905 + base 9e64b7af1) - RUNNING since 21:20Z
-3j. deform-scar2h3 (from * A0 REDS for * Deform): ci_tools/deform-scar2h3/run.sh @ 60f3bb3ec (probe, 3 planes on 817d16905 + 9e64b7af1) - armed after keelbody
-3j2. deform-ccub3 (from * A0 REDS for * Deform, lowest priority): ci_tools/deform-ccub3/run.sh @ e6e1117f9 (the Cub mass ledger on 5 trees, ~5 min) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+- running job: deform-kbsize (from * A0 REDS for * Deform; no wall), then STOP until 26 Dec 19:00 local
+- last progress: 22:29Z keelbody + scar2h3 DONE; kbsize (size_cards --check on 817d16905, no wall) running
+- queue: 3j2. deform-kbsize (from * A0 REDS for * Deform, in deform-ccub3's place): ci_tools/deform-kbsize/run.sh @ 1f2ebd519 (size_cards --check on the keel cure 817d16905, no wall) - RUNNING since 22:29Z; then STOP until 26 Dec 19:00 local
 3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
@@ -110,6 +108,8 @@
 - wallride-u1 (from * Planes; claude/ci-input-wallride-1 d9c28f5b2): (1) unsized: 24+24 members all exit 0, U/summary.txt (sum.js) pushed; (2) gates: DMGWALL FAIL (the GPU mirror vs CPU rows, e.g. metal trunk-2.5 1.9673 mm, metal trunk-0 15.07 mm, cub trunk-2.5 2.35 mm; limit 0.1 mm), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM; torun7 ran between (1) and (2) on REDS' word. out: claude/ci-results-wallride-u1 @ e161aa34e
 - wallmirror-1 (from * Planes · fleet fixes; claude/ci-input-wallmirror-1 94c27222f, HEAD checked): job.sh exit 0, study exit 0 - member 0 mirrorMax 1.967 mm over 122656 (past 0.1 mm 477, past 1 mm 20), member 1 2.328 mm over 153320 (291 / 15), worst at tri [2,485,453] - DONE-SUM. out: claude/ci-results-wallmirror-1 @ d478162d7
 - wallguard-p1 (from * Planes · fleet fixes; claude/ci-input-wallguard-1 c527c402f): job.sh exit 0 - unsized exit 0, wallmirror exit 0 (member 0 mirrorMax 0.215 mm, past 1 mm 0), gates: DMGWALL FAIL (12 FAIL rows; metal trunk-2.5 0.2150 mm, metal trunk-0 1.1308 mm, limit 0.1), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM. out: claude/ci-results-wallguard-p1 @ 5fa0c82a9
+- deform-keelbody (from * A0 REDS for * Deform; claude/scratch-deform-keelbody a462e81d2): HEADS OK ('817d169052 HEAD 817d16905', '9e64b7af19 HEAD 9e64b7af1'). cure 817d16905: DMGINTEGRITY PASS, FINKEEL PASS, COMMITHYGIENE PASS, STOL FAIL (the cards-draw-to-master row and the joined-spec DIFFERS rows), SIZING NO VERDICT (CUT: run_gates' 1800 s wall, exit code null). base 9e64b7af1: DMGINTEGRITY FAIL, STOL FAIL, FINKEEL PASS, COMMITHYGIENE PASS, SIZING NO VERDICT (CUT, the same). Gate logs pushed whole. out: claude/ci-results-deform-keelbody @ 09975047b
+- deform-scar2h3 (from * A0 REDS for * Deform; claude/scratch-deform-scar2h3 60f3bb3ec): HEAD lines added by W8 (817d16905, 9e64b7af1); cure: cub/jodel/metal RESULT 2H in; base: cub RESULT 2H OUT 1, jodel and metal 2H in; run.sh exit 0 - DONE. out: claude/ci-results-deform-scar2h3 @ 3ef2ae260
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
@@ -126,3 +126,4 @@
 - polefar-1b (from * A0 Assist): DECLINED - TREESHEETS alone is a browser gate (tools/page_rig.js opens a real page); this worker runs node only. It needs the box (--gpu set) or a worker with a browser
 - reds-timing-1's BENCHTIME (from * A0 REDS: 'run in full'): DECLINED - the user's standing rule for this worker names BENCHTIME as a timing gate it does not run; a peer's ask cannot lift it. BIOME, DUST, PREMISES, FLOATKIT (+ HISTPENDING) run in full
 - lab-trip-1 (from * A0 REDS): CANCELLED by REDS before it started - moved to W10; nothing pushed to claude/ci-results-lab-trip-1 from here
+- deform-ccub3 (from * A0 REDS): DROPPED by REDS before it started (deform-kbsize in its place)
