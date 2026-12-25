@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 02:25Z
+# WORKER-2 status, 2026-12-25 02:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **reds-fullph-5b**, started 02:24Z: reds-fullph-5b: line 2/11 done 02:24:49; so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 11; not run yet: FLOATLETTERS, HYDRO, PIERS, LOOKS, PWA, LAKEBED, FRAMES, DRAG, STARTCHOOSER, PLANELISTS, GAMEPREM, HULLWARM, POSTFX, CHARS, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTH
+- **reds-fullph-5b**, started 02:24Z: reds-fullph-5b: line 3/11 done 02:25:34; so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1071,6 +1071,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:50 check: gliders-sz1 PARTIAL (2cf40160c): both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 4 Archaeopteryx probes done, 0 breaks / 0 yields / no crash in each: cartow and winch land at Jolene AFB 02/20 (glider-divert, stopped on xw_rough 17.3 m off the centre line), self lands on the Glider Field w23 (0.1 m across), self HOME at Jolene AFB 13/31. LS4 winch running, then LS4 cartow. No OOM kill
 - 02:07 DONE gliders-sz1 (aa92119b2), 41 min: both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 6 probes, 0 breaks / 0 yields / no crash in any; LS4 winch and cartow land ON the Glider Field w23 (0.2 / 0.1 m across, gPeak 1.9, sink 0.41 / 0.38); Archaeopteryx self lands on w23, cartow and winch divert to Jolene AFB 02/20 (stopped on xw_rough), self HOME lands at Jolene 13/31. Box idle till ~05:00, then labw-gates-6's branch side
 - 02:25 NEW reds-fullph-5b (* A0 REDS, A0's go: the PHYSICS battery on claude/physics-trial-1 f1b796d93, half of list 5, same 11 lines as fullb2-5b) STARTED 02:25, own container, no helper; RUNNING pushed. labw-gates-6 (05:00) waits behind it
+- 02:30 labw-gates-5 PART (HELPER-D, d700dc481): base cbb9f096ae 9 gates 8 PASS / 1 FAIL (BOOTLIFT); base INSTANTREL running (~30 min), then DONE; labw-gates-6 will reuse base.log + base_instantrel.log
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
