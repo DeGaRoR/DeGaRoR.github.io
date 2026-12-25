@@ -1,0 +1,25 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds at merge)
+# as listed: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds at merge)
+# HEAD f1b796d932502ced5fb1470778828672a2f813b5 checked; UTC start 2026-12-25T02:36:30Z
+=== COMMITHYGIENE ===
+note: 569 commit(s) since origin/master (merge-base 9bc7a13a5)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 6f1d65116df2 (514 named inputs) in /tmp/flydiy-built-lORtD2
+  the working tree's outputs are NOT this source's build: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.a60e2ca9.js (run node tools/build.js)
+  a superseded career core / route drawing / handbook in the working tree: career_core.eb215d47.js (run node tools/build.js: it sweeps them)
+  HEAD f1b796d932's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.a60e2ca9.js differ from the fresh build
+  the outputs were last committed in 88761dc5ad "brutus-1 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, chunks"
+  build inputs moved since 88761dc5ad: 33 committed (flyDiy/src/core/00_registry.js, flyDiy/src/core/30_solver.js, flyDiy/src/core/43_pilot.js, flyDiy/src/core/60_gen_spec.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.a60e2ca9.js; stray career_core.eb215d47.js)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS    14.4 s
+BUILT     FAIL     3.8 s
+total             18.2 s
+
+BATTERY: FAIL — never deliver red.
+# rc=1 end 2026-12-25T02:36:49Z; OOM kills during: 0
