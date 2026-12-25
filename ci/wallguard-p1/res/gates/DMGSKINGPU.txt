@@ -1,0 +1,11 @@
+tools/flight_core.js (5367.5 KB), index.html (22080.0 KB), dev.html (156.3 KB), career_core.a60e2ca9.js (688.7 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build dd1f5e2833b9 (513 named inputs), 3234 ms
+=== DMGSKINGPU ===
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  63/63 checks
+GATE DMGSKINGPU: PASS
+
+──────── summary ────────
+DMGSKINGPU PASS    87.4 s
+total             87.4 s
+
+BATTERY: PASS

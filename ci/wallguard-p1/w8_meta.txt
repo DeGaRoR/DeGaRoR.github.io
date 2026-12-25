@@ -1,1 +1,12 @@
 job wallguard-p1 start 2026-12-25T20:58:38Z; node v22.24.0
+job.sh exit 0 2026-12-25T21:20:32Z
+end 2026-12-25T21:20:42Z
+ D flyDiy/career_core.eb215d47.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? flyDiy/career_core.a60e2ca9.js

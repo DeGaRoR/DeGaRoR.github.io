@@ -1,7 +1,9 @@
-PARTIAL wallguard-p1 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallguard-1, HEAD c527c402fbfd8dacda5d0275d13297d73ac7b214 (want c527c402fbfd8dacda5d0275d13297d73ac7b214); from flyDiy/: bash ci_input/wallguard/job.sh /tmp/wg; every file of /tmp/wg beside this (w8_meta.txt: times, any file left out)
+DONE wallguard-p1 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallguard-1, HEAD c527c402fbfd8dacda5d0275d13297d73ac7b214 (want c527c402fbfd8dacda5d0275d13297d73ac7b214); from flyDiy/: bash ci_input/wallguard/job.sh /tmp/wg; every file of /tmp/wg beside this (w8_meta.txt: times, any file left out)
 
 == steps.txt
 unsized exit 0
+wallmirror exit 0
+gates exit 0
 
 == res/U/summary.txt
 wallride-1: metal Cessna trunk-2.5, the wall riding its covering (ride) vs DMGWALL_WALLRIDE=0 (noride), one tree
@@ -99,6 +101,47 @@ DONE-SUM members noride 24 ride 24
 
 == wm/summary.txt
 build exit 0
+study exit 0
+res.cases.0.schemes.inh: mirrorMax 0.215 mm over 95200, past 0.1 mm 22, past 1 mm 0
+   {"d":"0.215 mm","t":4.73,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.22,70],"liveSin":0.10389,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.214 mm","t":4.23,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.22,70],"liveSin":0.10417,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.213 mm","t":3.48,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.22,70],"liveSin":0.10414,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.213 mm","t":4.48,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.23,70.01],"liveSin":0.10392,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.212 mm","t":2.98,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.24,72.22,70],"liveSin":0.10397,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.212 mm","t":3.98,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.23,70.01],"liveSin":0.10402,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.209 mm","t":3.23,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.23,70],"liveSin":0.10397,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.209 mm","t":3.73,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.23,70.01],"liveSin":0.10398,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.208 mm","t":1.23,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.24,72.32,70.09],"liveSin":0.10371,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.208 mm","t":4.98,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.22,70],"liveSin":0.10393,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.205 mm","t":2.73,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.22,70],"liveSin":0.10395,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.203 mm","t":1.98,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.21,69.99],"liveSin":0.10374,"off":[0,-4.47,0],"cut":false,"recCage":true}
+res.cases.1.schemes.inh: mirrorMax 0.250 mm over 119000, past 0.1 mm 93, past 1 mm 0
+   {"d":"0.25 mm","t":4.02,"tri":[4683,4654,2174],"rest":[0.36,28.53,28.61],"restSin":0.97545,"live":[0.31,29.38,29.67],"liveSin":0.38004,"off":[0,-4.46,-0.1],"cut":true,"recCage":true}
+   {"d":"0.236 mm","t":1.52,"tri":[4683,4654,2174],"rest":[0.36,28.53,28.61],"restSin":0.97545,"live":[0.06,28.37,28.42],"liveSin":0.71976,"off":[0,-4.46,-0.1],"cut":true,"recCage":true}
+   {"d":"0.236 mm","t":3.27,"tri":[5276,5312,5315],"rest":[57.04,53.6,9.8],"restSin":0.1654,"live":[88.37,96.12,10.85],"liveSin":0.08239,"off":[0,-66.13,0],"cut":true,"recCage":true}
+   {"d":"0.235 mm","t":3.77,"tri":[4683,4654,2174],"rest":[0.36,28.53,28.61],"restSin":0.97545,"live":[0.32,29.44,29.74],"liveSin":0.2833,"off":[0,-4.46,-0.1],"cut":true,"recCage":true}
+   {"d":"0.225 mm","t":3.02,"tri":[5276,5312,5315],"rest":[57.04,53.6,9.8],"restSin":0.1654,"live":[101.85,113.91,13.49],"liveSin":0.05602,"off":[0,-66.13,0],"cut":true,"recCage":true}
+   {"d":"0.22 mm","t":2.77,"tri":[19175,19178,19181],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1015.94,2.53,1018.16],"liveSin":0.47767,"off":[0.04,59.17,9.6],"cut":true,"recCage":true}
+   {"d":"0.213 mm","t":3.27,"tri":[4644,4645,4646],"rest":[14.8,51.52,37.53],"restSin":0.27794,"live":[6.64,43.56,36.95],"liveSin":0.08362,"off":[0.09,0.91,-6.55],"cut":true,"recCage":true}
+   {"d":"0.211 mm","t":2.52,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[3.22,120.64,117.44],"liveSin":0.09028,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.207 mm","t":0.02,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.24,72.3,70.08],"liveSin":0.10395,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.207 mm","t":0.27,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.24,72.31,70.08],"liveSin":0.10388,"off":[0,-4.47,0],"cut":false,"recCage":true}
+   {"d":"0.203 mm","t":4.27,"tri":[4683,4654,2174],"rest":[0.36,28.53,28.61],"restSin":0.97545,"live":[0.32,29.38,29.66],"liveSin":0.42917,"off":[0,-4.46,-0.1],"cut":true,"recCage":true}
+   {"d":"0.202 mm","t":0.52,"tri":[1293,1294,1281],"rest":[2.24,72.31,70.08],"restSin":0.10489,"live":[2.23,72.31,70.09],"liveSin":0.10389,"off":[0,-4.47,0],"cut":false,"recCage":true}
+DONE-SUM
 
 == res/gates/verdicts.txt
-(not yet)
+DMGWALL exit 1
+GATE DMGWALL: FAIL
+DMGWALL   FAIL   526.0 s
+BATTERY: FAIL — never deliver red.
+DMGSKINGPU exit 0
+GATE DMGSKINGPU: PASS
+DMGSKINGPU PASS    87.4 s
+BATTERY: PASS
+DMGSKIN exit 0
+GATE DMGSKIN: PASS
+DMGSKIN   PASS    99.9 s
+BATTERY: PASS
+
+DONE-SUM

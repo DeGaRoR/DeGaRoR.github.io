@@ -1,1 +1,3 @@
 unsized exit 0
+wallmirror exit 0
+gates exit 0
