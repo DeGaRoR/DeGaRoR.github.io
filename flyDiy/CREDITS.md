@@ -1507,9 +1507,8 @@ Radio Jolene's talk (`media/audio/voice/`, 352 takes, 35 minutes), rendered offl
 
 ## Blueprint library (`media/blueprints/`, `src/viewer/blueprint_library.js`)
 
-- `chinook2s.cec14f3e.png` — a three-view of the Birdman Chinook 2S. **Source and licence unknown**: supplied by the
-  user to refine the shed's Chinook (G573.1). Marked `release: false` in the library; GATE BLUEPRINT lists it on every
-  run. **Delete the image, its library row and this line before a release.**
+- (empty: the Birdman Chinook 2S sheet, source and licence unknown, was retired on 24 Dec 2026 with the 3D-model fitting
+  tools; it is kept, not shipped, in `archive/2026-12-24-retired/blueprints/`.)
 
 ## Livery lettering faces (`media/fonts/`, fetched on first use)
 

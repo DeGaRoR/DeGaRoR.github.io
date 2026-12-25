@@ -4,7 +4,7 @@
 // available on the main interface. The functionality should also be available for mobile").
 //
 //   node tools/bp_view_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>] [--swaps 5] [--mode desktop|phone]
-//                             [--plane builds/chinook_2026-09-21_corrected.json | none] [--sheet chinook2s] [--settle ms]
+//                             [--plane builds/chinook_2026-09-21_corrected.json | none] --sheet <library key> [--settle ms]
 //                             [--base ms] [--profile]
 //
 // A visible Chrome (the box's rule: GPU runs headed, through cpu_token.sh's --gpu lane) on the game's own page, a fresh
@@ -19,6 +19,9 @@
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
 const { spawn } = require('child_process');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+// (24 Dec 2026: the library's only sheet, the Chinook 2S, was retired with the 3D-model fitting tools: --sheet names a row now)
+const SHEET = arg('sheet', '');
+if (!SHEET) { console.error('bp_view_rig: --sheet <a blueprint_library.js key> is required (the library has no default sheet since 24 Dec 2026)'); process.exit(2); }
 const URL0 = arg('url', 'http://127.0.0.1:8517/flyDiy/index.html');
 const OUT = path.resolve(arg('out', path.join(os.tmpdir(), 'bp_view_rig')));
 const SWAPS = +arg('swaps', 5);
@@ -105,7 +108,7 @@ const MEASURE = `(async (N, BASE_MS) => {
             await window.GARAGE_SPEC.openListed(p); return true; })()`, true);
           await sleep(8000);
         }
-        await ev(`(async () => { window.confirm = () => true; await window.BLUEPRINT.boot(); return await window.BLUEPRINT.loadLibrary(${JSON.stringify(arg('sheet', 'chinook2s'))}); })()`, true);
+        await ev(`(async () => { window.confirm = () => true; await window.BLUEPRINT.boot(); return await window.BLUEPRINT.loadLibrary(${JSON.stringify(SHEET)}); })()`, true);
       }
       // the outline read behind the 3D view (the prewarm): wait until it is in
       for (let i = 0; i < 60; i++) { if (await ev(`!!window.BP_VIEW.state.tris`)) break; await sleep(500); }

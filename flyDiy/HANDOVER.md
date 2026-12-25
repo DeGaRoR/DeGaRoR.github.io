@@ -210,10 +210,10 @@ before every battery so stale hand-edits get overwritten, loudly.
   parts list's Reference > Figures form and the shared sheet store; blueprint.js's desk writes it; bp_view.js is the
   garage's BLUEPRINT VIEW (its button on the top bar; instant both ways): the build's outline over its blueprint,
   side / top / front, live. GATE REFBLOCK, tools/bp_view_rig.js. tools/DRAFTING_TABLE.md "ONE REFERENCE".
-- `src/viewer/ref_wizard.js` (REF-WIZARD 4) - "new from ref": no controls of its own - one line at the head of the
-  properties column and, per step, what the column shows (Figures cut to the quick figures, the Blueprint section, then
-  the blueprint view with the rows cut to the step's: editor.js EDITOR_GUIDE). The view itself has only its three
-  tabs; its opacity / nudge / re-snap are Blueprint-section rows. tools/ref_wizard_rig.js. DRAFTING_TABLE.md "LITTLE UI".
+- RETIRED 24 Dec 2026 (the user: "The tools fitting the planes can also be retired ... The method is now: do a new plane,
+  then import blueprints, and that's it"): ref_wizard.js + tools/ref_wizard_rig.js ("new from ref"), tools/ref_match/
+  (the 3D-reference fitters) and the library's Chinook 2S sheet are in `archive/2026-12-24-retired/` - its README lists
+  every path, the last commit that held it live and how to bring it back. GATE REFBLOCK holds that the wizard is not back.
 - `tools/make_probe.js` — renderer measurement instrument (hand-pumped frames,
   GL draw counters, before/after against the previous commit's viewer, and
   handles on scene/renderer/camera/WF that are otherwise sealed in app.js's
