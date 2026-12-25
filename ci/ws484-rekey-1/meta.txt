@@ -11,3 +11,4 @@ HEADCHECK git rev-parse HEAD = cf43bbc8b3516436649ed675d0fd78ed115576ca = the jo
 A build "build":"daa726876035" (claude/ws484-damage-rekey-2 cf43bbc8b, built above, not committed: the branch changes src/viewer/app.js, its committed build is master's)
 B HEADCHECK git rev-parse HEAD = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a = master b9fafbf67
 B build "build":"05c42ffc920d" (master as committed, no build)
+end 2026-12-25T11:13:35Z
