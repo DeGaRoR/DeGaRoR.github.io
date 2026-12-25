@@ -1,4 +1,4 @@
-RUNNING regroup-oo-b: batch 4 of 4 since 2026-12-25T14:57:49Z
+DONE regroup-oo-b on e7ae60574: PASS 5 / FAIL 0 / NO VERDICT 1 of 6; red: DERIVED
 JOIN PASS
 PILLAR PASS
 JOINPARITY PASS
