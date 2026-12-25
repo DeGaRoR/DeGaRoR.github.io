@@ -731,6 +731,21 @@ function make(THREE, scene, world, rec0, opts) {
   const GEO = { defer: (o.game && typeof o.defer === 'function') ? o.defer : null, split: false, pending: false, epoch: 0 };
   GEO.split = GEO.pending = !!GEO.defer;
   const isTown = e => !!(GEO.defer && e && typeof e.id === 'string' && GEO.defer(e.id));
+  // WS-632 (3) (A0 25 Dec, Perf Lead's 1060 tail profile tt1060b: the bad seconds near the town are geoLaterSteps' ROADS -
+  // buildRoadsSteps 420-560 ms a second, a road a step of 30-50 ms: roadGeometry reading the cooked raster tiles decoded on
+  // demand, sideOver, liftOf > pavedAt, stripKeep - after 19 s of its PATCH at 150-230 ms a second: terrainHBuild, patchDrop).
+  // THE TOWN'S LATER GEOMETRY FROM THE HOUSE WORKER, AS THE BOOT'S IS. The boot's roads, aprons and patch fields are the
+  // worker's (paveAsk, patchFieldsAsk); the town's, built in flight, never were: `part ? null : ...` on both, and both asks
+  // stood down without the loading host (FLYDIY_WORLD_ASYNC) whose waits they used (FLYDIY_WORLD_WAIT). Now, while
+  // render_world's geoStep drives the town in slices (GEO.wait: geoWait(true); never townGeoFinish's all-at-once, a loop
+  // that cannot wait), geoLaterSteps asks the worker for the town's roads and paved polygons (paveAskTown) and its blocks'
+  // patch fields (patchFieldsAsk, flight); a step whose answer is out yields with GEO.waiting set, and geoStep ends its
+  // slice there - the answer comes between frames. The same builders on the worker's copy of the composition (the same
+  // record, the same scales; paveTake refuses an answer whose options differ): the same bytes. An answer that never comes
+  // (no worker, a recompose, GEO.wait dropped): built here, as before. ?towngeow=0: as before. premises.townGeoW() counts
+  const TGW = { on: !(typeof location !== 'undefined' && /[?&]towngeow=0(?:&|$)/.test(location.search || '')), roads: 0, polys: 0, patch: 0, waits: 0, stale: 0, why: null,
+    lagMs: +((typeof location !== 'undefined' && /[?&]towngeolag=([0-9.]+)/.exec(location.search || '')) || [])[1] || 2000, lagged: 0 };   // (A0's condition 1: a piece the worker keeps past lagMs is built here)
+  GEO.wait = false; GEO.waiting = false;
   const geoLater = e => GEO.split && isTown(e);
   const patchKindAt = (x0, z0) => (o.patchPick && o.patchPick(x0, z0, x0 + PCH, z0 + PCH)) ? 1 : 0;   // a chunk's ground: 1 the far terrain's (G527)
   const patchBlockOf = k => { const [ci, cj] = k.split(',').map(Number); return patchKindAt(ci * PCH, cj * PCH) + '|' + Math.floor(ci / PL.block) + ',' + Math.floor(cj / PL.block); };
@@ -938,9 +953,9 @@ function make(THREE, scene, world, rec0, opts) {
   const wbSwitch = (name, underHost) => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false; const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(underHost && typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
   const PATCHW = { on: wbSwitch('patchw', true), seq: 0, asked: 0, used: 0, here: 0, batches: 0, workerMs: 0, waitMs: 0, why: null };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_PATCHW = PATCHW;
-  function patchFieldsAsk(list, RES, n, sink) {
+  function patchFieldsAsk(list, RES, n, sink, flight) {   // (flight, WS-632 (3): the town's blocks under geoStep, which waits itself)
     if (!PATCHW.on) { PATCHW.why = 'off'; return null; }
-    if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
+    if (!flight && !(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
     if (!hwOn() || !world.wearScales || !list.length) { PATCHW.why = 'no worker'; return null; }
     const seq = ++PATCHW.seq, per = (n + 1) * (n + 1), BATCH = 32, got = new Map(), wearKey = JSON.stringify(world.wearScales());
     let dead = false, cur = null;
@@ -1135,13 +1150,14 @@ function make(THREE, scene, world, rec0, opts) {
     const SK = sinkOf && PL.tolPx > 1 ? new Float32Array(list.length * per) : null;
     let Y = new Float32Array(list.length * per), Y0 = sinkOf ? new Float32Array(list.length * per) : Y, Y1 = sinkOf ? new Float32Array(list.length * per) : Y, UV = new Float32Array(list.length * per * 2), KIND = new Uint8Array(list.length);
     // (PERF-WORLDBUILD ?patchw=1) the core's answers for the whole list asked of the house worker; a chunk's are read below
-    const PWF = part ? null : patchFieldsAsk(list, RES, n, !!sinkOf);
+    const PWF = part ? (GEO.wait && TGW.on ? patchFieldsAsk(list, RES, n, !!sinkOf, true) : null) : patchFieldsAsk(list, RES, n, !!sinkOf);
+    if (part && PWF) TGW.patch += list.length;   // (WS-632 (3): the town's blocks' fields asked of the worker)
     for (let c = 0; c < list.length; c++) {
       const [ci, cj] = list[c].split(',').map(Number), cx0 = ci * PCH, cz0 = cj * PCH;
       const kc = KIND[c] = kindOf(cx0, cz0), uvOf = (kc && o.patchUV2) || o.patchUV;
       let FW = null;
-      if (PWF) { const tW = performance.now(); while (!(FW = PWF.take(c)) && PWF.alive()) { window.FLYDIY_WORLD_WAIT = PWF.wait(); yield 'patch ground: its fields'; } PATCHW.waitMs += performance.now() - tW;
-        if (FW) PATCHW.used++; else PATCHW.here++; }
+      if (PWF) { const tW = performance.now(); while (!(FW = PWF.take(c)) && PWF.alive() && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = PWF.wait(); yield 'patch ground: its fields'; } PATCHW.waitMs += performance.now() - tW;
+        if (FW) PATCHW.used++; else { PATCHW.here++; if (part) TGW.lagged++; } }
       try { for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
         const v = c * per + j * (n + 1) + i, x = cx0 + i * RES, z = cz0 + j * RES;
         if (FW) PATCHF = FW.set(j * (n + 1) + i);
@@ -1491,6 +1507,26 @@ function make(THREE, scene, world, rec0, opts) {
     refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
   const paveLift = () => !!(o.game && O.pavedAt && PAV.liftOver);
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
+  const paveIn = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+  // WS-632 (3): the town's roads and paved polygons asked of the worker as paveAsk asks the boot's (the full border: the town's
+  // roads are never SIDEL's late ones), into the same ROADW.jobs; buildRoadsSteps(part) / buildPolysSteps(part) take them
+  function paveAskTown() {
+    TGW.why = null;
+    if (!TGW.on) { TGW.why = 'off'; return; }
+    if (!PAV || !PAV.pavUnpack || !hwOn() || !world.wearScales || (o.editing && o.editing())) { TGW.why = 'no worker'; return; }
+    const jobs = [], lift = paveLift(), add = (kind, id, spec, extra) => { const seq = ++ROADW.seq;
+      ROADW.jobs.set(kind + ':' + id, { seq, key: paveKey(spec), r: null, done: false, miss: null, ep: GEO.epoch });   // (ep: A0's condition 2 - a rebuild's epoch drops it)
+      jobs.push({ seq, kind, id, lift, o: Object.assign({}, extra, spec) }); };
+    for (const rd of O.roads) { if (rd.ribbon === false || !isTown(rd)) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
+      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS, false);
+      add('road', rd.id, spec, { fadeW: Math.min(PAV.recipe.fadeW, spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }); }
+    for (const pp of O.pavePolys || []) { if (!isTown(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
+      add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
+    if (!jobs.length) { TGW.why = 'nothing to ask'; return; }
+    HWK.onPave = paveIn;
+    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc: keepSrcOf(), jobs })) { for (const J of jobs) ROADW.jobs.delete(J.kind + ':' + J.id); TGW.why = 'post failed'; return; }
+    TGW.roads += jobs.filter(J => J.kind === 'road').length; TGW.polys += jobs.filter(J => J.kind === 'poly').length; TGW.why = 'asked';
+  }
   function paveAsk() {
     if (ROADW.epoch === GEO.epoch) return;
     ROADW.epoch = GEO.epoch; ROADW.jobs.clear(); ROADW.late = false;
@@ -1509,7 +1545,7 @@ function make(THREE, scene, world, rec0, opts) {
     for (const pp of O.pavePolys || []) { if (geoLater(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
       add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
     if (!jobs.length) { ROADW.why = 'nothing to ask'; ROADW.late = false; return; }
-    HWK.onPave = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+    HWK.onPave = paveIn;
     const keepSrc = keepSrcOf();
     if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; ROADW.late = false; return; }
     ROADW.asked = jobs.length; ROADW.used = 0; ROADW.here = 0; ROADW.missed = 0; ROADW.why = 'asked';
@@ -1762,8 +1798,9 @@ function make(THREE, scene, world, rec0, opts) {
         const pr = PG.polyRoad(rd.pts, rd.w);
         // (PERF-WORLDBUILD ?roadw=1: the ribbon's geometry the house worker's when it was asked - roadSpec holds the options)
         const jk = 'road:' + rd.id, late = !!(ROADW.late && !part && ROADW.jobs.has(jk)), RSP = roadSpec(rd, RS, late);   // (WS-369: late - the border laid once the player flies)
-        if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; }
-        let geo = part ? null : paveTake(jk, RSP);
+        if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): an answer asked before an edit or a move is never taken)
+        if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
+        let geo = paveTake(jk, RSP);   // (WS-632 (3): a town road's too - asked by paveAskTown, else no job: built here)
         if (geo && late) SIDEL.ids.add(rd.id);
         if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, late ? roadSpec(rd, RS, false) : RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
           liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, rd.id) : null })); }   // G2115: no lift over another pavement
@@ -1852,8 +1889,9 @@ function make(THREE, scene, world, rec0, opts) {
       const poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
       // (PERF-WORLDBUILD ?roadw=1: the house worker's geometry when it was asked - polySpec holds the options)
       const PSP = polySpec(pp, RS), jk = 'poly:' + pp.id;
-      if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'paved: its geometry'; } ROADW.waitMs += performance.now() - tW; }
-      let geo = part ? null : paveTake(jk, PSP);
+      if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): the same for a polygon)
+      if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'paved: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
+      let geo = paveTake(jk, PSP);   // (WS-632 (3): a town polygon's too)
       if (!geo) { ROADW.here++; geo = PAV.polyGeometry(THREE, Object.assign({}, PSP, { poly, heightAt,
         liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null })); }   // G2115: no lift over another pavement
       // an apron may be a PARKING AREA: its stands' lead-in lines and nose stops, in its own frame
@@ -5552,11 +5590,14 @@ function make(THREE, scene, world, rec0, opts) {
       for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const kk = A.key(ci + di, cj + dj); if (A.act.has(kk)) blocks.add(patchBlockOf(kk)); }
     }
     GEO.split = false;   // from here every build is the whole record's
+    if (GEO.wait) paveAskTown();   // WS-632 (3): the roads and polygons on the worker while the patch is built
     if (blocks.size) { const g = buildPatchSteps({ A, blocks }); for (;;) { const r = g.next(); if (r.done) break; yield r.value; if (ep !== GEO.epoch) return null; } }
     const g2 = buildRoadsSteps(true); for (;;) { const r = g2.next(); if (r.done) break; yield r.value; if (ep !== GEO.epoch) return null; }
     yield 'town freeze';
     freezeStatic(false);   // (the new ones alone: the rest stays as frozen as it was)
-    GEO.pending = false; stats.townGeo = { blocks: blocks.size, at: Math.round(performance.now()) };
+    GEO.pending = false; stats.townGeo = { blocks: blocks.size, at: Math.round(performance.now()),
+      eyeD: (() => { const e = o.eye ? o.eye() : null, bx = geoBox(); return e && bx ? Math.round(Math.hypot(Math.max(bx.x0 - e.x, e.x - bx.x1, 0), Math.max(bx.z0 - e.z, e.z - bx.z1, 0))) : null; })(),   // (WS-632 (3), A0's condition 1: the eye's distance from the town's box when its ground and roads are in)
+      worker: Object.assign({}, TGW) };
     return isFinite(x0) ? { x0: x0 - PCH, z0: z0 - PCH, x1: x1 + PCH, z1: z1 + PCH } : null;
   }
 
@@ -5620,6 +5661,7 @@ function make(THREE, scene, world, rec0, opts) {
     // G2063: a stand within the town's reach (a place in Metlakatla, the one loading's anchor) builds the town at once
     if (GEO.split && o.anchor && o.geoReach > 0) { GEO.box = undefined; let a = null; try { a = o.anchor(); } catch (e) { a = null; }
       if (a && isFinite(a[0]) && isFinite(a[2]) && geoDist(a[0], a[2]) < o.geoReach) GEO.split = GEO.pending = false; }
+    if (!GEO.split && GEO.pending) GEO.pending = false;   // (WS-632 (3): a whole rebuild between geoLaterSteps' split and its end has the town in it - still pending, its roads were built again beside it)
     refreshBounds();
     let n = 0;
     const groundDirty = !dirty || !dirty.bbox || dirty.ground !== false;
@@ -5853,7 +5895,8 @@ function make(THREE, scene, world, rec0, opts) {
     // PERF-WORLDBUILD (22 Nov): what the premises still owe besides their queue - the far town's cells to merge, the obstacles
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
     owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
-    geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
+    geoPending: () => GEO.pending, geoDist, geoLaterSteps, geoBox,
+    geoWait: on => { GEO.wait = !!on; }, geoWaiting: () => { const w = GEO.waiting; GEO.waiting = false; return w; }, townGeoW: () => Object.assign({}, TGW),   // WS-632 (3)   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
     hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
