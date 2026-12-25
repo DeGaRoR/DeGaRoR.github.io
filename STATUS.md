@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T18:14:01Z (UTC)
+- updated: 2026-12-25T18:19:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb3-2b (* A0 REDS (A0's order, 25 Dec ~16:3xZ: the user wants Brutus-3 out tonight; right after fullb3-9, before fullt4-7); ref 4ca2120cb)
-- last progress: 2026-12-25T18:14:01Z reds-fullb3-2b: batch 4 starts
+- running: reds-fullb3-2b (* A0 REDS; alone)
+- last progress: 2026-12-25T18:19:17Z reds-fullb3-7m1 DONE (5/0/0); 2b running
 
 ## Queue (in order)
-RUNNING: reds-fullb3-7m1 (* A0 REDS: decides whether Brutus-3 publishes tonight; 4ca2120cb; 0 skipped) -> reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d). -> ws629-3 (* World, A0's OK; world/ws629 90988c9d1; patchcook_ab.js then 4 gates, PREMISES SKIPPED-TIMING; verdict by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of it: WORKER-6 never received that job.)
+RUNNING: reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d). -> ws629-3 (* World, A0's OK; world/ws629 90988c9d1; patchcook_ab.js then 4 gates, PREMISES SKIPPED-TIMING; verdict by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of it: WORKER-6 never received that job.)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -95,6 +95,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullb3-9: DONE reds-fullb3-9 on 4ca2120cb: PASS 63 / FAIL 1 / NO VERDICT 0 / SKIPPED 7 of 71; red: FLOATKIT -> claude/ci-results-reds-fullb3-9
 - reds-fullb3-9 (* A0 REDS, Brutus-3 list 9; 4ca2120cb): REDS FULL B3 9 DONE 17:34Z 25 Dec, PASS 63 / FAIL 1 (FLOATKIT: _floatkit_check.js:177, D.ARCHETYPES undefined in the chooser's bake) / NV 0 / SKIPPED 7 -> claude/ci-results-reds-fullb3-9 @676efba
 - reds-fullb3-7m1: DONE reds-fullb3-7m1 on 4ca2120cb: PASS 5 / FAIL 0 / NO VERDICT 0 of 5 -> claude/ci-results-reds-fullb3-7m1
+- reds-fullb3-7m1 (* A0 REDS, Brutus-3 list 7's FREIGHT/PHONETRIP lines; 4ca2120cb): REDS FULL B3 7M1 DONE 18:11Z 25 Dec, PASS 5 / FAIL 0 / NV 0 -> claude/ci-results-reds-fullb3-7m1 @1d8fb34
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
