@@ -1,0 +1,441 @@
+{
+ "sum": {
+  "label": "hb",
+  "head": "51b0cbf4a9574768a69fbe7121626a27aa786ef8",
+  "nokeel": false,
+  "map": "as the host",
+  "sizing": "{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX",
+  "pose": {
+   "x": -654.345,
+   "z": -2439.005,
+   "hdg": 2.8679218911710107
+  },
+  "n": 8,
+  "minClr": -0.08,
+  "medianClr": -0.07,
+  "meetsBar": 0,
+  "minLowNode": -0.13,
+  "nzMaxTo": 6.26,
+  "strikes": 8,
+  "crashes": 7,
+  "errors": 0,
+  "landed": 1,
+  "offStrip": 0,
+  "offStripTour": 0,
+  "stopped": 1,
+  "latMaxMax": 2.52,
+  "minMarginCross": 0.48,
+  "brakeOneMainMax": 0.3,
+  "stopLeft": [
+   null,
+   null,
+   152,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "gLandMax": 2.38
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.13,
+   "nzMaxTo": 6.25,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.2,
+   "liftD": 372.15,
+   "minClr": -0.07,
+   "minAtS": 3.75,
+   "strike": {
+    "what": "ground",
+    "t": 29.95
+   },
+   "crashed": true,
+   "gPeak": 9.12,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 104 m, continuing",
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.13,
+   "nzMaxTo": 6.23,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.12,
+   "liftD": 371.03,
+   "minClr": -0.08,
+   "minAtS": 3.87,
+   "strike": {
+    "what": "ground",
+    "t": 29.98
+   },
+   "crashed": true,
+   "gPeak": 9.2,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 246 m left — Vr in 103 m, continuing",
+    "rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.12,
+   "nzMaxTo": 6.19,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.15,
+   "liftD": 369.88,
+   "minClr": -0.07,
+   "minAtS": 3.75,
+   "strike": {
+    "what": "ground",
+    "t": 29.9
+   },
+   "crashed": false,
+   "gPeak": 8.99,
+   "phase": "STOPPED",
+   "marginCross": 0.48,
+   "latMaxT": 392.35,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.6,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 389.65,
+    "V": 23.32,
+    "Vg": 23.21,
+    "vy": 2.31,
+    "along": 14.19,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.52,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.38,
+   "stop": {
+    "t": 392.72,
+    "along": 72.86,
+    "across": 2.4
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 244 m left — Vr in 106 m, continuing",
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 676 m (planned 675)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 3,
+   "along": -4,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.13,
+   "nzMaxTo": 6.26,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.02,
+   "liftD": 369.67,
+   "minClr": -0.08,
+   "minAtS": 3.98,
+   "strike": {
+    "what": "ground",
+    "t": 30
+   },
+   "crashed": true,
+   "gPeak": 9.24,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.5 with 247 m left — Vr in 102 m, continuing",
+    "rising-ground: rising ground 130 m ahead (4.5 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 4,
+   "along": 4,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.12,
+   "nzMaxTo": 6.19,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.13,
+   "liftD": 369.67,
+   "minClr": -0.07,
+   "minAtS": 3.7,
+   "strike": {
+    "what": "ground",
+    "t": 29.83
+   },
+   "crashed": true,
+   "gPeak": 9.05,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 243 m left — Vr in 107 m, continuing",
+    "rising-ground: rising ground 120 m ahead (4.1 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 5,
+   "along": 0,
+   "across": -0.5,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.12,
+   "nzMaxTo": 6.22,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.17,
+   "liftD": 371.91,
+   "minClr": -0.08,
+   "minAtS": 3.77,
+   "strike": {
+    "what": "ground",
+    "t": 29.92
+   },
+   "crashed": true,
+   "gPeak": 9.18,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 104 m, continuing",
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 6,
+   "along": 0,
+   "across": 0.5,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": -0.12,
+   "nzMaxTo": 6.16,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.13,
+   "liftD": 370.11,
+   "minClr": -0.07,
+   "minAtS": 3.82,
+   "strike": {
+    "what": "ground",
+    "t": 29.95
+   },
+   "crashed": true,
+   "gPeak": 9.03,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 105 m, continuing",
+    "rising-ground: rising ground 120 m ahead (3.7 m over the run-up) - climbing at once"
+   ]
+  },
+  {
+   "i": 7,
+   "along": 1,
+   "across": 0,
+   "dhDeg": 0.3,
+   "bar": "FAILS",
+   "minLowNode": -0.12,
+   "nzMaxTo": 6.23,
+   "dir": {
+    "takeoffDir": [
+     -0.9641872104010032,
+     0.26522259198479214
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.18,
+   "liftD": 371.15,
+   "minClr": -0.07,
+   "minAtS": 3.75,
+   "strike": {
+    "what": "ground",
+    "t": 29.93
+   },
+   "crashed": true,
+   "gPeak": 9.07,
+   "phase": "LIFTOFF",
+   "marginCross": 3,
+   "latMaxT": null,
+   "brakeOneMain": 0,
+   "oneMainS": 0,
+   "stopLeft": null,
+   "apLanding": null,
+   "td": null,
+   "hops": 0,
+   "latMax": 0,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 0,
+   "stop": null,
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 245 m left — Vr in 105 m, continuing",
+    "rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once"
+   ]
+  }
+ ]
+}
