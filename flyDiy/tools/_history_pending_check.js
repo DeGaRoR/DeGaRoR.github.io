@@ -39,6 +39,15 @@ async function ui() {
   window.CAGE_UI.P={span:3}; H.loaded(); await Promise.resolve();
   assert.equal(timers.size,0); assert(button.view().off); assert(!H.canRedo());
   event('pointerdown'); window.CAGE_UI.P.span=5; button.act(); assert.equal(window.CAGE_UI.P.span,3);
+  // ONE toolbar repaint an edit (the port onto Brutus-3, 25 Dec): a 60-tick drag after a load repaints once, not per tick;
+  // a press that moved nothing repaints nothing; the next edit after an Undo repaints once again
+  H.loaded(); let syncs=0; window.EDITOR_QUICK_SYNC=()=>{syncs++;state=button.view()};
+  event('pointerdown'); event('click'); await Promise.resolve(); assert.equal(syncs,0);
+  for (let i=1;i<=60;i++) { window.CAGE_UI.P.span=3+i/10; event('input'); await Promise.resolve(); }
+  assert.equal(syncs,1); assert.equal(state.off,false);
+  button.act(); assert.equal(window.CAGE_UI.P.span,3); const s1=syncs;
+  event('pointerdown'); for (let i=1;i<=20;i++) { window.CAGE_UI.P.span=3-i/10; event('input'); await Promise.resolve(); }
+  assert.equal(syncs,s1+1);
   console.log('PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback');
 }
 ui().catch(e=>{ console.error(e); process.exitCode=1; });

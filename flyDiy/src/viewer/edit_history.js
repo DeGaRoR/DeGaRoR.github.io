@@ -160,6 +160,7 @@
   };
   const num = v => { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); };
   let view = null;   // (LAB-HIST: the Workshop's history view host, H.into below)
+  let quickShown = false;   // (the toolbar already shows this edit as undoable: quickPending below)
   const H = makeHistory({
     foreign: () => foreign(),
     takeGroup: () => {
@@ -185,7 +186,7 @@
     },
     apply: () => { const c = C(); if (!c) return; try { c.syncSliders(); } catch (e) {} try { c.build(); } catch (e) { console.warn('history: the build', e); } },
     confirm: t => (typeof W.confirm === 'function' ? W.confirm(t) : false),
-    changed: () => { paint(); try { if (W.EDITOR_QUICK_SYNC) W.EDITOR_QUICK_SYNC(); } catch (e) {} },
+    changed: () => { quickShown = false; paint(); try { if (W.EDITOR_QUICK_SYNC) W.EDITOR_QUICK_SYNC(); } catch (e) {} },
   });
   W.EDIT_HISTORY = H;
 
@@ -217,12 +218,18 @@
   document.addEventListener('keydown', arm, true);
   document.addEventListener('focusin', arm, true);
   // Wait for the control's own handler, without committing every drag tick.
+  // (* Garage · phone UI, the port onto Brutus-3, 25 Dec: ONE repaint an edit. syncQuick rewrites every toolbar button and
+  // reads canUndo + canRedo, each a walk of P (H.pending, ~0.7 ms in node on the DC-3's card): once the toolbar shows the
+  // edit as undoable it stays so until the history moves (changed() clears quickShown), so a drag's later ticks cost nothing;
+  // a press that has not moved P yet repaints nothing)
   let quickQueued = false;
   const quickPending = e => {
-    if (quickQueued || (H.at() && H.at() === H.size())) return;
+    if (quickQueued || quickShown || (H.at() && H.at() === H.size())) return;
     if (!W.EDITOR_QUICK_SYNC || ours(e.target) || foreign() || !editing()) return;
     quickQueued = true;
-    Promise.resolve().then(() => { quickQueued = false; if (editing() && !foreign() && W.EDITOR_QUICK_SYNC) W.EDITOR_QUICK_SYNC(); });
+    Promise.resolve().then(() => { quickQueued = false;
+      if (quickShown || !editing() || foreign() || !W.EDITOR_QUICK_SYNC || !H.pending()) return;
+      quickShown = true; W.EDITOR_QUICK_SYNC(); });
   };
   for (const event of ['input', 'change', 'click']) document.addEventListener(event, quickPending, true);
   document.addEventListener('change', e => { if (editing() && !ours(e.target)) later((e.target.dataset && e.target.dataset.edit) || null); }, true);
