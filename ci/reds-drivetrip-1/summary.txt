@@ -1,0 +1,7 @@
+reds-drivetrip-1 (WORKER-8, from * A0 REDS, A0's order; as amended twice: the third ref is 3688644b08 (replaces 19cd3d754e), with TRAILER,DRIVETRAFFIC,NAMES,VEHICLE,ZONES also on it; the check file run DIRECTLY, from flyDiy/: node tools/build.js && timeout 2400 node tools/_drive_trip_check.js > dt_<label>.log; each log pushed IN FULL, PERF row included); one worktree, git checkout -f per ref, builds never committed; alone between two reds-fullb3-5b lines; RUNNING
+
+== live: not run yet
+
+== b3: not run yet
+
+== worldcure: not run yet
