@@ -913,6 +913,7 @@ function makePilot(sim, def, world, opts) {
   // flight on THIS pilot now, so the reading has to come from here
   let trimAcc = { n: 0, de: 0 };
   let thFlare0 = 0, thLift0 = 0, brakeRamp = 0;
+  let hopR = null;   // HOP-RUDDER: { both: the mains both down once, dr0: the rudder then, hold, rel } (a roll-out's)
   // THE FEEL STOP (the user, 9 Nov - the technique given to the first Cub, written down at last): a taildragger's short-field
   // roll-out flown by feel. A.tailStop 'feel' turns it on (the G1936 law stays the default until it is proven - branch
   // claude/practical-cerf-7fjpwp). The state: the stick and the brake as the hands hold them, the touchdown speed
@@ -3187,6 +3188,26 @@ function makePilot(sim, def, world, opts) {
         wlK = clamp(wlK + (pinned ? -3 : aW < 0.7 ? 1 : 0) * dt, 0, 1);
         if (wlK < 1) { c.dr *= wlK; if (!wlSaid && wlK < 0.5) { wlSaid = true; say('wings-level', 'the rudder eased off: the aileron on its stop against ' + Math.round(Math.abs(ph) * 57.3) + ' deg of bank (' + Math.round(beta * 57.3) + ' deg of sideslip)'); } }
       } else { wlK = 1; if (ap.phase !== 'FINAL' && ap.phase !== 'FLARE') wlSaid = false; }
+      // HOP-RUDDER (A0 25 Dec, REDS' torun5 - the user's C172 onto Skyline's 6 m strip on trial-3: unbraked, it still swerved 3 m
+      // off the line after a hop under bounceH: in the air the decrab wound the rudder 0 -> +0.08, +0.18 at the re-contact on ONE
+      // main, and on a tricycle the pedals steer the nosewheel): A HOP IS NOT STEERED. Once both mains have been down, a lift of
+      // either holds the rudder where it stood with both down (the nosewheel as it was) until both are down again for 0.3 s,
+      // then the roll-out's law takes it back over 0.5 s. Tricycles on land; the touch itself (one main first) is not held
+      if (ap.phase === 'ROLLOUT' && trike && !sim.hydro && typeof sim.wheelContacts === 'function') {
+        const WCr = sim.wheelContacts(), Mr = WCr && WCr.mains;
+        if (Mr && Mr.length >= 2 && !WCr.water) {
+          if (!hopR || phaseT < 0.05) hopR = { both: false, dr0: 0, hold: false, bothT: 0, rel: 1 };
+          const bothR = Mr.every(Boolean);
+          if (bothR) hopR.bothT += dt; else hopR.bothT = 0;
+          if (!bothR && hopR.both && !hopR.hold) { hopR.hold = true; hopR.rel = 0; }
+          if (hopR.hold && hopR.bothT >= (A.hopRudSettle ?? 0.3)) hopR.hold = false;
+          if (hopR.hold) c.dr = hopR.dr0;
+          else {
+            if (hopR.rel < 1) { hopR.rel = Math.min(1, hopR.rel + dt / 0.5); c.dr = hopR.dr0 + hopR.rel * (c.dr - hopR.dr0); }
+            if (bothR) { hopR.both = true; if (hopR.rel >= 1) hopR.dr0 = c.dr; }
+          }
+        }
+      } else if (ap.phase !== 'ROLLOUT') hopR = null;
       // G381.1: POWER WHEN THE ELEVATOR RUNS OUT. On the approach and in the
       // flare, an aeroplane whose elevator sits on its nose-up stop cannot
       // hold the slope or the hold-off at idle — the drawn-tail Caravan-alike
