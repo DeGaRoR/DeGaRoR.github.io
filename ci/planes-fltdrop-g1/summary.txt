@@ -1,4 +1,4 @@
-RUNNING planes-fltdrop-g1: step 1 B done
+DONE planes-fltdrop-g1: P (cde2cda99) STOL PASS ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS; B (6eb230f69) STOL FAIL ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS
 
 job: planes-fltdrop-g1 (* Planes, A0's priority)
 claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69)
@@ -8,6 +8,8 @@ P gates: 621 s
 B: worktree /workspace/pfd_B, git rev-parse HEAD = 6eb230f69023e29ba881f8d9dd0f49aa625b4775
 B build exit 0 (4 s)
 B gates: 701 s
+step 2 skipped: STOL is not red on P
+whole job: 1383 s; end 2026-12-25T04:57:26Z
 
 gate          | P cde2cda99 (fltdrop) | B 6eb230f69 (brutus-3)
 STOL          | PASS                  | FAIL
@@ -57,3 +59,5 @@ red rows that differ between P and B:
     B only: FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
     B only: FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
     B only: FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+
+DONE planes-fltdrop-g1

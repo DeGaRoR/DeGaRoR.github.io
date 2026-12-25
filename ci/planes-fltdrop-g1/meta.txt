@@ -6,3 +6,5 @@ P gates: 621 s
 B: worktree /workspace/pfd_B, git rev-parse HEAD = 6eb230f69023e29ba881f8d9dd0f49aa625b4775
 B build exit 0 (4 s)
 B gates: 701 s
+step 2 skipped: STOL is not red on P
+whole job: 1383 s; end 2026-12-25T04:57:26Z
