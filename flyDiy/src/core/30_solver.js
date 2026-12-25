@@ -219,6 +219,7 @@ function beamSimd() {
   return beamSimd_;
 }
 function makeSim(def, world) {
+  const W26_OLD = typeof process !== 'undefined' && process.env && process.env.W26_OLD === '1';   // W26 SCRATCH (never to merge): the old reference (the bed) on the same tree
   // WS-068: a rod boom's frame turns with its box (genAttFrame); null - every other build - is the old frame, every byte
   const ATT = genAttFrame(def), ATTB = new Array(9);
   const P_ = def.params;
@@ -3703,7 +3704,7 @@ function makeSim(def, world) {
       const mx = sx / sN, my = sy / sN, mz = sz / sN;
       gH = world.terrainH(mx, mz);
       // Shared height for both the induced-flow image and the strip correction.
-      if (typeof world.aeroSurfaceH === 'function') gH = world.aeroSurfaceH(mx, mz, gH);
+      if (typeof world.aeroSurfaceH === 'function' && !W26_OLD) gH = world.aeroSurfaceH(mx, mz, gH);
       // the CG sample used to pass a literal 0 for y. It was silent while the
       // wind field ignored y and wrong the moment it stopped (G72): the wing
       // would have been told the wind at sea level while its own strips, which
