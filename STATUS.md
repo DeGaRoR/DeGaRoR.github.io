@@ -1,16 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T21:09:02Z (UTC)
+- updated: 2026-12-25T21:15:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ovm-sweep-1 HERE
-- last progress: 21:09Z to6 DONE (REDS C172TO6 DONE); ovm-sweep-1 started
-- queue: ovm-sweep-1 (* World · rocks & ground; fdc349a0d): RUNNING HERE since 21:08Z
-w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
-hometrace-1 (* World · rocks & ground; old 3ac6200cf / new d497240fa): after w16dump-1, chained
-livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (not dropped, so last; * Livery, say if it should move or drop)
-(reds-fullb3-6t: STOPPED 19:31Z, moved to W2 - see finished. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
+- running job: livery-ws615-1 HERE
+- last progress: 21:15Z ovm-sweep-1 (rerun), w16dump-1, hometrace-1 DONE; livery-ws615-1 running
+- queue: livery-ws615-1 (* Livery; 95f9be5e8): RUNNING HERE since ~21:14Z (summary written by hand at the end)
+(queue empty after it. reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -133,6 +130,9 @@ livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (not dropped, so last; *
 - reds-fullb3-8b (* A0 REDS; 4ca2120cb; HERE 17:04Z-18:20Z): REDS FULL B3 8b DONE 31 PASS / 2 FAIL (DMGGEAR, TAXICLEAR shard 0 FAIL (13)) / 0 NV / 2 SKIPPED-BROWSER (TREESHEETS, PILOTPAGE); out claude/ci-results-reds-fullb3-8b
 - reds-fullb3-6t (* A0 REDS; 4ca2120cb; HERE 18:31Z-19:31Z): STOPPED, moved to W2 (REDS 19:3xZ). Done here: L01-L05 + most of L06, 17 PASS / 0 FAIL / 0 NV (PROFILE, PHONELAND, BRAKEDRAW, DMGMEMBERS, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, SKIP-AMPHIB, FLIGHTSCRIPT); L01-L05 pushed (71e9b52) and sit in W2's branch history under its own run; DMGCERT (L06) and L07 SKISEL not finished here. I did not push onto the branch after W2 took it, to avoid racing its pushes
 - reds-c172leg-to6 (* A0 REDS; jobs 2d996593e; nk 906746f11d; HERE 19:32Z-21:08Z, restarted from scratch after the 6t pause): REDS C172TO6 DONE; a_hr/a_nk/a_t3 rc 0 with TO lines; nk gates SIZECORE PASS, DMGINTEGRITY PASS, SIZING FAIL (2: camel TRIM re-cut, twin_otter_v2 kg), DMGWALL FAIL (metal trunk-2.5 median 0.237 %); out claude/ci-results-reds-c172leg-to6
+- ovm-sweep-1 (* World · rocks & ground; fdc349a0d): DONE 21:15Z. The first pass (21:09Z) had only m 64 right: my runner lost its directory after its first push. The rerun has all of m 64/56/52/51 and the 8c0eaed12 tree, each at default tolpx and at 6 (World's STOP came after it had finished). HOME stand tris: m64 1250672, m56 1239280, m52 1234352, m51 1234240, tree 1250512. out claude/ci-results-ovm-sweep-1
+- w16dump-1 (* World · rocks & ground; 9d00e2401): DONE 21:11Z; terrain_match rc 0, "0 of 1 sites within 10 mm"; w16.json 75 KB whole + out.txt; out claude/ci-results-w16dump-1
+- hometrace-1 (* World · rocks & ground; old 3ac6200cf, new d497240fa): DONE 21:13Z; both runs rc 0; HOME stand 3127970 tris (was 3157300: -29330), strip:w2 +208744 the largest; out claude/ci-results-hometrace-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
