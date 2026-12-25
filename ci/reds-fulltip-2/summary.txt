@@ -18,7 +18,7 @@ line 14: exit 0 | for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED
 line 15: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
 line 16: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
 line 17: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
-line 18: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+line 18: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 line 19: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 Per gate (its own GATE line; FAIL rows word for word under it):
@@ -136,5 +136,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE STRESS: PASS
   GATE PATCHWORKER: PASS
   GATE DMGWALL: PASS
+  GATE CLOUD: PASS
 
-counts so far: PASS 107 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 108 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
