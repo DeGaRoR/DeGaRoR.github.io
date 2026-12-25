@@ -1,0 +1,21 @@
+PHANTOM: waterHLive ABSENT (a tree before BOX-LIVE: the live read is waterH), lakeAt absent
+WALLS before (build read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [14 s]
+  WALL 23.99 m, 51 pairs at 6602,-5107, field -159 m, nearest w19 1091 m
+  WALL 23.82 m, 110 pairs at 6598,-5107, field -156 m, nearest w19 1090 m
+  WALL 22.06 m, 110 pairs at 3216,-18721, field -454 m, nearest cb_sea 1875 m
+  WALL 18.97 m, 52 pairs at 3216,-18801, field -416 m, nearest cb_sea 1904 m
+  WALL 16.20 m, 44 pairs at 3190,-18877, field -369 m, nearest w9 1881 m
+  WALL 14.57 m, 110 pairs at -506,-10693, field -200 m, nearest w15 2127 m
+  WALL 14.52 m, 58 pairs at 6398,-5107, field -37 m, nearest w19 1058 m
+  WALL 12.66 m, 21 pairs at 9206,-8067, field -48 m, nearest mt_strip 2108 m
+WALLS after (live read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [21 s]
+  WALL 23.99 m, 51 pairs at 6602,-5107, field -159 m, nearest w19 1091 m
+  WALL 23.82 m, 110 pairs at 6598,-5107, field -156 m, nearest w19 1090 m
+  WALL 22.06 m, 110 pairs at 3216,-18721, field -454 m, nearest cb_sea 1875 m
+  WALL 18.97 m, 52 pairs at 3216,-18801, field -416 m, nearest cb_sea 1904 m
+  WALL 16.20 m, 44 pairs at 3190,-18877, field -369 m, nearest w9 1881 m
+  WALL 14.57 m, 110 pairs at -506,-10693, field -200 m, nearest w15 2127 m
+  WALL 14.52 m, 58 pairs at 6398,-5107, field -37 m, nearest w19 1058 m
+  WALL 12.66 m, 21 pairs at 9206,-8067, field -48 m, nearest mt_strip 2108 m
+HASH 3841600 points (20 m): waterH 510a3cc283a21ad08e7c0e1d2d55950f82299f3b waterHBuild 510a3cc283a21ad08e7c0e1d2d55950f82299f3b  [24 s]
+PHANTOM done 24 s

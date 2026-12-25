@@ -2,3 +2,4 @@ boxlive-2 (* World · water, moved here by A0 from WORKER-4), WORKER-10, its own
 ref claude/water-boxlive-1 3add6ff37c: worktree /workspace/wt/box, git rev-parse HEAD 3add6ff37c6f5367c00a28079a1fd2642fc9a66e (step 1's 'git checkout -f 3add6ff37c' is this worktree's own detached checkout, not my results checkout); base /tmp/base at 51b0cbf4a9
 start 2026-12-25T13:26:38Z; nproc 4; node v22.24.0
 commands: the job's steps 1-7, from the worktree's top
+changed order (* World · water, A0): 5a base --hash --walls; 6 HYDRODYN,WATER,LAKEBED on 3add6ff37c (+ the same on the base if red); 5b base --takeoff last
