@@ -14,3 +14,5 @@ LINE 7/16 start 15:41:18: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 7 exit 1 | memory kills 0 | GATE lines: 9
 LINE 8/16 start 15:55:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 LINE 8 exit 0 | memory kills 0 | GATE lines: 1
+LINE 9/16 start 16:18:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+LINE 9 exit 0 | memory kills 0 | GATE lines: 1
