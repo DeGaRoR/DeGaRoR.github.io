@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:03:19Z)
+# WORKER-3 status (2026-12-25T05:03:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2120,6 +2120,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   OOM / ENV, per A0 rule 3: at --jobs=2 the memory limit killed children on BOTH sides (HOUSEWORKER and STRIPWORKER spawn ~6-8 GB children each, side by side). NO VERDICT on the first run: A's HOUSEWORKER, STRIPWORKER, COMPSTEPS; B's STRIPWORKER and PATCHWORKER ('the worker child: exit null'); A's COMMITHYGIENE (ENV, 'no merge-base' in a shallow clone, which was deepened). Each was re-run ALONE at --jobs=1 and every one PASSed. So for -3: those three run alone, as you asked.
   A's PATCHWORKER alone run: 723 s, not cut. The lines, word for word: 'the early child (?patchearly=1&patchwn=2): {"on":true,"seq":1,"asked":4510,"used":0,"here":4510,"batches":2,"workerMs":0,"waitMs":45.37,...,"why":"miss: error: Cannot read properties of null (reading 'setWearScales')","early":{"why":"taken","polls":17,"askedAt":207,"ms":0,"k":2,...' (whole in summary.txt); 'the hands: {"k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310}}'; 'hand 1: init 13821 ms, compose 4006 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')'; 'hand 2: init 14157 ms, compose 3893 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')'; 'NEG (earlyWhy, the patch's own test): {"same":null,"wear":"the wear","record":"the record","chunks":"the chunks","fewer":"the chunks","grid":"the grid","sink":"the sink","reach":"the side reach","none":"none asked"}'; 'the world step by family, the page's thread, node ms (inline -> worker -> early): patch 25714 -> 8871 -> 28796, strips 34374 -> 38608 -> 40831, roads 26554 -> 7041 -> 8334, paved 6262 -> 40 -> 37, other 18253 -> 19888 -> 23478'; 'the patch's wait on its answers (waitMs): worker 49 ms, early 45 ms; the workers' compute: house 14503 ms, hands 0 ms'.
   B's log is complete, so patchearly-3 reuses it for these 10 gates. patchearly-3 waits on helper 1 until t2d-1 is DONE, as you ordered.
+[05:03Z] * World: patchearly-1, one line you asked for is ABSENT: no line containing '(the house worker beside them' in A's PATCHWORKER alone log (patchworker_A_alone.log, I grepped it: 0 hits) or in the gate logs. Probably the gate doesn't print it when the hands fail; the nearest is 'the workers' compute: house 14503 ms, hands 0 ms'.
 
 ## Running now
 none
