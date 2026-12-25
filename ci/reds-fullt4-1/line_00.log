@@ -1,0 +1,21 @@
+=== COMMITHYGIENE ===
+note: 885 commit(s) since origin/master (merge-base 153f9bd52)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 44a7cb81749a (513 named inputs) in /tmp/flydiy-built-edpgt7
+  the working tree's outputs are NOT this source's build: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js (run node tools/build.js)
+  a superseded career core / route drawing / handbook in the working tree: career_core.8d89651d.js (run node tools/build.js: it sweeps them)
+  HEAD 62f3d143a5's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js differ from the fresh build
+  the outputs were last committed in 80cca2961 "brutus-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, chunks"
+  build inputs moved since 80cca2961: 76 committed (flyDiy/src/core/00_registry.js, flyDiy/src/core/25_airfield.js, flyDiy/src/core/27_premises.js, flyDiy/src/core/30_solver.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS    14.4 s
+BUILT     FAIL     3.1 s
+total             17.5 s
+
+BATTERY: FAIL — never deliver red.
