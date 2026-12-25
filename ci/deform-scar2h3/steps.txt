@@ -1,1 +1,5 @@
 817d169052 HEAD 817d16905   (added by W8 after the checkout: git rev-parse --short HEAD)
+817d1690526f5a9fc5397660a8cdfffed333dec8 cub RESULT 2H in 22:26:04
+817d1690526f5a9fc5397660a8cdfffed333dec8 jodel RESULT 2H in 22:26:34
+817d1690526f5a9fc5397660a8cdfffed333dec8 metal RESULT 2H in 22:27:15
+9e64b7af19 HEAD 9e64b7af1   (added by W8 after the checkout: git rev-parse --short HEAD)

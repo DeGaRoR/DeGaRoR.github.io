@@ -1,0 +1,12 @@
+case cub fly25 secs end t 12.00 frames 720 breaks 50 crashed true prims 14 hulls 4 rec {"hits":504281,"frames":578,"seals":3,"ms":4.207499000003736}
+scar rest states: 0.02 null seals 0 rests 0 | 4.75 waiting seals 1 rests 0 | 6.73 waiting seals 2 rests 0 | 9.83 null seals 3 rests 1
+sim beams ? def beams 404 broken 50
+END fastest node 45 WF v 0.017 | node 45 WF | node 92 AXLEL
+keel strips 28:TPT#29=0.614,TPB#28=0.106,S6BL#24=0.140,S6BR#25=0.140
+piece 0 62 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes in
+hulls: 8pts m0.76 first -89.46,-5.01 | 4pts m0.76 first -87.71,-5.05 | 4pts m0.76 first -85.99,-5.48 | 1pts m0.76 first -116.75,-0.17
+vmax log: 0.25 vmax 29.85 @52 ; 0.50 vmax 29.36 @94 ; 0.75 vmax 29.08 @44 ; 1.00 vmax 28.76 @88 ; 1.25 vmax 28.50 @49 ; 1.50 vmax 29.87 @54 ; 1.75 vmax 30.54 @50 ; 2.00 vmax 33.94 @49 ; 2.25 vmax 30.64 @52 ; 2.50 vmax 32.65 @41 ; 2.75 vmax 19.42 @47 ; 3.00 vmax 17.74 @45 ; 3.25 vmax 16.43 @92 ; 3.50 vmax 16.25 @92 ; 3.75 vmax 14.57 @92 ; 4.00 vmax 13.56 @92 ; 4.25 vmax 12.41 @92 ; 4.50 vmax 11.17 @92 ; 4.75 vmax 9.91 @92 ; 5.00 vmax 8.70 @92 ; 5.25 vmax 7.65 @92 ; 5.50 vmax 6.69 @92 ; 5.75 vmax 5.82 @92 ; 6.00 vmax 5.06 @92 ; 6.25 vmax 4.38 @92 ; 6.50 vmax 3.77 @92 ; 6.75 vmax 3.23 @92 ; 7.00 vmax 2.75 @92 ; 7.25 vmax 2.33 @92 ; 7.50 vmax 1.95 @92 ; 7.75 vmax 1.61 @92 ; 8.00 vmax 1.32 @92 ; 8.25 vmax 1.05 @92 ; 8.50 vmax 0.82 @92 ; 8.75 vmax 0.61 @92 ; 9.00 vmax 0.43 @92 ; 9.25 vmax 0.36 @45 ; 9.50 vmax 0.13 @92 ; 9.75 vmax 0.28 @45 ; 10.00 vmax 0.34 @45 ; 10.25 vmax 0.13 @45 ; 10.50 vmax 0.15 @45 ; 10.75 vmax 0.29 @45 ; 11.00 vmax 0.18 @45 ; 11.25 vmax 0.06 @45 ; 11.50 vmax 0.22 @45 ; 11.75 vmax 0.19 @45 ; 12.00 vmax 0.02 @45
+RESULT 2H in
