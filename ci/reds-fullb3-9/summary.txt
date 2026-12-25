@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-9: batch 3 of 13 since 2026-12-25T15:22:17Z
+RUNNING reds-fullb3-9: batch 4 of 13 since 2026-12-25T15:58:40Z
 SIMWORKER-EDGES PASS
 BOOT (not run yet)
 STAND (not run yet)
