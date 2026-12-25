@@ -1,0 +1,1 @@
+RUNNING deform-v5b (started 11:19:01): 3188c91ae (claude/scratch-deform-v5b), bash ci_tools/deform-v5/run.sh (read first: deform-v5's block plus SPECFIX and JOINPARITY; its files in ci/deform-v5/, pushed with this branch)
