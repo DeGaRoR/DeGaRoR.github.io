@@ -1,1 +1,117 @@
-RUNNING sceditopen-1 (helper 26, claimed 2026-12-25T02:58:38Z)
+DONE sceditopen-1: A 6/6 PASS | B 6/6 PASS (SCENERYED STRIPINC UISMOKE BOOT COMMITHYGIENE WORLDRENDER); no FAIL, no '!' row, no SKIP
+
+A = e42dd6d2de84a5afb8b698765c31acbbe59513c3 (world/sceditopen; the tip at the start = A)
+B = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (master)
+Full HEAD checks OK on both sides; the clone is not shallow; CHROME=/opt/pw-browsers/chromium set for the page gates (no browser trouble).
+
+gate          | A     | B
+SCENERYED     | PASS  | PASS
+STRIPINC      | PASS  | PASS
+UISMOKE       | PASS  | PASS
+BOOT          | PASS  | PASS
+COMMITHYGIENE | PASS  | PASS
+WORLDRENDER   | PASS  | PASS
+
+SKIP: none (no gate skipped). The only 'skip' words in the logs are row text (UISMOKE 'skip every screen', 'skip to line-up', BOOT 'logged and skipped').
+SCENERYED prints its passing checks silently ('318 checks' on both sides) and only its numbered report lines, so row 41 (re-pinned on A) has no printed line to compare: it passes on both sides. The numbered report lines appear in the whole-section diff below; they differ only in measured times and frame counts.
+By-row table: the rows with a status (ok/PASS/FAIL) are all SAME (19 of 19, none NEW, none GONE).
+
+
+################ SCENERYED,STRIPINC,UISMOKE,BOOT,COMMITHYGIENE,WORLDRENDER ################
+-- GATE lines, A (A.log) --
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE WORLDRENDER: PASS
+  GATE STRIPINC: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SCENERYED: PASS
+  BATTERY: PASS
+-- GATE lines, B (B.log) --
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE WORLDRENDER: PASS
+  GATE STRIPINC: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SCENERYED: PASS
+  BATTERY: PASS
+-- FAIL rows, word for word, A: 0 line(s) --
+-- FAIL rows, word for word, B: 0 line(s) --
+-- '!' rows, word for word, A: 0 line(s) --
+-- '!' rows, word for word, B: 0 line(s) --
+-- rows by name (numbers masked to match): NEW (only on A) 0, GONE (only on B) 0, SAME 19 (of which 0 differ in status or numbers) --
+-- full by-name table: status A | status B | gate | row (A text where present) --
+  SAME skip  | skip  | UISMOKE       | to line-up: 125 m from the taxi to the hold, pilot in HOLD, the button stands down
+  SAME ok    | ok    | BOOT          | BOOT defined, first picture on, a phase set: reading the scripts
+  SAME ok    | ok    | BOOT          | three steps in order, the throwing one logged and skipped, state landing
+  SAME ok    | ok    | BOOT          | required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  SAME ok    | ok    | BOOT          | second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  SAME ok    | ok    | BOOT          | img() dedupes a shared Image, a broken one lands as failed
+  SAME ok    | ok    | BOOT          | the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  SAME ok    | ok    | BOOT          | 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  SAME ok    | ok    | BOOT          | the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  SAME ok    | ok    | BOOT          | the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  SAME ok    | ok    | BOOT          | the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  SAME ok    | ok    | BOOT          | the weights are the kept ms (4500 ms for the list), the words cold then warm
+  SAME ok    | ok    | BOOT          | a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  SAME ok    | ok    | BOOT          | a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  SAME ok    | ok    | BOOT          | a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  SAME ok    | ok    | BOOT          | a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  SAME ok    | ok    | BOOT          | a step timed in another list of its set weighs that time (ring 4321 ms)
+  SAME ok    | ok    | BOOT          | the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  SAME ok    | ok    | BOOT          | the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+-- whole gate sections compared line by line (every line, not only status rows; paired by text with numbers masked) --
+  [WORLDRENDER]
+    numbers differ  A: the ring planted: 224 frames, 58 fill chunks entered the scene, 0 of them not whole
+                    B: the ring planted: 233 frames, 58 fill chunks entered the scene, 0 of them not whole
+    numbers differ  A: S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 260 frames to rebuild, swaps 104 of 104 parts
+                    B: S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 264 frames to rebuild, swaps 104 of 104 parts
+    numbers differ  A: S3 the eye 6 km from the aircraft: its cell ready after 8 frames
+                    B: S3 the eye 6 km from the aircraft: its cell ready after 7 frames
+    numbers differ  A: S4 60 m/s for 4 km: nearest unready chunk 3349 m (dense band 2500 m), near parts' worst wait 15 frames / 67 ms, parts 60, urgent false
+                    B: S4 60 m/s for 4 km: nearest unready chunk 3349 m (dense band 2500 m), near parts' worst wait 21 frames / 97 ms, parts 60, urgent false
+  [STRIPINC]
+    only on A: GATE STRIPINC - build 592e56e24cc7; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+    numbers differ  A: a strip's length (w2): incremental yes, 3 of 27 strips stood in 10041 ms; the full repaint 56846 ms; 27 of 27 strips the same
+                    B: a strip's length (w2): incremental yes, 3 of 27 strips stood in 10490 ms; the full repaint 57090 ms; 27 of 27 strips the same
+    numbers differ  A: a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 15118 ms; the full repaint 59490 ms; 27 of 27 strips the same
+                    B: a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 16450 ms; the full repaint 53437 ms; 27 of 27 strips the same
+    only on B: GATE STRIPINC - build 38bb8e18b82c; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  [COMMITHYGIENE]
+    numbers differ  A: note: 3 commit(s) since origin/master (merge-base 88761dc5a)
+                    B: note: 0 commit(s) since origin/master (merge-base 88761dc5a)
+  [SCENERYED]
+    numbers differ  A: 9 two island roads (4779 + 4400 drawn points): compose 101 ms; 25000 cover / surface / tree samples 129 ms (the walk 12939 ms); the drag's edit 76 ms
+                    B: 9 two island roads (4779 + 4400 drawn points): compose 161 ms; 25000 cover / surface / tree samples 236 ms (the walk 13913 ms); the drag's edit 129 ms
+    numbers differ  A: 10 the user scenery: load 83 ms, traffic changed 114 ms, a point dragged 30 ms (headless: the record and its composition)
+                    B: 10 the user scenery: load 93 ms, traffic changed 72 ms, a point dragged 81 ms (headless: the record and its composition)
+    numbers differ  A: 14 PLACER-FAST: an object released 0.3 ms (editor) vs 26 ms (editor + the composition a rebuild runs); road keys 36 ms for 138 roads
+                    B: 14 PLACER-FAST: an object released 0.5 ms (editor) vs 55 ms (editor + the composition a rebuild runs); road keys 40 ms for 138 roads
+    numbers differ  A: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3327 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+                    B: reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 3790 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+    numbers differ  A: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 173 ms, with the town 3327 ms; load 168, select 10, roadDrag 137, areaDrag 160, siteDrag 130, objectDrag 0, traffic 446, rotate 8, deleteUndo 1, undo 0, redo 0 ms (headless)
+                    B: 20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 176 ms, with the town 3790 ms; load 281, select 28, roadDrag 215, areaDrag 201, siteDrag 151, objectDrag 0, traffic 145, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+    numbers differ  A: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.3 s)
+                    B: 22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (7.2 s)
+-- run_gates timing table, A --
+  ──────── summary ────────
+  UISMOKE   PASS   208.5 s
+  BOOT      PASS     0.1 s
+  WORLDRENDER PASS    16.1 s
+  STRIPINC  PASS   550.0 s
+  COMMITHYGIENE PASS     0.9 s
+  SCENERYED PASS    68.0 s
+  total            843.6 s
+  wall             550.0 s  (jobs 2)
+  BATTERY: PASS
+-- run_gates timing table, B --
+  ──────── summary ────────
+  UISMOKE   PASS   211.1 s
+  BOOT      PASS     0.1 s
+  WORLDRENDER PASS    16.3 s
+  STRIPINC  PASS   555.9 s
+  COMMITHYGIENE PASS     0.8 s
+  SCENERYED PASS    78.9 s
+  total            863.1 s
+  wall             555.9 s  (jobs 2)
+  BATTERY: PASS
+
