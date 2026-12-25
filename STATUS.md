@@ -1,12 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:01:21Z (UTC)
+- updated: 2026-12-25T13:12:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: hideck-1b HERE
-- last progress: 13:01Z w26-a DONE
+- running job: hideck-1b + relrules-1 + w26-e HERE
+- last progress: 13:12Z relrules-1 started
 - queue: hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HERE beside w26-a since 13:00Z
+relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green, P2 master fix, P3 brutus-3 fix)
+w26-e (* Planes · seaplanes; 379278db8; light): RUNNING HERE since 13:12Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
