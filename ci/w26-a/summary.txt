@@ -1,1 +1,1 @@
-RUNNING w26-a: 10 min in, 12:49:25Z; last line: c172L gear tricycle fltKit 0 pitch standard fltDrop 0.55 fits [{"s1Z":1.4,"s1Drop":0.462,"s2Drop":0.522},{"s1Z":1.554}]
+RUNNING w26-a: 20 min in, 12:59:27Z; last line: RUNS-END 12:54:42

@@ -1,0 +1,10 @@
+CERT cub        SAME (bit for bit) | ms 34929 7678
+CERT archaeo    SAME (bit for bit) | ms 64981 33958
+CERT works      MOVED: 514 member values of 1086, worst 28.87 % (member 439) | ms 25106 24343
+CERT hcsf ERR ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json' ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+CERT pa18f      MOVED: 292 member values of 972, worst 48.35 % (member 405) | ms 27055 17396
+CERT cubf       MOVED: 257 member values of 990, worst 39.86 % (member 404) | ms 30301 19788
+CERT pa18c160   MOVED: 264 member values of 972, worst 29.81 % (member 387) | ms 24086 17122
+CERT pc6f       MOVED: 366 member values of 1234, worst 46.57 % (member 497) | ms 46794 34199
+CERT twinf      MOVED: 412 member values of 1298, worst 85.84 % (member 551) | ms 46429 40047
+CERT ulf        MOVED: 357 member values of 1000, worst 27.50 % (member 391) | ms 33009 27179

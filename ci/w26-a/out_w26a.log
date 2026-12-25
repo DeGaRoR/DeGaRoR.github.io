@@ -14,3 +14,4 @@ cubF gear floats fltKit 0 pitch cruise fltDrop 0.55 fits []
 cubL gear taildragger fltKit 0 pitch cruise fltDrop 0.55 fits [{"s1Drop":0.424}]
 c172F gear floats fltKit 0 pitch standard fltDrop 0.55 fits []
 c172L gear tricycle fltKit 0 pitch standard fltDrop 0.55 fits [{"s1Z":1.4,"s1Drop":0.462,"s2Drop":0.522},{"s1Z":1.554}]
+RUNS-END 12:54:42
