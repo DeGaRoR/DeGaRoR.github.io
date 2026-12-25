@@ -1,4 +1,4 @@
-RUNNING card-esc: batch 1 of 1 since 2026-12-25T19:16:55Z
+DONE card-esc on b7f8c3f8c: PASS 5 / FAIL 0 / NO VERDICT 0 of 5
 CARDESC PASS
 BENCH PASS
 WINGSMITH PASS
