@@ -1,1 +1,15 @@
-retry26-1 branch run done (rc 1); red: PROGRAMS; base run next
+retry26-1: branch 935545347a069ec1a07d246148aa13188267c624 rc 1; base 00457e2f319d5690143eb84f28a4b85997a1b7a4 rc 1 (run only for: PROGRAMS); start 2026-12-25T13:11:11Z end 2026-12-25T13:22:05Z; run_gates built locally each side, not committed; alone on the box
+GATE           | branch 935545347       | base 00457e2f3
+TRIPRETRY      | PASS                   | -
+PROGRAMS       | FAIL (1)               | FAIL (1)
+GARAGEFIRST    | PASS                   | -
+FRAMECOST      | PASS                   | -
+COMMITHYGIENE  | PASS                   | -
+rc: branch 1, base 1
+
+== PROGRAMS: FAIL rows, word for word ==
+-- branch:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+-- base:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+verdict: the one red (PROGRAMS row 3, rock map) is on the base too, word for word: pre-existing, as expected; nothing new is red.
