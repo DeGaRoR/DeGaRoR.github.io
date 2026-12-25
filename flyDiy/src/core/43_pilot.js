@@ -1407,6 +1407,10 @@ function makePilot(sim, def, world, opts) {
     for (let d = 10; d <= 300; d += 10) g = Math.max(g, (groundH(ex + v[0] * d, ez + v[1] * d) + 3 - h0) / (aL + d));
     return g;
   };
+  // (read-only, for tools/_to_dir_census.js: the refusal's own test on the way chosen, the lift-off from the strip's 90 %)
+  ap.toNearRefuse = () => { if (!ap.route || !ap.route.from || !ap.takeoffDir || ap.route.from.altiport) return null;
+    const g = Math.min(...[0, 15, -15, 30, -30, 45, -45].map(dg => toNearNeed(ap.route.from, ap.takeoffDir, null, dg * Math.PI / 180)));
+    return { g: +g.toFixed(4), climb: +gammaGA().toFixed(4), refuse: g > gammaGA() }; };
   const dirAt = (a, px, pz, mode, taxiLen) => {
     const axx = snap(CORE_MATH.cos(a.hdg)), axz = snap(CORE_MATH.sin(a.hdg));
     const w = windAt(a, 30);
