@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T12:02:07Z
+# WORKER-1 status, 2026-12-25T12:07:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -866,6 +866,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:44Z A0 REDS: reds-tour3-a taken (51b0cbf4a + the two tour files from 621598793, build, TOUR shards 0/4 then 1/4, 3600 s cap each, a push after each). It starts right after deform-cg5 (Deform, 15-20 min, Planes' noon answer), about 12:05Z; a QUEUED line is on claude/ci-results-reds-tour3-a now, the RUNNING line the moment it starts. Tonight's Brutus-3 halves noted (from ~17:30Z).
 - 12:02Z A0 REDS: reds-tour3-a RUNNING since 11:59:37Z (RUNNING line pushed): checkout 0, build 0, shard 0/4 started 12:00:00Z.
 - 12:02Z Deform: deform-cg5 DONE (claude/ci-results-deform-cg5 12388bf3a; 36311b376 built, never committed; run.sh exit 0, memory kills 0, 15 min; cg5.txt, cg5.json, pc6_members.json, cgprobe.txt/.json pushed). cgprobe rc 0, cg5 rc 0. The flagged cards (worst margin unsized -> sized): pc6_drafting 0.7 -> -1.4 BELOW ZERO (full cabin, reserves; aft 50.5 -> 52.5 % MAC; +19.71 kg at 3.987 m aft of the empty CG); pipistrel_starter -0.5 -> -0.6 BELOW ZERO (solo, full fuel; already below unsized; +0.16 kg); worse by more than 1 %: c172r 14.4 -> 13.3, beaver 20.3 -> 17.8, chinook_modified 2.7 -> 1.5, garage_touring_prototype 24.6 -> 21.7, spitfire_wip 9.6 -> 8.4. PC-6 map by case: elevUpDuL 48 members 5.02 kg, elevUpD 18 2.49 kg, elevDownD 19 2.43 kg, flownRud 2 2.03 kg (m420/m424 VX-TPB r 8, +1.017 kg each), ... (every member in pc6_members.json).
+- 12:07Z A0 REDS: reds-tour3-a ADD taken: shards 2/4 and 3/4 added on the same tree after 0 and 1 (each 3600 s cap, a push after each); it ends REDS TOUR3 A DONE (4 shards). Shard 0 running (since 12:00Z). a0-boathull-c and the rest of the backlog wait after it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
