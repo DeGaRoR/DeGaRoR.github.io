@@ -1,1 +1,15 @@
-RUNNING since 2026-12-25T20:25:39Z: 4 step line(s) in steps.txt
+DONE deform-ccub
+9b66214209~1 /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/_core_fresh.js:26
+9b66214209 /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/_core_fresh.js:26
+c7f0187a23 /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/_core_fresh.js:26
+27d380e001 /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/_core_fresh.js:26
+-- before vs on FIN-KEEL
+5c5
+< Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c3718a886a104c59, its src/core now b3d9039840a084d7) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+---
+> Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c3718a886a104c59, its src/core now ff12ccbc50e880e5) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+-- trial-4b vs no-keel
+5c5
+< Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+---
+> Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now f6ef929624f7ce0a) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
