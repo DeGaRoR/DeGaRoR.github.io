@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T03:29:20Z
+2026-12-25T03:30:30Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4, sent 03:30Z); WORKER-4 then reruns RWYTREES alone on the branch side and writes the summary / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 26: sceditopen-b-1 (A 1aa29c724 vs B e42dd6d2d) CLAIMED e64fe43fe, running since 03:26Z (* World, due 26 Dec)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z); WORKER-4 then reruns RWYTREES alone on the branch side and writes the summary / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 26: sceditopen-b-1 (A 1aa29c724 vs B e42dd6d2d) CLAIMED e64fe43fe, running since 03:26Z (* World, due 26 Dec)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 20:59Z helper 26 still PENDING (start refused for the session limit) and helper 23 idle, deform-sz2core M unclaimed: likely the same running-session limit blocking both wakes; retry later, fallback: run M / phys-stabtie-1 on WORKER-4 after t2-joint-2
 - gliders-mw1 (* Game ~21:05Z): b66be60a2 MONOWHEEL,TAILWHEEL --jobs=2 (with run_gates' own build); queued on WORKER-4 after t2-joint-2
 - flr-b2 PART 1 DONE (helper 20, 8710f4de6, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; same verdicts; PILOTMATRIX F 'FAIL (3 regressed)' vs BASE 'FAIL (6 regressed)'; APSMOOTH part 2 running
 - 21:21Z neither claimed (sz2core M; phys-stabtie-1); both asked again. Fallback after t2-joint-2: M, then phys-stabtie-1, then gliders-mw1 on WORKER-4. F partial pushed f848ea94e
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 03:11Z CONTAINER RESTART ~03:07Z during reds-fullph-3b line 5; worktree/build/logs kept; resumed from line 5 at 03:10Z (run_gates_long.js made again per README)
 - sceditopen-1 DONE (helper 26, eb3434075): A e42dd6d2d 6/6 PASS, B 88761dc5a 6/6 PASS; no FAIL, no '!', no SKIP; rows SAME 19/19; COMMITHYGIENE 3 vs 0 commits. sceditopen-b-1 CLAIMED (e64fe43fe)
 - slaunch-1 DONE (helper 20, 9b502798e, checked): P 9bbfddf65 2/1/0 = B ba48bc7c0 2/1/0; GLIDE, SAILPLANE PASS both; TOW FAIL both (shard 0): ALTIPORT row P 'landed on the runway 43 m in, 4.2 m off the centreline, 69 m left' vs B 'landed OFF it 334 m in, 0.5 m off, -125 m left' (both still FAIL); PERF P 4.260/8.490 ms vs B 4.186/7.360 ms. 03:30Z t2-joint-2 base side moved to helper 20
+- t2-joint-2 base side CLAIMED by helper 20 (cf9dd5cd7, checked)
