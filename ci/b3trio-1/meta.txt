@@ -1,0 +1,22 @@
+job: b3trio-1 (P side only; master not run, per the job)
+nproc: 4; memory: 15 GB
+HEAD checks (git rev-parse HEAD in a fresh detached worktree, then is-shallow):
+  A 2ae6f0be1eae0b068fa332bd955ebc7f3278be91 shallow=false
+  C 670f59780581f3909b0550bda4fff77e274f692e shallow=false
+  B 3fc6b50ed8787af1458a06a49d0253038e958b17 shallow=false
+UTC times and exit codes:
+  A 2026-12-24T22:05:09Z -> 2026-12-24T23:44:24Z; build exit=0; run_gates exit=1
+  C 2026-12-24T23:44:40Z -> 2026-12-25T01:32:55Z; build exit=0; run_gates exit=1
+  B 2026-12-25T01:33:10Z -> 2026-12-25T02:51:09Z; build exit=0; run_gates exit=1; ws109 --selftest exit=0
+commands, from flyDiy/:
+  node tools/build.js > ../ci/b3trio-1/<X>_build.log 2>&1   (never committed)
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list> > ../ci/b3trio-1/<X>.log 2>&1
+    A: PILOT,WS109,STOL,ARCHETYPES,TAKEOFF,PILOTMATRIX,UNIFY
+    C: SKISARDENT,ALTIPORT,SLOPE,SKIS,SKISFLY,UNIFY,PILOT,WS109,DESTTO,ROUTE
+    B: WS109,PILOT,STOL,PILOTMATRIX,UNIFY,TAKEOFF,ALTIPORT
+  B only, after its gates: node tools/_ws109_check.js --selftest > ../ci/b3trio-1/B_ws109_selftest.log 2>&1
+Browser-page check: none of the 14 gate files (or their local ./ requires) uses page_rig, puppeteer, chromium or launch(), so no gate was split out into a --jobs=1 run.
+Every gate and every shard printed its own GATE line, so nothing was rerun.
+Each worktree was removed after its ref. CHROME was not set.
+dmesg OOM kills during the job: none (0 kill lines since boot)
+summary.txt note: besides the ok/FAIL rows, PILOTMATRIX's X/~ cell rows and its REGRESSED rows are copied too (they hold its verdict).
