@@ -1,8 +1,11 @@
-RUNNING hblb-1 (WORKER-8; updated 15:26Z): A = world/hitbox-lb dd211dead, B = claude/a0-brutus-3 cecfdc487; each built, never committed; --jobs=1 --only=JOINPARITY,HITBOX,COMMITHYGIENE
+RUNNING hblb-1 (WORKER-8; updated 15:34Z): A = world/hitbox-lb dd211dead, B = claude/a0-brutus-3 cecfdc487; each built, never committed; --jobs=1 --only=JOINPARITY,HITBOX,COMMITHYGIENE
 
 gate           | A                              | B                             
-JOINPARITY     | PASS                           | not run yet                   
-HITBOX         | PASS                           | not run yet                   
-COMMITHYGIENE  | PASS                           | not run yet                   
+JOINPARITY     | PASS                           | 1 FAIL                        
+HITBOX         | PASS                           | PASS                          
+COMMITHYGIENE  | PASS                           | PASS                          
 
 == side A FAIL rows (word for word):
+
+== side B FAIL rows (word for word):
+  FAIL no tool flies a validated build raw: _hitbox_check.js

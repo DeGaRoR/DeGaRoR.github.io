@@ -3,3 +3,4 @@ A = world/hitbox-lb dd211dead49d14277b3bbd326ece1fcc005c2faf; B = claude/a0-brut
 start 2026-12-25T15:18:18Z; nproc 4; node v22.24.0
 cmd per side (from flyDiy/): node tools/build.js; timeout 3600 node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY,HITBOX,COMMITHYGIENE
 side A end 2026-12-25T15:26:00Z exit 0
+side B end 2026-12-25T15:34:04Z exit 1
