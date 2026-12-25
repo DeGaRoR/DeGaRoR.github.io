@@ -426,3 +426,13 @@ GATE STRUTOPT: FAIL (1)
   42/51 checks
 GATE DMGFABRIC: FAIL
 (exit code 1)
+
+== The list as run: the fixed list (claude/reds-full-jobs 52a4b63fb, line 2 writes tools/run_gates_long.js) is the one run here. I had read the old line 2 (9d213fefc) that way already, so there is no difference.
+== DMGCERT: SKIPPED-TIMING, not run (a wall-clock row: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now, and :211 requires cacheMs < 50 ms). It needs a worker that may run timing rows.
+
+== Lone reruns (NO VERDICT -> once more alone, --jobs=1, a fresh worktree at ff5a4dd65 built the same way; ci/reds-ph2-b/retry-alone/):
+SIZING   first run: NO VERDICT (no GATE line, exit 0)   alone: NO VERDICT (no GATE line, exit 0)
+   Why: on this ref tools/size_cards.js:227 ends with "SIZING PASS 21", with no "GATE SIZING: PASS" line. run_gates.js:1917 needs ^GATE SIZING: PASS$, so the runner scores it FAIL ("SIZING FAIL 167.6 s"). Every row it printed is PASS (21 cards and the index; the camel is held out, unsized).
+   The gate's format needs a fix (a GATE line). WORKER-6 reads no verdict from a non-GATE line.
+
+REDS PH2 b DONE: PASS 4 / FAIL 7 / NO VERDICT 1 of the 13 gates (+ SKIPPED 1: DMGCERT, timing). PASS: CERTGATES, AUDIOENG, ENGINEDIALS, DMGSETTLE. FAIL: DMGWALL, ROUTE, STRUTOPT, DMGFABRIC, MISSIONFEAS, SOFTGROUND, DMGMEMBERS. NO VERDICT: SIZING (no GATE line, twice; every row PASS).
