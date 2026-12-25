@@ -40,7 +40,7 @@ for (let i = 0; i < N; i++) {
   const ux = Math.cos(P0.hdg), uz = Math.sin(P0.hdg);
   const pose = { x: P0.x + ux * ALONG[i % 8] - uz * ACROSS[i % 8], z: P0.z + uz * ALONG[i % 8] + ux * ACROSS[i % 8], hdg: P0.hdg + DH[i % 8], from: 'w3', how: 'tour-roll' };
   const row = { i, along: ALONG[i % 8], across: ACROSS[i % 8], dhDeg: r2(DH[i % 8] * 57.29578) };
-  const win = [], roll = [];
+  const win = [], roll = []; const fine = [];
   try {
     const H = SH.makeSimHost(C, { spec: def0.spec, place: { from: 'w3', to: 'tw_ski', stand: false, seat: true },
       pilot: { kind: 'auto', shakedown: shake, nav: true }, withV: false, day, damage: true }, W);
@@ -58,7 +58,7 @@ for (let i = 0; i < N; i++) {
     const cg0 = sim.cgPos();
     let minLow = Infinity, gTo = 0, dirInfo = null;
     let liftT = null, liftD = null, minC = Infinity, minAt = null, gPk = 0, steps = 0, struck = null;
-    let landB = null, FLB = null, offTour = null;
+    let landB = null, FLB = null, offTour = null, brakeOneMain = 0, oneMainT = 0, latMaxT = null;
     let finalSeen = false, airborne = false, td = null, hops = 0, offAt = null, latMax = 0, gLand = 0, wasOn = true, stop = null;
     const tMax = FULL ? 900 : 150;
     while (steps < 60 * tMax) {
@@ -91,7 +91,11 @@ for (let i = 0; i < N; i++) {
           gLand = Math.max(gLand, Math.abs(o.nz || 0));
           if (wasOn && !onG) hops++;
           if (onG && Vg > 5 && (Math.abs(c) > tw.wid / 2 || Math.abs(s) > tw.len / 2 + 2) && !offAt) offAt = { t: r2(t), along: r2(s), across: r2(c), Vg: r2(Vg) };
+          if (onG && Math.abs(c) > latMax) latMaxT = r2(t);
           if (onG) latMax = Math.max(latMax, Math.abs(c));
+          const WCx = typeof sim.wheelContacts === 'function' ? sim.wheelContacts() : null, Mx = WCx && WCx.mains;
+          if (onG && Mx && Mx.length >= 2 && !Mx.every(Boolean)) { oneMainT += 1 / 60; brakeOneMain = Math.max(brakeOneMain, sim.ctl.brake || 0); }
+          if (steps % 6 === 0 && fine.length < 900) fine.push([r2(t), ph, r2(s), r2(c), r2(Vg), r2(v[1]), r2((o.roll || 0) * 57.29578), Mx ? Mx.map(b => (b ? 1 : 0)).join('') : '?', r2(sim.ctl.brake || 0), r2(sim.ctl.dr || 0)].join(' '));
           if (FLB && (ph === 'ROLLOUT' || ph === 'FLARE') && onG && Vg > 5 && !offTour) { const sb = FLB.s(cg[0], cg[2]), cb = FLB.c(cg[0], cg[2]); if (Math.abs(cb) > landB.wid / 2 || Math.abs(sb) > landB.len / 2 + 2) offTour = { t: r2(t), ph, along: r2(sb), across: r2(cb), Vg: r2(Vg) }; }
           if (steps % 30 === 0) { const xA = sim.axes()[0], nose = Math.atan2(-xA[2], -xA[0]);
             roll.push([r2(t), ph, r2(s), r2(c), r2(Vg), r2(v[1]), r2(Math.min(Math.abs(wrap(nose - tw.hdg)), Math.abs(wrap(nose - tw.hdg - Math.PI))) * 57.29578), r2((o.roll || 0) * 57.29578), sim.wheelsOnGround ? sim.wheelsOnGround() : '?', JSON.stringify({ dr: r2(sim.ctl.dr), da: r2(sim.ctl.da), brake: r2(sim.ctl.brake), thr: r2(sim.ctl.thr) })].join(' ')); }
@@ -103,7 +107,8 @@ for (let i = 0; i < N; i++) {
     }
     const ok3 = isFinite(minC) && isFinite(minLow) && minC >= 1 && minLow >= 1 && gTo < 3;
     Object.assign(row, { bar: ok3 ? 'MEETS' : 'FAILS', minLowNode: r2(minLow), nzMaxTo: r2(gTo), dir: dirInfo, liftT: r2(liftT), liftD, minClr: r2(minC), minAtS: minAt, strike: struck, crashed: !!(sim.damage && sim.damage().over), gPeak: r2(gPk), phase: H.ap.phase });
-    if (FULL) Object.assign(row, { td, hops, latMax: r2(latMax), halfWid: r2(tw.wid / 2), offStrip: offAt, offStripTour: offTour, gLand: r2(gLand), stop });
+    const LR = H.ap.report && H.ap.report.landing;
+    if (FULL) Object.assign(row, { marginCross: r2(tw.wid / 2 - latMax), latMaxT, brakeOneMain: r2(brakeOneMain), oneMainS: r2(oneMainT), stopLeft: LR ? LR.stopLeft : null, apLanding: LR || null, td, hops, latMax: r2(latMax), halfWid: r2(tw.wid / 2), offStrip: offAt, offStripTour: offTour, gLand: r2(gLand), stop });
     const rep = H.ap.report || {}, says = [].concat(rep.verdicts || [], rep.warnings || []).map(v => typeof v === 'string' ? v : (v.code || '') + (v.note ? ': ' + v.note : ''));
     row.says = says.filter(s => /rising|ground|run-up|go-around|divert|slope|cross|reject|takeoff/i.test(s)).slice(0, 6).map(s => s.slice(0, 160));
   } catch (e) { row.error = String(e && e.stack || e).slice(0, 600); }
@@ -111,12 +116,13 @@ for (let i = 0; i < N; i++) {
   console.log('  ' + JSON.stringify(row));
   if (i === 0) { console.log('  nudge 0, the take-off, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl'); for (const w of win) { const tt = Number(w.split(' ')[0]); if (row.liftT == null || tt >= row.liftT - 6) console.log('   ' + w); } }
   if (FULL && (i === 0 || row.offStrip || row.offStripTour)) { console.log('  nudge ' + i + ', the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl'); for (const w of roll) console.log('   ' + w); }
+  if (FULL && (row.offStrip || row.marginCross < 0.5)) { console.log('  nudge ' + i + ', 0.1 s from the touch to the peak cross (' + row.latMaxT + ' s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr'); const t0 = row.td ? row.td.t : 0; for (const w of fine) { const tt = Number(w.split(' ')[0]); if (tt >= t0 - 0.2 && (row.latMaxT == null || tt <= row.latMaxT + 1)) console.log('   ' + w); } }
 }
 const ok = rows.filter(r => typeof r.minClr === 'number' && isFinite(r.minClr)).map(r => r.minClr).sort((a, b) => a - b);
 const med = ok.length ? (ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2) : null;
 const sum = { label, head: process.env.LEG_HEAD || null, nokeel: process.env.FLYDIY_NOKEEL === '1', map: MAP ? 'card forced' : 'as the host', sizing, pose: P0, n: rows.length,
   minClr: ok.length ? ok[0] : null, medianClr: r2(med), meetsBar: rows.filter(r => r.bar === 'MEETS').length, minLowNode: r2(Math.min(...rows.map(r => typeof r.minLowNode === 'number' ? r.minLowNode : Infinity))), nzMaxTo: r2(Math.max(...rows.map(r => r.nzMaxTo || 0))), strikes: rows.filter(r => r.strike).length, crashes: rows.filter(r => r.crashed).length, errors: rows.filter(r => r.error).length };
 if (FULL) Object.assign(sum, { landed: rows.filter(r => r.td).length, offStrip: rows.filter(r => r.offStrip).length, offStripTour: rows.filter(r => r.offStripTour).length, stopped: rows.filter(r => r.stop).length,
-  latMaxMax: r2(Math.max(...rows.map(r => r.latMax || 0))), gLandMax: r2(Math.max(...rows.map(r => r.gLand || 0))) });
+  latMaxMax: r2(Math.max(...rows.map(r => r.latMax || 0))), minMarginCross: r2(Math.min(...rows.map(r => typeof r.marginCross === 'number' ? r.marginCross : Infinity))), brakeOneMainMax: r2(Math.max(...rows.map(r => r.brakeOneMain || 0))), stopLeft: rows.map(r => r.stopLeft), gLandMax: r2(Math.max(...rows.map(r => r.gLand || 0))) });
 fs.writeFileSync(path.join(process.env.LEG_OUT || '.', 'to_' + label + '.json'), JSON.stringify({ sum, rows }, null, 1));
 console.log('TO ' + JSON.stringify(sum));
