@@ -66,7 +66,7 @@ var CLOUDS = (function () {
   const U = {
     uNoise: { value: null }, uDetail: { value: null }, uWeather: { value: null }, uDepth: { value: null },
     uInvProj: { value: null }, uCamMat: { value: null }, uCamPos: { value: null }, uRes: { value: null },
-    uLogFar: { value: 1 }, uDZ: { value: null }, uGlob: { value: null }, uLayerA: { value: new Float32Array(12) }, uProfA: { value: new Float32Array(12) }, uDriftA: { value: new Float32Array(12) },
+    uLogFar: { value: 1 }, uDZ: { value: null }, uGlob: { value: null }, uLayerA: { value: new Float32Array(12) }, uMarchK: { value: new Float32Array(12).fill(1) }, uProfA: { value: new Float32Array(12) }, uDriftA: { value: new Float32Array(12) },
     uSun: { value: null }, uSunCol: { value: null }, uMoon: { value: null }, uMoonCol: { value: null },
     uAmbTop: { value: null }, uAmbBot: { value: null }, uScale: { value: 1 }, uSteps: { value: null }, uFrame: { value: 0 },
     uDials: { value: null }, uCloudTex: { value: null }, uKeyTex: { value: null }, uTexel: { value: null }, uUp: { value: 1 }, uPM: { value: 0 }, uKSel: { value: 1 },
@@ -136,6 +136,15 @@ var CLOUDS = (function () {
   // texture (one slice a deck: a sampler array cannot be indexed by a loop counter in ESSL 3.00, a slice can),
   // and density() takes the deck's index. The globals (sigma, the span, the detail period) are one vec4.
   const MAXL = 3;
+  // HI-DECK (WS-638, A0 25 Dec; the user judged the stills): a deck high and thin (base >= 2000 m, <= 1200 m thick: altocumulus,
+  // altostratus, the cirrus family) marched on half the samples at the same optical depth - the floor, the ceiling and the distance
+  // growth of the step x2 (each step's extinction is exp(-rho dt): the same integral, half the taps). uMarchK[li] = (step k, growth k,
+  // 0, 0). The proven tiers only (cutsAllowed: Retro / Potato, ~1.1 ms on the 1060 at the cockpit): decided once, when the SCREEN march is
+  // first built (clouds.js loads before gfx_settings.js) - every other tier, the sky fit and the dome get the march's text exactly as it was,
+  // and a live switch away from Retro sets the factor to 1 (a multiply by 1.0 and the same clamp: the same numbers). ?hideck=0: off
+  const HIDECK = (() => { try { return new URLSearchParams(location.search).get('hideck') === '0' ? 0 : 1; } catch (e) { return 1; } })();
+  let HD_TXT = null; const hdText = (hd) => !!hd && (HD_TXT === null ? (HD_TXT = !!HIDECK && cutsAllowed()) : HD_TXT);
+  const HD_K = (lay) => (HD_TXT && lay && lay.base >= 2000 && lay.thick <= 1200 && cutsAllowed()) ? 2 : 1;
   const DENSITY_GLSL = `
     #define MAXL ${MAXL}
     uniform sampler3D uNoise, uDetail; uniform sampler2DArray uWeather;
@@ -203,7 +212,7 @@ var CLOUDS = (function () {
         }
       }
       gFm = 1.0 - T;` : '';
-  const MARCH_GLSL = () => `
+  const MARCH_GLSL = (hd) => `
     uniform vec4 uSun, uMoon;   // direction xyz, w: the moon lit?
     uniform vec3 uSunCol, uMoonCol, uAmbTop, uAmbBot;   // sun units
     uniform vec4 uRain, uRainW;   // RAIN step 1c: x the day's rain (0 = dry: the march is what it was), y the density dial, z steps, w reach (m) / the slant per metre of fall, the sky light
@@ -212,7 +221,7 @@ var CLOUDS = (function () {
     float gPix = 0.0, gFullJ = 0.0, gTm = 0.0;   // gFullJ: the history is on: a whole step's jitter, per frame, at every distance; gTm: out: the cloud's mean distance (m)
     ${FM_A ? 'float gFm = 0.0;   // FOREST-MIST A (WS-056): out: the opacity the forest\'s pockets laid on this ray (they are marched first), for the history\'s reprojection' : ''}
     ${DENSITY_GLSL}
-    ${ATMO_GLSL()}
+${hdText(hd) ? '    uniform vec4 uMarchK[MAXL];     // HI-DECK: per deck (step k, growth k, 0, 0); a zero (a material without it) reads as 1\n    float mkS(int li) { return uMarchK[li].x > 0.0 ? uMarchK[li].x : 1.0; } float mkG(int li) { return uMarchK[li].y > 0.0 ? uMarchK[li].y : 1.0; }\n' : ''}    ${ATMO_GLSL()}
     // RAIN 13: the light falling on a full deck's top, as a grey (the sun x its height / pi + the sky); x 1 / (1 + 0.75 tau (1 - g)) below it
     float ovcTop() { vec3 E = uSunCol * (max(uSun.y, 0.0) * 0.3183099) + uAmbTop; return dot(E, vec3(0.2126, 0.7152, 0.0722)); }
     float hg(float c, float g) { float g2 = g * g; return (1.0 - g2) / (12.5663706 * pow(1.0 + g2 - 2.0 * g * c, 1.5)); }
@@ -331,15 +340,14 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         // 0.4 % of the distance (a far cloud is small on screen; 4N steps reach the horizon); empty air is crossed in strides -
         // three steps where the weather map is clear, one and a half where the column is but the noise
         // is not - and the march stops when the light is gone (T < 1 %) or the path ends
-        float dt0 = clamp((t1 - t0) / N, 24.0, 60.0);
-        // with the history the sample positions are averaged over a whole step at every distance: nothing is anchored to the ray's entry any more (the study's C2)
-        float t = gFullJ > 0.5 ? t0 + max(dt0, t0 * 0.004) * j : t0 + dt0 * j * jitterK * smoothstep(8000.0, 1500.0, t0);   // the jitter's amplitude (a dial: grain against banding) - near only: far, the fine steps need none and the grain read as blocks
+${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n        float dt0 = clamp((t1 - t0) / N, 24.0 * hdS, 60.0 * hdS);\n' : '        float dt0 = clamp((t1 - t0) / N, 24.0, 60.0);\n'}        // with the history the sample positions are averaged over a whole step at every distance: nothing is anchored to the ray's entry any more (the study's C2)
+        float t = gFullJ > 0.5 ? t0 + max(dt0, t0 * 0.004${hdText(hd) ? ' * hdG' : ''}) * j : t0 + dt0 * j * jitterK * smoothstep(8000.0, 1500.0, t0);   // the jitter's amplitude (a dial: grain against banding) - near only: far, the fine steps need none and the grain read as blocks
         float upOD = -1.0;                                          // the decks above, asked at the first dense step
         float stride = 0.0, fine = 0.0;                             // LOOK-1 2a (the study's C3): the screen march steps back on a hit: a stride that lands in cloud may have jumped its edge, so a wisp thinner than the stride came and went with the camera (Schneider 2015)
         for (int i = 0; i < 320; i++) {
           if (used >= budget || T < 0.01 || t > t1) break;
           used += 1.0;
-          float dt = max(dt0, t * 0.004);                          // never finer than ~an eighth of a pixel's footprint: a far cloud is small
+          float dt = max(dt0, t * 0.004${hdText(hd) ? ' * hdG' : ''});                          // never finer than ~an eighth of a pixel's footprint: a far cloud is small
           vec3 p = o + d * t;
           vec4 w = weather(li, p);
           if (w.x <= 0.0 && fine <= 0.0) { t += dt * 3.0; stride = 3.0; continue; }
@@ -455,7 +463,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uniform vec2 uMJ;   // the ray's sub-texel offset this frame (uv); the depth and the key stay on the texel's centre, so the ridge's edge does not wobble
     ${DZ_GLSL}
     ${RP_GLSL}
-    ${MARCH_GLSL()}
+    ${MARCH_GLSL(true)}
     void main() {
       gPix = uMT.y; gFullJ = uMT.x;
       vec2 ndc = vUv * 2.0 - 1.0;
@@ -1098,6 +1106,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       // two edges disagreed and its wrap line (it drifts with the clouds - it crosses anywhere) was a step in
       // the transmittance. span / round(span / period) is under 1 % from the period asked for.
       const per = q => map.span / Math.max(1, Math.round(map.span / q));
+      if (HD_TXT) { const k = HD_K(l), MK = U.uMarchK.value; MK[o] = k; MK[o + 1] = k; MK[o + 2] = 0; MK[o + 3] = 0; }   // HI-DECK (proven tiers: 2)
       LA[o] = l.base; LA[o + 1] = l.thick; LA[o + 2] = l.cover > 0.003 ? 1 : 0; LA[o + 3] = per(S.period > 0 ? S.period : T.period);
       PA[o] = T.bot; PA[o + 1] = T.top; PA[o + 2] = T.erode * S.erodeK; PA[o + 3] = S.calCover ? coverGain[i] : S.covGain;
       DA[o] = wrapSpan(drifts[i][0], map.span); DA[o + 1] = wrapSpan(drifts[i][1], map.span); DA[o + 2] = l.cover; DA[o + 3] = 0;   // G1050: wrapped (below); z the deck's cover (THE OVERCAST)
@@ -1502,7 +1511,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { hiDeck: () => HD_TXT, S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();
