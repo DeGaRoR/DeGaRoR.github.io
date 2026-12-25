@@ -1,0 +1,215 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+# HEAD f1b796d932502ced5fb1470778828672a2f813b5 checked; UTC start 2026-12-25T03:13:11Z
+[run_gates] 0/7 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 240 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 16 s, CESSNAVREF/1 16 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 46 s, CESSNAVREF/1 46 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 76 s, CESSNAVREF/1 76 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 106 s, CESSNAVREF/1 106 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 136 s, CESSNAVREF/1 136 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 166 s, CESSNAVREF/1 166 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 196 s, CESSNAVREF/1 196 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 226 s, CESSNAVREF/1 226 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 256 s, CESSNAVREF/1 256 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 286 s, CESSNAVREF/1 286 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 316 s, CESSNAVREF/1 316 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 346 s, CESSNAVREF/1 346 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 376 s, CESSNAVREF/1 376 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 406 s, CESSNAVREF/1 406 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 436 s, CESSNAVREF/1 436 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 466 s, CESSNAVREF/1 466 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 496 s, INSTANTREL/0 9 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 526 s, INSTANTREL/0 39 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 556 s, INSTANTREL/0 69 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 586 s, INSTANTREL/0 99 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 616 s, INSTANTREL/0 129 s
+=== CESSNAVREF ===
+--- shard 0/2 (487.1 s) ---
+the metal Cessna (the load door's): ok   HOME > w3             1024 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 2296.5 m / 156 m, clear 10.8 m (ground) | td sink 0.46 m/s, 30 m/s, run 220 m, off -0.6 m | fuel 16.9 L | warnings gave-up at 802.8 s
+    verdicts: rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | leg-timeout: ENROUTE took 204 s — moving to DOWNWIND | leg-timeout: DOWNWIND took 363 s — moving to BASE | gave-up: still in BASE at t=803 s — out of patience, not out of sky | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.7 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.4 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slip: high on energy on the short final (+8.0 m at idle) — slipping it down | slope: rolling up a 3.4 % grade - power on to the top, 155 m | slope-top: at the top of the strip
+    the build: Vs 22.34, Vs0 22.34, landing flap 0 (genTrim: lands flapless), approach trim 0.259 over the 0.18 budget; mass 878.8 kg, 487 s wall
+CESSNAVREF [shard 0/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (642.0 s) ---
+the C172 file build (the control): ok   HOME > w3              685 s | dep: turned 260.4 deg (U-turn), roll 323.4 m in, lift-off 261.2 m | final 1445.6 m / 131.3 m, clear 15.6 m (ground) | td sink 1.1 m/s, 24.4 m/s, run 193 m, off -0.5 m | fuel 207.9 L
+    verdicts: slope: rolling up a 3.4 % grade - power on to the top, 155 m | slope-top: at the top of the strip
+    the build: Vs 26.49, Vs0 21.91, landing flap 1; mass 1070.6 kg, 642 s wall
+CESSNAVREF [shard 1/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel keeps its retraction (one kit, WS-558) and drops the trailing link (retract true, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6757)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.04 m/s in 6.47 s, the heading 8.56 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@55 GLIDE@55 FLARE@225 ROLLOUT@231 STOPPED@258, the touchdown 0.39 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+J. THE DRAWN AEROPLANE ON ITS LATTICE
+  ok   J the snapshot calibration does not throw on a monowheel
+  ok   J ground_gap measured every monowheel build (5 of 5)
+  ok   J archaeopteryx (archetype): the drawn main axle 6.7 / -3.1 / 0.6 mm from its node (< 10), the drawn tyre -0.4 mm over the ground (< 15)
+  ok   J ls4 (archetype): the drawn main axle -0.5 / -0.5 / 0 mm from its node (< 10), the drawn tyre -0.9 mm over the ground (< 15)
+  ok   J archaeopteryx_2026-11-10.json: the drawn main axle 5.9 / -2.7 / 0.6 mm from its node (< 10), the drawn tyre -0.2 mm over the ground (< 15)
+  ok   J mg_mono_tail.json: the drawn main axle 1.6 / 0.6 / 0.2 mm from its node (< 10), the drawn tyre 2.4 mm over the ground (< 15)
+  ok   J mg_mono_nose.json: the drawn main axle 0.4 / 0.1 / 0 mm from its node (< 10), the drawn tyre 4 mm over the ground (< 15)
+(253 s)
+GATE MONOWHEEL: PASS
+[run_gates] 3/7 jobs done · running INSTANTREL/0 159 s, INSTANTREL/1 4 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 189 s, INSTANTREL/1 35 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 219 s, INSTANTREL/1 65 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 249 s, INSTANTREL/1 95 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 279 s, INSTANTREL/1 125 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 309 s, INSTANTREL/1 155 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 340 s, INSTANTREL/1 185 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 370 s, INSTANTREL/1 215 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 400 s, INSTANTREL/1 245 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 430 s, INSTANTREL/1 275 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 460 s, INSTANTREL/1 305 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 490 s, INSTANTREL/1 335 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 520 s, INSTANTREL/1 365 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 550 s, INSTANTREL/1 395 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 580 s, INSTANTREL/1 425 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 610 s, INSTANTREL/1 455 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 640 s, INSTANTREL/1 485 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 670 s, INSTANTREL/1 515 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 700 s, INSTANTREL/1 545 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 730 s, INSTANTREL/1 575 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 605 s, INSTANTREL/2 25 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 635 s, INSTANTREL/2 55 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 665 s, INSTANTREL/2 85 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 695 s, INSTANTREL/2 115 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 725 s, INSTANTREL/2 145 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 755 s, INSTANTREL/2 175 s
+[run_gates] 5/7 jobs done · running INSTANTREL/2 205 s, FREIGHT 24 s
+[run_gates] 5/7 jobs done · running INSTANTREL/2 235 s, FREIGHT 54 s
+[run_gates] 5/7 jobs done · running INSTANTREL/2 265 s, FREIGHT 84 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 295 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 325 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 355 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 385 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 415 s
+=== INSTANTREL ===
+--- shard 0/3 (735.0 s) ---
+== dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (35.0 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (36.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (29.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (33.4 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the sit turned under the crew)  (28.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (31.3 s)
+  gearPos      the wheels moved 44.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: whole (the crew moved in the drag)  (27.5 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1249/1249  same  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (26.8 s)
+  gm1Ang       (no visible slider)
+  wall dc3: 735 s (boot 360 s; slowest rows wgChord 37 s, wgSpan 35 s, s1X 33 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (761.1 s) ---
+== petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (53.0 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (25.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (23.0 s)
+  s1X          (no visible slider)
+  s1Z          previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (29.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (26.7 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1019/1019  same  (noise 5)  release: whole (the crew moved in the drag)  (26.1 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1018/1018  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (22.9 s)
+  gm1Ang       (no visible slider)
+  wall petrel: 761 s (boot 428 s; slowest rows wgSpan 53 s, s1Z 29 s, seatH 27 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (419.2 s) ---
+== cub  boot spec 919d09ec57de69e1  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the sit turned under the crew)  (14.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  DIFFER 2  (noise 3)  release: whole (the crew moved in the drag)  (13.4 s)
+     @634 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     @635 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.19425:-1156.64002:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19438, ..@113: 8093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 # 211:1158:-289.20145:-1156.66876:858688:aCav,normal,position: # MeshStandardMaterial||991106|ff2412|1|false|2|true|true|false|0|true|0|
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:4007:16) < buildModel (app.js:4019:5) < setAircraft (app.js:10008:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5197:30) < Object.republish (_cage_ui.js:5214:3) < applyStand (app.js:19498:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  gearPos      (no visible slider)
+  gearRetFrac  (no visible slider)
+  gm1Ang       (no visible slider)
+  wall cub: 419 s (boot 315 s; slowest rows s1Z 15 s, seatH 13 s, wgSpan 11 s)
+  1 row(s) differ
+GATE INSTANTREL: FAIL (1 row(s) differ)
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+(exit code 1)
+=== FREIGHT ===
+- c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+2570 checks (cards measured)
+GATE FREIGHT: FAIL (1 of 2570)
+(exit code 1)
+
+──────── summary ────────
+CESSNAVREF PASS   642.0 s  [2 shards]
+MONOWHEEL PASS   254.2 s
+INSTANTREL FAIL   761.1 s  [3 shards]
+FREIGHT   FAIL   108.6 s
+total           1765.9 s
+wall            1895.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+# rc=1 end 2026-12-25T03:44:47Z; OOM kills during: 0

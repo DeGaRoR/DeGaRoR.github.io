@@ -4,3 +4,4 @@ L03 node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','
 L04 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
 L05 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
 L06 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,WETFX-PAGE,FRAMECOST
+L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
