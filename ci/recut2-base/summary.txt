@@ -1,4 +1,4 @@
-RUNNING recut2-base on WORKER-4: TOUR done, reruns next if any: PASS 15 / FAIL 15 / NO VERDICT 0 / not run yet 1
+RUNNING recut2-base on WORKER-4 (23:05Z): the 30 done (PASS 15 / FAIL 15); TOUR's run at --jobs=1 was CUT at its 3600 s timeout ('[spawn error] ETIMEDOUT after 3600000 ms', no GATE line); its one rerun alone, uncapped, started 23:04Z; DONE follows it
 
 gate | its own GATE line (log)
 TAXICLEAR            GATE TAXICLEAR: FAIL (13)  (4 shards: GATE TAXICLEAR: FAIL (13), GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS)   [gates30.log]
