@@ -1,10 +1,10 @@
 reds-fullph-2b (WORKER-8): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built by line 1, never committed), list fullph/reds-fullph-2b.txt @ 28680d132 (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 2 of 13; updated 2026-12-25T02:37Z)
+STATUS: RUNNING (lines done: 3 of 13; updated 2026-12-25T02:38Z)
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES (plane_shot.js / page_rig.js / own Chrome).
 
 line 1: exit 0 | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
-line 3: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWM
+line 3: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
 line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
 line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
@@ -17,5 +17,19 @@ line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbos
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 Per gate (its own GATE line; FAIL rows word for word under it):
+  GATE TECH: PASS
+  GATE STORY: PASS
+  GATE PLOTQUERY: PASS
+  GATE GEO: PASS
+  GATE DEPOSITCOST: PASS
+  GATE SETTLE: PASS
+  GATE BLDLIGHT: PASS
+  GATE WINGSMITH: PASS
+  GATE WATER: PASS
+  GATE CLOCK: PASS
+  GATE CGBAND: PASS
+  GATE LEAVES: PASS
+  GATE SNOWMUDFX: PASS
+  GATE ANIMOTION: PASS
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+counts so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
