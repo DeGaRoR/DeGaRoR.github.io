@@ -1,2 +1,7 @@
-RUNNING slownote-1 (restarted 2026-12-25T20:23:53Z UTC). The first try, a plain core run at --jobs=2, was stopped after 11 min: a gate's Chromium (6 GB) was killed for lack of memory beside FLYTANK (6 GB).
-Now: the core tier WITHOUT the 20 core gates that reach a browser launcher (static scan; list in RESULT.txt), as GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --only=<461 ids>; any gate killed for memory is run again alone at --jobs=1.
+slownote-1 PROGRESS 2026-12-25T21:16:37Z UTC (not a verdict): branch side, 8/512 jobs done · running ROUNDTRIP 1672 s, RADIALDIV 271 s
+- the first try (plain core, --jobs=2) was stopped after 11 min: a gate's Chromium (6 GB) was killed for memory beside FLYTANK (6 GB).
+- now: core tier minus the 20 browser gates (static scan), GATES_CORE=1 --only=<461 ids> --jobs=2. One more memory kill so far: a 7 GB node gate beside FLYTANK (7.2 GB); every gate killed for memory is run again alone at --jobs=1 after the side.
+- a gate still tried to reach redirector.gvt1.com (refused by the proxy; Chromium's updater host).
+- pace: longest gates first; expect several hours per side. stepprof-3 and stepprof-4 are queued behind it.
+
+GATE lines so far:
