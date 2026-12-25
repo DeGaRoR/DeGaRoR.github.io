@@ -168,7 +168,9 @@ console.log('BETA the beta boot (?beta=1)');
     const fleet = P.fleet || [];
     ok(fleet.map(t => t.key).join() === want.map(n => 'list:' + n).join(),
       'BETA: the Fleet displays the authored order', P.fleetErr || fleet.map(t => t.key).join());
-    ok(fleet.some(t => t.key === 'list:111' && t.cls === 'wip'), 'BETA: Risen is displayed as work in progress');
+    // REGROUP (the user 24 Dec: "reclassify them into Real ... and Fantasy ... We'll drop the WIP series"): the Fleet groups a
+    // player's plane by its cls, and the user classed Risen Real (row 111, its reference still to add) - shown with the Real planes
+    ok(fleet.some(t => t.key === 'list:111' && t.cls === 'real'), 'BETA: Risen is displayed with the Real planes, its class (REGROUP: no WIP group)');
     ok(JSON.stringify(P.fileBoats) === JSON.stringify(BOATS) && (P.list || []).length > 0 && fleet.length > 0 && P.boats && !P.boats.length && !P.list.some(isBoat) &&
        !fleet.some(t => t.cls === 'boatlab' || isBoat(+String(t.key).replace('list:', ''))),
        'BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)', 'file ' + JSON.stringify(P.fileBoats) + ', list ' + JSON.stringify(P.boats) + ', Fleet ' + fleet.filter(t => t.cls === 'boatlab').length);

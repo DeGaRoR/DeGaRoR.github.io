@@ -12758,7 +12758,10 @@
      "engine": "P&W PT6A-20",
      "propD": 2.38,
      "propBlades": 3,
-     "landing": "50 % flap (more will not trim)"
+     "landing": "50 % flap (more will not trim)",
+     "Vmax": 83.294,
+     "rangeKm": 1532,
+     "cost": 848026
     },
     "sea": false,
     "heroProp": "disc",
@@ -13006,7 +13009,8 @@
       12.038
      ],
      "v": 1
-    }
+    },
+    "price": 975200
    },
    "pics": {
     "hero": "list_128/hero.webp",
