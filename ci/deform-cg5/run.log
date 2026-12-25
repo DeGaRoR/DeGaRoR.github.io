@@ -1,3 +1,8 @@
 HEADCHECK git rev-parse HEAD = 36311b376ea9b752b96cd889a21940aaf052ad1e = the job's ref 36311b376ea9b752b96cd889a21940aaf052ad1e
 MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:44:29Z)
 === CMD 2026-12-25T11:44:29Z: W=$PWD; O=$W/ci/deform-cg5; mkdir -p $O; echo "RUNNING deform-cg5 (started $(date -u +%T)): 36311b376 (claude/scratch-deform-camel), bash ci_tools/deform-cg5/run.sh (read first: build, _size_cg_probe.js, cg5.js)" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W deform-cg5 RUNNING; echo "LINE 1/1 start $(date -u +%T): bash ci_tools/deform-cg5/run.sh"; git merge-base --is-ancestor 36311b376ea9b752b96cd889a21940aaf052ad1e HEAD && [ -z "$(git diff --name-only 36311b376ea9b752b96cd889a21940aaf052ad1e HEAD -- . ':(exclude)ci')" ] && echo "HEAD checked (the ref + only my own ci/ commits)" || { echo WRONG HEAD; exit 9; }; K0=$(dmesg | grep -c 'Killed process'); bash ci_tools/deform-cg5/run.sh; e=$?; echo "run.sh exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; cp $O/summary.txt $O/run_summary.txt
+pushed (RUNNING): e833708a70
+LINE 1/1 start 11:44:34: bash ci_tools/deform-cg5/run.sh
+HEAD checked (the ref + only my own ci/ commits)
+run.sh exit 0 | memory kills 0
+=== CMD exit=0 2026-12-25T11:59:29Z

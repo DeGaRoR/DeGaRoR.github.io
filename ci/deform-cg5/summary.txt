@@ -1,1 +1,49 @@
-RUNNING deform-cg5 (started 11:44:29): 36311b376 (claude/scratch-deform-camel), bash ci_tools/deform-cg5/run.sh (read first: build, _size_cg_probe.js, cg5.js)
+DONE deform-cg5
+cgprobe rc 0
+cg5 rc 0
+cessna172r_2026-11-08                  margin 21.3 -> 20.1 | worst 14.4 -> 13.3 (full cabin · reserves) | aft 40.5 -> 41.6 % MAC (full cabin · reserves) | added 6.81 kg at 2.903 m from the empty CG | own path worst 14.3 applied | worse by 1.1 % 
+pc6_drafting_2026-11-11                margin 11.4 -> 9.0 | worst 0.7 -> -1.4 (full cabin · reserves) | aft 50.5 -> 52.5 % MAC (full cabin · reserves) | added 19.71 kg at 3.987 m from the empty CG | own path worst 0.6 applied | BELOW ZERO worse by 2.0 % 
+beaver_2026-12-04                      margin 26.7 -> 23.4 | worst 20.3 -> 17.8 (full cabin · reserves) | aft 38.3 -> 40.8 % MAC (full cabin · reserves) | added 14.74 kg at 4.818 m from the empty CG | own path worst 20.3 applied | worse by 2.5 % 
+chinook_modified_2026-12-04            margin 8.3 -> 7.5 | worst 2.7 -> 1.5 (solo · reserves) | aft 42.5 -> 43.4 % MAC (full cabin · reserves) | added 3.67 kg at 1.077 m from the empty CG | own path worst 2.6 applied | worse by 1.2 % 
+garage_touring_prototype_2026-12-04    margin 36.6 -> 32.4 | worst 24.6 -> 21.7 (full cabin · reserves) | aft 29.0 -> 31.9 % MAC (full cabin · reserves) | added 9.82 kg at 3.621 m from the empty CG | own path worst 24.5 applied | worse by 2.9 % 
+pipistrel_starter_2026-12-04           margin -0.5 -> -0.6 | worst -0.5 -> -0.6 (solo · full fuel) | aft 44.6 -> 44.7 % MAC (solo · full fuel) | added 0.16 kg at 2.346 m from the empty CG | own path worst -0.5 applied | BELOW ZERO 
+spitfire_wip_2026-12-04                margin 9.6 -> 8.5 | worst 9.6 -> 8.4 (solo · reserves) | aft 29.0 -> 30.2 % MAC (solo · reserves) | added 33.07 kg at 1.838 m from the empty CG | own path worst 9.5 applied | worse by 1.2 % 
+
+deform-cg5 (Deform): claude/scratch-deform-camel 36311b376, bash ci_tools/deform-cg5/run.sh as written (built here, never committed). Files: cg5.txt, cg5.json, pc6_members.json, cgprobe.txt, cgprobe.json, table.txt, build.txt.
+HEADCHECK git rev-parse HEAD = 36311b376ea9b752b96cd889a21940aaf052ad1e = the job's ref 36311b376ea9b752b96cd889a21940aaf052ad1e
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:44:29Z)
+LINE 1/1 start 11:44:34: bash ci_tools/deform-cg5/run.sh
+HEAD checked (the ref + only my own ci/ commits)
+run.sh exit 0 | memory kills 0
+
+# cg5.txt, last 30 lines:
+  m384 HR-HR            tail      r 2.56 (unsized 2.56 by elevUpDuL) Ft 5.1 / Fc 13.1 kN +0.085 kg at 5.19
+  m417 VR-S6TL          fittings  r 2.21 (unsized 2.21 by rudRA) Ft 8 / Fc 11.4 kN +0.092 kg at 4.66
+  m418 VR-S6TR          fittings  r 2.21 (unsized 2.21 by rudRA) Ft 8 / Fc 11.4 kN +0.092 kg at 4.66
+  m316 HF-HR            tail      r 2.02 (unsized 2.02 by elevUpDuL) Ft 11.1 / Fc 10.4 kN +0.083 kg at 4.91
+  m386 HF-HR            tail      r 2.02 (unsized 2.02 by elevUpDuL) Ft 11.1 / Fc 10.4 kN +0.083 kg at 4.91
+  m305 HR-HR            tail      r 2.27 (unsized 2.27 by elevUpDuL) Ft 3.2 / Fc 11.7 kN +0.069 kg at 5.19
+  m375 HR-HR            tail      r 2.27 (unsized 2.27 by elevUpDuL) Ft 3.2 / Fc 11.7 kN +0.069 kg at 5.19
+  m319 HB-HF            tail      r 2.16 (unsized 1.68 by elevUpD) Ft 7.2 / Fc 8.6 kN +0.074 kg at 4.78
+  m389 HB-HF            tail      r 2.16 (unsized 1.68 by elevUpD) Ft 7.2 / Fc 8.6 kN +0.074 kg at 4.78
+  m329 HR-HB            tail      r 2.1 (unsized 1.97 by elevUpDuL) Ft 7.1 / Fc 10.1 kN +0.07 kg at 5.05
+  m399 HR-HB            tail      r 2.1 (unsized 1.97 by elevUpDuL) Ft 7.1 / Fc 10.1 kN +0.07 kg at 5.05
+  m454 VX-VF            tail      r 2.38 (unsized null by (grown by a neighbour or its mirror)) Ft 4.5 / Fc 4.4 kN +0.087 kg at 4
+  m458 VX-VF            tail      r 2.38 (unsized null by (grown by a neighbour or its mirror)) Ft 4.5 / Fc 4.4 kN +0.087 kg at 4
+  m413 VF-S6TL          fittings  r 1.57 (unsized 1.57 by rudRA) Ft 7.1 / Fc 8.1 kN +0.077 kg at 4.39
+  m414 VF-S6TR          fittings  r 1.57 (unsized 1.57 by rudRA) Ft 7.1 / Fc 8.1 kN +0.077 kg at 4.39
+  m303 HB-HR            tail      r 1.92 (unsized 1.92 by elevDownD) Ft 5 / Fc 9.9 kN +0.059 kg at 5.05
+PC-6 map, the largest factors first:
+  m420 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m424 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m410 HB-HB            tail      r 8 (unsized 5.87 by elevUpD) Ft 20.7 / Fc 30.2 kN +0.195 kg at 4.91
+  m421 VX-S6TL          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m426 VX-S6TR          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m299 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m369 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m408 HF-HF            tail      r 6.2 (unsized 5.32 by elevUpD) Ft 37.2 / Fc 7.7 kN +0.145 kg at 4.64
+  m301 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m371 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m409 HR-HR            tail      r 6.15 (unsized 4.23 by elevDownD) Ft 10.8 / Fc 21.7 kN +0.143 kg at 5.19
+  m337 HTL-S6BL         fittings  r 6.14 (unsized 6.14 by elevUpDuL) Ft 23.7 / Fc 31.5 kN +1.162 kg at 4.99
+PC-6 map by the case that sized it: elevUpDuL 48 members 5.02 kg | elevUpD 18 members 2.49 kg | elevDownD 19 members 2.43 kg | flownRud 2 members 2.03 kg | elevDownDuR 18 members 1.97 kg | drop 4 members 1.94 kg | rudRA 6 members 1.78 kg | bench 6 members 1.49

@@ -1,0 +1,103 @@
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (acfbe0b5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2bce494f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (a8a031fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cee71ad2, v5): flown UNSIZED
+cub_2026-09-20_corrected               margin 17.1 -> 17.0 % (green -> green) | worst corner 2.9 -> 2.9 % (orange -> orange, full cabin · reserves) | aft corner 37.6 -> 37.6 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (6bdeb51a, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (d71d6e04, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (39e6c170, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (3486409f, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (342a83db, v5): flown UNSIZED
+jodel_2026-09-20_corrected             margin 5.6 -> 5.5 % (green -> green) | worst corner 3.3 -> 3.3 % (orange -> orange, solo · reserves) | aft corner 27.8 -> 27.8 % MAC (solo · reserves) | aft limit - 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+cessna172r_2026-11-08                  margin 21.3 -> 20.1 % (green -> green) | worst corner 14.4 -> 14.3 % (green -> green, full cabin · reserves) | aft corner 40.5 -> 40.5 % MAC (full cabin · reserves) | aft limit 36.4 % MAC | !! PAST its aft limit already (36.4 % MAC): 40.5 -> 40.5
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (27aff68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2aa99b68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (94ebefae, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2c51526a, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2a238788, v5): flown UNSIZED
+dc3_2026-10                            margin 12.4 -> 11.7 % (green -> green) | worst corner 4.7 -> 4.7 % (orange -> orange, full cabin · reserves) | aft corner 62.1 -> 62.1 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dc58a7c, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (3bd15dec, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (e38354b0, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dbdc9fd, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1892ff91, v5): flown UNSIZED
+stearman_2026-10                       margin 3.5 -> 2.7 % (orange -> orange) | worst corner 1.8 -> 1.8 % (orange -> orange, full cabin · reserves) | aft corner 32.6 -> 32.6 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (4126c070, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (b76dd90a, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7a3bfdd4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7d2cfa2f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (85644a71, v5): flown UNSIZED
+tigermoth_2026-10                      margin 3.4 -> 3.4 % (orange -> orange) | worst corner 0.5 -> 0.5 % (orange -> orange, solo · reserves) | aft corner 33.4 -> 33.4 % MAC (solo · reserves) | aft limit - 
+SIZING STALE: the card's map (of 65b2b917, v5) is not this build (ef0cd91d, v5): flown UNSIZED
+archaeopteryx_2026-11-10               margin 21.4 -> 21.6 % (green -> green) | worst corner 21.4 -> 21.3 % (green -> green, solo · full fuel) | aft corner 49.0 -> 49.0 % MAC (solo · full fuel) | aft limit - 
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED
+pc6_drafting_2026-11-11                margin 11.4 -> 9.0 % (green -> green) | worst corner 0.7 -> 0.6 % (orange -> orange, full cabin · reserves) | aft corner 50.5 -> 50.5 % MAC (full cabin · reserves) | aft limit 38 % MAC | !! PAST its aft limit already (38 % MAC): 50.5 -> 50.5
+SIZING STALE: the card's map (of 46085261, v5) is not this build (48200828, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (2cc8b8e0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (465658, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (afdfa74b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (6a6a8273, v5): flown UNSIZED
+beaver_2026-12-04                      margin 26.7 -> 23.4 % (green -> green) | worst corner 20.3 -> 20.3 % (green -> green, full cabin · reserves) | aft corner 38.3 -> 38.3 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (f18f47fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (5461eee9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (c74a589d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (ff3bdfda, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (2f6bff2a, v5): flown UNSIZED
+chinook_modified_2026-12-04            margin 8.3 -> 7.5 % (green -> green) | worst corner 2.7 -> 2.6 % (orange -> orange, solo · reserves) | aft corner 42.5 -> 42.5 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (cba99cc2, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (64f35bae, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (e0250232, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (8a1d69ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (42eb7373, v5): flown UNSIZED
+chinook_stol_2026-12-04                margin 22.7 -> 21.8 % (green -> green) | worst corner 19.3 -> 19.3 % (green -> green, solo · reserves) | aft corner 33.6 -> 33.6 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (3cad3cdc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ab9c18fe, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ae092ae, v5): flown UNSIZED
+christen_eagle_2026-12-04              margin 4.9 -> 4.7 % (orange -> orange) | worst corner 1.5 -> 1.4 % (orange -> orange, solo · reserves) | aft corner 26.3 -> 26.4 % MAC (solo · reserves) | aft limit - 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (fcecbe67, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (88bc6c83, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (ac84ec2d, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (31a5c1b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (614ba572, v5): flown UNSIZED
+garage_touring_prototype_2026-12-04    margin 36.6 -> 32.4 % (green -> green) | worst corner 24.6 -> 24.5 % (green -> green, full cabin · reserves) | aft corner 29.0 -> 29.1 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (7305950c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (aaf83a16, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (cfe9a8a4, v5): flown UNSIZED
+lazair_2026-12-04                      margin 13.4 -> 13.2 % (green -> green) | worst corner 13.4 -> 13.4 % (green -> green, solo · full fuel) | aft corner 41.6 -> 41.6 % MAC (solo · full fuel) | aft limit - 
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (dae362fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (d9c0ba0e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (4922ba4c, v5): flown UNSIZED
+minimax_2026-12-04                     margin 13.0 -> 13.0 % (green -> green) | worst corner 10.4 -> 10.4 % (green -> green, solo · reserves) | aft corner 30.5 -> 30.5 % MAC (solo · reserves) | aft limit - 
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (13ce01a4, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (59f4c718, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (6fa3fc0, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (fe01bbb, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (bc3f2ab, v5): flown UNSIZED
+pa28_cherokee_2026-12-04               margin 16.7 -> 16.2 % (green -> green) | worst corner 7.1 -> 7.1 % (green -> green, full cabin · reserves) | aft corner 49.1 -> 49.1 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (8f64db9d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (31ccbf06, v5): flown UNSIZED
+pipistrel_starter_2026-12-04           margin -0.5 -> -0.6 % (red -> red) | worst corner -0.5 -> -0.5 % (red -> red, solo · full fuel) | aft corner 44.6 -> 44.6 % MAC (solo · full fuel) | aft limit - 
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (777d9aa8, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (214f8dae, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (a8f768ea, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (489bffdf, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (485fe8af, v5): flown UNSIZED
+risen_2026-12-04                       margin 24.0 -> 24.1 % (green -> green) | worst corner 12.5 -> 12.5 % (green -> green, solo · reserves) | aft corner 47.7 -> 47.8 % MAC (full cabin · reserves) | aft limit - 
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (5c788bc8, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (f83b2ffc, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (3c07207c, v5): flown UNSIZED
+spitfire_wip_2026-12-04                margin 9.6 -> 8.5 % (green -> green) | worst corner 9.6 -> 9.5 % (green -> green, solo · reserves) | aft corner 29.0 -> 29.1 % MAC (solo · reserves) | aft limit - 
+SIZING STALE: the card's map (of 9c4dc6b2, v5) is not this build (3470ff5e, v5): flown UNSIZED
+ls4_2026-11                            margin 32.7 -> 32.2 % (green -> green) | worst corner 32.7 -> 32.7 % (green -> green, solo · full fuel) | aft corner 28.0 -> 28.1 % MAC (solo · full fuel) | aft limit - 
+camel_2026-10                          margin 2.1 -> 2.1 % (orange -> orange) | worst corner 0.4 -> 0.4 % (orange -> orange, solo · reserves) | aft corner 30.3 -> 30.3 % MAC (solo · reserves) | aft limit - | !! SIZING NOT APPLIED
+NAMED: cessna172r_2026-11-08 (PAST its aft limit already (36.4 % MAC): 40.5 -> 40.5) | pc6_drafting_2026-11-11 (PAST its aft limit already (38 % MAC): 50.5 -> 50.5) | camel_2026-10 (SIZING NOT APPLIED)

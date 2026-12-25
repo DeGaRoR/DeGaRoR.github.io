@@ -1,0 +1,442 @@
+[
+ {
+  "card": "cub_2026-09-20_corrected",
+  "applied_own_path": true,
+  "own_worst": "2.9",
+  "sm": [
+   "17.1",
+   "17.0"
+  ],
+  "worst": [
+   "2.9",
+   "2.8"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "37.6",
+   "37.7"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 0.8,
+  "addedX_minus_cg": 1.069,
+  "flag": ""
+ },
+ {
+  "card": "jodel_2026-09-20_corrected",
+  "applied_own_path": true,
+  "own_worst": "3.3",
+  "sm": [
+   "5.6",
+   "5.5"
+  ],
+  "worst": [
+   "3.3",
+   "3.2"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "27.8",
+   "27.9"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 0.15,
+  "addedX_minus_cg": 3.053,
+  "flag": ""
+ },
+ {
+  "card": "cessna172r_2026-11-08",
+  "applied_own_path": true,
+  "own_worst": "14.3",
+  "sm": [
+   "21.3",
+   "20.1"
+  ],
+  "worst": [
+   "14.4",
+   "13.3"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "40.5",
+   "41.6"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 6.81,
+  "addedX_minus_cg": 2.903,
+  "flag": "worse by 1.1 % "
+ },
+ {
+  "card": "dc3_2026-10",
+  "applied_own_path": true,
+  "own_worst": "4.7",
+  "sm": [
+   "12.4",
+   "11.7"
+  ],
+  "worst": [
+   "4.7",
+   "4.0"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "62.1",
+   "62.8"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 41.31,
+  "addedX_minus_cg": 7.031,
+  "flag": ""
+ },
+ {
+  "card": "stearman_2026-10",
+  "applied_own_path": true,
+  "own_worst": "1.8",
+  "sm": [
+   "3.5",
+   "2.7"
+  ],
+  "worst": [
+   "1.8",
+   "0.9"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "32.6",
+   "33.5"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 6.66,
+  "addedX_minus_cg": 2.406,
+  "flag": ""
+ },
+ {
+  "card": "tigermoth_2026-10",
+  "applied_own_path": true,
+  "own_worst": "0.5",
+  "sm": [
+   "3.4",
+   "3.4"
+  ],
+  "worst": [
+   "0.5",
+   "0.5"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "33.4",
+   "33.4"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 0.32,
+  "addedX_minus_cg": 0.327,
+  "flag": ""
+ },
+ {
+  "card": "archaeopteryx_2026-11-10",
+  "applied_own_path": true,
+  "own_worst": "21.3",
+  "sm": [
+   "21.4",
+   "21.6"
+  ],
+  "worst": [
+   "21.4",
+   "21.6"
+  ],
+  "worstAt": "solo · full fuel",
+  "aft": [
+   "49.0",
+   "48.7"
+  ],
+  "aftAt": "solo · full fuel",
+  "added": 1.71,
+  "addedX_minus_cg": -0.29,
+  "flag": ""
+ },
+ {
+  "card": "pc6_drafting_2026-11-11",
+  "applied_own_path": true,
+  "own_worst": "0.6",
+  "sm": [
+   "11.4",
+   "9.0"
+  ],
+  "worst": [
+   "0.7",
+   "-1.4"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "50.5",
+   "52.5"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 19.71,
+  "addedX_minus_cg": 3.987,
+  "flag": "BELOW ZERO worse by 2.0 % "
+ },
+ {
+  "card": "beaver_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "20.3",
+  "sm": [
+   "26.7",
+   "23.4"
+  ],
+  "worst": [
+   "20.3",
+   "17.8"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "38.3",
+   "40.8"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 14.74,
+  "addedX_minus_cg": 4.818,
+  "flag": "worse by 2.5 % "
+ },
+ {
+  "card": "chinook_modified_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "2.6",
+  "sm": [
+   "8.3",
+   "7.5"
+  ],
+  "worst": [
+   "2.7",
+   "1.5"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "42.5",
+   "43.4"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 3.67,
+  "addedX_minus_cg": 1.077,
+  "flag": "worse by 1.2 % "
+ },
+ {
+  "card": "chinook_stol_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "19.3",
+  "sm": [
+   "22.7",
+   "21.8"
+  ],
+  "worst": [
+   "19.3",
+   "18.4"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "33.6",
+   "34.4"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 1.15,
+  "addedX_minus_cg": 2.774,
+  "flag": ""
+ },
+ {
+  "card": "christen_eagle_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "1.4",
+  "sm": [
+   "4.9",
+   "4.7"
+  ],
+  "worst": [
+   "1.5",
+   "1.3"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "26.3",
+   "26.5"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 1.42,
+  "addedX_minus_cg": 0.804,
+  "flag": ""
+ },
+ {
+  "card": "garage_touring_prototype_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "24.5",
+  "sm": [
+   "36.6",
+   "32.4"
+  ],
+  "worst": [
+   "24.6",
+   "21.7"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "29.0",
+   "31.9"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 9.82,
+  "addedX_minus_cg": 3.621,
+  "flag": "worse by 2.9 % "
+ },
+ {
+  "card": "lazair_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "13.4",
+  "sm": [
+   "13.4",
+   "13.2"
+  ],
+  "worst": [
+   "13.4",
+   "13.2"
+  ],
+  "worstAt": "solo · full fuel",
+  "aft": [
+   "41.6",
+   "41.8"
+  ],
+  "aftAt": "solo · full fuel",
+  "added": 0.8,
+  "addedX_minus_cg": 1.07,
+  "flag": ""
+ },
+ {
+  "card": "minimax_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "10.4",
+  "sm": [
+   "13.0",
+   "13.0"
+  ],
+  "worst": [
+   "10.4",
+   "10.4"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "30.5",
+   "30.5"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 0,
+  "addedX_minus_cg": -0.719,
+  "flag": ""
+ },
+ {
+  "card": "pa28_cherokee_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "7.1",
+  "sm": [
+   "16.7",
+   "16.2"
+  ],
+  "worst": [
+   "7.1",
+   "6.8"
+  ],
+  "worstAt": "full cabin · reserves",
+  "aft": [
+   "49.1",
+   "49.5"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 3.51,
+  "addedX_minus_cg": 1.863,
+  "flag": ""
+ },
+ {
+  "card": "pipistrel_starter_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "-0.5",
+  "sm": [
+   "-0.5",
+   "-0.6"
+  ],
+  "worst": [
+   "-0.5",
+   "-0.6"
+  ],
+  "worstAt": "solo · full fuel",
+  "aft": [
+   "44.6",
+   "44.7"
+  ],
+  "aftAt": "solo · full fuel",
+  "added": 0.16,
+  "addedX_minus_cg": 2.346,
+  "flag": "BELOW ZERO "
+ },
+ {
+  "card": "risen_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "12.5",
+  "sm": [
+   "24.0",
+   "24.1"
+  ],
+  "worst": [
+   "12.5",
+   "12.6"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "47.7",
+   "47.7"
+  ],
+  "aftAt": "full cabin · reserves",
+  "added": 0.28,
+  "addedX_minus_cg": 0.093,
+  "flag": ""
+ },
+ {
+  "card": "spitfire_wip_2026-12-04",
+  "applied_own_path": true,
+  "own_worst": "9.5",
+  "sm": [
+   "9.6",
+   "8.5"
+  ],
+  "worst": [
+   "9.6",
+   "8.4"
+  ],
+  "worstAt": "solo · reserves",
+  "aft": [
+   "29.0",
+   "30.2"
+  ],
+  "aftAt": "solo · reserves",
+  "added": 33.07,
+  "addedX_minus_cg": 1.838,
+  "flag": "worse by 1.2 % "
+ },
+ {
+  "card": "ls4_2026-11",
+  "applied_own_path": true,
+  "own_worst": "32.7",
+  "sm": [
+   "32.7",
+   "32.2"
+  ],
+  "worst": [
+   "32.7",
+   "32.2"
+  ],
+  "worstAt": "solo · full fuel",
+  "aft": [
+   "28.0",
+   "28.5"
+  ],
+  "aftAt": "solo · full fuel",
+  "added": 2.63,
+  "addedX_minus_cg": 0.732,
+  "flag": ""
+ }
+]

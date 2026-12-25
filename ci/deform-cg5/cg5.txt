@@ -1,0 +1,179 @@
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (acfbe0b5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2bce494f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (a8a031fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cee71ad2, v5): flown UNSIZED
+cub_2026-09-20_corrected               margin 17.1 -> 17.0 | worst 2.9 -> 2.8 (full cabin · reserves) | aft 37.6 -> 37.7 % MAC (full cabin · reserves) | added 0.8 kg at 1.069 m from the empty CG | own path worst 2.9 applied | 
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (6bdeb51a, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (d71d6e04, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (39e6c170, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (3486409f, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (342a83db, v5): flown UNSIZED
+jodel_2026-09-20_corrected             margin 5.6 -> 5.5 | worst 3.3 -> 3.2 (solo · reserves) | aft 27.8 -> 27.9 % MAC (solo · reserves) | added 0.15 kg at 3.053 m from the empty CG | own path worst 3.3 applied | 
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+cessna172r_2026-11-08                  margin 21.3 -> 20.1 | worst 14.4 -> 13.3 (full cabin · reserves) | aft 40.5 -> 41.6 % MAC (full cabin · reserves) | added 6.81 kg at 2.903 m from the empty CG | own path worst 14.3 applied | worse by 1.1 % 
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (27aff68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2aa99b68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (94ebefae, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2c51526a, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2a238788, v5): flown UNSIZED
+dc3_2026-10                            margin 12.4 -> 11.7 | worst 4.7 -> 4.0 (full cabin · reserves) | aft 62.1 -> 62.8 % MAC (full cabin · reserves) | added 41.31 kg at 7.031 m from the empty CG | own path worst 4.7 applied | 
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dc58a7c, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (3bd15dec, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (e38354b0, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dbdc9fd, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1892ff91, v5): flown UNSIZED
+stearman_2026-10                       margin 3.5 -> 2.7 | worst 1.8 -> 0.9 (full cabin · reserves) | aft 32.6 -> 33.5 % MAC (full cabin · reserves) | added 6.66 kg at 2.406 m from the empty CG | own path worst 1.8 applied | 
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (4126c070, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (b76dd90a, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7a3bfdd4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7d2cfa2f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (85644a71, v5): flown UNSIZED
+tigermoth_2026-10                      margin 3.4 -> 3.4 | worst 0.5 -> 0.5 (solo · reserves) | aft 33.4 -> 33.4 % MAC (solo · reserves) | added 0.32 kg at 0.327 m from the empty CG | own path worst 0.5 applied | 
+SIZING STALE: the card's map (of 65b2b917, v5) is not this build (ef0cd91d, v5): flown UNSIZED
+archaeopteryx_2026-11-10               margin 21.4 -> 21.6 | worst 21.4 -> 21.6 (solo · full fuel) | aft 49.0 -> 48.7 % MAC (solo · full fuel) | added 1.71 kg at -0.29 m from the empty CG | own path worst 21.3 applied | 
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED
+pc6_drafting_2026-11-11                margin 11.4 -> 9.0 | worst 0.7 -> -1.4 (full cabin · reserves) | aft 50.5 -> 52.5 % MAC (full cabin · reserves) | added 19.71 kg at 3.987 m from the empty CG | own path worst 0.6 applied | BELOW ZERO worse by 2.0 % 
+SIZING STALE: the card's map (of 46085261, v5) is not this build (48200828, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (2cc8b8e0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (465658, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (afdfa74b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (6a6a8273, v5): flown UNSIZED
+beaver_2026-12-04                      margin 26.7 -> 23.4 | worst 20.3 -> 17.8 (full cabin · reserves) | aft 38.3 -> 40.8 % MAC (full cabin · reserves) | added 14.74 kg at 4.818 m from the empty CG | own path worst 20.3 applied | worse by 2.5 % 
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (f18f47fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (5461eee9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (c74a589d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (ff3bdfda, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (2f6bff2a, v5): flown UNSIZED
+chinook_modified_2026-12-04            margin 8.3 -> 7.5 | worst 2.7 -> 1.5 (solo · reserves) | aft 42.5 -> 43.4 % MAC (full cabin · reserves) | added 3.67 kg at 1.077 m from the empty CG | own path worst 2.6 applied | worse by 1.2 % 
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (cba99cc2, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (64f35bae, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (e0250232, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (8a1d69ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (42eb7373, v5): flown UNSIZED
+chinook_stol_2026-12-04                margin 22.7 -> 21.8 | worst 19.3 -> 18.4 (solo · reserves) | aft 33.6 -> 34.4 % MAC (solo · reserves) | added 1.15 kg at 2.774 m from the empty CG | own path worst 19.3 applied | 
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (3cad3cdc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ab9c18fe, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ae092ae, v5): flown UNSIZED
+christen_eagle_2026-12-04              margin 4.9 -> 4.7 | worst 1.5 -> 1.3 (solo · reserves) | aft 26.3 -> 26.5 % MAC (solo · reserves) | added 1.42 kg at 0.804 m from the empty CG | own path worst 1.4 applied | 
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (fcecbe67, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (88bc6c83, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (ac84ec2d, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (31a5c1b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (614ba572, v5): flown UNSIZED
+garage_touring_prototype_2026-12-04    margin 36.6 -> 32.4 | worst 24.6 -> 21.7 (full cabin · reserves) | aft 29.0 -> 31.9 % MAC (full cabin · reserves) | added 9.82 kg at 3.621 m from the empty CG | own path worst 24.5 applied | worse by 2.9 % 
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (7305950c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (aaf83a16, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (cfe9a8a4, v5): flown UNSIZED
+lazair_2026-12-04                      margin 13.4 -> 13.2 | worst 13.4 -> 13.2 (solo · full fuel) | aft 41.6 -> 41.8 % MAC (solo · full fuel) | added 0.8 kg at 1.07 m from the empty CG | own path worst 13.4 applied | 
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (dae362fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (d9c0ba0e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (4922ba4c, v5): flown UNSIZED
+minimax_2026-12-04                     margin 13.0 -> 13.0 | worst 10.4 -> 10.4 (solo · reserves) | aft 30.5 -> 30.5 % MAC (solo · reserves) | added 0 kg at -0.719 m from the empty CG | own path worst 10.4 applied | 
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (13ce01a4, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (59f4c718, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (6fa3fc0, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (fe01bbb, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (bc3f2ab, v5): flown UNSIZED
+pa28_cherokee_2026-12-04               margin 16.7 -> 16.2 | worst 7.1 -> 6.8 (full cabin · reserves) | aft 49.1 -> 49.5 % MAC (full cabin · reserves) | added 3.51 kg at 1.863 m from the empty CG | own path worst 7.1 applied | 
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (8f64db9d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (31ccbf06, v5): flown UNSIZED
+pipistrel_starter_2026-12-04           margin -0.5 -> -0.6 | worst -0.5 -> -0.6 (solo · full fuel) | aft 44.6 -> 44.7 % MAC (solo · full fuel) | added 0.16 kg at 2.346 m from the empty CG | own path worst -0.5 applied | BELOW ZERO 
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (777d9aa8, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (214f8dae, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (a8f768ea, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (489bffdf, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (485fe8af, v5): flown UNSIZED
+risen_2026-12-04                       margin 24.0 -> 24.1 | worst 12.5 -> 12.6 (solo · reserves) | aft 47.7 -> 47.7 % MAC (full cabin · reserves) | added 0.28 kg at 0.093 m from the empty CG | own path worst 12.5 applied | 
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (5c788bc8, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (f83b2ffc, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (3c07207c, v5): flown UNSIZED
+spitfire_wip_2026-12-04                margin 9.6 -> 8.5 | worst 9.6 -> 8.4 (solo · reserves) | aft 29.0 -> 30.2 % MAC (solo · reserves) | added 33.07 kg at 1.838 m from the empty CG | own path worst 9.5 applied | worse by 1.2 % 
+SIZING STALE: the card's map (of 9c4dc6b2, v5) is not this build (3470ff5e, v5): flown UNSIZED
+ls4_2026-11                            margin 32.7 -> 32.2 | worst 32.7 -> 32.2 (solo · full fuel) | aft 28.0 -> 28.5 % MAC (solo · full fuel) | added 2.63 kg at 0.732 m from the empty CG | own path worst 32.7 applied | 
+
+PC-6 certificate on this head: 0 of 517 members with Ft > 1000 kN (Seaplanes: 516 of 517 on brutus-3 61886294b)
+
+PC-6 map, by moment about the empty CG (x - cg, m; negative = aft if the frame's x runs forward):
+  m337 HTL-S6BL         fittings  r 6.14 (unsized 6.14 by elevUpDuL) Ft 23.7 / Fc 31.5 kN +1.162 kg at 4.99
+  m407 HTR-S6BR         fittings  r 6.14 (unsized 6.14 by elevUpDuL) Ft 23.7 / Fc 31.5 kN +1.162 kg at 4.99
+  m420 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m424 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m336 HTL-S6TL         fittings  r 4.71 (unsized 4.71 by elevDownDuR) Ft 24.1 / Fc 24.2 kN +0.808 kg at 4.99
+  m406 HTR-S6TR         fittings  r 4.71 (unsized 4.71 by elevDownDuR) Ft 24.1 / Fc 24.2 kN +0.808 kg at 4.99
+  m421 VX-S6TL          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m426 VX-S6TR          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m299 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m369 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m301 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m371 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m308 HR-HF            tail      r 3.46 (unsized 3.05 by elevDownD) Ft 11.8 / Fc 15.7 kN +0.201 kg at 4.91
+  m378 HR-HF            tail      r 3.46 (unsized 3.05 by elevDownD) Ft 11.8 / Fc 15.7 kN +0.201 kg at 4.91
+  m297 HB-HB            tail      r 4.67 (unsized 2.41 by elevUpDuL) Ft 11.6 / Fc 12.4 kN +0.2 kg at 4.91
+  m367 HB-HB            tail      r 4.67 (unsized 2.41 by elevUpDuL) Ft 11.6 / Fc 12.4 kN +0.2 kg at 4.91
+  m410 HB-HB            tail      r 8 (unsized 5.87 by elevUpD) Ft 20.7 / Fc 30.2 kN +0.195 kg at 4.91
+  m296 HR-HR            tail      r 4.14 (unsized 2.43 by elevDownD) Ft 7.4 / Fc 12.5 kN +0.171 kg at 5.19
+  m366 HR-HR            tail      r 4.14 (unsized 2.43 by elevDownD) Ft 7.4 / Fc 12.5 kN +0.171 kg at 5.19
+  m310 HB-HF            tail      r 3.63 (unsized 3.25 by elevUpD) Ft 14.8 / Fc 16.7 kN +0.168 kg at 4.78
+  m380 HB-HF            tail      r 3.63 (unsized 3.25 by elevUpD) Ft 14.8 / Fc 16.7 kN +0.168 kg at 4.78
+  m295 HF-HF            tail      r 4.17 (unsized 3.47 by elevUpD) Ft 24.3 / Fc 4.7 kN +0.173 kg at 4.64
+  m365 HF-HF            tail      r 4.17 (unsized 3.47 by elevUpD) Ft 24.3 / Fc 4.7 kN +0.173 kg at 4.64
+  m300 HF-HB            tail      r 3.54 (unsized 3.54 by elevUpD) Ft 24.8 / Fc 15.8 kN +0.162 kg at 4.78
+  m370 HF-HB            tail      r 3.54 (unsized 3.54 by elevUpD) Ft 24.8 / Fc 15.8 kN +0.162 kg at 4.78
+  m409 HR-HR            tail      r 6.15 (unsized 4.23 by elevDownD) Ft 10.8 / Fc 21.7 kN +0.143 kg at 5.19
+  m271 HF-S6BL          fittings  r 3.1 (unsized 3.1 by elevUpDuL) Ft 8.2 / Fc 15.9 kN +0.153 kg at 4.82
+  m341 HF-S6BR          fittings  r 3.1 (unsized 3.1 by elevUpDuL) Ft 8.2 / Fc 15.9 kN +0.153 kg at 4.82
+  m408 HF-HF            tail      r 6.2 (unsized 5.32 by elevUpD) Ft 37.2 / Fc 7.7 kN +0.145 kg at 4.64
+  m302 HR-HB            tail      r 2.88 (unsized 2.88 by elevUpD) Ft 5.6 / Fc 14.8 kN +0.12 kg at 5.05
+  m372 HR-HB            tail      r 2.88 (unsized 2.88 by elevUpD) Ft 5.6 / Fc 14.8 kN +0.12 kg at 5.05
+  m307 HF-HR            tail      r 2.46 (unsized 2.46 by elevUpDuL) Ft 15.5 / Fc 12.7 kN +0.12 kg at 4.91
+  m377 HF-HR            tail      r 2.46 (unsized 2.46 by elevUpDuL) Ft 15.5 / Fc 12.7 kN +0.12 kg at 4.91
+  m422 VX-S6TR          fittings  r 2.22 (unsized null by (grown by a neighbour or its mirror)) Ft 5 / Fc 4.6 kN +0.128 kg at 4.53
+  m425 VX-S6TL          fittings  r 2.22 (unsized null by (grown by a neighbour or its mirror)) Ft 5 / Fc 4.6 kN +0.128 kg at 4.53
+  m309 HF-HB            tail      r 2.68 (unsized 2.62 by elevUpDuL) Ft 18.3 / Fc 12.8 kN +0.107 kg at 4.78
+  m379 HF-HB            tail      r 2.68 (unsized 2.62 by elevUpDuL) Ft 18.3 / Fc 12.8 kN +0.107 kg at 4.78
+  m317 HR-HF            tail      r 2.22 (unsized 1.89 by elevDownD) Ft 8.1 / Fc 9.7 kN +0.1 kg at 4.91
+  m387 HR-HF            tail      r 2.22 (unsized 1.89 by elevDownD) Ft 8.1 / Fc 9.7 kN +0.1 kg at 4.91
+  m298 HF-HR            tail      r 2.22 (unsized 2.22 by elevDownD) Ft 15.5 / Fc 11.2 kN +0.099 kg at 4.91
+  m368 HF-HR            tail      r 2.22 (unsized 2.22 by elevDownD) Ft 15.5 / Fc 11.2 kN +0.099 kg at 4.91
+  m315 HB-HB            tail      r 2.79 (unsized 2.79 by elevUpDuL) Ft 19.5 / Fc 11.2 kN +0.098 kg at 4.91
+  m385 HB-HB            tail      r 2.79 (unsized 2.79 by elevUpDuL) Ft 19.5 / Fc 11.2 kN +0.098 kg at 4.91
+  m314 HR-HR            tail      r 2.56 (unsized 2.56 by elevUpDuL) Ft 5.1 / Fc 13.1 kN +0.085 kg at 5.19
+  m384 HR-HR            tail      r 2.56 (unsized 2.56 by elevUpDuL) Ft 5.1 / Fc 13.1 kN +0.085 kg at 5.19
+  m417 VR-S6TL          fittings  r 2.21 (unsized 2.21 by rudRA) Ft 8 / Fc 11.4 kN +0.092 kg at 4.66
+  m418 VR-S6TR          fittings  r 2.21 (unsized 2.21 by rudRA) Ft 8 / Fc 11.4 kN +0.092 kg at 4.66
+  m316 HF-HR            tail      r 2.02 (unsized 2.02 by elevUpDuL) Ft 11.1 / Fc 10.4 kN +0.083 kg at 4.91
+  m386 HF-HR            tail      r 2.02 (unsized 2.02 by elevUpDuL) Ft 11.1 / Fc 10.4 kN +0.083 kg at 4.91
+  m305 HR-HR            tail      r 2.27 (unsized 2.27 by elevUpDuL) Ft 3.2 / Fc 11.7 kN +0.069 kg at 5.19
+  m375 HR-HR            tail      r 2.27 (unsized 2.27 by elevUpDuL) Ft 3.2 / Fc 11.7 kN +0.069 kg at 5.19
+  m319 HB-HF            tail      r 2.16 (unsized 1.68 by elevUpD) Ft 7.2 / Fc 8.6 kN +0.074 kg at 4.78
+  m389 HB-HF            tail      r 2.16 (unsized 1.68 by elevUpD) Ft 7.2 / Fc 8.6 kN +0.074 kg at 4.78
+  m329 HR-HB            tail      r 2.1 (unsized 1.97 by elevUpDuL) Ft 7.1 / Fc 10.1 kN +0.07 kg at 5.05
+  m399 HR-HB            tail      r 2.1 (unsized 1.97 by elevUpDuL) Ft 7.1 / Fc 10.1 kN +0.07 kg at 5.05
+  m454 VX-VF            tail      r 2.38 (unsized null by (grown by a neighbour or its mirror)) Ft 4.5 / Fc 4.4 kN +0.087 kg at 4
+  m458 VX-VF            tail      r 2.38 (unsized null by (grown by a neighbour or its mirror)) Ft 4.5 / Fc 4.4 kN +0.087 kg at 4
+  m413 VF-S6TL          fittings  r 1.57 (unsized 1.57 by rudRA) Ft 7.1 / Fc 8.1 kN +0.077 kg at 4.39
+  m414 VF-S6TR          fittings  r 1.57 (unsized 1.57 by rudRA) Ft 7.1 / Fc 8.1 kN +0.077 kg at 4.39
+  m303 HB-HR            tail      r 1.92 (unsized 1.92 by elevDownD) Ft 5 / Fc 9.9 kN +0.059 kg at 5.05
+PC-6 map, the largest factors first:
+  m420 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m424 VX-TPB           fittings  r 8 (unsized 2.56 by flownRud) Ft 14.8 / Fc 13.2 kN +1.017 kg at 4.67
+  m410 HB-HB            tail      r 8 (unsized 5.87 by elevUpD) Ft 20.7 / Fc 30.2 kN +0.195 kg at 4.91
+  m421 VX-S6TL          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m426 VX-S6TR          fittings  r 7.76 (unsized 2.66 by rudRA) Ft 9.1 / Fc 13.7 kN +0.722 kg at 4.53
+  m299 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m369 HR-HF            tail      r 6.57 (unsized 5.75 by elevDownD) Ft 16.4 / Fc 29.6 kN +0.455 kg at 4.91
+  m408 HF-HF            tail      r 6.2 (unsized 5.32 by elevUpD) Ft 37.2 / Fc 7.7 kN +0.145 kg at 4.64
+  m301 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m371 HB-HF            tail      r 6.17 (unsized 4.48 by elevUpD) Ft 24.7 / Fc 23 kN +0.33 kg at 4.78
+  m409 HR-HR            tail      r 6.15 (unsized 4.23 by elevDownD) Ft 10.8 / Fc 21.7 kN +0.143 kg at 5.19
+  m337 HTL-S6BL         fittings  r 6.14 (unsized 6.14 by elevUpDuL) Ft 23.7 / Fc 31.5 kN +1.162 kg at 4.99
+PC-6 map by the case that sized it: elevUpDuL 48 members 5.02 kg | elevUpD 18 members 2.49 kg | elevDownD 19 members 2.43 kg | flownRud 2 members 2.03 kg | elevDownDuR 18 members 1.97 kg | drop 4 members 1.94 kg | rudRA 6 members 1.78 kg | bench 6 members 1.49 kg | (grown by a neighbour or its mirror) 6 members 0.46 kg | elevUpDuR 2 members 0.01 kg | impactNoseR 20 members 0.00 kg
