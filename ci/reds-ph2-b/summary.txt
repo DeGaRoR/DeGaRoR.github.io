@@ -1,4 +1,4 @@
-RUNNING reds-ph2-b: batch 2 of 14 since 2026-12-25T08:55:50Z
+RUNNING reds-ph2-b: batch 3 of 14 since 2026-12-25T08:55:57Z
 CERTGATES (not run yet)
 AUDIOENG (not run yet)
 ENGINEDIALS (not run yet)
