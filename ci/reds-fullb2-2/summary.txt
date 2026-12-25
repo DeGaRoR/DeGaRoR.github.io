@@ -101,7 +101,17 @@ line 14 (rc 0): INSTANT
   INSTANT            PASS: GATE INSTANT: PASS
 line 15 (rc 0): DMGUPLOAD
   DMGUPLOAD          PASS: GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS | GATE DMGUPLOAD: PASS
-line 16 NOT RUN YET: for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit 
+line 16 (rc 0) DERIVED, an aeroplane a process:
+  DERIVED list:2         PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:25        PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:61        PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:18        PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:38        PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:102       PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:108       PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:124       PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:47        PASS - GATE DERIVED: PASS (exit 0)
+  DERIVED list:113       PASS - GATE DERIVED: PASS (exit 0)
 line 17 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
 line 18 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
 line 19 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
@@ -130,4 +140,4 @@ FAIL rows, word for word (per gate):
 -- BOOTLIFT
     FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 77 / FAIL 6 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 87 / FAIL 6 / NO VERDICT 0
