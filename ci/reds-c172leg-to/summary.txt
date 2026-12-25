@@ -1,5 +1,5 @@
 reds-c172leg-to (WORKER-8, from * A0 REDS): torun.sh @ claude/reds-full-jobs 6f0f32c32 (replaces the LEG_RING 'plain nokeel' batch, which was NOT run); reuses /tmp/c172leg/t2 and nk, adds live 00457e2f3 and pf (t2 + liftground.patch); testing only, never committed.
-STATUS: TAKE-OFFS DONE, the pilotfix leg flying (updated 12:23Z)
+STATUS: DONE
 out dir given as the absolute /workspace/c172out/ci/reds-c172leg-to (torun.sh cd's into each tree before writing).
 
 to_rc.txt:
@@ -26,6 +26,10 @@ to_rc.txt:
   TO {"label":"nokeel","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":true,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.14,"medianClr":-0.04,"strikes":3,"crashes":1,"errors":0}
   TO {"label":"pilotfix","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.02,"medianClr":-0.01,"strikes":0,"crashes":0,"errors":0}
   C172TO DONE (the take-offs)
+  leg pilotfix_leg rc 0
+  == pilotfix_leg: == LEG w3 > tw_ski: ok true, t 587.617, faults []
+     damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.5,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.8,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+  C172TO DONE
 
 to_t2.log's nudge 0 window:
     nudge 0, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
@@ -60,3 +64,44 @@ to_t2.log's nudge 0 window:
     {"i":0,"along":0,"across":0,"dhDeg":0,"says":[],"liftT":25.57,"liftD":356.9,"minClr":-0.1,"minAtS":4.37,"rollMinClr":0.23,"strike":{"what":"ground","t":29.92},"crashed":true,"gPeak":9.19,"phase":"LIFTOFF","mass":1070.18,"fuel":211.56}
 
 pilotfix_leg.log: '== LEG ... > tw_ski', damage, the take-off window:
+  == LEG w3 > tw_ski: ok true, t 587.617, faults []
+     damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.5,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.8,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+     the take-off off w3, LIFTOFF -6 s .. +12 s at 0.5 s: tH phase agl y V vs pitch alpha nz roll wheels ctl
+     903.517 ROLL 1.151 26.014 22.334 0.648 2.737 0.09 0.928 -0.123 3 {"thr":1,"de":0.02,"da":0,"dr":-0.096,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     904.017 ROLL 1.146 26.412 22.838 0.749 3.028 0.091 0.928 -0.568 3 {"thr":1,"de":0.02,"da":0.001,"dr":-0.097,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     904.517 ROLL 1.147 26.812 23.334 0.846 2.657 0.082 1.014 -0.733 3 {"thr":1,"de":0.02,"da":0.006,"dr":-0.095,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     905.017 ROLL 1.151 27.226 23.828 0.871 2.831 0.084 0.975 -0.445 3 {"thr":1,"de":0.02,"da":0,"dr":-0.085,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     905.517 ROLL 1.16 27.668 24.322 0.623 2.441 0.088 0.842 -0.302 3 {"thr":1,"de":0.02,"da":0,"dr":-0.081,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     906.017 ROLL 1.15 28.064 24.814 0.718 2.433 0.085 0.939 0.059 3 {"thr":1,"de":0.02,"da":0,"dr":-0.076,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     906.517 ROLL 1.148 28.443 25.31 0.776 2.332 0.081 0.979 0.097 3 {"thr":1,"de":0.02,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     907.017 ROLL 1.16 28.819 25.811 0.836 0.507 0.048 1.064 -0.251 3 {"thr":1,"de":0.02,"da":0,"dr":-0.073,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     907.517 ROLL 1.172 29.135 26.346 0.635 1.785 0.078 0.979 -0.092 3 {"thr":1,"de":0.092,"da":0,"dr":-0.06,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     908.017 ROLL 1.176 29.454 26.842 0.689 3.161 0.1 1.008 0.23 2 {"thr":1,"de":0.199,"da":0,"dr":-0.067,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     908.517 ROLL 1.181 29.747 27.314 0.594 4.979 0.136 0.978 -0.176 2 {"thr":1,"de":0.233,"da":0,"dr":-0.078,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     909.017 ROLL 1.194 30.043 27.728 0.68 6.543 0.16 0.971 -0.071 2 {"thr":1,"de":0.266,"da":0,"dr":-0.089,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     909.517 LIFTOFF 1.247 30.352 28.082 0.724 7.449 0.175 1.022 -0.567 0 {"thr":1,"de":-0.011,"da":0.08,"dr":-0.103,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     910.017 LIFTOFF 1.169 30.538 28.595 0.177 -1.217 0.044 1.029 -0.135 3 {"thr":1,"de":-0.025,"da":0.002,"dr":-0.078,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     910.517 LIFTOFF 1.203 30.874 29.048 0.545 -1.476 0.027 0.943 0.163 1 {"thr":1,"de":-0.059,"da":-0.014,"dr":-0.066,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     911.017 LIFTOFF 1.168 31.108 29.559 0.58 0.075 0.054 1.042 -0.811 3 {"thr":1,"de":-0.207,"da":0.014,"dr":-0.061,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     911.517 LIFTOFF 1.174 31.408 30.039 0.693 0.556 0.059 1.014 -1.552 2 {"thr":1,"de":-0.217,"da":0.021,"dr":-0.053,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     912.017 LIFTOFF 1.264 31.743 30.527 0.374 -0.706 0.047 0.82 -2.06 0 {"thr":1,"de":-0.096,"da":0.022,"dr":-0.062,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     912.517 LIFTOFF 1.182 31.66 31.115 0.184 -0.915 0.05 1.178 -2.282 2 {"thr":1,"de":-0.271,"da":-0.02,"dr":-0.033,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     913.017 LIFTOFF 1.195 31.675 31.682 0.057 -1.796 0.038 1.038 -3.033 2 {"thr":1,"de":-0.153,"da":-0.009,"dr":-0.045,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     913.517 LIFTOFF 1.083 31.88 31.637 3.996 3.22 -0.002 3.082 -4.135 3 {"thr":1,"de":-0.274,"da":-0.03,"dr":0.018,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     914.017 LIFTOFF 3.089 36.967 29.795 11.85 29.78 0.181 1.679 0.596 0 {"thr":1,"de":-0.3,"da":-0.207,"dr":-0.084,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     914.517 LIFTOFF 8.003 42.459 28.605 8.826 6.319 -0.133 0.021 -4.022 0 {"thr":1,"de":-0.052,"da":-0.043,"dr":-0.083,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     915.017 LIFTOFF 11.194 45.443 28.349 3.354 -1.966 -0.081 -0.053 -6.317 0 {"thr":1,"de":-0.169,"da":-0.018,"dr":-0.101,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     915.517 LIFTOFF 12.119 45.983 28.961 -1.069 -7.867 -0.03 0.139 -7.665 0 {"thr":1,"de":-0.097,"da":-0.007,"dr":-0.097,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     916.017 LIFTOFF 11.106 44.554 30.188 -4.464 -11.217 0.022 0.377 -8.365 0 {"thr":1,"de":-0.059,"da":0.002,"dr":-0.106,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     916.517 LIFTOFF 8.786 41.668 31.782 -6.941 -13.526 0.052 0.568 -8.602 0 {"thr":1,"de":-0.023,"da":0.004,"dr":-0.109,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     917.017 LIFTOFF 5.176 37.733 33.54 -8.548 -11.853 0.118 0.805 -8.564 0 {"thr":1,"de":0.158,"da":0.01,"dr":-0.127,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     917.517 LIFTOFF 1.167 33.706 34.773 -6.392 -5.006 0.157 1.894 -8.415 2 {"thr":1,"de":0.2,"da":0.009,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     918.017 LIFTOFF 2.096 34.236 34.469 1.791 -1.331 -0.004 1.082 -0.937 0 {"thr":1,"de":-0.077,"da":-0.174,"dr":-0.031,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     918.517 LIFTOFF 1.852 34.253 35.109 -1.265 -4.221 0.035 0.548 -5.66 0 {"thr":1,"de":-0.036,"da":-0.027,"dr":-0.081,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     919.017 LIFTOFF 1.17 33.592 35.632 0.763 -0.633 0.04 2.014 -5.311 2 {"thr":1,"de":-0.235,"da":-0.137,"dr":-0.026,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     919.517 LIFTOFF 1.593 33.586 36.222 -1.409 -5.244 0.018 0.489 -6.297 0 {"thr":1,"de":0.008,"da":-0.02,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     920.017 LIFTOFF 1.419 32.563 37.028 -2.504 -4.36 0.061 0.822 -7.63 0 {"thr":1,"de":0.051,"da":-0.012,"dr":-0.073,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     920.517 LIFTOFF 1.304 31.967 37.519 -0.538 -4.144 0.013 0.989 -4.73 0 {"thr":1,"de":0.007,"da":-0.146,"dr":-0.045,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+     921.017 LIFTOFF 1.273 31.86 37.976 -0.032 -3.363 0.013 0.907 -4.486 2 {"thr":1,"de":0.008,"da":-0.13,"dr":-0.042,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+  LEG pilotfix_leg DONE
+REDS C172TO DONE

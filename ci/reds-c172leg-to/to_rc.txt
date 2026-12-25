@@ -21,3 +21,7 @@ TO {"label":"t2","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":fals
 TO {"label":"nokeel","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":true,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.14,"medianClr":-0.04,"strikes":3,"crashes":1,"errors":0}
 TO {"label":"pilotfix","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.02,"medianClr":-0.01,"strikes":0,"crashes":0,"errors":0}
 C172TO DONE (the take-offs)
+leg pilotfix_leg rc 0
+== pilotfix_leg: == LEG w3 > tw_ski: ok true, t 587.617, faults []
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.5,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.8,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+C172TO DONE
