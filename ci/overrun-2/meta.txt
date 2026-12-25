@@ -7,3 +7,10 @@ gates: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --o
 dmesg Killed process: 1 lines; [  345.085342] Memory cgroup out of memory: Killed process 30132 (node) total-vm:71707428kB, anon-rss:7020316kB, file-rss:36632kB, shmem-rss:0kB, UID:0 pgtables:41868kB oom_score_adj:0;
 rerun: node --max-old-space-size=4096 tools/_run_gates_uncapped.js --no-build --jobs=1 --only=PAVEXACT > ../b_rerun_PAVEXACT.log 2>&1 (copy of run_gates.js with 1800_000 -> 10800_000, not committed) | start 2026-12-25T14:48:34Z end 2026-12-25T14:56:59Z exit 0
 dmesg Killed process after rerun: [  345.085342] Memory cgroup out of memory: Killed process 30132 (node) total-vm:71707428kB, anon-rss:7020316kB, file-rss:36632kB, shmem-rss:0kB, UID:0 pgtables:41868kB oom_score_adj:0;
+== side m
+sha 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
+HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 MATCH
+nproc 4
+build: cd /workspace/ov2/m/flyDiy && node tools/build.js | start 2026-12-25T14:57:38Z end 2026-12-25T14:57:41Z exit 0
+gates: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TERRAINMATCH,PATCHWORKER,PATCHFAR,PAVEXACT,PREMCOOK,PROGRAMS > ../m.log 2>&1 | start 2026-12-25T14:57:41Z end 2026-12-25T15:19:12Z exit 1
+dmesg Killed process: 2 lines; [  345.085342] Memory cgroup out of memory: Killed process 30132 (node) total-vm:71707428kB, anon-rss:7020316kB, file-rss:36632kB, shmem-rss:0kB, UID:0 pgtables:41868kB oom_score_adj:0;[ 2138.633795] Memory cgroup out of memory: Killed process 1663 (node) total-vm:71619904kB, anon-rss:6939168kB, file-rss:36820kB, shmem-rss:0kB, UID:0 pgtables:41680kB oom_score_adj:0;
