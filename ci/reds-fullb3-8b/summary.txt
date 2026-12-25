@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-8b: 0 PASS / 0 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER / 33 PENDING of 35 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 3 of 8
+RUNNING reds-fullb3-8b: 14 PASS / 0 FAIL / 0 NO VERDICT / 2 SKIPPED-BROWSER / 19 PENDING of 35 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 4 of 8
 
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip (the count ref); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: fullb3s/fullb3-8b.txt @ 6fb5c4125f (claude/reds-full-jobs); node-only box: TREESHEETS (L03) and PILOTPAGE (L08) open a page = SKIPPED-BROWSER, not run, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): TREESHEETS (require('./page_rig.js') (P.start)), PILOTPAGE (browser-based flying (its own run_gates comment: G3320 "actual browser-based flying")) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -6,20 +6,20 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 
 == one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
   TREESHEETS         | SKIPPED-BROWSER | require('./page_rig.js') (P.start)
-  EDBUGS             | PENDING         | 
-  BUGPILL            | PENDING         | 
-  SKINMAT            | PENDING         | 
-  TIPROW             | PENDING         | 
-  FARSLOTS           | PENDING         | 
-  FIT                | PENDING         | 
-  DRYHULL            | PENDING         | 
-  DRAFTING           | PENDING         | 
-  SPITFIX            | PENDING         | 
-  IDLEPROP           | PENDING         | 
-  NAMES              | PENDING         | 
-  WORLD              | PENDING         | 
-  INTROSTATE         | PENDING         | 
-  EVENWAIT           | PENDING         | 
+  EDBUGS             | PASS            | PASS
+  BUGPILL            | PASS            | PASS
+  SKINMAT            | PASS            | PASS
+  TIPROW             | PASS            | PASS
+  FARSLOTS           | PASS            | PASS
+  FIT                | PASS            | PASS
+  DRYHULL            | PASS            | PASS
+  DRAFTING           | PASS            | PASS
+  SPITFIX            | PASS            | PASS
+  IDLEPROP           | PASS            | PASS
+  NAMES              | PASS            | PASS
+  WORLD              | PASS            | PASS
+  INTROSTATE         | PASS            | PASS
+  EVENWAIT           | PASS            | PASS
   HOUSEWORKER        | PENDING         | 
   STOL               | PENDING         | 
   DMGDRIVE           | PENDING         | 
