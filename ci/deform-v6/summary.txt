@@ -1,1 +1,1 @@
-RUNNING deform-v6: queued at 12:47 UTC; starts when planes-stolkeel-c2 ends (step 4 of 4 running), about 12:55
+RUNNING deform-v6: started 12:52 UTC (HEAD a6495747481dc8a041eddfd497ea1c62fc78b533)
