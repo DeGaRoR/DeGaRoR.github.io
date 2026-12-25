@@ -1,5 +1,5 @@
 regroup-s3b-1 on 03166b1faf572021689fd4efe9f6765649625634 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 10 lines done; updated 08:21:40Z
+RUNNING (WORKER-10, its own container, one lane): 5 of 10 lines done; updated 08:38:37Z
 
 line 00 (cd .. && node flyDiy/tools/build.js): exit 0
 WEARPRICE PASS  | GATE WEARPRICE: PASS
@@ -16,10 +16,21 @@ LOAD PASS  | GATE LOAD: PASS
 FLEX PASS  | GATE FLEX: PASS ; GATE FLEX: PASS ; GATE FLEX: PASS
 BENCH PASS  | GATE BENCH: PASS
 MUDCOAT PASS  | GATE MUDCOAT: PASS
-CONTRACTS pending (line 04)
-MISSIONS pending (line 04)
-PILOTCANFLY pending (line 04)
-TAXICLEAR pending (line 04)
+CONTRACTS PASS  | GATE CONTRACTS: PASS
+MISSIONS PASS  | GATE MISSIONS: PASS
+PILOTCANFLY PASS  | GATE PILOTCANFLY: PASS
+TAXICLEAR FAIL  | GATE TAXICLEAR: FAIL (9) ; GATE TAXICLEAR: FAIL (1) ; GATE TAXICLEAR: FAIL (1) ; GATE TAXICLEAR: PASS
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 FINALCLEAR pending (line 05)
 NEWPLANE pending (line 05)
 BUILT pending (line 05)
@@ -30,4 +41,4 @@ line 09 (node -e "const f=require('fs');const a=f): pending
 
 SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
 
-counts so far: PASS 10 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
+counts so far: PASS 13 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
