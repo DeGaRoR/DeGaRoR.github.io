@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T15:31:05Z (UTC)
+- updated: 2026-12-25T15:51:00Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY: REDS lane: fullb3-7 (line 03, DERIVED 14 planes) -> reds-b3x2 between 03 and 04 -> rest of fullb3-7 -> fullb3-8 -> fullt4-9. Nothing beside it. Paused until after: deform F batch 25 and the deform/gliders merges. Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 on gliders (3 stop notes sent); garageids-2 idle; nine63-d never woke.
@@ -55,6 +55,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- reds-b3x5 (from * A0 REDS; short, between two lines) QUEUED right after reds-b3x2, in the same gap (fullb3-7 lines 03/04), own tree d99873f0c9 -> claude/ci-results-reds-b3x5. BETA (step 4) = SKIPPED-BROWSER (plane_shot.js boots the real garage in Chrome): needs a PC session or the box.
 - reds-fullt4-9 (from * A0 REDS) after reds-fullb3-8, same lane, own tree at 62f3d143a (claude/physics-trial-4), list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9. Its SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS, PILOTPAGE. Its SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96). WETFX-PAGE runs: its page is node (_page_node.js).
 - reds-b3x2 (from * A0 REDS; short, between two lines) QUEUED: runs between lines 03 and 04 of reds-fullb3-7, in its own tree (cecfdc487cb), automatically when line 03 (DERIVED, 14 planes, one process each, ~18 min a plane, 4 of 14 done at 15:31Z: ETA ~18:30Z) ends. It is not run inside the line: the README says between two lines, never beside one. A0: if you want it sooner, say so in a message; then fullb3-7 resumes at line 04 -> claude/ci-results-reds-b3x2
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
