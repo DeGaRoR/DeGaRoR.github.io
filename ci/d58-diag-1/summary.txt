@@ -1,0 +1,46 @@
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     D58 build 1: spec 4323055bbb3b8fd0 -> c050de6c91106d65, objects differing 681 (0:Group # # true # 0 # 0,0,1,0,0,1,0,0,-1 | 1:Mesh # # true # 0 # 0,0,0.745,0,0,0.745 | 2:Mesh # # true # -1 # 0,0,0.745,0,0,0.74 | 3:Group # cageLayer:crew # true # 0 # 0,0, | 4:Group # edSeat1 # true # 0 # 0,0,1,0,0,1 | 5:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 6:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 7:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 8:Group # edSeat2 # true # 0 # 0,0,1,0,0,1 | 9:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 10:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 11:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0)
+       spec.gear.floats.y: -1.7518569528859829 -> -1.7518612533656148 (-4.30e-6)
+       spec.gear.floats.x: 0.8697810231185263 -> 0.8692735386503023 (-5.07e-4)
+     D58 build 2: spec c050de6c91106d65 -> cbfb74ead7ae8261, objects differing 410 (1:Mesh # # true # 0 # 0,0,0.745,0,0,0.745 | 2:Mesh # # true # -1 # 0,0,0.745,0,0,0.74 | 5:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 6:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 7:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 9:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 10:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 11:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 13:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 14:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 15:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0 | 17:Mesh # edSeatMesh # true # 0 # 0,0,1,0,0)
+       spec.gear.floats.y: -1.7518612533656148 -> -1.7518620263923286 (-7.73e-7)
+       spec.gear.floats.x: 0.8692735386503023 -> 0.8691823164880939 (-9.12e-5)
+     D58 build 3: spec cbfb74ead7ae8261 -> 4d83a82105528638, objects differing 41 (640:Mesh # # true # 0 # 0,0,1,0,1,0,0,0,0,1 | 641:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 705:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 706:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 707:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 710:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518620263923286 -> -1.7518621653483348 (-1.39e-7)
+       spec.gear.floats.x: 0.8691823164880939 -> 0.869165918778759 (-1.64e-5)
+     D58 build 4: spec 4d83a82105528638 -> 99f3fdb8de5c381d, objects differing 40 (641:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 705:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 706:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 707:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 710:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 714:Mesh # edFloatWellR # true # 0 # 0,0,1,0)
+       spec.gear.floats.y: -1.7518621653483348 -> -1.7518621903265317 (-2.50e-8)
+       spec.gear.floats.x: 0.869165918778759 -> 0.8691629711896516 (-2.95e-6)
+     D58 build 5: spec 99f3fdb8de5c381d -> 6ea9962e24374c8f, objects differing 41 (640:Mesh # # true # 0 # 0,0,1,0,1,0,0,0,0,1 | 641:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 705:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 706:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 707:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 710:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518621903265317 -> -1.7518621948165178 (-4.49e-9)
+       spec.gear.floats.x: 0.8691629711896516 -> 0.8691624413421741 (-5.30e-7)
+     D58 build 6: spec 6ea9962e24374c8f -> df0f503505287e46, objects differing 41 (640:Mesh # # true # 0 # 0,0,1,0,1,0,0,0,0,1 | 641:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 705:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 706:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 707:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 710:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518621948165178 -> -1.7518621956236207 (-8.07e-10)
+       spec.gear.floats.x: 0.8691624413421741 -> 0.8691623460987867 (-9.52e-8)
+     D58 build 7: spec df0f503505287e46 -> 42acbd38be38bed0, objects differing 33 (704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 705:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 707:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 710:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 714:Mesh # edFloatWellR # true # 0 # 0,0,1,0 | 715:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 716:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518621956236207 -> -1.7518621957687028 (-1.45e-10)
+       spec.gear.floats.x: 0.8691623460987867 -> 0.8691623289781942 (-1.71e-8)
+     D58 build 8: spec 42acbd38be38bed0 -> c0751d2b8ed72c2d, objects differing 21 (704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 711:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 713:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 714:Mesh # edFloatWellR # true # 0 # 0,0,1,0 | 715:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 716:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 718:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 723:Mesh # edFloatHullL # true # 0 # 0,0,1,0 | 727:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518621957687028 -> -1.751862195794782 (-2.61e-11)
+       spec.gear.floats.x: 0.8691623289781942 -> 0.8691623259006613 (-3.08e-9)
+     D58 build 9: spec c0751d2b8ed72c2d -> aa37e3646ae1d091, objects differing 14 (704:Mesh # edFloatHullR # true # 0 # 0,0,1,0 | 708:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 709:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 712:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 714:Mesh # edFloatWellR # true # 0 # 0,0,1,0 | 715:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 723:Mesh # edFloatHullL # true # 0 # 0,0,1,0 | 727:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 728:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 730:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 731:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 733:Mesh # edFloatWellL # true # 0 # 0,0,1,0)
+       spec.gear.floats.y: -1.751862195794782 -> -1.7518621957994698 (-4.69e-12)
+       spec.gear.floats.x: 0.8691623259006613 -> 0.869162325347455 (-5.53e-10)
+     D58 build 10: spec aa37e3646ae1d091 -> 26959b8cf76c164f, objects differing 4 (714:Mesh # edFloatWellR # true # 0 # 0,0,1,0 | 718:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1, | 733:Mesh # edFloatWellL # true # 0 # 0,0,1,0 | 737:Mesh # # true # 0 # 0,0,1,0,0,1,0,0,-1,)
+       spec.gear.floats.y: -1.7518621957994698 -> -1.7518621958003127 (-8.43e-13)
+       spec.gear.floats.x: 0.869162325347455 -> 0.8691623252480127 (-9.94e-11)
+     (settled: NOT the same after 6 builds)
+     the stand   objects 868/868  same  (noise 2)  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (755 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:58 PC-6 on Wiplines: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+exit 0
