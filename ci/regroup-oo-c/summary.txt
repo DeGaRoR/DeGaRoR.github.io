@@ -1,5 +1,5 @@
-RUNNING regroup-oo-c: M3 FAIL (7), F0 not run yet (1st run KILLED, exit 137), F1 PASS
-(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:49Z)
+RUNNING regroup-oo-c: M3 FAIL (7), F0 RUNNING (1st run KILLED, exit 137), F1 PASS
+(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:50Z)
 
 == M3: FAIL (7)
   1:GATE OPENORDER [shard 3/4]: 40 rows
@@ -25,6 +25,9 @@ RUNNING regroup-oo-c: M3 FAIL (7), F0 not run yet (1st run KILLED, exit 137), F1
 == F0_killed: KILLED (exit 137, no GATE line)
   1:GATE OPENORDER [shard 0/4]: 40 rows
 
+== F0: RUNNING
+  1:GATE OPENORDER [shard 0/4]: 40 rows
+
 == F1: PASS
   1:GATE OPENORDER [shard 1/4]: 40 rows
   13:  PASS 21 pusherLight: the same after mosquito and after pusherLight
@@ -43,3 +46,4 @@ note: free -m before M3 (12:15Z): available 12347 MB with * A0 REDS' 4 take-off 
 note: F3 SKIPPED on * Garage's word (A0, 13:20 local): it runs on the box. Order: M3 alone, then F0 + F1.
 free -m before F0 + F1 (12:33Z): available 14713 MB (>= 12 GB: side by side, per Garage's rule); REDS' pilotfix leg (~0.8 GB) flies beside.
 note: F0's first run was KILLED (exit 137, cgroup OOM at ~12:42Z, beside F1 at ~7 GB and the REDS pilotfix leg) - no GATE line; log kept as F0_killed.log. F0 runs again ALONE once F1 ends.
+note: F0 re-run (12:50Z) alone of the OPENORDER runs (avail 14997 MB); REDS' torun2 (3 C172 flights, ~1 GB each) beside it.
