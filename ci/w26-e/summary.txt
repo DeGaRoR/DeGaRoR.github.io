@@ -1,1 +1,65 @@
-RUNNING w26-e: started 2026-12-25T13:11:22Z on WORKER-7 (own container, no helper); ref 379278db89bb27004d745333b3b870ca1a457727; partial pushes every ~10 min
+DONE w26-e (the job's stdout ends with DONE-W26E)
+ref 379278db89bb27004d745333b3b870ca1a457727, run from flyDiy/: bash tools/w26/jobe.sh (built there, never committed); everything under flyDiy/tools/w26/oute/ is in oute/, the job's stdout in out_w26e.log
+start 2026-12-25T13:11:24Z HEAD 379278db89bb27004d745333b3b870ca1a457727 (want 379278db89bb27004d745333b3b870ca1a457727) nproc 4 kills 0
+jobe.sh rc=0 end 2026-12-25T13:15:11Z HEAD 379278db89bb27004d745333b3b870ca1a457727 kills 0
+
+START 13:11:24
+GE NOCLAMP (Codex) gen span 10.00 m, free air Fy 2510 N Fx 191 N
+GE NOCLAMP (Codex) gen   h    10 m: lift x1.002 drag x0.999
+GE NOCLAMP (Codex) gen   h     5 m: lift x1.008 drag x0.994
+GE NOCLAMP (Codex) gen   h     2 m: lift x1.041 drag x0.961
+GE NOCLAMP (Codex) gen   h   1.5 m: lift x1.062 drag x0.933
+GE NOCLAMP (Codex) gen   h     1 m: lift x1.101 drag x0.867
+GE NOCLAMP (Codex) gen   h   0.5 m: lift x1.197 drag x0.681
+GE NOCLAMP (Codex) gen   h   0.2 m: lift x1.271 drag x0.513
+GE NOCLAMP (Codex) gen   h     0 m: lift x1.270 drag x0.503
+GE NOCLAMP (Codex) gen   h  -0.5 m: lift x1.254 drag x0.514
+GE NOCLAMP (Codex) gen   h    -1 m: lift x1.240 drag x0.521
+GE NOCLAMP (Codex) gen   h    -5 m: lift x1.208 drag x0.525
+GE NOCLAMP (Codex) gen   h   -20 m: lift x1.204 drag x0.525
+GE NOCLAMP (Codex) works span 11.00 m, free air Fy 3913 N Fx 242 N
+GE NOCLAMP (Codex) works   h    10 m: lift x1.002 drag x0.997
+GE NOCLAMP (Codex) works   h     5 m: lift x1.008 drag x0.988
+GE NOCLAMP (Codex) works   h     2 m: lift x1.039 drag x0.928
+GE NOCLAMP (Codex) works   h   1.5 m: lift x1.057 drag x0.885
+GE NOCLAMP (Codex) works   h     1 m: lift x1.087 drag x0.797
+GE NOCLAMP (Codex) works   h   0.5 m: lift x1.154 drag x0.446
+GE NOCLAMP (Codex) works   h   0.2 m: lift x1.226 drag x0.219
+GE NOCLAMP (Codex) works   h     0 m: lift x1.239 drag x0.284
+GE NOCLAMP (Codex) works   h  -0.5 m: lift x1.250 drag x0.270
+GE NOCLAMP (Codex) works   h    -1 m: lift x1.248 drag x0.267
+GE NOCLAMP (Codex) works   h    -5 m: lift x1.225 drag x0.282
+GE NOCLAMP (Codex) works   h   -20 m: lift x1.221 drag x0.284
+GE CLAMP gen span 10.00 m, free air Fy 2510 N Fx 191 N
+GE CLAMP gen   h    10 m: lift x1.002 drag x0.999
+GE CLAMP gen   h     5 m: lift x1.008 drag x0.994
+GE CLAMP gen   h     2 m: lift x1.041 drag x0.961
+GE CLAMP gen   h   1.5 m: lift x1.062 drag x0.933
+GE CLAMP gen   h     1 m: lift x1.101 drag x0.867
+GE CLAMP gen   h   0.5 m: lift x1.197 drag x0.681
+GE CLAMP gen   h   0.2 m: lift x1.271 drag x0.513
+GE CLAMP gen   h     0 m: lift x1.270 drag x0.503
+GE CLAMP gen   h  -0.5 m: lift x1.000 drag x1.000
+GE CLAMP gen   h    -1 m: lift x1.000 drag x1.000
+GE CLAMP gen   h    -5 m: lift x1.000 drag x1.000
+GE CLAMP gen   h   -20 m: lift x1.000 drag x1.000
+GE CLAMP works span 11.00 m, free air Fy 3913 N Fx 242 N
+GE CLAMP works   h    10 m: lift x1.002 drag x0.997
+GE CLAMP works   h     5 m: lift x1.008 drag x0.988
+GE CLAMP works   h     2 m: lift x1.039 drag x0.928
+GE CLAMP works   h   1.5 m: lift x1.057 drag x0.885
+GE CLAMP works   h     1 m: lift x1.087 drag x0.797
+GE CLAMP works   h   0.5 m: lift x1.154 drag x0.446
+GE CLAMP works   h   0.2 m: lift x1.226 drag x0.219
+GE CLAMP works   h     0 m: lift x1.000 drag x1.000
+GE CLAMP works   h  -0.5 m: lift x1.000 drag x1.000
+GE CLAMP works   h    -1 m: lift x1.000 drag x1.000
+GE CLAMP works   h    -5 m: lift x1.000 drag x1.000
+GE CLAMP works   h   -20 m: lift x1.000 drag x1.000
+codex test:
+PASS dry parity, still sea independent of bed depth, elevated water, legacy control [ 178.1691608815943, 2664.0843330415614, -1.199040866595169e-14 ]
+GATE GE: PASS
+GE        PASS   205.6 s
+BATTERY: PASS
+END 13:15:11
+DONE-W26E

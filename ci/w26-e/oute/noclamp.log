@@ -1,0 +1,26 @@
+GE NOCLAMP (Codex) gen span 10.00 m, free air Fy 2510 N Fx 191 N
+GE NOCLAMP (Codex) gen   h    10 m: lift x1.002 drag x0.999
+GE NOCLAMP (Codex) gen   h     5 m: lift x1.008 drag x0.994
+GE NOCLAMP (Codex) gen   h     2 m: lift x1.041 drag x0.961
+GE NOCLAMP (Codex) gen   h   1.5 m: lift x1.062 drag x0.933
+GE NOCLAMP (Codex) gen   h     1 m: lift x1.101 drag x0.867
+GE NOCLAMP (Codex) gen   h   0.5 m: lift x1.197 drag x0.681
+GE NOCLAMP (Codex) gen   h   0.2 m: lift x1.271 drag x0.513
+GE NOCLAMP (Codex) gen   h     0 m: lift x1.270 drag x0.503
+GE NOCLAMP (Codex) gen   h  -0.5 m: lift x1.254 drag x0.514
+GE NOCLAMP (Codex) gen   h    -1 m: lift x1.240 drag x0.521
+GE NOCLAMP (Codex) gen   h    -5 m: lift x1.208 drag x0.525
+GE NOCLAMP (Codex) gen   h   -20 m: lift x1.204 drag x0.525
+GE NOCLAMP (Codex) works span 11.00 m, free air Fy 3913 N Fx 242 N
+GE NOCLAMP (Codex) works   h    10 m: lift x1.002 drag x0.997
+GE NOCLAMP (Codex) works   h     5 m: lift x1.008 drag x0.988
+GE NOCLAMP (Codex) works   h     2 m: lift x1.039 drag x0.928
+GE NOCLAMP (Codex) works   h   1.5 m: lift x1.057 drag x0.885
+GE NOCLAMP (Codex) works   h     1 m: lift x1.087 drag x0.797
+GE NOCLAMP (Codex) works   h   0.5 m: lift x1.154 drag x0.446
+GE NOCLAMP (Codex) works   h   0.2 m: lift x1.226 drag x0.219
+GE NOCLAMP (Codex) works   h     0 m: lift x1.239 drag x0.284
+GE NOCLAMP (Codex) works   h  -0.5 m: lift x1.250 drag x0.270
+GE NOCLAMP (Codex) works   h    -1 m: lift x1.248 drag x0.267
+GE NOCLAMP (Codex) works   h    -5 m: lift x1.225 drag x0.282
+GE NOCLAMP (Codex) works   h   -20 m: lift x1.221 drag x0.284

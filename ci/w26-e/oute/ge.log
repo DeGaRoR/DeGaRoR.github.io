@@ -1,0 +1,17 @@
+[run_gates] 0/1 jobs done · running GE 30 s
+[run_gates] 0/1 jobs done · running GE 60 s
+[run_gates] 0/1 jobs done · running GE 90 s
+[run_gates] 0/1 jobs done · running GE 120 s
+[run_gates] 0/1 jobs done · running GE 150 s
+[run_gates] 0/1 jobs done · running GE 180 s
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+
+──────── summary ────────
+GE        PASS   205.6 s
+total            205.6 s
+wall             205.6 s  (jobs 2)
+
+BATTERY: PASS
