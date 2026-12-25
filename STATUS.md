@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: FREE after fullb3-5 (short REDS job running)
-- updated: 2026-12-25T19:45:09Z (UTC)
+- updated: 2026-12-25T19:51:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rocksgr-1 (from * A0 REDS) - FREE after fullb3-5 for the next list
-- last progress: 19:45Z rocksgr-1 (c) TERRAINMATCH running; lab-trip-1 CANCELLED (W10 runs it, never started here)
-- queue: 3b. reds-rocksgr-1 (from * A0 REDS for World · rocks & ground): PROGRAMS,ROCKMAP,ROCKDARK,COMMITHYGIENE on programs-row3-1 6870c5f7b + base 4ca2120cb; TERRAINMATCH,COMMITHYGIENE on terrainmatch-green-1 9d00e2401 - armed after reds-citycook-1, before wallride-u1
+- running job: premraster-1 (from * A0 REDS) - FREE after fullb3-5 for the next list
+- last progress: 19:51Z rocksgr-1 DONE; premraster-1 running
+- queue: 3d. premraster-1 (from * A0 REDS): PREMRASTER,COMMITHYGIENE on claude/ready/premraster-1 2ecc7d380 - RUNNING
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
@@ -101,6 +101,7 @@
 - reds-drivetrip-2 (from * A0 REDS; world/trailer-zones b355b87fdf174e9a71de8ef460b40364beab87fd, the moved ref): DRIVE-TRIP direct rc 0 GATE PASS (LANE, CARPARKS, ZONES rows ok, in full in summary.txt); ZONES PASS, COMMITHYGIENE PASS (first try a W8 runner fault, re-run between 5b lines 5 and 6) - REDS DRIVETRIP2 DONE. out: claude/ci-results-reds-drivetrip-2 @ ff7f14c94
 - reds-fullb3-5b (from * A0 REDS; Brutus-3 4ca2120cb, fullb3s/fullb3-5b.txt @ 6fb5c4125, 8 lines, one lane): REDS FULL B3 5b DONE - by gate: PASS 22 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 29 / FAIL 4 / NO VERDICT 0; FAILs TERRAINMATCH, TOW, PROGRAMS, CITYCOOK. out: claude/ci-results-reds-fullb3-5b @ 89b16d628. FREE after fullb3-5 pushed (STATUS.md on claude/ci-results-reds-fullb3-5 @ 35b2e0efd)
 - reds-citycook-1 (from * A0 REDS; world/citycook d9c25b384e20bfa67f5451ee5bddb9300e4c0007, built): CITYHOST, CITYCOOK, PREMCOOK, COMMITHYGIENE all PASS (CITYHOST node-only) - REDS CITYCOOK DONE. out: claude/ci-results-reds-citycook-1 @ 0e7677cd3
+- reds-rocksgr-1 (from * A0 REDS for World · rocks & ground): (a) programs-row3-1 6870c5f7b PROGRAMS, ROCKMAP, ROCKDARK, COMMITHYGIENE all PASS; (b) base 4ca2120cb PROGRAMS FAIL (1) ('3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'), ROCKMAP, ROCKDARK, COMMITHYGIENE PASS; (c) terrainmatch-green-1 9d00e2401 (the branch is now at d497240fa) TERRAINMATCH FAIL (w16/w17/w18 strip p95 + HOME stand/taxi patch budget, gamer and potato), COMMITHYGIENE PASS; the parks rows ok - REDS ROCKSGR DONE. out: claude/ci-results-reds-rocksgr-1 @ dbdc2189f
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
