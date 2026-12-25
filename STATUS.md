@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 03:06Z
+# WORKER-2 status, 2026-12-25 03:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1075,6 +1075,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:57 reds-fullph-5b 5 of 11 lines (ab3671b9a): 32 PASS / 4 FAIL / 0 NO VERDICT. Against brutus-2 5b on the same lines: DMGTYRE 6 rows (5 + NEW 'metal Cessna parked 30 s: the CG against the old law's 3.9463 mm (<= 1)'), DMGDAMP 7 (4 + NEW metal Cessna roll/pitch/yaw 1.12e-3 to 2.69e-3), DMGSETTLE NEW FAIL (1: 'metal trunk-0: every detached piece's covering ON the ground, not over it (-29.0 cm; within +2 / -25)'), PHONETAP (no GPU, as before). Second task started 02:57
 - 02:59 DONE labw-gates-5 (HELPER-D, a95e5005a): branch lab-workers-5 6 PASS / 4 FAIL (BOOTLIFT, INSTANT, UISMOKE, INSTANTREL); base lab-workers-2 9 PASS / 1 FAIL (BOOTLIFT only; INSTANTREL PASS); no NO VERDICT. Its base logs are ready for labw-gates-6. labw-bootlift-1 RUNNING on HELPER-D (17f8a3ac8): s1 e8a37d976a now, then s2
 - 03:06 labw-bootlift-1 PART (HELPER-D, 2aef670ad): s1 e8a37d976a, hard and seedwarm=0 the same: end.state 'gone', ready false, fails ['hard timeout'], 11 steps (treeBins..settle), vS 8, looks 3, errors []; s2 cbb9f096ae running
+- 03:09 DONE labw-bootlift-1 (HELPER-D, ac1758edc): s1, s1 seedwarm=0 and s2 all exit 0 and end the same: end.state 'gone', ready false, fails ['hard timeout'], 11 steps, vS 8, looks 3, errors [], renders world 0 / shed 7 / other 1486. HELPER-D's queue is empty; HELPER-A's too
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
