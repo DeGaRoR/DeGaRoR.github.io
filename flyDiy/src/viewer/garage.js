@@ -1309,13 +1309,15 @@ function garageInit(api) {
         (hoursOf(fl) >= 0.005 ? ' · ' + hoursOf(fl).toFixed(2) + ' h' : '');
       // WS-232 (the user 6 Dec: "none should remain unnamed"): the row keeps its ids (the log's format), the line shows
       // the fields' names (placeWord, 01_names.js): "Jolene AFB 13/31 → Forest Air Club", not "HOME → w14"
-      const pw = id => (typeof placeWord === 'function' ? placeWord(id) : (id || '?'));
+      // (a row is text, whoever wrote it: escaped before it is markup)
+      const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const pw = id => esc(typeof placeWord === 'function' ? placeWord(id) : (id || '?'));
       const row = f => {
         const leg = pw(f.from) + ' → ' +
                     (f.to === 'CIRCUIT' ? 'circuit' : pw(f.to));
-        const what = f.outcome
+        const what = esc(f.outcome
           ? String(f.outcome).replace(/-/g, ' ')
-          : 'sink ' + f.sink + ' m/s · ' + f.V + ' km/h';
+          : 'sink ' + f.sink + ' m/s · ' + f.V + ' km/h');
         // the row's own clock, and the detail that would crowd it on hover
         const tip = [f.on || null,
                      f.t != null ? clock(f.t) : null,
@@ -1323,7 +1325,7 @@ function garageInit(api) {
                      f.off != null ? 'off centre ' + f.off + ' m' : null]
                     .filter(Boolean).join(' · ');
         return '<div class="lgR' + (f.outcome ? ' bad' : '') + '"' +
-               (tip ? ' title="' + tip + '"' : '') + '><span>' +
+               (tip ? ' title="' + esc(tip) + '"' : '') + '><span>' +
                leg + '</span><i>' + (f.t != null ? clock(f.t) : '') +
                '</i><b>' + what + '</b></div>';
       };

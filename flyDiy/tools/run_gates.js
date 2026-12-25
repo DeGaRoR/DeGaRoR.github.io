@@ -1038,6 +1038,7 @@ const GATES = [
   { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
+  { id: 'CARDESC', file: '_cardesc_check.js', argv: ['--selftest'], tier: 'core', wall: 20 },   // a card's text is text: the logbook, the plaque, the bench's stored results, the banner (plan 8.8)
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
   // fingerprint ignores paint/finish/meta and nothing else) and wears its
