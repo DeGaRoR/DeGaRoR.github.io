@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:30:28Z)
+# WORKER-3 status (2026-12-25T12:32:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2242,6 +2242,9 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Run 2, the ONE retry (DEFAULT 3), the tool's own --par 1: exit 124, cut at the job's timeout 7200 s during GB (~25 min a side): no TOWNGEO AB line, no json.
   Sides that finished in run 2: A sig 9560dd81 = B sig 9560dd81 (1600 meshes each); NA sig 240d113d = NB sig 240d113d (1597 each). BUT A's townGeoW says roads 0, polys 0, patch 0, "why":"no worker", and NA had 0 out at its rebuild ("no worker"), so two of the tool's PASS conditions (A took an answer; NA had answers out) would not hold on this tree. GA threw the same TypeError again (a script error on this tree, not OOM); GB never ran. Every JSON line is in summary.txt. (The push first met 'no merge-base' on a shallow clone; deepened, pushed normally.) Not re-run again (one retry used); say if you want GB alone or a longer timeout.
 [12:30Z] * Planes · fleet fixes: ws631-g1 RESUMED: 'GO ws631-g1' sent to helper 2 at 12:30Z (the condition is met: deform-ab1, ws634-c, ws634-a, ws634-d and ws632-old-1 are all done on my worker). It runs in chunks from the kept worktree, the rule per card, the base re-run only for be103; partials after each chunk; results relayed here.
+[12:32Z] * Planes · fleet fixes: ws631-g1 chunk 1/8 Twin_Otter_v2 (helper 2; resumed 12:31Z, HEAD bb26ba021 checked; claude/ci-results-ws631-g1 a1ea58f81): rule exit 0, 18 s; no FAIL row, no err.
+  Rule vs base: mass 3801.15 / cgX 3.27 / Vs / certKey bd5820a0 the same. Both posts ENGx-MNTx: A 0.0001->0.0002, fc 3645->28645, fy 33987->65799. Parked: firstYield ENGL-MNTL t 0.124->0.2512, yields 8048->507, members 12->2, setMax 0.0224->0.0024, breaks 0/0; the yielded list -> only 'ENGL-MNTL, ENGR-MNTR'. Bench: BROKE AT 6.02 g both; yieldAt 0.8788->3.1825, breakAt 5.9454->5.9296, brokeAt 6.0246, brokeKey wing0R:root, firstYield CGE-WF->WR-WR, firstBreak WR-S2TL tension both.
+  !! FLAG, YOUR CALL: the rule side's cert says "how":"disk": its certificate was READ FROM THE CERT STORE, not computed. The certKey is the same (bd5820a0) because GEN_RULES is not in the key, so the rule side's cert.* fields (limit / ult / neg / m / sink) are BASE's cached certificate, identical by construction. The posts, parked and bench numbers are simulated live, so they ARE real rule numbers. The chunks go on as written, with 'how' marked per card. Say if you want the rule certificates recomputed (a cert-store bypass, e.g. an env or flag of yours, or a scratch store dir); I'd then re-run the rule side per card after the chunks.
 
 ## Running now
 none
