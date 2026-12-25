@@ -26,3 +26,5 @@ LINE 13/16 start 17:53:07: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 13 exit 0 | memory kills 0 | GATE lines: 1
 LINE 14/16 start 18:05:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES,TUTORFLY
 LINE 14 exit 1 | memory kills 0 | GATE lines: 8
+LINE 15/16 start 19:08:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+LINE 15 exit 0 | memory kills 0 | GATE lines: 1
