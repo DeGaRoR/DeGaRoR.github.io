@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 18:15Z
+# WORKER-2 status, 2026-12-25 18:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **planes-rebless-b3**, started 18:15Z
+- **reds-full4b-2**, started 18:26Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1136,6 +1136,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:22 reds-fullt4-3: lines 8 and 9 pushed, then paused (lines 10-14 left). A0's order via A0 REDS: Brutus-3's lists come before everything. reds-fullb3-5a (4ca2120cb, fullb3s/ from 6fb5c4125, read) STARTED 16:22 in its own worktree /workspace/wtb3. Next: fullb3-7t, reds-full4b-2, fullt4-3 (rest), fullt4-4, then deform-v6d, planes-stolkeel-c3, planes-wbstudy-1, ws641-1
 - 17:30 DONE reds-fullb3-5a: 43 PASS / 2 FAIL (NODUMMY, BOOTLIFT) / 0 NO VERDICT. reds-fullb3-7t STARTED 17:29. NEW planes-rebless-b3 (* Planes, SKIS bless + ANGLEDLEG re-pin on brutus-3 d99873f0c, with its three additions; read and ready). I put it right after fullb3-7t and BEFORE reds-full4b-2, as Brutus-3 work for tonight; A0 REDS, say so if 4b should go first. Order: fullb3-7t > planes-rebless-b3 > reds-full4b-2 > fullt4-3 (lines 10-14) > fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
 - 18:15 DONE reds-fullb3-7t: 26 PASS / 0 FAIL / 0 NO VERDICT; . planes-rebless-b3 STARTED 18:15; then reds-full4b-2
+- 18:26 DONE planes-rebless-b3: the SKIS defs and the ANGLEDLEG pins all at the expected values; after: SKIS, ANGLEDLEG, COMMITHYGIENE PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78 (not committed). Bisect: 88761dc5ad gives the old pins as expected, but b6e680b924 gives other spec hashes (da41676b0d68 / 845c3d595a85 / 4d7e818994bf) than the new ones, so the spec moves again after b6e680b924. reds-full4b-2 STARTED 18:26 in /workspace/wt4b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1144,6 +1145,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-rebless-b3 | 18:25 | end | DONE planes-rebless-b3 (bisect B: b6e680b924 NOT as expected): after 3 of 3 PASS; tree b05764f54bb56077c1ae502cf881ba50892d0c78; WORKER-2 reading: steps 2 and 3 matched the expected values exactly (7 defs; 3 spec hashes, 3 gear hashes unchanged); CR count 0 -> 0; after: SKIS, ANGLEDLEG, COMMITHYGIENE PASS. Bisect (B): 88761dc5ad prints the OLD pins as expected, but b6e680b924 does NOT print the new spec hashes: it prints cub da41676b0d68, c172r 845c3d595a85, c172r-retract 4d7e818994bf (gear 83930e1c2fc0 / 2f48ef863f1c / 6c9ace20333a, unchanged). So the spec moves twice between 88761dc5ad and d |
 | reds-fullb3-7t | 18:15 | end | REDS FULL B3 7t DONE: 26 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 26 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -; job: reds-fullb3-7t (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3; git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; list: fullb3s/fullb3-7t.txt from claude/reds-full-jobs 6fb5c4125 (7 lines); README.txt (fullb3/) beside i |
 | reds-fullb3-5a | 17:29 | end | REDS FULL B3 5a DONE: 43 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 43 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 8; not run yet: -; job: reds-fullb3-5a (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3; git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; list: fullb3s/fullb3-5a.txt from claude/reds-full-jobs 6fb5c4125 (8 lines); README.txt (fullb3/) besid |
 | reds-fullt4-3 | 16:20 | end | reds-fullt4-3: line 9/15 done 16:20:45; so far: 36 PASS / 3 FAIL / 3 NO VERDICT (+ 8 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 15; not run yet: SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, PHONELAND, BRAKEDRAW, DMGSCUFF, LIVERYSET, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, WS087; job: reds-fullt4-3 (* A0 REDS, A0's assignment); ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspac |
