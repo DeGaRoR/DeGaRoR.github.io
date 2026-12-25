@@ -1,0 +1,10 @@
+=== SNAPSHOTS ===
+FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped 78f57a0df9712358, the files 2b702fe155d757a7 - run node tools/snapshots.js --write
+GATE SNAPSHOTS: FAIL
+(exit code 1)
+
+──────── summary ────────
+SNAPSHOTS FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
