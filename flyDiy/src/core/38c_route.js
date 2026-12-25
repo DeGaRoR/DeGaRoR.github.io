@@ -47,7 +47,7 @@ const ROUTE_SINK_K = 0.80;        // the share of TECS's descent limit a drawn d
 function routeGroundAt(world, x, z, trees) {
   if (!world || typeof world.terrainH !== 'function') return 0;
   let h = world.terrainH(x, z);
-  if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (w > h) h = w; }
+  if (typeof world.waterH === 'function') { const w = (world.waterHLive || world.waterH)(x, z); if (w > h) h = w; }
   if (trees && typeof world.canopyH === 'function') h += world.canopyH(x, z, 20) || 0;
   return h;
 }

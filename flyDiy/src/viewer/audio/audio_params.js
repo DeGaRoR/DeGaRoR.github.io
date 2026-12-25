@@ -296,7 +296,7 @@ var AUDIO_PARAMS = (function () {
       if (world && typeof world.terrainH === 'function' && sim && sim.p) {
         const n = out.wheelNode[0] >= 0 ? out.wheelNode[0] : 0, x = sim.p[n * 3] | 0, z = sim.p[n * 3 + 2] | 0;
         let g = +world.terrainH(x, z);
-        if (typeof world.waterH === 'function') { const w = +world.waterH(x, z); if (w > g) g = w; }
+        if (typeof world.waterH === 'function') { const w = +(world.waterHLive || world.waterH)(x, z); if (w > g) g = w; }
         s[I.agl] = g === g ? alt - g : alt;
       } else s[I.agl] = alt;
     }

@@ -304,7 +304,7 @@ var EMITTERS_MODEL = (function () {
     return g;
   }
   function waterAt(world, x, z) {
-    let w = world && typeof world.waterH === 'function' ? +world.waterH(x, z) : -1e9;
+    let w = world && typeof world.waterH === 'function' ? +(world.waterHLive || world.waterH)(x, z) : -1e9;
     if (!(w === w)) w = -1e9;
     return w;
   }

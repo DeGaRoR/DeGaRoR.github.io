@@ -274,7 +274,7 @@ var AMBIENCE_MODEL = (function () {
         const xi = x | 0, zi = z | 0;
         let g = typeof world.terrainH === 'function' ? +world.terrainH(xi, zi) : 0;
         if (!(g === g)) g = 0;
-        let wv = typeof world.waterH === 'function' ? +world.waterH(xi, zi) : -1e9;
+        let wv = typeof world.waterH === 'function' ? +(world.waterHLive || world.waterH)(xi, zi) : -1e9;
         if (!(wv === wv) || wv < -1e8) wv = -1e9;
         const top = wv > g ? wv : g;
         f[F.elev] = g; f[F.agl] = y - top; f[F.under] = wv > g && y < wv - 0.3 ? 1 : 0;

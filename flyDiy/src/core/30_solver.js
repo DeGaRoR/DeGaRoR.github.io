@@ -1948,7 +1948,7 @@ function makeSim(def, world) {
       const L = Math.sqrt(ax * ax + ay * ay + az * az) || 1; ax /= L; ay /= L; az /= L; }
     let drag = 0;
     for (const i of AWI) {
-      const i3 = i * 3, R = def.nodes[i].r, wy = world.waterH(p[i3], p[i3+2], simT);
+      const i3 = i * 3, R = def.nodes[i].r, wy = (world.waterHLive || world.waterH)(p[i3], p[i3+2], simT);
       if (!(wy > -1e8)) continue;
       const d = Math.min(2 * R, wy - (p[i3+1] - R) - (GR ? GR.lift * GH[i] : 0), GR ? GH[i] * GR.pos : 2 * R);
       if (!(d > 0)) continue;
@@ -2060,7 +2060,7 @@ function makeSim(def, world) {
       if (DMG.sunk === null) {
         let top = -Infinity, cx = 0, cy = 0, cz = 0;
         for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cy += p[i*3+1] * m[i]; cz += p[i*3+2] * m[i]; }
-        const hw = world.waterH(cx / totalM, cz / totalM, simT);
+        const hw = (world.waterHLive || world.waterH)(cx / totalM, cz / totalM, simT);
         if (hw > -1e8) {
           const d = hw - top;
           if (DMG.deep === null) DMG.deep = d;
@@ -2217,7 +2217,7 @@ function makeSim(def, world) {
       let cx = 0, cy = 0, cz = 0, c = 0;
       for (let j = 0; j < ENG_N.length; j++) if ((ENG_K[j] | 0) === k) { const q = ENG_N[j] * 3; cx += p[q]; cy += p[q+1]; cz += p[q+2]; c++; }
       if (!c) { e.drown = false; continue; }
-      const Rk = PRX ? propRK(k) : Rp, lx = cx / c + Rk * dx, ly = cy / c + Rk * dy, lz = cz / c + Rk * dz, w = world.waterH(lx, lz, simT);
+      const Rk = PRX ? propRK(k) : Rp, lx = cx / c + Rk * dx, ly = cy / c + Rk * dy, lz = cz / c + Rk * dz, w = (world.waterHLive || world.waterH)(lx, lz, simT);
       e.drown = w > -1e8 && w > ly;
       if (!e.drown) continue;
       mask |= 1 << k;
@@ -2340,9 +2340,9 @@ function makeSim(def, world) {
     cx /= mm; cy /= mm; cz /= mm;
     const amp = world.sea && world.sea.A > 0 ? 3 * world.sea.A : 0;
     const reach = yLo - 2 * vDn * dtFrame - 1.0 - amp;
-    const w1 = world.waterH(p[iLo*3], p[iLo*3+2]);
+    const w1 = (world.waterHLive || world.waterH)(p[iLo*3], p[iLo*3+2]);
     let near = w1 > -1e8 && reach < w1;
-    if (!near) { const w2 = world.waterH(cx, cz); near = w2 > -1e8 && Math.min(reach, cy - WB_REACH) < w2; }
+    if (!near) { const w2 = (world.waterHLive || world.waterH)(cx, cz); near = w2 > -1e8 && Math.min(reach, cy - WB_REACH) < w2; }
     if (!near) { if (WB) { WB.tick = 0; WB.wet = 0; } return; }
     if (!WB) { WB = HYDRO.wetBuild(def, p, v, m, fuel); if (WB && DMG.breaks && HYDRO.wetCut) HYDRO.wetCut(WB, pieces(), orphan); }   // G1385: the tanks read the fuel the burn leaves; G1898.5: a wet body built on a broken airframe
     wetArm = !!WB;
@@ -2664,7 +2664,7 @@ function makeSim(def, world) {
         // 5 cm loose, 1 cm hard); before, 5 cm everywhere - a paved strip's tip touch was no strike
         const sc = typeof world.surface === 'function' ? world.surface(lx, lz) : -1, turf = genDriveTurf(sc);
         let pen = g - ly - turf, surf = genDriveGround(sc), gap = ly - g;   // (TAXI-STRIKE: 'hard' on rock and paving)
-        if (ly - g < 30 && typeof world.waterH === 'function') { const w = world.waterH(lx, lz); if (w > -1e8 && w > g) { gap = ly - w; if (w - ly > 0) { pen = w - ly; surf = 'water'; } } }
+        if (ly - g < 30 && typeof world.waterH === 'function') { const w = (world.waterHLive || world.waterH)(lx, lz); if (w > -1e8 && w > g) { gap = ly - w; if (w - ly > 0) { pen = w - ly; surf = 'water'; } } }
         if (gap < st.gapMin) st.gapMin = gap;        // the disc's least clearance over the surface (the turf's top not counted)
         // NOSE-STRIKE: the FIRST NOSE CONTACT (DMG.noseAt), recorded even inside the allowance (a tip in the grass's top):
         // Pilot's NODE-ACCEPT noseOver reads it, so the detector and the damage see the one event
@@ -2972,7 +2972,7 @@ function makeSim(def, world) {
     // water over the mass centre is the fact; the pilot and the game end it.
     if (!HY && world && typeof world.waterH === 'function') {
       const c = cgPos();
-      const wh = world.waterH(c[0], c[2]);
+      const wh = (world.waterHLive || world.waterH)(c[0], c[2]);
       out.submerged = Number.isFinite(wh) && c[1] < wh - 1.0;
     } else out.submerged = false;
   }

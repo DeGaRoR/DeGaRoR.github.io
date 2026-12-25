@@ -966,7 +966,8 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // PRE-CARVE base is below 0 — a riverbed carved under sea level inland
   // is a dry trench, not sea. surface is still the pre-biome minimum
   // (stages 2/5 refine ROCK/SCREE/etc.).
-  function waterAt(t, x, z) {
+  const LAKE_FAR = 30, LAKE_FAR_AT = ISL && LAKE_BED && typeof ISL.lakeAt === 'function' ? ISL.lakeAt : null;   // (28_island LAKE_BED.bank: 30 m; lakeAt: the signed lake field, m)
+  function waterAt(t, x, z, live) {
     if (ISL) {
       // the island: the sea is the DEM at 0 (sea level does the edges), a lake
       // is its own record, a river is the hydrology's reach - and the fill's
@@ -977,7 +978,13 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
       if (LAKE_BED) { const lo = LAKE_BED.levelAt(x, z); if (lo > 0.05 && lo >= t) return lo; }
       if (t <= 0.05) return 0;
       let onBank = false;
-      if (lakeLevelAt) { const L = lakeLevelAt(x, z, t); if (L.level > -Infinity) return L.level; onBank = L.covered; }
+      // PHANTOM WATER (BOX-LIVE, 25 Dec; Seaplanes' water walls, A0's split A): a lake record is a RECTANGLE, and this rule
+      // floods any ground under its level anywhere in it - w5's shoulder stood in 9 m of water 400 m from the lake's drawn line
+      // (a 3.5 x 2.2 km box's corner), w19's row under 24 m, 160 m out. Inside a line the carved bed answers above; the drawn quad
+      // is cut 3 m outside it (render_world lakeA). The LIVE read (waterHLive: the wheels, the floats, the splash, the sound, the
+      // autopilot) takes the box's level only within LAKE_FAR of some lake line - the bank, its carve and the drawn fade exactly
+      // as before; the build read (waterH, waterHBuild: the plants, the premises, the cooks) is untouched until split B
+      if (lakeLevelAt) { const L = lakeLevelAt(x, z, t); if (L.level > -Infinity && !(live && LAKE_FAR_AT && LAKE_FAR_AT(x, z) < -LAKE_FAR)) return L.level; onBank = L.covered; }
       const ws = ISL.hydro === 'proc' ? HYD.water(x, z) : HYD.riverWater(x, z);
       if (ws > t) return ws;
       // the cover's water class with no record behind it (a tidal flat, a pond
@@ -1007,8 +1014,12 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   }
   // (G1406) waterH's build read (the two-argument call, on terrainHBuild)
   function waterHBuild(x, z) { return waterAt(terrainHBuild(x, z), x, z); }
-  function waterH(x, z, t) {
-    const h = waterAt(terrainH(x, z), x, z);
+  function waterH(x, z, t) { return waterHOf(x, z, t, false); }
+  // the LIVE read (PHANTOM WATER above): the same surface with the box's level kept to its lakes' lines - what the page and the
+  // physics read at run time; it equals waterH everywhere the water is drawn
+  function waterHLive(x, z, t) { return waterHOf(x, z, t, true); }
+  function waterHOf(x, z, t, live) {
+    const h = waterAt(terrainH(x, z), x, z, live);
     // THE SEA HAS WAVES (H4, G393; ruling ap: ONE surface, physics and
     // renderer sampling the same closed form). Only with a time argument,
     // only on the SEA (level 0 — lakes and rivers stay glassy), only when
@@ -1423,12 +1434,13 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     bounds: BOUNDS,
     island: ISL ? { id: ISL.id, canopyAt: ISL.canopyAt, effClass: ISL.effClass, classAt: ISL.classAt, coastAt: ISL.coastAt, seaFloor: ISL.seaFloor,
                     lakeBed: ISL.lakeBed || null, LAKE_BED: ISL.LAKE_BED || null,   // G1335: the carved lakebed (the far terrain's patches take it)
+                    lakeAt: LAKE_FAR_AT,   // PHANTOM WATER: the signed lake field (m, + inside), the one the live read and the drawn quad's edge use
                     WC: ISL.WC, hMax: ISL.hMax, grid: ISL.grid, albedo: ISL.albedo,
                     tint: ISL.tint, ori1: ISL.ori1, coast: ISL.coastU8 || null, canopy: ISL.canopyU8 || null, canopyP90: ISL.canopyP90,
                     cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, lakes: ISL.lakes || null, hydro: ISL.hydro, cellAt: ISL.cellAt,
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot,
                     places: (ISL.premCook && ISL.premCook.places) || null } : null,   // G841: the premises cook's places (the tallies render_premises dresses on)
-    terrainH, waterH, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
+    terrainH, waterH, waterHLive, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
     // WS-140 (snow on the buildings): is the ground at a point snow - a snow surface the record laid (SNOW-MUD's
     // packed / powder / wet, the wheels' ground), or the island's own ground drawn white: its TERRAIN TYPE 9 'snow'
     // (island_prep's ttype byte, the code the splat paints and 28c_biomes names - what the user sees on Mount Ardent's
