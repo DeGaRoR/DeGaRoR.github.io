@@ -1,0 +1,77 @@
+DONE todir-census-2: CENSUS 495 cases: 1 ways change, 54 refusals
+trees: P = claude/pilot-liftground-1 @ 7de11d535cd22d556b6f81ef5529a347a72ba042 (Pilot's fix; parent 065b206c4), B = claude/a0-physics-1 @ 4df4d06d4f92e02a3cd82843a3dbc29a621a6fbe; the two kept worktrees, checkout -f --detach, HEADs checked, both rebuilt (exit 0, uncommitted)
+B runs P's NEW tool (git show 7de11d535c:flyDiy/tools/_to_dir_census.js, not committed). Twin Otter: builds/player/twin_otter_v2_2026-12-24.json from 18e6ff3054 in both trees, and ['twinotter', ...] appended to PLANES (line 27) in both; diff: the two tools are byte-identical.
+SMOKE (P only; a temporary copy with PLANES = cub only and the winds cut to ['calm'], deleted after): exit 0, 33 rows, 0 with hdg null, no throw (smoke.jsonl, smoke.err empty) -> passed. 5 smoke rows have why null and ref null (tw_ski, w4, mt_strip, w11, w16) but a heading.
+full runs: both trees at once, one process each: B exit 0 wall 60 s end 12:51:09;P exit 0 wall 61 s end 12:51:10;
+
+== diff.txt (whole; run in P's flyDiy: --diff census_B.jsonl census_P.jsonl, exit 0)
+REFUSE  mn_strip:c172:calm: needs 20.0% from the lift-off, climbs 8.0% (way 265 deg)
+REFUSE  mn_strip:dc3:calm: needs 20.0% from the lift-off, climbs 12.6% (way 265 deg)
+REFUSE  nv_strip:c172:calm: needs 9.8% from the lift-off, climbs 8.0% (way 105 deg)
+REFUSE  nv_strip:jodel:calm: needs 9.8% from the lift-off, climbs 7.6% (way 105 deg)
+REFUSE  w5:c172:calm: needs 20.1% from the lift-off, climbs 8.0% (way 198 deg)
+REFUSE  w5:dc3:calm: needs 20.1% from the lift-off, climbs 12.6% (way 198 deg)
+REFUSE  w8:c172:calm: needs 12.9% from the lift-off, climbs 8.0% (way 226 deg)
+REFUSE  w8:dc3:calm: needs 20.0% from the lift-off, climbs 12.6% (way 226 deg)
+REFUSE  w1:c172:calm: needs 20.0% from the lift-off, climbs 8.0% (way 246 deg)
+REFUSE  w1:dc3:calm: needs 20.0% from the lift-off, climbs 12.6% (way 246 deg)
+REFUSE  w12:c172:calm: needs 19.2% from the lift-off, climbs 8.0% (way 90 deg)
+REFUSE  w12:dc3:calm: needs 19.2% from the lift-off, climbs 12.6% (way 90 deg)
+REFUSE  w13:c172:calm: needs 20.0% from the lift-off, climbs 8.0% (way 314 deg)
+REFUSE  w13:dc3:calm: needs 20.0% from the lift-off, climbs 12.6% (way 134 deg)
+REFUSE  w17:c172:calm: needs 18.9% from the lift-off, climbs 8.0% (way 35 deg)
+REFUSE  w17:dc3:calm: needs 18.9% from the lift-off, climbs 12.6% (way 35 deg)
+REFUSE  w23:c172:calm: needs 16.1% from the lift-off, climbs 8.0% (way 277 deg)
+REFUSE  w23:dc3:calm: needs 16.1% from the lift-off, climbs 12.6% (way 277 deg)
+REFUSE  mn_strip:c172:w0: needs 20.0% from the lift-off, climbs 8.0% (way 265 deg)
+REFUSE  mn_strip:dc3:w0: needs 20.0% from the lift-off, climbs 12.6% (way 265 deg)
+REFUSE  nv_strip:c172:w0: needs 9.8% from the lift-off, climbs 8.0% (way 105 deg)
+REFUSE  nv_strip:jodel:w0: needs 9.8% from the lift-off, climbs 7.6% (way 105 deg)
+REFUSE  w5:c172:w0: needs 20.1% from the lift-off, climbs 8.0% (way 198 deg)
+REFUSE  w5:dc3:w0: needs 20.1% from the lift-off, climbs 12.6% (way 198 deg)
+REFUSE  w8:c172:w0: needs 12.9% from the lift-off, climbs 8.0% (way 226 deg)
+REFUSE  w8:dc3:w0: needs 20.0% from the lift-off, climbs 12.6% (way 226 deg)
+REFUSE  w1:c172:w0: needs 20.0% from the lift-off, climbs 8.0% (way 246 deg)
+REFUSE  w1:dc3:w0: needs 20.0% from the lift-off, climbs 12.6% (way 246 deg)
+REFUSE  w12:c172:w0: needs 19.2% from the lift-off, climbs 8.0% (way 90 deg)
+REFUSE  w12:dc3:w0: needs 19.2% from the lift-off, climbs 12.6% (way 90 deg)
+REFUSE  w13:c172:w0: needs 20.0% from the lift-off, climbs 8.0% (way 314 deg)
+REFUSE  w13:dc3:w0: needs 20.0% from the lift-off, climbs 12.6% (way 134 deg)
+REFUSE  w17:c172:w0: needs 18.9% from the lift-off, climbs 8.0% (way 35 deg)
+REFUSE  w17:dc3:w0: needs 18.9% from the lift-off, climbs 12.6% (way 35 deg)
+REFUSE  w23:c172:w0: needs 16.1% from the lift-off, climbs 8.0% (way 277 deg)
+REFUSE  w23:dc3:w0: needs 16.1% from the lift-off, climbs 12.6% (way 277 deg)
+REFUSE  mn_strip:c172:w1: needs 20.0% from the lift-off, climbs 8.0% (way 265 deg)
+REFUSE  mn_strip:dc3:w1: needs 20.0% from the lift-off, climbs 12.6% (way 265 deg)
+REFUSE  nv_strip:c172:w1: needs 9.8% from the lift-off, climbs 8.0% (way 105 deg)
+REFUSE  nv_strip:jodel:w1: needs 9.8% from the lift-off, climbs 7.6% (way 105 deg)
+REFUSE  w5:c172:w1: needs 20.1% from the lift-off, climbs 8.0% (way 198 deg)
+REFUSE  w5:dc3:w1: needs 20.1% from the lift-off, climbs 12.6% (way 198 deg)
+REFUSE  w8:c172:w1: needs 12.9% from the lift-off, climbs 8.0% (way 226 deg)
+REFUSE  w8:dc3:w1: needs 20.1% from the lift-off, climbs 12.6% (way 46 deg)
+REFUSE  w1:c172:w1: needs 20.0% from the lift-off, climbs 8.0% (way 246 deg)
+REFUSE  w1:dc3:w1: needs 20.0% from the lift-off, climbs 12.6% (way 246 deg)
+REFUSE  w12:c172:w1: needs 19.2% from the lift-off, climbs 8.0% (way 90 deg)
+REFUSE  w12:dc3:w1: needs 19.2% from the lift-off, climbs 12.6% (way 90 deg)
+REFUSE  w13:c172:w1: needs 20.0% from the lift-off, climbs 8.0% (way 314 deg)
+REFUSE  w13:dc3:w1: needs 20.0% from the lift-off, climbs 12.6% (way 134 deg)
+REFUSE  w17:c172:w1: needs 18.9% from the lift-off, climbs 8.0% (way 35 deg)
+REFUSE  w17:dc3:w1: needs 18.9% from the lift-off, climbs 12.6% (way 35 deg)
+WAY     w18:dc3:w1: 126 -> 306 deg | base: wind -5.1, tailwind, strip 151 m for a 444 m take-off, climb-out 7.4% turning left | P: wind 5.1, strip 151 m for a 444 m take-off, climb-out needs 23.2% climb
+REFUSE  w23:c172:w1: needs 16.1% from the lift-off, climbs 8.0% (way 277 deg)
+REFUSE  w23:dc3:w1: needs 16.1% from the lift-off, climbs 12.6% (way 277 deg)
+CENSUS 495 cases: 1 ways change, 54 refusals
+
+== rows per tree (wc -l): census_B.jsonl 495, census_P.jsonl 495 (5 planes x 33 strips x 3 winds = 495 each)
+== PER-PLANE NULL COUNTS
+  B: null hdg  cub 0/99, c172 0/99, jodel 0/99, dc3 0/99, twinotter 0/99
+  B: null why  cub 15/99, c172 15/99, jodel 15/99, dc3 15/99, twinotter 15/99
+  B: null ref  cub 99/99, c172 99/99, jodel 99/99, dc3 99/99, twinotter 99/99   (B has no ap.toNearRefuse: ref null by design)
+  B: err rows  cub 0, c172 0, jodel 0, dc3 0, twinotter 0
+  P: null hdg  cub 0/99, c172 0/99, jodel 0/99, dc3 0/99, twinotter 0/99
+  P: null why  cub 15/99, c172 15/99, jodel 15/99, dc3 15/99, twinotter 15/99
+  P: null ref  cub 15/99, c172 15/99, jodel 15/99, dc3 15/99, twinotter 15/99
+  P: err rows  cub 0, c172 0, jodel 0, dc3 0, twinotter 0
+   the 15 null-why rows per plane (= the 15 null-ref rows on P) are 5 strips x 3 winds: mt_strip tw_ski w11 w16 w4
+== REFUSE per plane (P): c172 27, jodel 3, dc3 24, 
+== ERROR rows: none (no ERROR line in diff.txt; no 'err' field in either jsonl); ONLY-P rows: none; stderr: census_B.err 0 bytes, census_P.err 0 bytes

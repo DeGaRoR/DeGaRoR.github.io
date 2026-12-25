@@ -1,0 +1,495 @@
+{"id":"w2:cub:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0023,"climb":0.1048,"refuse":false}}
+{"id":"w2:c172:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0027,"climb":0.08,"refuse":false}}
+{"id":"w2:jodel:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0024,"climb":0.0761,"refuse":false}}
+{"id":"w2:dc3:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0028,"climb":0.1261,"refuse":false}}
+{"id":"w2:twinotter:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0024,"climb":0.2129,"refuse":false}}
+{"id":"xw_rough:cub:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.0019,"climb":0.1048,"refuse":false}}
+{"id":"xw_rough:c172:calm","hdg":294,"why":"wind 0.0, climb-out 4.8%","ref":{"g":0.0024,"climb":0.08,"refuse":false}}
+{"id":"xw_rough:jodel:calm","hdg":294,"why":"wind 0.0, climb-out 4.8%","ref":{"g":0.0021,"climb":0.0761,"refuse":false}}
+{"id":"xw_rough:dc3:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.003,"climb":0.1261,"refuse":false}}
+{"id":"xw_rough:twinotter:calm","hdg":294,"why":"wind 0.0","ref":{"g":0.002,"climb":0.2129,"refuse":false}}
+{"id":"HOME:cub:calm","hdg":41,"why":"calm 0.0 m/s, taxi 1529 m","ref":{"g":-0.0034,"climb":0.1048,"refuse":false}}
+{"id":"HOME:c172:calm","hdg":41,"why":"calm 0.0 m/s, taxi 1529 m","ref":{"g":-0.0032,"climb":0.08,"refuse":false}}
+{"id":"HOME:jodel:calm","hdg":41,"why":"calm 0.0 m/s, taxi 1529 m","ref":{"g":-0.0033,"climb":0.0761,"refuse":false}}
+{"id":"HOME:dc3:calm","hdg":41,"why":"calm 0.0 m/s, taxi 1530 m","ref":{"g":-0.0032,"climb":0.1261,"refuse":false}}
+{"id":"HOME:twinotter:calm","hdg":41,"why":"calm 0.0 m/s, taxi 1529 m","ref":{"g":-0.0034,"climb":0.2129,"refuse":false}}
+{"id":"w3:cub:calm","hdg":165,"why":"wind 0.0, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0346,"climb":0.1048,"refuse":false}}
+{"id":"w3:c172:calm","hdg":165,"why":"wind 0.0, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.035,"climb":0.08,"refuse":false}}
+{"id":"w3:jodel:calm","hdg":165,"why":"wind 0.0, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0345,"climb":0.0761,"refuse":false}}
+{"id":"w3:dc3:calm","hdg":165,"why":"wind 0.0, uphill 2.6%, climb-out 7.1%, taxi 86 m","ref":{"g":0.0372,"climb":0.1261,"refuse":false}}
+{"id":"w3:twinotter:calm","hdg":165,"why":"wind 0.0, uphill 2.6%, taxi 85 m","ref":{"g":0.0345,"climb":0.2129,"refuse":false}}
+{"id":"SEA:cub:calm","hdg":224,"why":"wind 0.0","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"SEA:c172:calm","hdg":224,"why":"wind 0.0, climb-out 4.1% turning right","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"SEA:jodel:calm","hdg":224,"why":"wind 0.0, climb-out 4.1% turning right","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"SEA:dc3:calm","hdg":224,"why":"wind 0.0","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"SEA:twinotter:calm","hdg":224,"why":"wind 0.0","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mk_sea:cub:calm","hdg":313,"why":"wind 0.0","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"mk_sea:c172:calm","hdg":313,"why":"wind 0.0","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"mk_sea:jodel:calm","hdg":313,"why":"wind 0.0","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"mk_sea:dc3:calm","hdg":313,"why":"wind 0.0","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"mk_sea:twinotter:calm","hdg":313,"why":"wind 0.0","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mn_strip:cub:calm","hdg":265,"why":"wind 0.0, climb-out 9.3%, one-way, taxi 50 m","ref":{"g":0.0191,"climb":0.1048,"refuse":false}}
+{"id":"mn_strip:c172:calm","hdg":265,"why":"wind 0.0, strip 250 m for a 407 m take-off, climb-out needs 9.3% climb, one-way, taxi 51 m","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"mn_strip:jodel:calm","hdg":265,"why":"wind 0.0, climb-out needs 9.3% climb, one-way, taxi 50 m","ref":{"g":0.0346,"climb":0.0761,"refuse":false}}
+{"id":"mn_strip:dc3:calm","hdg":265,"why":"wind 0.0, strip 250 m for a 444 m take-off, climb-out 9.3%, one-way, taxi 55 m","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"mn_strip:twinotter:calm","hdg":265,"why":"wind 0.0, one-way, taxi 53 m","ref":{"g":0.0249,"climb":0.2129,"refuse":false}}
+{"id":"nv_strip:cub:calm","hdg":105,"why":"wind 0.0, strip 150 m for a 158 m take-off, taxi 28 m","ref":{"g":0.0909,"climb":0.1048,"refuse":false}}
+{"id":"nv_strip:c172:calm","hdg":105,"why":"wind 0.0, strip 150 m for a 407 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.08,"refuse":true}}
+{"id":"nv_strip:jodel:calm","hdg":105,"why":"wind 0.0, strip 150 m for a 211 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.0761,"refuse":true}}
+{"id":"nv_strip:dc3:calm","hdg":105,"why":"wind 0.0, strip 150 m for a 444 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.1261,"refuse":false}}
+{"id":"nv_strip:twinotter:calm","hdg":105,"why":"wind 0.0, strip 150 m for a 186 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.2129,"refuse":false}}
+{"id":"tw_ski:cub:calm","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:c172:calm","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:jodel:calm","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:dc3:calm","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:twinotter:calm","hdg":121,"why":null,"ref":null}
+{"id":"w5:cub:calm","hdg":198,"why":"wind 0.0","ref":{"g":0.0156,"climb":0.1048,"refuse":false}}
+{"id":"w5:c172:calm","hdg":198,"why":"wind 0.0, strip 310 m for a 407 m take-off","ref":{"g":0.2006,"climb":0.08,"refuse":true}}
+{"id":"w5:jodel:calm","hdg":198,"why":"wind 0.0","ref":{"g":0.021,"climb":0.0761,"refuse":false}}
+{"id":"w5:dc3:calm","hdg":198,"why":"wind 0.0, strip 310 m for a 444 m take-off","ref":{"g":0.2006,"climb":0.1261,"refuse":true}}
+{"id":"w5:twinotter:calm","hdg":198,"why":"wind 0.0","ref":{"g":0.0178,"climb":0.2129,"refuse":false}}
+{"id":"w6:cub:calm","hdg":1,"why":"wind 0.0","ref":{"g":-0.0247,"climb":0.1048,"refuse":false}}
+{"id":"w6:c172:calm","hdg":1,"why":"wind 0.0, strip 294 m for a 407 m take-off, climb-out 4.7%","ref":{"g":0.0281,"climb":0.08,"refuse":false}}
+{"id":"w6:jodel:calm","hdg":1,"why":"wind 0.0, climb-out 4.7%","ref":{"g":-0.0388,"climb":0.0761,"refuse":false}}
+{"id":"w6:dc3:calm","hdg":1,"why":"wind 0.0, strip 294 m for a 444 m take-off","ref":{"g":0.0281,"climb":0.1261,"refuse":false}}
+{"id":"w6:twinotter:calm","hdg":1,"why":"wind 0.0","ref":{"g":-0.0303,"climb":0.2129,"refuse":false}}
+{"id":"w7:cub:calm","hdg":348,"why":"wind 0.0, climb-out 7.2%","ref":{"g":0.0036,"climb":0.1048,"refuse":false}}
+{"id":"w7:c172:calm","hdg":348,"why":"wind 0.0, climb-out 7.2%","ref":{"g":0.0047,"climb":0.08,"refuse":false}}
+{"id":"w7:jodel:calm","hdg":348,"why":"wind 0.0, climb-out 7.2%","ref":{"g":0.0038,"climb":0.0761,"refuse":false}}
+{"id":"w7:dc3:calm","hdg":348,"why":"wind 0.0, climb-out 7.2%","ref":{"g":0.0049,"climb":0.1261,"refuse":false}}
+{"id":"w7:twinotter:calm","hdg":348,"why":"wind 0.0","ref":{"g":0.0037,"climb":0.2129,"refuse":false}}
+{"id":"w4:cub:calm","hdg":229,"why":null,"ref":null}
+{"id":"w4:c172:calm","hdg":229,"why":null,"ref":null}
+{"id":"w4:jodel:calm","hdg":229,"why":null,"ref":null}
+{"id":"w4:dc3:calm","hdg":229,"why":null,"ref":null}
+{"id":"w4:twinotter:calm","hdg":229,"why":null,"ref":null}
+{"id":"w8:cub:calm","hdg":226,"why":"wind 0.0","ref":{"g":0.0083,"climb":0.1048,"refuse":false}}
+{"id":"w8:c172:calm","hdg":226,"why":"wind 0.0, strip 390 m for a 407 m take-off, climb-out 5.0%","ref":{"g":0.1292,"climb":0.08,"refuse":true}}
+{"id":"w8:jodel:calm","hdg":226,"why":"wind 0.0, climb-out 5.0%","ref":{"g":0.0108,"climb":0.0761,"refuse":false}}
+{"id":"w8:dc3:calm","hdg":226,"why":"wind 0.0, strip 390 m for a 444 m take-off","ref":{"g":0.1999,"climb":0.1261,"refuse":true}}
+{"id":"w8:twinotter:calm","hdg":226,"why":"wind 0.0","ref":{"g":0.0098,"climb":0.2129,"refuse":false}}
+{"id":"w1:cub:calm","hdg":246,"why":"wind 0.0, taxi 144 m","ref":{"g":-0.043,"climb":0.1048,"refuse":false}}
+{"id":"w1:c172:calm","hdg":246,"why":"wind 0.0, strip 383 m for a 407 m take-off, taxi 144 m","ref":{"g":0.1996,"climb":0.08,"refuse":true}}
+{"id":"w1:jodel:calm","hdg":246,"why":"wind 0.0, taxi 144 m","ref":{"g":-0.0243,"climb":0.0761,"refuse":false}}
+{"id":"w1:dc3:calm","hdg":246,"why":"wind 0.0, strip 383 m for a 444 m take-off, taxi 146 m","ref":{"g":0.1996,"climb":0.1261,"refuse":true}}
+{"id":"w1:twinotter:calm","hdg":246,"why":"wind 0.0, taxi 145 m","ref":{"g":-0.0341,"climb":0.2129,"refuse":false}}
+{"id":"cb_sea:cub:calm","hdg":251,"why":"wind 0.0, climb-out needs 22.1% climb","ref":{"g":0.0266,"climb":0.1048,"refuse":false}}
+{"id":"cb_sea:c172:calm","hdg":251,"why":"wind 0.0, climb-out needs 22.1% climb","ref":{"g":0.0313,"climb":0.08,"refuse":false}}
+{"id":"cb_sea:jodel:calm","hdg":251,"why":"wind 0.0, climb-out needs 22.1% climb","ref":{"g":0.0275,"climb":0.0761,"refuse":false}}
+{"id":"cb_sea:dc3:calm","hdg":251,"why":"wind 0.0, climb-out needs 22.1% climb","ref":{"g":0.0321,"climb":0.1261,"refuse":false}}
+{"id":"cb_sea:twinotter:calm","hdg":251,"why":"wind 0.0, climb-out needs 22.1% climb","ref":{"g":0.0271,"climb":0.2129,"refuse":false}}
+{"id":"mt_strip:cub:calm","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:c172:calm","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:jodel:calm","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:dc3:calm","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:twinotter:calm","hdg":0,"why":null,"ref":null}
+{"id":"w9:cub:calm","hdg":24,"why":"wind 0.0","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"w9:c172:calm","hdg":24,"why":"wind 0.0","ref":{"g":0.0018,"climb":0.08,"refuse":false}}
+{"id":"w9:jodel:calm","hdg":24,"why":"wind 0.0","ref":{"g":0.0015,"climb":0.0761,"refuse":false}}
+{"id":"w9:dc3:calm","hdg":24,"why":"wind 0.0","ref":{"g":0.0018,"climb":0.1261,"refuse":false}}
+{"id":"w9:twinotter:calm","hdg":204,"why":"wind 0.0","ref":{"g":0.0033,"climb":0.2129,"refuse":false}}
+{"id":"w10:cub:calm","hdg":41,"why":"wind 0.0","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w10:c172:calm","hdg":41,"why":"wind 0.0","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w10:jodel:calm","hdg":41,"why":"wind 0.0","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w10:dc3:calm","hdg":41,"why":"wind 0.0","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w10:twinotter:calm","hdg":221,"why":"wind 0.0","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w11:cub:calm","hdg":262,"why":null,"ref":null}
+{"id":"w11:c172:calm","hdg":262,"why":null,"ref":null}
+{"id":"w11:jodel:calm","hdg":262,"why":null,"ref":null}
+{"id":"w11:dc3:calm","hdg":262,"why":null,"ref":null}
+{"id":"w11:twinotter:calm","hdg":262,"why":null,"ref":null}
+{"id":"w12:cub:calm","hdg":90,"why":"wind 0.0, one-way","ref":{"g":0.0043,"climb":0.1048,"refuse":false}}
+{"id":"w12:c172:calm","hdg":90,"why":"wind 0.0, strip 324 m for a 407 m take-off, one-way","ref":{"g":0.1916,"climb":0.08,"refuse":true}}
+{"id":"w12:jodel:calm","hdg":90,"why":"wind 0.0, one-way","ref":{"g":0.0084,"climb":0.0761,"refuse":false}}
+{"id":"w12:dc3:calm","hdg":90,"why":"wind 0.0, strip 324 m for a 444 m take-off, one-way","ref":{"g":0.1916,"climb":0.1261,"refuse":true}}
+{"id":"w12:twinotter:calm","hdg":90,"why":"wind 0.0, one-way","ref":{"g":0.0062,"climb":0.2129,"refuse":false}}
+{"id":"w13:cub:calm","hdg":314,"why":"wind 0.0, climb-out needs 16.9% climb","ref":{"g":0.0164,"climb":0.1048,"refuse":false}}
+{"id":"w13:c172:calm","hdg":314,"why":"wind 0.0, strip 344 m for a 407 m take-off, climb-out needs 16.9% climb","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"w13:jodel:calm","hdg":314,"why":"wind 0.0, climb-out needs 16.9% climb","ref":{"g":0.0187,"climb":0.0761,"refuse":false}}
+{"id":"w13:dc3:calm","hdg":134,"why":"wind 0.0, strip 344 m for a 444 m take-off, climb-out 11.6%, one-way","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"w13:twinotter:calm","hdg":314,"why":"wind 0.0, climb-out 16.9%","ref":{"g":0.0176,"climb":0.2129,"refuse":false}}
+{"id":"w14:cub:calm","hdg":165,"why":"wind 0.0, climb-out 9.7%, one-way","ref":{"g":0.0037,"climb":0.1048,"refuse":false}}
+{"id":"w14:c172:calm","hdg":345,"why":"wind 0.0, climb-out needs 34.8% climb","ref":{"g":0.0207,"climb":0.08,"refuse":false}}
+{"id":"w14:jodel:calm","hdg":345,"why":"wind 0.0, climb-out needs 34.8% climb","ref":{"g":0.0183,"climb":0.0761,"refuse":false}}
+{"id":"w14:dc3:calm","hdg":165,"why":"wind 0.0, climb-out 9.7%, one-way","ref":{"g":0.0044,"climb":0.1261,"refuse":false}}
+{"id":"w14:twinotter:calm","hdg":165,"why":"wind 0.0, one-way","ref":{"g":0.0038,"climb":0.2129,"refuse":false}}
+{"id":"w15:cub:calm","hdg":169,"why":"wind 0.0, climb-out 6.6%, one-way","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w15:c172:calm","hdg":169,"why":"wind 0.0, climb-out 6.6%, one-way","ref":{"g":0.0063,"climb":0.08,"refuse":false}}
+{"id":"w15:jodel:calm","hdg":169,"why":"wind 0.0, climb-out 6.6%, one-way","ref":{"g":0.0012,"climb":0.0761,"refuse":false}}
+{"id":"w15:dc3:calm","hdg":169,"why":"wind 0.0, climb-out 6.6%, one-way","ref":{"g":0.007,"climb":0.1261,"refuse":false}}
+{"id":"w15:twinotter:calm","hdg":349,"why":"wind 0.0, uphill 1.6%, climb-out 15.2%","ref":{"g":0.027,"climb":0.2129,"refuse":false}}
+{"id":"w16:cub:calm","hdg":244,"why":null,"ref":null}
+{"id":"w16:c172:calm","hdg":244,"why":null,"ref":null}
+{"id":"w16:jodel:calm","hdg":244,"why":null,"ref":null}
+{"id":"w16:dc3:calm","hdg":244,"why":null,"ref":null}
+{"id":"w16:twinotter:calm","hdg":244,"why":null,"ref":null}
+{"id":"w17:cub:calm","hdg":35,"why":"wind 0.0, climb-out 7.6% turning left","ref":{"g":-0.0772,"climb":0.1048,"refuse":false}}
+{"id":"w17:c172:calm","hdg":35,"why":"wind 0.0, strip 217 m for a 407 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.08,"refuse":true}}
+{"id":"w17:jodel:calm","hdg":35,"why":"wind 0.0, strip 217 m for a 211 m take-off, climb-out needs 7.6% climb","ref":{"g":-0.0522,"climb":0.0761,"refuse":false}}
+{"id":"w17:dc3:calm","hdg":35,"why":"wind 0.0, strip 217 m for a 444 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.1261,"refuse":true}}
+{"id":"w17:twinotter:calm","hdg":35,"why":"wind 0.0","ref":{"g":-0.07,"climb":0.2129,"refuse":false}}
+{"id":"w18:cub:calm","hdg":126,"why":"wind 0.0, strip 151 m for a 158 m take-off, climb-out 7.4% turning left","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w18:c172:calm","hdg":126,"why":"wind 0.0, strip 151 m for a 407 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.08,"refuse":false}}
+{"id":"w18:jodel:calm","hdg":126,"why":"wind 0.0, strip 151 m for a 211 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.0761,"refuse":false}}
+{"id":"w18:dc3:calm","hdg":126,"why":"wind 0.0, strip 151 m for a 444 m take-off, climb-out 7.4% turning left, the ground past the end asks 6.8% from the lift-off","ref":{"g":-0.002,"climb":0.1261,"refuse":false}}
+{"id":"w18:twinotter:calm","hdg":126,"why":"wind 0.0, strip 151 m for a 186 m take-off","ref":{"g":-0.002,"climb":0.2129,"refuse":false}}
+{"id":"w19:cub:calm","hdg":123,"why":"wind 0.0, climb-out needs 16.2% climb","ref":{"g":0.0025,"climb":0.1048,"refuse":false}}
+{"id":"w19:c172:calm","hdg":123,"why":"wind 0.0, climb-out needs 16.2% climb","ref":{"g":0.0034,"climb":0.08,"refuse":false}}
+{"id":"w19:jodel:calm","hdg":123,"why":"wind 0.0, climb-out needs 16.2% climb","ref":{"g":0.0026,"climb":0.0761,"refuse":false}}
+{"id":"w19:dc3:calm","hdg":123,"why":"wind 0.0, climb-out needs 16.2% climb","ref":{"g":0.0035,"climb":0.1261,"refuse":false}}
+{"id":"w19:twinotter:calm","hdg":123,"why":"wind 0.0, climb-out 16.2% turning left","ref":{"g":0.0025,"climb":0.2129,"refuse":false}}
+{"id":"w20:cub:calm","hdg":240,"why":"calm 0.0 m/s, taxi 851 m","ref":{"g":-0.0045,"climb":0.1048,"refuse":false}}
+{"id":"w20:c172:calm","hdg":240,"why":"wind 0.0, taxi 852 m","ref":{"g":-0.008,"climb":0.08,"refuse":false}}
+{"id":"w20:jodel:calm","hdg":240,"why":"calm 0.0 m/s, taxi 851 m","ref":{"g":-0.0052,"climb":0.0761,"refuse":false}}
+{"id":"w20:dc3:calm","hdg":240,"why":"wind 0.0, taxi 854 m","ref":{"g":-0.0086,"climb":0.1261,"refuse":false}}
+{"id":"w20:twinotter:calm","hdg":240,"why":"calm 0.0 m/s, taxi 853 m","ref":{"g":-0.0048,"climb":0.2129,"refuse":false}}
+{"id":"w21:cub:calm","hdg":59,"why":"wind 0.0, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0003,"climb":0.1048,"refuse":false}}
+{"id":"w21:c172:calm","hdg":59,"why":"wind 0.0, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0037,"climb":0.08,"refuse":false}}
+{"id":"w21:jodel:calm","hdg":59,"why":"wind 0.0, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w21:dc3:calm","hdg":59,"why":"wind 0.0, uphill 0.1%","ref":{"g":-0.0041,"climb":0.1261,"refuse":false}}
+{"id":"w21:twinotter:calm","hdg":59,"why":"wind 0.0, uphill 0.1%","ref":{"g":-0.0007,"climb":0.2129,"refuse":false}}
+{"id":"w22:cub:calm","hdg":169,"why":"wind 0.0","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w22:c172:calm","hdg":169,"why":"wind 0.0, climb-out 4.5%","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w22:jodel:calm","hdg":169,"why":"wind 0.0, climb-out 4.5%","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w22:dc3:calm","hdg":169,"why":"wind 0.0","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w22:twinotter:calm","hdg":169,"why":"wind 0.0","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w23:cub:calm","hdg":277,"why":"wind 0.0, one-way","ref":{"g":-0.0289,"climb":0.1048,"refuse":false}}
+{"id":"w23:c172:calm","hdg":277,"why":"wind 0.0, strip 378 m for a 407 m take-off, one-way","ref":{"g":0.1608,"climb":0.08,"refuse":true}}
+{"id":"w23:jodel:calm","hdg":277,"why":"wind 0.0, one-way","ref":{"g":-0.0359,"climb":0.0761,"refuse":false}}
+{"id":"w23:dc3:calm","hdg":277,"why":"wind 0.0, strip 378 m for a 444 m take-off, one-way","ref":{"g":0.1608,"climb":0.1261,"refuse":true}}
+{"id":"w23:twinotter:calm","hdg":97,"why":"wind 0.0, uphill 2.1%, climb-out 17.5%","ref":{"g":0.0275,"climb":0.2129,"refuse":false}}
+{"id":"w24:cub:calm","hdg":179,"why":"wind 0.0, one-way","ref":{"g":-0.0076,"climb":0.1048,"refuse":false}}
+{"id":"w24:c172:calm","hdg":179,"why":"wind 0.0, strip 248 m for a 407 m take-off, one-way","ref":{"g":0.0539,"climb":0.08,"refuse":false}}
+{"id":"w24:jodel:calm","hdg":179,"why":"wind 0.0, one-way","ref":{"g":-0.0062,"climb":0.0761,"refuse":false}}
+{"id":"w24:dc3:calm","hdg":179,"why":"wind 0.0, strip 248 m for a 444 m take-off, one-way","ref":{"g":0.0539,"climb":0.1261,"refuse":false}}
+{"id":"w24:twinotter:calm","hdg":179,"why":"wind 0.0, one-way","ref":{"g":-0.0078,"climb":0.2129,"refuse":false}}
+{"id":"w2:cub:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0023,"climb":0.1048,"refuse":false}}
+{"id":"w2:c172:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0027,"climb":0.08,"refuse":false}}
+{"id":"w2:jodel:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0024,"climb":0.0761,"refuse":false}}
+{"id":"w2:dc3:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0028,"climb":0.1261,"refuse":false}}
+{"id":"w2:twinotter:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0024,"climb":0.2129,"refuse":false}}
+{"id":"xw_rough:cub:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.0019,"climb":0.1048,"refuse":false}}
+{"id":"xw_rough:c172:w0","hdg":294,"why":"wind 5.1, climb-out 4.8%","ref":{"g":0.0024,"climb":0.08,"refuse":false}}
+{"id":"xw_rough:jodel:w0","hdg":294,"why":"wind 5.1, climb-out 4.8%","ref":{"g":0.0021,"climb":0.0761,"refuse":false}}
+{"id":"xw_rough:dc3:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.003,"climb":0.1261,"refuse":false}}
+{"id":"xw_rough:twinotter:w0","hdg":294,"why":"wind 5.1","ref":{"g":0.002,"climb":0.2129,"refuse":false}}
+{"id":"HOME:cub:w0","hdg":221,"why":"wind 5.1, uphill 0.4%, climb-out 6.3%, taxi 499 m","ref":{"g":0.0054,"climb":0.1048,"refuse":false}}
+{"id":"HOME:c172:w0","hdg":221,"why":"wind 5.1, uphill 0.4%, climb-out 6.3%, taxi 500 m","ref":{"g":0.0056,"climb":0.08,"refuse":false}}
+{"id":"HOME:jodel:w0","hdg":221,"why":"wind 5.1, uphill 0.4%, climb-out 6.3%, taxi 499 m","ref":{"g":0.0055,"climb":0.0761,"refuse":false}}
+{"id":"HOME:dc3:w0","hdg":221,"why":"wind 5.1, uphill 0.4%, climb-out 6.3%, taxi 523 m","ref":{"g":0.0056,"climb":0.1261,"refuse":false}}
+{"id":"HOME:twinotter:w0","hdg":221,"why":"wind 5.1, uphill 0.4%, taxi 502 m","ref":{"g":0.0054,"climb":0.2129,"refuse":false}}
+{"id":"w3:cub:w0","hdg":165,"why":"wind -5.1, tailwind, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0346,"climb":0.1048,"refuse":false}}
+{"id":"w3:c172:w0","hdg":165,"why":"wind -5.1, tailwind, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.035,"climb":0.08,"refuse":false}}
+{"id":"w3:jodel:w0","hdg":165,"why":"wind -5.1, tailwind, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0345,"climb":0.0761,"refuse":false}}
+{"id":"w3:dc3:w0","hdg":165,"why":"wind -5.1, tailwind, uphill 2.6%, climb-out 7.1%, taxi 86 m","ref":{"g":0.0372,"climb":0.1261,"refuse":false}}
+{"id":"w3:twinotter:w0","hdg":165,"why":"wind -5.1, tailwind, uphill 2.6%, taxi 85 m","ref":{"g":0.0345,"climb":0.2129,"refuse":false}}
+{"id":"SEA:cub:w0","hdg":44,"why":"wind 5.1","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"SEA:c172:w0","hdg":44,"why":"wind 5.1, climb-out 4.9%","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"SEA:jodel:w0","hdg":44,"why":"wind 5.1, climb-out 4.9%","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"SEA:dc3:w0","hdg":44,"why":"wind 5.1","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"SEA:twinotter:w0","hdg":44,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mk_sea:cub:w0","hdg":133,"why":"wind 5.1","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"mk_sea:c172:w0","hdg":133,"why":"wind 5.1","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"mk_sea:jodel:w0","hdg":133,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"mk_sea:dc3:w0","hdg":133,"why":"wind 5.1","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"mk_sea:twinotter:w0","hdg":133,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mn_strip:cub:w0","hdg":265,"why":"wind -5.1, tailwind, climb-out 9.3%, one-way, taxi 50 m","ref":{"g":0.0191,"climb":0.1048,"refuse":false}}
+{"id":"mn_strip:c172:w0","hdg":265,"why":"wind -5.1, tailwind, strip 250 m for a 407 m take-off, climb-out needs 9.3% climb, one-way, taxi 51 m","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"mn_strip:jodel:w0","hdg":265,"why":"wind -5.1, tailwind, climb-out needs 9.3% climb, one-way, taxi 50 m","ref":{"g":0.0346,"climb":0.0761,"refuse":false}}
+{"id":"mn_strip:dc3:w0","hdg":265,"why":"wind -5.1, tailwind, strip 250 m for a 444 m take-off, climb-out 9.3%, one-way, taxi 55 m","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"mn_strip:twinotter:w0","hdg":265,"why":"wind -5.1, tailwind, one-way, taxi 53 m","ref":{"g":0.0249,"climb":0.2129,"refuse":false}}
+{"id":"nv_strip:cub:w0","hdg":105,"why":"wind -5.1, tailwind, strip 150 m for a 158 m take-off, taxi 28 m","ref":{"g":0.0909,"climb":0.1048,"refuse":false}}
+{"id":"nv_strip:c172:w0","hdg":105,"why":"wind -5.1, tailwind, strip 150 m for a 407 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.08,"refuse":true}}
+{"id":"nv_strip:jodel:w0","hdg":105,"why":"wind -5.1, tailwind, strip 150 m for a 211 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.0761,"refuse":true}}
+{"id":"nv_strip:dc3:w0","hdg":105,"why":"wind -5.1, tailwind, strip 150 m for a 444 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.1261,"refuse":false}}
+{"id":"nv_strip:twinotter:w0","hdg":105,"why":"wind -5.1, tailwind, strip 150 m for a 186 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.2129,"refuse":false}}
+{"id":"tw_ski:cub:w0","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:c172:w0","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:jodel:w0","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:dc3:w0","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:twinotter:w0","hdg":121,"why":null,"ref":null}
+{"id":"w5:cub:w0","hdg":198,"why":"wind -5.1, tailwind","ref":{"g":0.0156,"climb":0.1048,"refuse":false}}
+{"id":"w5:c172:w0","hdg":198,"why":"wind -5.1, tailwind, strip 310 m for a 407 m take-off","ref":{"g":0.2006,"climb":0.08,"refuse":true}}
+{"id":"w5:jodel:w0","hdg":198,"why":"wind -5.1, tailwind","ref":{"g":0.021,"climb":0.0761,"refuse":false}}
+{"id":"w5:dc3:w0","hdg":198,"why":"wind -5.1, tailwind, strip 310 m for a 444 m take-off","ref":{"g":0.2006,"climb":0.1261,"refuse":true}}
+{"id":"w5:twinotter:w0","hdg":198,"why":"wind -5.1, tailwind","ref":{"g":0.0178,"climb":0.2129,"refuse":false}}
+{"id":"w6:cub:w0","hdg":1,"why":"wind 5.1","ref":{"g":-0.0247,"climb":0.1048,"refuse":false}}
+{"id":"w6:c172:w0","hdg":1,"why":"wind 5.1, strip 294 m for a 407 m take-off, climb-out 4.7%","ref":{"g":0.0281,"climb":0.08,"refuse":false}}
+{"id":"w6:jodel:w0","hdg":1,"why":"wind 5.1, climb-out 4.7%","ref":{"g":-0.0388,"climb":0.0761,"refuse":false}}
+{"id":"w6:dc3:w0","hdg":1,"why":"wind 5.1, strip 294 m for a 444 m take-off","ref":{"g":0.0281,"climb":0.1261,"refuse":false}}
+{"id":"w6:twinotter:w0","hdg":1,"why":"wind 5.1","ref":{"g":-0.0303,"climb":0.2129,"refuse":false}}
+{"id":"w7:cub:w0","hdg":348,"why":"wind 5.1, climb-out 7.2%","ref":{"g":0.0036,"climb":0.1048,"refuse":false}}
+{"id":"w7:c172:w0","hdg":348,"why":"wind 5.1, climb-out 7.2%","ref":{"g":0.0047,"climb":0.08,"refuse":false}}
+{"id":"w7:jodel:w0","hdg":348,"why":"wind 5.1, climb-out 7.2%","ref":{"g":0.0038,"climb":0.0761,"refuse":false}}
+{"id":"w7:dc3:w0","hdg":348,"why":"wind 5.1, climb-out 7.2%","ref":{"g":0.0049,"climb":0.1261,"refuse":false}}
+{"id":"w7:twinotter:w0","hdg":348,"why":"wind 5.1","ref":{"g":0.0037,"climb":0.2129,"refuse":false}}
+{"id":"w4:cub:w0","hdg":229,"why":null,"ref":null}
+{"id":"w4:c172:w0","hdg":229,"why":null,"ref":null}
+{"id":"w4:jodel:w0","hdg":229,"why":null,"ref":null}
+{"id":"w4:dc3:w0","hdg":229,"why":null,"ref":null}
+{"id":"w4:twinotter:w0","hdg":229,"why":null,"ref":null}
+{"id":"w8:cub:w0","hdg":226,"why":"wind 5.1","ref":{"g":0.0083,"climb":0.1048,"refuse":false}}
+{"id":"w8:c172:w0","hdg":226,"why":"wind 5.1, strip 390 m for a 407 m take-off, climb-out 5.0%","ref":{"g":0.1292,"climb":0.08,"refuse":true}}
+{"id":"w8:jodel:w0","hdg":226,"why":"wind 5.1, climb-out 5.0%","ref":{"g":0.0108,"climb":0.0761,"refuse":false}}
+{"id":"w8:dc3:w0","hdg":226,"why":"wind 5.1, strip 390 m for a 444 m take-off","ref":{"g":0.1999,"climb":0.1261,"refuse":true}}
+{"id":"w8:twinotter:w0","hdg":226,"why":"wind 5.1","ref":{"g":0.0098,"climb":0.2129,"refuse":false}}
+{"id":"w1:cub:w0","hdg":246,"why":"wind 5.1, taxi 144 m","ref":{"g":-0.043,"climb":0.1048,"refuse":false}}
+{"id":"w1:c172:w0","hdg":246,"why":"wind 5.1, strip 383 m for a 407 m take-off, taxi 144 m","ref":{"g":0.1996,"climb":0.08,"refuse":true}}
+{"id":"w1:jodel:w0","hdg":246,"why":"wind 5.1, taxi 144 m","ref":{"g":-0.0243,"climb":0.0761,"refuse":false}}
+{"id":"w1:dc3:w0","hdg":246,"why":"wind 5.1, strip 383 m for a 444 m take-off, taxi 146 m","ref":{"g":0.1996,"climb":0.1261,"refuse":true}}
+{"id":"w1:twinotter:w0","hdg":246,"why":"wind 5.1, taxi 145 m","ref":{"g":-0.0341,"climb":0.2129,"refuse":false}}
+{"id":"cb_sea:cub:w0","hdg":251,"why":"wind 5.1, climb-out needs 22.1% climb","ref":{"g":0.0266,"climb":0.1048,"refuse":false}}
+{"id":"cb_sea:c172:w0","hdg":251,"why":"wind 5.1, climb-out needs 22.1% climb","ref":{"g":0.0313,"climb":0.08,"refuse":false}}
+{"id":"cb_sea:jodel:w0","hdg":251,"why":"wind 5.1, climb-out needs 22.1% climb","ref":{"g":0.0275,"climb":0.0761,"refuse":false}}
+{"id":"cb_sea:dc3:w0","hdg":251,"why":"wind 5.1, climb-out needs 22.1% climb","ref":{"g":0.0321,"climb":0.1261,"refuse":false}}
+{"id":"cb_sea:twinotter:w0","hdg":251,"why":"wind 5.1, climb-out needs 22.1% climb","ref":{"g":0.0271,"climb":0.2129,"refuse":false}}
+{"id":"mt_strip:cub:w0","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:c172:w0","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:jodel:w0","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:dc3:w0","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:twinotter:w0","hdg":0,"why":null,"ref":null}
+{"id":"w9:cub:w0","hdg":24,"why":"wind 5.1","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"w9:c172:w0","hdg":24,"why":"wind 5.1","ref":{"g":0.0018,"climb":0.08,"refuse":false}}
+{"id":"w9:jodel:w0","hdg":24,"why":"wind 5.1","ref":{"g":0.0015,"climb":0.0761,"refuse":false}}
+{"id":"w9:dc3:w0","hdg":24,"why":"wind 5.1","ref":{"g":0.0018,"climb":0.1261,"refuse":false}}
+{"id":"w9:twinotter:w0","hdg":24,"why":"wind 5.1","ref":{"g":0.0015,"climb":0.2129,"refuse":false}}
+{"id":"w10:cub:w0","hdg":41,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w10:c172:w0","hdg":41,"why":"wind 5.1","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w10:jodel:w0","hdg":41,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w10:dc3:w0","hdg":41,"why":"wind 5.1","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w10:twinotter:w0","hdg":41,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w11:cub:w0","hdg":262,"why":null,"ref":null}
+{"id":"w11:c172:w0","hdg":262,"why":null,"ref":null}
+{"id":"w11:jodel:w0","hdg":262,"why":null,"ref":null}
+{"id":"w11:dc3:w0","hdg":262,"why":null,"ref":null}
+{"id":"w11:twinotter:w0","hdg":262,"why":null,"ref":null}
+{"id":"w12:cub:w0","hdg":90,"why":"wind 5.1, one-way","ref":{"g":0.0043,"climb":0.1048,"refuse":false}}
+{"id":"w12:c172:w0","hdg":90,"why":"wind 5.1, strip 324 m for a 407 m take-off, one-way","ref":{"g":0.1916,"climb":0.08,"refuse":true}}
+{"id":"w12:jodel:w0","hdg":90,"why":"wind 5.1, one-way","ref":{"g":0.0084,"climb":0.0761,"refuse":false}}
+{"id":"w12:dc3:w0","hdg":90,"why":"wind 5.1, strip 324 m for a 444 m take-off, one-way","ref":{"g":0.1916,"climb":0.1261,"refuse":true}}
+{"id":"w12:twinotter:w0","hdg":90,"why":"wind 5.1, one-way","ref":{"g":0.0062,"climb":0.2129,"refuse":false}}
+{"id":"w13:cub:w0","hdg":314,"why":"wind -5.1, tailwind, climb-out needs 16.9% climb","ref":{"g":0.0164,"climb":0.1048,"refuse":false}}
+{"id":"w13:c172:w0","hdg":314,"why":"wind -5.1, tailwind, strip 344 m for a 407 m take-off, climb-out needs 16.9% climb","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"w13:jodel:w0","hdg":314,"why":"wind -5.1, tailwind, climb-out needs 16.9% climb","ref":{"g":0.0187,"climb":0.0761,"refuse":false}}
+{"id":"w13:dc3:w0","hdg":134,"why":"wind 5.1, strip 344 m for a 444 m take-off, climb-out 11.6%, one-way","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"w13:twinotter:w0","hdg":314,"why":"wind -5.1, tailwind, climb-out 16.9%","ref":{"g":0.0176,"climb":0.2129,"refuse":false}}
+{"id":"w14:cub:w0","hdg":165,"why":"wind 5.1, climb-out 9.7%, one-way","ref":{"g":0.0037,"climb":0.1048,"refuse":false}}
+{"id":"w14:c172:w0","hdg":345,"why":"wind -5.1, tailwind, climb-out needs 34.8% climb","ref":{"g":0.0207,"climb":0.08,"refuse":false}}
+{"id":"w14:jodel:w0","hdg":345,"why":"wind -5.1, tailwind, climb-out needs 34.8% climb","ref":{"g":0.0183,"climb":0.0761,"refuse":false}}
+{"id":"w14:dc3:w0","hdg":165,"why":"wind 5.1, climb-out 9.7%, one-way","ref":{"g":0.0044,"climb":0.1261,"refuse":false}}
+{"id":"w14:twinotter:w0","hdg":165,"why":"wind 5.1, one-way","ref":{"g":0.0038,"climb":0.2129,"refuse":false}}
+{"id":"w15:cub:w0","hdg":169,"why":"wind 5.1, climb-out 6.6%, one-way","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w15:c172:w0","hdg":169,"why":"wind 5.1, climb-out 6.6%, one-way","ref":{"g":0.0063,"climb":0.08,"refuse":false}}
+{"id":"w15:jodel:w0","hdg":169,"why":"wind 5.1, climb-out 6.6%, one-way","ref":{"g":0.0012,"climb":0.0761,"refuse":false}}
+{"id":"w15:dc3:w0","hdg":169,"why":"wind 5.1, climb-out 6.6%, one-way","ref":{"g":0.007,"climb":0.1261,"refuse":false}}
+{"id":"w15:twinotter:w0","hdg":349,"why":"wind -5.1, tailwind, uphill 1.6%, climb-out 15.2%","ref":{"g":0.027,"climb":0.2129,"refuse":false}}
+{"id":"w16:cub:w0","hdg":244,"why":null,"ref":null}
+{"id":"w16:c172:w0","hdg":244,"why":null,"ref":null}
+{"id":"w16:jodel:w0","hdg":244,"why":null,"ref":null}
+{"id":"w16:dc3:w0","hdg":244,"why":null,"ref":null}
+{"id":"w16:twinotter:w0","hdg":244,"why":null,"ref":null}
+{"id":"w17:cub:w0","hdg":35,"why":"wind 5.1, climb-out 7.6% turning left","ref":{"g":-0.0772,"climb":0.1048,"refuse":false}}
+{"id":"w17:c172:w0","hdg":35,"why":"wind 5.1, strip 217 m for a 407 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.08,"refuse":true}}
+{"id":"w17:jodel:w0","hdg":35,"why":"wind 5.1, strip 217 m for a 211 m take-off, climb-out needs 7.6% climb","ref":{"g":-0.0522,"climb":0.0761,"refuse":false}}
+{"id":"w17:dc3:w0","hdg":35,"why":"wind 5.1, strip 217 m for a 444 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.1261,"refuse":true}}
+{"id":"w17:twinotter:w0","hdg":35,"why":"wind 5.1","ref":{"g":-0.07,"climb":0.2129,"refuse":false}}
+{"id":"w18:cub:w0","hdg":126,"why":"wind 5.1, strip 151 m for a 158 m take-off, climb-out 7.4% turning left","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w18:c172:w0","hdg":126,"why":"wind 5.1, strip 151 m for a 407 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.08,"refuse":false}}
+{"id":"w18:jodel:w0","hdg":126,"why":"wind 5.1, strip 151 m for a 211 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.0761,"refuse":false}}
+{"id":"w18:dc3:w0","hdg":126,"why":"wind 5.1, strip 151 m for a 444 m take-off, climb-out 7.4% turning left, the ground past the end asks 6.8% from the lift-off","ref":{"g":-0.002,"climb":0.1261,"refuse":false}}
+{"id":"w18:twinotter:w0","hdg":126,"why":"wind 5.1, strip 151 m for a 186 m take-off","ref":{"g":-0.002,"climb":0.2129,"refuse":false}}
+{"id":"w19:cub:w0","hdg":123,"why":"wind 5.1, climb-out needs 16.2% climb","ref":{"g":0.0025,"climb":0.1048,"refuse":false}}
+{"id":"w19:c172:w0","hdg":123,"why":"wind 5.1, climb-out needs 16.2% climb","ref":{"g":0.0034,"climb":0.08,"refuse":false}}
+{"id":"w19:jodel:w0","hdg":123,"why":"wind 5.1, climb-out needs 16.2% climb","ref":{"g":0.0026,"climb":0.0761,"refuse":false}}
+{"id":"w19:dc3:w0","hdg":123,"why":"wind 5.1, climb-out needs 16.2% climb","ref":{"g":0.0035,"climb":0.1261,"refuse":false}}
+{"id":"w19:twinotter:w0","hdg":123,"why":"wind 5.1, climb-out 16.2% turning left","ref":{"g":0.0025,"climb":0.2129,"refuse":false}}
+{"id":"w20:cub:w0","hdg":60,"why":"wind 5.1, uphill 0.4%, climb-out 5.8% turning right, taxi 559 m","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"w20:c172:w0","hdg":60,"why":"wind 5.1, uphill 0.4%, climb-out 5.8% turning right, taxi 559 m","ref":{"g":-0.0009,"climb":0.08,"refuse":false}}
+{"id":"w20:jodel:w0","hdg":60,"why":"wind 5.1, uphill 0.4%, climb-out 5.8% turning right, taxi 559 m","ref":{"g":0.0012,"climb":0.0761,"refuse":false}}
+{"id":"w20:dc3:w0","hdg":60,"why":"wind 5.1, uphill 0.4%, taxi 562 m","ref":{"g":-0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w20:twinotter:w0","hdg":60,"why":"wind 5.1, uphill 0.4%, taxi 561 m","ref":{"g":0.0014,"climb":0.2129,"refuse":false}}
+{"id":"w21:cub:w0","hdg":59,"why":"wind 5.1, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0003,"climb":0.1048,"refuse":false}}
+{"id":"w21:c172:w0","hdg":59,"why":"wind 5.1, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0037,"climb":0.08,"refuse":false}}
+{"id":"w21:jodel:w0","hdg":59,"why":"wind 5.1, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w21:dc3:w0","hdg":59,"why":"wind 5.1, uphill 0.1%","ref":{"g":-0.0041,"climb":0.1261,"refuse":false}}
+{"id":"w21:twinotter:w0","hdg":59,"why":"wind 5.1, uphill 0.1%","ref":{"g":-0.0007,"climb":0.2129,"refuse":false}}
+{"id":"w22:cub:w0","hdg":169,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w22:c172:w0","hdg":169,"why":"wind 5.1, climb-out 4.5%","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w22:jodel:w0","hdg":169,"why":"wind 5.1, climb-out 4.5%","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w22:dc3:w0","hdg":169,"why":"wind 5.1","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w22:twinotter:w0","hdg":169,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w23:cub:w0","hdg":277,"why":"wind 5.1, one-way","ref":{"g":-0.0289,"climb":0.1048,"refuse":false}}
+{"id":"w23:c172:w0","hdg":277,"why":"wind 5.1, strip 378 m for a 407 m take-off, one-way","ref":{"g":0.1608,"climb":0.08,"refuse":true}}
+{"id":"w23:jodel:w0","hdg":277,"why":"wind 5.1, one-way","ref":{"g":-0.0359,"climb":0.0761,"refuse":false}}
+{"id":"w23:dc3:w0","hdg":277,"why":"wind 5.1, strip 378 m for a 444 m take-off, one-way","ref":{"g":0.1608,"climb":0.1261,"refuse":true}}
+{"id":"w23:twinotter:w0","hdg":97,"why":"wind -5.1, tailwind, uphill 2.1%, climb-out 17.5%","ref":{"g":0.0275,"climb":0.2129,"refuse":false}}
+{"id":"w24:cub:w0","hdg":179,"why":"wind 5.1, one-way","ref":{"g":-0.0076,"climb":0.1048,"refuse":false}}
+{"id":"w24:c172:w0","hdg":179,"why":"wind 5.1, strip 248 m for a 407 m take-off, one-way","ref":{"g":0.0539,"climb":0.08,"refuse":false}}
+{"id":"w24:jodel:w0","hdg":179,"why":"wind 5.1, one-way","ref":{"g":-0.0062,"climb":0.0761,"refuse":false}}
+{"id":"w24:dc3:w0","hdg":179,"why":"wind 5.1, strip 248 m for a 444 m take-off, one-way","ref":{"g":0.0539,"climb":0.1261,"refuse":false}}
+{"id":"w24:twinotter:w0","hdg":179,"why":"wind 5.1, one-way","ref":{"g":-0.0078,"climb":0.2129,"refuse":false}}
+{"id":"w2:cub:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0023,"climb":0.1048,"refuse":false}}
+{"id":"w2:c172:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0027,"climb":0.08,"refuse":false}}
+{"id":"w2:jodel:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0024,"climb":0.0761,"refuse":false}}
+{"id":"w2:dc3:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0028,"climb":0.1261,"refuse":false}}
+{"id":"w2:twinotter:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0024,"climb":0.2129,"refuse":false}}
+{"id":"xw_rough:cub:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.0019,"climb":0.1048,"refuse":false}}
+{"id":"xw_rough:c172:w1","hdg":294,"why":"wind -5.1, tailwind, climb-out 4.8%","ref":{"g":0.0024,"climb":0.08,"refuse":false}}
+{"id":"xw_rough:jodel:w1","hdg":294,"why":"wind -5.1, tailwind, climb-out 4.8%","ref":{"g":0.0021,"climb":0.0761,"refuse":false}}
+{"id":"xw_rough:dc3:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.003,"climb":0.1261,"refuse":false}}
+{"id":"xw_rough:twinotter:w1","hdg":294,"why":"wind -5.1, tailwind","ref":{"g":0.002,"climb":0.2129,"refuse":false}}
+{"id":"HOME:cub:w1","hdg":41,"why":"wind 5.1, taxi 1529 m","ref":{"g":-0.0034,"climb":0.1048,"refuse":false}}
+{"id":"HOME:c172:w1","hdg":41,"why":"wind 5.1, taxi 1529 m","ref":{"g":-0.0032,"climb":0.08,"refuse":false}}
+{"id":"HOME:jodel:w1","hdg":41,"why":"wind 5.1, taxi 1529 m","ref":{"g":-0.0033,"climb":0.0761,"refuse":false}}
+{"id":"HOME:dc3:w1","hdg":41,"why":"wind 5.1, taxi 1530 m","ref":{"g":-0.0032,"climb":0.1261,"refuse":false}}
+{"id":"HOME:twinotter:w1","hdg":41,"why":"wind 5.1, taxi 1529 m","ref":{"g":-0.0034,"climb":0.2129,"refuse":false}}
+{"id":"w3:cub:w1","hdg":165,"why":"wind 5.1, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0346,"climb":0.1048,"refuse":false}}
+{"id":"w3:c172:w1","hdg":165,"why":"wind 5.1, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.035,"climb":0.08,"refuse":false}}
+{"id":"w3:jodel:w1","hdg":165,"why":"wind 5.1, uphill 2.6%, climb-out 7.1%, taxi 84 m","ref":{"g":0.0345,"climb":0.0761,"refuse":false}}
+{"id":"w3:dc3:w1","hdg":165,"why":"wind 5.1, uphill 2.6%, climb-out 7.1%, taxi 86 m","ref":{"g":0.0372,"climb":0.1261,"refuse":false}}
+{"id":"w3:twinotter:w1","hdg":165,"why":"wind 5.1, uphill 2.6%, taxi 85 m","ref":{"g":0.0345,"climb":0.2129,"refuse":false}}
+{"id":"SEA:cub:w1","hdg":224,"why":"wind 5.1","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"SEA:c172:w1","hdg":224,"why":"wind 5.1, climb-out 4.1% turning right","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"SEA:jodel:w1","hdg":224,"why":"wind 5.1, climb-out 4.1% turning right","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"SEA:dc3:w1","hdg":224,"why":"wind 5.1","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"SEA:twinotter:w1","hdg":224,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mk_sea:cub:w1","hdg":313,"why":"wind 5.1","ref":{"g":0.0016,"climb":0.1048,"refuse":false}}
+{"id":"mk_sea:c172:w1","hdg":313,"why":"wind 5.1","ref":{"g":0.002,"climb":0.08,"refuse":false}}
+{"id":"mk_sea:jodel:w1","hdg":313,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.0761,"refuse":false}}
+{"id":"mk_sea:dc3:w1","hdg":313,"why":"wind 5.1","ref":{"g":0.002,"climb":0.1261,"refuse":false}}
+{"id":"mk_sea:twinotter:w1","hdg":313,"why":"wind 5.1","ref":{"g":0.0017,"climb":0.2129,"refuse":false}}
+{"id":"mn_strip:cub:w1","hdg":265,"why":"wind 5.1, climb-out 9.3%, one-way, taxi 50 m","ref":{"g":0.0191,"climb":0.1048,"refuse":false}}
+{"id":"mn_strip:c172:w1","hdg":265,"why":"wind 5.1, strip 250 m for a 407 m take-off, climb-out needs 9.3% climb, one-way, taxi 51 m","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"mn_strip:jodel:w1","hdg":265,"why":"wind 5.1, climb-out needs 9.3% climb, one-way, taxi 50 m","ref":{"g":0.0346,"climb":0.0761,"refuse":false}}
+{"id":"mn_strip:dc3:w1","hdg":265,"why":"wind 5.1, strip 250 m for a 444 m take-off, climb-out 9.3%, one-way, taxi 55 m","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"mn_strip:twinotter:w1","hdg":265,"why":"wind 5.1, one-way, taxi 53 m","ref":{"g":0.0249,"climb":0.2129,"refuse":false}}
+{"id":"nv_strip:cub:w1","hdg":105,"why":"wind 5.1, strip 150 m for a 158 m take-off, taxi 28 m","ref":{"g":0.0909,"climb":0.1048,"refuse":false}}
+{"id":"nv_strip:c172:w1","hdg":105,"why":"wind 5.1, strip 150 m for a 407 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.08,"refuse":true}}
+{"id":"nv_strip:jodel:w1","hdg":105,"why":"wind 5.1, strip 150 m for a 211 m take-off, taxi 28 m","ref":{"g":0.0978,"climb":0.0761,"refuse":true}}
+{"id":"nv_strip:dc3:w1","hdg":105,"why":"wind 5.1, strip 150 m for a 444 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.1261,"refuse":false}}
+{"id":"nv_strip:twinotter:w1","hdg":105,"why":"wind 5.1, strip 150 m for a 186 m take-off, taxi 29 m","ref":{"g":0.0978,"climb":0.2129,"refuse":false}}
+{"id":"tw_ski:cub:w1","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:c172:w1","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:jodel:w1","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:dc3:w1","hdg":121,"why":null,"ref":null}
+{"id":"tw_ski:twinotter:w1","hdg":121,"why":null,"ref":null}
+{"id":"w5:cub:w1","hdg":198,"why":"wind 5.1","ref":{"g":0.0156,"climb":0.1048,"refuse":false}}
+{"id":"w5:c172:w1","hdg":198,"why":"wind 5.1, strip 310 m for a 407 m take-off","ref":{"g":0.2006,"climb":0.08,"refuse":true}}
+{"id":"w5:jodel:w1","hdg":198,"why":"wind 5.1","ref":{"g":0.021,"climb":0.0761,"refuse":false}}
+{"id":"w5:dc3:w1","hdg":198,"why":"wind 5.1, strip 310 m for a 444 m take-off","ref":{"g":0.2006,"climb":0.1261,"refuse":true}}
+{"id":"w5:twinotter:w1","hdg":198,"why":"wind 5.1","ref":{"g":0.0178,"climb":0.2129,"refuse":false}}
+{"id":"w6:cub:w1","hdg":1,"why":"wind -5.1, tailwind","ref":{"g":-0.0247,"climb":0.1048,"refuse":false}}
+{"id":"w6:c172:w1","hdg":1,"why":"wind -5.1, tailwind, strip 294 m for a 407 m take-off, climb-out 4.7%","ref":{"g":0.0281,"climb":0.08,"refuse":false}}
+{"id":"w6:jodel:w1","hdg":1,"why":"wind -5.1, tailwind, climb-out 4.7%","ref":{"g":-0.0388,"climb":0.0761,"refuse":false}}
+{"id":"w6:dc3:w1","hdg":1,"why":"wind -5.1, tailwind, strip 294 m for a 444 m take-off","ref":{"g":0.0281,"climb":0.1261,"refuse":false}}
+{"id":"w6:twinotter:w1","hdg":1,"why":"wind -5.1, tailwind","ref":{"g":-0.0303,"climb":0.2129,"refuse":false}}
+{"id":"w7:cub:w1","hdg":348,"why":"wind -5.1, tailwind, climb-out 7.2%","ref":{"g":0.0036,"climb":0.1048,"refuse":false}}
+{"id":"w7:c172:w1","hdg":348,"why":"wind -5.1, tailwind, climb-out 7.2%","ref":{"g":0.0047,"climb":0.08,"refuse":false}}
+{"id":"w7:jodel:w1","hdg":348,"why":"wind -5.1, tailwind, climb-out 7.2%","ref":{"g":0.0038,"climb":0.0761,"refuse":false}}
+{"id":"w7:dc3:w1","hdg":168,"why":"wind 5.1, uphill 0.0%, climb-out 12.2%","ref":{"g":0.0129,"climb":0.1261,"refuse":false}}
+{"id":"w7:twinotter:w1","hdg":168,"why":"wind 5.1, uphill 0.0%, climb-out 12.2%","ref":{"g":0.0093,"climb":0.2129,"refuse":false}}
+{"id":"w4:cub:w1","hdg":229,"why":null,"ref":null}
+{"id":"w4:c172:w1","hdg":229,"why":null,"ref":null}
+{"id":"w4:jodel:w1","hdg":229,"why":null,"ref":null}
+{"id":"w4:dc3:w1","hdg":229,"why":null,"ref":null}
+{"id":"w4:twinotter:w1","hdg":229,"why":null,"ref":null}
+{"id":"w8:cub:w1","hdg":226,"why":"wind -5.1, tailwind","ref":{"g":0.0083,"climb":0.1048,"refuse":false}}
+{"id":"w8:c172:w1","hdg":226,"why":"wind -5.1, tailwind, strip 390 m for a 407 m take-off, climb-out 5.0%","ref":{"g":0.1292,"climb":0.08,"refuse":true}}
+{"id":"w8:jodel:w1","hdg":226,"why":"wind -5.1, tailwind, climb-out 5.0%","ref":{"g":0.0108,"climb":0.0761,"refuse":false}}
+{"id":"w8:dc3:w1","hdg":46,"why":"wind 5.1, strip 390 m for a 444 m take-off, climb-out 10.8% turning right","ref":{"g":0.2014,"climb":0.1261,"refuse":true}}
+{"id":"w8:twinotter:w1","hdg":46,"why":"wind 5.1, climb-out 10.8% turning right","ref":{"g":0.0418,"climb":0.2129,"refuse":false}}
+{"id":"w1:cub:w1","hdg":246,"why":"wind -5.1, tailwind, taxi 144 m","ref":{"g":-0.043,"climb":0.1048,"refuse":false}}
+{"id":"w1:c172:w1","hdg":246,"why":"wind -5.1, tailwind, strip 383 m for a 407 m take-off, taxi 144 m","ref":{"g":0.1996,"climb":0.08,"refuse":true}}
+{"id":"w1:jodel:w1","hdg":246,"why":"wind -5.1, tailwind, taxi 144 m","ref":{"g":-0.0243,"climb":0.0761,"refuse":false}}
+{"id":"w1:dc3:w1","hdg":246,"why":"wind -5.1, tailwind, strip 383 m for a 444 m take-off, taxi 146 m","ref":{"g":0.1996,"climb":0.1261,"refuse":true}}
+{"id":"w1:twinotter:w1","hdg":246,"why":"wind -5.1, tailwind, taxi 145 m","ref":{"g":-0.0341,"climb":0.2129,"refuse":false}}
+{"id":"cb_sea:cub:w1","hdg":71,"why":"wind 5.1, climb-out needs 23.0% climb","ref":{"g":0.0018,"climb":0.1048,"refuse":false}}
+{"id":"cb_sea:c172:w1","hdg":71,"why":"wind 5.1, climb-out needs 23.0% climb","ref":{"g":0.0022,"climb":0.08,"refuse":false}}
+{"id":"cb_sea:jodel:w1","hdg":71,"why":"wind 5.1, climb-out needs 23.0% climb","ref":{"g":0.0019,"climb":0.0761,"refuse":false}}
+{"id":"cb_sea:dc3:w1","hdg":71,"why":"wind 5.1, climb-out needs 23.0% climb","ref":{"g":0.0023,"climb":0.1261,"refuse":false}}
+{"id":"cb_sea:twinotter:w1","hdg":71,"why":"wind 5.1, climb-out needs 23.0% climb","ref":{"g":0.0018,"climb":0.2129,"refuse":false}}
+{"id":"mt_strip:cub:w1","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:c172:w1","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:jodel:w1","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:dc3:w1","hdg":0,"why":null,"ref":null}
+{"id":"mt_strip:twinotter:w1","hdg":0,"why":null,"ref":null}
+{"id":"w9:cub:w1","hdg":204,"why":"wind 5.1, climb-out 7.6%","ref":{"g":0.0032,"climb":0.1048,"refuse":false}}
+{"id":"w9:c172:w1","hdg":204,"why":"wind 5.1, climb-out 7.6%","ref":{"g":0.0038,"climb":0.08,"refuse":false}}
+{"id":"w9:jodel:w1","hdg":204,"why":"wind 5.1, climb-out 7.6%","ref":{"g":0.0034,"climb":0.0761,"refuse":false}}
+{"id":"w9:dc3:w1","hdg":204,"why":"wind 5.1, climb-out 7.6%","ref":{"g":0.0039,"climb":0.1261,"refuse":false}}
+{"id":"w9:twinotter:w1","hdg":204,"why":"wind 5.1","ref":{"g":0.0033,"climb":0.2129,"refuse":false}}
+{"id":"w10:cub:w1","hdg":221,"why":"wind 5.1, climb-out 8.4% turning right","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w10:c172:w1","hdg":41,"why":"wind -5.1, tailwind","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w10:jodel:w1","hdg":41,"why":"wind -5.1, tailwind","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w10:dc3:w1","hdg":221,"why":"wind 5.1, climb-out 8.4% turning right","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w10:twinotter:w1","hdg":221,"why":"wind 5.1","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w11:cub:w1","hdg":262,"why":null,"ref":null}
+{"id":"w11:c172:w1","hdg":262,"why":null,"ref":null}
+{"id":"w11:jodel:w1","hdg":262,"why":null,"ref":null}
+{"id":"w11:dc3:w1","hdg":262,"why":null,"ref":null}
+{"id":"w11:twinotter:w1","hdg":262,"why":null,"ref":null}
+{"id":"w12:cub:w1","hdg":90,"why":"wind -5.1, tailwind, one-way","ref":{"g":0.0043,"climb":0.1048,"refuse":false}}
+{"id":"w12:c172:w1","hdg":90,"why":"wind -5.1, tailwind, strip 324 m for a 407 m take-off, one-way","ref":{"g":0.1916,"climb":0.08,"refuse":true}}
+{"id":"w12:jodel:w1","hdg":90,"why":"wind -5.1, tailwind, one-way","ref":{"g":0.0084,"climb":0.0761,"refuse":false}}
+{"id":"w12:dc3:w1","hdg":90,"why":"wind -5.1, tailwind, strip 324 m for a 444 m take-off, one-way","ref":{"g":0.1916,"climb":0.1261,"refuse":true}}
+{"id":"w12:twinotter:w1","hdg":90,"why":"wind -5.1, tailwind, one-way","ref":{"g":0.0062,"climb":0.2129,"refuse":false}}
+{"id":"w13:cub:w1","hdg":314,"why":"wind 5.1, climb-out needs 16.9% climb","ref":{"g":0.0164,"climb":0.1048,"refuse":false}}
+{"id":"w13:c172:w1","hdg":314,"why":"wind 5.1, strip 344 m for a 407 m take-off, climb-out needs 16.9% climb","ref":{"g":0.2,"climb":0.08,"refuse":true}}
+{"id":"w13:jodel:w1","hdg":314,"why":"wind 5.1, climb-out needs 16.9% climb","ref":{"g":0.0187,"climb":0.0761,"refuse":false}}
+{"id":"w13:dc3:w1","hdg":134,"why":"wind -5.1, tailwind, strip 344 m for a 444 m take-off, climb-out 11.6%, one-way","ref":{"g":0.2,"climb":0.1261,"refuse":true}}
+{"id":"w13:twinotter:w1","hdg":314,"why":"wind 5.1, climb-out 16.9%","ref":{"g":0.0176,"climb":0.2129,"refuse":false}}
+{"id":"w14:cub:w1","hdg":165,"why":"wind -5.1, tailwind, climb-out 9.7%, one-way","ref":{"g":0.0037,"climb":0.1048,"refuse":false}}
+{"id":"w14:c172:w1","hdg":345,"why":"wind 5.1, climb-out needs 34.8% climb","ref":{"g":0.0207,"climb":0.08,"refuse":false}}
+{"id":"w14:jodel:w1","hdg":345,"why":"wind 5.1, climb-out needs 34.8% climb","ref":{"g":0.0183,"climb":0.0761,"refuse":false}}
+{"id":"w14:dc3:w1","hdg":165,"why":"wind -5.1, tailwind, climb-out 9.7%, one-way","ref":{"g":0.0044,"climb":0.1261,"refuse":false}}
+{"id":"w14:twinotter:w1","hdg":165,"why":"wind -5.1, tailwind, one-way","ref":{"g":0.0038,"climb":0.2129,"refuse":false}}
+{"id":"w15:cub:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 6.6%, one-way","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w15:c172:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 6.6%, one-way","ref":{"g":0.0063,"climb":0.08,"refuse":false}}
+{"id":"w15:jodel:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 6.6%, one-way","ref":{"g":0.0012,"climb":0.0761,"refuse":false}}
+{"id":"w15:dc3:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 6.6%, one-way","ref":{"g":0.007,"climb":0.1261,"refuse":false}}
+{"id":"w15:twinotter:w1","hdg":349,"why":"wind 5.1, uphill 1.6%, climb-out 15.2%","ref":{"g":0.027,"climb":0.2129,"refuse":false}}
+{"id":"w16:cub:w1","hdg":244,"why":null,"ref":null}
+{"id":"w16:c172:w1","hdg":244,"why":null,"ref":null}
+{"id":"w16:jodel:w1","hdg":244,"why":null,"ref":null}
+{"id":"w16:dc3:w1","hdg":244,"why":null,"ref":null}
+{"id":"w16:twinotter:w1","hdg":244,"why":null,"ref":null}
+{"id":"w17:cub:w1","hdg":35,"why":"wind -5.1, tailwind, climb-out 7.6% turning left","ref":{"g":-0.0772,"climb":0.1048,"refuse":false}}
+{"id":"w17:c172:w1","hdg":35,"why":"wind -5.1, tailwind, strip 217 m for a 407 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.08,"refuse":true}}
+{"id":"w17:jodel:w1","hdg":35,"why":"wind -5.1, tailwind, strip 217 m for a 211 m take-off, climb-out needs 7.6% climb","ref":{"g":-0.0522,"climb":0.0761,"refuse":false}}
+{"id":"w17:dc3:w1","hdg":35,"why":"wind -5.1, tailwind, strip 217 m for a 444 m take-off, climb-out 7.6% turning left","ref":{"g":0.1895,"climb":0.1261,"refuse":true}}
+{"id":"w17:twinotter:w1","hdg":35,"why":"wind -5.1, tailwind","ref":{"g":-0.07,"climb":0.2129,"refuse":false}}
+{"id":"w18:cub:w1","hdg":126,"why":"wind -5.1, tailwind, strip 151 m for a 158 m take-off, climb-out 7.4% turning left","ref":{"g":-0.0019,"climb":0.1048,"refuse":false}}
+{"id":"w18:c172:w1","hdg":126,"why":"wind -5.1, tailwind, strip 151 m for a 407 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.08,"refuse":false}}
+{"id":"w18:jodel:w1","hdg":126,"why":"wind -5.1, tailwind, strip 151 m for a 211 m take-off, climb-out 7.4% turning left","ref":{"g":-0.002,"climb":0.0761,"refuse":false}}
+{"id":"w18:dc3:w1","hdg":306,"why":"wind 5.1, strip 151 m for a 444 m take-off, climb-out needs 23.2% climb","ref":{"g":0.0362,"climb":0.1261,"refuse":false}}
+{"id":"w18:twinotter:w1","hdg":126,"why":"wind -5.1, tailwind, strip 151 m for a 186 m take-off","ref":{"g":-0.002,"climb":0.2129,"refuse":false}}
+{"id":"w19:cub:w1","hdg":303,"why":"wind 5.1, climb-out needs 20.0% climb","ref":{"g":0.0025,"climb":0.1048,"refuse":false}}
+{"id":"w19:c172:w1","hdg":303,"why":"wind 5.1, climb-out needs 20.0% climb","ref":{"g":0.0034,"climb":0.08,"refuse":false}}
+{"id":"w19:jodel:w1","hdg":303,"why":"wind 5.1, climb-out needs 20.0% climb","ref":{"g":0.0026,"climb":0.0761,"refuse":false}}
+{"id":"w19:dc3:w1","hdg":303,"why":"wind 5.1, climb-out needs 20.0% climb","ref":{"g":0.0035,"climb":0.1261,"refuse":false}}
+{"id":"w19:twinotter:w1","hdg":303,"why":"wind 5.1, climb-out 20.0%","ref":{"g":0.0025,"climb":0.2129,"refuse":false}}
+{"id":"w20:cub:w1","hdg":240,"why":"wind 5.1, taxi 851 m","ref":{"g":-0.0045,"climb":0.1048,"refuse":false}}
+{"id":"w20:c172:w1","hdg":240,"why":"wind 5.1, taxi 852 m","ref":{"g":-0.008,"climb":0.08,"refuse":false}}
+{"id":"w20:jodel:w1","hdg":240,"why":"wind 5.1, taxi 851 m","ref":{"g":-0.0052,"climb":0.0761,"refuse":false}}
+{"id":"w20:dc3:w1","hdg":240,"why":"wind 5.1, taxi 854 m","ref":{"g":-0.0086,"climb":0.1261,"refuse":false}}
+{"id":"w20:twinotter:w1","hdg":240,"why":"wind 5.1, taxi 853 m","ref":{"g":-0.0048,"climb":0.2129,"refuse":false}}
+{"id":"w21:cub:w1","hdg":59,"why":"wind -5.1, tailwind, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0003,"climb":0.1048,"refuse":false}}
+{"id":"w21:c172:w1","hdg":59,"why":"wind -5.1, tailwind, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0037,"climb":0.08,"refuse":false}}
+{"id":"w21:jodel:w1","hdg":59,"why":"wind -5.1, tailwind, uphill 0.1%, climb-out 5.4% turning right","ref":{"g":-0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w21:dc3:w1","hdg":59,"why":"wind -5.1, tailwind, uphill 0.1%","ref":{"g":-0.0041,"climb":0.1261,"refuse":false}}
+{"id":"w21:twinotter:w1","hdg":239,"why":"wind 5.1, climb-out 14.1%","ref":{"g":-0.0017,"climb":0.2129,"refuse":false}}
+{"id":"w22:cub:w1","hdg":169,"why":"wind -5.1, tailwind","ref":{"g":0.0011,"climb":0.1048,"refuse":false}}
+{"id":"w22:c172:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 4.5%","ref":{"g":0.0013,"climb":0.08,"refuse":false}}
+{"id":"w22:jodel:w1","hdg":169,"why":"wind -5.1, tailwind, climb-out 4.5%","ref":{"g":0.0011,"climb":0.0761,"refuse":false}}
+{"id":"w22:dc3:w1","hdg":169,"why":"wind -5.1, tailwind","ref":{"g":0.0013,"climb":0.1261,"refuse":false}}
+{"id":"w22:twinotter:w1","hdg":169,"why":"wind -5.1, tailwind","ref":{"g":0.0011,"climb":0.2129,"refuse":false}}
+{"id":"w23:cub:w1","hdg":277,"why":"wind -5.1, tailwind, one-way","ref":{"g":-0.0289,"climb":0.1048,"refuse":false}}
+{"id":"w23:c172:w1","hdg":277,"why":"wind -5.1, tailwind, strip 378 m for a 407 m take-off, one-way","ref":{"g":0.1608,"climb":0.08,"refuse":true}}
+{"id":"w23:jodel:w1","hdg":277,"why":"wind -5.1, tailwind, one-way","ref":{"g":-0.0359,"climb":0.0761,"refuse":false}}
+{"id":"w23:dc3:w1","hdg":277,"why":"wind -5.1, tailwind, strip 378 m for a 444 m take-off, one-way","ref":{"g":0.1608,"climb":0.1261,"refuse":true}}
+{"id":"w23:twinotter:w1","hdg":97,"why":"wind 5.1, uphill 2.1%, climb-out 17.5%","ref":{"g":0.0275,"climb":0.2129,"refuse":false}}
+{"id":"w24:cub:w1","hdg":179,"why":"wind -5.1, tailwind, one-way","ref":{"g":-0.0076,"climb":0.1048,"refuse":false}}
+{"id":"w24:c172:w1","hdg":179,"why":"wind -5.1, tailwind, strip 248 m for a 407 m take-off, one-way","ref":{"g":0.0539,"climb":0.08,"refuse":false}}
+{"id":"w24:jodel:w1","hdg":179,"why":"wind -5.1, tailwind, one-way","ref":{"g":-0.0062,"climb":0.0761,"refuse":false}}
+{"id":"w24:dc3:w1","hdg":179,"why":"wind -5.1, tailwind, strip 248 m for a 444 m take-off, one-way","ref":{"g":0.0539,"climb":0.1261,"refuse":false}}
+{"id":"w24:twinotter:w1","hdg":179,"why":"wind -5.1, tailwind, one-way","ref":{"g":-0.0078,"climb":0.2129,"refuse":false}}
