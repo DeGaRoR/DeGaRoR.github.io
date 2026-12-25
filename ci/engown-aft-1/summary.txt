@@ -1,6 +1,13 @@
-RUNNING engown-aft-1: step 1 done; a) and b) running, then the core battery
+RUNNING engown-aft-1: step 1, a) and b) done; the core battery running (candidate d8c7856c5, then base d6389ad04e)
 
-== _engunits_check.js on d8c7856c5701a3f3cbf4a38c2c88d961453735b4 (candidate d8c7856c5), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1:
+== _engunits_check.js on 872fcaa01999971993430bd2103bf42203080eb7 (a) claude/engunits-strip-wip), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1:
+FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+GATE ENGUNITS: FAIL (1)
+
+== _engunits_check.js on a262bf1e36af89cd948be2fbb481fdab1d6551e8 (b) claude/engown-aft-wip-2), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1:
+GATE ENGUNITS: PASS
+
+== _engunits_check.js on d8c7856c5701a3f3cbf4a38c2c88d961453735b4 (step 1, candidate claude/engown-aft-wip), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1:
 FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 50 of 53 (40 official planes + 13 engine layouts), 480 s  <- #124 Dart 40
 GATE ENGUNITS: FAIL (1)
 

@@ -4,3 +4,9 @@ out: claude/ci-results-engown-aft-1 (claude/ci-results/<id> cannot be pushed: cl
 05:30:37 build C exit 0
 05:40:36 relaunched as engown2.sh (Livery's addition a/b); step 1 on d8c7856c5 kept running (node pid 5169)
 05:41:31 engunits on d8c7856c5 (caches off) ended; its GATE line: GATE ENGUNITS: FAIL (1)
+05:41:38 tree /workspace/wt-skis-2-m HEAD a262bf1e36af89cd948be2fbb481fdab1d6551e8 (git rev-parse HEAD)
+05:41:47 tree /workspace/wt-planes-ws332-r1-b3 HEAD 872fcaa01999971993430bd2103bf42203080eb7 (git rev-parse HEAD)
+05:41:49 build aft2 exit 0
+05:41:54 build strip exit 0
+05:56:00 engunits a) strip 872fcaa01999971993430bd2103bf42203080eb7 exit 1 846 s
+05:56:00 engunits b) aft2 a262bf1e36af89cd948be2fbb481fdab1d6551e8 exit 0 851 s
