@@ -1,0 +1,1 @@
+QUEUED reds-fullb3-7m1 (2026-12-25T16:59:11Z): received by WORKER-6. It runs right after reds-fullb3-9 (now on line 10 of 13, ~30-40 min left) and before reds-fullb3-2b, alone, in a fresh worktree. A RUNNING line replaces this when it starts.
