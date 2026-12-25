@@ -5911,6 +5911,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // edges, the partition's table and the impostor's inner edge together,
     // and forces a re-partition. [150, 150, 150] is "L0 then impostor".
     let lodAt = null;                       // the partition's last CG (see lodUpdate)
+    // WS-635 (a): the sliced walk's state (lodUpdate); MARK: lodAt while a walk is open. treeLod.walk() reads it
+    const LODW = { on: !(typeof location !== 'undefined' && /[?&]lodslice=0(?:&|$)/.test(location.search || '')), MARK: [NaN, NaN, NaN],
+                   gen: 0, eye: null, ver: -1, reach: 0, restarts: 0, walks: 0, cuts: 0 };
     // TREE-CAP (A0 15 Dec, from the user's 5K log: 'leaves and bark' 24-35 M triangles at a strip edge vs 3.47 M at the
     // SUZANNE bench). The rungs are dealt by DISTANCE (the bands row: gamer L0 to 50 m, L1 to 120 m), so how many trees a
     // rung draws is the forest's, not the screen's: a dense edge, density 160 and a 3.6:1 frustum put hundreds of level-0
@@ -5982,6 +5985,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (m === parts[0]) inst[b] += m.count; draws[b]++; const g = m.geometry; tris[b] += m.count * (g.index ? g.index.count : g.attributes.position.count) / 3; } });
       return { inst, tris: tris.map(Math.round), draws, bands: treeLod.get(), fade: uFadeW.value }; };
     const capOn = () => TREE_CAP.on && TREE_CAP.tris.some(t => t < Infinity);
+    treeLod.walk = () => ({ on: LODW.on, open: lodAt === LODW.MARK, walks: LODW.walks, cuts: LODW.cuts, gen: LODW.gen });
+    treeLod.walkSig = () => {   // (WS-635 (a): every record's partition key, hashed - the A/B's proof that the sliced walk deals what the whole one does)
+      let h = 0; for (const rec of ladderChunks) { const t = rec.parked ? 'P' : JSON.stringify(rec.sig || null); for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) | 0; } return (h >>> 0).toString(16) + ':' + ladderChunks.length; };   // WS-635 (a): the sliced walk, for a host's log
     treeLod.cap = a => { if (a) { TREE_CAP.tris = [0, 1, 2].map(k => +a[k] > 0 ? +a[k] : Infinity); lodAt = null;
         if (!capOn() && TREE_CAP.nom) { LOD_U[0].value = TREE_CAP.nom[0]; LOD_U[1].value = TREE_CAP.nom[1]; uNear.value = TREE_CAP.nom[2]; TREE_CAP.last = null; } }
       return TREE_CAP.tris.slice(); };
@@ -6067,12 +6073,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // into PCELL cells (a counting sort of the indices; the box is the trees' own, from `pos`), a refresh walks only the
     // cells the reach overlaps, and a record whose box is out of reach is not walked at all.
     const PCELL = 64;
-    const recGrid = rec => {
-      if (rec.grid) return rec.grid;
+    // WS-635 (a) (A0 25 Dec, Perf Lead's HP loading profile: lodUpdate 1.2 s in one go, recGrid 0.67 s of it): THE BOX ALONE
+    // FOR THE REACH TEST. Every reach test (lodUpdate's walk, capApply) built the record's whole grid - the counting sort,
+    // three Int32Arrays - for every record, in reach or not; the test reads only the box. recBox is the grid's first pass,
+    // kept (rec.box); the sort is built for a record the reach takes, from the same box (the same nx, nz, the same bytes)
+    const recBox = rec => {
+      if (rec.box) return rec.box;
       const n = rec.n, pos = rec.pos;
       let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
       for (let i = 0; i < n; i++) { const x = pos[i * 3], z = pos[i * 3 + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
       if (!n) { x0 = z0 = x1 = z1 = 0; }
+      return (rec.box = { x0, z0, x1, z1 });
+    };
+    const recGrid = rec => {
+      if (rec.grid) return rec.grid;
+      const n = rec.n, pos = rec.pos;
+      const { x0, z0, x1, z1 } = recBox(rec);
       const nx = Math.max(1, Math.floor((x1 - x0) / PCELL) + 1), nz = Math.max(1, Math.floor((z1 - z0) / PCELL) + 1);
       const cell = new Int32Array(n), start = new Int32Array(nx * nz + 1), order = new Int32Array(n);
       for (let i = 0; i < n; i++) { const c = Math.min(nz - 1, Math.floor((pos[i * 3 + 2] - z0) / PCELL)) * nx + Math.min(nx - 1, Math.floor((pos[i * 3] - x0) / PCELL)); cell[i] = c; start[c + 1]++; }
@@ -6833,8 +6849,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const h0 = C.h[0], h1 = C.h[1], h2 = C.h[2];
       // the triangles each rung would carry, by 1 m of distance from the eye (the partition's 3-D distance, its cells)
       for (const rec of ladderChunks) {
-        const G = recGrid(rec); if (recNear(G, eye) > reach) continue;
-        const T = recTris(rec), pos = rec.pos, ser = rec.ser;
+        if (recNear(recBox(rec), eye) > reach) continue;   // (WS-635 (a): the box decides; the grid only for a record in reach)
+        const G = recGrid(rec), T = recTris(rec), pos = rec.pos, ser = rec.ser;
         const cx0 = Math.max(0, Math.floor((eye[0] - reach - G.x0) / PCELL)), cx1 = Math.min(G.nx - 1, Math.floor((eye[0] + reach - G.x0) / PCELL));
         const cz0 = Math.max(0, Math.floor((eye[2] - reach - G.z0) / PCELL)), cz1 = Math.min(G.nz - 1, Math.floor((eye[2] + reach - G.z0) / PCELL));
         for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
@@ -6879,6 +6895,41 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // partition and collapsed by that rung's band - a gap that moved with
       // the aeroplane, on top of the slicing.
       const eye = [uCam.value.x, uCam.value.y, uCam.value.z];
+      // WS-635 (a): under the loading screen's slice (FLYDIY_SLICE, app.js settle) the walk below is CUT AT THE SLICE'S END and
+      // goes on at the next call, from the record it stopped at (a record is dealt once a walk: rec.lodW = the walk's number),
+      // at the walk's own eye - one walk dealt 1.2 s in one call on the HP (Perf Lead's loading profile). While it is open,
+      // lodAt holds LODW.MARK: a dial that re-partitions (fade, edges, cap: lodAt = null) opens a new walk, and so do the eye
+      // past lodMove of the walk's and, with the cap on (its edges read every record), a record added or dropped; four such
+      // restarts in a row finish the walk whole (a guard). Flight has no slice: the whole walk at once, as before; a walk
+      // left open when the slice goes is finished whole there. ?lodslice=0: the whole walk under the slice too
+      const SLw = LODW.on && typeof window !== 'undefined' && window.FLYDIY_SLICE && window.FLYDIY_SLICE.until ? window.FLYDIY_SLICE : null;
+      if (lodAt === LODW.MARK && !SLw) lodAt = null;
+      if (SLw && (lodAt === LODW.MARK || lodTick % LOD_TICK === 0 || !lodAt || ladderChunks.ver !== lodVer ||
+                  Math.hypot(eye[0] - lodAt[0], eye[1] - lodAt[1], eye[2] - lodAt[2]) > lodMove())) {
+        lodTick++;
+        const open = lodAt === LODW.MARK;
+        const fresh = !open || Math.hypot(eye[0] - LODW.eye[0], eye[1] - LODW.eye[1], eye[2] - LODW.eye[2]) > lodMove() || (capOn() && ladderChunks.ver !== LODW.ver);
+        if (fresh) {
+          LODW.restarts = open ? LODW.restarts + 1 : 0; LODW.gen++; LODW.eye = eye; LODW.ver = ladderChunks.ver; LODW.walks++;
+          if (capOn()) capApply(eye);
+          LODW.reach = uNear.value + uFadeW.value * 0.5;
+        }
+        lodAt = LODW.MARK;
+        const E = LODW.eye, reach = LODW.reach, whole = LODW.restarts >= 4;
+        let did = 0, cut = false;
+        for (const rec of ladderChunks) {
+          if (rec.lodW === LODW.gen) continue;
+          if (did && !whole && performance.now() >= SLw.until) { cut = true; break; }
+          rec.lodW = LODW.gen; did++;
+          if (recNear(recBox(rec), E) > reach) { if (!rec.parked) { parkChunk(rec); rec.parked = true; } continue; }
+          rec.parked = false;
+          partitionChunk(rec, E);
+        }
+        if (cut) { LODW.cuts++; return; }
+        lodAt = E; lodVer = ladderChunks.ver; LODW.restarts = 0;
+        return;
+      }
+      if (SLw) { lodTick++; return; }
       const moved = !lodAt || Math.hypot(eye[0] - lodAt[0], eye[1] - lodAt[1], eye[2] - lodAt[2]) > lodMove();
       if (lodTick++ % LOD_TICK === 0 || moved || ladderChunks.ver !== lodVer) {
         lodAt = eye; lodVer = ladderChunks.ver;
@@ -10512,6 +10563,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         fill: rs ? (rs.queued || 0) + (rs.busy && !rs.queued ? 1 : 0) : 0,
         fillNear: fillApi && cg && !fillApi.ringReady(cg, reach, true) ? 1 : 0,
         cover: q(coverRing), grass: q(grassField), lawn: q(lawnField), rocks: q(rockLayer), rockRing: q(rockRing), cards: q(standCards),
+        lod: (() => { const T = typeof window !== 'undefined' ? window.TREE_LOD : null; return T && T.walk && T.walk().open ? 1 : 0; })(),   // (WS-635 (a): the trees' walk cut at a slice's end, still open)
         stripsFar: STRIPW.late.size,   // (NEAR FIRST: the strips standing coarse, their refined form still to land - never the gate's to wait for)
         ...(premisesR && premisesR.owed ? premisesR.owed() : {}) };
     },

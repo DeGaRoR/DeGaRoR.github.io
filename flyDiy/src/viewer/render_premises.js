@@ -2643,7 +2643,7 @@ function make(THREE, scene, world, rec0, opts) {
   // kept bags (walls, roof: what the second cut leaves) merged in world space with a vertex colour = the bag's
   // material colour x its map's mean (linear), one shared plain material; their plain bags hide. Glass and lit bags
   // stay the house's own. Built per cell once the cell is live (G592: it waited for the whole queue), rebuilt when its houses change.
-  const HLOD = { on: true, bake: true, tarr: true, cell: 256, near: 150, far2: 1200, dirt: 0.35, gain: 0.2, gainItem: 1, sig: '', cells: [], cellMap: new Map(), todo: [], warm: [], group: null,
+  const HLOD = { on: true, bake: true, tarr: true, cell: 256, near: 150, far2: 1200, dirt: 0.35, gain: 0.2, gainItem: 1, sig: '', cells: [], cellMap: new Map(), todo: [], warm: [], warmSlice: !(typeof location !== 'undefined' && /[?&]hlodwarmslice=0(?:&|$)/.test(location.search || '')), warmCut: 0, group: null,
                  lod1: true, outLod: 1, streamLod1: true, fadeW: 40, proj: true, swapPx: 48, detailPx: 9, hMax: 1440 };
   // LOD 1 PAST HLOD.near (G800, C0 of QUEUE-C; ARCH-2026-09-27 §1.2 / §5 interim 1 / §9 rows 2-3). The far town merged
   // each house's lod-0 kept bags (its three largest: 10x the generator's own far mesh). Now every house is ALSO built at
@@ -3158,10 +3158,21 @@ function make(THREE, scene, world, rec0, opts) {
   function hlodWarm() {
     const R = o.renderer && o.renderer(), cam = o.camera && o.camera();
     if (!HLOD.warm.length || !R || !cam || typeof R.compileAsync !== 'function') { HLOD.warm.length = 0; return; }
+    HLOD.warm = HLOD.warm.filter(ng => ng.parent);   // (WS-635 (b): a group held over a call may have been dropped with its cell)
     const T = o.target ? o.target() : undefined, bind = T !== undefined && typeof R.setRenderTarget === 'function', prev = bind ? R.getRenderTarget() : null;
     try {
       if (bind) R.setRenderTarget(T);
-      for (const ng of HLOD.warm.splice(0)) { try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+      // WS-635 (b) (A0 25 Dec, Perf Lead's HP loading profile: detailTick > hlodTick > hlodWarm, compileAsync's source and
+      // compile work done in the call, 0.45 s): UNDER THE LOADING SLICE (FLYDIY_SLICE) A GROUP'S LINK STARTS ONLY WHILE THE
+      // SLICE HAS TIME LEFT, like app.js's other heavy builders - a cell's merge that spent the slice no longer has its
+      // programs compiled in the same call; what is left waits in HLOD.warm for hlodTick's next call (and owed().hlod counts
+      // it). The same groups, the same programs. Flight has no slice: every group at once, as before. ?hlodwarmslice=0: as before
+      const SLw = HLOD.warmSlice && typeof window !== 'undefined' && window.FLYDIY_SLICE ? window.FLYDIY_SLICE : null;
+      while (HLOD.warm.length) {
+        if (SLw && performance.now() >= SLw.until) { HLOD.warmCut++; break; }
+        const ng = HLOD.warm.shift();
+        try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+      }
     } finally { if (bind) R.setRenderTarget(prev); }
   }
   function hlodStats() {
@@ -3200,6 +3211,7 @@ function make(THREE, scene, world, rec0, opts) {
       for (const [k, cl] of HLOD.cellMap) if (!byCell.has(k)) { hlodCellDrop(cl); HLOD.cellMap.delete(k); }
       HLOD.cells = [...HLOD.cellMap.values()]; hlodRingSync(e, hw);
     }
+    if (HLOD.warm.length && !sliceSpent()) hlodWarm();   // WS-635 (b): the links a spent slice left over, first
     for (let i = 0; i < HLOD.todo.length && !sliceSpent(); i++) {   // (G1075: a cell's merge is a slice's worth)
       const [k, list] = HLOD.todo[i];
       let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
@@ -5852,10 +5864,11 @@ function make(THREE, scene, world, rec0, opts) {
     patchBounds: () => (patch ? extentWorld() : null),
     // PERF-WORLDBUILD (22 Nov): what the premises still owe besides their queue - the far town's cells to merge, the obstacles
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
-    owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
+    owed: () => ({ hlod: (HLOD.todo ? HLOD.todo.length : 0) + HLOD.warm.length, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
     geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
     hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)
+    hlodWarm: () => ({ on: HLOD.warmSlice, cut: HLOD.warmCut, left: HLOD.warm.length }),   // (WS-635 (b): the links a spent slice put off)
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
     // PROP-VIEW (WS-301): the town kit's props by the scenery row (gfx_settings apply): k x a kind's size is its reach; Infinity = every row to propFar
     setPropK: k => { CITY.propK = k; if (CITY.host && CITY.host.setPropK) CITY.host.setPropK(k); }, propView: () => (CITY.host && CITY.host.propView) || null, propMissing: cam => (CITY.host && CITY.host.propMissing ? CITY.host.propMissing(cam) : -1),
