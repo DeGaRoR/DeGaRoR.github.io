@@ -17,3 +17,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     13	for n in 9 26 85 110 27; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 46; a row per aeroplane in summary.txt
     14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
 container restart at ~23:33Z (worker restarted) cut line 04; resumed 2026-12-24T23:35:03Z: build and run_gates_long.js made again (lines 00-01), then line 04 onward. Line 04's cut log: line_04.cut-by-restart.txt
+second container restart at ~00:28Z (25 Dec) cut line 08; resumed 2026-12-25T00:29:08Z: lines 00-01 again, then line 08 onward. Cut log: line_08.cut-by-restart.txt

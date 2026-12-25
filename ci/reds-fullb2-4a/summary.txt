@@ -1,8 +1,8 @@
 reds-fullb2-4a on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 8 of 14 lines done; updated 00:24:22Z
+RUNNING (WORKER-10, its own container, one lane): 7 of 14 lines done; updated 00:29:12Z
 
 line 00 (node tools/build.js   # brutus-2 is SOUR): exit 0
-line 01 (node -e "const f=require('fs');const a=f): exit 0
+line 01 (node -e "const f=require('fs');const a=f): pending
 WORLDRAIL PASS  | GATE WORLDRAIL: PASS
 CAGEFIT PASS  | GATE CAGEFIT: PASS
 SWAY PASS  | GATE SWAY: PASS
