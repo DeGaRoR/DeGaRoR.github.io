@@ -1,0 +1,13 @@
+# w16dump-1 (* World · rocks & ground) on WORKER-7: tree 9d00e2401dd911fd037f9b8b0b518a75f5fc602c (want 9d00e2401dd911fd037f9b8b0b518a75f5fc602c), 2026-12-25T21:09:48Z
+# build rc=0 (never pushed), HEAD after build 9d00e2401dd911fd037f9b8b0b518a75f5fc602c
+# terrain_match rc=0 end 2026-12-25T21:11:02Z
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+json: /tmp/claude-0/s/037449165271/scratchpad/w16/tmp/w16.json
+TERRAIN MATCH (gamer: far terrain at 1 px, K 1272; the contact tier under the aeroplane): |drawn - terrainH| (mm) where wheels and wreckage touch
+  w16 strip                n    347  p50    1.7  p95     7.1  worst    -14.6 at -631, -17268 on strip:grass   strip:grass 347   | off 5 creased / stepped points: p95 6.3, worst 9.2 at -607.5,-17215.7 on strip:grass
+      over 10 mm:     5 pts, worst    -15  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+  w16 strip rim            n    536  p50   24.8  p95    56.5  worst     62.4 at -577.7, -17159.8 on strip:grass rim   strip:grass rim 429, tier (patch) 107   | off 180 creased / stepped points: p95 56.5, worst 61.9 at -580.4,-17166.3 on strip:grass rim
+      over 10 mm:   180 pts, worst     62  terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)
+      over 10 mm:   127 pts, worst     62  pavement rim (the side's lift, G1001)
+      over 10 mm:   100 pts, worst    -33  the contact tier (the 1 m lattice)
+TERRAIN MATCH gamer: 0 of 1 sites within 10 mm (p95 and worst); over: w16 strip -15
