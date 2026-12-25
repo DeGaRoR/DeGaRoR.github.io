@@ -54,6 +54,13 @@ const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord',
 const LENS = `(() => { const S = window.CAGE_UI_SCENE; if (!S) return -1; let n = 0;
   S.traverse(o => { if (!o.isMesh || o.visible === false) return; for (const m of [].concat(o.material || [])) { const u = m && m.userData; if (u && (u.lampKey || u.lampCup)) { n++; break; } } });
   return n; })()`;
+// BONEDIFF (scratch, * Garage · phone UI 25 Dec, never a ready): BONEDIFF=1 prints, per row, the crew bones whose matrix relative to
+// the stand differs between the release and the plain build, and the pick bodies' first vertices - what poses edCrewPick apart
+const BONES = `(() => { const S = window.CAGE_UI_SCENE, T = window.THREE; if (!S || !T) return '{}'; S.updateMatrixWorld(true); const inv = new T.Matrix4().copy(S.matrixWorld).invert(), m = new T.Matrix4(), out = {}, pk = [];
+  S.traverse(o => { if (o.isBone) { m.multiplyMatrices(inv, o.matrixWorld); let p = o, path = []; while (p && p !== S && path.length < 40) { path.push(p.name || p.type); p = p.parent; } out[path.join('<')] = Array.from(m.elements); }
+    if (o.name === 'edCrewPick') { const a = o.geometry.attributes.position.array; pk.push(Array.from(a.slice(0, 9))); } });
+  out.__pick = pk; return JSON.stringify(out); })()`;
+const BONEDIFF = !!process.env.BONEDIFF;
 const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
   const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
   S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
@@ -275,7 +282,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       await noseSettled();
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
       if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
-      const hA = hash(), A = JSON.parse(run(FP)), lensA = run(LENS);
+      const hA = hash(), A = JSON.parse(run(FP)), lensA = run(LENS), bnA = BONEDIFF ? JSON.parse(run(BONES)) : null;
       const sA = SPECDIFF ? specNow() : null;
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
@@ -285,7 +292,10 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
-      const hB = hash(), B = JSON.parse(run(FP)), lensB = run(LENS);
+      const hB = hash(), B = JSON.parse(run(FP)), lensB = run(LENS), bnB = BONEDIFF ? JSON.parse(run(BONES)) : null;
+      if (BONEDIFF) { const rows = []; for (const key of Object.keys(bnB)) { if (key === '__pick') continue; const x = bnA[key], y = bnB[key]; if (!x) { rows.push([Infinity, key + ' (only in the plain build)']); continue; } let d = 0; for (let i = 0; i < 16; i++) d = Math.max(d, Math.abs(x[i] - y[i])); if (d > 0) rows.push([d, key]); }
+        rows.sort((p, q) => q[0] - p[0]); log(k.padEnd(12) + ' BONEDIFF ' + rows.length + ' of ' + (Object.keys(bnB).length - 1) + ' bones differ; the worst:'); for (const r of rows.slice(0, 12)) log('   BD ' + r[0].toExponential(3) + '  ' + r[1].slice(0, 160));
+        log('   BD pick short ' + JSON.stringify(bnA.__pick) + '\n   BD pick long  ' + JSON.stringify(bnB.__pick)); }
       const sB = SPECDIFF ? specNow() : null;
       const fwB = FW.slice(), crB = crewFw();
       long();
