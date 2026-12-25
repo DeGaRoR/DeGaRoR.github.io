@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T02:31:26Z (UTC)
+- updated: 2026-12-25T02:52:08Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -53,6 +53,7 @@
 
 ## Queue (in order)
 - reds-fullph-5a (from * A0 REDS, A0's go): HERE, starts by itself the moment reds-fullb2-5a ends (chained), own container, one lane; ref f1b796d93 (physics-trial-1, sources only, built by line 00); list fullph/reds-fullph-5a.txt @ 28680d132; EDITFAST/EDITFASTEQ/SNAPSAME are not in this ref = ABSENT ON THIS REF; QUEUED note pushed -> claude/ci-results-reds-fullph-5a
+- perf-garage-5 (from * Garage · phone UI; A0's order: after reds-fullph-5a and keel-g1; deadline 26 Dec 18:00): HERE after reds-fullph-5a; CARD e804689e1c built (node / heavy with long runner / INSTANTREL alone), BASE ca43f895e6 reused from perf-garage-4's logs (same SHA); 3 browser gates SKIPPED-BROWSER; QUEUED note pushed -> claude/ci-results-perf-garage-5
 - heat5-four (from * Engines · heat, for Brutus-3; ref CHANGED to f59322da7 (heat-5 + brutus-3 8508ba202); re-bake the four's engconfig test copy only, fields diff, ENGCONFIG/ENGUNITS/HEATNET): handed to roster-cards, next after planes-cruci-g1 (asked for 'own container', but here it would sit behind A0's one-lane REDS work; QUEUED note pushed) -> claude/ci-results-heat5-four
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
