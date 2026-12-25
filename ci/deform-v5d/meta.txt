@@ -1,0 +1,9 @@
+job deform-v5d
+ref b4525ffc861db60a79666461cec4196585adddf0 -> b4525ffc861db60a79666461cec4196585adddf0
+start 2026-12-25T11:09:24Z
+nproc 4
+build 0
+cwd /workspace/wt-job-deform-v5d
+cmd:
+W=$PWD; O=$W/ci/deform-v5d; mkdir -p $O; echo "RUNNING deform-v5d (started $(date -u +%T)): b4525ffc8 (claude/scratch-deform-v5d), bash ci_tools/deform-v5d/run.sh (read first: build, then diff.js)" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W deform-v5d RUNNING; echo "LINE 1/1 start $(date -u +%T): bash ci_tools/deform-v5d/run.sh"; git merge-base --is-ancestor b4525ffc861db60a79666461cec4196585adddf0 HEAD && [ -z "$(git diff --name-only b4525ffc861db60a79666461cec4196585adddf0 HEAD -- . ':(exclude)ci')" ] && echo "HEAD checked (the ref + only my own ci/ commits)" || { echo WRONG HEAD; exit 9; }; K0=$(dmesg | grep -c 'Killed process'); bash ci_tools/deform-v5d/run.sh; e=$?; echo "run.sh exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; cp $O/summary.txt $O/run_summary.txt
+HEADCHECK git rev-parse HEAD = b4525ffc861db60a79666461cec4196585adddf0 = the job's ref b4525ffc861db60a79666461cec4196585adddf0
