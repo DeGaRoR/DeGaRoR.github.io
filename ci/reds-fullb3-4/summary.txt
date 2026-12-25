@@ -1,5 +1,5 @@
 reds-fullb3-4 (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3/reds-fullb3-4.txt @ 288cb6fbd (claude/reds-full-jobs). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 14 of 14; updated 2026-12-25T16:36Z)
+STATUS: DONE
 SKIPPED-BROWSER: DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -84,3 +84,9 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   BETA: SKIPPED-BROWSER
 
 counts so far: PASS 46 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 49 = PASS 45 / FAIL 4 (DERIVED list:126, TRAILER, ROUTE, DESIGNCHECK) / NO VERDICT 0 / SKIPPED-BROWSER 4
+note: DERIVED list:126 Baron - the FAIL's detail (line_4.log): the slider rows that DIFFER:
+  engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+REDS FULL B3 4 DONE - by gate: PASS 45 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 4; by GATE line (shards apart): PASS 46 / FAIL 5 / NO VERDICT 0
