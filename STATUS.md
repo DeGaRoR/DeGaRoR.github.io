@@ -1,13 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:32:16Z (UTC)
+- updated: 2026-12-25T13:42:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: relrules-1 HERE
-- last progress: 13:32Z queued to4 + ws615
-- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green, P2 master fix, P3 brutus-3 fix)
-reds-c172leg-to4 (* A0 REDS; 932b18515; ~60-80 min, 3 flights): next, chained right after relrules-1 (to3 superseded, not run)
+- running job: relrules-1 + w26-f + deform-doorprobe HERE
+- last progress: 13:42Z w26 queue started
+- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green done, P2 now, then P3)
+w26-f (* Planes · seaplanes; 9a54459dc): RUNNING HERE since 13:42Z; then w26-g + w26-h together, then w26-b + w26-c together (A0 16:00Z)
+deform-doorprobe (* Deform; fe3de2a4a): RUNNING HERE since 13:42Z
+reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB): chained after relrules-1 AND the w26 queue (memory); to3 superseded, not run
 livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first), then chained
 (cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
 
