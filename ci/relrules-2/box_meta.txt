@@ -1,0 +1,4 @@
+13:59:04 P2 tree /workspace/wt-planes-ws332-r1-b3 HEAD d5e2ac993e1106b459535f26a7f5580318d1f491
+13:59:07 P2 build exit 0
+13:59:07 box free (labw7-1 D ended): P2 start
+14:02:57 P2 b_lens exit 1 230 s
