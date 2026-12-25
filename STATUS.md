@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T17:33:57Z (UTC)
+- updated: 2026-12-25T17:33:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb3-9 (* A0 REDS, in A0's name (25 Dec ~15:0xZ): Brutus-3's full count, list 9; before every other job; ref 4ca2120cb)
-- last progress: 2026-12-25T17:33:57Z reds-fullb3-9: DONE
+- running: none
+- last progress: 2026-12-25T17:33:59Z reds-fullb3-9 finished
 
 ## Queue (in order)
 RUNNING: reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullb3-7m1 (* A0 REDS: decides whether Brutus-3 publishes tonight; 4ca2120cb; 0 skipped) -> reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d). -> ws629-3 (* World, A0's OK; world/ws629 90988c9d1; patchcook_ab.js then 4 gates, PREMISES SKIPPED-TIMING; verdict by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of it: WORKER-6 never received that job.)
@@ -92,6 +92,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - engown-aft-6 (* Livery, A0's ruling; ab7583d64): DONE 11:03Z 25 Dec. PASS 8 / FAIL 1 (ENGCONFIG) / NO VERDICT 0 / SKIPPED 1 (CARDS, browser); base a0-brutus-3 e44528645: ENGCONFIG FAIL, identical rows -> ADDS NO RED -> claude/ci-results-engown-aft-6 @fc38f0d
 - regroup-oo-b: DONE regroup-oo-b on e7ae60574: PASS 5 / FAIL 0 / NO VERDICT 1 of 6; red: DERIVED -> claude/ci-results-regroup-oo-b
 - regroup-oo-b (* Garage, A0's go; e7ae60574): steps 1-4 DONE 15:20Z 25 Dec. OPENORDER NO VERDICT (2/4 PASS; 3/4 OOM-killed beside it; 4/4 invalid, 0-based shards); JOIN, PILLAR, JOINPARITY PASS; DERIVED FAIL (shards 4, 9 FAIL: list:126 Baron, list:58 PC-6 on Wiplines; list:27 Ultralight twin on floats FAIL in shard 5, which was CUT, as were 6 and 8, at 1800 s); UISMOKE, GARAGEIDS PASS. The lone reruns (OPENORDER 3/4, DERIVED 5/6/8 uncapped) come after the count lists -> claude/ci-results-regroup-oo-b @5ce820a
+- reds-fullb3-9: DONE reds-fullb3-9 on 4ca2120cb: PASS 63 / FAIL 1 / NO VERDICT 0 / SKIPPED 7 of 71; red: FLOATKIT -> claude/ci-results-reds-fullb3-9
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
