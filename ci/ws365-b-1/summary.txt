@@ -1,1 +1,318 @@
-RUNNING ws365-b-1 (helper 26, claimed 2026-12-25T00:35:46Z)
+DONE ws365-b-1: A all PASS (HWCOV FLIGHTREC SCENERYLIGHTS BOOT UISMOKE COMMITHYGIENE + ROUNDTRIP on its rerun) | B all PASS (the same) | HWCOV selftest on A: PASS, the WS-365 twin caught (red)
+
+A = 068526967722377effdf747ff4f1c90877c4a02d (world/ws365-b; the tip at the start = A)
+B = 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (master)
+Full HEAD checks OK on both sides; the clone is not shallow; CHROME=/opt/pw-browsers/chromium set for the page gates (no browser trouble).
+
+ROUNDTRIP: the first run timed out on BOTH sides ('[spawn error] ETIMEDOUT after 1800000 ms', no GATE verdict line) = NO VERDICT.
+  Rerun alone, uncapped (run_gates_long.js): A PASS (01:48-02:22Z), B PASS (02:28-02:56Z). Verdict: A PASS, B PASS.
+
+gate          | A                 | B
+ROUNDTRIP     | PASS (rerun; 1st NV)| PASS (rerun; 1st NV)
+HWCOV         | PASS              | PASS
+FLIGHTREC     | PASS              | PASS
+SCENERYLIGHTS | PASS              | PASS
+BOOT          | PASS              | PASS
+UISMOKE       | PASS              | PASS
+COMMITHYGIENE | PASS              | PASS
+
+== HWCOV selftest on A (node tools/_hwcov_check.js --selftest, exit 0), every line ==
+  caught a pick in a lifted chain falls through (WS-365) (3 checks failed)
+  caught the train-36 watchdog (no progress test) (3 checks failed)
+  caught a watchdog that reads a held page as silence (WS-525) (1 checks failed)
+  caught a watchdog whose pending programs hold it for ever (no 5x cap) (2 checks failed)
+  caught a step-down that ignores S.own (1 checks failed)
+  caught a step-down floor at 3 fps (7 checks failed)
+  caught a step-down on localhost (2 checks failed)
+  caught a recorder without reveal() (2 checks failed)
+  GATE HWCOV SELFTEST: PASS
+  -> the new twin 'a pick in a lifted chain falls through (WS-365)' reads RED as required: 'caught ... (3 checks failed)'.
+  -> its rows on A's HWCOV run are 1H, 1I, 1J (all ok; NEW against B):
+       ok   1H WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame
+       ok   1I ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after
+       ok   1J ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked
+
+FAIL rows: none on either side, in any log ('!' rows: none).
+
+
+################ HWCOV,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE ################
+-- GATE lines, A (A.log) --
+  GATE SCENERYLIGHTS: PASS
+  GATE FLIGHTREC: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE COMMITHYGIENE: PASS
+  BATTERY: PASS
+-- GATE lines, B (B.log) --
+  GATE SCENERYLIGHTS: PASS
+  GATE FLIGHTREC: PASS
+  GATE UISMOKE: PASS
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE COMMITHYGIENE: PASS
+  BATTERY: PASS
+-- FAIL rows, word for word, A: 0 line(s) --
+-- FAIL rows, word for word, B: 0 line(s) --
+-- '!' rows, word for word, A: 0 line(s) --
+-- '!' rows, word for word, B: 0 line(s) --
+-- rows by name (numbers masked to match): NEW (only on A) 3, GONE (only on B) 0, SAME 124 (of which 1 differ in status or numbers) --
+  NEW   [HWCOV] ok 1H WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame
+  NEW   [HWCOV] ok 1I ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after
+  NEW   [HWCOV] ok 1J ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked
+  SAME, differs [FLIGHTREC]
+        A: PASS 6 the recorder's own time: 3.66 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 1.26 us
+        B: PASS 6 the recorder's own time: 3.24 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 1.27 us
+-- full by-name table: status A | status B | gate | row (A text where present) --
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: texture upload allocates
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: re-upload replaces a level
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: mipmaps count each level once
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: framebuffer texture moves to the target column
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: texture deletion frees target storage
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: compressed upload uses its specified byte count
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: buffer upload counts the element range
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: buffer deletion frees storage
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+  SAME PASS  | PASS  | FLIGHTREC     | gpu memory: renderbuffer deletion preserves the peak
+  SAME PASS  | PASS  | FLIGHTREC     | the module publishes window.FLIGHT_REC
+  SAME PASS  | PASS  | FLIGHTREC     | 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+  SAME PASS  | PASS  | FLIGHTREC     | the split sums to the work (10.150 = 10.150 ms)
+  SAME PASS  | PASS  | FLIGHTREC     | the wall interval 33.3 ms, steps owed 2 / taken 2
+  SAME PASS  | PASS  | FLIGHTREC     | draws 9 and triangles 2500 (renderer.info after each render, summed)
+  SAME PASS  | PASS  | FLIGHTREC     | the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+  SAME PASS  | PASS  | FLIGHTREC     | G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+  SAME PASS  | PASS  | FLIGHTREC     | a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+  SAME PASS  | PASS  | FLIGHTREC     | 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+  SAME PASS  | PASS  | FLIGHTREC     | render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+  SAME PASS  | PASS  | FLIGHTREC     | the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+  SAME PASS  | PASS  | FLIGHTREC     | another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+  SAME PASS  | PASS  | FLIGHTREC     | a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+  SAME PASS  | PASS  | FLIGHTREC     | 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+  SAME PASS  | PASS  | FLIGHTREC     | the meter counts it: max 400 ms, 6.9 fps over the window
+  SAME PASS  | PASS  | FLIGHTREC     | a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+  SAME PASS  | PASS  | FLIGHTREC     | ...and the meter leaves it out (max 16.7 ms)
+  SAME PASS  | PASS  | FLIGHTREC     | a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+  SAME PASS  | PASS  | FLIGHTREC     | a held frame (the loading screen's) is a row flagged noRender
+  SAME PASS  | PASS  | FLIGHTREC     | 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+  SAME PASS  | PASS  | FLIGHTREC     | the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+  SAME PASS  | PASS  | FLIGHTREC     | G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+  SAME PASS  | PASS  | FLIGHTREC     | 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+  SAME PASS  | PASS  | FLIGHTREC     | every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+  SAME PASS  | PASS  | FLIGHTREC     | a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+  SAME PASS  | PASS  | FLIGHTREC     | the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+  SAME PASS  | PASS  | FLIGHTREC     | the longest stretch below 30 fps: 4.00 s in the climb
+  SAME PASS  | PASS  | FLIGHTREC     | the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+  SAME PASS  | PASS  | FLIGHTREC     | under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+  SAME PASS  | PASS  | FLIGHTREC     | two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+  SAME PASS  | PASS  | FLIGHTREC     | the report prints (97 lines)
+  SAME PASS  | PASS  | FLIGHTREC     | 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+  SAME PASS  | PASS  | FLIGHTREC     | the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+  SAME PASS  | PASS  | FLIGHTREC     | the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+  SAME PASS  | PASS  | FLIGHTREC     | the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+  SAME PASS  | PASS  | FLIGHTREC     | the report prints the flight and the take-off (133 lines)
+  SAME PASS  | PASS  | FLIGHTREC     | the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+  SAME PASS  | PASS  | FLIGHTREC     | 6 the recorder's own time: 3.66 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 1.26 us
+  SAME PASS  | PASS  | FLIGHTREC     | its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+  SAME PASS  | PASS  | FLIGHTREC     | 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+  SAME PASS  | PASS  | FLIGHTREC     | flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+  SAME PASS  | PASS  | FLIGHTREC     | the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+  SAME PASS  | PASS  | FLIGHTREC     | rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+  SAME PASS  | PASS  | FLIGHTREC     | app.js: the six laps in the loop
+  SAME PASS  | PASS  | FLIGHTREC     | render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+  SAME PASS  | PASS  | FLIGHTREC     | gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+  SAME PASS  | PASS  | FLIGHTREC     | the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+  SAME PASS  | PASS  | FLIGHTREC     | CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+  SAME PASS  | PASS  | FLIGHTREC     | CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+  SAME PASS  | PASS  | FLIGHTREC     | CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+  SAME PASS  | PASS  | FLIGHTREC     | FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+  SAME PASS  | PASS  | FLIGHTREC     | CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+  SAME PASS  | PASS  | FLIGHTREC     | SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+  SAME PASS  | PASS  | FLIGHTREC     | SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+  SAME PASS  | PASS  | FLIGHTREC     | CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end, and no crew mesh wears a callback of the log's (pilot drawn 100 % of flight frames, passengers 100 % (1 bodies) / start,every 10 s,camera,end)
+  SAME PASS  | PASS  | FLIGHTREC     | CREW-LOG (the planted fault): the pilot's seat hidden reads 0 % and says it is hidden by flCrew1 (pilot drawn 0 % of flight frames, passengers 100 % (1 bodies) | flight at 0 s - 13 s (page time): 399 frames (0 in the cockpit view), camera chase; expected 1 pilot(s), 1 passenger(s), card pilOn 1, seats 11 |   pilot seat 1 (live ch01): drawn 0 % of its 399 frames, 0 % of the 399 with its seat on screen - NOW hidden (flCrew1), 12 m from the camera |   passenger (baked ch20): drawn 100 % of its 399 frames, 100 % of the 399 with its seat on screen, 13.2 m from the camera)
+  SAME PASS  | PASS  | FLIGHTREC     | CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+  SAME PASS  | PASS  | FLIGHTREC     | CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+  SAME PASS  | PASS  | FLIGHTREC     | SND-LOG: a setting changed before the recorder is kept and handed on (old -> new, where, by what), the gesture logs the whole state at the start (the worklet missing: not a secure page), an unchanged setting logs nothing (set,start,set [["snd",{"what":"set","k":"music","from":0.6,"to":0.3,"where":"world","via":"panel","atMs":1234}],["snd",{"what":"start","state":{"state":"running","ctx":"running","rate":48000,"worklet":false,"noWorklet":"not a secure page (https or localhost needed)","secure":false,"where":"world","silent":false,")
+  SAME PASS  | PASS  | FLIGHTREC     | SND-LOG: the 5 s sample reads the seven buses' gains and their levels (an analyser each, made once: 7; {"what":"level","ctx":"running","where":"world","gain":{"master":0.8,"aircraft":1,"aircraft.ext":1,"aircraft.int":0,"ambience":0.401,"music":0.3,"ui":0.7},"rms":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20},"peak":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20}})
+  SAME PASS  | PASS  | FLIGHTREC     | SND-LOG: the engine source logs its voice silent and why (no AudioWorklet: not a secure page) ([["engine",{"voice":"silent","why":"no AudioWorklet: not a secure page (https or localhost needed)"}]])
+  SAME PASS  | PASS  | FLIGHTREC     | SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+  SAME PASS  | PASS  | FLIGHTREC     | SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+  SAME PASS  | PASS  | FLIGHTREC     | WSLICE: a background build's task over 250 ms is logged with its step and the heap, from the world's, the town's and the forest's ticks (WS-380)
+  SAME PASS  | PASS  | FLIGHTREC     | WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
+  SAME PASS  | PASS  | FLIGHTREC     | WGUARD: only behind the live garage; the town and forest ticks park their next task on a trip (logged as wguard), and Go sends it on under the screen ({"town":true,"ring":true,"hold":true,"go":true})
+  SAME skip  | skip  | UISMOKE       | to line-up: 125 m from the taxi to the hold, pilot in HOLD, the button stands down
+  SAME ok    | ok    | BOOT          | BOOT defined, first picture on, a phase set: reading the scripts
+  SAME ok    | ok    | BOOT          | three steps in order, the throwing one logged and skipped, state landing
+  SAME ok    | ok    | BOOT          | required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  SAME ok    | ok    | BOOT          | second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  SAME ok    | ok    | BOOT          | img() dedupes a shared Image, a broken one lands as failed
+  SAME ok    | ok    | BOOT          | the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  SAME ok    | ok    | BOOT          | 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  SAME ok    | ok    | BOOT          | the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  SAME ok    | ok    | BOOT          | the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  SAME ok    | ok    | BOOT          | the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  SAME ok    | ok    | BOOT          | the weights are the kept ms (4500 ms for the list), the words cold then warm
+  SAME ok    | ok    | BOOT          | a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  SAME ok    | ok    | BOOT          | a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  SAME ok    | ok    | BOOT          | a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  SAME ok    | ok    | BOOT          | a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  SAME ok    | ok    | BOOT          | a step timed in another list of its set weighs that time (ring 4321 ms)
+  SAME ok    | ok    | BOOT          | the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  SAME ok    | ok    | BOOT          | the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+  SAME ok    | ok    | HWCOV         | 1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  SAME ok    | ok    | HWCOV         | 1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  SAME ok    | ok    | HWCOV         | 1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  SAME ok    | ok    | HWCOV         | 1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+  SAME ok    | ok    | HWCOV         | 1E four program links holding the page 52/48/45/34 s past the hard timeout are a busy page, not a hang: never lifted, four late ticks logged as held, the chain lands
+  SAME ok    | ok    | HWCOV         | 1F a program pending for ever with nothing else moving is still lifted at 5x the hard timeout (600 s)
+  NEW  ok    | -     | HWCOV         | 1H WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame
+  NEW  ok    | -     | HWCOV         | 1I ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after
+  NEW  ok    | -     | HWCOV         | 1J ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked
+  SAME ok    | ok    | HWCOV         | 2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  SAME ok    | ok    | HWCOV         | 2b never over 15 fps, never on too few frames
+  SAME ok    | ok    | HWCOV         | 2c once per state (the ground again: no; the shed after the ground: yes)
+  SAME ok    | ok    | HWCOV         | 2d never an explicit choice, never a custom mix
+  SAME ok    | ok    | HWCOV         | 2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  SAME ok    | ok    | HWCOV         | 2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+  SAME ok    | ok    | HWCOV         | 2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  SAME ok    | ok    | HWCOV         | 2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  SAME ok    | ok    | HWCOV         | 2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  SAME ok    | ok    | HWCOV         | 2i ...and not again in the same state (still potato a minute on)
+  SAME ok    | ok    | HWCOV         | 2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  SAME ok    | ok    | HWCOV         | 2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  SAME ok    | ok    | HWCOV         | 2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  SAME ok    | ok    | HWCOV         | 2k localhost: no timer at all ({"preset":"retro","ticks":0})
+  SAME ok    | ok    | HWCOV         | 3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  SAME ok    | ok    | HWCOV         | 3b a later roll-out is its own reveal
+  SAME ok    | ok    | HWCOV         | 3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  SAME ok    | ok    | HWCOV         | 3d analyze_log.js infers the reveal of a log that never marked one
+-- run_gates timing table, A --
+  ──────── summary ────────
+  SCENERYLIGHTS PASS     0.1 s
+  FLIGHTREC PASS     2.1 s
+  UISMOKE   PASS   259.2 s
+  BOOT      PASS     0.1 s
+  HWCOV     PASS     0.2 s
+  COMMITHYGIENE PASS     1.0 s
+  total            262.7 s
+  BATTERY: PASS
+-- run_gates timing table, B --
+  ──────── summary ────────
+  SCENERYLIGHTS PASS     0.1 s
+  FLIGHTREC PASS     2.2 s
+  UISMOKE   PASS   270.9 s
+  BOOT      PASS     0.1 s
+  HWCOV     PASS     0.2 s
+  COMMITHYGIENE PASS     0.8 s
+  total            274.3 s
+  BATTERY: PASS
+
+################ ROUNDTRIP (first run, capped) ################
+-- GATE lines, A (A_roundtrip.log) --
+  GATE ROUNDTRIP
+  BATTERY: FAIL — never deliver red.
+  [spawn error] ETIMEDOUT after 1800000 ms
+-- GATE lines, B (B_roundtrip.log) --
+  GATE ROUNDTRIP
+  BATTERY: FAIL — never deliver red.
+  [spawn error] ETIMEDOUT after 1800000 ms
+-- FAIL rows, word for word, A: 0 line(s) --
+-- FAIL rows, word for word, B: 0 line(s) --
+-- '!' rows, word for word, A: 0 line(s) --
+-- '!' rows, word for word, B: 0 line(s) --
+-- rows by name (numbers masked to match): NEW (only on A) 0, GONE (only on B) 0, SAME 0 (of which 0 differ in status or numbers) --
+-- full by-name table: status A | status B | gate | row (A text where present) --
+-- run_gates timing table, A --
+  ──────── summary ────────
+  ROUNDTRIP FAIL  1800.1 s
+  total           1800.1 s
+  BATTERY: FAIL — never deliver red.
+-- run_gates timing table, B --
+  ──────── summary ────────
+  ROUNDTRIP FAIL  1800.0 s
+  total           1800.0 s
+  BATTERY: FAIL — never deliver red.
+
+################ ROUNDTRIP (rerun alone, uncapped) ################
+-- GATE lines, A (A_rerun_ROUNDTRIP.log) --
+  GATE ROUNDTRIP
+  GATE ROUNDTRIP: PASS
+  BATTERY: PASS
+-- GATE lines, B (B_rerun_ROUNDTRIP.log) --
+  GATE ROUNDTRIP
+  GATE ROUNDTRIP: PASS
+  BATTERY: PASS
+-- FAIL rows, word for word, A: 0 line(s) --
+-- FAIL rows, word for word, B: 0 line(s) --
+-- '!' rows, word for word, A: 0 line(s) --
+-- '!' rows, word for word, B: 0 line(s) --
+-- rows by name (numbers masked to match): NEW (only on A) 3, GONE (only on B) 0, SAME 43 (of which 1 differ in status or numbers) --
+  NEW   [ROUNDTRIP] ok WS-365: a ground picked in flight the menu's way puts up the settings screen at once, and it lifts  ({"was":"v2c","picks":[{"to":"lean","up":true,"done":true,"under":9,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0},{"to":"lean","up":true,"done":true,"under":0,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0}],"bare":4,"back":0,"now":"v2c"})
+  NEW   [ROUNDTRIP] ok ...its programs link under that screen: none in the 30 frames after it  (lean 9 under, 0 after; v2c 0 under, 0 after; lean 0 under, 0 after; v2c 0 under, 0 after)
+  NEW   [ROUNDTRIP] ok ...and the counter can see one: a bare GFX.set links in the open (the freeze), the player's ground put back  (bare 4, ground v2c)
+  SAME, differs [ROUNDTRIP]
+        A: ok the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":16017.254614999983,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0) | ok the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":13398.042856000015,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+        B: ok the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":10283.575355999987,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0) | ok the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":9929.508848000027,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+-- full by-name table: status A | status B | gate | row (A text where present) --
+  SAME ok    | ok    | ROUNDTRIP     | cub: the page booted and made its five trips
+  SAME ok,ok | ok,ok | ROUNDTRIP     | the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle restore snapshot spec images upload worldCompile frames craft)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 1 (after the boot): done
+  SAME ok,ok,ok,ok| ok,ok,ok,ok| ROUNDTRIP     | back 1: done
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 2 (a slider moved): done
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 3 (no change): done
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 1 after the boot runs NO step and links nothing  (ran none, links 0)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | a slider of the editor was moved in the shed  (noseLen 0.48 -> 0.49)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 2 runs no world step  (none)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | roll-out 2 uploads no world texture and samples no ground en masse  (links 16, gl.calls 6508995, draws.total 966780, bytes.bufferData 72853648, bytes.bufferSubData 775749360, world.terrainH 9081, three.updateMatrixWorld 2083851)
+  SAME ok,ok,ok,ok| ok,ok,ok,ok| ROUNDTRIP     | the way back runs the shed's three steps only  (shed board frames)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  NEW  ok    | -     | ROUNDTRIP     | WS-365: a ground picked in flight the menu's way puts up the settings screen at once, and it lifts  ({"was":"v2c","picks":[{"to":"lean","up":true,"done":true,"under":9,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0},{"to":"lean","up":true,"done":true,"under":0,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0}],"bare":4,"back":0,"now":"v2c"})
+  NEW  ok    | -     | ROUNDTRIP     | ...its programs link under that screen: none in the 30 frames after it  (lean 9 under, 0 after; v2c 0 under, 0 after; lean 0 under, 0 after; v2c 0 under, 0 after)
+  NEW  ok    | -     | ROUNDTRIP     | ...and the counter can see one: a bare GFX.set links in the open (the freeze), the player's ground put back  (bare 4, ground v2c)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1500,"ms":14552,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":356,"naps":0,"held":{"geo":356,"fill":352,"cover":32,"grass":4,"rocks":43,"hlod":18,"hit":4,"count":1},"last":{"geo":[1500,14552],"fill":[1332,14418],"cover":[63,1448],"grass":[7,222],"rocks":[96,1899],"hlod":[39,944],"hit":[7,222],"count":[1351,14458]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  SAME ok,ok | ok,ok | ROUNDTRIP     | the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 396291 over 40 frames)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | trips: no script, timer or frame of the page threw
+  SAME ok,ok | ok,ok | ROUNDTRIP     | the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":16017.254614999983,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  SAME ok,ok | ok,ok | ROUNDTRIP     | a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":1,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  SAME ok    | ok    | ROUNDTRIP     | cessna: the page booted and made its five trips
+  SAME ok    | ok    | ROUNDTRIP     | setup: the page booted touched and lifted on Fly
+  SAME ok    | ok    | ROUNDTRIP     | G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  SAME ok    | ok    | ROUNDTRIP     | the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen weather night sound; 108 rows, 60 pills)
+  SAME ok    | ok    | ROUNDTRIP     | ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  SAME ok    | ok    | ROUNDTRIP     | GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+  SAME ok    | ok    | ROUNDTRIP     | nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 18 reloading choices, live none)
+  SAME ok    | ok    | ROUNDTRIP     | the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  SAME ok    | ok    | ROUNDTRIP     | a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  SAME ok    | ok    | ROUNDTRIP     | G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  SAME ok    | ok    | ROUNDTRIP     | a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+  SAME ok    | ok    | ROUNDTRIP     | LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+  SAME ok    | ok    | ROUNDTRIP     | LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+  SAME ok    | ok    | ROUNDTRIP     | touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  SAME ok    | ok    | ROUNDTRIP     | a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft worldCompile frames shedCompile; links 142, gl.calls 115037, draws.total 7423, bytes.bufferData 1656284, bytes.bufferSubData 5374060, world.terrainH 410, three.updateMatrixWorld 107823)
+  SAME ok    | ok    | ROUNDTRIP     | after the lift, nothing links (30 frames)  (gl.calls 232628, draws.total 24756, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80478)
+  SAME ok    | ok    | ROUNDTRIP     | the setup screen goes with the loading screen
+  SAME ok    | ok    | ROUNDTRIP     | setup: no script, timer or frame of the page threw
+-- run_gates timing table, A --
+  ──────── summary ────────
+  ROUNDTRIP PASS  2029.5 s
+  total           2029.5 s
+  BATTERY: PASS
+-- run_gates timing table, B --
+  ──────── summary ────────
+  ROUNDTRIP PASS  1639.9 s
+  total           1639.9 s
+  BATTERY: PASS
+

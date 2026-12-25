@@ -1,0 +1,73 @@
+JOB ws365-b-1, helper 26 of WORKER-4. Build logs (*_build.log) are not committed. O = ci/ws365-b-1 in the results worktree (each side's worktree wrote there by absolute path).
+
+== meta_A ==
+side=A sha=068526967722377effdf747ff4f1c90877c4a02d
+HEAD check: git rev-parse HEAD = 068526967722377effdf747ff4f1c90877c4a02d
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+results dir (O) = ci/ws365-b-1 of the results worktree
+kills_before: 0
+start_utc: 2026-12-25T00:36:28Z
+cmd: node tools/build.js > $O/A_build.log 2>&1
+  exit: 0
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/A_roundtrip.log 2>&1
+  exit: 1  (2026-12-25T01:06:31Z)
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=HWCOV,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE > $O/A.log 2>&1
+  exit: 0  (2026-12-25T01:10:54Z)
+cmd: node tools/_hwcov_check.js --selftest > $O/A_hwcov_selftest.log 2>&1
+  exit: 0  (2026-12-25T01:10:55Z)
+end_utc: 2026-12-25T01:10:55Z
+kills_after: 0
+worktree removed
+SIDEDONE
+
+== meta_B ==
+side=B sha=88761dc5ad6603124e130cdbaa07d5c7babbafe1
+HEAD check: git rev-parse HEAD = 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+results dir (O) = ci/ws365-b-1 of the results worktree
+kills_before: 0
+start_utc: 2026-12-25T01:11:21Z
+cmd: node tools/build.js > $O/B_build.log 2>&1
+  exit: 0
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/B_roundtrip.log 2>&1
+  exit: 1  (2026-12-25T01:41:25Z)
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=HWCOV,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE > $O/B.log 2>&1
+  exit: 0  (2026-12-25T01:45:59Z)
+end_utc: 2026-12-25T01:45:59Z
+kills_after: 0
+worktree removed
+SIDEDONE
+
+== meta_A_rerun_ROUNDTRIP ==
+RERUN of ROUNDTRIP alone, uncapped (run_gates_long.js = run_gates.js with sed 's/1800_000/10800_000/g', deleted after)
+side=A sha=068526967722377effdf747ff4f1c90877c4a02d HEAD=068526967722377effdf747ff4f1c90877c4a02d
+nproc: 4
+kills_before: 0
+start_utc: 2026-12-25T01:48:50Z
+build exit: 0
+cmd: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/A_rerun_ROUNDTRIP.log 2>&1
+exit: 0
+run_gates_long.js deleted
+end_utc: 2026-12-25T02:22:43Z
+kills_after: 0
+worktree removed
+RERUNDONE
+
+== meta_B_rerun_ROUNDTRIP ==
+RERUN of ROUNDTRIP alone, uncapped (run_gates_long.js = run_gates.js with sed 's/1800_000/10800_000/g', deleted after)
+side=B sha=88761dc5ad6603124e130cdbaa07d5c7babbafe1 HEAD=88761dc5ad6603124e130cdbaa07d5c7babbafe1
+nproc: 4
+kills_before: 0
+start_utc: 2026-12-25T02:28:40Z
+build exit: 0
+cmd: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/B_rerun_ROUNDTRIP.log 2>&1
+exit: 0
+run_gates_long.js deleted
+end_utc: 2026-12-25T02:56:04Z
+kills_after: 0
+worktree removed
+RERUNDONE
