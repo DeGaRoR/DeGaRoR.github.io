@@ -1,14 +1,13 @@
-2026-12-25T05:45:44Z
-RUNNING: reds-d58bis-1 since 05:45Z (* A0 REDS low-priority bisect, ref 6e3a9dd3d, GOOD a6ee96595, BAD 77f32de9e, probe = DERIVED on plane 58; alone; ci/reds-d58bis-1 pushed whenever steps.txt or run.log changes) | DONE since: reds-fullph-2a 132a0c0aa (REDS FULL PH 2a DONE: PASS 58 / FAIL 3 / NO VERDICT 0; FAIL: WINGFLEX, UNIFY, APSMOOTH), reds-fullb2-2 d22f927b6 (REDS FULL B2 2 DONE: PASS 110 / FAIL 6 / NO VERDICT 0), gliders-tab1 (result f0aa2c0f1 pushed by another session, verified here), labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
-QUEUE PLACES: 1 reds-d58bis-1 (here, alone, ~6-10 steps of ~10 min)
+2026-12-25T06:58:10Z
+RUNNING: none - IDLE since 06:57Z, ready for jobs (4 CPUs, 15 GiB, no swap) | DONE since: reds-d58bis-1 8a973e31d (END 0; stage 1 first bad c4a7fe190 brutus-1: merge cut 3; stage 2 first bad d47160ec8 ENGINES engunits-6: every engine its own unit), reds-fullph-2a 132a0c0aa (REDS FULL PH 2a DONE: PASS 58 / FAIL 3 / NO VERDICT 0), reds-fullb2-2 d22f927b6 (REDS FULL B2 2 DONE: PASS 110 / FAIL 6 / NO VERDICT 0), gliders-tab1 (result f0aa2c0f1 pushed by another session, verified here), labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0) | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 198; every result is on its claude/ci-results-<id> branch)
-- reds-jp6-bis-1 DONE (helper; verified): END 0; stage 1 first bad 0b7b349fb, stage 2 first bad 04d475f47 (tools-only commit, same page build both sides - noted)
+(last 36 of 199; every result is on its claude/ci-results-<id> branch)
 - ninefl-js DONE (here; p e7f7f0e1b / m 8dec759d6, built): p capsized, m completed
 - hbphone-1 DONE (helper; verified e695b3f77): A PASS; B FAIL 3 (lifted, no stuck; chapters 04A/04B not build, not Lab deck; miss showed a chapter); C FAIL 3 (lifted; no chapter / picker next / Lab deck); no rig line on touch emulation
 pl-aero-g1 FINAL 4513db745
@@ -44,3 +43,4 @@ labw-gates-4
 gliders-tab1
 reds-fullb2-2
 reds-fullph-2a
+reds-d58bis-1
