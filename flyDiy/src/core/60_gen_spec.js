@@ -699,9 +699,7 @@ const GEN_SURF_MATERIALS = {
   //     W0)), so on a heavier aeroplane it breaks where its physics says. Measured (weight_proto/, the garage's destroy
   //     bench): the Archaeopteryx 6.3 g (certified), a Cub 3.7 g, a C172 2.7 g, a Caravan 1.6 g - the spar folding at
   //     its root. Without the certificate's part, a 31 kg wing on the C172 held 6 g: the exploit GATE LIGHTWING keeps shut.
-  // (WS-524: skinShear false - the D-tube's skin is its nose cell only, the rest is fabric: its ribs and drag diagonals
-  //  are the wing's own shear and drag path, billed whole. The Archaeopteryx is validated)
-  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { skinShear: false, name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
+  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
             lin: Object.assign({}, GEN_MATERIALS.carbon.lin, { wing: GEN_MATERIALS.carbon.lin.wing * 0.3 }),
             k: Object.assign({}, GEN_MATERIALS.carbon.k, { wing: GEN_MATERIALS.carbon.k.wing * 0.5 }),
             refGross: 190, buildKg: 250, noFloor: true, kFloorK: 0.7,
