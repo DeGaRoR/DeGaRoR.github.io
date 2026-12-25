@@ -1,0 +1,44 @@
+== 88761dc5ad brutus-1 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, c
+etrainer kg 579.626
+carbon base kg 411.970
+ENERGYBASE rc 0
+== 275d762eec WS-524: the hook cases for a hook without a line rating - the sim's own fall-backs (tow 6 
+etrainer kg 579.626
+carbon base kg 411.970
+ENERGYBASE rc 0
+== c4a525f10c WS-524: a composite wing's shear is its skin - the wing plan's ribs and drag diagonals bil
+etrainer kg 571.051
+carbon base kg 408.377
+ENERGYBASE rc 1
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved
+== bee9695fa4 WS-524: the skin-shear credit is in the MASS only (the section reads the box webs' webK al
+etrainer kg 571.051
+carbon base kg 408.377
+ENERGYBASE rc 1
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved
+== 4d0145d131 GLIDERS (WS-524): merge claude/ready/deform-stabtie-1 (96e30dbcf, * Deform's WS-557 stab t
+etrainer kg 579.626
+carbon base kg 411.970
+ENERGYBASE rc 0
+== 9b2a3586f1 WS-524 SIZING onto PHYSICS + gliders-2: merge claude/deform-sizing-wip b24d2fa982 into cla
+etrainer kg 571.051
+carbon base kg 408.377
+ENERGYBASE rc 1
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved
+== f1b796d932 PHYSICS TRIAL 1 (test branch, no ready, never lands as is; A0 25 Dec): * Deform maps head 
+etrainer kg 571.051
+carbon base kg 408.377
+ENERGYBASE rc 1
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved

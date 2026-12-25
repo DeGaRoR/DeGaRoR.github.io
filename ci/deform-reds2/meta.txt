@@ -1,3 +1,4 @@
 job deform-reds2 (* Deform); WORKER-4 own container, nproc 4, alone; start 2026-12-25T07:50:45Z
 ref 9b6ff2caa867e3b3b66ed4a353e439fe83e97c1c HEAD 9b6ff2caa867e3b3b66ed4a353e439fe83e97c1c; is-shallow false
 cmd from the worktree's top: bash ci_tools/deform-reds2/run.sh
+run.sh exit 0 start 2026-12-25T07:50:47Z end 2026-12-25T07:52:41Z; kernel kills 0
