@@ -197,13 +197,13 @@ CABINFAR               PASS
 GAUGECULL              PASS
 ROUNDTRIP              FAIL             FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER            PASS             [re-run alone --jobs=1]
-PAVEXACT               FAIL             FAIL the old child: exit null
+PAVEXACT               PASS             [re-run alone --jobs=1]
 STRIPWORKER            PASS             [re-run alone --jobs=1]
 ROADLOD                PASS
 SMALLFAR               PASS
 STRIPINC               PASS             [re-run alone --jobs=1]
 PATCHWORKER            PASS
-COMPSTEPS              FAIL             FAIL the inline child: exit null
+COMPSTEPS              PASS             [re-run alone --jobs=1]
 GARAGEFIRST            PASS
 STAND                  PASS
 ROLLANIM               PASS
@@ -507,7 +507,7 @@ BUILT                  PASS
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 436, FAIL: 44, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 438, FAIL: 42, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -647,10 +647,6 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 -- ROUNDTRIP --
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
--- PAVEXACT --
-FAIL the old child: exit null 
--- COMPSTEPS --
-FAIL the inline child: exit null 
 -- REALBAND --
   FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
   FAIL ls4 moved, its build file changed (7a39b2efe -> 93dcb6396): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
