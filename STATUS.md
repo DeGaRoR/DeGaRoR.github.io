@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T10:34:49Z
+2026-12-25T10:37:58Z
 RUNNING: ws629-1 since 10:34Z (* World, own container)
 QUEUE PLACES: 1 WORKER-4: ws629-1 RUNNING since 10:34Z (* World, own container: the patch cook + proof) / 2 WORKER-4 then: regroup-oo-a (* Garage, A0 go: OPENORDER F e7ae60574 shards 1+2 side by side, M 064b3ddb1 shard 3; QUEUED note fffe11f8a; chained after ws629-1) / 3 WORKER-4 then: ws635-air-3 (* World airfields, A0 batch 2: 749cad5b2, the GARAGEFIRST 1c fix; QUEUED line pushed; chained after regroup-oo-a; moves to a helper if one frees first) / 4 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- sceditopen-1 CLAIMED by helper 26 (d8a36ee74, checked); world/sceditopen tip = e42dd6d2d = A
 - 03:11Z CONTAINER RESTART ~03:07Z during reds-fullph-3b line 5; worktree/build/logs kept; resumed from line 5 at 03:10Z (run_gates_long.js made again per README)
 - sceditopen-1 DONE (helper 26, eb3434075): A e42dd6d2d 6/6 PASS, B 88761dc5a 6/6 PASS; no FAIL, no '!', no SKIP; rows SAME 19/19; COMMITHYGIENE 3 vs 0 commits. sceditopen-b-1 CLAIMED (e64fe43fe)
 - slaunch-1 DONE (helper 20, 9b502798e, checked): P 9bbfddf65 2/1/0 = B ba48bc7c0 2/1/0; GLIDE, SAILPLANE PASS both; TOW FAIL both (shard 0): ALTIPORT row P 'landed on the runway 43 m in, 4.2 m off the centreline, 69 m left' vs B 'landed OFF it 334 m in, 0.5 m off, -125 m left' (both still FAIL); PERF P 4.260/8.490 ms vs B 4.186/7.360 ms. 03:30Z t2-joint-2 base side moved to helper 20
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws635-air-2 FAILED (WORKER-4): 5/1 of 6; GARAGEFIRST 1c NEW ('... and no other (8 sites)'; base PASS); RAIN and ROUNDTRIP fixed; FRAMECOST PASS
 - 10:28Z ws635-air-3 received (* World airfields): ref checked; QUEUED line pushed; chained after regroup-oo-a
 - fmcut-1 DONE (WORKER-4): FMIST/CLOUD/CLOUDGHOST PASS, CEIL SAME; retro DIFFERENT; cloudy DIFFERENT on its one retry (first ERROR after Chrome OOM 7.5 GB); both DIFFERENT only at forced +1200 m
+- ws632-3 (helper 26): step 2 done both sides (b4b58304d): A PATCHWORKER and B COMPSTEPS lost to OOM kills at --jobs=2 (other 9 PASS each side); reruns alone running; told a 3rd time: NO towngeo retry
