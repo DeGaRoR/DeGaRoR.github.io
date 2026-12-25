@@ -337,6 +337,14 @@ console.log('\n3. THE LAWS');
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
         verdict(l0 === 105 && near === 105 && far === 150 && M.ringIn === r0 && kept === 105 && named === 105,
           `the lake's mirror is gone by ${near} m from its shore, by ${far} m with 'lake reflections: far'; the sea's ${r0} m stays, and ?mirlakein= is left alone`); M.lakeIn = l0; }
+      // BLACK SKY (25 Dec; the user saw the sky flicker blue-black in the test windows, black while the camera moved): the capture's sky pass walks the dome at the
+      // MIRRORED eye, and under MATONCE (app.js: one walk a frame, before the capture) the main pass never walks it back - the dome and the cloud quad must be walked
+      // back under their own parents in mirrorRender, right where they are given back
+      { const mp7 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
+        verdict(/if \(skyPar\) \{ const sky = opts\.sky; sky\.position\.set\(0, 0, 0\); skyPar\.add\(sky\); sky\.updateMatrixWorld\(true\); \}/.test(mp7) && /par\.add\(cq\); cq\.updateMatrixWorld\(true\);/.test(mp7)
+          && mp7.indexOf('skyPar.add(sky); sky.updateMatrixWorld(true)') < mp7.indexOf('renderer.render(scene, mc)'),
+          'the mirror gives the sky dome and the cloud quad back WALKED (their matrixWorld under their own parents), before the scene\'s capture and the main pass: no black sky on a frame that captures');
+      }
       // LAKES KEEP THE FULL MIRROR (the user, 20 Oct) and the hull's reflection is off with the mirror (A0, 22 Oct: OFF = the sky only)
       { const mp3 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
         verdict(/let ringW = 1; const lake = Math\.abs\(waterY - MIR\.seaY\) > 0\.5, RG = RING && !lake;/.test(mp3) && /const skipList = RG && MIR\.ringSkip \?/.test(mp3) && /mc\.far = Math\.min\(camera\.far, RG \? MIR\.ringFar : MIR\.far\);/.test(mp3),
