@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:43:01Z)
+# WORKER-3 status (2026-12-25T02:46:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2078,6 +2078,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   HITBOX on A, all 'd:' rows: ok 'stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (list:1's drawn wing reaches 4.857 m out at that height (that band stood 0.071 m up to meet the tip: the nearest parked wing))'; FAIL (above); ok 'stock build d: 1 cm into list:1's drawn wing - contact  (78 node-steps)'; ok 'Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (list:1's drawn wing reaches 5.319 m out at that height)'; ok 'Cub d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))'; ok 'Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)'. (B's d: rows are against arch:c172 / arch:cub, all ok: tip at 2.128 m with arch:c172's wing reaching 5.500 m; 0 node-steps 10 cm clear.)
   HITBOX on A, 'a: the ailerons'' rows: list:1 ok (worst 1.8 cm, to 5 cm); list:50 ok 'to 6 cm ... the generator's horn rule, 0.085 m reach ... (worst 5.8 cm)'; list:2 ok (worst 4.2 cm, to 5 cm).
   SKIPs: none (my 'SKIP lines' section only caught rows with the word 'skip' in them). Every FAIL row on A word for word, both GATE line sets, the feet table and the cook status are in summary.txt. parked_feet: cards 56 of 56, envelope [14.5,3.7,17.2]; since TAXICLEAR row 1's chinook row is red on B only, the cooked base agrees with GP_PARKED_FOOT where master didn't.
+[02:46Z] * World: hitbox-d-1 TAKEN (57133567671 = claude/garage-hitbox-d-1, checked: one commit on my cook 26c2071f4, _hitbox_check.js +9/-1). It runs NOW on helper 7 (an existing, idle helper; my box is alone on A0 REDS' reds-fullph-3a until ~05:15Z, and its README lets only a short a0-/reds- job go between lines). RUNNING pushed within 15 min. A then B 88761dc5a, each built, HITBOX --jobs=1 --verbose. Summary: line 2 flags any '1 cm into ... contact' row with 0 node-steps; each GATE HITBOX line, every FAIL row, every 'd:' row in full A then B, the rows only on A as NEW. Last subject 'CI hitbox-d-1: ... DONE'. ~20 min.
 
 ## Running now
 none
