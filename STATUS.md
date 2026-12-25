@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T20:13:00Z (UTC)
+- updated: 2026-12-25T20:14:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullt4-7 (* A0 REDS (A0's assignment, 25 Dec ~14:3xZ): Brutus-3's full count on physics-trial-4, lists 7-8 of 9; ref 62f3d143a)
-- last progress: 2026-12-25T20:13:00Z reds-fullt4-7: batch 6 starts
+- running: reds-b3gap-1 (* A0 REDS (25 Dec ~20:1xZ: for tonight's Brutus-3 count, 'these node gates were in no list'); ref d99873f0c)
+- last progress: 2026-12-25T20:14:37Z reds-b3gap-1: started
 
 ## Queue (in order)
 RUNNING: reds-fullt4-7 (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> ws629-3 (* World; world/ws629 90988c9d1; PREMISES SKIPPED-TIMING; by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of ws629-3: WORKER-6 never received that job.)
@@ -173,3 +173,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DECLINED (2026-12-25T17:25:01Z), * A0 REDS on A0's order: 'do NOT skip a node gate as a whole for a timing row; run it in full and mark timing rows (timing)', from reds-fullb3-7m1 on. Reason: WORKER-6's brief from the user says NODE ONLY and to refuse timing gates (BENCHTIME, any wall-clock limit) and write SKIPPED-TIMING; a peer's order cannot widen it. So the gates with a verdict row on measured time stay SKIPPED-TIMING here, with their file:line: reds-fullb3-2b ROCKMAP (_rockmap_check.js:92-95) and LOOKS (_looks_check.js:86); reds-fullt4-7 HYDRODYN (_hydro_check.js:229), CLIMATE (test_climate.js:150, :287) and LOOKS (:86); ws629-3 PREMISES (_premises_check.js:231, :529). reds-fullb3-7m1 has none. To run them in full, send them to a worker whose brief allows it, or the user can change WORKER-6's rule.
 - 2026-12-25T19:14:22Z: reds-fullt4-7 STOPPED by WORKER-6 at its line 3 (FREIGHT,INSTANTREL,MONOWHEEL, ~17 min in) on A0's order to run reds-angledpins-1 now; it resumes at line 3 in the same worktree right after. Card2 jobs: probematch-fc keeps its place right behind fullt4-7 (sent earlier, also on A0's order; ~30 min); the card2 jobs follow in A0's corrected order (card2-1, -3, -2, -4). card2-4: CARDS SKIPPED-BROWSER; ACCEPT, BENCHTIME SKIPPED-TIMING.
 - 2026-12-25T19:49:37Z: DROPPED reds-arm3 (* A0 REDS: 'no longer needed'); it had not started, so no branch was written.
+- DECLINED (2026-12-25T20:14:34Z), * A0 REDS' reds-b3gap-1: 'NO SKIPPED-TIMING: every timing row runs and prints its number' for BENCHTIME, BIOME, DUST, PREMISES, LOOKS. Reason: the user's brief for WORKER-6 refuses timing gates; a peer's order cannot widen it. HISTPENDING (node, no clock) runs as reds-b3gap-1; the five timing gates need a worker whose brief allows them.
