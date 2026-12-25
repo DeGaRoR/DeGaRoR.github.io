@@ -1,2 +1,19 @@
-PARTIAL ws629-2 (WORKER-4, 17:13Z): the proof exit 2; the gates running
+DONE ws629-2 (superseded by ws629-3, * World): proof exit 2 = NO VERDICT, its last line: PATCHCOOK AB: NO VERDICT (a guard is off); the 3 gates NOT RUN (superseded before they started).
+WORKER-4 paused it at the proof/gates boundary for REDS (A0's rule: World's message ~14:35Z); its proof ran to its end untouched and ended at 15:22:35Z (real end; the meta line's 17:13Z end is when the script was resumed to read the exit code).
+ref cb75104780 (HEAD in meta.txt); build exit 0; proof timeout 10800 node tools/perf/patchcook_ab.js --out ../ci/ws629-2/pcab.json; nproc 4, alone (REDS ran only after the proof had ended).
+
+pcab.log, whole:
+A: {"side":"A","meshes":1412,"verts":776046,"patchCook":null,"patchw":{"on":true,"cook":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":10546.920416999994,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":1310},"keysMatch":789,"keysN":789,"neg":{"cell":[-4,-68],"moved":true,"far":[-37,-93],"farSame":true},"file":"/tmp/patchcook_A_7525.json"}
+B: {"side":"B","meshes":1412,"verts":776046,"patchCook":null,"patchw":{"on":true,"cook":false,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":10214.776252999989,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":1314},"file":"/tmp/patchcook_B_15278.json"}
+edges: {"same":true,"worst":0,"moved":0,"onEdge":0,"onShore":0,"worstEdge":0}
+guards:
+  ok   A: the patch from the worker (on true, why asked, asked 4510, used 4510)
+  ok   B: the patch from the worker (on true, why asked, asked 4510, used 4510)
+  OFF  A read cooked heights (cells undefined, used undefined, exact undefined)
+  ok   B read none (null)
+  FAIL A read the cook ({}); B did not
+  ok   the same patch: 1412 meshes, 776046 vertices / 1412, 776046
+  ok   the drawn ground within 0.5 cm of today's: worst |dy| 0.000 cm over 0 moved vertices
+  ok   strip, road and shore edges exact: moved there 0 (pavement) / 0 (shore), worst there 0.000 cm
+  ok   NEG: every cooked cell's key is its world's (789/789); a 3 m raise under cell [-4,-68] moves its key, cell [-37,-93] 1 km off keeps its own
 PATCHCOOK AB: NO VERDICT (a guard is off)
