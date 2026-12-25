@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-25T10:32:31Z
+# WORKER-1 status, 2026-12-25T10:43:09Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- planes-c337-retry since 10:31:49Z
-- last progress: 
-- gate lines so far: 0
+- a0-boathull-c since 10:42:59Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -41,7 +39,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws484-rekey-1  ref=cf43bbc8b3516436649ed675d0fd78ed115576ca build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -854,6 +851,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:12Z Planes seaplanes: ws634-a cancel seen (never set up). JOB ws634-f taken (1f6c0affe, the command as sent): it runs right after deform-grpc (running now; REDS' physics job finished 09:42Z), before planes-c337-retry; one commit on the ref with out_F.log + out_F/ (and ci/ws634-f/), the last line in the commit subject.
 - 10:27Z Deform: deform-grpc DONE (claude/ci-results-deform-grpc f863816e3; 8fa922da0 built, never committed; run.sh exit 0, memory kills 0, ~25 min). All four rc 1. DMGWALL metal AS IS: FAIL - trunk-2.5 past 1 cm the median 0.133 % <= 0.1 % (p90 1.035 %). DMGWALL metal UNSIZED: FAIL - trunk-2.5 past 1 cm median 0.184 % (p90 0.526 %); past 5 cm median 0.020 % (p90 0.138 %). DMGCLUSTERS AS IS: FAIL (3) - FIN root read 0.00 kN.m, the statics 0.00 (17 nodes); the FIN pulled sideways: FIN root by twist at 4.27 s (2.71 kN.m, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach); SEVERE for the twin: worst cut 0.913 (ROD root, bend). DMGCLUSTERS UNSIZED: FAIL (3) - the FIN pulled sideways TWICE: first FIN root by MEMBER at 1.45 s (0.41 kN.m, -1.25; limits 4.96 / 24.64 / 14.23, rigid 0.2 mm, 2.44 m off), then the same twist row as as-is (4.27 s); SEVERE for the twin the same 0.913; the FIN root statics row is NOT red unsized. All rows word for word in summary.txt.
 - 10:32Z Planes seaplanes: ws634-f DONE - out SHA 529dcd77af (claude/ci-results-ws634-f, ONE commit on 1f6c0affe: flyDiy/tools/ws634/out_F.log + out_F/ 6 json + ci/ws634-f/). Last line: DONE-F. ROWs: cubF LIFTOFF 20.05 s at 130 km/h; c172F LIFTOFF 23.75 s at 165; works LIFTOFF 23.05 s at 112 (pitch min -8.4 at 24 s); cubL LIFTOFF 15.6 s at 111; c172L LIFTOFF 19.45 s at 168; c172r NEITHER (DEPART, Vmax 113 km/h, pitch min -44 at 20.85 s 56 km/h). broken 0 on all six; no Error lines. Now: planes-c337-retry (10:32Z).
+- 10:43Z Planes: planes-c337-retry STOPPED at its line 3 (P OPENORDER) and dropped from the queue; one line pushed: claude/ci-results-planes-c337-retry STOPPED.txt (nothing else). The lane goes on with the backlog in arrival order (ex_a0-boathull-c, ez_ws484-rekey-1, ft_pl-edit-b1, fz_heatnet-3, hb_heatcmp-1, hg_tracecert2-t); any physics job that arrives goes first, after the line in hand.
+- 10:43Z World: ws641-1 arrived and its cancel came before it was queued: not run here (moved to WORKER-2).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
