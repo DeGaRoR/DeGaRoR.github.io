@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-3 on WORKER-4: line 07 of 9 done; so far PASS 20 / FAIL 4 / NO VERDICT 1
+RUNNING reds-fullb3-3 on WORKER-4: line 08 of 9 done; so far PASS 21 / FAIL 4 / NO VERDICT 0
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip), list fullb3/reds-fullb3-3.txt @ b7b11c3226; WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -26,7 +26,7 @@ SNOWFLY                  GATE SNOWFLY: PASS   [line07.log]
 LOAD                     GATE LOAD: PASS   [line07.log]
 TAKEOFF                  GATE TAKEOFF: FAIL   [line07.log]
 FLOATSCLASSIC-WATER      GATE FLOATSCLASSIC-WATER: FAIL   [line07.log]
-TREECRASH                NO VERDICT (no GATE line)
+TREECRASH                GATE TREECRASH: PASS   [line08.log]
 OPENORDER                (not run yet)
 
 FAIL rows, word for word:
