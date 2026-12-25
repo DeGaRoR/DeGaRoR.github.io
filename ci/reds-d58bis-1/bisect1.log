@@ -2,3 +2,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 10 revisions left to test after this (roughly 4 steps)
 [9e1add72941b7ca211c394180d78f46e3e38e33e] brutus-1: merge reds-cowlframe-1 (c801f81c2)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[c7402ddf1a905d471b9846d7f127352dec7287a6] brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
+running 'bash' '/tmp/reds-bis/step.sh'
