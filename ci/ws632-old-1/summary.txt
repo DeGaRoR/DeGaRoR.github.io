@@ -1,1 +1,46 @@
-RUNNING ws632-old-1 (WORKER-3 helper 1, 10:00Z)
+ws632-old-1 (WORKER-3 helper 1): NO VERDICT - no 'TOWNGEO AB:' line in the retry (cut at the 7200 s timeout during GB); the first run's 'TOWNGEO AB: FAIL' came from OOM kills and script errors
+HEAD 9133fff819d639b2ee50a732f81f673299e19080, checked (world/ws632-oldprobe, fresh detached worktree; built uncommitted, never pushed)
+
+== run 1: the command as given (default --par 3) ==
+free -m before: Mem:           16087        1025        7600          16        7797       15061
+exit 1 wall=1646s end=10:27:49Z
+dmesg (OOM):
+[ 5054.697226] Memory cgroup out of memory: Killed process 21909 (node) total-vm:57946292kB, anon-rss:4623856kB, file-rss:33880kB, shmem-rss
+[ 5158.667765] Memory cgroup out of memory: Killed process 21911 (node) total-vm:58938332kB, anon-rss:5608020kB, file-rss:33916kB, shmem-rss
+[ 5303.814768] Memory cgroup out of memory: Killed process 21908 (node) total-vm:58999156kB, anon-rss:5383064kB, file-rss:34064kB, shmem-rss
+[ 5303.819733] Memory cgroup out of memory: Killed process 21962 (node) total-vm:58488568kB, anon-rss:5151100kB, file-rss:34056kB, shmem-rss
+lines, verbatim (cut at 300 chars; whole in towngeo_par3.log):
+B: {"side":"B","error":"no result line","exit":null,"tail":""}
+NA: {"side":"NA","error":"no result line","exit":null,"tail":""}
+NB: {"side":"NB","error":"no result line","exit":null,"tail":""}
+A: {"side":"A","error":"no result line","exit":null,"tail":""}
+GA: {"side":"GA","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/934516885058
+GB: {"side":"GB","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/934516885058
+  FAIL a run did not finish: no result line
+TOWNGEO AB: FAIL
+=> NO VERDICT: A, B, NA and NB were killed by the memory limit (each child --max-old-space-size=6144, 3 at once in 15 GB); GA and GB threw a script error.
+
+== run 2: retry once (A0 rule 3), the same command plus the tool's own --par 1 (one side at a time) ==
+free -m before: Mem:           16087         520       14905          16         968       15566
+free -m after: Mem:           16087        5771        9653          16         969       10315
+exit 124 wall=7200s end=12:28:10Z
+the six JSON lines, verbatim (whole in towngeo.log):
+A: {"side":"A","looks":18302,"started":true,"done":true,"meshes":1600,"sig":"9560dd81","rebuilt":false,"outAtRebuild":null,"edit":null,"townGeoW":{"on":true,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"no worker","lagMs":2000,"lagged":0,"held":[]},"townGeo":{"blocks":17,"at":252368,"eyeD":6978,"worker":{"on":true,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"no worker","lagMs":2000,"lagged":0}}}
+B: {"side":"B","looks":18302,"started":true,"done":true,"meshes":1600,"sig":"9560dd81","rebuilt":false,"outAtRebuild":null,"edit":null,"townGeoW":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0,"held":[]},"townGeo":{"blocks":17,"at":252368,"eyeD":6978,"worker":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0}}}
+NA: {"side":"NA","looks":18238,"started":true,"done":true,"meshes":1597,"sig":"240d113d","rebuilt":true,"outAtRebuild":{"on":true,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"no worker","lagMs":2000,"lagged":0,"held":[]},"edit":null,"townGeoW":{"on":true,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"no worker","lagMs":2000,"lagged":0,"held":[]},"townGeo":null}
+NB: {"side":"NB","looks":18238,"started":true,"done":true,"meshes":1597,"sig":"240d113d","rebuilt":true,"outAtRebuild":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0,"held":[]},"edit":null,"townGeoW":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0,"held":[]},"townGeo":null}
+GA: {"side":"GA","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:61:26\n    at Object.until (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/_page_node.js:546:15)\n    at async side (/tmp/claude-0/s/934516885058/scratchpad/WO/flyDiy/tools/perf/towngeo_ab.js:61:5)"}
+GB: (none - the 7200 s timeout cut the run during GB, ~25 min per side at --par 1)
+ok / FAIL rows: none (the run was cut before the tool's verdict block)
+TOWNGEO AB: (no line - cut by timeout, exit 124)
+
+== what the finished sides show (facts from the JSON, not a verdict) ==
+A sig 9560dd81 = B sig 9560dd81 (meshes 1600 each); NA sig 240d113d = NB sig 240d113d (meshes 1597 each).
+A's townGeoW: on true, roads 0, polys 0, patch 0, why "no worker"; NA's outAtRebuild: why "no worker", 0 out. So A took no worker answer and NA had none out at its rebuild (two of the tool's PASS conditions).
+GA threw again: TypeError: PR.record is not a function at groundEdit (towngeo_ab.js:37:19) - the same as run 1; a script error on this tree, not OOM.
+
+== verdict ==
+NO VERDICT: run 2 has no 'TOWNGEO AB:' line (timeout 124 during GB); run 1's FAIL rests on OOM-killed sides. GA's throw repeats in both runs.
+wall: run 1 1646 s (exit 1), run 2 7200 s (exit 124, timeout).
+files: towngeo_par3.log / towngeo_par3.json / dmesg_par3.txt / free_*_par*.txt / rc_par*.txt (run 1), towngeo.log (run 2; it wrote no json before the cut). No built files committed; no gate or baseline edited.
+DONE ws632-old-1
