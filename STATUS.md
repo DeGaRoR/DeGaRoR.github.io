@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 13:26Z
+# WORKER-2 status, 2026-12-25 13:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
+- **planes-pc6cg-2**, started 13:34Z: RUNNING planes-pc6cg-2: started 13:34 UTC (2 points: 6f35554915^1 = df5e50ba9, and 6f35554915)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1119,6 +1120,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:12 DONE deform-v6 (pushed; 1181 s, no OOM): restamp/index/check/keydiff/corners rc 0; SIZECORE FAIL (2: ls4 STALE at 3 fuel loadings; 'no stale map at any loading (1 new)'); gates: FLIGHTQ FAIL (2), REALBAND FAIL; FINKEEL, SPECFIX, CGBAND, FLOWNBAKE, PLANEFICHE, CERTGATES, PROCURE, AUDIOENG PASS; 21 re-signed card files in ci/deform-v6/cards/. ws640-1 step 2 (gates A, B) STARTED 13:12; planes-pc6cg-1 at 3 of 7 points; then ws641-1 (f3cb8c5f7)
 - 13:21 DONE ws640-1: LIFEMAST AB: PASS; gates A (world/ws640 056f0c374) and B (brutus-2 00457e2f3) all PASS: LIFE, PREMISES, CITYHOST, SCENERYED, COMMITHYGIENE. ws641-1 (f3cb8c5f7) starts when planes-pc6cg-1 ends (its page runs take ~11 GB, so not beside it)
 - 13:26 DONE planes-pc6cg-1 (all 7 points built and probed, exit 0): the probe reads layoutV 1 for all 36 cards at all 4 --all points, and 77f32de9ea and 1b9c6913e0 give byte-identical JSON, so the shift table is all 0.00 (0 of 36 over 0.5). PC-6 empty CG 35.4 % (77f3/1b9c) -> 37.0 % (master) -> 36.9 % (deform-sizing-5); worst SM 1.5 -> 0.6 -> 0.7. ws641-1 STARTED 13:26 (alone)
+- 13:35 NEW planes-pc6cg-2 (* Planes, PHYSICS priority: CABIN-1 merge 6f3555491 vs its first parent df5e50ba9, --all + kg + the PC-6 ledgers) STARTED 13:35. I stopped ws641-1 8 min into its page runs (~11 GB, nothing beside them) to let it go first; ws641-1 restarts from scratch after it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
