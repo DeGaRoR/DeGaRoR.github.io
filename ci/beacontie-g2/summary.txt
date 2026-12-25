@@ -1,1 +1,24 @@
-RUNNING beacontie-g2 (helper 2, 03:22Z)
+RUNNING beacontie-g2 (helper 2, partial at 03:34Z): 1 of 12 cards done
+beacontie-g2: tree cab22f6b63c211dbe7d3b7354aca0084b818959f; HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f checked (= the tree); alone in the container; build.log exit 0
+
+== fragment -> card (the tool's own card-list rule, replayed read-only: 'file or name CONTAINS the fragment'; out of 106 cards)
+  candidates/camel_2026-10 -> list:11 Camel-alike (builds/candidates/camel_2026-10.json)
+  candidates/dc3_2026-10 -> list:12 DC-3-alike (builds/candidates/dc3_2026-10.json)
+  pa18_floats_2026-10-23 -> list:25 PA-18 on floats (builds/pa18_floats_2026-10-23.json)
+  superpetrel_V4_2 -> list:41 Super Petrel LS (builds/candidates/superpetrel_V4_2.json)
+  cessna172r_2026-11-08.json -> list:50 Cessna 172 (builds/cessna172r_2026-11-08.json)
+  archaeopteryx_2026-11-10 -> list:85 Archaeopteryx-alike (builds/archaeopteryx_2026-11-10.json)
+  sailPlane -> list:38 sailPlane (builds/candidates/sailPlane.json)
+  skymaster_2026-12-21 -> list:56 Skymaster (builds/player/skymaster_2026-12-21.json)
+  pc6_drafting -> list:57 PC-6 Turbo Porter (builds/candidates/pc6_drafting_2026-11-11.json)
+  candidates/mosquito.json -> list:18 mosquito (builds/candidates/mosquito.json)
+  Twin_busher_floats_4b -> list:6 Twin busher floats 4b (builds/candidates/Twin_busher_floats_4b.json)
+  engcfg_four -> list:65 Test copy: four-engine starter (tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json)
+  every fragment matched exactly one card; none matched several, none matched none; 12 cards run
+
+== MOVED / same / FAILED lines and the TIEFLEET line (word for word, tie.log)
+same   list:11 Camel-alike  (builds/candidates/camel_2026-10.json)  slices 3  lamps 23  286 s
+
+== run.log
+build exit 0
+tie start 03:24:36

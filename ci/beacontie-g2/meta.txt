@@ -1,0 +1,1 @@
+sha: cab22f6b63c211dbe7d3b7354aca0084b818959f (claude/ci-input-beacontie-g1), HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f checked; fresh detached worktree; alone in the container; no time limit (nohup/setsid)
