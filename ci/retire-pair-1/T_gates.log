@@ -1,0 +1,79 @@
+[run_gates] 0/13 jobs done · running CANDIDATES 30 s, HANDBOOK 30 s
+[run_gates] 1/13 jobs done · running CANDIDATES 60 s, NAMES 25 s
+[run_gates] 1/13 jobs done · running CANDIDATES 90 s, NAMES 56 s
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 5/13 jobs done · running CANDIDATES 120 s, DESIGN 7 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== MEDIA ===
+  5184 references from 121 manifests, 5184 files in media/ · index.html 21.52 MiB, 7.24 MiB gzipped (budget 7.5), -12.3 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22567310 B (22038.4 KB, 7417.0 KB gzipped) · the career core career_core.eb215d47.js 688.9 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+GATE MEDIA: PASS
+=== HANDBOOK ===
+  ok   L8 844x390 (phone): the file missing, the normal loading screen is the page's without any handbook (37 elements)
+HB LAZY: PASS
+GATE HANDBOOK: PASS
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== REF ===
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+GATE BLUEPRINT: PASS
+=== REFBLOCK ===
+  ok   RETIRED: nothing in src/viewer names REF_WIZARD (none)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+[run_gates] 12/13 jobs done · running CANDIDATES 150 s
+[run_gates] 12/13 jobs done · running CANDIDATES 180 s
+[run_gates] 12/13 jobs done · running CANDIDATES 210 s
+[run_gates] 12/13 jobs done · running CANDIDATES 240 s
+[run_gates] 12/13 jobs done · running CANDIDATES 270 s
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+GATE CANDIDATES: PASS
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(58.7 s)
+GATE NAMES: PASS
+=== BUILT ===
+  build inputs moved since 88761dc5ad: 5 committed (flyDiy/src/viewer/blueprint_library.js, flyDiy/src/viewer/body.html, flyDiy/src/viewer/garage.js, flyDiy/src/viewer/ref_wizard.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+GFX       PASS     0.9 s
+PLANELISTS PASS     6.3 s
+MEDIA     PASS     2.0 s
+HANDBOOK  PASS    34.6 s
+DRAFTING  PASS    17.3 s
+COMMITHYGIENE PASS     1.1 s
+DESIGN    PASS    19.2 s
+REF       PASS     0.8 s
+BLUEPRINT PASS     0.1 s
+REFBLOCK  PASS     0.2 s
+CANDIDATES PASS   285.4 s
+NAMES     PASS    58.7 s
+BUILT     PASS     2.9 s
+total            429.5 s
+wall             285.4 s  (jobs 2)
+
+BATTERY: PASS

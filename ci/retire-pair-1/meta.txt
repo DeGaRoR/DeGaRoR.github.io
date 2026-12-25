@@ -1,2 +1,5 @@
 RUNNING retire-pair-1
 WORKER-4 own container, nproc 4, alone; start 2026-12-25T07:32:47Z (queued from ~06:45Z behind ws632-1: meta_queued.txt)
+T sha 8dce163953341d94153447c5fc6c9d0452cf5ebf HEAD 8dce163953341d94153447c5fc6c9d0452cf5ebf
+T build exit 0 2026-12-25T07:33:07Z
+T gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REFBLOCK,BLUEPRINT,REF,MEDIA,BUILT,COMMITHYGIENE,DESIGN,NAMES,GFX,DRAFTING,CANDIDATES,PLANELISTS,HANDBOOK -> exit 0 start 2026-12-25T07:33:07Z end 2026-12-25T07:37:52Z
