@@ -1,0 +1,42 @@
+
+== metal: sized true, members 495 / 495
+  opening members 10, sized up 8 (median r 1.002); their neighbours: median r 1.002, sized up 94 of 122
+  fu kN (sized): openings median 50.07 vs neighbours median 87.24 | unsized openings 49.99
+   m8 fus  r 1.002  fu 51.56 -> 51.64 kN | neighbours 14: median r 1.002, up 14, median fu 87.24 kN
+   m9 fus  r 1.002  fu 49.32 -> 49.40 kN | neighbours 14: median r 1.002, up 14, median fu 87.24 kN
+   m14 fus  r 1.000  fu 51.84 -> 51.84 kN | neighbours 13: median r 1.000, up 4, median fu 59.15 kN
+   m15 fus  r 1.000  fu 48.36 -> 48.36 kN | neighbours 13: median r 1.000, up 4, median fu 59.15 kN
+   m44 fus  r 1.002  fu 45.56 -> 45.64 kN | neighbours 9: median r 1.002, up 9, median fu 87.24 kN
+   m45 fus  r 1.002  fu 45.08 -> 45.15 kN | neighbours 9: median r 1.002, up 9, median fu 87.24 kN
+   m48 fus  r 1.002  fu 49.99 -> 50.07 kN | neighbours 9: median r 1.002, up 9, median fu 87.24 kN
+   m49 fus  r 1.002  fu 50.79 -> 50.87 kN | neighbours 9: median r 1.002, up 9, median fu 87.24 kN
+   m56 fus  r 1.002  fu 54.37 -> 54.46 kN | neighbours 16: median r 1.002, up 11, median fu 87.24 kN
+   m57 fus  r 1.002  fu 49.71 -> 49.79 kN | neighbours 16: median r 1.002, up 11, median fu 87.24 kN
+
+== cub: sized true, members 404 / 404
+  opening members 10, sized up 8 (median r 1.000); their neighbours: median r 1.000, sized up 80 of 116
+  fu kN (sized): openings median 25.77 vs neighbours median 43.23 | unsized openings 24.36
+   m8 fus  r 1.000  fu 28.34 -> 28.35 kN | neighbours 11: median r 1.000, up 11, median fu 43.23 kN
+   m9 fus  r 1.000  fu 23.63 -> 23.64 kN | neighbours 11: median r 1.000, up 11, median fu 43.23 kN
+   m14 fus  r 1.000  fu 28.00 -> 28.00 kN | neighbours 13: median r 1.000, up 4, median fu 43.05 kN
+   m15 fus  r 1.000  fu 23.80 -> 23.80 kN | neighbours 13: median r 1.000, up 4, median fu 43.05 kN
+   m44 fus  r 1.000  fu 22.62 -> 22.63 kN | neighbours 10: median r 1.000, up 8, median fu 43.23 kN
+   m45 fus  r 1.000  fu 23.37 -> 23.38 kN | neighbours 10: median r 1.000, up 8, median fu 43.23 kN
+   m48 fus  r 1.000  fu 25.76 -> 25.77 kN | neighbours 10: median r 1.000, up 8, median fu 43.23 kN
+   m49 fus  r 1.000  fu 23.09 -> 23.10 kN | neighbours 10: median r 1.000, up 8, median fu 43.23 kN
+   m56 fus  r 1.107  fu 26.37 -> 29.21 kN | neighbours 14: median r 1.000, up 9, median fu 43.23 kN
+   m57 fus  r 1.107  fu 24.36 -> 26.97 kN | neighbours 14: median r 1.000, up 9, median fu 43.23 kN
+
+== jodel: sized true, members 502 / 502
+  opening members 10, sized up 0 (median r 1.000); their neighbours: median r 1.000, sized up 0 of 116
+  fu kN (sized): openings median 48.98 vs neighbours median 77.47 | unsized openings 48.98
+   m8 fus  r 1.000  fu 54.11 -> 54.11 kN | neighbours 11: median r 1.000, up 0, median fu 80.09 kN
+   m9 fus  r 1.000  fu 48.98 -> 48.98 kN | neighbours 11: median r 1.000, up 0, median fu 79.59 kN
+   m14 fus  r 1.000  fu 46.45 -> 46.45 kN | neighbours 13: median r 1.000, up 0, median fu 60.61 kN
+   m15 fus  r 1.000  fu 40.49 -> 40.49 kN | neighbours 13: median r 1.000, up 0, median fu 60.84 kN
+   m44 fus  r 1.000  fu 52.06 -> 52.06 kN | neighbours 10: median r 1.000, up 0, median fu 75.34 kN
+   m45 fus  r 1.000  fu 41.73 -> 41.73 kN | neighbours 10: median r 1.000, up 0, median fu 79.59 kN
+   m48 fus  r 1.000  fu 36.06 -> 36.06 kN | neighbours 10: median r 1.000, up 0, median fu 77.47 kN
+   m49 fus  r 1.000  fu 52.45 -> 52.45 kN | neighbours 10: median r 1.000, up 0, median fu 79.59 kN
+   m56 fus  r 1.000  fu 42.44 -> 42.44 kN | neighbours 14: median r 1.000, up 0, median fu 77.47 kN
+   m57 fus  r 1.000  fu 52.07 -> 52.07 kN | neighbours 14: median r 1.000, up 0, median fu 69.13 kN

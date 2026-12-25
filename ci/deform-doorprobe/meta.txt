@@ -1,0 +1,3 @@
+start 2026-12-25T13:43:10Z HEAD fe3de2a4ac44a59ba294a7966025c8ee14cae434 (want fe3de2a4ac44a59ba294a7966025c8ee14cae434) nproc 4 kills 0
+run.sh rc=0 end 2026-12-25T13:43:53Z HEAD fe3de2a4ac44a59ba294a7966025c8ee14cae434 kills 0
+job: deform-doorprobe (* Deform); cmd from the repo root of a fresh worktree at the ref: bash ci_tools/deform-doorprobe/run.sh ; built there, never committed

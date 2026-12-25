@@ -1,1 +1,15 @@
-RUNNING deform-doorprobe: started 2026-12-25T13:43:07Z on WORKER-7 (own container, no helper); ref fe3de2a4ac44a59ba294a7966025c8ee14cae434
+DONE deform-doorprobe
+build rc 0
+door rc 0
+
+== metal: sized true, members 495 / 495
+  opening members 10, sized up 8 (median r 1.002); their neighbours: median r 1.002, sized up 94 of 122
+  fu kN (sized): openings median 50.07 vs neighbours median 87.24 | unsized openings 49.99
+
+== cub: sized true, members 404 / 404
+  opening members 10, sized up 8 (median r 1.000); their neighbours: median r 1.000, sized up 80 of 116
+  fu kN (sized): openings median 25.77 vs neighbours median 43.23 | unsized openings 24.36
+
+== jodel: sized true, members 502 / 502
+  opening members 10, sized up 0 (median r 1.000); their neighbours: median r 1.000, sized up 0 of 116
+  fu kN (sized): openings median 48.98 vs neighbours median 77.47 | unsized openings 48.98
