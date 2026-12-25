@@ -2090,3 +2090,4 @@ wall             663.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### line 13 exit 1
+##### line 14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
