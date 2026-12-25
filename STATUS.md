@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
-- state: busy: wallguard-p1 ~1.5 h (FREE after fullb3-5 for a list; a list or short REDS job goes between its steps if asked)
-- updated: 2026-12-25T20:58:49Z (UTC)
+- state: busy: wallguard-p1 (FREE after fullb3-5 for a list)
+- updated: 2026-12-25T21:09:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wallguard-p1 (from * Planes · fleet fixes)
-- last progress: 20:58Z wallmirror-1 DONE-SUM; wallguard-p1 RUNNING
-- queue: 3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - armed right after wallmirror-1
+- last progress: 21:09Z wallguard-p1 unsized + wallmirror steps done (PARTIAL pushed), gates step running; wallmirror-2 armed
+- queue: 3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - RUNNING since 20:58Z
+3i. wallmirror-2 (from * Planes · fleet fixes): ci_input/wallmirror/job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed right after wallguard-p1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
