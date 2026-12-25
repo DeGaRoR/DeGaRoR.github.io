@@ -2,3 +2,4 @@ B HEAD b9a9bd173c79c488eb2662faa70644f8c5265e4d ok
 build exit 0
 step1 INSTANT exit 1 (1166 s)
 step2 INSTANTREL (gate file alone) exit 1 (1664 s)
+step3 core exit 1 (2138 s)
