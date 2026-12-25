@@ -1,0 +1,1 @@
+RUNNING deform-v5 (started 10:49:52): 5676681ff (claude/scratch-deform-v5a), bash ci_tools/deform-v5/run.sh (read first: build, restamp v4 -> v5, index, check, SIZECORE, twopaths, CERTGATES selftest, FINKEEL, FLOWNBAKE, AUDIOENG; the restamped cards copied to ci/deform-v5/cards/; nothing in builds/ committed)
