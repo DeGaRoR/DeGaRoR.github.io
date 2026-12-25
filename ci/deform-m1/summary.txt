@@ -1,1 +1,1 @@
-RUNNING deform-m1 (WORKER-10): queued 16:12:27Z, runs right after reds-full4b-1's TOUR line (a short job between two lines; A0's order puts the 4b list first). ~TOUR ends ~18:00Z.
+DROPPED deform-m1 (never started): * Deform's word, A0 has the REDS run SIZING/SIZECORE on trial-4b themselves. WORKER-10 16:20:29Z
