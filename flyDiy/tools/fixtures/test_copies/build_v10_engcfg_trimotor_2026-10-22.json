@@ -412,8 +412,8 @@
    "stSharpBase": 3,
    "stSharpShoulder": 0,
    "stSharpLE": 3,
-   "stSpan": 0.9785904895079652,
-   "stChord": 0.9785904895079652,
+   "stSpan": 0.9785904895079651,
+   "stChord": 0.9785904895079651,
    "stChordTip": 0.62,
    "stSweep": 3,
    "stHinge": 0.20742366048889416,
@@ -1046,6 +1046,7 @@
    "fltKitPrevN": 0,
    "fltKitPrevMat": 0,
    "fltKitPrevPitch": -1,
+   "fltKitPrevDrop": 0,
    "acc_fuelCap_sL": 0,
    "acc_fuelCap_lv": 0,
    "acc_fuelCapWing_sL": 0,
@@ -1090,6 +1091,7 @@
    "acc_grabHandle_lv": 0,
    "acc_tieDownTail_sL": 0,
    "acc_tieDownTail_lv": 0,
+   "eng_coverStyle": 4,
    "cw_scoopFollow": 1,
    "cw_scoopHold": 0.33
   },
@@ -1154,7 +1156,7 @@
     "chord": 0.22
    },
    "elevator": {
-    "chord": 0.2493838305640188
+    "chord": 0.2493838305640187
    },
    "rudder": {
     "chord": 0.280876198409507
@@ -1448,21 +1450,29 @@
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0.00011,
+     "band": 0
     },
     {
      "aft": 0,
      "k": 0.11823305430598326,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     },
     {
      "aft": 0,
      "k": 0.11823305430598326,
-     "turned": 0
+     "turned": 0,
+     "ring": 0,
+     "band": 0
     }
    ],
    "headsOut": 0,
-   "headsAll": 0.09665
+   "headsAll": 0.09665,
+   "ring": 0.00011,
+   "band": 0
   },
   "tail": {
    "hSpan": 2.6496656489372254,
