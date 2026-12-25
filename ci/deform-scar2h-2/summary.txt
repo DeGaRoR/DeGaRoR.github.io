@@ -1,1 +1,111 @@
-RUNNING since 2026-12-25T21:06:57Z: 9 step line(s) in steps.txt
+DONE deform-scar2h
+c7f0187a23 cub RESULT 2H OUT 1 21:07:47
+c7f0187a23 jodel RESULT 2H in 21:08:29
+c7f0187a23 metal RESULT 2H in 21:09:28
+906746f11d cub RESULT 2H in 21:10:01
+906746f11d jodel RESULT 2H in 21:10:43
+906746f11d metal RESULT 2H in 21:11:43
+origin/master cub RESULT 2H in 21:12:14
+origin/master jodel RESULT 2H in 21:12:53
+origin/master metal RESULT 2H in 21:13:39
+== p_906746f11d_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 52 crashed true prims 15 hulls 5 rec {"hits":526112,"frames":575,"seals":3,"ms":4.568817000003037}
+scar rest states: 0.02 null seals 0 rests 0 | 4.53 waiting seals 1 rests 0 | 7.02 waiting seals 2 rests 0 | 9.60 null seals 3 rests 1
+sim beams ? def beams 404 broken 52
+piece 0 46 nodes in
+piece 1 4 nodes in
+piece 2 3 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 6pts m0.76 first -88.13,-6.15 | 4pts m0.76 first -84.09,-4.33 | 3pts m0.76 first -85.58,-5.01 | 1pts m0.76 first -86.21,-4.77 | 1pts m0.76 first -114.02,-17.26
+RESULT 2H in
+== p_906746f11d_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 59 crashed true prims 19 hulls 6 rec {"hits":1150102,"frames":632,"seals":3,"ms":7.635064000001876}
+scar rest states: 0.02 null seals 0 rests 0 | 4.77 waiting seals 1 rests 0 | 6.53 waiting seals 2 rests 0 | 9.08 null seals 3 rests 1
+sim beams ? def beams 502 broken 59
+piece 0 93 nodes in
+piece 1 9 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+piece 5 1 nodes in
+hulls: 11pts m0.76 first -91.94,-5.87 | 7pts m0.76 first -54.64,-1.84 | 1pts m0.76 first -55.6,-1.83 | 1pts m0.76 first -54.86,-2.09 | 1pts m0.76 first -110.74,-39.55 | 1pts m0.76 first -114.26,-34.94
+RESULT 2H in
+== p_906746f11d_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 71 crashed true prims 22 hulls 6 rec {"hits":2137476,"frames":645,"seals":2,"ms":5.908933000006073}
+scar rest states: 0.02 null seals 0 rests 0 | 1.38 waiting seals 1 rests 0 | 8.40 waiting seals 2 rests 0 | 9.43 null seals 2 rests 0
+sim beams ? def beams 495 broken 71
+piece 0 53 nodes in
+piece 1 35 nodes in
+piece 2 16 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+piece 5 1 nodes in
+hulls: 8pts m0.76 first -78.84,3.3 | 8pts m0.76 first -78.04,4.41 | 6pts m0.76 first -76.11,0.2 | 1pts m0.76 first -93.92,-24.87 | 1pts m0.76 first -94.63,-23.75 | 1pts m0.76 first -98.65,-34.11
+RESULT 2H in
+== p_c7f0187a23_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 49 crashed true prims 14 hulls 4 rec {"hits":477667,"frames":578,"seals":2,"ms":5.192262000004121}
+scar rest states: 0.02 null seals 0 rests 0 | 4.73 waiting seals 1 rests 0 | 6.55 waiting seals 2 rests 0
+sim beams ? def beams 404 broken 49
+piece 0 62 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes 1 OUT
+  OUT node 92  m 7.837252382463037 at -116.83,-0.58 nearest hull corner 4.40 m
+hulls: 9pts m0.76 first -89.57,-5.07 | 4pts m0.76 first -87.29,-5.33 | 4pts m0.76 first -85.02,-4.52 | 1pts m0.76 first -112.69,-2.06
+RESULT 2H OUT 1
+  its track (t x y z |v|): 0.25 -7.08 304.24 -0.89 29.65 ; 0.75 -21.74 304.17 -0.89 29 ; 1.25 -36.09 303.96 -0.89 28.43 ; 1.75 -49.85 303.01 -0.61 27.09 ; 2.25 -63.11 301.51 0.15 26.08 ; 2.75 -73.86 301.45 -1.16 16.96 ; 3.25 -81.95 301.58 -2.86 16.43 ; 3.75 -89.54 300.26 -4.5 14.57 ; 4.25 -96.24 300.24 -5.47 12.42 ; 4.75 -101.82 300.24 -5.51 9.92 ; 5.25 -106.04 300.24 -4.47 7.62 ; 5.75 -109.18 300.24 -3.33 5.8 ; 6.25 -111.56 300.24 -2.47 4.36 ; 6.75 -113.33 300.24 -1.83 3.22 ; 7.25 -114.63 300.24 -1.37 2.32 ; 7.75 -115.54 300.24 -1.04 1.61 ; 8.25 -116.16 300.24 -0.82 1.04 ; 8.75 -116.54 300.24 -0.68 0.61 ; 9.25 -116.74 300.24 -0.61 0.26 ; 9.75 -116.81 300.24 -0.59 0.06 ; 10.25 -116.82 300.24 -0.58 0.01 ; 10.75 -116.83 300.24 -0.58 0 ; 11.25 -116.83 300.24 -0.58 0 ; 11.75 -116.83 300.24 -0.58 0
+== p_c7f0187a23_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 62 crashed true prims 16 hulls 5 rec {"hits":1129172,"frames":635,"seals":3,"ms":6.819157999998424}
+scar rest states: 0.02 null seals 0 rests 0 | 5.20 waiting seals 1 rests 0 | 6.90 waiting seals 2 rests 0 | 10.48 null seals 3 rests 1
+sim beams ? def beams 502 broken 62
+piece 0 93 nodes in
+piece 1 9 nodes in
+piece 2 2 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 9pts m0.76 first -102.66,-11.3 | 9pts m0.76 first -50.06,-5.64 | 2pts m0.76 first -49.78,-4.61 | 1pts m0.76 first -140.34,-11.99 | 1pts m0.76 first -142.57,-12.5
+RESULT 2H in
+== p_c7f0187a23_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 72 crashed true prims 19 hulls 6 rec {"hits":1666391,"frames":645,"seals":2,"ms":5.399076999994577}
+scar rest states: 0.02 null seals 0 rests 0 | 1.38 waiting seals 1 rests 0 | 8.23 waiting seals 2 rests 0 | 9.27 null seals 2 rests 0
+sim beams ? def beams 495 broken 72
+piece 0 47 nodes in
+piece 1 29 nodes in
+piece 2 16 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+piece 5 1 nodes in
+hulls: 7pts m0.76 first -78.83,3.1 | 10pts m0.76 first -77.84,-2.51 | 7pts m0.76 first -74.44,0.38 | 1pts m0.76 first -95,-24.8 | 1pts m0.76 first -95.81,-23.25 | 1pts m0.76 first -100.21,-31.98
+RESULT 2H in
+== p_origin_master_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 54 crashed true prims 15 hulls 4 rec {"hits":514266,"frames":576,"seals":3,"ms":5.310130999998364}
+scar rest states: 0.02 null seals 0 rests 0 | 4.43 waiting seals 1 rests 0 | 6.57 waiting seals 2 rests 0 | 9.67 null seals 3 rests 1
+sim beams ? def beams 404 broken 54
+piece 0 47 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes in
+hulls: 7pts m0.76 first -87.68,-6.02 | 4pts m0.76 first -86.03,-4.48 | 4pts m0.76 first -84.81,-5 | 1pts m0.76 first -113.88,-17.1
+RESULT 2H in
+== p_origin_master_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 59 crashed true prims 12 hulls 4 rec {"hits":972472,"frames":630,"seals":3,"ms":7.533607000004849}
+scar rest states: 0.02 null seals 0 rests 0 | 4.78 waiting seals 1 rests 0 | 5.90 waiting seals 2 rests 0 | 8.47 null seals 3 rests 1
+sim beams ? def beams 502 broken 59
+piece 0 95 nodes in
+piece 1 9 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+hulls: 10pts m0.76 first -93.07,-6.82 | 7pts m0.76 first -59.19,-7.78 | 1pts m0.76 first -99.63,-34.51 | 1pts m0.76 first -107.91,-32.33
+RESULT 2H in
+== p_origin_master_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 36 crashed true prims 16 hulls 5 rec {"hits":543731,"frames":645,"seals":2,"ms":3.0643870000058087}
+scar rest states: 0.02 null seals 0 rests 0 | 4.37 waiting seals 1 rests 0 | 11.27 waiting seals 2 rests 0
+sim beams ? def beams 495 broken 36
+piece 0 72 nodes in
+piece 1 13 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 8pts m0.76 first -82.18,-2.19 | 5pts m0.76 first -79.61,-1.48 | 1pts m0.76 first -91.15,-14.58 | 1pts m0.76 first -93.54,-13.84 | 1pts m0.76 first -105.94,-21.54
+RESULT 2H in
