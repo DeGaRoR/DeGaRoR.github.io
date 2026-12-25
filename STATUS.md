@@ -1,16 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T14:35:08Z (UTC)
+- updated: 2026-12-25T14:58:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: relrules-1 P2 core HERE (alone)
-- last progress: 14:35Z P2 instantrel PASS; deform-t4b cannot start within 15 min
-- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 instantrel PASS (rerun alone after my 13:48Z OOM); P2 core RUNNING since 14:34Z, then P3; stops at 15:30Z with what's done
-reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB, ~60-80 min): chained right after relrules-1 (~15:30Z); to3 superseded, not run
-deform-t4b (* Deform; 997dca6c1; 4 cuts on 4 cores, up to 2 h): NOT WITHIN 15 MIN - queued after torun4, earliest start ~16:50Z; * Deform, move it to another worker if that is too late (deform-t4list: replaced, never started, nothing to cancel)
-livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first); runs after deform-t4b unless * Livery/A0 says otherwise
-(cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
+- running job: reds-c172leg-to4 HERE
+- last progress: 14:58Z relrules-1 STOPPED, to4 started
+- queue: reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights): RUNNING HERE since 14:57Z (~60-80 min); physics first, on A0's word
+deform-t4b (* Deform; 5551b23ce, swapped from 997dca6c1 before start; 4 cuts, up to 2 h): next, chained after torun4
+livery-ws615-1 (* Livery; 95f9be5e8): after deform-t4b (physics first), chained
+polefar-1 (* A0 Assist; 0f73d6da8c): after livery-ws615-1, chained; the RUNNING line goes up when its build is done; TREESHEETS + IMPSHARE = SKIPPED-BROWSER (node-only box)
+(relrules-1: STOPPED on request 14:56Z, partial pushed; cardtrip-t1: DROPPED by its owner; deform-t4list: replaced by t4b, never started)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -126,6 +126,7 @@ livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics f
 - w26-b (* Planes · seaplanes; 379278db8; HERE 13:58Z-14:07Z): DONE-W26B; FLOATSCLASSIC-WATER old FAIL / new PASS; out claude/ci-results-w26-b
 - w26-c (* Planes · seaplanes; 379278db8; HERE 13:58Z-14:07Z): DONE-W26C; PROCURE old/new PASS; STOL old/new FAIL; out claude/ci-results-w26-c
 - w26-h2 (* Planes · seaplanes; fc16cdc16; HERE 13:58Z-14:02Z): DONE-W26H; LAND rows with cert + worst member; out claude/ci-results-w26-h2
+- relrules-1 (* Garage · phone UI; HERE 13:12Z-14:56Z): STOPPED on request 14:56Z; P1 RED FAIL (3 rows), GREEN FAIL (1 row: seed); P2 instant_rel alone PASS; P2 core cut (INSTANT OOM = NV, UISMOKE PASS); P3 not run; out claude/ci-results-relrules-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
