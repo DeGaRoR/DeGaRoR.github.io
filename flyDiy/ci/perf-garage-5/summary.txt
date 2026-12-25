@@ -1,4 +1,3 @@
-RUNNING (partial, 2026-12-25T05:03:13Z) - steps run one at a time
 JOB perf-garage-5 (from * Garage · phone UI via WORKER-9): perf-garage-4 again on the new card tip, run by WORKER-9's helper.
 CARD claude/perf-garage-2 e804689e1c8a0750c7d3bb7ff1f554c5152e60d7 (build bc0eacc1d4d5), fresh worktree, HEAD checked, built there only (never committed). BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada): NOT re-run - its logs are perf-garage-4's (claude/ci-results-perf-garage-4 a7c4954fa), as Garage allows. nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with the 10800 s default timeout (tools/_run_gates_long.js, deleted after).
@@ -9,7 +8,7 @@ card step p5_card_node: node tools/run_gates.js --no-build --jobs=2 --verbose --
 card step p5_card_heavy: node tools/_run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST,ROUNDTRIP,INSTANT,SHEDSHADOW,HANGARVIEW,UISMOKE,UISMOKE-PHONE,PHONEBENCH,PLANETHUMB (from p5/flyDiy)
     2026-12-25T04:15:45Z -> 2026-12-25T05:03:09Z exit 1
 card step p5_card_irel: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from p5/flyDiy)
-    2026-12-25T05:03:09Z -> running exit 
+    2026-12-25T05:03:09Z -> 2026-12-25T05:31:46Z exit 0
 
 base(-4 logs) step pg_base_node: node tools/run_gates.js --no-build --jobs=2 --verbose --only=MATONCE,PROGRAMS,GARAGEFIRST,GARAGEBUGS,EDBUGS,POSEHIDDEN,ROOMMERGE,COMMITHYGIENE (from pb/flyDiy)
     2026-12-24T23:39:05Z -> 2026-12-24T23:49:26Z exit 1
@@ -36,7 +35,7 @@ UISMOKE        | PASS                                         | PASS
 UISMOKE-PHONE  | PASS                                         | PASS                                        
 PHONEBENCH     | PASS                                         | PASS                                        
 PLANETHUMB     | PASS                                         | PASS                                        
-INSTANTREL     | pending/not in log                           | PASS                                        
+INSTANTREL     | PASS                                         | PASS                                        
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -84,3 +83,13 @@ PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER
   [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
   [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
   [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+
+=== red rows that differ between the sides (timings stripped):
+  (none)
+
+VERDICT, card e804689e1 vs base ca43f895e6 (-4 logs):
+- NO card-only red. Every FAIL row (column-0 ones included) is identical on both sides:
+  PROGRAMS FAIL (1) "FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)"; FRAMECOST FAIL (17), the same 17 rows with the same numbers; ROUNDTRIP FAIL (2), the same 2 rows ("the first 40 frames of each flight link nothing ... (links 3 / 0 / 0)").
+- SHEDSHADOW: PASS on the card (46f3f1d930 had FAILed its rows 9 and 10; now gone). MATONCE: PASS on the card.
+- Every other run gate PASS on both. No kill, no missing GATE line, no cut. The long runner copy is deleted.
+DONE perf-garage-5
