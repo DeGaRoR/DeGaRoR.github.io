@@ -24,3 +24,6 @@ LINE 12/14 start 05:55:54: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 12 exit 1 | memory kills 0 | GATE lines: 7
 LINE 13/14 start 07:07:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
 LINE 13 exit 1 | memory kills 0 | GATE lines: 1
+LINE 14/14 start 07:29:20: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed)
+tree after: 3 tracked files changed (the build; never committed)
