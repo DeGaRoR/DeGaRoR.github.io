@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T08:44:08Z (UTC)
+- updated: 2026-12-25T09:01:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY: deform-sizedgates2 F batches 20-32 here (since 07:50Z). Helpers: roster-cards on perf-garage-6; baron-1 on deform F 04-19; heads-1 finishing gliders B1-B24 (+B25-28 duplicate); garageids-2 idle (done); nine63-d never woke.
@@ -53,7 +53,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- reds-ph2-d (from * A0 REDS, A0's GO: right after the line I'm on): HERE, chained to start the moment deform F batch 20 ends (the deform loop stops after 20, then resumes at 21 after ph2-d); ref ff5a4dd65 (physics-trial-2, sources only, built by line 00); list fullph2/reds-ph2-d.txt @ 9d213fefc; 9 node gates at jobs=1 (~96 min); QUEUED note pushed -> claude/ci-results-reds-ph2-d
+- reds-ph2-d (from * A0 REDS, A0's GO: right after the line I'm on): HERE, chained to start the moment deform F batch 20 ends (the deform loop stops after 20, then resumes at 21 after ph2-d); ref ff5a4dd65 (physics-trial-2, sources only, built by line 00); list fullph2/reds-ph2-d.txt @ 52a4b63fb (fixed list); 9 node gates at jobs=1 (~96 min); QUEUED note pushed -> claude/ci-results-reds-ph2-d
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
