@@ -1,0 +1,10 @@
+case jodel fly25 secs end t 12.00 frames 720 breaks 59 crashed true prims 12 hulls 4 rec {"hits":972472,"frames":630,"seals":3,"ms":7.533607000004849}
+scar rest states: 0.02 null seals 0 rests 0 | 4.78 waiting seals 1 rests 0 | 5.90 waiting seals 2 rests 0 | 8.47 null seals 3 rests 1
+sim beams ? def beams 502 broken 59
+piece 0 95 nodes in
+piece 1 9 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+hulls: 10pts m0.76 first -93.07,-6.82 | 7pts m0.76 first -59.19,-7.78 | 1pts m0.76 first -99.63,-34.51 | 1pts m0.76 first -107.91,-32.33
+vmax log: 0.25 vmax 29.92 @42 ; 0.50 vmax 29.87 @111 ; 0.75 vmax 29.82 @42 ; 1.00 vmax 29.81 @106 ; 1.25 vmax 29.87 @106 ; 1.50 vmax 42.55 @71 ; 1.75 vmax 47.86 @72 ; 2.00 vmax 33.86 @72 ; 2.25 vmax 26.22 @71 ; 2.50 vmax 27.02 @72 ; 2.75 vmax 24.18 @111 ; 3.00 vmax 23.61 @111 ; 3.25 vmax 23.04 @111 ; 3.50 vmax 16.59 @111 ; 3.75 vmax 14.83 @111 ; 4.00 vmax 13.25 @111 ; 4.25 vmax 11.81 @111 ; 4.50 vmax 10.57 @111 ; 4.75 vmax 9.37 @111 ; 5.00 vmax 8.10 @111 ; 5.25 vmax 6.94 @111 ; 5.50 vmax 5.92 @111 ; 5.75 vmax 5.02 @111 ; 6.00 vmax 4.21 @111 ; 6.25 vmax 3.50 @111 ; 6.50 vmax 2.87 @111 ; 6.75 vmax 2.31 @111 ; 7.00 vmax 1.82 @111 ; 7.25 vmax 1.38 @111 ; 7.50 vmax 0.99 @111 ; 7.75 vmax 0.65 @111 ; 8.00 vmax 0.34 @111 ; 8.25 vmax 0.10 @111 ; 8.50 vmax 0.08 @56 ; 8.75 vmax 0.06 @56 ; 9.00 vmax 0.04 @56 ; 9.25 vmax 0.07 @56 ; 9.50 vmax 0.01 @56 ; 9.75 vmax 0.06 @56 ; 10.00 vmax 0.02 @56 ; 10.25 vmax 0.04 @56 ; 10.50 vmax 0.03 @56 ; 10.75 vmax 0.02 @56 ; 11.00 vmax 0.04 @56 ; 11.25 vmax 0.00 @56 ; 11.50 vmax 0.03 @56 ; 11.75 vmax 0.01 @56 ; 12.00 vmax 0.02 @56
+RESULT 2H in
