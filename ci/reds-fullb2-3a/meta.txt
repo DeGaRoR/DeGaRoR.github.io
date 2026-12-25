@@ -27,3 +27,4 @@ line 11 exit 0 23:54:14
 line 12 start 23:54:17 (15488 MB free)
 line 12 exit 1 23:55:16
 line 13 start 23:55:18 (15394 MB free)
+line 13 exit 1 00:06:21
