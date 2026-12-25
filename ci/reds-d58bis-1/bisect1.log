@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [c7402ddf1a905d471b9846d7f127352dec7287a6] brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[fc0ddf89f4589c378c5a01ab33d2172fbed0d85c] brutus-1: merge cut 4 (claude/a0-cut4 65ce3a232: perf-mem-1, perf-transfree-1, perf-wslice-1, road-side-1, rock-hitbox-2, tree-walk-1, afb0220-1; its reviewed resolutions). _flightrec_check.js: master's SND-LOG block and cut 4's WSLICE/WGUARD block both kept (two independent additions at one spot). Built files ours.
+running 'bash' '/tmp/reds-bis/step.sh'

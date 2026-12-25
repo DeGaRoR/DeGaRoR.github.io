@@ -2,3 +2,4 @@
 a6ee96595 exit 0 | 2026-12-23 hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
 8710728da exit 1 | 2026-12-23 brutus-1: merge a0-angled-leg-1 (165b22a63)
 9e1add729 exit 1 | 2026-12-23 brutus-1: merge reds-cowlframe-1 (c801f81c2)
+c7402ddf1 exit 1 | 2026-12-23 brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
