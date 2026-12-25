@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T18:58:01Z)
+# WORKER-3 status (2026-12-25T18:59:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2420,6 +2420,7 @@ Line 4 (PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN) running.
   FLOATSCLASSIC-WATER: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (= Planes' dc3edo red: dc3edo-trace-1 put it at the cabin merge 6f3555491, on Brutus-3's tip too).
 Line 5 (TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM) running; then HONESTY.
 [18:58Z] * World: citycook-1 CANCELLED as asked: it had NOT started (it was waiting for A0 REDS' reds-full4b-4); its waiting script stopped; nothing pushed (claude/ci-results-citycook-1 does not exist).
+[18:59Z] * Garage · phone UI: relrules-2 P5 DONE (helper 8; claude/ci-results-relrules-2 527a281c1e: rr2_p5.log, p5_summary.txt, p5_run.log, p5_build.log, p5_alone_DERIVED_shard6.log, p5_alone_DERIVED_shard8.log). 'GATE COMMITHYGIENE: PASS'. DERIVED: FAIL: 14 shards 'GATE DERIVED: PASS'; [shard 10/18] and [shard 12/18] 'GATE DERIVED: FAIL'; shards 6 and 8 (cut at 1800 s in the run) re-run ALONE as the gate file, no timer: [shard 6/18] 'GATE DERIVED: FAIL' (1956 s), [shard 8/18] 'GATE DERIVED: FAIL' (1878 s). So 4 red shards, 0 NO VERDICT. FAIL rows: list:27 Ultralight twin on floats (shard 6), list:41 Super Petrel LS (shard 8; 'derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X'), list:126 Baron, list:58 PC-6 on Wiplines (Planes' d58 red, open on Brutus-3). DC-3 / Cub rows all ok: list:12 DC-3-alike, list:1 Piper Cub, list:13 STOL Cub, list:47 Carbon Cub SS, list:26 Client Cub. relrules-2 is now complete (P3, P5, P6, P7 done; P4 dropped). Helper 8 idle.
 
 ## Running now
 none
