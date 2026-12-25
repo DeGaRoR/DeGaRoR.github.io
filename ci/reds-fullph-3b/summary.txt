@@ -102,3 +102,6 @@ ROCKS | line 13 | GATE ROCKS: PASS
 DRAGROWS | line 13 | GATE DRAGROWS: PASS
 IMPHOLD | line 13 | GATE IMPHOLD: PASS
 DMGPOD | line 13 | GATE DMGPOD: PASS
+
+RERUNS (OOM / no verdict, once alone --jobs=1, uncapped):
+DESIGNSIM rerun alone --jobs=1: NO VERDICT (no GATE line)

@@ -30,3 +30,5 @@ line 12 start 2026-12-25T05:41:36Z: for n in 41 21 103 125; do echo "## DERIVED 
 line 12 exit 0 end 2026-12-25T06:19:26Z kills so far 0
 line 13 start 2026-12-25T06:19:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
 line 13 exit 1 end 2026-12-25T06:22:33Z kills so far 0
+rerun DESIGNSIM alone --jobs=1 start 2026-12-25T06:22:36Z
+rerun DESIGNSIM exit 1 end 2026-12-25T06:23:40Z

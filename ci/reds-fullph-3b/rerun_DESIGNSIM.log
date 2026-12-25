@@ -1,0 +1,30 @@
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  ok     cub: trimmed level at VCruise 31.3 m/s before the hands-off flight (right steady after 46.3 s, left steady after 46.3 s)
+  ok     cub: predicted spiral root 0.0457 /s, flown 0.0504 /s (bank doubling 15.2 s vs 13.7 s)
+  ok     cub: mutant - the prediction's sign flipped (-0.0457 /s) is refused against the same flight
+[stderr]
+/workspace/wt-reds-fullph-3b/flyDiy/tools/flight_core.js:31638
+    const t = world.terrainH(x, z);
+                    ^
+
+TypeError: Cannot read properties of undefined (reading 'terrainH')
+    at groundH (/workspace/wt-reds-fullph-3b/flyDiy/tools/flight_core.js:31638:21)
+    at ap.update (/workspace/wt-reds-fullph-3b/flyDiy/tools/flight_core.js:34274:53)
+    at fly (/workspace/wt-reds-fullph-3b/flyDiy/tools/_designcheck_check.js:238:12)
+    at Object.<anonymous> (/workspace/wt-reds-fullph-3b/flyDiy/tools/_designcheck_check.js:263:72)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+DESIGNSIM FAIL    64.1 s
+total             64.1 s
+
+BATTERY: FAIL — never deliver red.
