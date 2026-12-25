@@ -1,15 +1,18 @@
 regroup-s3b-1 on 03166b1faf572021689fd4efe9f6765649625634 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 10 lines done; updated 08:07:27Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 10 lines done; updated 08:16:17Z
 
 line 00 (cd .. && node flyDiy/tools/build.js): exit 0
 WEARPRICE PASS  | GATE WEARPRICE: PASS
 LIVERYSET PASS  | GATE LIVERYSET: PASS
 CLIP PASS  | GATE CLIP: PASS
 FIN PASS  | GATE FIN: PASS
-GEOPARITY pending (line 02)
-STOL pending (line 02)
-DESIGNCHECK pending (line 02)
-LOAD pending (line 02)
+GEOPARITY PASS  | GATE GEOPARITY: PASS
+STOL PASS  | GATE STOL: PASS
+DESIGNCHECK FAIL  | GATE DESIGNCHECK: FAIL
+    VALIDATED - no FAIL row
+    FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    DESIGNCHECK: 31/32 ok, 1 FAIL
+LOAD PASS  | GATE LOAD: PASS
 FLEX pending (line 03)
 BENCH pending (line 03)
 MUDCOAT pending (line 03)
@@ -27,4 +30,4 @@ line 09 (node -e "const f=require('fs');const a=f): pending
 
 SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
 
-counts so far: PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+counts so far: PASS 7 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
