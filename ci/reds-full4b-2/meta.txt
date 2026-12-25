@@ -5,3 +5,4 @@ list: fullt4b/reds-full4b-2.txt from claude/reds-full-jobs d018c089c (6 lines); 
 start: 2026-12-25T18:26:24Z
 each line run with bash from /workspace/wt4b/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 line 3 stopped mid-run 2026-12-25T18:33:59Z for fullb3-3t (A0's order); it reruns whole on resume
+HELD for A0 REDS' saving mode until 26 Dec 19:00 local, after line 4 (2026-12-25T22:45:38Z); any partial log of line 5 is dropped and that line reruns whole on resume
