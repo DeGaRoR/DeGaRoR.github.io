@@ -20,3 +20,4 @@ L19 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L20 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
 L21 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,PILOTS,MISSIONLIVE,TARR,GENPAIRS,ATMOS,SNAPSHOTS
 L22 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,SHEETWORKER,PHONEFX,DMGPAGEW,DMGOCCUPANT
+L23 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
