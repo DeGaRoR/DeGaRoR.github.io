@@ -1,0 +1,45 @@
+DONE deform-dmgint
+4117ae1b5b WS-524 THE PHYSICS MAPS: spec.sizing on the 21 cards, cut on the PHYSI :: GATE DMGINTEGRITY: PASS :: 0 FAIL lines 20:54:37
+f06b365286 WS-524 GEN_SIZE_V 4: the sizing stamp keys the certificate's own desig :: GATE DMGINTEGRITY: PASS :: 0 FAIL lines 20:56:56
+9b66214209 FIN-KEEL (WS-448): the fin's keel tab flies where it is drawn, under t :: GATE DMGINTEGRITY: FAIL :: 13 FAIL lines 20:59:09
+e897ad086f WS-524 FIN-KEEL null: a card without a keel keeps its certificate key  :: GATE DMGINTEGRITY: FAIL :: 13 FAIL lines 21:01:21
+62e82484c1 WS-524 FIN-KEEL re-cut: the 13 keel cards' maps (bench take2 on 26ca1e :: GATE DMGINTEGRITY: FAIL :: 12 FAIL lines 21:03:46
+437c381bcc SPECFIX: GEN_FIELDS 'cabin.canopy.x1' clamp [0, 9] -> [0, 14] - the DC :: GATE DMGINTEGRITY: FAIL :: 12 FAIL lines 21:06:09
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_4117ae1b5b.txt
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_437c381bcc.txt
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the centreline: after each of the 43 frames with a new break, no live strip on two pieces (first at 1.78 s: 28); 141 broken, 3 strips dropped (the old rule: 9), 1 split; CRASHED (a fus member broke)
+  FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+  FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 2.68 s: 28); 22 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_62e82484c1.txt
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the centreline: after each of the 43 frames with a new break, no live strip on two pieces (first at 1.78 s: 28); 141 broken, 3 strips dropped (the old rule: 9), 1 split; CRASHED (a fus member broke)
+  FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+  FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 2.68 s: 28); 22 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_9b66214209.txt
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the centreline: after each of the 40 frames with a new break, no live strip on two pieces (first at 1.80 s: 28); 129 broken, 3 strips dropped (the old rule: 7), 1 split; CRASHED (a fus member broke)
+  FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+  FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 0.15 s: 28); 30 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_e897ad086f.txt
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the centreline: after each of the 40 frames with a new break, no live strip on two pieces (first at 1.80 s: 28); 129 broken, 3 strips dropped (the old rule: 7), 1 split; CRASHED (a fus member broke)
+  FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+  FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 0.15 s: 28); 30 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old
+== /tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint-2/ci/deform-dmgint/gate_f06b365286.txt
