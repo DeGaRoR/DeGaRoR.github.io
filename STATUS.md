@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:09:14Z (UTC)
+- updated: 2026-12-25T08:11:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T08:09:14Z dsk-b-fix: batch 15 starts
+- running: dsk-b-fix (deform-skiplough-gates part B FIX, resumed from batch 15 of 18)
+- last progress: 2026-12-25T08:11:52Z gliders-phA3/B3 DONE; dsk-b-fix resumed 08:09Z
 
 ## Queue (in order)
-RUNNING then NEXT, one at a time: gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
+RUNNING then NEXT: the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -81,6 +81,8 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the 14 lines of fullph/reds-fullph-1b.txt): DONE 07:31Z 25 Dec. REDS FULL PH 1b DONE: PASS 47 / FAIL 9 / NO VERDICT 0 of 60 (+4 skipped: SHEETWORKER, GARAGEBUGS browser; HYDRODYN, CLIMATE timing); DERIVED 5/46 PASS 5. Red: ENGINEDIALS, MEDIA, NODUMMY, DMGINST, LINEUP, DMGSCAR, RADIALDIV, TOUR, ANGLEDLEG. No kills, no reruns needed. -> claude/ci-results-reds-fullph-1b @2e77a81
 - gliders-phA3: DONE gliders-phA3 on 88761dc5a: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: UNIFY -> claude/ci-results-gliders-phA3
 - gliders-phB3: DONE gliders-phB3 on 4d0145d13: PASS 4 / FAIL 2 / NO VERDICT 0 of 6; red: UNIFY,REALBAND -> claude/ci-results-gliders-phB3
+- gliders-phA3 (* Game; 88761dc5a, 6 gates): DONE 07:50Z 25 Dec, PASS 5 / FAIL 1 (UNIFY: tw_ski strip rows) / NO VERDICT 0 -> claude/ci-results-gliders-phA3 @102993e
+- gliders-phB3 (* Game; 4d0145d13): DONE 08:09Z, PASS 4 / FAIL 2 (UNIFY the same 5 rows as A3; REALBAND: archaeo, ls4 moved, red on B3 only) / NO VERDICT 0 -> claude/ci-results-gliders-phB3 @420fc1c
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
