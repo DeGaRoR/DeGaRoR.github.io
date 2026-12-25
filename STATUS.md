@@ -1,12 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:24:30Z (UTC)
+- updated: 2026-12-25T13:32:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: relrules-1 HERE
-- last progress: 13:24Z hideck-1b DONE
+- last progress: 13:32Z queued to4 + ws615
 - queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green, P2 master fix, P3 brutus-3 fix)
+reds-c172leg-to4 (* A0 REDS; 932b18515; ~60-80 min, 3 flights): next, chained right after relrules-1 (to3 superseded, not run)
+livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first), then chained
+(cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
