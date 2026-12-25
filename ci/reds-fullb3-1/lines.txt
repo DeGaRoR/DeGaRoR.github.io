@@ -22,3 +22,5 @@ LINE 11/16 start 17:02:36: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 14
 LINE 12/16 start 17:19:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
 LINE 12 exit 1 | memory kills 0 | GATE lines: 5
+LINE 13/16 start 17:53:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+LINE 13 exit 0 | memory kills 0 | GATE lines: 1
