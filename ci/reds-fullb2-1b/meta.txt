@@ -15,3 +15,4 @@ G6: 2026-12-24T22:49:48Z -> 2026-12-25T00:27:58Z exit 1: cd flyDiy && node tools
 G7: 2026-12-25T00:28:06Z -> 2026-12-25T00:34:59Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 G8: 2026-12-25T00:35:06Z -> 2026-12-25T00:57:06Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 G9: 2026-12-25T00:57:14Z -> 2026-12-25T01:36:44Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+G10: 2026-12-25T01:36:52Z -> 2026-12-25T02:21:10Z exit 0: cd flyDiy && for n in 12 17 97 123 106; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 46; a row per aeroplane in summary.txt
