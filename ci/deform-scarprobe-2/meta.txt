@@ -1,3 +1,0 @@
-start 2026-12-25T12:27:51Z HEAD fdba5af35673a8b3034f330046a038fd1c72fdc8 (want fdba5af35673a8b3034f330046a038fd1c72fdc8) nproc 4 kills 0
-run.sh rc=127 end 2026-12-25T12:27:51Z HEAD fdba5af35673a8b3034f330046a038fd1c72fdc8 kills 0
-job: deform-scarprobe-2 (* Deform); cmd from the repo root of a fresh worktree at the ref: bash ci_tools/deform-scarprobe-2/run.sh; built there, never committed
