@@ -1,3 +1,4 @@
+REDS FULL B3 2b DONE: PASS 23 / FAIL 2 (SKISARDENT; ALTIPORT, shards FAIL,FAIL,FAIL,PASS) / NO VERDICT 0 / SKIPPED 6 (SKIPPED-BROWSER PAGERIG, CARDS, LAZY, CLOUDSOFT; SKIPPED-TIMING ROCKMAP _rockmap_check.js:92-95, LOOKS _looks_check.js:86) of 31, on 4ca2120cb. Every FAIL row is below word for word. No OOM, timeout or missing-GATE gate, so no lone reruns. Not compared with master in this job.
 DONE reds-fullb3-2b on 4ca2120cb: PASS 23 / FAIL 2 / NO VERDICT 0 / SKIPPED 6 of 31; red: SKISARDENT,ALTIPORT
 CARDCORPUS PASS
 DRIVETRAFFIC PASS
