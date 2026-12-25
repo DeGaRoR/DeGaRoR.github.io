@@ -1,3 +1,4 @@
+DONE ovm-sweep-1
 ovm-sweep-1 (* World · rocks & ground): tree b fdc349a0d33621bb5a512cf23bc7c5343e8c2422 (want fdc349a0d33621bb5a512cf23bc7c5343e8c2422); 2026-12-25T21:08:30Z; nproc 4
 build rc=0 (never pushed), HEAD after build fdc349a0d33621bb5a512cf23bc7c5343e8c2422
 -- m 64: 1 line(s) set
@@ -158,3 +159,51 @@ Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scr
 
 Node.js v22.24.0
   (json views not read; see pc_51_tol6.json)
+== m tree 8c0eaed12 (its own render_premises.js) (default tolpx)  rc=1
+  first line: node:internal/modules/cjs/loader:1433
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_mtree.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_mtree.json'
+}
+
+Node.js v22.24.0
+  (json views not read; see pc_mtree.json)
+== m tree 8c0eaed12 --tolpx 6  rc=1
+  first line: node:internal/modules/cjs/loader:1433
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_mtree_tol6.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_mtree_tol6.json'
+}
+
+Node.js v22.24.0
+  (json views not read; see pc_mtree_tol6.json)
