@@ -1,4 +1,4 @@
-IN PROGRESS (22 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (23 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -218,17 +218,17 @@ PLANELISTS             PASS
 BOATLAB                PASS
 REALREFS               PASS
 REALBAND               FAIL             FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
-CARDDRAG               PENDING
+CARDDRAG               PASS
 FLOATDUP               SKIPPED-BROWSER  the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
-FADES                  PENDING
-CONTACT                PENDING
-TERRAINMATCH           PENDING
-SHADOWSKY              PENDING
-LOOKS                  PENDING
-RWYKIT                 PENDING
-RWYLIGHTS              PENDING
-LAKEBED                PENDING
-MEDIA                  PENDING
+FADES                  PASS
+CONTACT                FAIL             FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+TERRAINMATCH           FAIL             FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+SHADOWSKY              PASS
+LOOKS                  PASS
+RWYKIT                 PASS
+RWYLIGHTS              PASS
+LAKEBED                PASS
+MEDIA                  FAIL             FAIL index.html names career_core.18059350.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
 ASSETS                 PENDING
 MATLIB                 PENDING
 GEO                    PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 271, PASS: 181, FAIL: 28, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 261, PASS: 188, FAIL: 31, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -654,3 +654,29 @@ FAIL the inline child: exit null
 -- REALBAND --
   FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
   FAIL ls4 moved, its build file changed (7a39b2efe -> 93dcb6396): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
+-- CONTACT --
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+-- TERRAINMATCH --
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+-- MEDIA --
+  FAIL index.html names career_core.18059350.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
