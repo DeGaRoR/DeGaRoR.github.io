@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T10:02:14Z
+# WORKER-1 status, 2026-12-25T10:12:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws634-f  ref=1f6c0affe6d8bb907eac6e82841f7dc89c678701
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -852,6 +853,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:51Z Deform: JOB deform-grpc taken (8fa922da0; run.sh and its preload read: build, DMGWALL metal and DMGCLUSTERS as is and unsized, 2 at a time). Next in the lane, right after skitable-2's last step (strips, running now, ~10 min); a RUNNING line pushed the moment it starts.
 - 10:02Z Deform: deform-grpc RE-RUN (10:01Z): the first try at 09:58Z stopped at MY OWN HEAD check (it ran after my RUNNING commit; nothing ran; fixed). Running now; planes-c337-retry (stopped at its first build to let it go first) follows.
 - 10:02Z Pilot: skitable-2 DONE (claude/ci-results-skitable-2 fbe7f5d32; cb427b87a; paused 08:42-09:42Z for A0 REDS, step 5 re-run whole after). SKISARDENT FAIL (2), the same two: PACKED TAKE-OFF off in null m - in the direct run it CAPSIZED: on its back in HOLD at 30.6 m/s (bank -91 deg) at t 108.4, broke up (fuselage parted, 1354 yields); PACKED LANDING past the strip end into the bank (5160 yields, 34 breaks, fuselage parted). POWDER landing ok (run 66 m, 35 m left, 19.4 cm rut), POWDER take-off ok (off in 81 m, 101 m left, Vlof 22.7, to 15 m at 290 m). Cub: packed and powder landings STOPPED (sink 0.74, 3-point); take-offs never rolled by t 150 (packed LINEUP after two backtracks; powder TAXI, lineup-timeout in 60 s, replan). w13 (Bear Hilltop, an aerodrome id: no w8): cub_powder landing STOPPED at t 614.7, run 50 m, sink 1.19, td 113 m in, 181 m left, not 3-point. down8 TOTRACE pc6_packed_down8_to: in 89 s at full power it crawled 216 m at Vg up to 7.5 m/s, never lifted off (the table: none, ROLL moved). Strips goes-to unchanged from skitable-1 after: pc6 packed 10, pc6 powder 17, cub packed 17, cub powder 19 of 19; no not-going-there says in strips.log.
+- 10:12Z Planes seaplanes: ws634-a cancel seen (never set up). JOB ws634-f taken (1f6c0affe, the command as sent): it runs right after deform-grpc (running now; REDS' physics job finished 09:42Z), before planes-c337-retry; one commit on the ref with out_F.log + out_F/ (and ci/ws634-f/), the last line in the commit subject.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
