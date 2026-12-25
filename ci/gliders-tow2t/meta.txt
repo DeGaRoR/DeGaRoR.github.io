@@ -1,0 +1,4 @@
+start 2026-12-25T09:24:36Z nproc 4 kills 0 HEAD 407c795388060c44ae4fffde1e2ea44c39798c54
+build rc=0 HEAD after build 407c795388060c44ae4fffde1e2ea44c39798c54 2026-12-25T09:24:39Z
+tow rc=0 end 2026-12-25T09:30:49Z kills 0
+job: gliders-tow2t (* Game); ref 407c795388060c44ae4fffde1e2ea44c39798c54; WORKER-7 alone, no helper; from flyDiy/: node tools/build.js (not committed); node --max-old-space-size=4096 tools/_tow_check.js --shard=0/3
