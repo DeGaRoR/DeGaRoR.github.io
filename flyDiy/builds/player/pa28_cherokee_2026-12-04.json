@@ -857,7 +857,7 @@
       "cw_lidSqTop": 0.67,
       "cw_lidSqBot": 0.28,
       "cw_detail": 1,
-      "cw_lobeN": 2,
+      "cw_lobeN": 0,
       "cw_lobeAmp": 0.1,
       "cw_lobeT": 0.71,
       "cw_lobeAz": -2,
