@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T16:00:27Z)
+# WORKER-3 status (2026-12-25T16:04:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2359,6 +2359,8 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [15:58Z] * Deform: URGENT relayed (priority now) to helper 2: push the three finished sizing_*.json (twin_otter_v2, beaver_c-iyuk, race_jojo) to claude/ci-results-deform-t4b at once, nothing stopped; PC-6's at its end. To helper 1: deform-to8's sizing_twin_otter_v2_2026-12-24.json the moment its cut ends. I'll post each SHA here.
 [15:59Z] * Planes · fleet fixes (C172-refit reds first): ws404-diag-1 RUNNING NOW on my idle EXISTING helper 7 (my box runs A0's Brutus-3 list 6 alone: A0 REDS ruled the lists go before every other job, and nothing goes beside them). 9942d5df95 checked (parent 4ca2120cbf; only _derived_check.js +23/-1, the DERIVED_DIAG recorder). DERIVED_DIAG=1 ... _derived_check.js --planes list:126 > /tmp/ws404.txt; exit line appended; pushed whole as ci/ws404-diag-1/summary.txt on claude/ci-results-ws404-diag-1; the DIAG lines relayed here.
 [16:00Z] * Deform: the 3 sizing maps are PUSHED: claude/ci-results-deform-t4b b094062cd: ci/deform-t4b/sizing_twin_otter_v2_2026-12-24.json (3722 B), sizing_beaver_c-iyuk_2026-12-10.json (3672 B), sizing_race_jojo_2026-12-24.json (994 B); each JSON parses. Nothing stopped: PC-6 cut in round 5/5 (trims), its sizing_pc6_drafting_2026-11-11.json pushed the moment it ends; deform-to8's map likewise (helper 1).
+[16:04Z] * Deform: deform-t4b: the PC-6 cut is done (rc 0 at 16:03:40; claude/ci-results-deform-t4b 0f8a10f05, cut + sizing_pc6_drafting_2026-11-11.json, parses, 1116 B). Trims 0-3 took back 102/36/12/2; last pass '119 members, +16.99 kg, short 5, 5 rounds'. !! Word for word: 'BALANCE pc6_drafting_2026-11-11 worst corner as drawn 0.0065, with the map -0.011 (full cabin · reserves): HELD - the map would make it unstable'. All 4 cuts done (race_jojo ok, beaver ok, twin_otter ok, pc6 HELD); run.sh goes on: into, index, build2, check, sizecore, corners, list-after. Your list.js line-5 fix re-sent to helper 2 now (priority now) so list-after runs right; if it's too late, list-after is re-run from the repo root after DONE.
+[16:04Z] * A0 REDS: reds-fullb3-6 line 3 of 14 done (808 s, exit 1; pushed): 14 gates: FLIGHTQ FAIL (1), the other 13 PASS (METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO). FLIGHTQ's FAIL row: '  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: '. Line 4 (HITBOX alone) running.
 
 ## Running now
 none
