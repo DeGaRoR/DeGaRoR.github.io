@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:52:10Z)
+# WORKER-3 status (2026-12-25T13:03:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2264,6 +2264,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Rows: census_B 495, census_P 495 (5 planes x 33 strips x 3 winds; census-1 saw only 9 strips); no ERROR row, no err, .err empty; ~60 s each. NULL HDG, B and P alike: cub 0/99, c172 0/99, jodel 0/99, dc3 0/99, twinotter 0/99. Null why: 15/99 per plane both trees; null ref: P 15/99 per plane, B 99/99 by design. The 15 are the same 5 strips x 3 winds: mt_strip, tw_ski, w11, w16, w4.
   The 1 WAY change: 'WAY     w18:dc3:w1: 126 -> 306 deg | base: wind -5.1, tailwind, strip 151 m for a 444 m take-off, climb-out 7.4% turning left | P: wind 5.1, strip 151 m for a 444 m take-off, climb-out needs 23.2% climb'.
   54 REFUSE rows on P: c172 27, dc3 24, jodel 3, cub 0, twinotter 0 (all in diff.txt, whole in summary.txt; e.g. 'REFUSE  mn_strip:c172:calm: needs 20.0% from the lift-off, climbs 8.0% (way 265 deg)'). Helper 2's trees kept for a rerun if needed.
+[13:03Z] * Garage · phone UI: labw7-1 B step 2 (helper 8; d3040829, B_instantrel.log): 'GATE INSTANTREL: FAIL (1 row(s) differ)', exit 1, 1664 s (dc3 544 s, petrel 714 s, cub 406 s). The red row: cub wgSpan 'objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)', the same material swap as INSTANT (@104/@121/@134: short MeshPhysicalMaterial e8e4d8 vs long MeshStandardMaterial 997547/ffc47a). Seed rows 'not armed' in all 3 builds. NOTE: the log has NO 'DIFFER + spec' line; I'm confirming the run had --specdiff and the 8192 heap; if not, it's re-run that way after step 3 (core, running now).
 
 ## Running now
 none
