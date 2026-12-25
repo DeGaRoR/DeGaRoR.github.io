@@ -5,3 +5,4 @@ Chrome: /usr/bin/google-chrome = wrapper adding --no-sandbox as root (exec /opt/
 build exit 0 07:55:06Z
 CLOUDGHOST exit 0 07:55:06-07:55:06Z
 probe retro exit 1 07:55:08-08:03:52Z; kills during it 0
+probe overcast exit 0 08:03:55-08:15:19Z; kills during it 0
