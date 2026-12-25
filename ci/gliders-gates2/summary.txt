@@ -1,4 +1,4 @@
-IN PROGRESS (21 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (22 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -206,18 +206,18 @@ PATCHWORKER            PASS
 COMPSTEPS              FAIL             FAIL the inline child: exit null
 GARAGEFIRST            PASS
 STAND                  PASS
-ROLLANIM               PENDING
-ROLLSND                PENDING
-PWA                    PENDING
-WINGSMITH              PENDING
-UPDATE                 PENDING
+ROLLANIM               PASS
+ROLLSND                PASS
+PWA                    PASS
+WINGSMITH              PASS
+UPDATE                 PASS
 UILAYER                SKIPPED-BROWSER  the gate file drives a browser: const PS = fs.readFileSync(path.join(T, 'plane_shot.js'), 'utf8'), PT = src('plane_thumb.js'), PF =
 CARDS                  SKIPPED-BROWSER  the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
-PLANETHUMB             PENDING
-PLANELISTS             PENDING
-BOATLAB                PENDING
-REALREFS               PENDING
-REALBAND               PENDING
+PLANETHUMB             PASS
+PLANELISTS             PASS
+BOATLAB                PASS
+REALREFS               PASS
+REALBAND               FAIL             FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
 CARDDRAG               PENDING
 FLOATDUP               SKIPPED-BROWSER  the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
 FADES                  PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 281, PASS: 172, FAIL: 27, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 271, PASS: 181, FAIL: 28, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -651,3 +651,6 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
 FAIL the old child: exit null 
 -- COMPSTEPS --
 FAIL the inline child: exit null 
+-- REALBAND --
+  FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
+  FAIL ls4 moved, its build file changed (7a39b2efe -> 93dcb6396): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
