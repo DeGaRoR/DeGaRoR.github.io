@@ -1,1 +1,2 @@
+FAILED deform-scarprobe-2 (no DONE line from run.sh; see run.out)
 RUNNING deform-scarprobe-2: started 2026-12-25T12:27:48Z on WORKER-7 (own container, no helper); ref fdba5af35673a8b3034f330046a038fd1c72fdc8
