@@ -1,0 +1,1 @@
+RUNNING reds-fullb3-2a (WORKER-10, queued 16:21:07Z): first in line here (A0's order: Brutus-3 before everything); starts the moment fullt4-1's line 07 (since 16:04Z) ends. Worktree 4ca2120cb ready. SKIPPED-BROWSER: GLLOSS, SHEETWORKER, GARAGEBUGS (classify2 on the tree).
