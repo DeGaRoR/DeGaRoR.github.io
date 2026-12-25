@@ -57,12 +57,17 @@ const LENS = `(() => { const S = window.CAGE_UI_SCENE; if (!S) return -1; let n 
 // LENSTRAP (scratch, * Garage · phone UI 25 Dec, NOT for a ready): LENSTRAP=1 records every Mesh material set on a geometry of
 // the panel bead's size (80 verts, 360 indices) from the row's drag to its compare, with the stack - who skins the lens
 const LENSTRAP_ON = `(() => { const T = window.THREE; if (!T || T.Mesh.prototype.__lt) return 0; const L = window.__LT = [];
+  const gd = Object.getOwnPropertyDescriptor(T.Mesh.prototype, 'geometry'); Object.defineProperty(T.Mesh.prototype, 'geometry', { configurable: true, get() { return this.__ltg; }, set(g) { this.__ltg = g; try { const p = g && g.attributes && g.attributes.position, ix = g && g.index, mm = Array.isArray(this.__ltm) ? this.__ltm[0] : this.__ltm;
+    if (window.__LTon && mm && p && p.count === 80 && ix && ix.count === 360) { const u = mm.userData || {}; L.push({ t: Math.round(performance.now()), via: 'geometry', type: mm.type, col: mm.color && mm.color.getHexString(), lamp: u.lampKey || u.lampCup || '', skin: !!(mm.defines && 'AEROSKIN_SURF' in mm.defines), uuid: this.uuid ? this.uuid.slice(0, 8) : '', stack: (new Error().stack || '').split('\\n').slice(2, 9).map(x => x.trim()).join(' < ') }); } } catch (e) {} } });
   Object.defineProperty(T.Mesh.prototype, 'material', { configurable: true, get() { return this.__ltm; }, set(m) {
     try { const g = this.geometry, p = g && g.attributes && g.attributes.position, ix = g && g.index;
       if (window.__LTon && p && p.count === 80 && ix && ix.count === 360) { const mm = Array.isArray(m) ? m[0] : m, u = (mm && mm.userData) || {};
         L.push({ t: Math.round(performance.now()), type: mm && mm.type, col: mm && mm.color && mm.color.getHexString(), lamp: u.lampKey || u.lampCup || '', skin: !!(mm && mm.defines && 'AEROSKIN_SURF' in mm.defines), had: this.__ltm ? (this.__ltm.userData && this.__ltm.userData.lampKey) || this.__ltm.type : 'new', name: this.name, uuid: this.uuid.slice(0, 8), stack: (new Error().stack || '').split('\\n').slice(2, 9).map(x => x.trim()).join(' < ') }); } } catch (e) {}
     this.__ltm = m; } });
   T.Mesh.prototype.__lt = 1; return 1; })()`;
+const LT_CENSUS = `(() => { const S = window.CAGE_UI_SCENE, out = []; if (!S) return '[]'; S.traverse(o => { const g = o.isMesh && o.geometry, p = g && g.attributes && g.attributes.position, ix = g && g.index;
+  if (!(p && p.count === 80 && ix && ix.count === 360)) return; const m = Array.isArray(o.material) ? o.material[0] : o.material, u = (m && m.userData) || {}; let ch = [], q = o.parent; while (q && ch.length < 5) { ch.push(q.name || q.type); q = q.parent; }
+  out.push({ uuid: o.uuid.slice(0, 8), type: m && m.type, col: m && m.color && m.color.getHexString(), lamp: u.lampKey || u.lampCup || '', skin: !!(m && m.defines && 'AEROSKIN_SURF' in m.defines), vis: o.visible, pos: [o.position.x, o.position.y, o.position.z].map(v => +v.toFixed(3)), chain: ch.join(' < ') }); }); return JSON.stringify(out); })()`;
 const LENSTRAP = !!process.env.LENSTRAP;
 const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
   const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
@@ -95,7 +100,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       Wp.PARKED.fleet.bake = async () => null; } } } : undefined;
     // (G2228: plain INSTANT pins the fleet OFF - ?fleet=0 - since FLYDIY_FLEET is on by default (G2226): only --fleet /
     // --fleet-baked stand it; a plain run never depends on the fleet's queue or decodes)
-    const P = await openPage(Object.assign({ quiet: true, storage }, FLEETQ ? { query: 'fleet=1', hooks: fhooks } : { query: 'fleet=0' }));
+    const P = await openPage(Object.assign({ quiet: true, storage }, FLEETQ ? { query: 'fleet=1', hooks: fhooks } : Object.assign({ query: 'fleet=0' }, LENSTRAP ? { hooks: { afterScript(n, PP) { try { if (PP.win.THREE && !PP.win.__LTarmed) { PP.win.__LTarmed = 1; require('vm').runInContext(LENSTRAP_ON, PP.ctx); PP.win.__LTon = true; } } catch (e) { console.error('LENSTRAP arm', e); } } } } : {})));
     const W = P.win, D = W.document, run = c => vm.runInContext(c, P.ctx);
     await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
     await P.until(() => !!W.CAGE_UI, 60000);
@@ -248,7 +253,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const tR = Date.now();
       const el = D.getElementById('p_' + k);
       if (!el || el.type !== 'range' || el.offsetParent === null || el.disabled) { log(k.padEnd(12) + ' (no visible slider)'); continue; }
-      if (LENSTRAP) { run(LENSTRAP_ON); run('if (window.__LT) window.__LT.length = 0; window.__LTon = true'); }
+      if (LENSTRAP) { run(LENSTRAP_ON); const LB = JSON.parse(run('JSON.stringify(window.__LT || [])')); log(k.padEnd(12) + ' LTBOOT ' + LB.length + ' set(s) on bead-sized meshes before this row; skin ones:'); for (const e of LB) if (e.skin || e.lamp) log('   LB ' + JSON.stringify(e)); const CS = JSON.parse(run(LT_CENSUS)); log(k.padEnd(12) + ' LTCENSUS ' + CS.length + ' bead-sized meshes at the drag: ' + CS.filter(c => c.skin).length + ' skin, ' + CS.filter(c => c.lamp).length + ' lens'); for (const c of CS) log('   LC ' + JSON.stringify(c)); run('if (window.__LT) window.__LT.length = 0; window.__LTon = true'); }
       const lo = +el.min, hi = +el.max, x0 = +el.value, st = +el.step || 0.001, dir = (hi - x0) > (x0 - lo) ? 1 : -1;
       const d = Math.max(st, (hi - lo) * 0.012);
       const pv0 = U.preview ? U.preview.n : 0, df0 = U.preview ? U.preview.deform : 0, ps0 = U.preview ? (U.preview.pose || 0) : 0;
