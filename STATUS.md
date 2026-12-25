@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T13:29:47Z
-RUNNING: deform-dmgm2 (Deform) since 13:27Z
+2026-12-25T13:29:52Z
+RUNNING: ws629-2 (World) since 13:29Z
 QUEUE PLACES: 1 WORKER-4: deform-dmgm2 RUNNING since 13:27Z (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min) / 2 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 3 WORKER-4 then: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d, 6 gates --jobs=2 + patch census b vs m src; chained after ws629-2) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after overrun-2) / 5 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 6 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 7 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
