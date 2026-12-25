@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T17:25:15Z (UTC)
+- updated: 2026-12-25T18:04:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-8b HERE
-- last progress: 17:25Z to6 queued after 8b
-- queue: reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
+- running job: reds-fullb3-8b L06 HERE
+- last progress: 18:04Z floatkit-tpl-1 slotted between 8b L06/L07
+- queue: floatkit-tpl-1 (* Planes · seaplanes; claude/ready/floatkit-tpl-1 13e52215c; a READY = landing job): runs between 8b's L06 and L07 (8b held for it), the README way
+reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
 reds-c172leg-to6 (* A0 REDS, A0 order: FIN-KEEL; jobs 2d996593e, nk = 906746f11d (27d380e001 withdrawn, never used)): right after fullb3-8b, chained
 deform-sp (* Deform; f62377ad9, swapped from 966e94775 before start; probe.txt pushed as soon as the probe ends): after to6, chained (A0 REDS on A0's order: 8b, then to6, before Deform's slot)
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
