@@ -16,3 +16,4 @@ rr: rr_core.log CUT by WORKER-7 at 2026-12-25T13:54:19Z (memory: rr_instantrel h
 rr: rerun alone (split-and-retry once after the OOM kill); HEAD cc98cd4a20f4142d3c0afaee3be854e2f5fa470f, the same built tree
 rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T14:08:04Z [alone]
 rr: rr_instantrel.log rc=0 end 2026-12-25T14:34:30Z OOM kills during 0
+rr: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,DERIVED,UISMOKE,COMMITHYGIENE > rr_core.log  start 2026-12-25T14:34:32Z [alone]
