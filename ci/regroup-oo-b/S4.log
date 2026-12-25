@@ -1,0 +1,3 @@
+## rerun of shard 4/4 from flyDiy/ (the first launch ran from the worktree top by a fault in WORKER-6's command: Cannot find module, see S4-wrongdir.log); started 2026-12-25T11:06:40Z, beside shard 3/4
+bad --shard --shard=4/4
+## exit 2

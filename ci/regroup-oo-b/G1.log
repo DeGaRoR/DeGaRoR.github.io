@@ -1,0 +1,55 @@
+bash: line 1: 18340 Killed                  node --max-old-space-size=8192 tools/_openorder_check.js --shard=3/4 > /workspace/worker6/logs-regroup-oo-b/S3.log 2>&1
+=== OPENORDER ===
+--- shard 3/4 ---
+GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 209 s
+    107 Chinook STOL after the page's own: 26 s, 0 errors, 10 layers drawn
+    109 PA-28 Cherokee after Chinook STOL: 33 s, 0 errors, 12 layers drawn
+    111 Risen after PA-28 Cherokee: 26 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 34 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 32 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 22 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 32 s, 0 errors, 12 layers drawn
+    128 Twin Otter v2 after Baron: 46 s, 0 errors, 12 layers drawn
+    129 Beaver C-IYUK after Twin Otter v2: 31 s, 0 errors, 12 layers drawn
+    131 race Jojo after Beaver C-IYUK: 33 s, 0 errors, 12 layers drawn
+  PASS 131 race Jojo: the same after Beaver C-IYUK and after race Jojo
+  PASS 129 Beaver C-IYUK: the same after Twin Otter v2 and after race Jojo
+## exit 137
+--- shard 4/4 ---
+## rerun of shard 4/4 from flyDiy/ (the first launch ran from the worktree top by a fault in WORKER-6's command: Cannot find module, see S4-wrongdir.log); started 2026-12-25T11:06:40Z, beside shard 3/4
+bad --shard --shard=4/4
+## exit 2
+--- shard 4/4: as written it is invalid (S4.log: from flyDiy/ it prints "bad --shard --shard=4/4", exit 2, no GATE line; the first launch also ran from the wrong directory, S4-wrongdir.log) ---
+## rerun of shard 4/4 from flyDiy/ (the first launch ran from the worktree top by a fault in WORKER-6's command: Cannot find module, see S4-wrongdir.log); started 2026-12-25T11:06:40Z, beside shard 3/4
+bad --shard --shard=4/4
+## exit 2
+--- shard 2/4 (in place of 4/4: the second half of shards 0-3 is {2, 3}; beside 3/4) ---
+## shard 2/4, run beside shard 3/4 in place of the invalid --shard=4/4 (tools/_shard.js:22 takes i = 0..N-1: 3/4 is the last shard, 4/4 exits 2 'bad --shard'; the second half of shards 0-3 is {2, 3}); started 2026-12-25T11:07:23Z
+GATE OPENORDER [shard 2/4]: 40 rows
+  the page up, 217 s
+     22 twinBoomFail after the page's own: 19 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 22 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 31 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 22 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 29 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 55 s, 0 errors, 12 layers drawn
+    103 Christen Eagle after PC-6 on Wiplines: 25 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 29 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 19 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 27 s, 0 errors, 13 layers drawn
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Spitfire (WIP)
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  PASS 104 Lazair: the same after Christen Eagle and after Mini-Max
+  PASS 103 Christen Eagle: the same after PC-6 on Wiplines and after Lazair
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Christen Eagle
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after the page's own and after B-ITES
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (14 visits)
+  751 s
+GATE OPENORDER: PASS
+SHARD 2/4: 1 of 4 heavy jobs
+## exit 0

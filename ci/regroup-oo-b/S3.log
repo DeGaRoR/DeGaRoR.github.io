@@ -1,0 +1,15 @@
+GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 209 s
+    107 Chinook STOL after the page's own: 26 s, 0 errors, 10 layers drawn
+    109 PA-28 Cherokee after Chinook STOL: 33 s, 0 errors, 12 layers drawn
+    111 Risen after PA-28 Cherokee: 26 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 34 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 32 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 22 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 32 s, 0 errors, 12 layers drawn
+    128 Twin Otter v2 after Baron: 46 s, 0 errors, 12 layers drawn
+    129 Beaver C-IYUK after Twin Otter v2: 31 s, 0 errors, 12 layers drawn
+    131 race Jojo after Beaver C-IYUK: 33 s, 0 errors, 12 layers drawn
+  PASS 131 race Jojo: the same after Beaver C-IYUK and after race Jojo
+  PASS 129 Beaver C-IYUK: the same after Twin Otter v2 and after race Jojo
+## exit 137
