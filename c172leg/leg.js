@@ -26,6 +26,7 @@ if (MAP) {
 }
 const TW = TR.tourWorld(C, IN, fs), W = TW.W;
 let H = null, ring = [], n = 0;
+const RINGN = Number(process.env.LEG_RING) || 1800;   // rows kept (10 Hz): 1800 = the last 180 s of a leg
 const legs = [];
 function sample(s) {
   try {
@@ -37,7 +38,7 @@ function sample(s) {
     ring.push({ tH: r3(n / 60), ph: H && H.ap ? H.ap.phase : null, x: r3(cg[0]), y: r3(cg[1]), z: r3(cg[2]), agl: g == null ? null : r3(cg[1] - g),
       vx: r3(v[0]), vy: r3(v[1]), vz: r3(v[2]), V: r3(o.V), vs: r3(o.vs), pitchDeg: r3((o.pitch || 0) * 57.29578), rollDeg: r3((o.roll || 0) * 57.29578),
       alpha: r3(o.alpha), nz: r3(o.nz), rpm: Array.isArray(o.rpm) ? o.rpm.map(r3) : r3(o.rpm), wheels: s.wheelsOnGround ? s.wheelsOnGround() : null, ctl });
-    if (ring.length > 1800) ring.shift();
+    if (ring.length > RINGN) ring.shift();
   } catch (e) { if (!sample.err) { sample.err = String(e && e.stack || e); console.log('sample error ' + sample.err); } }
 }
 const mk0 = SH.makeSimHost;
@@ -71,6 +72,11 @@ for (const { L, trace } of legs) {
   console.log('   damage ' + JSON.stringify(L.damage) + '  landing ' + JSON.stringify(L.arr && L.arr.landing || null).slice(0, 600));
   console.log('   phases ' + JSON.stringify(L.phases).slice(0, 900));
   if (L.to !== 'tw_ski') continue;
+  const lo = trace.find(q => q.ph === 'LIFTOFF');
+  if (lo) { console.log('   the take-off off w3, LIFTOFF -6 s .. +12 s at 0.5 s: tH phase agl y V vs pitch alpha nz roll wheels ctl');
+    for (const q of trace) if (q.tH >= lo.tH - 6 && q.tH <= lo.tH + 12 && Math.round(q.tH * 10) % 5 === 0)
+      console.log('   ' + [q.tH, q.ph, q.agl, q.y, q.V, q.vs, q.pitchDeg, q.alpha, q.nz, q.rollDeg, q.wheels, JSON.stringify(q.ctl)].join(' ')); }
+  else console.log('   (the take-off is not in the trace: LEG_RING larger)');
   console.log('   the last 15 s at 0.5 s: tH phase agl V vs pitch alpha nz roll wheels ctl');
   const tEnd = trace.length ? trace[trace.length - 1].tH : 0;
   for (const q of trace) if (q.tH >= tEnd - 15 && Math.round(q.tH * 10) % 5 === 0)
