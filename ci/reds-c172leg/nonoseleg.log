@@ -1,0 +1,41 @@
+  ok   HOME > w3              689 s | dep: turned 260.4 deg (U-turn), roll 340.5 m in, lift-off 260.9 m | final 1445.6 m / 131.3 m, clear 15.4 m (ground) | td sink 1.1 m/s, 24.4 m/s, run 194 m, off -0.5 m | fuel 207.9 L
+  FAIL w3 > tw_ski            230 s | dep: turned 392.2 deg (U-turn), roll 109 m in, lift-off 355.2 m | final -, clear - | td - | fuel 206.8 L | FAULTS crash (the damage ended the flight: a fus member broke); yield (169 member(s) yielded (first: {"beam":122,"cls":"fus","t":914.8890584214099})); break (2 member(s) broke); prop-strike (the propeller struck (ground, t 914.9)); dent (the airframe dented) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF
+== nonoseleg {"label":"nonoseleg","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"map":"as the tour","card":{"v":4,"of":"d84d17a8","n":99,"kg":{"fittings":3.84,"tail":2.96,"wing":0,"fuselage":0,"total":6.81}},"hasGenSizeMapSet":true,"defMass":1076.166,"defSizing":"{\"applied\":true,\"v\":4,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"HB-HF\",\"tail\",1.03,\"elevUpD\"]],\"short\":12}","defKeel":"{\"S\":0.07669,\"dy\":0.1413,\"dx\":0.3265,\"c\":0.4009}","hostMass":1066.728,"hostSizing":"{\"stale\":true,\"of\":\"d84d17a8\",\"sig\":\"eff933\",\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81}}","hostKeel":"{\"S\":0.07669,\"dy\":0.1413,\"dx\":0.3265,\"c\":0.4009}","wallS":1459}
+== LEG HOME > w3: ok true, t 689.317, faults []
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.9,"propAt":null}  landing {"run":194,"sink":1.1,"V":24.4,"offCentre":-0.5,"pastAim":27,"k":1,"three":false,"onStrip":true,"tdIn":92,"stopLeft":257}
+   phases ["TAXI","STOP","HOLD","LINEUP","STOP","HOLD","LINEUP","STOP","HOLD","ROLL","LIFTOFF","CLIMB","ENROUTE","DOWNWIND","BASE","FINAL","FLARE","ROLLOUT","STOPPED"]
+== LEG w3 > tw_ski: ok false, t 229.6, faults [{"k":"crash","note":"the damage ended the flight: a fus member broke","t":229.6},{"k":"yield","note":"169 member(s) yielded (first: {\"beam\":122,\"cls\":\"fus\",\"t\":914.8890584214099})","t":229.6},{"k":"break","note":"2 member(s) broke","t":229.6},{"k":"prop-strike","note":"the propeller struck (ground, t 914.9)","t":229.6},{"k":"dent","note":"the airframe dented","t":229.6}]
+   damage {"yields":169,"breaks":2,"dented":true,"crashed":true,"gPeak":10.4,"propAt":{"what":"ground","t":914.9}}  landing null
+   phases ["TAXI","STOP","HOLD","ROLL","LIFTOFF"]
+   the last 15 s at 0.5 s: tH phase agl V vs pitch alpha nz roll wheels ctl
+   904.017 ROLL 1.157 21.696 0.548 3.252 0.103 0.826 -0.123 3 {"thr":1,"de":0.02,"da":0,"dr":-0.082,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   904.517 ROLL 1.149 22.216 0.797 2.802 0.085 1.019 -0.254 3 {"thr":1,"de":0.02,"da":0,"dr":-0.096,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.017 ROLL 1.142 22.723 0.923 2.875 0.081 1.054 -0.665 3 {"thr":1,"de":0.02,"da":0.003,"dr":-0.098,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.517 ROLL 1.139 23.233 0.724 2.468 0.083 0.978 -0.739 3 {"thr":1,"de":0.02,"da":0.004,"dr":-0.096,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.017 ROLL 1.154 23.721 0.947 3.1 0.086 1.008 -0.389 3 {"thr":1,"de":0.02,"da":0,"dr":-0.085,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.517 ROLL 1.146 24.202 0.918 2.797 0.082 0.992 -0.272 3 {"thr":1,"de":0.02,"da":0,"dr":-0.079,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.017 ROLL 1.143 24.709 0.763 2.464 0.083 0.989 0.187 3 {"thr":1,"de":0.02,"da":0,"dr":-0.076,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.517 ROLL 1.152 25.206 0.815 2.713 0.087 0.973 -0.025 3 {"thr":1,"de":0.02,"da":0,"dr":-0.073,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.017 ROLL 1.154 25.709 0.676 1.103 0.064 0.986 -0.222 3 {"thr":1,"de":0.02,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.517 ROLL 1.17 26.239 0.604 1.269 0.07 0.983 0.019 3 {"thr":1,"de":0.051,"da":0,"dr":-0.062,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.017 ROLL 1.177 26.745 0.635 2.351 0.088 0.973 0.412 3 {"thr":1,"de":0.218,"da":0,"dr":-0.066,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.517 ROLL 1.171 27.223 0.629 4.66 0.129 1.026 -0.361 2 {"thr":1,"de":0.209,"da":0,"dr":-0.078,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.017 ROLL 1.189 27.646 0.758 6.246 0.152 1.048 0.156 2 {"thr":1,"de":0.268,"da":0,"dr":-0.09,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.517 LIFTOFF 1.228 28.02 0.634 8.061 0.188 0.98 -0.488 0 {"thr":1,"de":0.234,"da":0.044,"dr":-0.136,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.017 LIFTOFF 1.329 28.353 0.715 7.594 0.177 0.971 0.098 0 {"thr":1,"de":0.25,"da":0.011,"dr":-0.083,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.517 LIFTOFF 1.395 28.68 0.794 7.35 0.17 0.981 0.013 0 {"thr":1,"de":0.217,"da":0.025,"dr":-0.095,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.017 LIFTOFF 1.527 29.029 0.711 6.364 0.157 0.944 0.139 0 {"thr":1,"de":0.194,"da":0.021,"dr":-0.091,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.517 LIFTOFF 1.557 29.413 0.557 5.926 0.154 0.945 0.289 0 {"thr":1,"de":0.187,"da":0.018,"dr":-0.091,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.017 LIFTOFF 1.502 29.806 0.497 5.684 0.153 0.962 0.419 0 {"thr":1,"de":0.189,"da":0.015,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.517 LIFTOFF 1.743 30.194 0.513 5.731 0.153 0.981 0.519 0 {"thr":1,"de":0.181,"da":0.013,"dr":-0.095,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.017 LIFTOFF 2.029 30.551 0.654 6.042 0.154 1.006 0.591 0 {"thr":1,"de":0.172,"da":0.011,"dr":-0.097,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.517 LIFTOFF 2.41 30.861 0.9 6.518 0.155 1.026 0.635 0 {"thr":1,"de":0.162,"da":0.01,"dr":-0.098,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   915.017 LIFTOFF 1.323 29.279 13.012 23.909 0.038 5.074 1.19 0 {"thr":1,"de":-0.159,"da":-0.063,"dr":0.059,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   915.517 LIFTOFF 6.547 26.803 13.257 36.409 0.193 1.474 0.728 0 {"thr":1,"de":-0.262,"da":-0.029,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   916.017 LIFTOFF 12.327 24.96 10.446 22.505 0.033 0.481 -0.858 0 {"thr":1,"de":0.027,"da":0.027,"dr":-0.136,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   916.517 LIFTOFF 16.965 23.633 7.397 18.375 0.072 0.514 -1.022 0 {"thr":1,"de":-0.013,"da":0.016,"dr":-0.136,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   917.017 LIFTOFF 20.217 22.822 4.633 13.735 0.105 0.56 -0.825 0 {"thr":1,"de":0.034,"da":0.011,"dr":-0.137,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   917.517 LIFTOFF 22.138 22.513 2.179 9.405 0.137 0.629 -0.485 0 {"thr":1,"de":0.074,"da":0.002,"dr":-0.14,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   918.017 LIFTOFF 22.854 22.663 0.014 5.565 0.167 0.695 -0.184 0 {"thr":1,"de":0.174,"da":-0.003,"dr":-0.145,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   918.517 LIFTOFF 22.651 23.143 -1.627 4.649 0.222 0.832 -0.058 0 {"thr":1,"de":0.24,"da":-0.001,"dr":-0.15,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+LEG nonoseleg DONE

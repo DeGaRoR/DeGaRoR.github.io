@@ -1,0 +1,22 @@
+tree t2 ff5a4dd65917dabe7637416c909072abcb68999a
+tree nk ff5a4dd65917dabe7637416c909072abcb68999a
+tree nn ff5a4dd65917dabe7637416c909072abcb68999a
+tree a0p 4df4d06d4f92e02a3cd82843a3dbc29a621a6fbe
+nokeel.patch applied:  1 file changed, 2 insertions(+)
+nonoseleg.patch applied:  1 file changed, 2 insertions(+), 24 deletions(-)
+build a0p rc 0
+build nk rc 0
+build nn rc 0
+build t2 rc 0
+batch: plain nonoseleg nokeel
+run plain rc 0
+run nonoseleg rc 0
+run nokeel rc 0
+== plain: == LEG w3 > tw_ski: ok false, t 228.517, faults [{"k":"crash","note":"the damage ended the flight: an impact of 9 g","t":228.5},{"k":"prop-strike","note":"the propeller struck (ground, t 913.7)","t":228.5}]
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":true,"gPeak":9.1,"propAt":{"what":"ground","t":913.7}}  landing null
+== nonoseleg: == LEG w3 > tw_ski: ok false, t 229.6, faults [{"k":"crash","note":"the damage ended the flight: a fus member broke","t":229.6},{"k":"yield","note":"169 member(s) yielded (first: {\"beam\":122,\"cls\":\"fus\",\"t\":914.8890584214099})","t":229.6},{"k":"break","note":"2 member(s) broke","t":229.6},{"
+   damage {"yields":169,"breaks":2,"dented":true,"crashed":true,"gPeak":10.4,"propAt":{"what":"ground","t":914.9}}  landing null
+== nokeel: == LEG w3 > tw_ski: ok true, t 588.75, faults []
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.9,"propAt":null}  landing {"run":0,"sink":-2.11,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":147}
+batch done: plain nonoseleg nokeel
+batch: cardmap a0phys
