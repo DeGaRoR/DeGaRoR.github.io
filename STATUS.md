@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 04:03Z
+# WORKER-2 status, 2026-12-25 04:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1080,6 +1080,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:54 reds-fullph-5b 6 of 11 lines (c93b4ef3d): 33 PASS / 6 FAIL / 0 NO VERDICT; line 6 the same as brutus-2's word for word (DESTTO 1 shard 'store:cub outside: took off', ARCHETYPES 3: Caravan-alike x2, Archaeopteryx-alike rejected-takeoff; TUTORFLY PASS). Third task started 03:55 (WS087, SKISEL, DERIVED, last two lines)
 - 04:03 NEW planes-fltdrop-g1 (* Planes, A0's priority: blocks the Brutus-3 publish; P cde2cda99 vs B 6eb230f69, STOL/ENGCONFIG/FLOATKIT/COMMITHYGIENE --jobs=1 in fresh worktrees; step 2 on 4 merges only if STOL is red on P, with a read-only cub diff probe) goes in at the next break of reds-fullph-5b (its README allows a short a0 job between two lines; the current task ends ~04:40 after DERIVED), then reds-fullph-5b's last lines, then labw-gates-6
 - 04:03 NEW planes-keelscan-1 (* Planes for Deform: claude/scratch-keelscan fecf84132, node tools/_keelscan.js, read first: it only prints) queued right after planes-fltdrop-g1
+- 04:06 check: reds-fullph-5b 7 of 11 lines (65d46fc91); SKISEL (line 8) running; then DERIVED; the task ends after it. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
