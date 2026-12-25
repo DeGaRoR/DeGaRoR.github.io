@@ -1,5 +1,8 @@
 RUNNING reds-torun7 (WORKER-8, from * A0 REDS, for the fin-keel decision): script claude/reds-full-jobs 5e70132fdf2b8bc52ece84ace1f0419a99740d43 c172leg/torun7.sh, run from this worker's clone: bash /workspace/wt-jobs7/c172leg/torun7.sh /workspace/wt-jobs7/c172leg /workspace/to7-out/ci/reds-torun7 (its tb tree under /tmp/c172leg7, built there, never committed); alone (wallride-u1's unsized part had finished, its gates wait)
 
 to7_rc.txt:
+  tb HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852 (want c7f0187a2332d50d4abb3b749067c5e837ca3852)
+  tb vs nk 906746f11d src: 
+  build tb rc 0
 
-row files here: 
+row files here: to7_a_tb.log to7_build_tb.log to7_rc.txt torun7_stdout.txt 
