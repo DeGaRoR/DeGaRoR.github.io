@@ -1,4 +1,4 @@
-RUNNING wallride-u1 (WORKER-8, from * Planes; A0 REDS put it after reds-rocksgr-1 and premraster-1): claude/ci-input-wallride-1 d9c28f5b248a8e78ebe86c40969e7bcd86a142f8 (HEAD checked: d9c28f5b248a8e78ebe86c40969e7bcd86a142f8); from flyDiy/: (1) bash ci_input/dmgwall_ride/job.sh /tmp/res unsized  (2) bash ci_input/dmgwall_ride/job.sh /tmp/resg gates; the tree's builds never committed; started start 2026-12-25T19:56:33Z;
+DONE-SUM wallride-u1 (WORKER-8, from * Planes; A0 REDS put it after reds-rocksgr-1 and premraster-1): claude/ci-input-wallride-1 d9c28f5b248a8e78ebe86c40969e7bcd86a142f8 (HEAD checked: d9c28f5b248a8e78ebe86c40969e7bcd86a142f8); from flyDiy/: (1) bash ci_input/dmgwall_ride/job.sh /tmp/res unsized  (2) bash ci_input/dmgwall_ride/job.sh /tmp/resg gates; the tree's builds never committed; started start 2026-12-25T19:56:33Z;
 
 (1) unsized: unsized exit 0 2026-12-25T20:04:34Z
   build exit 0
@@ -112,4 +112,18 @@ RUNNING wallride-u1 (WORKER-8, from * Planes; A0 REDS put it after reds-rocksgr-
   
   DONE-SUM members noride 24 ride 24
 
-(2) gates: not yet
+(2) gates: gates exit 0 2026-12-25T20:57:07Z
+  DMGWALL exit 1
+  GATE DMGWALL: FAIL
+  DMGWALL   FAIL   541.6 s
+  BATTERY: FAIL — never deliver red.
+  DMGSKINGPU exit 0
+  GATE DMGSKINGPU: PASS
+  DMGSKINGPU PASS    81.2 s
+  BATTERY: PASS
+  DMGSKIN exit 0
+  GATE DMGSKIN: PASS
+  DMGSKIN   PASS    77.6 s
+  BATTERY: PASS
+
+DONE-SUM wallride-u1

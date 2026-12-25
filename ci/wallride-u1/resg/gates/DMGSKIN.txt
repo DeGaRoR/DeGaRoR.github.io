@@ -1,0 +1,11 @@
+tools/flight_core.js (5367.5 KB), index.html (22076.0 KB), dev.html (156.3 KB), career_core.a60e2ca9.js (688.7 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build d4224875416d (513 named inputs), 2964 ms
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+
+──────── summary ────────
+DMGSKIN   PASS    77.6 s
+total             77.6 s
+
+BATTERY: PASS
