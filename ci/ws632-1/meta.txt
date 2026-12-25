@@ -3,3 +3,5 @@ cmd per side, in flyDiy/: node tools/build.js ; node tools/run_gates.js --only=L
 A sha a4e323487e5ce45590c94f359cafd6544e739507 HEAD a4e323487e5ce45590c94f359cafd6544e739507
 A build exit 0 2026-12-25T06:24:25Z
 A gates exit 1 start 2026-12-25T06:24:25Z end 2026-12-25T06:42:46Z
+A houseworker exit 0 start 2026-12-25T06:42:51Z end 2026-12-25T06:57:38Z
+A tracked changes (the build, never committed): 8

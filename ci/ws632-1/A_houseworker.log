@@ -1,0 +1,11 @@
+tools/flight_core.js (5349.2 KB), index.html (22082.9 KB), dev.html (156.3 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 612b5bb16646 (513 named inputs), 2625 ms
+=== HOUSEWORKER ===
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: PASS
+
+──────── summary ────────
+HOUSEWORKER PASS   884.2 s
+total            884.2 s
+
+BATTERY: PASS
