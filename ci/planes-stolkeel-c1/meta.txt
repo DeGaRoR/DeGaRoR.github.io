@@ -1,0 +1,2 @@
+job: planes-stolkeel-c1 (* Planes, A0's priority)
+W /workspace/psk_wt, git rev-parse HEAD = 62e82484c10b0e96b2f9f599303e03e24f919c45 (claude/deform-sizing-4 on origin now: 62e82484c10b0e96b2f9f599303e03e24f919c45; pinned)
