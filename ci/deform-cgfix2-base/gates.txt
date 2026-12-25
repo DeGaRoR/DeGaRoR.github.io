@@ -1,0 +1,408 @@
+[run_gates] 1/9 jobs done · running FLIGHTQ 30 s, PROCURE 30 s, SIZECORE 30 s, CERTGATES 23 s
+[run_gates] 6/9 jobs done · running FLIGHTQ 60 s, PROCURE 60 s, REALBAND 10 s
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.7, vs 0.25, att 24 / 7 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  FAIL   the user's Cub's row is what it was: 13.7 kt, full rudder holds 19.8 deg of sideslip at 74.91 km/h
+GATE FLIGHTQ: FAIL (2)
+[stderr]
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (acfbe0b5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2bce494f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (a8a031fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cee71ad2, v5): flown UNSIZED
+(exit code 1)
+=== SIZECORE ===
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: 1c22d362 / ee1e44e3
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.7 kg, 6 short, 17.8 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.68,"total":0.7}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out never waits, and kills a running sizing job
+ok   D the job starts only after 30 s of an idle garage
+ok   D out of the garage the job dies (never in a flight)
+ok   D an edit kills the running job
+ok   D the shipped index first; no job on the phone rung; SIZE_STATE
+E. THE STAMP IS THE CERTIFICATE'S DESIGN (the shipped Cub card)
+ok   E the card's v5 map is this design's and applied (1c22d362)
+ok   E the engine's sound changed: the map stays
+ok   E the engine's sound row removed: the map stays
+ok   E the cooling verdicts (ring / band, and per unit): the map stays
+ok   E a new livery (paint and finish): the map stays
+ok   E a new registration: the map stays
+ok   E the wear: the map stays
+ok   E the fuel aboard (45 -> 20 l): the map stays
+ok   E the cargo aboard (15 kg): the map stays
+ok   E a cargo bay (0.4 m long: structure): members added (404 -> 420), the map goes
+ok   E a belly pod fitted (its mounts: structure): members added (404 -> 426), the map goes
+ok   E a spar (the root spar cap x 1.5): the map goes (stale, the unsized build)
+ok   E the rating (utility): the map goes (stale, the unsized build)
+F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)
+ok   F cub_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F jodel_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F cessna172r_2026-11-08: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F dc3_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F stearman_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F tigermoth_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F archaeopteryx_2026-11-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pc6_drafting_2026-11-11: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F beaver_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_modified_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F chinook_stol_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F christen_eagle_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F garage_touring_prototype_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F lazair_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F minimax_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pa28_cherokee_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F pipistrel_starter_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F risen_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F spitfire_wip_2026-12-04: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F ls4_2026-11: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F every sized card read (20)
+ok   F no stale map on any list plane's path (0 new)
+ok   F (strict) the span (x 1.05): the stamp moves, the map goes
+ok   F (strict) the chord (x 1.05): the stamp moves, the map goes
+ok   F (strict) the struts (2 -> 1): the stamp moves, the map goes
+ok   F (strict) the engine (another type): the stamp moves, the map goes
+ok   F (strict) the fuselage material: the stamp moves, the map goes
+GATE SIZECORE: PASS
+[stderr]
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (ea8b87f3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (884a862a, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (510d6b82, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (8011c142, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (9ab124aa, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (3f8a27a5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (166bd249, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (bc0e2b14, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (7a402a5f, v5): flown UNSIZED
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS pc6_drafting_2026-11-11                  149 members, +19.71 kg, 9 short
+PASS beaver_2026-12-04                        157 members, +14.74 kg, 15 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS garage_touring_prototype_2026-12-04      94 members, +9.82 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS pipistrel_starter_2026-12-04             21 members, +0.16 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            unsized (held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec))
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+(exit code 0)
+[run_gates] 7/9 jobs done · running PROCURE 90 s, REALBAND 40 s
+[run_gates] 7/9 jobs done · running PROCURE 120 s, REALBAND 70 s
+[run_gates] 8/9 jobs done · running REALBAND 100 s
+[run_gates] 8/9 jobs done · running REALBAND 130 s
+[run_gates] 8/9 jobs done · running REALBAND 160 s
+=== REALBAND ===
+note: the DC-3 stands 5.49 m high, 0.33 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.5189 -> 41.329278
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 82.885 -> 87.885
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.7958 -> 20.7958
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL pc6 moved, its build file changed (7fec3f5d0 -> 2df384ce6): empty 1190.34 -> 1209.75; min mass 1358.74 -> 1378.15; min Vs 73.3613 -> 74.1821; min cgMAC 37.4249 -> 40.4081; min sm 12.2225 -> 9.22125; typ mass 1467.14 -> 1486.55; typ Vs 76.2565 -> 77.0443; typ TOgrass 59 -> 64; typ cgMAC 36.9667 -> 39.7384; typ sm 12.905 -> 10.1136; mtow cgMAC 35.8518 -> 37.6206; mtow sm 19.465 -> 17.5059
+  FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.015; min mass 489.626 -> 481.015; typ mass 499.626 -> 491.015
+  FAIL dc3r moved, its build file changed (14fa34d9f -> 01e9654a7): empty 7889.45 -> 7930.77; min mass 8684.49 -> 8725.81; min cgMAC 57.223 -> 58.1193; min sm 11.0479 -> 10.1489; typ mass 9419.53 -> 9460.85; typ cgMAC 56.1048 -> 56.9364; typ sm 12.3029 -> 11.4883; mtow cgMAC 60.1865 -> 60.9173; mtow sm 6.25998 -> 5.5338
+  FAIL stearman moved, its build file changed (4a5a43859 -> 16b56f3cb): empty 881.988 -> 888.244; min mass 983.308 -> 989.564; min cgMAC 26.1379 -> 27.1395; min sm 7.66782 -> 6.6944; typ mass 1024.63 -> 1030.88; typ cgMAC 26.6979 -> 27.656; typ sm 7.10158 -> 6.16887; mtow cgMAC 31.1692 -> 32.065; mtow sm 3.2519 -> 2.40568
+  FAIL ls4 moved, its build file changed (44546321a -> 8af480ac7): empty 274.567 -> 258.277; min mass 514.567 -> 498.277; min Vs 79.8626 -> 78.6123; min cgMAC 30.9307 -> 30.3683; min sm 29.2761 -> 30.0234; typ mass 524.567 -> 508.277; typ Vs 80.6349 -> 79.3972; typ cgMAC 29.1521 -> 28.5437; typ sm 31.3792 -> 32.1848; mtow cgMAC 29.1521 -> 26.8782; mtow sm 31.3792 -> 34.3978
+  FAIL archaeo moved, its build file changed (7f99fb1fc -> 54c152164): empty 81.1626 -> 82.885; min mass 160.076 -> 161.685; min Vs 39.9428 -> 40.5189; typ mass 166.163 -> 167.885; typ Vs 40.6951 -> 41.2884
+  FAIL c172v2 moved, its build file changed (9d37d4caf -> 88cccfd4c): empty 716.973 -> 723.526; min mass 841.835 -> 848.371; min cgMAC 27.7199 -> 29.2412; min sm 24.8693 -> 23.3814; typ mass 886.365 -> 892.901; typ cgMAC 28.5437 -> 29.9832; typ sm 24.1555 -> 22.7527; mtow mass 1115.13 -> 1121.69; mtow cgMAC 40.5135 -> 41.5884; mtow sm 14.4033 -> 13.3817
+  18 planes in 188 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== CGBAND ===
+BANDS
+  ok     genMarginBand and its edges are exported (0 / 5 % / 40 %)
+  ok     margin -0.176 -> red (want red)
+  ok     margin -0.0001 -> red (want red)
+  ok     margin 0 -> orange (want orange)
+  ok     margin 0.049 -> orange (want orange)
+  ok     margin 0.05 -> green (want green)
+  ok     margin 0.076 -> green (want green)
+  ok     margin 0.4 -> green (want green)
+  ok     margin 0.4001 -> orange (want orange)
+  ok     margin 0.6 -> orange (want orange)
+  ok     margin -0.1: "!" and its reasons and fix (unstable in pitch)
+  ok     margin 0.02: "!" and its reasons and fix (barely stable)
+  ok     margin 0.5: "!" and its reasons and fix (very nose-heavy)
+  ok     a green margin carries no "!" and no fix (stable)
+  ok     no margin, no band
+  ok     the red reason says how far the CG is behind (the centre of gravity is 18 % of the wing chord BEHIND the neutral poi...)
+BUILDS
+  ok     the corrected Cub: margin 17.0 % -> green
+  (birdman (1).json not in this tree: its row skipped)
+PAGE
+  ok     the indicator reads its band from genMarginBand
+  ok     both posts wear the band colour
+  ok     both labels wear the band colour
+  ok     the old red-below-5 % test is gone
+  ok     G3452: the CG readout opens on a warning sign on red and orange (the band's mark)
+  ok     the tooltip opens on a hover and on a tap
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+[stderr]
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== PLANEFICHE ===
+selftest: 62 of 62 caught
+GATE PLANEFICHE: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+[stderr]
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (403b15d4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (f741dbeb, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (72d4bd69, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cefedeb, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (f8ec1e5e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (18584914, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2267b734, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (10a743d9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (5b8436f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (29e576cd, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (94fa0e5e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (1a9afa08, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2d513bff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cae21b34, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (36709f86, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (11b3158e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (d4739b17, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (53b6bcd7, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (83a8a967, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (8a952c6e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (d9ced819, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (797e1a54, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (bd4ecfb8, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (ab2903b7, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (196763b7, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (fe42a336, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (b4d4853c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (e7cec1de, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (3e29cf7d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (72fef38b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (7d55bdbe, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (211001ef, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (9296210c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (23367d89, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (8e89e1, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (c370206, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (5b91c0da, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (3930cc01, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (27a37fa1, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (f00899bb, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (100f4412, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (1515d3b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (4356a555, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (1d66f576, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (e4449ce8, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (678e22ee, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (523712d9, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (85fc10f3, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (943de9c4, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (447eaef5, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (7bbeb669, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (e20d1cf, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (548a7b8e, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (535abdd0, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (1170bf4f, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (609260e2, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (b5039d43, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (a3a3d592, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (2b890152, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (774f3b41, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (a27cf6b2, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (6118b56b, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (f274e568, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (775cff91, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (980b069b, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (89e4e268, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (14e655bf, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (969516d2, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (9ae536d8, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (71764744, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (b9ce4f61, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (84a87ee9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (9a15672e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (4d9e74e9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (198d61c9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (b1a7e2e3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (2bb63d3a, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (997bb050, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (ec30ef9e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (6d19fec3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (c52e36cf, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (41468d8d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (aa8917a6, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1e5aa760, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (5d7cd044, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (67062b0b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a7f5228, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3f1fa99b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (8ff5cba3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (e3020686, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (f144780f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (b479aefa, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1ffcc0d0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1b5e670, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1680818e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (c35737b6, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (c4a7f791, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (24176b86, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d12d4f1, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (e0845e36, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (213b7d27, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (661e287c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (598291cf, v5): flown UNSIZED
+
+──────── summary ────────
+FLIGHTQ   FAIL    61.5 s
+SIZECORE  PASS    45.7 s
+SIZING    FAIL     7.1 s
+REALBAND  FAIL   188.1 s
+CGBAND    PASS     2.0 s
+FLOWNBAKE PASS     0.1 s
+PLANEFICHE PASS    15.3 s
+CERTGATES PASS    25.2 s
+PROCURE   PASS   132.3 s
+total            477.3 s
+wall             237.8 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.

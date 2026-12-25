@@ -1,0 +1,3 @@
+start 2026-12-25T12:30:49Z HEAD cea92540809566ca092bcf1d1431e0d07d576db7 (want cea92540809566ca092bcf1d1431e0d07d576db7) nproc 4 kills 0
+run.sh rc=1 end 2026-12-25T12:38:36Z HEAD cea92540809566ca092bcf1d1431e0d07d576db7 kills 0
+job: deform-cgfix2-base (* Deform); cmd from the repo root of a fresh worktree at the ref: bash ci_tools/deform-cgfix/run.sh base; built there, never committed

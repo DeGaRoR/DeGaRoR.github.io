@@ -1,0 +1,622 @@
+[
+ {
+  "card": "cub_2026-09-20_corrected",
+  "applied": true,
+  "sm": 17.04,
+  "worst": 2.91,
+  "worstAt": "full cabin · reserves",
+  "aft": 37.59,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 17.13,
+    "cg": 22.93
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 14.18,
+    "cg": 25.98
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 5.98,
+    "cg": 34.4
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 2.91,
+    "cg": 37.59
+   }
+  ],
+  "topo": "same members (404)"
+ },
+ {
+  "card": "jodel_2026-09-20_corrected",
+  "applied": true,
+  "sm": 5.53,
+  "worst": 3.3,
+  "worstAt": "solo · reserves",
+  "aft": 27.84,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 5.59,
+    "cg": 25.07
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 3.3,
+    "cg": 27.84
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 5.52,
+    "cg": 24.94
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 3.74,
+    "cg": 27.27
+   }
+  ],
+  "topo": "same members (502)"
+ },
+ {
+  "card": "cessna172r_2026-11-08",
+  "applied": true,
+  "sm": 20.1,
+  "worst": 14.33,
+  "worstAt": "full cabin · reserves",
+  "aft": 40.52,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 20.58,
+    "cg": 32.25
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 21.61,
+    "cg": 31.36
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 15.76,
+    "cg": 40.27
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 14.33,
+    "cg": 40.52
+   }
+  ],
+  "topo": "same members (495)"
+ },
+ {
+  "card": "dc3_2026-10",
+  "applied": true,
+  "sm": 11.75,
+  "worst": 4.7,
+  "worstAt": "full cabin · reserves",
+  "aft": 62.11,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 11.61,
+    "cg": 55.03
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 8.45,
+    "cg": 58.15
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 7.65,
+    "cg": 58.65
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 4.7,
+    "cg": 62.11
+   }
+  ],
+  "topo": "same members (621)"
+ },
+ {
+  "card": "stearman_2026-10",
+  "applied": true,
+  "sm": 2.7,
+  "worst": 1.78,
+  "worstAt": "full cabin · reserves",
+  "aft": 32.64,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 4.72,
+    "cg": 29.03
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 3.24,
+    "cg": 30.66
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 3.51,
+    "cg": 30.95
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 1.78,
+    "cg": 32.64
+   }
+  ],
+  "topo": "same members (711)"
+ },
+ {
+  "card": "tigermoth_2026-10",
+  "applied": true,
+  "sm": 3.4,
+  "worst": 0.47,
+  "worstAt": "solo · reserves",
+  "aft": 33.37,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 2.7,
+    "cg": 30.78
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 0.47,
+    "cg": 33.37
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 3.41,
+    "cg": 30.58
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 1.28,
+    "cg": 32.86
+   }
+  ],
+  "topo": "same members (685)"
+ },
+ {
+  "card": "archaeopteryx_2026-11-10",
+  "applied": true,
+  "sm": 21.6,
+  "worst": 21.32,
+  "worstAt": "solo · full fuel",
+  "aft": 49.02,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 21.32,
+    "cg": 49.02
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 21.32,
+    "cg": 49.02
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 21.32,
+    "cg": 49.02
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 21.32,
+    "cg": 49.02
+   }
+  ],
+  "topo": "same members (705)"
+ },
+ {
+  "card": "pc6_drafting_2026-11-11",
+  "applied": true,
+  "sm": 8.98,
+  "worst": 0.61,
+  "worstAt": "full cabin · reserves",
+  "aft": 50.54,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 11.29,
+    "cg": 39.07
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 10.63,
+    "cg": 40.07
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 2.6,
+    "cg": 48.25
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 0.61,
+    "cg": 50.54
+   }
+  ],
+  "topo": "same members (517)"
+ },
+ {
+  "card": "beaver_2026-12-04",
+  "applied": true,
+  "sm": 23.35,
+  "worst": 20.28,
+  "worstAt": "full cabin · reserves",
+  "aft": 38.34,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 26.58,
+    "cg": 28.52
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 24.42,
+    "cg": 30.5
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 22.14,
+    "cg": 36.7
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 20.28,
+    "cg": 38.34
+   }
+  ],
+  "topo": "same members (465)"
+ },
+ {
+  "card": "chinook_modified_2026-12-04",
+  "applied": true,
+  "sm": 7.52,
+  "worst": 2.62,
+  "worstAt": "solo · reserves",
+  "aft": 42.53,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 6.44,
+    "cg": 39.03
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 2.62,
+    "cg": 42.29
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 8.23,
+    "cg": 39.94
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 4.82,
+    "cg": 42.53
+   }
+  ],
+  "topo": "same members (422)"
+ },
+ {
+  "card": "chinook_stol_2026-12-04",
+  "applied": true,
+  "sm": 21.85,
+  "worst": 19.27,
+  "worstAt": "solo · reserves",
+  "aft": 33.6,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 22.66,
+    "cg": 29.93
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 19.27,
+    "cg": 33.56
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 25.06,
+    "cg": 30.64
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 21.03,
+    "cg": 33.6
+   }
+  ],
+  "topo": "same members (422)"
+ },
+ {
+  "card": "christen_eagle_2026-12-04",
+  "applied": true,
+  "sm": 4.71,
+  "worst": 1.44,
+  "worstAt": "solo · reserves",
+  "aft": 26.37,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 4.85,
+    "cg": 23.02
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 1.44,
+    "cg": 26.37
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 4.85,
+    "cg": 23.02
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 1.44,
+    "cg": 26.37
+   }
+  ],
+  "topo": "same members (646)"
+ },
+ {
+  "card": "garage_touring_prototype_2026-12-04",
+  "applied": true,
+  "sm": 32.44,
+  "worst": 24.53,
+  "worstAt": "full cabin · reserves",
+  "aft": 29.06,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 36.41,
+    "cg": 16.47
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 35.09,
+    "cg": 17.85
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 25.68,
+    "cg": 27.9
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 24.53,
+    "cg": 29.06
+   }
+  ],
+  "topo": "same members (470)"
+ },
+ {
+  "card": "lazair_2026-12-04",
+  "applied": true,
+  "sm": 13.23,
+  "worst": 13.44,
+  "worstAt": "solo · full fuel",
+  "aft": 41.56,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 13.44,
+    "cg": 41.56
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 13.99,
+    "cg": 41.38
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 13.44,
+    "cg": 41.56
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 13.99,
+    "cg": 41.38
+   }
+  ],
+  "topo": "same members (456)"
+ },
+ {
+  "card": "minimax_2026-12-04",
+  "applied": true,
+  "sm": 12.96,
+  "worst": 10.39,
+  "worstAt": "solo · reserves",
+  "aft": 30.46,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 12.96,
+    "cg": 28.36
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 10.39,
+    "cg": 30.46
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 12.96,
+    "cg": 28.36
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 10.39,
+    "cg": 30.46
+   }
+  ],
+  "topo": "same members (371)"
+ },
+ {
+  "card": "pa28_cherokee_2026-12-04",
+  "applied": true,
+  "sm": 16.18,
+  "worst": 7.11,
+  "worstAt": "full cabin · reserves",
+  "aft": 49.13,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 16.64,
+    "cg": 39.39
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 14.5,
+    "cg": 41.84
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 9.9,
+    "cg": 46.97
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 7.11,
+    "cg": 49.13
+   }
+  ],
+  "topo": "same members (502)"
+ },
+ {
+  "card": "pipistrel_starter_2026-12-04",
+  "applied": true,
+  "sm": -0.58,
+  "worst": -0.5,
+  "worstAt": "solo · full fuel",
+  "aft": 44.6,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": -0.5,
+    "cg": 44.6
+   },
+   {
+    "label": "solo · reserves",
+    "sm": -0.5,
+    "cg": 44.6
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 0.88,
+    "cg": 43.81
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 0.88,
+    "cg": 43.81
+   }
+  ],
+  "topo": "same members (495)"
+ },
+ {
+  "card": "risen_2026-12-04",
+  "applied": true,
+  "sm": 24.09,
+  "worst": 12.49,
+  "worstAt": "solo · reserves",
+  "aft": 47.75,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 24,
+    "cg": 30.17
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 12.49,
+    "cg": 37.69
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 32.89,
+    "cg": 40.5
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 16.66,
+    "cg": 47.75
+   }
+  ],
+  "topo": "same members (345)"
+ },
+ {
+  "card": "spitfire_wip_2026-12-04",
+  "applied": true,
+  "sm": 8.52,
+  "worst": 9.5,
+  "worstAt": "solo · reserves",
+  "aft": 29.11,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 9.54,
+    "cg": 28.82
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 9.5,
+    "cg": 29.11
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 9.54,
+    "cg": 28.82
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 9.5,
+    "cg": 29.11
+   }
+  ],
+  "topo": "same members (490)"
+ },
+ {
+  "card": "ls4_2026-11",
+  "applied": true,
+  "sm": 32.18,
+  "worst": 32.67,
+  "worstAt": "solo · full fuel",
+  "aft": 28.07,
+  "corners": [
+   {
+    "label": "solo · full fuel",
+    "sm": 32.67,
+    "cg": 28.07
+   },
+   {
+    "label": "solo · reserves",
+    "sm": 32.67,
+    "cg": 28.07
+   },
+   {
+    "label": "full cabin · full fuel",
+    "sm": 32.67,
+    "cg": 28.07
+   },
+   {
+    "label": "full cabin · reserves",
+    "sm": 32.67,
+    "cg": 28.07
+   }
+  ],
+  "topo": "same members (500)"
+ }
+]

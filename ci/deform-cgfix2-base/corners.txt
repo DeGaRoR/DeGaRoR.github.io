@@ -1,0 +1,101 @@
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (acfbe0b5, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (2bce494f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (a8a031fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cee71ad2, v5): flown UNSIZED
+cub_2026-09-20_corrected               applied true | sm 17.04 | worst 2.91 (full cabin · reserves) | aft 37.59 % MAC | solo · full fuel 17.13, solo · reserves 14.18, full cabin · full fuel 5.98, full cabin · reserves 2.91 | same members (404)
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (6bdeb51a, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (d71d6e04, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (39e6c170, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (3486409f, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (342a83db, v5): flown UNSIZED
+jodel_2026-09-20_corrected             applied true | sm 5.53 | worst 3.3 (solo · reserves) | aft 27.84 % MAC | solo · full fuel 5.59, solo · reserves 3.3, full cabin · full fuel 5.52, full cabin · reserves 3.74 | same members (502)
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+cessna172r_2026-11-08                  applied true | sm 20.1 | worst 14.33 (full cabin · reserves) | aft 40.52 % MAC | solo · full fuel 20.58, solo · reserves 21.61, full cabin · full fuel 15.76, full cabin · reserves 14.33 | same members (495)
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (27aff68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2aa99b68, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (94ebefae, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2c51526a, v5): flown UNSIZED
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (2a238788, v5): flown UNSIZED
+dc3_2026-10                            applied true | sm 11.75 | worst 4.7 (full cabin · reserves) | aft 62.11 % MAC | solo · full fuel 11.61, solo · reserves 8.45, full cabin · full fuel 7.65, full cabin · reserves 4.7 | same members (621)
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dc58a7c, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (3bd15dec, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (e38354b0, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1dbdc9fd, v5): flown UNSIZED
+SIZING STALE: the card's map (of d3fce94, v5) is not this build (1892ff91, v5): flown UNSIZED
+stearman_2026-10                       applied true | sm 2.7 | worst 1.78 (full cabin · reserves) | aft 32.64 % MAC | solo · full fuel 4.72, solo · reserves 3.24, full cabin · full fuel 3.51, full cabin · reserves 1.78 | same members (711)
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (4126c070, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (b76dd90a, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7a3bfdd4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (7d2cfa2f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1204ecb5, v5) is not this build (85644a71, v5): flown UNSIZED
+tigermoth_2026-10                      applied true | sm 3.4 | worst 0.47 (solo · reserves) | aft 33.37 % MAC | solo · full fuel 2.7, solo · reserves 0.47, full cabin · full fuel 3.41, full cabin · reserves 1.28 | same members (685)
+SIZING STALE: the card's map (of 65b2b917, v5) is not this build (ef0cd91d, v5): flown UNSIZED
+archaeopteryx_2026-11-10               applied true | sm 21.6 | worst 21.32 (solo · full fuel) | aft 49.02 % MAC | solo · full fuel 21.32, solo · reserves 21.32, full cabin · full fuel 21.32, full cabin · reserves 21.32 | same members (705)
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED
+SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED
+pc6_drafting_2026-11-11                applied true | sm 8.98 | worst 0.61 (full cabin · reserves) | aft 50.54 % MAC | solo · full fuel 11.29, solo · reserves 10.63, full cabin · full fuel 2.6, full cabin · reserves 0.61 | same members (517)
+SIZING STALE: the card's map (of 46085261, v5) is not this build (48200828, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (2cc8b8e0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (465658, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (afdfa74b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 46085261, v5) is not this build (6a6a8273, v5): flown UNSIZED
+beaver_2026-12-04                      applied true | sm 23.35 | worst 20.28 (full cabin · reserves) | aft 38.34 % MAC | solo · full fuel 26.58, solo · reserves 24.42, full cabin · full fuel 22.14, full cabin · reserves 20.28 | same members (465)
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (f18f47fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (5461eee9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (c74a589d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (ff3bdfda, v5): flown UNSIZED
+SIZING STALE: the card's map (of 9f09f583, v5) is not this build (2f6bff2a, v5): flown UNSIZED
+chinook_modified_2026-12-04            applied true | sm 7.52 | worst 2.62 (solo · reserves) | aft 42.53 % MAC | solo · full fuel 6.44, solo · reserves 2.62, full cabin · full fuel 8.23, full cabin · reserves 4.82 | same members (422)
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (cba99cc2, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (64f35bae, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (e0250232, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (8a1d69ff, v5): flown UNSIZED
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (42eb7373, v5): flown UNSIZED
+chinook_stol_2026-12-04                applied true | sm 21.85 | worst 19.27 (solo · reserves) | aft 33.6 % MAC | solo · full fuel 22.66, solo · reserves 19.27, full cabin · full fuel 25.06, full cabin · reserves 21.03 | same members (422)
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (3cad3cdc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ab9c18fe, v5): flown UNSIZED
+SIZING STALE: the card's map (of 67cdc415, v5) is not this build (ae092ae, v5): flown UNSIZED
+christen_eagle_2026-12-04              applied true | sm 4.71 | worst 1.44 (solo · reserves) | aft 26.37 % MAC | solo · full fuel 4.85, solo · reserves 1.44, full cabin · full fuel 4.85, full cabin · reserves 1.44 | same members (646)
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (fcecbe67, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (88bc6c83, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (ac84ec2d, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (31a5c1b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of a5ca5c0c, v5) is not this build (614ba572, v5): flown UNSIZED
+garage_touring_prototype_2026-12-04    applied true | sm 32.44 | worst 24.53 (full cabin · reserves) | aft 29.06 % MAC | solo · full fuel 36.41, solo · reserves 35.09, full cabin · full fuel 25.68, full cabin · reserves 24.53 | same members (470)
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (7305950c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (aaf83a16, v5): flown UNSIZED
+SIZING STALE: the card's map (of 52e8564a, v5) is not this build (cfe9a8a4, v5): flown UNSIZED
+lazair_2026-12-04                      applied true | sm 13.23 | worst 13.44 (solo · full fuel) | aft 41.56 % MAC | solo · full fuel 13.44, solo · reserves 13.99, full cabin · full fuel 13.44, full cabin · reserves 13.99 | same members (456)
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (dae362fc, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (d9c0ba0e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 2ad447d4, v5) is not this build (4922ba4c, v5): flown UNSIZED
+minimax_2026-12-04                     applied true | sm 12.96 | worst 10.39 (solo · reserves) | aft 30.46 % MAC | solo · full fuel 12.96, solo · reserves 10.39, full cabin · full fuel 12.96, full cabin · reserves 10.39 | same members (371)
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (13ce01a4, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (59f4c718, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (6fa3fc0, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (fe01bbb, v5): flown UNSIZED
+SIZING STALE: the card's map (of c5509a7d, v5) is not this build (bc3f2ab, v5): flown UNSIZED
+pa28_cherokee_2026-12-04               applied true | sm 16.18 | worst 7.11 (full cabin · reserves) | aft 49.13 % MAC | solo · full fuel 16.64, solo · reserves 14.5, full cabin · full fuel 9.9, full cabin · reserves 7.11 | same members (502)
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (8f64db9d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 14fc1e8b, v5) is not this build (31ccbf06, v5): flown UNSIZED
+pipistrel_starter_2026-12-04           applied true | sm -0.58 | worst -0.5 (solo · full fuel) | aft 44.6 % MAC | solo · full fuel -0.5, solo · reserves -0.5, full cabin · full fuel 0.88, full cabin · reserves 0.88 | same members (495)
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (777d9aa8, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (214f8dae, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (a8f768ea, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (489bffdf, v5): flown UNSIZED
+SIZING STALE: the card's map (of b24bddb4, v5) is not this build (485fe8af, v5): flown UNSIZED
+risen_2026-12-04                       applied true | sm 24.09 | worst 12.49 (solo · reserves) | aft 47.75 % MAC | solo · full fuel 24, solo · reserves 12.49, full cabin · full fuel 32.89, full cabin · reserves 16.66 | same members (345)
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (5c788bc8, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (f83b2ffc, v5): flown UNSIZED
+SIZING STALE: the card's map (of e27bf9f7, v5) is not this build (3c07207c, v5): flown UNSIZED
+spitfire_wip_2026-12-04                applied true | sm 8.52 | worst 9.5 (solo · reserves) | aft 29.11 % MAC | solo · full fuel 9.54, solo · reserves 9.5, full cabin · full fuel 9.54, full cabin · reserves 9.5 | same members (490)
+SIZING STALE: the card's map (of 9c4dc6b2, v5) is not this build (3470ff5e, v5): flown UNSIZED
+ls4_2026-11                            applied true | sm 32.18 | worst 32.67 (solo · full fuel) | aft 28.07 % MAC | solo · full fuel 32.67, solo · reserves 32.67, full cabin · full fuel 32.67, full cabin · reserves 32.67 | same members (500)
