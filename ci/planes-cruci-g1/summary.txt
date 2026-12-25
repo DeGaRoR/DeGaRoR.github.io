@@ -58,4 +58,5 @@ VERDICT, P vs B:
     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
   B was not asked for ARCHETYPES, so whether these 3 are P-only is not known.
 - CARDS = SKIPPED-BROWSER. No kill, no missing GATE line, no cut.
+- ARCHETYPES shard 2: same 3 rows red on master 88761dc5a (claude/ci-results-reds-fulltip-5) - not P-only (WORKER-9, 02:19Z).
 DONE planes-cruci-g1
