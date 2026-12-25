@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T17:37:09Z)
+# WORKER-3 status (2026-12-25T17:45:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2392,6 +2392,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
   DONE-SUM
 (So the DC-3 on EDO stops lifting off at the cabin merge 6f3555491: +71.5 kg, CG 4.628 -> 4.7048 (+0.077) and 0.0406 -> 0.0527, reserve 2.032 -> 2.02; Brutus-3's tip is the same as 6f3555491.) Helpers 1 idle.
 [17:37Z] * A0 REDS: reds-towz-1 leg 1 DONE and pushed (claude/ci-results-reds-towz-1 31f469dff4): 3688644b084513c3ddfe6fc1fedff62f36f48a3c (world/trailer-zones), HEAD ok, build 0, run_gates exit 1, 813 s. Its 3 shards: 'GATE TOW: FAIL', 'GATE TOW: PASS', 'GATE TOW: PASS'. FAIL rows word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left' / 'FAIL PERF     the glider's frame 3.548 ms without the line, 6.383 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)'. (run_gates prints the shards' GATE lines only when all are done, so the per-shard push came at the leg's end.) Leg 2, the base 4ca2120cbf, running now (~14 min): due ~17:52Z, well before 19:30Z.
+[17:45Z] * Game: cardtrip-t1c DONE (helper 2; claude/ci-results-cardtrip-t1c 303f37c9b: summary.txt, cardtrip.log, cardtrip.json 364 KB, build.log; HEAD after the build de44a39f238c8c77fea50b2ac69df87ba63888e6 checked; exit 0, 2309 s, 17:06-17:44Z). 'SUMMARY: 107 files, 1 errors; at v10: 84 files, 76 with a silent first-load move; second trip not identical on 0'. ERR lines: 1: 'ERR  builds/cessna172r_floats_2026-11-08.json: ENOENT: no such file or directory, open '.../flyDiy/builds/cessna172r_floats_2026-11-08.json'' (listed but missing in this tree). The 'SILENT moves on files at v10, by path' block word for word in summary.txt (40 paths); its top: 36 tail.vTaper; 32 each for the cage.dum* family (On, Size, Elbows, Knees, Recline, Markers, Fist, Idle, HandGrip), cage.pilotWho / copWho / paxSize and tail.vChord; 26 tail.Sv; 24 controls.rudder.chord; 23 tail.vX; 22 tail.stabH; down to 12 for the cage ring / lean / taper fields. Helper 2 free (ready for your physics-table job).
 
 ## Running now
 none
