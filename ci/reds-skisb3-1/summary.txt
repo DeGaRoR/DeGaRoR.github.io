@@ -17,3 +17,4 @@ RUNNING reds-skisb3-1 (WORKER-3 box, own worktree, one lane): GATE SKIS per ref,
 17:01:30 start; refs resolved after a fetch of claude/a0-brutus-3 + master; tree /workspace/wt-planes-ws332-r1-b3
 out: claude/ci-results-reds-skisb3-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 17:04:39 ref 1 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD ok build 0 run_gates exit 0 152 s
+17:07:29 ref 7 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD ok build 0 run_gates exit 1 163 s
