@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T08:55:17Z (UTC)
+- updated: 2026-12-25T08:57:56Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: gliders-sz2 HERE; livery-diffs-6 HERE beside it (small)
-- last progress: 08:55Z livery-diffs-6 started
-- queue: 
+- running job: gliders-sz2 HERE
+- last progress: 08:57Z livery-diffs-6 DONE
+- queue: gliders-sz2 (* Game; physics-trial-2 ff5a4dd65; 2 scans + 6 launches + WINGFLEX ls4): RUNNING HERE since 08:36Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -97,6 +97,7 @@
 - gliders-wf1 (* Game; WINGFLEX ls4 x5; HERE 06:50Z-06:55Z): PASS 88761dc5a/ba48bc7c0/44f6632a3, FAIL (1) 4117ae1b5/f1b796d93 (1 g-park 6.00 -> 6.39 %); out claude/ci-results-gliders-wf1
 - engown-aft-on400 (* Livery; c3a50c7d3 test merge; HERE 07:27Z-07:41Z): ENGUNITS PASS, HEATNET PASS; check 5: 51 of 53 (#124 Dart 40 by its WS-518 rule); out claude/ci-results-engown-aft-on400
 - gliders-rb1 (* Game; REALBAND write archaeo;ls4 on 44f6632a3; HERE 08:14Z-08:22Z): GATE REALBAND: PASS after; only archaeo + ls4 rows + 1 history entry changed; out claude/ci-results-gliders-rb1
+- livery-diffs-6 (* Livery; from WORKER-2; livery-jobs eaa33dfc0; HERE 08:55Z-08:57Z beside sz2): DONE; the moved input = wing.xLE 0.49355->0.49657 (hX/vX follow; Sh, hChord, lh 1 ulp) -> stSpan/stChord/elevChord 1 ulp; out claude/ci-results-livery-diffs-6
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
