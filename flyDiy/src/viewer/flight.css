@@ -1194,6 +1194,10 @@ body.fl2:not(.fl2Ap) #ui #apWhy { display:none; }
 body.fl2:not(.fl2Ap) #ui #rail.awNew::after { content:''; flex:none; width:7px; height:7px; margin-left:7px; border-radius:50%; background:var(--ed-warn); }
 #ui #fl2Rate { flex:none; margin-left:auto; padding:4px 9px; }
 #ui #fl2Rate[hidden], body:not(.fl2) #ui #fl2Rate { display:none; }
+/* SLOW-NOTE (25 Dec): "the game at N % speed" beside the clock pill, only while the physics runs behind the wall (app.js bSlow) */
+#ui #fl2Slow { flex:none; margin-left:auto; padding:4px 9px; color:var(--ed-warn); pointer-events:none; white-space:nowrap; }
+#ui #fl2Slow:not([hidden]) + #fl2Rate { margin-left:6px; }
+#ui #fl2Slow[hidden], body:not(.fl2) #ui #fl2Slow { display:none; }
 body.fl2 #flBar { order:1; display:flex; align-items:stretch; gap:6px; width:540px; box-sizing:border-box; padding:5px; }
 body.fl2 #flBar .verb { flex:none; padding:9px 13px; }
 body.fl2 #flBar .verb[hidden] { display:none; }

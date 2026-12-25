@@ -23657,6 +23657,13 @@
     const bRate = mk('button', 'fl2Rate', 'pill', '1×', 'The test flight’s clock: 1x / 2x');
     bRate.onclick = () => simRateSet(simRate === 2 ? 1 : 2);
     $('rail').insertBefore(bRate, $('pfdFold'));
+    // SLOW-NOTE (Perf Lead 25 Dec, A0; WS-475): THE GAME SLOWER THAN THE WALL, SAID IN FLIGHT - the physics cannot keep real time (a heavy
+    // aeroplane's step over the frame's budget while the world streams: the DC-3 on the HP flew at ~65 %), and the frame line of the
+    // graphics menu said so only with the menu open. The same words and the same threshold (GFX.speedText: under 97 %), on the phase
+    // line beside the clock pill, only while it lasts; never on a rig (its legacy pacer has no real-time reading).
+    const bSlow = mk('span', 'fl2Slow', 'pill', '', 'The physics cannot keep real time on this machine: the flight runs slower than the clock');
+    bSlow.hidden = true;
+    $('rail').insertBefore(bSlow, bRate);
     // the corner: $ and the eye beside the pause pill (gmLayout places the three)
     const bMap = mk('button', 'flMapB', 'flCornB', '$', 'The map and the contracts (Tab)');
     const bEye = mk('button', 'flEyeB', 'flCornB', '', 'The view: behind / inside (V)');
@@ -23826,6 +23833,8 @@
       if (bCond.firstChild.textContent !== cw) bCond.firstChild.textContent = cw;
       fit();
       bRate.hidden = !testFlight; const rw = simRate + '×'; if (bRate.textContent !== rw) bRate.textContent = rw; bRate.disabled = floatsOn();
+      { let sw = ''; try { const st = PACE.state(); if (!st.legacy && running && window.GFX && GFX.speedText) sw = GFX.speedText(st.dilation); } catch (e) {}   // SLOW-NOTE
+        bSlow.hidden = !sw; if (sw && bSlow.textContent !== sw) bSlow.textContent = sw; }
     };
     setInterval(() => { try { if (!inGarage) tick(); } catch (e) {} }, 500);
     window.addEventListener('resize', () => { try { fit(); } catch (e) {} });

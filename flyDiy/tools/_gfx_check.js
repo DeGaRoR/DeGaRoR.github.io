@@ -1211,6 +1211,19 @@ const modes = async () => {
     && ['laptop', 'potato', 'retro', 'current', 'ultra'].every(p => kh.GFX.PRESETS[p].aa !== 'auto'),
     "AA-AUTO: the line is 2560 x 1440 drawing-buffer pixels (aa_resolve's canvasPx), the menu's help says it, and only gamer is auto"); }
 
+// SLOW-NOTE (Perf Lead 25 Dec, A0; WS-475): the game slower than the wall is said in flight with the frame line's own words and threshold -
+// GFX.speedText: silent at 97 % or more and with no reading, "the game at N % speed" under it; the frame line and the flight's pill
+// (app.js fl2Slow, hidden on a rig / when the flight does not run) both read it, nothing else writes those words
+{ const w = boot({}), T = w.GFX.speedText;
+  const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8'), gs = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+  const said = [0.65, 0.8, 0.969].map(T), quiet = [1, 0.97, 1.2, null, undefined, NaN].map(T);
+  ok(typeof T === 'function' && said[0] === 'the game at 65 % speed' && said[1] === 'the game at 80 % speed' && said[2] === 'the game at 97 % speed'
+    && quiet.every(s => s === '')
+    && /\+ \(speedText\(st\.dilation\) \? ' · ' \+ speedText\(st\.dilation\) : ''\)/.test(gs) && (gs.match(/the game at '/g) || []).length === 1
+    && /const bSlow = mk\('span', 'fl2Slow', 'pill'/.test(app) && /if \(!st\.legacy && running && window\.GFX && GFX\.speedText\) sw = GFX\.speedText\(st\.dilation\);/.test(app)
+    && /bSlow\.hidden = !sw;/.test(app) && !/the game at '/.test(app),
+    `SLOW-NOTE: said under 97 % (${said.join(' | ')}), silent at 97 % / 100 % / no reading; the frame line and the flight pill read GFX.speedText, never on a rig`); }
+
 modes().catch(e => { console.log('  FAIL the mode menu threw: ' + (e && e.stack || e)); fails++; }).then(() => {
   console.log(fails ? 'GATE GFX: FAIL' : 'GATE GFX: PASS');
   process.exit(fails ? 1 : 0);

@@ -1045,6 +1045,10 @@
     if (hosts > 0) rafId = W.requestAnimationFrame(tick);
     else { rafId = 0; last = 0; }
   };
+  // SLOW-NOTE (Perf Lead 25 Dec, A0; WS-475): THE GAME SLOWER THAN THE WALL, in words - one reading, one threshold, for the frame line
+  // below and the flight's own pill (app.js fl2Slow): '' at 97 % or more (or no reading), else "the game at N % speed". The reading is
+  // the physics' (FLYDIY_PACE.state().dilation: the worker's sim seconds over the wall's, the last second).
+  const speedText = dil => (dil != null && dil === dil && dil < 0.97 ? 'the game at ' + Math.max(0, Math.round(100 * dil)) + ' % speed' : '');
   const frameText = () => {
     // G586: the RENDERED frames when the frame clock caps them (the menu's own refresh count would read 60 at a 30 cap)
     const PC = W.FLYDIY_PACE, rec = PC && PC.recent ? PC.recent() : null;
@@ -1056,7 +1060,7 @@
     if (PC && PC.state) { const st = PC.state(); if (!st.legacy) pace = ' · ' + (st.mode === 'auto' ? 'auto, holding ' + st.cap : st.mode === 'off' ? 'uncapped' : 'capped at ' + st.cap) + (st.cap ? ' fps' : '')
       + (st.steady && st.steady.cap ? ' · held to a steady 20 (the 30 missed - a fallback; tries 30 again in ' + st.steady.holdUpS + ' s)' : '')   // STEADY-20: said, never hidden
       // G612: the step-debt guard - the game's time slower than the wall's (the solver cannot keep up)
-      + (st.dilation != null && st.dilation < 0.97 ? ' · the game at ' + Math.round(100 * st.dilation) + ' % speed' : ''); }
+      + (speedText(st.dilation) ? ' · ' + speedText(st.dilation) : ''); }
     // G620: A FREEZE IS KEPT, and said: the history holds every interval (it dropped any of 250 ms or more, so a
     // real freeze never showed here), the worst of them is the max, and the stalls since the page loaded are counted
     const fz = PC && PC.freezes ? PC.freezes() : null;
@@ -1614,7 +1618,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     pavfast: () => ({ on: BOOT_PAVFAST, of: Object.assign({}, PAVFAST_OF) }),   // PAV-FAST: this load's (pavement.js fast())   // PAVE-MIN: this load's rung (pavement.js detail())
     mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
-    set, apply, mount, mountWorld, presetOf, frameText,
+    set, apply, mount, mountWorld, presetOf, frameText, speedText,   // SLOW-NOTE: speedText(dil) - the frame line's words, the flight pill's too
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply
     hw: HW,   // G1995: the runtime step-down (hw.state(), hw.decide(), hw.reveal(), hw.measure())
     setExposure, setEye, eye: () => eyeK, exposureBase: () => expBase,
