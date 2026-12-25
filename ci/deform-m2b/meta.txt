@@ -5,3 +5,4 @@ origin/master (fetched when the job started; used only if run.sh names it): 0045
 start 2026-12-25T19:28:36Z; end 2026-12-25T20:24:04Z; run.sh exit 0
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
+NOTE (WORKER-5): the PC-6 sheet lines (4b-2b and before) are errors from the job's own script, not results: run.sh writes /tmp/pc6m.js and runs it with 'node /tmp/pc6m.js'; its require('./tools/flight_core.js') resolves next to the file (/tmp/tools/...), not in flyDiy/, so both lines throw 'Cannot find module'. Run as sent; GATE SIZING and GATE SIZECORE above are their own lines.
