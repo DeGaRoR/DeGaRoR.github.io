@@ -3559,7 +3559,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // held to the radius the tiles have reached). Off when the eye is within reach of the ring's rim
     // (the outer ring's surface is another) - INNER - R - band from the origin.
     yield 'fine ring';
-    const FINE = { on: !!islandGroundHook, R: 700, band: 120, T: 160, step: 5, tiles: new Map(), mat: null, budget: 6, off: (typeof location !== 'undefined' && /[?&]fine=0/.test(location.search)) };   // ?fine=0: the ring alone (the A/B)
+    const FINE = { on: !!islandGroundHook, R: 700, band: 120, T: 160, step: 5, tiles: new Map(), mat: null, budget: 6, off: (typeof location !== 'undefined' && /[?&]fine=0/.test(location.search)), dedup: !(typeof location !== 'undefined' && /[?&]finedup=0/.test(location.search)) };   // ?fine=0: the ring alone (the A/B)
     if (FINE.on) {
       FINE.mat = new THREE.MeshStandardMaterial({ userData: { progOwner: 'terrain / island ground / fine ring' }, map: tex, roughness: 1, metalness: 0 });
       FINE.mat.onBeforeCompile = sh => { islandGroundHookFine(sh); sh.uniforms.uTier = TIER_U.fine; }; islandKeyed(FINE.mat, 'island-fine');   // (G2115: the tier's sink, its own)
@@ -3592,12 +3592,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       FINE.build = (tx, tz) => {
         const T = FINE.T, st = FINE.step, n = T / st + 1, x0 = tx * T, z0 = tz * T;
         const pos = new Float32Array(n * n * 3), nor = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), ac = new Float32Array(n * n), acn = new Float32Array(n * n * 3);
+        // WS-641 (A0 25 Dec, the HP's WS-635 profiles: FINE.update 9-10 s, H 8.4 of it): a vertex's normal asks H at +-2.5 m,
+        // and the vertex beside it asks the same point (x + 2.5 = (x + 5) - 2.5; every coordinate a multiple of 2.5 on the
+        // tile's integer grid, exact in a double): each point is asked ONCE - (n + 1) x n points between the vertices along x,
+        // n x (n + 1) along z, n x n the vertices - 3 333 calls a tile for 5 445, the same arguments, the same answers.
+        // ?finedup=0: every vertex asks its five, as before.
+        let HX = null, HZ = null;
+        if (FINE.dedup) { HX = new Float64Array((n + 1) * n); HZ = new Float64Array(n * (n + 1));
+          for (let j = 0; j < n; j++) for (let i = 0; i <= n; i++) HX[j * (n + 1) + i] = H((x0 + i * st) - 2.5, z0 + j * st);
+          for (let j = 0; j <= n; j++) for (let i = 0; i < n; i++) HZ[j * n + i] = H(x0 + i * st, (z0 + j * st) - 2.5); }
         for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k++) {
           const x = x0 + i * st, z = z0 + j * st;
           const c = coarseAt(x, z); ac[k] = c[0]; acn[k * 3] = c[1]; acn[k * 3 + 1] = c[2]; acn[k * 3 + 2] = c[3];
           pos[k * 3] = x; pos[k * 3 + 1] = H(x, z); pos[k * 3 + 2] = z;
           // the normal from the surface itself at +-2.5 m (not from this tile's triangles: a tile edge would shade differently from its neighbour)
-          const nx = (H(x - 2.5, z) - H(x + 2.5, z)) / 5, nz = (H(x, z - 2.5) - H(x, z + 2.5)) / 5, l = Math.hypot(nx, 1, nz);
+          const nx = HX ? (HX[j * (n + 1) + i] - HX[j * (n + 1) + i + 1]) / 5 : (H(x - 2.5, z) - H(x + 2.5, z)) / 5,
+                nz = HZ ? (HZ[j * n + i] - HZ[(j + 1) * n + i]) / 5 : (H(x, z - 2.5) - H(x, z + 2.5)) / 5, l = Math.hypot(nx, 1, nz);
           nor[k * 3] = nx / l; nor[k * 3 + 1] = 1 / l; nor[k * 3 + 2] = nz / l;
           const t = islandUV ? islandUV(x, z) : [(x + INNER) / (2 * INNER), 1 - (z + INNER) / (2 * INNER)]; uv[k * 2] = t[0]; uv[k * 2 + 1] = t[1];
         }
