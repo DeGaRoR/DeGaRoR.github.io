@@ -1,12 +1,12 @@
 reds-fullph-2b (WORKER-8): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built by line 1, never committed), list fullph/reds-fullph-2b.txt @ 28680d132 (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 4 of 13; updated 2026-12-25T02:49Z)
+STATUS: RUNNING (lines done: 5 of 13; updated 2026-12-25T03:08Z)
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES (plane_shot.js / page_rig.js / own Chrome).
 
 line 1: exit 0 | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
 line 4: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,INPUT,SKIS,ENGTORQUE,HANDLE
-line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
+line 5: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
 line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
@@ -52,5 +52,12 @@ Per gate (its own GATE line; FAIL rows word for word under it):
       FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def ef15cada6520, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
   GATE ENGTORQUE: PASS
   GATE HANDLE: PASS
+  GATE NACLAG: PASS
+  GATE DMGHEAL: PASS
+  GATE SIMDIVERGE: PASS
+  GATE JOINPARITY: 3 FAIL
+      FAIL Cub              node = page: n 97/97 nb 404/404 mass 478.087/477.299 kg, worst 4.16e-1 - FIRST: node 0 (S0BL).m 22.12286341099094 vs 22.12102814145292
+      FAIL Jodel            node = page: n 115/115 nb 502/502 mass 469.885/469.732 kg, worst 3.40e-1 - FIRST: node 0 (S0BL).m 29.437014417668184 vs 29.43654713777305
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1076.329/1069.480 kg, worst 8.76e-1 - FIRST: node 0 (S0BL).m 8.493525809139545 vs 8.484753257533473
 
-counts so far: PASS 26 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+counts so far: PASS 29 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
