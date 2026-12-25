@@ -4,3 +4,5 @@ line 01 start 18:03:51Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 18:03:51Z
 line 02 start 18:03:53Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
 line 02 exit 0 18:05:55Z
+line 03 start 18:05:58Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,FRAMECOST
+line 03 exit 0 18:27:01Z
