@@ -1825,3 +1825,8 @@ BATTERY: PASS
 ##### G9 exit 0 (2026-12-25T20:48:29Z)
 
 ##### G10 (2026-12-25T20:48:37Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKMOUNT
+
+##### S2-head-resume (2026-12-25T21:05:37Z): cd /workspace/wt-reds-fullt4-7 && test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
+
+##### S2-head-resume exit 0 (2026-12-25T21:05:37Z)
