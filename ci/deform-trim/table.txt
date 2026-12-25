@@ -4,3 +4,4 @@ camel_2026-10_trim rc 0
 dc3_2026-10_trim rc 0
 spitfire_wip_2026-12-04_trim rc 0
 beaver_2026-12-04_trim rc 0
+garage_touring_prototype_2026-12-04_trim rc 0

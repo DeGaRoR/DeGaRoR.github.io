@@ -4,3 +4,14 @@ trim0 round 1 under 51 kg 9.62 139 s
 trim0 round 2 under 8 kg 11.30 175 s
 trim0 round 3 under 0 kg 11.40 217 s
 trim 1: 86 members taken back
+trim1 round 0 under 74 kg 4.53 297 s
+trim1 round 1 under 46 kg 10.53 340 s
+trim1 round 2 under 0 kg 11.64 385 s
+trim 2: 87 members taken back
+trim2 round 0 under 69 kg 4.81 471 s
+trim2 round 1 under 0 kg 10.26 509 s
+trim 3: 74 members taken back
+trim3 round 0 under 76 kg 4.39 584 s
+trim3 round 1 under 52 kg 10.42 618 s
+trim3 round 2 under 0 kg 11.80 661 s
+RESULT {"card":"garage_touring_prototype_2026-12-04.json","mode":"trim","kg":11.8,"short":0,"members":103,"byClass":{"fuselage":12,"fittings":51,"wing":1,"tail":39},"s":661.457}
