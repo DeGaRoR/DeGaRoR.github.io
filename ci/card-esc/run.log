@@ -8,3 +8,310 @@
 HEAD b7f8c3f8c83d716917cfa9827f5363334942e456, checked
 
 ##### S2-head exit 0 (2026-12-25T19:16:51Z)
+
+##### G1 (2026-12-25T19:16:58Z): cd /workspace/wt-card-esc && cd flyDiy && node tools/build.js && node tools/run_gates.js --only=CARDESC,BENCH,WINGSMITH,COMMITHYGIENE,UISMOKE --jobs=2 --verbose
+tools/flight_core.js (5415.4 KB), index.html (22080.9 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build cc8e9ac6c113 (512 named inputs), 3506 ms
+tools/flight_core.js (5415.4 KB), index.html (22080.9 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build cc8e9ac6c113 (512 named inputs), 3606 ms
+[run_gates] 0/5 jobs done · running UISMOKE 30 s, BENCH 30 s
+[run_gates] 4/5 jobs done · running UISMOKE 60 s
+[run_gates] 4/5 jobs done · running UISMOKE 90 s
+[run_gates] 4/5 jobs done · running UISMOKE 120 s
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 25 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the full game's plane shelf: no Test flight (hidden by its markup, never wired: the Lab's alone)
+the Fly button: no pulse untouched; touched, it pulses (an outline while it loads, lit when ready); reduced motion: a still ring
+manual controls: a key flew it, the AP took it back in TAXI
+honest readings: AGL 0.00 m standing, 40.00 m lifted 40 (the pilot's own datum read -0.05); IAS "5" at 5.4 km/h; fly on: a new leg in place (TAXI), not a reset
+one To: taxiing kept, on a leg replan, stopped leg from apron HOME (the From derived), the aeroplane never moved
+the start chooser (FLYDIY_START): a powered plane, 8 of 9 starts usable (field, water), 10 destinations; every start's id parses back to its mode (bare field ids too); go() refused out of the garage ("the chooser starts from the garage")
+the player's To kept through a fit: SEA wanted, the wheels fly the circuit (G3078)
+the clock: both route rows ("17:00 · 21 Jun", no wait select - the time menu's); a wait in flight is refused, the clock unmoved
+PREM-S2: the sandbox's base line "Home base · the WWII hangar"; two hangars -> a select (HOME, A0), picking moves the garage; the Fleet: in the medium hangar at Home Strip / out at Morford Airfield (greyed) / away -> brought home (in the medium hangar at Home Strip); "fly from there" moved the garage to A0
+STORAGE: the view (inside 1/2, outside 1/6, long-term 1) and a refusal with its reason; the panel PARKED (WS-551): no button binds, open() refuses
+PRICE-CAL: the Fleet's Sell - live at its price on the Cub, greyed in the tutorial on the Jodel, none on the Rufus; the sale sells and clears the slot (the tile asks first: GATE FLEET)
+load test: HELD — limit 0.59% ultimate 0.88% of semispan
+bench check: FLIES A CIRCUIT — 460 kg, climb 3.37 m/s, take-off 216 m
+bench density altitude: DA 1614 m — 328 m take-off, 2.51 m/s climb on 83% power, service ceiling 5244 m
+bench crosswind limit: the plaque row reads 2.0 m/s · roll 10.1 m · 13° off, and "> 10 m/s" above the cap
+accept: the plaque has no proved-in-flight rows without a leg, prints the leg (127 km/h TAS, 163.6 min, 346 km), and withdraws it under another fingerprint
+bench wing loading: HELD — limit 0.59% ultimate 0.88% of semispan
+roll out reads the certificate, and is never locked
+mode: workshop in the garage
+editor panel bridge wired; width reaches the inset
+garage -> roll out -> TAXI, mode: flight
+skip to line-up: 125 m from the taxi to the hold, pilot in HOLD, the button stands down
+the autopilot toggle (G3325): in sight, on by default, handed over and back
+the controls strip (CONTROLS-STRIP): in flight by default, AP amber / HAND white, transforms only, throttle 6 % (ctl 6 %), gear cell hidden (fixed gear), the interface switch off and on
+rail fly: route / drawn / start / patterns / engines / controls - 13 rows, 5 pills
+rail view: camera / instruments / map / trace / screen - 22 rows, 11 pills
+rail sky: weather / night / ground - 7 rows, 2 pills
+rail graphics:  - 1 rows, 1 pills
+rail audio: sound - 14 rows, 0 pills
+rail dev (behind the dev toggle): scenery / world / log / overlays / clouds - 6 rows, 3 pills (the covering hidden with #bSkin: no model on the stand here)
+the persona (G3324): DEV off - none, the expert flies; DEV on - 21 rows and pills
+FLY > drawn route opened: route_draw.551be74d.js asked for once (its first demand)
+graphics: 4 rows and 7 pills flat, every one reached through the rail (the door + the map, the meter, the log)
+the graphics screen: 59 options, every one on a page (display ground trees grass plants sky water effects town colour ui)
+the test mode: entered from DEV, the solver held 60 frames, its way out offered, left
+the shed rail: 7 items (camera display night controls graphics audio legend), the clouds a fold of night; both rails' graphics open the one screen
+the seam holds: 22 flight ids, 21 workshop ids, 17 retired
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1987, handlers wired: _ce1001 _ce1009 _ce1012 _ce1018 _ce102 _ce1022 _ce1028 _ce1032 _ce1036 _ce1040 _ce1044 _ce105 _ce1052 _ce1058 _ce1061 _ce1068 _ce1069 _ce1073 _ce1074 _ce1075 _ce1076 _ce1077 _ce1078 _ce108 _ce1098 _ce1103 _ce1104 _ce1105 _ce1106 _ce1107 _ce111 _ce1110 _ce1114 _ce1118 _ce1122 _ce1126 _ce1130 _ce1134 _ce1138 _ce114 _ce1142 _ce1146 _ce1151 _ce1152 _ce1153 _ce1156 _ce1160 _ce1164 _ce1168 _ce1175 _ce1178 _ce1183 _ce1184 _ce1186 _ce1187 _ce1188 _ce1191 _ce1195 _ce1199 _ce1203 _ce1209 _ce1216 _ce1220 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1262 _ce1266 _ce1270 _ce1273 _ce1279 _ce1282 _ce1283 _ce1284 _ce1287 _ce1297 _ce1298 _ce1302 _ce1305 _ce1313 _ce1316 _ce1320 _ce1324 _ce1328 _ce1334 _ce1339 _ce1340 _ce1342 _ce1343 _ce1344 _ce1347 _ce1351 _ce1355 _ce1359 _ce1363 _ce1367 _ce1371 _ce1375 _ce1386 _ce1390 _ce1394 _ce1398 _ce1406 _ce1412 _ce1415 _ce1419 _ce143 _ce1442 _ce1447 _ce1451 _ce1459 _ce1462 _ce1469 _ce1477 _ce1481 _ce1485 _ce1491 _ce1499 _ce1502 _ce1509 _ce1517 _ce1521 _ce1525 _ce1531 _ce1539 _ce1542 _ce1546 _ce1553 _ce1561 _ce1565 _ce1569 _ce1575 _ce1583 _ce1586 _ce159 _ce1590 _ce1597 _ce1605 _ce1613 _ce1614 _ce1617 _ce1626 _ce1632 _ce164 _ce1640 _ce1643 _ce1647 _ce1654 _ce1662 _ce1666 _ce1670 _ce1676 _ce1684 _ce1687 _ce1694 _ce1702 _ce1706 _ce1710 _ce180 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce404 _ce415 _ce423 _ce426 _ce432 _ce436 _ce442 _ce446 _ce450 _ce454 _ce458 _ce466 _ce472 _ce475 _ce482 _ce483 _ce488 _ce491 _ce496 _ce497 _ce499 _ce500 _ce503 _ce507 _ce511 _ce515 _ce521 _ce528 _ce532 _ce536 _ce540 _ce544 _ce548 _ce55 _ce552 _ce556 _ce560 _ce564 _ce568 _ce574 _ce578 _ce582 _ce585 _ce591 _ce594 _ce595 _ce596 _ce599 _ce60 _ce609 _ce610 _ce614 _ce617 _ce640 _ce645 _ce653 _ce654 _ce659 _ce662 _ce668 _ce673 _ce677 _ce681 _ce685 _ce689 _ce693 _ce697 _ce701 _ce705 _ce709 _ce713 _ce717 _ce721 _ce724 _ce732 _ce735 _ce74 _ce742 _ce75 _ce750 _ce758 _ce759 _ce76 _ce762 _ce77 _ce771 _ce777 _ce78 _ce788 _ce79 _ce796 _ce799 _ce80 _ce805 _ce809 _ce81 _ce815 _ce819 _ce823 _ce827 _ce831 _ce839 _ce84 _ce845 _ce848 _ce855 _ce856 _ce861 _ce864 _ce869 _ce87 _ce870 _ce872 _ce873 _ce876 _ce880 _ce884 _ce888 _ce894 _ce90 _ce901 _ce905 _ce909 _ce913 _ce917 _ce921 _ce925 _ce929 _ce93 _ce933 _ce937 _ce941 _ce947 _ce951 _ce955 _ce958 _ce96 _ce964 _ce967 _ce968 _ce969 _ce972 _ce982 _ce983 _ce987 _ce99 _ce990 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== WINGSMITH ===
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+  PASS 1 GAME_NAMES.game is the game's name ("Wingsmith"), written once (01_names.js)
+  PASS 2 no player-facing "flyDiy" left; the 8 places read GAME_NAMES.game
+  PASS 3 the built pages' <title> and loading brand are the name (build.js fills them from GAME_NAMES.game)
+  PASS 4 the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)
+  PASS 5 the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test
+SELFTEST (each break must go red)
+  caught the Back box says flyDiy again
+  caught the sticker's ring written by hand
+  caught the name emptied
+  caught the built page's title stale
+  caught the manifest id changed
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+=== COMMITHYGIENE ===
+note: 161 commit(s) since origin/master (merge-base 00457e2f3)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CARDESC ===
+GATE CARDESC - a card’s text is text
+  ok     every page file (177): a card’s text joined to markup goes through an esc (19 of the game’s own words listed)
+  ok     markup in the logbook, the plaque, the bench (10 paths of a stored result) and the banner comes out as letters
+  selftest red (ok) the logbook’s esc taken out
+  selftest red (ok) the plaque’s esc taken out
+  selftest red (ok) the bench’s copy taken out (10 of 10 paths)
+  selftest red (ok) the bench’s header line unescaped
+  selftest red (ok) a name joined bare in a new line of the Fleet
+GATE CARDESC: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 11)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+
+──────── summary ────────
+UISMOKE   PASS   136.5 s
+WINGSMITH PASS     0.4 s
+COMMITHYGIENE PASS     5.5 s
+CARDESC   PASS     0.7 s
+BENCH     PASS    43.7 s
+total            186.8 s
+wall             136.5 s  (jobs 2)
+
+BATTERY: PASS
+
+##### G1 exit 0 (2026-12-25T19:19:22Z)

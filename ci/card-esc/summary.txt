@@ -1,8 +1,8 @@
 RUNNING card-esc: batch 1 of 1 since 2026-12-25T19:16:55Z
-CARDESC (not run yet)
-BENCH (not run yet)
-WINGSMITH (not run yet)
-COMMITHYGIENE (not run yet)
-UISMOKE (not run yet)
+CARDESC PASS
+BENCH PASS
+WINGSMITH PASS
+COMMITHYGIENE PASS
+UISMOKE PASS
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5
+totals: PASS 5 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 of 5

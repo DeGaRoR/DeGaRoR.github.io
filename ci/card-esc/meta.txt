@@ -6,3 +6,4 @@ NOTE: The sender's command word for word; full logs, every GATE line, CARDESC's 
 S1-fetch: 2026-12-25T19:16:35Z -> 2026-12-25T19:16:51Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin b7f8c3f8c83d716917cfa9827f5363334942e456 && (git worktree remove --force /workspace/wt-card-esc 2>/dev/null; git worktree add -q --detach /workspace/wt-card-esc b7f8c3f8c83d716917cfa9827f5363334942e456)
 S2-head: 2026-12-25T19:16:51Z -> 2026-12-25T19:16:51Z exit 0: test "$(git rev-parse HEAD)" = "b7f8c3f8c83d716917cfa9827f5363334942e456" && echo "HEAD b7f8c3f8c83d716917cfa9827f5363334942e456, checked" || { echo WRONG HEAD; exit 9; }
 HEAD b7f8c3f8c83d716917cfa9827f5363334942e456, checked
+G1: 2026-12-25T19:16:58Z -> 2026-12-25T19:19:22Z exit 0: cd flyDiy && node tools/build.js && node tools/run_gates.js --only=CARDESC,BENCH,WINGSMITH,COMMITHYGIENE,UISMOKE --jobs=2 --verbose
