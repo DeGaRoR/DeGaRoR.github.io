@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 21:46Z
+# WORKER-2 status, 2026-12-25 22:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-full4b-2**, started 21:37Z: reds-full4b-2: line 3/6 done 21:27:36; so far: 3 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 6; not run yet: ARCHETYPES, TOW, UNIFY, FINALCLEAR, PILOTMATRIX, CESSNAVREF, SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOATSCLAS
+- **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1150,6 +1150,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:31 DONE deform-dmg8d (ce565f15f): GATE DMGMEMBERS: PASS dmgmembers rc 0. cherokee-cowl-1 STARTED 21:31
 - 21:37 DONE cherokee-cowl-1 (2b64f0eab, fresh tree): COWL, ANGLEDLEG, BUILT, COMMITHYGIENE PASS; CARDS FAIL (S1 no result card centred in src/viewer), COWLCLIP FAIL (2) (the PA-28 rows), DESIGNCHECK FAIL (200 N sideways at the post 4.2 mm vs 1.8 mm); rows verbatim in its summary. reds-full4b-2 RESUMED 21:37 at line 4
 - 21:46 SAVING MODE asked by A0 REDS (until 26 Dec 19:00 local). deform-dmg8d and cherokee-cowl-1 had already finished and been pushed (DMGMEMBERS PASS; cowl results above) when it came. reds-full4b-2 is on line 4: it stops after that line and is pushed HELD. Nothing else starts until A0 REDS sends a job
+- 22:45 SAVING MODE (A0 REDS, until 26 Dec 19:00 local): reds-full4b-2 HELD after line 4 (pushed). Held, not started: fullt4-3 (lines 10-14), fullt4-4, deform-v6d, planes-wbstudy-1, ws641-1. No new jobs unless A0 REDS sends one
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
