@@ -4,3 +4,4 @@ out: claude/ci-results-reds-skisb3-1 (claude/ci-results/<id> cannot be pushed: c
 17:07:29 ref 2 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD ok build 0 run_gates exit 1 163 s
 17:07:50 WORKER-3: relaunched (a summary counter bug renamed ref 2's files as 7; renamed back); ref 3 restarted
 17:07:54 start; refs resolved after a fetch of claude/a0-brutus-3 + master; tree /workspace/wt-planes-ws332-r1-b3
+17:10:41 ref 3 b9438a38449c3167ee4fe3ccd3031996d4a2720a HEAD ok build 0 run_gates exit 1 159 s
