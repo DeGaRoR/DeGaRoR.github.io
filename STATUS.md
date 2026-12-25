@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T08:07:10Z
+2026-12-25T08:10:19Z
 RUNNING: cldskip-3 since 07:55Z (* World airfields)
-QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 WORKER-4 next: ws635-1 (* World airfields, A0 batch 2: dcd033aaa; OUT = claude/ci-results-ws635-1-af because claude/ci-results-ws635-1 is WORKER-3 helper 7's job of the same name; QUEUED line aa71e4308; chained) / 3 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 WORKER-4 next: ws635-air-1 (* World airfields, A0 batch 2, renamed from ws635-1 by its owner: dcd033aaa; QUEUED line 4e8a7d345; chained after cldskip-3) / 3 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 23:10Z slaunch-1 AMENDED by * Pilot: P = 5327d6050 (selflaunch-ph tip, on B); helper 20 told
 - 23:40Z slaunch-1 AMENDED again by * Pilot: P = 98dc35570; helper 20 told
 - b3trio-1 REF A DONE (helper 20, b0f425db6, checked): 2ae6f0be1 3/4/0 of 7; FAIL ARCHETYPES (1 shard), TAKEOFF, PILOTMATRIX (6 regressed), UNIFY x4; C started 23:45Z
 - 00:00Z b3-cook-1 RE-POINTED again to brutus-3 c8461963d; helper 26 told; QUEUED.txt updated with ETA ~00:30Z start (phys-stabtie-1 base at 5/21 at 23:29Z)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws632-2 DONE (helper 26, 4dd4a5e1b, checked): A b1cc793ed 4/0, B 00457e2f3 4/0; OBSTACLE 'placed car' row ok on both; A's WS-632 rows: HITBOX 2b (12 ok), LIFE 'PASS WS-632: 4 landings appended to the pack (of 4)...'
 - 07:59Z ws632-3 received (* World): QUEUED line 965346c73; to helper 26
 - 08:07Z ws635-1 (airfields) received: out claude/ci-results-ws635-1-af (the -1 branch is WORKER-3 helper 7's own ws635-1); QUEUED line aa71e4308; chained after cldskip-3
+- 08:10Z ws635-1 (airfields) renamed ws635-air-1 by its owner before it started: out claude/ci-results-ws635-air-1 (QUEUED 4e8a7d345); claude/ci-results-ws635-1-af carries only a MOVED note (ae097ed6b); nothing pushed to claude/ci-results-ws635-1
