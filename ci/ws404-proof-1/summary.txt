@@ -1,4 +1,4 @@
-RUNNING step 3 (main run done) ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
+RUNNING step 3 ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
 derived126 (list:126) PASS (exit 0)
 LIVERY PASS
 LIVERY10 PASS
@@ -10,24 +10,24 @@ COMMITHYGIENE PASS
 INSTANT PASS (NO VERDICT in quick.txt: killed, exit code null, after an OOM kill; re-run alone --jobs=1: quick_INSTANT_alone.txt)
 PARKED PASS (NO VERDICT in quick.txt: killed, exit code null, after an OOM kill; re-run alone --jobs=1: quick_PARKED_alone.txt)
 
-DERIVED shard 0/18: GATE DERIVED [shard 0/18]: 44 aeroplanes, a process each
-DERIVED shard 1/18: GATE DERIVED [shard 1/18]: 44 aeroplanes, a process each
-DERIVED shard 2/18: GATE DERIVED [shard 2/18]: 44 aeroplanes, a process each
-DERIVED shard 3/18: GATE DERIVED [shard 3/18]: 44 aeroplanes, a process each
-DERIVED shard 4/18: GATE DERIVED [shard 4/18]: 44 aeroplanes, a process each
-DERIVED shard 5/18: GATE DERIVED [shard 5/18]: 44 aeroplanes, a process each
-DERIVED shard 6/18: GATE DERIVED [shard 6/18]: 44 aeroplanes, a process each
-DERIVED shard 7/18: GATE DERIVED [shard 7/18]: 44 aeroplanes, a process each
-DERIVED shard 8/18: GATE DERIVED [shard 8/18]: 44 aeroplanes, a process each
-DERIVED shard 9/18: GATE DERIVED [shard 9/18]: 44 aeroplanes, a process each
-DERIVED shard 10/18: GATE DERIVED [shard 10/18]: 44 aeroplanes, a process each
-DERIVED shard 11/18: GATE DERIVED [shard 11/18]: 44 aeroplanes, a process each
-DERIVED shard 12/18: GATE DERIVED [shard 12/18]: 44 aeroplanes, a process each
-DERIVED shard 13/18: GATE DERIVED [shard 13/18]: 44 aeroplanes, a process each
-DERIVED shard 14/18: GATE DERIVED [shard 14/18]: 44 aeroplanes, a process each
-DERIVED shard 15/18: GATE DERIVED [shard 15/18]: 44 aeroplanes, a process each
-DERIVED shard 16/18: GATE DERIVED [shard 16/18]: 44 aeroplanes, a process each
-DERIVED shard 17/18: GATE DERIVED [shard 17/18]: 44 aeroplanes, a process each
+DERIVED shard 0/18: GATE DERIVED: PASS
+DERIVED shard 1/18: GATE DERIVED: PASS
+DERIVED shard 2/18: GATE DERIVED: PASS
+DERIVED shard 3/18: GATE DERIVED: PASS
+DERIVED shard 4/18: GATE DERIVED: PASS
+DERIVED shard 5/18: GATE DERIVED: FAIL
+DERIVED shard 6/18: NO VERDICT
+DERIVED shard 7/18: GATE DERIVED: PASS
+DERIVED shard 8/18: GATE DERIVED: PASS
+DERIVED shard 9/18: GATE DERIVED: FAIL
+DERIVED shard 10/18: GATE DERIVED: PASS
+DERIVED shard 11/18: GATE DERIVED: PASS
+DERIVED shard 12/18: GATE DERIVED: PASS
+DERIVED shard 13/18: GATE DERIVED: PASS
+DERIVED shard 14/18: GATE DERIVED: PASS
+DERIVED shard 15/18: GATE DERIVED: PASS
+DERIVED shard 16/18: GATE DERIVED: PASS
+DERIVED shard 17/18: GATE DERIVED: PASS
 
 == meta:
 sha: aed5799b48f2ab9f9942de30d49d939a41581f0d
@@ -38,3 +38,6 @@ out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: c
 20:29:01 step 3 PAUSED again (A0 via Pilot: rufus-cabin-b3 URGENT; the restart was 2 min in, 0/18): restarts whole after rufus-cabin-b3
 20:30:04 tree /workspace/wt-weld-g1 HEAD aed5799b48f2ab9f9942de30d49d939a41581f0d
 22:50:19 step 3 run_gates exit 1 8415 s
+22:50:22 red or no-verdict shards on FIX: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+22:50:22 base tree HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+22:50:26 base build exit 0

@@ -6,3 +6,6 @@ out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: c
 20:29:01 step 3 PAUSED again (A0 via Pilot: rufus-cabin-b3 URGENT; the restart was 2 min in, 0/18): restarts whole after rufus-cabin-b3
 20:30:04 tree /workspace/wt-weld-g1 HEAD aed5799b48f2ab9f9942de30d49d939a41581f0d
 22:50:19 step 3 run_gates exit 1 8415 s
+22:50:22 red or no-verdict shards on FIX: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+22:50:22 base tree HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+22:50:26 base build exit 0
