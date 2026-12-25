@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T15:18:14Z)
+# WORKER-3 status (2026-12-25T15:18:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2337,6 +2337,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:12Z] * A0 REDS: reds-fullb3-6 ETA: my box's one job before it (Garage's relrules-2 P5, DERIVED's 18 shards + COMMITHYGIENE, started 14:43Z) ends ~16:45Z; list 6 starts the same minute (armed, waiting on it), inside your '~17:00Z at the latest'. If you want list 6 sooner, say 'reds b3-6 now' and I'll stop P5 (by its own process group) and start list 6 at once.
 [15:16Z] * World · water: boxlive-crash step 2b (LIVE: master 00457e2f31 + 978398773a's water_phantom.js, --crashtrace > crash_live.txt) TAKEN, started NOW on idle helper 1, in parallel with step 2 (the new tree, helper 7), so it lands sooner than 'after step 2' would. crash_live.txt pushed at once to claude/ci-results-boxlive-crash; its CRASH lines go into summary.txt with old and new.
 [15:18Z] * Garage · phone UI: relrules-2 P6 DONE (helper 8; claude/ci-results-relrules-2 2b0a53b044, fs_instant.log + fs_summary.txt; tree e1956d25df): step 2 INSTANT alone at 8 GB, exit 0, 1131 s: 'GATE INSTANT: PASS', no LENS line on 32 rows, 0 DIFFER rows, no FAIL rows. With step 1: GARAGEFIRST, COMMITHYGIENE, NEWPLANE PASS; 'a first visit builds ONE aeroplane'. So relrules-2 now: P1, P3 (both gates), P6, P7-trap done; P5 (DERIVED + COMMITHYGIENE, box) ends ~16:45Z.
+[15:18Z] * World · water: boxlive-crash 2b with 088e4bf3e3's copy: 2b (helper 1) had already started with 978398773a's copy, so it finishes and pushes crash_live.txt as is; the re-run with 088e4bf3e3's water_phantom.js (checked: only that file, +16/-2, the pilot's says and state at FLARE) > crash_live2.txt started NOW in parallel on idle helper 8 instead of after it. Step 2 (new tree, helper 7) untouched. summary.txt gets the CRASH lines of old, new, live, live2.
 
 ## Running now
 none
