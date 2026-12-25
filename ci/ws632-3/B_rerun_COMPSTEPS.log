@@ -1,0 +1,26 @@
+=== COMPSTEPS ===
+GATE COMPSTEPS - build 816a65f3c73f; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+   pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e2f75b4512c0be4c, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 4f1e60d510fe5e2b, 3095x3920 48529600 782babf5679def1c)
+4. REPORT (node ms): inline, the one task 8339.7 ms | in steps: 572 steps, 7656 ms in all, the longest 249 ms (a site), 69 over 20 ms, 11 over 50 ms
+   by label (n, sum, longest): a site 153 / 1647 / 249 | a station 6 / 1013 / 232 | the roads 1 / 223 / 223 | the swap 1 / 140 / 140 | the shelves 1 / 109 / 109 | plots 186 / 1588 / 45 | a wood 209 / 2832 / 36 | the overlay 1 / 20 / 20 | the built links 7 / 51 / 16 | the runways 1 / 13 / 13 | the renderer (make) 1 / 13 / 13 | the records 1 / 5 / 5 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+COMPSTEPS PASS   468.9 s
+total            468.9 s
+
+BATTERY: PASS
