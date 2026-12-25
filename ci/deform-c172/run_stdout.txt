@@ -1,0 +1,20 @@
+DONE deform-c172
+== UNSIZED: first member at 6.51 g (tension), first group wing0R:strut at 6.51 g
+   first member: m199 SFTR-WB wing alloy fitting | factor tension 1.000, compression 0.917 | map r 1.468 (not applied here) | Ft 49.64 kN Fc 49.64 kN fu 78.18 fc0 71.73
+   group wing0R:strut: m164 SFTR-WF wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 22.55 kN Fc 22.55 kN fu 35.51 fc0 40.84
+   group wing0R:strut: m165 SFTR-WR wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 33.45 kN Fc 33.45 kN fu 52.68 fc0 60.59
+   group wing0R:strut: m166 SFTR-WF wing alloy fitting | factor tension 1.211, compression 1.150 | map r 1.000 (not applied here) | Ft 5.89 kN Fc 4.70 kN fu 11.23 fc0 8.51
+   group wing0R:strut: m167 SFTR-WR wing alloy fitting | factor tension 1.294, compression 1.322 | map r 1.000 (not applied here) | Ft 5.51 kN Fc 3.44 kN fu 11.23 fc0 7.17
+   group wing0R:strut: m199 SFTR-WB wing alloy fitting | factor tension 1.000, compression 0.917 | map r 1.468 (not applied here) | Ft 49.64 kN Fc 49.64 kN fu 78.18 fc0 71.73
+   group wing0R:strut: m200 SFTR-WB wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 37.78 kN Fc 37.78 kN fu 59.50 fc0 68.42
+   loaded fittings 102, the lowest: HTL-S6TL x0.381, HTR-S6TR x0.381, HTL-S6BL x0.447, HTR-S6BR x0.447, VX-TPB x0.893; the highest x3.90
+== SIZED (its map, 99 members): first member at 7.12 g (tension), first group wing0R:strut at 7.27 g
+   first member: m143 WR-S2TL wing alloy fitting | factor tension 1.144, compression 1.150 | map r 1.000 (not applied here) | Ft 6.25 kN Fc 5.20 kN fu 11.26 fc0 9.42
+   group wing0R:strut: m164 SFTR-WF wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 28.87 kN Fc 28.87 kN fu 45.47 fc0 52.29
+   group wing0R:strut: m165 SFTR-WR wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 33.03 kN Fc 33.03 kN fu 52.03 fc0 59.83
+   group wing0R:strut: m166 SFTR-WF wing alloy fitting | factor tension 1.265, compression 1.150 | map r 1.000 (not applied here) | Ft 5.65 kN Fc 5.21 kN fu 11.26 fc0 9.44
+   group wing0R:strut: m167 SFTR-WR wing alloy fitting | factor tension 1.290, compression 1.306 | map r 1.000 (not applied here) | Ft 5.54 kN Fc 3.50 kN fu 11.26 fc0 7.19
+   group wing0R:strut: m199 SFTR-WB wing alloy fitting | factor tension 1.000, compression 1.141 | map r 1.468 (not applied here) | Ft 58.74 kN Fc 58.74 kN fu 92.51 fc0 105.59
+   group wing0R:strut: m200 SFTR-WB wing alloy fitting | factor tension 1.000, compression 1.150 | map r 1.000 (not applied here) | Ft 37.34 kN Fc 37.34 kN fu 58.81 fc0 67.63
+   loaded fittings 102, the lowest: WF-S1TR x1.000, WF-S0TR x1.000, WF-S1BR x1.000, WR-S2TR x1.000, WR-S1TR x1.000; the highest x3.79
+probe rc 0
