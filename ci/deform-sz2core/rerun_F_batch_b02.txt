@@ -1,0 +1,789 @@
+[run_gates] 0/25 jobs done · running FLYTANK 30 s, ROUNDTRIP 30 s
+[run_gates] 0/25 jobs done · running FLYTANK 60 s, ROUNDTRIP 60 s
+[run_gates] 0/25 jobs done · running FLYTANK 90 s, ROUNDTRIP 90 s
+[run_gates] 0/25 jobs done · running FLYTANK 120 s, ROUNDTRIP 120 s
+[run_gates] 0/25 jobs done · running FLYTANK 150 s, ROUNDTRIP 150 s
+[run_gates] 0/25 jobs done · running FLYTANK 180 s, ROUNDTRIP 180 s
+[run_gates] 0/25 jobs done · running FLYTANK 210 s, ROUNDTRIP 210 s
+[run_gates] 0/25 jobs done · running FLYTANK 240 s, ROUNDTRIP 240 s
+[run_gates] 0/25 jobs done · running FLYTANK 270 s, ROUNDTRIP 270 s
+[run_gates] 0/25 jobs done · running FLYTANK 300 s, ROUNDTRIP 300 s
+[run_gates] 0/25 jobs done · running FLYTANK 330 s, ROUNDTRIP 330 s
+[run_gates] 0/25 jobs done · running FLYTANK 360 s, ROUNDTRIP 360 s
+[run_gates] 0/25 jobs done · running FLYTANK 390 s, ROUNDTRIP 390 s
+[run_gates] 0/25 jobs done · running FLYTANK 420 s, ROUNDTRIP 420 s
+[run_gates] 0/25 jobs done · running FLYTANK 450 s, ROUNDTRIP 450 s
+[run_gates] 0/25 jobs done · running FLYTANK 480 s, ROUNDTRIP 480 s
+[run_gates] 0/25 jobs done · running FLYTANK 511 s, ROUNDTRIP 510 s
+[run_gates] 0/25 jobs done · running FLYTANK 541 s, ROUNDTRIP 541 s
+[run_gates] 0/25 jobs done · running FLYTANK 571 s, ROUNDTRIP 571 s
+[run_gates] 0/25 jobs done · running FLYTANK 601 s, ROUNDTRIP 601 s
+[run_gates] 0/25 jobs done · running FLYTANK 631 s, ROUNDTRIP 631 s
+[run_gates] 1/25 jobs done · running ROUNDTRIP 661 s, FETCHQUIET 1 s
+[run_gates] 1/25 jobs done · running ROUNDTRIP 691 s, FETCHQUIET 31 s
+[run_gates] 2/25 jobs done · running ROUNDTRIP 721 s, FLYPOSE 21 s
+[run_gates] 2/25 jobs done · running ROUNDTRIP 751 s, FLYPOSE 51 s
+[run_gates] 2/25 jobs done · running ROUNDTRIP 781 s, FLYPOSE 81 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 811 s, HOUSEWORKER 25 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 841 s, HOUSEWORKER 55 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 871 s, HOUSEWORKER 85 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 901 s, HOUSEWORKER 115 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 931 s, HOUSEWORKER 145 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 961 s, HOUSEWORKER 175 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 991 s, HOUSEWORKER 205 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1021 s, HOUSEWORKER 235 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1051 s, HOUSEWORKER 265 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1081 s, HOUSEWORKER 295 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1111 s, HOUSEWORKER 325 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1141 s, HOUSEWORKER 355 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1171 s, HOUSEWORKER 385 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1201 s, HOUSEWORKER 415 s
+[run_gates] 3/25 jobs done · running ROUNDTRIP 1231 s, HOUSEWORKER 445 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 475 s, STRIPWORKER 27 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 506 s, STRIPWORKER 58 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 536 s, STRIPWORKER 88 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 566 s, STRIPWORKER 118 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 596 s, STRIPWORKER 148 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 626 s, STRIPWORKER 178 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 656 s, STRIPWORKER 208 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 686 s, STRIPWORKER 238 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 716 s, STRIPWORKER 268 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 746 s, STRIPWORKER 298 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 776 s, STRIPWORKER 328 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 806 s, STRIPWORKER 358 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 836 s, STRIPWORKER 388 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 866 s, STRIPWORKER 418 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 896 s, STRIPWORKER 448 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 926 s, STRIPWORKER 478 s
+[run_gates] 4/25 jobs done · running HOUSEWORKER 956 s, STRIPWORKER 508 s
+[run_gates] 5/25 jobs done · running HOUSEWORKER 986 s, PAVEXACT 10 s
+[run_gates] 6/25 jobs done · running PAVEXACT 40 s, STRIPINC 14 s
+[run_gates] 6/25 jobs done · running PAVEXACT 70 s, STRIPINC 44 s
+[run_gates] 6/25 jobs done · running PAVEXACT 100 s, STRIPINC 74 s
+[run_gates] 6/25 jobs done · running PAVEXACT 130 s, STRIPINC 104 s
+[run_gates] 6/25 jobs done · running PAVEXACT 160 s, STRIPINC 134 s
+[run_gates] 6/25 jobs done · running PAVEXACT 190 s, STRIPINC 164 s
+[run_gates] 7/25 jobs done · running STRIPINC 194 s, PATCHWORKER 3 s
+[run_gates] 7/25 jobs done · running STRIPINC 224 s, PATCHWORKER 33 s
+[run_gates] 7/25 jobs done · running STRIPINC 255 s, PATCHWORKER 63 s
+[run_gates] 7/25 jobs done · running STRIPINC 285 s, PATCHWORKER 94 s
+[run_gates] 7/25 jobs done · running STRIPINC 315 s, PATCHWORKER 124 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 154 s, COMPSTEPS 29 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 184 s, COMPSTEPS 59 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 214 s, COMPSTEPS 89 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 244 s, COMPSTEPS 119 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 274 s, COMPSTEPS 149 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 304 s, COMPSTEPS 179 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 334 s, COMPSTEPS 209 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 364 s, COMPSTEPS 239 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 394 s, COMPSTEPS 269 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 424 s, COMPSTEPS 299 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 454 s, COMPSTEPS 329 s
+[run_gates] 8/25 jobs done · running PATCHWORKER 484 s, COMPSTEPS 359 s
+[run_gates] 9/25 jobs done · running COMPSTEPS 389 s, ROLLSND 4 s
+[run_gates] 9/25 jobs done · running COMPSTEPS 419 s, ROLLSND 34 s
+[run_gates] 9/25 jobs done · running COMPSTEPS 449 s, ROLLSND 64 s
+[run_gates] 10/25 jobs done · running COMPSTEPS 479 s, ROLLANIM 8 s
+[run_gates] 13/25 jobs done · running ROLLANIM 38 s, ROADLOD 1 s
+[run_gates] 23/25 jobs done · running CABINFAR 23 s
+[run_gates] 23/25 jobs done · running CABINFAR 53 s
+[run_gates] 23/25 jobs done · running CABINFAR 83 s
+[run_gates] 23/25 jobs done · running CABINFAR 113 s
+[run_gates] 23/25 jobs done · running CABINFAR 143 s
+[run_gates] 23/25 jobs done · running CABINFAR 173 s
+[run_gates] 23/25 jobs done · running CABINFAR 203 s
+[run_gates] 23/25 jobs done · running CABINFAR 233 s
+[run_gates] 23/25 jobs done · running CABINFAR 263 s
+[run_gates] 23/25 jobs done · running CABINFAR 293 s
+[run_gates] 23/25 jobs done · running CABINFAR 323 s
+[run_gates] 23/25 jobs done · running CABINFAR 353 s
+[run_gates] 23/25 jobs done · running CABINFAR 383 s
+[run_gates] 23/25 jobs done · running CABINFAR 413 s
+[run_gates] 23/25 jobs done · running CABINFAR 443 s
+[run_gates] 23/25 jobs done · running CABINFAR 473 s
+[run_gates] 23/25 jobs done · running CABINFAR 503 s
+[run_gates] 23/25 jobs done · running CABINFAR 533 s
+[run_gates] 23/25 jobs done · running CABINFAR 563 s
+[run_gates] 23/25 jobs done · running CABINFAR 593 s
+[run_gates] 23/25 jobs done · running CABINFAR 623 s
+[run_gates] 23/25 jobs done · running CABINFAR 653 s
+[run_gates] 23/25 jobs done · running CABINFAR 683 s
+[run_gates] 23/25 jobs done · running CABINFAR 713 s
+[run_gates] 23/25 jobs done · running CABINFAR 743 s
+[run_gates] 23/25 jobs done · running CABINFAR 773 s
+[run_gates] 23/25 jobs done · running CABINFAR 803 s
+=== CABINFAR ===
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+-- cub_2026-09-20_corrected: chase main ON 891 / OFF 954, shadow 283 / 283; {"simple":true,"hurt":null,"poses":46,"draws":1,"tris":26464,"verts":14744,"controls":["stick","pedalR","pedalL","throttle"],"fixed":["flap","trim","doorL","doorR"],"ctlVerts":2837,"seatTris":1816,"backTris":5488,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":15,"ms":0}
+ok   C1 cub_2026-09-20_corrected the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 104, of them the gauge cull's already 41, so OFF - ON 63; simple cabin 1 draws, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected no program ON that OFF does not hold | 454 / 454
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 963 / 963; 5 frames main 983 / 983
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 104 (was 104), culled in OFF 41 (was 41)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 840.00 / 840.00; 41 / 41, draws 840.00 / 840.00; after the crash (member 47 bent 4.0 cm) culled 41
+ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 776.46 / 839.46 shadow 380.00 / 380.00 redraws {} / {} by {} / {}, full 840.00 / 840.00 shadow 380.00 / 380.00 redraws {} / {} by {} / {}, simple 777.00 / 840.00 shadow 380.00 / 380.00 redraws {} / {} by {} / {}, full 840.00 / 840.00 shadow 380.00 / 380.00 redraws {} / {} by {} / {}
+ok   C9 cub_2026-09-20_corrected a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 158 objects on it, seats 1816 triangles, controls stick pedalR pedalL throttle (2837 vertices), made in 0 ms
+ok   C15 cub_2026-09-20_corrected every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: doorL doorR; at rest: flap trim doorL doorR, back triangles 5488
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C13 cub_2026-09-20_corrected the controls move in the one mesh, and are written only when they moved | {"n":4,"before":0.00161,"moved":0.089,"after":0,"wrote":4,"again":0}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":89,"hurt":"member 47 bent 4.0 cm","sS":"24183:7640","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9498:1486","end":false,"secs":["wings","bracing"],"torn":511,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1866:0","end":false,"secs":["gear","wings"],"torn":140,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: chase main ON 896 / OFF 959, shadow 288 / 288; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
+ok   C1 cessna172r_2026-11-08 the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 122, of them the gauge cull's already 59, so OFF - ON 63; simple cabin 1 draws, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 no program ON that OFF does not hold | 457 / 457
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1010 / 1010; 5 frames main 1021.2 / 1021.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 122 (was 122), culled in OFF 59 (was 59)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 860.00 / 860.00; 59 / 59, draws 870.92 / 870.92; after the crash (member 138 broken) culled 59
+ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 797.00 / 860.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 860.00 / 860.00 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":1} by {"mixamorig2:HeadTop_End < mixamorig2:Head":1} / {"mixamorig2:HeadTop_End < mixamorig2:Head":1}, simple 797.00 / 860.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, full 870.92 / 870.92 shadow 386.00 / 386.00 redraws {"craft":1} / {"craft":1} by {"mixamorig2:HeadTop_End < mixamorig2:Head":1} / {"mixamorig2:HeadTop_End < mixamorig2:Head":1}
+ok   C9 cessna172r_2026-11-08 a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 231 objects on it, seats 4968 triangles, controls yoke pedalR pedalL yoke#2 pedalR#2 pedalL#2 throttle (4098 vertices), made in 0 ms
+ok   C15 cessna172r_2026-11-08 every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: none; at rest: trim, back triangles 4470
+ok   C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C13 cessna172r_2026-11-08 the controls move in the one mesh, and are written only when they moved | {"n":7,"before":0.00102,"moved":0.039,"after":0,"wrote":7,"again":0}
+ok   C11 cessna172r_2026-11-08 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":162,"hurt":"member 138 broken","sS":"34407:6171","end":false,"secs":5,"culled":59}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":3,"hurt":"member 238 broken","sS":"6588:67","end":false,"secs":["wings","bracing"],"torn":617,"fuselageBroken":0}
+ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"8 triangles torn","sS":"5568:0","end":false,"secs":["gear"],"torn":173,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+[run_gates] 24/25 jobs done · running GAUGECULL 0 s
+[run_gates] 24/25 jobs done · running GAUGECULL 30 s
+[run_gates] 24/25 jobs done · running GAUGECULL 60 s
+[run_gates] 24/25 jobs done · running GAUGECULL 90 s
+[run_gates] 24/25 jobs done · running GAUGECULL 120 s
+[run_gates] 24/25 jobs done · running GAUGECULL 150 s
+[run_gates] 24/25 jobs done · running GAUGECULL 180 s
+[run_gates] 24/25 jobs done · running GAUGECULL 210 s
+[run_gates] 24/25 jobs done · running GAUGECULL 240 s
+[run_gates] 24/25 jobs done · running GAUGECULL 270 s
+[run_gates] 24/25 jobs done · running GAUGECULL 300 s
+[run_gates] 24/25 jobs done · running GAUGECULL 331 s
+[run_gates] 24/25 jobs done · running GAUGECULL 361 s
+[run_gates] 24/25 jobs done · running GAUGECULL 391 s
+[run_gates] 24/25 jobs done · running GAUGECULL 421 s
+[run_gates] 24/25 jobs done · running GAUGECULL 451 s
+[run_gates] 24/25 jobs done · running GAUGECULL 481 s
+[run_gates] 24/25 jobs done · running GAUGECULL 511 s
+[run_gates] 24/25 jobs done · running GAUGECULL 541 s
+[run_gates] 24/25 jobs done · running GAUGECULL 571 s
+[run_gates] 24/25 jobs done · running GAUGECULL 601 s
+[run_gates] 24/25 jobs done · running GAUGECULL 631 s
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 954 / OFF 995, shadow 283 / 283; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 963 / 963 draws; hidden on it 0 (were 30); 5 frames main 983 / 983
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 959 / OFF 1018, shadow 288 / 288; hidden 42 groups (59 meshes); worst hidden 1.37 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.373 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1010 / 1010 draws; hidden on it 0 (were 42); 5 frames main 1021.2 / 1021.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== ROUNDTRIP ===
+GATE ROUNDTRIP
+  ---- the trips, cub (the first boot)
+  FAIL cub: the page booted and made its five trips  (exit null: )
+  ---- the trips, cessna (builds/cessna172r_2026-11-08.json)
+  ok   cessna: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle restore snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":1492,"ms":14134,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":344,"naps":0,"held":{"geo":344,"fill":340,"cover":29,"grass":4,"rocks":40,"hlod":18,"hit":4,"count":1},"last":{"geo":[1492,14134],"fill":[1296,13972],"cover":[63,1371],"grass":[7,222],"rocks":[96,1818],"hlod":[39,942],"hit":[7,222],"count":[1300,14012]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 18, gl.calls 122833, draws.total 9312, bytes.bufferData 414037798, world.terrainH 9116540, three.updateMatrixWorld 122632
+    town          links 61, gl.calls 916, world.terrainH 385504, three.updateMatrixWorld 13635
+    parking       gl.calls 4698, draws.total 524, bytes.bufferData 262144, three.updateMatrixWorld 3267
+    trees         nothing
+    ring          gl.calls 1018, draws.total 239, world.terrainH 1360190, three.updateMatrixWorld 5977
+    settle        links 25, gl.calls 134360, draws.total 20194, bytes.bufferData 31388960, world.terrainH 7674132, three.updateMatrixWorld 76033
+    images        gl.calls 248, draws.total 48, world.terrainH 22, three.updateMatrixWorld 734
+    upload        gl.calls 4090
+    worldCompile  links 2, gl.calls 83, draws.total 2, world.terrainH 21, three.updateMatrixWorld 533
+    frames        links 8, gl.calls 135539, draws.total 9481, bytes.bufferData 550181222, bytes.bufferSubData 3895412, world.terrainH 92233, three.updateMatrixWorld 148463
+    craft         links 5, gl.calls 2763, draws.total 116, world.terrainH 27, three.updateMatrixWorld 43975
+    compile       links 14, gl.calls 38759, draws.total 6634, bytes.bufferData 1686848, three.updateMatrixWorld 25311
+    firstFrame    gl.calls 48781, draws.total 4727, bytes.bufferData 15703362, world.terrainH 3, three.updateMatrixWorld 2930
+  roll-out 1 (after the boot): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 707 frames; cost gl.calls 7299204, draws.total 1066858, bytes.bufferData 26717424, bytes.bufferSubData 579909416, world.terrainH 5547, three.updateMatrixWorld 2663559
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 11, gl.calls 73958, draws.total 14699, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 6, three.updateMatrixWorld 24943
+      garage:shed           links 1, gl.calls 3317, draws.total 400, three.updateMatrixWorld 6543
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 7487
+      garage:frames         links 10, gl.calls 69598, draws.total 14058, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 6, three.updateMatrixWorld 10913
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < CS.bake [as bakeCraftShadow] (hangar.js:4628:18) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 1: is skinning: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 4: mapUv: false -> uv | fogExp2:  -> false | is fog: yes -> no | is shadowMapEnabled: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing no name Mesh plain, under cageLayer:cowl (2 up), material no name MeshPhysicalMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 2: mapUv: uv -> false | is skinning: yes -> no
+          that one whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530960,srgb,atmo.inject
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 1 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < D (app.js:25695:30) < tick (app.js:25730:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < D (app.js:25695:30) < tick (app.js:25730:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < D (app.js:25695:30) < tick (app.js:25730:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < D (app.js:25695:30) < tick (app.js:25730:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < D (app.js:25695:30) < tick (app.js:25730:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 1]
+          the closest of its kind alive (no name) differs in 2: is vertexNormals: yes -> no | is opaque: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,8388608,8524817,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 0]
+          the closest of its kind alive (no name) differs in 1: is flipSided: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 675 frames; cost links 16, gl.calls 7159666, draws.total 1072716, bytes.bufferData 87918888, bytes.bufferSubData 580619528, world.terrainH 9768, three.updateMatrixWorld 2706622
+      the export against the build last committed: @107: nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6851,"struts":1,"type":"strut","wireSection":null,"wires":"bo  VS  nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6926,"struts":1,"type":"strut","wireSection":null,"wires":"bo
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":21,"steady":"on","ground":"v2c","s  VS  m2|w|{"build":"gamer","pv":21,"steady":"on","ground":"v2c","s
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":21,"steady":"on","ground":"v2c","sca  VS  m2|{"build":"gamer","pv":21,"steady":"on","ground":"v2c","sca
+      rollout:snapshot      three.updateMatrixWorld 1902
+      rollout:spec          gl.calls 4748, draws.total 241, world.terrainH 2972, three.updateMatrixWorld 9756
+      rollout:craft         links 16, gl.calls 18170, draws.total 444, bytes.bufferData 63865028, world.terrainH 27, three.updateMatrixWorld 122603
+      rollout:shedWarm      gl.calls 7136748, draws.total 1072031, bytes.bufferData 24053860, bytes.bufferSubData 580619528, world.terrainH 6769, three.updateMatrixWorld 2569532
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < craftInWorldNow (app.js:18092:18) < tick (app.js:25730:9)
+      linked by: no name, key 17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < craftInShed (app.js:18214:18) < inS (app.js:17978:22)
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25748:30 < probeCompileDress (app.js:1430:14) < src/viewer/app.js:17984:78
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 69981, draws.total 14656, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 23955
+      garage:shed           gl.calls 3178, draws.total 400, three.updateMatrixWorld 6565
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 7509
+      garage:frames         links 1, gl.calls 65760, draws.total 14015, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 9881
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 2 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 667 frames; cost gl.calls 5379931, draws.total 526689, bytes.bufferData 699648, bytes.bufferSubData 580259368, world.terrainH 6736, three.updateMatrixWorld 2502930
+  ok   roll-out 3 (no change): done
+  ok   roll-out 1 after the boot runs NO step and links nothing  (ran none, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.9 -> 0.91)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 16, gl.calls 7159666, draws.total 1072716, bytes.bufferData 87918888, bytes.bufferSubData 580619528, world.terrainH 9768, three.updateMatrixWorld 2706622)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 379291, draws.total 41277, bytes.bufferData 1367006, bytes.bufferSubData 156470960, world.terrainH 16231, three.updateMatrixWorld 432033
+  the first 40 frames after roll-out 2: gl.calls 383964, draws.total 43069, bytes.bufferData 19169344, bytes.bufferSubData 133814068, world.terrainH 5882, three.updateMatrixWorld 432117
+  the first 40 frames after roll-out 3: gl.calls 376819, draws.total 42848, bytes.bufferData 49856, bytes.bufferSubData 127981584, world.terrainH 44986, three.updateMatrixWorld 430981
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1492,"ms":14134,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":344,"naps":0,"held":{"geo":344,"fill":340,"cover":29,"grass":4,"rocks":40,"hlod":18,"hit":4,"count":1},"last":{"geo":[1492,14134],"fill":[1296,13972],"cover":[63,1371],"grass":[7,222],"rocks":[96,1818],"hlod":[39,942],"hit":[7,222],"count":[1300,14012]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 411794 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  ok   the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8640.427063999989,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  ok   a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":1,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  ok   setup: the page booted touched and lifted on Fly
+  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen weather night sound; 108 rows, 60 pills)
+  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  ok   GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+  ok   nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 18 reloading choices, live none)
+  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+  ok   LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft worldCompile frames shedCompile; links 142, gl.calls 115037, draws.total 7423, bytes.bufferData 1656284, bytes.bufferSubData 5374060, world.terrainH 410, three.updateMatrixWorld 107823)
+  ok   after the lift, nothing links (30 frames)  (gl.calls 232628, draws.total 24756, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80478)
+  ok   the setup screen goes with the loading screen
+  ok   setup: no script, timer or frame of the page threw
+  wall 1233.7 s
+GATE ROUNDTRIP: FAIL (1)
+(exit code 1)
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 236 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 265 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":12026,"composeMs":7027,"built":49,"hits":0,"misses":0,"genMs":6245,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 258 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":14098,"composeMs":6884,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2981,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 243 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":12838,"composeMs":6207,"built":16,"hits":33,"misses":0,"genMs":2555,"cache":true,"mb":155.3,"moved":4699,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  ok   local: the day's hand set to the one fixed state before the digest (WS-549: every child read at one light)
+  ok   cold: the day's hand set to the one fixed state before the digest (WS-549: every child read at one light)
+  ok   warm: the day's hand set to the one fixed state before the digest (WS-549: every child read at one light)
+  ok   partial: the day's hand set to the one fixed state before the digest (WS-549: every child read at one light)
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  ok   cold: every entry bit-identical to the page's own build (508 / 508)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold ","warm ","partial "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 9585 ms wall here, 1 ms of it waiting on the worker (local: 14811 ms)
+  cold: garage:settle 48555 ms wall here, 7 ms of it waiting on the worker (local: 42857 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (508 / 508)
+  ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  warm: garage:town 8139 ms wall here, 2 ms of it waiting on the worker (local: 14811 ms)
+  warm: garage:settle 42389 ms wall here, 5 ms of it waiting on the worker (local: 42857 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2981 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (508 / 508)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 8646 ms wall here, 0 ms of it waiting on the worker (local: 14811 ms)
+  partial: garage:settle 42697 ms wall here, 5 ms of it waiting on the worker (local: 42857 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4699 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: PASS
+=== PAVEXACT ===
+FAIL the old child: exit null 
+GATE PAVEXACT: FAIL
+(exit code 1)
+=== STRIPWORKER ===
+GATE STRIPWORKER
+CHILD load ended: exit code null, signal SIGKILL
+CHILD near ended: exit code null, signal SIGKILL
+GATE STRIPWORKER: FAIL
+(exit code 1)
+=== ROADLOD ===
+GATE ROADLOD
+PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+PASS the two roads merge into one mesh (1 meshes)
+PASS the merged mesh carries its two parts' grids (2)
+PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+PASS 5. full again: the mesh's own index and draw range
+PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)
+PASS 6b. ...from dayApply, before the strips' apply
+PASS 6c. the row reads 'far strips and roads', auto by default
+PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+PASS 7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin 35 deg, a turn past 10 deg composes at once: inside the margin)
+PASS 7a [compact]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [compact]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [compact]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [compact]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [compact]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [compact]. no camera (a node rig, the old callers): the layout as before
+PASS 7a [zero]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [zero]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [zero]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [zero]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [zero]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [zero]. no camera (a node rig, the old callers): the layout as before
+PASS 7g [zero]. a 12 deg turn sends only the chunks that changed state: 25152 indices, under half of what compact sends for it (81936)
+PASS 8a. roadCullView's span = the brute-force sweep's widest ray in 14 of 14 views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)
+PASS 8b. the composing camera (east, level, 30 m): its culled index (18112 far triangles cut), 34 chunks in view, 0 drawn empty
+PASS 8d. THE WHIP: turned 180 deg in one frame, no compose yet: that draw takes the UNCUT LAYOUT (master's; its range 138768 = layW, never the full index) (fallbacks 0 -> 1), 33 chunks in view, 0 empty; the culled index back after the draw
+PASS 8d2. the next tick composes at once (the throttle aside) and the draw is culled again: 33 chunks in view, 0 empty
+PASS 8c. the checker's selftest: a guard fooled (the wedge claimed whole) drawing the east cut to a north view -> 26 chunks in view drawn EMPTY (red, as it must); a far chunk in view zeroed by hand -> 1 empty; put back -> 0
+PASS 8e. a 6 deg turn + 3 deg nod + 20 m move with no compose, and a sub-pixel jitter: the culled index both times, no hole (0, 0 empty)
+PASS 8f. a clone of the main camera (identical matrices) and an orthographic top view take the uncut layout (identity first), no hole; the main camera itself its culled one
+PASS 8g. the sweep: 288 views (30 m and 2.5 km; heading x pitch x roll), 0 with a hole after the compose, 0 fell back, 0 holes when whipped 180 deg; 144 views cut, 42 % of their far triangles on average
+PASS 8j. the fallback = master's layout at that eye: 40624 triangles drawn, the cut-off layout 40624 (the same set), layLive 40624 = 40624
+PASS 8j2. no draw took the full-resolution index while the LOD was on (0)
+PASS 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 1/1/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+PASS 8l. a 12 deg turn composes the cut (1 compose) and sends 0 indices to the uncut layout
+PASS 8l2. a 60 m move: 1 chunks came or left near, 41088 indices sent to the uncut layout = their places + the near part (41088)
+PASS 8h. the under copy links to its road (roadCullUnderLink, underMerged's)
+PASS 8h2. east: 71 runs of the copy zeroed (9056 triangles), every chunk's run as its chunk stands (0 wrong), every run its own chunk's triangles (0 wrong)
+PASS 8h3. whipped west with no compose, the copy's draw takes its own index (fallbacks 0 -> 1); after the compose the runs follow the west wedge (0 wrong)
+PASS 8h4. cull off: the copy's own index; on again: its culled one
+PASS 8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it
+PASS 8i2. the off switch: ?roadcull=0 -> false, sessionStorage flydiy.roadcull=0 -> false, neither -> true
+PASS 9a. at the setup: the road's own index untouched (80420 triangles, no copy of it, nothing made for it); the under copy primed [itself | its cut copy], drawn 0..48252; 1 attribute made (want 1, the copy's)
+PASS 9b. the first cut compose (18112 far triangles cut) makes 1 attribute: ONE buffer [the cut 0..138768 of 337788 | the uncut layout 337788.. (138768)], the main camera drawing its cut half - so its first draw sends both; the copy drawn on its cut half
+PASS 9c. a whip with no compose: the road draws the SAME buffer's layout half (337788, 138768), 33 chunks in view, 0 holes; the copy draws its own half (0, 48252); the cut half back after
+PASS 9d. 24 composes after it (turns, nods, moves up to 920 m): 0 attributes made, the cut + layout buffer and the copy the same objects
+PASS 9e. 'full': the road its own index, the copy its own first half; on again: no attribute made, the cut + layout buffer and the copy's cut half again
+PASS 9f. ?roadcull=0 (cull off at the setup) primes nothing: the mesh's own index untouched, no layout made, the copy would keep its own index (master's path)
+PASS 10a. the load: 2.08 MB made on the card (own indices, the copies, the cut + layout buffers); the short road's layout F + n = 24216 > its N 20040 (-5's room too small: its own buffer then), both roads cut (6656, 512 far triangles)
+PASS 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 0 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+PASS 10c. a slow flight, 240 frames (144 m, 60 deg) + rollanim's draws: 0 bytes of bufferData; 3 frames wrote, 237 wrote nothing and sent 0 bytes; 458.3 KB sent for 2065.0 KB written (1.91 KB a frame); 0 stale draws
+PASS 10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: 0 stale draws (every range written while it was out of view sent), 138.8 KB sent for it, under its whole buffers (256.5 KB), no buffer made
+GATE ROADLOD: PASS
+=== MATONCE ===
+ok   1. matOnceHold and matOnceRelease found in app.js
+  ok   1a two renders in a frame walk the scene ONCE  (walks 1)
+  ok   1b the moved group lands right in both renders (x 5, y 1)  ([["mirror",1,5],["main",1,5]])
+  ok   1c a group added after the walk is placed by its own walk  (1,0,7)
+  ok   1d the flag is back after the main pass
+  ok   1e the next frame walks again and draws its own matrices  (walks 2)
+  ok   1f a hold a throw left behind is released at the next frame
+  ok   1g off: no hold
+  ok   1h off: the two renders walk twice, as before  (walks 2)
+  ok   1i a scene already held (the shed's shadow cache) is left alone
+  ok   1j ...and its flag stays its holder's to restore
+  ok   1k the shed's room, walked by pre(), is held without a second walk
+  ok   1l ...its main pass does not walk it again; the flag comes back  (walks 0)
+  ok   2a the switch: ?matonce=0 = the renders walk as before
+  ok   2b the walk stands right before the mirror block
+  ok   2c ...after the frame's writers (the visibility contract, the aurora, the hull mask, the clouds' near plane)
+  ok   2d the release follows the main pass
+  ok   2e no return between the walk and the release  (0 found)
+  ok   2f the frame's start releases any hold first
+  ok   2g syncLightLayout walks the stand-ins it adds under a hold
+  ok   2h the shed's room is held after SHED_SHADOW.pre walked it, before the main pass
+  ok   3a the vendored three's render walks the scene only when matrixWorldAutoUpdate is true
+  ok   3b the mirror's half capture saves and restores the flag (nesting with the hold)
+  ok   3c SHED_SHADOW.pre walks the room at its start (the shed hold's premise)
+GATE MATONCE: PASS
+=== SMALLFAR ===
+GATE SMALLFAR
+  ok   the block stands in render_premises.js
+  ok   1. the rail is drawn near, to 1512 m, and gone past it (its whole run would still be 112 px)
+  ok   1. each run of a rail as guardrail.js builds it carries its beam (0.312, 0.312 m)
+  ok   2. a 1 m box is drawn to 734 m; a 10 cm one to 600 m, never less
+  ok   3. an eye trembling at the limit changes nothing (0 changes in 60); the box is back at 612 m
+  ok   5. the layer is emptied and comes back as it was (5 -> 0 -> 5), visible untouched
+  ok   4. a view eight times narrower has the four groups back in one tick; the animals are never asked
+  ok   5. an instanced mesh (its things stand anywhere) is left alone
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== STRIPINC ===
+GATE STRIPINC - build fabf94a0b7d9; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+(exit code null)
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build fabf94a0b7d9; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":15300.899061000047,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":1745} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":141,"epoch":1,"asked":141,"used":141,"here":0,"missed":0,"workerMs":22207.44241899997,"waitMs":0,"why":"asked","late":false} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1745 ms in the worker)
+  family           meshes    vertices   triangles   digest inline      digest worker
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+  pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+  the world step by family, the page's thread, node ms (inline -> worker): patch 30342 -> 8972, strips 38905 -> 37832, roads 27930 -> 8102, paved 5933 -> 33, other 22049 -> 21734
+GATE PATCHWORKER: PASS
+=== COMPSTEPS ===
+GATE COMPSTEPS - build fabf94a0b7d9; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+   pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e2f75b4512c0be4c, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 4f1e60d510fe5e2b, 3095x3920 48529600 782babf5679def1c)
+4. REPORT (node ms): inline, the one task 8132.9 ms | in steps: 572 steps, 8215 ms in all, the longest 455 ms (the roads), 88 over 20 ms, 11 over 50 ms
+   by label (n, sum, longest): the roads 1 / 455 / 455 | a site 153 / 1694 / 257 | a station 6 / 939 / 210 | the swap 1 / 140 / 140 | the shelves 1 / 119 / 119 | a wood 209 / 3070 / 46 | plots 186 / 1688 / 46 | the runways 1 / 20 / 20 | the overlay 1 / 18 / 18 | the built links 7 / 52 / 17 | the renderer (make) 1 / 15 / 15 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the side hangars
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== FETCHQUIET ===
+PASS 0 the silence clock is 15 s, 3 tries (15000 ms, 3)
+PASS 1 a held request fails at 15 s and the next try delivers the bytes (bytes true, tries 2, at 15000 ms, silent 1, retried 1)
+PASS 2 held on every try: rejected after 3 tries with the failure message ("asset fetch: media/geo/test/thing.bin -> no bytes for 15 s (3 tries)", tries 3, at 45000 ms)
+PASS 3 a body that stops mid-way fails 15 s after its last chunk, the next try delivers (bytes true, tries 2, at 17000 ms)
+PASS 4 A SLOW-BUT-MOVING FETCH IS NOT FAILED: a byte every 10 s, 7 bytes over 80000 ms, delivered whole (tries 1, silent 0)
+PASS 5 a request queued silent while another streams is NOT failed; it fails 15 s after the door went quiet (B done at 70000 ms with 0 silent; A failed once and delivered at 80000 ms, tries 2)
+PASS 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
+PASS 7 an HTTP error is an error at once, no retry ("asset fetch: media/geo/test/thing.bin -> 404", tries 1, at 0 ms)
+PASS 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> 1732740 bytes)
+PASS 9 an answer with no body reader is read whole, bytes identical (whole 1)
+PASS 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (1732740 bytes, cached 1)
+PASS 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (1732740 bytes, network asked 0 times)
+PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
+PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+PASS 12 THE PAGE (its clock 300 ms: 300): the phone garage with its pilot's first character request held - the door's retry dresses the pilot (held 1, ch20 asked 2 times, retried 1, bodies edCrew1:ch20, boot failures none)
+GATE FETCHQUIET: PASS
+=== FLYTANK ===
+reference (shaped in the layout) (110 s wall): captures ["steps@3163 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666704}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page (38 s wall): captures ["steps@103 tank","steps@110 tank"]; shapings {"sync":3,"sliced":0,"syncNow":3,"frames":null,"ms":null}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":6}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":["ran:key"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page, off switch (45 s wall): captures ["steps@103 NO TANK (shaping pending)","steps@3000 tank"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.90000000000012}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"rollout","snap":["ran:key"]}]; tank null, energy 4f582be3d22d2df1
+  full game (122 s wall): captures ["steps@3313 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":2916.64666666667}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game, off switch (138 s wall): captures ["steps@3163 NO TANK (shaping pending)","steps@6092 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":3150.020000000004}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:key"]}]; tank null, energy 4f582be3d22d2df1
+  full game, cap 40 ms (156 s wall): captures ["steps@3213 NO TANK (shaping pending)","steps@6076 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":3100.020000000004}; snapshot-tank {"on":true,"cap":40,"stale":false,"waits":[{"waited":50,"timedOut":true}],"taken":2,"staleTaken":1,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:no key"]}]; tank null, energy 4f582be3d22d2df1
+  phone garage (39 s wall): captures ["steps@254 tank"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.98000000000005}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]}]; tank b787f23fcc62ea32, energy 4f582be3d22d2df1
+PASS 1 the field page shapes the tank at once under its screen (3 shaping(s)) and every capture holds it (5,5 tank meshes)
+PASS 2 the off switch: the field page captures WITHOUT the tank (today's flight; 0p,5; the shaping took 6 frames)
+PASS 3 the full game: every capture holds the tank, the boot's and the roll-out's (steps:5; waits [{"waited":150,"timedOut":false}])
+PASS 4 the off switch: the full game captures WITHOUT the tank (0p,5)
+PASS 5 the cap cut to 40 ms: a capture taken while the shaping was pending is stale (1), a later trip takes the snapshot again (true) and the last capture holds the tank (0p,5)
+PASS 6 the phone garage keeps its slicing (4 sliced, 0 at once) and its captures hold the tank (5)
+PASS 7 IDENTITY: the tank each page flies and the export's energy section are the reference's (b787f23fcc62ea32 / 4f582be3d22d2df1; field page b787f23fcc62ea32 / 4f582be3d22d2df1; full game b787f23fcc62ea32 / 4f582be3d22d2df1; full game, cap 40 ms b787f23fcc62ea32 / 4f582be3d22d2df1; phone garage b787f23fcc62ea32 / 4f582be3d22d2df1)
+  the still pair: 392003 triangles, 1980 of the tank; the pilot's eye [0,0.317,1.408] (Head), forward +z
+  triangles drawn 392003 vs the capture's own 185920 (live crew are drawn here, not baked); skipped {"highlight/marker":1,"invisible material":1}
+  triangles by layer: {"(none) ?":75964,"cageLayer:crew":123625,"cageLayer:cowl":14206,"cageLayer:eng":44344,"cageLayer:wing":28980,"cageLayer:gear":41596,"cageLayer:fin":4212,"cageLayer:stab":6440,"cageLayer:access":7778,"cageLayer:light":7310,"cageLayer:energy":1980,"cageLayer:hinge":35568}
+  drawn as see-through (glass by name, or opacity under 0.95 at the capture): 3 kind(s) [["? a35",3],["edLens_wingR a20",1],["edLens_wingL a20",1]]
+    out_az0_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az135_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az315_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_below: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right_down: tank pixels visible 0 (pixels that change without it 0)
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+GATE FLYTANK: PASS
+=== FLYPOSE ===
+the still pair (people from the left, the clip at 0.8 s vs the dressed pose): {"nIdle":4,"nRest":4,"diff":39594,"diffPax":24978,"diffPilot":14616,"px":"1000x507"}
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures fbdd5b425dbca59998b0 / fbdd5b425dbca59998b0, crew matrices b84dad9be0f95f15f810 / b84dad9be0f95f15f810, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 4 / 4
+  fly-pose off: the two captures differ at ["v.groups.cffffffIHch01.0.pos[936] -1.2202332019805908/-1.2117822170257568","v.groups.cffffffIHch01.0.nrm[936] 0.19311650097370148/0.189824178814888","v.groups.cffffffIHch01.1.pos[0] -1.079105019569397/-1.0530827045440674","v.groups.cffffffIHch01.1.nrm[0] -0.792208194732666/-0.8213111758232117","v.groups.cffffffIHch42.0.pos[0] -1.055914282798767/-1.03117835521698","v.groups.cffffffIHch42.0.nrm[0] -0.7678351402282715/-0.7906624674797058","v.groups.cffffffIHch42.1.pos[5058] -1.1836313009262085/-1.181857705116272","v.groups.cffffffIHch42.1.nrm[5058] -0.11081025004386902/-0.11934694647789001"]
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures c11b2e9d594896af4ced / c50aca12ce2ac429f461, crew matrices edf5ee70bb0561e59286 / f60d70f8d394322d85fe, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 0 / 0
+PASS 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (fbdd5b425dbca59998b0 / fbdd5b425dbca59998b0; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (c11b2e9d594896af4ced / c50aca12ce2ac429f461; crew edf5ee70bb0561e59286 / f60d70f8d394322d85fe)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 85.3 s
+GATE ROLLSND: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== WINGSMITH ===
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+  PASS 1 GAME_NAMES.game is the game's name ("Wingsmith"), written once (01_names.js)
+  PASS 2 no player-facing "flyDiy" left; the 8 places read GAME_NAMES.game
+  PASS 3 the built pages' <title> and loading brand are the name (build.js fills them from GAME_NAMES.game)
+  PASS 4 the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)
+  PASS 5 the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test
+SELFTEST (each break must go red)
+  caught the Back box says flyDiy again
+  caught the sticker's ring written by hand
+  caught the name emptied
+  caught the built page's title stale
+  caught the manifest id changed
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== CARDS ===
+FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+           src/viewer/handbook/handbook.css:26 .hb-fly (top 28% + left 50%)
+55 ok, 1 red
+GATE CARDS: FAIL
+(exit code 1)
+=== PLANETHUMB ===
+36 checks
+GATE PLANETHUMB: PASS
+
+──────── summary ────────
+CABINFAR  PASS   833.1 s
+GAUGECULL PASS   657.4 s
+ROUNDTRIP FAIL  1233.7 s
+HOUSEWORKER PASS  1001.7 s
+PAVEXACT  FAIL   216.7 s
+STRIPWORKER FAIL   528.0 s
+ROADLOD   PASS     1.9 s
+MATONCE   PASS     0.1 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   315.8 s
+PATCHWORKER PASS   510.2 s
+COMPSTEPS PASS   503.3 s
+GARAGEFIRST PASS     0.2 s
+FETCHQUIET PASS    40.1 s
+FLYTANK   PASS   659.4 s
+FLYPOSE   PASS    86.2 s
+STAND     PASS     0.1 s
+ROLLANIM  PASS    45.6 s
+ROLLSND   PASS    85.7 s
+PWA       PASS     0.4 s
+WINGSMITH PASS     0.3 s
+UPDATE    PASS     0.1 s
+UILAYER   PASS     1.7 s
+CARDS     FAIL     2.8 s
+PLANETHUMB PASS     0.0 s
+total           6724.6 s
+wall            4110.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
