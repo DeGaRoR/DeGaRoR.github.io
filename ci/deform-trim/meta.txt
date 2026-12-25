@@ -1,5 +1,5 @@
 JOB deform-trim (* Deform): ref claude/scratch-deform-ab1 = ddab5f48c3c133b2497726db88a1e3db093327d2; git rev-parse HEAD in the worktree: ddab5f48c3c133b2497726db88a1e3db093327d2
 cmd: bash ci_tools/deform-trim/run.sh (from the worktree root; its build is testing only, never committed)
-start 2026-12-25T09:29:45Z; RUNNING
+start 2026-12-25T09:29:45Z; end 2026-12-25T10:00:36Z; run.sh exit 2
 nproc 4; mem 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
