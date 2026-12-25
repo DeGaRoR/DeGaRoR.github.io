@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T10:30:21Z)
+# WORKER-3 status (2026-12-25T10:42:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2220,6 +2220,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:30Z] * World: ws635-1 DONE (helper 7; claude/ci-results-ws635-1 184f4b71, ls-remote checked; the summary ends 'DONE ws635-1'). ALL GREEN, with one caveat on step 1's timeout.
   Step 1, lodslice_ab.js on A 3e4f476852: run 1 as written (timeout 5400): NO VERDICT, killed at 5400 s (exit 124), only A's JSON line (lodslice_t5400.log). Run 2, the SAME command with timeout 10800, alone after the gates (DEFAULT 3): exit 0 in 5159 s, 'LODSLICE AB: PASS'. A: walk on, 347 walks, 196 cuts, sig 7e8763ef:2600, census [52,44,273], settle n 1231 / 19300 ms (rest). B: walk off, 0 cuts, the same sig and census, settle n 1500 / 14582 ms (cap 1500 updates). All 6 ok rows: the same trees dealt; the sliced walk finished at the roll-out; the walk was cut under the slice; ?lodslice=0 walks whole; no town links left; census equal. (Note: the tool needs ~86 min here, more than the job's 5400 s.)
   Step 2: all 10 gates PASS on A (593 s) and B 00457e2f31 (602 s): WORLDRENDER, PREMISES, PREMCOOK, HITBOX, LIFE, SCENES, CITYHOST, SCENERYED, TREEHIT, COMMITHYGIENE; no FAIL row, no SKIP, no ENV drop. Helper 7 is idle (ws632-old-1 runs on helper 1 instead).
+[10:42Z] * Planes · seaplanes: ws634-d DONE. OUT SHA: 110e3453e2b3806c53cbaadcb5899d34649461e8 (claude/ci-results-ws634-d; ONE commit, parent f90605f851; only flyDiy/tools/ws634/out2_old.log and out2_old/{build.log, cert.json (216 KB), cert.log, gates.log}; no built files). LAST LINE: 'DONE-old'. job2.sh old: exit 0, 1744 s (10:12:20-10:41:24); 19 certificates (CERT-END 10:29:55); no OOM.
+  GATE lines (all 6 present): CERTPACE PASS, REALBAND PASS, FLOATKIT PASS, CERTGATES PASS, ENGTORQUE PASS, 'GATE ENGCONFIG: FAIL'. ENGCONFIG's red rows, word for word:
+  '  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)'
+  '  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake'
+  tail -5: 'ENGTORQUE PASS   160.5 s' / 'ENGCONFIG FAIL   418.1 s' / 'BATTERY: FAIL — never deliver red.' / 'END 10:41:24' / 'DONE-old'.
 
 ## Running now
 none
