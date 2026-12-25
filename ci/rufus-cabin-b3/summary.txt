@@ -1,1 +1,15 @@
-== summ pending
+MOVED to W6 rufus-cabin-b3 (A0 REDS, 20:3xZ): stopped on WORKER-3; no flight was flown here.
+What ran first (both trees, 20:29Z; HEAD checked, build exit 0): the literal command failed at once on BOTH trees:
+  B d99873f0c9: {"key":"builds/rufus_2026-10-18_certified.json","error":"unknown aerodrome w1"}
+  L 00457e2f31: {"key":"builds/rufus_2026-10-18_certified.json","error":"unknown aerodrome w1"}
+Cause (tools/pilot_trace.js:160-162): without --world it looks the aerodrome up in its default world (HOME, A1...); 'w1' exists only on an island, so the command needs '--world <island>' (line 425: '--world' = 'an island (its premises composed)'). Not tried here.
+
+== meta:
+sha: d99873f0c9d704122ad291e5aefc232ecc959616 (tree B) + 00457e2f319d5690143eb84f28a4b85997a1b7a4 (tree L)
+out: claude/ci-results-rufus-cabin-b3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+20:29:04 tree B /workspace/wt-weld-g1 HEAD d99873f0c9d704122ad291e5aefc232ecc959616
+20:29:07 tree L /workspace/wt-planes-ws332-r1-b3 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
+20:29:07 build B exit 0
+20:29:11 build L exit 0
+20:29:14 trace B exit 1 7 s
+20:29:17 trace L exit 1 6 s
