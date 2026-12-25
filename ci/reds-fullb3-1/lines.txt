@@ -6,3 +6,5 @@ LINE 3/16 start 13:39:48: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 3 exit 0 | memory kills 0 | GATE lines: 0
 LINE 4/16 start 13:39:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=JOIN,JOINPARITY
 LINE 4 exit 1 | memory kills 0 | GATE lines: 2
+LINE 5/16 start 13:49:34: for n in 1 9 12 53 50 26 17 22 56 58 104 107 113 125 129; do echo '## DERIVED list:$n'; node --max-old-space-size=6144 tools/_derived_check.js --plane
+LINE 5 exit 0 | memory kills 0 | GATE lines: 15
