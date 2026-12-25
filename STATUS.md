@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T03:19:04Z (UTC)
+- updated: 2026-12-25T03:19:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-fullph-1b (* A0 REDS, with A0's go (25 Dec ~02:2xZ): right after reds-fullb2-1b; ref f1b796d93)
-- last progress: 2026-12-25T03:19:04Z reds-fullph-1b: batch 5 done
+- last progress: 2026-12-25T03:19:07Z reds-fullph-1b: batch 6 starts
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the same 14 lines; out claude/ci-results-reds-fullph-1b) and its lone reruns -> gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
