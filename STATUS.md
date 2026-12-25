@@ -1,20 +1,19 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T02:36:25Z (UTC)
+- updated: 2026-12-25T02:38:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb2-1a HERE alone (L12 of 14); NEXT (auto): reds-fullph-1a, with gliders-twA between its L01 and L02; heatnet-h1f-1 master on 7c
-- last progress: 02:36Z reds-fullph-1a queued
-- queue: gliders-twA (* Game; a0-physics-1 ba48bc7c0, TAILWHEEL): auto, between L01 and L02 of reds-fullph-1a
-reds-fullph-1a (* A0 REDS, A0 go; physics-trial-1 f1b796d93, fullph/reds-fullph-1a.txt @ 28680d132): auto-start right after reds-fullb2-1a
+- running job: gliders-twA HERE (between L01/L02 of reds-fullph-1a, that lane held); reds-fullph-1a HERE; heatnet-h1f-1 master on 7c
+- last progress: 02:38Z reds-fullb2-1a DONE 51/3/0
+- queue: 
 
 ## With helpers / alongside
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
 - heatnet-h1f-1 master side: 7c M01-M02 done, its drive7 runs M03-M06 on its own; WORKER-7 did WATERDAMP + M05 HERE (ROUNDTRIP NO VERDICT, 2 OOM kills; rerun pending), M02/M04 stopped (7c covers them). Combined summary when 7c is DONE.
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
-- reds-fullb2-1a (* A0 REDS, A0 priority; brutus-2 3d854a84c, list fullb2/reds-fullb2-1a.txt @ 832337700, 14 lines, 57 gates + DERIVED x5): RUNNING HERE since 00:13Z; SKIPPED-BROWSER: DMGGLASS, FLOATDUP, IMPSHARE
+- reds-fullph-1a (* A0 REDS, A0 go; physics-trial-1 f1b796d93; 14 lines): HERE since 02:36Z; held before L02 while gliders-twA (* Game, TAILWHEEL on a0-physics-1) runs between the lines
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -90,6 +89,7 @@ reds-fullph-1a (* A0 REDS, A0 go; physics-trial-1 f1b796d93, fullph/reds-fullph-
 - planes-t1-gates (* Planes; P on 7f, B on 7e, combined HERE): DONE P 65/16, B 65/16, same verdicts on all 81, no one-side FAIL line, PASS figures identical (COMMITHYGIENE merge-base note only); ARCHETYPES selftest FAIL(1) both, DESIGN selftest THROW both; out claude/ci-results-planes-t1-gates
 - planes-t1b-gates (* Planes, landing for brutus-1; P fd1af7502 on 7f + B07 here, B 9516e068a on 7e + B06/B07 here; done 11:00Z): DONE 42/43 same verdicts, shared reds TAXICLEAR UNIFY TOW PLANELISTS WINGFLEX ARCHETYPES; ROLLANIM G1115 64.1 B/frame flips on both alone = flaky; figures identical; out claude/ci-results-planes-t1b-gates
 - reds-fulltip-1 (* A0 REDS; brutus-1 tip 88761dc5a; HERE 16:33Z-00:13Z, one lane): REDS FULL TIP 1 DONE 104 PASS / 9 FAIL (MEDIA, NODUMMY, FLIGHTQ, FRAMECOST, FREIGHT, LINEUP, DMGSCAR, RADIALDIV, TOUR) / 0 NO VERDICT / 4 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE, GARAGEBUGS); DERIVED 10/10 PASS; no OOM; out claude/ci-results-reds-fulltip-1
+- reds-fullb2-1a (* A0 REDS; brutus-2 3d854a84c; HERE 00:13Z-02:36Z, one lane): REDS FULL B2 1a DONE 51 PASS / 3 FAIL (BUILT pre-build as expected, FLIGHTQ (1), FRAMECOST (4)) / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE); DERIVED 5/5 PASS; no OOM; out claude/ci-results-reds-fullb2-1a
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
