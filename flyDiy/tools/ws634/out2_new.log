@@ -1,0 +1,59 @@
+START 10:41:12
+law {"wing":0.5,"tail":1}
+cub nb 404 19072 ms
+jodel nb 502 25943 ms
+cessna nb 495 30290 ms
+cessnaF ERR ENOENT: no such file or directory, open '/workspace/ws634e_wt/flyDiy/builds/cessna172_floats_2026-11.json'
+pa18f nb 486 19697 ms
+pc6 nb 517 29183 ms
+pc6f nb 617 44459 ms
+etrainer nb 508 51772 ms
+tigermoth nb 685 51958 ms
+stearman nb 711 37041 ms
+camel nb 659 49182 ms
+dc3 nb 621 62708 ms
+ruckus nb 383 38088 ms
+petrel nb 845 100046 ms
+chinook nb 422 30498 ms
+archaeo nb 713 108297 ms
+ls4 nb 492 80843 ms
+works nb 543 43119 ms
+four nb 413 40725 ms
+CERT-END 10:55:39
+GATE CERTPACE: PASS
+GATE REALBAND: PASS
+GATE FLOATKIT: PASS
+GATE CERTGATES: PASS
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 148.1159
+PASS SIGN swirl: the other hand mirrors it (25 %) - -148.1159 vs -148.1159
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.83e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.352 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -6.55 counter -0.00 deg
+GATE ENGTORQUE: PASS
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+GATE ENGCONFIG: FAIL
+CERTPACE  PASS     0.0 s
+REALBAND  PASS   188.1 s
+FLOATKIT  PASS   110.7 s
+CERTGATES PASS    40.3 s
+ENGTORQUE PASS    91.0 s
+ENGCONFIG FAIL   248.4 s
+BATTERY: FAIL — never deliver red.
+END 11:02:56
+DONE-new
