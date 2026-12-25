@@ -21,3 +21,5 @@ note 2026-12-25T09:03:12Z: run_gates_long.js made, run_gates.js restored (REDS, 
 container restart ~09:28Z cut line 4 (TOUR retry); 2026-12-25T09:29:54Z resumed per the README: line 4 = build again, line 5 = TOUR alone on run_gates_long.js
 line 4 start 2026-12-25T09:29:54Z
 line 4 end 2026-12-25T09:30:06Z exit 0
+line 5 start 2026-12-25T09:30:08Z
+line 5 end 2026-12-25T10:28:18Z exit 1

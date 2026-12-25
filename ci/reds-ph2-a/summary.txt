@@ -1,14 +1,21 @@
 reds-ph2-a (WORKER-8): ref ff5a4dd65917dabe7637416c909072abcb68999a (claude/physics-trial-2, sources only: built by line 1, never committed), list fullph2/reds-ph2-a.txt @ 9d213fefc (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 4 of 5; updated 2026-12-25T09:30Z)
+STATUS: RUNNING (lines done: 5 of 5; updated 2026-12-25T10:28Z)
 SKIPPED-BROWSER: none (TOUR is node only).
 
 line 1: exit 0 | node tools/build.js   # physics-trial-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR
 line 4: exit 0 | node tools/build.js   # W8: built again after the container restart (09:2xZ), per the README
-line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR   # W8: TOUR alone (the rules' one retry of line 3's runner fault), run again: its first 
+line 5: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR   # W8: TOUR alone (the rules' one retry of line 3's runner fault), run again: its first try (08:45Z, tools/run_gates.js with the
 
 Per gate (its own GATE line; FAIL rows word for word under it):
   line 3 (TOUR): RUNNER FAULT, not a gate verdict - Cannot find module tools/run_gates_long.js (the list's line 2 never made it; REDS fixed the list at 52a4b63fb). TOUR's run is line 5.
+  GATE TOUR: FAIL (6)
+      FAIL 5 the user's Cub: the load door's aeroplane flies  (477 kg (the game spec's 477.8), 45 L at the start (the file says 45 L))
+      FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (512.7 m (the hold 110 m in))
+      FAIL 5 the Cessna 172 (F-HCSN): the load door's aeroplane flies  (1070.5 kg (the game spec's 1076.2), 212 L at the start (the file says 212 L))
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 913.7))
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+      FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
