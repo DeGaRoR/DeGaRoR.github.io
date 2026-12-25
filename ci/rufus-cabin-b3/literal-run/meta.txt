@@ -1,0 +1,9 @@
+job rufus-cabin-b3 (* Pilot, by A0's and REDS' order)
+worker [CLOUD] WORKER-6
+start 2026-12-25T20:35:44Z
+nproc 4
+node v22.24.0
+per tree: worktree, checkout -f, HEAD check, node tools/build.js (never committed); from flyDiy/: node tools/pilot_trace.js builds/rufus_2026-10-18_certified.json --from w1 --to w1 --stand --max 1000 --csv trace_X.csv --json trace_X.json; node /workspace/worker6/rufus/sheet_dump.js <tree>/flyDiy builds/rufus_2026-10-18_certified.json > sheet_X.json; then node /workspace/worker6/rufus/sheet_diff.js sheet_L.json sheet_B.json > sheet_diff.txt (the two scripts as sent by * Pilot, kept outside both trees)
+builds one after the other (memory); the two traces in parallel. Beside it: reds-fullt4-7's line 8 (light gates).
+sheet_diff exit 0
+end 2026-12-25T20:36:31Z

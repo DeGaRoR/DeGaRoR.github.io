@@ -1,15 +1,32 @@
-MOVED to W6 rufus-cabin-b3 (A0 REDS, 20:3xZ): stopped on WORKER-3; no flight was flown here.
-What ran first (both trees, 20:29Z; HEAD checked, build exit 0): the literal command failed at once on BOTH trees:
-  B d99873f0c9: {"key":"builds/rufus_2026-10-18_certified.json","error":"unknown aerodrome w1"}
-  L 00457e2f31: {"key":"builds/rufus_2026-10-18_certified.json","error":"unknown aerodrome w1"}
-Cause (tools/pilot_trace.js:160-162): without --world it looks the aerodrome up in its default world (HOME, A1...); 'w1' exists only on an island, so the command needs '--world <island>' (line 425: '--world' = 'an island (its premises composed)'). Not tried here.
+DONE rufus-cabin-b3 (2026-12-25T20:41:22Z, WORKER-6)
+WORKER-6 (moved here from WORKER-3, see its commits below this): the command as sent fails at once on both trees, {"error":"unknown aerodrome w1"}, as on WORKER-3; WORKER-6 got the same (literal-run/). pilot_trace.js:160-162 looks the aerodrome up in its default world without --world, and w1 (the Cabin Strip, src/core/71_player_bases.js:94-97) is on an island. WORKER-6 READING, not the literal text: the same leg with --world jolene added (the island every pilot_trace line in HANDOVER.md uses). Everything else is as sent.
 
-== meta:
-sha: d99873f0c9d704122ad291e5aefc232ecc959616 (tree B) + 00457e2f319d5690143eb84f28a4b85997a1b7a4 (tree L)
-out: claude/ci-results-rufus-cabin-b3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
-20:29:04 tree B /workspace/wt-weld-g1 HEAD d99873f0c9d704122ad291e5aefc232ecc959616
-20:29:07 tree L /workspace/wt-planes-ws332-r1-b3 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
-20:29:07 build B exit 0
-20:29:11 build L exit 0
-20:29:14 trace B exit 1 7 s
-20:29:17 trace L exit 1 6 s
+== tree B: d99873f0c9d704122ad291e5aefc232ecc959616
+   HEAD d99873f0c9d704122ad291e5aefc232ecc959616, checked
+   build exit 0
+   trace exit 0
+   sheet exit 0
+   the trace's last JSON line:
+   {"outcome":"completed","t":646.2,"phases":["TAXI@0","STOP@50.5","HOLD@50.9","ROLL@52.9","LIFTOFF@59.1","CLIMB@62.6","ENROUTE@226.3","BASE@295.5","FINAL@324.2","FLARE@621.2","ROLLOUT@626.3","STOPPED@646.2"],"goArounds":0,"final":{"captureT":359.7,"aboveRms":0.5,"vRms":0.11,"vErrMean":-0.05,"thrMin":0.2,"thrMax":0.23},"landing":{"sink":0.39,"V":17.1,"VoverVs":1.15,"pastAim":42,"off":-0.1,"run":92,"three":true,"drift":-0.04}}
+   every say with go-around / terrain / slip / designed / unstabilised:
+     stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0 vHi 0.01 dev 0.01 sink 0.48 xt 0
+     ! 226.3s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side
+     ! 226.3s designed-approach: flying the approach drawn for Cabin Strip: the slope from 4923 m out at 322 m, turning in on the left
+
+== tree L: 00457e2f319d5690143eb84f28a4b85997a1b7a4
+   HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4, checked
+   build exit 0
+   trace exit 0
+   sheet exit 0
+   the trace's last JSON line:
+   {"outcome":"completed","t":646.2,"phases":["TAXI@0","STOP@50.5","HOLD@50.9","ROLL@52.9","LIFTOFF@59.1","CLIMB@62.6","ENROUTE@226.3","BASE@295.5","FINAL@324.2","FLARE@621.2","ROLLOUT@626.3","STOPPED@646.2"],"goArounds":0,"final":{"captureT":359.7,"aboveRms":0.5,"vRms":0.11,"vErrMean":-0.05,"thrMin":0.2,"thrMax":0.23},"landing":{"sink":0.39,"V":17.1,"VoverVs":1.15,"pastAim":42,"off":-0.1,"run":92,"three":true,"drift":-0.04}}
+   every say with go-around / terrain / slip / designed / unstabilised:
+     stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0 vHi 0.01 dev 0.01 sink 0.48 xt 0
+     ! 226.3s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side
+     ! 226.3s designed-approach: flying the approach drawn for Cabin Strip: the slope from 4923 m out at 322 m, turning in on the left
+
+
+(3) not run: it is only for B failing while L lands (B lands: yes; L lands: yes).
+
+== sheet_diff.txt (L vs B), its first 60 lines:
+   DIFF KEYS 0

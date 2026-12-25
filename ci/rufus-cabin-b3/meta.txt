@@ -1,8 +1,9 @@
-sha: d99873f0c9d704122ad291e5aefc232ecc959616 (tree B) + 00457e2f319d5690143eb84f28a4b85997a1b7a4 (tree L)
-out: claude/ci-results-rufus-cabin-b3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
-20:29:04 tree B /workspace/wt-weld-g1 HEAD d99873f0c9d704122ad291e5aefc232ecc959616
-20:29:07 tree L /workspace/wt-planes-ws332-r1-b3 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
-20:29:07 build B exit 0
-20:29:11 build L exit 0
-20:29:14 trace B exit 1 7 s
-20:29:17 trace L exit 1 6 s
+job rufus-cabin-b3 (* Pilot, by A0's and REDS' order)
+worker [CLOUD] WORKER-6
+start 2026-12-25T20:37:08Z
+nproc 4
+node v22.24.0
+per tree: worktree, checkout -f, HEAD check, node tools/build.js (never committed); from flyDiy/: node tools/pilot_trace.js builds/rufus_2026-10-18_certified.json --from w1 --to w1 --stand --max 1000 --world jolene --csv trace_X.csv --json trace_X.json; node /workspace/worker6/rufus/sheet_dump.js <tree>/flyDiy builds/rufus_2026-10-18_certified.json > sheet_X.json; then node /workspace/worker6/rufus/sheet_diff.js sheet_L.json sheet_B.json > sheet_diff.txt (the two scripts as sent by * Pilot, kept outside both trees)
+builds one after the other (memory); the two traces in parallel. Beside it: reds-fullt4-7's line 8 (light gates).
+sheet_diff exit 0
+end 2026-12-25T20:41:22Z
