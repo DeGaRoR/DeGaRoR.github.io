@@ -14,3 +14,5 @@ CONTAINER RESTART ~03:07Z (uptime 0, every process gone; worktree, build and log
 line 02 (again) exit 0 2026-12-25T03:10:10Z
 line 05 start 2026-12-25T03:10:12Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
 line 05 exit 1 end 2026-12-25T03:28:21Z kills so far 0
+line 06 start 2026-12-25T03:28:24Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
+line 06 exit 1 end 2026-12-25T04:00:16Z kills so far 0
