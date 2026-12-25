@@ -1,1 +1,1 @@
-RUNNING reds-b3cloud-1: queued 20:07 UTC, ready; starts right after reds-fullb3-6t (its lines 6-7 are running), before reds-full4b-2
+RUNNING reds-b3cloud-1: started 20:25 UTC
