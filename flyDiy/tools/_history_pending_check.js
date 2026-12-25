@@ -1,4 +1,7 @@
 'use strict';
+// GATE HISTPENDING (run_gates reads the verdict line): PASS once every assert below has run; any throw, sync or async, is a FAIL line
+let done = false;
+process.on('exit', () => { if (!done) { console.log('GATE HISTPENDING: FAIL'); process.exitCode = 1; } });
 const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
 const read = f => fs.readFileSync(__dirname + '/../src/viewer/' + f + '.js', 'utf8');
 const { makeHistory, CAP, MERGE_MS } = require('../src/viewer/edit_history.js');
@@ -48,6 +51,7 @@ async function ui() {
   button.act(); assert.equal(window.CAGE_UI.P.span,3); const s1=syncs;
   event('pointerdown'); for (let i=1;i<=20;i++) { window.CAGE_UI.P.span=3-i/10; event('input'); await Promise.resolve(); }
   assert.equal(syncs,s1+1);
-  console.log('PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback');
+  console.log('PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback, one repaint an edit');
+  done = true; console.log('GATE HISTPENDING: PASS');
 }
 ui().catch(e=>{ console.error(e); process.exitCode=1; });
