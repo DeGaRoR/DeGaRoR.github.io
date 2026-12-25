@@ -1,0 +1,149 @@
+DONE deform-scar2h
+c7f0187a23 cub  20:27:41
+c7f0187a23 jodel  20:27:41
+c7f0187a23 metal  20:27:41
+906746f11d cub  20:27:45
+906746f11d jodel  20:27:45
+906746f11d metal  20:27:45
+origin/master cub RESULT 2H in 20:28:17
+origin/master jodel RESULT 2H in 20:28:57
+origin/master metal RESULT 2H in 20:29:45
+== p_906746f11d_cub.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now 44922b31d0249d40) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_906746f11d_jodel.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now 44922b31d0249d40) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_906746f11d_metal.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now 44922b31d0249d40) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_c7f0187a23_cub.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_c7f0187a23_jodel.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_c7f0187a23_metal.txt
+/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-scar2h/flyDiy/tools/_scar2h_probe.js:3:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+== p_origin_master_cub.txt
+case cub fly25 secs end t 12.00 frames 720 breaks 54 crashed true prims 15 hulls 4 rec {"hits":514266,"frames":576,"seals":3,"ms":5.682283999998617}
+scar rest states: 0.02 null seals 0 rests 0 | 4.43 waiting seals 1 rests 0 | 6.57 waiting seals 2 rests 0 | 9.67 null seals 3 rests 1
+sim beams ? def beams 404 broken 54
+piece 0 47 nodes in
+piece 1 4 nodes in
+piece 2 4 nodes in
+piece 3 1 nodes in
+hulls: 7pts m0.76 first -87.68,-6.02 | 4pts m0.76 first -86.03,-4.48 | 4pts m0.76 first -84.81,-5 | 1pts m0.76 first -113.88,-17.1
+RESULT 2H in
+== p_origin_master_jodel.txt
+case jodel fly25 secs end t 12.00 frames 720 breaks 59 crashed true prims 12 hulls 4 rec {"hits":972472,"frames":630,"seals":3,"ms":7.001446999995096}
+scar rest states: 0.02 null seals 0 rests 0 | 4.78 waiting seals 1 rests 0 | 5.90 waiting seals 2 rests 0 | 8.47 null seals 3 rests 1
+sim beams ? def beams 502 broken 59
+piece 0 95 nodes in
+piece 1 9 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+hulls: 10pts m0.76 first -93.07,-6.82 | 7pts m0.76 first -59.19,-7.78 | 1pts m0.76 first -99.63,-34.51 | 1pts m0.76 first -107.91,-32.33
+RESULT 2H in
+== p_origin_master_metal.txt
+case metal fly25 secs end t 12.00 frames 720 breaks 36 crashed true prims 16 hulls 5 rec {"hits":543731,"frames":645,"seals":2,"ms":3.04949299999862}
+scar rest states: 0.02 null seals 0 rests 0 | 4.37 waiting seals 1 rests 0 | 11.27 waiting seals 2 rests 0
+sim beams ? def beams 495 broken 36
+piece 0 72 nodes in
+piece 1 13 nodes in
+piece 2 1 nodes in
+piece 3 1 nodes in
+piece 4 1 nodes in
+hulls: 8pts m0.76 first -82.18,-2.19 | 5pts m0.76 first -79.61,-1.48 | 1pts m0.76 first -91.15,-14.58 | 1pts m0.76 first -93.54,-13.84 | 1pts m0.76 first -105.94,-21.54
+RESULT 2H in
