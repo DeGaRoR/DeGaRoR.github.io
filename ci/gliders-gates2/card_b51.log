@@ -1,0 +1,15 @@
+=== BUILT ===
+fresh build 85447622418c (496 named inputs) in /tmp/flydiy-built-lmDmRV
+  the working tree's outputs = the fresh build (9 files)
+  HEAD 90ce109ec9's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.18059350.js differ from the fresh build
+  the outputs were last committed in a6ee96595 "hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/"
+  build inputs moved since a6ee96595: 23 committed (flyDiy/src/core/00_registry.js, flyDiy/src/core/30_solver.js, flyDiy/src/core/60_gen_spec.js, flyDiy/src/core/61_gen_frame.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     5.8 s
+total              5.8 s
+wall               5.8 s  (jobs 2)
+
+BATTERY: PASS
