@@ -1,4 +1,41 @@
-PARTIAL t2c-cook-1: step 1 done, cooked=yes, A = 239ddd5d2d925867f672f36533b47e35d77447c4; gates A running
+PARTIAL t2c-cook-1: cooked=yes, A = 239ddd5d2d925867f672f36533b47e35d77447c4; A gates done (exit 1, 4154 s); B running
+
+GATE lines A:
+GATE TAXICLEAR: FAIL (8)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (4)
+GATE COMMITHYGIENE: PASS
+GATE DESIGN: PASS
+GATE PREMISES: PASS
+GATE SCENERYED: PASS
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+GATE HITBOX: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE GAMEPREM: PASS
+GATE STAGES: PASS
+
+FAIL rows A:
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+
+static_trio A: NO VERDICT, the script threw (SyntaxError: Unexpected end of input at _static_trio_check.js:14, runInContext 'globalThis.testFleetOn=fleetOn;'); see trio_A.log
 
 03:11:17 ls-remote world/t2-archretire-c = e4b496bfdc54ac649b0b644a03d80292516800c4 (checked at start)
 03:11:28 A tree HEAD e4b496bfdc54ac649b0b644a03d80292516800c4 (git rev-parse HEAD)
@@ -11,48 +48,7 @@ PARTIAL t2c-cook-1: step 1 done, cooked=yes, A = 239ddd5d2d925867f672f36533b47e3
 03:26:48 spots before/after diff exit 0 (0 = same)
 03:26:54 cook commit 239ddd5d2d925867f672f36533b47e35d77447c4; push ok=1; world/t2-archretire-c now 239ddd5d2d925867f672f36533b47e35d77447c4
 03:26:54 STEP 1 done: cooked=yes A=239ddd5d2d925867f672f36533b47e35d77447c4 (other changed files, built ones included, listed in cook_other_changes.txt, uncommitted)
-
-cook commit:
-239ddd5d2d925867f672f36533b47e35d77447c4 t2c-cook-1 cook (WORKER-3)
-
- .../media/world/jolene/premises/p_2_0.5666c523.bin | Bin 0 -> 198 bytes
- .../media/world/jolene/premises/p_2_0.7d26f0e3.bin | Bin 201 -> 0 bytes
- .../world/jolene/premises/p_31_0.7f1e2a7c.bin      | Bin 572 -> 0 bytes
- .../world/jolene/premises/p_31_0.b21e8e8f.bin      | Bin 0 -> 572 bytes
- .../world/jolene/premises/p_4_m36.2c8753ff.bin     | Bin 379 -> 0 bytes
- .../world/jolene/premises/p_4_m36.561970a2.bin     | Bin 0 -> 378 bytes
- .../world/jolene/premises/p_m16_m93.d1ef663c.bin   | Bin 0 -> 5301 bytes
- .../world/jolene/premises/p_m16_m93.e0657ad2.bin   | Bin 5302 -> 0 bytes
- .../world/jolene/premises/p_m1_2.4329d9a2.bin      | Bin 8642 -> 0 bytes
- .../world/jolene/premises/p_m1_2.a66bb2fc.bin      | Bin 0 -> 8638 bytes
- .../world/jolene/premises/p_m20_m53.21b7e647.bin   | Bin 0 -> 3967 bytes
- .../world/jolene/premises/p_m20_m53.9cf509c1.bin   | Bin 3969 -> 0 bytes
- .../world/jolene/premises/p_m34_m76.4cb03eb4.bin   | Bin 5635 -> 0 bytes
- .../world/jolene/premises/p_m34_m76.584a8d77.bin   | Bin 0 -> 5633 bytes
- .../world/jolene/premises/p_m3_m68.5dc13d9e.bin    | Bin 0 -> 531 bytes
- .../world/jolene/premises/p_m3_m68.a2d47283.bin    | Bin 533 -> 0 bytes
- .../world/jolene/premises/p_m6_m69.44cff578.bin    | Bin 0 -> 577 bytes
- .../world/jolene/premises/p_m6_m69.691e0f9d.bin    | Bin 583 -> 0 bytes
- .../world/jolene/premises/p_m7_m31.adf2c386.bin    | Bin 0 -> 279 bytes
- .../world/jolene/premises/p_m7_m31.f61b14e2.bin    | Bin 280 -> 0 bytes
- .../world/jolene/premises/t_default.0d296fa2.bin   | Bin 10459 -> 0 bytes
- .../world/jolene/premises/t_default.7a5a50d5.bin   | Bin 0 -> 10464 bytes
- .../world/jolene/premises/t_town.a84905f5.bin      | Bin 37379 -> 0 bytes
- .../world/jolene/premises/t_town.db243e1a.bin      | Bin 0 -> 37386 bytes
- flyDiy/src/core/premises_packs.json                | 150 ++++++++++-----------
- flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
- 26 files changed, 76 insertions(+), 76 deletions(-)
-
-GATE COMMITHYGIENE: PASS
-ls-remote world/t2-archretire-c after: 239ddd5d2d925867f672f36533b47e35d77447c4
-
-cook_other_changes.txt (uncommitted, for World):
- M dev.html
- M index.html
- M lab/index.html
- M lab/sw.js
- M sw.js
- M tools/flight_core.js
- M version.json
-
-spots: no spot moved (diff empty)
+04:36:08 gates A exit 1 4154 s on 239ddd5d2d925867f672f36533b47e35d77447c4
+04:36:08 static_trio A exit 1
+04:36:22 B tree HEAD d1c3741e28fb126e33327cc71117e512046eb19b
+04:36:24 build B exit 0
