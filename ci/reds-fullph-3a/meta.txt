@@ -2,3 +2,5 @@ sha: f1b796d932502ced5fb1470778828672a2f813b5
 HEAD f1b796d932502ced5fb1470778828672a2f813b5 checked 02:42:14 (git rev-parse HEAD)
 job list: claude/reds-full-jobs 28680d1324:fullph/reds-fullph-3a.txt (the same 14 lines as fullb2-3a); fullb2/README.txt read. Box ALONE; ref claude/physics-trial-1, sources only: line 1 builds (never committed).
 out: claude/ci-results-reds-fullph-3a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+line 1 start 02:42:16 (15501 MB free)
+line 1 exit 0 02:42:20
