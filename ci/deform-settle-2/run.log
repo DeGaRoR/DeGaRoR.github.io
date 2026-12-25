@@ -4,3 +4,6 @@ MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25
 pushed (RUNNING): 5568ddca29
 LINE 1/1 start 20:45:40
 HEAD checked after checkout: 3a750441aec22d9e5022e877cbf05132a8e8a1ee = 3a750441aec22d9e5022e877cbf05132a8e8a1ee (run tree /workspace/wt-job-deform-settle-2-run)
+run.sh exit 0 | memory kills 0
+run tree removed
+=== CMD exit=0 2026-12-25T21:49:53Z
