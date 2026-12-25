@@ -1,14 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T17:12:40Z (UTC)
+- updated: 2026-12-25T17:13:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: strokepin (* Livery), then reds-fullb3-5b
-- last progress: 17:12Z trailerz-2 DONE (4 PASS, DRIVE-TRIP THROW); strokepin running
-- queue: 2. strokepin (from * Livery): LIVERYSTROKE(+COMMITHYGIENE) + the verbose stroke check on 5baba50d5 then 2a9274d90 - armed after trailerz-2
-3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after trailerz-2 and strokepin. (lists 5 whole and 6 are NOT run here: REDS re-split)
-4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
+- running job: reds-fullb3-5b (from * A0 REDS; Brutus-3 4ca2120cb, list 5's lines 9-14, one lane)
+- last progress: 17:13Z strokepin DONE; reds-fullb3-5b STARTED (RUNNING pushed)
+- queue: 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
@@ -96,6 +94,7 @@
 - reds-nodummy-1 (from * A0 REDS; claude/ready/reds-nodummy-1 815153671): NODUMMY PASS, COMMITHYGIENE PASS - REDS NODUMMY DONE. out: claude/ci-results-reds-nodummy-1
 - deform-c172 + deform-dmge (from * Deform via * A0 REDS): both run.sh exit 0, summaries pushed (deform-c172 probe; deform-dmge GATE DMGMEMBERS: FAIL). out: claude/ci-results-deform-c172 @ d88065165, claude/ci-results-deform-dmge @ 53489b8e9 (on top of W10's DROPPED commits)
 - reds-trailerz-2 (from * A0 REDS; world/trailer-zones 19cd3d754e19c681397bf7640d5c382c0353e5ca, built): TRAILER PASS (PAGE row ok, 'chooser' with no CHOOSER numbers), DRIVETRAFFIC PASS, NAMES PASS, ZONES PASS; DRIVE-TRIP NO VERDICT - THROW 'ReferenceError: PREM is not defined' (_drive_trip_check.js:380) after its FAIL rows LANE, CARPARKS, ZONES - REDS TRAILERZ2 DONE. out: claude/ci-results-reds-trailerz-2 @ 6462ea650
+- strokepin (from * Livery; claude/livery-strokepin-wip 5baba50d5 then 2a9274d90, built caches off): LIVERYSTROKE PASS on both, COMMITHYGIENE PASS (5baba50d5); verbose: row 6 counts + self-tests (a), (b), (c) ok on both. out: claude/ci-results-strokepin @ 5c2cba2ad
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
