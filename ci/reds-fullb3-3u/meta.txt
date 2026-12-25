@@ -1,0 +1,8 @@
+job reds-fullb3-3u, WORKER-10
+ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684)
+list: claude/reds-full-jobs f446749dbf fullb3s/fullb3-3u.txt; start 2026-12-25T19:54:51Z; nproc 4; node v22.24.0
+commands run, in order, from flyDiy/ (the list's lines; browser and timing ids taken out of their --only lists, see skipped.txt):
+     1	node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+     2	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+     3	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+     4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP   # registered since 22 Dec
