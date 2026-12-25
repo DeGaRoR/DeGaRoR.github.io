@@ -9,6 +9,8 @@
 //     --tolpx  the budget's patchTolPx (potato / laptop 3 on train 37b; 1 every desktop preset)
 //     --at     the levels drawn for an eye there (each block's LOD by its distance), and their triangles: the frame's share
 //              (default: HOME's stand and the half-way point of its taxi - FRAMECOST's two views - and w3's stand)
+//     --blocks every block each view draws, in the json (blocks: [x, z, level, triangles, the nearest strip, metres to its box]) -
+//              a view's growth named by the strips its blocks lie by (tools/home_budget_trace.js names the pavement's; REDS 25 Dec)
 'use strict';
 process.env.FLYDIY_GROUND_RASTER = process.env.FLYDIY_GROUND_RASTER || '1';
 const fs = require('fs');
@@ -64,7 +66,11 @@ for (const v of views) {
   let tris = 0; const lv = [0, 0, 0, 0];
   for (const b of rows) { const d = Math.hypot(b.pos[0] - v.x, b.pos[1] - v.z); let k = 0; for (let L = 0; L < b.levels.length; L++) if (d >= b.levels[L].d) k = L; tris += b.levels[k].tris; lv[k]++; }
   console.log(`  ${v.id.padEnd(12)} the patch drawn: ${tris} triangles (blocks at 2 / 4 / 8 / 16 m: ${lv.join(' / ')})`);
-  out.views.push({ id: v.id, tris, lv });
+  const vb = argv.includes('--blocks') ? rows.map(b => { const d = Math.hypot(b.pos[0] - v.x, b.pos[1] - v.z); let k = 0; for (let L = 0; L < b.levels.length; L++) if (d >= b.levels[L].d) k = L;
+    let near = null, nd = Infinity; for (const a of W.aerodromes || []) { if (!a.len || !a.wid || a.kind === 'water') continue; const c = Math.cos(a.hdg), s = Math.sin(a.hdg), dx = b.pos[0] - a.x, dz = b.pos[1] - a.z, u = dx * c + dz * s, w = dx * s - dz * c;
+      const e = Math.hypot(Math.max(0, Math.abs(u) - a.len / 2), Math.max(0, Math.abs(w) - a.wid / 2)); if (e < nd) { nd = e; near = a.id; } }
+    return [+b.pos[0].toFixed(1), +b.pos[1].toFixed(1), k, b.levels[k].tris, near, Math.round(nd)]; }) : undefined;
+  out.views.push({ id: v.id, tris, lv, blocks: vb });
 }
 const jf = arg('--json', null);
 if (jf) fs.writeFileSync(jf, JSON.stringify(out, null, 1));
