@@ -1,0 +1,13 @@
+ref=f5192af126129e3a354704b73c470b5c5fe0f556 (claude/cldskip-test-1)
+HEAD check: git rev-parse HEAD = f5192af126129e3a354704b73c470b5c5fe0f556
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium (set up front)
+kills_before: 0
+start_utc: 2026-12-25T04:48:51Z
+cmd: node tools/build.js > /tmp/claude-0/s/165745269853/scratchpad/cld_build.log 2>&1
+  exit: 0  (2026-12-25T04:48:55Z)
+cmd: node tools/_cldskip_probe.js --q gfx=retro > ../ci/cldskip-1/probe_retro.txt 2>&1
+  exit: 1  (2026-12-25T04:49:15Z)
+cmd: node tools/_cldskip_probe.js --q gfx=gamer > ../ci/cldskip-1/probe_gamer.txt 2>&1
+  exit: 1  (2026-12-25T04:49:36Z)

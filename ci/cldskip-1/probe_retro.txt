@@ -1,0 +1,9 @@
+/tmp/claude-0/s/165745269853/scratchpad/wt_cld/flyDiy/tools/page_rig.js:227
+    if (!dport) throw new Error('page_rig: Chrome never opened its debugging port');
+                      ^
+
+Error: page_rig: Chrome never opened its debugging port
+    at Object.start (/tmp/claude-0/s/165745269853/scratchpad/wt_cld/flyDiy/tools/page_rig.js:227:23)
+    at async /tmp/claude-0/s/165745269853/scratchpad/wt_cld/flyDiy/tools/_cldskip_probe.js:37:15
+
+Node.js v22.24.0

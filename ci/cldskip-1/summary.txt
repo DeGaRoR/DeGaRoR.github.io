@@ -1,1 +1,7 @@
-RUNNING cldskip-1 (helper 26, claimed 2026-12-25T04:48:09Z)
+PARTIAL cldskip-1: the probes are done, the gates are running (helper 26)
+
+== probe_retro: last line ==
+Node.js v22.24.0
+
+== probe_gamer: last line ==
+Node.js v22.24.0
