@@ -1,4 +1,4 @@
-RUNNING
+DONE
 REDS FULL B3 8a (job reds-fullb3-8a) on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only), built here for testing only; list fullb3s/fullb3-8a.txt
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
@@ -60,3 +60,5 @@ FAIL rows, word for word (per gate):
     FAIL mosquito_1: FLIGHT airborne inside 300 s
 
 counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 33 / FAIL 3 / NO VERDICT 0
+
+REDS FULL B3 8a DONE  PASS 33 / FAIL 3 / NO VERDICT 0
