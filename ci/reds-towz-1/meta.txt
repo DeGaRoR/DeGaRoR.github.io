@@ -1,0 +1,2 @@
+17:17:57 start; refs resolved after a fetch of world/trailer-zones + claude/a0-brutus-3; tree /workspace/wt-planes-ws332-r1-b3
+out: claude/ci-results-reds-towz-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

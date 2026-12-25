@@ -1,0 +1,8 @@
+RUNNING reds-towz-1 (WORKER-3 box, own worktree, one lane): GATE TOW per ref (3 shards, --jobs=1)
+
+== 1 19cd3d754e19c681397bf7640d5c382c0353e5ca  [not run yet]
+
+== 2 4ca2120cbf4b71b94dc0e3b45f92245196ed9684  [not run yet]
+
+== meta:
+17:17:57 start; refs resolved after a fetch of world/trailer-zones + claude/a0-brutus-3; tree /workspace/wt-planes-ws332-r1-b3
