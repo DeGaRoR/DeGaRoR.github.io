@@ -1,4 +1,4 @@
-RUNNING REDS TOUR3 A (shards so far; the next one running)
+REDS TOUR3 A DONE (4 shards): shard 0/4: GATE TOUR: PASS | shard 1/4: GATE TOUR: FAIL (2) | shard 2/4: GATE TOUR: PASS | shard 3/4: GATE TOUR: PASS | 
 reds-tour3-a (A0 REDS): ref 51b0cbf4a (claude/physics-trial-3) + tools/_tour_check.js and tools/_tour_lib.js checked out from 621598793 (Pilot's tourscope-1, as Brutus-3 has them), build.js (testing only, never committed); from flyDiy/ node tools/_tour_check.js --show --shard=0/4, 1/4, then (A0 REDS' ADD, 12:07Z, taken off WORKER-6) 2/4 and 3/4 on the same tree, one after another, each with a 3600 s cap. Logs: shard0.log ... shard3.log.
 LINE 1/3 11:59:57: git checkout 621598793 -- tools/_tour_check.js tools/_tour_lib.js; node tools/build.js
 LINE 1 checkout exit 0, build exit 0
@@ -8,6 +8,8 @@ LINE 3/3 start 12:28:31: timeout 3600 node tools/_tour_check.js --show --shard=1
 LINE 3 shard 1 exit 1 | 13:05:50 | memory kills 0 | GATE TOUR: FAIL (2)
 LINE 4/5 start 13:05:53: timeout 3600 node tools/_tour_check.js --show --shard=2/4 (A0 REDS' ADD)
 LINE 4 shard 2 exit 0 | 13:12:34 | memory kills 0 | GATE TOUR: PASS
+LINE 5/5 start 13:12:37: timeout 3600 node tools/_tour_check.js --show --shard=3/4 (A0 REDS' ADD)
+LINE 5 shard 3 exit 0 | 13:21:56 | memory kills 0 | GATE TOUR: PASS
 
 # shard 0/4: its GATE TOUR line(s) and every FAIL row, word for word:
   GATE TOUR: PASS
@@ -19,4 +21,7 @@ LINE 4 shard 2 exit 0 | 13:12:34 | memory kills 0 | GATE TOUR: PASS
       FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
 
 # shard 2/4: its GATE TOUR line(s) and every FAIL row, word for word:
+  GATE TOUR: PASS
+
+# shard 3/4: its GATE TOUR line(s) and every FAIL row, word for word:
   GATE TOUR: PASS

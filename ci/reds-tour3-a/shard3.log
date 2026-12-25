@@ -1,0 +1,11 @@
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (224cc669, v5): flown UNSIZED
+  ok   HOME > nv_strip       1137 s | dep: turned 251.2 deg (U-turn), roll 203.8 m in, lift-off 98.2 m | final 1528.4 m / 138.4 m, clear 7.6 m (ground) | td sink 0.86 m/s, 15.9 m/s, run 81 m, off 0 m | fuel 41.7 L
+  ok   nv_strip > mn_strip    494 s | dep: turned 112.5 deg, roll 17.9 m in, lift-off 105.2 m | final 1225.3 m / 415.6 m, clear 6.6 m (ground) | td sink 1.52 m/s, 14.8 m/s, run 80 m, off -0.2 m | fuel 43.2 L
+  the user's Cub: HOME > nv_strip > mn_strip (552 s)
+  ok   6 the user's Cub HOME > nv_strip: lands at East Point and stops on it, no fault  (td {"run":81,"sink":0.86,"V":15.9,"offCentre":0,"pastAim":11,"k":0,"three":false,"onStrip":true,"tdIn":21,"stopLeft":47})
+  ok   6 the user's Cub HOME > nv_strip: the first approach lands (no go-around)  (final {"d":1528.4,"h":138.4})
+  ok   6 the user's Cub nv_strip > mn_strip: takes off from East Point and lands at Jumbo Mine, no fault  (ok)
+  ok   6 the user's Cub nv_strip > mn_strip: the roll began at the strip's hold or nearer the end  (17.9 m (the hold 38 m in))
+  ([shard 3/4])
+GATE TOUR: PASS
+SHARD 3/4: 1 of 4 heavy jobs

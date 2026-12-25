@@ -6,3 +6,5 @@ LINE 3/3 start 12:28:31: timeout 3600 node tools/_tour_check.js --show --shard=1
 LINE 3 shard 1 exit 1 | 13:05:50 | memory kills 0 | GATE TOUR: FAIL (2)
 LINE 4/5 start 13:05:53: timeout 3600 node tools/_tour_check.js --show --shard=2/4 (A0 REDS' ADD)
 LINE 4 shard 2 exit 0 | 13:12:34 | memory kills 0 | GATE TOUR: PASS
+LINE 5/5 start 13:12:37: timeout 3600 node tools/_tour_check.js --show --shard=3/4 (A0 REDS' ADD)
+LINE 5 shard 3 exit 0 | 13:21:56 | memory kills 0 | GATE TOUR: PASS

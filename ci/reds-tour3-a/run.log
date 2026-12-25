@@ -19,3 +19,7 @@ LINE 4/5 start 13:05:53: timeout 3600 node tools/_tour_check.js --show --shard=2
 LINE 4 shard 2 exit 0 | 13:12:34 | memory kills 0 | GATE TOUR: PASS
 === CMD exit=0 2026-12-25T13:12:34Z
 === CMD 2026-12-25T13:12:34Z: W=$PWD; O=$W/ci/reds-tour3-a; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W reds-tour3-a "shard 2"; cd flyDiy; echo "LINE 5/5 start $(date -u +%T): timeout 3600 node tools/_tour_check.js --show --shard=3/4 (A0 REDS' ADD)" | tee -a $O/lines.txt; K0=$(dmesg | grep -c "Killed process"); timeout 3600 node tools/_tour_check.js --show --shard=3/4 > $O/shard3.log 2>&1; e=$?; echo "LINE 5 shard 3 exit $e | $(date -u +%T) | memory kills $(( $(dmesg | grep -c "Killed process") - K0 )) | $(grep -E '^GATE TOUR' $O/shard3.log | tail -1)" | tee -a $O/lines.txt; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/q/tour_sum.sh $O done
+pushed (shard 2): 95ee3bedff
+LINE 5/5 start 13:12:37: timeout 3600 node tools/_tour_check.js --show --shard=3/4 (A0 REDS' ADD)
+LINE 5 shard 3 exit 0 | 13:21:56 | memory kills 0 | GATE TOUR: PASS
+=== CMD exit=0 2026-12-25T13:21:56Z
