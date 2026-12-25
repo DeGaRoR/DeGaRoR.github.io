@@ -1,0 +1,1 @@
+RUNNING deform-dmge (WORKER-10, queued 16:21:07Z): a short job between two lines, after reds-full4b-1's TOUR line (A0's order: Brutus-3 2a/6t, then 4b, first).
