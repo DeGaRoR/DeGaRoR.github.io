@@ -1,0 +1,1 @@
+RUNNING wallmirror-1 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallmirror-1, HEAD 94c27222f4e4c8b70255fbeb009c2bc9a8e129e8 (want 94c27222f4e4c8b70255fbeb009c2bc9a8e129e8); from flyDiy/: bash ci_input/wallmirror/job.sh /tmp/wm; start 2026-12-25T20:57:10Z
