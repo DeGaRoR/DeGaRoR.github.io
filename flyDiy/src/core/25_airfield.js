@@ -795,7 +795,7 @@ const GP_PARKED_FOOT = {
 };
 const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
 // ARCHETYPES RETIRED (the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between"):
-// a parked aeroplane's key is 'list:<n>', a row of the default list (builds/lists/plane_lists.json - rows are only ever
+// a parked aeroplane's key is 'list:<n>', a row of the default list (the garage's list file under builds/lists/ - rows are only ever
 // added, so n is stable), and the table above is keyed by it. THE LEGACY ALIAS, ON READ ONLY: a record written before
 // (the user's saves keep their archetype keys, never rewritten) reads as the row that IS that aeroplane - the four
 // Jolene parks (cub, c172, jodel, chinook), then each archetype's `alike` row as the list named it on 24 Dec - and any
