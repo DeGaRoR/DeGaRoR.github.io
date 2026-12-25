@@ -2,3 +2,4 @@
 f06b365286 WS-524 GEN_SIZE_V 4: the sizing stamp keys the certificate's own desig :: GATE DMGINTEGRITY: PASS :: 0 FAIL lines 20:56:56
 9b66214209 FIN-KEEL (WS-448): the fin's keel tab flies where it is drawn, under t :: GATE DMGINTEGRITY: FAIL :: 13 FAIL lines 20:59:09
 e897ad086f WS-524 FIN-KEEL null: a card without a keel keeps its certificate key  :: GATE DMGINTEGRITY: FAIL :: 13 FAIL lines 21:01:21
+62e82484c1 WS-524 FIN-KEEL re-cut: the 13 keel cards' maps (bench take2 on 26ca1e :: GATE DMGINTEGRITY: FAIL :: 12 FAIL lines 21:03:46
