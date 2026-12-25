@@ -1,0 +1,1 @@
+RUNNING deform-kbsize (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-kbsize 1f2ebd51989b44077d086aea48827be161da936a; cmd (from the repo root): bash ci_tools/deform-kbsize/run.sh; start 2026-12-25T22:29:16Z
