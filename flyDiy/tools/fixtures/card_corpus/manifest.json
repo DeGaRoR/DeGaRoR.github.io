@@ -1,0 +1,4167 @@
+{
+ "what": "flydiy-card-corpus",
+ "v": 1,
+ "rule": "append only: never remove, rename or rewrite an entry or its file (GATE CARDCORPUS)",
+ "files": [
+  {
+   "file": "birdman.card",
+   "from": "ed4d8ddbd^:bugReports/birdman.json",
+   "sha256": "909978d87f08b750d1049e6ac1519d81c2b761ad52cf6362b61630481dde588e",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.23463989156294,
+      "AR": 7.375297401169674,
+      "cBar": 1.4499999999999997,
+      "span": 10.6,
+      "xAC": 1.0985999999999994,
+      "a3d": 4.330942074885233,
+      "eAR": 17.100157850466278,
+      "aStall": 0.30547232618535614
+     }
+    ],
+    "span": 10.6,
+    "Sw": 15.2346,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "cessna_(2).card",
+   "from": "ed4d8ddbd^:bugReports/cessna (2).json",
+   "sha256": "87744600530da9dddfc301b072eaa9fefac84772cb6e88ee655ffbc8b059028d",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "io360_mccauley",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessnaFloats.card",
+   "from": "ed4d8ddbd^:bugReports/cessnaFloats.json",
+   "sha256": "8f0e4c40acfc564c6fc89272900be371d82dfc022fe43ef56c2dfd9b325f2b4f",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "io360_mccauley",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "flydiy-build_(4).card",
+   "from": "ed4d8ddbd^:bugReports/flydiy-build (4).json",
+   "sha256": "516a3a7c2fe1b7b0e0eb672ee75b6e5f0dcce33d741b78fae0e095ff5b0d7b36",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 10.549113098341875,
+      "AR": 7.678370612286989,
+      "cBar": 1.2407859302006043,
+      "span": 9,
+      "xAC": 0.7579464825501508,
+      "a3d": 4.39537430096169,
+      "eAR": 18.150712613581714,
+      "aStall": 0.3004629158013772
+     }
+    ],
+    "span": 9,
+    "Sw": 10.5491,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/0/-/1/false"
+   }
+  },
+  {
+   "file": "birdman_2.card",
+   "from": "ed4d8ddbd^:builds/candidates/birdman.json",
+   "sha256": "36447614a050ac8918becf5e97d751653f1acc11ab33559ac2707ec695a527f6",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.23463989156294,
+      "AR": 7.375297401169674,
+      "cBar": 1.4499999999999997,
+      "span": 10.6,
+      "xAC": 1.0985999999999994,
+      "a3d": 4.330942074885233,
+      "eAR": 17.100157850466278,
+      "aStall": 0.30547232618535614
+     }
+    ],
+    "span": 10.6,
+    "Sw": 15.2346,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v7_twin_2026-09-04.card",
+   "from": "ed4d8ddbd^:builds/candidates/build_v7_twin_2026-09-04.json",
+   "sha256": "8152996b81e446816ef03ce54bebd7170d5a4223dce4a35fa7a8a9a7444a0a3e",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.629999999999999,
+      "AR": 6.482758620689657,
+      "cBar": 1.4499999999999997,
+      "span": 9.4,
+      "xAC": 1.0027499999999996,
+      "a3d": 4.190474927768696,
+      "eAR": 15.192467491018226,
+      "aStall": 0.3161164977860106
+     }
+    ],
+    "span": 9.4,
+    "Sw": 13.63,
+    "engines": "rotax582_ivo+rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0.3/-/-/1/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_2.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/Twin_busher_floats_2.json",
+   "sha256": "72895b2a735400a0d66cadbd13d3894af820dee98ca7a0bd6634780fa369ff6f",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.329055147495836,
+      "AR": 7.468823022578997,
+      "cBar": 1.5261261261261259,
+      "span": 10.7,
+      "xAC": 0.8924797297297293,
+      "a3d": 4.383180982941355,
+      "eAR": 17.958337864263967,
+      "aStall": 0.30806739043171516
+     }
+    ],
+    "span": 10.7,
+    "Sw": 15.3291,
+    "engines": "rotax915_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-0.05/-/3/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_3b.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/Twin_busher_floats_3b.json",
+   "sha256": "a892118c772f98566c6b23321bf7abd49b05a34c7c67f7ce11e42b00e19892d4",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.329055147495836,
+      "AR": 7.468823022578997,
+      "cBar": 1.5261261261261259,
+      "span": 10.7,
+      "xAC": 1.440227477477477,
+      "a3d": 4.21734415685529,
+      "eAR": 17.958337864263967,
+      "aStall": 0.30391184786065734
+     }
+    ],
+    "span": 10.7,
+    "Sw": 15.3291,
+    "engines": "rotax916_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "1.6/-0.05/-/3/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_4.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/Twin_busher_floats_4.json",
+   "sha256": "308c3f0a9ba054a259830225e0ce70e7c6ae0e2c48ae1bbf81255a12f30cd95b",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.329055147495836,
+      "AR": 7.468823022578997,
+      "cBar": 1.5261261261261259,
+      "span": 10.7,
+      "xAC": 1.4794166666666662,
+      "a3d": 4.367488991898294,
+      "eAR": 17.958337864263967,
+      "aStall": 0.3076698362119783
+     }
+    ],
+    "span": 10.7,
+    "Sw": 15.3291,
+    "engines": "rotax915_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.4/-0.05/-/3/false"
+   }
+  },
+  {
+   "file": "build_v7_ultralight_2026-09-05.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/build_v7_ultralight_2026-09-05.json",
+   "sha256": "2aeffbdd1fe3ba9adb1a4cc54a9643ff3a1531b32e4cfb9d9b5d4b180e5f7f33",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.7,
+      "AR": 7.866666666666667,
+      "cBar": 1.5,
+      "span": 11.8,
+      "xAC": 0.8577499999999997,
+      "a3d": 4.40748955590515,
+      "eAR": 17.585285379371623,
+      "aStall": 0.29141656959254986
+     }
+    ],
+    "span": 11.8,
+    "Sw": 17.7,
+    "engines": "rotax582_ivo+rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "composite_jodel_2026-10-07.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/composite_jodel_2026-10-07.json",
+   "sha256": "370991a4c4af5065e9fa534e0e816fc2f8e3749df3bf70f36d0a09199141e581",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.800773482559432,
+      "AR": 4.99174920065596,
+      "cBar": 1.672146118721461,
+      "span": 8.3,
+      "xAC": 0.40578652968036494,
+      "a3d": 4.115470795775867,
+      "eAR": 13.705245588669237,
+      "aStall": 0.34746809537250356
+     }
+    ],
+    "span": 8.3,
+    "Sw": 13.8008,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "glass",
+    "unknown": "",
+    "rows": "0/0/0/5/false"
+   }
+  },
+  {
+   "file": "cub_fittings_hand_2026-10.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/cub_fittings_hand_2026-10.json",
+   "sha256": "c6ea59cc8a4186358d0f5bbae4371ebe8a704a682568a4246fd48365a2e34c8d",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "superpetrel_V1.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/superpetrel_V1.json",
+   "sha256": "309f88b0b3e29f5b09cb5d2c38d2bb7f7310c764df4c8015c3732e571e9c3fe3",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.966858347057704,
+      "AR": 9.357301827739027,
+      "cBar": 1,
+      "span": 9.16,
+      "xAC": 1.52895,
+      "a3d": 4.639155487504964,
+      "eAR": 23.180976969973628,
+      "aStall": 0.2987200506574898
+     },
+     {
+      "Sw": 5.51759289474462,
+      "AR": 8.880684192317155,
+      "cBar": 0.8,
+      "span": 7,
+      "xAC": 1.42895,
+      "a3d": 4.584742299430399,
+      "eAR": 21.88322026661028,
+      "aStall": 0.3026956382635686
+     }
+    ],
+    "span": 9.16,
+    "Sw": 14.4845,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "superpetrel_V2.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/superpetrel_V2.json",
+   "sha256": "c917e5f5d65b1cde5e3911f584d6f7cf8954b5027e2e060d88af0d17b61d6daa",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.966858347057704,
+      "AR": 9.357301827739027,
+      "cBar": 1,
+      "span": 9.16,
+      "xAC": 1.52895,
+      "a3d": 4.639155487504964,
+      "eAR": 23.180976969973628,
+      "aStall": 0.2987200506574898
+     },
+     {
+      "Sw": 5.51759289474462,
+      "AR": 8.880684192317155,
+      "cBar": 0.8,
+      "span": 7,
+      "xAC": 1.42895,
+      "a3d": 4.584742299430399,
+      "eAR": 21.88322026661028,
+      "aStall": 0.3026956382635686
+     }
+    ],
+    "span": 9.16,
+    "Sw": 14.4845,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "superpetrel_V4.card",
+   "from": "ed4d8ddbd^:builds/candidates/review/superpetrel_V4.json",
+   "sha256": "155ed8df72a6eeadae6421128dc766af988983332e9a52a618c4694b51d33e52",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.966858347057704,
+      "AR": 9.357301827739027,
+      "cBar": 1,
+      "span": 9.16,
+      "xAC": 1.52895,
+      "a3d": 4.639155487504964,
+      "eAR": 23.180976969973628,
+      "aStall": 0.2987200506574898
+     },
+     {
+      "Sw": 5.51759289474462,
+      "AR": 8.880684192317155,
+      "cBar": 0.8,
+      "span": 7,
+      "xAC": 1.42895,
+      "a3d": 4.584742299430399,
+      "eAR": 21.88322026661028,
+      "aStall": 0.3026956382635686
+     }
+    ],
+    "span": 9.16,
+    "Sw": 14.4845,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "cessna172_2026-09-20.card",
+   "from": "ed4d8ddbd^:builds/cessna172_2026-09-20.json",
+   "sha256": "ec6384ba93f1a8c6dbf123be35848f3c18633611dde83f1f545c789762eb82b7",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.39535,
+      "AR": 6.577749268157442,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.25222988941525,
+      "eAR": 15.363877779040015,
+      "aStall": 0.3243840843399429
+     }
+    ],
+    "span": 11,
+    "Sw": 18.3954,
+    "engines": "o540_hartzell",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessna172_floats_2026-11.card",
+   "from": "ed4d8ddbd^:builds/cessna172_floats_2026-11.json",
+   "sha256": "b4e72f770afc7d5d4e85f3fba8a4d04b82d58c5f5dac4d78f1c10da91ec7c803",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.39535,
+      "AR": 6.577749268157442,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.25222988941525,
+      "eAR": 15.363877779040015,
+      "aStall": 0.3243840843399429
+     }
+    ],
+    "span": 11,
+    "Sw": 18.3954,
+    "engines": "o540_hartzell",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "jodel_2026-09-20.card",
+   "from": "ed4d8ddbd^:builds/jodel_2026-09-20.json",
+   "sha256": "ae815ddec0bc029f94a428da70cb8e6acf419e8beb3e53a37b51c91546d5d680",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.802321342223633,
+      "AR": 4.991189401543193,
+      "cBar": 1.672146118721461,
+      "span": 8.3,
+      "xAC": 0.40578652968036494,
+      "a3d": 4.115357198056349,
+      "eAR": 13.703985862136978,
+      "aStall": 0.3292056684804087
+     }
+    ],
+    "span": 8.3,
+    "Sw": 13.8023,
+    "engines": "o200_eprops",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/0/0/2/false"
+   }
+  },
+  {
+   "file": "rufus-starter_2026-10-18.card",
+   "from": "ed4d8ddbd^:futureDesigns/game/aircraft-candidates/rufus-starter_2026-10-18.json",
+   "sha256": "39cfc4a1867117a5e25cad3ba80a6496cfbce94669d881705559b79a38069d29",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.35,
+      "AR": 7.266666666666667,
+      "cBar": 1.5,
+      "span": 10.9,
+      "xAC": 0.8577499999999997,
+      "a3d": 4.340846793788878,
+      "eAR": 16.570284046482556,
+      "aStall": 0.29700373595222973
+     }
+    ],
+    "span": 10.9,
+    "Sw": 16.35,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v10_cessnaMetal_2026-09-26.card",
+   "from": "ed4d8ddbd^:tools/fixtures/build_v10_cessnaMetal_2026-09-26.json",
+   "sha256": "f7b6219a543a3e15fb8e5347d0b33b71edafb49b9ecef9e9febb3d844da32861",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.39535,
+      "AR": 6.577749268157442,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.25222988941525,
+      "eAR": 15.363877779040015,
+      "aStall": 0.3243840843399429
+     }
+    ],
+    "span": 11,
+    "Sw": 18.3954,
+    "engines": "o540_hartzell",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "build_v5_2026-08-30.card",
+   "from": "ed4d8ddbd^:tools/fixtures/build_v5_2026-08-30.json",
+   "sha256": "ec9890385f084da88f8b39d7352c30baf93213ed4627255305f5470e6c0fac65",
+   "stated": 5,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.450619298297466,
+      "AR": 6.472232476210141,
+      "cBar": 1.6,
+      "span": 10,
+      "xAC": 0.78,
+      "a3d": 4.2310969080989285,
+      "eAR": 15.642676880432244,
+      "aStall": 0.3135363799482964
+     }
+    ],
+    "span": 10,
+    "Sw": 15.4506,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "-/-/0/2/false"
+   }
+  },
+  {
+   "file": "build_v5_swept_2026-09-01.card",
+   "from": "ed4d8ddbd^:tools/fixtures/build_v5_swept_2026-09-01.json",
+   "sha256": "ecd1ebdb4bb0abede667b6b6117af9290dfcabb62cd44be75011a532bf206928",
+   "stated": 5,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.806507299819083,
+      "AR": 7.242961440458615,
+      "cBar": 1.4095238095238096,
+      "span": 10,
+      "xAC": 1.1579949761904762,
+      "a3d": 4.378264954195683,
+      "eAR": 18.93451620197092,
+      "aStall": 0.2956765206787875
+     }
+    ],
+    "span": 10,
+    "Sw": 13.8065,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0.8938/0.4022/0/2/false"
+   }
+  },
+  {
+   "file": "build_v8_drawn-tail_2026-09-08.card",
+   "from": "ed4d8ddbd^:tools/fixtures/build_v8_drawn-tail_2026-09-08.json",
+   "sha256": "927129a57ac825b4ed73643bea2a2da85860114c18cf8f966d4dfbc1aea38754",
+   "stated": null,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.450619298297468,
+      "AR": 6.47223247621014,
+      "cBar": 1.6,
+      "span": 10,
+      "xAC": 0.8677499999999997,
+      "a3d": 4.231096908098928,
+      "eAR": 15.642676880432242,
+      "aStall": 0.31353637994829653
+     }
+    ],
+    "span": 10,
+    "Sw": 15.4506,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/2/false"
+   }
+  },
+  {
+   "file": "build_v8_pusher_2026-09-11.card",
+   "from": "ed4d8ddbd^:tools/fixtures/build_v8_pusher_2026-09-11.json",
+   "sha256": "38327d9b1b5ee614e90b0f52cda7aba4b479f64a2e30d0aae96f8d69d69cbe8b",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.736059586546455,
+      "AR": 7.211960656456314,
+      "cBar": 1.35,
+      "span": 9.2,
+      "xAC": 0.7788499999999998,
+      "a3d": 4.3236093480909545,
+      "eAR": 16.98641124746688,
+      "aStall": 0.3060518861766229
+     }
+    ],
+    "span": 9.2,
+    "Sw": 11.7361,
+    "engines": "rotax582_ivo",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "camel_2026-10.card",
+   "from": "ed4d8ddbd^:tools/fixtures/camel_2026-10.json",
+   "sha256": "d949840afe9cb2fa3491d92b796a9d930c2aff7a7857d28a435cfa4ce0a47bcf",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.041642100609073,
+      "AR": 6.58968107614957,
+      "cBar": 1.37,
+      "span": 8.53,
+      "xAC": 0.357,
+      "a3d": 4.280300826809973,
+      "eAR": 16.336990288706513,
+      "aStall": 0.30951537930796297
+     },
+     {
+      "Sw": 11.041642100609073,
+      "AR": 6.58968107614957,
+      "cBar": 1.37,
+      "span": 8.53,
+      "xAC": 0.837,
+      "a3d": 4.280300826809973,
+      "eAR": 16.336990288706513,
+      "aStall": 0.30951537930796297
+     }
+    ],
+    "span": 8.53,
+    "Sw": 22.0833,
+    "engines": "clerget9b_wood",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/-/2/false"
+   }
+  },
+  {
+   "file": "cub_quadwin_2026-10.card",
+   "from": "ed4d8ddbd^:tools/fixtures/cub_quadwin_2026-10.json",
+   "sha256": "761020e50d125f09379d18ba42f2beaa54d8fb0cbc275905bf9332622d4b09dd",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "mosquito_0.card",
+   "from": "ed4d8ddbd^:tools/fixtures/repro/mosquito_0.json",
+   "sha256": "0ce6b0c196765076e72c5918a22c4f432f95981107e89fddd3afdc034d391204",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.233453863333127,
+      "AR": 7.069957590573276,
+      "cBar": 1.4499999999999997,
+      "span": 9.3,
+      "xAC": 0.18475339999999987,
+      "a3d": 4.4046420056253694,
+      "eAR": 18.30980267488792,
+      "aStall": 0.2979305581975879
+     }
+    ],
+    "span": 9.3,
+    "Sw": 12.2335,
+    "engines": "m14p_v530",
+    "gear": "taildragger",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/0/0/false"
+   }
+  },
+  {
+   "file": "stearman_2026-10.card",
+   "from": "ed4d8ddbd^:tools/fixtures/stearman_2026-10.json",
+   "sha256": "74c22cc916fe12e03945214dbbf0264c98a5ee1a63e7f406d5cd57b4abfcf1e0",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.971563345166242,
+      "AR": 6.873962320990162,
+      "cBar": 1.5199999999999998,
+      "span": 9.8,
+      "xAC": 0.4810999999999999,
+      "a3d": 4.305452079642069,
+      "eAR": 16.709556569082547,
+      "aStall": 0.3074954866736749
+     },
+     {
+      "Sw": 13.944183916713467,
+      "AR": 6.47223247621014,
+      "cBar": 1.5199999999999998,
+      "span": 9.5,
+      "xAC": 1.1411,
+      "a3d": 4.231096908098928,
+      "eAR": 15.642676880432242,
+      "aStall": 0.31353637994829653
+     }
+    ],
+    "span": 9.8,
+    "Sw": 27.9157,
+    "engines": "w670_hs2b",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "stol_cub_kit.card",
+   "from": "ed4d8ddbd^:tools/fixtures/stol_cub_kit.json",
+   "sha256": "21fc3949f369a6cce52200cfddd05f170e06ed2fba26c8ebff63ad2b9da36094",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.817880415331175,
+      "AR": 6.425567875149082,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.258365473469929,
+      "eAR": 16.021986468282485,
+      "aStall": 0.29213920044023184
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.8179,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "stol_cub_showcase.card",
+   "from": "ed4d8ddbd^:tools/fixtures/stol_cub_showcase.json",
+   "sha256": "117ee6f40a2483399f6c76459420a568f5a0c8a65de333068f88574daf9f1585",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.817880415331175,
+      "AR": 6.425567875149082,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.258365473469929,
+      "eAR": 16.021986468282485,
+      "aStall": 0.29213920044023184
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.8179,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "floatplane_spec.card",
+   "from": "ed4d8ddbd^:tools/perf/water_check/floatplane_spec.json",
+   "sha256": "c1027b9b707e18028b90cd284f312733124f2e0d77ca6e5b55dbc56abf867a09",
+   "stated": null,
+   "added": "2026-12-22",
+   "why": "deleted or moved by CANON-CLEAN ed4d8ddbd (15 Nov): restored as vintages",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.423277,
+      "AR": 7.991608008068747,
+      "cBar": 1.4751659582040983,
+      "span": 11.8,
+      "xAC": 1.0851659574468084,
+      "a3d": 4.3749330750298885,
+      "eAR": 17.807133034169514,
+      "aStall": 0.302036178969119
+     }
+    ],
+    "span": 11.8,
+    "Sw": 17.4233,
+    "engines": "a65_sensenich74+a65_sensenich74",
+    "gear": "floats",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "-/-/-/1/false"
+   }
+  },
+  {
+   "file": "cessnaFloatsWOrks.card",
+   "from": "28eb53644:bugReports/cessnaFloatsWOrks.json",
+   "sha256": "1e32739d3e5648463dd8a4ce2c1cfd4ad35474464c029c7e763948954533031a",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "o540_hartzell",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "archaeopteryx_2026-11-10.card",
+   "from": "28eb53644:builds/archaeopteryx_2026-11-10.json",
+   "sha256": "472f9a20672d0b8176b7369ea998578cca27b9bbd2b56b07f02c8bb175727b6d",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.60188596,
+      "AR": 14.566597239678435,
+      "cBar": 0.9128050176345255,
+      "span": 13,
+      "xAC": 0.4738,
+      "a3d": 5.071353505590564,
+      "eAR": 40.374084594401516,
+      "aStall": 0.2701723606589537
+     }
+    ],
+    "span": 13,
+    "Sw": 11.6019,
+    "engines": "eppg_direct_130",
+    "gear": "tricycle",
+    "material": "softShell",
+    "unknown": "",
+    "rows": "-/-/-/6/false"
+   }
+  },
+  {
+   "file": "aftBlade.card",
+   "from": "28eb53644:builds/boatlab/aftBlade.json",
+   "sha256": "4e700e43b2eef5249fcf7f76c8efea5964eb25e78f58a901a2cc4c827284e4ab",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax915_carbon",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "be103.card",
+   "from": "28eb53644:builds/boatlab/be103.json",
+   "sha256": "ebcd2c690ddb5b79e13fccb5690d95b8dd2f9f2d639e57fdc0d27cd88e052f33",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.427607376942723,
+      "eAR": 18.735623267182653,
+      "aStall": 0.304571001043727
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax915_carbon+rotax915_carbon",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "fourBare.card",
+   "from": "28eb53644:builds/boatlab/fourBare.json",
+   "sha256": "0c000078f71ca4fb406cff01e4fdb57f140f7f3390d1993c2fff71b9d9ac8748",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax582_ivo+rotax582_ivo+rotax582_ivo+rotax582_ivo",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "pushAft.card",
+   "from": "28eb53644:builds/boatlab/pushAft.json",
+   "sha256": "5e4026d578963c1c3d9c5f2152caabe6fc17546e319c9a198a3000a563c1b478",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax912_warp",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "pylonTractor.card",
+   "from": "28eb53644:builds/boatlab/pylonTractor.json",
+   "sha256": "c8d2d2da5cc4a8dc4658d310e906759630053833fc5012005d7a4db105bfbbe9",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "o540_hartzell",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "rodBoat.card",
+   "from": "28eb53644:builds/boatlab/rodBoat.json",
+   "sha256": "ffd45b44896411388a029311917719d5868f0e839cb9d53e49c3f83d391ecc6c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax915_carbon",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "seawind.card",
+   "from": "28eb53644:builds/boatlab/seawind.json",
+   "sha256": "93dd891c138e52165074aece769208fc94e3d974315565b0ae98ed913572fe92",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.809815083191767,
+      "AR": 7.653473450719949,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.510557546912079,
+      "eAR": 20.316645975930815,
+      "aStall": 0.29830313939172104
+     }
+    ],
+    "span": 11,
+    "Sw": 15.8098,
+    "engines": "rotax915_carbon",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "tandem.card",
+   "from": "28eb53644:builds/boatlab/tandem.json",
+   "sha256": "731fd0b35adc4bd8e75180c00d1184d6b40da6ded7eb71b81571158542f91c2e",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "rotax912_warp+rotax912_warp",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "twoStep.card",
+   "from": "28eb53644:builds/boatlab/twoStep.json",
+   "sha256": "12e99e6d07a0de3f93ba36e7cb90b52a7bf53d1a6a7aaa99a39ee0546c565844",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "o540_hartzell",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "B-ITES.card",
+   "from": "28eb53644:builds/candidates/B-ITES.json",
+   "sha256": "b64c6654905df420028527f843d34c8e908ecfa4ddba7135c4c8564cb6262b1d",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.550553873189516,
+      "AR": 7.6522519221371255,
+      "cBar": 1.2781142098273572,
+      "span": 9.8,
+      "xAC": 0.7947785524568389,
+      "a3d": 4.471609941546267,
+      "eAR": 19.52535896496918,
+      "aStall": 0.29472228004607465
+     }
+    ],
+    "span": 9.8,
+    "Sw": 12.5506,
+    "engines": "io360_mccauley",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_4b.card",
+   "from": "28eb53644:builds/candidates/Twin_busher_floats_4b.json",
+   "sha256": "446d969477e614894367a6ff757c35361efedd52a1f8a0535a1dcf42d7ae9d34",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 14.038843050424825,
+      "AR": 8.155230426665069,
+      "cBar": 1.438095238095238,
+      "span": 10.7,
+      "xAC": 1.5734642857142858,
+      "a3d": 4.428171627358373,
+      "eAR": 19.21844579848984,
+      "aStall": 0.3019546765192336
+     }
+    ],
+    "span": 10.7,
+    "Sw": 14.0388,
+    "engines": "rotax916_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.5/-/-/3/false"
+   }
+  },
+  {
+   "file": "buggy_2026-11.card",
+   "from": "28eb53644:builds/candidates/buggy_2026-11.json",
+   "sha256": "8ba2f7d7538850f0004103e4674c192933ce056e6c27bebf373821504a7b9682",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.17,
+      "AR": 5.93939393939394,
+      "cBar": 1.65,
+      "span": 9.8,
+      "xAC": 0.7227499999999997,
+      "a3d": 4.157941496810138,
+      "eAR": 14.187854203677182,
+      "aStall": 0.3132583931308842
+     }
+    ],
+    "span": 9.8,
+    "Sw": 16.17,
+    "engines": "rotax912_warp",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v7_ultralight_2026-09-05_floats.card",
+   "from": "28eb53644:builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+   "sha256": "5fabc6e3e1f75787ced4994ea48a4a568ab1eea274c2334b701b9ede7aa3eca1",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.7,
+      "AR": 7.866666666666667,
+      "cBar": 1.5,
+      "span": 11.8,
+      "xAC": 0.8577499999999997,
+      "a3d": 4.40748955590515,
+      "eAR": 17.585285379371623,
+      "aStall": 0.29141656959254986
+     }
+    ],
+    "span": 11.8,
+    "Sw": 17.7,
+    "engines": "rotax582_ivo+rotax582_ivo",
+    "gear": "floats",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v8_pusher_2026-09-11_2.card",
+   "from": "28eb53644:builds/candidates/build_v8_pusher_2026-09-11.json",
+   "sha256": "40ad1a83cfc7624bc5a62dcbf4620d960272a5448c11a6ce49c9af3360e2205b",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.736059586546455,
+      "AR": 7.211960656456314,
+      "cBar": 1.35,
+      "span": 9.2,
+      "xAC": 0.7788499999999998,
+      "a3d": 4.3236093480909545,
+      "eAR": 16.98641124746688,
+      "aStall": 0.3060518861766229
+     }
+    ],
+    "span": 9.2,
+    "Sw": 11.7361,
+    "engines": "rotax582_ivo",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "camel_2026-10_2.card",
+   "from": "28eb53644:builds/candidates/camel_2026-10.json",
+   "sha256": "24bad5e4a78c6ba268b4176a79c2bb5afea51d7cb8c0464906623f42a16d2c3a",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.041642100609073,
+      "AR": 6.58968107614957,
+      "cBar": 1.37,
+      "span": 8.53,
+      "xAC": 0.357,
+      "a3d": 4.280300826809973,
+      "eAR": 16.336990288706513,
+      "aStall": 0.30951537930796297
+     },
+     {
+      "Sw": 11.041642100609073,
+      "AR": 6.58968107614957,
+      "cBar": 1.37,
+      "span": 8.53,
+      "xAC": 0.837,
+      "a3d": 4.280300826809973,
+      "eAR": 16.336990288706513,
+      "aStall": 0.30951537930796297
+     }
+    ],
+    "span": 8.53,
+    "Sw": 22.0833,
+    "engines": "clerget9b_wood",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/-/2/false"
+   }
+  },
+  {
+   "file": "carbon_cub_ss.card",
+   "from": "28eb53644:builds/candidates/carbon_cub_ss.json",
+   "sha256": "20e99502fc9fe30ddab0b8e994905a497dca79513938f68f38a8861c81f04de1",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.15461929829747,
+      "AR": 6.746899941584312,
+      "cBar": 1.6,
+      "span": 10.44,
+      "xAC": 0.6997534,
+      "a3d": 4.267394875544267,
+      "eAR": 16.150561671713973,
+      "aStall": 0.29132928284602677
+     }
+    ],
+    "span": 10.44,
+    "Sw": 16.1546,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "cub_chord160.card",
+   "from": "28eb53644:builds/candidates/cub_chord160.json",
+   "sha256": "14fdb171b8a8fa0e91d2ed34bc1e3c06188e75dd262ba9b3f81a688a7afe7bbc",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.57061929829747,
+      "AR": 6.909216725035928,
+      "cBar": 1.6,
+      "span": 10.7,
+      "xAC": 0.6997534,
+      "a3d": 4.2877273253260215,
+      "eAR": 16.4457097567668,
+      "aStall": 0.28951799562780783
+     }
+    ],
+    "span": 10.7,
+    "Sw": 16.5706,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "dc3_2026-10.card",
+   "from": "28eb53644:builds/candidates/dc3_2026-10.json",
+   "sha256": "7a692e0e01b94fc338d5f2a44d5ef13adf7d57c2c72bac91730412f34be29359",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 97.1352169914299,
+      "AR": 8.658033883572836,
+      "cBar": 3.6546845884070622,
+      "span": 29,
+      "xAC": 4.749743569095535,
+      "a3d": 4.5957422797796115,
+      "eAR": 21.771735005197073,
+      "aStall": 0.2946968351280382
+     }
+    ],
+    "span": 29,
+    "Sw": 97.1352,
+    "engines": "r1830_hs23e50+r1830_hs23e50",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "2.85/0/-/3/false"
+   }
+  },
+  {
+   "file": "electric_trainer.card",
+   "from": "28eb53644:builds/candidates/electric_trainer.json",
+   "sha256": "0e349855dd960f73032c2161e2a9a12d88efd76fe1a2d00ed72b29d3291ab4bb",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 10.963313020637607,
+      "AR": 7.388277598890375,
+      "cBar": 1.2407859302006043,
+      "span": 9,
+      "xAC": 0.4971964825501509,
+      "a3d": 4.498329282131008,
+      "eAR": 20.045260759962435,
+      "aStall": 0.30920688288090314
+     }
+    ],
+    "span": 9,
+    "Sw": 10.9633,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "glass",
+    "unknown": "",
+    "rows": "0/0/-/5/false"
+   }
+  },
+  {
+   "file": "flydiy-build_(4)_2.card",
+   "from": "28eb53644:builds/candidates/flydiy-build (4).json",
+   "sha256": "5007517c72bda4f74441815e0c3a2ae1a4ea08bd6cf256a28f6a14746c63f45d",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 10.549113098341875,
+      "AR": 7.678370612286989,
+      "cBar": 1.2407859302006043,
+      "span": 9,
+      "xAC": 0.7579464825501508,
+      "a3d": 4.39537430096169,
+      "eAR": 18.150712613581714,
+      "aStall": 0.3004629158013772
+     }
+    ],
+    "span": 9,
+    "Sw": 10.5491,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/0/-/1/false"
+   }
+  },
+  {
+   "file": "jodel_geo.card",
+   "from": "28eb53644:builds/candidates/jodel_geo.json",
+   "sha256": "9b960ef8be8d80ea2bc6c0edf15688c29f0f8b5176295cd31f438fab7207e162",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.764860448836618,
+      "AR": 5.267585984939475,
+      "cBar": 1.6093994559531282,
+      "span": 8.2,
+      "xAC": 0.40209986398828157,
+      "a3d": 4.205923784429205,
+      "eAR": 14.762524190529897,
+      "aStall": 0.32133617282430577
+     }
+    ],
+    "span": 8.2,
+    "Sw": 12.7649,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/0/0/2/false"
+   }
+  },
+  {
+   "file": "ls4_2026-11.card",
+   "from": "28eb53644:builds/candidates/ls4_2026-11.json",
+   "sha256": "1c2d041e1bcc26a5780aa34ed4831d56f30357a8019eade7aef746bf3d39880e",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 9.614358579539667,
+      "AR": 23.40249722730572,
+      "cBar": 0.6685714285714286,
+      "span": 15,
+      "xAC": 1.75,
+      "a3d": 5.357202184374305,
+      "eAR": 56.124894874220075,
+      "aStall": 0.260877999230266
+     }
+    ],
+    "span": 15,
+    "Sw": 9.6144,
+    "engines": "e811_velis",
+    "gear": "taildragger",
+    "material": "glass",
+    "unknown": "",
+    "rows": "-/-/-/5/false"
+   }
+  },
+  {
+   "file": "mosquito.card",
+   "from": "28eb53644:builds/candidates/mosquito.json",
+   "sha256": "b38b8cde2a187d5a0ed2167998ab147d3e632c253970a343dbd65a55a51b7063",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.233453863333127,
+      "AR": 7.069957590573276,
+      "cBar": 1.4499999999999997,
+      "span": 9.3,
+      "xAC": 0.18475339999999987,
+      "a3d": 4.4046420056253694,
+      "eAR": 18.30980267488792,
+      "aStall": 0.2979305581975879
+     }
+    ],
+    "span": 9.3,
+    "Sw": 12.2335,
+    "engines": "m14p_v530",
+    "gear": "taildragger",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/0/0/false"
+   }
+  },
+  {
+   "file": "pa18_floats_chord160.card",
+   "from": "28eb53644:builds/candidates/pa18_floats_chord160.json",
+   "sha256": "17059be84a6b0e41eee57a156c7ec5f97641754d507e16cf77d39456f88c19e5",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.57061929829747,
+      "AR": 6.909216725035928,
+      "cBar": 1.6,
+      "span": 10.7,
+      "xAC": 0.6997534,
+      "a3d": 4.2877273253260215,
+      "eAR": 16.4457097567668,
+      "aStall": 0.28951799562780783
+     }
+    ],
+    "span": 10.7,
+    "Sw": 16.5706,
+    "engines": "o320_mccauley",
+    "gear": "floats",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "pawnee_(1).card",
+   "from": "28eb53644:builds/candidates/pawnee (1).json",
+   "sha256": "a3b796e3c523623e46d4dc7003a8c2e9e31ac60a79849f2ce76d10144c8524e8",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.190000000000001,
+      "AR": 6.322580645161291,
+      "cBar": 1.5499999999999998,
+      "span": 9.8,
+      "xAC": -0.7321000000000002,
+      "a3d": 4.28711794094309,
+      "eAR": 16.43674853423773,
+      "aStall": 0.3089655567473399
+     }
+    ],
+    "span": 9.8,
+    "Sw": 15.19,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "pc6_drafting_2026-11-11.card",
+   "from": "28eb53644:builds/candidates/pc6_drafting_2026-11-11.json",
+   "sha256": "22c49c7b73533d65ab204b4db9304a52960ba3fb5830edf3b6c0030464ddcc7c",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 23.944331999999996,
+      "AR": 8.185653289471597,
+      "cBar": 1.7078660612834125,
+      "span": 14,
+      "xAC": 0.71,
+      "a3d": 4.395529048869753,
+      "eAR": 18.153351789088138,
+      "aStall": 0.30718517683599966
+     }
+    ],
+    "span": 14,
+    "Sw": 23.9443,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "-/-/-/3/false"
+   }
+  },
+  {
+   "file": "pc6_floats_2026-11-13.card",
+   "from": "28eb53644:builds/candidates/pc6_floats_2026-11-13.json",
+   "sha256": "e32d90717c9124f4cde08c9d44a9749e71e72a7035b8afb92ee642dace6d5b00",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 23.944331999999996,
+      "AR": 8.185653289471597,
+      "cBar": 1.7078660612834125,
+      "span": 14,
+      "xAC": 0.71,
+      "a3d": 4.395529048869753,
+      "eAR": 18.153351789088138,
+      "aStall": 0.30718517683599966
+     }
+    ],
+    "span": 14,
+    "Sw": 23.9443,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "-/-/-/3/false"
+   }
+  },
+  {
+   "file": "roadster_2026-11.card",
+   "from": "28eb53644:builds/candidates/roadster_2026-11.json",
+   "sha256": "f3319ed71f9c375c8d0b23fef51e3fe06377378a28a60983e80226c4ca8965a0",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 14.214297759216953,
+      "AR": 6.756577189170318,
+      "cBar": 1.5499999999999998,
+      "span": 9.8,
+      "xAC": 0.5945499999999999,
+      "a3d": 4.384382977952139,
+      "eAR": 17.964735233745277,
+      "aStall": 0.3013070419210577
+     }
+    ],
+    "span": 9.8,
+    "Sw": 14.2143,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/-/2/false"
+   }
+  },
+  {
+   "file": "ruckus_2026-11-09.card",
+   "from": "28eb53644:builds/candidates/ruckus_2026-11-09.json",
+   "sha256": "c11100b6fd57bb9ad82d5214b6f0dd9e050507a18d08a859c49bd09edde696cb",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.344600000000002,
+      "AR": 6.610687022900762,
+      "cBar": 1.31,
+      "span": 8.66,
+      "xAC": 0.4789999999999998,
+      "a3d": 4.257875150336421,
+      "eAR": 15.423024173323112,
+      "aStall": 0.304204302614489
+     }
+    ],
+    "span": 8.66,
+    "Sw": 11.3446,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "ruckus_std_2026-11-09.card",
+   "from": "28eb53644:builds/candidates/ruckus_std_2026-11-09.json",
+   "sha256": "d3b23b567f5ba3244fb6b5ef179e2fb69e9e627faa83ad769b4b2160a50ca10d",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.344600000000002,
+      "AR": 6.610687022900762,
+      "cBar": 1.31,
+      "span": 8.66,
+      "xAC": 0.4789999999999998,
+      "a3d": 4.257875150336421,
+      "eAR": 15.423024173323112,
+      "aStall": 0.304204302614489
+     }
+    ],
+    "span": 8.66,
+    "Sw": 11.3446,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "stearman_2026-10_2.card",
+   "from": "28eb53644:builds/candidates/stearman_2026-10.json",
+   "sha256": "57c9a1fc9c761afb52701ffae7bdeb85b5bb2f4b282a7adaca9aa377410c4706",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.971563345166242,
+      "AR": 6.873962320990162,
+      "cBar": 1.5199999999999998,
+      "span": 9.8,
+      "xAC": 0.4810999999999999,
+      "a3d": 4.305452079642069,
+      "eAR": 16.709556569082547,
+      "aStall": 0.3074954866736749
+     },
+     {
+      "Sw": 13.944183916713467,
+      "AR": 6.47223247621014,
+      "cBar": 1.5199999999999998,
+      "span": 9.5,
+      "xAC": 1.1411,
+      "a3d": 4.231096908098928,
+      "eAR": 15.642676880432242,
+      "aStall": 0.31353637994829653
+     }
+    ],
+    "span": 9.8,
+    "Sw": 27.9157,
+    "engines": "w670_hs2b",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "stol_cub_showcase_2.card",
+   "from": "28eb53644:builds/candidates/stol_cub_showcase.json",
+   "sha256": "fe59e38e562f7b761c9ee95309524786d1f1718927eef493a7fe3857eebe633c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.817880415331175,
+      "AR": 6.425567875149082,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.258365473469929,
+      "eAR": 16.021986468282485,
+      "aStall": 0.29213920044023184
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.8179,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "superpetrel_V4_2.card",
+   "from": "28eb53644:builds/candidates/superpetrel_V4_2.json",
+   "sha256": "9c76f4bffb4cb5528a3cfe00dc0fcdf1be47c4c13e2d748de8f21e50b21afbb2",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.686858347057704,
+      "AR": 9.077435920974642,
+      "cBar": 1,
+      "span": 8.88,
+      "xAC": 1.2289499999999998,
+      "a3d": 4.544871948369231,
+      "eAR": 21.003749243256536,
+      "aStall": 0.2893870277456812
+     },
+     {
+      "Sw": 5.8215928947446205,
+      "AR": 9.35558376972171,
+      "cBar": 0.8,
+      "span": 7.38,
+      "xAC": 1.5589499999999996,
+      "a3d": 4.570348565667009,
+      "eAR": 21.559140522577593,
+      "aStall": 0.2875717942214582
+     }
+    ],
+    "span": 8.88,
+    "Sw": 14.5085,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "tigermoth_2026-10.card",
+   "from": "28eb53644:builds/candidates/tigermoth_2026-10.json",
+   "sha256": "8f69f8c757bcc1697ac302c786dda10c7c66d6fa67c39b845dc51a62580a1a22",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.752132143864202,
+      "AR": 6.800774448552144,
+      "cBar": 1.37,
+      "span": 8.94,
+      "xAC": 0.5920000000000001,
+      "a3d": 4.25027205346636,
+      "eAR": 16.086443729902836,
+      "aStall": 0.31055578772477543
+     },
+     {
+      "Sw": 12.126964143864202,
+      "AR": 6.590569498833589,
+      "cBar": 1.37,
+      "span": 8.94,
+      "xAC": 1.1745,
+      "a3d": 4.219912855694386,
+      "eAR": 15.704172809111137,
+      "aStall": 0.31268909906889863
+     }
+    ],
+    "span": 8.94,
+    "Sw": 23.8791,
+    "engines": "gipsymajor1_wood",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0.37/-/-/2/false"
+   }
+  },
+  {
+   "file": "ugly_bi.card",
+   "from": "28eb53644:builds/candidates/ugly_bi.json",
+   "sha256": "dcfca5d7bf06b275818f0300fda235d115bd658a30cba53d2700ffc4953d17d1",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 7.965022659845229,
+      "AR": 5.304441908621133,
+      "cBar": 1.6,
+      "span": 6.5,
+      "xAC": 0.5177499999999997,
+      "a3d": 4.044338715115916,
+      "eAR": 13.36156057286136,
+      "aStall": 0.32968892218546964
+     },
+     {
+      "Sw": 12.250619298297469,
+      "AR": 5.224225685381833,
+      "cBar": 1.5999999999999999,
+      "span": 8,
+      "xAC": 0.7377499999999997,
+      "a3d": 4.029171625957546,
+      "eAR": 13.19743148614304,
+      "aStall": 0.3310664509220332
+     }
+    ],
+    "span": 8,
+    "Sw": 20.2156,
+    "engines": "o200_eprops",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/0/2/false"
+   }
+  },
+  {
+   "file": "cessna172r_2026-11-08.card",
+   "from": "28eb53644:builds/cessna172r_2026-11-08.json",
+   "sha256": "36effefbcdb4d6560e48c685ea2fdcf82a3b0c3dceeb3a5469629d3fc801aa71",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.40765,
+      "AR": 7.374608795287564,
+      "cBar": 1.4963710223425861,
+      "span": 11,
+      "xAC": 1.0163453960731212,
+      "a3d": 4.284512136741589,
+      "eAR": 16.75353603888309,
+      "aStall": 0.3130898915041127
+     }
+    ],
+    "span": 11,
+    "Sw": 16.4077,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessna_stol_2026-12-07.card",
+   "from": "28eb53644:builds/cessna_stol_2026-12-07.json",
+   "sha256": "866a70fc9b8e6137bbaf20b9d56297867b470ee684b962af428b9cc2535fa781",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.22820979704195,
+      "AR": 7.456152065649021,
+      "cBar": 1.4963710223425861,
+      "span": 11,
+      "xAC": 1.0163453960731212,
+      "a3d": 4.3579729026456615,
+      "eAR": 17.935748517685163,
+      "aStall": 0.3072011164752602
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2282,
+    "engines": "o540_hartzell",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "chinook_2026-09-21_corrected.card",
+   "from": "28eb53644:builds/chinook_2026-09-21_corrected.json",
+   "sha256": "0e4db213aaef88f7fe7c55ba0ae7faac9f47c3f237ff9273bdbb9bb7f7c02786",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.54782043530906,
+      "AR": 8.954543187741475,
+      "cBar": 1.21,
+      "span": 10.6,
+      "xAC": 1.5969499999999999,
+      "a3d": 4.493764759032523,
+      "eAR": 19.954938263928174,
+      "aStall": 0.2930905224432147
+     }
+    ],
+    "span": 10.6,
+    "Sw": 12.5478,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "aluTube",
+    "unknown": "",
+    "rows": "0/-/-/4/false"
+   }
+  },
+  {
+   "file": "client_cub_floats_2026-11-13.card",
+   "from": "28eb53644:builds/client_cub_floats_2026-11-13.json",
+   "sha256": "434aaf91bf4099f4c84f68d6dfff48fbeeb1e7333e52bbd6df0d1f8862384254",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "rotax915_carbon",
+    "gear": "floats",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "client_cub_upgraded_2026-11-13.card",
+   "from": "28eb53644:builds/client_cub_upgraded_2026-11-13.json",
+   "sha256": "bf25038284ab2779b502d0a4101b4f7186cdb732dcb27ceda19abeb223e8b95c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "cub_2026-09-20.card",
+   "from": "28eb53644:builds/cub_2026-09-20.json",
+   "sha256": "4f15c00be1fa6f94413e91fed85c602138a9263bd86e92b76e62fef81ff29fcf",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "cub_2026-09-20_corrected.card",
+   "from": "28eb53644:builds/cub_2026-09-20_corrected.json",
+   "sha256": "867f4010bb7af50a59b2bcbe8d7e6c5daeae3f80d2f7f71950a4ae9473cf04fa",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "jodel_2026-09-20_corrected.card",
+   "from": "28eb53644:builds/jodel_2026-09-20_corrected.json",
+   "sha256": "2797bbcde07449ff89b8ef318b1c58e05b3b14d3efef1fe46baf89d0867c2b87",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.800773482559432,
+      "AR": 4.99174920065596,
+      "cBar": 1.672146118721461,
+      "span": 8.3,
+      "xAC": 0.40578652968036494,
+      "a3d": 4.115470795775867,
+      "eAR": 13.705245588669237,
+      "aStall": 0.32919558082151085
+     }
+    ],
+    "span": 8.3,
+    "Sw": 13.8008,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/0/0/2/false"
+   }
+  },
+  {
+   "file": "pa18_floats_2026-10-23.card",
+   "from": "28eb53644:builds/pa18_floats_2026-10-23.json",
+   "sha256": "4231f341d6f55ea1ee459516311f5f6d256b1b015008a02ce82215f8b7caf806",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "o320_mccauley",
+    "gear": "floats",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "beaver_2026-12-04.card",
+   "from": "28eb53644:builds/player/beaver_2026-12-04.json",
+   "sha256": "f011b25ea65b755a3022e282d18e3891bfc4305d381d46f7ec49e9d6f63c0a60",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 22.85861929829747,
+      "AR": 9.36350954565054,
+      "cBar": 1.5999999999999999,
+      "span": 14.63,
+      "xAC": 1.2577499999999997,
+      "a3d": 4.542195257125088,
+      "eAR": 20.946703487632973,
+      "aStall": 0.29609559940844343
+     }
+    ],
+    "span": 14.63,
+    "Sw": 22.8586,
+    "engines": "r985_hs2b20",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "chinook_modified_2026-12-04.card",
+   "from": "28eb53644:builds/player/chinook_modified_2026-12-04.json",
+   "sha256": "a7de9343f2c824f84eb5fed779e17c102ec205d7de9f15a7ca2a3bf1075e1da5",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.54782043530906,
+      "AR": 8.954543187741475,
+      "cBar": 1.21,
+      "span": 10.6,
+      "xAC": 1.5969499999999999,
+      "a3d": 4.493764759032523,
+      "eAR": 19.954938263928174,
+      "aStall": 0.2930905224432147
+     }
+    ],
+    "span": 10.6,
+    "Sw": 12.5478,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "aluTube",
+    "unknown": "",
+    "rows": "0/-/-/4/false"
+   }
+  },
+  {
+   "file": "chinook_stol_2026-12-04.card",
+   "from": "28eb53644:builds/player/chinook_stol_2026-12-04.json",
+   "sha256": "2a6c4adcbb82d35d66b52e6fa2c399b210af5a81567010e3055e95f4ec04b4ca",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.651804231009569,
+      "AR": 9.643141763485033,
+      "cBar": 1.130117994100295,
+      "span": 10.6,
+      "xAC": 1.6359794985250737,
+      "a3d": 4.596066143458328,
+      "eAR": 22.143627278149506,
+      "aStall": 0.2857598026055062
+     }
+    ],
+    "span": 10.6,
+    "Sw": 11.6518,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "aluTube",
+    "unknown": "",
+    "rows": "0/-/-/4/false"
+   }
+  },
+  {
+   "file": "christen_eagle_2026-12-04.card",
+   "from": "28eb53644:builds/player/christen_eagle_2026-12-04.json",
+   "sha256": "74fc8e79bb02166396bdcf496842060a17902364d49ef25020e5f462b64c02a7",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 6.042222947387088,
+      "AR": 6.992459624196867,
+      "cBar": 0.9599999999999999,
+      "span": 6.5,
+      "xAC": -0.0962500000000003,
+      "a3d": 4.250504921851633,
+      "eAR": 16.5956477715011,
+      "aStall": 0.3198592441862601
+     },
+     {
+      "Sw": 5.639022947387088,
+      "AR": 6.555461884958076,
+      "cBar": 0.9599999999999999,
+      "span": 6.08,
+      "xAC": 0.33374999999999977,
+      "a3d": 4.242357460040989,
+      "eAR": 15.797702851952259,
+      "aStall": 0.31260792430150897
+     }
+    ],
+    "span": 6.5,
+    "Sw": 11.6812,
+    "engines": "io360_mccauley",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0.5/-/-/1/false"
+   }
+  },
+  {
+   "file": "garage_touring_prototype_2026-12-04.card",
+   "from": "28eb53644:builds/player/garage_touring_prototype_2026-12-04.json",
+   "sha256": "7a554895e2f801247ed9487110996a030b40154e7816ca224fcc9185810ab31a",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.244701235851103,
+      "AR": 9.881825425493082,
+      "cBar": 1.318944658944659,
+      "span": 11,
+      "xAC": 0.8665981338481337,
+      "a3d": 4.76102700884291,
+      "eAR": 26.639956126543044,
+      "aStall": 0.28998752929859833
+     }
+    ],
+    "span": 11,
+    "Sw": 12.2447,
+    "engines": "io360_mccauley",
+    "gear": "tricycle",
+    "material": "glass",
+    "unknown": "",
+    "rows": "0.15/-/-/5/false"
+   }
+  },
+  {
+   "file": "lazair_2026-12-04.card",
+   "from": "28eb53644:builds/player/lazair_2026-12-04.json",
+   "sha256": "86601943beba99b0cb337da25d1e8771ef1b26b89d9f0093281efba09c2b0e10",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.895332869681068,
+      "AR": 9.727550367848892,
+      "cBar": 1.1901969946857247,
+      "span": 11.2,
+      "xAC": 0.6227992486714308,
+      "a3d": 4.603504132258058,
+      "eAR": 22.31735623871966,
+      "aStall": 0.2852395162604149
+     }
+    ],
+    "span": 11.2,
+    "Sw": 12.8953,
+    "engines": "rotax277_pusher+rotax277_pusher",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/0/-/1/false"
+   }
+  },
+  {
+   "file": "minimax_2026-12-04.card",
+   "from": "28eb53644:builds/player/minimax_2026-12-04.json",
+   "sha256": "3f4fe02d19b7253e55b768c3637884f35dda81392891bcd1e69aa7ed75005814",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 9.672200000000002,
+      "AR": 6.00322573974897,
+      "cBar": 1.37,
+      "span": 7.62,
+      "xAC": 0.67325,
+      "a3d": 4.209098791493702,
+      "eAR": 14.308020138657126,
+      "aStall": 0.30802338505706695
+     }
+    ],
+    "span": 7.62,
+    "Sw": 9.6722,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/-/2/false"
+   }
+  },
+  {
+   "file": "pa28_cherokee_2026-12-04.card",
+   "from": "28eb53644:builds/player/pa28_cherokee_2026-12-04.json",
+   "sha256": "82d8d5f323c5126c77164a32fac79c5ea175eaf554f3b14eb293ca7b24e3ff5c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.734060789489241,
+      "AR": 6.220325260688275,
+      "cBar": 1.6249614791987674,
+      "span": 8.9,
+      "xAC": 0.4378391371340522,
+      "a3d": 4.297176281144634,
+      "eAR": 16.6841848010354,
+      "aStall": 0.3143212834990765
+     }
+    ],
+    "span": 8.9,
+    "Sw": 12.7341,
+    "engines": "io360_mccauley",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.25/0.25/-/3/false"
+   }
+  },
+  {
+   "file": "pipistrel_starter_2026-12-04.card",
+   "from": "28eb53644:builds/player/pipistrel_starter_2026-12-04.json",
+   "sha256": "844584c180dd32ba032540b6c6ad5553c62d4fe77631e3981154e558ec3904b9",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 10.963313020637607,
+      "AR": 7.388277598890375,
+      "cBar": 1.2407859302006043,
+      "span": 9,
+      "xAC": 0.4971964825501509,
+      "a3d": 4.498329282131008,
+      "eAR": 20.045260759962435,
+      "aStall": 0.30920688288090314
+     }
+    ],
+    "span": 9,
+    "Sw": 10.9633,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "glass",
+    "unknown": "",
+    "rows": "0/0/-/5/false"
+   }
+  },
+  {
+   "file": "risen_2026-12-04.card",
+   "from": "28eb53644:builds/player/risen_2026-12-04.json",
+   "sha256": "23c0ebf5f362d273def9f1d18741f0222a19cbe1eea257a8b55d10aebe9211e2",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 7.836681635690595,
+      "AR": 10.336007479377718,
+      "cBar": 0.9933578965355203,
+      "span": 9,
+      "xAC": 0.8314919902601561,
+      "a3d": 4.812454360591658,
+      "eAR": 28.398756067897423,
+      "aStall": 0.28635112124753004
+     }
+    ],
+    "span": 9,
+    "Sw": 7.8367,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0.2/0.05/-/0/false"
+   }
+  },
+  {
+   "file": "spitfire_wip_2026-12-04.card",
+   "from": "28eb53644:builds/player/spitfire_wip_2026-12-04.json",
+   "sha256": "482e37843f7bdba737bfc4b50650ca862e11e2fe75d16c84aee02198251eacab",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 22.487913435339312,
+      "AR": 5.608030303150139,
+      "cBar": 2.1251722540829214,
+      "span": 11.23,
+      "xAC": -0.505031368015505,
+      "a3d": 4.364934124938425,
+      "eAR": 15.99238572353605,
+      "aStall": 0.3235682125820262
+     }
+    ],
+    "span": 11.23,
+    "Sw": 22.4879,
+    "engines": "merlin66_rotol4",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "rufus_2026-10-18_certified.card",
+   "from": "28eb53644:builds/rufus_2026-10-18_certified.json",
+   "sha256": "bece74675ba6c013cac21d1f2b37e56c1ad133122a97c97f4e21243d979807a6",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.17,
+      "AR": 5.93939393939394,
+      "cBar": 1.65,
+      "span": 9.8,
+      "xAC": 0.7227499999999997,
+      "a3d": 4.157941496810138,
+      "eAR": 14.187854203677182,
+      "aStall": 0.3132583931308842
+     }
+    ],
+    "span": 9.8,
+    "Sw": 16.17,
+    "engines": "rotax912_warp",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "utility_2026-11.card",
+   "from": "28eb53644:builds/vehicles/utility_2026-11.json",
+   "sha256": "bf42026ae0a19bedcbacdd77d1aff8743deb2d8fd74c9ab9fadeb4c4b8ba4d15",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.8780578620573922,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "utility_mountain_2026-11.card",
+   "from": "28eb53644:builds/vehicles/utility_mountain_2026-11.json",
+   "sha256": "97ea29a6c036021685c1a8b0eae8d7de879d5a64df053a0094283f560ecefd1e",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.8780578620573922,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "utility_retro_2026-11.card",
+   "from": "28eb53644:builds/vehicles/utility_retro_2026-11.json",
+   "sha256": "dedd760f911e90360d6a112c0f8ddcb64a3a8979cf79481f62faa7bf40de8405",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.8780578620573922,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "utv_2026-11.card",
+   "from": "28eb53644:builds/vehicles/utv_2026-11.json",
+   "sha256": "c72a997a3cbb15c73b891635d3be027848239d22711b9bbe69e08652d8503498",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 6.285398163397448,
+      "AR": 6.7219289695981,
+      "cBar": 1,
+      "span": 6.5,
+      "xAC": 0.6397533999999999,
+      "a3d": 4.38017239384958,
+      "eAR": 17.894253421173254,
+      "aStall": 0.2814946963815427
+     }
+    ],
+    "span": 6.5,
+    "Sw": 6.2854,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "build_v7_ultralight_2026-09-05_2.card",
+   "from": "28eb53644:tools/fixtures/build_v7_ultralight_2026-09-05.json",
+   "sha256": "884a9923ce6286e31f22879c6f663db0713e4fa1b6bb3e318f742e84afb04071",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.7,
+      "AR": 7.866666666666667,
+      "cBar": 1.5,
+      "span": 11.8,
+      "xAC": 0.8577499999999997,
+      "a3d": 4.40748955590515,
+      "eAR": 17.585285379371623,
+      "aStall": 0.29141656959254986
+     }
+    ],
+    "span": 11.8,
+    "Sw": 17.7,
+    "engines": "rotax582_ivo+rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_2_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/Twin_busher_floats_2.json",
+   "sha256": "c682f564d796f401001b060afc70b1ffda8dcc363695f7ae11b1940fbabb37bc",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.329055147495836,
+      "AR": 7.468823022578997,
+      "cBar": 1.5261261261261259,
+      "span": 10.7,
+      "xAC": 0.8924797297297293,
+      "a3d": 4.383180982941355,
+      "eAR": 17.958337864263967,
+      "aStall": 0.30806739043171516
+     }
+    ],
+    "span": 10.7,
+    "Sw": 15.3291,
+    "engines": "rotax915_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-0.05/-/3/false"
+   }
+  },
+  {
+   "file": "Twin_busher_floats_3.card",
+   "from": "28eb53644:tools/fixtures/test_copies/Twin_busher_floats_3.json",
+   "sha256": "6e49893b1e3bb51d0285ece9a1353a6e875e70908219d9c338f8f0f83f462130",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.329055147495836,
+      "AR": 7.468823022578997,
+      "cBar": 1.5261261261261259,
+      "span": 10.7,
+      "xAC": 1.440227477477477,
+      "a3d": 4.21734415685529,
+      "eAR": 17.958337864263967,
+      "aStall": 0.30391184786065734
+     }
+    ],
+    "span": 10.7,
+    "Sw": 15.3291,
+    "engines": "rotax915_carbon",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "1.6/-0.05/-/3/false"
+   }
+  },
+  {
+   "file": "_bench_fixture_build.card",
+   "from": "28eb53644:tools/fixtures/test_copies/_bench_fixture_build.json",
+   "sha256": "119645f9c587998da27f37510de8a390fde847363c629507f1db896a8f2d63aa",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.450619298297468,
+      "AR": 6.47223247621014,
+      "cBar": 1.6,
+      "span": 10,
+      "xAC": 0.8677499999999997,
+      "a3d": 4.231096908098928,
+      "eAR": 15.642676880432242,
+      "aStall": 0.31353637994829653
+     }
+    ],
+    "span": 10,
+    "Sw": 15.4506,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/2/false"
+   }
+  },
+  {
+   "file": "build_v10_c172_wipline2350_2026-09-20.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json",
+   "sha256": "54a7c0ea7ef76e9eead9bcff5da1d404ec14d7eb566255906cb531f3c9fcf0da",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "o540_hartzell",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/0/3/false"
+   }
+  },
+  {
+   "file": "build_v10_engcfg_four_2026-10-22.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json",
+   "sha256": "fae5e14de2fca39e7a6b3bf95b851803259adb7239279ccd2d5a85c01d02c748",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.344968189542262,
+      "AR": 7.885321005908804,
+      "cBar": 1.3872727272727272,
+      "span": 11,
+      "xAC": 1.0145681818181815,
+      "a3d": 4.385388261383641,
+      "eAR": 17.98162492643513,
+      "aStall": 0.30797934845800584
+     }
+    ],
+    "span": 11,
+    "Sw": 15.345,
+    "engines": "rotax912_warp+rotax912_warp+rotax912_warp+rotax912_warp",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "build_v10_engcfg_pushpull_2026-10-22.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json",
+   "sha256": "bbb6b0beeb9ae707c37b19a853d0da0a86e0bc2f69d45b8b2ec1e6f4ba111ea5",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.344968133192483,
+      "AR": 7.8853210348652745,
+      "cBar": 1.3872727272727274,
+      "span": 11,
+      "xAC": 1.2645681818181815,
+      "a3d": 4.385388264501001,
+      "eAR": 17.98162497884691,
+      "aStall": 0.30797934821330647
+     }
+    ],
+    "span": 11,
+    "Sw": 15.345,
+    "engines": "io360_mccauley+io360_mccauley",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "build_v10_engcfg_trimotor_2026-10-22.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json",
+   "sha256": "990876100a46fdfe89ce60bfff5e19484701cee0a6c9faf9bf0aba76ed3fcc3c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.331946469367423,
+      "AR": 7.892018162322237,
+      "cBar": 1.3872727272727272,
+      "span": 11,
+      "xAC": 0.9645681818181815,
+      "a3d": 4.386108953282836,
+      "eAR": 17.99374800008761,
+      "aStall": 0.30792278654854505
+     }
+    ],
+    "span": 11,
+    "Sw": 15.3319,
+    "engines": "rotax912_warp+rotax912_warp+rotax912_warp",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "build_v7_twin_2026-09-04_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v7_twin_2026-09-04.json",
+   "sha256": "983d47e616c534762a4077964e925a096b8e7abe3d55ebbca77eb296f762b8f8",
+   "stated": 7,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.629999999999999,
+      "AR": 6.482758620689657,
+      "cBar": 1.4499999999999997,
+      "span": 9.4,
+      "xAC": 1.0027499999999996,
+      "a3d": 4.190474927768696,
+      "eAR": 15.192467491018226,
+      "aStall": 0.3161164977860106
+     }
+    ],
+    "span": 9.4,
+    "Sw": 13.63,
+    "engines": "rotax582_ivo+rotax582_ivo",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0.3/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v8_twin-boom_2026-09-11.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json",
+   "sha256": "51c587be0b960c4bb60cbc635f838725a086e9ea78aeb39f8c742f86da580a5f",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 10.103389776920354,
+      "AR": 8.017111265471723,
+      "cBar": 1.1556240822320116,
+      "span": 9,
+      "xAC": 1.3866560205580027,
+      "a3d": 4.547644954102905,
+      "eAR": 21.063104854217517,
+      "aStall": 0.2891884620230806
+     }
+    ],
+    "span": 9,
+    "Sw": 10.1034,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "build_v9_stock_2026-09-15.card",
+   "from": "28eb53644:tools/fixtures/test_copies/build_v9_stock_2026-09-15.json",
+   "sha256": "e310486df83d4190f64260a238c21c2285bfc503e94d00bb86fe5d0c20edbed7",
+   "stated": 9,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 15.450619298297468,
+      "AR": 6.47223247621014,
+      "cBar": 1.6,
+      "span": 10,
+      "xAC": 0.8677499999999997,
+      "a3d": 4.231096908098928,
+      "eAR": 15.642676880432242,
+      "aStall": 0.31353637994829653
+     }
+    ],
+    "span": 10,
+    "Sw": 15.4506,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/2/false"
+   }
+  },
+  {
+   "file": "c172r_wipline2350_landprop_2026-10-20.card",
+   "from": "28eb53644:tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json",
+   "sha256": "f33109a24e7c870a7a3765f41e34a495f753f1f26c2b93794aa272534ba3c180",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.5673078620573919,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "c172r_wipline2350_stcprop_2026-10-20.card",
+   "from": "28eb53644:tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json",
+   "sha256": "8bab348c54cd207b44e1a81a7301d45a1d1e5fa87cb860fa5df8397e02033127",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.5673078620573919,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "floats",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "carbon_cub_ss_pod.card",
+   "from": "28eb53644:tools/fixtures/test_copies/carbon_cub_ss_pod.json",
+   "sha256": "f4fcfb891c45174b924ed76bfb2ba51ae0efe99dc89f23902fbc1031635efaa0",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.15461929829747,
+      "AR": 6.746899941584312,
+      "cBar": 1.6,
+      "span": 10.44,
+      "xAC": 0.6997534,
+      "a3d": 4.267394875544267,
+      "eAR": 16.150561671713973,
+      "aStall": 0.29132928284602677
+     }
+    ],
+    "span": 10.44,
+    "Sw": 16.1546,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "carbon_cub_ss_skis.card",
+   "from": "28eb53644:tools/fixtures/test_copies/carbon_cub_ss_skis.json",
+   "sha256": "3a87ed513ad86363c65e1aba5c3d60fa2e31ee5de66b1f9a5e86b3f6afd67c2a",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.15461929829747,
+      "AR": 6.746899941584312,
+      "cBar": 1.6,
+      "span": 10.44,
+      "xAC": 0.6997534,
+      "a3d": 4.267394875544267,
+      "eAR": 16.150561671713973,
+      "aStall": 0.29132928284602677
+     }
+    ],
+    "span": 10.44,
+    "Sw": 16.1546,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "cessna172_2026-09-20_corrected.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json",
+   "sha256": "c2962d9afc3f6b9b6c4e4dcfb8b1d26e120bee80afbc299d572dddcfdddff732",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.5345125,
+      "AR": 7.318026461318408,
+      "cBar": 1.5085551266991102,
+      "span": 11,
+      "xAC": 0.5673078620573919,
+      "a3d": 4.345579008673764,
+      "eAR": 16.65766978684662,
+      "aStall": 0.3166297301793812
+     }
+    ],
+    "span": 11,
+    "Sw": 16.5345,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessna172_stol_kit.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cessna172_stol_kit.json",
+   "sha256": "90608eb12cd0b19c76c2d078a1d7d78a0eba90bf3c2ad80cdeedfd8d3c7dae75",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.199489499632357,
+      "AR": 6.648538136327631,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.3313115995216735,
+      "eAR": 16.449004213443086,
+      "aStall": 0.31779948936276414
+     }
+    ],
+    "span": 11,
+    "Sw": 18.1995,
+    "engines": "o540_hartzell",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessna172r_stol_kit.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cessna172r_stol_kit.json",
+   "sha256": "5b4efb8c498bcb7e1786490b21d07fc13ad9efb90dc05a1adb86a34c06b0c0a9",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.22820979704195,
+      "AR": 7.456152065649021,
+      "cBar": 1.4963710223425861,
+      "span": 11,
+      "xAC": 1.0163453960731212,
+      "a3d": 4.3579729026456615,
+      "eAR": 17.935748517685163,
+      "aStall": 0.3072011164752602
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2282,
+    "engines": "a65_sensenich74",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "cessnaMetal_pod_2026-10-22.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json",
+   "sha256": "9a69b5cac827b1033d2f2e697a416a0bba16ae82ae12b70eb85be032a9f580fe",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.39535,
+      "AR": 6.577749268157442,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.25222988941525,
+      "eAR": 15.363877779040015,
+      "aStall": 0.3243840843399429
+     }
+    ],
+    "span": 11,
+    "Sw": 18.3954,
+    "engines": "o540_hartzell",
+    "gear": "tricycle",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "composite_jodel_2026-10-07_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/composite_jodel_2026-10-07.json",
+   "sha256": "80530f83a096dde6eaa5aaec55a40b63b446a5df9525ca5578abda46816eef80",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.800773482559432,
+      "AR": 4.99174920065596,
+      "cBar": 1.672146118721461,
+      "span": 8.3,
+      "xAC": 0.40578652968036494,
+      "a3d": 4.115470795775867,
+      "eAR": 13.705245588669237,
+      "aStall": 0.34746809537250356
+     }
+    ],
+    "span": 8.3,
+    "Sw": 13.8008,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "glass",
+    "unknown": "",
+    "rows": "0/0/0/5/false"
+   }
+  },
+  {
+   "file": "cool_heads_out_cub.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cool_heads_out_cub.json",
+   "sha256": "fcfc4079e22d4a19a662e1d526c129a89d6f1afe3f94be54df627a39fed628de",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "cub_quadwin_2026-10_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/cub_quadwin_2026-10.json",
+   "sha256": "055fe72dbb0c57220006fab0fba66dde69731e7f51bd19416e5225723a8c2120",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "dc3_2026-10_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/dc3_2026-10.json",
+   "sha256": "acc4094c8d46241f044e569568eae832a7b2dd973aa7e645ace9f4a2db66ff72",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 97.1352169914299,
+      "AR": 8.658033883572836,
+      "cBar": 3.6546845884070622,
+      "span": 29,
+      "xAC": 4.749743569095535,
+      "a3d": 4.5957422797796115,
+      "eAR": 21.771735005197073,
+      "aStall": 0.2946968351280382
+     }
+    ],
+    "span": 29,
+    "Sw": 97.1352,
+    "engines": "r1830_hs23e50+r1830_hs23e50",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "2.85/0/-/3/false"
+   }
+  },
+  {
+   "file": "dc3_study_2026-10-23.card",
+   "from": "28eb53644:tools/fixtures/test_copies/dc3_study_2026-10-23.json",
+   "sha256": "9d8e0d9bac917b8a9d630f7c35fc963311884f95140ca7ac34fbc63a789a2ab9",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 30.602256474238185,
+      "AR": 10.563939958876768,
+      "cBar": 1.7321975308641973,
+      "span": 17.98,
+      "xAC": 1.3223693827160494,
+      "a3d": 4.81777223128555,
+      "eAR": 25.82803355005723,
+      "aStall": 0.2847069139229757
+     }
+    ],
+    "span": 17.98,
+    "Sw": 30.6023,
+    "engines": "r1830_hs23e50+r1830_hs23e50",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "dc3_study_fullsize_2026-10-23.card",
+   "from": "28eb53644:tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json",
+   "sha256": "cdc6265f38e8513dd4d98ed620b57ca61fe09e36b888f14f84eecfe5e1da4ff9",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 18.39535,
+      "AR": 6.577749268157442,
+      "cBar": 1.6796307567457895,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.25222988941525,
+      "eAR": 15.363877779040015,
+      "aStall": 0.3243840843399429
+     }
+    ],
+    "span": 11,
+    "Sw": 18.3954,
+    "engines": "o540_hartzell",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  },
+  {
+   "file": "flydiy-build_(3).card",
+   "from": "28eb53644:tools/fixtures/test_copies/flydiy-build (3).json",
+   "sha256": "ec5f68cd88a8a4701079e76fbad5276aa22ddac86cc2058be952fc0d7258d58f",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 9.69151939437215,
+      "AR": 8.357822618302407,
+      "cBar": 1.1556240822320116,
+      "span": 9,
+      "xAC": 0.7366560205580026,
+      "a3d": 4.475748094495276,
+      "eAR": 19.60450550046973,
+      "aStall": 0.29441626787127895
+     }
+    ],
+    "span": 9,
+    "Sw": 9.6915,
+    "engines": "e811_velis",
+    "gear": "tricycle",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "garage_lag_cub_wip.card",
+   "from": "28eb53644:tools/fixtures/test_copies/garage_lag_cub_wip.json",
+   "sha256": "d59305d091cdc983bcb889e70bab4d89b0a496869f7e752a8ffcd0a4dff16123",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.569800692218625,
+      "AR": 6.516294749473494,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.237087432554444,
+      "eAR": 15.724871354874894,
+      "aStall": 0.29406144608823415
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.5698,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "lazair_user_2026-11-24.card",
+   "from": "28eb53644:tools/fixtures/test_copies/lazair_user_2026-11-24.json",
+   "sha256": "e37f90a1a068716c2f74a34bda48cb4c970eb6f69c7be3e3cb08ed78471c4c61",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 13.205012870022356,
+      "AR": 9.499422774874404,
+      "cBar": 1.1964539007092196,
+      "span": 11.2,
+      "xAC": 0.7039024822695029,
+      "a3d": 4.653702339478421,
+      "eAR": 23.581989716100047,
+      "aStall": 0.29755723258522204
+     }
+    ],
+    "span": 11.2,
+    "Sw": 13.205,
+    "engines": "rotax277_pusher+rotax277_pusher",
+    "gear": "tricycle",
+    "material": "aluTube",
+    "unknown": "",
+    "rows": "0.14/-/-/4/false"
+   }
+  },
+  {
+   "file": "minimax_derived_2026-11-24.card",
+   "from": "28eb53644:tools/fixtures/test_copies/minimax_derived_2026-11-24.json",
+   "sha256": "450f800db2517a88c16cc99a2ed693762e9ed741a31fbf82ad49bbd6cbb88980",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 9.672200000000002,
+      "AR": 6.00322573974897,
+      "cBar": 1.37,
+      "span": 7.62,
+      "xAC": 0.67325,
+      "a3d": 4.336674019928459,
+      "eAR": 15.897800154063468,
+      "aStall": 0.29629569678336654
+     }
+    ],
+    "span": 7.62,
+    "Sw": 9.6722,
+    "engines": "rotax582_ivo",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0/-/-/2/false"
+   }
+  },
+  {
+   "file": "mosquito_1.card",
+   "from": "28eb53644:tools/fixtures/test_copies/mosquito_1.json",
+   "sha256": "c78e8a1093823d8fcd66ae21e67432ee152d97ba39477d6bd04651183bd074ce",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 12.233453863333127,
+      "AR": 7.069957590573276,
+      "cBar": 1.4499999999999997,
+      "span": 9.3,
+      "xAC": 0.18475339999999987,
+      "a3d": 4.4046420056253694,
+      "eAR": 18.30980267488792,
+      "aStall": 0.2979305581975879
+     }
+    ],
+    "span": 9.3,
+    "Sw": 12.2335,
+    "engines": "m14p_v530",
+    "gear": "taildragger",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/0/0/false"
+   }
+  },
+  {
+   "file": "mosquito_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/mosquito_2.json",
+   "sha256": "0140670bdde6350689a20d95b02032ebfaf3055c55fe8671c9e2a02cd332f15c",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.220855481084808,
+      "AR": 7.414846500526832,
+      "cBar": 1.65,
+      "span": 11.3,
+      "xAC": 0.8047534,
+      "a3d": 4.450347805505965,
+      "eAR": 19.126352251529706,
+      "aStall": 0.2939399081248101
+     }
+    ],
+    "span": 11.3,
+    "Sw": 17.2209,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/0/0/false"
+   }
+  },
+  {
+   "file": "mosquito_3.card",
+   "from": "28eb53644:tools/fixtures/test_copies/mosquito_3.json",
+   "sha256": "5dae0fafa1336c62707b089240329ead3778d3f0d4fa8e4a7ff04073334289be",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 14.873686122184923,
+      "AR": 9.20350200182193,
+      "cBar": 1.4066180935033397,
+      "span": 11.7,
+      "xAC": 0.8337697934426229,
+      "a3d": 4.662116487404712,
+      "eAR": 23.809933234487755,
+      "aStall": 0.2900482555865955
+     }
+    ],
+    "span": 11.7,
+    "Sw": 14.8737,
+    "engines": "rotax915_carbon",
+    "gear": "taildragger",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "-0.05/-0.1/0/0/false"
+   }
+  },
+  {
+   "file": "pc6_skis.card",
+   "from": "28eb53644:tools/fixtures/test_copies/pc6_skis.json",
+   "sha256": "cbe1d18f4b062cc28212f9f5e4592f5005affadc0a8e7337d3feff2608da989b",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 23.944331999999996,
+      "AR": 8.185653289471597,
+      "cBar": 1.7078660612834125,
+      "span": 14,
+      "xAC": 0.71,
+      "a3d": 4.395529048869753,
+      "eAR": 18.153351789088138,
+      "aStall": 0.30718517683599966
+     }
+    ],
+    "span": 14,
+    "Sw": 23.9443,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "-/-/-/3/false"
+   }
+  },
+  {
+   "file": "ruckus_struts_2026-11-10.card",
+   "from": "28eb53644:tools/fixtures/test_copies/ruckus_struts_2026-11-10.json",
+   "sha256": "0214bb87d50cdd0d8235da88726fba188fdd8bcc322e84f340d7808be37e6634",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.3446,
+      "AR": 6.6106870229007635,
+      "cBar": 1.31,
+      "span": 8.66,
+      "xAC": 0.6887499999999996,
+      "a3d": 4.257875150336421,
+      "eAR": 15.423024173323116,
+      "aStall": 0.304204302614489
+     }
+    ],
+    "span": 8.66,
+    "Sw": 11.3446,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "rufus_2026-10-18_certified_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/rufus_2026-10-18_certified.json",
+   "sha256": "a7676219ef2c1242c45d9ba591ac6db8e832e4897f506baa9826d42a8adc8e29",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.17,
+      "AR": 5.93939393939394,
+      "cBar": 1.65,
+      "span": 9.8,
+      "xAC": 0.7227499999999997,
+      "a3d": 4.157941496810138,
+      "eAR": 14.187854203677182,
+      "aStall": 0.3132583931308842
+     }
+    ],
+    "span": 9.8,
+    "Sw": 16.17,
+    "engines": "rotax912_warp",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/-/1/false"
+   }
+  },
+  {
+   "file": "spitfire_wip_2026-10.card",
+   "from": "28eb53644:tools/fixtures/test_copies/spitfire_wip_2026-10.json",
+   "sha256": "c51a6887b5eaaf80954ad2a4b11a410ca234662243867698c7f32cdf1c11aeae",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 22.48752082483491,
+      "AR": 5.608128213970241,
+      "cBar": 2.1237284647370305,
+      "span": 11.23,
+      "xAC": -0.32777931356646434,
+      "a3d": 4.277868205037293,
+      "eAR": 15.99260919655033,
+      "aStall": 0.31944776451434465
+     }
+    ],
+    "span": 11.23,
+    "Sw": 22.4875,
+    "engines": "merlin66_rotol4",
+    "gear": "taildragger",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0/-/-/3/false"
+   }
+  },
+  {
+   "file": "stol_cub_kit_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/stol_cub_kit.json",
+   "sha256": "7d546436c3848dcbb97758ee7bba48143430f2e091c09d2d7643e384d64fa35a",
+   "stated": 8,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 17.817880415331175,
+      "AR": 6.425567875149082,
+      "cBar": 1.7,
+      "span": 10.7,
+      "xAC": 0.7097533999999999,
+      "a3d": 4.258365473469929,
+      "eAR": 16.021986468282485,
+      "aStall": 0.29213920044023184
+     }
+    ],
+    "span": 10.7,
+    "Sw": 17.8179,
+    "engines": "a65_sensenich74",
+    "gear": "taildragger",
+    "material": "tubeFabric",
+    "unknown": "",
+    "rows": "0/-/0/1/false"
+   }
+  },
+  {
+   "file": "superpetrel_V0.card",
+   "from": "28eb53644:tools/fixtures/test_copies/superpetrel_V0.json",
+   "sha256": "a589a2a4e20cb75989675a6e4928dd671f0fc545998ccafc83b15b1e255bd257",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.966858347057704,
+      "AR": 9.357301827739027,
+      "cBar": 1,
+      "span": 9.16,
+      "xAC": 1.52895,
+      "a3d": 4.639155487504964,
+      "eAR": 23.180976969973628,
+      "aStall": 0.2987200506574898
+     },
+     {
+      "Sw": 5.51759289474462,
+      "AR": 8.880684192317155,
+      "cBar": 0.8,
+      "span": 7,
+      "xAC": 1.42895,
+      "a3d": 4.584742299430399,
+      "eAR": 21.88322026661028,
+      "aStall": 0.3026956382635686
+     }
+    ],
+    "span": 9.16,
+    "Sw": 14.4845,
+    "engines": "rotax912is_warp",
+    "gear": "hull",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "superpetrel_V4_1.card",
+   "from": "28eb53644:tools/fixtures/test_copies/superpetrel_V4_1.json",
+   "sha256": "d0cb43c71604a9779365fc89a757f14c0839f61394cb9bc2beccaf088ef85f1b",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 8.966858347057704,
+      "AR": 9.357301827739027,
+      "cBar": 1,
+      "span": 9.16,
+      "xAC": 1.52895,
+      "a3d": 4.639155487504964,
+      "eAR": 23.180976969973628,
+      "aStall": 0.2987200506574898
+     },
+     {
+      "Sw": 5.51759289474462,
+      "AR": 8.880684192317155,
+      "cBar": 0.8,
+      "span": 7,
+      "xAC": 1.42895,
+      "a3d": 4.584742299430399,
+      "eAR": 21.88322026661028,
+      "aStall": 0.3026956382635686
+     }
+    ],
+    "span": 9.16,
+    "Sw": 14.4845,
+    "engines": "rotax912is_warp",
+    "gear": "tricycle",
+    "material": "carbon",
+    "unknown": "",
+    "rows": "0/-/-/0/false"
+   }
+  },
+  {
+   "file": "tigermoth_2026-10_2.card",
+   "from": "28eb53644:tools/fixtures/test_copies/tigermoth_2026-10.json",
+   "sha256": "22b85f1ef6a5fcbfe3b45f6d7d87305a664fc7a02a423892cd3e9f5e1355c89d",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 11.752132143864202,
+      "AR": 6.800774448552144,
+      "cBar": 1.37,
+      "span": 8.94,
+      "xAC": 0.5920000000000001,
+      "a3d": 4.25027205346636,
+      "eAR": 16.086443729902836,
+      "aStall": 0.31055578772477543
+     },
+     {
+      "Sw": 12.126964143864202,
+      "AR": 6.590569498833589,
+      "cBar": 1.37,
+      "span": 8.94,
+      "xAC": 1.1745,
+      "a3d": 4.219912855694386,
+      "eAR": 15.704172809111137,
+      "aStall": 0.31268909906889863
+     }
+    ],
+    "span": 8.94,
+    "Sw": 23.8791,
+    "engines": "gipsymajor1_wood",
+    "gear": "taildragger",
+    "material": "wood",
+    "unknown": "",
+    "rows": "0.37/-/-/2/false"
+   }
+  },
+  {
+   "file": "trailer_hull_classic_pylon.card",
+   "from": "28eb53644:tools/fixtures/test_copies/trailer_hull_classic_pylon.json",
+   "sha256": "42ee8bae7b1726838fb87a104c8091b3d3432307977113475247512f9b708bd3",
+   "stated": 10,
+   "added": "2026-12-22",
+   "why": "committed on master 28eb53644 when the corpus was founded",
+   "fp": {
+    "v": 10,
+    "planes": [
+     {
+      "Sw": 16.265700000000002,
+      "AR": 7.4389666599039685,
+      "cBar": 1.6796307567457898,
+      "span": 11,
+      "xAC": 0.7925414992899166,
+      "a3d": 4.314322724555345,
+      "eAR": 16.86206094046439,
+      "aStall": 0.3135203367072333
+     }
+    ],
+    "span": 11,
+    "Sw": 16.2657,
+    "engines": "o540_hartzell",
+    "gear": "hull",
+    "material": "alloy",
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
+   }
+  }
+ ]
+}
