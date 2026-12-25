@@ -1,0 +1,1 @@
+QUEUED reds-full4b-4 (* A0 REDS, A0's order) on WORKER-4 since 16:10Z: right after reds-fullb3-3 (running since 15:26Z, line 5 of 14), ahead of ws629-2's paused gates step and everything else. This line then reads RUNNING. Ref checked: claude/physics-trial-4b = c7f0187a23; list fullt4b/reds-full4b-4.txt at d018c089c4 (copied here as list.txt): build, the timer copy, 4 gate lines.
