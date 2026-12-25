@@ -1,21 +1,24 @@
-RUNNING storespots-1: side A done
+RUNNING storespots-1: side B done
 
 job: storespots-1 (* World, brutus-3 red)
 A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62)
 A build exit 0 (3 s)
 A gates: 1388 s
+B: claude/a0-brutus-3, git rev-parse HEAD = e445286453fcb5d3cd34ee089a8ef2c701618eb0 (on origin now: 346b7038192ec49cc58fda128c713b487ab06505)
+B build exit 0 (4 s)
+B gates: 1482 s
 
 gate          | A a0e555dcc (storespots) | B e44528645 (brutus-3)
-STORAGE       | PASS                     | not run yet
-GAMEPREM      | PASS                     | not run yet
-DESTTO        | FAIL                     | not run yet
-PARKING       | PASS                     | not run yet
-MISSIONS      | PASS                     | not run yet
-COMMITHYGIENE | PASS                     | not run yet
+STORAGE       | PASS                     | FAIL
+GAMEPREM      | PASS                     | PASS
+DESTTO        | FAIL                     | FAIL
+PARKING       | PASS                     | PASS
+MISSIONS      | PASS                     | PASS
+COMMITHYGIENE | PASS                     | PASS
 
 STORAGE row "PREM_STORE.spots is the cooked pack's count per aerodrome", verbatim:
   A: (not found)
-  B: (not found)
+  B: - PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2)
 
 A: GATE lines:
   GATE STORAGE: PASS
@@ -55,3 +58,44 @@ A: DESTTO FAIL - the last 40 lines of its log:
     SHARD 2/3: 2 of 8 heavy jobs
 
 B: GATE lines:
+  GATE STORAGE: FAIL (1 of 100)
+  GATE GAMEPREM: PASS
+  GATE DESTTO: PASS
+  GATE DESTTO: FAIL
+  GATE DESTTO: PASS
+  GATE PARKING: PASS
+  GATE MISSIONS: PASS
+  GATE COMMITHYGIENE: PASS
+
+B: STORAGE FAIL - the last 40 lines of its log:
+    - PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2)
+    100 checks
+    GATE STORAGE: FAIL (1 of 100)
+    (exit code 1)
+
+B: DESTTO FAIL - the last 40 lines of its log:
+    --- shard 0/3 (507.0 s) ---
+    ltd:cub: ok (282 s) [shard 0/3]
+      air:cub: ok (60 s) [shard 0/3]
+      air:metal: ok (147 s) [shard 0/3]
+    DESTTO: 0 failure(s), 507 s [shard 0/3]
+    GATE DESTTO: PASS
+    [stderr]
+    SHARD 0/3: 3 of 8 heavy jobs
+    --- shard 1/3 (1481.8 s) ---
+    ltd:metal: ok (910 s) [shard 1/3]
+      ltd:jodel: ok (367 s) [shard 1/3]
+      store:cub: 1 failed (204 s) [shard 1/3]
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+    DESTTO: 1 failure(s), 1481 s [shard 1/3]
+    GATE DESTTO: FAIL
+    [stderr]
+    SHARD 1/3: 3 of 8 heavy jobs
+    (exit code 1)
+    --- shard 2/3 (541.1 s) ---
+    ltd:floats: ok (288 s) [shard 2/3]
+      ltd:twinFloats: ok (252 s) [shard 2/3]
+    DESTTO: 0 failure(s), 541 s [shard 2/3]
+    GATE DESTTO: PASS
+    [stderr]
+    SHARD 2/3: 2 of 8 heavy jobs
