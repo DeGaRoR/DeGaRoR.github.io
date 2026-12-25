@@ -1027,6 +1027,9 @@ const GATES = [
   // doors that replace P
   { id: 'STARTER', file: '_starter_check.js', tier: 'core' },
   { id: 'FLOATKIT', file: '_floatkit_check.js', tier: 'core' },   // G3445: the float kit (the seaplane propeller in / out, the card)
+  // FLOATCG-FIX (A0 25 Dec): a floatplane's station stands still - the PC-6 on Wiplines identical from its third plain build,
+  // saved and opened again where it stood, a saved station (the PA-18) never moved; three editor pages (~5 GB each, alone)
+  { id: 'FLOATCG', file: '_floatcg_check.js', tier: 'core', shardAlone: true, wall: 1800 },
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
