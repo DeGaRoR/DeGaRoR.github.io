@@ -1,0 +1,7 @@
+JOB deform-settle (* Deform, sent by * A0 REDS): ref claude/scratch-deform-settle = 526e2f2939ccd10f445d4a4e6bb36bd224861fd4; git rev-parse HEAD in its own worktree before the run: 526e2f2939ccd10f445d4a4e6bb36bd224861fd4
+cmd: bash ci_tools/deform-settle/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-settle/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-settle/
+origin/master (fetched when the job started; used only if run.sh names it): 00457e2f319d5690143eb84f28a4b85997a1b7a4
+start 2026-12-25T20:40:25Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
