@@ -1,0 +1,1 @@
+RUNNING deform-doorprobe: started 2026-12-25T13:43:07Z on WORKER-7 (own container, no helper); ref fe3de2a4ac44a59ba294a7966025c8ee14cae434
