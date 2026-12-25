@@ -14,3 +14,4 @@ G5: 2026-12-25T03:04:35Z -> 2026-12-25T03:19:02Z exit 1: cd flyDiy && node tools
 G6: 2026-12-25T03:19:09Z -> 2026-12-25T04:50:22Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 G7: 2026-12-25T04:50:29Z -> 2026-12-25T04:56:06Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 G8: 2026-12-25T04:56:15Z -> 2026-12-25T05:18:46Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+G9: 2026-12-25T05:18:54Z -> 2026-12-25T06:01:05Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES

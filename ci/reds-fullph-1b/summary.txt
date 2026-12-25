@@ -38,7 +38,7 @@ RADIALDIV FAIL | FAIL mosquito: FLIGHT airborne inside 300 s (+1 more FAIL rows 
 TOUR FAIL [4 shards: FAIL,FAIL,PASS,PASS] | FAIL 5 the user's Cub: the load door's aeroplane flies  (477.4 kg (the game spec's 478.1), 45 L at the start (the file says 45 L)) (+2 more FAIL rows in G6.log)
 HITBOX PASS
 SIMWORKER-PAGE PASS
-RWYTREES (not run yet)
+RWYTREES PASS
 ANGLEDLEG (not run yet)
 CERTPACE (not run yet)
 FLYTANK (not run yet)
@@ -60,7 +60,7 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 31 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 17 of 60
+totals: PASS 32 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 16 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- ENGINEDIALS: FAIL
