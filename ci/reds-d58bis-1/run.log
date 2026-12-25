@@ -1,3 +1,7 @@
 start 2026-12-25T05:45:17Z HEAD 6e3a9dd3db300cef3dab553993052380ed607cf6
 PROBE: bash /tmp/reds-bis/p_d58.sh
 BAD end 77f32de9ea04c0f50d62c893732f788797208089 probe exit 1
+GOOD candidate a6ee965958bdf3d24f2915ca654c11f664f730fb probe exit 0
+== stage 1: first-parent a6ee965958bdf3d24f2915ca654c11f664f730fb..77f32de9ea04c0f50d62c893732f788797208089
+Bisecting: 21 revisions left to test after this (roughly 5 steps)
+[8710728daa7b4903f378a9d8729bb8d8f99e8a64] brutus-1: merge a0-angled-leg-1 (165b22a63)

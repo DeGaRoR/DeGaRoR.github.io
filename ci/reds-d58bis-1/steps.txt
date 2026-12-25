@@ -1,1 +1,2 @@
 77f32de9e exit 1 | 2026-12-23 WS-553 Part A: the user, 23 Dec ~11:50 - "PFD in front of the pilot, MFD in front of co pilot": v2 stands a p
+a6ee96595 exit 0 | 2026-12-23 hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
