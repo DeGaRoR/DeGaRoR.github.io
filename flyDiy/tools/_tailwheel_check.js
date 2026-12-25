@@ -97,6 +97,8 @@ async function pool(jobs, n) {
     tigerWp: ['--build', 'tiger', '--surface', 'paved', '--case', 'stop', '--secs', '90'],
     tigerF: ['--build', 'tiger', '--cage', 's2Steer=3', '--case', 'roll'],
     twintd: ['--build', 'twintd', '--case', 'stand,roll,pivot,circuit'],
+    // (WS-657, A0 25 Dec: E and I fly a LISTED plane, list:123 the Dart 20, with the Undercarriage and Empennage tiles'
+    //  writes as a player picks them - tools/tw_probe.js FILES.twiniv; no motor hold; the same bars)
     twiniv: ['--build', 'twiniv', '--case', 'stand,pivot,circuit'],
     ivOut: ['--build', 'twiniv', '--cage', 'stIvDir=1', '--case', 'stand,pivot,circuit'],     // G3801
     bvIn: ['--build', 'twiniv', '--cage', 'stIvDir=2', '--case', 'stand,pivot,circuit'],

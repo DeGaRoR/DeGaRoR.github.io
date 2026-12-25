@@ -202,6 +202,9 @@ function fly(spec, maxS) {
 // water dump and the airbrake are on master (glider-airbrake-1, Game / Pilot's glider work), this row REQUIRES ON THE
 // STRIP for the sailplane, as the glider trial branch already lands it at w23.
 const LB = require(path.join(T, '_load_build.js')), WL = require(path.join(T, '_winch_launch.js'));
+// WS-657 (A0 25 Dec): THE TEST PLANES THAT FLY THEIR LISTED CARD (builds/lists/plane_lists.json), not their recipe - the
+// recipe drifted from the card the player picks (the Archaeopteryx: list:85, the card a player flies)
+const LISTED_CARD = { archaeopteryx: 'builds/archaeopteryx_2026-11-10.json' };
 const sailplane = s => !!(s && Array.isArray(s.engines) && s.engines.length && s.engines.every(e => e && e.none));
 function flyWinch(spec, maxS) {
   const world = makeWorld();
@@ -252,6 +255,15 @@ if (!process.argv.includes('--selftest')) {
     eligible++;
     if (!SH.take()) continue;
     let spec;
+    // WS-657 (A0 25 Dec: the checks move from the retired models to the list): a test plane with a LISTED card flies
+    // that card as the game loads it (the load door, _load_build.js gameSpec: its own joined, drawn tail), not the
+    // recipe; the same clamp, shakedown, half tanks, bound and flight checks follow
+    const listed = LISTED_CARD[a.key];
+    if (listed) {
+      try { spec = LB.gameSpec(JSON.parse(require('fs').readFileSync(path.join(T, '..', listed), 'utf8'))); }
+      catch (e) { check(false, a.name + ': the listed card ' + listed + ' loads', e.message); continue; }
+      console.log('  ' + a.name + ': flies the LISTED card ' + listed + ' (the game\'s load door, its drawn tail)');
+    } else {
     try { spec = D.designBake(a.sel, a.over); }
     catch (e) { check(false, a.name + ': designBake', e.message); continue; }
     // TAIL CHANTIER 2 P5 (ruling (s)): THE DRAWN TAIL FLIES HERE. The fin
@@ -268,6 +280,7 @@ if (!process.argv.includes('--selftest')) {
       else tailNote = 'rule tail — ' + tb.approx.join('; ');
     } catch (e) { tailNote = 'rule tail — the headless build threw: ' + e.message; }
     console.log('  ' + a.name + ': flies the ' + tailNote);
+    }
     checkClamp(a.name, spec);
     let sh = null;
     try { sh = genShakedown(buildGen(spec)); }
@@ -297,7 +310,8 @@ if (!process.argv.includes('--selftest')) {
     // (a glider's game birth is read for its engines - the sailplane's winch launch above; a card with an engine in the
     //  game flies designBake's spec from the strip as before)
     let game = null;
-    if (role && role.value === 'glider') {
+    if (listed) { if (sailplane(spec)) game = spec; }   // (a listed card IS its game birth)
+    else if (role && role.value === 'glider') {
       try { const g0 = D.designBake(a.sel, a.over); game = LB.gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec; }
       catch (e) { check(false, a.name + ': the game birth (gameSpecFull)', e.message); continue; }
       if (!sailplane(game)) game = null;

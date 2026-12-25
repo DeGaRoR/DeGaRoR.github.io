@@ -31,11 +31,20 @@ const FILES = { cub: 'builds/cub_2026-09-20_corrected.json', jodel: 'builds/jode
 // with the Empennage tile's inverted V (here at 30 deg, the tips 0.6 m apart: its tail sits tail-down on them)
 const TD = { s2On: 1, s2Leg: 3, s2Z: 0.06, s2X: 0, s2R: 0.07, s2Steer: 1, s2Brake: 0, s1Z: 2.00, s1Steer: 0, s1On: 1, gearFloats: 0 };
 const PRESET = { twintd: TD, twiniv: Object.assign({}, TD, { stMount: 4, stCant: 30, stX: 0, stY: 0, stZ: 0, stIvGap: 0.6, finOn: 0 }) };
-FILES.twintd = FILES.twiniv = FILES.twin;
+FILES.twintd = FILES.twin;
+// WS-657 (A0 25 Dec: the checks move from the retired models to the list; "the Dart 20 with the Undercarriage and
+// Empennage tiles as a player would pick them, no motor hold, rows E and I moved together, same bars, the user's card
+// only read"): THE INVERTED V FLIES A LISTED PLANE. No listed card has an inverted V, so the closest a player can pick:
+// list:123, the Dart 20 (the user's twin-boom pusher), with the same two tiles' writes (PRESET.twiniv) applied at load.
+// Its Rotax 916 is never held (the hold below is the legacy twin's E-811 only). 'twinfailiv' is A0's information run,
+// never a gate row: list:22 twinBoomFail, the E-811 nose twin, with the same tiles and its real motor.
+FILES.twiniv = 'builds/player/blue_plane_2026-12-20.json';
+FILES.twinfailiv = 'builds/candidates/flydiy-build (4).json';
 // LAZAIR (24 Nov): the Chinook's single rod made a V hung down (the V-tail tile's writes, its cant -25, the panels at
 // 0.7 of the drawn span: the tips stand just over the mains' ground line, a small tail-down stance, and the V's span
 // inside the flown tail envelope) on its two
 // tip wheels as the tail wheel (the gear page's 'V tip wheels' row) - the Lazair's layout
+PRESET.twinfailiv = PRESET.twiniv;
 PRESET.lazair = { stCant: -25, stSpan: 0.7, stMount: 1, stX: 0, stY: 0, stZ: 0, finOn: 0, vtWheels: 1 };
 FILES.lazair = 'builds/chinook_2026-09-21_corrected.json';
 FILES.pc6 = 'builds/candidates/pc6_drafting_2026-11-11.json';   // (WS-076: the oleo tail wheel - the axis case)
