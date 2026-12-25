@@ -2747,12 +2747,19 @@ function* buildSteps() {
     // layers between it and the tanks were kept (a dependency no record or edge names yet); with the sheet changed every
     // layer runs anyway and the rows pass (dash, rims, shoulder on all four builds)
     const crewL = CH.layers.find(l => l.name === 'crew');
+    // RELRULES-1 (* Garage · phone UI, 25 Dec; GATE INSTANTREL on lab-workers-6, the DC-3's wing span: the release built the
+    // retract wells against the wing's OLD length - spec.gear.wells.N.wingL 241.1 against the plain build's 256.9 - and the
+    // Super Petrel's tank dress against its old tank): THE THREE RULES BELOW WERE SKIPPED WHENEVER A LAYER RAN FOR 'sheet', on
+    // "with the sheet changed every layer runs anyway". It does not: a plan with a new sheet runs the layers that READ the
+    // sheet (crew(sheet) panel cowl(sheet) cowlAft eng ext - never the wing), so a wing that moved in the previews kept its
+    // stale edges to the wells. A rule is spared now only when the plan really runs every layer
+    const allRun = !!(rplan && rplan.run.every(Boolean));
     // PERF-SLIDERS (23 Nov): ...OR A ROW THE CREW READS THROUGH A DERIVED READ MOVED (CAGE_CHAIN.derivedMoved: the main gear's
     // station on a gear that retracts). With the raw read the crew ran in such a drag and this rule sent the release whole;
     // the derived read spares the ticks, not the release - GATE DERIVED found the plan's release on those aeroplanes not
     // the whole build's (the DC-3's nacelle wells cut 6 vertices apart, the Super Petrel's float group out of order)
     const derCrew = !!(rplan && CH.derivedMoved && CH.derivedMoved(P).includes('crew'));
-    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew || POSE_DRAG) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew || POSE_DRAG) && !allRun && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE WING THAT MOVED IN THE DRAG CARRIES THE ENGINES. A preview runs the wing at the hand's
     // last value, so the release's plan finds the wing's reads as they stand and runs neither it nor its release edge to the
     // engine layer (CAGE_CHAIN REL_FEEDS wing > eng, cowl): the DC-3's wing span ended with its nacelle engines one build
@@ -2765,7 +2772,7 @@ function* buildSteps() {
     // Cessna). GATE INSTANTREL holds it (the DC-3-alike, the Super Petrel).
     const wingL = CH.layers.find(l => l.name === 'wing'), eM = Math.round(+P.engMount || 0);
     const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && (window.CAGE_PARTS.unitsOnWing(P) || (eM === 1 && +P.hangOn)) &&
-      !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+      !allRun && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE SIT TURNED UNDER A CREW THAT IS KEPT. The crew is posed under the mount as the last
     // draw stood it (the sit follows the gear), and its limbs are aimed along the WORLD's axes (_cage_crew.js solveGripJob:
     // the elbows' and the knees' poles), so its pose - and what stands on it: the tank's clearance of the pilot's body -
@@ -2777,7 +2784,7 @@ function* buildSteps() {
     // Kept here for a sit that only MOVED (a float's step: the poles do not care where the aeroplane stands) - a sit that
     // TURNED (the mount's rotation, to 1e-6) sends the release whole. GATE INSTANTREL's s1Z rows hold it.
     const rotOf = k => { const e = String(k).split(','); return e.length === 16 ? [0, 1, 2, 4, 5, 6, 8, 9, 10].map(i => (+e[i]).toFixed(6)).join(',') : String(k); };
-    const sitTurned = !!(rplan && CRAFT_KEY != null && rotOf(craftKey()) !== rotOf(CRAFT_KEY) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    const sitTurned = !!(rplan && CRAFT_KEY != null && rotOf(craftKey()) !== rotOf(CRAFT_KEY) && !allRun && !(Array.isArray(RF) && RF.length));
     if (rplan && !crewMoved && !wingMoved && !sitTurned) {
       // PHONE-EDIT-PERF: THE CRAFT FRAME FROM WHERE THE LAST DRAW PUT THE MOUNT - what a whole build measures before its layers
       // (G1301; G1443's deformed drag measures it the same way after its draw). The layers that publish in it (the
