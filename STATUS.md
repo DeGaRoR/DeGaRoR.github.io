@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:42:52Z (UTC)
+- updated: 2026-12-25T13:54:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: relrules-1 + w26-f + deform-doorprobe HERE
-- last progress: 13:42Z w26 queue started
-- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): RUNNING HERE since 13:12Z (P1 red/green done, P2 now, then P3)
+- running job: w26-g + w26-h HERE
+- last progress: 13:54Z relrules P2 OOM, rerun alone next
+- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 instantrel OOM-killed 13:48Z beside the w26 jobs (my scheduling), P2+P3 rerun ALONE right after the w26 queue (~14:07Z)
 w26-f (* Planes · seaplanes; 9a54459dc): RUNNING HERE since 13:42Z; then w26-g + w26-h together, then w26-b + w26-c together (A0 16:00Z)
-deform-doorprobe (* Deform; fe3de2a4a): RUNNING HERE since 13:42Z
 reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB): chained after relrules-1 AND the w26 queue (memory); to3 superseded, not run
 livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first), then chained
 (cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
@@ -120,6 +119,7 @@ livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics f
 - w26-a (* Planes · seaplanes; ac248de72; HERE 12:39Z-13:01Z): DONE-W26; FLOATS FAIL (1) (no frame adds more than 0.572 W, bound 0.35), GE PASS (new and old), FLOATKIT PASS; hcsf tours ENOENT builds/cessna172r_floats_2026-11-08.json; c172F/cubF tours NOT DONE 1 leg; SIZEMAP works 37 moved worst 2.2 %, pa18f 32 worst 8.1 %; out claude/ci-results-w26-a
 - w26-e (* Planes · seaplanes; 379278db8; HERE 13:11Z-13:15Z): DONE-W26E; codex test PASS; GATE GE PASS; out claude/ci-results-w26-e
 - hideck-1b (* World; 8bb629c5b; HERE 13:00Z-13:18Z): 4 PASS, PROGRAMS FAIL (1) row 3 same on base 524d622c17; out claude/ci-results-hideck-1b
+- deform-doorprobe (* Deform; fe3de2a4a; HERE 13:43Z-13:44Z): DONE (metal + cub opening members); out claude/ci-results-deform-doorprobe
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
