@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (3 of 4 lines done) - PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+REDS FULL B3 7m2 STOPPED by REDS: ROUNDTRIP read on the box - PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: .
 
@@ -6,4 +6,4 @@ BENCHTORN          PASS
 COCKPITCTL         PASS
 PANELRULES         PASS
 ENGN               PASS
-ROUNDTRIP          not run yet
+ROUNDTRIP          STOPPED by REDS: ROUNDTRIP read on the box (stopped here at 19:52:57Z after 36 min, no GATE line yet; its partial log is l03_ROUNDTRIP_STOPPED.log)
