@@ -1,0 +1,14 @@
+RUNNING reds-fullph-5b: started 02:24:39, line 1/11 next
+so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [] of 11; not run yet: FLOATLETTERS, HYDRO, PIERS, LOOKS, PWA, LAKEBED, FRAMES, DRAG, STARTCHOOSER, PLANELISTS, GAMEPREM, HULLWARM, POSTFX, CHARS, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU
+
+job: reds-fullph-5b (* A0 REDS, A0's go)
+ref: f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: line 1 builds, never committed) in /workspace/wt
+git rev-parse HEAD: f1b796d932502ced5fb1470778828672a2f813b5
+list: fullph/reds-fullph-5b.txt from claude/reds-full-jobs 28680d132 (11 lines); README.txt (fullb2/, same runner rules) beside it
+start: 2026-12-25T02:24:39Z
+each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+
+-- one row per gate (its own GATE line; a rerun alone after)
+
+-- every FAIL row, word for word
+(none)
