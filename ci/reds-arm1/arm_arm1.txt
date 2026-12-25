@@ -20,3 +20,16 @@ listed archaeopteryx_2026-11-10 rc 0
    outcome completed t 519.9 phases ROLL@0>LIFTOFF@22.9>CLIMB@31.2>CROSSWIND@116.7>DOWNWIND@137.6>BASE@340.6>FINAL@358.8>FLARE@506.4>ROLLOUT@511.1>STOPPED@519.9 goArounds 0 takeoff {"run":121,"Vlo":12.8,"lifts":1,"qMax":14.4} landing {"sink":0.35,"V":14.4,"VoverVs":1.24,"pastAim":16,"off":0,"run":73,"three":false,"drift":0}
 listed beaver_c-iyuk_2026-12-10 rc 0
    outcome completed t 297.2 phases ROLL@0>LIFTOFF@15>CLIMB@22.2>CROSSWIND@41.4>DOWNWIND@81.2>BASE@160.7>FINAL@207>FLARE@265.1>ROLLOUT@271.6>STOPPED@297.2 goArounds 0 takeoff {"run":258,"Vlo":35,"lifts":2,"qMax":2.4} landing {"sink":0.68,"V":28.4,"VoverVs":1.15,"pastAim":73,"off":-2.1,"run":383,"three":true,"drift":0.31}
+gates rc 1
+   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+     FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+     FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+   GATE LINEUP: FAIL (3)
+   GATE COMMITHYGIENE: PASS
+   GATE ARCHETYPES: PASS
+   GATE ARCHETYPES: PASS
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+   GATE ARCHETYPES: FAIL (1)
+   GATE ARCHETYPES: PASS
+end 19:49:20Z
+REDS ARM arm1 DONE
