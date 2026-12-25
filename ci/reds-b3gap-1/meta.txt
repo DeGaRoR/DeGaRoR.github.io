@@ -3,3 +3,6 @@ ref d99873f0c9d704122ad291e5aefc232ecc959616 (d99873f0c (Brutus-3's frozen tip; 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T20:14:34Z
 NOTE: The sender's line 1 less the 5 timing gates (declined, see skipped). Line 2 (--no-timing-skip) is not run: this run_gates.js has no such flag (0 hits), and LOOKS is declined anyway. Run beside reds-fullt4-7 (13 GB free; HISTPENDING has no clock and takes ~2 s, so the shared box cannot touch its verdict).
+S1-fetch: 2026-12-25T20:14:39Z -> 2026-12-25T20:14:54Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin d99873f0c9d704122ad291e5aefc232ecc959616 && (git worktree remove --force /workspace/wt-reds-b3gap-1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-b3gap-1 d99873f0c9d704122ad291e5aefc232ecc959616)
+S2-head: 2026-12-25T20:14:54Z -> 2026-12-25T20:14:54Z exit 0: test "$(git rev-parse HEAD)" = "d99873f0c9d704122ad291e5aefc232ecc959616" && echo "HEAD d99873f0c9d704122ad291e5aefc232ecc959616, checked" || { echo WRONG HEAD; exit 9; }
+HEAD d99873f0c9d704122ad291e5aefc232ecc959616, checked
