@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-25 00:41Z
+# WORKER-2 status, 2026-12-25 00:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **reds-fullb2-5b**, started 00:41Z: reds-fullb2-5b: line 9/11 done 00:41:08; so far: 36 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 11; not run yet: CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, s
+- **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1060,6 +1060,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:29 labw-gates-5 PART (HELPER-D, 8ce06fa19): branch 5f7bbe4da3 6 PASS / 4 FAIL (BOOTLIFT, INSTANT, UISMOKE: 'boot step aircraft: ReferenceError: performance is not defined', INSTANTREL alone), no NO VERDICT, no SKIPPED-BROWSER; base cbb9f096ae started 00:29
 - 00:33 check: reds-fullb2-5b 8 of 11 lines (4d58228b0): 36 PASS / 5 FAIL / 0 NO VERDICT (WS087, SKISEL PASS); line 9 DERIVED (4 aeroplanes) on its last aeroplane; then CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP and SOFTGPU. No OOM kill
 - 00:41 reds-fullb2-5b 9 of 11 lines (11f725346): DERIVED 3 of 4 PASS (list:54, 23, 105); list:58 PC-6 on Wiplines FAIL: 'settled: NOT the same after 6 builds', the stand 868 objects DIFFER 14 (noise 19, spec noise; differences in the 5th decimal of mesh positions), 489 s, 5.7 GB peak (no OOM). Running so far: 36 PASS / 5 FAIL / 0 NO VERDICT + DERIVED 3/1. Fourth task for lines 10-11 started 00:41
+- 00:49 DONE reds-fullb2-5b (fac854e1c): 41 PASS / 5 FAIL / 0 NO VERDICT over 46 run_gates gates + DERIVED 3 PASS / 1 FAIL of 4 aeroplanes; FAIL DMGTYRE (5), DMGDAMP (4), PHONETAP (2, this container has no GPU: it wants the box), DESTTO (1 shard of 3), ARCHETYPES (3), DERIVED list:58 PC-6 on Wiplines (14 of 868 stand objects differ, 5th decimal). Wall 22:31-00:48. No OOM kill. gliders-tab2 STARTED 00:49 (* Game: the user's physics_table.sh end to end)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1068,6 +1069,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-fullb2-5b | 00:48 | end | REDS FULL B2 5b DONE: 41 PASS / 5 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below); DERIVED (4 of 46 aeroplanes, a process each): 3 PASS / 1 FAIL / 0 NO VERDICT (FAIL list:58 PC-6 on Wiplines; PASS list:54, list:23, list:105); so far: 41 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: 3d854a84c27e3d19210c3d96f2d6763cb9284177; list: fullb2/reds- |
 | labw-gates-1/BR-line2 | 22:31 | end |  |
 | labw-gates-1/BR-line | 20:59 | stopped |  |
 | labw-gates-1/BR | 20:26 | end |  |
