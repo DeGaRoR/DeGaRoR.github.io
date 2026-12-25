@@ -2,3 +2,4 @@ reds-arm2 (* A0 REDS, on A0's word), WORKER-10, its own container, no helper; re
 script: claude/reds-full-jobs 7e8de750a3 archb3/armfly.sh (checked out at /workspace/wt/jobs7e8)
 command: bash /workspace/wt/jobs7e8/archb3/armfly.sh /workspace/DeGaRoR.github.io /workspace/wt/smallout/reds-arm2 da0208fec43feb2b3eb4ba29ff9411141979f161 arm2
 start 2026-12-25T19:35:13Z; nproc 4; node v22.24.0
+stopped by REDS 2026-12-25T19:44:57Z
