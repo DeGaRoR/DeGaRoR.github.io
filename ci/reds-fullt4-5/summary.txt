@@ -22,16 +22,17 @@ line 03 (rc 1): METKIT HINGE LIVERYFRAME HULL COVER DASH FLIGHTQ BIPLANE VILLAGE
   DMGWRECK           PASS: GATE DMGWRECK: PASS
   TAILSKIN           PASS: GATE TAILSKIN: PASS
   DMGFLOATTO         PASS: GATE DMGFLOATTO: PASS
-line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+line 04: every id of it is void on trial-4
+  SIMWORKER-EDGES    SKIPPED-VOID (4b)
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
+line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,DESIGN,PODEDITOR,HEADING [SKIPPED-VOID (4b) there: SIMWORKER-START,STRIPSURF]
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
 line 09 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
 line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
 line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
-line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,MIXLEAD,CREWSYM,HOUSE,PAVEMENT,TUTORWALK,MO
+line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,MIXLEAD,CREWSYM,HOUSE,PAVEMENT,TUTORWALK,NE [SKIPPED-VOID (4b) there: MOUNT]
 line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
 line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
 
@@ -52,4 +53,4 @@ FAIL rows, word for word (per gate):
     FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
     FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 2 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 14 / FAIL 2 / NO VERDICT 0 / SKIPPED-VOID (4b) 1
