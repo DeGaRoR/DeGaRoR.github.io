@@ -1,16 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T15:49:45Z (UTC)
+- updated: 2026-12-25T16:10:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: deform-t4c HERE
-- last progress: 15:49Z reds-c172leg-to4 DONE
-- queue: deform-t4c (* Deform, A0's word: t4b's overflow; 11bb3c027): RUNNING HERE since 15:49Z
-livery-ws615-1 (* Livery; 95f9be5e8): after deform-t4c (A0: physics first), chained
+- last progress: 16:10Z re-sequenced: to5, deform-sp, ws615, walls
+- queue: deform-t4c (* Deform; 11bb3c027): RUNNING HERE since 15:49Z (last steps)
+reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time, ~60-80 min): next (A0 priority, first), chained
+deform-sp (* Deform; 966e94775; probe.txt pushed as soon as the probe ends): after to5, chained
+livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp (A0: physics first), chained
 planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
-deform-dmgd (* Deform; b2b99fe80, swapped from e96faefef before start; DMGMEMBERS alone): after planes-walls-1, chained
-(relrules-1: STOPPED on request 14:56Z, partial pushed; polefar-1: CANCELLED by * A0 Assist before it started (it had waited behind the physics runs), nothing pushed; boxlive-water: CANCELLED by * World · water, never started; deform-t4b: DROPPED (WORKER-3); deform-t4list: replaced; cardtrip-t1: DROPPED)
+(cancelled/dropped before start: reds-full4b-4 (A0's change), deform-dmgd both refs (8d withdrawn), polefar-1, boxlive-water, deform-t4b (WORKER-3), deform-t4list, cardtrip-t1; relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
