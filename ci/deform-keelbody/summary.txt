@@ -1,0 +1,1 @@
+RUNNING deform-keelbody (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-keelbody a462e81d2a613458c9abe08af2ffb95bbb408dcf; cmd (from the repo root): bash ci_tools/deform-keelbody/run.sh; start 2026-12-25T21:20:59Z
