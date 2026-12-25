@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 04:06Z
+# WORKER-2 status, 2026-12-25 04:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **reds-fullph-5b**, started 03:54Z: reds-fullph-5b: line 7/11 done 03:59:30; so far: 34 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 11; not run yet: SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b5 (c
+- **planes-fltdrop-g1**, started 04:34Z: RUNNING planes-fltdrop-g1: started 04:34 UTC (step 1 P then B)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1081,6 +1081,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:03 NEW planes-fltdrop-g1 (* Planes, A0's priority: blocks the Brutus-3 publish; P cde2cda99 vs B 6eb230f69, STOL/ENGCONFIG/FLOATKIT/COMMITHYGIENE --jobs=1 in fresh worktrees; step 2 on 4 merges only if STOL is red on P, with a read-only cub diff probe) goes in at the next break of reds-fullph-5b (its README allows a short a0 job between two lines; the current task ends ~04:40 after DERIVED), then reds-fullph-5b's last lines, then labw-gates-6
 - 04:03 NEW planes-keelscan-1 (* Planes for Deform: claude/scratch-keelscan fecf84132, node tools/_keelscan.js, read first: it only prints) queued right after planes-fltdrop-g1
 - 04:06 check: reds-fullph-5b 7 of 11 lines (65d46fc91); SKISEL (line 8) running; then DERIVED; the task ends after it. No OOM kill
+- 04:34 reds-fullph-5b 9 of 11 lines (14f1f8c80): 35 PASS / 6 FAIL / 0 NV + DERIVED 3 PASS / 1 FAIL (list:58 PC-6 on Wiplines, as on brutus-2); WS087, SKISEL PASS. planes-fltdrop-g1 STARTED 04:34 in this break (A0's priority); then reds-fullph-5b's last 2 lines
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1089,6 +1090,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-fullph-5b | 04:34 | end | reds-fullph-5b: line 9/11 done 04:34:00; so far: 35 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 11; not run yet: CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: f1b796d932502ced5fb1470778828672a2f813b5; list: fullph/reds-fullph-5b.txt from claude/reds-full-jobs 28680d132 (11 lines); README.txt (fullb2/, same runner rules) beside it; start: 2026-12-25T02:24:39Z; each line  |
 | gliders-sz1 | 02:07 | end | DONE gliders-sz1: 2 fleet_scans, 6 probes; no STALE; both scans say "sizing applied"; job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders); git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318; start: 2026-12-25T01:25:16Z; build exit 0 (4 s); 01_scan_archae: 9 s, EXIT 0; 02_scan_ls4: 12 s, EXIT 0; 03_archae_cartow: 598 s, EXIT 0; 04_archae_winch: 410 s, EXIT 0; 05_archae_self: 243 s, EXIT 0; 06_archae_self_HOME: 198 s, EXIT 0; 07_ls4_winch: 491 s, EXIT 0; 08_ls4_cartow: 524 s, EXIT 0; end: 2026-12-25T02:07:03Z |
 | reds-fullb2-5b | 00:48 | end | REDS FULL B2 5b DONE: 41 PASS / 5 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below); DERIVED (4 of 46 aeroplanes, a process each): 3 PASS / 1 FAIL / 0 NO VERDICT (FAIL list:58 PC-6 on Wiplines; PASS list:54, list:23, list:105); so far: 41 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: 3d854a84c27e3d19210c3d96f2d6763cb9284177; list: fullb2/reds- |
 | labw-gates-1/BR-line2 | 22:31 | end |  |
