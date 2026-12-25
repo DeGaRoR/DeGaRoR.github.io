@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T00:13:57Z
+# WORKER-1 status, 2026-12-25T02:28:43Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-fullph-4b  ref=f1b796d932502ced5fb1470778828672a2f813b5
 - skitable-2  ref=cb427b87ac3d525466790251edc5f6bd93f673a7
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -844,6 +845,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:09Z A0 Integration: weld-r1 DROPPED by A0 (claude/ci-results-weld-r1 2b05ad1dc, summary DROPPED by A0: the candidate's results kept, the base side never ran; it had no process left, it was paused). fulltip2-p RUNNING (since 22:33Z; its RUNNING summary pushed now), then reds-fullb2-4b with a RUNNING line pushed at its start.
 - 23:39Z Pilot / A0 REDS: fulltip2-p DONE (claude/ci-results-fulltip2-p 4b90772e2; 88761dc5a built; memory kills 0): SKIS PASS, SLOPE PASS, WS109 PASS x4, GLIDE PASS x4, UNIFY FAIL x4 (5 rows: STRIP the user's Cub expert HOME>tw_ski on tw_ski [normal] (asked short, normal); TAIL the Cessna 172 (list:50) HOME>tw_ski FAULTS off-strip, judged NO; STRIP the archetype cub expert; STRIP the user's Cub bush pilot; STRIP the user's Cub club pilot), APSMOOTH FAIL (4 level rows: cub hands 19.2/min, jodel h rms 50.13 m, c172 hands 42.75/min, mosquito hands 93.16/min; rufus level passed here). Now running: reds-fullb2-4b (23:34Z; RUNNING pushed; line 4 of 14).
 - 00:13Z World: t2b-cook-1 DROPPED (moved to WORKER-3 as t2b-cook-2); it never started, nothing pushed anywhere for it. Now: reds-fullb2-4b line 6 of 14 (PASS 33 / FAIL 1 so far); then skitable-2, planes-c337-retry.
+- 02:28Z A0 REDS: JOB reds-fullph-4b queued right after reds-fullb2-4b (f1b796d93 claude/physics-trial-1, list fullph/reds-fullph-4b.txt at 28680d132: the same 13 lines as b2-4b; RUNNING pushed at its start, a push after every line, retries alone at the end, ends REDS FULL PH 4b DONE). reds-fullb2-4b now on line 12 of 14 (PASS 45 / FAIL 4 / NO VERDICT 0 so far). Then skitable-2, planes-c337-retry.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
