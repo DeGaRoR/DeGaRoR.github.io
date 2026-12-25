@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 06:41Z
+# WORKER-2 status, 2026-12-25 06:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **labw-gates-6**, started 05:10Z: RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
+- **labw-gates-6**, started 06:41Z: RUNNING labw-gates-6: branch part 2 started 06:41 UTC (part 1 stopped for storespots-1: UISMOKE, LABEND, BOOT PASS kept); job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2); branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1093,6 +1093,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:39 DONE storespots-1 (e6b2c3b8a): A world/storespots STORAGE PASS, GAMEPREM PASS, DESTTO FAIL, PARKING PASS, MISSIONS PASS, COMMITHYGIENE PASS; B brutus-3 the same but STORAGE FAIL (1 of 100: the PREM_STORE.spots row, quoted). As expected: FAIL on B, ok on A. DESTTO's one red row ('store:cub outside: took off (30 m up)') is the same on both sides (also red in the REDS counts). t2e-1 STARTED 06:39, then livery-diffs-5
 - 06:40 DONE t2e-1: A world/t2-archretire-d and B brutus-3 both PLANELISTS PASS, COMMITHYGIENE PASS; the 'bad' list is empty on both; the row 'core: the career, the Market and the contracts must not read the lists' does not appear on A (nor B). livery-diffs-5 STARTED 06:40 (RUNNING fc9af69c6)
 - 06:41 livery-diffs-5 ran (pushed): NO VERDICT - both builds ok, but jobs/tailprobe.js threw 'CAGE2 not loaded' (_cage_design.js:3983, via engconfig_fixtures.js bake) on both sides before printing; the script's own diff then failed on empty JSON. Needs a fix in tailprobe.js (load the cage modules first) by * Livery. labw-gates-6 part 2 STARTED 06:41
+- 06:49 NEW livery-diffs-6 (* Livery, WS-626, due 26 Dec noon: v2 probe at eaa33dfc0; read first: it patches one log line into _cage_design.js in its own disposable worktree only) queued after labw-gates-6 part 2 (not beside BOOTLIFT's 6 GB)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
