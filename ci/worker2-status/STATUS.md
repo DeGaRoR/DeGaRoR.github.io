@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 14:00Z
+# WORKER-2 status, 2026-12-25 14:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **deform-v6c**, started 13:51Z: RUNNING deform-v6c: started 13:51 UTC (HEAD f38227c1b1fd0355506af85f01e260b4c870f5ff)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1123,6 +1122,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:35 NEW planes-pc6cg-2 (* Planes, PHYSICS priority: CABIN-1 merge 6f3555491 vs its first parent df5e50ba9, --all + kg + the PC-6 ledgers) STARTED 13:35. I stopped ws641-1 8 min into its page runs (~11 GB, nothing beside them) to let it go first; ws641-1 restarts from scratch after it
 - 13:52 NEW deform-v6c (* Deform, A0's critical path; * Planes says pc6cg-2 yields): STARTED 13:52 at once. planes-pc6cg-2 was 5 min from its end (point 2 of 2, light, ~1 GB), so I let it finish beside v6c rather than pause it (deform-v6 and pc6cg-1 ran side by side the same way with no trouble). Then ws641-1 (restart)
 - 14:00 DONE planes-pc6cg-2 (70564a92f): CABIN-1 merge 6f3555491 vs df5e50ba9: 4 of 36 cards shift over 0.5 % MAC (table, kg column and the PC-6 ledgers side by side in its summary). NEW reds-b3x1 (* A0 REDS: brutus-3 2da4199fd, 3 lines, must end before 17:00 UTC) queued right after deform-v6c (running); then ws641-1 (restart)
+- 14:09 DONE deform-v6c: 6 gates PASS (SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES); SIZING says 'SIZING PASS 21' with exit 0, but run_gates marks it FAIL because size_cards.js --check prints no 'GATE SIZING: PASS' line (run_gates line 1917). Trees: builds 4262db4f3, core 90cb8b2a2; 21 cards in cards/. reds-b3x1 STARTED 14:08 (must end by 17:00 UTC); then ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1131,6 +1131,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-v6c | 14:08 | end | WORKER-2 reading: gates rc 1 comes from SIZING alone. Its own run ends "SIZING PASS 21" and "(exit code 0)", but run_gates (line 1917 of this tree) needs a line "GATE SIZING: PASS", and size_cards.js --check prints none, so run_gates marks it "SIZING FAIL 705.1 s" (BATTERY: FAIL). The other six pass: SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES. No FAIL rows anywhere. 21 re-signed card files are in cards/; trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf23, core 90cb8b2a2ce8ce6647fd13c8b51b1be405b58a94.; DONE deform-v6c; trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf2 |
 | planes-pc6cg-2 | 13:58 | end | DONE planes-pc6cg-2; shift = 6f35554915 (the CABIN-1 merge) minus df5e50ba9 (its first parent), % MAC (empty mass in kg), unsized; * = /shift/ > 0.5 % MAC; sorted by the largest /shift/ in % MAC; card                                                           layoutV  empty CG  drawn CG  most aft  worst SM  empty kg; builds/player/beaver_2026-12-04.json                           1->1    +3.72*    +3.44*    +2.47*    -2.25*    +31.18; builds/candidates/pc6_floats_2026-11-13.json                   1->1    +2.98*    +2.33*    +2.04*    -1.86*    +15.63; builds/candidates/dc3_2026-10.json           |
 | deform-v6 | 13:12 | end | DONE deform-v6; FAIL G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections - fuel to 15 %: STALE; both (full cabin, 15 %): STALE; refuelled (15 % then full): STALE; FAIL G no stale map at any loading (1 new); GATE SIZECORE: FAIL (2); GATE FLIGHTQ: FAIL (2); GATE FINKEEL: PASS (14 ok, 0 failed); GATE REALBAND: FAIL; GATE SPECFIX: PASS; GATE CGBAND: PASS; GATE FLOWNBAKE: PASS; GATE PLANEFICHE: PASS; GATE CERTGATES: PASS; GATE PROCURE: PASS; GATE AUDIOENG: PASS |
 | planes-pc6cg-1 | 13:25 | end | WORKER-2 note: the probe reports layoutV 1 (S.layoutV // 1) for all 36 cards at all four --all points (77f32de9ea, 1b9c6913e0, 00457e2f319, 437c381bcc), and the 77f32de9ea and 1b9c6913e0 JSONs are byte-identical, so every shift in the table is 0.00. The PC-6 moves later: empty CG 35.4 % (77f3, 1b9c) -> 37.0 % (master 00457e2f3) -> 36.9 % (deform-sizing-5); drawn 37.8 -> 39.0 -> 39.0 %; worst SM 1.5 -> 0.6 -> 0.7 (full cabin, reserves). All 7 builds and probes exited 0.; DONE planes-pc6cg-1; shift = 1b9c6913e0 (WS-553) minus 77f32de9ea (before), % MAC, unsized; * = /shift/ > 0.5; sorted by the  |
