@@ -10,6 +10,7 @@
 // its 7 km reach) and held there, frame after frame, until the town's geometry is in (premises.geoPending() false).
 //   A = the default (the town's roads, polygons and patch fields asked of the worker - WS-632 (3))
 //   B = ?towngeow=0 (all of it built here, as before)
+//   (WS-635-2: the worker is OFF by default - A asks for it with ?towngeow=1)
 //   NA = A, and A REBUILD (premises.rebuild(), what an edit runs) the first frame the worker holds an answer (frame F);
 //   NB = B, the same rebuild at the same frame F - A0's condition 2: an answer asked before the rebuild is never taken, so
 //        NA's town is NB's (a whole rebuild's merges are not the slices' merges: NA is held to NB, not to B)
@@ -24,7 +25,7 @@ const SIDE = opt('side', null), OUT = opt('out', null), DIST = +opt('dist', 4000
 
 async function side(name) {
   const { openPage } = require('../_page_node.js');
-  const P = await openPage({ quiet: true, query: '?town=1' + (name === 'B' || name === 'NB' ? '&towngeow=0' : '') });
+  const P = await openPage({ quiet: true, query: '?town=1' + (name === 'B' || name === 'NB' ? '&towngeow=0' : '&towngeow=1') });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();

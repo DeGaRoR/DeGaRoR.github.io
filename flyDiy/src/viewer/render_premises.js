@@ -742,8 +742,9 @@ function make(THREE, scene, world, rec0, opts) {
   // patch fields (patchFieldsAsk, flight); a step whose answer is out yields with GEO.waiting set, and geoStep ends its
   // slice there - the answer comes between frames. The same builders on the worker's copy of the composition (the same
   // record, the same scales; paveTake refuses an answer whose options differ): the same bytes. An answer that never comes
-  // (no worker, a recompose, GEO.wait dropped): built here, as before. ?towngeow=0: as before. premises.townGeoW() counts
-  const TGW = { on: !(typeof location !== 'undefined' && /[?&]towngeow=0(?:&|$)/.test(location.search || '')), roads: 0, polys: 0, patch: 0, waits: 0, stale: 0, why: null,
+  // (no worker, a recompose, GEO.wait dropped): built here, as before. OFF BY DEFAULT (WS-635-2, A0 25 Dec: the worker's town
+  // meshes are not yet proven equal to these): ?towngeow=1 turns it on; otherwise all of it built here, as before. premises.townGeoW() counts
+  const TGW = { on: (typeof location !== 'undefined' && /[?&]towngeow=1(?:&|$)/.test(location.search || '')), roads: 0, polys: 0, patch: 0, waits: 0, stale: 0, why: null,
     lagMs: +((typeof location !== 'undefined' && /[?&]towngeolag=([0-9.]+)/.exec(location.search || '')) || [])[1] || 2000, lagged: 0 };   // (A0's condition 1: a piece the worker keeps past lagMs is built here)
   GEO.wait = false; GEO.waiting = false;
   const geoLater = e => GEO.split && isTown(e);

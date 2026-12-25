@@ -1273,6 +1273,14 @@ if (SELFTEST) {
   check(/if \(was && was\.sig === sig\)/.test(bg) && /if \(!cellLive\(ck\)\) \{ pend = true;/.test(bg), '15 the merge is per cell: an unchanged cell is kept, a cell still streaming waits');
   check(mi.length > 300 && !/fromBufferAttribute|applyMatrix4/.test(mi), "15 the merge reads the arrays, not three's per-vertex accessors");
 }
+// 15t THE TOWN'S WORKER STAYS OFF BY DEFAULT (WS-635-2, A0 25 Dec): the town's later ground and roads from the house worker
+// (WS-632 (3)) are not yet proven to give the same meshes as the main thread's; only ?towngeow=1 turns them on. Turning the
+// default on is a ready of its own, once towngeo_ab proves A = B - and it changes this row with a written reason.
+{
+  const RP4 = fs.readFileSync(path.join(TOOLS, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+  const m = /const TGW = \{ on: ([^,]+?\)\)),/.exec(RP4);
+  check(!!m && /towngeow=1/.test(m[1]) && !/^!/.test(m[1].trim()), "15t the town's worker is OFF by default (TGW.on only with ?towngeow=1): " + (m ? m[1].slice(0, 90) : 'TGW not found'));
+}
 
 // 16 THE COMPOSED GROUND, SAME BITS FASTER (2026-09-24): a grade files its segments in cells of its reach under
 // number keys (it was 64 m under string keys), and polyRoad's at() bisects its arclength (it walked it). Both
