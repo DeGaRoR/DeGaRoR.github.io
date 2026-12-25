@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T09:16:50Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T09:24:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 09:16Z livery-engcfg-write-2 DONE
+- running job: gliders-tow2t HERE
+- last progress: 09:24Z gliders-tow2t started
 - queue: 
 
 ## With helpers / alongside
