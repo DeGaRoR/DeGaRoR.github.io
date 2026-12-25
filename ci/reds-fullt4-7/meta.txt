@@ -3,3 +3,6 @@ ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (62f3d143a (claude/physics-trial-4,
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T19:02:57Z
 NOTE: fullt4/reds-fullt4-7.txt (claude/reds-full-jobs b7b11c322; README.txt read first): every non-# line one command, with bash from flyDiy/, in order. A line whose gates are all skipped is not run. Skips re-checked on this ref (file:line below). After a container restart: resume at the last pushed line, same worktree, run_gates_long.js made again. A0's order (~16:2xZ, replacing the earlier list): the gates of the SKIPPED-VOID (4b) list are not run here; they run on trial-4b.
+S1-fetch: 2026-12-25T19:03:01Z -> 2026-12-25T19:03:16Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 62f3d143a52b2a117ef73012fef209ad8addbca8 && (git worktree remove --force /workspace/wt-reds-fullt4-7 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullt4-7 62f3d143a52b2a117ef73012fef209ad8addbca8)
+S2-head: 2026-12-25T19:03:16Z -> 2026-12-25T19:03:16Z exit 0: test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
