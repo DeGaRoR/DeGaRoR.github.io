@@ -20,3 +20,6 @@ LINE 10/12 start 09:41:02: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 10 exit 1 | memory kills 0 | GATE lines: 1
 LINE 11/12 start 09:41:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SNAPSHOTS
 LINE 11 exit 1 | memory kills 0 | GATE lines: 1
+LINE 12/12 start 09:41:51: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no
+tree after: 3 tracked files changed (the build; never committed)
