@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T15:26:09Z
+2026-12-25T15:30:45Z
 RUNNING: reds-fullb3-3 (A0 REDS) since 15:26Z
-QUEUE PLACES: 1 WORKER-4: ws629-2 (* World) proof RUNNING since 13:29Z; ws629-2 PAUSED after it (A0: REDS first); its gates step resumes after REDS / 2 WORKER-4 then: reds-fullb3-3 (* A0 REDS, right of way: 4ca2120cbf, 13 lines / 67 gates; starts when the proof process ends) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after ws629-2) / 4 WORKER-4 then: cardtrip-t1b (* Game, WS-464, A0: de44a39f23, the card trip trace 30-90 min, PART every 15 min; chained after engmix-1) / 5 WORKER-4 then: wallride-s1 (* Planes fleet fixes, A0: d9c28f5b24, DMGWALL ride vs noride 24x2 members, 3 node at a time, 1-2 h; chained after cardtrip-t1b) / 6 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 7 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 8 helper 27: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d + census; moved from WORKER-4 at 14:27Z; starting) / 9 helper 26: idle and disconnected (on hold for the user since 11:03Z); takes no work
+QUEUE PLACES: 1 WORKER-4: ws629-2 (* World) proof RUNNING since 13:29Z; ws629-2 PAUSED after it (A0: REDS first); its gates step resumes after REDS / 2 WORKER-4 then: reds-fullb3-3 (* A0 REDS, right of way: 4ca2120cbf, 13 lines / 3 gates; starts when the proof process ends) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after ws629-2) / 5 WORKER-4 then: cardtrip-t1b (* Game, WS-464, A0: de44a39f23, the card trip trace 30-90 min, PART every 15 min; chained after engmix-1) / 6 WORKER-4 then: wallride-s1 (* Planes fleet fixes, A0: d9c28f5b24, DMGWALL ride vs noride 24x2 members, 3 node at a time, 1-2 h; chained after cardtrip-t1b) / 7 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 8 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 9 helper 27: idle (overrun-2 DONE 3dbf03ee1) / 10 helper 26: idle and disconnected (on hold for the user since 11:03Z); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 06:43Z retire-pair-1 received (* Garage, A0's go, own container): QUEUED meta pushed (23ca45e72), chained after ws632-1
 - 07:03Z deform-reds2 received (* Deform, own container): run.sh + kg.js read (build + read-only probes at 7 points); QUEUED note pushed, chained after retire-pair-1
 - cldskip-2 PARTIAL (helper 26, 1124e9cfc, checked): probes retro SAME, overcast SAME, gamer ERROR (Chrome OOM 6.1 GB); no wrapper needed; caveat: 'A held still: false' on both SAME probes, the verdict rests on B alone, whose means fall by run order
 - ws632-1 DONE (WORKER-4, dd2df5d0f): A a4e323487 13/2/0 vs B 0fbbae8d2 14/1/0 of 15; OBSTACLE NEW red on A (1 row: 'the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell'; its 3 WS-632 rows ok); CONTACT red on both, same 6 rows; LIFE 2c / HITBOX 2b pass but unprinted without --verbose: add-on chained. 07:32Z retire-pair-1 started
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 13:58Z relrules-2 CANCELLED (Garage/A0: moved to WORKER-3); helper 27 told to stop and push nothing more
 - 14:27Z overrun-2 moved to helper 27 (free); engmix-1 now next after ws629-2
 - 14:48Z World/A0 rule noted: REDS lists have the right of way over ws629-2 (stop at a boundary, restart after ~22:00)
+- overrun-2 DONE (helper 27, 3dbf03ee1): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows incl. w17 overrun start p95 76.9 mm), PROGRAMS FAIL/FAIL, PAVEXACT OOM both then PASS/PASS alone, PATCHWORKER/PATCHFAR/PREMCOOK PASS; census b 4991 chunks vs m-src 4987
