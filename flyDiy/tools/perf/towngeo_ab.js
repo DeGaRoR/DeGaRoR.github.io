@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // towngeo_ab.js - WS-632 (3)'s PROOF: THE TOWN'S LATER GROUND AND ROADS FROM THE HOUSE WORKER ARE THE ONES BUILT HERE
 //
-//   node tools/perf/towngeo_ab.js [--out f.json] [--par 2]   (the six runs, --par at a time, each in its own process)
+//   node tools/perf/towngeo_ab.js [--out f.json] [--par 2] [--sides A,B,NA --out part.json | --merge p1.json,p2.json]   (the six runs, --par at a time, each in its own process)
 //   node tools/perf/towngeo_ab.js --side A|B|NA|NB|GA|GB      (one run; one JSON line)
 //
 // The page itself (tools/_page_node.js: dev.html's scripts, the real three on a recording GL, the house worker on its own
@@ -101,8 +101,14 @@ else (async () => {
       res[sd] = line ? JSON.parse(line.slice(8)) : { side: sd, error: 'no result line', exit: code, tail: se.slice(-2000) };
       console.log(sd + ': ' + JSON.stringify(res[sd])); done(); });
   });
-  const Q = ['A', 'B', 'NA', 'NB', 'GA', 'GB'];
+  // SPLIT OVER TWO MACHINES (A0 25 Dec): --sides A,B,NA runs only those and writes their lines to --out (no verdict);
+  // --merge a.json,b.json reads the lines of such runs and gives the verdict over all six, as one run would
+  const SIDES = opt('sides', null), MERGE = opt('merge', null);
+  const Q = SIDES ? SIDES.split(',') : MERGE ? [] : ['A', 'B', 'NA', 'NB', 'GA', 'GB'];
+  if (MERGE) for (const fn of MERGE.split(',')) Object.assign(res, JSON.parse(require('fs').readFileSync(fn, 'utf8')).res);
   await Promise.all(Array.from({ length: Math.max(1, PAR) }, async () => { while (Q.length) await one(Q.shift()); }));
+  if (SIDES) { if (OUT) require('fs').writeFileSync(OUT, JSON.stringify({ res, sides: SIDES }, null, 1)); console.log('TOWNGEO SIDES ' + SIDES + ' written (no verdict: --merge gives it)'); process.exit(0); }
+  for (const k of ['A', 'B', 'NA', 'NB', 'GA', 'GB']) if (!res[k]) res[k] = { side: k, error: 'not run (no line in the merged files)' };
   const A = res.A, B = res.B, N = res.NA, NB = res.NB, GA = res.GA, GB = res.GB, rows = [];
   const row = (ok, t) => { rows.push((ok ? '  ok   ' : '  FAIL ') + t); return !!ok; };
   let pass = !A.error && !B.error && !N.error && !NB.error && !GA.error && !GB.error;
