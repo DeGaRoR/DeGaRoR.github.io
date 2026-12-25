@@ -1,0 +1,7 @@
+# JOB polefar-1: pole-far-1's SOURCES on master 00457e2f31 (batch 2), for A0 Assist. ONE side (the base is REDS' master count). Out: claude/ci-results-polefar-1 (commit flyDiy/ci/polefar-1 only; never a build or a source file). ~1 h.
+# TREE = claude/a0-polefar-src-1 0f73d6da8c (sources on the built master: BUILD it).
+# git fetch -q origin claude/a0-polefar-src-1 && git checkout -q -f 0f73d6da8c && test "$(git rev-parse --short=10 HEAD)" = "0f73d6da8c" || exit 9
+# mkdir -p flyDiy/ci/polefar-1; (cd flyDiy && node tools/build.js > ci/polefar-1/build.log 2>&1)
+# (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SCENERYED,PREMISES,TREESHEETS,IMPSHARE,BUILT,COMMITHYGIENE > ci/polefar-1/gates.log 2>&1)
+# Browser gates on SwiftShader that throw 'not on a real GPU' are NO VERDICT (they ride in the box --gpu set): say so, don't count them.
+# summary.txt: gate | verdict, every FAIL row word for word. Post a RUNNING line in summary.txt as soon as the build is done.
