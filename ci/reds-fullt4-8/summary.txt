@@ -1,4 +1,4 @@
-RUNNING REDS FULL T4 8 (so far: PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
+RUNNING REDS FULL T4 8 (so far: PASS 17 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
 reds-fullt4-8 (A0 REDS, physics-trial-4): ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4; SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-8.txt (rules: fullt4/README.txt), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; SKIPPED-VOID (4b), not run (A0 REDS 16:10Z, A0's order: every gate that flies the autopilot is VOID on trial-4 and runs on trial-4b; the 75-id list): DESIGNSIM, POD, SKISFLY, PILOT, ENGCONFIG, ONEWAYLAND, HOTHIGH, DMGPLOUGH, ROLLANIM; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L14.log (one per line), R_<gate>.log (retries).
 LINE 1/15 start 20:41:04: node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -6,26 +6,29 @@ LINE 2/15 start 20:41:10: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/15 start 20:41:13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,MATONCE,WXMENU
 LINE 3 exit 0 | memory kills 0 | GATE lines: 4
+LINE 4/15 start 20:43:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX
+LINE 4 exit 1 | memory kills 0 | GATE lines: 14
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CARDNAME         PASS
   FLYPOSE          PASS
   MATONCE          PASS
   WXMENU           PASS
-  NIGHTVISIBILITY  NOT RUN YET
-  PACKINPUTS       NOT RUN YET
-  TOTEM            NOT RUN YET
-  HANGARVIEW       NOT RUN YET
-  PACE             NOT RUN YET
-  LIVERYTEXT       NOT RUN YET
-  PACECADENCE      NOT RUN YET
-  ROUTES           NOT RUN YET
-  PATCHBOUNDS      NOT RUN YET
-  HYPOT            NOT RUN YET
-  BOOMBOX          NOT RUN YET
-  FADES            NOT RUN YET
-  DAY              NOT RUN YET
-  LIVERYSTROKE     NOT RUN YET
+  NIGHTVISIBILITY  PASS
+  PACKINPUTS       PASS
+  TOTEM            PASS
+  HANGARVIEW       PASS
+  PACE             PASS
+  LIVERYTEXT       PASS
+  PACECADENCE      PASS
+  ROUTES           PASS
+  PATCHBOUNDS      PASS
+  HYPOT            PASS
+  BOOMBOX          PASS
+  FADES            PASS
+  DAY              PASS
+  LIVERYSTROKE     FAIL   GATE: FAIL
+      FAIL 6 every saved build's kit layers resolve and draw byte-identical to the base  [builds/player/twin_otter_v2_2026-12-24.json layer 0 (recipe) | builds/player/twin_otter_v2_2026-12-24.json layer 3 (recipe)]
   PHONETRIP        NOT RUN YET
   ROUNDTRIP        NOT RUN YET
   WEARPRICE        NOT RUN YET
