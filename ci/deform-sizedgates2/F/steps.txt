@@ -13,3 +13,7 @@ batch 04 INTERRUPTED (killed by WORKER-9 16:34:19Z for a landing job, reds-fullt
 F tail (20-32) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 07:45:38Z; build from earlier in this worktree (F/build.log)
 batch 20 start 07:45:38Z
 batch 20 exit 0 09:07:28Z
+deform F paused after batch 20 for reds-ph2-d 09:07:40Z
+F tail (21-32, resumed after reds-ph2-d) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 10:57:58Z; build from earlier in this worktree (F/build.log)
+batch 21 start 10:57:58Z
+batch 21 exit 1 11:00:29Z
