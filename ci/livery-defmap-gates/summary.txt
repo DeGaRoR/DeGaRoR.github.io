@@ -1,3 +1,87 @@
+livery-defmap-gates: CANDIDATE claude/defmap-on-wip 1fb6a79f6 vs BASE 6a2fe4595 (WORKER-8; candidate here, base on a helper; both built, then GATES_CORE=1 run_gates --no-build --jobs=2 --only=<the same 459 node core rows>).
+
+VERDICT: no candidate-only red. Every gate and shard has the same verdict on both trees (510 rows each, compared line by line).
+  candidate: 464 PASS / 44 FAIL / 2 NO VERDICT;  base: 464 PASS / 44 FAIL / 2 NO VERDICT.
+  NO VERDICT on both = INSTANT and STRIPINC: no GATE line, '(exit code null)' (OOM kills, also in dmesg on both machines). Retries, each alone with --jobs=1 on both trees, are running on the helper (A0 default 3): ci/livery-defmap-gates-base/retry_*.log; this file is updated when they land.
+  (the battery reader printed these two as PENDING and left them out of its totals line; corrected here.)
+
+FAIL rows by name (shards merged): 40 of the 44 failing gates have the same rows word for word on both. The other 4 differ only in measured numbers, nothing else:
+  ALTIPORT: two rows differ only in a flight's elapsed seconds (384 s vs 484 s; 382 s vs 400 s).
+  ENGUNITS: '... 0 of 53 ..., 693 s' vs '732 s' (elapsed time).
+  MEDIA: 'index.html grew 0.61 MiB' vs '0.60 MiB' over HEAD (limit 0.3; red on both).
+  TOW: the PERF row's frame times (cand 5.295 / 9.028 ms, base 4.817 / 7.529 ms) - a wall-clock row, red on both.
+
+SKIPPED (not run on either tree, node-only worker):
+  NOT RUN (worker rule: node only, no timing gates) - the core tier is 479 rows; run here: 459
+  CLOUDSOFT SKIPPED-BROWSER   [_cloudsoft_check.js -> page_rig.js launches Chrome/playwright]
+  PHONETAP SKIPPED-BROWSER   [_phonetap_check.js -> page_rig.js launches Chrome/playwright]
+  HBPHONE SKIPPED-BROWSER   [_hbphone_check.js -> page_rig.js launches Chrome/playwright]
+  DMGCERTCOST SKIPPED-BROWSER   [_dmg_certcost_check.js -> _dmg_certcost_check.js launches Chrome/playwright]
+  DMGGLASS SKIPPED-BROWSER   [_dmg_glass_check.js -> _dmg_glass_check.js launches Chrome/playwright]
+  DMGDETERMINISM SKIPPED-BROWSER   [_dmg_determinism_check.js -> _dmg_determinism_check.js launches Chrome/playwright]
+  CARDS SKIPPED-BROWSER   [_cards_check.js -> _cards_check.js launches Chrome/playwright]
+  SPLAT SKIPPED-BROWSER   [_splat_check.js -> _splat_check.js, sampler_census.js launches Chrome/playwright]
+  GARAGEBUGS SKIPPED-BROWSER   [_garagebugs_check.js -> plane_shot.js launches Chrome/playwright]
+  GARAGEBUGS-PAGE SKIPPED-BROWSER   [_garagebugs_check.js -> plane_shot.js launches Chrome/playwright]
+  BETA SKIPPED-BROWSER   [_beta_check.js -> plane_shot.js launches Chrome/playwright]
+  PRECISE SKIPPED-BROWSER   [_precise_check.js -> plane_shot.js launches Chrome/playwright]
+  GARAGETAPS SKIPPED-BROWSER   [_garagetaps_check.js -> plane_shot.js launches Chrome/playwright]
+  BENCHTIME SKIPPED-TIMING   [wall-clock limits]
+  SHEETWORKER SKIPPED-BROWSER   [_sheetworker_check.js -> master_bench.js launches Chrome/playwright]
+  NOCONES SKIPPED-BROWSER   [_nocones_check.js -> page_rig.js launches Chrome/playwright]
+  TREESHEETS SKIPPED-BROWSER   [_treesheets_check.js -> page_rig.js launches Chrome/playwright]
+  IMPSHARE SKIPPED-BROWSER   [_impshare_check.js -> page_rig.js launches Chrome/playwright]
+  PAGERIG SKIPPED-BROWSER   [_pagerig_check.js -> page_rig.js launches Chrome/playwright]
+  LAZY SKIPPED-BROWSER   [_lazy_check.js -> _lazy_check.js launches Chrome/playwright]
+
+Row comparison in full:
+  ALTIPORT: shared 6, cand-only 2, base-only 2
+     cand-only   | 6 the user's Cub HOME > w11: FAIL HOME > w11            1138 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (384 s)
+     cand-only   | the metal Cessna: FAIL HOME > tw_ski          772 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.6 m / 810.7 m, clear 18 m (ground) | td sink 2.38 m/s, 32.9 m/s, run 289 m, off 3.8 m | fuel 18.2 L | warnings go-around at 360.7 s; go-around at 549 s | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 757.1)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED (382 s)
+     base-only | 6 the user's Cub HOME > w11: FAIL HOME > w11            1138 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (484 s)
+     base-only | the metal Cessna: FAIL HOME > tw_ski          772 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.6 m / 810.7 m, clear 18 m (ground) | td sink 2.38 m/s, 32.9 m/s, run 289 m, off 3.8 m | fuel 18.2 L | warnings go-around at 360.7 s; go-around at 549 s | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 757.1)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED (400 s)
+  COMPSTEPS: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  CONTACT: shared 6, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DESIGNCHECK: shared 3, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DESTTO: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGCLUSTERS: shared 3, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGDAMP: shared 4, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGGEAR: shared 6, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGSCAR: shared 2, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGSKINGPU: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  DMGTYRE: shared 5, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  ENGCONFIG: shared 3, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  ENGUNITS: shared 2, cand-only 1, base-only 1
+     cand-only   | FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 693 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+     base-only | FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 732 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+  FLIGHTQ: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  FRAMECOST: shared 17, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  LINEUP: shared 6, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  MEDIA: shared 2, cand-only 1, base-only 1
+     cand-only   | FAIL index.html grew 0.61 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+     base-only | FAIL index.html grew 0.60 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  NODUMMY: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  PATCHWORKER: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  PLANELISTS: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  PROGRAMS: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  RADIALDIV: shared 2, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  ROUNDTRIP: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  ROUTE: shared 3, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  SKIS: shared 5, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TAILWHEEL: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TAKEOFF: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TANKTAIL: shared 4, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TAXICLEAR: shared 12, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TERRAINMATCH: shared 15, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  TOW: shared 1, cand-only 1, base-only 1
+     cand-only   | FAIL PERF     the glider's frame 5.295 ms without the line, 9.028 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+     base-only | FAIL PERF     the glider's frame 4.817 ms without the line, 7.529 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  TREECRASH: shared 3, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  UNIFY: shared 5, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+  WINGFLEX: shared 1, cand-only 0, base-only 0  (same rows word for word = KNOWN)
+
+Per-tree summaries: ci/livery-defmap-gates/summary.txt (the candidate's rows, below) and ci/livery-defmap-gates-base/summary.txt.
+
 livery-defmap-gates (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: 9102b5bb4421 
