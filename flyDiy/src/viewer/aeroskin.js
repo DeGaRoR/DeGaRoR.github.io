@@ -2286,7 +2286,7 @@ function aeroSetWear(THREE, o) {
 //                   owed since it landed.
 //         'plan'  — the same, in the (lateral, along) plane: a stripe across
 //                   both wings is one continuous thing.
-const AERO_DEC_MODE = { field: 0, side: 1, plan: 2 };
+const AERO_DEC_MODE = { field: 0, side: 1, plan: 2, part: 3 };   // WS-615: 3 'on the part' (the 2-bit mode's free value)
 // WHERE THE AEROPLANE IS, as one matrix. The caller hands over the transform
 // of the craft's own root; this inverts it and folds in the axis convention,
 // so the shader gets metres in a frame it can rely on and no layer has to
@@ -2417,7 +2417,10 @@ const AERO_DEC_ON = [
   { tail: 1, stab: 0 },               // 6 the fin
   { stab: 1 },                        // 7 the stabiliser
 ];
-const AERO_DEC_MODES = ['field', 'side', 'plan'];
+// WS-615 (the user 25 Dec: "The wheel fairings should be able to receive the livery too"): 'part' paints a layer ON A
+// PART, in that part's own area (aeroPartBake), so it fits the part and moves with it. Which parts: the slot's class bits
+// (AERO_PART_KIND, bit kind-1) - a part-mode layer lands on no fuselage, wing or tail, and they on no part.
+const AERO_DEC_MODES = ['field', 'side', 'plan', 'part'];
 // ---- LIVERY-TEXT (9 Nov): THE TEXT PIECES ----------------------------------------------------------------------------
 // The user's answers (9 Nov, via A0): up to six pieces besides the registration; one line, 24 characters; no curve;
 // the livery layer's placement (where it goes, how it is projected, station, height on side, turn); both sides reading
@@ -3652,7 +3655,7 @@ function aeroKitLayers(D) {
   const out = [];
   if (!D) return out;
   const onOf = t => AERO_DEC_ON[Math.max(0, Math.min(AERO_DEC_ON.length - 1, +t || 0))];
-  const modeOf = m => AERO_DEC_MODES[Math.max(0, Math.min(2, +m || 0))];
+  const modeOf = m => AERO_DEC_MODES[Math.max(0, Math.min(3, +m || 0))];   // WS-615: 3 'part'
   const places = aeroKitPlaces(D); let at = 0;
   const TOPDIR_ALONG = -Math.PI / 2;                       // TOP-DIR: an ALONG layer's quarter turn (see Dir in AERO_KIT_LDEF)
   for (let i = 0; i < AERO_KIT_LAYERS; i++) {
@@ -4170,7 +4173,8 @@ function aeroSetDecals(THREE, list) {
     U.uDecA.value[i].set(d.sL || 0, d.sC || 0,
       Math.max(1e-4, (d.w || 0.5) * 0.5), Math.max(1e-4, (d.h || 0.3) * 0.5));
     U.uDecB.value[i].set(r[0], r[1], r[2], r[3]);
-    const on = d.on || { body: 1 };
+    // WS-615: ON A PART the class bits name the parts (bit kind-1: AERO_PART_KIND) - the wheel fairings (1) for now
+    const on = d.mode === 'part' ? (d.parts || { body: 1, wing: 0, tail: 0, stab: 0 }) : (d.on || { body: 1 });
     U.uDecC.value[i].set(d.rot || 0, d.rough || 0, d.opacity != null ? d.opacity : 1, aeroDecPack({
       mode: AERO_DEC_MODE[d.mode] || 0,
       body: on.body ? 1 : 0, wing: on.wing ? 1 : 0, tail: on.tail ? 1 : 0,
@@ -4191,6 +4195,8 @@ const AERO_PARS_VS = `
 attribute vec4 aStruct;
 attribute float aCav;       // G345.5: the baked cavity (aeroweather), 0 where absent
 attribute vec4 aRest;       // G2750: the vertex's REST place (w 2 = present; an unbound attribute reads w 1 - see aeroRestBake)
+attribute vec4 aPart;       // WS-615: the part's own area (aeroPartBake: x aft, y up, metres about its middle; z half length; w 2 + kind)
+varying vec4 vPart;
 uniform mat4 uCraftInv;
 varying vec4 vSurf;
 varying float vCav;
@@ -4205,6 +4211,7 @@ varying vec3 vCraftNrm;
 const AERO_MAIN_VS = `
   vSurf   = aStruct;
   vCav    = aCav;
+  vPart   = aPart;   // WS-615 (unbound: w 1, on no part)
   vObjPos = transformed;
   vObjNrm = objectNormal;
   // THE PAINT RIDES THE SKIN (G2750, the user: "the decal is projected live, so when the control surfaces move ... the
@@ -4276,6 +4283,44 @@ function aeroRestBake(THREE, obj) {
     }
     for (let i = 0; i < n; i++) { r[i * 4] = p[i * 3]; r[i * 4 + 1] = p[i * 3 + 1]; r[i * 4 + 2] = p[i * 3 + 2]; r[i * 4 + 3] = 2; }
     o.geometry.setAttribute('aRest', new THREE.BufferAttribute(r, 4));
+    done++;
+  });
+  return done;
+}
+// WS-615: THE PART'S OWN AREA. A part-mode layer (AERO_DEC_MODES 'part') is placed in the part's coordinate, not the
+// aeroplane's: metres AFT of the part's middle (x) and ABOVE it (y), in the craft's axes (aeroSetCraft: x lateral, y aft,
+// z up), with the part's half length (z) and 2 + its kind (w: AERO_PART_KIND; an unbound attribute reads 1, no part).
+// Measured ONCE on the vertices as built, through the parents' own matrices to `root` and then `rootToCraft`: the
+// garage bakes in the cage mount's frame (rootToCraft null: the mount's P), the flight in the model's
+// (aeroCraftOfModel(cageM)) - the same craft axes the projector reads, so the garage and the air agree. The part's
+// motion (a swinging leg, an exploded spat) rides the vertices; a rebuilt geometry is baked again.
+// kindOf(mesh) names the part (0: none); absent, the mesh's own userData.aeroPart.
+const AERO_PART_KIND = { spat: 1 };   // the wheel fairings (spats, trousers, leg shrouds: the 'spat' section)
+function aeroPartBake(THREE, root, rootToCraft, kindOf) {
+  if (!THREE || !THREE.Matrix4 || !root || !root.traverse) return 0;
+  const C = rootToCraft || new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1);   // aeroSetCraft's P: lateral x, along z, aft, up y
+  const M = new THREE.Matrix4();
+  let done = 0;
+  root.traverse(o => {
+    if (!o.isMesh || !o.geometry) return;
+    const kind = Math.max(0, Math.min(4, Math.round(+(kindOf ? kindOf(o) : (o.userData && o.userData.aeroPart)) || 0)));
+    if (!kind) return;
+    const pa = o.geometry.attributes && o.geometry.attributes.position;
+    if (!pa || !pa.array || pa.isInterleavedBufferAttribute || pa.itemSize !== 3 || !pa.count) return;
+    M.identity();
+    for (let q = o; q && q !== root; q = q.parent) { if (q.matrixAutoUpdate) q.updateMatrix(); M.premultiply(q.matrix); }
+    M.premultiply(C);
+    const e = M.elements, p = pa.array, n = pa.count, A = new Float32Array(n), V = new Float32Array(n);
+    let a0 = Infinity, a1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    for (let i = 0; i < n; i++) {
+      const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
+      const a = e[1] * x + e[5] * y + e[9] * z + e[13], v = e[2] * x + e[6] * y + e[10] * z + e[14];
+      A[i] = a; V[i] = v;
+      if (a < a0) a0 = a; if (a > a1) a1 = a; if (v < v0) v0 = v; if (v > v1) v1 = v;
+    }
+    const am = (a0 + a1) / 2, vm = (v0 + v1) / 2, hl = (a1 - a0) / 2, r = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { r[i * 4] = A[i] - am; r[i * 4 + 1] = V[i] - vm; r[i * 4 + 2] = hl; r[i * 4 + 3] = 2 + kind; }
+    o.geometry.setAttribute('aPart', new THREE.BufferAttribute(r, 4));
     done++;
   });
   return done;
@@ -4370,6 +4415,7 @@ function aeroFastTex(THREE, gk, G) {
 
 const AERO_PARS_FS = `
 #define AERO_MAXD 22
+varying vec4 vPart;   // WS-615: the part's own area (AERO_PARS_VS)
 uniform sampler2D tDetail;
 uniform sampler2D tFast;
 uniform vec4 uG0;   // x framePitch  y stringerPitch  z panelAlong  w panelAround
@@ -5066,6 +5112,16 @@ const AERO_ALBEDO_FS = `
                         aeroA.z - uDecA[di].y);
     vec2 planC = vec2((aeroA.x - uDecA[di].x) * pmir, aeroA.y - uDecA[di].y);
     vec2 boxC = mix(sideC2, planC, step(1.5, mode));
+    // WS-615 (the user 25 Dec: "The wheel fairings should be able to receive the livery too"): ON THE PART, mode 3. The
+    // coordinate is the part's own (aeroPartBake: metres aft of the part's middle and above it, in the craft's axes), so
+    // the layer fits the part and rides it; the far flank mirrors as SIDE does (smir). The slot's class bits name the parts
+    // (bit kind-1), and a fragment on no part (vPart.w 1, the unbound attribute) takes none: a part layer stays off the
+    // fuselage, and onMe keeps the other modes off the parts' classes as before.
+    float isPart = step(2.5, mode);
+    float pKind = floor(vPart.w + 0.5) - 2.0;
+    float onPart = (pKind > 0.5) ? float((dBits >> int(clamp(pKind - 1.0, 0.0, 3.0))) & 1) : 0.0;
+    onMe = mix(onMe, onPart, isPart);
+    boxC = mix(boxC, vec2((vPart.x - uDecA[di].x) * smir, vPart.y - uDecA[di].y), isPart);
     // (SKIN-PROGRAMS: the AEROSKIN_SURF define is the uSurf uniform now. The field/box choice stays the MIX - GATE
     // SKINMAT's projector row: the fetch below must see one coordinate per quad - and the triplanar case is a UNIFORM
     // branch after it, which is uniform control flow, so the derivatives stay defined.)
@@ -5082,7 +5138,7 @@ const AERO_ALBEDO_FS = `
     // direction to the other face, otherwise they drift in orientation"): a mirrored face (the far flank, the underside)
     // lays the letters along a negated axis, so the same turn tilts them the other way in space - one rising aft, the
     // other fore. The turn takes the face's own mirror sign (the one its coordinate used); paint (noMirror) keeps 1.
-    float dsg = mix(mix(mir, smir, step(0.5, mode)), pmir, step(1.5, mode));
+    float dsg = mix(mix(mix(mir, smir, step(0.5, mode)), pmir, step(1.5, mode)), smir, isPart);   // (WS-615: a part turns as SIDE)
     float cr = cos(uDecC[di].x), sr = sin(uDecC[di].x) * dsg;
     dd = vec2(dd.x * cr - dd.y * sr, dd.x * sr + dd.y * cr);
     vec2 q = dd / uDecA[di].zw * 0.5 + 0.5;
@@ -6757,6 +6813,7 @@ if (typeof window !== 'undefined')
                       aeroGlassSpec, aeroSetGlassRoom, get glassRoomK() { return AERO_GLASS_K; }, get glassRoomEnv() { return AERO_GLASS_ENV; },
                       aeroIsInside, aeroCabinHook, aeroSetCabin, aeroCabinCoverage, aeroSetFootwell, aeroSetHoles,
                       aeroRestBake,   // G2750
+                      aeroPartBake, AERO_PART_KIND,   // WS-615
                       AERO_CABIN_DEF, aeroDecOk,
                       aeroSetEnv, aeroSetGlassBlend, aeroGlassLinear, aeroDispose, aeroLinear, AERO_TEX,
                       aeroSetDecals, aeroSetCraft, aeroCraftOfModel,
@@ -6809,4 +6866,4 @@ if (typeof module !== 'undefined')
                      AERO_SEC, aeroSecResolve, aeroBaseReach, aeroFinishLegacy, aeroPlaneClone, aeroPlaneRepaint, aeroDupe,
                      AERO_FINISH_DEF, AERO_LAB_FIELDS, AERO_LAB_GRAM,
                      AERO_GAIN_DEF, GLASS_DEF, aeroIsInside, AERO_CABIN_DEF,
-                     aeroDecOk, aeroRestBake, aeroCraftOfModel };
+                     aeroDecOk, aeroRestBake, aeroCraftOfModel, aeroPartBake, AERO_PART_KIND };

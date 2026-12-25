@@ -3980,6 +3980,8 @@
       if (FBK && FBK.ab && FBK.baked(mesh.material)) FBK.made(mesh, matLive(name));   // C4a: the A/B build's live twin
       if (FBK && !FBK.ab && FBK.inner(grpMat(name)) && FBK.uv(dec[name])) inMeshes.push(mesh);
       else if (FBK && FBK.hybrid && FBK.has(grpMat(name)) && FBK.uv(dec[name])) extMeshes.push(mesh);
+      // WS-615: a part's livery area (aeroskin aeroPartBake, below) - its kind by the payload's own section name
+      if (mats[name] && typeof AEROSKIN !== 'undefined' && AEROSKIN.AERO_PART_KIND && AEROSKIN.AERO_PART_KIND[mats[name].sec]) mesh.userData.aeroPart = AEROSKIN.AERO_PART_KIND[mats[name].sec];
       // the payload's own declaration of what is see-through is `opacity < 1`
       // — the same fact `castShadow` below already reads
       const clear = !!(mats[name] && mats[name].opacity < 1);
@@ -4165,6 +4167,8 @@
           if (FBK && FBK.ab && FBK.baked(mesh.material)) FBK.made(mesh, matLive(name));   // C4a: the A/B build's live twin
           if (FBK && !FBK.ab && FBK.inner(grpMat(name)) && FBK.uv(pt.groups[name])) inMeshes.push(mesh);
           else if (FBK && FBK.hybrid && FBK.has(grpMat(name)) && FBK.uv(pt.groups[name])) extMeshes.push(mesh);
+          // WS-615: a part's livery area (aeroskin aeroPartBake, below) - its kind by the payload's own section name
+          if (mats[name] && typeof AEROSKIN !== 'undefined' && AEROSKIN.AERO_PART_KIND && AEROSKIN.AERO_PART_KIND[mats[name].sec]) mesh.userData.aeroPart = AEROSKIN.AERO_PART_KIND[mats[name].sec];
           mesh.castShadow = !(mats[name] && mats[name].opacity < 1);
           if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroGlassCompanion)
             AEROSKIN.aeroGlassCompanion(THREE, mesh, mesh.material,
@@ -5104,6 +5108,10 @@
     // them: what the wall's records read their section from; parentOf - each mesh's parent as built, as DMG-D4b keeps it)
     // WS-063: the wheels turn as wholes - aeroRestBake bakes their meshes' rest place in craft space, so the grime turns with them
     grp.userData.aeroSpin = wheelParts.map(w => w.obj).filter(Boolean);
+    // WS-615: each part's own livery area (the wheel fairings), at rest and before the fold and the still merge, in the
+    // model's craft frame - the garage bakes the same in the mount's, so a layer 'on the part' sits alike in both
+    if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroPartBake && AEROSKIN.aeroCraftOfModel)
+      AEROSKIN.aeroPartBake(THREE, grp, AEROSKIN.aeroCraftOfModel(THREE, data.cageM));
     const wreckBuild = { geoOf: new Map(), parentOf: new Map(), meshes0: Object.assign({}, meshes), keyOf: keyOfMesh, rigsAll: null };   // (keyOf: G1860, DMG-D4b's debris)
     grp.traverse(o => { if (!o.isMesh || !o.geometry) return; wreckBuild.parentOf.set(o, o.parent);
       if (o.geometry.attributes.position) wreckBuild.geoOf.set(o.geometry.attributes.position, o.geometry); });

@@ -3000,6 +3000,9 @@ function* buildSteps() {
       A0.aeroSetCraft(THREE, mw,
                       { lateral: 'x', along: 'z', up: 'y', aft: true });
       CRAFT_KEY = craftKey();                       // G1301: the frame this build's layers publish in
+      // WS-615: each wheel fairing's own livery area, in the mount's frame (the flight bakes the same in the model's)
+      if (A0.aeroPartBake && mnt) A0.aeroPartBake(THREE, mnt, null,
+        o => (o.userData && (o.userData.gearFair || o.userData.fair)) ? A0.AERO_PART_KIND.spat : 0);
     }
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1): a glazed cabin
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
