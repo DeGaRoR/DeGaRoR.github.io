@@ -1,4 +1,4 @@
-RUNNING engown-aft-6
+RUNNING engown-aft-6: batch 1 of 1 since 2026-12-25T10:33:37Z
 ENGCONFIG (not run yet)
 INSTANT (not run yet)
 LIGHT (not run yet)
