@@ -1,0 +1,8 @@
+build start 05:45:26
+build exit 0 wall 3 s end 05:45:29
+gates start 05:45:29
+gates exit 0 wall 160 s end 05:48:09
+instant_default start 05:48:09
+instant_default exit 0 wall 581 s end 05:57:50
+instant_stSpan start 05:57:50
+instant_stSpan exit 0 wall 586 s end 06:07:36
