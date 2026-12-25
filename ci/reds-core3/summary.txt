@@ -1,4 +1,4 @@
-IN PROGRESS (6 of 7 gates done) - PASS 4 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 51b0cbf4a957, physics-trial-3, built here, never committed)
+IN PROGRESS (7 of 7 gates done) - PASS 4 / FAIL 3 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 51b0cbf4a957, physics-trial-3, built here, never committed)
 SIZECORE         PASS | GATE SIZECORE: PASS
 CERTGATES        PASS | GATE CERTGATES: PASS
 FINKEEL          PASS | GATE FINKEEL: PASS (14 ok, 0 failed)
@@ -9,4 +9,6 @@ DMGMEMBERS       FAIL | GATE DMGMEMBERS: FAIL
     FAIL  the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
 DMGSKIN          FAIL | GATE DMGSKIN: FAIL
     FAIL  the child ran: /tmp/claude-0/s/877877209957/scratchpad/w_c3r/flyDiy/tools/_dmg_skin_check.js:280
-DMGINST          (not run yet)
+DMGINST          FAIL | GATE DMGINST: FAIL
+    FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+    FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
