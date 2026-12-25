@@ -1,1 +1,32 @@
-RUNNING engunits-strip-2 (WORKER-3 box, alone, started 06:09Z)
+DONE engunits-strip-2: S = 94872ac503f23b4896059710b3d637458f899533 (claude/engunits-strip2-wip), A = 19f72bc73c1af9a96a93eaf9a0b8d3715174491c (claude/engown-aft-wip-3); each built, FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET, one after the other, alone on the box
+
+== S: GATE lines
+GATE HEATNET: PASS
+GATE ENGUNITS: FAIL (4)
+-- every FAIL row on S, word for word:
+FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+FAIL 5 WS-518 (1): #124 Dart 40 with its scoop-2 rows off is byte-identical to the base (c47b43359)  <- this tree 26601811fc / base 302edce5fe: cage.wgStrutSta
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 494 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+HEATNET   PASS    35.2 s
+ENGUNITS  FAIL   662.0 s
+
+== A: GATE lines
+GATE HEATNET: PASS
+GATE ENGUNITS: FAIL (3)
+-- every FAIL row on A, word for word:
+FAIL 5 WS-518 (1): #124 Dart 40 with its scoop-2 rows off is byte-identical to the base (c47b43359)  <- this tree 26601811fc / base 302edce5fe: cage.wgStrutSta
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 503 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+HEATNET   PASS    35.7 s
+ENGUNITS  FAIL   680.7 s
+
+== meta:
+sha: 94872ac503f23b4896059710b3d637458f899533
+out: claude/ci-results-engunits-strip-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+06:10:02 S tree HEAD 94872ac503f23b4896059710b3d637458f899533 (git rev-parse HEAD)
+06:10:05 build S exit 0
+06:21:07 gates S exit 1 662 s
+06:21:10 A tree HEAD 19f72bc73c1af9a96a93eaf9a0b8d3715174491c (git rev-parse HEAD)
+06:21:12 build A exit 0
+06:32:33 gates A exit 1 681 s
