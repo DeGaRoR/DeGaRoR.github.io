@@ -1,9 +1,9 @@
-RUNNING regroup-oo-b: batch 2 of 4 since 2026-12-25T11:20:03Z
+RUNNING regroup-oo-b
 JOIN (not run yet)
-PILLAR (not run yet)
+PILLAR PASS
 JOINPARITY (not run yet)
 DERIVED (not run yet)
 UISMOKE (not run yet)
 GARAGEIDS (not run yet)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 6 of 6
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 6

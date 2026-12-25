@@ -1,0 +1,119 @@
+[run_gates] 0/21 jobs done · running PILLAR 30 s, DERIVED/0 30 s
+[run_gates] 0/21 jobs done · running PILLAR 60 s, DERIVED/0 60 s
+[run_gates] 0/21 jobs done · running PILLAR 90 s, DERIVED/0 90 s
+[run_gates] 0/21 jobs done · running PILLAR 120 s, DERIVED/0 120 s
+[run_gates] 0/21 jobs done · running PILLAR 150 s, DERIVED/0 150 s
+[run_gates] 0/21 jobs done · running PILLAR 180 s, DERIVED/0 180 s
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 285 mm · 2.83 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 29
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 29
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.467 1.467 | strut: snap 243 mm · 2.68 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 1/21 jobs done · running DERIVED/0 210 s, DERIVED/1 27 s
+[run_gates] 1/21 jobs done · running DERIVED/0 240 s, DERIVED/1 57 s
+[run_gates] 1/21 jobs done · running DERIVED/0 270 s, DERIVED/1 87 s
+[run_gates] 1/21 jobs done · running DERIVED/0 300 s, DERIVED/1 117 s
+[run_gates] 1/21 jobs done · running DERIVED/0 330 s, DERIVED/1 147 s
+[run_gates] 1/21 jobs done · running DERIVED/0 360 s, DERIVED/1 177 s
+[run_gates] 1/21 jobs done · running DERIVED/0 390 s, DERIVED/1 207 s
+[run_gates] 1/21 jobs done · running DERIVED/0 420 s, DERIVED/1 237 s
+[run_gates] 1/21 jobs done · running DERIVED/0 450 s, DERIVED/1 267 s
+[run_gates] 1/21 jobs done · running DERIVED/0 480 s, DERIVED/1 297 s
+[run_gates] 1/21 jobs done · running DERIVED/0 511 s, DERIVED/1 327 s
+[run_gates] 1/21 jobs done · running DERIVED/0 541 s, DERIVED/1 357 s
+[run_gates] 1/21 jobs done · running DERIVED/0 571 s, DERIVED/1 387 s
+[run_gates] 1/21 jobs done · running DERIVED/0 601 s, DERIVED/1 417 s
+[run_gates] 1/21 jobs done · running DERIVED/0 631 s, DERIVED/1 447 s
+[run_gates] 1/21 jobs done · running DERIVED/0 661 s, DERIVED/1 477 s
+[run_gates] 1/21 jobs done · running DERIVED/0 691 s, DERIVED/1 507 s
+[run_gates] 1/21 jobs done · running DERIVED/0 721 s, DERIVED/1 537 s
+[run_gates] 1/21 jobs done · running DERIVED/0 751 s, DERIVED/1 567 s
+[run_gates] 1/21 jobs done · running DERIVED/0 781 s, DERIVED/1 597 s
+[run_gates] 1/21 jobs done · running DERIVED/0 811 s, DERIVED/1 627 s
+[run_gates] 1/21 jobs done · running DERIVED/0 841 s, DERIVED/1 657 s
+[run_gates] 2/21 jobs done · running DERIVED/1 687 s, DERIVED/2 2 s
+[run_gates] 2/21 jobs done · running DERIVED/1 717 s, DERIVED/2 32 s
+[run_gates] 2/21 jobs done · running DERIVED/1 747 s, DERIVED/2 62 s
+[run_gates] 2/21 jobs done · running DERIVED/1 777 s, DERIVED/2 92 s
+[run_gates] 2/21 jobs done · running DERIVED/1 807 s, DERIVED/2 122 s
+[run_gates] 2/21 jobs done · running DERIVED/1 837 s, DERIVED/2 152 s
+[run_gates] 2/21 jobs done · running DERIVED/1 868 s, DERIVED/2 182 s
+[run_gates] 2/21 jobs done · running DERIVED/1 898 s, DERIVED/2 212 s
+[run_gates] 3/21 jobs done · running DERIVED/2 242 s, DERIVED/3 2 s
+[run_gates] 3/21 jobs done · running DERIVED/2 272 s, DERIVED/3 32 s
+[run_gates] 3/21 jobs done · running DERIVED/2 302 s, DERIVED/3 62 s
+[run_gates] 3/21 jobs done · running DERIVED/2 332 s, DERIVED/3 92 s
+[run_gates] 3/21 jobs done · running DERIVED/2 362 s, DERIVED/3 122 s
+[run_gates] 3/21 jobs done · running DERIVED/2 392 s, DERIVED/3 152 s
+[run_gates] 3/21 jobs done · running DERIVED/2 422 s, DERIVED/3 182 s
+[run_gates] 3/21 jobs done · running DERIVED/2 452 s, DERIVED/3 212 s
+[run_gates] 3/21 jobs done · running DERIVED/2 482 s, DERIVED/3 242 s
+[run_gates] 3/21 jobs done · running DERIVED/2 512 s, DERIVED/3 272 s
+[run_gates] 3/21 jobs done · running DERIVED/2 542 s, DERIVED/3 302 s
+[run_gates] 3/21 jobs done · running DERIVED/2 572 s, DERIVED/3 332 s

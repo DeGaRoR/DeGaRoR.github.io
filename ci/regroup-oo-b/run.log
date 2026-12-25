@@ -72,3 +72,5 @@ SHARD 2/4: 1 of 4 heavy jobs
 ## exit 0
 
 ##### G1 exit 0 (2026-12-25T11:19:59Z)
+
+##### G2 (2026-12-25T11:20:06Z): cd /workspace/wt-regroup-oo-b && cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=JOIN,PILLAR,JOINPARITY,DERIVED
