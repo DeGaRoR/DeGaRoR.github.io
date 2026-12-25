@@ -108,3 +108,36 @@
    390.3 ROLLOUT 68.33 2.85 16.66 0.16 0.1 11 0.3 0.05
    390.4 ROLLOUT 69.98 2.84 16.43 0.49 0.43 11 0.3 0.04
    390.5 ROLLOUT 71.62 2.8 16.27 0.38 0.94 11 0.3 0.02
+  {"i":2,"along":2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":0.15,"nzMaxTo":2.13,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.15,"liftD":369.95,"minClr":0.26,"minAtS":4.18,"strike":null,"crashed":false,"gPeak":2.99,"phase":"STOPPED","marginCross":0.44,"latMaxT":390.33,"brakeOneMain":0.3,"oneMainS":0.6,"stopLeft":152,"apLanding":{"run":0,"sink":-2.31,"V":22.6,"offCentre":0.9,"pastAim":121,"k":1,"three":false,"onStrip":true,"tdIn":181,"stopLeft":152},"td":{"landB":"tw_ski","landBwid":6,"landBlen":333.7,"t":387.6,"V":23.32,"Vg":23.21,"vy":2.31,"along":14.17,"across":0.88,"hdgErrDeg":-1.52,"crabVsRwyDeg":2.09},"hops":1,"latMax":2.56,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":2.37,"stop":{"t":390.67,"along":72.83,"across":2.44},"says":["committed-takeoff: past the point of stopping at V=21.3 with 244 m left — Vr in 106 m, continuing","vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)","slope: rolling up a 13.1 % grade - power on to the top, 60 m","slope-top: at the top of the strip"]}
+  nudge 2, 0.1 s from the touch to the peak cross (390.33 s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr
+   387.6 FLARE 14.17 0.88 23.21 2.31 -0.7 10 0 -0.1
+   387.7 ROLLOUT 16.46 0.85 22.32 4.52 -1.6 11 0.3 0
+   387.8 ROLLOUT 18.66 0.83 21.77 5.04 -1.51 11 0.3 0.01
+   387.9 ROLLOUT 20.83 0.82 21.6 4.51 -1.28 00 0.3 0.02
+   388 ROLLOUT 22.98 0.8 21.44 4 -0.9 00 0.3 0.03
+   388.1 ROLLOUT 25.11 0.78 21.28 3.49 -0.53 00 0.3 0.04
+   388.2 ROLLOUT 27.23 0.77 21.13 3 -0.22 00 0.3 0.05
+   388.3 ROLLOUT 29.34 0.75 20.99 2.52 0.03 00 0.3 0.06
+   388.4 ROLLOUT 31.43 0.73 20.86 2.05 0.21 00 0.3 0.07
+   388.5 ROLLOUT 33.51 0.72 20.74 1.58 0.33 01 0.3 0.07
+   388.6 ROLLOUT 35.57 0.74 20.31 2.19 -0.04 01 0.3 0.08
+   388.7 ROLLOUT 37.57 0.84 19.9 2.59 0.8 01 0.3 0.09
+   388.8 ROLLOUT 39.55 0.98 19.67 2.37 2.09 01 0.3 0.1
+   388.9 ROLLOUT 41.5 1.12 19.55 1.85 3.26 11 0.3 0.1
+   389 ROLLOUT 43.44 1.27 19.36 1.77 4.01 11 0.3 0.1
+   389.1 ROLLOUT 45.36 1.42 19.1 1.94 3.86 11 0.3 0.11
+   389.2 ROLLOUT 47.25 1.57 18.84 1.92 2.92 11 0.3 0.11
+   389.3 ROLLOUT 49.12 1.71 18.63 1.75 2.04 11 0.3 0.11
+   389.4 ROLLOUT 50.97 1.86 18.51 1.27 1.52 11 0.3 0.11
+   389.5 ROLLOUT 52.8 2 18.24 1.5 1.15 11 0.3 0.11
+   389.6 ROLLOUT 54.61 2.13 18.05 1.38 0.34 10 0.3 0.11
+   389.7 ROLLOUT 56.41 2.24 17.91 1.1 -0.67 11 0.3 0.1
+   389.8 ROLLOUT 58.18 2.34 17.66 1.26 -1.3 11 0.3 0.1
+   389.9 ROLLOUT 59.94 2.41 17.41 1.33 -1.09 11 0.3 0.09
+   390 ROLLOUT 61.67 2.47 17.32 0.78 -0.59 11 0.3 0.08
+   390.1 ROLLOUT 63.39 2.53 17.16 0.58 -0.09 11 0.3 0.07
+   390.2 ROLLOUT 65.1 2.56 16.9 0.88 0.25 11 0.3 0.06
+   390.3 ROLLOUT 66.78 2.56 16.78 0.5 0.3 11 0.3 0.05
+   390.4 ROLLOUT 68.45 2.56 16.68 0.22 0.16 11 0.3 0.04
+   390.5 ROLLOUT 70.11 2.53 16.48 0.43 0.33 11 0.3 0.02
+   390.6 ROLLOUT 71.75 2.48 16.3 0.36 0.83 11 0.3 0.01
