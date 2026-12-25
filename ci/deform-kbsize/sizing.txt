@@ -18,3 +18,5 @@ PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
 PASS camel_2026-10                            22 members, +0.12 kg, 0 short
       twin_otter_v2_2026-12-24                 re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +112.51 (another map, short 8)
 PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+      beaver_c-iyuk_2026-12-10                 re-cut by its recipe: the production pass +10.53 kg, trimmed +9.29 kg vs the card +9.29 (the same map, short 1)
+PASS beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg, 1 short
