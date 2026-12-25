@@ -1,4 +1,4 @@
-RUNNING regroup-oo-b
+RUNNING regroup-oo-b: batch 2 of 4 since 2026-12-25T11:45:29Z
 JOIN (not run yet)
 PILLAR PASS
 JOINPARITY (not run yet)
