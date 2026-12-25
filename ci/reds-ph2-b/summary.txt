@@ -9,11 +9,11 @@ DMGFABRIC FAIL | FAIL  cub trunk0: the covering is tied across the parting (0 ti
 MISSIONFEAS FAIL | FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED) (+1 more FAIL rows in G10.log)
 DMGSETTLE PASS
 SIZING NO VERDICT | NO GATE LINE (exit 0)
-SOFTGROUND (not run yet)
+SOFTGROUND FAIL | FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.25170291450295,1.2810407651086966,16.45344508663329] (+8 more FAIL rows in G13.log)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 4 / FAIL 5 / NO VERDICT 1 / SKIPPED 1 / not run yet 2 of 13
+totals: PASS 4 / FAIL 6 / NO VERDICT 1 / SKIPPED 1 / not run yet 1 of 13
 
 == every FAIL / NO VERDICT row, word for word:
 --- DMGWALL: FAIL
@@ -51,6 +51,17 @@ totals: PASS 4 / FAIL 5 / NO VERDICT 1 / SKIPPED 1 / not run yet 2 of 13
       PASS src/core/sizing_index.json               the cards' maps by signature
       SIZING PASS 21
       (exit code 0)
+--- SOFTGROUND: FAIL
+   GATE SOFTGROUND: FAIL (9)
+    FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.25170291450295,1.2810407651086966,16.45344508663329]
+      FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.516408715206886,1.2813466445993091,14.719096678045469]
+      FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.869326068914932,1.280137581578841,6.440702036798]
+      FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+      FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.060164640320404,1.2735789761329794,-0.09353313438322668]
+      FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.470424384390544,1.301738511505182,20.329486785580375]
+      FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.620171929758676,1.2806581133314905,17.64471552642907]
+      FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+      FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 8 / 16
 
 == MISSIONFEAS: its last 60 lines (of 6), verbatim, from G10.log:
 
@@ -86,6 +97,21 @@ PASS camel_2026-10                            unsized (held out: the keel re-cut
 PASS src/core/sizing_index.json               the cards' maps by signature
 SIZING PASS 21
 (exit code 0)
+
+== SOFTGROUND: its last 60 lines (of 13), verbatim, from G13.log:
+
+FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.25170291450295,1.2810407651086966,16.45344508663329]
+  FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.516408715206886,1.2813466445993091,14.719096678045469]
+  FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.869326068914932,1.280137581578841,6.440702036798]
+  FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+  FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.060164640320404,1.2735789761329794,-0.09353313438322668]
+  FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.470424384390544,1.301738511505182,20.329486785580375]
+  FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.620171929758676,1.2806581133314905,17.64471552642907]
+  FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.797382364024717,1.2809048830593068,10.674254169810318]
+  FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 8 / 16
+  (93 s)
+GATE SOFTGROUND: FAIL (9)
+(exit code 1)
 
 == DMGWALL: its last 60 lines (of 151), verbatim, from G6.log:
   ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
