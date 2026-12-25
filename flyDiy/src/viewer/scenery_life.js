@@ -737,11 +737,31 @@ function make(THREE, host) {
     const a = rnd() * 6.283; put(sh, x + Math.cos(a) * 4.2, z + Math.sin(a) * 4.2, a + Math.PI / 2, { tilt: false });
     occupy(x, z, 3); MASTS.push({ x, z, h, y: host.heightAt(x, z), kind });
   }
-  let APRONS = [], BUILT = [];
+  let APRONS = [], BUILT = [], BUILTG = new Map();
+  // WS-640 (A0 25 Dec, the HP's WS-635 profiles: one boot's stand 4.5 s, mastLife 8.6 s, freeForMast 6.6 s - every candidate
+  // spot ran the road distance first and every plot and item of the record after): the SAME tests, cheapest first, and the
+  // record's plots and items by 64 m cell (a 40 m reach never leaves the 3 x 3 cells round the spot). Each test is pure and
+  // the answer their AND, so every spot answers as before and the masts' streams draw the same: GATE LIFE. ?lifemast=0: as before.
+  const MAST_FAST = !(typeof location !== 'undefined' && /[?&]lifemast=0(?:&|$)/.test(location.search || ''));
+  const BG = 64, bgKey = (i, j) => i * 131072 + j;
+  function builtIndex() { BUILTG = new Map(); for (const b of BUILT) { const k = bgKey(Math.floor(b[0] / BG), Math.floor(b[1] / BG)); let c = BUILTG.get(k); if (!c) BUILTG.set(k, c = []); c.push(b); } }
+  function builtNear(x, z, R) {
+    const i0 = Math.floor((x - R) / BG), i1 = Math.floor((x + R) / BG), j0 = Math.floor((z - R) / BG), j1 = Math.floor((z + R) / BG);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const c = BUILTG.get(bgKey(i, j)); if (c) for (const b of c) if (Math.hypot(b[0] - x, b[1] - z) < R) return true; }
+    return false;
+  }
   function clearAround(x, z, R) { if (!clear(x, z, 3)) return false; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if (!clear(x + Math.cos(a) * R, z + Math.sin(a) * R, 1.6)) return false; } return true; }
   // 700 m from a mast of the same kind (a field's, a settlement's), 300 m from the other: a field's mast switched
   // off (a site's own life) does not move the village's
   function freeForMast(lx, lz, runways, kind) {
+    if (MAST_FAST) {
+      const w = host.frame().toWorld(lx, lz);
+      for (const m of MASTS) if (Math.hypot(m.x - w[0], m.z - w[1]) < (m.kind === kind ? 700 : 300)) return false;
+      if (builtNear(w[0], w[1], 40)) return false;
+      for (const r of runways) if (PG.inPoly(PG.runwayBox(r, 150), lx, lz)) return false;
+      for (const p of APRONS) if (PG.inPoly(p, lx, lz) || PG.sdPoly(p, lx, lz) < 25) return false;
+      return offRoad(lx, lz, 25);
+    }
     if (!offRoad(lx, lz, 25)) return false;
     for (const p of APRONS) if (PG.inPoly(p, lx, lz) || PG.sdPoly(p, lx, lz) < 25) return false;
     const w = host.frame().toWorld(lx, lz);
@@ -823,6 +843,7 @@ function make(THREE, host) {
     for (const p of plots) { if (!p || p.kind === 'park' || p.kind === 'airfield') continue; const c = p.poly && p.poly.length > 2 ? PG.polyCentroid(p.poly) : p.front; if (c && isFinite(c[0])) BUILT.push(F.toWorld(c[0], c[1])); }
     for (const it of ((host.items && host.items()) || [])) { const f = it && it.foot && it.foot.length > 2 ? PG.polyCentroid(it.foot) : it && isFinite(it.x) ? [it.x, it.z] : null; if (f) BUILT.push(F.toWorld(f[0], f[1])); }
     for (const ob of objs) BUILT.push([ob.x, ob.z]);
+    if (MAST_FAST) builtIndex();
     const sites = [];
     for (const rd of ROADS) { const re = entryOf('roads', rd.id); try { withLife([re && re.life], () => roadLife(rd, PG.hash32(seed, PG.fnv('r:' + rd.id)), zones, plots)); } catch (e) { console.warn('life: road', rd.id, e && e.message); } }
     for (const [i, ap] of (host.aprons() || []).entries()) { try { apronLife(ap, PG.mulberry32(PG.hash32(seed, PG.fnv('a:' + i))), craft); } catch (e) { console.warn('life: apron', e && e.message); } }
