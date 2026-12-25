@@ -1,0 +1,13 @@
+DONE gliders-sz3 on 51b0cbf4a (physics-trial-3, GEN_SIZE_V 5): both scans 'sizing applied'; archae self landed ON at w23 19 m from the centre; ls4 winch landed ON; breaks 0 / yields 0 on both
+HEAD checked after checkout -f and after the build (meta.txt); built, never committed; every step rc 0
+
+== fleet_scan lines, whole:
+  builds/archaeopteryx_2026-11-10.json                       167.9 kg  SM   21.6  cg 1.319 np 1.538  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.92 roc 3.20 Vmax 33.5 L/D 17.3 cert - / - sizing applied 1.71 kg
+  builds/candidates/ls4_2026-11.json                         508.3 kg  SM   32.2  cg 1.680 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert - / - sizing applied 2.63 kg
+
+== END lines, whole:
+  END archae self: phase STOPPED, outcome completed; at w23 (19 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+  END ls4 winch: phase STOPPED, outcome completed; at w23 (0 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+
+== ls4 winch, RELEASED (max line force):
+  31.0 RELEASED 370 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN

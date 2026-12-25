@@ -1,0 +1,22 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 36135 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 168 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -4.0 deg
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+  10.2 LIFT-OFF 12.9 m/s, 65 m from the start
+  10.2 PHASE LIFTOFF agl 1 V 12.9 water 5.0 kg
+  16.7 PHASE CLIMB agl 11 V 15.5 water 5.0 kg
+  74.7 PHASE CROSSWIND agl 151 V 17.9 water 5.0 kg
+  96.4 PHASE DOWNWIND agl 194 V 16.2 water 5.0 kg
+  96.5 PHASE GLIDE agl 194 V 16.1 water 5.0 kg (dumping 1.67 kg/s)
+ 350.9 PHASE FLARE agl 3 V 14.1 water 0.5 kg
+ 353.4 PHASE ROLLOUT agl 1 V 13.7 water 0.5 kg
+ 362.4 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+END archae self: phase STOPPED, outcome completed; at w23 (19 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 19.4 m, across 0.4 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":16.8,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":96.4,"code":"motor-off","note":"motor off on the downwind, 194 m up - landing as a glider"},{"t":96.5,"code":"out-of-energy","note":"gliding (no engine running) at t=96 s, 194 m up — gliding to Glider Field, 1090 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":96.5,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":155.7,"code":"glider-circuit","note":"burn at 196 m over the aim"},{"t":247.6,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":299.7,"code":"glider-circuit","note":"base at 59 m over the aim"},{"t":317.2,"code":"glider-circuit","note":"final at 43 m over the aim"},{"t":317.2,"code":"slip","note":"high on the final with no airbrakes (20 m over the glide) - slipping it down"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"left","W":225,"E":14.1,"Em":15.6,"stages":[{"t":155.7,"stage":"burn","h":196},{"t":247.6,"stage":"downwind","h":106},{"t":299.7,"stage":"base","h":59},{"t":317.2,"stage":"final","h":43}],"aim":23,"fLDG":0,"flap":false,"hOver":20,"slipMax":1}

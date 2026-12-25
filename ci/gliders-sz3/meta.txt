@@ -1,0 +1,9 @@
+start 2026-12-25T11:42:01Z nproc 4 kills 0 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+00_build rc=0 2026-12-25T11:42:04Z
+HEAD after build 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+01_scan_archaeo rc=0 2026-12-25T11:42:11Z
+02_scan_ls4 rc=0 2026-12-25T11:42:22Z
+03_archae_self rc=0 2026-12-25T11:45:52Z
+04_ls4_winch rc=0 2026-12-25T11:52:39Z
+end 2026-12-25T11:52:39Z HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+job: gliders-sz3 (* Game); ref 51b0cbf4a9574768a69fbe7121626a27aa786ef8; WORKER-7 alone, no helper; the job's cmd run step by step from flyDiy/ (same order, same && / ; chaining), one log per step + run.log

@@ -1,0 +1,60 @@
+### 00_build 2026-12-25T11:42:01Z: node tools/build.js
+tools/flight_core.js (5412.4 KB), index.html (22121.3 KB), dev.html (156.3 KB), career_core.654cdfda.js (689.0 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 23e571e371ce (514 named inputs), 2792 ms
+### 00_build rc=0 2026-12-25T11:42:04Z kills 0
+### 01_scan_archaeo 2026-12-25T11:42:04Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=archaeopteryx_2026-11-10
+builds/archaeopteryx_2026-11-10.json                       167.9 kg  SM   21.6  cg 1.319 np 1.538  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.92 roc 3.20 Vmax 33.5 L/D 17.3 cert - / - sizing applied 1.71 kg
+1 builds in 7 s
+### 01_scan_archaeo rc=0 2026-12-25T11:42:11Z kills 0
+### 02_scan_ls4 2026-12-25T11:42:11Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=ls4_2026-11
+builds/candidates/ls4_2026-11.json                         508.3 kg  SM   32.2  cg 1.680 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert - / - sizing applied 2.63 kg
+1 builds in 11 s
+### 02_scan_ls4 rc=0 2026-12-25T11:42:22Z kills 0
+### 03_archae_self 2026-12-25T11:42:22Z: node --max-old-space-size=4096 tools/glider_probe.js archae self
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 36135 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 168 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -4.0 deg
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+  10.2 LIFT-OFF 12.9 m/s, 65 m from the start
+  10.2 PHASE LIFTOFF agl 1 V 12.9 water 5.0 kg
+  16.7 PHASE CLIMB agl 11 V 15.5 water 5.0 kg
+  74.7 PHASE CROSSWIND agl 151 V 17.9 water 5.0 kg
+  96.4 PHASE DOWNWIND agl 194 V 16.2 water 5.0 kg
+  96.5 PHASE GLIDE agl 194 V 16.1 water 5.0 kg (dumping 1.67 kg/s)
+ 350.9 PHASE FLARE agl 3 V 14.1 water 0.5 kg
+ 353.4 PHASE ROLLOUT agl 1 V 13.7 water 0.5 kg
+ 362.4 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+END archae self: phase STOPPED, outcome completed; at w23 (19 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 19.4 m, across 0.4 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":16.8,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":96.4,"code":"motor-off","note":"motor off on the downwind, 194 m up - landing as a glider"},{"t":96.5,"code":"out-of-energy","note":"gliding (no engine running) at t=96 s, 194 m up — gliding to Glider Field, 1090 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":96.5,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":155.7,"code":"glider-circuit","note":"burn at 196 m over the aim"},{"t":247.6,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":299.7,"code":"glider-circuit","note":"base at 59 m over the aim"},{"t":317.2,"code":"glider-circuit","note":"final at 43 m over the aim"},{"t":317.2,"code":"slip","note":"high on the final with no airbrakes (20 m over the glide) - slipping it down"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"left","W":225,"E":14.1,"Em":15.6,"stages":[{"t":155.7,"stage":"burn","h":196},{"t":247.6,"stage":"downwind","h":106},{"t":299.7,"stage":"base","h":59},{"t":317.2,"stage":"final","h":43}],"aim":23,"fLDG":0,"flap":false,"hOver":20,"slipMax":1}
+### 03_archae_self rc=0 2026-12-25T11:45:52Z kills 0
+### 04_ls4_winch 2026-12-25T11:45:52Z: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 33749 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 21.8 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 508 kg, Vs 21.8 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 34.9 m/s, weak 8.0 kN, hook nodes 1
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch 3.9 deg
+   5.2 LIFT-OFF 29.4 m/s, 57 m from the start
+  31.0 RELEASED 370 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN
+  33.0 PHASE GLIDE agl 380 V 28.6 water 170.0 kg (dumping 0.83 kg/s)
+ 454.9 PHASE FLARE agl 5 V 22.9 water 0.5 kg
+ 456.6 PHASE ROLLOUT agl 1 V 22.9 water 0.5 kg
+ 472.2 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+AOA PEAK on the line: 73% of the stall AoA at t 9.9 s, agl 29 m, V 33.8 m/s (1.55 Vs), pitch 31 deg, line 4.01 kN
+END ls4 winch: phase STOPPED, outcome completed; at w23 (0 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -0.2 m, across 0.1 m (half-width 2.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.42 kN (0.49 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.45 kN (1.09 W) at t 11.1 s, V 36.2 m/s, h 50.6 m; the line 46.6 deg under the forward axis, 0.0 deg to the right, -4.0 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 380 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 508 kg aboard"},{"t":330.3,"code":"glider-circuit","note":"downwind at 108 m over the aim"},{"t":376,"code":"glider-circuit","note":"base at 71 m over the aim"},{"t":393.5,"code":"glider-circuit","note":"final at 56 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":402,"E":10.2,"Em":11.4,"stages":[{"t":330.3,"stage":"downwind","h":108},{"t":376,"stage":"base","h":71},{"t":393.5,"stage":"final","h":56}],"aim":19,"abMax":1}
+### 04_ls4_winch rc=0 2026-12-25T11:52:39Z kills 0
