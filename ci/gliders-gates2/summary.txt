@@ -1,4 +1,4 @@
-IN PROGRESS (48 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (49 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -481,18 +481,18 @@ HEADING                PASS
 PANEL                  PASS
 DASH                   PASS
 ELEC                   PASS
-GPSFACE                PENDING
-WORLD                  PENDING
-HYDRO                  PENDING
-BIOME                  PENDING
-SETTLE                 PENDING
-AERO                   PENDING
-HOTHIGH                PENDING
-SOAR                   PENDING
+GPSFACE                PASS
+WORLD                  PASS
+HYDRO                  PASS
+BIOME                  PASS
+SETTLE                 PASS
+AERO                   PASS
+HOTHIGH                PASS
+SOAR                   PASS
 SOFTGPU                SKIPPED-BROWSER  the gate file drives a browser: try { SS = require('./soft_still.js'); require.resolve('playwright', { paths: [process.cwd(), '/opt/
 PAGERIG                SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js'), SRC = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8
-FLEX                   PENDING
-LOAD                   PENDING
+FLEX                   PASS             [0:PASS 1:PASS 2:PASS]
+LOAD                   PASS
 WINGFLEX               PENDING
 LINKFLEX               PENDING
 MOUNT                  PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 417, FAIL: 42, SKIPPED-BROWSER: 23, PENDING: 21, SKIPPED-TIMING: 1  (504 gates)
+PASS: 427, FAIL: 42, SKIPPED-BROWSER: 23, PENDING: 11, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
