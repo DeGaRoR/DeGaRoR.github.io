@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T16:10:49Z
+2026-12-25T16:16:59Z
 RUNNING: reds-fullb3-3 (A0 REDS) since 15:26Z
-QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf, 14 lines) / 2 WORKER-4 then: reds-full4b-4 (* A0 REDS, A0 order: c7f0187a23 physics-trial-4b, 6 lines; right after reds-fullb3-3) / 3 WORKER-4 then: ws629-2 gates step (* World: PAUSED after its proof, which ended 15:22Z NO VERDICT; resumes after both REDS lists) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after ws629-2) / 5 WORKER-4 then: cardtrip-t1b (* Game, WS-464: de44a39f23; chained after engmix-1) / 6 WORKER-4 then: wallride-s1 (* Planes fleet fixes: d9c28f5b24; chained after cardtrip-t1b) / 7 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 8 helper 19: deform-sz2core M: 497/530 at 12:49Z (32cd9851b) / 9 helper 27: idle (overrun-2 DONE 3dbf03ee1) / 10 helper 26: idle and disconnected; takes no work
+QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf; cut to lines 1-9 by A0 REDS, 10-14 moved to reds-fullb3-3t on W1) / 2 WORKER-4 then: reds-full4b-4 (* A0 REDS, A0 order: c7f0187a23 physics-trial-4b, 6 lines; right after reds-fullb3-3) / 3 WORKER-4 then: ws629-2 gates step (* World: PAUSED after its proof, which ended 15:22Z NO VERDICT; resumes after both REDS lists) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after ws629-2) / 5 WORKER-4 then: cardtrip-t1b (* Game, WS-464: de44a39f23; chained after engmix-1) / 6 WORKER-4 then: wallride-s1 (* Planes fleet fixes: d9c28f5b24; chained after cardtrip-t1b) / 7 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 8 helper 19: deform-sz2core M: 497/530 at 12:49Z (32cd9851b) / 9 helper 27: idle (overrun-2 DONE 3dbf03ee1) / 10 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-2 PARTIAL (helper 26, 1124e9cfc, checked): probes retro SAME, overcast SAME, gamer ERROR (Chrome OOM 6.1 GB); no wrapper needed; caveat: 'A held still: false' on both SAME probes, the verdict rests on B alone, whose means fall by run order
 - ws632-1 DONE (WORKER-4, dd2df5d0f): A a4e323487 13/2/0 vs B 0fbbae8d2 14/1/0 of 15; OBSTACLE NEW red on A (1 row: 'the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell'; its 3 WS-632 rows ok); CONTACT red on both, same 6 rows; LIFE 2c / HITBOX 2b pass but unprinted without --verbose: add-on chained. 07:32Z retire-pair-1 started
 - 07:36Z ws632-2 received (* World): replaces the ws632-1 add-on (stopped before it started); QUEUED line pushed (6c60d51a5); sent to helper 26 after cldskip-2
 - cldskip-2 FAILED (helper 26, c7fb2b7a3, checked): CLOUD PASS; CLOUDGHOST FAIL (3 rows, all among cldskip-1's; the uniforms fix cleared 2); probes retro SAME, overcast SAME (A never held still: verdict on B alone), gamer ERROR (Chrome OOM 6.07 GB)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 14:48Z World/A0 rule noted: REDS lists have the right of way over ws629-2 (stop at a boundary, restart after ~22:00)
 - overrun-2 DONE (helper 27, 3dbf03ee1): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows incl. w17 overrun start p95 76.9 mm), PROGRAMS FAIL/FAIL, PAVEXACT OOM both then PASS/PASS alone, PATCHWORKER/PATCHFAR/PREMCOOK PASS; census b 4991 chunks vs m-src 4987
 - 16:10Z reds-full4b-4 (A0 REDS) queued right after reds-fullb3-3, ahead of ws629-2's gates
+- 16:16Z reds-fullb3-3 cut to lines 1-9 (A0 REDS: 10-14 moved to reds-fullb3-3t, W1); then reds-full4b-4
