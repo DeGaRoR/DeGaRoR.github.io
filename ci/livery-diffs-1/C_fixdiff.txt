@@ -1,0 +1,10 @@
+pushpull: 4 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cage.eng_coverStyle: bake 1  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 4 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.eng_coverStyle: bake 4  saved undefined
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188

@@ -1,0 +1,5 @@
+start 2026-12-25T05:26:59Z nproc 4 kills 0
+rc=0 end 2026-12-25T05:28:58Z kills 0
+job: livery-diffs-1 (* Livery, A0's order); ran on WORKER-7 alone, no helper
+script: claude/livery-jobs @ 003fa9a9afe53d7dd3e86ec210cd62d729a866f6, jobs/livery_diffs_1.sh, from the repo root of that checkout (HEAD checked); trees built in ../livery-diffs-wt (removed after), nothing committed
+cmd: bash jobs/livery_diffs_1.sh

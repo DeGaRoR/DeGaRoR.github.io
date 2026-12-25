@@ -1,0 +1,47 @@
+livery-diffs-1: caches OFF; M = 88761dc5ad6603124e130cdbaa07d5c7babbafe1, heads-1 merge = 97d4274d0710e329cf263524bfa1b7ae94aa9929, its first parent = 6f35554915a9ba88fa7156eb83de3ab207616972, ENGUNITS base = c1d0e0def9b15d6478be9ded99686492009dfd5b
+A exit 0
+C exit 0
+B(M) exit 0
+B(P1) exit 0
+B(HM) exit 0
+== A. Dart 40, master layers vs base layers:
+builds/player/blue_plane_4_2026-12-20.json: 15 differences
+  spec.cage.agIn: "(absent)"  base 0.4
+  spec.cage.agOut: "(absent)"  base 0.45
+  spec.cage.agBend: "(absent)"  base 90
+  spec.cage.agTilt: "(absent)"  base 0
+  spec.cage.agSusp: "(absent)"  base 0
+  spec.cage.s1_agIn: "(absent)"  base 0.4
+  spec.cage.s1_agOut: "(absent)"  base 0.45
+  spec.cage.s1_agBend: "(absent)"  base 90
+  spec.cage.s1_agTilt: "(absent)"  base 0
+  spec.cage.s2_agIn: "(absent)"  base 0.4
+  spec.cage.s2_agOut: "(absent)"  base 0.45
+  spec.cage.s2_agBend: "(absent)"  base 90
+  spec.cage.s2_agTilt: "(absent)"  base 0
+  spec.cooling.scoop: 0.26399  base 0.088
+  spec.cooling.scoopAlt: 0.26131  base 0.08531
+== B. push-pull saved vs load, first parent P1:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+== B. push-pull saved vs load, heads-1 merge HM:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+== B. push-pull saved vs load, brutus-1 M:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+== C. fixtures bake vs saved on M:
+pushpull: 4 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cage.eng_coverStyle: bake 1  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 4 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.eng_coverStyle: bake 4  saved undefined
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+livery-diffs-1 DONE

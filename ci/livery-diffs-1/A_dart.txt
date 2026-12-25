@@ -1,0 +1,16 @@
+builds/player/blue_plane_4_2026-12-20.json: 15 differences
+  spec.cage.agIn: "(absent)"  base 0.4
+  spec.cage.agOut: "(absent)"  base 0.45
+  spec.cage.agBend: "(absent)"  base 90
+  spec.cage.agTilt: "(absent)"  base 0
+  spec.cage.agSusp: "(absent)"  base 0
+  spec.cage.s1_agIn: "(absent)"  base 0.4
+  spec.cage.s1_agOut: "(absent)"  base 0.45
+  spec.cage.s1_agBend: "(absent)"  base 90
+  spec.cage.s1_agTilt: "(absent)"  base 0
+  spec.cage.s2_agIn: "(absent)"  base 0.4
+  spec.cage.s2_agOut: "(absent)"  base 0.45
+  spec.cage.s2_agBend: "(absent)"  base 90
+  spec.cage.s2_agTilt: "(absent)"  base 0
+  spec.cooling.scoop: 0.26399  base 0.088
+  spec.cooling.scoopAlt: 0.26131  base 0.08531
