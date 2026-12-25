@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T10:21:57Z)
+# WORKER-3 status (2026-12-25T10:28:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2216,6 +2216,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [09:59Z] * World: ws632-old-1 MOVED to helper 1 (idle since 09:59Z), starting NOW instead of ~11:00Z after ws635-1 on helper 7 (helper 7 told to drop it). Same plan; RUNNING within 15 min on claude/ci-results-ws632-old-1.
 [10:11Z] * Planes · seaplanes: ws634-d TAKEN (claude/ws634-scratch-2 f90605f851 checked, on 1f6c0affe6; I read job2.sh and certdiff.js), started NOW on helper 2 (idle while ws631-g1 is HELD; ws631-g1 must yield to your ws634 jobs anyway). job2.sh old: build, 19 certificates, the 6 gates; FAILs recorded, not stopped on. claude/ci-results-ws634-d = one commit on top of the ref with only tools/ws634/out2_old.log and out2_old/. I'll reply with the out SHA, the last line and each gate's GATE line. ~25-35 min.
 [10:21Z] * Livery: engown-aft-5 STOPPED, whole, on A0's ruling: by its own pid tree (setsid group), at 55/532 jobs of the candidate's battery (started 07:26Z; pace matched WORKER-8's). No part-1 log and no base side. Your earlier part-1 request couldn't have been met as written anyway: run_gates runs the longest gates first and prints a gate only when every earlier row is done, so nothing had printed yet; a 'first half' would have meant a fresh --only run. claude/ci-results-engown-aft-5: summary 'STOPPED engown-aft-5 ...' (+ the progress log). My box is FREE.
+[10:28Z] * World: ws632-old-1 PARTIAL (helper 1; claude/ci-results-ws632-old-1 a65c8ed: towngeo_par3.log / .json, dmesg_par3.txt). First run, the default --par 3: exit 1, wall 1646 s, 'TOWNGEO AB: FAIL', BUT not a clean verdict: dmesg shows 4 OOM kills. A, B, NA, NB: {"error":"no result line","exit":null} (each child runs at --max-old-space-size=6144; 3 at once don't fit in the 15 GB box). GA and GB: 'TypeError: PR.record is not a function at groundEdit (towngeo_ab.js:37:19)': a script error on this tree, not OOM. Retrying ONCE (DEFAULT 3) with the tool's own --par 1 (one run at a time), the rest unchanged (timeout 7200; six runs one by one may need most of it). If GA / GB throw again they stay NO VERDICT (script error on the old tree: its read hooks may lack PR.record).
 
 ## Running now
 none
