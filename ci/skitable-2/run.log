@@ -16,3 +16,8 @@ pushed step 2 direct: dcf9af6702
 LINE 3/5 start 08:35:18: _skis_ardent.js --case cub_powder --legs land --strip w13 --tmax 2400 --trace ../ci/skitable-2/w13 into w13.log (w8 only if w13 is not an aerodrome id)
 w13 exit 0: 1 ARDENT lines
 w13 is an aerodrome id: no w8 run
+pushed step 3 w13: 9e2ee7f79d
+=== CMD exit=0 2026-12-25T08:41:16Z
+=== CMD 2026-12-25T08:41:16Z: W=$PWD; O=$W/ci/skitable-2; mkdir -p $O; cd flyDiy; echo "LINE 4/5 start $(date -u +%T): _skiroll_probe.js --case pc6_packed_down8 --to --totrace into down8.log"; node tools/_skiroll_probe.js --case pc6_packed_down8 --to --totrace > ../ci/skitable-2/down8.log 2>&1; echo "down8 exit $?: $(grep -c "^TOTRACE" $O/down8.log) TOTRACE block(s)"; cd $W; git add -f ci/skitable-2 && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI skitable-2: partial (step 4 down8)" -m "$(printf 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RorUqHJT9HpCJSzLwJfpEu')"; bash /tmp/claude-0/s/347597138356/scratchpad/safepush.sh claude/ci-results-skitable-2 >/dev/null 2>&1; echo "pushed step 4 down8: $(git -C /workspace/DeGaRoR.github.io ls-remote origin refs/heads/claude/ci-results-skitable-2 | cut -c1-10)"
+LINE 4/5 start 08:41:16: _skiroll_probe.js --case pc6_packed_down8 --to --totrace into down8.log
+down8 exit 0: 1 TOTRACE block(s)
