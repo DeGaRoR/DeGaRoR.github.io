@@ -1,0 +1,67 @@
+DONE brutus2-short: PM 8fe98d82e 12 PASS / 1 FAIL / 1 NO VERDICT; SF bf59108a3 17 PASS / 1 FAIL; base master 00457e2f3 run alone for every non-PASS gate
+  - PM FRAMECOST FAIL (2), CARD-ONLY (NEW): master alone PASS; PM alone again FAIL (2), the same two rows (cub/cessna boot/garage:compile/bytes.uniforms rose)
+  - PM PROGRAMS NO VERDICT, CARD-ONLY (NEW): the gate throws "ReferenceError: location is not defined" in probematch's probeLightPadding (node has no location) after row 3; alone again: the same throw. Row 3 itself is a master red (below)
+  - SF SKINMAT FAIL, CARD-ONLY (NEW): master alone PASS; SF alone again FAIL, the same row ("a material fact the factory stamps has no road through the join — aeroFlip")
+  - SF PROGRAMS FAIL (1), KNOWN (same on master): row 3 "the rock map's sprite bake and map link each program once (0 links, 0 distinct)", word for word on master
+  - no browser gate skipped: LIVERYFRAME and the rest ran node-only (a watchdog for browser processes was on and fired 0 times); no timing gate in the lists
+  - PM is the replacement tree 8fe98d82e (probematch ON); 7ddffe386 was never run, so there is no pm_old_gates.log. PROGRAMS was in PM's list and PROGRAMS + FRAMECOST in SF's list from the start (the addition came before either run)
+  - base also ran GARAGEVIEW (PASS): my reader took PM's "GATE GARAGEVIEW: 2 packs (...)" info line for a non-PASS; PM's own GARAGEVIEW line is PASS
+  - each tree: git checkout -f + git clean -fd, HEAD checked before and after build, FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1; built, never committed; 0 OOM kills; WORKER-7 alone, no helper
+
+== PM (probematch ON, test merge onto master 00457e2f3) 8fe98d82ee3d13549156dd1866966955ec138e3b: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GFX,POSTFX,SHADOWSKY,SCENERYLIGHTS,HANGARVIEW,GARAGEVIEW,GARAGEFIRST,PHONEFX,MATONCE,FRAMECOST,BUILD,BUILT,COMMITHYGIENE,PROGRAMS
+  GATE GFX: PASS
+  GATE POSTFX: PASS
+  GATE SHADOWSKY: PASS
+  GATE SCENERYLIGHTS: PASS
+  GATE HANGARVIEW: PASS
+  GATE GARAGEVIEW: PASS
+  GATE GARAGEFIRST: PASS
+  GATE PHONEFX: PASS
+  GATE MATONCE: PASS
+  GATE FRAMECOST: FAIL (2)
+      FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1027736
+      FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1026388
+  GATE BUILD: PASS
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PROGRAMS: NO VERDICT (no GATE line: the gate threw, see below)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  PM PROGRAMS threw after its row 3: "ReferenceError: location is not defined" at probeLightPadding (evalmachine:11, the line "const match = !/[?&]probematch=0(&|$)/.test(location.search) && ...") <- probeCompileDress <- tools/_program_check.js:239
+
+== SF (skinflip, test merge onto master 00457e2f3) bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIN,SKINMAT,TAILSKIN,LIVERY,LIVERY10,LIVERYFRAME,LIVERYREACH,LIVERYSET,LIVERYSTICKERS,LIVERYSTROKE,LIVERYTEXT,STICKERFIT,FLOATLETTERS,MATONCE,BUILT,COMMITHYGIENE,PROGRAMS,FRAMECOST
+  GATE SKIN: PASS
+  GATE SKINMAT: FAIL
+      FAIL a material fact the factory stamps has no road through the join — aeroFlip
+  GATE TAILSKIN: PASS
+  GATE LIVERY: PASS
+  GATE LIVERY10: PASS
+  GATE LIVERYFRAME: PASS
+  GATE LIVERYREACH: PASS
+  GATE LIVERYSET: PASS
+  GATE LIVERYSTICKERS: PASS
+  GATE LIVERYSTROKE: PASS
+  GATE LIVERYTEXT: PASS
+  GATE STICKERFIT: PASS
+  GATE FLOATLETTERS: PASS
+  GATE MATONCE: PASS
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE FRAMECOST: PASS
+
+== confirmations by WORKER-7, each gate alone (--jobs=1) on the same built tree:
+  PM FRAMECOST alone: GATE FRAMECOST: FAIL (2)
+      FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1027736
+      FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1026388
+  PM PROGRAMS alone: GATE PROGRAMS: NO VERDICT (no GATE line; threw again: ReferenceError: location is not defined)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  SF SKINMAT alone: GATE SKINMAT: FAIL
+      FAIL a material fact the factory stamps has no road through the join — aeroFlip
+
+== base master 00457e2f319d5690143eb84f28a4b85997a1b7a4, each non-PASS gate alone (--jobs=1), built the same way:
+  GATE GARAGEVIEW: PASS
+  GATE FRAMECOST: PASS
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE SKINMAT: PASS

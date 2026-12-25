@@ -1,0 +1,25 @@
+job: brutus2-short (* Livery, A0's short-list rule), with the addition (PROGRAMS / PROGRAMS+FRAMECOST) and the PM correction (8fe98d82e)
+pm start 2026-12-25T11:53:04Z
+pm end 2026-12-25T11:59:13Z
+sf end 2026-12-25T12:17:03Z
+non-PASS: GARAGEVIEW,FRAMECOST,PROGRAMS,SKINMAT
+base end 2026-12-25T12:22:12Z
+# HEAD 8fe98d82ee3d13549156dd1866966955ec138e3b (want 8fe98d82ee3d13549156dd1866966955ec138e3b) 2026-12-25T11:53:04Z; worktree cleaned; caches off; nproc 4
+# build rc=0 HEAD after build 8fe98d82ee3d13549156dd1866966955ec138e3b
+# rc=1 end 2026-12-25T11:59:13Z; OOM kills during: 0
+# CONFIRM: FRAMECOST alone on the same built tree (HEAD 8fe98d82ee3d13549156dd1866966955ec138e3b, want 8fe98d82ee3d13549156dd1866966955ec138e3b) 2026-12-25T12:22:26Z - by WORKER-7, because its batch verdict differed from master's run alone
+# confirm rc=1 end 2026-12-25T12:27:02Z
+# CONFIRM: PROGRAMS alone on the same built tree (HEAD 8fe98d82ee3d13549156dd1866966955ec138e3b) 2026-12-25T12:27:53Z - by WORKER-7, because its batch run printed no GATE line (threw)
+# confirm rc=1 end 2026-12-25T12:27:53Z
+# HEAD bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1 (want bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1) 2026-12-25T11:59:14Z; worktree cleaned; caches off; nproc 4
+# build rc=0 HEAD after build bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1
+# rc=1 end 2026-12-25T12:17:03Z; OOM kills during: 0
+# CONFIRM: SKINMAT alone on the same built tree (HEAD bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1, want bf59108a3bbd5c4b5074ab2e31ca33ff7f189df1) 2026-12-25T12:27:02Z - by WORKER-7, because its batch verdict differed from master's run alone
+# confirm rc=1 end 2026-12-25T12:27:05Z
+# HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4 (want 00457e2f319d5690143eb84f28a4b85997a1b7a4) 2026-12-25T12:17:04Z; worktree cleaned; caches off; nproc 4
+# build rc=0 HEAD after build 00457e2f319d5690143eb84f28a4b85997a1b7a4
+# rc=0 end 2026-12-25T12:17:13Z; OOM kills during: 0
+# rc=0 end 2026-12-25T12:22:05Z; OOM kills during: 0
+# rc=1 end 2026-12-25T12:22:09Z; OOM kills during: 0
+# rc=0 end 2026-12-25T12:22:12Z; OOM kills during: 0
+nproc 4
