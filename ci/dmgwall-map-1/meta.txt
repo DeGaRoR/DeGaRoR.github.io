@@ -1,0 +1,4 @@
+dmgwall-map-1 (Planes, for A0's 14:30Z answer), WORKER-10, own container
+worktree /tmp/dmap at 3bf381769132ed6137c4a3334e04a4fb6ff03d55 (HEAD checked equal)
+from /tmp/dmap/flyDiy: node tools/build.js (exit 0); node ci_input/dmgwall_map/dump.js (exit 0), 13:32:50-13:33:12Z
+(run beside boxlive-2's step 3 take-off probe: 22 s of node, no gate)
