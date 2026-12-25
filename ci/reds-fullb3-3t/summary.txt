@@ -1,5 +1,5 @@
-reds-fullb3-3t: line 2/7 done 18:34:29
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 7; not run yet: RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, DMGDETERMINISM, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP
+reds-fullb3-3t: line 3/7 done 18:38:41
+so far: 14 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 7; not run yet: DMGDETERMINISM, MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP
 
 job: reds-fullb3-3t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -9,6 +9,20 @@ start: 2026-12-25T18:34:18Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+RAYINDEX         PASS       (line 3) GATE RAYINDEX: PASS
+STRUTOPT         PASS       (line 3) GATE STRUTOPT: PASS
+PLAYER           PASS       (line 3) GATE PLAYER: PASS
+ENERGY           PASS       (line 3) GATE ENERGY: PASS
+UISMOKE-PHONE    PASS       (line 3) GATE UISMOKE-PHONE: PASS
+GRASSSIDES       PASS       (line 3) GATE GRASSSIDES: PASS
+ASSETS           PASS       (line 3) GATE ASSETS: PASS
+ENGMESH          PASS       (line 3) GATE ENGMESH: PASS
+CREWSEATS        PASS       (line 3) GATE CREWSEATS: PASS
+SUBSTEP          PASS       (line 3) GATE SUBSTEP: PASS
+ROCKS            PASS       (line 3) GATE ROCKS: PASS
+DRAGROWS         PASS       (line 3) GATE DRAGROWS: PASS
+IMPHOLD          PASS       (line 3) GATE IMPHOLD: PASS
+DMGPOD           PASS       (line 3) GATE DMGPOD: PASS
 
 -- every FAIL row, word for word
 (none)
