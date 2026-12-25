@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[9e1add72941b7ca211c394180d78f46e3e38e33e] brutus-1: merge reds-cowlframe-1 (c801f81c2)
+running 'bash' '/tmp/reds-bis/step.sh'
