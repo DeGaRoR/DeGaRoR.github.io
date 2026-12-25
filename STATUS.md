@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 01:26Z
+# WORKER-2 status, 2026-12-25 01:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **gliders-sz1**, started 01:25Z: RUNNING gliders-sz1: started 01:25 UTC (build, 2 fleet_scans, 6 probes)
+- **gliders-sz1**, started 01:25Z: PARTIAL gliders-sz1: 2 probes to go; job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders); git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318; start: 2026-12-25T01:25:16Z; build exit 0 (4 s); 01_scan_archae: 9 s, EXIT 0; 02_scan_ls4: 12 s, EXIT 0; 03_archae_cart
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1068,6 +1068,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:24 HELPER-D's container restarted ~01:23 and cut labw-gates-5's base run near its end (kept as base_restart_cut.log, no verdicts read from it); the base side (cbb9f096ae) runs again whole: base.log ~02:20, base_instantrel.log ~02:50; labw-gates-6 reuses them; labw-bootlift-1 after
 - 01:26 gliders-tab2 STOPPED here (bo1gpj5c4, at * Game's word: the job was already DONE at 00:09 on claude/ci-results-gliders-tab2 from another worker, so mine only repeated it). My mistake: my RUNNING push e68b237f1 had replaced that branch's ci/gliders-tab2/ (table.md, scans, logs) - put back byte for byte by a new commit on top, 711041e37 (tree = 4e949455d's, no force-push). My stopped run's worktrees under /workspace/tab2_out removed. gliders-sz1 STARTED 01:26 (A0's PHYSICS blocker)
 - 01:26 guard added to my push scripts: a results branch whose summary already says DONE, written by another session, is never overwritten (the push is refused and said so)
+- 01:50 check: gliders-sz1 PARTIAL (2cf40160c): both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 4 Archaeopteryx probes done, 0 breaks / 0 yields / no crash in each: cartow and winch land at Jolene AFB 02/20 (glider-divert, stopped on xw_rough 17.3 m off the centre line), self lands on the Glider Field w23 (0.1 m across), self HOME at Jolene AFB 13/31. LS4 winch running, then LS4 cartow. No OOM kill
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
