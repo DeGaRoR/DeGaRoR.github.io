@@ -6,7 +6,21 @@ line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
 line 02 (rc 0): PAVEXACT
   PAVEXACT           PASS: GATE PAVEXACT: PASS
-line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,P
+line 03 (rc 0): SCENERYLIGHTS LIVERYREACH BENCHREPORT GARAGEFIRST ENERGYBASE FLIGHTEVIDENCE GROUNDBOX NAVAID PILOTS MISSIONLIVE TARR GENPAIRS ATMOS SNAPSHOTS
+  SCENERYLIGHTS      PASS: GATE SCENERYLIGHTS: PASS
+  LIVERYREACH        PASS: GATE LIVERYREACH: PASS
+  BENCHREPORT        PASS: GATE BENCHREPORT: PASS
+  GARAGEFIRST        PASS: GATE GARAGEFIRST: PASS
+  ENERGYBASE         PASS: GATE ENERGYBASE: PASS
+  FLIGHTEVIDENCE     PASS: GATE FLIGHTEVIDENCE: PASS
+  GROUNDBOX          PASS: GATE GROUNDBOX: PASS
+  NAVAID             PASS: GATE NAVAID: PASS
+  PILOTS             PASS: GATE PILOTS: PASS
+  MISSIONLIVE        PASS: GATE MISSIONLIVE: PASS
+  TARR               PASS: GATE TARR: PASS
+  GENPAIRS           PASS: GATE GENPAIRS: PASS
+  ATMOS              PASS: GATE ATMOS: PASS
+  SNAPSHOTS          PASS: GATE SNAPSHOTS: PASS
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
@@ -14,4 +28,4 @@ line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 1 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 15 / FAIL 0 / NO VERDICT 0
