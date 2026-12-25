@@ -1,4 +1,4 @@
-RUNNING reds-fullt4-7
+RUNNING reds-fullt4-7: batch 1 of 12 since 2026-12-25T19:03:19Z
 FREIGHT (not run yet)
 INSTANTREL (not run yet)
 MONOWHEEL (not run yet)
