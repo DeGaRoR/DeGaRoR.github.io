@@ -341,7 +341,7 @@
   },
   {
    "date": "2026-12-25",
-   "reason": "GLIDERS (WS-524, gliders-2, * Game): the Archaeopteryx (archaeo) flies the real Ruppert 10.5 kW drive, the maker's nose hook and launch wheel, and the stab tie stTieK 10 (user yes 23 Dec); the LS4 (ls4) flies its laminar wing, doubled spar caps, fillet, drawn tail and full water (user ruling 23 Dec: launches full, dumps before landing). archaeo + ls4 ONLY re-taken, on gliders-wip 44f6632a3 (PHYSICS ba48bc7c0 + gliders-2). Deform's sizing maps move both again and re-take on their own tree",
+   "reason": "GLIDERS (WS-524, gliders-2, * Game): the Archaeopteryx (archaeo) flies the real Ruppert 10.5 kW drive, the maker's nose hook and launch wheel, and the stab tie stTieK 10 (user yes 23 Dec) [commits 0e8dcc8541 drive + nose hook + 80 daN line, d443b78c03 launch wheel, f9822486a4 the engine tile's rows, 7c8ea83af4 engine height, 4d0145d131 stTieK 10]; the LS4 (ls4) flies its laminar wing, doubled spar caps, fillet, drawn tail and full water (user ruling 23 Dec: launches full, dumps before landing) [commits 5a8c95e712 wgSparCap row + wing root + T-tail, 47471222e0 the cap's spanwise shares, 0b15e09429 wgLaminar row, f86d0db8af wgSparCap 2.0, 487eff8abe the monowheel (deform-ls4gear-1)]. archaeo + ls4 ONLY re-taken, on gliders-wip 44f6632a3 (PHYSICS ba48bc7c0 + gliders-2). Deform's sizing maps move both again and re-take on their own tree",
    "core": "07245ccb884e2cad",
    "moved": [
     "archaeo",
