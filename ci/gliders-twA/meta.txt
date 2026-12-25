@@ -1,0 +1,3 @@
+job: gliders-twA (* Game, for A0's PHYSICS spread)
+ref: ba48bc7c08a1150ea1980c9c004dacf84d338406
+nproc 4; node v22.24.0; runner WORKER-7 (cloud)

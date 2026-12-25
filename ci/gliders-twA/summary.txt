@@ -1,1 +1,20 @@
-RUNNING gliders-twA: started 2026-12-25T02:37:06Z on WORKER-7 (own container, no helper; between two lines of reds-fullph-1a, that lane held); ref ba48bc7c08a1150ea1980c9c004dacf84d338406 (claude/a0-physics-1); build in a throwaway worktree, never committed; then TAILWHEEL
+DONE gliders-twA: GATE TAILWHEEL: FAIL (1) 
+ref ba48bc7c08a1150ea1980c9c004dacf84d338406 (claude/a0-physics-1), HEAD checked; built in a throwaway worktree (node tools/build.js, not committed); command from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=TAILWHEEL (gates.log whole; run.log; build.log)
+
+GATE line(s):
+  GATE TAILWHEEL: FAIL (1)
+
+every FAIL row, word for word:
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+
+row I ("down & out") as printed:
+  54:I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  55:  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  56:  ok   I down & out: turns 180 deg on the brake in 6.25 s within 0.24 spans
+  57:  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  58:  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  59:  ok   I up & in: turns 180 deg on the brake in 15.63 s within 0.37 spans
+  60:  ok   I up & in: takes off, flies HOME's circuit and lands (2.11 m/s), the roll-out 0.42 deg (< 20)
+  61:  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  62:  ok   I up & out: turns 180 deg on the brake in 6.67 s within 0.26 spans
+  63:  ok   I up & out: takes off, flies HOME's circuit and lands (1.77 m/s), the roll-out 0.33 deg (< 20)
