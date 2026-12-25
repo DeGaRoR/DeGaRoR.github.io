@@ -30,6 +30,12 @@ const byN = new Map(LISTS.map(p => [p.n, p]));
 const NS = opt('rows') ? opt('rows').split(',').map(Number) : OFFICIAL;
 const ROWS = NS.map(n => byN.get(n)).filter(p => p && p.file && !p.deleted && !p.shape && !p.stock && !p.gen);
 
+// OPENORDER-STRUT (25 Dec, regroup-1 S3): a card that states no strut pillar - no bracing.strutAt, no wgStrutPil A/B/C - flies
+// none, whatever was open before it (the wing layer kept the last aeroplane's pick, CAGE_WING.strutPil, and the join wrote
+// its station: Baron, The Bee, the Darts, Risen, PA-28 after the Twin Otter v2; the Christen Eagle after the PC-6 on Wiplines)
+const picks = p => { try { const t = JSON.parse(fs.readFileSync(path.join(ROOT, p.file), 'utf8')), s = t.spec || t, o = p.over || {};
+  const br = Object.assign({}, s.bracing, o.bracing), cg = Object.assign({}, s.cage, o.cage), k = Math.round(+cg.wgStrutPil || 0);
+  return br.strutAt != null || (k >= 1 && k <= 3); } catch (e) { return true; } };
 const short = v => { const s = JSON.stringify(v); return s === undefined ? 'absent' : s.length > 90 ? s.slice(0, 87) + '...' : s; };
 function diff(a, b, at, out) {
   if (out.length > 400 || a === b) return out;
@@ -81,16 +87,19 @@ function diff(a, b, at, out) {
       }
       return same < 2 ? { err: 'never settled' } : { at: JSON.parse(last), ms: Date.now() - t };
     };
-    const first = new Map(); let before = 'the page\'s own';
-    for (const p of rows) { const r = await open(p); first.set(p.n, Object.assign(r, { after: before })); before = p.name;
+    const first = new Map(); let before = 'the page\'s own', strutSeen = 0; const strutBad = [];
+    const strutRead = (p, r, after) => { if (r.err || picks(p)) return; strutSeen++; const v = r.at.spec && r.at.spec.bracing && r.at.spec.bracing.strutAt;
+      if (v != null) strutBad.push(p.n + ' ' + p.name + ' after ' + after + ': strutAt ' + v); };
+    for (const p of rows) { const r = await open(p); first.set(p.n, Object.assign(r, { after: before })); strutRead(p, r, before); before = p.name;
       log('    ' + String(p.n).padStart(3) + ' ' + p.name + ' after ' + r.after + (r.err ? ': ' + r.err : ': ' + (r.ms / 1000).toFixed(0) + ' s, ' + r.at.errors.length + ' errors, ' + Object.keys(r.at.drawn).length + ' layers drawn')); }
     for (const p of rows.slice().reverse()) {
-      const a = first.get(p.n), after = before, b = await open(p); before = p.name;
+      const a = first.get(p.n), after = before, b = await open(p); strutRead(p, b, after); before = p.name;
       if (a.err || b.err) { ok(false, p.n + ' ' + p.name + ': ' + (a.err || b.err)); continue; }
       const D = diff(a.at.spec, b.at.spec, 'spec', []), E = diff(a.at.errors, b.at.errors, 'errors', []), N = diff(a.at.notes, b.at.notes, 'notes', []), G = diff(a.at.drawn, b.at.drawn, 'drawn', []), all = E.concat(N, G, D);
       ok(!all.length, p.n + ' ' + p.name + ': the same after ' + a.after + ' and after ' + after + (all.length ? ' - spec ' + D.length + ', errors ' + E.length + ', notes ' + N.length + ', drawn ' + G.length + ' differ' : ''));
       for (const l of all.slice(0, argv.includes('--verbose') ? 60 : 8)) log('         ' + l);
     }
+    ok(!strutBad.length, 'a card that states no strut pillar flies no bracing.strutAt, whatever was open before (' + strutSeen + ' visits)' + (strutBad.length ? ' - ' + strutBad.join('; ') : ''));
   }
   log('  ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   if (MUT) { log('MUTANT ' + (bad ? 'caught (' + bad + ' rows)' : 'NOT SEEN')); process.exit(bad ? 0 : 1); }
