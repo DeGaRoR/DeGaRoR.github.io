@@ -1,0 +1,299 @@
+[run_gates] 0/48 jobs done · running ENGUNITS 30 s, BRAKEDRAW 30 s
+[run_gates] 1/48 jobs done · running ENGUNITS 60 s, RETRACT 13 s
+[run_gates] 1/48 jobs done · running ENGUNITS 90 s, RETRACT 43 s
+[run_gates] 1/48 jobs done · running ENGUNITS 120 s, RETRACT 73 s
+[run_gates] 1/48 jobs done · running ENGUNITS 150 s, RETRACT 103 s
+[run_gates] 1/48 jobs done · running ENGUNITS 180 s, RETRACT 133 s
+[run_gates] 1/48 jobs done · running ENGUNITS 210 s, RETRACT 163 s
+[run_gates] 1/48 jobs done · running ENGUNITS 240 s, RETRACT 193 s
+[run_gates] 1/48 jobs done · running ENGUNITS 270 s, RETRACT 223 s
+[run_gates] 1/48 jobs done · running ENGUNITS 300 s, RETRACT 253 s
+[run_gates] 1/48 jobs done · running ENGUNITS 330 s, RETRACT 283 s
+[run_gates] 1/48 jobs done · running ENGUNITS 360 s, RETRACT 314 s
+[run_gates] 1/48 jobs done · running ENGUNITS 390 s, RETRACT 344 s
+[run_gates] 2/48 jobs done · running RETRACT 374 s, PARKED 4 s
+[run_gates] 2/48 jobs done · running RETRACT 404 s, PARKED 34 s
+[run_gates] 2/48 jobs done · running RETRACT 434 s, PARKED 65 s
+[run_gates] 2/48 jobs done · running RETRACT 464 s, PARKED 95 s
+[run_gates] 2/48 jobs done · running RETRACT 494 s, PARKED 125 s
+[run_gates] 2/48 jobs done · running RETRACT 524 s, PARKED 155 s
+[run_gates] 2/48 jobs done · running RETRACT 554 s, PARKED 185 s
+[run_gates] 2/48 jobs done · running RETRACT 584 s, PARKED 215 s
+[run_gates] 2/48 jobs done · running RETRACT 614 s, PARKED 245 s
+[run_gates] 2/48 jobs done · running RETRACT 644 s, PARKED 275 s
+[run_gates] 3/48 jobs done · running PARKED 305 s, PREMCOOK 13 s
+[run_gates] 3/48 jobs done · running PARKED 335 s, PREMCOOK 43 s
+[run_gates] 3/48 jobs done · running PARKED 365 s, PREMCOOK 73 s
+[run_gates] 3/48 jobs done · running PARKED 395 s, PREMCOOK 103 s
+[run_gates] 3/48 jobs done · running PARKED 425 s, PREMCOOK 134 s
+[run_gates] 3/48 jobs done · running PARKED 455 s, PREMCOOK 164 s
+[run_gates] 3/48 jobs done · running PARKED 485 s, PREMCOOK 194 s
+[run_gates] 3/48 jobs done · running PARKED 515 s, PREMCOOK 224 s
+[run_gates] 3/48 jobs done · running PARKED 545 s, PREMCOOK 254 s
+[run_gates] 3/48 jobs done · running PARKED 575 s, PREMCOOK 284 s
+[run_gates] 4/48 jobs done · running PREMCOOK 314 s, COOKRETRY 2 s
+[run_gates] 4/48 jobs done · running PREMCOOK 344 s, COOKRETRY 32 s
+[run_gates] 4/48 jobs done · running PREMCOOK 374 s, COOKRETRY 62 s
+[run_gates] 4/48 jobs done · running PREMCOOK 404 s, COOKRETRY 92 s
+[run_gates] 4/48 jobs done · running PREMCOOK 434 s, COOKRETRY 122 s
+[run_gates] 4/48 jobs done · running PREMCOOK 464 s, COOKRETRY 152 s
+[run_gates] 5/48 jobs done · running PREMCOOK 494 s, FENCES 1 s
+[run_gates] 7/48 jobs done · running PREMCOOK 524 s, WATERRAMP 8 s
+[run_gates] 7/48 jobs done · running PREMCOOK 554 s, WATERRAMP 38 s
+[run_gates] 9/48 jobs done · running VILLAGE 7 s, SPITFIX 7 s
+[run_gates] 11/48 jobs done · running VILLAGE 37 s, HONESTY 26 s
+[run_gates] 11/48 jobs done · running VILLAGE 67 s, HONESTY 56 s
+[run_gates] 14/48 jobs done · running CITYCOOK 5 s, STARTCHOOSER 1 s
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== BRAKEDRAW ===
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+[run_gates] 18/48 jobs done · running HOUSE 25 s, LODS 12 s
+=== HOUSE ===
+signs: 12 on posts, 239 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+[run_gates] 23/48 jobs done · running LODS 42 s, DESIGN 4 s
+=== LODS ===
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== VILLAGE ===
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== BAY ===
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== BEACON ===
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== SHOULDER ===
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+[run_gates] 31/48 jobs done · running NEWPLANE 23 s, SITE 2 s
+[run_gates] 34/48 jobs done · running NEWPLANE 53 s, PIERS 5 s
+=== NEWPLANE ===
+  ok     random 20812#4: composed and built (lsa pusher radial mid floats, empty 424 kg)
+  71 ok, 0 failed, 58.9 s
+GATE NEWPLANE: PASS
+=== FLEET ===
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== STARTCHOOSER ===
+  selftest a refusal closes the sheet: red (ok)
+  selftest the verb rolls out by itself: red (ok)
+GATE STARTCHOOSER: PASS
+=== VIEW ===
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== STRUTOPT ===
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+[run_gates] 38/48 jobs done · running SCENERYED 28 s, PREMRASTER 23 s
+[run_gates] 38/48 jobs done · running SCENERYED 58 s, PREMRASTER 53 s
+[run_gates] 41/48 jobs done · running PREMRASTER 83 s, TOWNKIT 25 s
+[run_gates] 42/48 jobs done · running PREMRASTER 113 s, KITHOST 23 s
+[run_gates] 43/48 jobs done · running PREMRASTER 143 s, CITYHOST 23 s
+[run_gates] 44/48 jobs done · running PREMRASTER 173 s, METKIT 28 s
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== IDLEPROP ===
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== DRAGROWS ===
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== REF ===
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== BLUEPRINT ===
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== REFBLOCK ===
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+90 checks, 0 failed
+GATE HONESTY: PASS
+=== BLDLIGHT ===
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== PARKING ===
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== FENCES ===
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.3 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.7 s)
+  318 checks
+GATE SCENERYED: PASS
+=== PATCHFAR ===
+20 checks
+GATE PATCHFAR: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+[run_gates] 47/48 jobs done · running PREMRASTER 203 s
+[run_gates] 47/48 jobs done · running PREMRASTER 233 s
+[run_gates] 47/48 jobs done · running PREMRASTER 263 s
+=== PREMRASTER ===
+  surfaceAt 130 -> 26 ms, excludeAt 543 -> 23 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: PASS
+=== PREMCOOK ===
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+=== COOKRETRY ===
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== BC7 ===
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== TOWNKIT ===
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  31.9 s
+GATE TOWNKIT: PASS
+=== KITHOST ===
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 527 ms
+  64/64 checks, 29.3 s
+GATE KITHOST: PASS
+=== CITYHOST ===
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (15.2 s)
+GATE CITYHOST: PASS
+=== METKIT ===
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 670 ms; the obstacles: 429972 lod-1 triangles rasterised in 414 ms, 47029 cells of 1 m (43.7 s)
+  45 checks, 43.7 s
+GATE METKIT: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387284 tris under the Cub, 376718 under the metal Cessna; geometry df33e09f7eab87f9 / a04d7ca30bb71d5b, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+
+──────── summary ────────
+GEAR      PASS     0.8 s
+BRAKEDRAW PASS    46.8 s
+RETRACT   PASS   660.4 s
+HOUSE     PASS    35.9 s
+LODS      PASS    49.6 s
+VILLAGE   PASS    96.5 s
+BAY       PASS     0.1 s
+BEACON    PASS     0.1 s
+PARTS     PASS     8.1 s
+ENGUNITS  PASS   415.9 s
+SHOULDER  PASS     6.9 s
+DESIGN    PASS    16.8 s
+SPITFIX   PASS     9.9 s
+NEWPLANE  PASS    59.0 s
+FLEET     PASS     0.4 s
+STARTCHOOSER PASS     1.9 s
+VIEW      PASS     0.0 s
+STRUT     PASS     3.8 s
+STRUTOPT  PASS     8.7 s
+WIRES     PASS     0.9 s
+PROPFIT   PASS     1.0 s
+IDLEPROP  PASS     3.3 s
+DRAGROWS  PASS     1.4 s
+REF       PASS     0.7 s
+BLUEPRINT PASS     0.1 s
+REFBLOCK  PASS     0.2 s
+SITE      PASS    11.1 s
+HONESTY   PASS    80.7 s
+BLDLIGHT  PASS     7.9 s
+PARKING   PASS     8.6 s
+FENCES    PASS     6.6 s
+ROCKS     PASS    16.1 s
+WATERRAMP PASS    60.9 s
+PIERS     PASS     6.5 s
+SCENERYED PASS    62.4 s
+PATCHFAR  PASS     0.1 s
+GROUNDBOX PASS     0.3 s
+PREMRASTER PASS   281.8 s  [1 row PARKED]
+PREMCOOK  PASS   576.8 s  [1 row PARKED]
+COOKRETRY PASS   181.3 s
+TARR      PASS     1.1 s
+BC7       PASS     0.1 s
+TOWNKIT   PASS    32.2 s
+KITHOST   PASS    29.4 s
+CITYHOST  PASS    25.3 s
+METKIT    PASS    43.8 s
+CITYCOOK  PASS    22.9 s
+PARKED    PASS   603.0 s
+total           3488.1 s
+wall            1789.7 s  (jobs 2)
+
+BATTERY: PASS
