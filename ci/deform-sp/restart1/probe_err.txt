@@ -1,0 +1,8 @@
+ 41 Super Petrel LS        286 s
+ 53 Ruckus Solo 103        75 s
+ 54 Ruckus Back-Country    42 s
+ 61 Electric trainer       144 s
+ 85 Archaeopteryx-alike    328 s
+ 97 LS4-alike              222 s
+ 18 mosquito               62 s
+111 Risen                  112 s

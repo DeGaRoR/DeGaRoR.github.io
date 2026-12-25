@@ -1,0 +1,6 @@
+round 0/5 under 691 208 s
+round 1/5 under 494 372 s
+round 2/5 under 494 522 s
+round 3/5 under 494 669 s
+round 4/5 under 494 820 s
+round 5/5 under 494 958 s

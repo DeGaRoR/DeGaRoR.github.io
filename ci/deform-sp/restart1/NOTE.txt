@@ -1,0 +1,1 @@
+The container restarted at ~20:23Z (a worker restart) while this job ran. The cut was at round 5/5 and the probe was running; nothing had finished. Partial files are kept here. The job was restarted from its top at 20:24:57Z in the same worktree.
