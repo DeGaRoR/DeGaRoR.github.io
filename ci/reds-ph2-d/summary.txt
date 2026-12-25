@@ -1,4 +1,4 @@
-IN PROGRESS (9 of 11 lines done) - PASS 0 / FAIL 7 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+IN PROGRESS (10 of 11 lines done) - PASS 0 / FAIL 8 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -27,3 +27,6 @@ SKIS             FAIL   | GATE SKIS: FAIL (7)
     FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def bf078af93694, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
     FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def c2d0cadc032b, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
     FAIL builds/candidates/carbon_cub_ss.json: def cd3c1c9a681f, sheet 656708ea22a2, 300 steps c2b02330b303 (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
+DMGINST          FAIL   | GATE DMGINST: FAIL
+    FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+    FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
