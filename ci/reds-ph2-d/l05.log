@@ -1,0 +1,14 @@
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved
+GATE ENERGYBASE: FAIL
+(exit code 1)
+
+──────── summary ────────
+ENERGYBASE FAIL     0.6 s
+total              0.6 s
+
+BATTERY: FAIL — never deliver red.
