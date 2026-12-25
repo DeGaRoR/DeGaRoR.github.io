@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:33:28Z)
+# WORKER-3 status (2026-12-25T12:35:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2246,6 +2246,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Rule vs base: mass 3801.15 / cgX 3.27 / Vs / certKey bd5820a0 the same. Both posts ENGx-MNTx: A 0.0001->0.0002, fc 3645->28645, fy 33987->65799. Parked: firstYield ENGL-MNTL t 0.124->0.2512, yields 8048->507, members 12->2, setMax 0.0224->0.0024, breaks 0/0; the yielded list -> only 'ENGL-MNTL, ENGR-MNTR'. Bench: BROKE AT 6.02 g both; yieldAt 0.8788->3.1825, breakAt 5.9454->5.9296, brokeAt 6.0246, brokeKey wing0R:root, firstYield CGE-WF->WR-WR, firstBreak WR-S2TL tension both.
   !! FLAG, YOUR CALL: the rule side's cert says "how":"disk": its certificate was READ FROM THE CERT STORE, not computed. The certKey is the same (bd5820a0) because GEN_RULES is not in the key, so the rule side's cert.* fields (limit / ult / neg / m / sink) are BASE's cached certificate, identical by construction. The posts, parked and bench numbers are simulated live, so they ARE real rule numbers. The chunks go on as written, with 'how' marked per card. Say if you want the rule certificates recomputed (a cert-store bypass, e.g. an env or flag of yours, or a scratch store dir); I'd then re-run the rule side per card after the chunks.
 [12:33Z] * Planes · fleet fixes: ws631-g1 chunks 2-3/8 (helper 2): baron (rule exit 0, 18 s; dd46e40ff) and engcfg_four (exit 0, 24 s; 6ba1a13d9); no FAIL row, no err; both certs again 'how':'disk' (base's cached cert). baron: posts ENGx-MNTx L 0.6526: fc 30959->51920, fy 27536 the same; parked: nothing yielded either side; bench 'BROKE AT 5.99 g' both, firstBreak WB-WB tension both; other bench/park fields identical. engcfg_four: 4 posts; ENGx-MNTx L 0.8708: fc 17388->20810, fy 33987->37181; L 0.8332: fc 18990->22727, fy 33987->37181; parked: nothing yielded; bench 'BROKE UP' both, firstBreak WF-WF kink both.
+[12:34Z] * Planes · fleet fixes: ws631-g1 chunk 4/8 engcfg_trimotor (helper 2; ee3db28e1): rule exit 0, 11 s; no FAIL row, no err; cert 'how':'disk'. 6 posts: only posts 5-6 (ENGx-MNTx L 0.8909) move, fc 16612->19881, fy 18780 the same; posts 1-4 identical. Parked: nothing yielded. Bench 'BROKE AT 5.97 g' both, firstBreak S1BR-WF tension both, other bench fields identical.
+[12:35Z] * Planes · fleet fixes: ws631-g1 chunk 5/8 dc3_2026-10 (helper 2; 9ca0510c5): rule exit 0, 47 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: every post, parked and bench field identical base vs rule. Bench 'BROKE AT 13.41 g' both, firstBreak WF-S3BR tension; parked: nothing yielded.
 
 ## Running now
 none
