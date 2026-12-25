@@ -18,3 +18,5 @@ run list (the list's lines; browser gates replaced by an echo SKIPPED-BROWSER / 
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZONES   # registered since brutus-2
 line 1 start 2026-12-25T14:08:10Z
 line 1 end 2026-12-25T14:08:13Z exit 0
+line 2 start 2026-12-25T14:08:15Z
+line 2 end 2026-12-25T14:08:15Z exit 0

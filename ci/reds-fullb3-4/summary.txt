@@ -1,9 +1,9 @@
 reds-fullb3-4 (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3/reds-fullb3-4.txt @ 288cb6fbd (claude/reds-full-jobs). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 1 of 14; updated 2026-12-25T14:08Z)
+STATUS: RUNNING (lines done: 2 of 14; updated 2026-12-25T14:08Z)
 SKIPPED-BROWSER: DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
-line 2: not run yet | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
+line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE   # FIRST: never run on the plane list yet (A0 25 Dec)
 line 4: not run yet | for n in 2 10 25 54 61 6 18 23 85 97 105 109 123 126 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n;
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
