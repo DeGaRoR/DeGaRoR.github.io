@@ -7,3 +7,6 @@ card core exit 1 start 2026-12-25T12:58:36Z end 2026-12-25T13:00:24Z
 card ids exit 0 start 2026-12-25T13:00:24Z end 2026-12-25T13:13:22Z
 card histpending exit 1 start 2026-12-25T13:13:22Z end 2026-12-25T13:13:22Z
 card pending_raw exit 0 start 2026-12-25T13:13:22Z end 2026-12-25T13:13:22Z
+base build exit 0 13:13:26Z
+base core exit 1 start 2026-12-25T13:13:26Z end 2026-12-25T13:15:08Z
+base ids exit 0 start 2026-12-25T13:15:08Z end 2026-12-25T13:27:32Z
