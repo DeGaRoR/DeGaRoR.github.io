@@ -1,1 +1,93 @@
-RUNNING deform-keelbody (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-keelbody a462e81d2a613458c9abe08af2ffb95bbb408dcf; cmd (from the repo root): bash ci_tools/deform-keelbody/run.sh; start 2026-12-25T21:20:59Z
+DONE deform-keelbody
+817d169052 HEAD 817d16905
+build rc 0 21:21:04
+gates rc 1 21:52:35
+9e64b7af19 HEAD 9e64b7af1
+build rc 0 21:52:38
+gates rc 1 22:24:07
+== gates_817d169052.txt
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, skymaster f
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75,
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, sky
+GATE STOL: FAIL
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+GATE DMGINTEGRITY: PASS
+GATE FINKEEL: PASS
+GATE COMMITHYGIENE: PASS
+STOL      FAIL   285.6 s
+SIZING    FAIL  1800.1 s
+DMGINTEGRITY PASS    90.4 s
+FINKEEL   PASS    43.7 s
+COMMITHYGIENE PASS    11.7 s
+BATTERY: FAIL — never deliver red.
+== gates_9e64b7af19.txt
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, skymaster f
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75,
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, sky
+GATE STOL: FAIL
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the centreline: after each of the 43 frames with a new break, no live strip on two pieces (first at 1.78 s: 28); 141 broken, 3 strips dropped (the old rule: 9), 1 split; CRASHED (a fus member broke)
+  FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+  FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 2.68 s: 28); 22 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+  FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+  FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+GATE DMGINTEGRITY: FAIL
+GATE FINKEEL: PASS
+GATE COMMITHYGIENE: PASS
+STOL      FAIL   264.8 s
+SIZING    FAIL  1800.0 s
+DMGINTEGRITY FAIL    89.4 s
+FINKEEL   PASS    39.8 s
+COMMITHYGIENE PASS    10.6 s
+BATTERY: FAIL — never deliver red.
+
+W8 check: HEADS OK: steps.txt shows '817d169052 HEAD 817d16905' and '9e64b7af19 HEAD 9e64b7af1' (git's short form is 9 characters here, both match the full SHAs)
+gate logs pushed whole: build_817d169052.txt build_9e64b7af19.txt gates_817d169052.txt gates_9e64b7af19.txt 
+
+DONE deform-keelbody (W8) - HEADS OK: steps.txt shows '817d169052 HEAD 817d16905' and '9e64b7af19 HEAD 9e64b7af1' (git's short form is 9 characters here, both match the full SHAs)
