@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T01:39:53Z (UTC)
+- updated: 2026-12-25T02:21:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fulltip-2 (from * A0 REDS; ref 88761dc5a, 19 lines one at a time, one lane, push after every line)
-- last progress: 01:39Z reds-fulltip-2 line 17/19; engstrip-1 next
+- running job: engstrip-1 (from * Livery; ENGUNITS alone on d6389ad04)
+- last progress: 02:21Z reds-fulltip-2 DONE (103/3/0 by gate); engstrip-1 started
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
-2. engstrip-1 (from * Livery, ~8 min, one gate: ENGUNITS alone on claude/engunits-strip-wip d6389ad04, build first): NEXT HERE, the moment reds-fulltip-2 ends (its README lets only a0-/reds- jobs go between its lines; 3 lines were left).
-3. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
-4. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
+2. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
+3. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -75,6 +74,7 @@
 - cubflash-1 (from * Livery; card claude/cubflash-wip 274518b01 vs base 88761dc5a, 12 node gates): card 11 PASS / 1 FAIL, base 12 PASS. SKINMAT card-only: 'FAIL kit: a pattern does not name its colour slots ... — Cub flash'. out: claude/ci-results-cubflash-1 @ 776cd2e61574
 - cubflash-2 (from * Livery; claude/cubflash-wip ffd706396, 12 node gates): 12 PASS / 0 FAIL (SKINMAT's cubflash-1 row gone). out: claude/ci-results-cubflash-2 @ a34697400751
 - livery-defmap-gates (from * Livery; core node battery, 459 rows; candidate claude/defmap-on-wip 1fb6a79f6 here, base 6a2fe4595 on a helper): NO CANDIDATE-ONLY RED. Each tree 466 PASS / 44 FAIL (34 gates) / 0 NO VERDICT after INSTANT + STRIPINC retried alone (OOM in both batteries; all 4 retries PASS). Same verdict on every gate and shard; FAIL rows identical but for measured numbers in ALTIPORT, ENGUNITS (elapsed s), MEDIA (0.61 vs 0.60 MiB), TOW (PERF ms). out: claude/ci-results-livery-defmap-gates @ f8c54e3e1f79 (base folder merged in)
+- reds-fulltip-2 (from * A0 REDS with A0's go; brutus-1 tip 88761dc5a, list fulltip/reds-fulltip-2.txt @ e8c6f5ee7, no build, one lane, 19 lines): REDS FULL TIP 2 DONE - by gate 106 = 103 PASS / 3 FAIL (MISSIONFEAS 2 rows, WINGFLEX 1 'arch chinook ... 1.12 %', BOOTLIFT 1 'hard ... never lifted') / 0 NO VERDICT / 4 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST); by GATE line 109 / 3 / 0. DERIVED 10 of 10 aeroplanes PASS. out: claude/ci-results-reds-fulltip-2 @ 3d89ad4bf
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
