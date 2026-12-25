@@ -1,16 +1,13 @@
-2026-12-25T20:25:02Z
-RUNNING: deform-dmgint since 20:3xZ (* Deform via A0 REDS; 38eab1c70f; bisect over 6 points) | then deform-ccub, deform-scar2h, deform-dmge-3, then reds-full4b-3 (RUNNING line pushed, paused before its line 0), then the rest of reds-fullt4-5 (paused after line 4) and -6 | DONE since: deform-m2b cec08fc33 (GATE SIZING PASS, GATE SIZECORE PASS; its PC-6 sheet step threw in the job's own script - note in meta.txt), reds-fullb3-8a 118129dc6 (Brutus-3: PASS 33 / FAIL 3 - LINEUP, DMGSCAR, RADIALDIV / NO VERDICT 0), reds-dmgint-1 4d69d9910, ws632-5 ebb0519ac | CANCELLED/DROPPED at the owner's word, never started: deform-dmge-2 (replaced by -3), polefar-1, w26-b, w26-c (+c2), w26-f, reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1 | no helpers running
-QUEUE PLACES: 1 deform-dmgint (here) / 2 deform-ccub / 3 deform-scar2h / 4 deform-dmge-3 (* Deform) / 5 reds-full4b-3 (* A0 REDS) / 6 reds-fullt4-5, lines 5-15 / 7 reds-fullt4-6 / 8 liftground-1 (* Pilot, 4 gates) / 9 retro2x-1 (* World · airfields)
+2026-12-25T20:30:57Z
+RUNNING: deform-dmge-3 (* Deform via A0 REDS; 32f9575ab2) now | then deform-settle (526e2f2939; Twin Otter, wanted by 12:00 - as sent, plus a WORKER-5 VARIANT of its 4b-2b side without run.sh's post-build checkout, since as sent that side cannot give a verdict: 9e64b7af19's committed core is stale), then reds-full4b-3 (RUNNING line pushed, paused before its line 0), then the rest of reds-fullt4-5 and -6 | NOTE FOR * Deform: deform-dmgint, deform-ccub and 6 of deform-scar2h's 9 probes are NO VERDICT - every child threw STALE CORE because each run.sh runs 'git checkout -q -f' after its build, putting the committed (stale) flight_core.js back; details in each summary | DONE since: deform-scar2h af25f2238, deform-ccub 0779df0b4, deform-dmgint 3c90ca8c4, deform-m2b cec08fc33 (SIZING PASS, SIZECORE PASS), reds-fullb3-8a 118129dc6 (PASS 33 / FAIL 3 / NV 0), reds-dmgint-1 4d69d9910 | CANCELLED/DROPPED, never started: deform-dmge-2 (replaced), polefar-1, w26-b/c/f, reds-c172leg, pilotreds-lineup-1, flyprof-1 | no helpers
+QUEUE PLACES: 1 deform-dmge-3 (here) / 2 deform-settle (+ variant) / 3 reds-full4b-3 (* A0 REDS) / 4 reds-fullt4-5, lines 5-15 / 5 reds-fullt4-6 / 6 liftground-1 (* Pilot, 4 gates) / 7 retro2x-1 (* World · airfields)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 205; every result is on its claude/ci-results-<id> branch)
-brutus1-engn
-reds-ws582-3
-ws553-a16
+(last 36 of 208; every result is on its claude/ci-results-<id> branch)
 gliders-size3
 brutus1-ws554
 gliders-size4
@@ -44,3 +41,6 @@ ws632-5
 reds-dmgint-1
 reds-fullb3-8a
 deform-m2b
+deform-dmgint
+deform-ccub
+deform-scar2h
