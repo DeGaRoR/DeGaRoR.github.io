@@ -1,0 +1,22 @@
+[run_gates] 2/3 jobs done · running HANDBOOK 30 s
+=== HANDBOOK ===
+  ok   L8 844x390 (phone): the file missing, the normal loading screen is the page's without any handbook (37 elements)
+HB LAZY: PASS
+GATE HANDBOOK: PASS
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+HANDBOOK  PASS    33.9 s
+DRAFTING  PASS    12.8 s
+COMMITHYGIENE PASS     0.9 s
+total             47.6 s
+wall              33.9 s  (jobs 2)
+
+BATTERY: PASS
