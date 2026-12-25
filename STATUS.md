@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T13:29:52Z
+2026-12-25T13:30:14Z
 RUNNING: ws629-2 (World) since 13:29Z
-QUEUE PLACES: 1 WORKER-4: deform-dmgm2 RUNNING since 13:27Z (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min) / 2 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 3 WORKER-4 then: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d, 6 gates --jobs=2 + patch census b vs m src; chained after ws629-2) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after overrun-2) / 5 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 6 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 7 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: ws629-2 RUNNING since 13:29Z (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry) / 2 WORKER-4 then: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d, 6 gates --jobs=2 + patch census b vs m src; chained after ws629-2) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after overrun-2) / 4 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 5 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 05:36Z helper 9 machine REBOOT: deform-sz2core F cut at 524/532 jobs (core_F.txt as cut 301eed9fb, checked: 159 GATE lines = 134 gates, no summary block); rerun of the 347 missing gates started 05:38Z (~9 h); told to keep it and log both runs
 - t2-joint-2 DONE (7d78a200f): branch 187143573 25/5/0 vs base fd1af7502 26/4/0 of 30; HITBOX NEW red on branch (2 rows: list:50 a ailerons/flaps 5.8 cm, stock build d wingtip 2.128 m); TAXICLEAR, LINEUP, PLANELISTS, MEDIA red on both (PLANELISTS +1 row on branch: 'core: the career, the Market and the contracts must not read the lists'); RWYTREES PASS on both after uncapped reruns. helper 20 archived (idle, frees a container slot)
 - cldskip-1 FAILED (helper 26, 56594a211, checked): both probes 'PROBE CLDSKIP: ERROR' (retro: 'TypeError: C.active is not a function' _cldskip_probe.js:43 = probe bug; gamer: Chrome OOM-killed at 6.5 GB); CLOUDGHOST FAIL (5) NEW (base 80cca2961 PASS); PROGRAMS FAIL (1) same on base; CLOUD PASS; CLOUDSOFT PASS with the --no-sandbox wrapper (run 1 env). helper 26 archived (idle)
 - 06:15Z cldskip-2 received (* World airfields): helper 26 unarchived for it (13aedabb7 = cldskip-1 + 2 fixes, checked)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 13:06Z ws629-1 retry DROPPED (World), replaced by ws629-2 (cb75104780) in its place
 - 13:24Z boxlive-1 CANCELLED before start (World water/A0: moved to WORKER-10)
 - undo26-1 DONE (WORKER-4, Garage phone UI): card = base on all 7 gates (PHONETAP FAIL 2 both: no GPU); HISTPENDING NO VERDICT (check prints PASS, exit 0, but no GATE line), raw check exit 0
+- deform-dmgm2 FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: half-strength bench red on Cub (14.91 g) and Jodel (8.36 g); metal Cessna now ok (5.13 g)
