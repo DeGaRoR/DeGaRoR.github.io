@@ -1,4 +1,4 @@
-RUNNING reds-fullb2-1a: 30 PASS / 3 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 21 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 6 of 14
+RUNNING reds-fullb2-1a: 34 PASS / 3 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 17 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 7 of 14
 
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2 as A0 REDS named it = master 88761dc5a + 15 merges (the branch has since moved to eb5cb0083; this count stays on the named SHA); SOURCES ONLY: L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (never committed)), HEAD checked before every line. List: fullb2/reds-fullb2-1a.txt @ 832337700 (claude/reds-full-jobs), half A of list 1, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -39,10 +39,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   DMGGLASS           | SKIPPED-BROWSER | playwright (chromium)
   WETFX-PAGE         | PASS            | PASS
   FRAMECOST          | FAIL            | FAIL (4)
-  FREIGHT            | PENDING         | 
-  CESSNAVREF         | PENDING         | 
-  INSTANTREL         | PENDING         | 
-  MONOWHEEL          | PENDING         | 
+  FREIGHT            | PASS            | PASS
+  CESSNAVREF         | PASS            | PASS/PASS
+  INSTANTREL         | PASS            | PASS/PASS/PASS
+  MONOWHEEL          | PASS            | PASS
   RETRACT            | PENDING         | 
   FLOATDUP           | SKIPPED-BROWSER | spawns Chrome (--headless, CDP)
   PAVEXACT           | PENDING         | 
