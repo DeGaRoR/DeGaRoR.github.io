@@ -1,15 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:17:20Z (UTC)
+- updated: 2026-12-25T12:28:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: brutus2-short base reruns + deform-scarprobe HERE
-- last progress: 12:17Z deform-scarprobe started
-- queue: brutus2-short (* Livery; PM 8fe98d82e + SF bf59108a3, base master 00457e2f3): RUNNING HERE since 11:53Z
-deform-scarprobe (* Deform; 8f3fa6f50; REDS 16:00): RUNNING HERE beside the base reruns since 12:17Z
-w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z, deadline 16:00Z; ~6 node processes, runs alone): after scarprobe (by deadline)
-hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS; no deadline given): after w26-a (moved behind the two deadline jobs)
+- running job: deform-scarprobe-2 HERE (then deform-cgfix2-base)
+- last progress: 12:28Z brutus2-short DONE
+- queue: deform-scarprobe-2 (* Deform; fdba5af35; REDS 16:00): RUNNING HERE since 12:28Z (try 1 at 12:27Z was my runner's wrong script path, not the job)
+deform-cgfix2-base (* Deform; cea925408; A0 ~15:00): next, chained
+w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z, deadline 16:00Z): after cgfix2-base
+hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after w26-a
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -108,6 +108,8 @@ hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS; no deadline
 - engconfig-heads-2 (* Livery; cand c68a92c9b; HERE 10:26Z-10:59Z): cand 8 PASS / 2 FAIL (TAILWHEEL 1, ENGUNITS 3), ENGCONFIG PASS; base alone: same 2 reds, same rows; out claude/ci-results-engconfig-heads-2
 - gliders-sz3 (* Game; physics-trial-3 51b0cbf4a; HERE 11:42Z-11:53Z): scans sizing applied; archae self ON w23 19 m; ls4 winch ON, line max 5.57 kN; out claude/ci-results-gliders-sz3
 - deform-memprobe (* Deform; f0ccee729; HERE 12:03Z-12:04Z beside brutus2-short): DONE (metal unsized/sized census); out claude/ci-results-deform-memprobe
+- deform-scarprobe (* Deform; 8f3fa6f50; HERE 12:17Z-12:20Z): DONE (cub rows; the stray point: 30 m/s 2.5 m out, 1 pt out, piece 3 of 4); out claude/ci-results-deform-scarprobe
+- brutus2-short (* Livery; PM 8fe98d82e, SF bf59108a3, base 00457e2f3; HERE 11:53Z-12:30Z): PM FRAMECOST FAIL(2) NEW, PM PROGRAMS NV (throws: location is not defined) NEW, SF SKINMAT FAIL NEW, SF PROGRAMS FAIL(1) known; out claude/ci-results-brutus2-short
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
