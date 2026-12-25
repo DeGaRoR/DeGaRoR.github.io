@@ -1,3 +1,5 @@
+WORKER-2 note: the probe reports layoutV 1 (S.layoutV || 1) for all 36 cards at all four --all points (77f32de9ea, 1b9c6913e0, 00457e2f319, 437c381bcc), and the 77f32de9ea and 1b9c6913e0 JSONs are byte-identical, so every shift in the table is 0.00. The PC-6 moves later: empty CG 35.4 % (77f3, 1b9c) -> 37.0 % (master 00457e2f3) -> 36.9 % (deform-sizing-5); drawn 37.8 -> 39.0 -> 39.0 %; worst SM 1.5 -> 0.6 -> 0.7 (full cabin, reserves). All 7 builds and probes exited 0.
+
 DONE planes-pc6cg-1
 
 shift = 1b9c6913e0 (WS-553) minus 77f32de9ea (before), % MAC, unsized; * = |shift| > 0.5; sorted by the largest |shift|
