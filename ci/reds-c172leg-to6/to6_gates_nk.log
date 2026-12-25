@@ -142,3 +142,299 @@ SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): 
 SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
 SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
 SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+FAIL camel_2026-10                            TRIM re-cut by its recipe: the production pass +19.65 kg, trimmed +24.08 kg vs the card +0.12 (another map, short 0)
+FAIL twin_otter_v2_2026-12-24                 kg: the card says +112.51, the build adds +112.62
+      beaver_c-iyuk_2026-12-10                 re-cut by its recipe: the production pass +10.53 kg, trimmed +9.29 kg vs the card +9.29 (the same map, short 1)
+PASS beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg, 1 short
+      race_jojo_2026-12-24                     re-cut by its recipe: the production pass +0.06 kg, trimmed +0.06 kg vs the card +0.06 (another map, short 0)
+PASS race_jojo_2026-12-24                     17 members, +0.06 kg, 0 short
+PASS pc6_drafting_2026-11-11                  unsized (its cut under the balance rule is running (trial-4b -2, A0 25 Dec): back in CARDS with its map or its HELD answer; till then the garage sizes it under the rule)
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING FAIL 2
+GATE SIZING: FAIL (2)
+(exit code 1)
+=== DMGINTEGRITY ===
+(116 s, 6 builds + the V-tail Cub)
+Cub:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 42 frames with a new break, no live strip on two pieces; 166 broken, 3 strips dropped (the old rule: 9), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 7 frames with a new break, no live strip on two pieces; 12 broken, 2 strips dropped (the old rule: 2), 0 split; CRASHED (a wing member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 5 frames with a new break, no live strip on two pieces; 12 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 404 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.16 (HELD), a flown pull to 4.20 g 1.16, FAR 23.473's drop 1.16
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTBL 0.27 m into bay 0, MNTBR 0.26 m into bay 0, MNTTR 0.26 m into bay 0, ENGL 0.19 m into bay 0, CGE 0.11 m into bay 0; with them none (12 broken, CRASHED, finite)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 404 beams / 97 nodes, 28 strips): 18.0 us
+Jodel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 3 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (a fus member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces; 17 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (a tail member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces; 22 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (an impact of 9 g)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 502 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.13 (HELD), a flown pull to 4.04 g 1.13, FAR 23.473's drop 1.13
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTBR 0.35 m into bay 0, MNTBL 0.34 m into bay 0, ENGR 0.28 m into bay 0, ENGL 0.28 m into bay 0, CGE 0.08 m into bay 0; with them none (22 broken, CRASHED, finite)
+  REPORT  the probe elsewhere, with them (not a limiter's: a detached part or a folded panel, §8.2): fin:VF 0.11 m bay 5 off @2.62; fin:VF 0.10 m bay 5 off @2.65; fin:VR 0.08 m bay 5 off @2.62
+4. the cost
+  REPORT  a break event (12 members, the union-find over 502 beams / 115 nodes, 28 strips): 25.7 us
+metal Cessna:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 33 strips live, none on two pieces
+  ok    92 members a strip holds, each broken alone (no group): 192 of the 192 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 10 frames with a new break, no live strip on two pieces; 54 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 4 frames with a new break, no live strip on two pieces; 27 broken, 0 strips dropped (the old rule: 4), 0 split; CRASHED (a wing member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 2 frames with a new break, no live strip on two pieces; 14 broken, 0 strips dropped (the old rule: 0), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 495 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.08 (HELD — over yield), a flown pull to 4.78 g 1.08, FAR 23.473's drop 1.08
+  ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTTR 0.31 m into bay 3 (off its mount), MNTBR 0.22 m into bay 0, MNTBL 0.22 m into bay 0, CGE 0.21 m into bay 4 (off its mount), CGE 0.19 m into bay 3 (off its mount), ENGR 0.19 m into bay 4 (off its mount), ENGR 0.11 m into bay 3 (off its mount), MNTTR 0.11 m into bay 4 (off its mount), MNTBR 0.09 m into bay 4 (off its mount), MNTBL 0.09 m into bay 4 (off its mount), CGE 0.08 m into bay 5 (off its mount), MNTBL 0.06 m into bay 5 (off its mount); with them none (14 broken, CRASHED, finite)
+  REPORT  the probe elsewhere, with them (not a limiter's: a detached part or a folded panel, §8.2): tw:TW 0.11 m bay 5 off @0.32
+4. the cost
+  REPORT  a break event (12 members, the union-find over 495 beams / 117 nodes, 33 strips): 31.7 us
+Cessna floats:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 27 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 160 of the 160 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 9 frames with a new break, no live strip on two pieces; 81 broken, 1 strips dropped (the old rule: 1), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 543 members either way (the limiters are no members)
+  ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.11 (HELD), a flown pull to 4.91 g 1.11, FAR 23.473's drop 1.11
+4. the cost
+  REPORT  a break event (12 members, the union-find over 543 beams / 134 nodes, 27 strips): 33.4 us
+twin floatplane:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 28 strips live, none on two pieces
+  ok    77 members a strip holds, each broken alone (no group): 162 of the 162 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 10 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, engL:mount 0/0, engR:mount 0/0, stab:attach 0/0, fin:attach 0/0, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+  ok    a severe float nose-in (150 km/h, 10 m/s, 60 deg): after each of the 11 frames with a new break, no live strip on two pieces; 32 broken, 0 strips dropped (the old rule: 2), 0 split; CRASHED (broke up: the fuselage parted (TPB off the core))
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 32 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (10 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 500 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (12 members, the union-find over 500 beams / 123 nodes, 28 strips): 26.3 us
+Super Petrel:
+1. the strip component test (G1820)
+  ok    intact: one piece, all 42 strips live, none on two pieces
+  ok    114 members a strip holds, each broken alone (no group): 242 of the 242 strips TREE-CRASH's any-break kill silenced fly on, 0 dropped (0 breaks parted their nodes); never a strip dead with its nodes whole, never one on two pieces
+  ok    each of the 14 groups broken alone: no strip on two pieces, no break-up (wing0R:root 0/1, wing0L:root 0/1, wing1R:root 0/1, wing1L:root 0/1, wing1L:interplane 0/0, wing1R:interplane 0/0, eng:mount 0/0, stab:attach 0/0, fin:attach 0/0, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0, wing1L:strut 0/0, wing1R:strut 0/0 dropped / the old rule's)
+  ok    every group broken: no strip on two pieces; the parts off keep their own strips (40 / 40 live)
+  ok    a trunk at 30 m/s, the centreline: after each of the 22 frames with a new break, no live strip on two pieces; 362 broken, 1 strips dropped (the old rule: 14), 0 split; CRASHED (a gear member broke)
+  ok    a trunk at 30 m/s, the wing 2.5 m out: after each of the 19 frames with a new break, no live strip on two pieces; 109 broken, 0 strips dropped (the old rule: 12), 0 split; CRASHED (a fus member broke)
+  ok    a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 10 frames with a new break, no live strip on two pieces; 52 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (a wing member broke)
+2. the refs-core (G1821)
+  ok    the 6 ref nodes (S0BL S0BR S0TL S0TR TPB TPT) on the body; every group broken at once: the refs one piece, a core of 51 body nodes and nothing of a group's part
+  ok    the fuselage cut across behind ring 3 (19 members): BROKE UP (broke up: the fuselage parted (TPB off the core)), the flight over at once
+3. SUPPORT limiters (G1822)
+  ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 845 members either way (the limiters are no members)
+4. the cost
+  REPORT  a break event (22 members, the union-find over 845 beams / 184 nodes, 42 strips): 41.2 us
+The V-tail Cub (its tail strips read the body axes: the SPLIT path):
+  ok    stab:attach + tw:gear broken: 2 tail strips split onto the core (they kept 75 %, 75 % of their weight; renormalised to 1.000, 1.000), 2 dropped (50 %, 50 % on the core: under 70 %); none on two pieces
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.11 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 104 [89-133.7], pieces 5 [4.7-6.8999999999999995]; past 1 mm median 0.000 %, p90 0.403 %, worst 1.343 %; member 0: base 37.50 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.403 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 42 [40-45], pieces 3.5 [3-5]; past 1 mm median 0.053 %, p90 0.056 %, worst 0.057 %; member 0: base 18.24 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.053 % <= 2 % (p90 0.056 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 25 broken, 4 pieces; leak base 0.88 % (worst 0.0186 m) -> 0.000 % (worst 0.001 m, past 5 cm 0); rigid past 1 % base 676485 -> 0; torn w/o damage base 56 -> 29, w/o strain 446 -> 400; bind 319 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.88 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"1.953 (0.021 m / 0.011 m, group c3b3d3eY, never torn)","fabric":"1.476 (0.041 m / 0.028 m, group c8b95a2)","wall":"1.118 (0.068 m / 0.06 m, group sfireProof fire)","tube":"1.222 (0.018 m / 0.015 m, group stube struct, never torn)","keep":"1.162 (0.024 m / 0.021 m, group sdash pad)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2950285 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 50 broken, 6 pieces; leak base 18.91 % (worst 4.3729 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1452806 -> 0; torn w/o damage base 8 -> 10, w/o strain 3330 -> 1634; bind 322 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 18.91 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"1.909 (0.123 m / 0.064 m, group c9aa2ab, never torn)","held":"1.514 (0.041 m / 0.027 m, group sbody skin)","fabric":"1.874 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.155 (0.058 m / 0.05 m, group stube struct, never torn)","wall":"1.004 (0.014 m / 0.014 m, group scloth liner)","keep":"1.403 (0.02 m / 0.014 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2246399 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 129 [125.4-133], pieces 7 [7-7.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 3.87 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 79.5 [62.5-91.2], pieces 4.5 [4-6.3]; past 1 mm median 0.000 %, p90 0.031 %, worst 0.103 %; member 0: base 0.00 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.031 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 38800 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 365 ms, over 8 0/47016
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.038 (0.012 m / 0.011 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.011 (0.085 m / 0.084 m, group splywood liner)","tube":"1.079 (0.032 m / 0.029 m, group swoodFrame struct, never torn)","keep":"1.011 (0.013 m / 0.012 m, group sdash pad)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 1875854 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 146 broken, 7 pieces; leak base 0.89 % (worst 0.0198 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1002047 -> 0; torn w/o damage base 39 -> 22, w/o strain 2158 -> 379; bind 404 ms, over 8 0/47016
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.89 %)
+  ok    jodel nosein: past 1 cm 0 of 5336 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 5336
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"1.884 (0.022 m / 0.012 m, group c9aa2ab, never torn)","held":"1.092 (0.067 m / 0.061 m, group c8b95a2, never torn)","sheet":"1.616 (0.103 m / 0.063 m, group c8b95a2, never torn)","wall":"1.278 (0.025 m / 0.019 m, group splywood liner)","tube":"1.211 (0.068 m / 0.056 m, group swoodFrame struct, never torn)","keep":"1.481 (0.016 m / 0.011 m, group sdashFace panel)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1307094 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 128 [120.1-146], pieces 8.5 [6-10]; past 1 mm median 0.022 %, p90 0.474 %, worst 0.486 %; member 0: base 2.44 %, worst leak 0.0044 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.022 % <= 2 % (p90 0.474 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.002 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.745 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 69 [59.6-102.69999999999999], pieces 6 [5-7.6]; past 1 mm median 0.566 %, p90 1.275 %, worst 1.804 %; member 0: base 3.75 %, worst leak 0.0471 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.566 % <= 2 % (p90 1.275 %)
+  FAIL  metal trunk-2.5: past 1 cm, the median 0.237 % <= 0.1 % (p90 0.681 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.002 % (p90 0.041 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.745 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.005 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 88572 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 675 ms, over 8 1150/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2076241 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2076241
+  ok    metal noseover: no compact part triangle past 1 % (5295750 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.018 (0.02 m / 0.02 m, group c3b3d3eY, never torn)","sheet":"1.04 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.011 m / 0.011 m, group sjoint bead)","keep":"1.098 (0.016 m / 0.014 m, group sdashFace panel)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 1150 <= 2 %
+  nosein: 99 broken, 7 pieces; leak base 3.68 % (worst 0.8757 m) -> 0.012 % (worst 0.0111 m, past 5 cm 0); rigid past 1 % base 1325932 -> 0; torn w/o damage base 0 -> 0, w/o strain 7241 -> 3837; bind 533 ms, over 8 1150/65902
+  ok    metal nosein: the wall out past 1 mm 0.012 % <= 2 % (the base 3.68 %)
+  ok    metal nosein: past 1 cm 2 of 328909 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 328909
+  ok    metal nosein: no compact part triangle past 1 % (4105500 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"28.02 (0.556 m / 0.02 m, group c3b3d3eY, never torn)","sheet":"3.129 (0.032 m / 0.01 m, group c9aa4b0, never torn)","wall":"1.373 (0.026 m / 0.019 m, group stoele liner)","keep":"2.092 (0.022 m / 0.01 m, group scabWall wall)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 1150 <= 2 %
+
+floats
+  nosein-water: 125 broken, 6 pieces; leak base 3.44 % (worst 0.2603 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 439340 -> 0; torn w/o damage base 0 -> 0, w/o strain 9640 -> 5392; bind 786 ms, over 8 989/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 3.44 %)
+  ok    floats nosein-water: past 1 cm 0 of 931724 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 931724
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"34.387 (0.464 m / 0.013 m, group c3b3d3eY, never torn)","sheet":"3.125 (0.033 m / 0.01 m, group saluminium struct, never torn)","held":"1.505 (0.031 m / 0.021 m, group saluminium struct, never torn)","wall":"1.011 (0.013 m / 0.013 m, group stoele liner)","keep":"1.339 (0.027 m / 0.02 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 989 <= 2 %
+
+twinFloats
+  nosein-water: 94 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5564896 -> 0; torn w/o damage base 0 -> 0, w/o strain 2064 -> 1424; bind 149 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7764120 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"10.703 (0.112 m / 0.01 m, group cb9c2cc, never torn)","fabric":"1.613 (0.03 m / 0.018 m, group c8b95a2)","held":"1.488 (0.038 m / 0.026 m, group c8b95a2)","tube":"1.393 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 510181 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 1 failed, 582 s
+GATE DMGWALL: FAIL
+(exit code 1)
+
+──────── summary ────────
+SIZECORE  PASS   399.6 s
+SIZING    FAIL  1413.6 s
+DMGINTEGRITY PASS   116.0 s
+DMGWALL   FAIL   582.1 s
+total           2511.3 s
+
+BATTERY: FAIL — never deliver red.

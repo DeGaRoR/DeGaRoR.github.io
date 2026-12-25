@@ -1,4 +1,5 @@
-RUNNING reds-c172leg-to6: 80 min in, 20:52:41Z
+DONE reds-c172leg-to6
+== to6_rc.txt:
 t3 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (want 51b0cbf4a9574768a69fbe7121626a27aa786ef8)
 hr HEAD af4d876da87f4f2c1934920aca9a96330f9a4ce9 (want af4d876da87f4f2c1934920aca9a96330f9a4ce9)
 nk HEAD 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046 (want 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046)
@@ -13,3 +14,11 @@ to6 a_hr rc 0
 a_hr TO {"label":"a_hr","head":"af4d876da87f4f2c1934920aca9a96330f9a4ce9","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"poseHow":"file","route":"w3>tw_ski","n":8,"minClr":0.17,"medianClr":0.26,"meetsBar":0,"minLowNode":0.07,"nzMaxTo":3.19,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":8,"offStripTour":8,"stopped":8,"latMaxMax":6.36,"minMarginCross":-3.36,"brakeOneMainMax":0.3,"stopLeft":[152,152,152,152,152,152,152,152],"gLandMax":2.35}
 a_nk TO {"label":"a_nk","head":"906746f11dc0f6e14b5cbd9a04ec1851a0d9e046","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":6,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"poseHow":"file","route":"w3>tw_ski","n":8,"minClr":-0.04,"medianClr":0.21,"meetsBar":0,"minLowNode":-0.09,"nzMaxTo":5.38,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":1,"offStripTour":1,"stopped":8,"latMaxMax":3.2,"minMarginCross":-0.2,"brakeOneMainMax":0.3,"stopLeft":[152,153,153,152,153,152,152,152],"gLandMax":2.42}
 a_t3 TO {"label":"a_t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"poseHow":"file","route":"w3>tw_ski","n":8,"minClr":0.17,"medianClr":0.26,"meetsBar":0,"minLowNode":0.07,"nzMaxTo":3.19,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"minMarginCross":-0.22,"brakeOneMainMax":0.3,"stopLeft":[152,152,152,152,152,152,152,152],"gLandMax":2.35}
+gates nk rc 1
+nk GATE SIZECORE: PASS
+nk GATE SIZING: FAIL (2)
+nk GATE DMGINTEGRITY: PASS
+nk   FAIL  metal trunk-2.5: past 1 cm, the median 0.237 % <= 0.1 % (p90 0.681 %)
+nk GATE DMGWALL: FAIL
+C172TO6 DONE
+REDS C172TO6 DONE

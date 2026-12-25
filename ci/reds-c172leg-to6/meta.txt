@@ -1,1 +1,3 @@
 start 2026-12-25T19:32:34Z /tmp/jobs6 HEAD 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3 (want 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3) nproc 4 kills 3
+torun6 rc=0 end 2026-12-25T21:07:57Z kills 3
+job: reds-c172leg-to6 (* A0 REDS; A0 order: decides whether FIN-KEEL leaves the physics release; third argument 906746f11d (the withdrawn 27d380e001 never used)); run from the shared clone /workspace/DeGaRoR.github.io: bash /tmp/jobs6/c172leg/torun6.sh /tmp/jobs6/c172leg /tmp/claude-0/s/037449165271/scratchpad/to6/out/ci/reds-c172leg-to6 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046; trees built for testing only, never committed
