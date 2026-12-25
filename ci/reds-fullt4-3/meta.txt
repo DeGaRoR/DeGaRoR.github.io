@@ -1,0 +1,6 @@
+job: reds-fullt4-3 (* A0 REDS, A0's assignment)
+ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
+git rev-parse HEAD: 62f3d143a52b2a117ef73012fef209ad8addbca8
+list: fullt4/reds-fullt4-3.txt from claude/reds-full-jobs b7b11c322 (15 lines); README.txt (fullt4/) beside it
+start: 2026-12-25T14:50:56Z
+each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
