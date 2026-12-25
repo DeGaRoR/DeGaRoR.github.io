@@ -35,13 +35,15 @@ const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x
 const CUT = 'W10 deform-table 23 Dec (b94549179b): tol 1.02, 5 rounds, cap 8';
 // the 20 sized cards (the 10 validated without the LS4, and the 11 player builds)
 const CARDS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-20_corrected.json', 'builds/cessna172r_2026-11-08.json',
-  'builds/candidates/dc3_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+  'builds/candidates/dc3_2026-10.json', 'builds/candidates/stearman_2026-10.json',
   'builds/candidates/tigermoth_2026-10.json', 'builds/archaeopteryx_2026-11-10.json', 'builds/candidates/pc6_drafting_2026-11-11.json',
   'builds/player/beaver_2026-12-04.json', 'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
   'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
   'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json', 'builds/player/pipistrel_starter_2026-12-04.json',
   'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json'];
-const UNSIZED = {};   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
+const UNSIZED = {   // (the Camel HELD OUT, A0 25 Dec: its FIN-KEEL re-cut landed on a heavier fixpoint, +37.2 kg vs +19.6 - the pass
+  // is path-dependent at the tolerance; a cloud job cuts it both ways and trims; the light map goes in if it holds every case)
+  'builds/candidates/camel_2026-10.json': 'held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec)' };   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
 const base = f => path.basename(f, '.json');
 const classOf = b => b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
   : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage';
