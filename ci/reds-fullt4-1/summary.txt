@@ -1,0 +1,45 @@
+reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 11 lines done; updated 14:50:14Z
+
+BUILT pending (line 00)
+COMMITHYGIENE pending (line 00)
+line 01 (node tools/build.js   # physics-trial-4 ): pending
+line 02 (node -e "const f=require('fs');const a=f): pending
+TOUR pending (line 03)
+NACLAG pending (line 05)
+DMGHEAL pending (line 05)
+SIMDIVERGE pending (line 05)
+SOAR pending (line 07)
+CONTACT pending (line 07)
+ENGUNITS pending (line 07)
+PLAN pending (line 07)
+PILOTMATRIX pending (line 08)
+WORLDRAIL pending (line 09)
+CAGEFIT pending (line 09)
+SWAY pending (line 09)
+REFBLOCK pending (line 09)
+CARDDRAG pending (line 09)
+SCENERY pending (line 09)
+ROADLOD pending (line 09)
+WINGSPLIT pending (line 09)
+SURF pending (line 09)
+WIRES pending (line 09)
+ANIMALS pending (line 09)
+SIMWORKER-PLACE pending (line 10)
+COVERBLOCKS pending (line 11)
+ACCEPT pending (line 11)
+DMGCERT pending (line 11)
+GAUGECULL pending (line 12)
+
+SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
+  IMPSHARE SKIPPED-BROWSER
+  PRECISE SKIPPED-BROWSER
+  JOINPARITY SKIPPED-BROWSER
+  GARAGEBUGS-PAGE SKIPPED-BROWSER
+  NOCONES SKIPPED-BROWSER
+  COOKWAIT SKIPPED-BROWSER
+  UILAYER SKIPPED-BROWSER
+  FLIGHTREC SKIPPED-BROWSER
+  FLIGHTSCRIPT SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 9
