@@ -38,4 +38,19 @@ const dry=probe(0,[0,0]),shallow=probe(-1,sea),deep=probe(-20,sea);
 assert.deepEqual(dry,probe(0,[0,0],true));
 assert.deepEqual(deep,shallow);assert.deepEqual(deep,dry);
 assert.notDeepEqual(deep,probe(-20,sea,true));
-console.log('PASS dry parity, still sea independent of bed depth, elevated water, legacy control',deep);
+// WATER-26b: a surface ABOVE the wing (a phantom box's level, or a sunk wing) is no surface for it - 1 m and 20 m under one,
+// the forces are the bed's, exactly as before water-26
+function under(bed,dh){
+  const w=Object.create(world);
+  w.terrainH=()=>bed; w.wind=()=>[0,0,0];
+  w.aeroSurfaceH=(x,z,h)=>Math.max(h,1.5+dh);
+  const sim=makeSim(def,w);sim.reset(0);
+  let y=0,n=0;
+  for(const s of def.strips)if(s.kind==='wing'){y+=sim.p[3*s.fIn+1]+sim.p[3*s.fOut+1];n+=2;}
+  const dy=1.5-y/n;
+  for(let i=0;i<sim.n;i++)sim.p[3*i+1]+=dy;
+  const r=sim.probe(velocity);return [r.Fx,r.Fy,r.Fz];
+}
+const legacyBed=probe(-20,sea,true);
+assert.deepEqual(under(-20,1),legacyBed);assert.deepEqual(under(-20,20),legacyBed);
+console.log('PASS dry parity, still sea independent of bed depth, elevated water, legacy control, a surface above the wing ignored',deep);

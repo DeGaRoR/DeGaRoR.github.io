@@ -104353,6 +104353,12 @@ gate and the game fly one condition and not two.
   along x (HOME's final, the tunnel's rest pose): at A3 the template broke, the
   tail's downwash flipped 0.35 -> 0.18 rad, the trim elevator jumped 0.35 at
   100 m. Prove a kernel term OFF the origin (a far strip, a leg along z).
+- **WATER-26 / 26b: the ground effect's reference is the surface UNDER the wing** - world.aeroSurfaceH (20_world:
+  the still water where it stands over the ground, else the ground; Codex's water-26), read once a pass at the wing's
+  mean, then kept only if it is at or below the wing's mean height (26b). A surface above the wing is a lake record's
+  box flooding ground under its level (invisible water, World's walls of up to 24 m) or a sunk wing: the strip factor
+  floors hb at 0.02, so a wing 20 m under such a surface got the full skim-height effect. Test:
+  tools/test_water_ground_effect.js (dry parity, the bed's depth ignored, 1 m / 20 m under a surface = the bed's forces).
 
 ## STRUCTURAL RULES (each one paid for in blood)
 1. **Spar box always.** Planar wing + shallow fan = snap-through fold (drone).
