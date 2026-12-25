@@ -1,0 +1,6 @@
+id: reds-core3
+ref: 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+start UTC: 2026-12-25T11:42:44Z
+nproc: 4
+commands (from flyDiy/): node tools/build.js; then per gate: node tools/run_gates.js --no-build --jobs=1 --verbose --only=X
+AUDIOENG not run: SKIPPED-TIMING (audio/_engine_check.js:490-494 rules 'ms per 128-frame block (< 1.0)' timed with process.hrtime)

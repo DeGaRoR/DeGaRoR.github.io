@@ -1,0 +1,1 @@
+RUNNING since 2026-12-25T11:42:44Z - reds-core3 at [CLOUD] WORKER-9 (own container, one lane); ref 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (physics-trial-3), built here (never committed); gates one at a time, --jobs=1: SIZECORE, CERTGATES, FINKEEL, ENGINEDIALS, (AUDIOENG = SKIPPED-TIMING), DMGMEMBERS, DMGSKIN, DMGINST
