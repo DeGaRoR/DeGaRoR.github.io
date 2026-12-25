@@ -46,6 +46,14 @@ const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord',
 // WS-554 (A0, 23 Dec: "when the user drags the gear going up, the wheels must visibly move during the drag"): on the gear
 // position row the wheels' mean place is read before the pointer goes down and after the fourth tick, before the release:
 // it must have moved (a posed gear, not one frozen until the release)
+// RELRULES-1 (A0 25 Dec; lab-workers-6's red): THE LAMPS WEAR THEIR LENS. Every mesh drawn with one of the light layer's
+// lens or cup materials (_cage_light.js lensMat / cupMat: material.userData.lampKey / lampCup - the panel's instrument
+// beads and post lenses too, 'instr'), counted after the drag's release and after the plain build: a release that
+// dressed a lamp in the skin (LAB-WORKERS 4-6: the Cub's three instrument beads in the AEROSKIN MeshPhysical, unlit)
+// draws fewer. The DIFFER count saw it as 22 objects; this line names it, on any path
+const LENS = `(() => { const S = window.CAGE_UI_SCENE; if (!S) return -1; let n = 0;
+  S.traverse(o => { if (!o.isMesh || o.visible === false) return; for (const m of [].concat(o.material || [])) { const u = m && m.userData; if (u && (u.lampKey || u.lampCup)) { n++; break; } } });
+  return n; })()`;
 const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
   const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
   S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
@@ -267,7 +275,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       await noseSettled();
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
       if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
-      const hA = hash(), A = JSON.parse(run(FP));
+      const hA = hash(), A = JSON.parse(run(FP)), lensA = run(LENS);
       const sA = SPECDIFF ? specNow() : null;
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
@@ -277,7 +285,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
-      const hB = hash(), B = JSON.parse(run(FP));
+      const hB = hash(), B = JSON.parse(run(FP)), lensB = run(LENS);
       const sB = SPECDIFF ? specNow() : null;
       const fwB = FW.slice(), crB = crewFw();
       long();
@@ -292,6 +300,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       }
       const same = !diffs.length && hA === hB;
       if (!same) bad++;
+      if (lensB > 0 && lensA !== lensB) { if (same) bad++; log(k.padEnd(12) + ' LENS: ' + lensA + ' mesh(es) wear a lamp\'s lens or cup after the release, ' + lensB + ' after the plain build'); }
       log(k.padEnd(12) + ' previews ' + previews + '/4 (deformed ' + deforms + (poses ? ', posed ' + poses : '') + ')  objects ' + A.out.length + '/' + B.out.length + '  ' + (same ? 'same' : 'DIFFER ' + diffs.length + (hA !== hB ? ' + spec ' + hA + ' vs ' + hB : '')) + (noise ? '  (noise ' + noise + ')' : '') + (previews < 4 ? '  [' + (U.preview && U.preview.deformWhy) + ']' : '') + relTxt + '  (' + ((Date.now() - tR) / 1000).toFixed(1) + ' s)');
       rowT.push([k, Date.now() - tR]);
       for (const i of diffs.slice(0, 3)) { const a = A.out[i] || '(none)', b = B.out[i] || '(none)'; let c = 0; while (c < a.length && a[c] === b[c]) c++;

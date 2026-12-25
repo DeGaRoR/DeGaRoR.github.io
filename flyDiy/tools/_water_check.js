@@ -332,11 +332,59 @@ console.log('\n3. THE LAWS');
         const iK = mp4.indexOf('if (live && mirrorEveryKeep(pos, turnOf, waterY)) {'), iP = mp4.indexOf('if (part && halves && part.n === calls0 - 1)');
         verdict(M.everyN === 1 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
           `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)`); }
+      // MIRROR FLAT LIST (WS-575, 24 Dec; Perf Lead's probe v2: three's walk of the scene and its sort ~5 ms of each capture's 11-12): ON by default since the 1060's A/B (A0, 24 Dec), ?mirflat=0 = before.
+      // The cull's walk visits what traverseVisible visits, in its order, and lists the outermost things three starts a draw at - a mesh on the mirror's layers
+      // once the cull had its say (a culled one is no entry: its children are), a light, an LOD, a group with its own renderOrder, each whole; the capture's draw
+      // walks that list (scene.children swapped, back in the finally; an add during the draw kept). The node page's ABBA proof: tools/_mirflat_probe.js (scratch)
+      { const M = W.mirror, mp5 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), cu = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
+        const on = { test: c => c === 1 }, off = { test: () => false }, N = (n, o, k) => { const x = Object.assign({ n, visible: true, renderOrder: 0, layers: on, parent: null }, o, { children: k || [] }); for (const c of x.children) c.parent = x; return x; };
+        const m9 = N('m9', { isMesh: true }), m8 = N('m8', { isMesh: true }, [m9]);
+        const G0 = N('G0', { isGroup: true }, [N('m1', { isMesh: true }), N('G1', { isGroup: true, renderOrder: 2 }, [N('m2', { isMesh: true })]), N('H', { visible: false }, [N('m3', { isMesh: true })]),
+          N('m4', { isMesh: true, layers: off }, [N('m5', { isMesh: true })]), N('O', {}, [N('Lt', { isLight: true }, [N('m6', { isMesh: true })])]), N('LOD', { isLOD: true }, [N('m7', { isMesh: true })]), m8]);
+        const scene = N('scene', { isScene: true }, [G0]), seen = [];
+        const list = W.mirrorFlatList(scene, o => { seen.push(o.n); if (o === m8) o.layers = off; }, 1).map(o => o.n);   // (the visit culls m8: its child is an entry)
+        const tv = []; (function walk(o) { if (o.visible === false) return; tv.push(o.n); for (const c of o.children) walk(c); })(scene);   // (the scene itself: a second N() round G0 would make it G0's parent)
+        const kids = scene.children, L2 = W.mirrorFlatList(scene, () => {}, 1), n0 = L2.length; scene.children = L2; const z = N('z', { isMesh: true }); z.parent = scene; L2.push(z); W.mirrorUnflat(scene, kids, n0);
+        const backOk = scene.children === kids && kids.includes(z) && kids.includes(G0);
+        verdict(M.flat === true && /MIR\.flat = !\/\[\?&\]mirflat=0\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && seen.join() === tv.join() && list.join() === 'm1,G1,m5,Lt,LOD,m9' && backOk
+          && /if \(MIR\.flat && MIR\.matOnce\) MIR\.flatE = mirrorFlatList\(scene, visit, mc\.layers\)\.length;/.test(cu) && /else scene\.traverseVisible\(visit\);/.test(cu)
+          && /const kids = once && MIR\.flat && MIR_FL\.length \? scene\.children : null, n0 = MIR_FL\.length; if \(kids\) \{ scene\.children = MIR_FL; MIR\.flatN\+\+; \}/.test(mp5)
+          && /try \{ renderer\.render\(scene, mc\); \} finally \{ if \(kids\) mirrorUnflat\(scene, kids, n0\);/.test(mp5),
+          'mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (' + seen.length + ' nodes, same order) and lists ' + list.join(' ') + ' (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'); }
+      // MIRROR CUT (WS-575, A0 24 Dec; Perf Lead: the mirror at 15-22 ms CPU a frame on the 3080, Cessna floats taxiing; the mirror stays every frame): a LOOK CHANGE,
+      // ON BY DEFAULT (THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI ... priority to smoothness'). ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
+      // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (= the menu's
+      // 'plants in lake reflections: on', gfx_settings mirPlants, live; a URL's ?mircut= wins over it), ?mircut=0 = before. The far LODs and the big shapes stay. Off, the cull is as before (each line under MIR.cut). The node A/B: tools/_mircut_ab.js (scratch)
+      { const M = W.mirror, mp6 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), cu = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
+        const R = (/MIR_CUT = (\/\^\([^)]*\)\/)/.exec(w) || [])[1], CUT = R ? eval(R) : null;
+        const names = ['animal:bird:x', 'animalFar:elk_l2', 'life:drum_steel#0', 'kit:buoys SEA:1', 'propInst:pole_b_l2#0', 'contact:blobs', 'poles:r39:cable0'], kept = ['premises:patchfar', 'houses:far', 'rocks:HOME', 'roads:batch', 'treeRung', 'cover:shrub'];
+        const c0 = M.cutCover, q0 = M.cutQ; W.set({ mirPlants: 'on' }); const on = M.cutCover; W.set({ mirPlants: 'off' }); const off = M.cutCover; W.set({ mirror: M.mode }); const keep = M.cutCover;
+        M.cutQ = true; W.set({ mirPlants: 'on' }); const named = M.cutCover; M.cutQ = q0; M.cutCover = c0;
+        verdict(M.cut === true && c0 === true && q0 === false && on === false && off === true && keep === true && named === true && M.cutPx === 6 && M.cutCraftPx === 2 && M.culled.length === 5
+          && /\{ const c = \(\/\[\?&\]mircut=\(\[012\]\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; MIR\.cutQ = c != null; MIR\.cut = c !== '0'; MIR\.cutCover = c !== '2'; \}/.test(w)
+          && /if \('mirPlants' in o && !MIR\.cutQ\) MIR\.cutCover = o\.mirPlants !== 'on';/.test(w)
+          && !!CUT && names.every(n => CUT.test(n)) && !kept.some(n => CUT.test(n))
+          && /if \(MIR\.cut && MIR\.cutCover && !skipLean && !\(RG && MIR\.ringSkip\)\) for \(const o of scene\.children\) if \(o\.visible && \/\^\(coverRing\|patternVis\|grassField\|grass\)\/\.test\(o\.name \|\| ''\)\) \{ o\.visible = false; skipped\.push\(o\); \}/.test(mp6)
+          && /cut: MIR_CUT\.test\(o\.name\) \|\| !!o\.userData\.rwyLight \}\);/.test(cu) && /if \(MIR\.cut && K\.cut\) return out\(o, 4\);/.test(cu)
+          && /const CRAFT = \(L && MIR\.perLake\) \|\| MIR\.cut \? new Set\(\) : null;/.test(cu)
+          && /if \(!o\.frustumCulled\) \{ if \(own && MIR\.cut\) \{ [^}]*MIR\.cutCraftPx \* [^}]*out\(o, 4\); \} return; \}/.test(cu)
+          && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
+          'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
+      }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
         verdict(l0 === 105 && near === 105 && far === 150 && M.ringIn === r0 && kept === 105 && named === 105,
           `the lake's mirror is gone by ${near} m from its shore, by ${far} m with 'lake reflections: far'; the sea's ${r0} m stays, and ?mirlakein= is left alone`); M.lakeIn = l0; }
+      // BLACK SKY (25 Dec; the user saw the sky flicker blue-black in the test windows, black while the camera moved): the capture's sky pass walks the dome at the
+      // MIRRORED eye, and under MATONCE (app.js: one walk a frame, before the capture) the main pass never walks it back - the dome and the cloud quad must be walked
+      // back under their own parents in mirrorRender, right where they are given back
+      { const mp7 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
+        verdict(/if \(skyPar\) \{ const sky = opts\.sky; sky\.position\.set\(0, 0, 0\); skyPar\.add\(sky\); sky\.updateMatrixWorld\(true\); \}/.test(mp7) && /par\.add\(cq\); cq\.updateMatrixWorld\(true\);/.test(mp7)
+          && mp7.indexOf('skyPar.add(sky); sky.updateMatrixWorld(true)') < mp7.indexOf('renderer.render(scene, mc)'),
+          'the mirror gives the sky dome and the cloud quad back WALKED (their matrixWorld under their own parents), before the scene\'s capture and the main pass: no black sky on a frame that captures');
+      }
       // LAKES KEEP THE FULL MIRROR (the user, 20 Oct) and the hull's reflection is off with the mirror (A0, 22 Oct: OFF = the sky only)
       { const mp3 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
         verdict(/let ringW = 1; const lake = Math\.abs\(waterY - MIR\.seaY\) > 0\.5, RG = RING && !lake;/.test(mp3) && /const skipList = RG && MIR\.ringSkip \?/.test(mp3) && /mc\.far = Math\.min\(camera\.far, RG \? MIR\.ringFar : MIR\.far\);/.test(mp3),

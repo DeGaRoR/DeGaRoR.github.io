@@ -3932,7 +3932,7 @@ function balanceApply(r, stale) {
   }
   // ENGUNITS E3: the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
   // them standing at the old ones until the next load)
-  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+  if (HAS_DOM) for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
     if (t && r.mass >= 5 && r.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, r.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, r.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from

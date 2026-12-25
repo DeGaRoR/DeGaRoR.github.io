@@ -17437,6 +17437,7 @@
     // they fly to the strip bolted to the wing.
     rigLift = 0; clearLoadViz();
     inGarage = false; rolledOut = true;
+    try { flLayout(); } catch (e) {}   // EDIT-FAST (a): the flight screen laid out on the way out (the loop skips it in the shed)
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
@@ -18048,6 +18049,11 @@
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
+  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
+  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
+  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
+  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
+  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
@@ -24599,6 +24605,8 @@
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
+  // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps
+  try { if (/[?&]phys2=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS2 = false; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();

@@ -1227,6 +1227,42 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // root's walk is a no-op once placed - render_premises' SKIP_UMW way. Its LOD still picks its level from the eye; nothing drawn changes
     const STONE_WALK = !(typeof location !== 'undefined' && /[?&]stonewalk=0(?:&|$)/.test(location.search || ''));
     const STONE_NO_WALK = function () {};
+    // STONE-PARK (A0 24 Dec, after STONE-WALK; ?stonepark=0 = as before): the ~0.3 ms STONE-WALK left on brutus-1's 3080 was three's LOD.update on
+    // the 574 cells round w15 (against 83 without WS-577's classes), called in its projection every render - for cells most of which stand past
+    // their cut, showing their empty level. BEFORE EACH RENDER of the scene (scene.onBeforeRender: after three's walk, before its projection; the
+    // animals' farGather way) a cell whose LEVEL ROUND ITS EYE is the empty one for THIS render's camera is parked: its update off, every level
+    // hidden (its empty level draws nothing either), so the projection steps over it. Three's own test is the 3-D distance / camera.zoom >= cut
+    // (hysteresis 0, every level before the cut nearer than it); a cell parks only when its LEVEL distance - the flat one, never more than the
+    // 3-D one - is past cut x max(1, zoom): then three's answer is the empty level for sure. Back in reach, its update is on again and three
+    // picks its level in the same projection. Nothing drawn changes, in any camera (cube faces, the mirror, a capture's own)
+    const STONE_PARK = !(typeof location !== 'undefined' && /[?&]stonepark=0(?:&|$)/.test(location.search || ''));
+    const stoneParkReg = (obj, cut) => {
+      if (!STONE_PARK || !obj.isLOD || !(obj.levels.length > 1) || !(cut > 0)) return;
+      let P = scene.userData.stonePark;
+      if (!P) {
+        P = scene.userData.stonePark = { cells: [], parked: 0, renders: 0 };
+        const prev = scene.onBeforeRender;
+        scene.onBeforeRender = function (renderer, sc, cam) { if (prev) prev.apply(this, arguments); try { stonePark(P, sc, cam); } catch (e) {} };
+      }
+      const m = obj.matrixWorld.elements; P.cells.push({ obj, x: m[12], z: m[14], c2: cut * cut, parked: false });
+    };
+    const stonePark = (P, sc, cam) => {
+      const m = cam && cam.matrixWorld && cam.matrixWorld.elements; if (!m) return;
+      const zz = cam.zoom > 1 ? cam.zoom * cam.zoom : 1, ex = m[12], ez = m[14], C = P.cells; let k = 0, n = 0;
+      for (let i = 0; i < C.length; i++) {
+        const c = C[i], o = c.obj;
+        if (o.parent !== sc) { if (c.parked) { c.parked = false; o.autoUpdate = true; } if (o.parent) C[k++] = c; continue; }   // (a repaint's cell gone: dropped)
+        C[k++] = c;
+        const dx = c.x - ex, dz = c.z - ez, out = dx * dx + dz * dz >= c.c2 * zz;
+        if (out !== c.parked) {
+          c.parked = out;
+          if (out) { o.autoUpdate = false; const lv = o.levels; for (let j = 0; j < lv.length; j++) lv[j].object.visible = false; o._currentLevel = lv.length - 1; }
+          else o.autoUpdate = true;   // (three's update, in this render's projection, shows its level)
+        }
+        if (out) n++;
+      }
+      C.length = k; P.parked = n; P.renders++;
+    };
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -1323,6 +1359,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
       obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       if (STONE_WALK) obj.updateMatrixWorld = STONE_NO_WALK;   // (STONE-WALK: placed for good - out of the frame's matrix walk)
+      stoneParkReg(obj, cut);   // (STONE-PARK: past its cut, three's projection steps over it; before the add - GATE ROCKDARK / MATLIB lift standRocks to its scene.add)
       scene.add(keep(obj));
     }
   };
@@ -2871,7 +2908,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const GV20 = { v2: 'v2s0', v2b: 'v2s1', v2c: 'v2s2' }[typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().ground : ''] || null;
       if (HOSTB) yield 'island ground: the sets';
       SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20, farLight: typeof window !== 'undefined' && !!window.GFX && !!window.GFX.get && window.GFX.get().ground === 'far1' }) : null;
-      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - ?v2noise=1 only, GROUND_V2.NOISE)
+      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - the vary's by default, the mask's only with ?v2notri=0, GROUND_V2.NOISE)
       if (SPL && typeof GROUND_V2 !== 'undefined' && GROUND_V2.noiseBake) GROUND_V2.noiseBake(renderer, SPL.uniforms, typeof GROUND_FIELDS !== 'undefined' ? GROUND_FIELDS : null);
       // THE FINE RING (TERRAIN FOLLOW-UP 2, 2026-09-22): `side` says what a material does at the disc
       // of fine tiles round the eye - the near ring (-1) DISCARDS its fragments inside the disc's
@@ -4363,6 +4400,60 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               'float lakeA = smoothstep(-3.0, 1.0, (texture2D(uGPackA, (vWL.xz - uGGrid.xy) / uGGrid.zw).a * 255.0 - 128.0) * 4.0); if (lakeA <= 0.0) discard;')   // G424: the lake field is the packed A's alpha
             .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ndiffuseColor.a *= lakeA;');
         };
+        // ---- LAKE-UNDER (Plateau 30, A0 24 Dec; ON by default since the 1060 A/B, ?lakeunder=0 turns it off): THE GROUND UNDER AN OPAQUE LAKE
+        // IS NOT SHADED. World-rocks' shading count (?gcount, w15 low on Retro) found every ground pixel shaded about once, but a
+        // fifth of the screen was the lakebed - shaded in full, then covered by the lake. The water never reads what is behind it
+        // (no depth or colour copy; its cover is its own: a = 1 - exp(-opa wD wPath) from the lake FIELD, wD = min(lakeK f, lakeCap),
+        // and every other term - the Fresnel, the wet bed, the foam - only adds cover), so where that cover is within 1/1024 of 1 a
+        // depth-only copy of the surface is drawn before the ground (PAVE-UNDER's rule): the bed there fails the depth test, the
+        // lake passes it (the copy pushed a few depth units back), and the lake writes its own depth over it as it always did -
+        // what follows reads the same depth. A field cell is copied when the four texel centres round it (the bytes the shader
+        // filters, lakeR = uGPackA's alpha) all hold f >= fNeed: bilinear, every point inside is then as deep. Rows of cells merge
+        // into one quad. The picture differs by at most (1 - cover) of the bed's colour, 1/1024: a few pixels may round one step.
+        // Off while the planar mirror captures, while a hull keeps the water out (WS-181) or a body lies under the surface (the
+        // window over it shows the bed), and with the water's kill switch.
+        const lakeUnder = (lakesMesh, quads) => {
+          if (typeof location !== 'undefined' && /[?&]lakeunder=0(?:&|$)/.test(location.search || '')) return null;   // (1060 Retro, w15 low: ground 7.39 / 8.02 -> 6.24 / 6.29 ms; diffs at the load floor)
+          if (typeof MATLIB === 'undefined' || !WSH.PRESETS || !WSH.PRESETS.lake || !WSH.S) return null;
+          const G = ISLA.grid, opa = WSH.PRESETS.lake.opa, K = WSH.S.lakeK, cap = WSH.S.lakeCap, eps = 1 / 1024;
+          const dNeed = Math.log(1 / eps) / opa;   // the column's metres for that cover at normal incidence (wPath >= 1)
+          if (!(opa > 0) || !(K > 0) || dNeed > cap) { console.log('lake-under: none (the column caps at ' + cap + ' m, ' + dNeed.toFixed(2) + ' m needed)'); return null; }
+          const bT = 128 + Math.ceil(dNeed / K / 4 - 1e-9);   // the field's byte: (b - 128) x 4 m >= dNeed / lakeK
+          const pos = [], idx = [], X = i => G.x0 + (i + 0.5) * G.cell, Z = j => G.z0 + (j + 0.5) * G.cell;
+          const deep = (i, j) => i >= 0 && j >= 0 && i < G.w && j < G.h && lakeR[j * G.w + i] >= bT;
+          let cells = 0;
+          for (const q of quads) {
+            // the cells whose corners (texel centres) lie inside the lake's drawn quad
+            const i0 = Math.ceil((q.x0 - G.x0) / G.cell - 0.5), i1 = Math.floor((q.x1 - G.x0) / G.cell - 0.5);
+            const j0 = Math.ceil((q.z0 - G.z0) / G.cell - 0.5), j1 = Math.floor((q.z1 - G.z0) / G.cell - 0.5);
+            for (let j = j0; j < j1; j++) {
+              let run = -1;
+              for (let i = i0; i <= i1; i++) {
+                const ok = i < i1 && deep(i, j) && deep(i + 1, j) && deep(i, j + 1) && deep(i + 1, j + 1);
+                if (ok) { cells++; if (run < 0) run = i; continue; }
+                if (run >= 0) { const v = pos.length / 3, xa = X(run), xb = X(i), za = Z(j), zb = Z(j + 1);
+                  pos.push(xa, q.y, za, xb, q.y, za, xb, q.y, zb, xa, q.y, zb); idx.push(v, v + 3, v + 2, v, v + 2, v + 1); run = -1; }   // (wound to face up)
+              }
+            }
+          }
+          if (!idx.length) { console.log('lake-under: no lake cell deep enough (' + dNeed.toFixed(2) + ' m)'); return null; }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+          g.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1)); g.computeBoundingSphere();
+          const rev = !!(renderer && renderer.capabilities && renderer.capabilities.reversedDepthBuffer);
+          // (three negates the factor under the reversed buffer, not the units: both pushed AWAY from the eye here)
+          const mat = MATLIB.make(THREE, 'basic', { colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: rev ? -4 : 4 }, 'water / lakes / depth under the opaque water');   // pre-ok: colorWrite false, depth only
+          const um = new THREE.Mesh(g, mat); um.name = 'lakes:under'; um.renderOrder = -0.9; um.castShadow = um.receiveShadow = false; um.matrixAutoUpdate = false; um.raycast = () => {};
+          const full = idx.length, LU = { on: true, mesh: um, cells, quads: idx.length / 6, dNeed, byte: bT };   // (on: the live A/B in one load - the pixel diff)
+          if (typeof window !== 'undefined') window.LAKE_UNDER = LU;
+          um.onBeforeRender = () => {
+            const U = WSH.uniforms, M = WSH.mirror;
+            const off = !LU.on || !WSH.S.on || (M && M.capturing) || !U || !(U.uWSdfOn && U.uWSdfOn.value > 0.5) || (U.uWDryG && U.uWDryG.value.z > 0.5) || (U.uWSubN && U.uWSubN.value > 0.5);   // (no field: the lake's column is its preset's 4 m, not opaque)
+            g.setDrawRange(0, off ? 0 : full);
+          };
+          lakesMesh.add(um);   // (the lakes' child: hidden with them, gone with them)
+          console.log('lake-under: ' + cells + ' cells in ' + idx.length / 6 + ' quads (column >= ' + dNeed.toFixed(2) + ' m, field byte >= ' + bT + ')');
+          return um;
+        };
         let n = 0, seaSkipped = 0;
         const lakeGeos = [];   // PERF 2026-09-23: every lake's quad, in world space, merged into ONE mesh below
         // A "LAKE" THAT IS THE SEA (G434.1, the user: "the water still shows the light blue polygons
@@ -4439,6 +4530,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           mg.setIndex(new THREE.BufferAttribute(idx, 1)); mg.computeBoundingSphere();
           const m = new THREE.Mesh(mg, lakeMat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'lakes'; scene.add(m);
           if (typeof WATER !== 'undefined' && WATER.watch) { WATER.watch(m, renderer, 'lakes'); if (WATER.setLakeMesh) WATER.setLakeMesh(m, lakeQuads); }   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
+          if (WSH && lakeR) lakeUnder(m, lakeQuads);
         }
         console.log('island lakes: ' + n + ' surfaces, one quad each in one mesh, the field cuts the edge; ' + seaSkipped + ' on the coast left to the sea, ' + filled + ' filled by the premises');
       }
@@ -4759,6 +4851,62 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // whole sheet as before
     const SHEET_RED = 64;
     let SHEET_RT = null, SHEET_Q = null;
+    // RB-POOL (PERF-LEAD 24 Dec, out of LADDER-3): THE READ-BACK'S PIXEL BUFFER IS KEPT. three's readRenderTargetPixelsAsync makes
+    // a pixel-pack buffer for every call (createBuffer + bufferData 64 KB STREAM_READ, deleted after the read: GATE FRAMECOST's
+    // 65536 bytes a sheet, first bakes and retries alike). Here the same read, step for step as three r186 does it - the target's
+    // framebuffer bound through renderer.state, readPixels(x, y, w, h, RGBA, FLOAT, 0) into the buffer, three's current target
+    // bound back, a fence flushed and polled every 4 ms (SYNC_FLUSH_COMMANDS_BIT, timeout 0), getBufferSubData into the caller's
+    // array - from a small pool: a buffer goes back once read (four kept, the rest deleted), so a retry or a later sheet allocates
+    // nothing. The bytes are three's to the byte. Three's own call whenever this is not exactly its case: ?rbpool=0, no context or
+    // a lost one, no fenceSync (WebGL1), a target other than one RGBA / FloatType colour texture, a read out of its bounds.
+    // A lost context empties the pool (its buffers die with it, the restored one is the same gl object); another gl object
+    // too; WAIT_FAILED deletes the fence and the buffer and rejects as three does. ONE pool a renderer (renderer.__rbPool),
+    // so a rebuilt world reuses it. Counters: window.FLYDIY_IMPA.rbStats() = { pool, made, reused, kept }. GATE IMPHOLD 9
+    const RB_POOL = !(typeof location !== 'undefined' && /[?&]rbpool=0(?:&|$)/.test(location.search || ''));
+    function makeReadPool(renderer, on, T) {
+      const P = { free: [], keep: 4, made: 0, reused: 0, deleted: 0, failed: 0, gl: null, gen: 0 };
+      const drop = () => { P.free = []; P.gen++; };   // never deleteBuffer here: a lost context's buffers are already gone
+      const cv = renderer.domElement;
+      if (cv && cv.addEventListener) cv.addEventListener('webglcontextlost', drop);
+      function read(rt, w, h, px) {
+        const gl = on && renderer.getContext ? renderer.getContext() : null;
+        const pr = gl && renderer.properties ? renderer.properties.get(rt) : null, fb = pr && pr.__webglFramebuffer;
+        const tx = rt && rt.texture;
+        if (!gl || !fb || typeof gl.fenceSync !== 'function' || !renderer.state || (gl.isContextLost && gl.isContextLost()) ||
+            !tx || tx.format !== T.RGBAFormat || tx.type !== T.FloatType || (rt.textures && rt.textures.length > 1) || rt.isWebGLCubeRenderTarget ||
+            !(w > 0 && h > 0 && w <= rt.width && h <= rt.height) || !px || px.byteLength < w * h * 16) {
+          if (gl && gl.isContextLost && gl.isContextLost()) drop();
+          return renderer.readRenderTargetPixelsAsync(rt, 0, 0, w, h, px);
+        }
+        if (P.gl !== gl) { P.gl = gl; drop(); }   // another context: the old buffers are not its own
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        let b = P.free.pop();
+        if (b && b.__rbBytes !== px.byteLength) { P.deleted++; gl.deleteBuffer(b); b = null; }   // another size: three's bufferData is the array's
+        if (b) { P.reused++; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); }
+        else { P.made++; b = gl.createBuffer(); b.__rbBytes = px.byteLength; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, px.byteLength, gl.STREAM_READ); }
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, 0);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        const cur = renderer.getRenderTarget(), cp = cur ? renderer.properties.get(cur) : null;
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, cp ? cp.__webglFramebuffer : null);
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), gen = P.gen;
+        gl.flush();
+        return new Promise((res, rej) => {
+          const probe = () => {
+            const r = gl.clientWaitSync(sync, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+            if (r === gl.WAIT_FAILED) { P.failed++; P.deleted++; gl.deleteSync(sync); gl.deleteBuffer(b); rej(); return; }
+            if (r === gl.TIMEOUT_EXPIRED) { setTimeout(probe, 4); return; }
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+            gl.deleteSync(sync);
+            if (P.gl === gl && P.gen === gen && P.free.length < P.keep) P.free.push(b); else { P.deleted++; gl.deleteBuffer(b); }
+            res(px);
+          };
+          setTimeout(probe, 4);
+        });
+      }
+      return { read, P, stats: () => ({ pool: on ? 'on' : 'off', made: P.made, reused: P.reused, kept: P.free.length }) };
+    }   // end makeReadPool
+    const RBP = renderer.__rbPool || (renderer.__rbPool = makeReadPool(renderer, RB_POOL, THREE));
+    if (typeof window !== 'undefined') window.FLYDIY_IMPA = Object.assign(window.FLYDIY_IMPA || {}, { rbStats: RBP.stats });
     const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
       if (!sheetRedOk(N)) {
@@ -4791,7 +4939,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.render(SHEET_Q.sc, SHEET_Q.cam);
       renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
       const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+      return Promise.resolve(RBP.read(SHEET_RT, R, R, px)).then(() => sheetRedStat(px, R, N));
     }
     function sheetRedStat(px, R, N) {
       let n = 0, sum = 0;
@@ -8040,7 +8188,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (world.buildReads) world.buildReads(1);
         try { return edgeD.warm(w.ti, w.tj, until); } finally { if (world.buildReads) world.buildReads(-1); }
       };
+      // FILL-COST (Perf Lead 24 Dec, the HP load: TREE-FLAT made the same woods cost ~5.7x the walk and 5x the build in node -
+      // walk 290 -> 1 642 ms, build 15 -> 73 ms for 92 builds / 171 479 trees): a walk SEGMENT is one walk() call, and each call
+      // took the biomes' knobs snapshot again (28c BIO.hold: 'the walk's top cost') - 5 segments a row where a row was one call.
+      // The step holds ONE snapshot for all its walk units, taken at its first walk unit and dropped when the step ends (the
+      // editor's live knobs still reach the next step, as they reached the next row). ?fillhold=0 the per-call snapshot again
+      const FILL_HOLD = !(typeof location !== 'undefined' && /[?&]fillhold=0(?:&|$)/.test(location.search || ''));
+      const BIO_STEP = { on: false };
       const fillStep = (eye, budgetMs, cg) => {
+        try { return fillStepRun(eye, budgetMs, cg); } finally { if (BIO_STEP.on) { BIO_STEP.on = false; BIO.hold(false); } }
+      };
+      const fillStepRun = (eye, budgetMs, cg) => {
         cg = cg || eye;
         const t0 = performance.now(), end = t0 + budgetMs;
         const maint = !(tick++ % 12) || (!cur && queue.length);
@@ -8065,6 +8223,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (cur.warm) { if (edgeWarm(cur.warm, -Infinity)) cur.warm = null; }   // the cold edge tile a point met: ONE row of its cells a unit
             else {
               const gx1 = HOSTB && !SHAPE.real ? NG : Math.min(NG, cur.gx + FILL.walkSeg), ED = edgeD && edgeD.warm ? edgeD : null;   // (cones refused: the row in one call, counted once)
+              if (FILL_HOLD && !BIO_STEP.on && BIO && BIO.hold && !BIO.held) { BIO.hold(true); BIO_STEP.on = true; }   // FILL-COST: one knobs snapshot a step
               WSEG = { gx0: cur.gx, gx1, st: cur }; if (ED) ED.hold = EDGE_HOLD;
               try { walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, cur.gz + 1, cur.part); cur.gx = gx1; if (gx1 >= NG) { cur.gz++; cur.gx = 0; } }
               catch (e) { if (e !== EDGE_HOLD) throw e; cur.warm = { ti: e.ti, tj: e.tj }; }   // cur.gx: the point that met it (walkRows)
@@ -9086,6 +9245,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // house worker's results are kept as every rebake's sources, ~212 MB on gamer: what is never built is never held
   const PREM_BOOT = BUD && BUD.townBoot > 0 ? BUD.townBoot : 4000;
   const premRenderer = () => renderer, premCamera = () => camera;   // the far town's bake links its programs off the frame (G593)
+  // TOWN-FOLD 1 (HLOD-RT): ...keyed for the target the world draws into (app.js's aa, as worldCompile's compilePass), not the
+  // canvas bound between frames; undefined (no resolve, or ?hlodrt=0) leaves the bound target, as before
+  const HLOD_RT = !(typeof location !== 'undefined' && /[?&]hlodrt=0(?:&|$)/.test(location.search || ''));
+  const premTarget = () => { const A = HLOD_RT && typeof window !== 'undefined' ? window.FLYDIY_AA : null; return A && typeof A.target === 'function' ? A.target() : undefined; };
   if (world.premises && world.premises.rec && window.RENDER_PREMISES) {
     try {
       // the patch wears the ring it lies in, chunk by chunk (patchGrounds, G527): the inner ring's material (its
@@ -9112,7 +9275,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // camera, which is where the player actually is (the CG is the aeroplane)
         eye: () => camera.position,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)),   // a metre at a metre, in pixels (the houses' detail cull)
-        renderer: premRenderer, camera: premCamera,
+        renderer: premRenderer, camera: premCamera, target: premTarget,
         // G2063 (TOWN-GEO): with the town on, its patch and roads wait (render_premises GEO) until the eye nears it - geoTick
         defer: townGeoDefer(), geoReach: geoQ('reach'),
         tierU: TIER_U.patch,   // G2115: the patch under the contact tier sinks by it
@@ -10383,7 +10546,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     premisesStart() { if (premisesR || !world.premises || !window.RENDER_PREMISES) return premisesR;
       premisesR = window.RENDER_PREMISES.make(THREE, scene, world, world.premises.rec || null, { game: true, pool: premisesTreePool, editing: () => !!(window.PREMISES_HOST_OPEN), shedDims: () => shedDims,
         ...patchGrounds(),
-        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, tierU: TIER_U.patch,
+        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, target: premTarget, tierU: TIER_U.patch,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)) });
       return premisesR; },
            setShedDims: d => setShedDims(d),
