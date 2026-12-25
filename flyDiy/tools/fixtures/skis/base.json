@@ -4,49 +4,49 @@
  "base": "6a8d705c",
  "builds": {
   "builds/cub_2026-09-20_corrected.json": {
-   "def": "229dd079f18c",
+   "def": "9b4e6f9ae124",
    "sh": "92c4c3242a44",
    "sim": "4ca749961afd",
    "nodes": 97,
    "ski": false
   },
   "builds/jodel_2026-09-20_corrected.json": {
-   "def": "3f26a87af3e7",
+   "def": "ae2a9653fa8f",
    "sh": "c9f7b25e9ea7",
    "sim": "d2c30578b0e1",
    "nodes": 115,
    "ski": false
   },
   "tools/fixtures/test_copies/cessnaMetal (1).json": {
-   "def": "d2a8825d0915",
+   "def": "f85bae2422f1",
    "sh": "c33d8615ccd9",
    "sim": "b3eee10f3a7a",
    "nodes": 107,
    "ski": false
   },
   "bugReports/cessnaFloatsWOrks.json": {
-   "def": "794c035fa013",
+   "def": "1231ff1689fe",
    "sh": "244a6e8a1bfb",
    "sim": "7ce539e0067b",
    "nodes": 134,
    "ski": false
   },
   "tools/fixtures/build_v7_ultralight_2026-09-05.json": {
-   "def": "2c9a9cf687e9",
+   "def": "2c3738deac86",
    "sh": "388c961209c3",
    "sim": "d3aee65b3f44",
    "nodes": 123,
    "ski": false
   },
   "tools/fixtures/test_copies/superpetrel_V4_1.json": {
-   "def": "ca02248bb6d2",
+   "def": "b4cfb007c969",
    "sh": "92c375c98868",
    "sim": "c23f52c66f3b",
    "nodes": 184,
    "ski": false
   },
   "builds/candidates/carbon_cub_ss.json": {
-   "def": "9d9d6af171c1",
+   "def": "2d7f501008ab",
    "sh": "924834f2cdda",
    "sim": "fb7e5546378d",
    "nodes": 95,
