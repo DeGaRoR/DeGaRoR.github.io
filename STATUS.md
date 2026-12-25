@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T18:55:13Z)
+# WORKER-3 status (2026-12-25T18:58:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2419,6 +2419,7 @@ Line 4 (PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN) running.
   DMGSKIN (cub only; Jodel and the rest measured): 'FAIL  the child ran: .../tools/_dmg_skin_check.js:280' = 'TypeError: Cannot read properties of null (reading 'removed')' at 'S.removedG += r.RG.removed' (a record with RG null: a throw in the check on the cub, the gate's own FAIL line).
   FLOATSCLASSIC-WATER: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (= Planes' dc3edo red: dc3edo-trace-1 put it at the cabin merge 6f3555491, on Brutus-3's tip too).
 Line 5 (TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM) running; then HONESTY.
+[18:58Z] * World: citycook-1 CANCELLED as asked: it had NOT started (it was waiting for A0 REDS' reds-full4b-4); its waiting script stopped; nothing pushed (claude/ci-results-citycook-1 does not exist).
 
 ## Running now
 none
