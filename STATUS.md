@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T09:31:11Z
+2026-12-25T09:31:46Z
 RUNNING: fmcut-1 since 09:31Z (* World airfields)
-QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 next: fmcut-1 (* World airfields, A0 batch 2: c360bd27e; moved from helper 19 when deform-trim was cancelled; QUEUED line b2061f164; chained after ws635-air-1) / 3 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: fmcut-1 RUNNING since 09:31Z (* World airfields, A0 batch 2: c360bd27e) / 2 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 01:01Z slaunch-1 AMENDED by * Pilot: final P = 9bbfddf65; not started; helper 20 told
 - deform-sizedgates DONE (helper 19, 82cbb8143, headline checked): F 402/53/6 vs M 422/38/2 (with solo reruns F 403/56/2, M 424/38/0), F-only reds 25; SIZING prints 'SIZING PASS 21' but no 'GATE SIZING:' line = NO VERDICT (run_gates table FAIL); UISMOKE-PHONEFLY prints 'GATE UISMOKE: FAIL' = NO VERDICT; F's merge base a813c6357 older than M 9bc7a13a5. 01:04Z: deform-sz2core M moved to helper 19 (live container); pending helper 27 archived
 - deform-sz2core M CLAIMED by helper 19 (f0f5d15919, checked)
 - b3trio-1 REF C DONE (helper 20, 61ba0186f, checked): 670f59780 5/5/0 of 10; FAIL SKISARDENT (2), ALTIPORT (3 shards), UNIFY x4, DESTTO (1 of 3), ROUTE (2 of 3); B started 01:33Z
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-sz2core F (helper 9): 2nd machine reboot 09:16Z cut rerun_F_rest at 223/373 with 0 GATE lines (pushed d078a3efa); now the 347 gates in 14 batches of 25, each pushed as it ends (approved)
 - 09:23Z deform-trim CANCELLED by * Deform (A0's call: it moves to WORKER-5) before it started; nothing more pushed (its branch keeps my QUEUED note 500a3610d). fmcut-1 moved from helper 19 to WORKER-4 (chained after ws635-air-1)
 - 09:30Z ws632-3: World stopped towngeo (superseded by ws632-4 on WORKER-5); helper 26 told to stop it, keep its logs, run the 10 gates
+- ws635-air-1 FAILED (WORKER-4): 6/3 of 9; RAIN 6c NEW (base PASS), ROUNDTRIP NEW 'roll-out 1 after the boot runs NO step and links nothing (ran weather roads, links 0)' x2 (base PASS), PROGRAMS row 3 same on base; FRAMECOST PASS
