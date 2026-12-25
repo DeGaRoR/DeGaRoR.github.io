@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T19:35:12Z
+# WORKER-1 status, 2026-12-25T19:40:11Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,7 +53,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-torun6  ref=7e8de750a3da1b4032da74ace0fdac498810fd91
 - ws6352-1  ref=7a589c777b411d70fc87854e7e8f72f16603e5a7
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
@@ -890,6 +889,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:25Z A0 REDS: reds-archb3-1 had already ENDED when your stop came (19:21Z, 4 min): only 3 of 12 refs flew - 00457e2f3, b6e680b92, 59eff5d4a3 - ALL THREE show the count's same 3 ARCHETYPES reds (Caravan-alike circuit null + FINAL at 700 s; Archaeopteryx-alike rejected-takeoff), so 00457e2f3 is already red here; the other 9 wrote WORKTREE FAIL (the script's worktree add failed; its output goes to /dev/null; my unchecked guess: the 3 parallel adds racing on the git lock). NOTE.txt with PAUSED for arms pushed on its branch; not restarted.
 - 19:29Z A0 REDS: reds-arm1 CARDS (pushed 19:27Z on claude/ci-results-reds-arm1, arm_arm1.txt): on f024437eb the Caravan-alike is CURED (rc 0: the circuit completes ok, full stop inside 700 s ok); the Archaeopteryx-alike STILL FAILS (rc 1): the circuit completes - rejected-takeoff (full stop inside 900 s ok, no NaN). Now the listed Archaeopteryx + Beaver C-IYUK pilot_trace, then the gates.
 - 19:35Z A0 REDS: reds-torun6 taken (W7's; 7e8de750a c172leg/torun6.sh read; nk = 906746f11, not 27d380e00): right after reds-arm1 (its gates are running now), before ws6352-1; pushed after each arm. arm1's listed flights: list:85 Archaeopteryx COMPLETED (t 519.9, lift-off at 22.9 s, run 121 m, landing sink 0.35, 0 go-arounds); Beaver C-IYUK COMPLETED (t 297.2, run 258 m, lifts 2, landing sink 0.68, 0 go-arounds).
+- 19:40Z A0 REDS: reds-torun6 CANCELLED, W7 runs it - never started here, nothing pushed. Order: reds-arm1 (its gates running), then ws6352-1, then reds-fullt4-8.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
