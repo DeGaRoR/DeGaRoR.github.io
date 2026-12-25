@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-25 00:33Z
+# WORKER-2 status, 2026-12-25 00:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
-- **reds-fullb2-5b**, started 23:57Z: reds-fullb2-5b: line 8/11 done 00:19:30; so far: 36 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8] of 11; not run yet: DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude
+- **reds-fullb2-5b**, started 00:41Z: reds-fullb2-5b: line 9/11 done 00:41:08; so far: 36 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 11; not run yet: CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, s
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1059,6 +1059,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:58 reds-fullb2-5b 6 of 11 lines (7ec75f951): 34 PASS / 5 FAIL / 0 NO VERDICT. New on line 6: DESTTO FAIL (1 of 3 shards: 'store:cub outside: took off (30 m up), no crash - t 300 s'), ARCHETYPES FAIL (3: Caravan-alike circuit null and no full stop inside 700 s, Archaeopteryx-alike rejected-takeoff), TUTORFLY PASS. (My summary had cut a sharded gate's section at its first shard's verdict and missed those rows; fixed, the next push carries them.) Third task started 23:58 for lines 7+ (WS087, SKISEL alone, DERIVED 4 planes, then 4 + SOFTGPU)
 - 00:29 labw-gates-5 PART (HELPER-D, 8ce06fa19): branch 5f7bbe4da3 6 PASS / 4 FAIL (BOOTLIFT, INSTANT, UISMOKE: 'boot step aircraft: ReferenceError: performance is not defined', INSTANTREL alone), no NO VERDICT, no SKIPPED-BROWSER; base cbb9f096ae started 00:29
 - 00:33 check: reds-fullb2-5b 8 of 11 lines (4d58228b0): 36 PASS / 5 FAIL / 0 NO VERDICT (WS087, SKISEL PASS); line 9 DERIVED (4 aeroplanes) on its last aeroplane; then CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP and SOFTGPU. No OOM kill
+- 00:41 reds-fullb2-5b 9 of 11 lines (11f725346): DERIVED 3 of 4 PASS (list:54, 23, 105); list:58 PC-6 on Wiplines FAIL: 'settled: NOT the same after 6 builds', the stand 868 objects DIFFER 14 (noise 19, spec noise; differences in the 5th decimal of mesh positions), 489 s, 5.7 GB peak (no OOM). Running so far: 36 PASS / 5 FAIL / 0 NO VERDICT + DERIVED 3/1. Fourth task for lines 10-11 started 00:41
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
