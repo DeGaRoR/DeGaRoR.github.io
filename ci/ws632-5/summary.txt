@@ -1,0 +1,17 @@
+RUNNING since 2026-12-25T13:42:40Z (building both sides)
+JOB ws632-5 (* World, A0's priority; amended: split over two machines) on WORKER-5: A 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01 (HEAD 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed)
+
+== PART 1 here: --par 2 --sides A,B,NA (part1.log, exit ?)
+  not run here (yet)
+
+part 2: not here yet
+
+== VERDICT: no merge yet (part 2 not available here); * World merges
+
+== gates (--jobs=2; a gate killed or without a GATE line: once more alone --jobs=1)
+gate           | A world/ws632 2c4f7ab4f                       | B claude/a0-brutus-2 00457e2f3
+PATCHWORKER    | not run yet                                   | not run yet
+PREMISES       | not run yet                                   | not run yet
+COMMITHYGIENE  | not run yet                                   | not run yet
+
+== FAIL rows, word for word, per side
