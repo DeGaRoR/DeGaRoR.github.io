@@ -1,14 +1,15 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T11:45:31Z (UTC)
+- updated: 2026-12-25T12:10:42Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
-- last progress: 2026-12-25T11:45:31Z regroup-oo-b: batch 2 starts
+- running: regroup-oo-b (step 2 of 4: DERIVED; resumed after the restart)
+- last progress: 2026-12-25T12:10:42Z reds-tour3-b dropped; deform reruns held for tonight's Brutus-3 count
 
 ## Queue (in order)
-RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> reds-tour3-b (* A0 REDS, A0's ruling; trial-3 51b0cbf4a + Brutus-3's tour files, TOUR shards 2/4, 3/4, 3600 s each; out claude/ci-results-reds-tour3-b) -> deform-camel (* Deform, A0's order; 36311b376, ~25 min; out claude/ci-results-deform-camel) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> deform-camel (* Deform, A0's order; 36311b376, ~25 min; out claude/ci-results-deform-camel) -> HELD (start only if they end before ~15:30Z; Brutus-3's full count from ~17:30 A0 REDS' time): dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
+TONIGHT (A0's split, via * A0 REDS): from ~17:30 (their time) 3 halves of Brutus-3's full count. Nothing long starts after ~15:30Z.
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
 - pl-aero3-ski WITHDRAWN at 04:31Z, not started here: * Perf Lead says ref 50391a233 is superseded and it runs elsewhere
@@ -152,3 +153,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DROPPED 25 Dec ~10:3xZ: engown-aft-5b (* Livery, the second half of a core battery on ab7583d64) was stopped by * Livery on A0's ruling before it started. Nothing ran and nothing was pushed for it. engown-aft-6 replaces it.
 - NOTE 25 Dec 11:1xZ regroup-oo-b (* Garage), step 1: (a) WORKER-6's command started shard 4/4 from the worktree top, not flyDiy/ (my fault: 'Cannot find module', S4-wrongdir.log). (b) Rerun from flyDiy/, --shard=4/4 is invalid anyway: tools/_shard.js:22 takes i = 0..N-1, so 3/4 is the last shard; it prints 'bad --shard --shard=4/4' (exit 2). (c) The second half of shards 0-3 is {2, 3} (the same answer counting from 0 or from 1), so shard 2/4 was run beside 3/4 in its place, with the runner held (SIGSTOP) until both ended. (d) Side by side, 3/4 was OOM-killed (exit 137) at ~6.7 GB, with 2/4 at ~6.3 GB (15 GB box, no swap). It runs once more ALONE after steps 2-4 (s3-alone/). OPEN QUESTION for * Garage: if 'the second half' meant other shards, name them with 0-based indices (0/4..3/4).
 - DROPPED 25 Dec: deform-bis (* Deform) cancelled by its sender before it started (A0 holds the bisect); CANCELLED line on claude/ci-results-deform-bis. reds-tourv5 (* A0 REDS) replaced by reds-tour3-b on A0's ruling before it started; nothing ran.
+- NOTE 25 Dec ~11:43Z: the container restarted (uptime 0, every process gone) inside a turn. regroup-oo-b lost step 2's progress (DERIVED, 3 of 21 jobs, no GATE line printed yet) and resumed from step 2 at 11:45Z in the same worktree and build. Step 1's logs were already pushed.
+- DROPPED 25 Dec ~12:1xZ: reds-tour3-b (* A0 REDS) before it started (WORKER-1 runs all 4 TOUR shards); DROPPED line on its branch. * A0 REDS: from ~17:30 (read as 16:30Z at the latest) WORKER-6 carries 3 halves of Brutus-3's full count, so nothing long starts after ~15:30Z. dsk-b-fix's lone reruns (~1.5 h) and A-fix2 (~1 h) are HELD and start only if they can end by then.
