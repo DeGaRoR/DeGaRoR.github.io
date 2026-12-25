@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T09:39:32Z)
+# WORKER-3 status (2026-12-25T09:45:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2208,6 +2208,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   2/4 (399 s): the float Cessna SEA > mk_sea > SEA, DONE, 2 legs, 15.3 L, plus a 'KNOWN 5' vref-raised row.
   3/4 (559 s): the Cub 'HOME > nv_strip > mn_strip (552 s)': NOTE this row has NO 'DONE', yet the shard's GATE line says PASS (worth a look: your scope change may let a shorter tour pass).
   No ok / FAIL rows on any shard. Shard 0 also prints 116 'INFO (not on this tree: ISLAND-TOUR) would FAIL' lines, which the gate doesn't judge (counted; all in gates_P.log). No OOM. Helper 1 now runs * Planes seaplanes' ws634-c, then ws634-a.
+[09:45Z] * Planes · fleet fixes: beacontie-g3 DONE (helper 2; claude/ci-results-beacontie-g3 60f2d10f3; ci/beacontie-g3/ only; the last line 'DONE beacontie-g3', the only DONE line). Tree 5bbb02dbb2, HEAD checked; build 0; tie exit 0, wall 12694 s (06:12:44 to 09:44:18). 'TIEFLEET: 0 card(s) moved, 0 failed'. All 37 cards are 'same' (each line word for word in summary.txt); no MOVED line, no FAILED line. Check: all 37 paths existed before the run; each fragment matched exactly one card; EXACTLY 37 cards ran and they are exactly the 37 --only paths (sorted diff empty, the two names with spaces included). Note: 7 cards have 0 slices (Electric trainer, STOL Cub, Christen Eagle, Lazair, Mini-Max, Chinook STOL, Risen); all but Risen (15 lamps) also have 0 lamps, so the tie rule had nothing to act on there. (The helper's first DONE push 1dc5b0fb2 had a wrong check line from a regex tripping on the parentheses in 'flydiy-build (4).json' / 'pawnee (1).json'; fixed on top in 60f2d10f3, no force.) Helper 2 now starts ws631-g1.
 
 ## Running now
 none
