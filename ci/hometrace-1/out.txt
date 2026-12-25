@@ -1,0 +1,146 @@
+# hometrace-1 (* World · rocks & ground) on WORKER-7, 2026-12-25T21:11:31Z, nproc 4
+# OLD HEAD 3ac6200cf1e330039506eb6e56383a490d23a19c (want 3ac6200cf1e330039506eb6e56383a490d23a19c); its committed built files as they are, no build; tool copied from d497240fa869e5b2c6d6e5ca6323257be4fe3ce6
+== OLD: node flyDiy/tools/home_budget_trace.js --json old.json
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 307 pavement meshes, 3203 patch chunks
+json: /tmp/claude-0/s/037449165271/scratchpad/ht/tmp/old.json
+HOME stand: the pavement within 3 km 3157300 triangles
+  strip:w2                    1298538
+  strip:xw_rough              764192
+  road:r2                     139740
+  road:r12                    103136
+  road:r11                    73568
+  road:r4                     61920
+  road:r15                    53680
+  strip:HOME                  52948
+  road:r39                    51120
+  road:r16                    41536
+  pave:m_pad                  32912
+  road:r17                    32208
+  pave:m_turn_ne              27608
+  pave:m_turn_nw              26910
+  pave:m_turn_se              18630
+  road:r20                    15224
+  road:r14                    11880
+  road:r13                    10032
+  pave:xw_a_crumble6~d        4368
+  pave:xw_a_crumble7~d        4368
+  pave:xw_a_crumble8~d        4368
+  pave:xw_a_crumble13~d       4368
+  pave:xw_a_crumble3~d        4284
+  pave:xw_a_crumble5~d        4284
+  pave:xw_a_crumble9~d        4284
+HOME taxi: the pavement within 3 km 3401698 triangles
+  strip:w2                    1298538
+  strip:xw_rough              764192
+  strip:w3                    237402
+  road:r2                     139740
+  road:r12                    103136
+  road:r11                    73568
+  road:r4                     61920
+  road:r15                    53680
+  strip:HOME                  52948
+  road:r39                    51120
+  road:r16                    41536
+  pave:m_pad                  32912
+  road:r17                    32208
+  pave:m_turn_ne              27608
+  pave:m_turn_nw              26910
+  pave:m_turn_se              18630
+  road:r20                    15224
+  road:r14                    11880
+  road:r13                    10032
+  pave:xw_a_crumble6~d        4368
+  pave:xw_a_crumble7~d        4368
+  pave:xw_a_crumble8~d        4368
+  pave:xw_a_crumble13~d       4368
+  pave:xw_a_crumble3~d        4284
+  pave:xw_a_crumble5~d        4284
+# rc=0 2026-12-25T21:12:00Z
+# NEW HEAD d497240fa869e5b2c6d6e5ca6323257be4fe3ce6 (want d497240fa869e5b2c6d6e5ca6323257be4fe3ce6)
+# NEW build rc=0 (never pushed), HEAD after build d497240fa869e5b2c6d6e5ca6323257be4fe3ce6
+== NEW: node flyDiy/tools/home_budget_trace.js --diff old.json --top 40 --json new.json
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 232 pavement meshes, 4991 patch chunks
+json: /tmp/claude-0/s/037449165271/scratchpad/ht/tmp/new.json
+HOME stand: the pavement within 3 km 3127970 triangles (was 3157300: -29330)
+  strip:w2                    +208744 (now 1507282)
+  strip:xw_rough              +46880 (now 811072)
+  road:r13                    +18392 (now 28424)
+  road:r18                    +18128 (now 19448)
+  road:r16                    +17952 (now 59488)
+  pave:m_pad                  -13206 (now 19706)
+  road:r39                    +6912 (now 58032)
+  pave:xw_a_crumble6~d        -4368 (now 0)
+  pave:xw_a_crumble7~d        -4368 (now 0)
+  pave:xw_a_crumble8~d        -4368 (now 0)
+  pave:xw_a_crumble13~d       -4368 (now 0)
+  pave:xw_a_crumble3~d        -4284 (now 0)
+  pave:xw_a_crumble5~d        -4284 (now 0)
+  pave:xw_a_crumble9~d        -4284 (now 0)
+  pave:xw_a_crumble10~d       -4284 (now 0)
+  pave:xw_a_crumble11~d       -4284 (now 0)
+  pave:xw_a_crumble12~d       -4284 (now 0)
+  pave:xw_a_crumble14~d       -4284 (now 0)
+  pave:xw_a_crumble15~d       -4284 (now 0)
+  pave:xw_a_crumble18~d       -4284 (now 0)
+  pave:xw_a_crumble22~d       -4284 (now 0)
+  pave:xw_a_crumble44~d       -4284 (now 0)
+  pave:xw_a_crumble2~d        -4200 (now 0)
+  pave:xw_a_crumble4~d        -4200 (now 0)
+  pave:xw_a_crumble16~d       -4200 (now 0)
+  pave:xw_a_crumble17~d       -4200 (now 0)
+  pave:xw_a_crumble19~d       -4200 (now 0)
+  pave:xw_a_crumble25~d       -4200 (now 0)
+  pave:xw_a_crumble26~d       -4200 (now 0)
+  pave:xw_a_crumble33~d       -4200 (now 0)
+  pave:xw_a_crumble34~d       -4200 (now 0)
+  pave:xw_a_crumble36~d       -4200 (now 0)
+  pave:xw_a_crumble37~d       -4200 (now 0)
+  pave:xw_a_crumble39~d       -4200 (now 0)
+  pave:xw_a_crumble40~d       -4200 (now 0)
+  pave:xw_a_crumble23~d       -4182 (now 0)
+  pave:xw_a_crumble30~d       -4182 (now 0)
+  pave:xw_a_crumble38~d       -4182 (now 0)
+  pave:xw_a_crumble43~d       -4182 (now 0)
+  pave:xw_a_crumble20~d       -4116 (now 0)
+HOME taxi: the pavement within 3 km 3372414 triangles (was 3401698: -29284)
+  strip:w2                    +208744 (now 1507282)
+  strip:xw_rough              +46880 (now 811072)
+  road:r13                    +18392 (now 28424)
+  road:r18                    +18128 (now 19448)
+  road:r16                    +17952 (now 59488)
+  pave:m_pad                  -13206 (now 19706)
+  road:r39                    +6912 (now 58032)
+  pave:xw_a_crumble6~d        -4368 (now 0)
+  pave:xw_a_crumble7~d        -4368 (now 0)
+  pave:xw_a_crumble8~d        -4368 (now 0)
+  pave:xw_a_crumble13~d       -4368 (now 0)
+  pave:xw_a_crumble3~d        -4284 (now 0)
+  pave:xw_a_crumble5~d        -4284 (now 0)
+  pave:xw_a_crumble9~d        -4284 (now 0)
+  pave:xw_a_crumble10~d       -4284 (now 0)
+  pave:xw_a_crumble11~d       -4284 (now 0)
+  pave:xw_a_crumble12~d       -4284 (now 0)
+  pave:xw_a_crumble14~d       -4284 (now 0)
+  pave:xw_a_crumble15~d       -4284 (now 0)
+  pave:xw_a_crumble18~d       -4284 (now 0)
+  pave:xw_a_crumble22~d       -4284 (now 0)
+  pave:xw_a_crumble44~d       -4284 (now 0)
+  pave:xw_a_crumble2~d        -4200 (now 0)
+  pave:xw_a_crumble4~d        -4200 (now 0)
+  pave:xw_a_crumble16~d       -4200 (now 0)
+  pave:xw_a_crumble17~d       -4200 (now 0)
+  pave:xw_a_crumble19~d       -4200 (now 0)
+  pave:xw_a_crumble25~d       -4200 (now 0)
+  pave:xw_a_crumble26~d       -4200 (now 0)
+  pave:xw_a_crumble33~d       -4200 (now 0)
+  pave:xw_a_crumble34~d       -4200 (now 0)
+  pave:xw_a_crumble36~d       -4200 (now 0)
+  pave:xw_a_crumble37~d       -4200 (now 0)
+  pave:xw_a_crumble39~d       -4200 (now 0)
+  pave:xw_a_crumble40~d       -4200 (now 0)
+  pave:xw_a_crumble23~d       -4182 (now 0)
+  pave:xw_a_crumble30~d       -4182 (now 0)
+  pave:xw_a_crumble38~d       -4182 (now 0)
+  pave:xw_a_crumble43~d       -4182 (now 0)
+  pave:xw_a_crumble20~d       -4116 (now 0)
+# rc=0 2026-12-25T21:13:23Z
