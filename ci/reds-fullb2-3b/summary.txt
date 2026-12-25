@@ -1,4 +1,4 @@
-RUNNING: 12 of 13 lines done; so far PASS 38 / FAIL 3 / NO VERDICT 0
+RUNNING: 13 of 13 lines done; so far PASS 52 / FAIL 3 / NO VERDICT 0
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -48,7 +48,21 @@ PROFILE | line 8 | GATE PROFILE: PASS
 DMGCRASHUI | line 9 | GATE DMGCRASHUI: PASS
 WALKSKIP | line 10 | GATE WALKSKIP: PASS
 OPENORDER | line 11 | GATE OPENORDER: PASS
-DERIVED list:41 | line 12 | exit 0 | GATE DERIVED: PASS
-DERIVED list:21 | line 12 | exit 0 | GATE DERIVED: PASS
-DERIVED list:103 | line 12 | exit 0 | GATE DERIVED: PASS
-DERIVED list:125 | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:41 (Super Petrel LS) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:21 (pusherLight) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:103 (Christen Eagle) | line 12 | exit 0 | GATE DERIVED: PASS
+DERIVED list:125 (The Bee) | line 12 | exit 0 | GATE DERIVED: PASS
+RAYINDEX | line 13 | GATE RAYINDEX: PASS
+STRUTOPT | line 13 | GATE STRUTOPT: PASS
+PLAYER | line 13 | GATE PLAYER: PASS
+ENERGY | line 13 | GATE ENERGY: PASS
+UISMOKE-PHONE | line 13 | GATE UISMOKE-PHONE: PASS
+GRASSSIDES | line 13 | GATE GRASSSIDES: PASS
+ASSETS | line 13 | GATE ASSETS: PASS
+ENGMESH | line 13 | GATE ENGMESH: PASS
+CREWSEATS | line 13 | GATE CREWSEATS: PASS
+SUBSTEP | line 13 | GATE SUBSTEP: PASS
+ROCKS | line 13 | GATE ROCKS: PASS
+DRAGROWS | line 13 | GATE DRAGROWS: PASS
+IMPHOLD | line 13 | GATE IMPHOLD: PASS
+DMGPOD | line 13 | GATE DMGPOD: PASS
