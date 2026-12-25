@@ -1,1 +1,1 @@
-RUNNING reds-full4b-1 (WORKER-10, queued 16:12:25Z): starts the moment fullt4-1's line 07 (SOAR,CONTACT,ENGUNITS,PLAN, since 16:04Z) ends, as A0 REDS said; worktree c7f0187a2 ready; TOUR first. SKIPPED-BROWSER: FLIGHTSCRIPT (classify2 on the tree).
+RUNNING reds-full4b-1 (WORKER-10, re-queued 16:21:07Z): A0's order now puts Brutus-3's lists 2a and 6t first; this list starts right after them (TOUR first). SKIPPED-BROWSER: FLIGHTSCRIPT.
