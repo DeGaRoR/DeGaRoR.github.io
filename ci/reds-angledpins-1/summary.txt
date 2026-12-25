@@ -1,4 +1,4 @@
-RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at WORKER-6: 5 of 5 refs done
+REDS ANGLEDPINS DONE (2026-12-25T19:16:17Z, WORKER-6): 5 of 5 refs, the pins of each below (build and --pins exit codes beside them; full logs build-N-*.log, pins-N-*.log)
 
 == ref 1 of 5: b9438a38449c3167ee4fe3ccd3031996d4a2720a (HEAD after checkout; asked b9438a38449c3167ee4fe3ccd3031996d4a2720a)
    build exit 0; --pins exit 0; its output, whole:

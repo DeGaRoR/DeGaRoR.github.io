@@ -5,3 +5,4 @@ nproc 4
 node v22.24.0
 per ref, from the worktree: git checkout -f <sha> && git clean -fdq; cd flyDiy && node tools/build.js (never committed) && node tools/_angledleg_check.js --pins .
 refs: b9438a38449c3167ee4fe3ccd3031996d4a2720a 51c5dc15480f3197d6ef0e4f009c8ad6b0e17f91 cee9148a322d33eb6c9886e945ec11a6d7584150 e445286453fcb5d3cd34ee089a8ef2c701618eb0 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+end 2026-12-25T19:16:17Z
