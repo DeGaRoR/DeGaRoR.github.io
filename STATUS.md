@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T06:20:12Z
-RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
+2026-12-25T06:23:52Z
+RUNNING: ws632-1 since 06:23Z (* World, A0 WS-632 batch 2, own container)
 QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: ws632-1 (* World, A0 WS-632 batch 2, OWN container: A world/ws632 a4e323487 vs B a0-brutus-2 0fbbae8d2, each built; 14 gates --jobs=2 + HOUSEWORKER --jobs=1; QUEUED line pushed) / 3 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
