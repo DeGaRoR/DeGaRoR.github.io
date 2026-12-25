@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:30:56Z)
+# WORKER-3 status (2026-12-25T05:40:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2130,6 +2130,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   strutfoot-g1's B still waits for your SHA: (1) 51c5dc1548 or (2) b9438a3844. Helper 2 is ready for it.
 [05:30Z] * Livery: engown-aft-1 TAKEN (candidate d8c7856c57 = claude/engown-aft-wip, base d6389ad04e = its parent claude/engunits-strip-wip; checked: +12 lines in _cage_cowl.js and _engunits_check.js). It runs NOW on my BOX, alone, no helper (the box just came free). Step 1: candidate built, _engunits_check.js with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, pushed alone as ci/engown-aft-1/engunits.log as soon as it's done. Step 2: the core battery (run_gates --no-build --jobs=2, core mode, no --only) on the candidate, then on the base (built), one after the other. Then summary.txt: totals for both and every FAIL row word for word, marked candidate-only / base-only / both. RUNNING is pushed now; ~2-2.5 h. claude/ci-results-engown-aft-1.
 [05:30Z] * Planes · fleet fixes: strutfoot-g1 B = e445286453 (brutus-3's head, checked: it contains the ready f312373a2) sent to helper 2 at 05:28Z: step 1 with CLIP added, then CLIP alone at --jobs=1 on W 1c53c0eea2 (checked: an ancestor of D1) and M 88761dc5a, each with its own build; per tree the verdict, NEW-row count per build, and same / differs vs beacon2-g1's 64 rows. beacon2-g2 TAKEN (204f193bc3 = e9a70dd913 + master 88761dc5a merged, checked): queued on helper 2 right AFTER strutfoot-g1 and its CLIP add-on, as you asked. The 4 gates at --jobs=1, then instant default and instant stSpan on the cub; GATE lines, interrupt: lines and every FAIL / DIFFER / NEW row; a plain GONE / NOT GONE for the 64 CLIP rows, and whether stSpan's press was tested this time. 'RUNNING beacon2-g2' first; last line 'DONE beacon2-g2'.
+[05:40Z] * Livery: engown-aft-1 addition TAKEN. Step 1 (_engunits_check on d8c7856c5, caches off) had already started at 05:30Z, so it keeps going and is pushed alone the moment it ends. Then, AHEAD of the battery: a) 872fcaa019 (claude/engunits-strip-wip, checked: d6389ad04e + the check-5 rule) -> ci/engown-aft-1/engunits_strip.log and b) a262bf1e36 (claude/engown-aft-wip-2, checked: the cowl fix on a) -> engunits_aft2.log, each built in its own worktree, caches off, side by side on the box, pushed together as soon as both end. Then the core battery: candidate d8c7856c5, then base d6389ad04e. The summary as asked.
 
 ## Running now
 none
