@@ -17,3 +17,4 @@ line 3 end 2026-12-25T08:44:03Z exit 1
 ALL LINES DONE 2026-12-25T08:44:05Z
 line 4 (retry) added 2026-12-25T08:45:20Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TOUR   # W8: the rules' one retry alone of line 3 (NO VERDICT: Cannot find module tools/run_gates_long.js); tools/run_gates.js carries line 2's 3 h timer
 line 4 start 2026-12-25T08:45:20Z
+note 2026-12-25T09:03:12Z: run_gates_long.js made, run_gates.js restored (REDS, fixed list 52a4b63fb)

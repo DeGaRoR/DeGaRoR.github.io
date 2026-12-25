@@ -1,5 +1,5 @@
 reds-ph2-a (WORKER-8): ref ff5a4dd65917dabe7637416c909072abcb68999a (claude/physics-trial-2, sources only: built by line 1, never committed), list fullph2/reds-ph2-a.txt @ 9d213fefc (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 3 of 4; updated 2026-12-25T08:45Z)
+STATUS: RUNNING (lines done: 3 of 4; updated 2026-12-25T09:03Z)
 SKIPPED-BROWSER: none (TOUR is node only).
 
 line 1: exit 0 | node tools/build.js   # physics-trial-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -8,7 +8,7 @@ line 3: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
 line 4: RUNNING | node tools/run_gates.js --no-build --jobs=1 --verbose --only=TOUR   # W8: the rules' one retry alone of line 3 (NO VERDICT: Cannot find module tools/run_gates_long.js); tools/run_gates.js carries line
 
 Per gate (its own GATE line; FAIL rows word for word under it):
-  TOUR: NO VERDICT (no GATE line)
+  line 3 (TOUR): RUNNER FAULT, not a gate verdict - Cannot find module tools/run_gates_long.js (the list's line 2 never made it; REDS fixed the list at 52a4b63fb). TOUR's run is line 4.
   TOUR: (pending)
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 1 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
