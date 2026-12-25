@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 03:54Z
+# WORKER-2 status, 2026-12-25 04:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **reds-fullph-5b**, started 03:54Z: reds-fullph-5b: line 6/11 done 03:54:39; so far: 33 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6] of 11; not run yet: WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b
+- **reds-fullph-5b**, started 03:54Z: reds-fullph-5b: line 7/11 done 03:59:30; so far: 34 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 11; not run yet: SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b5 (c
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1078,6 +1078,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:09 DONE labw-bootlift-1 (HELPER-D, ac1758edc): s1, s1 seedwarm=0 and s2 all exit 0 and end the same: end.state 'gone', ready false, fails ['hard timeout'], 11 steps, vS 8, looks 3, errors [], renders world 0 / shed 7 / other 1486. HELPER-D's queue is empty; HELPER-A's too
 - 03:15 check: reds-fullph-5b line 6 (DESTTO, ARCHETYPES, TUTORFLY) running since 02:57 (1 of 8 jobs done); 5 of 11 lines pushed. No OOM kill. labw-gates-6 after it, not before 05:00 (labw-gates-5's base logs are on its branch, a95e5005a)
 - 03:54 reds-fullph-5b 6 of 11 lines (c93b4ef3d): 33 PASS / 6 FAIL / 0 NO VERDICT; line 6 the same as brutus-2's word for word (DESTTO 1 shard 'store:cub outside: took off', ARCHETYPES 3: Caravan-alike x2, Archaeopteryx-alike rejected-takeoff; TUTORFLY PASS). Third task started 03:55 (WS087, SKISEL, DERIVED, last two lines)
+- 04:03 NEW planes-fltdrop-g1 (* Planes, A0's priority: blocks the Brutus-3 publish; P cde2cda99 vs B 6eb230f69, STOL/ENGCONFIG/FLOATKIT/COMMITHYGIENE --jobs=1 in fresh worktrees; step 2 on 4 merges only if STOL is red on P, with a read-only cub diff probe) goes in at the next break of reds-fullph-5b (its README allows a short a0 job between two lines; the current task ends ~04:40 after DERIVED), then reds-fullph-5b's last lines, then labw-gates-6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
