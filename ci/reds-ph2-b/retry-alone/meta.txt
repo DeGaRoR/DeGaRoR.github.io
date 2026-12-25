@@ -1,0 +1,5 @@
+job reds-ph2-b-retry from * A0 REDS, A0's GO (25 Dec ~08:5xZ): start now if idle, else right after the line you're on
+ref ff5a4dd65917dabe7637416c909072abcb68999a (ff5a4dd65 (physics-trial-2; SOURCES ONLY: the list's first line builds, testing only, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T09:45:42Z
+NOTE: The gates of reds-ph2-b killed for lack of memory or with no GATE line (SIZING), each run once more ALONE with --jobs=1, in a fresh worktree at the same ref, built the same way (the list own build and run_gates_long lines first). Both runs are reported.
