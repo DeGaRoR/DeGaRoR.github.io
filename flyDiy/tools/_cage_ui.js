@@ -1845,9 +1845,14 @@ function sliceFlush() { const S = SLICE; let k = 0; while (S && SLICE === S && !
 let SEED_CUT = false;
 const SEED_INFO = { armed: 0, sliced: '', done: false, waited: 0 };   // (GATE INSTANT's seed row reads it: CAGE_UI.seedCutInfo())
 function armSeedCut() { SEED_CUT = !sliceOff(); if (SEED_CUT) SEED_INFO.armed++; return SEED_CUT; }
-// LAB-WORKERS 5: warm = { wait: a promise, until: () => a performance.now() deadline } - the seed's assets (the pilot, the panel's
-// kit), which only the crew reads: while it is unsettled and before its deadline, the crew's slice and those it feeds wait, the
-// others run first; none left to run = a short wait (SEED_INFO.waited, ms)
+// LAB-WORKERS 5: warm = { wait: a promise, until: () => a performance.now() deadline, idle: ms } - the seed's assets (the pilot,
+// the panel's kit), which only the crew reads: while it is unsettled and before its deadline, the crew's slice and those it feeds
+// wait, the others run first; none left to run = a short wait (SEED_INFO.waited, ms)
+// LAB-WORKERS 6 (GATE BOOTLIFT red on -5): THOSE SHORT WAITS ARE IDLE TIME, capped IN ALL at warm.idle (1 s). A load that never
+// comes (the node rig runs no loader worker; a stalled fetch) waited out the whole deadline, 6 s with nothing to run - the boot's
+// watchdog counts its last resort from the boot's start, and the gate's slow-machine case (hard = 1.5 s from the world on) was
+// lifted by it. Past the cap the crew builds without them, and their landing rebuilds, as before LAB-WORKERS 3.
+// (The deadline is the page's performance clock, as boot.js's: never geNow, which a rig points at the wall)
 function seedCutRun(maxMs, warm) {
   const S = SLICE;
   if (!S || !S.seed || S.done) return Promise.resolve(false);
@@ -1855,14 +1860,16 @@ function seedCutRun(maxMs, warm) {
   let settled = !(warm && warm.wait && typeof warm.until === 'function');
   if (!settled) Promise.resolve(warm.wait).then(() => { settled = true; }, () => { settled = true; });
   const CH = window.CAGE_CHAIN, held = new Set(['crew'].concat((CH && CH.FEEDS && CH.FEEDS.crew) || []));
+  const pNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+  const idleMax = warm && warm.idle >= 0 ? warm.idle : 1000;
   return new Promise(res => {
     const step = () => {
       if (S.done || SLICE !== S) { SEED_INFO.done = true; res(true); return; }
       if (geNow() - t0 > (maxMs || 8000)) { sliceFlush(); SEED_INFO.done = true; res(true); return; }
-      if (!settled && performance.now() < warm.until() && S.left.length && held.has(S.left[0])) {
+      if (!settled && pNow() < warm.until() && S.left.length && held.has(S.left[0])) {
         const i = S.left.findIndex(n => !held.has(n));
-        if (i < 0) { SEED_INFO.waited += 50; setTimeout(step, 50); return; }
-        S.left.unshift(S.left.splice(i, 1)[0]);   // (a layer the crew does not feed, ahead of it)
+        if (i >= 0) S.left.unshift(S.left.splice(i, 1)[0]);   // (a layer the crew does not feed, ahead of it)
+        else if (SEED_INFO.waited < idleMax) { SEED_INFO.waited += 50; setTimeout(step, 50); return; }
       }
       sliceRun(S, true);
       setTimeout(step, 0);
