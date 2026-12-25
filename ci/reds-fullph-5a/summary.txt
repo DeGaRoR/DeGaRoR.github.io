@@ -1,4 +1,4 @@
-IN PROGRESS (6 of 14 lines done) - PASS 28 / FAIL 2 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref f1b796d932502ced5fb1470778828672a2f813b5, built by line 00 of the list, never committed)
+IN PROGRESS (7 of 14 lines done) - PASS 31 / FAIL 3 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref f1b796d932502ced5fb1470778828672a2f813b5, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -36,3 +36,9 @@ DESIGNCHECK      FAIL   | GATE DESIGNCHECK: FAIL
 TANKMOUNT        PASS
 GARAGETAPS       SKIPPED-BROWSER (spawns plane_shot.js: headless Chrome)
 COVERBOOT        PASS
+COVERBLOCKS      PASS
+ACCEPT           PASS
+DMGCERT          FAIL   | GATE DMGCERT: FAIL
+    FAIL  the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.02 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+    FAIL  the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 7.36 g (the right wing's root, a fitting, let go first) — the test to destruction, free"
+FLIGHTSCRIPT     PASS
