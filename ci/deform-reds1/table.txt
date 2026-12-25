@@ -1,0 +1,95 @@
+== 88761dc5ad brutus-1 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, c
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def d2a8825d0915 sheet c33d8615ccd9 steps b3eee10f3a7a sized false
+cessnaFloatsWOrks.json                   def 794c035fa013 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 2c9a9cf687e9 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ca02248bb6d2 sheet 92c375c98868 steps c23f52c66f3b sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== c992e4ef79 GLIDERS (WS-524): merge claude/a0-physics-1 (88761dc5ad = master after brutus-1) - gliders
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def d2a8825d0915 sheet c33d8615ccd9 steps b3eee10f3a7a sized false
+cessnaFloatsWOrks.json                   def 794c035fa013 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 2c9a9cf687e9 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ca02248bb6d2 sheet 92c375c98868 steps c23f52c66f3b sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 4d0145d131 GLIDERS (WS-524): merge claude/ready/deform-stabtie-1 (96e30dbcf, * Deform's WS-557 stab t
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def d2a8825d0915 sheet c33d8615ccd9 steps b3eee10f3a7a sized false
+cessnaFloatsWOrks.json                   def 794c035fa013 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 2c9a9cf687e9 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ca02248bb6d2 sheet 92c375c98868 steps c23f52c66f3b sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 9b2a3586f1 WS-524 SIZING onto PHYSICS + gliders-2: merge claude/deform-sizing-wip b24d2fa982 into cla
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet c33d8615ccd9 steps b3eee10f3a7a sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 3686555af0 WS-537 onto PHYSICS sizing: merge claude/deform-tipfloat-wip c6e91e1d6 (the Super Petrel's
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet c33d8615ccd9 steps b3eee10f3a7a sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== ba97f058c6 WS-516 onto PHYSICS sizing: merge claude/deform-noseleg-wip 24a4188cb (the nose leg damped
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== c6737b9030 WS-524 GEN_SIZE_V 3 (A0 25 Dec): the sizing stamp names the loads' own version - GEN_CERT_
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 9de0dae54c PHYSICS_V 11 -> 12 (A0 25 Dec: THE PHYSICS RELEASE says the physics moved), one commit of 
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 4e52e8036a SIZE-BG (A0 25 Dec, the user's standing rules: smooth first, compute on demand, no sized/u
+cub_2026-09-20_corrected.json            def 229dd079f18c sheet 92c4c3242a44 steps 4ca749961afd sized false
+jodel_2026-09-20_corrected.json          def 3f26a87af3e7 sheet c9f7b25e9ea7 steps d2c30578b0e1 sized false
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== 4117ae1b5b WS-524 THE PHYSICS MAPS: spec.sizing on the 21 cards, cut on the PHYSICS physics (PHYSICS_
+cub_2026-09-20_corrected.json            def ab6bdf6b21ce sheet 133666ac0a35 steps 2c0a390fcfa0 sized true
+jodel_2026-09-20_corrected.json          def 7e42202fe371 sheet 53be7f42dab7 steps 1c447ef60219 sized true
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+== f1b796d932 PHYSICS TRIAL 1 (test branch, no ready, never lands as is; A0 25 Dec): * Deform maps head 
+cub_2026-09-20_corrected.json            def ab6bdf6b21ce sheet 133666ac0a35 steps 2c0a390fcfa0 sized true
+jodel_2026-09-20_corrected.json          def 7e42202fe371 sheet 53be7f42dab7 steps 1c447ef60219 sized true
+cessnaMetal (1).json                     def 2ab1d4e3da6a sheet 25998ce54224 steps 51a7f8a44ccc sized false
+cessnaFloatsWOrks.json                   def ff2602b36d71 sheet 244a6e8a1bfb steps 7ce539e0067b sized false
+build_v7_ultralight_2026-09-05.json      def 8418154da5a4 sheet 388c961209c3 steps d3aee65b3f44 sized false
+superpetrel_V4_1.json                    def ef15cada6520 sheet d2057b9f35e9 steps 78d968a7aa23 sized false
+carbon_cub_ss.json                       def 9d9d6af171c1 sheet 924834f2cdda steps fb7e5546378d sized false
+_dmg_instruments_check.js rc 1
+_dmg_instruments_check.js UNSIZED rc 0
+_dmg_skin_check.js rc 1
+_dmg_skin_check.js UNSIZED rc 0
+_dmg_settle_check.js rc 1
+_dmg_settle_check.js UNSIZED rc 0
+va rc 0
