@@ -1,5 +1,5 @@
-reds-fullt4-3: line 8/15 done 16:19:43
-so far: 32 PASS / 3 FAIL / 3 NO VERDICT (+ 8 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 15; not run yet: CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, PHONELAND, BRAKEDRAW, DMGSCUFF, LIVERYSET, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, WS087
+reds-fullt4-3: line 9/15 done 16:20:45
+so far: 36 PASS / 3 FAIL / 3 NO VERDICT (+ 8 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 15; not run yet: SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, PHONELAND, BRAKEDRAW, DMGSCUFF, LIVERYSET, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
 ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
@@ -47,6 +47,10 @@ COCKPITCTL       PASS       (line 8) GATE COCKPITCTL: PASS
 GARAGEIDS        PASS       (line 8) GATE GARAGEIDS: PASS || GATE GARAGEIDS: PASS
 PANELRULES       PASS       (line 8) GATE PANELRULES: PASS
 ENGN             PASS       (line 8) GATE ENGN: PASS
+CARDCORPUS       PASS       (line 9) GATE CARDCORPUS: PASS
+DRIVETRAFFIC     PASS       (line 9) GATE DRIVETRAFFIC: PASS
+HANDBOOK         PASS       (line 9) GATE HANDBOOK: PASS
+TANKTAIL         PASS       (line 9) GATE TANKTAIL: PASS
 TOW              SKIPPED    (line 12) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
 HONESTY          SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
 PETRELTRIM       SKIPPED    (line 13) SKIPPED-VOID (4b): A0 via A0 REDS, the autopilot gates are void on trial-4 and rerun on 4b
