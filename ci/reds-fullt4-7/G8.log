@@ -1,0 +1,69 @@
+[run_gates] 0/3 jobs done · running LIGHTWING 30 s, GPSFACE 30 s
+[run_gates] 0/3 jobs done · running LIGHTWING 60 s, GPSFACE 60 s
+[run_gates] 0/3 jobs done · running LIGHTWING 90 s, GPSFACE 90 s
+[run_gates] 0/3 jobs done · running LIGHTWING 120 s, GPSFACE 120 s
+[run_gates] 0/3 jobs done · running LIGHTWING 150 s, GPSFACE 150 s
+[run_gates] 0/3 jobs done · running LIGHTWING 180 s, GPSFACE 180 s
+[run_gates] 0/3 jobs done · running LIGHTWING 210 s, GPSFACE 210 s
+[run_gates] 1/3 jobs done · running GPSFACE 240 s, BEAMSIMD 2 s
+[run_gates] 1/3 jobs done · running GPSFACE 270 s, BEAMSIMD 32 s
+[run_gates] 1/3 jobs done · running GPSFACE 300 s, BEAMSIMD 62 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 92 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 122 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 152 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 182 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 212 s
+[run_gates] 2/3 jobs done · running BEAMSIMD 242 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 10fccd2d0fde9864, flat 10fccd2d0fde9864, plain 10fccd2d0fde9864
+  ok   Cub, crash (404 members): two at a time 88908febeb9bfe0d, flat 88908febeb9bfe0d, plain 88908febeb9bfe0d
+  ok   Cub: the crash broke parts (23)
+  ok   Cessna 172, take-off (495 members): two at a time 449bbbd5940ac6b6, flat 449bbbd5940ac6b6, plain 449bbbd5940ac6b6
+  ok   Cessna 172, crash (495 members): two at a time 6441ee74689da0aa, flat 6441ee74689da0aa, plain 6441ee74689da0aa
+  ok   Cessna 172: the crash broke parts (41)
+GATE BEAMSIMD: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 42.33 kg moulded -> 31.16 kg D-tube, its empty 94.18 -> 80.89 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.14 g (moulded: BROKE AT 6.11 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 3.56 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.75 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1631 kg) on the D-tube wing (44.68 kg): BROKE AT 1.12 g, at wing0L:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.14 g, cub 3.56 g, c172 2.75 g, caravan 1.12 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6400 (x0.55)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 6.15 g unbroken, past the 3.8 g limit (it ended BROKE AT 6.16 g): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at -0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   242.9 s
+LIGHTWING PASS   238.7 s
+GPSFACE   PASS   324.7 s
+total            806.3 s
+wall             481.6 s  (jobs 2)
+
+BATTERY: PASS

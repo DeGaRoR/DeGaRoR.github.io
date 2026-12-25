@@ -19,3 +19,4 @@ G4: 2026-12-25T19:56:30Z -> 2026-12-25T19:58:35Z exit 1: cd flyDiy && node tools
 G5: 2026-12-25T19:58:43Z -> 2026-12-25T20:12:53Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCAR
 G6: 2026-12-25T20:13:02Z -> 2026-12-25T20:27:59Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,PHONEFX,DMGPAGEW,DMGOCCUPANT
 G7: 2026-12-25T20:28:07Z -> 2026-12-25T20:29:22Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
+G8: 2026-12-25T20:29:30Z -> 2026-12-25T20:37:31Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,LIGHTWING
