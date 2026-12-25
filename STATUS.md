@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T08:37:12Z
+2026-12-25T08:40:08Z
 RUNNING: ws635-air-1 (airfields) since 08:36Z
-QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 3 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 3 helper 26: ws632-3 (* World: RUNNING since 08:00Z; towngeo on A slow: child A at 38 min with no output, 5.8 GB near its 6144 MB heap; on a timeout at ~10:01Z: NO VERDICT, step 2, then one uncapped retry) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
