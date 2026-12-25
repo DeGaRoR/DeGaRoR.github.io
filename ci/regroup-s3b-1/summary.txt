@@ -1,7 +1,7 @@
 regroup-s3b-1 on 03166b1faf572021689fd4efe9f6765649625634 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 0 of 10 lines done; updated 08:05:15Z
+RUNNING (WORKER-10, its own container, one lane): 1 of 10 lines done; updated 08:05:19Z
 
-line 00 (cd .. && node flyDiy/tools/build.js): pending
+line 00 (cd .. && node flyDiy/tools/build.js): exit 0
 WEARPRICE pending (line 01)
 LIVERYSET pending (line 01)
 CLIP pending (line 01)
