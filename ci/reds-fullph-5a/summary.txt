@@ -1,4 +1,4 @@
-IN PROGRESS (3 of 14 lines done) - PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref f1b796d932502ced5fb1470778828672a2f813b5, built by line 00 of the list, never committed)
+IN PROGRESS (4 of 14 lines done) - PASS 26 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref f1b796d932502ced5fb1470778828672a2f813b5, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
@@ -17,3 +17,17 @@ SAVE             PASS
 WORKBENCH        PASS
 STORAGE          PASS
 FLAPS            PASS
+QUADWIN          PASS
+PARKING          PASS
+PROJECTS         PASS
+BIOME            PASS
+LAWN             PASS
+FIN              PASS
+FLOATKIT         PASS
+HUB              PASS
+HULLOVER         PASS
+CITYHOST         PASS
+DMGLOOK          PASS
+GEOPARITY        PASS
+LIVERY10         PASS
+BENCHTIME        SKIPPED-TIMING (a performance.now() limit: "performance.now() - t0 < 6")
