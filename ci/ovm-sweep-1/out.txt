@@ -1,3 +1,4 @@
+DONE ovm-sweep-1
 ovm-sweep-1 (* World · rocks & ground): tree b fdc349a0d33621bb5a512cf23bc7c5343e8c2422 (want fdc349a0d33621bb5a512cf23bc7c5343e8c2422); 2026-12-25T21:10:07Z; nproc 4
 build rc=0 (never pushed), HEAD after build fdc349a0d33621bb5a512cf23bc7c5343e8c2422
 -- m 64: 1 line(s) set
@@ -44,3 +45,13 @@ build rc=0 (never pushed), HEAD after build fdc349a0d33621bb5a512cf23bc7c5343e8c
   view HOME stand tris 470080
   view HOME taxi tris 453744
   view w3 stand tris 550032
+== m tree 8c0eaed12 (its own render_premises.js) (default tolpx)  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_mtree.js, patchTolPx 1): 349 blocks, 4987 chunks, built in 24254 ms
+  view HOME stand tris 1250512
+  view HOME taxi tris 1287872
+  view w3 stand tris 1431904
+== m tree 8c0eaed12 --tolpx 6  rc=0
+  first line: PATCH CENSUS (../../tmp/render_premises_mtree.js, patchTolPx 6): 349 blocks, 4987 chunks, built in 22136 ms
+  view HOME stand tris 473472
+  view HOME taxi tris 455536
+  view w3 stand tris 553424
