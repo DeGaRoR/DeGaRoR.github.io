@@ -1046,7 +1046,9 @@ try {
   const CASES = [
     ['the Super Petrel (test copy)', 'tools/fixtures/test_copies/superpetrel_V4_1.json', 'cruci'],
     ['a Cub', latest('builds', /^cub_.*\.json$/), 'conv'],
-    ['a T-tail on the fin-tip seat', latest('builds/player', /^garage_touring_prototype.*\.json$/), 't'],
+    // (REGROUP 25 Dec: the garage touring prototype was dropped from the list with its card; the Electric trainer, list:61, a
+    // listed plane, is the T-tail on the fin-tip seat now - stMount 2, its stored stabH 0.13)
+    ['a T-tail on the fin-tip seat (the Electric trainer)', 'builds/candidates/electric_trainer.json', 't'],
   ];
   const bad = [], said = [];
   for (const [name, file, want] of CASES) {
