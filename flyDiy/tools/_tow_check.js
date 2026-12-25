@@ -12,7 +12,8 @@
 //           past its link (since the 23 Dec slow take-up, bb25634520, in the climb, no longer in a snatch on the roll)
 //   AUTOPILOT the hands up the line, then the game's pilot re-engaged 2 s after the release glides on (the page's handover)
 //   CIRCUIT the glider's circuit to a landing on the runway: the motorglider and the Archaeopteryx card, motors off
-//   ALTIPORT a push start down Skyline Altiport's slope, the glide to Jolene (7.6 km), the circuit, the landing
+//   ALTIPORT a push start down Skyline Altiport's slope, the glide to Glider Field (w23) when in reach, else Jolene (7.6 km),
+//            the circuit, the landing; ALTNEG: the same landing at any third field fails
 //   PERF    the line's cost a frame (the aeroplane's frame with it against without it)
 // ~2 min. node tools/_tow_check.js
 // THREE SHARDS (REDS 13 Dec, A0's ask: the whole gate was ~1790 s on the box and run_gates cut it at 1800 s - a timeout is
@@ -50,6 +51,12 @@ const joinedDef = key => JOINED[key] || (JOINED[key] = (() => { const a = TPL.of
   return C.buildGen(C.genMigrateSpec(LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec)); })());
 const DEF0 = joinedDef('motorglider');
 const aH = W.aerodromes.find(a => a.id === 'HOME');
+// THE GLIDER'S FIELD (ALTIPORT below): the 12 Nov wording ("from there it could probably try and land on Jolene") asked for
+// Jolene only; the user agreed on 22 Dec 23:07 to the glider field strategy (A0's log: "launches at HOME, land at w23 when in
+// reach with margin else HOME; tw_ski push lands at w23"). So the push may end at Glider Field (w23, from the record by id, so
+// a rename cannot break it) or at Jolene when w23 is out of reach - any third field fails (the row's NEG)
+const aW23 = W.aerodromes.find(a => a.id === 'w23');
+const gliderFieldOk = name => !!name && (name === aH.name || (!!aW23 && name === aW23.name));
 const P0 = G.places['rwy:HOME:0'], P1 = G.places['rwy:HOME:1'];
 const dl = Math.hypot(P1.x - P0.x, P1.z - P0.z), dx = (P1.x - P0.x) / dl, dz = (P1.z - P0.z) / dl;
 
@@ -206,7 +213,11 @@ if (SH.take()) {
     if (!handed && t > 8 && sim.wheelsOnGround() && V < 0.3) { if (++still >= 300) { stuck = { t, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; break; } } else still = 0;
   }
   const Gd = ap.report.glider, Ld = ap.report.landing;
-  const ok = !bad && lift && handed && Gd && Gd.field === aH.name && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed';
+  const okAt = field => !!(!bad && lift && handed && Gd && gliderFieldOk(field) && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed');
+  const ok = okAt(Gd && Gd.field);
+  // NEG (A0 25 Dec): the same landing at any third field must FAIL - every other aerodrome's name through the same verdict
+  const third = W.aerodromes.filter(a => a.id !== 'HOME' && a.id !== 'w23').map(a => a.name).filter(n => okAt(n));
+  row('ALTNEG', !!aW23 && third.length === 0, 'the row takes only Jolene or Glider Field (w23 ' + (aW23 ? 'in the record' : 'MISSING from the record') + '): the same landing put at the ' + (W.aerodromes.length - 2) + ' other fields passes at ' + (third.length ? third.join(', ') : 'none'));
   row('ALTIPORT', ok, 'pushed off Skyline Altiport: ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
     '; ' + (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Ld.tdIn, 0) + ' m in, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') + ' (' + ap.report.outcome + ')');
 }
