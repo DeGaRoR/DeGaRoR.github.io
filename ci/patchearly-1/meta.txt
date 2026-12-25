@@ -1,0 +1,4 @@
+sha A: a558387ba358b3e8912dd21f0721c881b3673c8d (world/patchearly), HEAD checked, fresh detached worktree
+sha B: 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 (claude/a0-brutus-2), HEAD checked, fresh detached worktree
+built from the repo root with node flyDiy/tools/build.js, uncommitted, never pushed; one side at a time, never overlapped
+container: 4 cores, 15 GB, SwiftShader (no GPU)
