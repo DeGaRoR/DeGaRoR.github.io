@@ -554,3 +554,15 @@ the user's Cub: HOME > nv_strip > mn_strip (509 s)
 GATE TOUR: PASS
 [stderr]
 SHARD 3/4: 1 of 4 heavy jobs
+
+== DERIVED (part of GATE DERIVED: an aeroplane a process, 5 of 46; line 10, from G10.log):
+DERIVED list:12   GATE DERIVED: PASS   (exit 0)
+DERIVED list:17   GATE DERIVED: PASS   (exit 0)
+DERIVED list:97   GATE DERIVED: PASS   (exit 0)
+DERIVED list:123  GATE DERIVED: PASS   (exit 0)
+DERIVED list:106  GATE DERIVED: PASS   (exit 0)
+
+== Lone reruns: none needed. No gate was killed (no 'exit null' / SIGKILL in any line's log) and none ended without its GATE line.
+== Not run here (node-only worker; reasons with file:line above): SHEETWORKER, GARAGEBUGS (SKIPPED-BROWSER), HYDRODYN, CLIMATE (SKIPPED-TIMING).
+
+REDS FULL PH 1b DONE: PASS 47 / FAIL 9 / NO VERDICT 0 of the 60 gates (+ SKIPPED 4: 2 browser, 2 timing); DERIVED 5 of 46 aeroplanes: PASS 5 / FAIL 0 / NO VERDICT 0. Red: ENGINEDIALS, MEDIA, NODUMMY, DMGINST, LINEUP, DMGSCAR, RADIALDIV, TOUR, ANGLEDLEG.
