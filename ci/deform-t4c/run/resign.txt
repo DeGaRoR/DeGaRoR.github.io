@@ -1,0 +1,22 @@
+matches   cub_2026-09-20_corrected                 aa05f3a6
+matches   jodel_2026-09-20_corrected               122c380f
+matches   cessna172r_2026-11-08                    ca78a533
+matches   dc3_2026-10                              fe6fd683
+matches   stearman_2026-10                         c9e00f55
+matches   tigermoth_2026-10                        dc79c4c6
+matches   archaeopteryx_2026-11-10                 438b8e6a
+matches   chinook_modified_2026-12-04              f071f9dc
+matches   chinook_stol_2026-12-04                  b1b67de5
+matches   christen_eagle_2026-12-04                9ea1b9a0
+matches   lazair_2026-12-04                        99dd27cb
+matches   minimax_2026-12-04                       7da91d25
+matches   pa28_cherokee_2026-12-04                 3d95848a
+matches   risen_2026-12-04                         21c6ebad
+matches   spitfire_wip_2026-12-04                  f0494420
+matches   ls4_2026-11                              9116ac6f
+matches   camel_2026-10                            94387f85
+no map    twin_otter_v2_2026-12-24
+no map    beaver_c-iyuk_2026-12-10
+no map    race_jojo_2026-12-24
+no map    pc6_drafting_2026-11-11
+RESIGN 0 re-signed, 0 refused
