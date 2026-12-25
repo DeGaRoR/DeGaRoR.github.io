@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T07:50:31Z (UTC)
+- updated: 2026-12-25T07:50:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-25T07:50:31Z gliders-phA3 finished
+- running: gliders-phB3 (alone)
+- last progress: 2026-12-25T07:50:38Z gliders-phB3 starts
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
