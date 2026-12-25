@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T16:21:52Z (UTC)
+- updated: 2026-12-25T16:25:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb3-9 (* A0 REDS, in A0's name (25 Dec ~15:0xZ): Brutus-3's full count, list 9; before every other job; ref 4ca2120cb)
-- last progress: 2026-12-25T16:21:52Z reds-fullb3-9: batch 9 starts
+- running: reds-fullb3-9 (* A0 REDS; line 9 of 13)
+- last progress: 2026-12-25T16:25:17Z reds-fullb3-2b queued right after fullb3-9, before fullt4-7 (A0's order)
 
 ## Queue (in order)
-RUNNING: reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: reds-fullb3-9 -> reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
