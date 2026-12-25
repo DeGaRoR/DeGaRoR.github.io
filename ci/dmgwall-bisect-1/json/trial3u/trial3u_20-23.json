@@ -1,0 +1,506 @@
+{
+ "build": "metal",
+ "cases": [
+  {
+   "case": "trunk-2.5#20",
+   "firstBreak": 1,
+   "broken": 51,
+   "pieces": 6,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 300,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c8b95a2:wing": 298,
+      "c7d8792:wing": 25,
+      "aluminium:-": 95,
+      "body:-": 117,
+      "pillarPassenger:-": 169,
+      "waistband:-": 44,
+      "taper:-": 43,
+      "pillarCabin:-": 39,
+      "c3f8fc0:wing": 5,
+      "floorLoop:-": 37,
+      "ceilingLoop:-": 5,
+      "pillarWindow:-": 7
+     },
+     "tornNoStrain": 884,
+     "overStretched": 530,
+     "leak1cm": 297,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {
+      "drawnPane": 3,
+      "reveal": 3,
+      "joint": 2300,
+      "toele": 2,
+      "windshield": 534,
+      "paneEdge": 87
+     },
+     "leak": 2929,
+     "tested": 1826014,
+     "worstLeak": 0.0475,
+     "rigidTris": 5175000,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 31708,
+     "torn": 2148,
+     "cut": 21207,
+     "followed": 7647,
+     "sheet": {
+      "rigid": {
+       "ratio": 34.347,
+       "len": 0.352,
+       "rest": 0.01,
+       "group": "c9aa2ab",
+       "role": null,
+       "obj": 127,
+       "tri": 6179,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.941,
+       "len": 0.026,
+       "rest": 0.013,
+       "group": "sceilingLoop",
+       "role": "rail",
+       "obj": 143,
+       "tri": 231,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 2.503,
+       "len": 0.026,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 2099,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.514,
+       "len": 0.017,
+       "rest": 0.011,
+       "group": "sdoorPanel",
+       "role": "doorPad",
+       "obj": 143,
+       "tri": 6478,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 1.797,
+       "len": 0.019,
+       "rest": 0.01,
+       "group": "scabWall",
+       "role": "wall",
+       "obj": 143,
+       "tri": 31,
+       "noTear": false
+      }
+     },
+     "leakShare": 0.0016,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 1022
+     }
+    }
+   },
+   "ms": 30142
+  },
+  {
+   "case": "trunk-2.5#21",
+   "firstBreak": 1,
+   "broken": 52,
+   "pieces": 5,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 300,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c8b95a2:wing": 126,
+      "c7d8792:wing": 22,
+      "pillarCabin:-": 4,
+      "aluminium:-": 318,
+      "body:-": 82,
+      "pillarWindow:-": 60,
+      "waistband:-": 17,
+      "c3f8fc0:wing": 11
+     },
+     "tornNoStrain": 640,
+     "overStretched": 380,
+     "leak1cm": 0,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {
+      "joint": 65
+     },
+     "leak": 65,
+     "tested": 2215899,
+     "worstLeak": 0.0047,
+     "rigidTris": 5175000,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 28922,
+     "torn": 3290,
+     "cut": 24274,
+     "followed": 96,
+     "sheet": {
+      "rigid": {
+       "ratio": 5.573,
+       "len": 0.3,
+       "rest": 0.054,
+       "group": "c9aa2ab",
+       "role": null,
+       "obj": 127,
+       "tri": 2659,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 2.216,
+       "len": 0.023,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 4731,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 3.313,
+       "len": 0.035,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 4476,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.53,
+       "len": 0.017,
+       "rest": 0.011,
+       "group": "sdoorPanel",
+       "role": "doorPad",
+       "obj": 143,
+       "tri": 1963,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 1.913,
+       "len": 0.022,
+       "rest": 0.011,
+       "group": "sdash",
+       "role": "pad",
+       "obj": 143,
+       "tri": 589,
+       "noTear": false
+      }
+     },
+     "leakShare": 0.00003,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 650
+     }
+    }
+   },
+   "ms": 27648
+  },
+  {
+   "case": "trunk-2.5#22",
+   "firstBreak": 1,
+   "broken": 72,
+   "pieces": 6,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 300,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c7d8792:wing": 23,
+      "c8b95a2:wing": 613,
+      "aluminium:-": 1351,
+      "body:-": 536,
+      "waistband:-": 125,
+      "pillarPassenger:-": 165,
+      "taper:-": 45,
+      "pillarCabin:-": 164,
+      "c3f8fc0:wing": 18,
+      "floorLoop:-": 107,
+      "ceilingLoop:-": 5,
+      "pillarWindow:-": 143,
+      "pillarFront:-": 74,
+      "firewall:-": 81,
+      "c39c46a:stab": 35,
+      "c8b95a2:stab": 33,
+      "c9aa4b0:fin": 3,
+      "c39c46a:fin": 3
+     },
+     "tornNoStrain": 3524,
+     "overStretched": 76156,
+     "leak1cm": 15423,
+     "leak5cm": 899,
+     "leakPiece": 0,
+     "leakBy": {
+      "joint": 17437,
+      "paneEdge": 69,
+      "windshield": 533,
+      "doorPanel": 17899,
+      "reveal": 130,
+      "toele": 130,
+      "drawnPane": 259
+     },
+     "leak": 36457,
+     "tested": 1394338,
+     "worstLeak": 0.0887,
+     "rigidTris": 5175000,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 42313,
+     "torn": 8963,
+     "cut": 20523,
+     "followed": 10896,
+     "sheet": {
+      "rigid": {
+       "ratio": 19.327,
+       "len": 0.218,
+       "rest": 0.011,
+       "group": "c3b3d3eY",
+       "role": null,
+       "obj": 23,
+       "tri": 4114,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 2.629,
+       "len": 0.027,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 4280,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.736,
+       "len": 0.028,
+       "rest": 0.016,
+       "group": "swaistband",
+       "role": "rail",
+       "obj": 143,
+       "tri": 278,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.734,
+       "len": 0.02,
+       "rest": 0.011,
+       "group": "sdoorPanel",
+       "role": "doorPad",
+       "obj": 143,
+       "tri": 282,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 1.711,
+       "len": 0.018,
+       "rest": 0.011,
+       "group": "scabWall",
+       "role": "wall",
+       "obj": 143,
+       "tri": 930,
+       "noTear": false
+      }
+     },
+     "leakShare": 0.02615,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 742
+     }
+    }
+   },
+   "ms": 27555
+  },
+  {
+   "case": "trunk-2.5#23",
+   "firstBreak": 1,
+   "broken": 60,
+   "pieces": 6,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 300,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c8b95a2:wing": 500,
+      "body:-": 375,
+      "pillarPassenger:-": 178,
+      "waistband:-": 111,
+      "taper:-": 48,
+      "aluminium:-": 930,
+      "c3f8fc0:wing": 16,
+      "floorLoop:-": 67,
+      "pillarCabin:-": 111,
+      "c7d8792:wing": 28,
+      "ceilingLoop:-": 5,
+      "pillarWindow:-": 106,
+      "pillarFront:-": 67,
+      "firewall:-": 48
+     },
+     "tornNoStrain": 2590,
+     "overStretched": 57145,
+     "leak1cm": 606,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {
+      "drawnPane": 56,
+      "reveal": 108,
+      "joint": 4044,
+      "toele": 108,
+      "windshield": 198,
+      "paneEdge": 5,
+      "doorPanel": 2561
+     },
+     "leak": 7080,
+     "tested": 1599809,
+     "worstLeak": 0.0187,
+     "rigidTris": 5175000,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 39485,
+     "torn": 7027,
+     "cut": 21176,
+     "followed": 9636,
+     "sheet": {
+      "rigid": {
+       "ratio": 20.672,
+       "len": 0.235,
+       "rest": 0.011,
+       "group": "cb9c2cc",
+       "role": null,
+       "obj": 115,
+       "tri": 290,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.865,
+       "len": 0.033,
+       "rest": 0.017,
+       "group": "spillarPassenger",
+       "role": "pillar",
+       "obj": 143,
+       "tri": 444,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 2.757,
+       "len": 0.029,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 3590,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.572,
+       "len": 0.021,
+       "rest": 0.013,
+       "group": "sjoint",
+       "role": "bead",
+       "obj": 143,
+       "tri": 1159,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 2.004,
+       "len": 0.022,
+       "rest": 0.011,
+       "group": "scabWall",
+       "role": "wall",
+       "obj": 143,
+       "tri": 820,
+       "noTear": false
+      }
+     },
+     "leakShare": 0.00443,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 847
+     }
+    }
+   },
+   "ms": 26688
+  }
+ ]
+}
