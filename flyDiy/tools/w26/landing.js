@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // W26 SCRATCH (A0): A FIRM WATER TOUCHDOWN with the game's float certificate, under the reference the environment picks
 // (W26_OLD=1 = the bed). The analytic world's SEA lane (the certificate's own), the build placed on it, lifted so its lowest
-// node is 0.25 m over the water, given the touchdown speed along its nose and the sink straight down, idle, controls
+// node is 0.08 m over the water, given the touchdown speed along its nose and the sink straight down, idle, controls
 // neutral, 4 s. Two flights a case: damage ON (breaks, yields) and the PROBE (nothing yields; every member's peak force
 // against the cap it is judged by - the worst utilisation and its member).
 //   node tools/w26/landing.js [--builds cubf,pa18f,twinf] [--sinks 1.2,1.6]
@@ -27,18 +27,18 @@ for (const key of opt('builds', 'cubf,pa18f,twinf').split(',')) {
       if (!sim.cert || !sim.cert()) sim.certStamp && sim.certStamp(Cc);
       C.placeAtAerodrome(sim, sea);
       let ymin = Infinity; for (let i = 0; i < sim.n; i++) ymin = Math.min(ymin, sim.p[3 * i + 1]);
-      const lv = W.waterH(sim.p[0], sim.p[2]), dy = (Number.isFinite(lv) ? lv : 0) + 0.25 - ymin;
+      const lv = W.waterH(sim.p[0], sim.p[2]), dy = (Number.isFinite(lv) ? lv : 0) + 0.08 - ymin;
       const xA = sim.axes()[0];
       for (let i = 0; i < sim.n; i++) { sim.p[3 * i + 1] += dy; sim.v[3 * i] = -xA[0] * V; sim.v[3 * i + 1] = -sink; sim.v[3 * i + 2] = -xA[2] * V; }
       sim.ctl.thr = 0; sim.ctl.de = 0; sim.ctl.da = 0; sim.ctl.dr = 0;
       let touch = null;
       for (let s = 0; s < 240; s++) { sim.step(1 / 60);
         if (!touch && sim.hydro && sim.hydro.floats.some(f => (+f.wet || 0) > 0.01)) { let vy = 0, M = 0; for (let i = 0; i < sim.n; i++) { vy += sim.v[3 * i + 1] * sim.m[i]; M += sim.m[i]; } touch = { t: +((s + 1) / 60).toFixed(2), vy: +(vy / M).toFixed(2) }; } }
-      if (mode === 'dmg') { const D = sim.damage(); res.dmg = { breaks: D.breaks, yields: D.yields, first: D.firstBreak ? JSON.stringify(D.firstBreak).slice(0, 120) : null, touch }; }
+      if (mode === 'dmg') { const D = sim.damage(); res.dmg = { cert: !!(sim.cert && sim.cert()), certNb: sim.cert && sim.cert() ? sim.cert().nb : null, breaks: D.breaks, yields: D.yields, first: D.firstBreak ? JSON.stringify(D.firstBreak).slice(0, 120) : null, touch }; }
       else { const P = sim.damagePeak(), K = sim.damageCaps(); let w = 0, wi = -1, wk = '';
-        for (let b = 0; b < P.t.length; b++) { const ut = K.FY && K.FY[b] > 0 ? P.t[b] / K.FY[b] : 0, uc = K.FC && K.FC[b] > 0 ? P.c[b] / K.FC[b] : 0; const u = Math.max(ut, uc); if (u > w) { w = u; wi = b; wk = ut >= uc ? 'tension' : 'compression'; } }
+        for (let b = 0; b < P.t.length; b++) { const ut = P.t[b], uc = P.c[b]; /* PEAK holds the force over the cap already */ const u = Math.max(ut, uc); if (u > w) { w = u; wi = b; wk = ut >= uc ? 'tension' : 'compression'; } }
         res.probe = { worst: +w.toFixed(3), member: wi, kind: wk, touch }; }
     }
-    console.log('LAND', LAW, key.padEnd(6), 'V ' + V.toFixed(1) + ' m/s sink ' + sink + ' | touch ' + JSON.stringify(res.dmg.touch) + ' | damage ON: breaks ' + res.dmg.breaks + ', yields ' + res.dmg.yields + (res.dmg.first ? ' first ' + res.dmg.first : '') + ' | probe: worst member ' + res.probe.member + ' at ' + res.probe.worst + ' of its cap (' + res.probe.kind + ')');
+    console.log('LAND', LAW, key.padEnd(6), 'V ' + V.toFixed(1) + ' m/s sink ' + sink + ' | touch ' + JSON.stringify(res.dmg.touch) + ' | cert stamped ' + res.dmg.cert + ' (nb ' + res.dmg.certNb + ') | damage ON: breaks ' + res.dmg.breaks + ', yields ' + res.dmg.yields + (res.dmg.first ? ' first ' + res.dmg.first : '') + ' | probe: worst member ' + res.probe.member + ' at ' + res.probe.worst + ' of its cap (' + res.probe.kind + ')');
   }
 }
