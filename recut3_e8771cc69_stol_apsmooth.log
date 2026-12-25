@@ -1,0 +1,16 @@
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(140 checks)
+GATE STOL: PASS
+=== APSMOOTH ===
+  ok   mosquito level     HOME,w3: completed, h rms 0.98 m (peak 2.81), hands da/dr/de 1.97/2.76/1.58 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.81 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 1.5 m, hands da/dr/de 6.41/5.03/0 /min, go-arounds 0, touch 1.1 Vs (never judged)
+GATE APSMOOTH: PASS
+
+──────── summary ────────
+STOL      PASS   386.2 s
+APSMOOTH  PASS  1479.3 s
+total           1865.5 s
+wall            1865.5 s  (jobs 4)
+
+BATTERY: PASS

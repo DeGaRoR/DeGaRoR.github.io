@@ -1,0 +1,24 @@
+=== TOUR ===
+--- shard 0/4 (1851.9 s) ---
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 33.7 L (1787 s)
+  ([shard 0/4])
+GATE TOUR: PASS
+--- shard 1/4 (3320.2 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - DONE, 4 legs, fuel left 194.9 L (3298 s)
+  ([shard 1/4])
+GATE TOUR: PASS
+--- shard 2/4 (738.7 s) ---
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.4 m/s, run 357 m; ; no break, no crash (942.5 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+--- shard 3/4 (717.4 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (697 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+
+──────── summary ────────
+TOUR      PASS  3320.2 s  [4 shards]
+total           3320.2 s
+wall            3320.2 s  (jobs 4)
+
+BATTERY: PASS
