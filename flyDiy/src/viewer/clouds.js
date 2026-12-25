@@ -972,6 +972,17 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     shadowDirty = true; needCal = true; needColumnCal = true; calDueAt = now() + 300; fit = null;   // the fit waits for a slider to settle
     return maps;
   }
+  // prepMaps(day, rows) -> true once every deck of the day has its weather noise in mapCache (WS-635, Perf Lead's HP profile 25 Dec:
+  // mapsFor's three decks of noise were 3.6 s in ONE frame of the HP's loading, worldAtRest). The loading screen calls it in slices
+  // (app.js, step 'weather'), `rows` rows of one deck a call; mapsFor then finds the noise made and only thresholds it - the same maps
+  // to the bit (CLOUD_FIELD.weatherPrep: the one noiseRows text). Its decks and seeds are update()'s own (layers, seedOf)
+  function prepMaps(day, rows) {
+    if (!day || typeof CLOUD_FIELD === 'undefined' || !CLOUD_FIELD.weatherPrep) return true;
+    const seed0 = day.cloudSeed != null ? day.cloudSeed : S.seed;
+    const L = CLOUD_FIELD.layers(day, { base: S.base > 0 ? S.base : null, thick: S.thick > 0 ? S.thick : null });
+    for (const l of L) if (!CLOUD_FIELD.weatherPrep({ seed: seed0 + l.index * 1000, type: l.type, N: N_MAP, cache: mapCache[l.index] }, rows)) return false;
+    return true;
+  }
   const now = () => (typeof performance !== 'undefined' ? performance.now() : 0);   // a debounce only - never the drift (GATE CLOUD: no wall clock)
   let calDueAt = 0;
   // the decks' maps into the array texture (8-bit: a float texture filters linearly only by extension)
@@ -1459,7 +1470,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { S, init, prepMaps, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();
