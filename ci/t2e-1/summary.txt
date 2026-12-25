@@ -1,20 +1,25 @@
-RUNNING t2e-1: side A done
+RUNNING t2e-1: side B done
 
 job: t2e-1 (* World)
 A: world/t2-archretire-d, git rev-parse HEAD = 438bd7d180c00d4879a332388dd2051c31821ef7 (on origin now: 438bd7d180c00d4879a332388dd2051c31821ef7)
 A build exit 0 (3 s)
 A gates: 17 s
+B: claude/a0-brutus-3, git rev-parse HEAD = e445286453fcb5d3cd34ee089a8ef2c701618eb0 (on origin now: 346b7038192ec49cc58fda128c713b487ab06505)
+B build exit 0 (4 s)
+B gates: 9 s
 
 gate          | A 438bd7d18 (t2-archretire-d) | B e44528645 (brutus-3)
-PLANELISTS    | PASS                          | not run yet
-COMMITHYGIENE | PASS                          | not run yet
+PLANELISTS    | PASS                          | PASS
+COMMITHYGIENE | PASS                          | PASS
 
 A: the row "core: the career, the Market and the contracts must not read the lists": does not appear
 
-B: the row "core: the career, the Market and the contracts must not read the lists": not run yet
+B: the row "core: the career, the Market and the contracts must not read the lists": does not appear
 
 A: GATE lines and every FAIL row, verbatim:
   GATE PLANELISTS: PASS
   GATE COMMITHYGIENE: PASS
 
 B: GATE lines and every FAIL row, verbatim:
+  GATE PLANELISTS: PASS
+  GATE COMMITHYGIENE: PASS
