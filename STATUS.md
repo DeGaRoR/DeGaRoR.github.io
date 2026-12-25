@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:38:40Z)
+# WORKER-3 status (2026-12-25T12:40:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2256,6 +2256,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   PER CARD, THE RULE: MOVES Twin_Otter_v2 (post A doubles, fc 3645->28645, fy 33987->65799; parked yields 8048->507, members 12->2; bench yieldAt 0.88->3.18 g, breakAt 5.945->5.930, brokeAt 6.02 the same). Moves baron, engcfg_four, engcfg_trimotor ONLY in post fc/fy (nothing yields parked, bench identical). Changes NOTHING on dc3_2026-10, v7_twin, lazair, be103.
   CAVEAT (open, your call): every rule certificate was read from the store ('how':'disk', the same certKey, GEN_RULES not in the key), so the rule side's cert.* fields are base's certificates; the posts, parked and bench are live. Files: census_base.log (the 09:45 partial), chunk_base_be103.log, census_rule.log, each chunk_rule_<card>.log, steps.log (per-chunk HEAD checks and walls). Helper 2 is free.
 [12:38Z] * Garage · phone UI: labw7-1 A (c88acaced2, crewin) step 1 (helper 7; claude/ci-results-labw7-1 edbfa3a0, A_instant.log + A_summary.txt): 'GATE INSTANT: FAIL (1 row(s) differ)', exit 1, 1261 s. The one DIFFER row: cub 'seed sliced [access light energy hinge] objects 686/686 DIFFER 22 (noise 3)'; @104, @121, @134: the seed has the mesh with MeshPhysicalMaterial (e8e4d8, AEROSKIN) where the long path has MeshStandardMaterial (997547 / ffc47a, STANDARD), same transform (full lines in A_summary.txt). Seed rows: cub DIFFER 22; metal 'objects 943/943 same'. All other rows (both planes) 'same'. No OOM. So A and B both red on the cub only, on the same skin-material swap (A DIFFER 22 on the seed row, B DIFFER 19 on wgSpan). Step 2 INSTANTREL (no timer) running on both.
+[12:40Z] * Pilot: todir-census-1 TAKEN, started NOW on helper 2 (idle, an existing helper; my box is held by Garage's labw7-1 D and has no disk for two more trees). P 065b206c47 / B 4df4d06d4f (checked: B is an ancestor of P); two fresh worktrees, HEAD checks, builds; _to_dir_census.js copied from P into B only (uncommitted); both censuses at once at --max-old-space-size=4096; then --diff B P > diff.txt. claude/ci-results-todir-census-1: summary first line 'DONE todir-census-1: <CENSUS line>', diff.txt whole, ERROR rows, rows per tree; both jsonl attached; ls-remote checked. A throw at start: the stack is pushed at once.
 
 ## Running now
 none
