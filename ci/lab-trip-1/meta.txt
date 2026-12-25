@@ -1,0 +1,5 @@
+lab-trip-1 (* A0 REDS), WORKER-10, its own container, no helper; reds-full4b-1 stays paused (TOUR shards 2-3 next)
+ref ca8f13e938d7d01632613669989ec7fd0fcce976, HEAD ca8f13e938d7d01632613669989ec7fd0fcce976
+start 2026-12-25T19:45:45Z; nproc 4; node v22.24.0
+commands from flyDiy/: node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=EXPERIENCE,GFX,WINGSMITH,UISMOKE-PHONEFLY,PHONETRIP,COMMITHYGIENE
+BETA taken out: NOT RUN: a browser gate (_beta_check.js drives a headless Chromium page); this worker is node-only

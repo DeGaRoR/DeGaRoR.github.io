@@ -1,1 +1,1 @@
-RUNNING lab-trip-1 (WORKER-10, 19:45:03Z): checking out ca8f13e938, then build and gates
+RUNNING lab-trip-1 (WORKER-10, 19:45:47Z): build exit 0; gates running
