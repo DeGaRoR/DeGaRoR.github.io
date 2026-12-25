@@ -27,3 +27,4 @@ line 12 exit 0 end 2026-12-25T02:08:40Z kills so far 0
 line 13 start 2026-12-25T02:08:43Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
 line 13 exit 0 end 2026-12-25T02:11:59Z kills so far 0
 kernel kills during this job: 0; tracked changes in the ref tree (the build, never committed): 8; end 2026-12-25T02:12:04Z
+pushed f462fd5e0677
