@@ -1,4 +1,4 @@
-RUNNING: 8 of 13 lines done; so far PASS 29 / FAIL 8 / NO VERDICT 1
+RUNNING: 9 of 13 lines done; so far PASS 30 / FAIL 8 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -78,3 +78,4 @@ TREECRASH | line 6 | GATE TREECRASH: PASS ; GATE TREECRASH: FAIL ; GATE TREECRAS
 SIMWORKER-FLOAT | line 7 | GATE SIMWORKER-FLOAT: PASS
 PROFILE | line 8 | GATE PROFILE: FAIL (1)
     FAIL  2 cessnaMetal: altitude reversals in the cruise near zero - 3 in 493 s (0.36 / min); the reactive guard fired 2x
+DMGCRASHUI | line 9 | GATE DMGCRASHUI: PASS
