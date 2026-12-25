@@ -2,3 +2,5 @@ dmgwall-bisect-1 (Planes, ordered by A0; wanted by ~14:30Z), WORKER-10, its own 
 input 37f8a659d2d06f8ef5e8a2a4d059f557ced07e3c in its own worktree /tmp/dwrepo (HEAD 37f8a659d2d06f8ef5e8a2a4d059f557ced07e3c); point SHAs all fetched
 start 2026-12-25T11:58:12Z; nproc 4; node v22.24.0
 command: cd /tmp/dwrepo && bash flyDiy/ci_input/dmgwall_keel/bisect.sh /tmp/db 'bash /workspace/wt/db_push.sh'
+end 2026-12-25T13:26:09Z
+worktree removed 13:26:14
