@@ -1,0 +1,59 @@
+DONE xwcost-1
+trees: P = claude/pilot-xwcost-1 @ 1435de7494c75a55cc55a9267e0942bbb75f51f9 (HOP-BRAKE + the tool), B = 193b449a62a94974109f3968ba96516bd12b23c7 (without HOP-BRAKE; ancestor of P); the two kept worktrees, checkout -f --detach + git clean of builds/player (and my leftover census tool removed from B), HEADs checked, both built (exit 0, uncommitted); B runs P's tools/_xw_brake_cost.js (byte-identical copy, not committed)
+runs: node --max-old-space-size=4096 tools/_xw_brake_cost.js nv_strip,tw_ski, both trees at once, one process each: B exit 0 wall 1511 s end 13:56:06;P exit 0 wall 1525 s end 13:56:20;; rows: B 4, P 4; stderr: B 0 bytes, P 0 bytes
+
+== nv_strip side +1   (B: row ok, P: row ok)
+  field              B (no HOP-BRAKE)               P (HOP-BRAKE)                 
+  stopS              -16                            -16                           
+  landing.stopLeft   77                             77                            
+  landing.V          15.9                           15.9                          
+  oneMainS           0.18                           0.18                          
+  brakeOneMain       0                              0                             
+  peakCross          26.32                          26.32                         
+  outcome            "completed"                    "completed"                   
+  err                null                           null                          
+  ok                 false                          false                         
+  faults B (2): ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 10.7 m/s | off-strip: the landing roll left nv_strip's box
+  faults P (2): ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 10.7 m/s | off-strip: the landing roll left nv_strip's box
+
+== nv_strip side -1   (B: row ok, P: row ok)
+  field              B (no HOP-BRAKE)               P (HOP-BRAKE)                 
+  stopS              -4.4                           -4.4                          
+  landing.stopLeft   79                             79                            
+  landing.V          16.1                           16.1                          
+  oneMainS           0.23                           0.23                          
+  brakeOneMain       0                              0                             
+  peakCross          17.17                          17.17                         
+  outcome            "completed"                    "completed"                   
+  err                null                           null                          
+  ok                 false                          false                         
+  faults B (2): off-strip: the landing roll left nv_strip's box | ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 9.9 m/s
+  faults P (2): off-strip: the landing roll left nv_strip's box | ground-loop: the nose 30.1 deg off the landing roll on nv_strip at 9.9 m/s
+
+== tw_ski side +1   (B: row ok, P: row ok)
+  field              B (no HOP-BRAKE)               P (HOP-BRAKE)                 
+  stopS              74.9                           74.9                          
+  landing.stopLeft   220                            220                           
+  landing.V          17.2                           17.2                          
+  oneMainS           3.05                           3.05                          
+  brakeOneMain       0                              0                             
+  peakCross          4.92                           4.92                          
+  outcome            "completed"                    "completed"                   
+  err                null                           null                          
+  ok                 false                          false                         
+  faults B (1): off-strip: the landing roll left tw_ski's box
+  faults P (1): off-strip: the landing roll left tw_ski's box
+
+== tw_ski side -1   (B: row ok, P: row ok)
+  field              B (no HOP-BRAKE)               P (HOP-BRAKE)                 
+  stopS              57.7                           57.7                          
+  landing.stopLeft   224                            224                           
+  landing.V          17.3                           17.3                          
+  oneMainS           4.08                           4.08                          
+  brakeOneMain       0                              0                             
+  peakCross          3.41                           3.41                          
+  outcome            "completed"                    "completed"                   
+  err                null                           null                          
+  ok                 false                          false                         
+  faults B (1): off-strip: the landing roll left tw_ski's box
+  faults P (1): off-strip: the landing roll left tw_ski's box
