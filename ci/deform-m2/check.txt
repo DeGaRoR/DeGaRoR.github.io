@@ -17,3 +17,11 @@ PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
       camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
 PASS camel_2026-10                            22 members, +0.12 kg, 0 short
 FAIL twin_otter_v2_2026-12-24                 TRIM re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +109.84 (another map, short 8)
+      beaver_c-iyuk_2026-12-10                 re-cut by its recipe: the production pass +10.53 kg, trimmed +9.29 kg vs the card +9.29 (the same map, short 1)
+PASS beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg, 1 short
+      race_jojo_2026-12-24                     re-cut by its recipe: the production pass +0.06 kg, trimmed +0.06 kg vs the card +0.06 (the same map, short 0)
+PASS race_jojo_2026-12-24                     17 members, +0.06 kg, 0 short
+PASS pc6_drafting_2026-11-11                  HELD: strengthening would make it unstable (full cabin · reserves: 0.0065 -> -0.011), flies as drawn
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING FAIL 1
+GATE SIZING: FAIL (1)

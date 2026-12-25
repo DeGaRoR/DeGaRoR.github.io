@@ -1,1 +1,2 @@
 build rc 0
+check rc 1
