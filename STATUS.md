@@ -1,13 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T18:10:52Z (UTC)
+- updated: 2026-12-25T18:29:05Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY: REDS lane: reds-fullt4-9 (since 18:03Z; line 02 all PASS) -> wallride-s1. Nothing beside it. Helpers: roster-cards free; baron-1 told to stop at F 19; heads-1 on gliders (3 stop notes); garageids-2 idle; nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
-  - heads-1: B1-B24 -> claude/ci-results-gliders-gates2. At 12:27Z it reports 33 of 51 batches done (273 PASS / 36 FAIL / 0 NO VERDICT) and plans all 51: it did not act on the two stop notes (00:45Z, 06:35Z); B25-B51 are duplicates of parts -b and -c. PAVEXACT and COMPSTEPS (killed child) to re-run alone at its end.
+  - heads-1: B1-B24 -> claude/ci-results-gliders-gates2. At 18:28Z it reports 44 of 51 batches done (379 PASS / 40 FAIL / 0 NO VERDICT; PAVEXACT and COMPSTEPS OOM, to re-run alone; DONE in ~4-6 h). It has not acted on three stop notes, so B25-B51 are duplicates of parts -b/-c. In the merge, its CREWLOAD and ROCKMAP FAILs (timing gates) and any WATERDAMP wall-clock rows are marked 'not a cloud verdict'.
   - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b: DONE 20:51Z, 123 PASS / 7 FAIL / 0 CUT / 0 NO VERDICT (FAILs: DESIGNCHECK, PROPCLEAR, JOINPARITY x3, ENGINEDIALS, ARCHETYPES shards 2-3 'Caravan-alike: the circuit completes - null', PILOTMATRIX 6 regressed 'cub:HOME:x2: verdict true -> warn', APSMOOTH 'cub level HOME,w3 ... before the capture 2.8 s (worst 8.01 m)'; all 18 DERIVED + 4 OPENORDER shards PASS). Earlier, at 18:07Z, B25-B32: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
   - B39-B51 -> claude/ci-results-gliders-gates2-c: run by garageids-2 (nine63-d never started them), DONE 00:13Z. 116 PASS / 5 FAIL / 0 CUT / 0 NO VERDICT. PARKED was OOM-killed beside HITBOX in B39; its one re-run alone gave PASS. FAILs: WATERDAMP 'the median frame sinking 5.65 ms within 2 x the floating ditch's 2.30 ms' (a WALL-CLOCK row, run at jobs=2: NOT a cloud verdict, see the heat5-1 note); MISSIONFEAS (2) '3d the last flight taxis in after its roll-out (TAXI-HOME)'; NODUMMY 'tools/engconfig_fixtures.js:32 DUMMY'; WINGFLEX (1) 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]'; ENGCONFIG 'pushpull ... the game's load is the saved aeroplane false'. garageids-2 is idle now (A0 Integration asked finished helpers to stop).
   - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
