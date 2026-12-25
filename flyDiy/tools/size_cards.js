@@ -124,7 +124,7 @@ function trimCut(spec, Z0, iters, log) {
     for (const k of Object.keys(map)) if (!(map[k] > 1.0001)) delete map[k];
     for (const [a, b] of mirK) { const r = Math.max(map[a] || 1, map[b] || 1); if (r > 1) { map[a] = r; map[b] = r; } }
     log.push('trim ' + it + ': ' + cut + ' members taken back');
-    Z = C.genSize(spec, { start: map });
+    Z = C.genSize(spec, { start: map, balance: false });
     log.push('  the pass from it: ' + Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg, short ' + Z.short + ', ' + Z.rounds + ' rounds');
     if (!cut) break;
   }
@@ -134,7 +134,7 @@ function trimCut(spec, Z0, iters, log) {
 function recheckOf(f) {
   const spec = gameSpec(f), Zc = spec.sizing;
   if (!Zc || !Zc.recipe || !Zc.recipe.trim) return { ok: false, line: 'carries no trim recipe' };
-  const log = [], Z0 = C.genSize(JSON.parse(JSON.stringify(spec))), Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z0, Zc.recipe.trim.n, log);
+  const log = [], Z0 = C.genSize(JSON.parse(JSON.stringify(spec)), { balance: false }), Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z0, Zc.recipe.trim.n, log);
   const dk = Math.abs(Zt.kg.total - Zc.kg.total), same = JSON.stringify(Zt.map) === JSON.stringify(Zc.map);
   return { ok: dk <= 1, log, line: 're-cut by its recipe: the production pass +' + Z0.kg.total + ' kg, trimmed +' + Zt.kg.total + ' kg vs the card +' + Zc.kg.total + ' (' + (same ? 'the same map' : 'another map') + ', short ' + Zt.short + ')' };
 }
@@ -272,7 +272,7 @@ if (opt('into')) {
     const sig = C.genSizeSig(d0.beams, spec, d0.spec.category);
     if (Z.v !== C.GEN_SIZE_V || Z.of !== sig) { bad++; console.log('REFUSED', b, 'cut on', Z.v + '/' + Z.of, 'the card is', C.GEN_SIZE_V + '/' + sig); continue; }
     fs.writeFileSync(path.join(ROOT, f), withSizing(f, Z));
-    console.log('sized', b.padEnd(40), Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg', JSON.stringify(Z.kg), (Z.short | 0) + ' short, of ' + Z.of);
+    console.log(Z.held ? 'HELD ' : 'sized', b.padEnd(40), (Z.map ? Object.keys(Z.map).length : 0) + ' members, +' + Z.kg.total + ' kg', JSON.stringify(Z.kg), (Z.short | 0) + ' short, of ' + Z.of);
   }
   process.exit(bad ? 1 : 0);
 }
@@ -291,6 +291,10 @@ if (args.includes('--check')) {
   for (const f of CARDS) {
     try {
       const raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).spec || {}, Z = raw.sizing;
+      if (Z && Z.held && !Z.map) {   // (A0 25 Dec: its map would make it unstable - the build must read HELD and fly as drawn)
+        const P = C.buildGen(gameSpec(f)).parts.sizing;
+        if (!P || !P.held) { fail(f, 'HELD on the card, but the build does not read it (' + (P ? JSON.stringify(P).slice(0, 80) : 'none') + ')'); continue; }
+        console.log('PASS', base(f).padEnd(40), 'HELD: strengthening would make it unstable (' + Z.held.at + ': ' + Z.held.smDrawn + ' -> ' + Z.held.smSized + '), flies as drawn'); continue; }
       if (!Z || !Z.map) { fail(f, 'no spec.sizing (tools/size_cards.js --from)'); continue; }
       const spec = gameSpec(f);
       if (!spec.sizing || spec.sizing.of !== Z.of) { fail(f, 'the game\'s load path drops or changes spec.sizing'); continue; }
@@ -320,7 +324,7 @@ if (opt('cut')) {
   if (!out) { console.log('--cut needs --out=<file.json>'); process.exit(2); }
   for (const a of args.filter(x => x.startsWith('--rule='))) { const [k, v] = a.slice(7).split('='); C.GEN_RULES[k] = +v; console.log('RULE', k, '=', +v); }
   const spec = gameSpec(f), t0 = Date.now();
-  const o = {}; for (const k of ['rounds', 'cap', 'capfit', 'tol']) if (opt(k)) o[k] = +opt(k);
+  const o = { balance: false }; for (const k of ['rounds', 'cap', 'capfit', 'tol']) if (opt(k)) o[k] = +opt(k);
   const g = C.genSizeSteps(JSON.parse(JSON.stringify(spec)), o);
   let r = g.next();
   while (!r.done) { if (r.value && r.value.round != null) console.log('round', r.value.round + '/' + r.value.of, 'under', r.value.under, ((Date.now() - t0) / 1000).toFixed(0) + ' s'); r = g.next(); }
@@ -330,10 +334,15 @@ if (opt('cut')) {
     for (const l of log) console.log(l);
     Z = Object.assign(Zt, { cut: Z.cut + ' --trim=' + n, user: Z.user, recipe: { start: 'the production pass (genSize)', trim: { n, below: TRIM_BELOW, floor: TRIM_FLOOR }, then: 'the production pass from the trimmed map (genSizeSteps start)', from: Z.kg.total, log } });
   }
+  // STRENGTHENING NEVER MAKES A PLANE UNSTABLE (A0 25 Dec, 66_gen_cert genSizeBalance): the final map judged once - a map that
+  // takes the worst loading corner from >= 0 to < 0 is not written; the card carries HELD (its reason, the kg it would cost)
+  { const B = C.genSizeBalance(JSON.parse(JSON.stringify(spec)), Z.map);
+    console.log('BALANCE', base(f), 'worst corner as drawn ' + B.smDrawn + ', with the map ' + B.smSized + ' (' + B.at + ')' + (B.ok ? ': ok' : ': HELD - the map would make it unstable'));
+    if (!B.ok) { Z.held = { why: 'balance', at: B.at, smDrawn: B.smDrawn, smSized: B.smSized }; Z.wouldMembers = Object.keys(Z.map).length; delete Z.map; } }
   // the empty CG: every node's mass, the payload's ledger rows taken off where the ledger says (else the node masses as built)
   const cg = d => { let m = 0, x = 0, z = 0; for (const n of d.nodes) { m += n.m; x += n.m * n.p[0]; z += n.m * n.p[1]; } return { m: +m.toFixed(2), x: +(x / m).toFixed(4), z: +(z / m).toFixed(4) }; };
-  const d0 = build(spec, null), d1 = build(spec, Z.map);
-  const rep = { card: f, of: Z.of, rating: Z.rating, members: Object.keys(Z.map).length, short: Z.short, under: Z.under, rounds: Z.rounds, kg: Z.kg,
+  const d0 = build(spec, null), d1 = build(spec, Z.map || null);
+  const rep = { card: f, of: Z.of, rating: Z.rating, held: Z.held || null, members: Z.map ? Object.keys(Z.map).length : 0, short: Z.short, under: Z.under, rounds: Z.rounds, kg: Z.kg,
     empty: [+emptyOf(d0).toFixed(2), +emptyOf(d1).toFixed(2)], nodeMassCG: { before: cg(d0), after: cg(d1) }, s: (Date.now() - t0) / 1000 };
   fs.writeFileSync(out, JSON.stringify(Z));
   fs.writeFileSync(out.replace(/\.json$/, '') + '.report.json', JSON.stringify(rep, null, 1));

@@ -1828,8 +1828,24 @@ function* genSizeSteps(spec, opt) {
     kg[c] = Object.keys(m).length ? +(empty(bld(m)) - e0).toFixed(2) : 0;
   }
   kg.total = +(empty(Object.keys(map).length ? bld(map) : d0) - e0).toFixed(2);
+  const bal = o.balance === false ? { ok: true } : genSizeBalance(spec, map);   // (balance: false - size_cards judges its final, trimmed map once)
+  if (!bal.ok) return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, spec, d0.spec.category), rating: d0.spec.category || 'normal',
+    held: { why: 'balance', at: bal.at, smDrawn: bal.smDrawn, smSized: bal.smSized }, kg, short, under, rounds,
+    pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF, sym: 1 } };   // (no map: the plane stays as drawn)
   return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, spec, d0.spec.category), rating: d0.spec.category || 'normal',
            kg, short, under, rounds, pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF, sym: 1 }, map };
+}
+// STRENGTHENING NEVER MAKES A PLANE UNSTABLE (A0 25 Dec, the PC-6: its map put 19.7 kg in the tail and its full-cabin corner
+// went from +0.7 % to -1.4 % static margin): the worst of the four loading corners (64_gen_build's envelope, the readout's,
+// the map in force for the corners' own builds too) as drawn and with the map. A map that takes it from >= 0 to < 0 is
+// never applied: the pass answers HELD (no map, its reason on the design: parts.sizing.held, the structure line says so)
+function genSizeBalance(spec, map) {
+  const at = m => { const prev = GEN_SIZE_OVERRIDE; GEN_SIZE_OVERRIDE = m && Object.keys(m).length ? m : null;
+    try { const E = genShakedown(buildGen(spec)).envelope; return E && E.worst ? { sm: E.staticMarginAft, label: E.worst.label } : null; }
+    finally { GEN_SIZE_OVERRIDE = prev; } };
+  const u = at(null), z = map && Object.keys(map).length ? at(map) : u;
+  if (!u || !z || !isFinite(u.sm) || !isFinite(z.sm)) return { ok: true, why: 'no envelope' };
+  return { ok: !(z.sm < 0 && !(u.sm < 0)), smDrawn: +u.sm.toFixed(4), smSized: +z.sm.toFixed(4), at: z.label };
 }
 function genSize(spec, opt) { const g = genSizeSteps(spec, opt); let r = g.next(); while (!r.done) r = g.next(); return r.value; }
 // THE CACHE: one certificate per build (its spec hash), a few builds deep
