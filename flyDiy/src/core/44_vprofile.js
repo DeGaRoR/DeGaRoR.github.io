@@ -80,7 +80,7 @@ const VPROFILE = (() => {
   const _near = [];
   function surfaceAt(world, x, z) {
     const t = world.terrainH(x, z);
-    const w = typeof world.waterH === 'function' ? world.waterH(x, z) : -Infinity;
+    const w = typeof world.waterH === 'function' ? (world.waterHLive || world.waterH)(x, z) : -Infinity;
     return w > t ? w : t;
   }
   function obstAbove(world, x, z, r, map) {

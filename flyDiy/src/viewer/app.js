@@ -659,7 +659,7 @@
     // over the terrain (or the water) under it, sliding along the surface.
     if (!inGarage && world && typeof world.terrainH === 'function') {
       let g = world.terrainH(x, z);
-      if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > g) g = w; }
+      if (typeof world.waterH === 'function') { const w = (world.waterHLive || world.waterH)(x, z); if (Number.isFinite(w) && w > g) g = w; }
       if (y < g + 0.6) y = g + 0.6;
     }
     const room = inGarage && garageIsHangar() && hangar && hangar.dims;
@@ -7585,7 +7585,7 @@
     WK.rigs = { engRigs: model.engRigs, props: model.props, wheelParts: model.wheelParts, stretchRigs: model.stretchRigs, castorRig: model.castorRig };
     WK.seen = (sim.eng || []).map(() => 0); WK.posOf = null; WK.bladeGone = null; WK.strikes = []; WK.eyeCut = null; WK.eye = null; WK.eyeT = -1;
     WK.env = { ground: (x, z) => world.terrainH(x, z),
-               water: typeof world.waterH === 'function' ? (x, z) => { const h = world.waterH(x, z, sim.t); return Number.isFinite(h) && h > world.terrainH(x, z) ? h : null; } : null };
+               water: typeof world.waterH === 'function' ? (x, z) => { const h = (world.waterHLive || world.waterH)(x, z, sim.t); return Number.isFinite(h) && h > world.terrainH(x, z) ? h : null; } : null };
     const cen = ids => { const c = [0, 0, 0]; for (const i of ids) for (let j = 0; j < 3; j++) c[j] += N[i].p[j] / ids.length; return c; };
     const E = def.refs.engine || [], EO = def.refs.engineOf || E.map(() => 0);
     const cands = [];
@@ -9213,7 +9213,7 @@
       const cx = b[o + 3], cy = b[o + 4], cz = b[o + 5], nx = b[o + 6], nz = b[o + 8];
       const ux = b[o + 9], uy = b[o + 10], uz = b[o + 11], pk = b[o + 13], drag = b[o + 14], wetS = b[o + 15], f = b[o + 16], air = b[o + 17];
       wetGrow(W, g); W.mark[g] = fr;
-      const h0 = world.waterH ? world.waterH(cx, cz) : NaN, h = Number.isFinite(h0) ? h0 : cy;
+      const h0 = world.waterH ? (world.waterHLive || world.waterH)(cx, cz) : NaN, h = Number.isFinite(h0) ? h0 : cy;
       const V = Math.hypot(ux, uz), P = drag * V, rA = Math.sqrt(Math.max(0.05, A));
       // THE ENTRY: the slam's sink speed, or the face's own when the group first goes wet
       let vI = pk > 0 ? Math.sqrt(pk / WFX_SLAM_K) : 0;
@@ -9278,7 +9278,7 @@
       }
       W.fPrev[g] = f; W.seen[g] = A > 0 ? 1 : 0;
     }
-    if (WT && PR.a > 0) { const x = PR.x / PR.a, z = PR.z / PR.a, hw = world.waterH ? world.waterH(x, z) : NaN;
+    if (WT && PR.a > 0) { const x = PR.x / PR.a, z = PR.z / PR.a, hw = world.waterH ? (world.waterHLive || world.waterH)(x, z) : NaN;
       if (Number.isFinite(hw)) WT.stamp(x, z, Math.min(3, Math.max(0.5, 0.7 * Math.sqrt(PR.a))), -0.04 - 0.10 * (PR.w / PR.a), 0, 'press'); }
     for (let g = 0; g < W.seen.length; g++) if (W.mark[g] !== fr) W.seen[g] = 0;   // a group not in contact this read is dry
     return true;
@@ -9300,7 +9300,7 @@
       const V = Math.hypot(vK[0], vK[2]);
       // G2834: the water level the spray is thrown from - the hydro pass's (the worker sends it); never NaN (a missing level
       // drew every particle at y = NaN: no splash, no spray under the worker)
-      if (!Number.isFinite(fx.h)) fx.h = world.waterH ? world.waterH(eK[0], eK[2]) : 0;
+      if (!Number.isFinite(fx.h)) fx.h = world.waterH ? (world.waterHLive || world.waterH)(eK[0], eK[2]) : 0;
       if (!Number.isFinite(fx.h)) { waterFx.wasWet[k] = true; continue; }
       // THE FIELD'S EMITTERS (H7, G460.8) - the hydro's own numbers, never authored:
       if (WT) {
@@ -9399,7 +9399,7 @@
     const KD = window.SPRAY ? SPRAY.KIND.droplet : { drag: 0, gravity: 1, grow: 1 }, KP = window.SPRAY ? SPRAY.KIND.puff : KD, KM = window.SPRAY && SPRAY.KIND.mist ? SPRAY.KIND.mist : KP;
     // (G2838) a heavy drop meeting the water leaves a small ring in the field - a few a frame at most
     const WTi = window.WATER && WATER.field && WATER.field.on ? WATER : null; let rings = 4;
-    const wH = (x, z) => { const h = world.waterH ? world.waterH(x, z) : 0; return Number.isFinite(h) ? h : -1e9; };
+    const wH = (x, z) => { const h = world.waterH ? (world.waterHLive || world.waterH)(x, z) : 0; return Number.isFinite(h) ? h : -1e9; };
     let live = 0;
     for (let q = 0; q < D.age.length; q++) {
       if (D.age[q] >= D.life[q]) { if (S) S.hide(q); else { sp[q * 3] = 0; sp[q * 3 + 1] = -1e4; sp[q * 3 + 2] = 0; } continue; }
@@ -9438,7 +9438,7 @@
   // WATER_FX.burst(x, z, n, vy): a splash's spray by hand at (x, water level, z) - the rig's and the dev panel's door
   // to the sprites without a touchdown (the same droplet + puff mix the touchdown emitter throws)
   if (typeof window !== 'undefined') window.WATER_FX = { burst(x, z, n, vy) {
-    if (!waterFx) return 0; const D = waterFx.drops, h = (world.waterH && Number.isFinite(world.waterH(x, z))) ? world.waterH(x, z) : 0; vy = vy || 2; n = n || 80;
+    if (!waterFx) return 0; const D = waterFx.drops, h = (world.waterH && Number.isFinite((world.waterHLive || world.waterH)(x, z))) ? (world.waterHLive || world.waterH)(x, z) : 0; vy = vy || 2; n = n || 80;
     for (let j = 0; j < n; j++) { const a = Math.random() * 6.2832, rr = 1.5 * (0.3 + 0.7 * Math.random());
       sprayEmit(D, 0, x + Math.cos(a) * rr, h + 0.05, z + Math.sin(a) * rr, Math.cos(a) * (1 + 2 * Math.random()) * Math.min(2, vy), (1.5 + 2.5 * Math.random()) * Math.min(2, vy * 0.8), Math.sin(a) * (1 + 2 * Math.random()) * Math.min(2, vy)); }
     for (let j = 0; j < Math.round(n / 5); j++) { const a = Math.random() * 6.2832, rr = 1.2 * Math.random();
@@ -9490,7 +9490,7 @@
       }
     }
     const S = F.pool, wv = LKW(), ax = wv ? wv[0] : 0, az = wv ? wv[1] : 0;
-    const floor = (x, z) => { const t = world.terrainH ? world.terrainH(x, z) : 0, h = world.waterH ? world.waterH(x, z) : -1e9;
+    const floor = (x, z) => { const t = world.terrainH ? world.terrainH(x, z) : 0, h = world.waterH ? (world.waterHLive || world.waterH)(x, z) : -1e9;
                               return Math.max(Number.isFinite(t) ? t : -1e9, Number.isFinite(h) ? h : -1e9); };
     let live = 0;
     for (let q = 0; q < DUMP_N; q++) {
@@ -11282,7 +11282,7 @@
   // CG over the surface.
   function surfH(x, z) {
     const t = groundH(x, z);
-    const w = (world && typeof world.waterH === 'function') ? world.waterH(x, z) : -Infinity;
+    const w = (world && typeof world.waterH === 'function') ? (world.waterHLive || world.waterH)(x, z) : -Infinity;
     return w > t ? w : t;
   }
   function hudAgl() {
@@ -25087,7 +25087,7 @@
     const wAsk = window.WATER && WATER.field && WATER.field.ask && performance.now() - WATER.field.ask < 500;   // window.WATER, ASKED: a bare WATER throws where the layer is absent (the headless smoke gate)
     const wWet = waterFx && waterFx.wetUntil > performance.now();   // G2090: the wet body's wake and splash (10 s past the last contact)
     if (window.WATER && WATER.fieldStep && !inGarage && (sim.hydro || WATER.field.force || wAsk || wWet)) {   // (no floats and nobody asking: the field runs only when the dev panel forces it)
-      const cgF = sim.cgPos(), wl = world.waterH ? world.waterH(cgF[0], cgF[2]) : -Infinity;
+      const cgF = sim.cgPos(), wl = world.waterH ? (world.waterHLive || world.waterH)(cgF[0], cgF[2]) : -Infinity;
       const want = Number.isFinite(wl) && cgF[1] - wl < 60;
       if (want !== WATER.field.on) WATER.fieldOn(want);
       if (want) { const cv = sim.cgVel ? sim.cgVel() : [0, 0, 0]; WATER.fieldStep(THREE, renderer, cgF[0], cgF[2], running ? fdt : 0, cv[0], cv[2]); }   // (the velocity: the box slides aft of the CG under way)

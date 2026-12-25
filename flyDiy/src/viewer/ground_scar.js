@@ -134,7 +134,7 @@ var GROUND_SCAR = (() => {
     const P = (prims || []).filter(p => p.k === 'c' || p.k === 'g');
     if (!P.length || !world || typeof world.terrainH !== 'function') return mesh.userData.stat;
     const pos = [], nrm = [], uv = [], col = [], idx = [];
-    const gH = world.terrainH, wH = typeof world.waterH === 'function' ? world.waterH : null;
+    const gH = world.terrainH, wH = typeof world.waterH === 'function' ? (world.waterHLive || world.waterH) : null;   // (PHANTOM WATER: the live read, the water as drawn)
     // (G2382: three reads of the ground a vertex, not six - the normal from forward differences over e, the water test
     // (scarSurf's: the water above the ground - 5 cm) on the height already read)
     let lift = S.lift;

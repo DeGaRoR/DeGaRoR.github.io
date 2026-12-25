@@ -1843,16 +1843,16 @@ function hydroSolverCompute(HY, world, f, simT, dt, ctl) {
     const F = fx.F, ctx = fx.ctx, out = fx.out;
     ctx.fill(out.W);
     const eK = out.W[F.edge.K];
-    const h0 = world.waterH ? world.waterH(eK[0], eK[2]) : 0;
+    const h0 = world.waterH ? (world.waterHLive || world.waterH)(eK[0], eK[2]) : 0;
     fx.h = h0;
     if (!(h0 > -1e8) || h0 < eK[1] - 1.5) { fx.wet = 0; zeroTerms(out); continue; }   // dry: well clear of the water
     // H4 (G393): with a sea state the surface is sampled per vertex, with
     // the time (ruling ap: the physics reads the same closed form the
     // renderer draws); a lake, a river, a calm day keep the flat sample
     const waves = world.sea && world.sea.A > 0 && h0 === 0;
-    const water = waves ? { h: (x, z, t) => world.waterH(x, z, t), v: () => ZERO3 }
+    const water = waves ? { h: (x, z, t) => (world.waterHLive || world.waterH)(x, z, t), v: () => ZERO3 }
                         : { h: () => h0, v: () => ZERO3 };
-    if (waves) fx.h = world.waterH(eK[0], eK[2], simT);
+    if (waves) fx.h = (world.waterHLive || world.waterH)(eK[0], eK[2], simT);
     hydroPanels(F, ctx, water, simT, out, { mNode: fx.mNode, dt });
     fx.wet = out.wetF + out.wetA + out.wetOther;
     wetAny += fx.wet;
@@ -2761,14 +2761,14 @@ function wetSolverPass(WB, world, f, simT, dt) {
   WB.wet = 0; WB.drag = 0; WB.buoy = 0;
   if (!world || typeof world.waterH !== 'function') return 0;
   const i0 = WB.nodes[0] * 3;
-  const h0 = world.waterH(p[i0], p[i0 + 2]);
+  const h0 = (world.waterHLive || world.waterH)(p[i0], p[i0 + 2]);
   if (!(h0 > -1e8)) return 0;
   let yMin = Infinity; for (const i of WB.nodes) yMin = Math.min(yMin, p[i * 3 + 1]);
   const amp = world.sea && world.sea.A > 0 ? 3 * world.sea.A : 0;
   if (yMin > h0 + 1.5 + amp) return 0;                       // dry: well clear of the water
   const waves = amp > 0 && h0 === 0;
   const H = WB.h;
-  for (const i of WB.nodes) H[i] = waves ? world.waterH(p[i * 3], p[i * 3 + 2], simT) : h0;
+  for (const i of WB.nodes) H[i] = waves ? (world.waterHLive || world.waterH)(p[i * 3], p[i * 3 + 2], simT) : h0;
   if (WB.axPair) { const a = WB.axPair[0] * 3, b = WB.axPair[1] * 3, ax = WB.axle;
     ax[0] = p[b] - p[a]; ax[1] = p[b + 1] - p[a + 1]; ax[2] = p[b + 2] - p[a + 2]; nrm(ax); }
   const wet = wetCompute(WB, fh, dt * WB.every);

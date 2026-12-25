@@ -1022,7 +1022,7 @@ function makePilot(sim, def, world, opts) {
   const AMPHF_TO = AMPHG && !!(def.spec && def.spec.gear && def.spec.gear.type === 'floats');
   // (no destination - a glide with nowhere picked: null, and the surface under the aeroplane decides)
   const gearWetDest = () => { const to = ap.route && ap.route.to; return to ? !!(to.surface === 4 || to.water || to.kind === 'water') : null; };
-  const gearWetUnder = (x, z) => { try { return typeof world.waterH === 'function' && typeof world.terrainH === 'function' && world.waterH(x, z) > world.terrainH(x, z) + 0.2; } catch (e) { return false; } };
+  const gearWetUnder = (x, z) => { try { return typeof world.waterH === 'function' && typeof world.terrainH === 'function' && (world.waterHLive || world.waterH)(x, z) > world.terrainH(x, z) + 0.2; } catch (e) { return false; } };
   ap.profile = PRF.name;   // G2085: who flies (the page's evidence, the gates): the profile's name, 'expert' for none
   const humRand = () => { HUM.seed = (HUM.seed + 0x6D2B79F5) | 0; let t = HUM.seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   // G2085 (PILOT-PERSONA): THE PERSON'S GAIN (McRuer's crossover model: a human in a loop sets their own gain so the
@@ -1503,7 +1503,7 @@ function makePilot(sim, def, world, opts) {
   // the surface. One helper, every read the pilot makes of the ground.
   const groundH = (x, z) => {
     const t = world.terrainH(x, z);
-    const w = (typeof world.waterH === 'function') ? world.waterH(x, z) : -Infinity;
+    const w = (typeof world.waterH === 'function') ? (world.waterHLive || world.waterH)(x, z) : -Infinity;
     return w > t ? w : t;
   };
   // GTRAM: THE ALTIPORT'S SLOPE - the grade the aeroplane lands ONTO (uphill along the landing frame,

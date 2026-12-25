@@ -421,7 +421,7 @@ function siteRunwayModel(aero, world, opts) {
   const floor = (x, z) => {                              // the terrain or the water over it
     if (!hasT) return aero.elev || 0;
     const t = world.terrainH(x, z);
-    const w = (typeof world.waterH === 'function') ? world.waterH(x, z) : -Infinity;
+    const w = (typeof world.waterH === 'function') ? (world.waterHLive || world.waterH)(x, z) : -Infinity;
     return w > t ? w : t;
   };
   const ground = (x, z) => {

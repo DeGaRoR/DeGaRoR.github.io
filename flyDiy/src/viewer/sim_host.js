@@ -106,7 +106,7 @@ function simHostProbe(world, pts, t, H, opts) {
       ws: world.climate && world.climate.sample ? world.climate.sample(q[0], q[1], q[2], t) : null,
       pm: world.premises && world.premises.overlay ? (O => { const h0 = world.premises.base.terrainH(q[0], q[2]);
         return { d: O.terrainH(q[0], q[2], h0), f: O.terrainFast ? O.terrainFast(q[0], q[2], h0) : null }; })(world.premises.overlay) : null,
-      s: world.surface ? P(world.surface(q[0], q[2])) : null, wh: world.waterH ? world.waterH(q[0], q[2]) : null,
+      s: world.surface ? P(world.surface(q[0], q[2])) : null, wh: world.waterH ? (world.waterHLive || world.waterH)(q[0], q[2]) : null,
       tr: world.treesNear ? world.treesNear(q[0], q[2], near).length : null,
       ob: world.obstacles ? world.obstacles.near(q[0], q[2], near).slice() : null })),
   };

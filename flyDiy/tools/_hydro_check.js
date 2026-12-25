@@ -327,6 +327,28 @@ console.log('\n6. THE LAKE\'S SURFACE IS THE DATA\'S (a stub island: a bowl with
     // thousands of points, which this bound catches on sight.
     verdict(over <= 10 && worst <= 0.5, `${over} of ${tot} water points stand above their own record, by at most ${f(worst, 2)} m (bound: 10 points and 0.5 m - overlapping boxes; the fill's rim was 6.09 m at Skaters Lake and 23.15 m at worst)`);
     verdict(ok / Math.max(tot, 1) > 0.97, `${f(100 * ok / Math.max(tot, 1), 2)} % of the island's lake water is exactly its record's level (bound 97 %; the rest is the coast, where the sea answers)`);
+    // PHANTOM WATER (BOX-LIVE, 25 Dec; Seaplanes' water walls): a lake record is a rectangle, and waterAt floods any ground under
+    // its level anywhere in it - w5's shoulder in 9 m of water 400 m from its lake's drawn line, w19's row under 24 m. The LIVE
+    // read (world.waterHLive: the solver, the floats, the splash, the sound, the autopilot) keeps a box's level to 30 m of a lake
+    // line; the build read (waterH / waterHBuild: the plants, the premises, the cooks) is today's until split B. Held: the live
+    // read equals waterH wherever the water is DRAWN (the lake field over -3 m: render_world's quad edge), no box level stands
+    // live more than 30 m from every line, and w5's corner (lake 24.89, box x0 3106 / z1 -2836) is wet for the build, dry live
+    if (typeof W7.waterHLive !== 'function' || !W7.island.lakeAt) verdict(false, 'phantom water: world.waterHLive and island.lakeAt are exported');
+    else {
+      const LA = W7.island.lakeAt; let drawn = 0, drift = 0, ph = 0, stay = 0, deep = 0;
+      for (const L of lakes) for (let x = L.x0 + 5; x <= L.x1 - 5; x += 20) for (let z = L.z0 + 5; z <= L.z1 - 5; z += 20) {
+        const sd = LA(x, z), b = W7.waterH(x, z), v = W7.waterHLive(x, z);
+        if (sd > -3) { drawn++; if (b !== v) drift++; continue; }
+        if (sd >= -30 || b === 0) continue;
+        const t = W7.terrainH(x, z); if (!(b > t + 0.05)) continue;
+        ph++; if (b - t > deep) deep = b - t; if (v === b) stay++;
+      }
+      const w5b = W7.waterH(3110, -2840), w5v = W7.waterHLive(3110, -2840), w5t = W7.terrainH(3110, -2840);
+      console.log(`   phantom water: ${drawn} drawn points (20 m) in the lakes' boxes, ${drift} where the live read differs; ${ph} build-wet points over 30 m from every line (${f(ph * 0.04, 1)} ha, deepest ${f(deep, 1)} m), ${stay} still wet live; w5's corner: build ${f(w5b, 2)}, live ${Number.isFinite(w5v) ? f(w5v, 2) : w5v}, ground ${f(w5t, 2)}`);
+      verdict(drawn > 10000 && drift === 0, `phantom water: the live read is waterH at every one of ${drawn} drawn lake points (${drift} differ)`);
+      verdict(ph > 100 && stay === 0, `phantom water: no lake box's level stands live more than 30 m from every lake line (${stay} of ${ph} build-wet points; the build read keeps them until split B)`);
+      verdict(Math.abs(w5b - 24.89) < 0.01 && !(w5v > w5t), `phantom water: w5's shoulder is wet for the build (${f(w5b, 2)}) and dry live (${Number.isFinite(w5v) ? f(w5v, 2) : w5v} over ground ${f(w5t, 2)})`);
+    }
   }
 }
 
