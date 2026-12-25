@@ -1,1 +1,1 @@
-RUNNING reds-fullb3-6t (WORKER-10, queued 16:21:07Z): right after reds-fullb3-2a, same tree. SKIPPED-BROWSER: FLIGHTSCRIPT.
+MOVED to W7 by A0 REDS (18:36Z): reds-fullb3-6t is NOT run here (never started). WORKER-10
