@@ -1,4 +1,4 @@
-RUNNING
+DONE
 REDS FULL B2 2 (job reds-fullb2-2) on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only), built here for testing only; list fullb2/reds-fullb2-2.txt
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
@@ -164,3 +164,5 @@ FAIL rows, word for word (per gate):
     FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
 counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 110 / FAIL 6 / NO VERDICT 0
+
+REDS FULL B2 2 DONE  PASS 110 / FAIL 6 / NO VERDICT 0
