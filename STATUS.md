@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T08:36:52Z
+2026-12-25T08:37:12Z
 RUNNING: ws635-air-1 (airfields) since 08:36Z
-QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 WORKER-4 next: ws635-air-1 (* World airfields, A0 batch 2, renamed from ws635-1 by its owner: dcd033aaa; QUEUED line 4e8a7d345; chained after cldskip-3) / 3 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 4 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 3 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 00:00Z b3-cook-1 RE-POINTED again to brutus-3 c8461963d; helper 26 told; QUEUED.txt updated with ETA ~00:30Z start (phys-stabtie-1 base at 5/21 at 23:29Z)
 - phys-stabtie-1 DONE (helper 26, a44742d7b, checked): a0-physics-1 ba48bc7c0 12/3/0 vs master 88761dc5a 12/3/0 of 15; same GATE lines, FAIL rows identical (ARCHETYPES s2, CARDS, DESIGNCHECK = on master); only differing rows: PARTS 1785 vs 1784 rows (stTieK row), COMMITHYGIENE 1 vs 0 commits; no card/hash/flight row moves. Helper 26 -> b3-cook-1
 - b3-cook-1 CLAIMED by helper 26 (155cbd014, 00:19Z, checked), cooking brutus-3 c8461963d (job file at a0-hp3-jobs 3caa0fb1b still names it)
 - 00:23Z slaunch-1 AMENDED again by * Pilot: P = 627c9b134; not started yet; helper 20 told
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 08:10Z ws635-1 (airfields) renamed ws635-air-1 by its owner before it started: out claude/ci-results-ws635-air-1 (QUEUED 4e8a7d345); claude/ci-results-ws635-1-af carries only a MOVED note (ae097ed6b); nothing pushed to claude/ci-results-ws635-1
 - 08:20Z WORKER-4 CONTAINER RESTART (right after cldskip-3's gamer probe: Chrome OOM-killed, anon-rss ~6.5 GB at 480x270). cldskip-3: retro ERROR (page_rig 150 s page-call limit), overcast SAME (STILL held, 0 px off vs on), gamer OOM -> stopped as asked; retro retry restarted 08:22Z, then ws635-air-1
 - 08:36Z deform-trim received (* Deform, own container): run.sh + trim.js read; QUEUED line pushed; chained after ws635-air-1
+- cldskip-3 DONE (WORKER-4, 39f4a3908): CLOUDGHOST PASS 37/37 (cldskip-2's 3 reds gone); retro SAME on its one retry (first ERROR: page_rig 150 s), overcast SAME (STILL held, 0 px), gamer NO VERDICT (Chrome OOM ~6.5 GB at 480x270; container restart)
