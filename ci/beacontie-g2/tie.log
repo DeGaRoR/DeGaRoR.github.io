@@ -1,2 +1,4 @@
 cards 106
 same   list:11 Camel-alike  (builds/candidates/camel_2026-10.json)  slices 3  lamps 23  286 s
+same   list:12 DC-3-alike  (builds/candidates/dc3_2026-10.json)  slices 3  lamps 115  375 s
+same   list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)  slices 3  lamps 27  353 s

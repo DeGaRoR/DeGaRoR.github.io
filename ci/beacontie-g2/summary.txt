@@ -1,4 +1,4 @@
-RUNNING beacontie-g2 (helper 2, partial at 03:34Z): 1 of 12 cards done
+RUNNING beacontie-g2 (helper 2, partial at 03:44Z): 3 of 12 cards done
 beacontie-g2: tree cab22f6b63c211dbe7d3b7354aca0084b818959f; HEAD cab22f6b63c211dbe7d3b7354aca0084b818959f checked (= the tree); alone in the container; build.log exit 0
 
 == fragment -> card (the tool's own card-list rule, replayed read-only: 'file or name CONTAINS the fragment'; out of 106 cards)
@@ -18,6 +18,8 @@ beacontie-g2: tree cab22f6b63c211dbe7d3b7354aca0084b818959f; HEAD cab22f6b63c211
 
 == MOVED / same / FAILED lines and the TIEFLEET line (word for word, tie.log)
 same   list:11 Camel-alike  (builds/candidates/camel_2026-10.json)  slices 3  lamps 23  286 s
+same   list:12 DC-3-alike  (builds/candidates/dc3_2026-10.json)  slices 3  lamps 115  375 s
+same   list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)  slices 3  lamps 27  353 s
 
 == run.log
 build exit 0
