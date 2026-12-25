@@ -1259,7 +1259,12 @@ function aeroBaseReach(map, prev, next, neutral, eq, names, opts) {
     }
     layer.push([k, toBody]);
   }
-  for (const nm of names || [])
+  // WS-638 (25 Dec, the Twin Otter v2's card: pillarFront kept an old tint and no roughness): EVERY exterior cage section takes
+  // the pick, drawn now or not - the garage passes the mesh's own material names, and a section the build does not draw today
+  // (pillarFront, the nose aperture's band, on a plane with no nose engine) kept the paint of the day it was last drawn, to
+  // come back in it with the next nose. The names still bring the frame parts that are only outside here (the boom, an open truss)
+  const cageAll = Object.keys(AERO_ROLE).filter(k => ['skin', 'rail', 'pillar'].includes(AERO_ROLE[k]));
+  for (const nm of new Set(cageAll.concat(names || [])))
     if (['skin', 'rail', 'pillar'].includes(AERO_ROLE[nm]) || nm === 'boomTube' || (nm === 'tube' && opts && opts.open)) put(nm);
   put('body');
   // the parent-wearing parts follow by having NO override: clear theirs - a hand colour too (G2750: the global paint

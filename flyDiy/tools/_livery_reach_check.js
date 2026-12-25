@@ -137,6 +137,18 @@ for (const [tag, [key0, cons]] of Object.entries(STOCK)) {
     ok(t != null && EQ(t, NEW), 'G3549: the second plane\'s ' + k + ' wears the global paint, got ' + hex(t));
   }
 }
+// WS-638 (25 Dec, the Twin Otter v2's card: pillarFront kept an old tint and no roughness): the garage passes the MESH's material
+// names, and a section this build does not draw today (pillarFront, the nose aperture's band, with no nose engine) takes the pick
+// all the same - colour and roughness - so it never comes back in an old paint with the next nose
+{
+  const drawn = CAGE.filter(k => k !== 'pillarFront');
+  const map = { body: 0xcc2222, pillarFront: 0xf4f0ea, pillarCabin: 0xcc2222 };
+  A.aeroBaseReach(map, map.body, NEW, null, EQ, drawn); map.body = NEW;
+  ok(EQ(map.pillarFront, NEW) && EQ(map.pillarCabin, NEW), 'WS-638: a cage section the build does not draw (pillarFront) takes the pick too, got ' + hex(map.pillarFront));
+  const rough = { body: 1.2, pillarFront: undefined };
+  A.aeroBaseReach(rough, 1.2, 1.75, 1, (x, y) => Math.abs(x - y) < 1e-6, drawn);
+  ok(rough.pillarFront === 1.75, 'WS-638: ...and the base roughness, got ' + rough.pillarFront);
+}
 // ...and the REPAINT half, the user's bug: the second plane wears a COPY of the pooled material (_cage_wing.js
 // wingMat, aeroPlane 2); the garage's repaint swaps only the materials the requests handed out (_cage_ui.js), so
 // the copy kept the old paint. aeroPlaneRepaint (a PAGE.repaint hook) hands it the copy of the replacement.
