@@ -1,0 +1,1 @@
+RUNNING stepprof-2 since 2026-12-25T20:00:00Z UTC: Twin Otter v2 card (87c28a1cb7) on the core at 00457e2f319d5690143eb84f28a4b85997a1b7a4 (node only)
