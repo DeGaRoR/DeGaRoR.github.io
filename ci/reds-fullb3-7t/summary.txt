@@ -1,0 +1,1 @@
+RUNNING reds-fullb3-7t: queued 16:21 UTC; A0's order via A0 REDS: Brutus-3's lists first: fullb3-5a (starting now) > fullb3-7t > reds-full4b-2 > reds-fullt4-3 (lines 10-14 left) > reds-fullt4-4
