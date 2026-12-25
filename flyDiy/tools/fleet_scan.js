@@ -82,7 +82,7 @@ for (const f of files) {
                vTaper: t.vTaper, hTaper: t.hTaper, postGap: S.fuselage && S.fuselage.postGap };
     if (FULL) {   // (--full: the stall, the climb, the glide, the certificate)
       const o = out[f]; o.Vs = sh.Vs; o.climb = sh.climbRate; o.LD = sh.LDbest;
-      if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.roc = PM.roc; o.Vmax = PM.Vmax; } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
+      if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.Vmax = PM.Vmax; o.roc = PM.Vmax != null ? PM.roc : null; /* no top speed = the thrust never meets the drag (a glider, or a dummy engine): its 'best climb' is a sink, left out */ } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
       if (CERT && typeof C.genCertAttach === 'function') { const CC = C.genCertAttach(def); if (CC) { o.lim = +CC.limit; o.ult = +CC.ult; } }
       const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? Object.values(Z.kg).reduce((p, q) => p + (+q || 0), 0) : 0; o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
     }
