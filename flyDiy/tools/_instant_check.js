@@ -58,6 +58,7 @@ const LENS = `(() => { const S = window.CAGE_UI_SCENE; if (!S) return -1; let n 
 // the stand differs between the release and the plain build, and the pick bodies' first vertices - what poses edCrewPick apart
 const BONES = `(() => { const S = window.CAGE_UI_SCENE, T = window.THREE; if (!S || !T) return '{}'; S.updateMatrixWorld(true); const inv = new T.Matrix4().copy(S.matrixWorld).invert(), m = new T.Matrix4(), out = {}, pk = [];
   S.traverse(o => { if (o.isBone) { m.multiplyMatrices(inv, o.matrixWorld); let p = o, path = []; while (p && p !== S && path.length < 40) { path.push(p.name || p.type); p = p.parent; } out[path.join('<')] = Array.from(m.elements); }
+    if (o.name === 'edLamp_beacon' && o.geometry) { const g = o.geometry; g.computeBoundingBox(); const c = g.boundingBox.getCenter(new T.Vector3()).applyMatrix4(o.matrixWorld).applyMatrix4(inv); (out.__beacon || (out.__beacon = [])).push([c.x, c.y, c.z, g.attributes.position.count, o.parent && o.parent.name]); }
     if (o.name === 'edCrewPick') { const a = o.geometry.attributes.position.array; pk.push(Array.from(a.slice(0, 9))); } });
   out.__pick = pk; return JSON.stringify(out); })()`;
 const BONEDIFF = !!process.env.BONEDIFF;
@@ -186,11 +187,22 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       else {
         await noseSettled();
         const hA = hash(), A = JSON.parse(run(FP));
+        let X = null, bnA = null, bnX = null;
+        if (BONEDIFF) { bnA = JSON.parse(run(BONES)); run('(() => { CAGE_UI.armSeedCut(); CAGE_UI.build(); CAGE_UI.sliceFlush(); return 1; })()'); await noseSettled(); X = JSON.parse(run(FP)); bnX = JSON.parse(run(BONES)); log('   SP seedInfo after the re-cut ' + JSON.stringify(U.seedCutInfo())); }
         const longS = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
         longS(); await noseSettled();
         const hB = hash(), B = JSON.parse(run(FP));
         longS(); await noseSettled();
         const C = JSON.parse(run(FP));
+        if (BONEDIFF) { const bnB = JSON.parse(run(BONES));
+          const dif = (P, Q) => { const r = []; for (let i = 0; i < Math.max(P.out.length, Q.out.length); i++) if (P.out[i] !== Q.out[i]) r.push(i + ':' + String(Q.out[i] || P.out[i]).split(' # ')[1]); return r; };
+          const bd = (x, y) => { let n = 0, w = 0, wk = ''; for (const k of Object.keys(y)) { if (k[0] === '_' && k[1] === '_') continue; const a = x[k], b = y[k]; if (!a) { n++; continue; } let d = 0; for (let i = 0; i < 16; i++) d = Math.max(d, Math.abs(a[i] - b[i])); if (d > 0) { n++; if (d > w) { w = d; wk = k; } } } return n + ' bones differ, worst ' + w.toExponential(3) + ' ' + wk.slice(0, 120); };
+          log('   SP boot seed (A) vs long (B): ' + JSON.stringify(dif(A, B)).slice(0, 600));
+          log('   SP re-cut seed (X) vs long (B): ' + JSON.stringify(dif(X, B)).slice(0, 600));
+          log('   SP long (B) vs long (C): ' + JSON.stringify(dif(B, C)).slice(0, 300));
+          log('   SP bones A vs B: ' + bd(bnA, bnB) + '\n   SP bones X vs B: ' + bd(bnX, bnB));
+          log('   SP beacon A ' + JSON.stringify(bnA.__beacon) + '\n   SP beacon X ' + JSON.stringify(bnX.__beacon) + '\n   SP beacon B ' + JSON.stringify(bnB.__beacon));
+          log('   SP pick A ' + JSON.stringify(bnA.__pick) + '\n   SP pick X ' + JSON.stringify(bnX.__pick) + '\n   SP pick B ' + JSON.stringify(bnB.__pick)); }
         const diffs = []; let noise = 0;
         for (let i = 0; i < Math.max(A.out.length, B.out.length); i++) {
           if (A.out[i] === B.out[i]) continue;
