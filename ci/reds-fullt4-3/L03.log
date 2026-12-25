@@ -1,0 +1,209 @@
+===== LINE 3/15 2026-12-25T14:51:10Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE,SIZING,CERTGATES   # FIRST: a must-green of the physics release (A0 25 Dec)
+=== SIZECORE ===
+A. THE RATING LIST
+ok   A the keys in the row's order: normal,light,sailplane,aerobatic,utility,transport
+ok   A the old four keep their g (no saved build moves)
+ok   A utility +4.4 (14 CFR 23.337(a))
+ok   A transport by weight: 1000 kg 3.80, 5000 kg 3.24, 12000 kg 2.76, 30000 kg 2.50, 80000 kg 2.50
+ok   A transport capped at 3.8 (light) and floored at 2.5 (heavy), 14 CFR 25.337(b)
+ok   A transport negative -1.0 g (14 CFR 25.337(c))
+ok   A every label shows its g
+ok   A the garage row is the one list (certCat, 0..5)
+B. THE SIGNATURE CARRIES THE RATING
+ok   B absent = normal
+ok   B the paint, the wear and the build's own keepings leave it alone
+ok   B a design row moves it (the rating row in the spec)
+ok   B the same frame, normal vs utility: aa05f3a6 / 1f54bb43
+C. THE PASS (one round, the Cub)
+ok   C a map of 16 members, +0.7 kg, 6 short, 16.3 s
+ok   C every ratio past 1 and under the cap
+ok   C the two sides built alike: 180 mirror pairs, 0 differ
+ok   C its signature is the unsized build's
+ok   C buildGen applies it: {"applied":true,"n":16,"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.68,"total":0.7}}
+ok   C another rating (utility): stale, the unsized build
+ok   C the stale build has the frame's members
+ok   C a repaint keeps it applied
+ok   C the sized build's resolved spec re-fed keeps it applied (its _frame moved with the CG)
+D. THE WIRING
+ok   D the worker runs the core's pass
+ok   D the roll-out never waits, and kills a running sizing job
+ok   D the job starts only after 30 s of an idle garage
+ok   D out of the garage the job dies (never in a flight)
+ok   D an edit kills the running job
+ok   D the shipped index first; no job on the phone rung; SIZE_STATE
+E. THE STAMP IS THE CERTIFICATE'S DESIGN (the shipped Cub card)
+ok   E the card's v6 map is this design's and applied (aa05f3a6)
+ok   E the engine's sound changed: the map stays
+ok   E the engine's sound row removed: the map stays
+ok   E the cooling verdicts (ring / band, and per unit): the map stays
+ok   E a new livery (paint and finish): the map stays
+ok   E a new registration: the map stays
+ok   E the wear: the map stays
+ok   E the fuel aboard (45 -> 20 l): the map stays
+ok   E the cargo aboard (15 kg): the map stays
+ok   E a cargo bay (0.4 m long: structure): members added (404 -> 420), the map goes
+ok   E a belly pod fitted (its mounts: structure): members added (404 -> 426), the map goes
+ok   E a spar (the root spar cap x 1.5): the map goes (stale, the unsized build)
+ok   E the rating (utility): the map goes (stale, the unsized build)
+F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)
+ok   F cub_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F jodel_2026-09-20_corrected: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F cessna172r_2026-11-08: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F dc3_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F stearman_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F tigermoth_2026-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+ok   F archaeopteryx_2026-11-10: the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+    at Object.readFileSync (node:fs:440:20)
+    at rawOf (/workspace/wt/flyDiy/tools/_load_build.js:87:48)
+    at Object.loadBuild (/workspace/wt/flyDiy/tools/_load_build.js:123:13)
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/_size_core_check.js:132:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+}
+
+Node.js v22.23.5
+(exit code 1)
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS pc6_drafting_2026-11-11                  unsized (held out: its balance is being checked first (A0 25 Dec))
+[stderr]
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+    at Object.readFileSync (node:fs:440:20)
+    at indexOf (/workspace/wt/flyDiy/tools/size_cards.js:284:53)
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/size_cards.js:312:17)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+}
+
+Node.js v22.23.5
+(exit code 1)
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+SIZECORE  FAIL    93.5 s
+SIZING    FAIL   457.3 s
+CERTGATES PASS    21.5 s
+total            572.3 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-25T15:00:42Z

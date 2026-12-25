@@ -1,5 +1,5 @@
-reds-fullt4-3: line 2/15 done 14:51:07
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 15; not run yet: SIZECORE, SIZING, CERTGATES, SCENERYLIGHTS, LIVERYREACH, BENCHREPORT, GARAGEFIRST, ENERGYBASE, FLIGHTEVIDENCE, GROUNDBOX, NAVAID, PILOTS, MISSIONLIVE, TARR, GENPAIRS, ATMOS, SNAPSHOTS, HITBOX, WEARTAB, SKIN, DUST, WEATHER, RWYLIGHTS, WEATHERPLAN, WINGSTRUCT, PARTS, QSCUT, STORYPACK, SITE, WETFX, AA, STRESS, BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
+reds-fullt4-3: line 3/15 done 15:00:42
+so far: 1 PASS / 0 FAIL / 2 NO VERDICT; lines done [1, 2, 3] of 15; not run yet: SCENERYLIGHTS, LIVERYREACH, BENCHREPORT, GARAGEFIRST, ENERGYBASE, FLIGHTEVIDENCE, GROUNDBOX, NAVAID, PILOTS, MISSIONLIVE, TARR, GENPAIRS, ATMOS, SNAPSHOTS, HITBOX, WEARTAB, SKIN, DUST, WEATHER, RWYLIGHTS, WEATHERPLAN, WINGSTRUCT, PARTS, QSCUT, STORYPACK, SITE, WETFX, AA, STRESS, BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
 ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
@@ -9,6 +9,13 @@ start: 2026-12-25T14:50:56Z
 each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
+SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
+CERTGATES        PASS       (line 3) GATE CERTGATES: PASS
 
 -- every FAIL row, word for word
-(none)
+SIZING
+    FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+    FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
+    FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+
