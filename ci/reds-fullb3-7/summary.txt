@@ -1,0 +1,43 @@
+RUNNING - IN PROGRESS (0 of 14 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: FLOATDUP, HBPHONE.
+
+GARAGEIDS          not run yet
+DERIVED (its planes) not run yet
+FREIGHT            not run yet
+CESSNAVREF         not run yet
+INSTANTREL         not run yet
+MONOWHEEL          not run yet
+FLOATDUP           SKIPPED-BROWSER (google-chrome --headless)
+PHONETRIP          not run yet
+BENCHTORN          not run yet
+COCKPITCTL         not run yet
+PANELRULES         not run yet
+ENGN               not run yet
+ROUNDTRIP          not run yet
+COOKWAIT           not run yet
+WORLDRAIL          not run yet
+CAGEFIT            not run yet
+SWAY               not run yet
+REFBLOCK           not run yet
+CARDDRAG           not run yet
+SCENERY            not run yet
+ROADLOD            not run yet
+WINGSPLIT          not run yet
+SURF               not run yet
+WIRES              not run yet
+UILAYER            not run yet
+FLIGHTREC          not run yet
+ANIMALS            not run yet
+PARKED             not run yet
+COVERIDLE          not run yet
+GARAGEVIEW         not run yet
+APHONEST           not run yet
+CLOCKBAKE          not run yet
+ROOMMERGE          not run yet
+COMPSTEPS          not run yet
+CARDFUTURE         not run yet
+ENGHEADS           not run yet
+HBPHONE            SKIPPED-BROWSER (page_rig.js)
+TREEWALK           not run yet
+RECDIVERGE         not run yet

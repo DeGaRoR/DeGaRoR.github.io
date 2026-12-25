@@ -1,0 +1,7 @@
+id: reds-fullb3-7
+ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3)
+list: claude/reds-full-jobs 288cb6fbd fullb3/reds-fullb3-7.txt
+start UTC: 2026-12-25T13:44:25Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids BENCHTIME|CREWLOAD|PREMISES|FLOATDUP|GARAGETAPS|HBPHONE|NOCONES|PILOTPAGE|TREESHEETS are taken out of their --only lists (cloud node-only rule)
