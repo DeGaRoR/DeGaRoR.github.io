@@ -1,4 +1,4 @@
-RUNNING reds-fullph-1a: 34 PASS / 6 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 14 PENDING of 57 run_gates gates; DERIVED planes 5 PASS / 0 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 13 of 14
+RUNNING reds-fullph-1a: 46 PASS / 8 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER of 57 run_gates gates; DERIVED planes 5 PASS / 0 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 14 of 14
 
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1 (PHYSICS TRIAL 1, a test branch); SOURCES ONLY: L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (never committed). Between L01 and L02 one short job ran (gliders-twA, TAILWHEEL on a0-physics-1, in its own worktree), as the README allows), HEAD checked before every line. List: fullph/reds-fullph-1a.txt @ 28680d132 (claude/reds-full-jobs), every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -48,20 +48,20 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   PAVEXACT           | PASS            | PASS
   SIMWORKER-EDGES    | PASS            | PASS
   IMPSHARE           | SKIPPED-BROWSER | require('./page_rig.js')
-  SCENERYLIGHTS      | PENDING         | 
-  LIVERYREACH        | PENDING         | 
-  BENCHREPORT        | PENDING         | 
-  GARAGEFIRST        | PENDING         | 
-  ENERGYBASE         | PENDING         | 
-  FLIGHTEVIDENCE     | PENDING         | 
-  GROUNDBOX          | PENDING         | 
-  NAVAID             | PENDING         | 
-  PILOTS             | PENDING         | 
-  MISSIONLIVE        | PENDING         | 
-  TARR               | PENDING         | 
-  GENPAIRS           | PENDING         | 
-  ATMOS              | PENDING         | 
-  SNAPSHOTS          | PENDING         | 
+  SCENERYLIGHTS      | PASS            | PASS
+  LIVERYREACH        | PASS            | PASS
+  BENCHREPORT        | PASS            | PASS
+  GARAGEFIRST        | PASS            | PASS
+  ENERGYBASE         | FAIL            | FAIL
+  FLIGHTEVIDENCE     | PASS            | PASS
+  GROUNDBOX          | PASS            | PASS
+  NAVAID             | PASS            | PASS
+  PILOTS             | PASS            | PASS
+  MISSIONLIVE        | PASS            | PASS
+  TARR               | PASS            | PASS
+  GENPAIRS           | PASS            | PASS
+  ATMOS              | PASS            | PASS
+  SNAPSHOTS          | FAIL            | FAIL
 
 == DERIVED (tools/_derived_check.js --planes list:N, one process each)
   list:1    | exit 0 | PASS
@@ -94,3 +94,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
    (no FAIL row printed; see its GATE line)
 -- INSTANTREL (PASS/PASS/FAIL (1 row(s) differ))
    (no FAIL row printed; see its GATE line)
+-- ENERGYBASE (FAIL)
+   FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+   FAIL carbon: node masses moved
+   FAIL carbon: node positions moved
+   FAIL carbon: ledger moved
+-- SNAPSHOTS (FAIL)
+   FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped 78f57a0df9712358, the files 340fcb861cb7d491 - run node tools/snapshots.js --write
