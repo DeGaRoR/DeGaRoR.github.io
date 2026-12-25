@@ -1,1 +1,12 @@
-RUNNING labw-bootlift-1: claimed by WORKER-2 at 22:22 UTC (moved from WORKER-1 by * A0 Assist); runs on HELPER-D (session_01RorUqJ1Pk7PFwrLgYc6Uxh) after its current gliders-phB line (~23:15), right after labw-gates-5. Results replace this file.
+RUNNING labw-bootlift-1: s1 not run yet; s1_seedwarm0 not run yet; s2 not run yet
+sides (each fetched, checkout -f, HEAD checked, built in flyDiy, never committed; run as labw-bootlift-1.txt writes, claude/a0-hp3-jobs 01e630310f): s1 = claude/ready/lab-workers-3 e8a37d976a, s2 = claude/ready/lab-workers-2 cbb9f096ae
+s1: not checked out yet
+s2: not checked out yet
+each run under timeout 3300; its log whole beside this file (<run>.log, stdout and stderr together as the job file writes it).
+
+s1 (s1 = claude/ready/lab-workers-3 e8a37d976a, node tools/_bootlift_check.js --child hard): not run yet
+
+s1_seedwarm0 (s1, BOOTLIFT_QUERY='seedwarm=0' node tools/_bootlift_check.js --child hard): not run yet
+
+s2 (s2 = claude/ready/lab-workers-2 cbb9f096ae, node tools/_bootlift_check.js --child hard): not run yet
+
