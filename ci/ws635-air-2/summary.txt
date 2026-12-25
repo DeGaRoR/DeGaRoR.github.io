@@ -1,1 +1,6 @@
-RUNNING ws635-air-2 (* World · airfields) on WORKER-4 since 10:04Z
+PARTIAL ws635-air-2 (WORKER-4, 10:05Z): gates_a done, gates_b running
+GATE RAIN: PASS
+GATE ROADLOD: PASS
+  FAIL 1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (8 sites)
+GATE GARAGEFIRST: FAIL (1)
+GATE STORY: PASS
