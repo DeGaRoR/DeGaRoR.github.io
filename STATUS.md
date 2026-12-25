@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:39:23Z (UTC)
+- updated: 2026-12-25T12:45:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-a HERE
-- last progress: 12:39Z deform-cgfix2-base DONE
+- running job: w26-a + brutus2-short-2 HERE
+- last progress: 12:45Z brutus2-short-2 started
 - queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z
-brutus2-short-2 (* Livery; PM 2bb84bb97 + SF 103a6283f): next (beside w26-a if memory allows)
+brutus2-short-2 (* Livery; PM 2bb84bb97 + SF 103a6283f): RUNNING HERE beside w26-a since 12:45Z
 hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after brutus2-short-2
 
 ## With helpers / alongside
