@@ -1,0 +1,4 @@
+job: patchf0-1 (* World, WS-629 step 0): a measure, no pass/fail
+world/patchf0, git rev-parse HEAD = 7177da8f51bfd25d4b3e973bffe550cde0ff1bb4 (on origin now: 7177da8f51bfd25d4b3e973bffe550cde0ff1bb4)
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, 15 GB RAM, no GPU; node v22.23.5; this cloud container alone on its box for the run (no other job of mine beside it)
+start: 2026-12-25T08:09:34Z
