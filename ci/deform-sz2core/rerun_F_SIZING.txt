@@ -1,0 +1,30 @@
+=== SIZING ===
+FAIL cub_2026-09-20_corrected                 no spec.sizing (tools/size_cards.js --from)
+FAIL jodel_2026-09-20_corrected               no spec.sizing (tools/size_cards.js --from)
+FAIL cessna172r_2026-11-08                    no spec.sizing (tools/size_cards.js --from)
+FAIL dc3_2026-10                              no spec.sizing (tools/size_cards.js --from)
+FAIL stearman_2026-10                         no spec.sizing (tools/size_cards.js --from)
+FAIL camel_2026-10                            no spec.sizing (tools/size_cards.js --from)
+FAIL tigermoth_2026-10                        no spec.sizing (tools/size_cards.js --from)
+FAIL archaeopteryx_2026-11-10                 no spec.sizing (tools/size_cards.js --from)
+FAIL pc6_drafting_2026-11-11                  no spec.sizing (tools/size_cards.js --from)
+FAIL beaver_2026-12-04                        no spec.sizing (tools/size_cards.js --from)
+FAIL chinook_modified_2026-12-04              no spec.sizing (tools/size_cards.js --from)
+FAIL chinook_stol_2026-12-04                  no spec.sizing (tools/size_cards.js --from)
+FAIL christen_eagle_2026-12-04                no spec.sizing (tools/size_cards.js --from)
+FAIL garage_touring_prototype_2026-12-04      no spec.sizing (tools/size_cards.js --from)
+FAIL lazair_2026-12-04                        no spec.sizing (tools/size_cards.js --from)
+FAIL minimax_2026-12-04                       no spec.sizing (tools/size_cards.js --from)
+FAIL pa28_cherokee_2026-12-04                 no spec.sizing (tools/size_cards.js --from)
+FAIL pipistrel_starter_2026-12-04             no spec.sizing (tools/size_cards.js --from)
+FAIL risen_2026-12-04                         no spec.sizing (tools/size_cards.js --from)
+FAIL spitfire_wip_2026-12-04                  no spec.sizing (tools/size_cards.js --from)
+PASS ls4_2026-11                              unsized (USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu))
+SIZING FAIL 20
+(exit code 1)
+
+──────── summary ────────
+SIZING    FAIL     0.2 s
+total              0.2 s
+
+BATTERY: FAIL — never deliver red.
