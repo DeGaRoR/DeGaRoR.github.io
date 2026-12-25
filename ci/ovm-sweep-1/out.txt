@@ -60,3 +60,52 @@ Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scr
 
 Node.js v22.24.0
   (json views not read; see pc_56_tol6.json)
+-- m 52:  line(s) set
+== m 52 (default tolpx)  rc=1
+  first line: node:internal/modules/cjs/loader:1433
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_52.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_52.json'
+}
+
+Node.js v22.24.0
+  (json views not read; see pc_52.json)
+== m 52 --tolpx 6  rc=1
+  first line: node:internal/modules/cjs/loader:1433
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_52_tol6.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/ovm/tmp/pc_52_tol6.json'
+}
+
+Node.js v22.24.0
+  (json views not read; see pc_52_tol6.json)
