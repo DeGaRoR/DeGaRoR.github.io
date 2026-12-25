@@ -13,3 +13,4 @@ G4: 2026-12-25T15:58:44Z -> 2026-12-25T15:59:52Z exit 0: cd flyDiy && node tools
 G5: 2026-12-25T16:00:01Z -> 2026-12-25T16:01:44Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,MATONCE,WXMENU   # registered since 22 Dec
 G6: 2026-12-25T16:01:51Z -> 2026-12-25T16:03:28Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
 G7: 2026-12-25T16:03:36Z -> 2026-12-25T16:11:12Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,ENGINELESS
+G8: 2026-12-25T16:11:20Z -> 2026-12-25T16:21:46Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX

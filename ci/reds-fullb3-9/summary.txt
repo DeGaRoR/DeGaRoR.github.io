@@ -35,7 +35,7 @@ STABILATOR PASS
 PROCURE PASS
 RODROW PASS
 ENGINELESS PASS
-PILOTMATRIX (not run yet)
+PILOTMATRIX PASS
 WEARPRICE (not run yet)
 ROUGHWHEEL (not run yet)
 HYDROTRIM (not run yet)
@@ -71,4 +71,4 @@ BIOME SKIPPED SKIPPED-TIMING (tools/test_biome.js:133 checks['surface perf<5us']
 BENCHTIME SKIPPED SKIPPED-TIMING (tools/_benchtime_check.js:75-78 the bench check / density altitude / wing loading within ms ceilings)
 GARAGETAPS SKIPPED SKIPPED-BROWSER (_garagetaps_check.js > plane_shot.js, the real garage in Chrome; node-only worker)
 
-totals: PASS 36 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 28 of 71
+totals: PASS 37 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 27 of 71
