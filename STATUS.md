@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T06:34:57Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T06:50:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 06:34Z livery-engcfg-write-1 DONE
+- running job: gliders-wf1 HERE (WINGFLEX ls4 x5 refs)
+- last progress: 06:50Z gliders-wf1 started
 - queue: 
 
 ## With helpers / alongside
