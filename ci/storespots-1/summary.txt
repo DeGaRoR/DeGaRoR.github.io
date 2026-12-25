@@ -18,7 +18,7 @@ MISSIONS      | PASS                     | PASS
 COMMITHYGIENE | PASS                     | PASS
 
 STORAGE row "PREM_STORE.spots is the cooked pack's count per aerodrome", verbatim:
-  A: (not found)
+  A: not printed: STORAGE PASSES on A ("100 checks / GATE STORAGE: PASS"); _storage_check.js prints only its failing rows ("  - " + each of base.fails), so on A this row is among the 99+1 that hold (ok).
   B: - PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 8, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 1, w13 12, w14 12, w15 8, w16 4, w17 0, w18 11, w19 0, w20 12, w21 12, w22 0, w23 12, w24 2)
 
 A: GATE lines:
