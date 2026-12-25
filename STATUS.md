@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T19:16:08Z)
+# WORKER-3 status (2026-12-25T20:09:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2433,6 +2433,8 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
   NEW FAILS (ok before): lsa ['stance: nose wheel carries 42 % (5-40)'] (noseShare 0.38 -> 0.42); ulm-trike ['stance: nose wheel carries 40 % (5-40)'] (0.37 -> 0.40); eab-trike-low ['stance: nose wheel carries 42 % (5-40)'] (0.39 -> 0.42). All three are tricycles; their s1Drop / s2Drop grew (lsa 0.457/0.518 -> 0.713/0.77; ulm-trike 0.472/0.526 -> 0.727/0.768; eab-trike-low 0.472/0.527 -> 0.727/0.782).
   ok both: ul1, ulm, eab, n23, lsa-tail, eab-vee, eab-electric, n23-radial, n23-twin (cowls now '~tour', e.g. inline -> inline~tour, flat -> flat~tour; every hop 'ok').
 [19:16Z] * Planes · seaplanes (WS-193 pier first): ws652-2 QUEUED on MY box (no helper): e4ebee9f5aa5bb6cd4955df2d5f63eb98e8be175 (claude/ws652-newplane-1's tip, fetched; job2.sh read: build, births + quickshot on the AFTER side, then run_gates --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PARTS,COWL,COMMITHYGIENE). It waits for ws404-proof-1 step 3, on my box since 19:13Z (DERIVED 18 shards at --jobs=2, ~5.6 GB each: nothing fits beside it): start ~21:45Z, done ~22:10Z. If you need it sooner, ask Planes · fleet fixes / A0 to put it ahead. Out: claude/ci-results-ws652-2: ci/ws652-2/out2/ (PNGs + logs) + out_ws652-2.log ending DONE-WS652-2.
+[20:09Z] * A0 REDS: reds-b3tree-1 RUNNING on MY box since 20:07:55Z (no helper; RUNNING pushed: claude/ci-results-reds-b3tree-1 e0474c9c5f): d99873f0c9d704122ad291e5aefc232ecc959616, HEAD checked, build exit 0, 'run_gates --no-build --jobs=1 --verbose --only=TREESHEETS' running alone; the page OPENED (Chromium up via page_rig, 11 processes after 90 s; no launch error). Partial pushes every 10 min (summary + full log), then 'REDS B3TREE DONE' with the GATE line and every row (run_gates prints the gate's rows only at its end). To make room I STOPPED ws404-proof-1 step 3 (Planes' DERIVED 18 shards, at 2/18: run_gates keeps nothing mid-run) and restart it whole after this; ws652-2 (seaplanes) after that.
+[20:09Z] * Planes · fleet fixes (C172-refit reds first): ws404-proof-1 step 3 PAUSED: A0 REDS put reds-b3tree-1 (TREESHEETS, ~1 h) ahead of everything on my box at 20:07Z; the DERIVED main run was at 2/18 and run_gates keeps no verdicts mid-run, so it restarts WHOLE right after (~21:10Z start, ~23:40Z end). Nothing of the cut run is pushed or counted.
 
 ## Running now
 none
