@@ -12,8 +12,9 @@
 //             the same short law, neither STOL nor feel - each on its To, NO GROUND LOOP (the strip-decides STOL technique ground-looped both Cubs there:
 //             FIT-PROCEDURE 25a25817), no fault. The Cessna 172 (list:50 F-HCSN, a trike), the expert, HOME > tw_ski
 //             (380 m: short for it, longer than its landing run - East Point's 150 m is declined, G2450): the strip-decides STOL technique, no ground loop, landed there or a clean divert - flown in TAIL (below), one job
-//   TAIL      the tailwind judged at the gate (A0 13 Nov): list:50 HOME > tw_ski's one way in on the game's day - judged on the
-//             final (appr.held), landed clean with the STOL plan, or refused before any flare and a clean divert
+//   TAIL      the tailwind on Skyline's one way in (A0 13 Nov), list:50 HOME > tw_ski on its own 8 kt / 250 deg day - its CONTRACT
+//             since WS-676 (A0 25 Dec: the user's DARE 17 Nov and WS-112 30 Nov): (a) said with its numbers before the final, (b) the
+//             energy plan flown, (c) the landing measured - contact, nothing broken, on the strip; TAILK its three mutants (pure)
 //   GLIDE     the glider rating decides: the motorglider, its motor off 280 m over Jolene, sent to Jolene - the expert
 //             (rated) flies the glider's circuit to its To ('completed'); the club pilot (unrated) has an EMERGENCY
 //             (said so, 'forced-landing') and lands on the field the glide reaches
@@ -62,7 +63,7 @@ function tour(file, profile, order, day) {
   const R = TR.flyTour(C, W, def, order, { game: Object.assign({ profile, lineup: true }, day !== undefined ? { day } : {}), roundOK: 'nv_strip', tMax: 1800, log: L => {
     const A = HOST && HOST.ap && HOST.ap.report && HOST.ap.report.appr;
     const Rp = HOST && HOST.ap && HOST.ap.report;
-    legs.push({ L, appr: A ? { technique: A.technique, stol: !!A.stol, feel: !!A.feel, held: A.held || null } : null, phases: Rp ? (Rp.phases || []).slice() : [], verdicts: Rp ? (Rp.verdicts || []).slice() : [] });
+    legs.push({ L, appr: A ? { technique: A.technique, stol: !!A.stol, feel: !!A.feel, held: A.held || null, Vbase: A.Vbase ?? null, up: A.up ? { vT: A.up.vT, H: A.up.H, L: A.up.L, V0: A.up.V0 } : null } : null, phases: Rp ? (Rp.phases || []).slice() : [], verdicts: Rp ? (Rp.verdicts || []).slice() : [] });
   } });
   return { R, legs };
 }
@@ -93,6 +94,65 @@ for (const [what, file, prof, order, want, mustLand] of STRIP) {
   row('STRIP', ok, what + ': ' + out.legs.map(legLine).join(' | ') + ' (asked: ' + want.map(w => w.technique + (w.stol ? '+STOL' : '') + (w.feel ? '+feel' : '')).join(', ') + ')');
 }
 
+// ---- TAIL's CONTRACT (WS-676; A0 25 Dec via the Pilot: "it may follow the two later rulings without asking the user again") ----
+// Written 13 Nov (below): "landed clean with the STOL plan, or refused before any flare and a clean divert". Two later rulings of
+// the user's took both ways out away:
+//   DARE (the user via A0, 17 Nov): "The autopilot shouldn't decline too easily ... it can go and crash, but it shouldn't decline
+//     too politely ... You don't refuse it" - the short final is flown, said with its numbers, not refused (43 judgeHeld);
+//   WS-112 ALTI-ENERGY (the user 30 Nov): "the technique for altiports is to land faster, and push the throttle directly when
+//     touching down, sometimes max power. You can't let the plane slowdown" - an upslope is landed on the energy its climb to the
+//     top needs (43 upE), never the short-field technique.
+// So the row judges THREE things (A0's conditions), each printed:
+//   a SAID: the pilot says it with its numbers (strip-short / held-speed-short-field, the metres in the note) BEFORE the final
+//     that ends in the landing begins;
+//   b THE ENERGY PLAN: flown (the approach's up record) and touched at its speed - the round-out onto the slope holds 0.95 of the
+//     plan's approach speed on power (43 WS-112; appr.Vbase = vT / 0.95 inside V0 .. 1.4 V0), so the touch's airspeed at 0.9 of that
+//     or more ("You can't let the plane slowdown"). (vT alone is no bar: where full power climbs the hill from a standstill it is the
+//     formula's 3 m/s floor - the C172 here);
+//   c THE LANDING, measured: the contact speed and sink printed; nothing broken, no ground loop, landed on tw_ski and stayed on
+//     the strip. A break or a run off the strip is RED: "the ruling accepts a risk, it doesn't call a crash good" (A0).
+// Its mutants (TAILK, pure, every run): a record that passes all three, then 'says nothing', 'lands slow' and 'breaks' - each red.
+const TAIL_SAY = /^(strip-short|held-speed-short-field)$/;
+const TAIL_BAD = /^(prop-strike|crash|yield|break|dent|ground-loop|off-strip|obstacle|trunk)$/;
+function judgeTail(x) {
+  const K = { a: false, b: false, c: false, ok: false, what: [] };
+  if (!x) { K.what.push('no leg'); return K; }
+  let tFin = null;                                   // the final that ends in the landing: the last FINAL before the first touch
+  for (const q of x.phases || []) { if (q.phase === 'FINAL') tFin = q.t; if (q.phase === 'ROLLOUT' || q.phase === 'STOPPED') break; }
+  const says = (x.verdicts || []).filter(v => TAIL_SAY.test(v.code) && /\d+ m\b/.test(String(v.note || '')));
+  const before = says.filter(v => tFin != null && v.t < tFin);
+  K.a = before.length > 0;
+  K.what.push('a ' + (K.a ? 'said at t ' + before[0].t + ' (the final from ' + tFin + '): ' + String(before[0].note).slice(0, 120)
+    : says.length ? 'said only at t ' + says[0].t + ', the final from ' + tFin : 'NOT SAID (no strip-short / held-speed-short-field with its numbers)'));
+  const A = x.appr || {}, up = A.up, held = A.held, ld = x.L && x.L.arr ? x.L.arr.landing : null;
+  const Vt = ld && ld.V != null ? ld.V : null, Vb = A.Vbase, Vmin = Vb != null ? 0.9 * 0.95 * Vb : null;
+  K.b = !!up && Vt != null && Vmin != null && Vt >= Vmin;
+  K.what.push('b ' + (up ? 'the energy plan (approach ' + Vb + ' m/s; vT ' + up.vT + ', ' + up.H + ' m up in ' + up.L + ' m)' : 'NO energy plan') + ', the touch ' + (Vt != null ? Vt + ' m/s' : '-') + (up && Vt != null && Vmin != null ? (K.b ? ' >= ' : ' UNDER ') + Vmin.toFixed(1) : '') + (held && held.tail ? ' (' + held.tail + ' m/s behind)' : ''));
+  const bad = ((x.L && x.L.faults) || []).filter(q => TAIL_BAD.test(q.k));
+  K.c = !!ld && ld.onStrip === true && x.L.landedOn === x.L.to && !x.L.groundLoop && !bad.length;
+  K.what.push('c ' + (ld ? 'contact ' + ld.V + ' m/s, sink ' + ld.sink + ' m/s, run ' + ld.run + ' m, ' + (ld.onStrip ? 'on the strip' : 'OFF the strip') : 'NO LANDING') + ', on ' + (x.L && x.L.landedOn) +
+    (bad.length ? ', FAULTS ' + bad.map(q => q.k).join(',') : '') + (x.L && x.L.groundLoop ? ', ground loop' : ''));
+  K.ok = K.a && K.b && K.c;
+  return K;
+}
+{
+  const good = () => ({ L: { from: 'HOME', to: 'tw_ski', landedOn: 'tw_ski', ok: true, groundLoop: false, faults: [], arr: { landing: { V: 29.0, sink: 0.8, run: 160, offCentre: 0.4, onStrip: true } } },
+    appr: { technique: 'normal', Vbase: 29.0, held: { Vtd: 28.5, tail: 4.3, need: 287, room: 175 }, up: { vT: 3.0, H: 15, L: 270, V0: 29.0 } },
+    phases: [{ phase: 'INBOUND', t: 85 }, { phase: 'FINAL', t: 290 }, { phase: 'FLARE', t: 330 }, { phase: 'ROLLOUT', t: 338 }],
+    verdicts: [{ t: 260, code: 'strip-short', note: 'tw_ski: the approach flies 28.5 m/s (32.8 over the ground: 4.3 m/s of wind behind) - the stop needs 287 m, 175 m are left' }] });
+  const mut = {
+    'says nothing': x => { x.verdicts = []; },
+    'says it only on the final': x => { x.verdicts[0].t = 300; },
+    'lands slow (off the energy plan)': x => { x.L.arr.landing.V = 23.5; },
+    'no energy plan': x => { x.appr.up = null; },
+    'breaks': x => { x.L.faults = [{ k: 'break', note: 'a member broke' }]; },
+    'runs off the strip': x => { x.L.arr.landing.onStrip = false; x.L.faults = [{ k: 'off-strip', note: 'the landing roll left the box' }]; },
+  };
+  const g = judgeTail(good());
+  const res = Object.keys(mut).map(k => { const x = good(); mut[k](x); return [k, judgeTail(x).ok]; });
+  row('TAILK', g.ok && res.every(r => !r[1]), 'TAIL\'s contract on doctored records: the passing one ' + (g.ok ? 'passes' : 'FAILS (' + g.what.join(' | ') + ')') + '; ' + res.map(r => r[0] + (r[1] ? ' PASSED (should be red)' : ' red')).join(', '));
+}
+
 // ---- TAIL: the tailwind judged at the gate, not at the touch ----
 // A0 13 Nov (TOW-LAUNCH, GATE ALTIPORT 4, found on the retired list:40 metal Cessna; flown here on THE Cessna, list:50 F-HCSN - the
 // user: one Cessna): onto Skyline Altiport's one way
@@ -112,14 +172,9 @@ if (go('TAIL')) {
     const dayT = TR.gameDay(C); dayT.wind = { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 };
     try { out = tour(C172, undefined, ['HOME', 'tw_ski'], dayT); } catch (e) { err = String(e.message).slice(0, 160); }
     const x = out && out.legs[0];
-    const ref = x && x.verdicts.find(v => v.code === 'strip-too-short');
-    const flareBefore = x && x.phases.some(q => q.phase === 'FLARE' && (!ref || q.t < ref.t));
-    const judged = !!(x && x.appr && x.appr.held);
-    // (the strip decides: a trike, an expert, powered, 380 m - the short technique with its STOL parts, when it lands there)
-    const plan = !!(x && x.appr && x.appr.technique === 'short' && x.appr.stol && !x.appr.feel);
-    const ok = !!x && judged && !x.L.groundLoop && ((clean(x) && plan) || (!!x.L.declined && !!ref && !flareBefore));
-    row('TAIL', ok, 'the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): ' + (err ? 'THREW ' + err : x ? legLine(x) + (x.L.declined ? ' DECLINED -> ' + x.L.declined : '') +
-      ' | judged ' + (judged ? JSON.stringify(x.appr.held) : 'NO') + (ref ? ' | refused at t ' + ref.t + (flareBefore ? ' AFTER A FLARE' : ', no flare before') + ': ' + String(ref.note).slice(0, 160) : '') : 'NO LEG'));
+    const K = judgeTail(x);
+    row('TAIL', !!x && K.ok, 'the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (DARE + WS-112: said before the final, the energy plan, the landing whole and on the strip): ' +
+      (err ? 'THREW ' + err : x ? legLine(x) + ' | ' + K.what.join(' | ') : 'NO LEG'));
   }
 }
 
