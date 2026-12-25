@@ -1,0 +1,6 @@
+RUNNING regroup-oo-c: M3 RUNNING, F3 not run yet, F0 not run yet, F1 not run yet
+(WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 12:15Z)
+
+== M3: RUNNING
+  1:GATE OPENORDER [shard 3/4]: 40 rows
+note: free -m before M3 (12:15Z): available 12347 MB with * A0 REDS' 4 take-off flights running beside (~3.7 GB) -> M3 started alone; F3 after it (Garage's rule: < 12 GB to spare for two 6 GB runs).
