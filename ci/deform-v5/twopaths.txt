@@ -1,0 +1,37 @@
+VALIDATED keys: cub jodel metal floats twinFloats petrel
+cub builds/cub_2026-09-20_corrected.json
+  dmg lib defOf (loadValidated)                  applied            477.76 kg
+  buildGen(def.spec) (bench_worker)              applied            477.76 kg
+  buildGen(genMigrateSpec(def.spec))             applied            477.76 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       applied            477.76 kg
+  key def.spec vs its rebuild same
+jodel builds/jodel_2026-09-20_corrected.json
+  dmg lib defOf (loadValidated)                  applied            469.62 kg
+  buildGen(def.spec) (bench_worker)              applied            469.62 kg
+  buildGen(genMigrateSpec(def.spec))             applied            469.62 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       applied            469.62 kg
+  key def.spec vs its rebuild same
+metal builds/cessna172r_2026-11-08.json
+  dmg lib defOf (loadValidated)                  applied            1076.17 kg
+  buildGen(def.spec) (bench_worker)              applied            1076.17 kg
+  buildGen(genMigrateSpec(def.spec))             applied            1076.17 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       applied            1076.17 kg
+  key def.spec vs its rebuild same
+floats bugReports/cessnaFloatsWOrks.json
+  dmg lib defOf (loadValidated)                  none               942.24 kg
+  buildGen(def.spec) (bench_worker)              none               942.24 kg
+  buildGen(genMigrateSpec(def.spec))             none               942.24 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       none               942.24 kg
+  key def.spec vs its rebuild same
+twinFloats tools/fixtures/build_v7_ultralight_2026-09-05.json
+  dmg lib defOf (loadValidated)                  none               474.57 kg
+  buildGen(def.spec) (bench_worker)              none               474.57 kg
+  buildGen(genMigrateSpec(def.spec))             none               474.57 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       none               424.26 kg
+  key def.spec vs its rebuild same
+petrel tools/fixtures/test_copies/superpetrel_V4_1.json
+  dmg lib defOf (loadValidated)                  none               571.72 kg
+  buildGen(def.spec) (bench_worker)              none               571.72 kg
+  buildGen(genMigrateSpec(def.spec))             none               571.72 kg
+  buildGen(genMigrateSpec(gameSpec(file)))       none               571.72 kg
+  key def.spec vs its rebuild same

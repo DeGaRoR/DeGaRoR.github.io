@@ -1,0 +1,33 @@
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (403b15d4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (72d4bd69, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (cefedeb, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (1c1d0c95, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (f8ec1e5e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (18584914, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (d0dba8e2, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (5b91c0da, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (27a37fa1, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (f00899bb, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (59b10989, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (100f4412, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (1515d3b8, v5): flown UNSIZED
+SIZING STALE: the card's map (of ebeee40f, v5) is not this build (2a546ca6, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (14e655bf, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (9ae536d8, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (71764744, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (20ae9218, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (b9ce4f61, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (84a87ee9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (195cf809, v5): flown UNSIZED
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 84.7 s)
+-- TAIL-GUARD: the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage's row --
+SIZING STALE: the card's map (of 917f5a77, v5) is not this build (be524572, v5): flown UNSIZED
+  (tail guard: 37.3 s)
+
+GATE SPECFIX: PASS

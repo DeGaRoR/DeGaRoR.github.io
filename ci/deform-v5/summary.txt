@@ -1,0 +1,21 @@
+DONE deform-v5
+== build rc 0 11:19:08
+== restamp rc 0 11:22:43
+== index rc 0 11:22:43
+== check rc 0 11:26:07
+== sizecore rc 0 11:26:50
+== twopaths rc 0 11:27:34
+== certgates rc 0 11:27:53
+== finkeel rc 0 11:28:37
+== flownbake rc 0 11:28:37
+== audioeng rc 0 11:31:14
+== specfix rc 0 11:33:27
+== joinparity rc 1 11:36:06
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+PASS camel_2026-10                            unsized (held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec))
+PASS src/core/sizing_index.json               the cards' maps by signature
+SIZING PASS 21
+GATE FINKEEL: PASS (14 ok, 0 failed)
+GATE FLOWNBAKE: PASS
+GATE AUDIOENG: PASS
