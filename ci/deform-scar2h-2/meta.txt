@@ -1,0 +1,7 @@
+JOB deform-scar2h-2 (* Deform, sent by * A0 REDS): ref claude/scratch-deform-scar2h-2 = 224ba46951af97cc8a00aadb5e937306e1a8a368; git rev-parse HEAD in its own worktree before the run: 224ba46951af97cc8a00aadb5e937306e1a8a368
+cmd: bash ci_tools/deform-scar2h/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-scar2h-2/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-scar2h/
+origin/master (fetched when the job started; used only if run.sh names it): 00457e2f319d5690143eb84f28a4b85997a1b7a4
+start 2026-12-25T21:06:57Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
