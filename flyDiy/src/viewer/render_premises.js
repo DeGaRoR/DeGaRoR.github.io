@@ -4323,8 +4323,8 @@ function make(THREE, scene, world, rec0, opts) {
   // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
   // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
   const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
-  function hitAdd(grp, tag, cell, then, pre) {   // (pre, WS-632: shapeOf's answer made in slices - an object, or null for none)
-    const R = OBS(); if (!R || !grp) return 0;
+  function hitAdd(grp, tag, cell, then, pre) {
+    const R = OBS(); if (!R || !grp) return 0;   // (pre, WS-632: shapeOf's answer made in slices - an object, or null for none)
     cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
