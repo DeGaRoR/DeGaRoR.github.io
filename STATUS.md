@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 05:06Z
+# WORKER-2 status, 2026-12-25 05:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **planes-keelscan-1**, started 05:06Z
+- **labw-gates-6**, started 05:10Z: RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1085,6 +1085,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:47 planes-fltdrop-g1 step 1 P (c95f5e645): STOL PASS, FLOATKIT PASS, COMMITHYGIENE PASS, ENGCONFIG FAIL; exactly the 4 gates ran (621 s). STOL is green on P, so step 2 will be skipped. B (6eb230f69) running
 - 04:57 DONE planes-fltdrop-g1 (27abc26ff): P cde2cda99 STOL PASS / ENGCONFIG FAIL / FLOATKIT PASS / COMMITHYGIENE PASS; B 6eb230f69 STOL FAIL (all six validated builds 'joined here to master's spec - DIFFERS', on B only) / ENGCONFIG FAIL (the same rows both sides) / FLOATKIT PASS / COMMITHYGIENE PASS. The fix turns STOL green; step 2 skipped (STOL not red on P). Then reds-fullph-5b's last 2 lines (started 04:57)
 - 05:06 DONE reds-fullph-5b (ded81de1a): 40 PASS / 6 FAIL / 0 NO VERDICT + DERIVED 3 PASS / 1 FAIL (list:58 PC-6, as on brutus-2). FAIL DMGTYRE (6), DMGDAMP (7), PHONETAP (no GPU), DMGSETTLE (1), DESTTO (1 shard), ARCHETYPES (3). Against brutus-2 5b on the same list: DMGSETTLE turned red, DMGTYRE +1 row (metal Cessna parked CG 3.9463 mm vs <= 1), DMGDAMP +3 rows (metal Cessna roll/pitch/yaw); all else the same. Wall 02:24-05:05. No OOM kill. planes-keelscan-1 STARTED 05:06, then labw-gates-6
+- 05:10 DONE planes-keelscan-1 (b4e8f4c96, 214 s): 21 cards; 13 get a keel (tail.keel written), 8 none; in every card the same beams and nodes, members common, 0 gone / 0 added (node indices kept: a sizing map's '<a>,<b>' keys hold); 'moved' = sections changed in the 5th-6th digit (e.g. cub 295, Stearman 688, Jodel 0). labw-gates-6 STARTED 05:10, RUNNING pushed 0ce7be095
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1093,6 +1094,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-keelscan-1 | 05:10 | end | DONE planes-keelscan-1: 70 non-JSON lines of 70 (keelscan.txt whole beside this); job: planes-keelscan-1 (* Planes for Deform); worktree /workspace/pks_wt, git rev-parse HEAD = fecf841325e8e5cf14ed87882622f8800c66a732 (claude/scratch-keelscan on origin: fecf841325e8e5cf14ed87882622f8800c66a732); start: 2026-12-25T05:06:15Z; build exit 0 (3 s); _keelscan.js exit 0 (214 s; 124 = cut); end: 2026-12-25T05:09:55Z; -- keelscan.txt, its non-JSON lines; KEEL builds/cub_2026-09-20_corrected.json  beams 404 -> 404  nodes 97 -> 97  nodes same place 85/97  members common 404 gone 0 added 0 moved 295  keel |
 | planes-fltdrop-g1 | 04:57 | end | DONE planes-fltdrop-g1: P (cde2cda99) STOL PASS ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS; B (6eb230f69) STOL FAIL ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS; job: planes-fltdrop-g1 (* Planes, A0's priority); claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69); P: worktree /workspace/pfd_P, git rev-parse HEAD = cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; P build exit 0 (3 s); P gates: 621 s; B: worktree /workspace/pfd_B, git rev-parse HEAD = 6eb230f69023e29ba881f8d9dd0 |
 | reds-fullph-5b | 05:05 | end | REDS FULL PH 5b DONE: 40 PASS / 6 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below); DERIVED (4 of 46 aeroplanes, a process each): 3 PASS / 1 FAIL / 0 NO VERDICT (FAIL list:58 PC-6 on Wiplines; PASS list:54, list:23, list:105); so far: 40 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: f1b796d932502ced5fb1470778828672a2f813b5; list: fullph/r |
 | gliders-sz1 | 02:07 | end | DONE gliders-sz1: 2 fleet_scans, 6 probes; no STALE; both scans say "sizing applied"; job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders); git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318; start: 2026-12-25T01:25:16Z; build exit 0 (4 s); 01_scan_archae: 9 s, EXIT 0; 02_scan_ls4: 12 s, EXIT 0; 03_archae_cartow: 598 s, EXIT 0; 04_archae_winch: 410 s, EXIT 0; 05_archae_self: 243 s, EXIT 0; 06_archae_self_HOME: 198 s, EXIT 0; 07_ls4_winch: 491 s, EXIT 0; 08_ls4_cartow: 524 s, EXIT 0; end: 2026-12-25T02:07:03Z |
