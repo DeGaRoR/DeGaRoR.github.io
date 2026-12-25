@@ -1,16 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T16:11:28Z (UTC)
+- updated: 2026-12-25T16:21:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg-to5 HERE
-- last progress: 16:11Z deform-t4c DONE, to5 started
-- queue: reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time, ~60-80 min): RUNNING HERE since 16:10Z
-deform-sp (* Deform; 966e94775; probe.txt pushed as soon as the probe ends): after to5, chained
-livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp (A0: physics first), chained
+- last progress: 16:21Z reds-fullb3-8b queued next (A0)
+- queue: reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time): RUNNING HERE since 16:10Z (~60-80 min)
+reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): next, chained after to5; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
+deform-sp (* Deform; 966e94775; probe.txt pushed as soon as the probe ends): after fullb3-8b (REDS: Brutus-3 before Deform), chained
+livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
 planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
-(cancelled/dropped before start: reds-full4b-4 (A0's change), deform-dmgd both refs (8d withdrawn), polefar-1, boxlive-water, deform-t4b (WORKER-3), deform-t4list, cardtrip-t1; relrules-1 STOPPED on request 14:56Z, partial pushed)
+(deform-t4c: the DROP came after it had finished - DONE 16:10Z and pushed, claude/ci-results-deform-t4c. Cancelled/dropped before start: reds-full4b-4, deform-dmgd both refs, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
