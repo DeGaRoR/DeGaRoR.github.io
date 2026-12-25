@@ -1291,7 +1291,7 @@ const WATER = (() => {
     // frustum-culled, so no size test reached them). ?mircut=2: the same, the cover and the grass KEPT (= the menu's 'plants in lake reflections: on'); ?mircut=0 = before.
     // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
     // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
-    cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
+    cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2, cutTrees: false, cutTreeNear: 0,
     // MIR-MASK (re-cut 25 Dec on the cull; Perf Lead's of 15 Dec, 7182abf9be, never landed - A0's branch sweep): a DISTANCE rule for what the size test cannot
     // reach - the houses' wall sets (merged per chunk: their sphere is too big for cutPx), guard rails, power lines, the prop library past maskSmall m, and the
     // forest's impostor chunks past maskFar m, out of the capture by the layers mask like the rest. Never named: terrain, runways, aircraft, lots, cover,
@@ -1315,7 +1315,10 @@ const WATER = (() => {
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }
-    { const c = (/[?&]mirmask=([01])(?:&|$)/.exec(S) || [])[1]; if (c != null) MIR.mask = c === '1'; }   // MIR-MASK's switch   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
+    { const c = (/[?&]mirmask=([01])(?:&|$)/.exec(S) || [])[1]; if (c != null) MIR.mask = c === '1'; }   // MIR-MASK's switch
+    { const c = (/[?&]mircuttrees=([01])(?:&|$)/.exec(S) || [])[1]; if (c != null) MIR.cutTrees = c === '1'; }   // MIRROR CUT, TREES (mirrorRender)
+    { const c = (/[?&]mircraftpx=([0-9.]+)(?:&|$)/.exec(S) || [])[1]; if (c != null && +c > 0) MIR.cutCraftPx = Math.min(20, +c); }   // MIRROR CUT, THE CRAFT'S PARTS: their size floor in capture px (2 by default; the stills first)
+    { const c = (/[?&]mirres=([0-9.]+)(?:&|$)/.exec(S) || [])[1]; if (c != null && +c > 0) MIR.res = Math.max(0.2, Math.min(1, +c)); }   // MIRROR RESOLUTION: the capture's scale of the view (0.8 by default; 0.5 = the half-res option, the user's choice)
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -1767,8 +1770,13 @@ const WATER = (() => {
     //  GATE WATER pins the line above; the lab's first cut of 22 Nov had rewritten it and the gate was red on every perf-lead ready)
     const skipLean = lean ? MIR.skip.concat(scene.children.filter(o => /^(coverRing|patternVis|grassField|grass)/.test(o.name || ''))) : null;
     for (const o of (skipLean || skipList)) if (o && o.visible) { o.visible = false; skipped.push(o); }
-    // MIRROR CUT (?mircut=1, off by default): the cover ring and the grass out of the capture, as the sea ring's skip does (?mircut=2 keeps them)
+    // MIRROR CUT (ON by default, the user 25 Dec; ?mircut=0 = before): the cover ring and the grass out of the capture, as the sea ring's skip does (?mircut=2 and the
+    // menu's 'plants in lake reflections: on' keep them)
     if (MIR.cut && MIR.cutCover && !skipLean && !(RG && MIR.ringSkip)) for (const o of scene.children) if (o.visible && /^(coverRing|patternVis|grassField|grass)/.test(o.name || '')) { o.visible = false; skipped.push(o); }
+    // MIRROR CUT, TREES (?mircuttrees=1, off until the 3080 stills): the near trees' 3D rungs out of the capture and the impostor cards drawn to the eye instead
+    // (their inner collapse, WORLD.treeLod.near, lowered for the capture alone and put back in the finally): a reflected tree is upside down and rippled
+    let treeNear = null; const TL = MIR.cut && MIR.cutTrees && typeof window !== 'undefined' && window.WORLD && window.WORLD.treeLod; if (TL && TL.near) { treeNear = TL.near.value; TL.near.value = MIR.cutTreeNear;
+      for (const o of scene.children) if (o.visible && o.name === 'treeRungs') { o.visible = false; skipped.push(o); } }
     // (G2836 ring guard) THE SCISSOR: a water pixel reads the capture at its own screen row (G460.11.4: projected uv = pixel uv on y),
     // so only the rows under the water's horizon (+ a margin for the slope's walk and the edge fade) are ever read - the rest is not
     // rasterised. The horizon: the plane's far points along the view's left / centre / right headings, through the MAIN camera
@@ -1791,7 +1799,7 @@ const WATER = (() => {
     MIR.capturing = true;
     // MIRROR FLAT LIST (WS-575): the draw walks the cull's list in place of the scene's tree (its own children back in the finally)
     const kids = once && MIR.flat && MIR_FL.length ? scene.children : null, n0 = MIR_FL.length; if (kids) { scene.children = MIR_FL; MIR.flatN++; }
-    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (treeNear !== null) TL.near.value = treeNear; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
