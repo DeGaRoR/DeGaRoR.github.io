@@ -1,0 +1,3 @@
+job: engconfig-heads-1 (* Livery), side cand
+ref: c68a92c9b5b8e87d4c645f4795adff1e32e76ed1; git rev-parse HEAD in the worktree = c68a92c9b5b8e87d4c645f4795adff1e32e76ed1
+utc start 2026-12-25T09:34:33Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud), no helper; two lanes in this container (cand and base at once)
