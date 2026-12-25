@@ -1,1 +1,1 @@
-RUNNING planes-stolkeel-c3: queued at 14:18 UTC; order on this worker: reds-b3x1 (running) > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
+RUNNING planes-stolkeel-c3: queued; A0 REDS, in A0's name (14:50 UTC): the two trial-4 lists go before every other job until both counts are in. Order here now: reds-fullt4-3 (started 14:51) > reds-fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
