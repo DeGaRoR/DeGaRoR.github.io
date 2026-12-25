@@ -1,4 +1,4 @@
-RUNNING deform-settle-2 (20:50:10): 6 cards settled so far
+RUNNING deform-settle-2 (20:50:43): 7 cards settled so far
 origin/master built 00457e2f31 20:45:59
 == settle_origin_master.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
@@ -7,3 +7,4 @@ origin/master built 00457e2f31 20:45:59
 9 RESULT stearman_2026-10.json | nb 711 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 10 RESULT tigermoth_2026-10.json | nb 685 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 12 oader:1505:32)     at Function._load (node:internal/modules/cjs/loader:1309:12)     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)     at node:internal/main/run_main_module:36:49  Node.js v22.23.5 
+25 RESULT pa18_floats_2026-10-23.json | nb 486 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
