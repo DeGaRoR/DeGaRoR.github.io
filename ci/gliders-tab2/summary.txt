@@ -1,4 +1,5 @@
 DONE
+NOTE: Game moved this job to WORKER-6/WORKER-2; finished because it had already started
 gliders-tab2 (helper 7): physics_table.sh run from a fresh worktree at 499ffb94 (HEAD checked), out /workspace/tab2_out; exit 0
 
 refs.txt:
