@@ -1,0 +1,7 @@
+ref: 00457e2f319d5690143eb84f28a4b85997a1b7a4 (core, detached); card 87c28a1cb783a635f07f9ab885fe880bac01d9f4:flyDiy/builds/player/twin_otter_v2_2026-12-24.json (not committed)
+sha: 00457e2f319d5690143eb84f28a4b85997a1b7a4
+cmd: node --cpu-prof --cpu-prof-dir=<scratch>/prof_tw/run<1|2> stepprof.js flyDiy <scratch>/twin_otter_v2.json TWIN_OTTER_V2, twice, from the repo root; armed.js and yields.js once each (no profiler)
+start: 2026-12-25T20:00:00Z
+end: 2026-12-25T20:08:50Z
+node: v22.24.0
+no build run; .cpuprofile files kept in my scratchpad, not committed
