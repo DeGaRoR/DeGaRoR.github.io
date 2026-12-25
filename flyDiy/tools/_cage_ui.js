@@ -1802,6 +1802,22 @@ function sliceNext(S) {
   if (sch) { try { sch.postTask(go, { priority: 'background' }).catch(() => {}); return; } catch (e) {} }
   setTimeout(go, 0);
 }
+// SEEDSTAND-1 (* Garage · phone UI 25 Dec, GATE INSTANT's seed row on LAB-WORKERS 6: the crew's pick body and the two beacon
+// lamps 1e-7 apart). A whole build's draw places the stand (app.js placeEditor: the lift onto the floor, the gear's pitch) AFTER
+// its layers, so a page's first build poses every layer under the stand as it stood before it was ever placed. The seed's
+// slices came after that draw, under the placed stand - the same pose put through other world matrices, and what a layer
+// takes from world back to its own frame (the pick body's bones, the beacon's fin scan) rounds differently. So the seed's
+// slices run under the stand as the seed's build had it at its start - each of the scene's ancestors' own transform, put
+// back for the slice and restored in the same task (no frame draws it; the craft frame is measured again, sitMoved). A
+// release's slices need none of it: the plain build they are compared with also runs after the stand was placed.
+function standSnap(o) { const out = []; for (let a = o; a; a = a.parent) out.push([a, a.position.clone(), a.quaternion.clone(), a.scale.clone()]); return out; }
+function standPut(snap) {
+  let top = null;
+  for (const [a, p, q, sc] of snap)
+    if (!a.position.equals(p) || !a.quaternion.equals(q) || !a.scale.equals(sc)) { a.position.copy(p); a.quaternion.copy(q); a.scale.copy(sc); top = a; }
+  if (top) top.updateMatrixWorld(true);
+  return !!top;
+}
 function sliceRun(S, now) {
   if (S.done || SLICE !== S) return;
   const CH = window.CAGE_CHAIN;
@@ -1825,10 +1841,15 @@ function sliceRun(S, now) {
   else plan = { run: CH.layers.map(l => l.name === name), why: CH.layers.map(l => l.name === name ? 'slice' : '') };
   if (!plan) { sliceCancel(); return; }
   const t0 = geNow();
+  const held = S.stand ? standSnap(S.stand[0][0]) : null;   // SEEDSTAND-1: the stand as the seed's build had it, for this slice
+  if (held) standPut(S.stand);
   geBegin(); GE.path = 'release slice';
   try { for (const _ of releaseSteps(S.built, plan, last ? 'last' : 'mid', last ? S.all : null)) { /* this task */ } if (last) eyeAfterBuild(); }
   catch (e) { console.error('CAGE_UI: a release slice did not build —', e); S.left.length = 0; }
-  finally { GE.nb = 1; GE.build = geNow() - t0; geEnd('slice', name || 'tail'); }
+  finally {
+    if (held && standPut(held)) try { sitMoved(); } catch (e) {}
+    GE.nb = 1; GE.build = geNow() - t0; geEnd('slice', name || 'tail');
+  }
   if (last) SLICE_OWED.clear(); else if (name) SLICE_OWED.add(name);
   if (last) { S.done = true; if (SLICE === S) SLICE = null; return; }
   if (!now) sliceNext(S);
@@ -3080,6 +3101,7 @@ function* buildSteps() {
     ? CH.only(CH.layers.filter(l => !CH.DEFERS.has(l.name) && l.name !== 'crew').map(l => l.name)) : null;
   // (the crew too - ~1 s on the HP, the chain's heaviest: only the light and the tanks read it (FEEDS), and they come after it)
   const seedLeft = seedPlan ? CH.layers.filter((l, i) => !seedPlan.run[i]).map(l => l.name) : null;
+  const seedStand = seedPlan && scene ? standSnap(scene) : null;   // SEEDSTAND-1: the stand its layers run under (its draw moves it)
   if (PAGE.post) try {
     const ctx = { scene, spec, mesh: sFix, P, stat: $('stat'), defer };
     // G1441: the chain records what each layer reads (the preview's plan is made from it)
@@ -3128,7 +3150,7 @@ function* buildSteps() {
   }
   // LAB-WORKERS 4: the detail layers this seed left, for seedCutRun (the boot runs them, a task each, before the garage shows)
   if (seedPlan) SEED_INFO.sliced = seedLeft.join(' ');
-  if (seedPlan && seedLeft.length) SLICE = { built, left: seedLeft.slice(), all: seedLeft.slice(), done: false, waits: 0, seed: true };
+  if (seedPlan && seedLeft.length) SLICE = { built, left: seedLeft.slice(), all: seedLeft.slice(), done: false, waits: 0, seed: true, stand: seedStand };
 }
 
 // G1442: a preview's draw - the room keeps the orbit's centre (app.js placeEditor reads CAGE_UI.previewTick)
