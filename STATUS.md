@@ -1,16 +1,17 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T16:22:50Z (UTC)
+- updated: 2026-12-25T16:31:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-4 (from * A0 REDS; brutus-3 4ca2120cb, one lane), then reds-audiob3-1 and reds-fullb3-5b (the re-split)
-- last progress: 16:22Z list 4 line 12+; REDS re-split: 5b replaces lists 5/6 here; audiob3 + 5b armed after list 4
+- last progress: 16:31Z list 4 line 13+; after it: audiob3 -> trailerz -> 5b (armed)
 - queue: 1. reds-audiob3-1 (from * A0 REDS): AUDIO x3 on live 00457e2f3 and Brutus-3 4ca2120cb - armed, right after reds-fullb3-4
-2. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after reds-audiob3-1. (lists 5 whole and 6 are NOT run here: REDS re-split)
-3. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
-4. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
-5. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
+2. reds-trailerz-1 (from * A0 REDS): TRAILER on world/trailer-zones c115a52f0 - armed after audiob3
+3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after reds-trailerz-1. (lists 5 whole and 6 are NOT run here: REDS re-split)
+4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
+5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
+6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
