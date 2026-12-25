@@ -1,9 +1,9 @@
 reds-fullb3-5b (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3s/fullb3-5b.txt @ 6fb5c4125 (claude/reds-full-jobs; list 5's lines 9-14, the re-split). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 1 of 8; updated 2026-12-25T17:12Z)
+STATUS: RUNNING (lines done: 2 of 8; updated 2026-12-25T17:12Z)
 SKIPPED-BROWSER: none.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
-line 2: not run yet | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
+line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRI

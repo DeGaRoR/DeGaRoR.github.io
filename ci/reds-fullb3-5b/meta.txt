@@ -12,3 +12,5 @@ run list (the list's lines; browser gates replaced by an echo SKIPPED-BROWSER / 
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 line 1 start 2026-12-25T17:12:39Z
 line 1 end 2026-12-25T17:12:42Z exit 0
+line 2 start 2026-12-25T17:12:44Z
+line 2 end 2026-12-25T17:12:44Z exit 0
