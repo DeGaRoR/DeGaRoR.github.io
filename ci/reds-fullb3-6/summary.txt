@@ -1,22 +1,23 @@
-RUNNING reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 2 of 14
+RUNNING reds-fullb3-6 on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-3 box, one lane); lines done 3 of 14
 
 == line_1.log: node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build  [exit 0 4 s]
 == line_2.log: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"  [exit 0 0 s]
+== line_3.log: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO  [exit 1 808 s]
 
-METKIT | NO VERDICT (not run yet)
-HINGE | NO VERDICT (not run yet)
-LIVERYFRAME | NO VERDICT (not run yet)
-HULL | NO VERDICT (not run yet)
-COVER | NO VERDICT (not run yet)
-DASH | NO VERDICT (not run yet)
-FLIGHTQ | NO VERDICT (not run yet)
-BIPLANE | NO VERDICT (not run yet)
-VILLAGE | NO VERDICT (not run yet)
-AUDIOENG | NO VERDICT (not run yet)
-DMGINTEGRITY | NO VERDICT (not run yet)
-DMGWRECK | NO VERDICT (not run yet)
-TAILSKIN | NO VERDICT (not run yet)
-DMGFLOATTO | NO VERDICT (not run yet)
+METKIT | GATE METKIT: PASS 
+HINGE | GATE HINGE: PASS 
+LIVERYFRAME | GATE LIVERYFRAME: PASS 
+HULL | GATE HULL: PASS 
+COVER | GATE COVER GATE COVER: PASS 
+DASH | GATE DASH: PASS 
+FLIGHTQ | GATE FLIGHTQ: FAIL (1) 
+BIPLANE | GATE BIPLANE: PASS 
+VILLAGE | GATE VILLAGE: PASS 
+AUDIOENG | GATE AUDIOENG: PASS 
+DMGINTEGRITY | GATE DMGINTEGRITY: PASS 
+DMGWRECK | GATE DMGWRECK: PASS 
+TAILSKIN | GATE TAILSKIN: PASS 
+DMGFLOATTO | GATE DMGFLOATTO: PASS 
 HITBOX | NO VERDICT (not run yet)
 ANGLEDLEG | NO VERDICT (not run yet)
 CERTPACE | NO VERDICT (not run yet)
@@ -87,3 +88,4 @@ out: claude/ci-results-reds-fullb3-6 (claude/ci-results/<id> cannot be pushed: c
 15:50:15 tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (git rev-parse HEAD)
 15:50:19 line 1 exit 0 4 s
 15:50:22 line 2 exit 0 0 s
+16:03:54 line 3 exit 1 808 s
