@@ -1,4 +1,4 @@
-RUNNING reds-b3gap-1: batch 1 of 1 since 2026-12-25T20:14:58Z
+DONE reds-b3gap-1 on d99873f0c: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 of 6
 HISTPENDING PASS
 BENCHTIME SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: _benchtime_check.js:75-78 (a wall-clock benchmark)
 BIOME SKIPPED SKIPPED-TIMING, DECLINED: the job asks to run it in full with no timing skip; WORKER-6's brief from the user refuses timing gates (BENCHTIME, any wall-clock limit). Its rows: test_biome.js:133 (us < 5)
