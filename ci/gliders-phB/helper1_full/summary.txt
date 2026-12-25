@@ -1,0 +1,81 @@
+DONE
+gliders-phB: sha 4d0145d131edd0d0c5a30c831283d94ec007f433 (HEAD checked, fresh detached worktree; run_gates built it uncommitted)
+run_gates rc=1 wall=6439s end=Fri Dec 25 00:31:17 UTC 2026
+
+== runner table ==
+GLIDE     PASS   324.0 s  [4 shards]
+ULTRALIGHT PASS   877.4 s
+ENGINELESS PASS    29.8 s
+WATERTANK PASS   102.9 s
+SAILPLANE PASS    44.4 s
+TOW       FAIL   683.7 s  [3 shards]
+WINCH     PASS   344.0 s
+ARCHETYPES FAIL  1194.3 s  [4 shards]
+PILOTMATRIX FAIL   794.8 s
+APSMOOTH  FAIL  1380.5 s
+SOAR      PASS   652.3 s
+BATTERY: FAIL — never deliver red.
+
+== GLIDE: GATE line(s) (every shard) and red rows, word for word, uncut ==
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 87 m; landed on the runway 83 m in (64 past the aim), 6.5 m off the centreline, sink 2.69 m/s, 85 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 196 m, final 149 m; landed on the runway 108 m in (89 past the aim), 9.2 m off the centreline, sink 1.59 m/s, 55 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+
+== ULTRALIGHT: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE ULTRALIGHT: PASS
+
+== ENGINELESS: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE ENGINELESS: PASS
+
+== WATERTANK: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE WATERTANK: PASS
+
+== SAILPLANE: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE SAILPLANE: PASS
+
+== TOW: GATE line(s) (every shard) and red rows, word for word, uncut ==
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 603 m, burn 439 m, downwind 194 m, base 107 m, final 71 m); landed OFF it 334 m in, 0.1 m off the centreline, -126 m left (completed)
+FAIL PERF     the glider's frame 6.212 ms without the line, 10.760 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+
+== WINCH: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE WINCH: PASS
+
+== ARCHETYPES: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+
+== PILOTMATRIX: GATE line(s) (every shard) and red rows, word for word, uncut ==
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+GATE PILOTMATRIX: FAIL (6 regressed)
+
+== APSMOOTH: GATE line(s) (every shard) and red rows, word for word, uncut ==
+  FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+  FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
+GATE APSMOOTH: FAIL
+
+== SOAR: GATE line(s) (every shard) and red rows, word for word, uncut ==
+GATE SOAR: PASS
+
+gates.log committed beside this file. No built files committed; no gate or baseline edited.
