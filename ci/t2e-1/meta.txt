@@ -1,0 +1,2 @@
+job: t2e-1 (* World)
+A: world/t2-archretire-d, git rev-parse HEAD = 438bd7d180c00d4879a332388dd2051c31821ef7 (on origin now: 438bd7d180c00d4879a332388dd2051c31821ef7)
