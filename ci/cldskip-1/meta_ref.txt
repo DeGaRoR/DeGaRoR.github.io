@@ -11,3 +11,12 @@ cmd: node tools/_cldskip_probe.js --q gfx=retro > ../ci/cldskip-1/probe_retro.tx
   exit: 1  (2026-12-25T04:49:15Z)
 cmd: node tools/_cldskip_probe.js --q gfx=gamer > ../ci/cldskip-1/probe_gamer.txt 2>&1
   exit: 1  (2026-12-25T04:49:36Z)
+PARTIALPUSHED
+cmd: node tools/run_gates.js --no-build --only=CLOUD,CLOUDGHOST,PROGRAMS --jobs=2 > ../ci/cldskip-1/gates.log 2>&1
+  exit: 1  (2026-12-25T05:16:06Z)
+cmd: node tools/run_gates.js --no-build --only=CLOUDSOFT --jobs=1 > ../ci/cldskip-1/cloudsoft.log 2>&1
+  exit: 1  (2026-12-25T05:16:47Z)
+end_utc: 2026-12-25T05:16:47Z
+kills_after: 0
+worktree removed
+CLDDONE
