@@ -1,0 +1,7 @@
+JOB deform-dmgint (* Deform, sent by * A0 REDS): ref claude/scratch-deform-dmgint = 38eab1c70f4032eca0e0f023224a30abb93af2de; git rev-parse HEAD in its own worktree before the run: 38eab1c70f4032eca0e0f023224a30abb93af2de
+cmd: bash ci_tools/deform-dmgint/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-dmgint/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-dmgint/
+origin/master (fetched when the job started; used only if run.sh names it): 00457e2f319d5690143eb84f28a4b85997a1b7a4
+start 2026-12-25T20:24:18Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none

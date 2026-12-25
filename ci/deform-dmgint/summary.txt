@@ -1,1 +1,1 @@
-DROPPED deform-dmgint (never started): * Deform's word on A0's (17:00Z), it goes to another worker. WORKER-10
+RUNNING since 2026-12-25T20:24:18Z (WORKER-5)
