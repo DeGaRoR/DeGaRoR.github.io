@@ -1,0 +1,7 @@
+reds-citycook-1 (WORKER-8, from * A0 REDS, for tonight's Brutus-3 publish): world/citycook full SHA d9c25b384e20bfa67f5451ee5bddb9300e4c0007; fresh worktree; from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=CITYHOST,CITYCOOK,PREMCOOK,COMMITHYGIENE (CITYHOST is node-only: no browser use found in it, run as is); alone after reds-fullb3-5b, before reds-rocksgr-1; RUNNING
+  CITYHOST: running
+  CITYCOOK: running
+  PREMCOOK: running
+  COMMITHYGIENE: running
+
+FAIL rows (word for word):
