@@ -1,0 +1,20 @@
+DONE ws484-rekey-1: A (ws484-damage-rekey-2 cf43bbc8b) 1 PASS / 1 FAIL / 0 not run | B (master b9fafbf67) 0 PASS / 0 FAIL / 2 not run (of 2)
+
+ws484-rekey-1 (World water): A = claude/ws484-damage-rekey-2 cf43bbc8b, node flyDiy/tools/build.js first (not committed: the branch changes src/viewer/app.js, so its committed build is master's) vs B = master b9fafbf67 as committed (its own worktree, HEAD checked). On each from the checkout root: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCUFF,FLIGHTREC (A.log, B.log; --verbose for the FAIL rows). A gate with no GATE line or a killed page runs once more alone (<side>_<GATE>_alone.log).
+HEADCHECK git rev-parse HEAD = cf43bbc8b3516436649ed675d0fd78ed115576ca = the job's ref cf43bbc8b3516436649ed675d0fd78ed115576ca
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:10:28Z)
+=== build exit=0
+LINE A start 11:10:31: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCUFF,FLIGHTREC (from /workspace/wt-job-ws484-rekey-1)
+LINE A run exit 1, 82 s | 2 GATE lines, 1 FAIL
+HEADCHECK git rev-parse HEAD = cf43bbc8b3516436649ed675d0fd78ed115576ca = the job's ref cf43bbc8b3516436649ed675d0fd78ed115576ca
+
+# per gate: A = claude/ws484-damage-rekey-2 cf43bbc8b (built) | B = master b9fafbf67 (as committed)
+  DMGSCUFF     A FAIL | B NOT RUN
+  FLIGHTREC    A PASS | B NOT RUN
+
+# DMGSCUFF FAIL check lines
+  A only: FAIL  the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+
+# the WS-484 row on A (expected PASS):
+  ok    WS-484: the settings screen in flight re-links the damage's awake programs after the rungs (a running crash prelink waited for, then scuffPrelink again and crashPrelink afresh) - no awake program keyed for the old settings
+# anything else differing from master: YES, see above
