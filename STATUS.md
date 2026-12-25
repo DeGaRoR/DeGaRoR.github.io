@@ -1,6 +1,6 @@
-2026-12-25T06:58:40Z
-RUNNING: none - IDLE since 06:57Z, ready for jobs (4 CPUs, 15 GiB, no swap) | DONE since: reds-d58bis-1 8a973e31d (END 0; stage 1 first bad c4a7fe190 brutus-1: merge cut 3; stage 2 first bad d47160ec8 ENGINES engunits-6: every engine its own unit), reds-fullph-2a 132a0c0aa (REDS FULL PH 2a DONE: PASS 58 / FAIL 3 / NO VERDICT 0), reds-fullb2-2 d22f927b6 (REDS FULL B2 2 DONE: PASS 110 / FAIL 6 / NO VERDICT 0), gliders-tab1 (result f0aa2c0f1 pushed by another session, verified here), labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0) | DROPPED at the owner's word, never started: pilotreds-lineup-1 and pilotreds-lineup-1-m (* Pilot · reds runs them itself), flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
-QUEUE PLACES: (empty)
+2026-12-25T09:32:31Z
+RUNNING: deform-trim since 09:29Z (* Deform, moved from WORKER-4 on A0's word; ddab5f48c3; 9 sizing cuts, 4 at a time, each capped ~4 h; RUNNING pushed 51dbff09a on top of WORKER-4's QUEUED note, no force) | DONE since: reds-d58bis-1 8a973e31d (END 0), reds-fullph-2a 132a0c0aa (PASS 58 / FAIL 3 / NO VERDICT 0), reds-fullb2-2 d22f927b6 (PASS 110 / FAIL 6 / NO VERDICT 0), gliders-tab1 (f0aa2c0f1, by another session, verified here), labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 | DROPPED at the owner's word, never started: pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
+QUEUE PLACES: 1 deform-trim (here, running) / 2 ws632-4 (* World; here, after deform-trim: towngeo_ab.js needs the whole machine; QUEUED note on claude/ci-results-ws632-4 367cb8956)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
