@@ -2,3 +2,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 5 revisions left to test after this (roughly 3 steps)
 [ae4c2dff63bc3995e84da1c38f29a6bd576b580b] cut 3: merge sharkmouth-1 (8a612af28)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[8a612af288df0597456b978297283fc82731891b] LIVERY (sharkmouth-1): HANDOVER - the shark mouth pattern and the kit's index rule
+running 'bash' '/tmp/reds-bis/step.sh'
