@@ -4,3 +4,4 @@ git rev-parse HEAD: c7f0187a2332d50d4abb3b749067c5e837ca3852
 list: fullt4b/reds-full4b-2.txt from claude/reds-full-jobs d018c089c (6 lines); README.txt (fullt4/ b7b11c322, the rules; fullt4b/ has none) beside it
 start: 2026-12-25T18:26:24Z
 each line run with bash from /workspace/wt4b/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+line 3 stopped mid-run 2026-12-25T18:33:59Z for fullb3-3t (A0's order); it reruns whole on resume

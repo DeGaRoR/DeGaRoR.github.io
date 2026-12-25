@@ -1,0 +1,1 @@
+===== LINE 3/6 2026-12-25T18:26:38Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE,SIZING,CERTGATES   # FIRST (A0 25 Dec)

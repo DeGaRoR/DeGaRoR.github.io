@@ -1,4 +1,4 @@
-reds-full4b-2: line 2/6 done 18:26:35
+PAUSED for fullb3-3t (A0 via A0 REDS, 18:33 UTC): lines 1-2 done; line 3 (SIZECORE,SIZING,CERTGATES) was stopped mid-run and reruns whole on resume (its partial log L03.log is kept)
 so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 6; not run yet: SIZECORE, SIZING, CERTGATES, ARCHETYPES, TOW, UNIFY, FINALCLEAR, PILOTMATRIX, CESSNAVREF, SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOATSCLASSIC, ONEWAYLAND
 
 job: reds-full4b-2 (* A0 REDS, A0's assignment)
