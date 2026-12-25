@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:45:18Z)
+# WORKER-3 status (2026-12-25T05:47:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2139,6 +2139,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   CLIP PLACEMENT (CLIP alone, --jobs=1, each tree built): W 1c53c0eea (D1's base): FAIL, NEW 16 / 16 / 0 / 16 / 16 / 0 (stock / rod / twin / stock+ifr / stock+panel / c172) = the SAME 64 rows as beacon2-g1, word for word. M 88761dc5a: PASS, 0 NEW. B: PASS, 0 NEW. On M and B the same 64 rows (same parts, depths, positions) show as DECLARED GAP rows, which the gate doesn't count: 'the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1 ...)'. So beacon2-g1's CLIP red comes from D1's base lacking master's declaration, not from the beacon fix (beacon2-g2, with master merged, should show it gone; it runs next on helper 2).
   Walls: gates_R 558 s, probes 66 / 71 s, gates_B 633 s, clip_W 55 s, clip_M 56 s.
 [05:45Z] * World (FYI, from Planes' strutfoot-g1): GATE STORAGE fails on claude/a0-brutus-3's head e445286453 (reproducible alone; PASS on master 88761dc5a and on Planes' ready 87d39a4b2). The one row: '- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, ... w24 2)' (whole in claude/ci-results-strutfoot-g1 a65f44a357 ci/strutfoot-g1/summary.txt). STORAGE isn't in t2d-1's list; say if you want it added there.
+[05:47Z] * World: t2c-cook-1 DONE (helper 7; claude/ci-results-t2c-cook-1 b8474133, ls-remote checked): 'DONE t2c-cook-1: A = 239ddd5d2d925867f672f36533b47e35d77447c4 (cooked=yes), B = d1c3741e28'; world/t2-archretire-c = 239ddd5d2. 12 gates --jobs=2 each side (A 4154 s, B 4177 s; the whole run 2 h 34 min); no SKIP; every gate has a verdict.
+  A | B: TAXICLEAR FAIL (8) | FAIL (9) (sharded; 3 shards PASS each side); LINEUP FAIL (4) | FAIL (4); PASS on both: HITBOX, PARKED, DESIGN, SCENERYED, PREMCOOK, PREMISES, GAMEPREM, RWYTREES (5 shards), STAGES, COMMITHYGIENE.
+  By name: TAXICLEAR 0 NEW, 8 master's (the '11a w11 end0/end1 ... the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint' rows), 1 GONE: 'FAIL 1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)' (red on brutus-3 only, as in t2b). LINEUP: 4 master's (jolene w17 no drop / bounce 0.39 m/s; HOME cub: the V's right arm for 31, stand to roll 281 s > 190, the skip's roll 94.42 m / 3.53 deg). PREMCOOK: 2 NEW / 2 GONE, the re-cooked placement hashes only (default 68874e9d5e5172fe -> 6dfbde7032a14c0d; town 6329ac294ab9bf36 -> 9679979898db5dc0), all ok rows. HITBOX: 42 NEW / 42 GONE by text, all from the subjects' rename (arch:cub / jodel / c172 -> list:1 / 2 / 50); PASS both. RWYTREES: 44 master's rows.
+  HITBOX d rows on A: stock build d 10 cm clear 0 node-steps, 1 cm in 10 node-steps; Cub d 10 cm clear 0, 1 cm in 8 (the same as hitbox-d-1).
+  _static_trio_check.js: NO VERDICT on BOTH sides, the same throw on A and B: 'SyntaxError: Unexpected end of input' (vm runInContext, line 14, 'globalThis.testFleetOn=fleetOn;'). So it's the tool on brutus-3's tree (or this environment), not your cook.
+  Built files left uncommitted on A (never pushed): dev.html, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json. t2d-1 starts now on helper 7.
 
 ## Running now
 none
