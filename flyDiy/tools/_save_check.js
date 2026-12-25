@@ -201,6 +201,8 @@ function mkShelf(src, extraApi, seed) {
     clearTimeout: () => {},
     GEN_SPEC_V, genNormaliseSpec, genSpecMerge,
   };
+  // WS-464: the envelope's one writer (66d_card.js cardWrite ...), a global of the page like the three above
+  { const CORE = require('./flight_core.js'); for (const k of Object.keys(CORE)) if (/^(card|CARD_)/.test(k)) gbox[k] = CORE[k]; }
   gbox.window = { localStorage: store, CAGE2, CAGE_PAGE, CAGE_UI, CAGE_JOIN };
   vm.createContext(gbox);
   vm.runInContext(src, gbox, { filename: 'garage.js' });

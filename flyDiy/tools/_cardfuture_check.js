@@ -16,10 +16,16 @@
 //   4. a file of this game's own parts and format opens with NO banner and Save asks nothing (no false alarm: every
 //      list plane, the corpus' current-format files);
 //   5. the banner leaves with its plane: the next import of a clean file clears it, and its text is text (a part named
-//      "<img src=x onerror=...>" lands as letters, never as markup).
+//      "<img src=x onerror=...>" lands as letters, never as markup);
+//   6. WHAT IT DOES NOT UNDERSTAND IS KEPT (C5b, WS-464 25 Dec): a file of format GEN_SPEC_V+1 with an unknown key beside the
+//      spec, an unknown section, an unknown wing key and an unknown cage row, saved here and exported (to share, and as a
+//      backup), still says GEN_SPEC_V+1 and holds every one of them; a part or a row the garage's drawing replaced rides in
+//      `kept`, survives another trip through this game, and is put back by the game that knows it - unless the player has
+//      chosen another part since; the banner names the game and the build that wrote the file.
 //
 //   node tools/_cardfuture_check.js [--selftest]  -> "GATE CARDFUTURE: PASS|FAIL"
-//   --selftest: the door booted WITHOUT the card contract (the door as it was) must fail checks 1 and 2.
+//   --selftest: the door booted WITHOUT the card contract (the door as it was) must fail checks 1 and 2, and a writer that keeps
+//   nothing (cardKeep answering null) must fail 6.
 'use strict';
 const fs = require('fs'), path = require('path');
 const C = require('./flight_core.js');
@@ -127,7 +133,48 @@ ok(pr.length === 0, 'an unknown engine / material / shape / covering / gear / wi
   ok(!!n1 && markup && n2 == null, 'the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)' +
      (!n1 ? ': no banner for the markup part' : n2 ? ': still showing after a clean import' : ''));
 }
+// 6. what it does not understand is kept
+function kept(keep) {
+  const red = [], V = C.GEN_SPEC_V + 1;
+  const t = env(o => { o.v = o.spec.v = V; o.card = { id: 'pabc', game: 'lab', build: 'f00d', format: V, physics: 99, made: '2027-01-02' }; o.photos = { side: 'recipe' };
+    o.spec.weather = { rain: 1 }; o.spec.wings[0].warp = 3; o.spec.cage.wgMorph = 2; });
+  // through the garage (no editor behind it here: the spec lands as it is)
+  const S = shelf({ confirm: () => true });
+  S.importText(t, 'v.json');
+  const said = (S.note() || []).join(' ');
+  if (!/Lab build f00d, 2027-01-02/.test(said)) red.push('the banner does not name the writer (' + said + ')');
+  S.save(); S.exports.length = 0; S.G.exportFile(); S.G.backupFile();
+  for (const [w, txt] of [['the save', S.slot('Visitor')], ['the shared file', S.exports[0]], ['the backup', S.exports[1]]]) {
+    const e = JSON.parse(txt || '{}'), sp = e.spec || {};
+    if (e.v !== V || sp.v !== V) red.push(w + ' says v ' + e.v + ' / ' + sp.v);
+    if (!e.photos || !sp.weather || !sp.wings || sp.wings[0].warp !== 3 || !sp.cage || sp.cage.wgMorph !== 2) red.push(w + ' lost an unknown key');
+    if (!e.card || !e.card.from || e.card.from.build !== 'f00d') red.push(w + ' forgot where it came from');
+  }
+  // the same file where the drawing wrote over it: an engine it lacks shown as another, the wing's unknown key gone
+  const f2 = JSON.parse(t); f2.spec.engines[0].type = 'rotax_9000_turbo';
+  const R = C.cardRead(JSON.stringify(f2), { source: 'gate' }), land = C.genNormaliseSpec(clone(R.card.spec));
+  land.engines = [Object.assign({}, land.engines[0], { type: C.clampSpec(clone(land)).engines[0].type })]; delete land.wings[0].warp; delete land.weather;
+  const k = keep(R.card.spec, land, R.report, R.card.carry && R.card.carry.kept);
+  const out = C.cardText(C.cardExport({ name: 'x', spec: land, carry: Object.assign({}, R.card.carry, { kept: k }) }, 'share')).text;
+  const again = C.cardRead(out, { source: 'gate' }), rows = (((again.card || {}).carry || {}).kept || {}).rows || [];
+  if (['engines[0].type', 'wings[0].warp', 'weather'].some(p => !rows.some(r => r.p === p))) red.push('this game, a second time: kept only ' + rows.map(r => r.p).join(', '));
+  const nx = C.cardRead(out, { source: 'gate', game: V }), sp = nx.card.spec;
+  if (sp.wings[0].warp !== 3 || !sp.weather || sp.weather.rain !== 1) red.push('the newer game did not get its rows back');
+  if (!((nx.card.carry || {}).kept || { rows: [] }).rows.some(r => r.was === 'rotax_9000_turbo')) red.push('the engine nobody knows yet was dropped');
+  // the game that knows the engine: put back; the player's later choice stands
+  const known = Object.keys(C.POWERPLANTS).find(x => x !== land.engines[0].type);
+  const file2 = now => { const s = clone(land); if (now) s.engines[0].type = now; return JSON.stringify(Object.assign(JSON.parse(out), { spec: s, kept: { v: V, rows: [{ p: 'engines[0].type', was: known, now: land.engines[0].type }] } })); };
+  if (C.cardRead(file2(null), {}).card.spec.engines[0].type !== known) red.push('an engine this game knows was not put back');
+  const other = Object.keys(C.POWERPLANTS).find(x => x !== land.engines[0].type && x !== known);
+  { const q = C.cardRead(file2(other), {}).card; if (q.spec.engines[0].type !== other || (q.carry && q.carry.kept)) red.push('the engine the player chose since was replaced'); }
+  return red;
+}
+{
+  const red = kept(C.cardKeep);
+  ok(!red.length, 'WHAT IT DOES NOT UNDERSTAND IS KEPT: the newer number, the unknown keys and rows, saved, shared and backed up; what the drawing replaced rides along and comes back in the game that knows it' + (red.length ? ': ' + red.join('; ') : ''));
+}
 if (SELF) {
+  { const bad = kept(() => null); console.log('  selftest a writer that keeps nothing: ' + (bad.length ? 'red (ok) - e.g. ' + bad[0] : 'GREEN - inert')); if (!bad.length) fails++; }
   const old = checks(true);
   const hit = old.some(x => /format/.test(x)) && old.some(x => !/format/.test(x));
   console.log('  selftest the door without the card contract: ' + (hit ? 'red (ok) - e.g. ' + old.slice(0, 2).join('; ') : 'GREEN - the checks are inert'));

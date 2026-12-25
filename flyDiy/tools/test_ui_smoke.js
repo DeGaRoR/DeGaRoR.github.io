@@ -1122,6 +1122,7 @@ try {
                  alert: () => {}, prompt: () => null, confirm: q => { asked = q; return true; },
                  setTimeout: f => { f(); return 0; }, clearTimeout() {}, genNormaliseSpec: x => x, genSpecMerge: (a2, b2) => Object.assign({}, a2, b2) };
     gb.window = { localStorage: LS };
+    { const CORE = require('./flight_core.js'); for (const k of Object.keys(CORE)) if (/^(card|CARD_)/.test(k)) gb[k] = CORE[k]; }   // WS-464: the envelope's one writer, as the page has it
     vm.createContext(gb);
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'garage.js'), 'utf8'), gb, { filename: 'garage.js' });
     gb.garageInit({ defaults: () => ({}), apply() {}, resolved: () => null, isGen: () => true, inGarage: () => true,
@@ -1184,6 +1185,7 @@ try {
                  alert: () => {}, prompt: () => null, confirm: q => { asked = q; return true; },
                  setTimeout: f => { f(); return 0; }, clearTimeout() {}, genNormaliseSpec: x => x, genSpecMerge: (a2, b2) => Object.assign({}, a2, b2) };
     gb.window = { localStorage: LS };
+    { const CORE = require('./flight_core.js'); for (const k of Object.keys(CORE)) if (/^(card|CARD_)/.test(k)) gb[k] = CORE[k]; }   // WS-464: the envelope's one writer, as the page has it
     vm.createContext(gb);
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'garage.js'), 'utf8'), gb, { filename: 'garage.js' });
     const SALE = { Cub: { value: 35700, cap: '', why: '' }, Jodel: { value: 30000, cap: '', why: 'no sales during the tutorial' } };

@@ -8,7 +8,7 @@
 //   S.importText(text, fileName)  -> { alerts }            the import door
 //   S.save(name?)                 -> { alerts, confirms }  the ribbon's Save (prompt answers `name`)
 //   S.store / S.slot(name) / S.wip() / S.note() (the banner's lines or null) / S.spec() / S.name() (the stand's slot, off the autosave)
-//   noCard: true boots the door WITHOUT the card contract (the core's card* functions withheld) - the gates' selftests:
+//   noCard: true boots the door WITHOUT the card contract (the core's card reader withheld) - the gates' selftests:
 //   every check must go red on the door as it was before.
 //   coreInVm: true runs the core's own text INSIDE the vm (its functions are then the vm's globals) and sabotage(ctx) may
 //   replace one of them - e.g. a buildGen that throws: a generator bug met by a file, the door's trial build tested for real.
@@ -34,7 +34,7 @@ function mkStore() {
 }
 function shelf(opts) {
   const o = opts || {};
-  const els = {}, store = mkStore(), alerts = [], confirms = [];
+  const els = {}, store = mkStore(), alerts = [], confirms = [], exports = [];
   if (o.seed) for (const [k, v] of o.seed) store.setItem(k, v);
   els.edFleet = mkEl();
   const body = mkEl('body');
@@ -43,20 +43,21 @@ function shelf(opts) {
     vm.createContext(gbox);
     (CORE_SCRIPT || (CORE_SCRIPT = new vm.Script(fs.readFileSync(path.join(__dirname, 'flight_core.js'), 'utf8'), { filename: 'flight_core.js' }))).runInContext(gbox);
     if (o.sabotage) o.sabotage(gbox);
-  } else for (const k of Object.keys(C)) if (!(o.noCard && /^(card|CARD_)/.test(k))) gbox[k] = C[k];
+  // (WS-464: the reader's half withheld - the door as it was; the ONE WRITER, phase 2's, every save goes through)
+  } else for (const k of Object.keys(C)) if (!(o.noCard && /^card(Parse|LimitsWhy|VersionOf|SpecOf|Clean|Unknown|Read|NeedsNote|NeedsAsk|Note|ImportName)$/.test(k))) gbox[k] = C[k];
   Object.assign(gbox, {
     document: { getElementById: id => (els[id] || (els[id] = mkEl())), createElement: t => mkEl(t), body, documentElement: mkEl() },
     alert: m => { alerts.push(String(m)); },
     confirm: m => { confirms.push(String(m)); return typeof o.confirm === 'function' ? o.confirm(m) : !!o.confirm; },
     prompt: () => (gbox.__name || 'My aeroplane'),
-    Blob: function (parts) { this.text = String((parts && parts[0]) || ''); }, File: function (parts, name) { this.text = String((parts && parts[0]) || ''); this.name = name; },
+    Blob: function (parts) { this.text = String((parts && parts[0]) || ''); exports.push(this.text); }, File: function (parts, name) { this.text = String((parts && parts[0]) || ''); this.name = name; },
     URL: { createObjectURL: () => '', revokeObjectURL() {} },
     setTimeout: fn => { if (typeof fn === 'function') fn(); return 0; }, clearTimeout: () => {}, setInterval: () => 0, clearInterval: () => {},
     FileReader: function () { this.readAsText = f => { this.result = f && f.text != null ? f.text : ''; if (this.onload) this.onload(); }; },
   });
   gbox.window = { localStorage: store, requestAnimationFrame: f => f(), addEventListener() {}, removeEventListener() {} };
   if (!o.coreInVm) vm.createContext(gbox);
-  vm.runInContext(SRC, gbox, { filename: 'garage.js' });
+  vm.runInContext(o.src || SRC, gbox, { filename: 'garage.js' });   // (src: a doctored garage.js - GATE CARDESC's selftest)
   let applied = null;
   gbox.garageInit(Object.assign({ defaults: () => JSON.parse(JSON.stringify(C.GEN_DEFAULT)), apply(s) { applied = s; }, resolved: () => null, isGen: () => true, inGarage: () => true }, o.api || {}));
   const G = gbox.window.GARAGE_SPEC;
@@ -84,7 +85,7 @@ function shelf(opts) {
     slots: () => [...store._map.keys()].filter(k => k.indexOf('flydiy.build.') === 0).map(k => k.slice(13)),
     spec: () => (G && G.get ? G.get() : null),
     name: () => { try { return JSON.parse(store.getItem('flydiy.wip')).name; } catch (e) { return null; } },   // (the autosave carries the stand's slot name)
-    applied: () => applied, alerts, confirms,
+    applied: () => applied, alerts, confirms, exports,   // (exports: the text of every file the page wrote - WS-464)
   };
 }
 module.exports = { shelf, mkStore };
