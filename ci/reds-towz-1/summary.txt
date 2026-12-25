@@ -6,7 +6,10 @@ GATE TOW: PASS
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
     FAIL PERF     the glider's frame 3.548 ms without the line, 6.383 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
-== 2 4ca2120cbf4b71b94dc0e3b45f92245196ed9684  [not run yet]
+== 2 4ca2120cbf4b71b94dc0e3b45f92245196ed9684  [build 0, exit 1 786 s]
+  GATE TOW: FAIL
+GATE TOW: PASS
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
 
 == meta:
 17:17:57 start; refs resolved after a fetch of world/trailer-zones + claude/a0-brutus-3; tree /workspace/wt-planes-ws332-r1-b3
@@ -14,3 +17,4 @@ out: claude/ci-results-reds-towz-1 (claude/ci-results/<id> cannot be pushed: cla
 17:23:11 WORKER-3: the 19cd3d754e leg STOPPED unfinished (A0 REDS: World's ref moved to 3688644b08; no GATE line yet); legs now 3688644b084513c3ddfe6fc1fedff62f36f48a3c then 4ca2120cbf (base)
 17:23:11 start; refs resolved after a fetch of world/trailer-zones + claude/a0-brutus-3; tree /workspace/wt-planes-ws332-r1-b3
 17:36:51 ref 1 3688644b084513c3ddfe6fc1fedff62f36f48a3c HEAD ok build 0 run_gates exit 1 813 s
+17:50:03 ref 2 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 HEAD ok build 0 run_gates exit 1 786 s
