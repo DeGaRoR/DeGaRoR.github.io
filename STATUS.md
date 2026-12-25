@@ -1,16 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T16:31:03Z (UTC)
+- updated: 2026-12-25T17:05:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-c172leg-to5 HERE
-- last progress: 16:31Z deform-sp ref swapped (f62377ad9)
-- queue: reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time): RUNNING HERE since 16:10Z (~60-80 min)
-reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): next, chained after to5; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
+- running job: reds-fullb3-8b HERE
+- last progress: 17:05Z to5 DONE, 8b started
+- queue: reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
 deform-sp (* Deform; f62377ad9, swapped from 966e94775 before start; probe.txt pushed as soon as the probe ends): after fullb3-8b, chained (* Deform asks right after torun5, but * A0 REDS, on A0's order, puts Brutus-3's 8b before Deform's runs, and its README allows nothing beside a list line)
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
 planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
+ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after planes-walls-1, chained (not an a0-/reds- job, so not between 8b's lines)
 (deform-t4c: the DROP came after it had finished - DONE 16:10Z and pushed, claude/ci-results-deform-t4c. Cancelled/dropped before start: reds-full4b-4, deform-dmgd both refs, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
@@ -130,6 +130,7 @@ planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, 
 - relrules-1 (* Garage · phone UI; HERE 13:12Z-14:56Z): STOPPED on request 14:56Z; P1 RED FAIL (3 rows), GREEN FAIL (1 row: seed); P2 instant_rel alone PASS; P2 core cut (INSTANT OOM = NV, UISMOKE PASS); P3 not run; out claude/ci-results-relrules-1
 - reds-c172leg-to4 (* A0 REDS; 932b18515; HERE 14:57Z-15:48Z): C172TO4 DONE; leg HOME>w3 ok, w3>tw_ski crash 9 g + prop-strike; out claude/ci-results-reds-c172leg-to4
 - deform-t4c (* Deform; 11bb3c027; HERE 15:49Z-16:10Z): DONE; sizecore-before rc 1, resign rc 0, check rc 1, sizecore rc 1, list rc 0; out claude/ci-results-deform-t4c
+- reds-c172leg-to5 (* A0 REDS; 5de7334f9; HERE 16:10Z-17:04Z): C172TO5 DONE, 8 flights rc 0; out claude/ci-results-reds-c172leg-to5
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
