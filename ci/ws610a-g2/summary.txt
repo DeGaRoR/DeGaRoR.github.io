@@ -3,6 +3,7 @@ tree 29894e790c0cb1239461b33b6478805e64ef3ffb, HEAD checked; master 88761dc5ad66
 master WINGFLEX ran alongside tree steps 1-3; tree WINGFLEX ran after it, on its own
 
 == steps (exit code, wall time) ==
+OVERLAP (wall times): the master WINGFLEX ran 02:18:16-02:29:21Z (665 s). It overlapped page2 (02:18:16-02:37:31Z, 1155 s) for its first 665 s, so page2's time is inflated. Nothing else overlapped: build (3 s, before it), diag, qs_gear, qs_mid (02:37:31-02:42:34Z) and the tree WINGFLEX (02:42:34-02:50:34Z) each ran alone. The master WINGFLEX's own 665 s is inflated the same way: it ran beside page2 throughout.
 build rc=0 wall=3s end=02:18:16Z
 page2 rc=0 wall=1155s end=02:37:31Z
 diag rc=0 wall=239s end=02:41:30Z
