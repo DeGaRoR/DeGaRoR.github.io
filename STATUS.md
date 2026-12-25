@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:08:53Z (UTC)
+- updated: 2026-12-25T08:08:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: gliders-phB3 (* Game (A0's spread for PHYSICS, second priority after Brutus-2; 24 Dec ~23:2xZ); ref 4d0145d13)
-- last progress: 2026-12-25T08:08:53Z gliders-phB3: DONE
+- running: none
+- last progress: 2026-12-25T08:08:55Z gliders-phB3 finished
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
@@ -80,6 +80,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullph-1b: DONE reds-fullph-1b on f1b796d93: PASS 47 / FAIL 9 / NO VERDICT 0 / SKIPPED 4 of 60; red: ENGINEDIALS,MEDIA,NODUMMY,DMGINST,LINEUP,DMGSCAR,RADIALDIV,TOUR,ANGLEDLEG -> claude/ci-results-reds-fullph-1b
 - reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the 14 lines of fullph/reds-fullph-1b.txt): DONE 07:31Z 25 Dec. REDS FULL PH 1b DONE: PASS 47 / FAIL 9 / NO VERDICT 0 of 60 (+4 skipped: SHEETWORKER, GARAGEBUGS browser; HYDRODYN, CLIMATE timing); DERIVED 5/46 PASS 5. Red: ENGINEDIALS, MEDIA, NODUMMY, DMGINST, LINEUP, DMGSCAR, RADIALDIV, TOUR, ANGLEDLEG. No kills, no reruns needed. -> claude/ci-results-reds-fullph-1b @2e77a81
 - gliders-phA3: DONE gliders-phA3 on 88761dc5a: PASS 5 / FAIL 1 / NO VERDICT 0 of 6; red: UNIFY -> claude/ci-results-gliders-phA3
+- gliders-phB3: DONE gliders-phB3 on 4d0145d13: PASS 4 / FAIL 2 / NO VERDICT 0 of 6; red: UNIFY,REALBAND -> claude/ci-results-gliders-phB3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
