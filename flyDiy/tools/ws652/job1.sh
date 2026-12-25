@@ -1,13 +1,13 @@
 #!/bin/bash
 # WS-652 SCRATCH job 1: every class's birth BEFORE (Brutus-3 5392c4c15c) and AFTER (this tree), judged + quickshot side/q.
 # From flyDiy/: bash tools/ws652/job1.sh
-set -u; NEW=$(pwd); R=$NEW/tools/ws652/out1; mkdir -p $R/old $R/new; date -u +"START %T"
+set -u; NEW=$(cd .. && pwd); R=$NEW/flyDiy/tools/ws652/out1; mkdir -p $R/old $R/new; date -u +"START %T"
 BASE=$(mktemp -d)/base; git worktree add -q --detach $BASE 5392c4c15c || { echo WT-FAIL; exit 2; }
 mkdir -p $BASE/flyDiy/tools/ws652; cp tools/ws652/births.js $BASE/flyDiy/tools/ws652/
 run() { local tree=$1 lab=$2; cd $tree/flyDiy && node tools/ws652/births.js $R/$lab > $R/births_$lab.log 2>&1
   for f in $R/$lab/*.json; do b=$(basename $f .json); timeout 300 node tools/quickshot.js $f $R/$lab/$b --views side,q,front > /dev/null 2>> $R/qs_$lab.err || echo "QS-FAIL $b" >> $R/qs_$lab.err; done; }
 ( run $BASE old ) & ( run $NEW new ) & wait
-cd $NEW; python3 - "$R" <<'PY' || echo "no sheet (PIL?)"
+cd $NEW/flyDiy; python3 - "$R" <<'PY' || echo "no sheet (PIL?)"
 import sys, os, glob
 from PIL import Image, ImageDraw
 R = sys.argv[1]; ids = sorted(os.path.basename(p)[:-5] for p in glob.glob(R + '/new/*.json'))
