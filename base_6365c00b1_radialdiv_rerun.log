@@ -1,0 +1,48 @@
+[run_gates] 0/1 jobs done · running RADIALDIV 30 s
+[run_gates] 0/1 jobs done · running RADIALDIV 60 s
+[run_gates] 0/1 jobs done · running RADIALDIV 90 s
+[run_gates] 0/1 jobs done · running RADIALDIV 120 s
+[run_gates] 0/1 jobs done · running RADIALDIV 150 s
+[run_gates] 0/1 jobs done · running RADIALDIV 180 s
+[run_gates] 0/1 jobs done · running RADIALDIV 210 s
+[run_gates] 0/1 jobs done · running RADIALDIV 240 s
+[run_gates] 0/1 jobs done · running RADIALDIV 270 s
+[run_gates] 0/1 jobs done · running RADIALDIV 300 s
+[run_gates] 0/1 jobs done · running RADIALDIV 330 s
+[run_gates] 0/1 jobs done · running RADIALDIV 360 s
+[run_gates] 0/1 jobs done · running RADIALDIV 390 s
+[run_gates] 0/1 jobs done · running RADIALDIV 420 s
+[run_gates] 0/1 jobs done · running RADIALDIV 450 s
+[run_gates] 0/1 jobs done · running RADIALDIV 480 s
+[run_gates] 0/1 jobs done · running RADIALDIV 510 s
+[run_gates] 0/1 jobs done · running RADIALDIV 541 s
+[run_gates] 0/1 jobs done · running RADIALDIV 571 s
+[run_gates] 0/1 jobs done · running RADIALDIV 601 s
+[run_gates] 0/1 jobs done · running RADIALDIV 631 s
+[run_gates] 0/1 jobs done · running RADIALDIV 661 s
+[run_gates] 0/1 jobs done · running RADIALDIV 691 s
+[run_gates] 0/1 jobs done · running RADIALDIV 721 s
+[run_gates] 0/1 jobs done · running RADIALDIV 751 s
+[run_gates] 0/1 jobs done · running RADIALDIV 781 s
+[run_gates] 0/1 jobs done · running RADIALDIV 811 s
+[run_gates] 0/1 jobs done · running RADIALDIV 841 s
+[run_gates] 0/1 jobs done · running RADIALDIV 871 s
+[run_gates] 0/1 jobs done · running RADIALDIV 901 s
+[run_gates] 0/1 jobs done · running RADIALDIV 931 s
+[run_gates] 0/1 jobs done · running RADIALDIV 961 s
+[run_gates] 0/1 jobs done · running RADIALDIV 991 s
+[run_gates] 0/1 jobs done · running RADIALDIV 1021 s
+[run_gates] 0/1 jobs done · running RADIALDIV 1051 s
+[run_gates] 0/1 jobs done · running RADIALDIV 1081 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+GATE RADIALDIV: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV FAIL  1083.8 s
+total           1083.8 s
+wall            1083.8 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
