@@ -5866,7 +5866,7 @@ function make(THREE, scene, world, rec0, opts) {
     animalClock: () => (ANIM ? ANIM.clock() : 0),
     obstacle: id => { const R = OBS(); return R ? R.get(id) : null; },   // (G844: one record, its shape - GATE HOUSEWORKER's digest)
     obstacles: () => { const R = OBS(); return R ? R.list().filter(r => OBST_IDS.has(r.id)).map(r => ({ id: r.id, tag: r.tag, x: r.x, z: r.z, yaw: r.yaw, y0: r.y0, top: r.shape.top, cells: r.shape.cells, cell: r.shape.cell })) : []; },
-    setRecord: r => { rec = PG.normalise(r); composedFresh = false; },
+    setRecord: r => { rec = PG.normalise(r); composedFresh = false; }, record: () => rec,
     lamps: LAMPS,                                                    // G449: the pool (update / mute / gain / litNow)
     // the material map as painted (a probe for scripts and the gate's eyes): the slots, whether their textures
     // arrived, and the map's weights at a world point
@@ -5896,7 +5896,7 @@ function make(THREE, scene, world, rec0, opts) {
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
     owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
     geoPending: () => GEO.pending, geoDist, geoLaterSteps, geoBox,
-    geoWait: on => { GEO.wait = !!on; }, geoWaiting: () => { const w = GEO.waiting; GEO.waiting = false; return w; }, townGeoW: () => Object.assign({}, TGW),   // WS-632 (3)   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
+    geoWait: on => { GEO.wait = !!on; }, geoWaiting: () => { const w = GEO.waiting; GEO.waiting = false; return w; }, townGeoW: () => { const held = []; for (const [k, J] of ROADW.jobs) if (J.ep !== undefined && J.done && held.length < 64) held.push(k); return Object.assign({}, TGW, { held }); },   // WS-632 (3)   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
     hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
