@@ -10,3 +10,5 @@ LINE 5/16 start 13:49:34: for n in 1 9 12 53 50 26 17 22 56 58 104 107 113 125 1
 LINE 5 exit 0 | memory kills 0 | GATE lines: 15
 LINE 6/16 start 15:27:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
 LINE 6 exit 0 | memory kills 0 | GATE lines: 5
+LINE 7/16 start 15:41:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+LINE 7 exit 1 | memory kills 0 | GATE lines: 9
