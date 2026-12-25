@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T22:47:12Z
+2026-12-25T22:47:18Z
 RUNNING: recut2-base (Pilot reds helper) since 19:13Z
-QUEUE PLACES: 1 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, for the Pilot reds helper on A0's booking: d99873f0c9, 30 gates --jobs=2, then TOUR alone) / 2 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 3 helper 27: w16ref-1 (* World rocks & ground: 9d00e2401d V0/Va/Vb/Vc, terrain_match w16 + strip tris; ~10 min) sent 21:21Z / 4 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 5 helper 26: idle and disconnected; takes no work
+QUEUE PLACES: 1 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, for the Pilot reds helper on A0's booking: d99873f0c9, 30 gates --jobs=2, then TOUR alone) / 2 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 3 helper 27: idle (w16ref-1 DONE 15bfd964f) / 4 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 5 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
