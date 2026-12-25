@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T07:44:57Z (UTC)
+- updated: 2026-12-25T07:45:59Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, FREE since 07:41Z (nothing queued here). Helpers: roster-cards free; baron-1 on the deform F side (04-32); heads-1 finishing gliders B1-B24 (+B25-28 duplicate); garageids-2 idle (done); nine63-d never woke.
+- state: ALIVE, BUSY: deform-sizedgates2 F batches 20-32 here (since 07:50Z). Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 finishing gliders B1-B24 (+B25-28 duplicate); garageids-2 idle (done); nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -46,13 +46,13 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
+- deform-sizedgates2 F side, SPLIT at 07:50Z: baron-1 runs 04-19 -> claude/ci-results-deform-sizedgates2-f (04-06 done at 07:40Z); WORKER-9 runs 20-32 HERE since 07:50Z (ROUNDTRIP, INSTANT included; re-run alone for a missing GATE line or a killed child) -> claude/ci-results-deform-sizedgates2 F/ (b01-03 there already)
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2 | M side DONE 03:05Z (baron-1, claude/ci-results-deform-sizedgates2-m @6afc74e22): 449 PASS / 40 FAIL shard lines, ABSENT-ON-M SIZECORE+SIZING, NO VERDICT STRIPINC (killed), STRIPWORKER FAIL with an OOM-killed child: re-run alone by baron-1: STRIPINC PASS, STRIPWORKER PASS (no child kill) (c28f3a68d). F side on baron-1 since 03:40Z (build 299e9c5c100a), batch 04 running.
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
-- deform-sizedgates2 F side: handed at 03:15Z to baron-1 (after its M re-runs), batches 04-32 -> claude/ci-results-deform-sizedgates2-f (b01-03 ran here: claude/ci-results-deform-sizedgates2 F/; plan files in F/plan/)
 
 ## Finished
 - reds-fullph-5a (from * A0 REDS, A0's go) REDS FULL PH 5a DONE 07:40:37Z -> claude/ci-results-reds-fullph-5a. PASS 41 / FAIL 6 / NO VERDICT 3 / SKIPPED 3. FAIL: FLOWNBAKE, DESIGNCHECK, DMGCERT, SKISARDENT (2), ALTIPORT (shards), ENGCONFIG. DERIVED list:10, 6, 57, 111 PASS. NO VERDICT = EDITFAST, EDITFASTEQ, SNAPSAME: ABSENT ON THIS REF (physics-trial-1 has no such gates; run_gates refused them, first run and re-run alone). SKIPPED: BENCHTIME (timing), GARAGETAPS, PILOTPAGE (browser). Every FAIL row word for word in summary.txt.
