@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T05:06:39Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T05:27:00Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running; helpers idle (7c done; 7f/7e idle; container cap blocks new helper containers)
-- last progress: 05:06Z reds-fullph-1a DONE 46/8/0
+- running job: livery-diffs-1 HERE (3 builds + node diffs)
+- last progress: 05:27Z livery-diffs-1 started
 - queue: 
 
 ## With helpers / alongside
