@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T13:54:34Z (UTC)
+- updated: 2026-12-25T14:08:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-g + w26-h HERE
-- last progress: 13:54Z relrules P2 OOM, rerun alone next
-- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 instantrel OOM-killed 13:48Z beside the w26 jobs (my scheduling), P2+P3 rerun ALONE right after the w26 queue (~14:07Z)
-w26-f (* Planes · seaplanes; 9a54459dc): RUNNING HERE since 13:42Z; then w26-g + w26-h together, then w26-b + w26-c together (A0 16:00Z)
-reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB): chained after relrules-1 AND the w26 queue (memory); to3 superseded, not run
+- running job: relrules-1 P2 HERE (alone)
+- last progress: 14:08Z w26 b/c/h2 DONE
+- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 rerun ALONE since 14:08Z (instantrel, then core), then P3
+reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB): chained right after relrules-1 (memory); to3 superseded, not run
 livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first), then chained
 (cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
 
@@ -120,6 +119,12 @@ livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics f
 - w26-e (* Planes · seaplanes; 379278db8; HERE 13:11Z-13:15Z): DONE-W26E; codex test PASS; GATE GE PASS; out claude/ci-results-w26-e
 - hideck-1b (* World; 8bb629c5b; HERE 13:00Z-13:18Z): 4 PASS, PROGRAMS FAIL (1) row 3 same on base 524d622c17; out claude/ci-results-hideck-1b
 - deform-doorprobe (* Deform; fe3de2a4a; HERE 13:43Z-13:44Z): DONE (metal + cub opening members); out claude/ci-results-deform-doorprobe
+- w26-f (* Planes · seaplanes; 9a54459dc; HERE 13:43Z-13:47Z): DONE-W26F; codex test, GE PASS, FLOATKIT PASS, FLOATS FAIL (1) (0.572 W, bound 0.35), FLOATSCLASSIC PASS; out claude/ci-results-w26-f
+- w26-g (* Planes · seaplanes; b46bec74f; HERE 13:47Z-13:58Z): DONE-W26G; FLOATS old PASS / new FAIL (1); 4 tours DONE, 0 breaks; out claude/ci-results-w26-g
+- w26-h (* Planes · seaplanes; be4c0bfe6; HERE 13:47Z-13:54Z): DONE-W26H; LAND old/new rows; out claude/ci-results-w26-h
+- w26-b (* Planes · seaplanes; 379278db8; HERE 13:58Z-14:07Z): DONE-W26B; FLOATSCLASSIC-WATER old FAIL / new PASS; out claude/ci-results-w26-b
+- w26-c (* Planes · seaplanes; 379278db8; HERE 13:58Z-14:07Z): DONE-W26C; PROCURE old/new PASS; STOL old/new FAIL; out claude/ci-results-w26-c
+- w26-h2 (* Planes · seaplanes; fc16cdc16; HERE 13:58Z-14:02Z): DONE-W26H; LAND rows with cert + worst member; out claude/ci-results-w26-h2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
