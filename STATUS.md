@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T02:12:43Z
+2026-12-25T02:13:26Z
 RUNNING: t2-joint-2 base side (rerun) since 02:12Z (* Garage with * World)
-QUEUE PLACES: 1 WORKER-4: reds-fullb2-3b (* A0 REDS, URGENT, A0's go: 13 lines on brutus-2 3d854a84c, ~2.5 h, alone) since 22:02Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted at 3/36 for the urgent REDS job; branch side done) / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) then slaunch-1 (Pilot: TOW,GLIDE,SAILPLANE, P 9bbfddf65 final (was 627c9b134, 98dc35570, 5327d6050, 6c250cbde) vs B ba48bc7c0) / 6 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now)
+QUEUE PLACES: 1 WORKER-4: t2-joint-2 base side rerun since 02:12Z (fd1af7502; then RWYTREES uncapped reruns alone where a shard had no verdict) / 2 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 3 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 4 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) then slaunch-1 (Pilot: TOW,GLIDE,SAILPLANE, P 9bbfddf65 final (was 627c9b134, 98dc35570, 5327d6050, 6c250cbde) vs B ba48bc7c0) / 5 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- rg2-fc-1 (A0 Integration for * Perf Lead ~18:35Z): 34d8b8f0e, A as is, B app.js:18771 'return 0' -> 'return 150' uncommitted; FRAMECOST,ROUNDTRIP --jobs=2 -> helper 9
 - backgrade-1 DONE (helper 23, 07ddc9886): L1 fc78afa8c 2/5/0 vs L0 9dd3c0c0c 2/5/0 of 7; GATE lines identical, ok/FAIL rows byte-identical (checked); no 'backtrack' line in either log
 - rg2-fc-1 DONE (helper 9, 73a4684d9): 34d8b8f0e A and B (ringgrant default 150, uncommitted) both FRAMECOST FAIL (9), ROUNDTRIP PASS; the 9 rows identical by name and value
 - labw-gates-2 DONE (WORKER-4): branch cbb9f096a 15/3/0 vs base 92415437b 14/4/0 of 18; LINEUP (6), TAXICLEAR (3 shards), LAZY (1) red on both with identical rows; BENCHTIME FAIL only on base (cessna bench 6265 ms > 6000, wing loading 9601 ms > 8000: timing)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-sizedgates DONE (helper 19, 82cbb8143, headline checked): F 402/53/6 vs M 422/38/2 (with solo reruns F 403/56/2, M 424/38/0), F-only reds 25; SIZING prints 'SIZING PASS 21' but no 'GATE SIZING:' line = NO VERDICT (run_gates table FAIL); UISMOKE-PHONEFLY prints 'GATE UISMOKE: FAIL' = NO VERDICT; F's merge base a813c6357 older than M 9bc7a13a5. 01:04Z: deform-sz2core M moved to helper 19 (live container); pending helper 27 archived
 - deform-sz2core M CLAIMED by helper 19 (f0f5d15919, checked)
 - b3trio-1 REF C DONE (helper 20, 61ba0186f, checked): 670f59780 5/5/0 of 10; FAIL SKISARDENT (2), ALTIPORT (3 shards), UNIFY x4, DESTTO (1 of 3), ROUTE (2 of 3); B started 01:33Z
+- reds-fullb2-3b DONE (WORKER-4, f462fd5e0 + meta 2ebdefe3a): brutus-2 3d854a84c, 13 lines, PASS 52 / FAIL 3 / NO VERDICT 0 of 55 gates; FAIL CARDS (S1 centred card), LAZY (1, route_draw), TREECRASH (2 of 3 shards: cub/trunk25, metal/trunk0, the load test); DERIVED 4 of 46 all PASS (Super Petrel LS, pusherLight, Christen Eagle, The Bee); 0 kills, no reruns needed. 02:13Z t2-joint-2 base side rerun started
