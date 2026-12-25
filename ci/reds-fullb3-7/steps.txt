@@ -1,0 +1,2 @@
+line 00 start 13:44:27Z: node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 00 exit 0 13:44:31Z
