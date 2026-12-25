@@ -69,5 +69,6 @@ for (const f of NONE) {
   const def = build(B.spec);
   ok(!(B.spec.tail && B.spec.tail.keel) && !def.strips.some(s => s.part === 'keel'), f + ': K2 no keel drawn, none flown');
 }
-console.log(`GATE FINKEEL: ${fail ? 'FAIL' : 'PASS'} (${pass} ok, ${fail} failed)`);
+console.log(`FINKEEL: ${pass} ok, ${fail} failed`);   // the counts on their own line: run_gates reads only a bare verdict line
+console.log(fail ? `GATE FINKEEL: FAIL (${fail} of ${pass + fail} failed)` : 'GATE FINKEEL: PASS');
 process.exit(fail ? 1 : 0);
