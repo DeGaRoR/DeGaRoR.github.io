@@ -1,4 +1,4 @@
-RUNNING deform-settle-2 (21:17:58): 44 cards settled so far
+RUNNING deform-settle-2 (21:18:31): 45 cards settled so far
 origin/master built 00457e2f31 20:45:59
 origin/master done 21:15:07
 9e64b7af19 built 9e64b7af19 21:15:10
@@ -7,6 +7,7 @@ origin/master done 21:15:07
 2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 8 RESULT chinook_modified_2026-12-04.json | nb 422 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 9 RESULT stearman_2026-10.json | nb 711 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
+10 RESULT tigermoth_2026-10.json | nb 685 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 == settle_origin_master.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
