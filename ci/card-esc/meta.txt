@@ -1,0 +1,5 @@
+job card-esc from * A0 REDS (A0's helper, for 26 Dec's reds release; ~19:3xZ: right after reds-angledpins-1, before fullt4-7)
+ref b7f8c3f8c83d716917cfa9827f5363334942e456 (b7f8c3f8c (claude/card-esc-1; built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T19:16:30Z
+NOTE: The sender's command word for word; full logs, every GATE line, CARDESC's selftest lines word for word. All 5 gates node.

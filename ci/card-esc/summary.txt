@@ -1,0 +1,8 @@
+RUNNING card-esc
+CARDESC (not run yet)
+BENCH (not run yet)
+WINGSMITH (not run yet)
+COMMITHYGIENE (not run yet)
+UISMOKE (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5
