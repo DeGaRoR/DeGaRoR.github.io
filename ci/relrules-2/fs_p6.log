@@ -1,0 +1,143 @@
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the side hangars
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 00457e2f3)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 2/3 jobs done · running NEWPLANE 30 s
+[run_gates] 2/3 jobs done · running NEWPLANE 60 s
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     a candidate tile wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser: the official group first, then the candidates, each its word
+  ok     an official card opens through the candidate door, once
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)
+  ok     the chooser: a shape whose plane is not on the lists stays a shape
+  ok     the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)
+  ok     the shape query: the reason or null, nothing built (the FLEET greys with it)
+  ok     the shape door: a blocked shape answers its reason, nothing built
+  ok     the shape door: the Skymaster built once with the panel closed (the FLEET screen's door)
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+  ok     a slow boot (the thread held 8.5 s, the list answering meanwhile) still stands the Cub, the chooser closed (WS-450b)
+  ok     a first visit builds ONE aeroplane: the boot stands the listed Cub, nothing is loaded over it (WS-618)
+  ok     ...on a slow boot and on a ?newplane=1 rig too (WS-618)
+  ok     ...and when the Cub is in before the boot reaches its step: held for the boot, not loaded at once (WS-618)
+  ok     the Cub's file refused (offline): the boot builds its default, the chooser opens, nothing loaded (WS-618)
+  ok     a page without the boot's steps: the Cub through the list's door, as before (WS-618)
+  ok     a returning player (a working build saved): no Cub asked for, the saved build is the one built, no chooser (WS-618)
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (13.6 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20812 (NEWPLANE_SEED=20812 replays it)
+  ok     random 20812#0: composed and built (lsa pusher electric biplane floats, empty 505 kg)
+  ok     random 20812#1: composed and built (n23 four electric mid floats, empty 621 kg)
+  ok     random 20812#2: composed and built (sail nose inline biplane floats, empty 419 kg)
+  ok     random 20812#3: composed and built (ulm pushPull radial low floats, empty 587 kg)
+  ok     random 20812#4: composed and built (lsa pusher radial mid floats, empty 424 kg)
+  78 ok, 0 failed, 66.8 s
+GATE NEWPLANE: PASS
+
+──────── summary ────────
+GARAGEFIRST PASS     0.2 s
+COMMITHYGIENE PASS     0.9 s
+NEWPLANE  PASS    66.9 s
+total             68.0 s
+wall              66.9 s  (jobs 2)
+
+BATTERY: PASS
