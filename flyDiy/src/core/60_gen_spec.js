@@ -3323,6 +3323,9 @@ const GEN_PROP_PITCH = {
   standard: { name: 'Standard',        fm: 0.477, pd: 0.70 },
   cruise:   { name: 'Coarse (cruise)', fm: 0.420, pd: 0.85 },
   seaplane: { name: 'Seaplane (float prop)', fm: 0.630, pd: 0.524 },
+  // GLIDERS (WS-524, 23 Dec): THE MAKER'S CURVE - standard's synthesis as the placeholder, then 64_gen_build flies the
+  // engine row's quoted point (prop.maker; GEN_RULES.propMaker); on a row with none it stays standard's
+  maker:    { name: "The maker's curve", fm: 0.477, pd: 0.70 },
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).
@@ -3870,8 +3873,8 @@ function genFilletLeft(S, w) {
   return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
 }
 const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, stTieK: 1, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
-                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
-                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
+                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1, wgLaminar: 0,
+                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, s2LaunchWheel: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
@@ -4528,6 +4531,37 @@ const GEN_RULES = {
   // recalled: ~0.4 / ~0.6 kg with the ring and the cable). 61_gen_frame builds the hook's node on the hard structure and
   // names it refs.towHook - what TOW-LAUNCH's line (src/vehicle/tow.js makeTowLine, `o.hook`) pulls on
   towHook: { nose: { kg: 0.4, price: 450 }, cg: { kg: 0.6, ahead: 0.25, price: 650 } },
+  // GLIDERS (WS-524, A0 for the user 22 Dec: "a glider broken by our own over-strong pull is our bug"): THE GLIDER'S OWN LINE
+  // FORCE (gear.towLineDaN, the gear page's towLine row, daN; absent = the launch's own default): the pull the car's driver
+  // and the winch hold (src/vehicle/tow.js towPlan, winch.js), and the WEAK LINK chosen for it - weakK x the figure (the
+  // pull plus the snatch of a take-up; ours, not a rule read anywhere). The Archaeopteryx's maker: 80 daN, the ideal
+  // line force of its car tow and winch (tools/ref_match/refs/archaeopteryx_bp.json sources)
+  // weakDefault (GLIDERS WS-524 with * Deform, 23 Dec): the weak link of a launch with NO card line force - the car tow's
+  // and the aerotow's 6 kN, the winch's 1.6 x the glider's weight; the sim (tow.js, winch.js) and the certificate's hook
+  // cases (66_gen_cert) read this one rule
+  // THE MAKER'S CURVE (GLIDERS WS-524, A0 23 Dec): the pitch row's 'maker' value flies the engine row's one quoted point
+  // (prop.maker { V m/s, T N }) instead of the synthesis - the curve T = Tstatic - kV2 V^2 through it, Tstatic the
+  // generator's law (Tstatic x V0 = propV0K x P) through the point, BOUNDED by momentum theory on the DRAWN disc at a figure
+  // of merit fmMax (A0: never a static the disc cannot make). Absent: the synthesis, as before
+  // etaMax: the curve's thrust power never past etaMax x the shaft's (A0 23 Dec: a small folding propeller's ~80 %; the
+  // quadratic through the point with the bounded static peaked at 87 %)
+  propMaker: { fmMax: 0.75, etaMax: 0.80 },
+  towLine: { minDaN: 20, maxDaN: 1000, weakK: 2, weakDefault: { tow: 6000, winchW: 1.6 } },
+  // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
+  // the strength) and the mass (the laminate added is billed) of the first plane's wing members; k stays the class's (the
+  // load share does not move). Two shares (Deform's bench on the LS4's own caps, deform-w4-ls4e): the SPANWISE members
+  // (|dz| >= spanwise x L) x flat to eta 'flat' (the root bending held by the chords to a quarter span: 303 at the root
+  // and 174 at eta 0.2 bind alike), then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX (its chordwise bonds and webs,
+  // eta < boxEta) 1 + boxK (x - 1) (207 / 116, WF-WR: x 1.3 at x 2.65). eta = the member's middle over the semispan.
+  // Absent = every build bit for bit
+  sparCap: { max: 4, spanwise: 0.7, flat: 0.25, boxEta: 0.1, boxK: 0.3 / 1.65 },
+  // GLIDERS (WS-558, A0 23 Dec): A LAMINAR SECTION - wings[].laminar (1) prices the section's profile drag as a sailplane's
+  // laminar aerofoil (Wortmann FX 61-163 / FX 67-K-150 / FX 67-K-170, HQ-17 class at Re 1-2 M: cd ~0.0050-0.0060 in the
+  // bucket, Althaus & Wortmann's Stuttgarter Profilkatalog I; Thomas, Fundamentals of Sailplane Design ch. 4) instead of
+  // the turbulent NACA 4-digit law (62_gen_aero genPolar: 0.0055 + 0.018 t): Cd0 = base + kt x t + the finish's own, and
+  // outside its low-drag bucket (the section lift lo..hi) the drag climbs back as k x (the lift past the edge)^2 (30_solver
+  // polar: at 0.3 past it the turbulent section's figure again). ABSENT (0) = every build bit for bit
+  laminar: { base: 0.0030, kt: 0.014, lo: 0.20, hi: 1.20, k: 0.030 },
   // WATER TANKS (the user, 15 Nov: "remove the ballast option and replace with the tanks ... We need to be able to put
   // tanks, and fill them with water ... they will have a release mechanism, and a particle animation when it releases
   // (water shower). There will be a release point, by default a simple downwards opening"): spec.water.vessels, the
@@ -5709,7 +5743,7 @@ function genSpecMerge(base, over) {
 // THE CHINOOK STOL (the user, 19 Dec: "the tail wheel ... keeps breaking ... the physics build the wrong structure I think"): its tail went
 // from the oleo strut back to the leaf spring, and the merge kept the strut: a rigid steel leg, every spring row unheard. The rest of the
 // rows the join writes only when chosen (tools/_cage_join.js: each `else delete spec.gear.X`) had the same hole
-const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook'];
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook', 'towLineDaN', 'launchWheel'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -5957,6 +5991,10 @@ function clampWing(w, S, k) {
     const h = +w.tipSkid;
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
   }
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's only, x over the class rule; absent or 1 = none
+  // GLIDERS (WS-558): A LAMINAR SECTION (GEN_RULES.laminar) - 1 or absent
+  if ('laminar' in w) { if (+w.laminar === 1) w.laminar = 1; else delete w.laminar; }
+  if ('sparCap' in w) { const x = +w.sparCap; if (k === 0 && Number.isFinite(x) && x > 1) w.sparCap = Math.round(genClamp(x, 1, GEN_RULES.sparCap.max) * 100) / 100; else delete w.sparCap; }
   // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
   // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was
   if ('tipPlate' in w) {
@@ -6904,6 +6942,13 @@ function clampSpec(spec) {
   //  built from its cage without the join - a design bake - reads the cage's row, as the frame reads whProfile)
   if (S.gear.towHook == null && S.cage && Math.round(+S.cage.towHook || 0) > 0) S.gear.towHook = ['nose', 'cg'][Math.min(2, Math.round(+S.cage.towHook)) - 1];
   if (!((S.gear.towHook === 'nose' || S.gear.towHook === 'cg') && (S.gear.type === 'taildragger' || S.gear.type === 'tricycle'))) delete S.gear.towHook;
+  // (GLIDERS WS-524: the glider's own line force, daN - only with a hook, the key only when set)
+  if (S.gear.towLineDaN == null && S.cage && +S.cage.towLine > 0) S.gear.towLineDaN = +S.cage.towLine;   // (a spec without the join reads the cage's row, as the hook does)
+  if (S.gear.towHook && +S.gear.towLineDaN > 0) S.gear.towLineDaN = Math.max(GEN_RULES.towLine.minDaN, Math.min(GEN_RULES.towLine.maxDaN, Math.round(+S.gear.towLineDaN)));
+  else delete S.gear.towLineDaN;
+  // (GLIDERS WS-524: the launch wheel - only under a tricycle's nose skid, the key only when fitted; a design bake reads the cage's row)
+  if (S.gear.launchWheel == null && S.cage && +S.cage.s2LaunchWheel) S.gear.launchWheel = true;
+  if (!(S.gear.launchWheel === true && S.gear.type === 'tricycle' && S.gear.twMode === 'skid')) delete S.gear.launchWheel;
   // (THE CATEGORY, GEN_CATEGORY: the key only off 'normal'; a design bake reads the cage's certCat row, as the tow hook)
   if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(3, Math.round(+S.cage.certCat))];
   if (!GEN_CATEGORY[S.category] || S.category === 'normal') delete S.category;
@@ -7291,7 +7336,7 @@ function clampSpec(spec) {
   // 'auto' is a legal pitch and is NOT a class: it means "choose one for me",
   // and buildGen does the choosing once the wing has been measured. See
   // genPropSynth / genPropAuto below.
-  if (S.prop.pitch !== 'auto' && !GEN_PROP_PITCH[S.prop.pitch])
+  if (S.prop.pitch !== 'auto' && S.prop.pitch !== 'maker' && !GEN_PROP_PITCH[S.prop.pitch])
     S.prop.pitch = 'standard';
   // GOVERNED (the user, 21 Dec: "variable pitch under the propeller items"): a constant-speed propeller is the PROPELLER's
   // choice - true / false on the propeller row; ABSENT = what the engine says (its registry row's or its own `cs`), so every

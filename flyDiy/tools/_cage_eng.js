@@ -56,9 +56,9 @@ const cowledPusherRow = P => {
 // pitch at every build, and a builder's move writes the spec through GARAGE_SPEC.update - the same call the design
 // tiles' spec writes and the float kit make - so no saved file gains a key and a load never re-writes a pitch (PAGE.load
 // forgets). The order is the float kit's (_cage_float.js KIT_PITCHES, its saved fltKitPrevPitch index).
-const PROP_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane'];
+const PROP_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane', 'maker'];
 const PROP_PITCH_LABELS = ['automatic (picked for the wing)', 'fine (climb)', 'standard', 'coarse (cruise)',
-                           'seaplane (the float prop)'];
+                           'seaplane (the float prop)', "the maker's curve (its quoted thrust)"];
 let pitchSeen = null;                 // the row's value the last build agreed with the spec on (null: not since a load)
 const specPitchNow = () => { try { const S = window.GARAGE_SPEC && window.GARAGE_SPEC.get(); return (S && S.prop && S.prop.pitch) || null; } catch (e) { return null; } };
 // the one writer: the row and the spec together (the builder's move, the float kit)

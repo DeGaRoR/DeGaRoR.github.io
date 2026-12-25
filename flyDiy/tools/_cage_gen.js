@@ -10103,8 +10103,9 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   wrudX: 0, wrudY: 0, wrudZ: 0, twlockX: 0, twlockY: 0, twlockZ: 0, dumpX: 0, dumpY: 0, dumpZ: 0, gearEmgX: 0, gearEmgY: 0, gearEmgZ: 0, towX: 0, towY: 0, towZ: 0,   // (WS-496: the options' pull knobs' places, where the crew puts them)
   conFit: 0, conW: 0, conH: 0, conL: 0, conZ: 0, flapCon: 0, hbCon: 0, flapY: 0, flapS: 1, trimS: 1, parkS: 1, fselS: 1,
   abrX: 0, abrY: 0, abrZ: 0, abrS: 1, hbX: 0, hbY: 0, hbZ: 0, gearLX: 0, gearLY: 0, skiX: 0, skiY: 0,   // (WS-497: the controls' moves and sizes, the console's size)
-  canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
-  wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
+  canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, towLine: 0, s2LaunchWheel: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
+  wgTipSkid: 0, wgTipSkidH: 0.10, wgSparCap: 1, wgLaminar: 0,   // (GLIDERS: the root spar caps at the class rule)
+    // (TIP-SKID: the wingtip skid, off; its depth)
   wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)
   stAllMove: 0, stabUp: 14, stabDn: 4,   // (STABILATOR, 1 Dec: the stab + elevator every build had; the travel when on)
   vtWheels: 0, vtD: 0.20, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,   // (LAZAIR: the V hung down's tip wheels, off; their size, tyre, fork, castoring)
@@ -10127,6 +10128,8 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   s1Sink: 0, s2Sink: 0,              // (MONOWHEEL: no wheel sunk into the body)
   s1Ul: 0,                           // (WEIGHT STUDY L6: no ultralight monowheel)
   towHook: 0,                        // (no tow hook)
+  towLine: 0,                        // (GLIDERS: the launch's own line force)
+  s2LaunchWheel: 0,                  // (GLIDERS: no launch wheel under a nose skid)
   certCat: 0,                        // (the normal category, +3.8 g)
   dashHood: 0,                       // (no instrument hood: the flat board)
   rodHub: 0,                         // (the hub's rear socket: the rod on the aft bulkhead, as ever)

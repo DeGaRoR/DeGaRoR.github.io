@@ -265,7 +265,9 @@ function genTrim(def) {
       const Vf = A.VAppr * VsF / Math.max(1e-6, g.VsFlap), Vtd = 1.10 * VsF;
       sim.ctl.flap = f;
       const de = deAt(Vf, genAlphaForLift(sim, Vf, W, aMax)), deF = deAt(Vtd, genAlphaForLift(sim, Vtd, W, aMax));
-      return { f, VsF, ok: Math.abs(de) <= trimBudget(de) && deF <= 0.35 };
+      const r = { f, VsF, ok: Math.abs(de) <= trimBudget(de) && deF <= 0.35 };
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('notch', { f, VsF, Vf, de, deF, budget: trimBudget(de), ok: r.ok });   // (GLIDERS WS-524: a tool's window on the verdict - glider_polar; nothing reads it in the game)
+      return r;
     };
     const landPartial = () => {
       if (g.landsPartialFlap != null || !(ldg > 0)) return null;
@@ -280,11 +282,13 @@ function genTrim(def) {
       g.VsFlap = best.VsF; g.landsPartialFlap = best.f; g.flapLdgFull = ldg;
       return genTrim(def);               // re-measure the lot at the notch
     };
+    if (typeof GEN_TRIM_TRACE === 'function' && ldg > 0) GEN_TRIM_TRACE('appr', { ldg, deAppr: g.deAppr, budget: trimBudget(g.deAppr), VAppr: A.VAppr, VsFlap: g.VsFlap });
     if (Math.abs(g.deAppr) > trimBudget(g.deAppr) && ldg > 0) {
       { const d2 = landPartial(); if (d2) return d2; }
       sim.ctl.flap = 0;
       const Va0 = A.VAppr * rat;
       const de0 = deAt(Va0, genAlphaForLift(sim, Va0, W, aMax));
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('appr-flapless', { de0, Va0 });
       if (Math.abs(de0) < Math.abs(g.deAppr)) return landFlapless();
     }
     // G970: THE FLARE HAS A BUDGET TOO. The trim budget asks the approach;
@@ -309,11 +313,13 @@ function genTrim(def) {
       sim.ctl.flap = ldg;
       const Vtd = 1.10 * (g.VsFlapAP || g.VsFlap);       // G2826: a STOL wing's held touchdown
       g.deFlare = deAt(Vtd, genAlphaForLift(sim, Vtd, W, aMax));
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('flare', { ldg, deFlare: g.deFlare, Vtd });
       if (g.deFlare > 0.35) {
         { const d2 = landPartial(); if (d2) return d2; }
         sim.ctl.flap = 0;
         const V0 = 1.10 * g.Vs;
         const deF0 = deAt(V0, genAlphaForLift(sim, V0, W, aMax));
+        if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('flare-flapless', { deF0, V0 });
         if (deF0 < g.deFlare) { g.flareFlapless = g.deFlare; return landFlapless(); }
       }
       sim.ctl.flap = flapWas;
@@ -1172,6 +1178,23 @@ function buildGen(specIn) {
       if (govOf(q)) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
       else if (genPropFit(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.V1 = q.V1; }
     });
+  }
+  // THE MAKER'S CURVE (GLIDERS WS-524; GEN_RULES.propMaker): the pitch row's 'maker' on an engine row with a quoted point
+  if (S.prop && !S.prop.none && params.prop && S.prop.pitch === 'maker') {
+    const MK = S.pplant && S.pplant.prop && S.pplant.prop.maker, pr = S.prop;
+    if (MK && MK.V > 0 && MK.T > 0 && pr.powerW > 0 && pr.D > 0) {
+      const P = pr.powerW, a = MK.V / (GEN_RULES.propV0K * P), A = Math.PI * pr.D * pr.D / 4;
+      let Tl = MK.T; for (let k = 0; k < 60; k++) { const r = 1 - (a * Tl) * (a * Tl); if (!(r > 0)) break; Tl = MK.T / r; }   // (the law's lower root)
+      const Tm = ((GEN_RULES.propMaker && GEN_RULES.propMaker.fmMax) || 0.75) * Math.cbrt(2 * RHO * A) * CORE_MATH.pow(P, 2 / 3);
+      const T0 = Math.max(MK.T, Math.min(Tl, Tm));
+      pr.Tstatic = T0; pr.kV2 = (T0 - MK.T) / (MK.V * MK.V);
+      pr.V0 = pr.kV2 > 0 ? Math.sqrt(T0 / pr.kV2) : 0; pr.VPeak = pr.V0 / Math.sqrt(3); pr.V1 = 0; pr.pitchUsed = 'maker';
+      pr.maker = { V: MK.V, T: MK.T, Tlaw: Tl, Tmom: Tm };
+      // (A0: a small folding propeller tops out near 80 % - the curve's thrust power capped at etaMax x the shaft's, the
+      //  solver's PR.Pcap; the quoted point stays under it)
+      pr.Pcap = Math.max(MK.T * MK.V, ((GEN_RULES.propMaker && GEN_RULES.propMaker.etaMax) || 0.8) * P);
+      params.prop.Tstatic = T0; params.prop.kV2 = pr.kV2; params.prop.Pcap = pr.Pcap; delete params.prop.V1; delete params.prop.cs;
+    }
   }
   if (params.flaps) {
     const g = genClMax(def, params.flaps.ldg ?? 1);
