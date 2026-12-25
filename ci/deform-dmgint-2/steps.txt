@@ -1,1 +1,2 @@
 4117ae1b5b WS-524 THE PHYSICS MAPS: spec.sizing on the 21 cards, cut on the PHYSI :: GATE DMGINTEGRITY: PASS :: 0 FAIL lines 20:54:37
+f06b365286 WS-524 GEN_SIZE_V 4: the sizing stamp keys the certificate's own desig :: GATE DMGINTEGRITY: PASS :: 0 FAIL lines 20:56:56
