@@ -1,12 +1,12 @@
 reds-fullb3-4 (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3/reds-fullb3-4.txt @ 288cb6fbd (claude/reds-full-jobs). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 4 of 14; updated 2026-12-25T15:18Z)
+STATUS: RUNNING (lines done: 5 of 14; updated 2026-12-25T15:51Z)
 SKIPPED-BROWSER: DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE   # FIRST: never run on the plane list yet (A0 25 Dec)
 line 4: exit 0 | for n in 2 10 25 54 61 6 18 23 85 97 105 109 123 126 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GAT
-line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+line 5: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
 line 6: not run yet | echo "SKIPPED-BROWSER: DMGCERTCOST (W8: node only, no browser here; the list line was: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERT
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE   # W8: PRECISE,GARAGEBUGS-PAGE SKIPPED-BROWSER
 line 8: not run yet | echo "SKIPPED-BROWSER: BETA (W8: node only, no browser here; the list line was: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA)"
@@ -35,9 +35,15 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   DERIVED list:126: GATE DERIVED: FAIL
       FAIL list:126 Baron
   DERIVED list:131: GATE DERIVED: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE WATERTANK: PASS
+  GATE DMGFALL: PASS
+  GATE WINCH: PASS
+  GATE MUDFLY: PASS
+  GATE AFB0220: PASS
   DMGCERTCOST: SKIPPED-BROWSER
   PRECISE: SKIPPED-BROWSER
   GARAGEBUGS-PAGE: SKIPPED-BROWSER
   BETA: SKIPPED-BROWSER
 
-counts so far: PASS 15 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 21 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
