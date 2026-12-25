@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T03:47:22Z
+2026-12-25T03:48:11Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 3 helper 26: t2-joint-2 branch RWYTREES rerun alone uncapped (187143573; sent 03:48Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 4 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 helper 20: t2-joint-2 BASE side (fd1af7502; moved off WORKER-4; CLAIMED cf9dd5cd7, running since 03:30Z) / 3 helper 26: t2-joint-2 branch RWYTREES rerun alone uncapped (187143573; CLAIMED 15475b207, running since 03:48Z); WORKER-4 writes the t2-joint-2 summary when both helpers are done / 4 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
