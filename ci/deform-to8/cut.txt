@@ -7,3 +7,95 @@ round 5/8 under 10 173 s
 round 6/8 under 10 202 s
 round 7/8 under 8 231 s
 round 8/8 under 8 264 s
+trim 0: 58 members taken back
+  the pass from it: 105 members, +112.46 kg, short 8, 5 rounds
+trim 1: 35 members taken back
+  the pass from it: 103 members, +104.9 kg, short 6, 5 rounds
+trim 2: 31 members taken back
+  the pass from it: 99 members, +99.75 kg, short 6, 5 rounds
+trim 3: 20 members taken back
+  the pass from it: 101 members, +109.84 kg, short 8, 5 rounds
+BALANCE twin_otter_v2_2026-12-24 worst corner as drawn 0.1904, with the map 0.1894 (full cabin · reserves): ok
+{
+ "card": "builds/player/twin_otter_v2_2026-12-24.json",
+ "of": "b9ce9b6c",
+ "rating": "normal",
+ "held": null,
+ "members": 101,
+ "short": 8,
+ "under": [
+  [
+   "MNTL-WR",
+   "fittings",
+   1.24,
+   "taxiRough"
+  ],
+  [
+   "MNTR-WR",
+   "fittings",
+   1.24,
+   "taxiRough"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.21,
+   "flownRud"
+  ],
+  [
+   "VX-TPB",
+   "fittings",
+   1.21,
+   "flownRud"
+  ],
+  [
+   "ENGL-MNTL",
+   "fuselage",
+   1.16,
+   "taxiRough"
+  ],
+  [
+   "ENGR-MNTR",
+   "fuselage",
+   1.16,
+   "taxiRough"
+  ],
+  [
+   "MNTL-WF",
+   "fittings",
+   1.06,
+   "taxiRough"
+  ],
+  [
+   "MNTR-WF",
+   "fittings",
+   1.06,
+   "taxiRough"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 79.93,
+  "tail": 5.34,
+  "wing": 6.52,
+  "fuselage": 17.97,
+  "total": 109.84
+ },
+ "empty": [
+  2690.74,
+  2800.58
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 3800.34,
+   "x": 3.2724,
+   "z": 1.2488
+  },
+  "after": {
+   "m": 3910.18,
+   "x": 3.2821,
+   "z": 1.2647
+  }
+ },
+ "s": 1261.096
+}
