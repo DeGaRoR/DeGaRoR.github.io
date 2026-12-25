@@ -1,4 +1,4 @@
-RUNNING reds-b3node-1 on WORKER-4: PILOTPAGE running (hard stop 20:00Z)
+RUNNING reds-b3node-1 on WORKER-4: PILOTPAGE done (hard stop 20:00Z)
 ref d99873f0c9 (claude/a0-brutus-3 tip as given), WORKER-4 own container, nproc 4, alone; steps, exit codes, times: steps.txt / meta.txt
 
 gate | its own GATE line
@@ -10,9 +10,14 @@ CITYHOST           GATE CITYHOST: PASS
 TUTORWALK          GATE TUTORWALK: PASS
 SIMWORKER-PAGE     GATE SIMWORKER-PAGE: PASS
 SIMWORKER-EDGES    GATE SIMWORKER-EDGES: PASS
-PILOTPAGE          (not run)
+PILOTPAGE          GATE PILOTPAGE: FAIL (4)
 TUTORFLY           GATE TUTORFLY: PASS
 
 FAIL rows, word for word:
+PILOTPAGE (PILOTPAGE.log):
+   FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt-reds-b3node-1/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+   FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt-reds-b3node-1/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+   FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-reds-b3node-1/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+   FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-reds-b3node-1/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
 
 rows that ask for a browser/GPU (if any):

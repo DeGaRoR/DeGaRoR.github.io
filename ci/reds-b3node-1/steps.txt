@@ -9,3 +9,4 @@ CITYHOST exit 0 start 2026-12-25T18:15:23Z end 2026-12-25T18:15:45Z; kills durin
 TUTORWALK exit 0 start 2026-12-25T18:15:50Z end 2026-12-25T18:16:00Z; kills during it 0
 SIMWORKER-PAGE exit 0 start 2026-12-25T18:16:04Z end 2026-12-25T18:36:37Z; kills during it 0
 SIMWORKER-EDGES exit 0 start 2026-12-25T18:36:41Z end 2026-12-25T19:04:53Z; kills during it 0
+PILOTPAGE exit 1 start 2026-12-25T19:04:58Z end 2026-12-25T19:13:28Z; kills during it 0
