@@ -1365,8 +1365,9 @@
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
     const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
-    // (?probematch=1) the stand-ins are counted with the subjects, while still in the scene: the pads replace them too
-    const match = /[?&]probematch=1(&|$)/.test(location.search) && !craftInProbe && !!hangarScene, subs = match && aside ? subjects.concat([sg0]) : subjects;
+    // PROBEMATCH (ON by default, 25 Dec - A0 accepted its moves 24 Dec, <= 8.4e-5 on the Gamer floor; ?probematch=0 = off, for an A/B):
+    // the stand-ins are counted with the subjects, while still in the scene: the pads replace them too
+    const match = !/[?&]probematch=0(&|$)/.test(location.search) && !craftInProbe && !!hangarScene, subs = match && aside ? subjects.concat([sg0]) : subjects;
     const count = { point: 0, spot: 0 }, seen = new Set();
     if ((enabled || match) && !craftInProbe && hangarScene) for (const subject of subs) {
       if (!subject || !subject.traverseVisible) continue;
