@@ -1,0 +1,1 @@
+RUNNING planes-rebless-b3: queued 17:30 UTC, read and ready (the three additions folded in). It starts right after reds-fullb3-7t (Brutus-3's last list on this worker, running since 17:29, about 1 h), before trial-4b, since it is Brutus-3 work for tonight. The pin: brutus-3's head is now 5392c4c15 (built), and d99873f0c is its parent
