@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T18:04:57Z
+2026-12-25T18:08:46Z
 RUNNING: reds-b3node-1 (A0 REDS) since 17:38Z, hard stop 20:00Z
-QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4 then: recut2-base (* Pilot, Pilot reds helper, A0's booking from 20:00Z: d99873f0c9, 30 gates --jobs=2 + TOUR alone; starts when reds-b3node-1 ends, 20:00Z at the latest) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after recut2-base; held if not started by 20:00Z) / 4 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 5 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 6 helper 27: tmsplit-1 (* World rocks & ground: eb445714d8 V0 vs V1 (2 edits), TERRAINMATCH alone + terrain_match.js gamer w1 json) / 7 helper 26: idle and disconnected; takes no work / 8 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts
+QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4 then: recut2-base (* Pilot, Pilot reds helper, A0's booking from 20:00Z: d99873f0c9, 30 gates --jobs=2 + TOUR alone; starts when reds-b3node-1 ends, 20:00Z at the latest) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after recut2-base; held if not started by 20:00Z) / 4 helper 27: tmsplit-1 (* World rocks & ground: eb445714d8 V0 vs V1 (2 edits), TERRAINMATCH alone + terrain_match.js gamer w1 json) / 5 helper 26: idle and disconnected; takes no work / 6 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 7 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws632-2 DONE (helper 26, 4dd4a5e1b, checked): A b1cc793ed 4/0, B 00457e2f3 4/0; OBSTACLE 'placed car' row ok on both; A's WS-632 rows: HITBOX 2b (12 ok), LIFE 'PASS WS-632: 4 landings appended to the pack (of 4)...'
 - 07:59Z ws632-3 received (* World): QUEUED line 965346c73; to helper 26
 - 08:07Z ws635-1 (airfields) received: out claude/ci-results-ws635-1-af (the -1 branch is WORKER-3 helper 7's own ws635-1); QUEUED line aa71e4308; chained after cldskip-3
 - 08:10Z ws635-1 (airfields) renamed ws635-air-1 by its owner before it started: out claude/ci-results-ws635-air-1 (QUEUED 4e8a7d345); claude/ci-results-ws635-1-af carries only a MOVED note (ae097ed6b); nothing pushed to claude/ci-results-ws635-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 17:14Z ws629-2 DONE as superseded/withdrawn (World/A0): proof exit 2 NO VERDICT, gates not run (6a125f822); ws629-3 withdrawn before start
 - tmbuilt-1 DONE (helper 27, b44131f61): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows); the w16/w17/w18 strip rows identical b vs m; no worst-points list in the json
 - reds-fullb3-3 STOPPED after line 9 (A0 REDS; 10-14 to W1) 17:37Z (2e822c35d): lines 1-9 PASS 21 / FAIL 5 (SKIS, MISSIONFEAS, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH) / NO VERDICT 0
+- deform-sz2core DONE (helpers 9 F + 19 M; joint summary ae7621bd7): FAIL; F 430/50/1 (481), M 436/43/0 (479); 19 gates differ; SIZECORE/SIZING on F only (SIZING NO VERDICT)
