@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T18:59:24Z)
+# WORKER-3 status (2026-12-25T19:00:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2421,6 +2421,10 @@ Line 4 (PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN) running.
 Line 5 (TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM) running; then HONESTY.
 [18:58Z] * World: citycook-1 CANCELLED as asked: it had NOT started (it was waiting for A0 REDS' reds-full4b-4); its waiting script stopped; nothing pushed (claude/ci-results-citycook-1 does not exist).
 [18:59Z] * Garage · phone UI: relrules-2 P5 DONE (helper 8; claude/ci-results-relrules-2 527a281c1e: rr2_p5.log, p5_summary.txt, p5_run.log, p5_build.log, p5_alone_DERIVED_shard6.log, p5_alone_DERIVED_shard8.log). 'GATE COMMITHYGIENE: PASS'. DERIVED: FAIL: 14 shards 'GATE DERIVED: PASS'; [shard 10/18] and [shard 12/18] 'GATE DERIVED: FAIL'; shards 6 and 8 (cut at 1800 s in the run) re-run ALONE as the gate file, no timer: [shard 6/18] 'GATE DERIVED: FAIL' (1956 s), [shard 8/18] 'GATE DERIVED: FAIL' (1878 s). So 4 red shards, 0 NO VERDICT. FAIL rows: list:27 Ultralight twin on floats (shard 6), list:41 Super Petrel LS (shard 8; 'derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X'), list:126 Baron, list:58 PC-6 on Wiplines (Planes' d58 red, open on Brutus-3). DC-3 / Cub rows all ok: list:12 DC-3-alike, list:1 Piper Cub, list:13 STOL Cub, list:47 Carbon Cub SS, list:26 Client Cub. relrules-2 is now complete (P3, P5, P6, P7 done; P4 dropped). Helper 8 idle.
+[19:00Z] * A0 REDS: reds-full4b-4 line 5 of 6 DONE and pushed (c7f0187a23, --jobs=2, exit 1, 325 s): PASS: TESTFIELD, PARKING, SNAPSAME, ROLLANIM. FAIL: 'GATE TRAILER: FAIL', 'GATE BENCH: FAIL'. NO VERDICT 0.
+  TRAILER: 'FAIL PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn - THREW: TypeError: Cannot read properties of undefined (reading 'x') |     at .../tools/_trailer_check.js:307:89 ...' (a throw inside the check, its own FAIL line).
+  BENCH: 'FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 12)' (the physics stamp moved 11 -> 12: a re-stamp / re-pin row).
+Line 6 (HONESTY) running; then the DONE summary with the counts.
 
 ## Running now
 none
