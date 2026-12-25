@@ -10,3 +10,5 @@ the 3 lines as run:
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR
 line 1 start 2026-12-25T08:43:54Z
 line 1 end 2026-12-25T08:43:57Z exit 0
+line 2 start 2026-12-25T08:44:00Z
+line 2 end 2026-12-25T08:44:00Z exit 0
