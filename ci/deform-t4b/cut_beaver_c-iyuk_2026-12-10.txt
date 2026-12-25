@@ -1,0 +1,56 @@
+round 0/5 under 133 38 s
+round 1/5 under 45 86 s
+round 2/5 under 27 127 s
+round 3/5 under 24 172 s
+round 4/5 under 11 220 s
+round 5/5 under 6 272 s
+trim 0: 78 members taken back
+  the pass from it: 113 members, +9.55 kg, short 1, 5 rounds
+trim 1: 48 members taken back
+  the pass from it: 111 members, +9.37 kg, short 1, 5 rounds
+trim 2: 28 members taken back
+  the pass from it: 109 members, +9.3 kg, short 1, 5 rounds
+trim 3: 20 members taken back
+  the pass from it: 107 members, +9.29 kg, short 1, 5 rounds
+BALANCE beaver_c-iyuk_2026-12-10 worst corner as drawn 0.1995, with the map 0.1848 (full cabin · full fuel): ok
+{
+ "card": "builds/player/beaver_c-iyuk_2026-12-10.json",
+ "of": "24edfb0d",
+ "rating": "normal",
+ "held": null,
+ "members": 107,
+ "short": 1,
+ "under": [
+  [
+   "HB-HB",
+   "tail",
+   1.36,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 4.67,
+  "tail": 4.61,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 9.29
+ },
+ "empty": [
+  1308.44,
+  1317.73
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 1657.4,
+   "x": 1.3431,
+   "z": 0.7018
+  },
+  "after": {
+   "m": 1666.69,
+   "x": 1.3726,
+   "z": 0.7032
+  }
+ },
+ "s": 1395.499
+}
