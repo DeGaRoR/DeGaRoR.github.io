@@ -1,1 +1,46 @@
-RUNNING deform-v5d (started 11:09:24): b4525ffc8 (claude/scratch-deform-v5d), bash ci_tools/deform-v5d/run.sh (read first: build, then diff.js)
+DONE deform-v5d
+SIZING STALE: the card's map (of a696b40b, v4) is not this build (cddc2708, v5): flown UNSIZED
+SIZING STALE: the card's map (of a696b40b, v4) is not this build (8516d5d8, v5): flown UNSIZED
+== builds/candidates/dc3_2026-10.json applied false false
+  key J vs def.spec 2
+    .cab.canopy.x1: 9.974 | 9
+    .cabin.canopy.x1: 9.974 | 9
+  key def.spec vs 2nd spec 0
+  canon J vs def.spec 9
+    .cabin.canopy.x1: 9.974 | 9
+    .cowl.secAt: undefined | undefined
+    .cowl.tAt: undefined | undefined
+    .cab.canopy.x1: 9.974 | 9
+    .prop.cs.T0: undefined | 16477.09573
+    .prop.cs.etaB: undefined | 0.84
+    .prop.Vtop: undefined | 96.83097471
+    .prop.Vd: undefined | 96.83097471
+    .prop.etaD: undefined | 0.8046959464
+SIZING STALE: the card's map (of c765e927, v4) is not this build (2ad447d4, v5): flown UNSIZED
+== builds/player/minimax_2026-12-04.json applied false false
+  key J vs def.spec 0
+  key def.spec vs 2nd spec 8
+    .prop.Tstatic: 1124.90753 | 1249.897255
+    .prop.V0: 83.20683925 | 74.88615533
+    .prop.VPeak: 48.03949104 | 43.23554194
+    .prop.autoPitch: true | false
+    .prop.fm: 0.477 | 0.53
+    .prop.kV2: 0.1624795748 | 0.2228800752
+    .prop.pitch: "auto" | "climb"
+    .prop.pitchUsed: "standard" | "climb"
+  canon J vs def.spec 8
+    .cowl.secAt: undefined | undefined
+    .cowl.tAt: undefined | undefined
+    .prop.pitchAuto: undefined | "climb"
+    .prop.pitchAutoV: undefined | 29.08593303
+    .prop.Vtop: undefined | 40.62495794
+    .prop.Vd: undefined | 34.53121425
+    .prop.etaD: undefined | 0.740870768
+    .prop.V1: undefined | 82.92534815
+
+deform-v5d (Deform): claude/scratch-deform-v5d b4525ffc8, bash ci_tools/deform-v5d/run.sh as written (built here, never committed).
+HEADCHECK git rev-parse HEAD = b4525ffc861db60a79666461cec4196585adddf0 = the job's ref b4525ffc861db60a79666461cec4196585adddf0
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:09:24Z)
+LINE 1/1 start 11:09:28: bash ci_tools/deform-v5d/run.sh
+HEAD checked (the ref + only my own ci/ commits)
+run.sh exit 0 | memory kills 0
