@@ -13,3 +13,4 @@ base side RERUN start 2026-12-25T02:12:48Z (after the urgent reds-fullb2-3b)
 base sha fd1af7502cf651051f9069f0218d74db209d7205 HEAD fd1af7502cf651051f9069f0218d74db209d7205
 base build exit 0
 base side rerun ABORTED again at 2/36 jobs, 2026-12-25T02:24:24Z: * A0 REDS sent reds-fullph-3b (A0's go, urgent). base_gates_ABORTED2.log is the partial log; the base side runs again after it.
+summary written 2026-12-25T05:55:22Z by WORKER-4 from branch_* (WORKER-4), branch_rerun_RWYTREES (helper 26), base_* (helper 20)

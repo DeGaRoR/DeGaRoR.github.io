@@ -1,1 +1,161 @@
-PAUSED: base side aborted again at 2/36 for the urgent reds-fullph-3b; branch side done; base reruns after it
+DONE t2-joint-2: branch 187143573 PASS 25 / FAIL 5 / NO VERDICT 0 ; base fd1af7502 PASS 26 / FAIL 4 / NO VERDICT 0 (of 30: 29 gates + UISMOKE)
+
+branch side: WORKER-4 (4 CPUs), 23:3x-00:4xZ 24/25 Dec. base side: helper 20 (4 CPUs, its own machine), 03:30-05:5xZ 25 Dec, after two aborts on WORKER-4 for urgent REDS jobs (base_gates_ABORTED*.log, partial, not used).
+RWYTREES: shard 1/5 hit the 1800 s cap on BOTH sides (no GATE line); each side reran it alone, --jobs=1, uncapped (unsharded at --jobs=1): branch PASS 3409 s (helper 26), base PASS 2584 s (helper 20).
+Commands, literal, per side, from the repo root: node flyDiy/tools/build.js ; node flyDiy/tools/run_gates.js --jobs=2 --only=<the 29> ; node flyDiy/tools/run_gates.js --jobs=1 --only=UISMOKE. Builds never committed.
+
+gate | branch | base | by name
+
+DESIGN         | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+DEFAULT        | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+NEWPLANE       | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+PLANELISTS     | branch FAIL  | base FAIL  | same
+    branch: FAIL
+    base:   FAIL
+CANDIDATES     | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+FLEET          | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+DRAFTING       | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+HANDLE         | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+NACLAG         | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+TANKMOUNT      | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+STORY          | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+STORAGE        | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+TECH           | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+SHEETWORKER    | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+NAMES          | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+MEDIA          | branch FAIL  | base FAIL  | same
+    branch: FAIL
+    base:   FAIL
+PLANETHUMB     | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+INPUT          | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+BOOT           | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+PARTS          | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+COMMITHYGIENE  | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+TAXICLEAR      | branch FAIL  | base FAIL  | same
+    branch: FAIL (8) / FAIL (1) / FAIL (1) / PASS
+    base:   FAIL (9) / FAIL (2) / FAIL (1) / PASS
+PARKED         | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+HITBOX         | branch FAIL  | base PASS  | NEW red on branch
+    branch: FAIL
+    base:   PASS
+GAMEPREM       | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+RWYTREES       | branch PASS  | base PASS  | same
+    branch: first run 4 of 5 shard GATE lines (PASS / PASS / PASS / PASS), shard(s) cut at 1800 s = NO VERDICT; rerun alone uncapped: PASS
+    base:   first run 4 of 5 shard GATE lines (PASS / PASS / PASS / PASS), shard(s) cut at 1800 s = NO VERDICT; rerun alone uncapped: PASS
+STAGES         | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+LINEUP         | branch FAIL  | base FAIL  | same
+    branch: FAIL (6)
+    base:   FAIL (6)
+PREMCOOK       | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+UISMOKE        | branch PASS  | base PASS  | same
+    branch: PASS
+    base:   PASS
+
+FAIL rows word for word (per side, from the logs):
+--- TAXICLEAR / branch: 10 FAIL row(s)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+--- TAXICLEAR / base: 12 FAIL row(s)
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+    by text: on both 10, only on branch 0, only on base 2
+--- LINEUP / branch: 6 FAIL row(s)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- LINEUP / base: 6 FAIL row(s)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+    by text: on both 6, only on branch 0, only on base 0
+--- HITBOX / branch: 2 FAIL row(s)
+  FAIL list:50 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 5.8 cm)
+  FAIL stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (none)
+--- HITBOX / base: 0 FAIL row(s)
+    (none)
+    by text: on both 0, only on branch 2, only on base 0
+--- PLANELISTS / branch: 2 FAIL row(s)
+  FAIL core: the career, the Market and the contracts must not read the lists
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+--- PLANELISTS / base: 1 FAIL row(s)
+  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
+    by text: on both 1, only on branch 1, only on base 0
+--- MEDIA / branch: 3 FAIL row(s)
+  FAIL index.html grew 0.49 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+--- MEDIA / base: 3 FAIL row(s)
+  FAIL index.html grew 0.60 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  FAIL index.html names career_core.eb215d47.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  FAIL index.html names handbook.77c5e16d.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+    by text: on both 2, only on branch 1, only on base 1
