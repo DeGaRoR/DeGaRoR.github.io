@@ -1,4 +1,4 @@
-RUNNING (partial, 2026-12-25T08:23:38Z) - steps run one at a time
+RUNNING (partial, 2026-12-25T08:47:08Z) - steps run one at a time
 JOB perf-garage-6 (from * Garage · phone UI via WORKER-9): perf-garage-5 again on the new card tip, run by WORKER-9's helper.
 CARD claude/perf-garage-2 64d001d453854394f79cb936eabb2499d377dcae (build 9312c6b1fccd), fresh worktree, HEAD checked, built there only (never committed). BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada): NOT re-run - its logs are perf-garage-4's (claude/ci-results-perf-garage-4 a7c4954fa). nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with the 10800 s default timeout (tools/_run_gates_long.js, deleted after).
@@ -26,14 +26,14 @@ EDBUGS         | PASS                                         | PASS
 POSEHIDDEN     | PASS                                         | PASS                                        
 ROOMMERGE      | PASS                                         | PASS                                        
 COMMITHYGIENE  | PASS                                         | PASS                                        
-FRAMECOST      | pending/not in log                           | FAIL (17)                                   
+FRAMECOST      | FAIL (17)                                    | FAIL (17)                                   
 ROUNDTRIP      | pending/not in log                           | FAIL (2)                                    
 INSTANT        | pending/not in log                           | PASS                                        
 SHEDSHADOW     | pending/not in log                           | PASS                                        
 HANGARVIEW     | pending/not in log                           | PASS                                        
-UISMOKE        | pending/not in log                           | PASS                                        
-UISMOKE-PHONE  | pending/not in log                           | PASS                                        
-PHONEBENCH     | pending/not in log                           | PASS                                        
+UISMOKE        | PASS                                         | PASS                                        
+UISMOKE-PHONE  | PASS                                         | PASS                                        
+PHONEBENCH     | PASS                                         | PASS                                        
 PLANETHUMB     | pending/not in log                           | PASS                                        
 INSTANTREL     | pending/not in log                           | PASS                                        
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -42,6 +42,23 @@ PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER
 
 === every FAIL/red row on card (word for word; DIFFER rows with their @N short:/long: lines):
   [PROGRAMS]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  [FRAMECOST]   FAIL cub stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST]   FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+  [FRAMECOST]   FAIL cub boot/garage:compile/draws.total rose 6367 -> 6636
+  [FRAMECOST]   FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040480
+  [FRAMECOST]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12940
+  [FRAMECOST]   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 62766
+  [FRAMECOST]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14308
+  [FRAMECOST]   FAIL cessna stand/world.terrainH rose 137.5 -> 149.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST]   FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+  [FRAMECOST]   FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6634
+  [FRAMECOST]   FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
+  [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
+  [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
 
 === every FAIL/red row on base(-4 logs) (word for word; DIFFER rows with their @N short:/long: lines):
   [PROGRAMS]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
