@@ -1,0 +1,156 @@
+[run_gates] 0/5 jobs done · running FLYTANK 30 s, MOUNTMATCH 30 s
+[run_gates] 0/5 jobs done · running FLYTANK 60 s, MOUNTMATCH 60 s
+[run_gates] 0/5 jobs done · running FLYTANK 90 s, MOUNTMATCH 90 s
+[run_gates] 1/5 jobs done · running FLYTANK 120 s, ANGLEDLEG 28 s
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+GATE EXPERIENCE: PASS
+=== CERTPACE ===
+ok   1a held between two cases: no case moves over 200 turns, the job kept on a timer, nothing posted  (cases 2 -> 2, timers 1, posted 0)
+  ok   1b let go: it finishes and posts its answer once  (cases 5, posted 1)
+  ok   1c a 'pace' only paces: it returns before any job is replaced
+  ok   2. certPace found in app.js
+  ok   2a a flight at real time (dilation 1) never holds it  (0 posts)
+  ok   2b behind real time (dilation 0.5): one hold, posted once over 20 s  ([{"kind":"pace","hold":true}])
+  ok   2c back at real time for 4 s: still held
+  ok   2d past 5 s at real time: let go (a quick machine runs it as before)  ({"kind":"pace","hold":false})
+  ok   2e held again, then the garage lets it go at once  (4 posts)
+  ok   2f a replaced job (a new thread, unheld) is held afresh, not believed held  (5 -> 6)
+  ok   2g a finished job clears the hold; the holds are in the flight log ('cert' events) and counted  (held 28100 ms over 4 holds)
+  ok   3a the frame paces the certificate while one is on its way
+  ok   3b CERT_STATE says whether it is held, how often and for how long
+GATE CERTPACE: PASS
+[run_gates] 4/5 jobs done · running FLYTANK 150 s
+[run_gates] 4/5 jobs done · running FLYTANK 180 s
+[run_gates] 4/5 jobs done · running FLYTANK 210 s
+[run_gates] 4/5 jobs done · running FLYTANK 240 s
+[run_gates] 4/5 jobs done · running FLYTANK 270 s
+[run_gates] 4/5 jobs done · running FLYTANK 300 s
+[run_gates] 4/5 jobs done · running FLYTANK 330 s
+[run_gates] 4/5 jobs done · running FLYTANK 360 s
+[run_gates] 4/5 jobs done · running FLYTANK 390 s
+[run_gates] 4/5 jobs done · running FLYTANK 420 s
+[run_gates] 4/5 jobs done · running FLYTANK 450 s
+[run_gates] 4/5 jobs done · running FLYTANK 480 s
+[run_gates] 4/5 jobs done · running FLYTANK 510 s
+[run_gates] 4/5 jobs done · running FLYTANK 541 s
+[run_gates] 4/5 jobs done · running FLYTANK 571 s
+[run_gates] 4/5 jobs done · running FLYTANK 601 s
+=== FLYTANK ===
+reference (shaped in the layout) (97 s wall): captures ["steps@3163 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666704}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page (37 s wall): captures ["steps@103 tank","steps@109 tank"]; shapings {"sync":3,"sliced":0,"syncNow":3,"frames":null,"ms":null}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":6}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":["ran:key"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page, off switch (38 s wall): captures ["steps@103 NO TANK (shaping pending)"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.90000000000012}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game (114 s wall): captures ["steps@3313 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":2916.64666666667}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game, off switch (134 s wall): captures ["steps@3163 NO TANK (shaping pending)","steps@3541 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":3150.020000000004}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:key"]}]; tank null, energy 4f582be3d22d2df1
+  full game, cap 40 ms (142 s wall): captures ["steps@3213 NO TANK (shaping pending)","steps@3475 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":3083.353333333337}; snapshot-tank {"on":true,"cap":40,"stale":false,"waits":[{"waited":50,"timedOut":true}],"taken":2,"staleTaken":1,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:no key"]}]; tank null, energy 4f582be3d22d2df1
+  phone garage (33 s wall): captures ["steps@254 tank"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.98000000000005}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]}]; tank b787f23fcc62ea32, energy 4f582be3d22d2df1
+PASS 1 the field page shapes the tank at once under its screen (3 shaping(s)) and every capture holds it (5,5 tank meshes)
+PASS 2 the off switch: the field page captures WITHOUT the tank (today's flight; 0p; the shaping took 6 frames)
+PASS 3 the full game: every capture holds the tank, the boot's and the roll-out's (steps:5; waits [{"waited":150,"timedOut":false}])
+PASS 4 the off switch: the full game captures WITHOUT the tank (0p,5)
+PASS 5 the cap cut to 40 ms: a capture taken while the shaping was pending is stale (1), a later trip takes the snapshot again (true) and the last capture holds the tank (0p,5)
+PASS 6 the phone garage keeps its slicing (4 sliced, 0 at once) and its captures hold the tank (5)
+PASS 7 IDENTITY: the tank each page flies and the export's energy section are the reference's (b787f23fcc62ea32 / 4f582be3d22d2df1; field page b787f23fcc62ea32 / 4f582be3d22d2df1; full game b787f23fcc62ea32 / 4f582be3d22d2df1; full game, cap 40 ms b787f23fcc62ea32 / 4f582be3d22d2df1; phone garage b787f23fcc62ea32 / 4f582be3d22d2df1)
+  the still pair: 392003 triangles, 1980 of the tank; the pilot's eye [0,0.317,1.408] (Head), forward +z
+  triangles drawn 392003 vs the capture's own 185920 (live crew are drawn here, not baked); skipped {"highlight/marker":1,"invisible material":1}
+  triangles by layer: {"(none) ?":75964,"cageLayer:crew":123625,"cageLayer:cowl":14206,"cageLayer:eng":44344,"cageLayer:wing":28980,"cageLayer:gear":41596,"cageLayer:fin":4212,"cageLayer:stab":6440,"cageLayer:access":7778,"cageLayer:light":7310,"cageLayer:energy":1980,"cageLayer:hinge":35568}
+  drawn as see-through (glass by name, or opacity under 0.95 at the capture): 3 kind(s) [["? a35",3],["edLens_wingR a20",1],["edLens_wingL a20",1]]
+    out_az0_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az135_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el8: tank pixels visible 1 (pixels that change without it 1)
+    out_az315_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az0_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az90_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_el50: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az135_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_below: tank pixels visible 0 (pixels that change without it 0)
+    out_az315_below: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_fwd_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_left_down: tank pixels visible 0 (pixels that change without it 0)
+    cockpit_right_down: tank pixels visible 0 (pixels that change without it 0)
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+GATE FLYTANK: PASS
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+=== ANGLEDLEG ===
+1 THE PETREL'S ANGLED LEG RETRACTS AS ONE ASSEMBLY
+  ok   the Super Petrel V4.2 wears the angled leg (leg 5), retracting  (s1Leg 5, angled true)
+  ok   every mechanism part of a main unit carries its rest base o0 - the join flies it (the inner section was dropped into the static merge)  (edMechR_arm, edMechL_arm)
+  ok   at the gear 0.5 and 0 the inner section turns WITH the leg (one rigid pose), its bend on the leg's top, and it moves  (pose gap 0.0e+0, bend gap 8.3e-17, the bend travels 208 mm)
+2 THE SECTION LENGTHS AND THE ANGLE REACH THE DRAWING AND THE PHYSICS
+  ok   the inner section +0.05 m: the bend and the axle 0.05 m further out, the root where it was  (bend +50.0 mm, axle +50.0 mm)
+  ok   the outer section +0.05 m: the root 0.05 m higher up the side, the wheel at the drop  (root +50.0 mm, axle 0.0 mm)
+  ok   the angle: 90 deg drawn as 90, 100 deg as 100 (between the inner and the outer section)  (90.00 / 100.00 deg)
+  ok   a FIXED angled leg stands on the same sections - its root on the side itself (a retracting one stands 30 mm off it)  (root 613 vs 645 mm out)
+  ok   the physics: the join flies the outer section's oleo, and the inner section +0.05 m widens spec.gear.track by 0.10 m  (oleo, track 1.72 -> 1.8200000000000003)
+3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL
+  ok   the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card  (root, bend, axle within 0.000 micron; arm 0.1469 / 0.1469, leg 0.4100 / 0.4100)
+  ok   and the two join the same flown spec (the cage rows aside: the leg's own) - the physics unchanged  (b336660a3d60 / b336660a3d60)
+  ok   the cub joins and draws its gear as on master  (spec 9e384aa7b439 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  ok   the c172r joins and draws its gear as on master  (spec 61fae3ee70d3 (pin 61fae3ee70d3), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 9769a935e5cb (pin 9769a935e5cb), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+
+──────── summary ────────
+EXPERIENCE PASS     0.2 s
+CERTPACE  PASS     0.0 s
+FLYTANK   PASS   610.4 s
+MOUNTMATCH PASS    91.9 s
+ANGLEDLEG PASS    42.1 s
+total            744.6 s
+wall             610.4 s  (jobs 2)
+
+BATTERY: PASS
