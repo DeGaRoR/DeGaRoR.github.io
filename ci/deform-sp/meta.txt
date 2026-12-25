@@ -1,0 +1,5 @@
+id: deform-sp
+ref: f62377ad9a322cf74dacd89cb7be6bc8d8443fda
+start UTC: 2026-12-25T19:52:53Z
+nproc: 4
+cmd (repo root): bash ci_tools/deform-sp/run.sh
