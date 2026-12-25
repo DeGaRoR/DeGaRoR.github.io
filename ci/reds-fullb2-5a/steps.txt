@@ -24,3 +24,5 @@ line 11 start 02:08:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 11 exit 1 02:22:02Z
 line 12 start 02:22:05Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
 line 12 exit 0 02:38:08Z
+line 13 start 02:38:11Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME   # registered on brutus-2 (editfast-3, flybench-1 / SNAPSAME)
+line 13 exit 0 04:15:36Z
