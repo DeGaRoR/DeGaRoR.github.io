@@ -29,7 +29,7 @@ if (opt('diff')) {
   const [a, b] = opt('diff').split(',').map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
   const tol = +opt('sm', 0.5), rows = [];
   // (--full's columns, each with its own threshold; a column absent on both sides never moves)
-  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['roc', 0.1, 'climb'], ['Vmax', 0.3, 'top speed'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing']];
+  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['roc', 0.1, 'climb'], ['Vmax', 0.3, 'top speed'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing'], ['keelS', 0.005, 'fin keel']];
   const moved = (x, y, c, t) => (typeof x[c] === 'number' || typeof y[c] === 'number') && !(Math.abs((y[c] || 0) - (x[c] || 0)) <= t);
   for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) {
     const x = a[k] || {}, y = b[k] || {};
@@ -55,12 +55,15 @@ if (opt('diff')) {
       };
       walk(A, B, ''); const L = [...out]; return L.length ? L.slice(0, 12).join(', ') + (L.length > 12 ? ' (+' + (L.length - 12) + ')' : '') : 'card unchanged (the physics moved)';
     };
-    console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | what changed |');
-    console.log('|---|---|---|---|---|---|---|---|---|---|---|');
+    console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | fin keel m2 / yaw stiffness | what changed |');
+    console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [k, why, x, y] of rows) console.log('| ' + k.replace(/^builds\//, '') + ' | ' + why + ' | ' + ba(x, y, 'mass', 1) + ' | ' + ba(x, y, 'sm', 1) +
       ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'roc', 2) + ' | ' + ba(x, y, 'Vmax', 1) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
-      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + String(NOTES[k] || cardDiff(k)).replace(/\|/g, '/') + ' |');
+      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(NOTES[k] || cardDiff(k)).replace(/\|/g, '/') + ' |');
     console.log('\n' + rows.length + ' of ' + Object.keys(b).length + ' builds moved');
+    // (FIN-KEEL: the release either flies keel tabs or it does not - said in one line, whichever)
+    { const kN = o => Object.values(o).filter(r => r && r.keelS > 0).length, kA = kN(a), kB = kN(b);
+      console.log(kA || kB ? 'Fin keel (WS-448): ' + kA + ' builds fly a keel tab before, ' + kB + ' after.' : 'Fin keel (WS-448): not in this release - no build flies a keel tab, before or after.'); }
     process.exit(0);
   }
   rows.sort((p, q) => Math.abs((q[3].sm || 0) - (q[2].sm || 0)) - Math.abs((p[3].sm || 0) - (p[2].sm || 0)));
@@ -82,6 +85,8 @@ for (const f of files) {
                vTaper: t.vTaper, hTaper: t.hTaper, postGap: S.fuselage && S.fuselage.postGap };
     if (FULL) {   // (--full: the stall, the climb, the glide, the certificate)
       const o = out[f]; o.Vs = sh.Vs; o.climb = sh.climbRate; o.LD = sh.LDbest;
+      // (FIN-KEEL, WS-448: the keel tab's area flown under the post - its own fin strip, part 'keel' - and the measured yaw stiffness)
+      o.keelS = (def.strips || []).filter(st => st && st.part === 'keel').reduce((p, st) => p + (+st.area || 0), 0); o.cnB = sh.cnBeta;
       if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.Vmax = PM.Vmax; o.roc = PM.Vmax != null ? PM.roc : null; /* no top speed = the thrust never meets the drag (a glider, or a dummy engine): its 'best climb' is a sink, left out */ } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
       if (CERT && typeof C.genCertAttach === 'function') { const CC = C.genCertAttach(def); if (CC) { o.lim = +CC.limit; o.ult = +CC.ult; } }
       const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? Object.values(Z.kg).reduce((p, q) => p + (+q || 0), 0) : 0; o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
