@@ -1,1 +1,54 @@
-RUNNING w26-b: started 2026-12-25T13:58:04Z on WORKER-7 (own container, no helper); ref 379278db89bb27004d745333b3b870ca1a457727
+DONE w26-b (the stdout ends with DONE-W26B)
+ref 379278db89bb27004d745333b3b870ca1a457727; the stdout is out_w26b.log, tools/w26/outb/ is in outb/
+start 2026-12-25T13:58:07Z HEAD 379278db89bb27004d745333b3b870ca1a457727 (want 379278db89bb27004d745333b3b870ca1a457727) nproc 4 kills 1
+cmd rc=0 end 2026-12-25T14:04:53Z HEAD 379278db89bb27004d745333b3b870ca1a457727 kills 1
+job: w26-b (* Planes · seaplanes, for A0); from flyDiy/ of a fresh worktree at the ref: bash tools/w26/jobb.sh; built there, never committed; WORKER-7 alone, no helper
+
+START 13:58:07
+== DIFF old -> new
+7,8c7,8
+<   ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+<   FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+---
+>   ok    DC-3 on EDO 78-28000: taxies - 132 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+>   ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 48.4 s, 40.8 m/s, 960 m
+13c13
+<   ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.4 s, 21.8 m/s, 216 m
+---
+>   ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 20.3 s, 21.9 m/s, 208 m
+17,21c17,21
+<   ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+<   ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 21.8 s, 21.7 m/s, 209 m
+< 12/13 checks
+< GATE FLOATSCLASSIC-WATER: FAIL
+< rc 1
+---
+>   ok    PA-18 on EDO 2000s: taxies - 90 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+>   ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 21.3 s, 22.0 m/s, 210 m
+> 13/13 checks
+> GATE FLOATSCLASSIC-WATER: PASS
+> rc 0
+== NEW tail
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (792784f3, v5): flown UNSIZED
+  DC-3 on EDO 78-28000: 13129 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.02 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 2.71 deg, keel draft 0.793 m, |v| 0.044 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 132 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+  ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 48.4 s, 40.8 m/s, 960 m
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.36 deg, keel draft 0.296 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 20.3 s, 21.9 m/s, 208 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.18 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 90 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 21.3 s, 22.0 m/s, 210 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+rc 0
+END 14:04:53
+DONE-W26B

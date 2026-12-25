@@ -1,0 +1,22 @@
+7,8c7,8
+<   ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+<   FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+---
+>   ok    DC-3 on EDO 78-28000: taxies - 132 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+>   ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 48.4 s, 40.8 m/s, 960 m
+13c13
+<   ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.4 s, 21.8 m/s, 216 m
+---
+>   ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 20.3 s, 21.9 m/s, 208 m
+17,21c17,21
+<   ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+<   ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 21.8 s, 21.7 m/s, 209 m
+< 12/13 checks
+< GATE FLOATSCLASSIC-WATER: FAIL
+< rc 1
+---
+>   ok    PA-18 on EDO 2000s: taxies - 90 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+>   ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 21.3 s, 22.0 m/s, 210 m
+> 13/13 checks
+> GATE FLOATSCLASSIC-WATER: PASS
+> rc 0
