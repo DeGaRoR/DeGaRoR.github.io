@@ -26088,7 +26088,8 @@
     // landed 33 ms AFTER the screen had gone - 1.5 s on the garage's first frame (20:00). Here the screen is up for this whole
     // step, and gl.finish() makes the page wait for the GPU inside it: A NAMED LOAD COST of garage first, about 1.5 s of the
     // garage's loading screen. ?gfcloud=late: left to first light, as it was
-    if (GF_BOOT && LAB.gfS.cloudEarly) { const t0 = perfNow(); cloudsWarm(); try { renderer.getContext().finish(); } catch (e) {}
+    if (GF_BOOT && LAB.gfS.cloudEarly) { const t0 = perfNow(); cloudsWarm(); if (window.FLYDIY_CLOUD_WARM !== 'async') try { renderer.getContext().finish(); } catch (e) {}   // (WS-637: the async warm needs no finish)
+     
       LAB.gfS.cloudAt = [Math.round(t0), Math.round(perfNow() - t0), !!window.FLYDIY_CLOUD_WARM]; }
     if (GARAGE_ONLY) return;   // G2100: re-planning with bake and craft out would run the flown bake here (the study, §1.3)
     const plan = tripPlan('craft'); if (!plan.length) return;

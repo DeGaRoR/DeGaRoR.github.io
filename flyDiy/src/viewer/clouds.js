@@ -1307,6 +1307,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
     if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
+    if (!marchReady) { warmAsync(r); if (main) { rpN = 0; hN = 0; } return; }   // WS-637: the march program not linked yet - no clouds this frame
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1433,8 +1434,26 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // driver, a 3.55-3.58 s flush that held every frame 8.6-12 s after the roll-out click, on a cold profile (the s28-g8h GPU
   // trace; the warm disk cache hid it). One 4x4 draw into a target of the same layout builds it; the program is the
   // session's from then on (marchMat is kept). Returns whether it drew
+  // WS-637 (Perf Lead 25 Dec, the HP garage: 'sky / clouds / march' blocked 4.8 s at garage:recheck on every boot): the march's program
+  // is compiled in the background (compileAsync, KHR_parallel_shader_compile) against a 4 x 4 two-output target like the draw's, and
+  // draw() skips the march - no clouds that frame, the way a missing depth copy does - until it is ready: the garage's loading goes
+  // on instead of waiting for the link. ?cloudwarm=sync: the old synchronous first draw (and draw() never waits)
+  const WARM_ASYNC = (() => { try { return new URLSearchParams(location.search).get('cloudwarm') !== 'sync'; } catch (e) { return true; } })();
+  let marchReady = !WARM_ASYNC, marchAsync = null;
+  function warmAsync(r) {
+    if (marchReady || marchAsync) return marchAsync;
+    if (!marchMat || !quad || !r || typeof r.compileAsync !== 'function') { marchReady = true; return null; }
+    const t = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false });
+    const prev = r.getRenderTarget();
+    try { r.setRenderTarget(t); quad.material = marchMat; marchAsync = r.compileAsync(fsScene, fsCam); }
+    catch (e) { marchReady = true; marchAsync = null; return null; }
+    finally { r.setRenderTarget(prev); }
+    marchAsync = Promise.resolve(marchAsync).then(() => { marchReady = true; }, () => { marchReady = true; }).then(() => { t.dispose(); });
+    return marchAsync;
+  }
   function warmDraw(r) {
     if (!ready || S.mode === 'off' || !marchMat || !quad || !r) return false;
+    if (WARM_ASYNC) { warmAsync(r); return 'async'; }
     const t = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false });
     const prev = r.getRenderTarget();
     try { r.setRenderTarget(t); quad.material = marchMat; r.render(fsScene, fsCam); } finally { r.setRenderTarget(prev); t.dispose(); }
@@ -1459,7 +1478,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get marchReady() { return marchReady; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();
