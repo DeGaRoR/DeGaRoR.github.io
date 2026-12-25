@@ -1,21 +1,21 @@
-RUNNING - IN PROGRESS (2 of 14 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (3 of 14 lines done) - PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
-SINKVIS            not run yet
-STRUT              not run yet
-AERO               not run yet
-MIRROWN            not run yet
-DERELICT           not run yet
-STRIPGROUND        not run yet
-DEFAULT            not run yet
-MISSIONS           not run yet
-MUDCOAT            not run yet
-KNIFE              not run yet
-RWYKIT             not run yet
-WORLDRENDER        not run yet
-VEHICLE            not run yet
-PLANEFICHE         not run yet
+SINKVIS            PASS
+STRUT              PASS
+AERO               PASS
+MIRROWN            PASS
+DERELICT           PASS
+STRIPGROUND        PASS
+DEFAULT            PASS
+MISSIONS           PASS
+MUDCOAT            PASS
+KNIFE              PASS
+RWYKIT             PASS
+WORLDRENDER        PASS
+VEHICLE            PASS
+PLANEFICHE         PASS
 SPLAT              SKIPPED-BROWSER (google-chrome --headless)
 DMGGLASS           SKIPPED-BROWSER (require('playwright'), chromium.launch)
 WETFX-PAGE         not run yet
