@@ -105,14 +105,14 @@ function doorsOf(mesh, FS) {
     const tris = [];
     let z0 = Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const f of mesh.F) {
-      if (f.doorKey !== rec.doorKey || DOOR_SKIP.has(f.m) || f.shoulder || f.doorPanel || !f.v || f.v.length < 3) continue;
+      if ((rec.drawn ? f.dd !== rec.dd : f.doorKey !== rec.doorKey) || DOOR_SKIP.has(f.m) || f.shoulder || f.doorPanel || !f.v || f.v.length < 3) continue;
       if ((V[f.v[0]][0] >= 0 ? 1 : -1) !== sgn) continue;
       const P = f.v.map(i => m3(V[i]));
       for (const p of P) { z0 = Math.min(z0, p[2]); z1 = Math.max(z1, p[2]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
       for (let t = 1; t + 1 < P.length; t++) tris.push([P[0], P[t], P[t + 1]]);
     }
     if (!tris.length) continue;
-    out.push({ key: rec.key, doorKey: rec.doorKey, sgn, n: rec.n.slice(), z0, z1, yLo: y0, yHi: y1,
+    out.push({ key: rec.key, doorKey: rec.doorKey, sgn, n: rec.n.slice(), z0, z1, yLo: y0, yHi: y1, ...(rec.drawn ? { drawn: 1 } : {}),
                fwd: run(rec.fwd), aft: run(rec.aft), top: run(rec.top), bot: run(rec.bot),
                winLo: rec.winLo != null ? rec.winLo * FS : null, w: rec.w * FS, h: rec.h * FS, tris });
   }
@@ -125,11 +125,16 @@ function pillarsOf(mesh, R, FS) {
   if (MEMO && mesh && MEMO.has(mesh)) { const m = MEMO.get(mesh); if (m.FS === FS && m.R === R) return m.v; }
   const { out: bands } = bandsOf(R);
   const doors = mesh ? doorsOf(mesh, FS) : [];
+  // (DRAWN DOORS, 25 Dec: THE STRUCTURE IS THE LATTICE'S. A drawn door is skin cut in a panel - it never takes a pillar
+  // away, and the lattice door it switched off still stands for the record, by its ghost: so the pillars, the strut
+  // root's ring and the A post read exactly as without it. `doors` keeps the drawn ones: the fittings keep off them)
+  const sdoors = doors.filter(d => !d.drawn).concat(((mesh && mesh.doorGhosts) || []).map(g =>
+    ({ key: g.key, doorKey: g.doorKey, sgn: g.sgn, z0: g.z0 * FS, z1: g.z1 * FS, yLo: g.yLo * FS, yHi: g.yHi * FS, ghost: 1 })));
   const pillars = [];
   for (const b of bands) {
     // a band a door spans is not a pillar (an open bay, a door over two bays): the skin there swings
     const z0 = b.z0 * FS, z1 = b.z1 * FS, zc = 0.5 * (z0 + z1);
-    if (doors.some(d => zc > d.z0 + 0.01 && zc < d.z1 - 0.01)) continue;
+    if (sdoors.some(d => zc > d.z0 + 0.01 && zc < d.z1 - 0.01)) continue;
     // zNode: the station of the frame ring the band carries - B's forward ring (pilCabB: noseGap's end), C's aft
     // ring (pilPaxA: the cabin's rear frame)
     const zNode = b.frame === 'B' ? Math.max(z0, z1) : b.frame === 'C' ? Math.min(z0, z1) : null;
@@ -145,7 +150,7 @@ function pillarsOf(mesh, R, FS) {
   // (then the post CARRIES the frame's ring 0: the firewall's bottom corner is the post's foot - where a frame whose
   // wing sits near the firewall roots its lift strut, the C172-alike's), else to the next ring forward (<= 0.12 m)
   {
-    const fwdDoor = doors.slice().sort((a, b) => b.z1 - a.z1)[0];
+    const fwdDoor = sdoors.slice().sort((a, b) => b.z1 - a.z1)[0];
     if (fwdDoor && !pillars.some(p => p.key === 'W')) {
       let zA1, frame = null;
       if (zFw != null && zFw > fwdDoor.z1 + 0.01 && zFw < fwdDoor.z1 + 0.15) { zA1 = zFw; frame = 'F'; }

@@ -3585,7 +3585,7 @@ function cageRims(m, S) {
   // the drawn windows' loops: recorded ON THE SKIN by the knife, already
   // ordered, with the skin's own normals — no zone to trace
   for (const lp of (m.knifeLoops || []))
-    jobs.push({ kind: 'win', faceIdxs: [], loop: lp });
+    jobs.push({ kind: lp.door != null ? 'door' : 'win', faceIdxs: [], loop: lp });   // (DRAWN DOORS: the seam's seal strip)
   // G3511: the occupant openings' coaming loops (cageOpenings), own size
   for (const lp of (m.openLoops || []))
     jobs.push({ kind: 'win', faceIdxs: [], loop: lp, open: 1 });
@@ -3651,7 +3651,7 @@ function cageRims(m, S) {
     // spec.win.sills = {pilot: v, pax0: v, ...} overrides any single door
     const doorKey = loop ? (loop.doorKey || null)
                          : (F[faceIdxs[0]].doorKey || null);
-    const sill = kind !== 'door' ? 0
+    const sill = kind !== 'door' || loop ? 0
       : W.sills && doorKey && W.sills[doorKey] != null ? W.sills[doorKey]
       : doorKey && doorKey.lastIndexOf('pax', 0) === 0
         ? (W.doorSillPax != null ? W.doorSillPax : W.doorSill)
@@ -3821,7 +3821,8 @@ function cageRims(m, S) {
     // G207: `rimDoor` is "draw the gap" and it draws in every construction
     // now — the wooden frame the interior raises is INSIDE the doorway, the
     // seal strip is outside on the seam; `structDoor` no longer silences it
-    const enabled = open ? 1 : kind === 'door' ? W.rimDoor
+    const ddOf = loop && loop.door != null ? ((S.drawnDoors || []).find(d => d.door === loop.door) || null) : null;   // DRAWN DOORS
+    const enabled = open || ddOf ? 1 : kind === 'door' ? W.rimDoor
       : zMat === 'windshield' ? W.rimWs : W.rimWin;
     if (!enabled || !(open ? loop.r > 0 : W.rim > 0)) continue;
 
@@ -3840,7 +3841,7 @@ function cageRims(m, S) {
     // — millimetres round a door — and it is claimed by the DOOR in the part
     // table, not by `joints`, which is why the control that already existed
     // was unfindable from the thing it controls.
-    const r = open ? loop.r
+    const r = open ? loop.r : ddOf ? 0.5 * ddOf.gap
       : kind === 'door' ? (W.doorRim > 0 ? W.doorRim : W.rim * 0.85)
                         : W.rim;
     // THE STRIP STANDS ON THE SKIN (G206): the window's outline was traced
@@ -10231,6 +10232,93 @@ function cageWinRow(P, pre) {
   for (const k in CAGE_WIN_ABSENT) if (P[pre + k] == null) { Q = Q || Object.assign({}, P); Q[pre + k] = CAGE_WIN_ABSENT[k]; }
   return Q || P;
 }
+// DRAWN DOORS (25 Dec; the study plans/DRAWN-DOORS-STUDY.md, the user: "Shut doors first, allow crossing a frame, yes keep
+// the one now, like we do for drawn windows"): two doors, dd1* and dd2*, each drawn in the side view as a drawn window is
+// (a rounded quad by construction: centre station, centre height, width, height, top width x, top shift, one radius)
+// and cut by the same knife on both flanks - but the piece is KEPT as skin, FLUSH (a shut door sits in the skin's own
+// surface: nothing that stands on the flank - a strut foot, a fitting - feels it): the cut is the SEAM, drawn by the door's
+// seal strip Gap wide (today's door gap, always drawn on a drawn door), and a window drawn inside it is cut into the door's own panel. Keys are
+// NOT defaults: none is written until a door is on, so every build before reads to the bit. A drawn door switches
+// off the lattice door (pilot / pax bay) it is drawn over, as a drawn window turns the glass band back into skin.
+const CAGE_DOOR_ROWS = [['d1', 'dd1'], ['d2', 'dd2']];
+const CAGE_DOOR_ABSENT = { On: 0, Z: 0.6, Y: 0.15, W: 0.75, H: 0.95, R: 0.08, TopK: 1, Skew: 0, Gap: 0.006 };
+function cageDoorRow(P, pre) {
+  let Q = null;
+  for (const k in CAGE_DOOR_ABSENT) if (P[pre + k] == null) { Q = Q || Object.assign({}, P); Q[pre + k] = CAGE_DOOR_ABSENT[k]; }
+  return Q || P;
+}
+// the drawn doors of a spec's P (absent: none, and the spec carries no key)
+function cageDrawnDoors(P, rim) {
+  const out = [];
+  for (const [id, pre] of CAGE_DOOR_ROWS) {
+    if (!(+P[pre + 'On'] > 0)) continue;
+    const Q = cageDoorRow(P, pre), r = Math.max(0, +Q[pre + 'R'] || 0);
+    out.push({ shape: 'rect', row: id, i: 0, door: id, z: +Q[pre + 'Z'], y: +Q[pre + 'Y'],
+               w: Math.max(0.05, +Q[pre + 'W']), h: Math.max(0.05, +Q[pre + 'H']), r, rr: [r, r, r, r],
+               topK: Math.max(0, Q[pre + 'TopK'] == null ? 1 : +Q[pre + 'TopK']), skew: +Q[pre + 'Skew'] || 0,
+               gap: Math.max(0.001, +Q[pre + 'Gap'] || 0.006),
+               step: Math.max(0.006, rim * 1.1) });
+  }
+  return out;
+}
+// the lattice doors a drawn door is drawn over go back to skin BEFORE the cut separates them (their faces lose the
+// door mark): a door zone with any face whose side-view centre lies in a drawn door's box
+const CAGE_DOOR_GLASS = new Set(['pilotWindow', 'pasengerWindow', 'windshield']);
+function cageDoorGlass(s, d) {
+  for (const f of s.F) {
+    if (!CAGE_DOOR_GLASS.has(f.m) || f.knife) continue;
+    let x = 0, y = 0, z = 0;
+    for (const i of f.v) { x += s.V[i][0] / f.v.length; y += s.V[i][1] / f.v.length; z += s.V[i][2] / f.v.length; }
+    if (x > 0 && Math.abs(z - d.z) < 0.5 * d.w && Math.abs(y - d.y) < 0.5 * d.h) return f.m;
+  }
+  return null;
+}
+function cageDoorLatticeOff(s, S) {
+  const D0 = S && S.drawnDoors;
+  if (!D0 || !D0.length) return s;
+  const refused = [];
+  const D = D0.filter(d => { const g = cageDoorGlass(s, d); if (g) refused.push({ door: d.door, why: g === 'windshield' ? 'windshield' : 'glass', glass: g }); return !g; });
+  if (refused.length) s = Object.assign({}, s, { doorsRefused: refused });
+  const keys = new Set();
+  for (const f of s.F) {
+    if (!f.door) continue;
+    let z = 0, y = 0;
+    for (const i of f.v) { z += s.V[i][2] / f.v.length; y += s.V[i][1] / f.v.length; }
+    for (const d of D) if (Math.abs(z - d.z) < 0.5 * d.w && Math.abs(y - d.y) < 0.5 * d.h) keys.add(f.doorKey || '?');
+  }
+  if (!keys.size) return s;
+  // THE GHOSTS: a switched-off lattice door's box per flank (cage units, before the cut moved anything) - the pillar
+  // record reads the structure off them, so drawing a door never moves a pillar, a strut foot or a frame ring
+  const gh = new Map();
+  for (const f of s.F) {
+    if (!f.door || !keys.has(f.doorKey || '?')) continue;
+    for (const i of f.v) {
+      const p = s.V[i], k = (f.doorKey || '?') + ':' + (p[0] >= 0 ? 'P' : 'M');
+      const g = gh.get(k) || { key: k, doorKey: f.doorKey || '?', sgn: p[0] >= 0 ? 1 : -1, z0: Infinity, z1: -Infinity, yLo: Infinity, yHi: -Infinity };
+      g.z0 = Math.min(g.z0, p[2]); g.z1 = Math.max(g.z1, p[2]); g.yLo = Math.min(g.yLo, p[1]); g.yHi = Math.max(g.yHi, p[1]);
+      gh.set(k, g);
+    }
+  }
+  return Object.assign({}, s, { F: s.F.map(f => {
+    if (!f.door || !keys.has(f.doorKey || '?')) return f;
+    const g = Object.assign({}, f); delete g.door; delete g.doorKey; return g;
+  }), doorsDrawnOver: [...keys], doorGhosts: [...gh.values()] });
+}
+// the seam: each drawn door cut on both flanks, the panel kept (KNIFE_GEN keepPane), the wall the door seal
+function cageDoorCuts(KG, s, S) {
+  const D = S && S.drawnDoors;
+  if (!D || !D.length || !KG || !KG.knifeCut) return s;
+  if (!s.N) s.N = KG.knifeNormals(s);
+  const refused = (s.doorsRefused || []).slice(), gone = new Set(refused.map(r => r.door));
+  for (const d of D) {
+    if (gone.has(d.door)) continue;
+    const glass = cageDoorGlass(s, d);
+    if (glass) { refused.push({ door: d.door, why: glass === 'windshield' ? 'windshield' : 'glass', glass }); continue; }
+    for (const side of [1, -1]) s = KG.knifeCut(s, d, { side, depth: 0, keepPane: d.door, wallMat: 'doorSeal' });   // flush: no recess, no wall
+  }
+  if (refused.length) s = Object.assign({}, s, { doorsRefused: refused });
+  return s;
+}
 function cageQuadRect(P, pre) {
   P = cageWinRow(P, pre);
   const z = +P[pre + 'Z'], y = +P[pre + 'Y'], W = Math.max(0.02, +P[pre + 'W']), H = Math.max(0.02, +P[pre + 'H']);
@@ -10405,6 +10493,11 @@ function cageSpec(P) {
           }
       }
     }
+  }
+  // DRAWN DOORS: written only when a door is on (absent: not even the key)
+  {
+    const dd = cageDrawnDoors(P, +P.rimW > 0 ? +P.rimW : 0.012);
+    if (dd.length) S.drawnDoors = dd;
   }
   S.glazeMat = ['acrylic', 'polycarbonate', 'glass', 'film'][Math.max(0, Math.min(3, Math.round(+P.glazeMat || 0)))];
   S.glaze = { sky: P.skylight == null || P.skylight ? 1 : 0,
@@ -11534,6 +11627,37 @@ const CAGE_UNIT = 1.0;                    // metres per cage unit
 // sill a hinge on a standing edge stops at (G1105). The hinge layer hangs its piano runs on one edge, the
 // fittings layer puts the handle on the other — and both read this, so a
 // door that moves (a slant, a deeper cut, a bay added) moves its hardware.
+// DRAWN DOORS (25 Dec): a drawn door's record, the same shape as a lattice door's, read off its SEAM - the knife's
+// on-skin loop, ordered - each point given to the run it lies nearest in the door's own box (forward, aft, top, bottom),
+// so the hinge layer hangs on its forward run and the handle sits on its aft one. `drawn` and `dd` (its id) tell the
+// handle's search to stand on the door's own panel (faces tagged dd) and never on a pane drawn in it.
+function cageDrawnDoorEdges(mesh) {
+  const out = [];
+  for (const l of (mesh.knifeLoops || [])) {
+    if (l.door == null || !l.win || !l.pts || l.pts.length < 8) continue;
+    const d = l.win, runs = { fwd: [], aft: [], top: [], bot: [] };
+    l.pts.forEach(p => {
+      const u = (p[2] - d.z) / (0.5 * d.w), v = (p[1] - d.y) / (0.5 * d.h);
+      (Math.abs(u) >= Math.abs(v) ? (u > 0 ? runs.fwd : runs.aft) : (v > 0 ? runs.top : runs.bot)).push(p.slice());
+    });
+    if (Object.values(runs).some(r => r.length < 2)) continue;
+    const run = (pts, byY) => { pts.sort((p, q) => byY ? p[1] - q[1] : q[2] - p[2]); return { A: pts[0].slice(), B: pts[pts.length - 1].slice(), pts }; };
+    const fwd = run(runs.fwd, true), aft = run(runs.aft, true), top = run(runs.top, false), bot = run(runs.bot, false);
+    const sgn = l.side > 0 ? 1 : -1;
+    let n = [0, 0, 0];
+    for (const m of (l.ns || [])) { n[0] += m[0]; n[1] += m[1]; n[2] += m[2]; }
+    const L = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / L, n[1] / L, n[2] / L];
+    if (n[0] * sgn < 0) n = [-n[0], -n[1], -n[2]];
+    let winLo = Infinity;
+    for (const f of mesh.F) if (f.dd === l.door && f.m === 'drawnPane')
+      for (const vi of f.v) if (mesh.V[vi][0] * sgn > 0 && mesh.V[vi][1] < winLo) winLo = mesh.V[vi][1];
+    out.push({ key: l.door + ':' + (sgn > 0 ? 'P' : 'M'), doorKey: l.door, dd: l.door, drawn: 1, sgn, fwd, aft, top, bot, n,
+               cutOff: [0, 0, 0], winLo: isFinite(winLo) ? winLo : null,
+               h: 0.5 * ((fwd.B[1] - fwd.A[1]) + (aft.B[1] - aft.A[1])),
+               w: 0.5 * ((top.A[2] - top.B[2]) + (bot.A[2] - bot.B[2])) });
+  }
+  return out;
+}
 function cageDoorEdges(mesh) {
   const V = mesh.V, F = mesh.F;
   const skip = new Set(['joint', 'doorSeal', 'paneEdge']);
@@ -11542,7 +11666,7 @@ function cageDoorEdges(mesh) {
     // the shoulder's door segment (G325) carries the door's key so it
     // explodes with it, but it is trim INSIDE the door, not the door's
     // outline — the hinge was placed 109 mm inboard off it (GATE CLIP)
-    if (!f.doorKey || f.v.length !== 4 || skip.has(f.m) || f.shoulder || f.doorPanel) return;
+    if (!f.doorKey || f.v.length !== 4 || skip.has(f.m) || f.shoulder || f.doorPanel || f.dd != null) return;
     const k = f.doorKey + ':' + (V[f.v[0]][0] >= 0 ? 'P' : 'M');
     if (!byDoor.has(k)) byDoor.set(k, []);
     byDoor.get(k).push(i);
@@ -11618,6 +11742,7 @@ function cageDoorEdges(mesh) {
                h: 0.5 * ((fwd.B[1] - fwd.A[1]) + (aft.B[1] - aft.A[1])),
                w: 0.5 * ((top.A[2] - top.B[2]) + (bot.A[2] - bot.B[2])) });
   }
+  for (const r of cageDrawnDoorEdges(mesh)) out.push(r);   // DRAWN DOORS: their records after the lattice doors'
   return out;
 }
 
@@ -12106,8 +12231,10 @@ function cageSheetKept(spec, step, L) {
         if (!(drawn && f.m === 'pasengerWindow') && !(pilotPanel && f.m === 'pilotWindow')) return f;
         const g = Object.assign({}, f, { m: 'body' }); delete g.win; return g;
       }) });
+    s = cageDoorLatticeOff(s, S);
     s = cageGlassSill(s, S);
     s = cageCut(s, S);
+    if (KG && S.drawnDoors) s = cageDoorCuts(KG, s, S);   // the doors first: a window inside one is cut into its panel
     if (drawn) {
       s.N = KG.knifeNormals(s);
       for (const w of S.windows) {
@@ -12162,8 +12289,10 @@ function cageSheet(P, opts) {
     // post-subdivision component on the displayed seam, before the rims so
     // it gets its frame seal; interior elements are disjoint post-passes
     // (G13). Rim joints sweep the boundary AT THIS level.
+    s = cageDoorLatticeOff(s, spec);
     s = cageGlassSill(s, spec);
     s = cageCut(s, spec);
+    if (KG && spec.drawnDoors) s = cageDoorCuts(KG, s, spec);   // DRAWN DOORS: before the windows (a window inside one is its panel's)
     if (drawn) {
       // the skin's normals are fixed HERE, on the welded surface, and
       // every pass after this carries them: the hole must not change how
@@ -12302,7 +12431,7 @@ if (typeof module !== 'undefined')
                      cageRims, cageInterior, cageCut, cageGlassSill,
                      cageCanopy, cageShoulder, cageBodyZones, cageNoseDeck, cageFrameZones, cageZoneAt, CAGE_ZONE_RINGS,
                      cageDefaults, cageFromSpec, cageToSpec, cageSheet, cageDoorEdges, cageAftEngineFace,
-                     CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow,
+                     CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow, CAGE_DOOR_ROWS, CAGE_DOOR_ABSENT, cageDrawnDoors,
                      CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex, CAGE_HALF_ROW, cageLenReadout };
 if (typeof window !== 'undefined')
   window.CAGE2 = { CAGE_DEFAULT, CAGE_PARAMS, CAGE_MAT, CAGE_AFT_SUB,
@@ -12315,5 +12444,5 @@ if (typeof window !== 'undefined')
                    cageRims, cageInterior, cageCut, cageGlassSill,
                    cageCanopy, cageShoulder, cageBodyZones, cageNoseDeck, cageFrameZones, cageZoneAt, CAGE_ZONE_RINGS,
                    cageDefaults, cageFromSpec, cageToSpec, cageSheet, cageDoorEdges, cageAftEngineFace,
-                   CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow,
+                   CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow, CAGE_DOOR_ROWS, CAGE_DOOR_ABSENT, cageDrawnDoors,
                    CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex, CAGE_HALF_ROW, cageLenReadout };

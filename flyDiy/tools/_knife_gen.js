@@ -316,6 +316,10 @@ function knifeCut(m, win, opt) {
   // it is convex in the side view, so a window can run up to the crown
   const nMin = opt.nMin != null ? opt.nMin : 0.03;
   const paneMat = opt.paneMat || 'drawnPane';
+  // DRAWN DOORS (25 Dec, the user: "shut doors first"): `opt.keepPane` (the door's id) keeps the cut-out piece as SKIN -
+  // each face its own material and tags, no knife mark, so a window drawn inside the door is cut into the door's panel
+  // after it (the door owns its pane) - tagged `dd` with the door's id (a shut door is cut with depth 0: flush, no wall)
+  const KEEP = opt.keepPane != null ? opt.keepPane : null;
   const wallMat = opt.wallMat || 'reveal';
   const V = m.V.map(p => p.slice()), F = [];
   const A = m.A ? m.A.slice() : null;
@@ -914,7 +918,8 @@ function knifeCut(m, win, opt) {
     // ...but the pane KEEPS its part tags (doorKey, cutPart, cutOff): a
     // window cut into a door belongs to the door and travels with it
     // (G14 v2 semantics — doors own their windows)
-    const nf = Object.assign({}, f, { v: pg.map(e => paneId(e.rec)), m: paneMat,
+    const nf = KEEP != null ? Object.assign({}, f, { v: pg.map(e => paneId(e.rec)), dd: KEEP })
+      : Object.assign({}, f, { v: pg.map(e => paneId(e.rec)), m: paneMat,
                                       knife: 1 });
     delete nf.door; delete nf.win;
     F.push(nf);
@@ -974,8 +979,8 @@ function knifeCut(m, win, opt) {
     for (const vi of top) N[vi] = nrm3(N[vi]);
     for (const vi of bot) N[vi] = nrm3(N[vi]);
     m.knifeLoops.push({ pts: ring.map(r => r.P.slice()), ns: ring.map(r => r.N.slice()),
-                        side, win, mat: paneMat, doorKey: tags.doorKey || null,
-                        cutOff: tags.cutOff || null });
+                        side, win, mat: KEEP != null ? 'drawnDoor' : paneMat, doorKey: tags.doorKey || null,
+                        cutOff: tags.cutOff || null, ...(KEEP != null ? { door: KEEP } : {}) });
   }
   const out = Object.assign({}, m, { V, F, N, A, knifeLoops: m.knifeLoops,
                                      knifeHole: hole, knifeHoleLen: holeLen });

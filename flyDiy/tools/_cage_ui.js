@@ -2889,6 +2889,8 @@ function* buildSteps() {
   if (window.CAGE_UI) window.CAGE_UI.taperRoot = (s && s.taperRoot) || null;
   // T2.2: the windows the spec REFUSED (overlaps), for the rows' notes
   if (window.CAGE_UI) window.CAGE_UI.windowsRefused = (spec.windows || []).filter(w => w.refused);
+  // DRAWN DOORS: the doors the sheet refused (drawn over the cabin glass), for the rows' notes
+  if (window.CAGE_UI) window.CAGE_UI.doorsRefused = (s && s.doorsRefused) || [];
   // T2.2: THE GLAZED AREA, measured on the sheet the skin is drawn from —
   // every glass section (windscreen, side bands, skylight, drawn panes) by
   // triangle area, as built (a cut part's offset moves it, not its area),

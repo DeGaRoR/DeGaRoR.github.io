@@ -1117,7 +1117,7 @@ PAGE.post = ctx => {
         const dk = (() => { for (const d of PSa.doors) if (d.sgn === sgn && pm[2] > d.z0 - m && pm[2] < d.z1 + m) return d.doorKey; return null; })();
         const avoidT = (z, y) => pilTaken.some(t => t.sgn === sgn && Math.abs(t.z - z) < t.hl + hl + 0.01 / K2 && Math.abs(t.y - y) < t.hh + hh + 0.01 / K2);
         const q2 = dk && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh,
-          { FS: K2, avoid: avoidT, reach: 0.25, memo: memoOf(mesh, sgn, 'door:' + dk), ok: f => f.doorKey === dk && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
+          { FS: K2, avoid: avoidT, reach: 0.25, memo: memoOf(mesh, sgn, 'door:' + dk), ok: f => (f.doorKey === dk || (f.dd != null && f.dd === dk)) && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
         return q2 ? take(q2, 'door') : s;
       });
     }

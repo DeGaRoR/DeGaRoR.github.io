@@ -1028,7 +1028,7 @@ function pillarSite(mesh, sgn, z0, z1, y, hl, hh, o) {
   const U = +o.FS || 1, reach = (o.reach || 0.25) / U, step = 0.005 / U;
   const zc = 0.5 * (z0 + z1), hz = Math.max(0.002 / U, Math.min(hl, 0.5 * (z1 - z0) - 0.002 / U));
   const FL = flankOf(mesh, sgn, { z0: z0 - 0.2 / U, z1: z1 + 0.2 / U, y0: y - reach - 0.3 / U, y1: y + reach + 0.3 / U });
-  const ok = f => !f.doorKey && !FLANK_SKIP.has(f.m);
+  const ok = f => !f.doorKey && f.dd == null && !FLANK_SKIP.has(f.m);   // (DRAWN DOORS: a drawn door's panel is a door's skin too)
   for (let k = 0; k * step <= reach; k++)
     for (const sg of k ? [1, -1] : [1]) {
       const yy = y + sg * k * step;
@@ -1060,7 +1060,7 @@ function memoKey(mesh, extra) {
   const sh = s => { if (s == null) return 0; let h = SH.get(s); if (h === undefined) SH.set(s, h = strH(s)); return h; };
   for (let i = 0; i < V.length; i++) { const p = V[i]; a += (p[0] + p[1] * 3.1 + p[2] * 7.3) * ((i % 13) + 1); }
   for (let i = 0; i < F.length; i++) { const f = F[i]; if (!f || !f.v) { b += 0.5; continue; }
-    let s = f.v.length * 31 + sh(f.m) + sh(f.doorKey) * 3 + (f.win ? 17 : 0) + (f.shoulder ? 19 : 0) + (f.doorPanel ? 23 : 0);
+    let s = f.v.length * 31 + sh(f.m) + sh(f.doorKey) * 3 + (f.win ? 17 : 0) + (f.shoulder ? 19 : 0) + (f.doorPanel ? 23 : 0) + sh(f.dd) * 5;
     for (let j = 0; j < f.v.length; j++) s += f.v[j] * (j + 2);
     b += s * ((i % 11) + 1); }
   return V.length + ':' + F.length + ':' + a + ':' + b + ':' + x.length + ':' + strH(x);
@@ -1084,7 +1084,7 @@ function clearSite(mesh, sgn, z, y, hl, hh, o) {
   }
   const U = +o.FS || 1, reach = (o.reach || 0.4) / U, step = 0.01 / U;
   const FL = flankOf(mesh, sgn, { z0: z - reach - hl - 0.1 / U, z1: z + reach + hl + 0.1 / U, y0: y - reach - hh - 0.1 / U, y1: y + reach + hh + 0.1 / U });
-  const ok = o.ok || (f => !f.doorKey && !FLANK_SKIP.has(f.m));
+  const ok = o.ok || (f => !f.doorKey && f.dd == null && !FLANK_SKIP.has(f.m));
   const c = [];
   for (let dz = -reach; dz <= reach + 1e-9; dz += step)
     for (let dy = -reach; dy <= reach + 1e-9; dy += step)
@@ -1157,7 +1157,9 @@ function doorHandleOnSkin(rec, o) {
     return null;
   };
   // on the door
-  const onDoor = f => f.doorKey === rec.doorKey && !FLANK_SKIP.has(f.m);
+  // (DRAWN DOORS: a drawn door's own panel is its dd faces, never a pane drawn in it)
+  const onDoor = rec.drawn ? f => f.dd === rec.dd && f.m !== 'drawnPane' && !FLANK_SKIP.has(f.m)
+                           : f => f.doorKey === rec.doorKey && !FLANK_SKIP.has(f.m);
   const cD = [];
   for (let dz = 0; dz <= 0.5 * Wd; dz += step)
     for (let dy = -0.6 / U; dy <= 0.3 / U + 1e-9; dy += step) {
@@ -1168,7 +1170,7 @@ function doorHandleOnSkin(rec, o) {
   const sD = search(cD, [1, 0], onDoor, { mat: 'door', onFrame: false });
   if (sD) return sD;
   // on the frame, upright, just outside the opposite edge
-  const offDoor = f => !f.doorKey && !FLANK_SKIP.has(f.m);
+  const offDoor = rec.drawn ? f => f.dd == null && !f.doorKey && !FLANK_SKIP.has(f.m) : f => !f.doorKey && !FLANK_SKIP.has(f.m);
   const cF = [];
   for (let dz = 0; dz <= 0.2 / U; dz += step)
     for (let dy = -0.5 / U; dy <= 0.5 / U + 1e-9; dy += step) {

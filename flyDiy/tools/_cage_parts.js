@@ -487,6 +487,14 @@ const CAGE_PARTS = [
       ['door depth', ['doorDeep'], EXPERT],
     ] },
 
+  // DRAWN DOORS (25 Dec, step 1 of plans/DRAWN-DOORS-STUDY.md): shut doors drawn on the shell, beside the pilot door
+  // (a drawn door switches off the lattice door it is drawn over). No section of their own: the panel is the skin it
+  // was cut from, the seam strip is the door seal (the pilot door's)
+  { key: 'drawnDoor', name: 'drawn doors', parent: 'fit', layer: 'cage',
+    sections: [],
+    place: { count: 'dd1On', at: 'anywhere on the cabin side, shut' },
+    groups: [1, 2].map(n => ['door ' + n, ['On', 'Z', 'Y', 'W', 'H', 'TopK', 'Skew', 'R', 'Gap'].map(k => 'dd' + n + k)]) },
+
   { key: 'joints', name: 'window joints', parent: 'glazing', layer: 'cage',
     sections: ['joint', 'paneEdge'],        // G206.2: the acrylic's edge too
     // the REVEAL is the windows' own: it is what `winFrameW` gates, and it

@@ -55,6 +55,30 @@ const quadRows = pre => quadRows4(pre).concat([
 // MORE ROWS (11 Nov, FIT-PROCEDURE; the user: "more than 3 possible rows of windows ... a lot of personality"): rows
 // 4-6 are row 3's controls on win4*-win6*, every key absent until the row is used (_cage_gen.js CAGE_WIN_ABSENT: the
 // value a row shows while absent), so no saved build carries them or moves
+// DRAWN DOORS (25 Dec, the study plans/DRAWN-DOORS-STUDY.md): door n on dd<n>* - drawn as a drawn window is, kept as
+// skin, the seam cut by the knife; every key absent until the door is on (_cage_gen.js CAGE_DOOR_ABSENT)
+const doorRow = (n) => {
+  const pre = 'dd' + n, A = (window.CAGE2 && window.CAGE2.CAGE_DOOR_ABSENT) ||
+    { On: 0, Z: 0.6, Y: 0.15, W: 0.75, H: 0.95, R: 0.08, TopK: 1, Skew: 0, Gap: 0.006 };
+  const on = P => +P[pre + 'On'] > 0, ab = k => ({ absent: A[k] });
+  return ['door ' + n, [
+    [pre + 'On',    'drawn door',      0, 1, 1, ['none', 'a door, shut'], Object.assign({
+      // (the refusal, in words a builder reads: what is in the way, and the control that clears it)
+      note: P => { const R = ((window.CAGE_UI && window.CAGE_UI.doorsRefused) || []).find(d => d.door === 'd' + n);
+                   if (!R || !on(P)) return '';
+                   return R.why === 'windshield' ? 'not cut: this door reaches the windshield - move it back or make it narrower'
+                     : R.glass === 'pasengerWindow' ? 'not cut: this door crosses the passengers\' glass band - draw their windows instead (4b · drawn windows): the band turns back into skin'
+                     : 'not cut: this door crosses the pilot\'s glass - turn it into a panel (4 · cabin: “pilot window: a panel”), then draw a window inside the door'; } }, ab('On'))],
+    [pre + 'Z',     'centre station', -6.0, 3.5, 0.01, Object.assign({ when: on, dim: 'len' }, ab('Z'))],
+    [pre + 'Y',     'centre height',  -1.0, 1.2, 0.01, Object.assign({ when: on, dim: 'len' }, ab('Y'))],
+    [pre + 'W',     'width',           0.2, 2.5, 0.01, Object.assign({ when: on, dim: 'len' }, ab('W'))],
+    [pre + 'H',     'height',          0.2, 1.8, 0.01, Object.assign({ when: on, dim: 'len' }, ab('H'))],
+    [pre + 'TopK',  'top width ×',     0.3, 1.5, 0.01, Object.assign({ when: on }, ab('TopK'))],
+    [pre + 'Skew',  'top shift',      -0.6, 0.6, 0.005, Object.assign({ when: on, dim: 'len' }, ab('Skew'))],
+    [pre + 'R',     'corner radius',   0.0, 0.45, 0.005, Object.assign({ when: on, dim: 'len' }, ab('R'))],
+    [pre + 'Gap',   'seam width',      0.002, 0.03, 0.001, Object.assign({ when: on, dim: 'len' }, ab('Gap'))],
+  ], n === 1 ? 'open' : {}];
+};
 const winRowMore = (n) => {
   const pre = 'win' + n, A = (window.CAGE2 && window.CAGE2.CAGE_WIN_ABSENT) ||
     { N: 0, Shape: 0, Z: 1.6, Pitch: 0.75, Y: 0.40, W: 0.40, H: 0.32, R: 0.06, Depth: 0.006, TopK: 1, Skew: 0, R1: -1, R2: -1, R3: -1, R4: -1 };
@@ -1284,6 +1308,9 @@ window.CAGE_PAGE = {
       ], {}],
       winRowMore(4), winRowMore(5), winRowMore(6),
     ]],
+    // DRAWN DOORS (25 Dec): shut doors drawn on the shell, beside today's lattice doors (a drawn door switches off the
+    // one it is drawn over); the seam is the knife's, a window drawn inside is the door's own
+    ['4d · drawn doors', [doorRow(1), doorRow(2)]],
     ['5 · passengers', [
       // (G3578: up to twelve - a bay a row or two, the user's DC-3; 5-12 absent at 0, every build before to the bit)
       ['paxCount',  'pax bays',        0, 12, 1],
