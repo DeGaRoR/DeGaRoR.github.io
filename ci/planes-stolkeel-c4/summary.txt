@@ -1,1 +1,3 @@
-RUNNING planes-stolkeel-c4 (WORKER-10, 20:44:31Z): HEAD c50cf8d9c998ff73101b0943d3d9785d5838dff9; build, then step 1 (STOL before)
+RUNNING planes-stolkeel-c4 (20:52:29Z): step 1 done; capture next
+build exit 0
+step 1 STOL before: run_gates exit 1 ; GATE STOL: FAIL

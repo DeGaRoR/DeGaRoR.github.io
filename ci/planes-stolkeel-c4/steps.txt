@@ -1,0 +1,2 @@
+build exit 0
+step 1 STOL before: run_gates exit 1 ; GATE STOL: FAIL
