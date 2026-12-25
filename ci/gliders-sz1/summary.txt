@@ -1,4 +1,4 @@
-PARTIAL gliders-sz1: 1 probe to go
+DONE gliders-sz1: 2 fleet_scans, 6 probes; no STALE; both scans say "sizing applied"
 
 job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
 git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
@@ -11,6 +11,8 @@ build exit 0 (4 s)
 05_archae_self: 243 s, EXIT 0
 06_archae_self_HOME: 198 s, EXIT 0
 07_ls4_winch: 491 s, EXIT 0
+08_ls4_cartow: 524 s, EXIT 0
+end: 2026-12-25T02:07:03Z
 
 -- the fleet_scan lines, whole
 ## 01_scan_archae.log
@@ -59,4 +61,11 @@ WHERE w23 along 12.6 m, across 0.2 m (half-width 2.5)
 GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":402,"E":10.1,"Em":11.2,"stages":[{"t":330.1,"stage":"downwind","h":106},{"t":374.5,"stage":"base","h":70},{"t":392,"stage":"final","h":55}],"aim":19,"abMax":1}
 VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 378 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":330.1,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":374.5,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":392,"code":"glider-circuit","note":"final at 55 m over the aim"}]
   END ls4 winch: phase STOPPED, outcome completed; at w23 (13 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  exit 0
+## 08_ls4_cartow.log  2026-12-25T01:58:19Z: node --max-old-space-size=4096 tools/glider_probe.js ls4 cartow
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (4 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field direct>downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -3.7 m, across 0.1 m (half-width 2.5)
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":402,"E":10,"Em":11.2,"stages":[{"t":18.7,"stage":"direct","h":362},{"t":334.1,"stage":"downwind","h":109},{"t":390.7,"stage":"base","h":63},{"t":405.9,"stage":"final","h":49}],"aim":19,"abMax":1}
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 370 m up — gliding to Glider Field, 8680 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":18.7,"code":"glider-circuit","note":"direct at 362 m over the aim"},{"t":334.1,"code":"glider-circuit","note":"downwind at 109 m over the aim"},{"t":390.7,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":405.9,"code":"glider-circuit","note":"final at 49 m over the aim"}]
+  END ls4 cartow: phase STOPPED, outcome completed; at w23 (4 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field direct>downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
   exit 0
