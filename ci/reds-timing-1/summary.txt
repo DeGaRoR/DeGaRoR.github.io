@@ -8,4 +8,18 @@ BENCHTIME: SKIPPED-TIMING on both refs - this worker's standing rule from the us
   GATE FLOATKIT: PASS
   FAIL rows (word for word):
 
-== b3: not run yet
+== b3: d99873f0c9d704122ad291e5aefc232ecc959616 - gates exit 1
+  GATE BIOME: PASS
+  GATE DUST: PASS
+  GATE PREMISES: PASS
+  GATE FLOATKIT: FAIL
+  GATE HISTPENDING: PASS   (run alone: --only=HISTPENDING, exit 0)
+  FAIL rows (word for word):
+      FAIL   threw: Error: the chooser's bake said nothing: [eval]:3
+  THROW (first 5 lines of the stack):
+    TypeError: Cannot read properties of undefined (reading 'find')
+        at [eval]:3:49
+        at runScriptInThisContext (node:internal/vm:209:10)
+        at node:internal/process/execution:446:12
+        at [eval]-wrapper:6:24
+        at runScriptInContext (node:internal/process/execution:444:60)

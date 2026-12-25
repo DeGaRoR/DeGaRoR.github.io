@@ -1,0 +1,162 @@
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: its own propeller, the pitch seaplane (pitch, D 1.905, seaplane)
+  ok     the old pitch and the old height kept (standard, 0.55 m)
+  ok     the 1450 (no certified propeller listed): its own propeller, still the seaplane pitch
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row after one with: the old propeller back exactly, the pitch seaplane (D 1.905, pitch seaplane)
+  ok     a model change arms the height fit
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     ...and the height (0.55 m)
+  ok     a 1.91 m wooden propeller pitched 'auto': seaplane on the floats, 'auto' off them
+  ok     a 1.91 m wooden propeller pitched 'climb': seaplane on the floats, 'climb' off them
+  ok     a 1.91 m wooden propeller pitched 'standard': seaplane on the floats, 'standard' off them
+  ok     a 1.91 m wooden propeller pitched 'cruise': seaplane on the floats, 'cruise' off them
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+  ok     ...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed
+ROWS
+  ok     Wipline 2350: McCauley 1A200/WFA8243 (82 x 43 in) - Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)
+  ok     Wipline 2100: McCauley 1A200/DFA8243 (82 x 43 in) - Cessna 172I-N / 172P on Wipline 2100 (Wipaire's 172 page)
+  ok     EDO 1320: McCauley 1A90CF / 1B90CM (74 in) - Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)
+  ok     their sources are written beside them
+  note   no certified propeller found, the pitch alone: Wipline 1450, Wipline 3000, Wipline 3450, Wipline 3730, Wipline 3900, Wipline 4000, Wipline 6000, Wipline 6100, Wipline 7000, Wipline 8000, Wipline 8750, Wipline 10000, Wipline 13000, EDO 1650, EDO 2000, EDO 2440, EDO 2870, EDO 4580, EDO 7170, EDO 78-28000
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+  ok     a model with no row: the card says the pitch changed, from what, and why
+  ok     ...and the height, from and to
+HEIGHT
+  ok     the clearance is the design check's own (0.3 m)
+  ok     a disc short of it: the keel goes down to it (0.55 -> 1.00)
+  ok     a disc already clear: not moved (never raised)
+  FAIL   threw: Error: the chooser's bake said nothing: [eval]:3
+      const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
+                                                ^
+
+TypeError: Cannot read properties of undefined (reading 'find')
+    at [eval]:3:49
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.24.0
+
+    at /workspace/wt-dt/flyDiy/tools/_floatkit_check.js:177:22
+GATE FLOATKIT: FAIL
+(exit code 1)
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== DUST ===
+1. the wiring
+  ok   dust.js is in the viewer's scripts, before app.js
+  ok   synced in the frame beside the spray, on the frame's own time (paused: drawn, not stepped)
+  ok   the batch is made with the world and parked (worldSettle): linked by the roll-out's compile, never in flight
+  ok   ?dust=0 makes none (the A/B's lever)
+  ok   the soil reaches the pavement and the puddles by typeof (a top-level const is never on window: window.PAVEMENT would read nothing)
+  ok   the shader carries the log depth chunks (the renderer's logarithmic depth buffer)
+2. the weather
+  ok   a dry take-off raises a cloud that outlives 30 s (457 puffs emitted, 48 alive at 40 s)
+  ok   it HANGS: visible 25 s after the lift-off, optical depth 0.36 at 40 s > 0.05 (a low layer thins as 1/r)
+  ok   then it GOES: thinning (0.19 at 60 s), nothing left 2.5 x linger (30 s) after the roll
+  ok   never stretched: the widest puff 2.00x its height (aspect 2)
+  ok   a low layer: the tallest puff 5.5 m half-height
+  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.6 vs 1076.5 optical m^2 at 20 s)
+  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11314 mud particle-frames)
+3. the sources
+  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (93 puffs)
+  ok   a landing raises less than a take-off (110.5 vs 1081.7)
+  ok   paved: next to none (0.57)
+  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (47283 mud particle-frames)
+  ok   per surface: dirt the dustiest, sand less dust and more grit, dry grass little
+  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 65 vs the 20 m/s roll: 767 over 10 s
+3c. paved under the wheels (Pacific, every paved strip, road and apron of Jolene)
+  ok   the page's own class lookup (app.js dustMake env.cls) and its tables found
+  ok   Pacific Airfield (w20, asphalt): all 201 of its points the wheels feel paved raise the paved class
+  ok   the row bites: without the PAVED line the same lookup read 201 of them as 201 sand (the user's report)
+  ok   every paved strip, road and apron of Jolene: 5215 points the wheels feel paved, 0 raise another class
+       (the fix changes 656 of them, on 36 pavements: w14 243, w20 201, r50 71, r59 62, mk_r_shore 9, a24~d 7, w5 6, r42 6, r25 5, a25~d 5)
+  ok   Pacific's centre line (paved): no grit thrown by a take-off, a touch-down or a run-up's prop wash (0, 0, 0 grit)
+  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.53 vs 1078.9, touch-down 0.00 vs 111.0, prop wash 0.00 vs 915.8 optical m^2
+4. the pools
+  ok   phone: never past the pools (64/64 puffs, 54/160 grit)
+  ok   potato: never past the pools (80/80 puffs, 58/240 grit)
+  ok   retro: never past the pools (160/160 puffs, 63/400 grit)
+  ok   gamer: never past the pools (191/256 puffs, 51/700 grit)
+  ok   old puffs merge: a 60 s take-off peaks at 189 live puffs (272 merges)
+  ok   a trail stays a trail: the widest puff at 60 s is 11 m (no merge past 20 m)
+  ok   a full pool tops up the nearest puff, never deletes one (phone: 642 absorbed, the cloud alive at 40 s)
+  ok   the gfx presets map to the tiers (laptop = the phone's)
+4b. the splash
+  ok   4b no flying grit or clod overwritten by a splash: two mains through 2 cm, every tier, dirt and mud, 6 / 9 / 15 m/s
+  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 62/64, potato 91/96, retro 154/160, gamer 274/280)
+  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 53 % of the drops)
+  ok   4b every class's puddle sprays by splashRun (the dirt's, and in projWheel the mud's and the slush's)
+5. the draw
+  ok   one batch: every live particle drawn (52)
+  ok   far to near
+  ok   inside the cloud the cover (2.8 screens, budget 6) moves the near fade out (0.0 m)
+  ok   nothing alive: nothing drawn (the mesh hidden)
+  ok   the billow texture is made in code (no file)
+  ok   the batch takes its ground colour (setGround; no colour: the row kept)
+5b. the look (the user, 10 Nov: "the color of the dirt cloud is not well matched to the ground at all ... and maybe a lower cloud density")
+  ok   the dust is its ground hue (0.213, 0.139, 0.092 off the strip 0.17, 0.111, 0.074)
+  ok   a shade lighter than its ground, never a pale tan (luminance 0.151 vs the ground 0.121)
+  ok   on the dark strip it is darker than the 9 Nov fixed tan (0.151 vs 0.343)
+  ok   held to a soil range (0.05 .. 0.32)
+  ok   backlit at a low sun it glows, never blows out: the peak 20 % of the 9 Nov puff (forward cap 1.8, was 4)
+  ok   a lower drawn density (0.45 of the 9 Nov optical depth)
+  ok   the shader draws them (uDens on the optical depth, uFwdMax on the lobe)
+  ok   the page hands the drawn surface colour (PAVEMENT.surfaceColor -> the batch setGround)
+5c. V2 (the user, 10 Nov: "vortices ... zones where they are more and less dense ... the sprites ... really old school")
+  ok   the eddies fold the cloud: divergence 3.2e-16 /s, speed up to 0.88 x the set (curl noise)
+  ok   the puff thins over its life (coverage 0.26 -> 0.18, centre depth 12.3 -> 3.6)
+  ok   the lobes shade themselves: a pixel lit from one side vs the other differs by 0.42 (x), 0.47 (y)
+  ok   backlit, the edges glow and the core is dark (rim 0.82 vs core 0.03)
+       the bake: 256x256 x2 atlases, 16 frames, 1920 ms in node - the page never pays it: shipped
+  ok   the page loads the atlas baked, never bakes it (dust_atlas.js sig 80d143dda1e10bf8 = this bake 80d143dda1e10bf8; re-run tools/dust_atlas_bake.js after a sixWay change)
+  ok   no hard circle: the baked body still covers 0.90 at the quad edge, so the shader soft-caps the puff depth (1.6) and fades depth and alpha from 0.45 r
+  ok   a crash-dense puff (centre depth 6) is never a flat disc: alpha 0.81 at the centre, 0.03 at 0.8 r
+  ok   the build loads the atlas table before dust.js
+  ok   the cloud shades itself: the puff behind another from the sun gets 69 % of the sun, the front one 100 %
+  ok   the draw's sync with the shadow, a full gamer pool (256 puffs): median 1.20 ms (node)
+6. the cost
+       the simulation a frame over a 60 s take-off: median 22 us, p99 204 us
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 5.2 s
+GATE DUST: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 2.7 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+
+──────── summary ────────
+FLOATKIT  FAIL     1.7 s
+PREMISES  PASS    76.1 s
+DUST      PASS     5.3 s
+BIOME     PASS     4.2 s
+total             87.3 s
+
+BATTERY: FAIL — never deliver red.
+exit 1

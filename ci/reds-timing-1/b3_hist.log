@@ -1,0 +1,10 @@
+=== HISTPENDING ===
+PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback, one repaint an edit
+GATE HISTPENDING: PASS
+
+──────── summary ────────
+HISTPENDING PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS
+exit 0
