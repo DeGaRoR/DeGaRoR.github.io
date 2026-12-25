@@ -1,4 +1,4 @@
-IN PROGRESS (41 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (42 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -408,19 +408,19 @@ WATERDAMP              PASS
 WETFX                  PASS
 WETFX-PAGE             PASS
 PAVEMENT               PASS
-MICRO                  PENDING
-AFB0220                PENDING
-RWYTREES               PENDING
-COVERBOOT              PENDING
-ROCKMAP                PENDING
-ROCKDARK               PENDING
-IMPHOLD                PENDING
+MICRO                  PASS
+AFB0220                PASS
+RWYTREES               PASS             [0:PASS 1:PASS 2:PASS 3:PASS 4:PASS]
+COVERBOOT              PASS
+ROCKMAP                FAIL             FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.69 ms (max 8.4), total 2732 ms, instances 66428]
+ROCKDARK               PASS
+IMPHOLD                PASS
 NOCONES                SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js');
 TREESHEETS             SKIPPED-BROWSER  the gate file drives a browser: async function start(name, size) { const P = require('./page_rig.js');
 IMPSHARE               SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js'), T0 = Date.now(); let rig = null;
-LIFE                   PENDING
-FLOATS                 PENDING
-WIPLINE                PENDING
+LIFE                   PASS
+FLOATS                 PASS
+WIPLINE                PASS
 HULL                   PENDING
 FLOATSCLASSIC          PENDING
 PETRELTRIM             PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 350, PENDING: 91, FAIL: 39, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 359, PENDING: 81, FAIL: 40, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -711,3 +711,5 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
   FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
   FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
   FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+-- ROCKMAP --
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.69 ms (max 8.4), total 2732 ms, instances 66428]
