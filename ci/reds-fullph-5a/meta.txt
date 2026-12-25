@@ -5,3 +5,4 @@ start UTC: 2026-12-25T04:15:39Z
 nproc: 4
 runner: [CLOUD] WORKER-9, worktree w_fph, every line run with bash from flyDiy/
 skipped by the node-only rule: BENCHTIME (SKIPPED-TIMING), GARAGETAPS, PILOTPAGE (SKIPPED-BROWSER); EDITFAST, EDITFASTEQ, SNAPSAME are not in this ref (neither registered nor present): ABSENT ON THIS REF
+end UTC: 2026-12-25T07:40:37Z
