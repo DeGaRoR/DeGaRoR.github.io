@@ -1859,7 +1859,8 @@ function seedCutRun(maxMs, warm) {
   const t0 = geNow();
   let settled = !(warm && warm.wait && typeof warm.until === 'function');
   if (!settled) Promise.resolve(warm.wait).then(() => { settled = true; }, () => { settled = true; });
-  const CH = window.CAGE_CHAIN, held = new Set(['crew'].concat((CH && CH.FEEDS && CH.FEEDS.crew) || []));
+  // (LAB-WORKERS 7: the crew is no longer left to the slices - those it feeds wait for nothing then)
+  const CH = window.CAGE_CHAIN, held = new Set(S.left.includes('crew') ? ['crew'].concat((CH && CH.FEEDS && CH.FEEDS.crew) || []) : []);
   const pNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
   const idleMax = warm && warm.idle >= 0 ? warm.idle : 1000;
   return new Promise(res => {
