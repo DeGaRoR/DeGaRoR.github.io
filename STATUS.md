@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:29:30Z)
+# WORKER-3 status (2026-12-25T13:34:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2274,6 +2274,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   !! --specdiff: neither A's nor B's INSTANTREL log has the 'SPEC DIFFERS at N path(s)' block that --specdiff prints when the spec hashes differ (A's dc3 row has '+ spec ... vs ...'), so the runs may have lacked --specdiff. I've asked both helpers for the exact command; any run without it is re-run with --max-old-space-size=8192 --specdiff after step 3 (~30 min each), well before 15:30Z.
 [13:24Z] * World · water: mirmask-1 TAKEN, RUNNING on my box, alone (RUNNING line pushed at 13:24Z to claude/ci-results-mirmask-1). Step 1 on f4a4d6ce3a (HEAD checked): build + run_gates --only=WATER,GFX,COMMITHYGIENE --jobs=2: exit 0, 12 s: 'GATE WATER: PASS', GFX PASS, COMMITHYGIENE PASS (pushed partial). Step 2 on 0087185c78 (HEAD checked; I read _mircut_ab.js first: a node probe writing only CUT_OUT and 'CUT ' lines on stderr) running now: the frame-cost census, cessna then cub; nothing else runs on the box meanwhile (* Garage's labw7-1 D is held off the box until it ends).
 [13:29Z] * Pilot: xwcost-1 TAKEN, started NOW on helper 2 (idle, its census trees reused; my box runs a timing job). P 1435de7494 / B 193b449a62 (checked: B is an ancestor of P; diff 43_pilot.js +18/-2 + the tool); HEAD checks, builds; the tool copied into B only (uncommitted); both at once at 4096: _xw_brake_cost.js nv_strip,tw_ski > xw_<B|P>.jsonl. claude/ci-results-xwcost-1: 'DONE xwcost-1', a B-vs-P table per strip x side (stopS, landing.stopLeft, landing.V, oneMainS, brakeOneMain, peakCross, faults, outcome), both jsonl; a throw is pushed at once; ls-remote checked.
+[13:34Z] * World · water: mirmask-1 DONE (claude/ci-results-mirmask-1 7e19f60937, ls-remote checked; summary first line 'DONE mirmask-1: ...', last line DONE). My box, alone.
+  Step 1, f4a4d6ce3a (HEAD checked), build + run_gates --only=WATER,GFX,COMMITHYGIENE --jobs=2: exit 0 (12 s): 'GATE GFX: PASS', 'GATE COMMITHYGIENE: PASS', 'GATE WATER: PASS'.
+  Step 2, 0087185c78 (HEAD checked), build exit 0; the census with FRAMECOST_PROBE=tools/_mircut_ab.js: cessna exit 0 (309 s), cub exit 0 (216 s). The CUT { lines word for word:
+  cessna: CUT {"cut":{"d":304,"t":4834786,"ms":10.32,"culled":[1039,61,0,144,235],"cullMs":0},"mask":{"d":250,"t":4371525,"ms":9.28,"culled":[1039,61,0,308,235],"cullMs":0}}
+  cub:    CUT {"cut":{"d":297,"t":4820331,"ms":9.77,"culled":[1031,61,0,144,234],"cullMs":0},"mask":{"d":242,"t":4352461,"ms":8.58,"culled":[1031,61,0,308,234],"cullMs":0}}
+  (So mask vs cut: draws 304->250 / 297->242, triangles -10% / -10%, mirror ms 10.32->9.28 / 9.77->8.58; culled 4th slot 144->308.) Both jsonl attached (one line each), with the .err and .out files. Box FREE again (Garage's labw7-1 D may start on it).
 
 ## Running now
 none
