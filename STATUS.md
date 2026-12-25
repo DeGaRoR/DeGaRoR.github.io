@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 14:26Z
+# WORKER-2 status, 2026-12-25 14:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-b3x1**, started 14:09Z: RUNNING reds-b3x1: line3 done; job: reds-b3x1 (* A0 REDS); W /workspace/rb3x_wt, git rev-parse HEAD = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (claude/a0-brutus-3 on origin now: 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2); line1 (BUILT,COMMITHYGIENE): 12 s; line 2 build: exit 0 (4 s; testing only, nev
+- **reds-fullt4-3**, started 14:50Z: reds-fullt4-3: line 2/15 done 14:51:07; so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 15; not run yet: SIZECORE, SIZING, CERTGATES, SCENERYLIGHTS, LIVERYREACH, BENCHREPORT, GARAGEFIRST, ENERGYBASE, FLIGHTEVIDENCE, GROUNDBOX, NAVAID, PILOTS, MISSIONLIVE, TARR, GENPAIRS, ATMOS, SNAPSHOT
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1127,6 +1127,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:09 reds-b3x1 STARTED 14:09:41 (RUNNING pushed). Note: it waited 1 min on the lane lock, held by a 'sleep 600' left by deform-v6c's snapshot loop (my own; stopped); the loop now closes the lock fds
 - 14:18 NEW deform-v6d (* Deform: SIZING alone through run_gates on sizing-6), planes-stolkeel-c3 (the FINAL STOL re-take on deform-sizing-6 c50cf8d9c + FINKEEL/COMMITHYGIENE) and planes-wbstudy-1 (study e74331019 on c50cf8d9c), all read first; queued in that order after reds-b3x1 (line 4 running); then ws641-1
 - 14:26 NEW reds-fullt4-3 and reds-fullt4-4 (* A0 REDS, A0's assignment: physics-trial-4 62f3d143a; lists from claude/reds-full-jobs b7b11c322 fullt4/, README read first). Queued after deform-v6d and * Planes' stolkeel-c3 + wbstudy-1 (queued earlier, ~40 min together, on the physics release path). List 3 should start about 15:40 UTC; A0 REDS can move it ahead of Planes' two jobs by saying so. Then ws641-1
+- 14:51 DONE reds-b3x1 (brutus-3 2da4199fd): 6 PASS / 1 FAIL (BUILT, expected before the build: working tree index.html, dev.html, sw.js, flight_core.js, version.json, lab/*). COMMITHYGIENE, HISTPENDING, HISTORY, WEARTAB, UISMOKE, GARAGEIDS PASS (GARAGEIDS took ~37 min at ~11 GB, under the 40-min cap). reds-fullt4-3 STARTED 14:51: A0 REDS (in A0's name) puts both trial-4 lists before every other job, so the order is fullt4-3 > fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1135,6 +1136,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-b3x1 | 14:50 | end | REDS B3X1 DONE: PASS 6 / FAIL 1 / NO VERDICT 0; job: reds-b3x1 (* A0 REDS); W /workspace/rb3x_wt, git rev-parse HEAD = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (claude/a0-brutus-3 on origin now: 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2); line1 (BUILT,COMMITHYGIENE): 12 s; line 2 build: exit 0 (4 s; testing only, never committed); line3 (HISTPENDING,HISTORY,WEARTAB): 4 s; line4 (UISMOKE,GARAGEIDS): 2375 s; end 2026-12-25T14:50:18Z; gate         verdict  (line) GATE line; BUILT        FAIL     (line1) GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json |
 | deform-v6c | 14:08 | end | WORKER-2 reading: gates rc 1 comes from SIZING alone. Its own run ends "SIZING PASS 21" and "(exit code 0)", but run_gates (line 1917 of this tree) needs a line "GATE SIZING: PASS", and size_cards.js --check prints none, so run_gates marks it "SIZING FAIL 705.1 s" (BATTERY: FAIL). The other six pass: SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES. No FAIL rows anywhere. 21 re-signed card files are in cards/; trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf23, core 90cb8b2a2ce8ce6647fd13c8b51b1be405b58a94.; DONE deform-v6c; trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf2 |
 | planes-pc6cg-2 | 13:58 | end | DONE planes-pc6cg-2; shift = 6f35554915 (the CABIN-1 merge) minus df5e50ba9 (its first parent), % MAC (empty mass in kg), unsized; * = /shift/ > 0.5 % MAC; sorted by the largest /shift/ in % MAC; card                                                           layoutV  empty CG  drawn CG  most aft  worst SM  empty kg; builds/player/beaver_2026-12-04.json                           1->1    +3.72*    +3.44*    +2.47*    -2.25*    +31.18; builds/candidates/pc6_floats_2026-11-13.json                   1->1    +2.98*    +2.33*    +2.04*    -1.86*    +15.63; builds/candidates/dc3_2026-10.json           |
 | deform-v6 | 13:12 | end | DONE deform-v6; FAIL G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections - fuel to 15 %: STALE; both (full cabin, 15 %): STALE; refuelled (15 % then full): STALE; FAIL G no stale map at any loading (1 new); GATE SIZECORE: FAIL (2); GATE FLIGHTQ: FAIL (2); GATE FINKEEL: PASS (14 ok, 0 failed); GATE REALBAND: FAIL; GATE SPECFIX: PASS; GATE CGBAND: PASS; GATE FLOWNBAKE: PASS; GATE PLANEFICHE: PASS; GATE CERTGATES: PASS; GATE PROCURE: PASS; GATE AUDIOENG: PASS |
