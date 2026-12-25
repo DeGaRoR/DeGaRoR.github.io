@@ -1,1 +1,35 @@
-RUNNING since 2026-12-25T20:32:00Z: 2 step line(s) in steps.txt
+DONE deform-dmge-3
+build rc 0
+dmgmembers rc 1
+Cub:
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 28.17 g)
+  ok    8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: 102 fittings, the lowest x1.000 (WR-S2TR)
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 152 members, the lowest x1.131 (S0TL-S1BL (compression)); capped by their physics 8, pinned 0 | NEW, not pinned: S0TL-S1BL x1.131 compression [2,4], S0TR-S1BR x1.131 compression [3,5], HB-HB x1.131 compression [63,75], HB-HF x1.132 compression [56,63], HB-HF x1.132 compression [68,75], S1BL-S2BL x1.137 compression [4,8], S1BR-S2BR x1.137 compression [5,9], HF-HF x1.142 tension [55,67]
+  ok    8d NEG the strongest loaded fitting (VR-TPT) set on the sim under its ultimate (x0.99): the row counts 1 under 1.0 against 0 - it sees it
+  ok    8d NEG the strongest unpinned member beside a fitting (VR-VX (tension)) set on the sim to its certified load (x1.0): the row counts 9 new under 1.15 - it sees it
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows, a fitting or a seam first) the bench to destruction: first yield at 23.13 g; the first member broken at 28.17 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 28.22 g: wing0R:strut; 26 broken, groups wing0R:strut, wing0L:strut
+Jodel:
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 17.53 g)
+  ok    8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: 94 fittings, the lowest x1.000 (WB-S0TR)
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 119 members, the lowest x1.130 (HB-HF (compression)); capped by their physics 6, pinned 0 | NEW, not pinned: HB-HF x1.13 compression [80,85], HB-HF x1.13 compression [89,94], HB-HB x1.132 compression [85,94], HR-HR x1.138 compression [82,91], HR-HF x1.14 compression [80,82], HR-HF x1.14 compression [89,91]
+  ok    8d NEG the strongest loaded fitting (VF-TPT) set on the sim under its ultimate (x0.99): the row counts 1 under 1.0 against 0 - it sees it
+  ok    8d NEG the strongest unpinned member beside a fitting (S6BR-TPB (compression)) set on the sim to its certified load (x1.0): the row counts 7 new under 1.15 - it sees it
+  OPEN  the bench to destruction: first yield at 11.64 g; the first member broken at 17.53 g: wing wood bond (tension); no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 9.59 g)
+  ok    8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: 102 fittings, the lowest x1.000 (WF-S1TR)
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 170 members, the lowest x0.888 (HB-HB (compression)); capped by their physics 9, pinned 0 | NEW, not pinned: HB-HB x0.888 compression [81,93], HF-HF x1.126 tension [73,85], HR-HR x1.13 compression [77,89], HR-HR x1.131 compression [77,78], HR-HR x1.131 compression [89,90], HB-HB x1.138 compression [81,82], HB-HB x1.138 compression [93,94], HF-HF x1.149 tension [73,74], HF-HF x1.149 tension [85,86]
+  ok    8d NEG the strongest loaded fitting (TW-MNTBR) set on the sim under its ultimate (x0.99): the row counts 1 under 1.0 against 0 - it sees it
+  ok    8d NEG the strongest unpinned member beside a fitting (TPB-TPT (compression)) set on the sim to its certified load (x1.0): the row counts 10 new under 1.15 - it sees it
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows, a fitting or a seam first) the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+  (2) MEMBER FIRST, the pinned list: metal WF-WF x1.68 (the spar lattice member at the strut station kinks (one section root to tip, DMG-D2)) - spread 0.01; this card: WF-WF x1.683 - as pinned
+  REPORT  the bench's first member is not a fitting or a seam: wing alloy (no seam) (kink) WF-WF at z 2.18 / 2.52 - DUCTILE; the lattice's spar has one section root to tip (DMG-D2's per-member envelope)
+Cessna floats:
+  111/114 checks
+GATE DMGMEMBERS: FAIL
+-- spread
+metal run 1: first member WF-WF at 9.594999999999981 g, factor 1.6833, group wing0R:strut at 42.75000000000093
+metal run 2: first member WF-WF at 9.594999999999981 g, factor 1.6833, group wing0R:strut at 42.75000000000093
+metal run 3: first member WF-WF at 9.594999999999981 g, factor 1.6833, group wing0R:strut at 42.75000000000093
