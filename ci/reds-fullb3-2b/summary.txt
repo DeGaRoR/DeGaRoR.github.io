@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-2b: batch 2 of 7 since 2026-12-25T18:12:24Z
+RUNNING reds-fullb3-2b: batch 3 of 7 since 2026-12-25T18:12:31Z
 CARDCORPUS (not run yet)
 DRIVETRAFFIC (not run yet)
 HANDBOOK (not run yet)
