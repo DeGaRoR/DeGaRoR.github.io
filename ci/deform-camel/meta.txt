@@ -1,1 +1,3 @@
-job deform-camel; side /workspace/wt/cm 66fcf15676 built; cert reference /workspace/wt/sz 68ffa3a9a6 built; nproc 4 node v22.24.0; runs shared the box with deform-launch's certdump (timings not clean)
+sha: 36311b376ea9b752b96cd889a21940aaf052ad1e
+start 2026-12-25T12:24:59Z; WORKER-3 box (labw7-1 D waits on the same box, idle)
+out: claude/ci-results-deform-camel (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
