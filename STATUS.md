@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T11:03:57Z (UTC)
+- updated: 2026-12-25T11:06:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
-- last progress: 2026-12-25T11:03:57Z regroup-oo-b: batch 1 starts
+- running: regroup-oo-b (* Garage, A0's go; alone)
+- last progress: 2026-12-25T11:06:05Z engown-aft-6 DONE (8/1/0; ENGCONFIG red on the base too: adds no red); regroup-oo-b started
 
 ## Queue (in order)
-RUNNING: engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS) -> deform-bis (* Deform, A0's order: the DMGWALL bisect, 7 points, ci_tools/deform-bis/run.sh @3377c180f; out claude/ci-results-deform-bis) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS) -> deform-bis (* Deform, A0's order: the DMGWALL bisect, 7 points, ci_tools/deform-bis/run.sh @3377c180f; out claude/ci-results-deform-bis) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -89,6 +89,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - dsk-b-fix: DONE dsk-b-fix on f57a00a72: PASS 391 / FAIL 30 / NO VERDICT 3 / SKIPPED 38 of 462; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,SKIS,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,PROGRAMS,FRAMECOST,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,COMPSTEPS,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,NODUMMY,WINGFLEX,ENGCONFIG -> claude/ci-results-deform-skiplough-gates
 - engown-aft-6: DONE engown-aft-6 on ab7583d64: PASS 8 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 10; red: ENGCONFIG -> claude/ci-results-engown-aft-6
 - engown-aft-6-base: DONE engown-aft-6-base on e44528645: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: ENGCONFIG -> claude/ci-results-engown-aft-6
+- engown-aft-6 (* Livery, A0's ruling; ab7583d64): DONE 11:03Z 25 Dec. PASS 8 / FAIL 1 (ENGCONFIG) / NO VERDICT 0 / SKIPPED 1 (CARDS, browser); base a0-brutus-3 e44528645: ENGCONFIG FAIL, identical rows -> ADDS NO RED -> claude/ci-results-engown-aft-6 @fc38f0d
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
