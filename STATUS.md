@@ -1,6 +1,6 @@
-2026-12-25T11:07:18Z
-RUNNING: ws632-4 since 10:01Z (* World, amended: A 8417c0b87, B 00457e2f3, both built). towngeo run 1 as sent (--par 3): TOWNGEO AB: FAIL - A, B, NA, NB killed for memory (no result line), GA and GB 'TypeError: PR.record is not a function' (pushed 6c46a7f6b). Run 2 with --par 1 since 10:38Z: A done (~20 min a page run), 5 to go; then the 5 gates on each side | DONE since: deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6, gliders-tab1 (verified) | DROPPED / CANCELLED at the owner's word, never started: reds-c172leg (moved to WORKER-8), pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
-QUEUE PLACES: 1 ws632-4 (here, alone)
+2026-12-25T12:05:05Z
+RUNNING: ws632-4 since 10:01Z (* World, amended: A 8417c0b87, B 00457e2f3). towngeo run 1 as sent: FAIL (A/B/NA/NB killed for memory; GA/GB 'TypeError: PR.record is not a function'), pushed 6c46a7f6b. Run 2 (--par 1, since 10:38Z): A, B, NA, NB done, GA/GB running; then the 5 gates on each side | DONE since: deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6 | CANCELLED/DROPPED at the owner's word, never started: reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
+QUEUE PLACES: 1 ws632-4 (here, alone) / 2 w26-b (* Planes · seaplanes for A0, ~10 min; right after ws632-4)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
