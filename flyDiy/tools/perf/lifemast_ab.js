@@ -8,6 +8,7 @@
 // the town's geometry finished; then `stands` full stands of the scenery life (life.dirty(), frames until stats.stands moves),
 // each timed with node's own clock around the frames it took (the page's clock is virtual).
 //   A = the default (WS-640)   B = ?lifemast=0 (the search as before)
+// mastIndexCheck (A0): spots on the 64 m cells' edges and 40 m round every built point, the index against the scan - 0 mismatches.
 // PASS: the same masts (positions, heights, kinds - hashed) and the same items by category, on every stand; A's stand time
 // is printed beside B's.
 'use strict';
@@ -37,7 +38,8 @@ async function side(name) {
     let h = 2166136261; for (let i = 0; i < M.length; i++) h = Math.imul(h ^ M.charCodeAt(i), 16777619);
     runs.push({ ms: +ms.toFixed(1), masts: L.masts().length, sig: (h >>> 0).toString(16), items: L.stats.items, byCat: Object.assign({}, L.stats.byCat), placeMs: L.stats.placeMs });
   }
-  console.log('LIFEMAST ' + JSON.stringify({ side: name, runs }));
+  const idx = name === 'A' && L.mastIndexCheck ? L.mastIndexCheck() : null;
+  console.log('LIFEMAST ' + JSON.stringify({ side: name, runs, idx }));
   P.close(); process.exit(0);
 }
 
@@ -57,6 +59,8 @@ else (async () => {
     for (let s = 0; s < STANDS; s++) { const a = A.runs[s], b = B.runs[s];
       pass = row(a.sig === b.sig && a.masts === b.masts && a.items === b.items && JSON.stringify(a.byCat) === JSON.stringify(b.byCat),
         'stand ' + (s + 1) + ': the same masts (' + a.masts + ', ' + a.sig + ' / ' + b.sig + ') and items (' + a.items + ' / ' + b.items + ')') && pass; }
+    const I = A.idx || {};
+    pass = row(I.spots > 0 && I.edgeSpots > 0 && I.mismatches === 0, 'the 64 m index against the scan (A0): ' + I.spots + ' spots (' + I.edgeSpots + ' on cell edges, the rest 40 m round every plot, item and object; a plot of any size is its centroid) over ' + I.built + ' built points in ' + I.cells + ' cells - mismatches ' + I.mismatches) && pass;
     const med = r => r.map(x => x.ms).sort((p, q) => p - q)[Math.floor(r.length / 2)];
     row(true, 'a full stand, median of ' + STANDS + ' (node, wall): A ' + med(A.runs) + ' ms / B ' + med(B.runs) + ' ms');
   } else rows.push('  FAIL a run did not finish: ' + (A.error || B.error) + ' ' + (A.tail || B.tail || ''));
