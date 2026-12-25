@@ -7,10 +7,11 @@ CHUNK 4/8 build_v10_engcfg_trimotor_2026-10-22 done (12:33Z)
 CHUNK 5/8 dc3_2026-10 done (12:34Z)
 CHUNK 6/8 build_v7_twin_2026-09-04 done (12:35Z)
 CHUNK 7/8 lazair_2026-12-04 done (12:35Z)
+CHUNK 8/8 be103 done (12:37Z)
 ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1); HEAD checked at the resume and at each chunk (steps.log); build exit 0 (uncommitted)
 files: census_base.log = the base run of 09:45 (killed at 09:56 by the HOLD; 7 JSON lines, be103 missing); chunk_base_be103.log = be103's base re-run; census_rule.log = the rule chunks concatenated in order (one VARIANT line per chunk process); chunk_rule_<card>.log = each rule chunk whole
 VARIANT lines: base: VARIANT base mountHeavyKg 500 mountRefKg 59   rule: VARIANT rule mountHeavyKg 59 mountRefKg 59
-JSON lines: base 7 of 8, rule 7 of 8
+JSON lines: base 8 of 8, rule 8 of 8
 err / ERR (word for word): none
 
 == per card, base vs rule (from the JSON lines; '<> DIFFERS' marks a field that moved)
@@ -294,30 +295,42 @@ err / ERR (word for word): none
   bench.firstYield           WB-WB                              WB-WB                             
   bench.firstBreak           S1BR-WB how tension                S1BR-WB how tension               
 
-== be103.json   base: NO JSON LINE -> NO VERDICT (not run / incomplete)   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+== be103.json   base: JSON ok   rule: JSON ok
   field                      base                               rule                              
-  mass                       -                                  -                                 
-  cgX                        -                                  -                                 
-  Vs                         -                                  -                                 
-  engLayout                  -                                  -                                 
-  engMounts                  -                                  -                                 
-  certKey                    -                                  -                                 
-  cert                       -                                  -                                 
-  engNodes                   -                                  -                                 
+  mass                       1010.1921                          1010.1921                         
+  cgX                        1.4948                             1.4948                            
+  Vs                         25.0985                            25.0985                           
+  engLayout                  pair                               pair                              
+  engMounts                  wing/body,wing/body                wing/body,wing/body               
+  certKey                    30df1c7d                           30df1c7d                          
+  cert.v                     7                                  7                                 
+  cert.key                   30df1c7d                           -                                 
+  cert.nb                    674                                674                               
+  cert.nN                    142                                -                                 
+  cert.limit                 3.8                                3.8                               
+  cert.ult                   5.7                                5.7                               
+  cert.neg                   -1.52                              -1.52                             
+  cert.m                     1.05                               1.05                              
+  cert.sink                  3.048                              3.048                             
+  cert.dropNz                1.6245                             -                                 
+  cert.flownNz               2.7954                             -                                 
+  cert.flownReached          False                              -                                 
+  cert.how                   -                                  disk                              
+  engNodes                   [{"tag": "ENGL", "m": 26.5773}, {"tag": "ENGR", "m": 26.5773}] [{"tag": "ENGL", "m": 26.5773}, {"tag": "ENGR", "m": 26.5773}]
   posts: base 0, rule 0
-  park.firstYield            -                                  -                                 
-  park.yields                -                                  -                                 
-  park.members               -                                  -                                 
-  park.setMax                -                                  -                                 
-  park.breaks                -                                  -                                 
-  park.yielded               -                                  -                                 
-  bench.verdict              -                                  -                                 
-  bench.yieldAt              -                                  -                                 
-  bench.breakAt              -                                  -                                 
-  bench.brokeAt              -                                  -                                 
-  bench.brokeKey             -                                  -                                 
-  bench.firstYield           -                                  -                                 
-  bench.firstBreak           -                                  -                                 
+  park.firstYield            CGE-S3BR t 0.078                   CGE-S3BR t 0.078                  
+  park.yields                21332                              21332                             
+  park.members               10                                 10                                
+  park.setMax                0.0076                             0.0076                            
+  park.breaks                0                                  0                                 
+  park.yielded               ENGL-S3BL, ENGL-S4TL, ENGL-S4BL, CGE-S3BL, CGE-S4BL, ENGR-S3BR, ENGR-S4TR, ENGR-S4BR, CGE-S3BR, CGE-S4BR ENGL-S3BL, ENGL-S4TL, ENGL-S4BL, CGE-S3BL, CGE-S4BL, ENGR-S3BR, ENGR-S4TR, ENGR-S4BR, CGE-S3BR, CGE-S4BR
+  bench.verdict              BROKE AT 5.90 g                    BROKE AT 5.90 g                   
+  bench.yieldAt              3.8                                3.8                               
+  bench.breakAt              5.225                              5.225                             
+  bench.brokeAt              5.8979                             5.8979                            
+  bench.brokeKey             wing0L:strut                       wing0L:strut                      
+  bench.firstYield           SPD-WR                             SPD-WR                            
+  bench.firstBreak           SPD-WF how tension                 SPD-WF how tension                
 
 == steps
 build exit 0
@@ -344,3 +357,9 @@ chunk 6 build_v7_twin_2026-09-04 rule exit 0 wall 19 s end 12:35:02
 chunk 7 lazair_2026-12-04 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 7 lazair_2026-12-04 rule start 12:35:12
 chunk 7 lazair_2026-12-04 rule exit 0 wall 25 s end 12:35:37
+chunk 8 be103 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 8 be103 base start 12:35:51
+chunk 8 be103 base exit 0 wall 74 s end 12:37:05
+chunk 8 be103 rule start 12:37:05
+chunk 8 be103 rule exit 0 wall 36 s end 12:37:41
+DONE ws631-g1

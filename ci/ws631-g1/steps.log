@@ -22,3 +22,8 @@ chunk 6 build_v7_twin_2026-09-04 rule exit 0 wall 19 s end 12:35:02
 chunk 7 lazair_2026-12-04 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 7 lazair_2026-12-04 rule start 12:35:12
 chunk 7 lazair_2026-12-04 rule exit 0 wall 25 s end 12:35:37
+chunk 8 be103 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 8 be103 base start 12:35:51
+chunk 8 be103 base exit 0 wall 74 s end 12:37:05
+chunk 8 be103 rule start 12:37:05
+chunk 8 be103 rule exit 0 wall 36 s end 12:37:41
