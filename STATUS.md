@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:10:19Z)
+# WORKER-3 status (2026-12-25T13:24:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2272,6 +2272,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   - cub seed: 'DIFFER 22 (noise 3)', the same AEROSKIN MeshPhysicalMaterial vs MeshStandardMaterial swap as INSTANT.
   Seed rows: dc3 same (1249/1249); petrel DIFFER 418; cub DIFFER 22. All @N lines in A_summary.txt.
   !! --specdiff: neither A's nor B's INSTANTREL log has the 'SPEC DIFFERS at N path(s)' block that --specdiff prints when the spec hashes differ (A's dc3 row has '+ spec ... vs ...'), so the runs may have lacked --specdiff. I've asked both helpers for the exact command; any run without it is re-run with --max-old-space-size=8192 --specdiff after step 3 (~30 min each), well before 15:30Z.
+[13:24Z] * World · water: mirmask-1 TAKEN, RUNNING on my box, alone (RUNNING line pushed at 13:24Z to claude/ci-results-mirmask-1). Step 1 on f4a4d6ce3a (HEAD checked): build + run_gates --only=WATER,GFX,COMMITHYGIENE --jobs=2: exit 0, 12 s: 'GATE WATER: PASS', GFX PASS, COMMITHYGIENE PASS (pushed partial). Step 2 on 0087185c78 (HEAD checked; I read _mircut_ab.js first: a node probe writing only CUT_OUT and 'CUT ' lines on stderr) running now: the frame-cost census, cessna then cub; nothing else runs on the box meanwhile (* Garage's labw7-1 D is held off the box until it ends).
 
 ## Running now
 none
