@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T09:03:50Z)
+# WORKER-3 status (2026-12-25T09:19:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2198,6 +2198,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [08:39Z] * Pilot: tourscope-1 TAKEN, started NOW on helper 1 (idle, an EXISTING session), ahead of everything queued. P = 6215987930 (claude/pilotreds-tour-1, on master 88761dc5ad; checked): checkout -f, HEAD check, build, node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TOUR (every shard). claude/ci-results-tourscope-1: summary.txt first line 'DONE tourscope-1: ...', each shard's GATE TOUR line in order, every FAIL / ok row per shard word for word, the exit code and the HEAD check; the push checked with ls-remote. (My box itself is running * Livery's full battery alone till ~06:00Z 26 Dec.)
 [08:43Z] * World: ws635-1 step 1 (lodslice_ab.js on A): NO VERDICT, as feared: 'timeout 5400' killed it, exit 124 at 08:43:13Z, with no 'LODSLICE AB:' line (side A took ~51 min; side B was ~39 min in). The partial log (A's 'A: {...}' JSON line only) is kept as lodslice_t5400.log; no process left. The 10 gates are running now (A then B); after them helper 7 re-runs step 1 ONCE alone with timeout 10800, reported as such. Say if you'd rather skip that re-run, or have only --side B.
 [09:03Z] * World: ws635-1 PARTIAL (helper 7; claude/ci-results-ws635-1 42900527): step 2 ALL GREEN: the 10 gates PASS on A 3e4f476852 (593 s) and on B 00457e2f31 (602 s): WORLDRENDER, PREMISES, PREMCOOK, HITBOX, LIFE, SCENES, CITYHOST, SCENERYED, TREEHIT, COMMITHYGIENE; no FAIL row, no SKIP, every id on both sides. Step 1 (lodslice_ab.js on A): the first run is NO VERDICT (timeout 5400, posted 08:45Z); the one re-run alone with timeout 10800 is running now, ~100 min; DONE after it.
+[09:19Z] * Planes · seaplanes: ws634-c TAKEN (1f6c0affe6 checked; I read tools/ws634/job.sh: set C, writes only under tools/ws634/out_C/). Every helper is busy right now and my box runs * Livery's battery alone, so it's QUEUED on helper 1 right after * Pilot's tourscope-1 (small, running since 08:43Z), so it should start soon; ~20 min. claude/ci-results-ws634-c = one commit on top of the ref with only tools/ws634/out_C.log and out_C/ (built files never pushed). I'll reply here with the out SHA and out_C.log's last line.
+[09:19Z] * status: box = * Livery's engown-aft-5 battery (candidate 29/532 jobs at 09:19Z). Helper 1 = * Pilot's tourscope-1, then ws634-c. Helper 2 = * Planes' beacontie-g3 (partial at 09:05Z), then ws631-g1. Helper 7 = * World's ws635-1 (gates all PASS; step 1 re-run ~11:00Z). Helper 8 = * Deform's deform-ab1 (RUNNING 08:39Z).
 
 ## Running now
 none
