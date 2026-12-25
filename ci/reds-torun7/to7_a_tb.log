@@ -254,3 +254,44 @@
    390.4 ROLLOUT 69.39 3.14 16.52 0.31 0.73 11 0.3 0.05
    390.5 ROLLOUT 71.04 3.11 16.34 0.36 0.99 11 0.3 0.03
    390.6 ROLLOUT 72.66 3.05 16.18 0.25 1.07 11 0.3 0.01
+  {"i":6,"along":0,"across":0.5,"dhDeg":0,"bar":"FAILS","minLowNode":0.07,"nzMaxTo":3.19,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.13,"liftD":370.12,"minClr":0.17,"minAtS":4.08,"strike":null,"crashed":false,"gPeak":4.08,"phase":"STOPPED","marginCross":-0.2,"latMaxT":390.73,"brakeOneMain":0.3,"oneMainS":0.67,"stopLeft":152,"apLanding":{"run":0,"sink":-2.31,"V":22.6,"offCentre":0.9,"pastAim":122,"k":1,"three":false,"onStrip":true,"tdIn":182,"stopLeft":152},"td":{"landB":"tw_ski","landBwid":6,"landBlen":333.7,"t":387.95,"V":23.29,"Vg":23.17,"vy":2.31,"along":14.79,"across":0.87,"hdgErrDeg":-1.53,"crabVsRwyDeg":2.1},"hops":1,"latMax":3.2,"halfWid":3,"offStrip":{"t":390.33,"along":61.94,"across":3,"Vg":17.31},"offStripTour":{"t":390.33,"ph":"ROLLOUT","along":61.94,"across":3,"Vg":17.31},"gLand":2.25,"stop":{"t":391.03,"along":73.65,"across":3.07},"says":["committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 105 m, continuing","vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)","slope: rolling up a 13.0 % grade - power on to the top, 60 m","slope-top: at the top of the strip"]}
+  nudge 6, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+   388 ROLLOUT 15.94 0.86 22.88 3.06 2.04 -1.36 3 {"dr":-0.04,"da":0.01,"brake":0.3,"thr":0.72}
+   388.5 ROLLOUT 26.8 0.76 21.26 3.01 1.74 -0.11 0 {"dr":0.04,"da":-0.04,"brake":0.3,"thr":0}
+   389 ROLLOUT 37.17 0.91 20.01 2.65 5.57 1.08 1 {"dr":0.1,"da":-0.02,"brake":0.3,"thr":0}
+   389.5 ROLLOUT 46.91 1.67 18.86 2.14 7.3 3.46 3 {"dr":0.16,"da":-0.18,"brake":0.3,"thr":0}
+   390 ROLLOUT 56.09 2.56 17.88 1.51 4.18 -0.64 2 {"dr":0.14,"da":0.08,"brake":0.3,"thr":0}
+   390.5 ROLLOUT 64.8 3.13 17.03 0.69 0.61 0.56 3 {"dr":0.09,"da":0,"brake":0.3,"thr":0}
+   391 ROLLOUT 73.11 3.09 16.2 0.21 5.24 1.01 3 {"dr":0.01,"da":-0.02,"brake":0.3,"thr":0}
+  nudge 6, 0.1 s from the touch to the peak cross (390.73 s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr
+   388 ROLLOUT 15.94 0.86 22.88 3.06 -1.36 11 0.3 -0.04
+   388.1 ROLLOUT 18.18 0.84 21.95 4.97 -1.24 11 0.3 0
+   388.2 ROLLOUT 20.36 0.82 21.7 4.64 -1.08 00 0.3 0.01
+   388.3 ROLLOUT 22.52 0.8 21.54 4.09 -0.71 00 0.3 0.02
+   388.4 ROLLOUT 24.67 0.78 21.4 3.54 -0.37 00 0.3 0.03
+   388.5 ROLLOUT 26.8 0.76 21.26 3.01 -0.11 00 0.3 0.04
+   388.6 ROLLOUT 28.92 0.74 21.13 2.48 0.07 00 0.3 0.05
+   388.7 ROLLOUT 31.03 0.72 21.01 1.97 0.21 01 0.3 0.05
+   388.8 ROLLOUT 33.12 0.72 20.72 2.13 -0.32 01 0.3 0.06
+   388.9 ROLLOUT 35.16 0.79 20.24 2.85 0.43 01 0.3 0.08
+   389 ROLLOUT 37.17 0.91 20.01 2.65 1.08 01 0.3 0.1
+   389.1 ROLLOUT 39.16 1.04 19.89 2.13 1.96 01 0.3 0.12
+   389.2 ROLLOUT 41.14 1.17 19.7 1.84 2.71 01 0.3 0.13
+   389.3 ROLLOUT 43.09 1.31 19.48 1.7 3.61 11 0.3 0.14
+   389.4 ROLLOUT 45.02 1.48 19.21 1.71 3.95 11 0.3 0.15
+   389.5 ROLLOUT 46.91 1.67 18.86 2.14 3.46 11 0.3 0.16
+   389.6 ROLLOUT 48.78 1.87 18.73 1.71 2.62 11 0.3 0.16
+   389.7 ROLLOUT 50.64 2.06 18.62 1.32 1.99 10 0.3 0.16
+   389.8 ROLLOUT 52.48 2.24 18.41 1.33 1.19 11 0.3 0.15
+   389.9 ROLLOUT 54.3 2.41 18.11 1.57 -0.04 11 0.3 0.15
+   390 ROLLOUT 56.09 2.56 17.88 1.51 -0.64 11 0.3 0.14
+   390.1 ROLLOUT 57.87 2.71 17.77 1.01 -0.44 11 0.3 0.14
+   390.2 ROLLOUT 59.63 2.85 17.55 1.06 0.2 11 0.3 0.13
+   390.3 ROLLOUT 61.37 2.97 17.36 0.98 0.64 11 0.3 0.12
+   390.4 ROLLOUT 63.09 3.06 17.22 0.73 0.77 11 0.3 0.11
+   390.5 ROLLOUT 64.8 3.13 17.03 0.69 0.56 11 0.3 0.09
+   390.6 ROLLOUT 66.5 3.18 16.83 0.6 0.5 11 0.3 0.07
+   390.7 ROLLOUT 68.17 3.2 16.7 0.25 0.46 11 0.3 0.06
+   390.8 ROLLOUT 69.84 3.19 16.53 0.34 0.75 11 0.3 0.05
+   390.9 ROLLOUT 71.48 3.16 16.36 0.35 1.03 11 0.3 0.03
+   391 ROLLOUT 73.11 3.09 16.2 0.21 1.01 11 0.3 0.01
