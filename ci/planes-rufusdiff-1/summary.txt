@@ -1,1 +1,61 @@
-RUNNING planes-rufusdiff-1 (WORKER-10, 20:42:36Z)
+planes-rufusdiff-1 (WORKER-10, 20:44:19Z)
+
+== HEADs
+L HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
+B HEAD d99873f0c9d704122ad291e5aefc232ecc959616
+
+== the four dumps
+L rufus: node tools/_plane_dump.js builds/rufus_2026-10-18_certified.json /tmp/L_rufus.json -> exit 0, 381899 bytes; builds/rufus_2026-10-18_certified.json ok 95 nodes gameSpec ok
+L cub: node tools/_plane_dump.js builds/cub_2026-09-20_corrected.json /tmp/L_cub.json -> exit 0, 392430 bytes; builds/cub_2026-09-20_corrected.json ok 97 nodes gameSpec ok
+B rufus: node tools/_plane_dump.js builds/rufus_2026-10-18_certified.json /tmp/B_rufus.json -> exit 0, 381975 bytes; builds/rufus_2026-10-18_certified.json ok 95 nodes gameSpec ok
+B cub: node tools/_plane_dump.js builds/cub_2026-09-20_corrected.json /tmp/B_cub.json -> exit 0, 392698 bytes; builds/cub_2026-09-20_corrected.json ok 97 nodes gameSpec ok
+
+== exits
+L build exit 0
+B build exit 0
+rufus diff exit 0
+cub diff exit 0
+
+== rufus: L (live 00457e2f31) vs B (brutus-3 d99873f0c9)
+DIFFERING LEAVES: 4
+  spec.cage: 1
+  flown.def: 1
+  gameSpec.cage: 1
+  gameFlown.def: 1
+-- the first 60 leaf lines
+.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.flown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameSpec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameFlown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+
+== cub: L (live 00457e2f31) vs B (brutus-3 d99873f0c9)
+DIFFERING LEAVES: 20
+  spec.cage: 1
+  spec.cooling: 4
+  flown.def: 5
+  gameSpec.cage: 1
+  gameSpec.cooling: 4
+  gameFlown.def: 5
+-- the first 60 leaf lines
+.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.spec.cooling.units[0].band : "(absent)" -> 0
+.spec.cooling.ring : "(absent)" -> 0.10068
+.spec.cooling.band : "(absent)" -> 0
+.flown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.flown.def.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.flown.def.spec.cooling.units[0].band : "(absent)" -> 0
+.flown.def.spec.cooling.ring : "(absent)" -> 0.10068
+.flown.def.spec.cooling.band : "(absent)" -> 0
+.gameSpec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameSpec.cooling.units[0].ring : "(absent)" -> 0.10068
+.gameSpec.cooling.units[0].band : "(absent)" -> 0
+.gameSpec.cooling.ring : "(absent)" -> 0.10068
+.gameSpec.cooling.band : "(absent)" -> 0
+.gameFlown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameFlown.def.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.gameFlown.def.spec.cooling.units[0].band : "(absent)" -> 0
+.gameFlown.def.spec.cooling.ring : "(absent)" -> 0.10068
+.gameFlown.def.spec.cooling.band : "(absent)" -> 0
+
+DONE planes-rufusdiff-1

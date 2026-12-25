@@ -1,0 +1,4 @@
+L rufus: node tools/_plane_dump.js builds/rufus_2026-10-18_certified.json /tmp/L_rufus.json -> exit 0, 381899 bytes; builds/rufus_2026-10-18_certified.json ok 95 nodes gameSpec ok
+L cub: node tools/_plane_dump.js builds/cub_2026-09-20_corrected.json /tmp/L_cub.json -> exit 0, 392430 bytes; builds/cub_2026-09-20_corrected.json ok 97 nodes gameSpec ok
+B rufus: node tools/_plane_dump.js builds/rufus_2026-10-18_certified.json /tmp/B_rufus.json -> exit 0, 381975 bytes; builds/rufus_2026-10-18_certified.json ok 95 nodes gameSpec ok
+B cub: node tools/_plane_dump.js builds/cub_2026-09-20_corrected.json /tmp/B_cub.json -> exit 0, 392698 bytes; builds/cub_2026-09-20_corrected.json ok 97 nodes gameSpec ok

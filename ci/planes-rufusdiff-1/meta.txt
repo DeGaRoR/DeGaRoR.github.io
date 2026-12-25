@@ -1,3 +1,4 @@
 planes-rufusdiff-1 (* Planes for A0), WORKER-10, its own container, no helper, node only
 tools: claude/scratch-wbsweep 8be3df438b2d3f65f81605af7ccd2b1e927d9d07 flyDiy/tools/_plane_dump.js, _leaf_diff.js
 start 2026-12-25T20:42:36Z; nproc 4; node v22.24.0
+end 2026-12-25T20:44:19Z

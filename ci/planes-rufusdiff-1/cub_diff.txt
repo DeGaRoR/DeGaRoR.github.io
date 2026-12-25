@@ -1,0 +1,27 @@
+DIFFERING LEAVES: 20
+  spec.cage: 1
+  spec.cooling: 4
+  flown.def: 5
+  gameSpec.cage: 1
+  gameSpec.cooling: 4
+  gameFlown.def: 5
+.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.spec.cooling.units[0].band : "(absent)" -> 0
+.spec.cooling.ring : "(absent)" -> 0.10068
+.spec.cooling.band : "(absent)" -> 0
+.flown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.flown.def.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.flown.def.spec.cooling.units[0].band : "(absent)" -> 0
+.flown.def.spec.cooling.ring : "(absent)" -> 0.10068
+.flown.def.spec.cooling.band : "(absent)" -> 0
+.gameSpec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameSpec.cooling.units[0].ring : "(absent)" -> 0.10068
+.gameSpec.cooling.units[0].band : "(absent)" -> 0
+.gameSpec.cooling.ring : "(absent)" -> 0.10068
+.gameSpec.cooling.band : "(absent)" -> 0
+.gameFlown.def.spec.cage.fltKitPrevDrop : "(absent)" -> 0
+.gameFlown.def.spec.cooling.units[0].ring : "(absent)" -> 0.10068
+.gameFlown.def.spec.cooling.units[0].band : "(absent)" -> 0
+.gameFlown.def.spec.cooling.ring : "(absent)" -> 0.10068
+.gameFlown.def.spec.cooling.band : "(absent)" -> 0
