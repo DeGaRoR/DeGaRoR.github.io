@@ -14,4 +14,15 @@ JOB reds-dmgint-1 (* A0 REDS) on WORKER-5, between lines line 4 and the next of 
     FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
     FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (Brutus-3, trial-4's first parent): HEAD 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2; build exit 0; GATE DMGINTEGRITY: PASS 
-62f3d143a52b2a117ef73012fef209ad8addbca8 (trial-4): not run yet
+62f3d143a52b2a117ef73012fef209ad8addbca8 (trial-4): HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8; build exit 0; GATE DMGINTEGRITY: FAIL 
+    FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+    FAIL  a trunk at 30 m/s, the centreline: after each of the 43 frames with a new break, no live strip on two pieces (first at 1.78 s: 28); 141 broken, 3 strips dropped (the old rule: 9), 1 split; CRASHED (a fus member broke)
+    FAIL  each of the 8 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 1/1, wing0L:root 1/1, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
+    FAIL  a trunk at 30 m/s, the wing 2.5 m out: after each of the 2 frames with a new break, no live strip on two pieces (first at 1.37 s: 28); 17 broken, 0 strips dropped (the old rule: 3), 1 split; CRASHED (a tail member broke)
+    FAIL  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): after each of the 4 frames with a new break, no live strip on two pieces (first at 2.68 s: 28); 22 broken, 0 strips dropped (the old rule: 1), 0 split; CRASHED (an impact of 9 g)
+    FAIL  each of the 10 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/1, wing0R:strut 0/0, wing0L:root 0/1, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, gearL:gear 0/0, gearR:gear 0/0, tw:gear 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
+    FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
+    FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
