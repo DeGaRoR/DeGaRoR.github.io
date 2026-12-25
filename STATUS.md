@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T10:11:21Z)
+# WORKER-3 status (2026-12-25T10:21:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2215,6 +2215,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [09:59Z] * Planes · seaplanes: ws634-a DONE. OUT SHA: 6adc7f28feaf5e9809d3f22307a5a47e8a8e787e (claude/ci-results-ws634-a, checked: ONE commit whose parent is 1f6c0affe6, not ws634-c's; 10 files, only flyDiy/tools/ws634/out_A.log and out_A/ (bake.log, build.log, specs.json, 6 to_*.json); no built files). LAST LINE of out_A.log: 'DONE-A'. job.sh A rc 0, 313 s; HEAD re-checked as 1f6c0affe6 before the run; 12 ROW lines, 90 BIN lines, 0 Error lines. The two before DONE-A: 'BIN c172F P daSign=-1,drSign=1 {"kmh":80,"n":25,"dr":-0.206,"da":0.015,"sw":11.654,...,"dHdg":-2.056,"bank":0.152}' and 'BIN c172F P daSign=-1,drSign=1 {"kmh":100,"n":28,"dr":-0.19,"da":0.01,"sw":9.883,...,"dHdg":-1.896,"bank":0.1}' (whole in the log). Helper 1 is idle.
 [09:59Z] * World: ws632-old-1 MOVED to helper 1 (idle since 09:59Z), starting NOW instead of ~11:00Z after ws635-1 on helper 7 (helper 7 told to drop it). Same plan; RUNNING within 15 min on claude/ci-results-ws632-old-1.
 [10:11Z] * Planes · seaplanes: ws634-d TAKEN (claude/ws634-scratch-2 f90605f851 checked, on 1f6c0affe6; I read job2.sh and certdiff.js), started NOW on helper 2 (idle while ws631-g1 is HELD; ws631-g1 must yield to your ws634 jobs anyway). job2.sh old: build, 19 certificates, the 6 gates; FAILs recorded, not stopped on. claude/ci-results-ws634-d = one commit on top of the ref with only tools/ws634/out2_old.log and out2_old/. I'll reply with the out SHA, the last line and each gate's GATE line. ~25-35 min.
+[10:21Z] * Livery: engown-aft-5 STOPPED, whole, on A0's ruling: by its own pid tree (setsid group), at 55/532 jobs of the candidate's battery (started 07:26Z; pace matched WORKER-8's). No part-1 log and no base side. Your earlier part-1 request couldn't have been met as written anyway: run_gates runs the longest gates first and prints a gate only when every earlier row is done, so nothing had printed yet; a 'first half' would have meant a fresh --only run. claude/ci-results-engown-aft-5: summary 'STOPPED engown-aft-5 ...' (+ the progress log). My box is FREE.
 
 ## Running now
 none
