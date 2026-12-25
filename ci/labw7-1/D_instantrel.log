@@ -1,0 +1,47 @@
+  == dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         (experiment D) two long builds run, as the seed row does
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1247/1249  DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (26.5 s)
+     @877 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:0:13673.40876:54694.86454:0:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|false|0|true
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@103: 3,0,0,-0.98853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 21696:21696:13673.40849:54694.86344:647605102:aCav,normal,position: # MeshPhysicalMaterial||d2d6da|000000|1|false|2|true|true|
+     @879 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@114: 853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 480:2640:346.97163:1386.90168:4429165:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@114: 853,0.15104,0,0,-2.69141,2.761,2.46528,1 # 480:2640:346.97162:1386.90167:4429165:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"
+     @880 short: Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@119: .15104,0,0,-2.69141,2.761,2.46528,1 # 41:120:18.12685:71.97179:11666:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""
+     long:  Mesh #  # true # 0 # 0,0,1,0,0.15104,0.98853,0,0,- ..@119: .15104,0,0,-2.69141,2.761,2.46528,1 # 41:120:18.12685:71.9718:11666:normal,position: # MeshStandardMaterial||37393a|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}
+     SPEC DIFFERS at 6 path(s):
+     spec.gear.wells.0.span.0: short 0.189  long 0.184
+     spec.gear.wells.0.span.1: short 0.225  long 0.22
+     spec.gear.wells.0.wingL: short 241.123  long 256.932
+     spec.gear.wells.1.span.0: short 0.189  long 0.184
+     spec.gear.wells.1.span.1: short 0.225  long 0.22
+     spec.gear.wells.1.wingL: short 241.123  long 256.932
+     footwell, crew: short {"xHalf":1.234,"yLip":-4.523,"zTop":0.092,"zFloor":-0.574}  long {"xHalf":1.234,"yLip":-4.523,"zTop":0.092,"zFloor":-0.574}
+   writes, short:
+     -4.523/0.092/-0.574  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -4.523/0.092/-0.574  republishCrew (_cage_ui.js:5251:30) < releaseSteps (_cage_ui.js:2620:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -4.523/0.092/-0.574  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  wall dc3: 296 s (boot 258 s; slowest rows wgSpan 27 s)
+  == petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  seed         not armed (?relslice=0 or no seed step) - not judged
+  seed         (experiment D) two long builds run, as the seed row does
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  DIFFER 44  (noise 5)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (46.7 s)
+     @958 short: Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:61.87733:243.65156:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
+     long:  Mesh # edVessel_0R_dress_ends # true # 0 # 0,0,1,0 ..@114: 0328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 34:96:97.78504:384.96548:9395:aCav,normal,position: # MeshStandardMaterial||eef1f3|ff2a1a|1|false|0|true|true|false|0|true|1|1
+     @959 short: Mesh # edVessel_0R_dress_flange # true # 0 # 0,0,1 ..@119: 8,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 192:1152:349.41821:1394.91147:768610:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true
+     long:  Mesh # edVessel_0R_dress_flange # true # 0 # 0,0,1 ..@119: 8,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 192:1152:552.19018:2204.11353:768610:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true
+     @960 short: Mesh # edVessel_0R_dress_straps # true # 0 # 0,0,1 ..@118: 28,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 128:768:232.66529:929.33283:342803:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true|
+     long:  Mesh # edVessel_0R_dress_straps # true # 0 # 0,0,1 ..@118: 28,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 128:768:367.7657:1467.90515:342803:aCav,normal,position: # MeshStandardMaterial||ffffff|ff2a1a|1|false|0|true|true|false|0|true|
+     footwell, crew: short {"xHalf":0.65,"yLip":-2.296,"zTop":-0.096,"zFloor":-0.415}  long {"xHalf":0.65,"yLip":-2.296,"zTop":-0.096,"zFloor":-0.415}
+   writes, short:
+     -2.296/-0.096/-0.415  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+     -2.296/-0.096/-0.415  republishCrew (_cage_ui.js:5251:30) < releaseSteps (_cage_ui.js:2620:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -2.296/-0.096/-0.415  footwellSet (_cage_crew.js:3682:21) < PAGE.post (_cage_crew.js:3732:3) < runLayer (_cage_chain.js:134:23)
+  wall petrel: 462 s (boot 401 s; slowest rows wgSpan 47 s)
+  2 row(s) differ
+GATE INSTANTREL: FAIL (2 row(s) differ)

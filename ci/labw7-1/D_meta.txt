@@ -1,0 +1,8 @@
+12:21:13 tree /workspace/wt-weld-g1 HEAD a3965f7f41e356e024f13995e3ed46871c178071 (git rev-parse HEAD)
+12:21:16 build exit 0
+12:21:16 waiting for A_core.log and B_core.log on claude/ci-results-labw7-1
+13:24:15 relaunched 2 (waits also for box.busy); tree HEAD a3965f7f41e356e024f13995e3ed46871c178071
+13:24:15 build kept from 12:21Z (exit 0)
+13:24:15 waiting for A_core.log and B_core.log on claude/ci-results-labw7-1
+13:46:23 A_core.log and B_core.log present, box free: start
+13:59:02 D_instantrel exit 1 759 s (timeout = until 15:30Z, 6217 s)
