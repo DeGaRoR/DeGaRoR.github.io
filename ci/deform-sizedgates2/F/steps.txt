@@ -28,3 +28,5 @@ batch 23 restart at 12:04:33Z stopped again after a few minutes (by WORKER-9) fo
 F tail (23-25, resumed after reds-core3) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 12:08:49Z; build from earlier in this worktree (F/build.log)
 batch 23 start 12:08:49Z
 batch 23 exit 1 12:32:31Z
+batch 24 start 12:32:33Z
+batch 24 exit 1 12:46:25Z
