@@ -1,0 +1,6 @@
+job reds-pc6sheet-1 (* A0 REDS)
+worker [CLOUD] WORKER-6
+start 2026-12-25T20:49:09Z
+nproc 4
+node v22.24.0
+cmd: bash pc6sheet.sh /workspace/DeGaRoR.github.io /workspace/worker6/out-reds-pc6sheet-1/ci/reds-pc6sheet-1    (the script from claude/reds-full-jobs archb3/, run as is)
