@@ -589,7 +589,7 @@ function cowlPresetFor(ch) {
   // QOL 7 (2 Dec): the n23 tourer's flat cowl as the user tuned it (a variant of the flat preset, _cage_cowl.js);
   // WS-652 (25 Dec): the user's section on every nose cowl of every class, each type keeping what its engine needs
   // (_cage_cowl.js COWL_VARIANTS; the radial, the turbine and the faired V keep their own)
-  else if (TOUR_COWL.has(k) && ch.engArch === 'nose') k += '~tour';
+  else if (TOUR_COWL.has(k)) k += '~tour';   // (the nacelles too, as the n23 twin's flat has had it since 2 Dec)
   return k;
 }
 // the propeller per engine type (the user: "drop the amount of blades on prop, that's not key")
