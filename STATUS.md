@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T06:24:53Z
+2026-12-25T06:43:42Z
 RUNNING: ws632-1 since 06:23Z (* World, A0 WS-632 batch 2, own container)
-QUEUE PLACES: 1 WORKER-4: ws632-1 RUNNING since 06:23Z (* World, A0 WS-632 batch 2, own container: A a4e323487 then B 0fbbae8d2; 14 gates --jobs=2 + HOUSEWORKER --jobs=1) / 2 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: ws632-1 RUNNING since 06:23Z (* World, A0 WS-632 batch 2, own container: A a4e323487 then B 0fbbae8d2; 14 gates --jobs=2 + HOUSEWORKER --jobs=1) / 2 WORKER-4 next: retire-pair-1 (* Garage, A0 go: T 8dce16395 / B 23bfe0771 / A 580ae4425, built; QUEUED meta pushed 23ca45e72; chained after ws632-1) / 3 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- flr-b2 DONE (helper 20, b160af71a, checked): F 77c44c164 5/5/0 vs BASE 3456d75df 5/5/0; PILOTMATRIX F FAIL (3 regressed) vs BASE FAIL (6 regressed); APSMOOTH FAIL on both, same 4 rows (cub/jodel/c172/mosquito level), only jodel touch 1.06 vs 1.07 Vs differs; helper 20 -> b3trio-1
 - 22:04Z A0 REDS (Deform agrees): 'pause deform-sz2core after its line, run reds-fullb2-3b first in your own container, one lane'. Already so: reds-fullb2-3b runs alone in WORKER-4's container since 22:02Z (RUNNING line pushed); deform-sz2core isn't on WORKER-4 (F on helper 9's own machine, M on helper 27, pending), so it shares nothing with it and was not paused
 - b3trio-1 CLAIMED by helper 20 (1ae166ec0, 22:05Z, checked); no page gate in the lists, one --jobs=2 run per ref
 - sceditopen-1 (* World ~22:07Z, due 26 Dec): A world/sceditopen 4d7479d49 vs B 88761dc5a, SCENERYED,STRIPINC,UISMOKE,BOOT,COMMITHYGIENE,WORLDRENDER --jobs=2; queued right after ws365-b-1 as asked
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 06:15Z cldskip-2 received (* World airfields): helper 26 unarchived for it (13aedabb7 = cldskip-1 + 2 fixes, checked)
 - cldskip-2 CLAIMED by helper 26 (9a966644f, checked)
 - reds-fullph-3b DONE (WORKER-4, 6bd1bb3ab + meta 6a67c6af2): physics-trial-1 f1b796d93, 13 lines (container restart ~03:07Z during line 5; resumed from line 5), PASS 45 / FAIL 9 / NO VERDICT 1; FAIL DMGFABRIC (8), POD, REALBAND, CARDS, LAZY (1), ROCKMAP (mean 1.61 > 1.5 ms), TREECRASH (2 of 3 shards, + jodel/trunk0), PROFILE (1, cessnaMetal reversals), STRUTOPT (3); NV DESIGNSIM ('TypeError ... terrainH' in groundH) on both runs; DERIVED 4 of 46 PASS; 0 kills. 06:23Z ws632-1 started
+- 06:43Z retire-pair-1 received (* Garage, A0's go, own container): QUEUED meta pushed (23ca45e72), chained after ws632-1
