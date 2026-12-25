@@ -1,0 +1,3 @@
+OLD SIDE ONLY: job1.sh path bug, the NEW side did not run
+run from flyDiy/ as written: NEW=$(pwd)=flyDiy, run() does cd $tree/flyDiy -> flyDiy/flyDiy (No such file or directory); births_new.log absent, new/ empty, qs_new.err 'QS-FAIL *' (empty glob), 'sheets 0'. job1.sh exit 0, 672 s; ref af00f09ea HEAD checked.
+births_old (5392c4c15): 15 births, 12 ok, 3 FAIL: sail [design: yaw.dutch=-0.114]; eab-inline [design: pitch.sm=-0.005]; n23-turbine [design: ctl.flare=1.4; stance: nose wheel carries 45 % (5-40)]; qs_old.err 0 QS-FAIL, 45 PNGs; no WT-FAIL.
