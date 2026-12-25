@@ -1,3 +1,1 @@
-QUEUED cldskip-3 since 07:52Z 25 Dec (not running yet)
-Goes to WORKER-4's helper 26 (ran cldskip-2), right after ws632-2 there (running since 07:37Z, ~08:15Z end); this line then reads RUNNING. WORKER-4 itself runs deform-reds2.
-Ref checked: claude/cldskip-test-3 = fb5cea2fe4 on 13aedabb74 (clouds.js +1 -1, _cldskip_probe.js +18 -3: the STILL verdict).
+RUNNING cldskip-3 on WORKER-4 since 07:53Z
