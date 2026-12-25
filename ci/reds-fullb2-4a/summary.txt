@@ -1,5 +1,5 @@
 reds-fullb2-4a on 3d854a84c27e3d19210c3d96f2d6763cb9284177 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 12 of 14 lines done; updated 01:46:50Z
+RUNNING (WORKER-10, its own container, one lane): 13 of 14 lines done; updated 02:22:23Z
 
 line 00 (node tools/build.js   # brutus-2 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -61,7 +61,12 @@ SIMWORKER-PLACE PASS  | GATE SIMWORKER-PLACE: PASS
 TOW FAIL  | GATE TOW: FAIL ; GATE TOW: PASS ; GATE TOW: PASS
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
     FAIL PERF     the glider's frame 4.466 ms without the line, 7.707 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
-DERIVED (7 aeroplanes) pending
+DERIVED list:9 PASS  | GATE DERIVED: PASS
+DERIVED list:26 PASS  | GATE DERIVED: PASS
+DERIVED list:85 PASS  | GATE DERIVED: PASS
+DERIVED list:110 PASS  | GATE DERIVED: PASS
+DERIVED list:27 FAIL  | GATE DERIVED: FAIL
+    FAIL list:27 Ultralight twin on floats
 GEARFALL pending (line 13)
 WATERRAMP pending (line 13)
 DMGSKINGPU pending (line 13)
@@ -83,4 +88,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 35 / FAIL 3 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 39 / FAIL 4 / NO VERDICT 0 / SKIPPED 4
