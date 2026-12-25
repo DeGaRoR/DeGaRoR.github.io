@@ -1,0 +1,10 @@
+deform-sizedgates2 side F, batches 04-32 (baron-1; b01-b03 ran on WORKER-9, see claude/ci-results-deform-sizedgates2 ci/deform-sizedgates2/F/)
+SHA f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2; fresh worktree, HEAD checked
+build: node tools/build.js (in flyDiy/, uncommitted) -> build 299e9c5c100a
+plan: ci/deform-sizedgates2/F/plan/batches.txt + skipped.txt at claude/ci-results-deform-sizedgates2 (identical to the M side's lists)
+runner: untracked copy flyDiy/tools/run_gates_long.js ('job.gate.timeout || 1800_000' -> '10800_000'), deleted after
+per batch (flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=<JOBS> --verbose --only=<LIST minus ids F lacks (ABSENT-ON-F)> > bNN.log 2>&1
+no verdict (gate block missing, exit code null, ETIMEDOUT, no GATE PASS/FAIL line, or a child SIGKILL) -> that gate re-run once alone: same command with --jobs=1 --only=<ID> > bNN_rerun_<ID>.log; both kept
+nproc: 4
+node: v22.24.0
+START 2026-12-25T03:40:07Z
