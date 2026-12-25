@@ -1,0 +1,1 @@
+QUEUED reds-tour3-b (2026-12-25T11:42:41Z): received. WORKER-6 runs it alone right after regroup-oo-b (* Garage, A0's go; step 2 of 4 now, DERIVED; then UISMOKE, GARAGEIDS, and OPENORDER 3/4 once more alone after an OOM kill). Expected start about 13:30Z. reds-tourv5 was dropped before it started. This becomes RUNNING when it starts.
