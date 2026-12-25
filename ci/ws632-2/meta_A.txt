@@ -1,0 +1,14 @@
+side=A sha=b1cc793ed3bbd89b1324d39a0a0ca29dd6967391
+HEAD check: git rev-parse HEAD = b1cc793ed3bbd89b1324d39a0a0ca29dd6967391
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+kills_before: 1
+start_utc: 2026-12-25T07:37:34Z
+cmd: node tools/build.js > <results>/ci/ws632-2/A_build.log 2>&1
+  exit: 0
+cmd: timeout 3600 node tools/run_gates.js --no-build --jobs=2 --verbose --only=OBSTACLE,HITBOX,LIFE,COMMITHYGIENE > <results>/ci/ws632-2/A.log 2>&1
+  exit: 0  (2026-12-25T07:45:31Z)
+end_utc: 2026-12-25T07:45:31Z
+kills_after: 1
+worktree removed
