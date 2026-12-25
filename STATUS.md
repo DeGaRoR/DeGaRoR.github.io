@@ -1,15 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T15:28:25Z (UTC)
+- updated: 2026-12-25T15:47:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-c172leg-to4 HERE
-- last progress: 15:28Z polefar-1 + boxlive-water cancelled; deform-t4c queued
+- running job: reds-c172leg-to4 HERE (last flight)
+- last progress: 15:47Z deform-dmgd queued (ref b2b99fe80)
 - queue: reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights): RUNNING HERE since 14:57Z (~60-80 min); physics first, on A0's word
 deform-t4c (* Deform, A0's word: t4b's overflow; 11bb3c027): next, chained after torun4
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-t4c (A0: physics first), chained
 planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
+deform-dmgd (* Deform; b2b99fe80, swapped from e96faefef before start; DMGMEMBERS alone): after planes-walls-1, chained
 (relrules-1: STOPPED on request 14:56Z, partial pushed; polefar-1: CANCELLED by * A0 Assist before it started (it had waited behind the physics runs), nothing pushed; boxlive-water: CANCELLED by * World · water, never started; deform-t4b: DROPPED (WORKER-3); deform-t4list: replaced; cardtrip-t1: DROPPED)
 
 ## With helpers / alongside
