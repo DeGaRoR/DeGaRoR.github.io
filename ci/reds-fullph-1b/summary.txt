@@ -39,11 +39,11 @@ TOUR FAIL [4 shards: FAIL,FAIL,PASS,PASS] | FAIL 5 the user's Cub: the load door
 HITBOX PASS
 SIMWORKER-PAGE PASS
 RWYTREES PASS
-ANGLEDLEG (not run yet)
-CERTPACE (not run yet)
-FLYTANK (not run yet)
-MOUNTMATCH (not run yet)
-EXPERIENCE (not run yet)
+ANGLEDLEG FAIL | FAIL the cub joins and draws its gear as on master  (spec 745a2b51b940 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0)) (+2 more FAIL rows in G11.log)
+CERTPACE PASS
+FLYTANK PASS
+MOUNTMATCH PASS
+EXPERIENCE PASS
 GFX (not run yet)
 ATMO (not run yet)
 GLLOSS (not run yet)
@@ -60,7 +60,7 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 32 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 16 of 60
+totals: PASS 36 / FAIL 9 / NO VERDICT 0 / SKIPPED 4 / not run yet 11 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- ENGINEDIALS: FAIL
@@ -100,6 +100,32 @@ totals: PASS 32 / FAIL 8 / NO VERDICT 0 / SKIPPED 4 / not run yet 16 of 60
       FAIL 5 the Cessna 172 (F-HCSN): the load door's aeroplane flies  (1070.6 kg (the game spec's 1076.3), 212 L at the start (the file says 212 L))
    shard 2: GATE TOUR: PASS
    shard 3: GATE TOUR: PASS
+--- ANGLEDLEG: FAIL
+   GATE ANGLEDLEG: FAIL
+      FAIL the cub joins and draws its gear as on master  (spec 745a2b51b940 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+      FAIL the c172r joins and draws its gear as on master  (spec d0afc6dd235a (pin 61fae3ee70d3), gear 2f48ef863f1c (pin 2f48ef863f1c))
+      FAIL the c172r-retract joins and draws its gear as on master  (spec f9476ff5abe9 (pin 9769a935e5cb), gear 6c9ace20333a (pin 6c9ace20333a))
+
+== ANGLEDLEG: its last 60 lines (of 19), verbatim, from G11.log:
+
+1 THE PETREL'S ANGLED LEG RETRACTS AS ONE ASSEMBLY
+  ok   the Super Petrel V4.2 wears the angled leg (leg 5), retracting  (s1Leg 5, angled true)
+  ok   every mechanism part of a main unit carries its rest base o0 - the join flies it (the inner section was dropped into the static merge)  (edMechR_arm, edMechL_arm)
+  ok   at the gear 0.5 and 0 the inner section turns WITH the leg (one rigid pose), its bend on the leg's top, and it moves  (pose gap 0.0e+0, bend gap 8.3e-17, the bend travels 208 mm)
+2 THE SECTION LENGTHS AND THE ANGLE REACH THE DRAWING AND THE PHYSICS
+  ok   the inner section +0.05 m: the bend and the axle 0.05 m further out, the root where it was  (bend +50.0 mm, axle +50.0 mm)
+  ok   the outer section +0.05 m: the root 0.05 m higher up the side, the wheel at the drop  (root +50.0 mm, axle 0.0 mm)
+  ok   the angle: 90 deg drawn as 90, 100 deg as 100 (between the inner and the outer section)  (90.00 / 100.00 deg)
+  ok   a FIXED angled leg stands on the same sections - its root on the side itself (a retracting one stands 30 mm off it)  (root 613 vs 645 mm out)
+  ok   the physics: the join flies the outer section's oleo, and the inner section +0.05 m widens spec.gear.track by 0.10 m  (oleo, track 1.72 -> 1.8200000000000003)
+3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL
+  ok   the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card  (root, bend, axle within 0.000 micron; arm 0.1469 / 0.1469, leg 0.4100 / 0.4100)
+  ok   and the two join the same flown spec (the cage rows aside: the leg's own) - the physics unchanged  (b336660a3d60 / b336660a3d60)
+  FAIL the cub joins and draws its gear as on master  (spec 745a2b51b940 (pin 9e384aa7b439), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  FAIL the c172r joins and draws its gear as on master  (spec d0afc6dd235a (pin 61fae3ee70d3), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  FAIL the c172r-retract joins and draws its gear as on master  (spec f9476ff5abe9 (pin 9769a935e5cb), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: FAIL
+(exit code 1)
 
 == ENGINEDIALS: its last 60 lines (of 128), verbatim, from G3.log:
   ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
