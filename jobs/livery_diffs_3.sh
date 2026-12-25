@@ -10,7 +10,6 @@ REPO=$(pwd); J=$REPO/jobs; OUT=$REPO/ci/livery-diffs-3; mkdir -p "$OUT"; LOG=$OU
 M=88761dc5ad6603124e130cdbaa07d5c7babbafe1
 FX=tools/fixtures/test_copies; PP=$FX/build_v10_engcfg_pushpull_2026-10-22.json
 PIN=$OUT/pinned; mkdir -p "$PIN"
-for f in pushpull trimotor four; do git show "$M:flyDiy/$FX/build_v10_engcfg_${f}_2026-10-22.json" > "$PIN/$f.json" || echo "PIN $f FAILED" >> "$LOG"; done
 export FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1
 git fetch -q origin claude/a0-brutus-1 master || true
 # (the bisect walks the first-parent history: a shallow clone is deepened first)
@@ -19,6 +18,8 @@ WT=$REPO/../livery-diffs3-wt
 F0=$(git rev-parse 8dec759d6^{commit}); F1=$(git rev-parse 6f35554915^{commit})
 [ -d "$WT" ] || git worktree add -q --detach "$WT" "$F0"
 echo "livery-diffs-3: caches OFF; saved fixtures PINNED to $M" > "$LOG"
+git fetch -q origin "$M" 2>/dev/null || true
+for f in pushpull trimotor four; do git show "$M:flyDiy/$FX/build_v10_engcfg_${f}_2026-10-22.json" > "$PIN/$f.json" || echo "PIN $f FAILED" >> "$LOG"; done
 # one point: checkout, build, pinned fixtures in, the two diffs; prints the count of heads rows in saved-vs-load
 point() {
   local s=$(git rev-parse "$1^{commit}") tag=$2
