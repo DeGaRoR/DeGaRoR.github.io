@@ -1,4 +1,4 @@
-RUNNING reds-b3node-1 on WORKER-4: SIMWORKER-EDGES running (hard stop 20:00Z)
+RUNNING reds-b3node-1 on WORKER-4: SIMWORKER-EDGES done (hard stop 20:00Z)
 ref d99873f0c9 (claude/a0-brutus-3 tip as given), WORKER-4 own container, nproc 4, alone; steps, exit codes, times: steps.txt / meta.txt
 
 gate | its own GATE line
@@ -9,7 +9,7 @@ FLIGHTSCRIPT       GATE FLIGHTSCRIPT: PASS
 CITYHOST           GATE CITYHOST: PASS
 TUTORWALK          GATE TUTORWALK: PASS
 SIMWORKER-PAGE     GATE SIMWORKER-PAGE: PASS
-SIMWORKER-EDGES    (not run)
+SIMWORKER-EDGES    GATE SIMWORKER-EDGES: PASS
 PILOTPAGE          (not run)
 TUTORFLY           GATE TUTORFLY: PASS
 
