@@ -1,1 +1,30 @@
-RUNNING relrules-2 (WORKER-3: P3 on helper 2, P2+P1 on the box, 13:59Z)
+RUNNING relrules-2 (P3 on helper 2: INSTANT done, INSTANTREL running, 14:25Z)
+P3 (helper 2): tree ca318debb9a5a9fe987275bf313ea408cf52ed95 (claude/relrules2-on-b3), HEAD checked, fresh build exit 0 (uncommitted); files b3_* (P2/P1 = b_*, rr2_* from the box)
+
+== P3 b3_instant.log: node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANT
+  instant exit 0 wall 1556 s end 14:25:32
+  GATE lines:
+    GATE INSTANT: PASS
+  LENS lines (0):
+    no LENS line on 30 rows
+  DIFFER rows (0):
+    none
+  other red rows (FAIL / ✗ / '! ' / REGRESSED):
+    none
+
+== P3 b3_rel.log: node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel,cub
+  GATE lines:
+  LENS lines (0):
+    no LENS line on 0 rows
+  DIFFER rows (0):
+    none
+  other red rows (FAIL / ✗ / '! ' / REGRESSED):
+    none
+
+== P3 steps
+tree ca318debb9a5a9fe987275bf313ea408cf52ed95 (claude/relrules2-on-b3), HEAD ca318debb9a5a9fe987275bf313ea408cf52ed95 checked
+build start 13:59:33
+build exit 0 wall 3 s end 13:59:36
+instant start 13:59:36
+instant exit 0 wall 1556 s end 14:25:32
+rel start 14:25:32
