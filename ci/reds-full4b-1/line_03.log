@@ -225,3 +225,19 @@ SHARD 0/4: 1 of 4 heavy jobs
 GATE TOUR: FAIL (2)
 SHARD 1/4: 1 of 4 heavy jobs
 ### line 03 PAUSED 2026-12-25T19:35:12Z at TOUR's shard boundary for reds-arm2 (A0 REDS): shards 0,1 done (their full output kept through hard links to run_gates' own temp files, appended below); shards 2 3 cut at their start, to run after
+### line 03 RESUMED 2026-12-25T19:51:50Z: TOUR shards 2 3, each the same process run_gates spawns (cd tools; node _tour_check.js --shard=i/4), two at once as --jobs=2
+### line 03 resume CUT 2026-12-25T19:54:32Z after ~2.5 min for reds-fullb3-3u (A0 REDS); shards 2 3 run again from their start after it
+### line 03 RESUMED 2026-12-25T20:10:42Z: TOUR shards 2 3, each the same process run_gates spawns (cd tools; node _tour_check.js --shard=i/4), two at once as --jobs=2
+=== TOUR/2 ===
+  the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 15.3 L (603 s)
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.41 m/s, run 358 m; ; no break, no crash (942.2 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+SHARD 2/4: 1 of 4 heavy jobs
+### TOUR/2 exit 0
+=== TOUR/3 ===
+  the user's Cub: HOME > nv_strip > mn_strip (886 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+SHARD 3/4: 1 of 4 heavy jobs
+### TOUR/3 exit 0
