@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5 (19533 ms) broken 36 pieces 5 first 74
+  inh    leak 0/1487803 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 215 overStretched 0 rigid bad 0/3915750 worst 0  bayTorn 0  removed 21810 torn 283 cut 21235 followed 0  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":862}
+trunk-2.5#1 (21987 ms) broken 73 pieces 6 first 1
+  inh    leak 11836/1422676 (0.00832, >1cm 2738, >5cm 32, piece 0, worst 0.0598 m) by {"drawnPane":39,"reveal":49,"joint":6985,"windshield":418,"paneEdge":55,"doorPanel":4290}
+         tornNoStrain 3589 overStretched 40577 rigid bad 0/5175000 worst 0  bayTorn 0  removed 43917 torn 10118 cut 19840 followed 11974  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":580}
+trunk-2.5#2 (23714 ms) broken 36 pieces 4 first 1
+  inh    leak 3126/2522737 (0.00124, >1cm 141, >5cm 0, piece 0, worst 0.0477 m) by {"joint":2755,"windshield":352,"paneEdge":19}
+         tornNoStrain 342 overStretched 12983 rigid bad 0/5175000 worst 0  bayTorn 0  removed 22222 torn 802 cut 21172 followed 56  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":564}
+trunk-2.5#3 (21056 ms) broken 89 pieces 7 first 1
+  inh    leak 1919/1152837 (0.00166, >1cm 0, >5cm 0, piece 0, worst 0.0065 m) by {"joint":1919}
+         tornNoStrain 3359 overStretched 3831 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44193 torn 8521 cut 23682 followed 10120  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":557}
