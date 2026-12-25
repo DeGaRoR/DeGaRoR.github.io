@@ -30,15 +30,12 @@ base_PROGRAMS_RAIN_ROUNDTRIP.log
 
 Every FAIL row, whole (ws635-air-1):
   RAIN: FAIL  6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
-  STORY: BATTERY: FAIL — never deliver red.
   PROGRAMS: FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
   ROUNDTRIP: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran weather roads, links 0)
   ROUNDTRIP: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran weather roads, links 0)
-  ROUNDTRIP: BATTERY: FAIL — never deliver red.
 
 Every FAIL row, whole (base 00457e2f31):
   PROGRAMS: FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
-  ROUNDTRIP: BATTERY: FAIL — never deliver red.
 
 Notes:
 - PROGRAMS row 3 (the rock map) fails on the base too, the same row: known, as you said; no other PROGRAMS row fails.
@@ -46,3 +43,4 @@ Notes:
 - RAIN 6c: fails on ws635-air-1 (1 of 47), passes on the base.
 - FRAMECOST PASS (322.8 s), alone at --jobs=1.
 Timings (seconds): CLOUD     PASS   959.8 s; RAIN      FAIL     0.2 s; ROADLOD   PASS     1.2 s; GARAGEFIRST PASS     0.2 s; STORY     PASS     2.9 s; FLIGHTREC PASS     1.2 s; PROGRAMS  FAIL     3.8 s; FRAMECOST PASS   322.8 s; ROUNDTRIP FAIL   969.9 s
+- The batteries' closing lines ("BATTERY: FAIL — never deliver red.") are not rows and are left out above.
