@@ -1,0 +1,1 @@
+job: planes-pc6cg-2 (* Planes, A0); probe: git show e9a02fc089f2851a2365e9edd684fd30939d42a7:flyDiy/tools/_pc6_cgprobe.js
