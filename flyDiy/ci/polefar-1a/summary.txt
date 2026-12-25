@@ -1,0 +1,11 @@
+polefar-1a (WORKER-8, from * A0 Assist; claude/a0-hp3-jobs polefar-1a.txt @ 31365b78b): tree claude/a0-polefar-src-1 0f73d6da8c3e368d17779945fbca279303a4dbfc, built here (never committed); alone in the gap between two reds-fullb3-4 lines; RUNNING (updated 15:51Z)
+cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=SCENERYED,PREMISES,BUILT,COMMITHYGIENE   (IMPSHARE SKIPPED-BROWSER: it opens a real page via page_rig.js; this worker is node only)
+
+gate | verdict
+SCENERYED | running
+PREMISES | running
+BUILT | running
+COMMITHYGIENE | running
+IMPSHARE | SKIPPED-BROWSER
+
+FAIL rows (word for word):
