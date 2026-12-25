@@ -7,3 +7,9 @@ tools/flight_core.js (5226.1 KB), index.html (21222.0 KB), dev.html (153.2 KB), 
 A build "build":"daa726876035" (claude/ws484-damage-rekey-2 cf43bbc8b, built above, not committed: the branch changes src/viewer/app.js, its committed build is master's)
 LINE A start 11:10:31: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCUFF,FLIGHTREC (from /workspace/wt-job-ws484-rekey-1)
 LINE A run exit 1, 82 s | 2 GATE lines, 1 FAIL
+=== CMD exit=1 2026-12-25T11:11:56Z
+=== CMD 2026-12-25T11:11:56Z: W=$PWD; O=$W/ci/ws484-rekey-1; BW=/workspace/wt-wk-master; BS=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a; cd /workspace/DeGaRoR.github.io || exit 9; git fetch -q origin $BS || { echo "ENV: cannot fetch b9fafbf67"; exit 9; }; git worktree remove --force $BW 2>/dev/null; git worktree add -q --detach $BW $BS || { echo "ENV: cannot make the b9fafbf67 worktree"; exit 9; }; cd $BW || exit 9; H=$(git rev-parse HEAD); [ "$H" = "$BS" ] || { echo "LINE B WRONG HEAD $H"; exit 9; }; echo "B HEADCHECK git rev-parse HEAD = $H = master b9fafbf67" | tee -a $O/meta.txt; echo "B build $(grep -o "\"build\":\"[0-9a-f]*\"" flyDiy/version.json) (master as committed, no build)" | tee -a $O/meta.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/wk_side.sh B $BW $O; e=$?; cd /workspace/DeGaRoR.github.io && git worktree remove --force $BW; bash /tmp/claude-0/s/347597138356/scratchpad/q/wk_push.sh >/dev/null 2>&1; exit $e
+B HEADCHECK git rev-parse HEAD = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a = master b9fafbf67
+B build "build":"05c42ffc920d" (master as committed, no build)
+LINE B start 11:12:10: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCUFF,FLIGHTREC (from /workspace/wt-wk-master)
+LINE B run exit 0, 79 s | 2 GATE lines, 0 FAIL
