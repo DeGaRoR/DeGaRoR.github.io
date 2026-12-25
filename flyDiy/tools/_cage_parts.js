@@ -704,12 +704,12 @@ const CAGE_PARTS = [
     groups: [
       ['planform', ['wgSpan', 'wgChord', 'wgChordTip', 'wgTip',
                     'wgCrankAt', 'wgCrankChord', 'wgCrankX', 'wgTipX', 'wgPlan', 'wgPlanAxis', 'wgTipBow', 'wgTipDroop', 'wgTipFull',
-                    'wgTipSkid', 'wgTipSkidH', 'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH']],
+                    'wgTipSkid', 'wgTipSkidH', 'wgSparCap', 'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH']],
       ['end plate', ['wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft']],   // QOL 6 / WS-082
       // wgPos -> `design`
       ['rigging', ['wgDihedral', 'wgDihedralOut', 'wgIncidence',
                    'wgWashout']],
-      ['aerofoil', ['wgCamber', 'wgThick']],
+      ['aerofoil', ['wgCamber', 'wgThick', 'wgLaminar']],
       ['structure', ['wgCentre', 'wgCentreW', 'wgBeam', 'wgPanels', 'wgCons']],
       ['placement', ['wgDx', 'wgDy', 'wgParaH']],
       // G2820: the STOL wing's leading-edge and spanwise devices
@@ -899,7 +899,7 @@ const CAGE_PARTS = [
       // the fin's outline laid flat — same corners, same order, "in / out"
       // where the fin says "up / down" (the stab IS the fin model laid flat)
       // the macro tier (P3), the fin's words laid flat
-      ['size', ['stSpan', 'stOver', 'stChord', 'stChordTip', 'stSweep', 'stHinge', 'stBrace']],
+      ['size', ['stSpan', 'stOver', 'stChord', 'stChordTip', 'stSweep', 'stHinge', 'stBrace', 'stTieK']],
       // EXPERT (P2), as the fin's: the cage's own vertices
       ['tip', ['stTipZ', 'stTipY', 'stShoulderZ', 'stShoulderY', 'stTopY'], EXPERT],
       ['tip-aft corner', ['stAftZ', 'stAftY'], EXPERT],
@@ -1191,7 +1191,7 @@ const CAGE_PARTS = [
       // `s1R`/`s2R` (the wheel radii) -> `wheels` (2026-09-03, the user: "the
       // wheel radius for example is under the main gear and not the wheel")
       ['station', ['s1On', 's1Z', 's1X', 's1Leg', 's1Drop', 's1AxZ', 's1Root', 's1Brake',
-                   's1Steer', 's1Sink', 's1Ul', 'towHook']],
+                   's1Steer', 's1Sink', 's1Ul', 'towHook', 'towLine']],
       ['fairing', ['s1Fair', 's1FairSkirt', 's1FairTail', 's1FairRake',
                    's1FairW', 's1FairNose', 's1FairH', 's1FairStyle', 's1FairKick', 's1LegFair', 's1LegFairTo']],
       ['blade', ['s1_beamAng', 's1_beamW', 's1_beamT', 's1_beamTaper',
@@ -1251,7 +1251,7 @@ const CAGE_PARTS = [
              fore: 's2Z', out: 's2X', up: 's2Drop', at: 'station 2' },
     groups: [
       ['station', ['s2On', 's2Z', 's2X', 's2Leg', 's2Drop', 's2AxZ', 's2Root', 's2Brake',
-                   's2Steer', 's2Sink', 's2Nose']],
+                   's2Steer', 's2Sink', 's2Nose', 's2LaunchWheel']],
       ['fairing', ['s2Fair', 's2FairSkirt', 's2FairTail', 's2FairRake',
                    's2FairW', 's2FairNose', 's2FairH', 's2FairStyle', 's2FairKick', 's2LegFair', 's2LegFairTo']],
       ['blade', ['s2_beamAng', 's2_beamW', 's2_beamT', 's2_beamTaper',

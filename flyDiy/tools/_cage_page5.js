@@ -699,8 +699,10 @@ window.CAGE_PAGE = {
         // THE CONSTRUCTION'S STRENGTH (GEN_CATEGORY, the user 15 Nov: "a category of rigidity the player should choose,
         // and not a slider ... clear options"): four words, the structure built and certified to it - normal (most light
         // aircraft), very light (an ultralight's own risk), strong (sailplanes), aerobatic; stronger is heavier
-        ['certCat',   'construction', 0, 3, 1, ['normal', 'very light', 'strong (sailplanes)', 'aerobatic'],
-         { absent: 0, note: 'how strong the structure is built: the loads it is made for and certified at (normal +3.8 g, very light +3.0, strong +5.3, aerobatic +6.0) - stronger is heavier' }],
+        // THE RATING (WS-524, the user 23 Dec: ONE list, the g and the class in each label, the old four at their indices)
+        ['certCat',   'rating', 0, 5, 1, ['normal (CS-23 / FAR 23) +3.8 g', 'microlight +3.0 g', 'sailplane (CS-22) +5.3 g', 'aerobatic (CS-23 / FAR 23) +6.0 g',
+                                          'utility (CS-23 / FAR 23) +4.4 g', 'transport (CS-25 / FAR 25) +2.5 to +3.8 g'],
+         { absent: 0, note: 'the load the structure is built and certified for (its limit g; every member holds 1.5 x that): the structure follows the rating and the materials - stronger is heavier. A sailplane also takes the 5 kN tow-hook floor (CS-22.581)' }],
         // THE LABEL IS THE SHAPE, NOT THE MECHANISM (NEW-AIRCRAFT §5.3):
         // a builder chooses what the top of the fuselage does behind the
         // cockpit — cabin roof running aft, or a turtledeck falling away.

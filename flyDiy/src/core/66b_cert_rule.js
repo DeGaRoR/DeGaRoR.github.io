@@ -42,7 +42,10 @@ const CERT_CONDITION = ['aging'];
 // MEASURED BLOCKS (ENGINE-COOLING, 12 Nov): a whole block the join measures off the drawing - the cowl's cooling openings
 // (spec.cooling, off the cowl rows the structure group already hashes). Dropped whole: a certificate signed before the
 // join measured them hashes the same (R3: a game update is not a change to the aeroplane)
-const CERT_MEASURED_BLOCKS = ['cooling'];
+// ...and THE SIZING (WS-524, USER 23 Dec: spec.sizing, 64_gen_build): the members the certificate grows to hold their
+// certified loads are computed off the design by the game (tools/size_cards.js), not chosen by the player - R3 again: a
+// card sized by a game update hashes as it did. (A design edited since is flown unsized: its own rows already changed)
+const CERT_MEASURED_BLOCKS = ['cooling', 'sizing'];
 // the cage's STATE and MINOR rows - views, the explode, who is aboard and whether the crew is shown, the lamps'
 // switches and dimmers, the lamps FITTED (li_*Fit: minor, a W&B update), the reflector glow, the fastener density
 // (BENCH_STATE_ROWS and PROCURE_STATE_ROWS, now one).
@@ -98,6 +101,9 @@ function certStrip(spec, o) {
   // (found red: GATE BENCH, "the load door still builds the body that was stamped" on the shipped Rufus)
   if (c.bracing && typeof c.bracing === 'object' && c.bracing.wireSection == null) delete c.bracing.wireSection;
   if (c.tail && typeof c.tail === 'object' && c.tail.brace == null) delete c.tail.brace;
+  // FIN-KEEL (21 Dec) the same way: the join writes tail.keel null where no keel tab is drawn - absent, as every card
+  // before it (found 25 Dec, Deform's keel re-cut: without it every keel-less card's key moved)
+  if (c.tail && typeof c.tail === 'object' && c.tail.keel == null) delete c.tail.keel;
   if (c.cage && typeof genStolCageOff === 'function') c.cage = genStolCageOff(c.cage);
   if (c.cage && typeof c.cage === 'object' && c.cage.dashV != null) {
     const cg = c.cage;

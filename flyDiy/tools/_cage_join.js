@@ -74,6 +74,7 @@ const CAGE_JOIN_ENGINES = {
   'RC 2212 outrunner': 'outrunner2212_9x47',
   'RC 6374 outrunner': 'outrunner6374_18x10',
   'e-PPG 12 kW': 'eppg_direct_130',
+  'Ruppert 10.5 kW': 'ruppert_e105',
   'FES sustainer': 'fes_folding_100',
   'EMRAX 228': 'emrax228_3blade',
   // TWO MORE ORPHANS (2026-09-05, found by GATE ENGID's new row): the two
@@ -335,6 +336,10 @@ function cageJoinSpec(P, M, T) {
       // chord closes from the leading edge only by this share (1: the trailing edge runs straight to the tip) - absent = none
       ...(+P.wgTipTE > 0 ? { tipTE: Math.min(1, +P.wgTipTE) } : {}),
       ...(+P.wgTipSkid ? { tipSkid: +P.wgTipSkidH > 0 ? +P.wgTipSkidH : 0.10 } : {}),
+      // GLIDERS (WS-524): the root spar caps' section over the class rule (GEN_RULES.sparCap) - absent at 1
+      ...(+P.wgSparCap > 1 ? { sparCap: +P.wgSparCap } : {}),
+      // GLIDERS (WS-558): a laminar section (GEN_RULES.laminar) - absent at 0
+      ...(+P.wgLaminar === 1 ? { laminar: 1 } : {}),
       // QOL 6 / WS-082: the profile end plate (the wing layer's tipPlateOf: absent = the flat plate)
       ...((typeof window !== 'undefined' && window.CAGE_TIP_PLATE_OF) ? window.CAGE_TIP_PLATE_OF(P) : {}),
       // AIRBRAKES (GEN_RULES.airbrake): the boxes' span and the plate's height - absent when off
@@ -580,8 +585,12 @@ function cageJoinSpec(P, M, T) {
     if (M.mono) spec.gear.mono = true;             // MONOWHEEL: one main on the centreline (no track)
     if (M.mono && +P.s1Ul) spec.gear.ul = true;   // WEIGHT STUDY L6: the ultralight monowheel (GEN_RULES.ulGear)
     if (Math.round(+P.towHook || 0) > 0) spec.gear.towHook = ['nose', 'cg'][Math.min(2, Math.round(+P.towHook)) - 1];   // THE TOW HOOK (GEN_RULES.towHook)
+    if (spec.gear.towHook && +P.towLine > 0) spec.gear.towLineDaN = Math.round(+P.towLine);
+  // GLIDERS (WS-524): the launch wheel under a nose skid (s2Steer 4) - the key only when fitted
+  if (+P.s2LaunchWheel && Math.round(+P.s2Steer || 0) === 4) spec.gear.launchWheel = true; else delete spec.gear.launchWheel;   // GLIDERS: the glider's own line force (GEN_RULES.towLine)
     // THE CATEGORY (GEN_CATEGORY): the key only off 'normal'
-    { const ck = ['normal', 'light', 'sailplane', 'aerobatic'][Math.max(0, Math.min(3, Math.round(+P.certCat || 0)))];
+    { const CK = ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];   // (60_gen_spec GEN_CATEGORY_KEYS)
+      const ck = CK[Math.max(0, Math.min(CK.length - 1, Math.round(+P.certCat || 0)))];
       if (ck !== 'normal') spec.category = ck; else delete spec.category; }
     // MONOWHEEL: the mains sunk into the body (their share; the drag counts what stands out)
     if (+P.s1Sink > 0 && +P.s1On) spec.gear.sink = Math.min(0.7, +P.s1Sink);
@@ -1086,6 +1095,7 @@ function cageJoinSpec(P, M, T) {
   if (typeof M.vSweep === 'number' && isFinite(M.vSweep)) tl.vSweep = M.vSweep;   // G2640: the measured rake
   if (typeof M.stabH === 'number' && isFinite(M.stabH)) tl.stabH = M.stabH;
   if (typeof M.vRootDrop === 'number' && isFinite(M.vRootDrop)) tl.vRootDrop = M.vRootDrop;   // G2640: the KEEL row
+  tl.keel = M.keel || null;   // FIN-KEEL: the keel tab where it is drawn (null: the merge takes a stale one off)
   // THE AREAS (TAIL CHANTIER 2 P1): the sheets' own, by assignment like the
   // rows above — resolveSpec's volume rule is `put` and stands down (G115).
   // Sh gross, Sv dorsal-free, Svt a V's panels; the dorsal measured apart.
@@ -1096,6 +1106,7 @@ function cageJoinSpec(P, M, T) {
   // PHYSICS-AUDIT step 2 (2026-11-21): the tailplane's bracing, stated in both states (null at "by its skin": the merge
   // takes it off, the normaliser deletes it)
   if (P.stBrace != null) tl.brace = [null, 'wires', 'none'][Math.round(+P.stBrace)] || null;
+  if (+P.stTieK > 1) tl.tieK = +Math.min(10, +P.stTieK).toFixed(2); else delete tl.tieK;   // WS-557: the stab tip ties' stiffness
   // STABILATOR (1 Dec): the all-moving tailplane and its travel, stated in both states (null when off: the merge takes
   // a stale one off, the normaliser deletes it - 60_gen_spec GEN_STABILATOR)
   const allMove = !!Math.round(+P.stAllMove || 0);
@@ -1433,7 +1444,7 @@ function cagePartMatch(name, ud, twin) {
       name.lastIndexOf('edGauge_', 0) === 0 ||           // the panel arc
       name.lastIndexOf('edMech', 0) === 0 ||             // RETRACT GM3: a retracting gear's brace links and actuator
       name.lastIndexOf('edLv', 0) === 0 ||               // WILGA-GEAR: the trailing-link leg's arm and strut halves
-      name === 'edCastorT' ||
+      name === 'edCastorT' || name === 'edLaunchWheel' ||   // (GLIDERS: the launch wheel's dolly)
       name === 'edCastorTc' || name === 'edCastorTu' || name === 'edCastorTl')   // PC6-OLEO: the tailwheel's mechanism
     return { src: name, ctl: true };
   // G179.2: the struts and the engine units (the prop and spinner under a
@@ -2417,6 +2428,20 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
                   M.vSweep = Math.atan(rake) * 180 / Math.PI;
                 }
               }
+              // FIN-KEEL (21 Dec, the user: "apply the tail fix straight away, confirm OK on jodel, cub cessna"): THE
+              // KEEL TAB FLIES WHERE IT IS DRAWN. Sv counts it (areaTail, ruling (l)) but the frame spread all of Sv
+              // over the proper fin's truss, ABOVE the post, where the tab hangs UNDER it (aft of the post, down the
+              // tail's depth). The layer measures the tab (finMeasure keel: centroid and extent, x FS = the cage's
+              // own frame); here it is said in the fin's terms: S its area, dy its quarter-chord point under the
+              // post's top, dx that point aft of the truss root's mid-chord (vX), c its chord. Sv stays as it is
+              // (Vv, the design checks, the masses do not move); the frame flies Sv - S on the truss and S here
+              if (finM && finM.keel && finM.areaKeel > 0 && M.vX > 0 && !TBj) {
+                const K = finM.keel, cK = Math.max(0, K.z1 - K.z0);
+                const xK = zFw - (K.z1 - 0.25 * cK), yK = K.yc - yD;
+                M.keel = { S: Math.round(finM.areaKeel * 1e5) / 1e5,
+                           dy: Math.round(Math.max(0, Math.min(M.tailTop - M.tailBot, M.tailTop - yK)) * 1e4) / 1e4,
+                           dx: Math.round((xK - M.vX) * 1e4) / 1e4, c: Math.round(cK * 1e4) / 1e4 };
+              }
             }
             if (typeof M.stabY === 'number' && finTop > tailYm + 0.1)
               M.stabH = Math.max(-0.5, Math.min(1,             // G2640: below the cone's mid too
@@ -2712,8 +2737,14 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       const fr = genFrame(RS.spec);
       const cg0 = fr.cg0;
       const mains = fr.refs.mains.map(i => fr.nodes[i].p);
-      const mfx = (mains[0][0] + mains[1][0]) / 2,
-            mfy = (mains[0][1] + mains[1][1]) / 2;
+      // WS-535 (Deform 22 Dec): THE MEAN OF HOWEVER MANY MAINS THE FRAME HAS. A monowheel (60_gen_spec gear.mono: the
+      // LS4, the Archaeopteryx, every sailplane) has ONE (refs.mains = [i]); reading mains[1] threw here, `off` stayed
+      // [0, 0], and the drawn aeroplane sat ~0.5 m (the LS4) to ~2 m (the Archaeopteryx) from its lattice - app.js's
+      // wing binding box (cageCfg, built from design - (cg0 + off)) then cut through the drawn chord and the front half
+      // of the wing stayed rigid in flight (the user, 22 Dec: "only the half aft part of the wing deforms"). Two mains:
+      // the same sum, bit for bit
+      const mfx = mains.reduce((s, q) => s + q[0], 0) / mains.length,
+            mfy = mains.reduce((s, q) => s + q[1], 0) / mains.length;
       const G2 = window.CAGE_GEAR;
       const cm = G2.contacts.filter(c => c.st && !isSingle(c));
       // G396.2: ON FLOATS THE STEP KEEL IS THE MAINS. The frame's refs.mains
@@ -2904,6 +2935,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         for (const l of (su.links || []))
           PARTS.others.push({ src: l.name, kind: 'skiLink', stretch: true, ski: su.kind, pinC: l.pin, tipC: l.tip, axleC: l.tip, groups: {} });
       }
+      // GLIDERS (WS-524): the launch wheel's dolly - rigid with the airframe, hidden once the solver has left it (out.launchWheelOff)
+      if (GB.units && GB.units.launchWheel) PARTS.others.push({ src: 'edLaunchWheel', kind: 'launchWheel', groups: {} });
       if (GB.units && GB.units.castor)
         PARTS.others.push({ src: 'edCastorT', kind: 'castorT',
           topC: GB.units.castor.top, axC: GB.units.castor.ax,
@@ -3207,6 +3240,11 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         // would merge them irreversibly (the exact failure the paragraph
         // above records for the cage).
         const kud = m0.userData || {};
+        // WS-537 (Deform 22 Dec): THE PLANE A MESH HANGS ON may be the mesh's own (userData.aeroPlane), not only its
+        // material's: the Super Petrel's tip floats hang under the SECOND plane in the wing's own material, so their
+        // bucket took the first plane's binding box (its yMin 0.30 m under the upper spars) and none of their vertices
+        // bound - rigid in the body frame while the lower wing flexed away from them (the user, 22 Dec)
+        const aPl = kud.aeroPlane || (o.userData && o.userData.aeroPlane) || 0;
         const key = (spinKind ? 'p' + spinKind : '') + (sec ? 's' + sec + (sd ? '|' + sd : '')
           : 'c' + m0.color.getHexString() +
             (m0.transparent ? 'a' + Math.round(m0.opacity * 100) : '') +
@@ -3262,7 +3300,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
             (kud.aeroDetRot ? 'D' : '') +
             // G185: the second plane's materials are their own buckets — the
             // game binds each plane's skin to its own spar stations
-            (kud.aeroPlane ? 'P' + kud.aeroPlane : ''));
+            (aPl ? 'P' + aPl : ''));
         // AEROSKIN (G67) rides across as WHAT IT IS, not as what it looked
         // like: the finish key and the shader branch, so the game rebuilds
         // the same material from the same factory rather than approximating
@@ -3291,7 +3329,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
           ...(ud.aeroGrm ? { grm: ud.aeroGrm } : {}),
           // G185: which plane a wing material dresses (2 = the second) — the
           // game binds that group to the second plane's spar stations
-          ...(ud.aeroPlane ? { plane: ud.aeroPlane } : {}),
+          ...(aPl ? { plane: aPl } : {}),
           // G108: the SURFACE CLASS (1 wing, 2 tail; absent means the body),
           // so the flown aeroplane can be told which markings are its wing's
           // and which are its fuselage's. Without it every flown surface came

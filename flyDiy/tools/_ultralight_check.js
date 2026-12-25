@@ -31,11 +31,11 @@
 //      its gear's members on the ultralight monowheel, and keeps them on the standard one.
 //   G. THE ULTRALIGHT MONOWHEEL RETRACTS (the user, 13 Nov, the LS4: "a new ultra light retractable mecanism ... part of
 //      the ultra-light wheel train selection, with a retractable option, that can be billed as ultra light too, no need
-//      for a user choice"): on a taildragger's monowheel, gearRetract writes a manual 3 s gear.retract (none on the
-//      standard monowheel), the kit billed at GEN_RULES.ulGear.retractKg, flown as a retract with its tail wheel fixed.
-//      WS-558 (23 Dec, a design change): ANY monowheel may retract - the standard (full-weight) one too, the same lever, and
-//      it stays built full weight (gear.ul not set). The LS4 had taken the 250 kg ultralight wheel only to get the
-//      retraction and broke it on every grass roll-out; so G's last clause now reads that the standard one DOES retract.
+//      for a user choice"): on a taildragger's monowheel, gearRetract writes a manual 3 s gear.retract, the kit billed at
+//      GEN_RULES.ulGear.retractKg, flown as a retract with its tail wheel fixed. WS-558 (GLIDERS, 24 Dec, A0's yes): ANY
+//      monowheel may retract, built light or not (60_gen_spec.js clampSpec, _cage_join.js, 61_gen_frame.js MONO_RK) - the
+//      LS4 took the 250 kg ultralight wheel only to get a retraction, certified for 250 / 542 kg. So the STANDARD
+//      monowheel writes the same sailplane's kit (manual, 3 s) and is billed the same retractKg; none without the key.
 'use strict';
 const path = require('path');
 const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
@@ -148,12 +148,19 @@ console.log('G. THE ULTRALIGHT MONOWHEEL RETRACTS');
 // fixed one, as a retracting gear wears none)
 { const G0 = { s1X: 0, s1Ul: 1, s1Fair: 0, s1LegFair: 0, s2Fair: 0 };
   const rt = born('cub', Object.assign({ gearRetract: 1 }, G0)), fx = born('cub', G0), st = born('cub', Object.assign({ gearRetract: 1 }, G0, { s1Ul: 0 }));
+  const sf = born('cub', Object.assign({}, G0, { s1Ul: 0 }));   // (the standard monowheel, fixed: WS-558's billing base)
   const d1 = C.buildGen(JSON.parse(JSON.stringify(rt))), d0 = C.buildGen(JSON.parse(JSON.stringify(fx)));
   const R = rt.gear.retract, gk = ledger(d1).gear - ledger(d0).gear;
-  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear)
-     && !!st.gear.retract && st.gear.retract.act === 'manual' && st.gear.retract.time === 3 && st.gear.ul !== true,
-     `G gearRetract on the ultralight monowheel writes gear.retract (${JSON.stringify(R && { time: R.time, act: R.act })}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: ${JSON.stringify(st.gear.retract && { time: st.gear.retract.time, act: st.gear.retract.act })}, ul ${st.gear.ul === true})`);
+  // (WS-558, 24 Dec: the standard monowheel retracts too - the same sailplane's kit, the lever, no choice)
+  const RS = st.gear.retract, gks = ledger(C.buildGen(JSON.parse(JSON.stringify(st)))).gear - ledger(C.buildGen(JSON.parse(JSON.stringify(sf)))).gear;
+  ok(!!R && R.act === 'manual' && R.time === 3 && rt.gear.ul === true && rt.gear.mono === true && rt.gear.type === 'taildragger' && !('retract' in fx.gear) &&
+     !!RS && RS.act === 'manual' && RS.time === 3 && st.gear.ul !== true && st.gear.mono === true && st.gear.type === 'taildragger' && !('retract' in sf.gear),
+     `G gearRetract writes gear.retract on the ultralight monowheel (${JSON.stringify(R && { time: R.time, act: R.act })}) and on the standard taildragger monowheel (${JSON.stringify(RS && { time: RS.time, act: RS.act })}): the lever, no choice (WS-558: any monowheel); none without it`);
   ok(Math.abs(gk - UG.retractKg) < 0.05, `G the kit billed ultralight: +${r2(gk)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg})`);
+  // (the standard monowheel's members are SIZED by the design weight - the ultralight's are built for its fixed 250 kg -
+  //  so the kit's 2 kg grows them a little: +2.15 kg on gliders-ul1, 24 Dec. The kit is there once: not dropped (+0.15
+  //  would be the growth alone), not billed twice (+4))
+  ok(gks > UG.retractKg - 0.05 && gks < 1.25 * UG.retractKg, `G the standard monowheel's kit billed the same (WS-558): +${r2(gks)} kg on the gear's row (GEN_RULES.ulGear.retractKg ${UG.retractKg}, the rest its members sized by the weight; ${r2(UG.retractKg - 0.05)}..${r2(1.25 * UG.retractKg)})`);
   const W = C.makeWorld(), sm = C.makeSim(d1, W);
   ok(d1.params.retract && d1.params.retract.fixedTw === true && sm.gear() !== null,
      `G it flies as a retract: params.retract with the tail wheel fixed (fixedTw ${d1.params.retract && d1.params.retract.fixedTw}), the sim's gear ${sm.gear() ? 'present' : 'missing'}`); }

@@ -4047,6 +4047,7 @@
     const skiRigs = [];                       // SKIS: each ski rigid on its axle node, pitched about it (sim.out.skiPitch)
     const skiLinks = [];                      // SKIS: the rigging runs, each a line from its airframe fitting to its ski's lug
     let castorRig = null;
+    let launchWheelObj = null;   // GLIDERS (WS-524): the launch wheel's dolly
     const pc6Rigs = [];                       // PC6-OLEO: the PC-6 tailwheel's collar, V arms (castorTc / Tu / Tl)
     let gearSwingRig = null;                  // RETRACT-1: the swing groups (null: a fixed build, nothing moves)
     let gearMechRig = null;                   // RETRACT GM3: the one kinematics (null: an older snapshot - the swing alone)
@@ -4734,6 +4735,7 @@
           pc6Rigs.push({ obj: pg, kind: pt.kind, pivot: pt.pivot, top: pt.top, axis: pt.axis, pinAxis: pt.pinAxis, tab: pt.tab,
                          idx: nodeOf.tw, rest0: nodeRest(nodeOf.tw) });
         }
+        else if (pt.kind === 'launchWheel') { grp.add(pg); launchWheelObj = pg; }   // (GLIDERS: rigid, shown till the solver leaves it)
         else if (pt.kind === 'castorT' && nodeOf.tw != null) {
           if (pg.position && pg.position.set)
             pg.position.set(pt.pivot[0], pt.pivot[1], pt.pivot[2]);
@@ -5243,6 +5245,7 @@
                         ctlMoves: ctlMoves.length ? ctlMoves : null,   // G240
                         picks: picks.length ? picks : null,            // G318
                         castorRig,
+                        launchWheelObj,                                // GLIDERS (WS-524)
                         pc6Rigs: pc6Rigs.length ? pc6Rigs : null,     // PC6-OLEO
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
@@ -6240,6 +6243,8 @@
     // YAWS about its own raked axis with the rudder linkage — ground
     // manoeuvring, everything but the spring (user's spec). If it steers
     // the wrong way, the sign on `link.dr` below is the one-char fix.
+    // GLIDERS (WS-524): THE LAUNCH WHEEL left on the strip - the dolly shows until the solver has dropped it
+    if (model.launchWheelObj) model.launchWheelObj.visible = !(sim && sim.out && sim.out.launchWheelOff != null);
     if (model.castorRig) {
       const c = model.castorRig;
       if (c.obj.position && c.obj.position.set && c.obj.quaternion) {
@@ -17344,12 +17349,95 @@
   }
   if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size, held: certHeld, holds: certHolds, heldMs: Math.round(certHeldMs),
     stamped: !!(sim && typeof sim.cert === 'function' && sim.cert()) });
+  // WS-585 (USER 23 Dec ~19:45-19:55): THE STRUCTURE FOLLOWS THE RATING AND THE MATERIALS. A design whose spec.sizing is not
+  // its own (none, or cut for another frame or rating: 64_gen_build parts.sizing) is sized on the bench's thread (bench_worker
+  // 'size', 66_gen_cert genSizeSteps: minutes, a case a turn) once it has SETTLED in the garage (SIZE_SETTLE_MS unchanged);
+  // the answer is written into the design (GARAGE_SPEC.update({ sizing }): the spec carries it, saved with the build) and
+  // the stand rebuilt. Kept per signature for the page's life (a rating toggled back lands at once). (23 Dec: the roll-out waited
+  // for it; SIZE-BG 25 Dec below: it never waits.) The bar
+  // is the garage's (Game): window.SIZE_STATE() and the 'flydiy:size' event { pending, progress, waiting, kg }.
+  // No worker (file://) or the phone garage: not sized, said on the console - the build flies as drawn.
+  // SIZE-BG (A0 25 Dec, the user's standing rules - smooth first, compute on demand, no sized / unsized state or button):
+  // THE ROLL-OUT NEVER WAITS. The aeroplane rolls out at once with the structure it has (its own map, or as drawn); the job
+  // runs only while the garage is IDLE (SIZE_SETTLE_MS with no edit: every edit moves the signature and restarts the clock,
+  // so a slider never starts one), any edit kills a running job, leaving the garage kills it (it never runs in a flight),
+  // and what it finds is written into the design and counts from the NEXT roll-out, one quiet line on the sheet. An undo
+  // lands at once (the page's cache by signature). An untouched shipped or listed plane never waits at all: its map comes
+  // from src/core/sizing_index.json (tools/size_cards.js --index: every sized card's map by its signature). The phone
+  // profile (rung 0, 'laptop') runs no job, as the phone garage: its designs fly as drawn unless the index has them
+  const SIZE_SETTLE_MS = 30000;
+  const sizeLow = () => { try { return !!(window.GFX && window.GFX.get && window.GFX.get().preset === 'laptop'); } catch (e) { return false; } };
+  function sizeKill() {
+    const J = SZS.job; SZS.seen = null;
+    if (J) { if (J.w) J.w.kill(); SZS.job = null; sizeEmit(); }
+  }
+  // the shipped maps by signature (fetched once, lazily; offline or missing: {} - the job does the work)
+  function sizeIndex() {
+    if (SZS.ix && !SZS.ix.then) return SZS.ix;
+    if (!SZS.ix) SZS.ix = fetch(((window.FLYDIY_ASSET_BASE) || '') + 'src/core/sizing_index.json').then(r => (r.ok ? r.json() : {}), () => ({}))
+      .then(j => { SZS.ix = (j && j.maps) || {}; }, () => { SZS.ix = {}; });
+    return null;
+  }
+  const SZS = { cache: new Map(), bad: new Set(), job: null, seen: null, seenT: 0, last: null, ix: null };
+  function sizeSigNow() {
+    if (GARAGE_ONLY || curKey !== 'gen' || !def || !def.spec || typeof genSizeSig !== 'function') return null;
+    const Z = def.parts && def.parts.sizing;
+    if (Z && Z.applied) return null;
+    if (SZS.sigOf !== def) { SZS.sigOf = def; SZS.sig = genSizeSig(def.beams, genSpec, def.spec.category); }   // (once a build: the tick is free in flight; genSpec = what built it, as the worker's)
+    return SZS.sig;
+  }
+  function sizeEmit() {
+    try { window.dispatchEvent(new CustomEvent('flydiy:size', { detail: window.SIZE_STATE() })); } catch (e) {}
+  }
+  function sizeLand(Z, sig) {
+    if (sizeSigNow() !== sig) return;                                  // the design moved on: kept for its return
+    try { if (window.GARAGE_SPEC && typeof window.GARAGE_SPEC.update === 'function') window.GARAGE_SPEC.update({ sizing: Z }); } catch (e) { console.warn('sizing:', e && e.message); }
+    SZS.last = { sig, kg: Z.kg, short: Z.short, rating: Z.rating };
+    sizeEmit();
+  }
+  function sizeTick() {
+    try {
+      let sig = sizeSigNow();
+      if (sig && SZS.bad.has(sig)) sig = null;                         // (a design the thread could not size: flies as drawn, said once)
+      if (SZS.job && SZS.job.sig !== sig) sizeKill();                  // SIZE-BG: an edit kills the running job at once
+      if (!sig) return;
+      const ix = sizeIndex(), hit = SZS.cache.get(sig) || (ix && ix[sig]);   // (the page's own answers, then the shipped maps)
+      if (hit) { SZS.cache.set(sig, hit); sizeLand(hit, sig); return; }
+      if (SZS.job && SZS.job.sig === sig) return;                     // on its way
+      if (!inGarage || sizeLow() || !ix) return;                       // (the index first: an untouched plane never starts a job)
+      if (SZS.seen !== sig) { SZS.seen = sig; SZS.seenT = perfNow(); return; }
+      if (perfNow() - SZS.seenT < SIZE_SETTLE_MS) return;             // SIZE-BG: only an idle garage
+      const BW = window.BENCH_WORKER;
+      if (!BW || typeof BW.start !== 'function') { if (!SZS.warned) { SZS.warned = true; console.warn('sizing: no bench thread here - the design flies as drawn'); } return; }
+      if (SZS.job && SZS.job.w) SZS.job.w.kill();
+      const job = SZS.job = { sig, w: null, t0: perfNow(), progress: null };
+      const w = BW.start(m => {
+        if (SZS.job !== job || !m || m.kind !== 'size') return;
+        if (m.error) { console.warn('sizing: the bench thread could not size it - it flies as drawn:', m.error); if (job.w) job.w.kill(); SZS.job = null; SZS.bad.add(sig); sizeEmit(); return; }
+        if (m.progress) { job.progress = m.progress; sizeEmit(); return; }
+        if (m.sizing) { if (job.w) job.w.kill(); SZS.job = null; SZS.cache.set(sig, m.sizing); sizeLand(m.sizing, sig); }
+      }, () => { if (SZS.job === job) { SZS.job = null; SZS.bad.add(sig); sizeEmit(); } }, { versioned: true });   // (the page's own core, as the sheet's)
+      if (w && w.post({ kind: 'size', spec: genSpec, seq: 1, key: sig })) job.w = w;
+      else { if (w) w.kill(); SZS.job = null; SZS.bad.add(sig); console.warn('sizing: no bench thread here - the design flies as drawn'); }
+      sizeEmit();
+    } catch (e) { console.warn('sizing:', e && e.message); }
+  }
+  if (typeof window !== 'undefined') {
+    // (pending: to be sized, not yet; failed: the thread could not size it - it flies as drawn, the bar says so)
+    window.SIZE_STATE = () => { const J = SZS.job, sg = sizeSigNow(), bad = !!sg && SZS.bad.has(sg); return { pending: !!sg && !bad, failed: bad, running: !!J, progress: J ? J.progress : null, waiting: false,
+      ms: J ? Math.round(perfNow() - J.t0) : 0, last: SZS.last, cached: SZS.cache.size,
+      // the rating's limit g on this build (the transport's by its design gross) and its label, for the bar (* Garage)
+      nz: def && def.spec && typeof genCatNz === 'function' ? genCatNz(def.spec, def.parts && def.parts.gauge && def.parts.gauge.W0) : null,
+      rating: def && def.spec ? (def.spec.category || 'normal') : null }; };
+    setInterval(() => { if (inGarage) sizeTick(); else if (SZS.job) sizeKill(); }, 1000);   // (the garage only: out of it, the job dies)
+  }
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
     if (GARAGE_ONLY) return;           // G2100: the phone garage has no world to roll out into
     if (STAND_EMPTY && inGarage) return;   // EMPTY-STAND: nothing on the stand to roll out (the card says what fills it)
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
+    sizeKill();   // SIZE-BG: the roll-out never waits (rollOut's head is read by gates)
     // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
     // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)
     { const GS = window.GARAGE_SPEC; if (sync && inGarage && GS && GS.settleFloats) GS.settleFloats(); }
@@ -26435,7 +26523,9 @@
         placeAtLineup(sim, alt, { x: x0, z: z0, hdg: alt.hdg + Math.PI }, world, def.refs);
         if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
         setManual(true, 'push');
-        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev }), lift: false, x0, z0 };
+        // (GLIDERS WS-524: the hands steer down the strip's centre line and take the attitude at 1.15 Vs - tow.js makeTowHands o.axis / o.vRot)
+        let pVs = 0; try { const sh = ap && ap.sheet; pVs = (sh && (sh.Vs || sh.Vs1 || sh.Vs0)) || 0; } catch (e) {}
+        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev, axis: { x: x0, z: z0, ux: -ux, uz: -uz }, vRot: pVs > 0 ? 1.15 * pVs : undefined }), lift: false, x0, z0 };
         console.info('flyDiy push: at the head of Skyline Altiport, pushed');
       }).catch(e => { START.pushBusy = false; START.mode = null; console.warn('flyDiy: the push could not start -', e && e.message); });
       return;

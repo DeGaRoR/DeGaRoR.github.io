@@ -264,6 +264,7 @@ const GEN_MATERIALS = {
     c:     { fus: 138,   wing: 450,   gear: 933 },
     refMass: 420,                       // tuned at the size this generator builds
     refGross: 600, coverGauged: true,   // a two-seat composite at that size; the laminate follows the load
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded: the smoothest body on the list
     price: 165,                         // moulds, cloth, vacuum, and the hours
     cd0: 0.0004, clmaxK: 1.05,          // moulded: the best surface on the list
@@ -354,6 +355,7 @@ const GEN_MATERIALS = {
     c:     { fus: 222,   wing: 725,   gear: 2128 },
     refMass: 420,
     refGross: 600, coverGauged: true,
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded, gelcoated: as smooth as the carbon
     price: 110,
     cd0: 0.0004, clmaxK: 1.05,
@@ -697,7 +699,9 @@ const GEN_SURF_MATERIALS = {
   //     W0)), so on a heavier aeroplane it breaks where its physics says. Measured (weight_proto/, the garage's destroy
   //     bench): the Archaeopteryx 6.3 g (certified), a Cub 3.7 g, a C172 2.7 g, a Caravan 1.6 g - the spar folding at
   //     its root. Without the certificate's part, a 31 kg wing on the C172 held 6 g: the exploit GATE LIGHTWING keeps shut.
-  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
+  // (WS-524: skinShear false - the D-tube's skin is its nose cell only, the rest is fabric: its ribs and drag diagonals
+  //  are the wing's own shear and drag path, billed whole. The Archaeopteryx is validated)
+  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { skinShear: false, name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
             lin: Object.assign({}, GEN_MATERIALS.carbon.lin, { wing: GEN_MATERIALS.carbon.lin.wing * 0.3 }),
             k: Object.assign({}, GEN_MATERIALS.carbon.k, { wing: GEN_MATERIALS.carbon.k.wing * 0.5 }),
             refGross: 190, buildKg: 250, noFloor: true, kFloorK: 0.7,
@@ -2101,14 +2105,32 @@ const GEN_OUTFIT = {
 //              builder's risk - +3.0, INFERRED; only the airliners' FAR 25 goes lower (+2.5), and they are not light
 //   sailplane  STRONG - the sailplanes (CS-22.337 utility, +5.3 at VA); a utility aeroplane's +4.4 sits under it
 //   aerobatic  CS-23 aerobatic, +6.0
+// THE RATING (WS-524, the user 23 Dec ~19:45-20:08: "a real G rating ... a list with clear names ... mapping the gs to the
+// aircraft classes", "That should replace the existing list", "map the FAR categories"): the same row, ONE list, the g in
+// each label, the old four at their indices (no saved build moves), two classes added. Read in the regulation text
+// (Deform 23 Dec): 14 CFR 23.337(a) (pre-2017 Part 23): normal n >= 2.1 + 24,000/(W+10,000) "except that n need not be
+// more than 3.8" (the CAP, reached at W <= 4,118 lb: the label's 3.8, flat here as every card flew), utility 4.4,
+// acrobatic 6.0; (b) the negative 0.4 x (0.5 x acrobatic; ours stays GEN_CERT.neg 0.4 for all but the transport, as it
+// flew). 14 CFR 25.337(b): the same formula, "may not be less than 2.5 and need not be greater than 3.8" (the transport's
+// law, on its design gross), (c) the negative -1.0 up to VC. CS-22.337: utility n1 +5.3 (the sailplane; CS-22 A +7.0).
+//   utility    CS-23 / FAR 23 utility +4.4 (the bush and STOL work)
+//   transport  CS-25 / FAR 25 +2.5 to +3.8 by its weight (law 'far25'), its negative -1.0 g (negG)
+// (the microlight's +3.0 is the game's own, above; "unlimited aerobatic" waits for its source)
 const GEN_CATEGORY = {
-  normal:    { nz: 3.8, name: 'normal' },
-  light:     { nz: 3.0, name: 'very light' },
-  sailplane: { nz: 5.3, name: 'strong (sailplanes)' },
-  aerobatic: { nz: 6.0, name: 'aerobatic' },
+  normal:    { nz: 3.8, name: 'normal (CS-23 / FAR 23) +3.8 g' },
+  light:     { nz: 3.0, name: 'microlight +3.0 g' },
+  sailplane: { nz: 5.3, name: 'sailplane (CS-22) +5.3 g' },
+  aerobatic: { nz: 6.0, name: 'aerobatic (CS-23 / FAR 23) +6.0 g' },
+  utility:   { nz: 4.4, name: 'utility (CS-23 / FAR 23) +4.4 g' },
+  transport: { nz: 2.5, law: 'far25', negG: 1.0, name: 'transport (CS-25 / FAR 25) +2.5 to +3.8 g' },
 };
-const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic'];   // the cage's certCat row, in its order
-function genCatNz(S) { return (GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal).nz; }
+const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];   // the cage's certCat row, in its order
+// the rating's limit g; Wkg (the design gross, kg) for a class whose law reads it (the transport's FAR 25.337(b))
+function genCatNz(S, Wkg) {
+  const C = GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal;
+  if (C.law === 'far25' && Wkg > 0) { const lb = Wkg / 0.45359237; return Math.max(2.5, Math.min(3.8, 2.1 + 24000 / (lb + 10000))); }
+  return C.nz;
+}
 // THE DRAG BUILD-UP'S CONSTANTS (PERF STUDY chantier 2, 2026-09-15; read by
 // 62_gen_aero genFusCdA). Every number is a flat-plate drag AREA in m2 or
 // a factor, with where it comes from. The skin's own coefficient per m2 of
@@ -3360,6 +3382,9 @@ const GEN_PROP_PITCH = {
   standard: { name: 'Standard',        fm: 0.477, pd: 0.70 },
   cruise:   { name: 'Coarse (cruise)', fm: 0.420, pd: 0.85 },
   seaplane: { name: 'Seaplane (float prop)', fm: 0.630, pd: 0.524 },
+  // GLIDERS (WS-524, 23 Dec): THE MAKER'S CURVE - standard's synthesis as the placeholder, then 64_gen_build flies the
+  // engine row's quoted point (prop.maker; GEN_RULES.propMaker); on a row with none it stays standard's
+  maker:    { name: "The maker's curve", fm: 0.477, pd: 0.70 },
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).
@@ -3918,9 +3943,9 @@ function genFilletLeft(S, w) {
   if (!(r > 0) || (w && w.position === 'parasol')) return 1;
   return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
 }
-const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
-                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
-                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
+const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, stTieK: 1, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
+                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1, wgLaminar: 0,
+                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, s2LaunchWheel: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,
                                fltKitPrevDrop: 0 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
@@ -4409,6 +4434,16 @@ const GEN_RULES = {
   // thickness the first cut's fin swayed its whole height under its side
   // load. A modelling depth, said as one.
   tailBoxDepth: 0.13,
+  // WS-536 THE TAIL'S FRAME (the user 23 Dec ~20:05: "many tails were badly designed ... fix at the source"; the sizing
+  // table's at-cap rows are all tail fittings): a real fin's spars run into the fuselage and bolt to a FRAME, its root
+  // couple reacted across the fuselage's own width and height; the lattice's fin root (a diamond +-tailBoxDepth/2 of the
+  // chord wide) tied to the post's two centreline nodes and the last ring's TOP pair carried it across the fin's own
+  // thickness. 1: each fin root node also ties to the last ring's BOTTOM pair, each stab root node to the other side's
+  // pair too (both sides of the frame, top and bottom). 0 = every tail as before, to the bit (MEASURING, Deform 23 Dec)
+  tailRootFrame: 0,
+  // ...a tie shorter than this (m) is not made (MEASURING, Deform 23 Dec: the LS4's fin sits ON the ring - its ties 0.12-0.17 m
+  // of stiff glass - and its elevator cases stop converging; 0 = every tie)
+  tailRootFrameMinL: 0,
   sparRear:    0.65,   // rear spar. A two-spar wing is 15/65 because that is
                        // where the spars go — NOT, as it was, wherever the
                        // cabin frames happen to be. That coupling is exactly
@@ -4587,6 +4622,37 @@ const GEN_RULES = {
   // recalled: ~0.4 / ~0.6 kg with the ring and the cable). 61_gen_frame builds the hook's node on the hard structure and
   // names it refs.towHook - what TOW-LAUNCH's line (src/vehicle/tow.js makeTowLine, `o.hook`) pulls on
   towHook: { nose: { kg: 0.4, price: 450 }, cg: { kg: 0.6, ahead: 0.25, price: 650 } },
+  // GLIDERS (WS-524, A0 for the user 22 Dec: "a glider broken by our own over-strong pull is our bug"): THE GLIDER'S OWN LINE
+  // FORCE (gear.towLineDaN, the gear page's towLine row, daN; absent = the launch's own default): the pull the car's driver
+  // and the winch hold (src/vehicle/tow.js towPlan, winch.js), and the WEAK LINK chosen for it - weakK x the figure (the
+  // pull plus the snatch of a take-up; ours, not a rule read anywhere). The Archaeopteryx's maker: 80 daN, the ideal
+  // line force of its car tow and winch (tools/ref_match/refs/archaeopteryx_bp.json sources)
+  // weakDefault (GLIDERS WS-524 with * Deform, 23 Dec): the weak link of a launch with NO card line force - the car tow's
+  // and the aerotow's 6 kN, the winch's 1.6 x the glider's weight; the sim (tow.js, winch.js) and the certificate's hook
+  // cases (66_gen_cert) read this one rule
+  // THE MAKER'S CURVE (GLIDERS WS-524, A0 23 Dec): the pitch row's 'maker' value flies the engine row's one quoted point
+  // (prop.maker { V m/s, T N }) instead of the synthesis - the curve T = Tstatic - kV2 V^2 through it, Tstatic the
+  // generator's law (Tstatic x V0 = propV0K x P) through the point, BOUNDED by momentum theory on the DRAWN disc at a figure
+  // of merit fmMax (A0: never a static the disc cannot make). Absent: the synthesis, as before
+  // etaMax: the curve's thrust power never past etaMax x the shaft's (A0 23 Dec: a small folding propeller's ~80 %; the
+  // quadratic through the point with the bounded static peaked at 87 %)
+  propMaker: { fmMax: 0.75, etaMax: 0.80 },
+  towLine: { minDaN: 20, maxDaN: 1000, weakK: 2, weakDefault: { tow: 6000, winchW: 1.6 } },
+  // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
+  // the strength) and the mass (the laminate added is billed) of the first plane's wing members; k stays the class's (the
+  // load share does not move). Two shares (Deform's bench on the LS4's own caps, deform-w4-ls4e): the SPANWISE members
+  // (|dz| >= spanwise x L) x flat to eta 'flat' (the root bending held by the chords to a quarter span: 303 at the root
+  // and 174 at eta 0.2 bind alike), then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX (its chordwise bonds and webs,
+  // eta < boxEta) 1 + boxK (x - 1) (207 / 116, WF-WR: x 1.3 at x 2.65). eta = the member's middle over the semispan.
+  // Absent = every build bit for bit
+  sparCap: { max: 4, spanwise: 0.7, flat: 0.25, boxEta: 0.1, boxK: 0.3 / 1.65 },
+  // GLIDERS (WS-558, A0 23 Dec): A LAMINAR SECTION - wings[].laminar (1) prices the section's profile drag as a sailplane's
+  // laminar aerofoil (Wortmann FX 61-163 / FX 67-K-150 / FX 67-K-170, HQ-17 class at Re 1-2 M: cd ~0.0050-0.0060 in the
+  // bucket, Althaus & Wortmann's Stuttgarter Profilkatalog I; Thomas, Fundamentals of Sailplane Design ch. 4) instead of
+  // the turbulent NACA 4-digit law (62_gen_aero genPolar: 0.0055 + 0.018 t): Cd0 = base + kt x t + the finish's own, and
+  // outside its low-drag bucket (the section lift lo..hi) the drag climbs back as k x (the lift past the edge)^2 (30_solver
+  // polar: at 0.3 past it the turbulent section's figure again). ABSENT (0) = every build bit for bit
+  laminar: { base: 0.0030, kt: 0.014, lo: 0.20, hi: 1.20, k: 0.030 },
   // WATER TANKS (the user, 15 Nov: "remove the ballast option and replace with the tanks ... We need to be able to put
   // tanks, and fill them with water ... they will have a release mechanism, and a particle animation when it releases
   // (water shower). There will be a release point, by default a simple downwards opening"): spec.water.vessels, the
@@ -4783,7 +4849,17 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
 //      step 7  (2026-12-22, AEROSTEP) the air's forces every 3rd substep (30_solver substep), held between: every build's
 //              flight moves a little (the structure still steps at its own bound) - a certificate of 10 is not this solver's
-const PHYSICS_V = 11;
+//  12  2026-12-25, THE PHYSICS RELEASE (A0's yes, 25 Dec): WS-516 the nose leg damped on the mass it carries (30_solver: every
+//      tricycle's roll and its certificate's drop cases); the certificate's new cases and solver (GEN_CERT_V 9: the line search
+//      and continuation, the tail gust cases 23.425 / 23.443, the tow-hook cases, the held tails); WS-524 the composite wing's
+//      shear billed as its skin (the carbon / glass builds' mass); WS-524 / WS-585 the sizing (spec.sizing, GEN_SIZE_V 3 names
+//      this number); WS-448 the fin's keel tab flown where it is drawn (Planes, lands on this bump). Every certificate key moves
+//      (GEN_CERT_V did already); a stored plaque is HELD and said 'measured under an older version' (bench f3 has no version),
+//      a factory certificate stays (procureP1Matches reads every past version); the story's Rufus is re-stamped once, at the end
+// THE RULE (A0 25 Dec): ANY CHANGE TO THE SOLVER OR THE CONTACTS (30_solver, the ground / water / gear contact, the
+// integrator) THAT MOVES A FLIGHT OR A CERTIFICATE BUMPS THIS NUMBER, in its own named commit with the list of what it
+// touches: the certificate store and the sizing stamp (66_gen_cert genCertKey / genSizeSig) can see no other sign of it
+const PHYSICS_V = 12;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
@@ -5756,7 +5832,7 @@ function genSpecMerge(base, over) {
       out[k] = (k === 'wings' && Array.isArray(base && base[k]))
         ? over[k].map((w, i) => genSpecMerge(base[k][i], w))
         : over[k];
-    } else if (k === 'finish' || k === 'cage') {
+    } else if (k === 'finish' || k === 'cage' || k === 'sizing') {   // (WS-585: a sizing is one cut, its map whole - a merged map would keep members of another cut)
       // THE FINISH AND THE CAGE REPLACE AS A WHOLE (G105; the cage joined it
       // 2026-09-03), like the arrays above and for the same reason: each is
       // one measurement of one thing, and each is written as DEVIATIONS — so
@@ -5790,7 +5866,7 @@ function genSpecMerge(base, over) {
 // THE CHINOOK STOL (the user, 19 Dec: "the tail wheel ... keeps breaking ... the physics build the wrong structure I think"): its tail went
 // from the oleo strut back to the leaf spring, and the merge kept the strut: a rigid steel leg, every spring row unheard. The rest of the
 // rows the join writes only when chosen (tools/_cage_join.js: each `else delete spec.gear.X`) had the same hole
-const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook'];
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook', 'towLineDaN', 'launchWheel'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -6038,6 +6114,10 @@ function clampWing(w, S, k) {
     const h = +w.tipSkid;
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
   }
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's only, x over the class rule; absent or 1 = none
+  // GLIDERS (WS-558): A LAMINAR SECTION (GEN_RULES.laminar) - 1 or absent
+  if ('laminar' in w) { if (+w.laminar === 1) w.laminar = 1; else delete w.laminar; }
+  if ('sparCap' in w) { const x = +w.sparCap; if (k === 0 && Number.isFinite(x) && x > 1) w.sparCap = Math.round(genClamp(x, 1, GEN_RULES.sparCap.max) * 100) / 100; else delete w.sparCap; }
   // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
   // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was
   if ('tipPlate' in w) {
@@ -6206,7 +6286,7 @@ const GEN_FIELDS = {
   'cabin.h':       { def: null, clamp: [0.75, 3.60], clampAuto: [0.75, 1.45], clampBig: [0.75, 3.60], seatFloor: 'h', rule: 'derive', auto: 'cab.h' },
   'cabin.len':     { def: null, clamp: [0.60, 14.0], clampAuto: [0.60, 2.60], clampBig: [0.60, 14.0], seatFloor: 'len', rule: 'derive', auto: 'cab.len' },   // (CABIN-1)
   'cabin.canopy.reach':   { def: null, clamp: [0, 1], rule: 'derive', auto: 'cabin.canopy.reach' },
-  'cabin.canopy.x1':      { def: null, clamp: [0, 9], rule: 'derive', auto: 'cabin.canopy.x1' },
+  'cabin.canopy.x1':      { def: null, clamp: [0, 14], rule: 'derive', auto: 'cabin.canopy.x1' },   // (9 -> 14, Deform 25 Dec: the DC-3 DERIVES 9.974 - the derive is not clamped - so its resolved spec built again was cut to 9, another canopy, GATE SIZECORE F; no card writes one past 8)
   'cabin.canopy.wsAngle': { def: null, clamp: [22, 80], rule: 'derive', auto: 'cabin.canopy.wsAngle' },
   'fuselage.cowlDeck':    { def: null, clamp: [0.50, 1.00], rule: 'derive', auto: 'fuse.cowlDeck' },
   'wings[].xLE':          { def: null, clamp: GEN_WING_ENVELOPE.xLE, clampBig: GEN_WING_ENVELOPE.big.xLE, rule: 'derive', auto: 'wing.xLE' },
@@ -6741,6 +6821,8 @@ function clampSpec(spec) {
   // else, null included, is deleted: absent is the default
   if (S.bracing.wireSection !== 'streamline') delete S.bracing.wireSection;
   if (S.tail && S.tail.brace !== 'wires' && S.tail.brace !== 'none') delete S.tail.brace;
+  // WS-557: the stab's tip ties' stiffness (x1..10), absent at 1 (61_gen_frame TIEK)
+  if (S.tail && +S.tail.tieK > 1) S.tail.tieK = genClamp(+S.tail.tieK, 1, 10); else if (S.tail) delete S.tail.tieK;
   // STABILATOR (1 Dec): tail.ctl 'stabilator' and its travel (degrees, GEN_STABILATOR's ranges); anything else, null
   // included, is deleted with its travel: absent is the elevator every build before had
   if (S.tail && S.tail.ctl === 'stabilator') {
@@ -6914,6 +6996,14 @@ function clampSpec(spec) {
   S.tail.stabH = genClamp(S.tail.stabH == null ? 0 : S.tail.stabH, -0.5, 1);
   S.tail.vSweep = genFieldClamp('tail.vSweep', S.tail.vSweep);
   S.tail.vRootDrop = genClamp(S.tail.vRootDrop == null ? 0 : S.tail.vRootDrop, 0, 1.0);   // G2640
+  // FIN-KEEL (21 Dec): the keel tab's area flown where it is drawn, under the post (the join's tail.keel: S m2 of Sv,
+  // dy m its quarter chord under the post's top, dx m aft of the fin root's mid-chord, c m its chord). Absent or not a
+  // number: deleted - the whole of Sv flies on the fin's truss, as every build before it
+  { const K = S.tail.keel;
+    if (K && typeof K === 'object' && [K.S, K.dy, K.dx, K.c].every(v => v != null && isFinite(+v)) && +K.S > 0 && S.tail.Sv > 0)
+      S.tail.keel = { S: genClamp(+K.S, 0, 0.5 * S.tail.Sv), dy: genClamp(+K.dy, 0, 2), dx: genClamp(+K.dx, -2, 3),
+                      c: genClamp(+K.c, 0.02, 3) };
+    else delete S.tail.keel; }
   const dr = S.tail.dorsal || (S.tail.dorsal = {});
   dr.height = genClamp(dr.height == null ? 0.16 : dr.height, 0, 0.90);
   dr.width  = genClamp(dr.width  == null ? 0.55 : dr.width,  0.15, 1.60);
@@ -6988,8 +7078,15 @@ function clampSpec(spec) {
   //  built from its cage without the join - a design bake - reads the cage's row, as the frame reads whProfile)
   if (S.gear.towHook == null && S.cage && Math.round(+S.cage.towHook || 0) > 0) S.gear.towHook = ['nose', 'cg'][Math.min(2, Math.round(+S.cage.towHook)) - 1];
   if (!((S.gear.towHook === 'nose' || S.gear.towHook === 'cg') && (S.gear.type === 'taildragger' || S.gear.type === 'tricycle'))) delete S.gear.towHook;
+  // (GLIDERS WS-524: the glider's own line force, daN - only with a hook, the key only when set)
+  if (S.gear.towLineDaN == null && S.cage && +S.cage.towLine > 0) S.gear.towLineDaN = +S.cage.towLine;   // (a spec without the join reads the cage's row, as the hook does)
+  if (S.gear.towHook && +S.gear.towLineDaN > 0) S.gear.towLineDaN = Math.max(GEN_RULES.towLine.minDaN, Math.min(GEN_RULES.towLine.maxDaN, Math.round(+S.gear.towLineDaN)));
+  else delete S.gear.towLineDaN;
+  // (GLIDERS WS-524: the launch wheel - only under a tricycle's nose skid, the key only when fitted; a design bake reads the cage's row)
+  if (S.gear.launchWheel == null && S.cage && +S.cage.s2LaunchWheel) S.gear.launchWheel = true;
+  if (!(S.gear.launchWheel === true && S.gear.type === 'tricycle' && S.gear.twMode === 'skid')) delete S.gear.launchWheel;
   // (THE CATEGORY, GEN_CATEGORY: the key only off 'normal'; a design bake reads the cage's certCat row, as the tow hook)
-  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(3, Math.round(+S.cage.certCat))];
+  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(GEN_CATEGORY_KEYS.length - 1, Math.round(+S.cage.certCat))];
   if (!GEN_CATEGORY[S.category] || S.category === 'normal') delete S.category;
   // MONOWHEEL: THE SUNK MAINS - the share of the wheel's diameter inside the body (the cage's s1Sink, the join's); the
   // drag counts the rest, no leg in the stream. Absent at 0
@@ -7375,7 +7472,7 @@ function clampSpec(spec) {
   // 'auto' is a legal pitch and is NOT a class: it means "choose one for me",
   // and buildGen does the choosing once the wing has been measured. See
   // genPropSynth / genPropAuto below.
-  if (S.prop.pitch !== 'auto' && !GEN_PROP_PITCH[S.prop.pitch])
+  if (S.prop.pitch !== 'auto' && S.prop.pitch !== 'maker' && !GEN_PROP_PITCH[S.prop.pitch])
     S.prop.pitch = 'standard';
   // GOVERNED (the user, 21 Dec: "variable pitch under the propeller items"): a constant-speed propeller is the PROPELLER's
   // choice - true / false on the propeller row; ABSENT = what the engine says (its registry row's or its own `cs`), so every

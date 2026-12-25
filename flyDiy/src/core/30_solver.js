@@ -2833,6 +2833,10 @@ function makeSim(def, world) {
   // (GOVERNED, 21 Dec: the propeller's own choice over the engine's cs - genPropGov; a def without it reads as before)
   const govK = pr => typeof genPropGov === 'function' ? genPropGov(EN, pr) : !!(EN && EN.cs);
   const PR_V1 = (PR && PR.V1 > 0 && !govK(PR)) ? PR.V1 : 0;
+  // THE THRUST POWER'S CAP (GLIDERS WS-524, A0 23 Dec; 64_gen_build's maker curve): T x V never past Pcap (W, x the air's
+  // power ratio) - the quoted point holds, the quadratic's peak is held to a real small propeller's; absent: no cap
+  const PR_PC = (PR && PR.Pcap > 0 && !govK(PR)) ? PR.Pcap : 0;
+  const capT = (T, V, pk) => PR_PC > 0 ? Math.min(T, PR_PC * pk / Math.max(1, V)) : T;
   // A GOVERNED PROPELLER FLIES THE ACTUATOR DISC (PHYSICS-AUDIT step 6, 2026-11-22; 60_gen_spec genPropGovern): the
   // thrust at full throttle is the disc's at the blade's efficiency, capped standing (params.prop.cs { T0, etaB }) - in
   // this air: the power by the engine's own lapse, the cap by the static scaling (kT). No cs record: the quadratic.
@@ -3181,6 +3185,7 @@ function makeSim(def, world) {
 
   function reset(drop = 0) {
     PFO.netF = 0; PFO.mErr = 0;
+    LW.on = !!(P_.launchWheel && TWM === 4); LW.air = 0; out.launchWheelOff = null;   // (GLIDERS: the launch wheel fitted again)
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
     if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
@@ -3372,7 +3377,9 @@ function makeSim(def, world) {
     // flow then needs no sine at all, where it took three a strip a substep)
     const Ca = (P.Cl0 + dCl0 + a3 * al) * (1 - s);
     const Cl = s > 0 || Ca === 0 ? Ca + 1.1 * CORE_MATH.sin(2 * al) * s : Ca;
-    const CdAtt = P.Cd0 + dCd0 + sig * Cl * Cl / P.eAR;
+    let CdAtt = P.Cd0 + dCd0 + sig * Cl * Cl / P.eAR;
+    // GLIDERS (WS-558): a laminar section's low-drag bucket (62_gen_aero genPolar lamLo..lamHi; absent on every other polar)
+    if (P.lamHi) { const dB = Cl > P.lamHi ? Cl - P.lamHi : Cl < P.lamLo ? P.lamLo - Cl : 0; if (dB > 0) CdAtt += P.lamK * dB * dB; }
     let Cd = CdAtt * (1 - s);
     if (s > 0 || Cd === 0) { const sa = CORE_MATH.sin(al); Cd += (P.Cd0 + dCd0 + 1.9 * sa * sa) * s; }
     return [Cl, Cd];
@@ -3715,7 +3722,7 @@ function makeSim(def, world) {
       // many engines make it. `params.nEngines` says that, and every def
       // states it. The registry's Tstatic/kV2 are PER PROPELLER.
       const nE = def.params.nEngines || 1;
-      const Tcap = PR_CS !== null ? csThrust(Vfwd, rho, PS.kT, PS.power) : Math.max(0, PR.Tstatic * PS.kT - PR.kV2 * PS.kV * Vfwd * Vfwd);
+      const Tcap = PR_CS !== null ? csThrust(Vfwd, rho, PS.kT, PS.power) : capT(Math.max(0, PR.Tstatic * PS.kT - PR.kV2 * PS.kV * Vfwd * Vfwd), Vfwd, PS.power);
       const TLIM = THR_LIM = PR_V1 > 0 ? thrLimit(Vfwd, sig, PS.power, 1) : 1;   // (PHYSICS-AUDIT step 3: the redline)
       // G194: PER ENGINE. Each engine's thrust is the pilot's throttle times
       // its own lever (ctl.eng, null = every lever full and on), and each
@@ -4194,6 +4201,11 @@ function makeSim(def, world) {
   const TW_ARC = TW_SCOTT.arc;
   // (MONOWHEEL: a NOSE skid flies the skid's law too - twMode 4 on a nose unit; a nose wheel stays the rudder's, 0)
   const TWM = (TW1 >= 0 && (P_.twSteer > 0 || P_.twMode === 4)) ? (P_.twMode || 1) : 0;
+  // GLIDERS (WS-524): THE LAUNCH WHEEL (gear.launchWheel, P_.launchWheel) - a quick-release auxiliary wheel under a NOSE
+  // SKID (the Archaeopteryx's maker: it takes off on its own 'on a hard surface and - by using a quick release auxiliary
+  // wheel - on grass'): while fitted the nose unit ROLLS on the wheel's law; once the aeroplane has been off the ground
+  // LW_AIR s the wheel is gone (left on the strip) and the skid's law is back. Absent: LW.on false, the bytes it was
+  const LW = { on: false, air: 0 }, LW_AIR = 1.0;
   // ROUGH GROUND (SNOW-MUD, 15 Nov - the user: "does a large tundra wheel help on a bumpy road with stones?"): THE TYRE'S
   // ENVELOPE. The ground was read at one point under each node, so a wheel met a stone when its AXLE was over it - a 0.15 m
   // wheel and a 0.36 m tundra wheel took the same step, and no stone cost any wheel speed. On a bumpy strip (world.roughAt:
@@ -4345,6 +4357,26 @@ function makeSim(def, world) {
     out.twState[q] = st; out.twAng[q] = st === 0 ? S.df[q] : line; out.twF[q] = S.ff[q] / TW_ARC;
     return line;
   }
+  // NOSE-LEG (Deform 22 Dec; GATE DMGSCAR, DMGGEAR): A TRICYCLE'S NOSE LEG IS DAMPED. The ground's damper is rigged on the
+  // node's OWN mass (critical-ish for a few kg on its spring), but a nose wheel carries a share of the whole aeroplane: on
+  // that sprung mass it was ~0.15 of critical, so a firm touchdown rebounded - the metal Cessna's nose wheel left at 2.37 m/s
+  // from a 2.18 m/s sink (the mains 1.07 from 1.93), the aeroplane hopped nose high (+6 deg at the FAR 23.473 10 ft/s, +13 at
+  // 6 m/s) and its tail post struck the ground (W10 deform-scardrop2). A real nose leg is an oleo: its damper takes the
+  // rebound. So the nose wheel's damper is sized on the mass it carries (its static share of the aeroplane, from the build's
+  // masses: (x_mains - x_cg) / (x_mains - x_nose)) at NOSE_ZETA of critical, taken implicitly in the step (c / (1 + c dt / m):
+  // the substep's backward-Euler damper - an explicit one past m / dt overshoots, and the light nose node is far past it). A tailwheel, a floatplane, a ski: nothing changes, to the bit
+  const NOSE_ZETA = 0.6;
+  const NOSE_OL = (() => {
+    const R = def.refs || {}, tw = R.tw != null && R.tw >= 0 ? R.tw : -1, Mn = R.mains || [];
+    if (tw < 0 || !Mn.length || HY !== null) return null;
+    const xm = Mn.reduce((a, i) => a + def.nodes[i].p[0], 0) / Mn.length, xt = def.nodes[tw].p[0];
+    if (!(xt < xm)) return null;                         // a tailwheel (behind the mains)
+    let M = 0, X = 0; for (const nd of def.nodes) { M += nd.m; X += nd.m * nd.p[0]; }
+    if (!(M > 0)) return null;
+    X /= M;
+    return { i: tw, M: Math.max(0.05, Math.min(0.5, (xm - X) / (xm - xt))) * M };
+  })();
+  const NOSE_I = NOSE_OL !== null ? NOSE_OL.i : -1;
   // ground stiffness scales with node mass so light aircraft stay stable at the same dt
   const KGn = new Float64Array(n), CGn = new Float64Array(n),
         KTn = new Float64Array(n), CTn = new Float64Array(n);
@@ -4357,6 +4389,7 @@ function makeSim(def, world) {
     // light nodes: Cub/drone-calibrated regime (unchanged); heavy nodes keep scaling
     KGn[i] = mi <= 6 ? Math.min(9e4, 2.5e5 * mi) : 1.5e4 * mi;
     CGn[i] = 1.6 * Math.sqrt(KGn[i] * mi);
+    if (i === NOSE_I) CGn[i] = Math.max(CGn[i], 2 * NOSE_ZETA * Math.sqrt(KGn[i] * NOSE_OL.M));   // NOSE-LEG: on the mass it carries
     KTn[i] = Math.min(2.2e4, 2e5 * mi);
     CTn[i] = Math.min(40, 300 * mi);
   }
@@ -5049,8 +5082,9 @@ function makeSim(def, world) {
         } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
       }
       const flat = sny === 1;
-      let Fn = FnT !== null ? FnT : KGn[i] * pen - CGn[i] * v[i3+1];
-      if (!flat) Fn = KGn[i] * pen - CGn[i] * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
+      const cGi = i !== NOSE_I ? CGn[i] : CGn[i] / (1 + CGn[i] * dt / m[i]);   // (NOSE-LEG: the oleo's damper, taken implicitly - stable at any size)
+      let Fn = FnT !== null ? FnT : KGn[i] * pen - cGi * v[i3+1];
+      if (!flat) Fn = KGn[i] * pen - cGi * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
@@ -5068,7 +5102,7 @@ function makeSim(def, world) {
       }
       const isMain = def.refs.mains.includes(i), isTW = i === TW1 || (TW2 >= 0 && i === TW2);
       const twQ = isTW && i === TW2 ? 1 : 0;   // G3800: which tail contact (a twin boom's two)
-      if (XWK[i] !== 0 || ((isMain || (isTW && TWM !== 4)) && (GR === null || (isTW && RET.fixedTw) || GR.pos > 0.98 || (RSEMI && GR.pos < 0.02)))) {   // (LAZAIR: the V tips' extra wheels roll whatever the gear's travel)   // RETRACT-1: a wheel rolls down and locked (G1: or up on a partial gear); else it scrapes
+      if (XWK[i] !== 0 || ((isMain || (isTW && (TWM !== 4 || LW.on))) && (GR === null || (isTW && RET.fixedTw) || GR.pos > 0.98 || (RSEMI && GR.pos < 0.02)))) {   // (LAZAIR: the V tips' extra wheels roll whatever the gear's travel)   // RETRACT-1: a wheel rolls down and locked (G1: or up on a partial gear); else it scrapes
         // rolling dir = horizontal forward, tailwheel steered by rudder
         let hx = -xAft[0], hz = -xAft[2];
         if (isTW) {
@@ -5337,6 +5371,7 @@ function makeSim(def, world) {
     return subN;
   }
   function step(dtFrame, sub = subN) {
+    if (LW.on) { if (wheelsOnGround() > 0) LW.air = 0; else if ((LW.air += dtFrame) > LW_AIR) { LW.on = false; out.launchWheelOff = simT; } }   // (GLIDERS: the launch wheel left behind)
     // WS-092: A STEP THAT CANNOT STEP SAYS SO. A substep count that is not a positive number (a NaN spring in the rule:
     // the Chinook STOL's strokeless tail oleo) ran zero substeps - nothing moved and nothing told: the same fault as a NaN
     // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before
@@ -5442,9 +5477,9 @@ function makeSim(def, world) {
     // (step 6: a governed propeller's is the disc's)
     if (PR_CS !== null) return Math.max(floor, csThrust(V, A.rho(hAlt == null ? hProbe : hAlt), PS.kT, PS.power)) * (def.params.nEngines || 1);
     // (step 3: at full throttle the redline holds the thrust past the propeller's redline speed; rpmK a lower limit)
-    if (PR_V1 > 0) return Math.max(floor, (PR.Tstatic * PS.kT - PR.kV2 * PS.kV * V * V) * thrLimit(V, sg, PS.power, rpmK))
+    if (PR_V1 > 0) return Math.max(floor, capT((PR.Tstatic * PS.kT - PR.kV2 * PS.kV * V * V) * thrLimit(V, sg, PS.power, rpmK), V, PS.power))
                           * (def.params.nEngines || 1);
-    return Math.max(floor, PR.Tstatic * PS.kT - PR.kV2 * PS.kV * V * V)
+    return Math.max(floor, capT(PR.Tstatic * PS.kT - PR.kV2 * PS.kV * V * V, V, PS.power))
            * (def.params.nEngines || 1);
   }
 

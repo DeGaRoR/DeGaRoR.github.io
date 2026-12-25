@@ -178,6 +178,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     return k;
   };
   const P = [];                                     // positions, for area math
+  // WS-536: a tail-root frame tie only past GEN_RULES.tailRootFrameMinL (m)
+  const tieLong = (a, b) => !(R.tailRootFrameMinL > 0) || Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1], P[a][2] - P[b][2]) >= R.tailRootFrameMinL;
   // G185: WHICH PLANE a node belongs to. Tags stay WF/WR/WB on every plane
   // (a tag suffix would silently drop the second plane from the load test's
   // wing set, the skin binding and the join's span); the plane is a FIELD.
@@ -389,8 +391,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // pack's own damping (a single leaf has next to none): c x n, the damping ratio up by sqrt(n). Set over the tail's
   // branches below (not a tricycle's nose leg, not the PC-6's telescopic oleo), on the spring members only (vis 'leg')
   let LEAF = 1;
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's wing members' section and mass: the
+  // SPANWISE share x out to eta R.flat, then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX share (its chordwise bonds
+  // and webs, eta < R.boxEta) 1 + R.boxK (x - 1); 1 (no key) = none
+  const W0 = (Array.isArray(S.wings) && S.wings[0]) || S.wing || null;
+  const SPARCAP = W0 && +W0.sparCap > 1 ? +W0.sparCap : 1, SEMI = W0 && W0.span > 0 ? W0.span / 2 : (S.wing && S.wing.span > 0 ? S.wing.span / 2 : 1);
   const B = (a, b, cls, ext, vis, mnt, opt) => {
     const L = Math.hypot(P[b][0]-P[a][0], P[b][1]-P[a][1], P[b][2]-P[a][2]);
+    const SCK = SPARCAP > 1 && cls === 'wing' && !(nodes[a].plane > 0) ? (() => {
+      const RS = R.sparCap, eta = Math.min(1, Math.abs(0.5 * (P[a][2] + P[b][2])) / SEMI);
+      if (Math.abs(P[b][2] - P[a][2]) >= RS.spanwise * L) return 1 + (SPARCAP - 1) * (eta <= RS.flat ? 1 : (1 - (eta - RS.flat) / (1 - RS.flat)) ** 2);
+      return eta < RS.boxEta ? 1 + RS.boxK * (SPARCAP - 1) : 1;   // (the root box: its chordwise bonds and webs)
+    })() : 1;
     // A MEMBER BETWEEN TWO POINTS THAT ARE ONE POINT IS REFUSED (REVIEW
     // 2026-10-04 B10): its strain is (L - 0) / 0 = Infinity on every
     // shakedown and the load rig's force on it is NaN, which the rig then
@@ -398,6 +410,15 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // so GATE GENPAIRS sees a call site that asked for one; a node that
     // coincides with another is the call site's to alias.
     if (!(L >= 1e-6) || a === b) { degenerate.push([a, b, cls]); return; }
+    // WS-524 THE SIZING (USER 23 Dec): a member the certificate asks more of than its section gives is grown by its
+    // factor r - its section, its k and its billed mass all x r (a heavier tube, as the stab's tie row). GEN_SIZE_MAP
+    // (66_gen_cert: the card's spec.sizing, set by buildGen around genFrame) is keyed by the member's two node indices;
+    // null (a card without sizing, or one edited since) = every member as before, to the bit
+    if (typeof GEN_SIZE_MAP !== 'undefined' && GEN_SIZE_MAP) {
+      const rS = GEN_SIZE_MAP[a < b ? a + ',' + b : b + ',' + a];
+      if (rS > 1) opt = Object.assign({}, opt, { kMul: ((opt && opt.kMul) || 1) * rS, aMul: ((opt && opt.aMul > 1) ? opt.aMul : 1) * rS,
+                                                 massK: ((opt && opt.massK > 0) ? opt.massK : 1) * rS });
+    }
     const isG = cls === 'gear';
     const ulG = isG && GUL ? GUL.linK : 1;            // (L6: the ultralight monowheel's members, GEN_RULES.ulGear)
     // GEN_RULES.wingK: the wing class is x19 softer than the cap its own mass
@@ -542,6 +563,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // it reads; GEN_CRASH carries that material's ultimate and its elongation). Read by nothing else.
     {
       const bk = bucketB(bucketOf(cls, mnt), MM), g1 = bk && GG ? GG[bk] : 1;
+      // (WS-524: the SECTION reads the box webs' webK only - a composite skin's chordwise stand-ins keep their section; their
+      //  credit is in the mass below. W4 deform-w4-skinshear: applied here too it shrank 227-305 members' A on the D-tube,
+      //  the Mosquito and a player card, the Archaeopteryx's wing 6.17 -> 5.70 g)
       const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
       const lin = row(MM.lin, cls, tSecM);
       // ...but never under its CLASS's section (lin / rho of the row, ungauged: exactly what the load test judges a
@@ -573,6 +597,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       if (opt && opt.A > 0) bm.A = opt.A;
       // G3501: a heavy wing engine's bearer (GEN_RULES.mountHeavyKg): its section times opt.aMul
       if (opt && opt.aMul > 1) bm.A *= opt.aMul;
+      if (SCK !== 1) bm.A *= SCK;   // (GLIDERS: the root spar caps)
       if (opt && opt.iso) dmgIso.push(beams.length);
       if (opt && opt.lump) dmgLump.push(beams.length);
     }
@@ -622,11 +647,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // follow the gauge; pass 2 bills at the solved factor.
       const bk = bucketB(bucketOf(cls, mnt), MM);
       const g1 = bk && GG ? GG[bk] : 1;
-      const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
+      const webK = (opt && (opt.web || (opt.chord && MM.skinShear)) && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;   // (WS-524: a composite skin's chordwise stand-ins too)
       // BIPLANE-SIZING (2026-11-09): a member's own MASS factor (opt.massK: a braced spar's relief, a truss plane's box
       // stand-in) - the mass and the bill only; its stiffness, damping and section are the member's as before
       const mKm = (opt && opt.massK > 0) ? opt.massK : 1;
-      const h0 = 0.5 * L * row(MM.lin, cls, tSecM) * aftG * webK * mKm * (rodMem ? RODMK : 1) * (HUBPIN && SEC === 'bracing' && !isG ? HUBF : 1) * ulG, h = h0 * g1;   // (the rod row's rho t)
+      const h0 = 0.5 * L * row(MM.lin, cls, tSecM) * aftG * webK * mKm * (rodMem ? RODMK : 1) * (HUBPIN && SEC === 'bracing' && !isG ? HUBF : 1) * ulG, h = h0 * g1 * SCK;   // (SCK: the root spar caps' laminate, billed on top of the gauge - never in its record, which would gauge it back out)   // (the rod row's rho t)
       if (bk && !GG) { const G = gBag(bk); G.m += 2 * h0;
         G.x += h0 * (P[a][0] + P[b][0]); G.y += h0 * (P[a][1] + P[b][1]); G.z += h0 * (P[a][2] + P[b][2]);
         if (!gaugeRef[bk]) gaugeRef[bk] = MM.refGross || 550; }
@@ -1309,6 +1334,12 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // compression tubes and drag wires, not spar caps). `standInK` on the row; absent = 1, every row but the ultralight's
   const MWk = genSurfMaterial(S, 'wing', k), SIK = MWk && MWk.standInK > 0 && MWk.standInK < 1 ? MWk.standInK : 1;
   const STAND = SIK < 1 ? { massK: SIK } : undefined;
+  // WS-524 (Deform 23 Dec, A0's go): A COMPOSITE WING'S SHEAR IS ITS SKIN. The wing plan's ribs and drag diagonals stand
+  // in for the shear the moulded skin carries - and the skin is billed (cover). On a row that says so (skinShear: glass,
+  // carbon) they bill as the box's webs do (GEN_RULES.boxWebK); their section stays the class's (bm.A's floor), so the
+  // strength is kept. Measured (W4 deform-w4-ls4mass): the LS4's wing 59 % of its empty (real ~40-45 %), the chordwise
+  // members 49 kg beside 41.5 kg of skin; its empty 292 kg against the real 238
+  const CHORD = { ...(STAND || {}), chord: true };
   const boxCloth = trussHere && !(GEN_SURF_MATERIALS && genSurfMaterial(S, 'wing', k).coverGauged);
   const boxK = R.trussBoxK == null ? 1 : R.trussBoxK;
   const TBOX = boxCloth && boxK !== 1 ? { massK: boxK } : undefined, TWEB = boxCloth && boxK !== 1 ? { web: true, massK: boxK } : null;
@@ -1559,9 +1590,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const cF = [rootF, ...WF], cR = [rootR, ...WR];
     for (let i = 0; i < zs.length; i++) {
       B(cF[i], cF[i + 1], 'wing', 0, 0, 0, SPAR); B(cR[i], cR[i + 1], 'wing', 0, 0, 0, SPAR);   // the spars (BIPLANE-SIZING)
-      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, STAND);         // rib (UL-WING: a stand-in's share on the ultralight row)
+      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, CHORD);         // rib (UL-WING: a stand-in's share on the ultralight row)
       // rule 4 again: the wing plan bay is a quad and gets its diagonals
-      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, STAND); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, STAND);
+      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, CHORD); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, CHORD);
       const zi = i === 0 ? zRoot : zs[i - 1], zo = zs[i];
       cover(1.9 * (zo - zi) * 0.5 * (chordAt(zi) + chordAt(zo)),
             [cF[i], cF[i + 1], cR[i], cR[i + 1]]);
@@ -2947,6 +2978,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (!stabOnFin) for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {
       B(nd, TPB, 'tail'); B(nd, TPT, 'tail');
       for (const r of ring) B(nd, r, 'tail');
+      if (R.tailRootFrame) for (const r of (sd === 'L' ? [last.TR, last.BR] : [last.TL, last.BL])) if (tieLong(nd, r)) B(nd, r, 'tail');   // WS-536: the frame's far side
     }
     for (let i = 0; i <= nH; i++) {                           // the section triangle
       B(HF[sd][i], HR[sd][i], 'tail'); B(HF[sd][i], HB[sd][i], 'tail'); B(HR[sd][i], HB[sd][i], 'tail');
@@ -2989,12 +3021,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // the last ring's pair as the old tips did (the lattice's own roll path)
     // (FIN-MOUNT: the tip's wires go up and down the fin, below; its ties to the last ring stay - they are the stab's
     // roll path, G199.5: hung on the fin alone the v7 ultralight's stab rolled 5.4 deg on its mains through the taxi)
-    if (stabOnFin) { stabTips.push([H, sd]); for (const r of ring) B(H, r, 'tail'); continue; }
+    // WS-557 (Deform 23 Dec, A0's go): THE TIP TIES' STIFFNESS ROW (tail.tieK, the stab page's stTieK; ABSENT at 1). These
+    // two members a side are the stab's roll path to the fuselage; on the Archaeopteryx (0.13 kg of stab fittings, the
+    // fleet's 2-4 kg) the stab rocked on them at 9 Hz and the prop wash pumped it into a flutter (W10 deform-archmodes /
+    // ringk: x4 marginal, x10 decays; W10 deform-ringfleet: no other card's tail grows, so no fleet floor). A heavier tube,
+    // honestly: its section, its k and its mass all x tieK. Absent: the members as before, to the bit
+    const TIEK = S.tail.tieK > 1 ? { kMul: S.tail.tieK, aMul: S.tail.tieK, massK: S.tail.tieK } : undefined;
+    if (stabOnFin) { stabTips.push([H, sd]); for (const r of ring) B(H, r, 'tail', undefined, undefined, undefined, TIEK); continue; }
     // (PHYSICS-AUDIT step 2: `ext` - in the wind - only on a wire-braced tailplane, genTailBraced; a cantilever's
     //  wires stand for the spar the lattice does not have: the same members, no drag, nothing to draw)
     B(H, TPT, 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
     B(H, TPB, 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
-    for (const r of ring) B(H, r, 'tail');
+    for (const r of ring) B(H, r, 'tail', undefined, undefined, undefined, TIEK);
   }
   B(HF.L[0], HF.R[0], 'tail'); B(HR.L[0], HR.R[0], 'tail');   // the carry-through
   B(HB.L[0], HB.R[0], 'tail');
@@ -3015,7 +3053,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   const hV = finTopY - yV0;                                    // the truss's own height
   FIN = N(t.vX + rakeV * hV, finTopY, 0, 'FIN');
   const vTap = t.vTaper == null ? 1 : t.vTaper;
-  const vc = t.Sv / hV;                                        // the mean chord over the truss
+  // FIN-KEEL (21 Dec): the keel tab (tail.keel) flies under the post, where it is drawn; the truss carries the rest
+  // (no keel: Ak 0, the same number as ever)
+  const Ak = t.keel ? t.keel.S : 0;
+  const vc = (t.Sv - Ak) / hV;                                 // the mean chord over the truss
   const cRootV = 2 * vc / (1 + vTap), cTipV = vTap * cRootV;
   const chordV = u => cRootV + (cTipV - cRootV) * u;
   const xFV = u => t.vX + rakeV * hV * u + (sparF - 0.5) * chordV(u);
@@ -3051,6 +3092,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (t.drawn && k >= 0 && F[k] && F[k] !== last) { B(nd, F[k].TL, 'tail'); B(nd, F[k].TR, 'tail'); }   // (latent, as above)
     B(nd, TPT, 'tail'); B(nd, TPB, 'tail');                   // the root, the keel row to TPB
     B(nd, last.TL, 'tail'); B(nd, last.TR, 'tail');
+    if (R.tailRootFrame) { if (tieLong(nd, last.BL)) B(nd, last.BL, 'tail'); if (tieLong(nd, last.BR)) B(nd, last.BR, 'tail'); }   // WS-536: the frame's bottom pair
   }
   for (let i = 0; i <= nV; i++) {                             // the section diamond
     B(VF[i], VX[i], 'tail'); B(VX[i], VR[i], 'tail'); B(VR[i], VX2[i], 'tail'); B(VX2[i], VF[i], 'tail');
@@ -3110,8 +3152,19 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G327: the fin as one cluster with the post and the last ring it stands on
   finCluster('FIN', [...VF, ...VR, ...VX, ...VX2, FIN], [TPT, TPB, last.TL, last.TR],
              hV, chordV(0), MB, { front: VF[0], rear: VR[0], tip: FIN });
+  // FIN-KEEL: the tab's quarter-chord point (x aft of the root's mid-chord, under the post's top) as non-negative
+  // weights on three nodes that stand there already - the post's top and bottom and the fin's rear root (no new node:
+  // a light one would set the integrator's step, G457); outside their triangle, its nearest point. Its skin as the
+  // fin's bays bill theirs
+  let keelT = null;
+  if (Ak > 0) {
+    const tx = t.vX + t.keel.dx, ty = lastST.yt - Math.min(lastST.yt - lastST.yb, t.keel.dy);
+    keelT = { S: Ak, c: t.keel.c, w: genBaryW([TPT, TPB, VR[0]].map(i => nodes[i].p), tx, ty).map((w, k) => [[TPT, TPB, VR[0]][k], w]) };
+    cover(1.9 * Ak, [TPT, TPB, VR[0]]);
+  }
   TAIL = { HF, HR, HB, VF, VR, VX, VX2, zsH, semiH, zRootH, chordH, hV, chordV, nV,
            fins: [{ VF, VR, VX, VX2, FIN, side: 1, hV, chordV, nV, uV }],   // G268: one fin here, two on a twin boom (FIN-MOUNT: its rows' heights)
+           keel: keelT,                                                    // FIN-KEEL
            sparFront: sparF, rearH: 1 - CT, rearV: 1 - CR };
   }
 
@@ -5008,8 +5061,9 @@ function genDesignGross(S, a, cg) {
   const rowOf = c => c === 'wingB' ? WROW : c === 'tailB' ? TROW : c === 'fusB' ? (GEN_MATERIALS[S.material] || null) : null;   // (L4: the soft shell's)
   const hiOf = c => { const h0 = (G.hiBy && G.hiBy[c]) || G.hi, r = rowOf(c); return r && r.buildKg > 0 ? Math.min(h0, CORE_MATH.pow(r.buildKg / ref(c), eOf(c))) : h0; };   // (MASS-SCALE: a class's own ceiling, the gear's)
   // THE CATEGORY (GEN_CATEGORY): Nz / 3.8 on the classes it sizes (not the gear: its landing load) - 1 on a normal one
-  const nzK = genCatNz(S) / GEN_CATEGORY.normal.nz;
-  const gOf = (c, W) => Math.min(hiOf(c), Math.max(G.lo, CORE_MATH.pow((nzK !== 1 && c !== 'gear' ? W * nzK : W) / ref(c), eOf(c))));
+  // (WS-524: the transport's law reads the design gross W itself; every other class one Nz, as before)
+  const gOf = (c, W) => { const nzK = genCatNz(S, W) / GEN_CATEGORY.normal.nz;
+    return Math.min(hiOf(c), Math.max(G.lo, CORE_MATH.pow((nzK !== 1 && c !== 'gear' ? W * nzK : W) / ref(c), eOf(c)))); };
   // the furnishing (GEN_OUTFIT.furnK, Raymer on W0) is billed in pass 2
   // and belongs to the same fixed point
   const O = GEN_OUTFIT, fK = genFurnK(S);            // (G2806: the chosen trim, else the tier's)
@@ -5130,4 +5184,32 @@ function genFrame(S) {
   // what a re-fed resolved spec rebuilds from (above; buildGen keeps it)
   out.frameKeep = { gx, tr, kScale, gross: cg[3], gauge: DG.gauge, W0: DG.W0 };
   return out;
+}
+
+// FIN-KEEL (21 Dec): non-negative weights on three points (x, y of each; z ignored, all on the centreline) that put
+// their weighted sum at (tx, ty) - its barycentric coordinates in the triangle, or those of the triangle's nearest
+// point when (tx, ty) falls outside it. A degenerate triangle hangs the whole weight on the nearest point.
+function genBaryW(P3, tx, ty) {
+  const [a, b, c] = P3, v0x = b[0] - a[0], v0y = b[1] - a[1], v1x = c[0] - a[0], v1y = c[1] - a[1];
+  const den = v0x * v1y - v1x * v0y;
+  const near = () => {
+    const d = P3.map(p => Math.hypot(p[0] - tx, p[1] - ty)), k = d.indexOf(Math.min(...d));
+    return [0, 1, 2].map(i => (i === k ? 1 : 0));
+  };
+  if (!(Math.abs(den) > 1e-9)) return near();
+  const bary = (x, y) => {
+    const px = x - a[0], py = y - a[1], u = (px * v1y - v1x * py) / den, v = (v0x * py - px * v0y) / den;
+    return [1 - u - v, u, v];
+  };
+  const w = bary(tx, ty);
+  if (w.every(x => x >= -1e-12)) return w.map(x => Math.max(0, x));
+  // outside: the nearest point on the three edges
+  let best = null, bd = Infinity;
+  for (const [p, q] of [[a, b], [b, c], [c, a]]) {
+    const ex = q[0] - p[0], ey = q[1] - p[1], L = ex * ex + ey * ey;
+    const s = L > 0 ? Math.max(0, Math.min(1, ((tx - p[0]) * ex + (ty - p[1]) * ey) / L)) : 0;
+    const x = p[0] + s * ex, y = p[1] + s * ey, d = Math.hypot(x - tx, y - ty);
+    if (d < bd) { bd = d; best = [x, y]; }
+  }
+  return bary(best[0], best[1]).map(x => Math.max(0, x));
 }

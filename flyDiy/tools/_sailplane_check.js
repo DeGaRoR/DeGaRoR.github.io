@@ -43,8 +43,8 @@ console.log('A. THE CATEGORY');
   ok(led(dS, 'wings') > led(dN, 'wings') * 1.05 && led(dS, 'fuselage') > led(dN, 'fuselage') && Math.abs(led(dS, 'gear') - led(dN, 'gear')) < 0.5,
      `A heavier as a sailplane: the wing ${r1(led(dN, 'wings'))} -> ${r1(led(dS, 'wings'))} kg, the fuselage ${r1(led(dN, 'fuselage'))} -> ${r1(led(dS, 'fuselage'))}, the gear ${r1(led(dN, 'gear'))} -> ${r1(led(dS, 'gear'))} (Nz not on the gear)`);
   ok(C.genCatNz(sS) === 5.3 && C.genCatNz(sN) === 3.8 && C.GEN_CATEGORY.light.nz === 3.0 && C.GEN_CATEGORY.aerobatic.nz === 6.0 &&
-     C.GEN_CATEGORY_KEYS.join() === 'normal,light,sailplane,aerobatic',
-     'A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row\'s order');
+     C.GEN_CATEGORY_KEYS.join() === 'normal,light,sailplane,aerobatic,utility,transport' && C.GEN_CATEGORY.utility.nz === 4.4 && C.GEN_CATEGORY.transport.nz === 2.5,
+     'A the ratings: normal 3.8, microlight 3.0, sailplane 5.3, aerobatic 6.0, utility 4.4, transport 2.5-3.8 - the row\'s order (WS-524, USER 23 Dec: the old four at their indices, utility and transport appended)');
   const R = C.resolveSpec(Object.assign(JSON.parse(JSON.stringify(sN)), { category: 'rocket' })).spec;
   ok(!('category' in R), 'A an unknown category: no key');
   const src = fs.readFileSync(path.join(T, '..', 'src', 'core', '66_gen_cert.js'), 'utf8');

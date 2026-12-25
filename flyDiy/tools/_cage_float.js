@@ -286,7 +286,7 @@ PAGE.load = spec => {
 //   fltKit 2  it has none (or no catalogue model): the aeroplane's own propeller, only its PITCH set to 'seaplane'
 //   the HEIGHT (floatHeightFit, below): the keel lowered until every disc clears the water; never raised
 // and all of it (the propeller, the pitch, the height) goes back when the floats come off.
-const KIT_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane'];
+const KIT_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane', 'maker'];
 const KIT_MATS = ['wood', 'wood', 'alu', 'carbon', 'carbon', 'carbon', 'maple', 'walnut'];   // _cage_join's CAGE_JOIN_PROP_MATS
 Object.assign(PAGE.defaults, { fltKit: 0, fltKitPrevD: 0, fltKitPrevN: 0, fltKitPrevMat: 0, fltKitPrevPitch: -1, fltKitPrevDrop: 0 });
 const seaProps = () => (typeof GEN_SEAPLANE_PROPS !== 'undefined' ? GEN_SEAPLANE_PROPS : (window.GEN_SEAPLANE_PROPS || {}));
@@ -582,6 +582,7 @@ window.CAGE_TIPFLOAT_DRAW = ctx => {
       g.setIndex(n > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
       g.computeVertexNormals();
       const m = new THREE.Mesh(g, mat); if (nm) m.name = nm; m.castShadow = true; m.receiveShadow = true;
+      if (PL2) m.userData.aeroPlane = 2;   // WS-537: under the second plane - the join binds it to that plane's stations
       ug.add(m);
     };
     if (FG) {
