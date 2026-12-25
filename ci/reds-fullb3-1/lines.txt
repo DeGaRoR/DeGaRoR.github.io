@@ -12,3 +12,5 @@ LINE 6/16 start 15:27:04: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 6 exit 0 | memory kills 0 | GATE lines: 5
 LINE 7/16 start 15:41:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
 LINE 7 exit 1 | memory kills 0 | GATE lines: 9
+LINE 8/16 start 15:55:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+LINE 8 exit 0 | memory kills 0 | GATE lines: 1
