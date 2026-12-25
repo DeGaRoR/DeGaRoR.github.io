@@ -1,0 +1,3 @@
+job: planes-wbsweep-1 (* Planes, PHYSICS release priority; A0 needs it before 26 Dec noon)
+worktree /workspace/pwb_wt, git rev-parse HEAD = 5cf8b0a3fb13491219e87f2f0d00c6bdf395237d (claude/scratch-wbsweep on origin: 5cf8b0a3fb13491219e87f2f0d00c6bdf395237d)
+start: 2026-12-25T12:23:24Z
