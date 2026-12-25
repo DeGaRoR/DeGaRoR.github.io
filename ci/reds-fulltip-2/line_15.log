@@ -1,0 +1,237 @@
+[run_gates] 0/6 jobs done · running ENGN 30 s, GARAGEIDS/0 30 s
+[run_gates] 0/6 jobs done · running ENGN 60 s, GARAGEIDS/0 60 s
+[run_gates] 0/6 jobs done · running ENGN 90 s, GARAGEIDS/0 90 s
+[run_gates] 0/6 jobs done · running ENGN 120 s, GARAGEIDS/0 120 s
+[run_gates] 0/6 jobs done · running ENGN 150 s, GARAGEIDS/0 150 s
+[run_gates] 0/6 jobs done · running ENGN 180 s, GARAGEIDS/0 180 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 210 s, GARAGEIDS/1 27 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 240 s, GARAGEIDS/1 57 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 270 s, GARAGEIDS/1 87 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 300 s, GARAGEIDS/1 117 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 330 s, GARAGEIDS/1 147 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 360 s, GARAGEIDS/1 177 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 390 s, GARAGEIDS/1 207 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 420 s, GARAGEIDS/1 237 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 450 s, GARAGEIDS/1 267 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 480 s, GARAGEIDS/1 297 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 510 s, GARAGEIDS/1 327 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 540 s, GARAGEIDS/1 358 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 570 s, GARAGEIDS/1 388 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 601 s, GARAGEIDS/1 418 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 631 s, GARAGEIDS/1 448 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 661 s, GARAGEIDS/1 478 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 691 s, GARAGEIDS/1 508 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 721 s, GARAGEIDS/1 538 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 751 s, GARAGEIDS/1 568 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 781 s, GARAGEIDS/1 598 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 811 s, GARAGEIDS/1 628 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 841 s, GARAGEIDS/1 658 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 871 s, GARAGEIDS/1 688 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 901 s, GARAGEIDS/1 718 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 931 s, GARAGEIDS/1 748 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 961 s, GARAGEIDS/1 778 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 991 s, GARAGEIDS/1 808 s
+[run_gates] 1/6 jobs done · running GARAGEIDS/0 1021 s, GARAGEIDS/1 838 s
+[run_gates] 2/6 jobs done · running GARAGEIDS/1 868 s, COCKPITCTL 19 s
+[run_gates] 3/6 jobs done · running COCKPITCTL 49 s, BENCHTORN 19 s
+[run_gates] 3/6 jobs done · running COCKPITCTL 79 s, BENCHTORN 49 s
+[run_gates] 3/6 jobs done · running COCKPITCTL 109 s, BENCHTORN 79 s
+[run_gates] 3/6 jobs done · running COCKPITCTL 139 s, BENCHTORN 109 s
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 141 s)
+GATE COCKPITCTL: PASS
+=== GARAGEIDS ===
+--- shard 0/2 (1031.8 s) ---
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 287 section headings folds its own section only
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (879.4 s) ---
+PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages
+  PASS electric (the Pipistrel starter): 2 no two shared sections on screen share a fold key, on any page
+  PASS electric (the Pipistrel starter): 3 at the root, each of 270 section headings folds its own section only
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+[run_gates] 4/6 jobs done · running BENCHTORN 139 s, PANELRULES 27 s
+[run_gates] 4/6 jobs done · running BENCHTORN 169 s, PANELRULES 57 s
+=== BENCHTORN ===
+builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.5 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.5 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.5 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.1 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  THREAD builds/cub_2026-09-20_corrected.json             HELD
+  THREAD builds/jodel_2026-09-20_corrected.json           HELD
+  THREAD builds/cessna172r_2026-11-08.json                HELD — over yield
+  THREAD bugReports/cessnaFloatsWOrks.json                HELD
+  THREAD tools/fixtures/build_v7_ultralight_2026-09-05.json HELD
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  40 checks, 28 cards, 176 s
+GATE BENCHTORN: PASS
+=== ENGN ===
+PASS 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: PASS
+=== PANELRULES ===
+cub_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost []
+  jodel_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost [] two-seat
+  cessna172r_2026-11-08: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat
+  cessna_stol_2026-12-07: v1 10d/13s/2g lost []  v2 10d/13s/2g lost [] two-seat
+  cessna172r+navigator: v1 18d/13s/1g lost []  v2 18d/13s/1g lost [] two-seat
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+  cessna172r+engine selector: v1 18d/14s/0g lost []  v2 18d/14s/0g lost [] two-seat
+  ran in 73.4 s
+GATE PANELRULES: PASS
+
+──────── summary ────────
+COCKPITCTL PASS   142.3 s
+GARAGEIDS PASS  1031.8 s  [2 shards]
+BENCHTORN PASS   175.9 s
+ENGN      PASS   182.9 s
+PANELRULES PASS    75.0 s
+total           1607.9 s
+wall            1249.2 s  (jobs 2)
+
+BATTERY: PASS
+exit 0

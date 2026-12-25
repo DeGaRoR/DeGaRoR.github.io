@@ -15,7 +15,7 @@ line 11: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --o
 line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 line 13: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 14: exit 0 | for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an a
-line 15: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
+line 15: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
 line 16: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
 line 17: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
 line 18: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
@@ -114,5 +114,11 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   DERIVED list:124: GATE DERIVED: PASS
   DERIVED list:47: GATE DERIVED: PASS
   DERIVED list:113: GATE DERIVED: PASS
+  GATE BENCHTORN: PASS
+  GATE COCKPITCTL: PASS
+  GATE GARAGEIDS: PASS
+  GATE GARAGEIDS: PASS
+  GATE PANELRULES: PASS
+  GATE ENGN: PASS
 
-counts so far: PASS 85 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 91 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
