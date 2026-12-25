@@ -8048,7 +8048,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
         const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
         const SLc = FILL.settle && typeof window !== 'undefined' ? window.FLYDIY_SLICE : null, slLeft = SLc && SLc.until ? (SLc.until - performance.now()) * 0.5 : 0;   // (TREE-SETTLE: half of what the slice has left, the other streamers keep their calls)
-        fillStep(eye, Math.max(urgentNow ? Math.max(paced, FILL.urgentMs) : paced, slLeft), cg);
+        const pk = paced * streamK();   // STREAM-CAP: the far planting shrinks with the physics behind; an urgent chunk keeps its own floor (no hole near the eye)
+        fillStep(eye, Math.max(urgentNow ? Math.max(pk, FILL.urgentMs) : pk, slLeft), cg);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);
@@ -9893,6 +9894,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     return id => pre.some(p => id.startsWith(p));
   }
   var geoGen = null, geoRefresh = null, GEO_REACH = 0;
+  // STREAM-CAP (Perf Lead 25 Dec, A0; WS-475): the share of its per-frame streaming budget this job takes - 1, or less while the physics
+  // runs behind the wall (app.js sets window.FLYDIY_STREAM_K each frame of a flight: the worker shares the cores with this work)
+  const streamK = () => { const k = typeof window !== 'undefined' ? +window.FLYDIY_STREAM_K : 1; return k > 0 && k < 1 ? k : 1; };
   const GEO_MS = 3;
   // one slice's worth (or everything, `all`): the town's build, then the ground under it; true when nothing is left
   function geoStep(ms, all) {
@@ -9914,7 +9918,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const FRw = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
     if (FRw) FRw.push(FRw.S.prem);
     // (the eye ARRIVED near it - a location switch, a placement: the rest at once, under the trip's screen when there is one)
-    try { geoStep(GEO_MS, dEye < 2500); } catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
+    try { geoStep(GEO_MS * streamK(), dEye < 2500); }   // (STREAM-CAP: the near case still takes the rest at once) catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
     finally { if (FRw) FRw.pop(); }
   }
   let premTramLast = 0, premStreamTick = 0, lotsNearTick = 0;

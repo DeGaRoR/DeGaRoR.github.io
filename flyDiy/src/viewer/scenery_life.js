@@ -792,6 +792,9 @@ function make(THREE, host) {
   // is stood again only by a full stand (a record or a life change, dirty()). Stood whole or a house at a time, the
   // houses in the same order give the same items (GATE LIFE).
   let BASE = { list: [], occ: [] }, PARTS = new Map(), PEND = [], SEED = 0, ADD = false, ADDED = false;
+  // STREAM-CAP (Perf Lead 25 Dec, A0; WS-475): the share of its per-frame streaming budget this job takes - 1, or less while the physics
+  // runs behind the wall (app.js sets window.FLYDIY_STREAM_K each frame of a flight: the worker shares the cores with this work)
+  const streamK = () => { const k = typeof window !== 'undefined' ? +window.FLYDIY_STREAM_K : 1; return k > 0 && k < 1 ? k : 1; };
   const LIFE_SLICE_MS = 4;   // a frame's share of the houses' parts (a house over it finishes; the next waits a frame)
   function place() {
     const t0 = performance.now();
@@ -866,7 +869,7 @@ function make(THREE, host) {
     }
     if (!PEND.length && !ADDED) return;
     const t0 = performance.now();
-    while (PEND.length && performance.now() - t0 < LIFE_SLICE_MS && !(SL && performance.now() >= SL.until)) {
+    while (PEND.length && performance.now() - t0 < LIFE_SLICE_MS * streamK() && !(SL && performance.now() >= SL.until)) {
       const id = PEND.shift(), h = houses && houses.get(id);
       if (h) { standHouse(id, h); ADDED = true; stats.adds++; }
     }
