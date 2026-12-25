@@ -29,7 +29,7 @@ def verdict(g, L, summ):
         return 'NO VERDICT (%s, %.0f s)' % ('CUT' if secs >= 1790 else 'KILLED' if any('null' in x for x in L) else 'no GATE line', secs)
 F, B, FS, BS = {}, {}, {}, {}
 for side, D, DS in (('fix', F, FS), ('base', B, BS)):
-    for fn in sorted(glob.glob('out/C_*_%s.log' % side)) + ['out/A_%s.log' % side, 'out/A2_SKISEL_%s.log' % side, 'out/R_%s.log' % side]:
+    for fn in sorted(glob.glob('out/C_*_%s.log' % side)) + ['out/A_%s.log' % side, 'out/A2_SKISEL_%s.log' % side, 'out/R1_%s.log' % side, 'out/R2_%s.log' % side]:
         try: s, sm = parse(fn)
         except FileNotFoundError: continue
         if 'A_' in fn and 'SKISEL' in s and not fn.endswith('SKISEL_%s.log' % side): s.pop('SKISEL')
