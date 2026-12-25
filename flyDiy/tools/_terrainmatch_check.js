@@ -190,8 +190,18 @@ const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 
       const miss = game && rig ? [...game].filter(k => !rig.has(k) && !skip[k]) : ['(not read)'];
       ok(rig && miss.length === 0, `tools/${name}: polyGeometry gets every key of the game's polySpec (liftCut included)`, miss.length ? 'missing ' + miss.join(' ') : [...rig].join(' ') + (Object.keys(skip).length ? '; skipped by RIG_SKIP: ' + Object.keys(skip).join(' ') : ''));
       ok(/liftCut: !!pp\.park/.test(src), `tools/${name}: its liftCut is the record's park flag, as the game's`); }
-    const parks = (O.pavePolys || []).filter(p => p.park);
-    ok(parks.length > 0 && /liftCut: !!pp\.park/.test(RP), 'the record marks the plane parks (27_premises park: a plane_park zone\'s draw) and the game cuts only those', parks.length + ' parks: ' + parks.map(p => p.id).join(' '));
+    // (REDS 25 Dec, A0: "parks > 0" read the record of 24 Dec morning. WS-541 (491713bdf5, A0's D1 a) undrew the 14 stand parks - zone and
+    //  name kept, no disc - so Jolene lays no park pavement and the row went red on a record decision, not a fault. The row now holds the
+    //  AGREEMENT: the pavements marked park are exactly the material entries the record's DRAWN plane parks lay (read here off the record
+    //  itself through PREMISES_GEN.areaEntries, not off the overlay), and the game cuts by that flag. A park drawn again is held at once)
+    const PGt = require(path.join(T, 'flight_core.js')).PREMISES_GEN, REC = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8'));
+    const C27 = fs.readFileSync(path.join(ROOT, 'src', 'core', '27_premises.js'), 'utf8');
+    const want = new Set(); for (const a of (REC.layers && REC.layers.areas) || []) { const Pz = a && a.props; if (Pz && Pz.zone && Pz.zone.type === 'plane_park' && Pz.draw) for (const q of PGt.areaEntries(a)) if (q.layer === 'material') want.add(q.entry.id); }
+    const zones = ((REC.layers && REC.layers.areas) || []).filter(a => a && a.props && a.props.zone && a.props.zone.type === 'plane_park').length;
+    const parks = (O.pavePolys || []).filter(p => p.park), got = new Set(parks.map(p => p.id));
+    ok(want.size === got.size && [...want].every(id => got.has(id)) && /liftCut: !!pp\.park/.test(RP) && /Pz\.zone\.type === 'plane_park' && Pz\.draw\)/.test(C27),
+      'the pavements cut are exactly the ones the record\'s drawn plane parks lay (27_premises parkDraws -> park; the game\'s liftCut reads it)',
+      zones + ' plane_park zones, ' + want.size + ' drawn, ' + got.size + ' pavements marked park' + (want.size ? ': ' + [...got].join(' ') : ' (WS-541: the stand parks undrawn - nothing to cut)'));
   }
   {
     const hL = (x, z) => 3 * Math.sin(x / 9) * Math.cos(z / 7) + 0.4 * Math.sin(x / 2.3) + 0.02 * x, box = [45, 35, Math.cos(0.4), Math.sin(0.4), 30, 9];
