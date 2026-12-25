@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T13:09:37Z (UTC)
+- updated: 2026-12-25T13:27:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg-to2 (from * A0 REDS; torun2.sh, 3 flights then t3map)
-- last progress: 13:09Z regroup-oo-c DONE (M3 FAIL 7, F0 PASS, F1 PASS). torun2: ~1 nudge / 6 min per flight -> first three ~13:40Z, t3map alone ~14:20Z; torun3 (2 flights) then ~14:20-14:50Z, inside its 16:30-local limit; ws632-5b after (~14:50Z)
+- last progress: 13:27Z torun2 t3 6/8, pf3 6/8, live 8/8; torun3 dropped; ws632-5b skipped
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
-7. reds-c172leg-to3 (from * A0 REDS): torun3.sh @ b90d1da4b after torun2's C172TO2 DONE; must end before 16:30 local
-8. ws632-5b (from * World, A0's request; only if it can START before 16:30 local, nothing beside it): towngeo_ab.js NB,GA,GB --par 2 on 2c4f7ab4f (tree built). Planned start ~14:50Z (15:50 local), right after torun3; RUNNING pushed only when it starts
+6. Brutus-3 full count, 3 lists (from * A0 REDS; ref to come) - right after torun2
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -92,3 +91,5 @@
 - reds-fullb2-3 (from * A0 REDS, brutus-2 3d854a84c): DROPPED by its sender before it started (another worker runs it). Nothing run or pushed.
 - skinflip-1 (from * Livery, bc4c137c5): DROPPED, replaced by skinflip-2 before it started (the sender: 'if skinflip-1 hasn't started, drop it'). Nothing run or pushed.
 - skinflip-2 (from * Livery): STOPPED on Livery's word (A0's ruling) at 11:46Z - candidate run stopped, base helper archived, no verdicts; 'stopped' line on claude/ci-results-skinflip-2
+- reds-c172leg-to3: DROPPED by * A0 REDS (moved to another worker) before it started
+- ws632-5b (from * World, A0's request, 'only if free'): SKIPPED as its message asked - the box goes to * A0 REDS' Brutus-3 count lists right after torun2, so it could not have the box to itself; nothing written to its branch, WORKER-5 runs it
