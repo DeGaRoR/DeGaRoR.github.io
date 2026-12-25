@@ -1,0 +1,33 @@
+# patchtrace-1 (* World · rocks & ground) on WORKER-7, 2026-12-25T21:34:14Z, nproc 4
+# OLD HEAD 3ac6200cf1e330039506eb6e56383a490d23a19c (want 3ac6200cf1e330039506eb6e56383a490d23a19c); its committed built files as they are, no build; patch_census.js copied from 4ef580dfe3c6acfe7e5a4c013a52df5e5914ce45
+== OLD: node flyDiy/tools/patch_census.js --tolpx 1 --blocks --json old_1.json
+PATCH CENSUS (src/viewer/render_premises.js, patchTolPx 1): 231 blocks, 3203 chunks, built in 20000 ms
+  triangles by level (every block): 2 m 6834944, 4 m 1777536, 8 m 478784, 16 m 136896; the 2 m level 6834944
+  HOME stand   the patch drawn: 1136736 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 6 / 11 / 194)
+  HOME taxi    the patch drawn: 1174096 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 8 / 11 / 192)
+  w3 stand     the patch drawn: 1332224 triangles (blocks at 2 / 4 / 8 / 16 m: 22 / 11 / 21 / 177)
+# rc=0 2026-12-25T21:34:42Z
+== OLD: node flyDiy/tools/patch_census.js --tolpx 6 --blocks --json old_6.json
+PATCH CENSUS (src/viewer/render_premises.js, patchTolPx 6): 231 blocks, 3203 chunks, built in 19427 ms
+  triangles by level (every block): 2 m 6834944, 4 m 1777536, 8 m 478784, 16 m 136896; the 2 m level 6834944
+  HOME stand   the patch drawn: 398176 triangles (blocks at 2 / 4 / 8 / 16 m: 3 / 1 / 0 / 227)
+  HOME taxi    the patch drawn: 382288 triangles (blocks at 2 / 4 / 8 / 16 m: 3 / 1 / 2 / 225)
+  w3 stand     the patch drawn: 477152 triangles (blocks at 2 / 4 / 8 / 16 m: 7 / 1 / 7 / 216)
+# rc=0 2026-12-25T21:35:08Z
+# NEW HEAD 4ef580dfe3c6acfe7e5a4c013a52df5e5914ce45 (want 4ef580dfe3c6acfe7e5a4c013a52df5e5914ce45)
+# NEW build rc=0 (never pushed), HEAD after build 4ef580dfe3c6acfe7e5a4c013a52df5e5914ce45
+== NEW: node flyDiy/tools/patch_census.js --tolpx 1 --blocks --json new_1.json
+PATCH CENSUS (src/viewer/render_premises.js, patchTolPx 1): 349 blocks, 4991 chunks, built in 20091 ms
+  triangles by level (every block): 2 m 10642688, 4 m 2765952, 8 m 744128, 16 m 212352; the 2 m level 10642688
+  HOME stand   the patch drawn: 1250672 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 7 / 11 / 311)
+  HOME taxi    the patch drawn: 1288032 triangles (blocks at 2 / 4 / 8 / 16 m: 20 / 9 / 11 / 309)
+  w3 stand     the patch drawn: 1432064 triangles (blocks at 2 / 4 / 8 / 16 m: 22 / 11 / 19 / 297)
+# rc=0 2026-12-25T21:35:41Z
+== NEW: node flyDiy/tools/patch_census.js --tolpx 6 --blocks --json new_6.json
+PATCH CENSUS (src/viewer/render_premises.js, patchTolPx 6): 349 blocks, 4991 chunks, built in 19650 ms
+  triangles by level (every block): 2 m 10642688, 4 m 2765952, 8 m 744128, 16 m 212352; the 2 m level 10642688
+  HOME stand   the patch drawn: 473632 triangles (blocks at 2 / 4 / 8 / 16 m: 3 / 1 / 0 / 345)
+  HOME taxi    the patch drawn: 455696 triangles (blocks at 2 / 4 / 8 / 16 m: 3 / 1 / 1 / 344)
+  w3 stand     the patch drawn: 553584 triangles (blocks at 2 / 4 / 8 / 16 m: 7 / 1 / 8 / 333)
+# rc=0 2026-12-25T21:36:10Z
+DONE patchtrace-1
