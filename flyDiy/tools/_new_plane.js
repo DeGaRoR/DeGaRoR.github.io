@@ -414,7 +414,7 @@ function stanceFor(ch) {
 //   both         the prop clearance >= 0.25 m on a tailwheel, 0.22 m on a nose wheel (FAR 23.925 0.229 / 0.178, a
 //                margin over each): the mains lengthened, a tricycle's nose leg with them
 // Returns the cage rows to change, or null when the drawn stance already holds (then nothing is rebuilt).
-const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
+const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
 function coreFn(n) {
   if (typeof W[n] === 'function') return W[n];
   try { const f = eval('typeof ' + n + ' === "function" ? ' + n + ' : null'); if (f) return f; } catch (e) {}
@@ -527,7 +527,12 @@ function stanceFit(spec, cage) {
       return cx - hh * tanR(Math.max(5, FIT.tailRake - deck3));
     }
     const share = (cx - FIT.noseShare * twX) / (1 - FIT.noseShare);
-    return Math.max(share, cx + hh * tanR(FIT.tipBack));
+    // WS-652: the tip-back's 15 deg wins over the 0.25 share, but never past FIT.shareMax on the nose wheel while the angle
+    // can still give way to FIT.tipBackMin (GATE NEWPLANE's floor is 12): a tall-legged tricycle (the user's deep nose
+    // drops the thrust line, the prop's clearance lengthens the legs) had its mains pushed aft until the nose wheel
+    // carried 42 % (the band is 5-40)
+    const sMax = (cx - FIT.shareMax * twX) / (1 - FIT.shareMax);
+    return Math.max(share, Math.min(cx + hh * tanR(FIT.tipBack), Math.max(cx + hh * tanR(FIT.tipBackMin), sMax)));
   };
   // a taildragger's three-point deck brought into 8-15 deg (GEN_RULES.deckMin/Max) by its tailwheel leg (the castor's s2_twLegDrop lowers
   // the tailwheel's contact 1:1): aimed at 12, from the mains as they stand
