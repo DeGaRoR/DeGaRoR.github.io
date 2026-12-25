@@ -3,3 +3,5 @@ trim0 round 0 under 29 kg 5.77 79 s
 trim0 round 1 under 17 kg 5.94 110 s
 trim0 round 2 under 5 kg 5.98 140 s
 trim0 round 3 under 1 kg 6.00 170 s
+trim0 round 4 under 1 kg 6.00 199 s
+trim0 round 5 under 1 kg 6.00 229 s
