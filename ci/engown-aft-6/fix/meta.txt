@@ -1,0 +1,5 @@
+job engown-aft-6 from * Livery (A0's ruling, 25 Dec ~10:3xZ; replaces engown-aft-5b, which was never started)
+ref ab7583d6489b9d93839c43da64331c8d535d211e (ab7583d64 (claude/engown-aft-wip-5))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T10:33:14Z
+NOTE: FIX side: the 10 gates of the job on ab7583d64; checked out with checkout -f, HEAD checked (S2-head.log); built; caches off (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, for the build and the gates); --only as written (no GATES_CORE: run_gates.js:1800-1803, --only implies the full scope). Then each gate that is not PASS runs alone on the base claude/a0-brutus-3 e44528645, built the same way (ci/engown-aft-6/base/).

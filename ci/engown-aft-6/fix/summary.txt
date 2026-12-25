@@ -1,0 +1,13 @@
+RUNNING engown-aft-6
+ENGCONFIG (not run yet)
+INSTANT (not run yet)
+LIGHT (not run yet)
+CLIP (not run yet)
+COWL (not run yet)
+SKINMAT (not run yet)
+REALBAND (not run yet)
+BUILT (not run yet)
+COMMITHYGIENE (not run yet)
+CARDS SKIPPED SKIPPED-BROWSER (tools/_cards_check.js:269 looks for Chrome, :344 drives it over a CDP WebSocket; node-only worker)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 9 of 10
