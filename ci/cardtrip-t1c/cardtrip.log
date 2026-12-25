@@ -2207,3 +2207,141 @@ DRFT builds/boatlab/be103.json  v10 | f->A changed 4 dropped 0 added 9 (silent 4
        ~ engines[0].y  2.231938879 -> 2.231938878
        ~ engines[1].x  2.019836381 -> 2.019836382
        ~ engines[1].y  2.231938879 -> 2.231938878
+DRFT builds/boatlab/tandem.json  v10 | f->A changed 4 dropped 0 added 7 (silent 4, on the banner 0) | A->B 0
+       ~ engines[0].x  0.379885384 -> 0.3798853821
+       ~ engines[0].y  2.719793639 -> 2.719793648
+       ~ engines[1].x  1.539177384 -> 1.539177382
+       ~ engines[1].y  2.719793639 -> 2.719793648
+DRFT builds/boatlab/rodBoat.json  v10 | f->A changed 1 dropped 0 added 5 (silent 1, on the banner 0) | A->B 0
+       ~ engines[0].y  2.269756188 -> 2.269756248
+DRFT builds/boatlab/twoStep.json  v10 | f->A changed 2 dropped 0 added 5 (silent 2, on the banner 0) | A->B 0
+       ~ engines[0].y  2.469793397 -> 2.469793387
+       ~ cooling.headsAll  0.40134 -> 0.32741
+DRFT builds/boatlab/fourBare.json  v10 | f->A changed 4 dropped 0 added 1 (silent 4, on the banner 0) | A->B 0
+       ~ engines[0].y  2.071254402 -> 2.071254411
+       ~ engines[1].y  2.071254402 -> 2.071254411
+       ~ engines[2].y  2.14007408 -> 2.140074119
+       ~ engines[3].y  2.14007408 -> 2.140074119
+DRFT builds/boatlab/pushAft.json  v10 | f->A changed 4 dropped 0 added 1 (silent 4, on the banner 0) | A->B 0
+       ~ tail.vHeight  1.396240173 -> 1.396240135  (field)
+       ~ tail.vChord  1.011687944 -> 1.011687972  (field)
+       ~ tail.boomX0  1.794471704 -> 1.794471657
+       ~ tail.stabY  1.647397377 -> 1.647397407
+DRFT builds/player/blue_plane_2026-12-20.json  v10 | f->A changed 0 dropped 1 added 7 (silent 1, on the banner 0) | A->B 0
+       - systems.noRoom[0]  "gear"
+DRFT builds/player/blue_plane_4_2026-12-20.json  v10 | f->A changed 2 dropped 0 added 6 (silent 2, on the banner 0) | A->B 0
+       ~ cooling.scoopAlt  0.2614 -> 0.26131
+       ~ cooling.headsAll  0.41428 -> 0.34527
+ok   builds/player/the_bee_2026-12-21.json  v10 | f->A changed 0 dropped 0 added 6 (silent 0, on the banner 0) | A->B 0
+ok   builds/player/baron_2026-12-20.json  v10 | f->A changed 0 dropped 0 added 7 (silent 0, on the banner 0) | A->B 0
+DRFT tools/fixtures/test_copies/cessna172r_pre_refit_2026-11-08.json  v10 | f->A changed 61 dropped 26 added 265 (silent 87, on the banner 0) | A->B 0
+       ~ wings[0].xLE  0.15445 -> 0.65658
+       ~ wings[0].yRoot  1.420337451 -> 1.420337002
+       ~ controls.elevator.chord  0.4395514613 -> 0.4395535875
+       ~ engines[0].x  -1.101548142 -> -0.603509542
+       ~ cabin.glazing  "bubble" -> "glass"  (field)
+       ~ cabin.halfW  0.4923159414 -> 0.4923201274  (field)
+       ~ cabin.h  1.510337451 -> 1.510337002  (field)
+       ~ cabin.noseGap  0.9536 -> 1.45573
+       ~ cabin.seatsX[0]  0.4986 -> 1.00073
+       ~ cabin.seatsX[1]  0.4986 -> 1.00073
+       ~ cabin.seatsX[2]  1.5231 -> 2.02523
+       ~ cabin.seatsX[3]  1.5231 -> 2.02523
+       ~ gear.x  1.272364295 -> 1.774494295
+       ~ gear.y  -0.3404224458 -> -0.3404228952  (field)
+       ~ gear.twX  -0.336635705 -> 0.165494295
+       ~ gear.twY  -0.3631815892 -> -0.3696585236
+       ~ fuselage.tailArm  5.7514 -> 6.25353  (field)
+       ~ fuselage.tailW  0.08946077245 -> 0.08976951021
+       ~ fuselage.tailBot  0.3679362687 -> 0.367633073
+       ~ fuselage.tailTop  0.8255364705 -> 0.8256777533
+       ~ fuselage.profile[0].w  0.495234508 -> 0.4930352585
+       ~ fuselage.profile[0].yb  -0.009343480979 -> -0.009067629598
+       ~ fuselage.profile[0].yt  1.501328982 -> 1.386997771
+       ~ fuselage.profile[1].w  0.4381783593 -> 0.4369388892
+       ~ fuselage.profile[1].yb  0.03219676967 -> 0.03219632029
+       ~ fuselage.profile[1].yt  1.154502035 -> 1.115779849
+       ~ fuselage.profile[2].w  0.3895401514 -> 0.3895402156
+       ~ fuselage.profile[2].yb  0.07065278666 -> 0.07065233729
+       ~ fuselage.profile[2].yt  0.9647111634 -> 0.964710714
+       ~ fuselage.profile[3].w  0.3397822997 -> 0.3397822818
+       ~ fuselage.profile[3].yb  0.1202493955 -> 0.1202489461
+       ~ fuselage.profile[3].yt  0.9414922723 -> 0.9414918229
+       ~ fuselage.profile[4].w  0.2899324719 -> 0.2899323641
+       ~ fuselage.profile[4].yb  0.1698460043 -> 0.1698455549
+       ~ fuselage.profile[4].yt  0.9182733812 -> 0.9182729318
+       ~ fuselage.profile[5].w  0.239972026 -> 0.2399722268
+       ~ fuselage.profile[5].yb  0.2194426131 -> 0.2194421637
+       ~ fuselage.profile[5].yt  0.8950544901 -> 0.8950540407
+       ~ fuselage.profile[6].w  0.1898784225 -> 0.1898780938
+       ~ fuselage.profile[6].yb  0.2690392219 -> 0.2690387726
+       - cage.leanPaxDeg  0  (cage)
+       - cage.leanCabDeg  0  (cage)
+       - cage.leanPivot  "floor"  (cage)
+       - cage.taperW  0.84  (cage)
+       - cage.ringCabW  0  (cage)
+       - cage.ringWinW  0  (cage)
+       - cage.ringScrW  0  (cage)
+       - cage.ringNoseBot  0  (cage)
+       - cage.ringScrBot  0  (cage)
+       - cage.ringWinTop  0  (cage)
+       - cage.ringWinBot  0.04  (cage)
+       - cage.ringCabTop  0  (cage)
+       - cage.ringCabBot  0  (cage)
+       - cage.ringNoseTop  0  (cage)
+       - cage.dumOn  1  (cage)
+       - cage.dumSize  1  (cage)
+       - cage.dumElbows  0.08  (cage)
+       - cage.dumKnees  0  (cage)
+       - cage.dumRecline  0  (cage)
+       - cage.dumMarkers  1  (cage)
+       - cage.pilotWho  2  (cage)
+       - cage.copWho  5  (cage)
+       - cage.dumFist  0.5  (cage)
+       - cage.dumIdle  0.5  (cage)
+       - cage.dumHandGrip  0.075  (cage)
+       - cage.paxSize  1  (cage)
+
+SILENT moves on files at v10, by path (files):
+   36  tail.vTaper
+   32  cage.dumOn
+   32  cage.dumSize
+   32  cage.dumElbows
+   32  cage.dumKnees
+   32  cage.dumRecline
+   32  cage.dumMarkers
+   32  cage.pilotWho
+   32  cage.copWho
+   32  cage.dumFist
+   32  cage.dumIdle
+   32  cage.dumHandGrip
+   32  cage.paxSize
+   32  tail.vChord
+   26  tail.Sv
+   24  controls.rudder.chord
+   23  tail.vX
+   22  tail.stabH
+   21  tail.vSweep
+   20  tail.vHeight
+   17  engines[0].y
+   15  fuselage.tailBot
+   15  fuselage.tailTop
+   15  cabin.seatsX[1]
+   14  fuselage.tailW
+   14  tail.vAngle
+   13  fuselage.profile[1].yb
+   13  fuselage.profile[1].yt
+   12  fuselage.profile[0].w
+   12  fuselage.profile[1].w
+   12  tail.hChord
+   12  tail.boomIncl
+   12  tail.boomDy
+   12  cage.leanPaxDeg
+   12  cage.leanCabDeg
+   12  cage.leanPivot
+   12  cage.taperW
+   12  cage.ringCabW
+   12  cage.ringWinW
+   12  cage.ringScrW
+
+SUMMARY: 107 files, 1 errors; at v10: 84 files, 76 with a silent first-load move; second trip not identical on 0

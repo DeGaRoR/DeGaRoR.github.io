@@ -1,8 +1,52 @@
-PART cardtrip-t1c (17:41Z): 2209 log lines so far
+DONE cardtrip-t1c on de44a39f23 (WORKER-3 helper 2)
 HEAD after build: de44a39f238c8c77fea50b2ac69df87ba63888e6 (= de44a39f238c8c77fea50b2ac69df87ba63888e6); build exit 0 (uncommitted); FLYDIY_JOIN_NOCACHE=1 node --max-old-space-size=6144 tools/cardtrip_trace.js --out=../cardtrip.json --max=40
+run: exit 0 wall 2309 s end 17:44:35
 
 == SUMMARY line
-(none yet)
+SUMMARY: 107 files, 1 errors; at v10: 84 files, 76 with a silent first-load move; second trip not identical on 0
+
+== SILENT moves on files at v10, by path (word for word)
+SILENT moves on files at v10, by path (files):
+   36  tail.vTaper
+   32  cage.dumOn
+   32  cage.dumSize
+   32  cage.dumElbows
+   32  cage.dumKnees
+   32  cage.dumRecline
+   32  cage.dumMarkers
+   32  cage.pilotWho
+   32  cage.copWho
+   32  cage.dumFist
+   32  cage.dumIdle
+   32  cage.dumHandGrip
+   32  cage.paxSize
+   32  tail.vChord
+   26  tail.Sv
+   24  controls.rudder.chord
+   23  tail.vX
+   22  tail.stabH
+   21  tail.vSweep
+   20  tail.vHeight
+   17  engines[0].y
+   15  fuselage.tailBot
+   15  fuselage.tailTop
+   15  cabin.seatsX[1]
+   14  fuselage.tailW
+   14  tail.vAngle
+   13  fuselage.profile[1].yb
+   13  fuselage.profile[1].yt
+   12  fuselage.profile[0].w
+   12  fuselage.profile[1].w
+   12  tail.hChord
+   12  tail.boomIncl
+   12  tail.boomDy
+   12  cage.leanPaxDeg
+   12  cage.leanCabDeg
+   12  cage.leanPivot
+   12  cage.taperW
+   12  cage.ringCabW
+   12  cage.ringWinW
+   12  cage.ringScrW
 
 == ERR lines (1)
 ERR  builds/cessna172r_floats_2026-11-08.json: ENOENT: no such file or directory, open '/tmp/claude-0/s/571582303081/scratchpad/ct/flyDiy/builds/cessna172r_floats_2026-11-08.json'
