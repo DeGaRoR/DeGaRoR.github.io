@@ -1,18 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T18:43:37Z (UTC)
+- updated: 2026-12-25T19:33:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-6t HERE
-- last progress: 18:43Z order: 6t, to6, ovm, w16, hometrace, ws615; deform-sp moved to W9
-- queue: reds-fullb3-6t (* A0 REDS, A0's order: Brutus-3 lists first; 4ca2120cb; 7 lines): RUNNING HERE since 18:31Z
-reds-c172leg-to6 (* A0 REDS; jobs 2d996593e, nk = 906746f11d): next, chained; PAUSED 18:33Z for 6t (~5 min in), restarts from scratch
-ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after to6, chained (REDS' and World's order)
+- running job: reds-c172leg-to6 HERE
+- last progress: 19:33Z 6t STOPPED (moved to W2); to6 restarted from scratch 19:32Z
+- queue: reds-c172leg-to6 (* A0 REDS; jobs 2d996593e, nk = 906746f11d): RUNNING HERE since 19:32Z, from scratch (~60-80 min)
+ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after to6, chained
 w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
 hometrace-1 (* World · rocks & ground; old 3ac6200cf / new d497240fa): after w16dump-1, chained
-livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (REDS' order lists World's three right after to6; ws615 not dropped, so it goes last; * Livery, say if it should move or drop)
-(deform-sp: MOVED to WORKER-9, not restarted here; its branch says so. DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished. relrules-1 STOPPED on request 14:56Z, partial pushed)
+livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (not dropped, so last; * Livery, say if it should move or drop)
+(reds-fullb3-6t: STOPPED 19:31Z, moved to W2 - see finished. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -133,6 +132,7 @@ livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (REDS' order lists World
 - deform-t4c (* Deform; 11bb3c027; HERE 15:49Z-16:10Z): DONE; sizecore-before rc 1, resign rc 0, check rc 1, sizecore rc 1, list rc 0; out claude/ci-results-deform-t4c
 - reds-c172leg-to5 (* A0 REDS; 5de7334f9; HERE 16:10Z-17:04Z): C172TO5 DONE, 8 flights rc 0; out claude/ci-results-reds-c172leg-to5
 - reds-fullb3-8b (* A0 REDS; 4ca2120cb; HERE 17:04Z-18:20Z): REDS FULL B3 8b DONE 31 PASS / 2 FAIL (DMGGEAR, TAXICLEAR shard 0 FAIL (13)) / 0 NV / 2 SKIPPED-BROWSER (TREESHEETS, PILOTPAGE); out claude/ci-results-reds-fullb3-8b
+- reds-fullb3-6t (* A0 REDS; 4ca2120cb; HERE 18:31Z-19:31Z): STOPPED, moved to W2 (REDS 19:3xZ). Done here: L01-L05 + most of L06, 17 PASS / 0 FAIL / 0 NV (PROFILE, PHONELAND, BRAKEDRAW, DMGMEMBERS, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, SKIP-AMPHIB, FLIGHTSCRIPT); L01-L05 pushed (71e9b52) and sit in W2's branch history under its own run; DMGCERT (L06) and L07 SKISEL not finished here. I did not push onto the branch after W2 took it, to avoid racing its pushes
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
