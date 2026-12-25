@@ -8,3 +8,5 @@ line 03 start 18:05:58Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 03 exit 0 18:27:01Z
 line 04 start 18:27:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
 line 04 exit 1 18:29:21Z
+line 05 start 18:29:24Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,WS109
+line 05 INTERRUPTED at 18:59:54Z by WORKER-9, by A0 REDS's order (pause the running job, run reds-fullb3-7m2 NOW, then angledpins-1, deform-sp; then resume); 2 of its 5 jobs had ended, WS109 shards were at ~20 min; line 05 re-runs whole on resume
