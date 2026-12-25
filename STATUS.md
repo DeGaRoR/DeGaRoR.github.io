@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T10:32:54Z (UTC)
+- updated: 2026-12-25T10:32:58Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T10:32:54Z dsk-b-fix: batch 18 done
+- last progress: 2026-12-25T10:32:58Z dsk-b-fix: DONE
 
 ## Queue (in order)
 RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z; batch 18 of 18) -> engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
