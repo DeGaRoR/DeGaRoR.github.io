@@ -3153,13 +3153,19 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   finCluster('FIN', [...VF, ...VR, ...VX, ...VX2, FIN], [TPT, TPB, last.TL, last.TR],
              hV, chordV(0), MB, { front: VF[0], rear: VR[0], tip: FIN });
   // FIN-KEEL: the tab's quarter-chord point (x aft of the root's mid-chord, under the post's top) as non-negative
-  // weights on three nodes that stand there already - the post's top and bottom and the fin's rear root (no new node:
-  // a light one would set the integrator's step, G457); outside their triangle, its nearest point. Its skin as the
-  // fin's bays bill theirs
+  // weights on nodes that stand there already (no new node: a light one would set the integrator's step, G457);
+  // outside their triangle, its nearest point. Its skin as the fin's bays bill theirs.
+  // KEEL-BODY (25 Dec, DMGINTEGRITY): the tab hangs UNDER THE POST - body structure - so it is weighed on BODY nodes
+  // only: the post's top and bottom and the last ring's bottom pair (as one centreline point, half its weight on each
+  // side). It was on [TPT, TPB, VR[0]], the fin's rear root: when fin:attach broke the strip stood on two pieces (the
+  // fin gone, the body), against G1820 - DMGINTEGRITY red from 9b66214209 on. Aft of the post the point clamps to the
+  // post's line (the tab's few cm behind it are not flown; the arm is the post's)
   let keelT = null;
   if (Ak > 0) {
     const tx = t.vX + t.keel.dx, ty = lastST.yt - Math.min(lastST.yt - lastST.yb, t.keel.dy);
-    keelT = { S: Ak, c: t.keel.c, w: genBaryW([TPT, TPB, VR[0]].map(i => nodes[i].p), tx, ty).map((w, k) => [[TPT, TPB, VR[0]][k], w]) };
+    const pB = [0.5 * (nodes[last.BL].p[0] + nodes[last.BR].p[0]), 0.5 * (nodes[last.BL].p[1] + nodes[last.BR].p[1]), 0];
+    const wK = genBaryW([nodes[TPT].p, nodes[TPB].p, pB], tx, ty);
+    keelT = { S: Ak, c: t.keel.c, w: [[TPT, wK[0]], [TPB, wK[1]], [last.BL, 0.5 * wK[2]], [last.BR, 0.5 * wK[2]]] };
     cover(1.9 * Ak, [TPT, TPB, VR[0]]);
   }
   TAIL = { HF, HR, HB, VF, VR, VX, VX2, zsH, semiH, zRootH, chordH, hV, chordV, nV,
