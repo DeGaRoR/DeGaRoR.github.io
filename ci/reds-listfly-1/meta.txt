@@ -1,0 +1,6 @@
+job reds-listfly-1 (* A0 REDS)
+worker [CLOUD] WORKER-6
+start 2026-12-25T19:40:43Z
+nproc 4
+node v22.24.0
+cmd: bash listfly.sh /workspace/DeGaRoR.github.io /workspace/worker6/out-reds-listfly-1/ci/reds-listfly-1    (the script from claude/reds-full-jobs 7e8de750a, archb3/, run as is)
