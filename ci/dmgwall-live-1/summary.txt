@@ -1,1 +1,33 @@
-RUNNING dmgwall-live-1 (WORKER-10, 11:40:35Z)
+CHUNK 1/2 done 11:43:17Z
+dmgwall-keel-1: metal Cessna trunk-2.5, keel vs FLYDIY_NOKEEL=1, both unsized, one tree
+== steps
+build exit 0
+sizing stripped (had one: false)
+probe NOKEEL=0 keel null sizing unsized beams 495 nodes 117
+probe NOKEEL=1 keel null sizing unsized beams 495 nodes 117
+chunk 1 start 11:40:51
+live 0-3 exit 0
+live 4-7 exit 0
+live 8-11 exit 0
+chunk 1 end 11:43:17
+
+== live (12 members)
+  #0   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #1   broken   73  1mm   0.832 %  1cm   0.192 %  5cm   0.002 %  worst 0.0598 m  by joint 0.491%, doorPanel 0.302%, windshield 0.029%, paneEdge 0.004%
+  #2   broken   36  1mm   0.124 %  1cm   0.006 %  5cm   0.000 %  worst 0.0477 m  by joint 0.109%, windshield 0.014%, paneEdge 0.001%
+  #3   broken   89  1mm   0.166 %  1cm   0.000 %  5cm   0.000 %  worst 0.0065 m  by joint 0.166%
+  #4   broken  135  1mm   0.221 %  1cm   0.065 %  5cm   0.002 %  worst 0.0567 m  by joint 0.136%, doorPanel 0.083%, reveal 0.001%, toele 0.001%
+  #5   broken   34  1mm   0.060 %  1cm   0.001 %  5cm   0.000 %  worst 0.0475 m  by joint 0.058%, windshield 0.002%, paneEdge 0.000%
+  #6   broken   58  1mm   0.213 %  1cm   0.021 %  5cm   0.000 %  worst 0.0477 m  by joint 0.168%, windshield 0.027%, doorPanel 0.016%, paneEdge 0.002%
+  #7   broken   97  1mm   0.049 %  1cm   0.008 %  5cm   0.000 %  worst 0.0361 m  by joint 0.024%, windshield 0.012%, doorPanel 0.005%, drawnPane 0.004%
+  #8   broken   88  1mm   0.825 %  1cm   0.385 %  5cm   0.033 %  worst 0.0626 m  by doorPanel 0.515%, joint 0.297%, windshield 0.005%, fireProof 0.003%
+  #9   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #10  broken   50  1mm   0.088 %  1cm   0.007 %  5cm   0.000 %  worst 0.0477 m  by joint 0.061%, windshield 0.013%, drawnPane 0.004%, reveal 0.004%
+  #11  broken   38  1mm   0.041 %  1cm   0.001 %  5cm   0.000 %  worst 0.0476 m  by joint 0.039%, windshield 0.002%, paneEdge 0.000%
+  DOOR-PAD-OUT group (past 1 cm over 0.1 %): 2/12   doorPanel leak >= 0.1 %: 2/12
+  mm     median 0.106 %  p10 0.004 %  p90 0.765 %  members over the gate limit 0/12
+  cm     median 0.006 %  p10 0.000 %  p90 0.180 %  members over the gate limit 2/12
+  cm5    median 0.000 %  p10 0.000 %  p90 0.002 %  members over the gate limit 1/12
+  broken median 54  p10 34.2  p90 96.2
+
+DONE-SUM members live 12
