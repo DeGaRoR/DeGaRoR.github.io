@@ -25,7 +25,8 @@
   'use strict';
   const W = typeof window !== 'undefined' ? window : null;
   const PW_W = 2048;                                     // = skin_break.js GPU_W: the place textures' width
-  const TXK = ['PA', 'PW0', 'PW1', 'PI0', 'PI1'];       // the place textures (skin_break.js placeArrays), units 1-5
+  const TXK = ['PA', 'PW0', 'PW1', 'PI0', 'PI1', 'PC', 'PD'];   // the place textures (skin_break.js placeArrays), units 1-7 (PC / PD: DMGWALL-RIDE)
+  const WALL_AREA_GL = '1e-12';                        // = skin_break.js WALL_AREA (GLSL text)
   const SB_placeArrays = rows => { const n = rows * PW_W * 4, o = {}; for (const k of TXK) o[k] = new Float32Array(n); return o; };
 
   // THE RIDING, per vertex: skin_break.js rideMirror is this, line for line. aPl: the vertex's place (texel aPl % 2048,
@@ -33,17 +34,21 @@
   // fourth the loop stops there, the mirror runs them through: + 0); aN0: its rest normal in the frame's rest coordinates. uNd: 2 texels a node - (live -
   // origin, 0), its turn (x, y, z, w). uMi: the live oblique basis' inverse, uBt its transpose (the normal drawn as the
   // CPU's turnN draws it: B^T n), uPx the group's offset (o + the part's pivot), uDown gravity (the drape)
+  // DMGWALL-RIDE (25 Dec): a wall place (PC.x > 0) is drawn on its covering triangle - its three places ridden here as any
+  // place (ride()), its foot their barycentric blend, its rest offset (PD.yzw) in the live triangle's frame (edge, normal,
+  // normal x edge); a triangle with no area leaves it on its own riding. Its normal keeps its own turn (skin_break.js wallAt)
   const RIDE_VS = [
     '#version 300 es',
     'precision highp float; precision highp int; precision highp sampler2D;',
     'layout(location = 0) in uint aPl;',
     'layout(location = 1) in vec3 aN0;',
-    'uniform sampler2D uNd; uniform sampler2D uPA; uniform sampler2D uPW0; uniform sampler2D uPW1; uniform sampler2D uPI0; uniform sampler2D uPI1;',
+    'uniform sampler2D uNd; uniform sampler2D uPA; uniform sampler2D uPW0; uniform sampler2D uPW1; uniform sampler2D uPI0; uniform sampler2D uPI1; uniform sampler2D uPC; uniform sampler2D uPD;',
     'uniform mat3 uMi; uniform mat3 uBt; uniform vec3 uPx; uniform vec3 uDown; uniform int uMode;',
     'out vec3 vPos; out vec3 vNrm;',
     'vec3 qrot(vec4 q, vec3 v) { vec3 t = 2.0 * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }',
-    'void main() {',
-    '  ivec2 c = ivec2(int(aPl & 2047u), int(aPl >> 11u));',
+    'vec4 gQ;',
+    'vec3 ride(uint pl) {',
+    '  ivec2 c = ivec2(int(pl & 2047u), int(pl >> 11u));',
     '  vec4 A = texelFetch(uPA, c, 0);',
     '  vec4 W0 = texelFetch(uPW0, c, 0), W1 = texelFetch(uPW1, c, 0);',
     '  vec4 F0 = texelFetch(uPI0, c, 0), F1 = texelFetch(uPI1, c, 0);',
@@ -63,6 +68,20 @@
     '  }',
     '  float L = length(q); if (L > 0.0) q /= L;',
     '  vec3 p = (l + qrot(q, A.xyz)) + A.w * uDown;',
+    '  gQ = q;',
+    '  return p;',
+    '}',
+    'void main() {',
+    '  vec3 p = ride(aPl); vec4 q = gQ;',
+    '  ivec2 c = ivec2(int(aPl & 2047u), int(aPl >> 11u));',
+    '  vec4 WC = texelFetch(uPC, c, 0);',
+    '  if (WC.x > 0.5) {',
+    '    vec4 WD = texelFetch(uPD, c, 0);',
+    '    vec3 ta = ride(uint(WC.x + 0.5) - 1u), tb = ride(uint(WC.y + 0.5) - 1u), tc = ride(uint(WC.z + 0.5) - 1u);',
+    '    vec3 u = tb - ta, nw = cross(u, tc - ta); float nl = length(nw), ul = length(u);',
+    '    if (nl > ' + WALL_AREA_GL + ' && ul > 0.0) { vec3 nn = nw / nl, e1 = u / ul, e2 = cross(nn, e1);',
+    '      p = ((WC.w * ta + WD.x * tb) + (1.0 - WC.w - WD.x) * tc) + ((WD.y * e1 + WD.z * nn) + WD.w * e2); }',
+    '  }',
     '  if (uMode == 1) { vPos = p; vNrm = vec3(0.0); }',   // (the places mode: the world position less the origin - the tear's)
     '  else {',
     '    vPos = uMi * p - uPx;',
@@ -70,7 +89,7 @@
     '    vNrm = nn > 0.0 ? n / nn : n;',
     '  }',
     '  gl_Position = vec4(0.0, 0.0, 0.0, 1.0);',   // (no gl_PointSize: nothing is rasterised - and ANGLE's point-sprite path stays out)
-    '}'].join('\n');
+'}'].join('\n');
   const RIDE_FS = '#version 300 es\nprecision lowp float; out vec4 o; void main() { o = vec4(0.0); }';
 
   const G = { prog: null, gl: null, ext: null, t0: 0, linkMs: null, ok: null, err: null, loc: null, tf: null, nd: null, ndW: 0,
@@ -104,7 +123,7 @@
       return false;
     }
     const u = n => gl.getUniformLocation(p, n);
-    G.loc = { nd: u('uNd'), tx: ['uPA', 'uPW0', 'uPW1', 'uPI0', 'uPI1'].map(u), mi: u('uMi'), bt: u('uBt'), px: u('uPx'), down: u('uDown'), mode: u('uMode') };
+    G.loc = { nd: u('uNd'), tx: TXK.map(k => u('u' + k)), mi: u('uMi'), bt: u('uBt'), px: u('uPx'), down: u('uDown'), mode: u('uMode') };
     G.tf = gl.createTransformFeedback();
     G.ok = true;
     return true;
@@ -138,12 +157,14 @@
   }
   // the drawer's riding ranges changed (a record joined): its inputs made again. recs: [{ R, vo (the record's first
   // vertex in the drawer), pa (its position attribute), nB (its rest normals) }] - skin_break.js placesOf has run on each R
-  function layout(D, recs) {
+  // SB: skin_break.js (the page's window.SKIN_BREAK when not given) - DMGWALL-RIDE's wall texels (wallMap)
+  function layout(D, recs, SB) {
     const gl = G.gl;
     D.recs = recs.slice().sort((a, b) => a.vo - b.vo);
     D.riding = new Set(D.recs.map(r => r.pa));
     let nIn = 0, np = 0;
     for (const r of D.recs) { r.ci = nIn; r.p0 = np; nIn += r.R.nv; np += r.R.pl.length; }
+    const ng = wallMap(D, np, SB || (W && W.SKIN_BREAK));
     const inPl = new Uint32Array(nIn), inN = new Float32Array(nIn * 3);
     for (const r of D.recs) { const nv = r.R.nv, pf = r.R.plOf;
       for (let v = 0; v < nv; v++) inPl[r.ci + v] = r.p0 + pf[v];
@@ -166,7 +187,7 @@
     D.wSink = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, D.wSink); gl.bufferData(gl.ARRAY_BUFFER, Math.max(1, np) * 12, gl.STREAM_COPY);
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
     D.Wp = new Float32Array(np * 3); D.wSeq = 0; D.wantW = false;
-    D.np = np; D.rows = Math.max(1, Math.ceil(np / PW_W));
+    D.np = np; D.rows = Math.max(1, Math.ceil((np + ng) / PW_W));
     D.cpu = SB_placeArrays(D.rows);
     D.tex = TXK.map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -175,19 +196,54 @@
     for (const r of D.recs) r.R.dvUp = -1;               // every record packed and sent again
     D.key = D.recs.map(r => r.vo).join(',');
   }
+  // DMGWALL-RIDE: each wall record's places' three covering places as texels of this drawer (r.wtx, -1: none) - a covering
+  // record this drawer draws: its own texel; one another drawer draws: a GHOST, its place packed past the drawer's own
+  // (D.gh: { C, j, tx }; never drawn, never in the places mode). r.wk: the binding it was made from (wallStale). Returns the
+  // ghosts. Pure (GATE DMGWALL's mirror row runs it)
+  const wallKey = (SB, R) => (SB && SB.OPT && SB.OPT.wallRide && R.won && R.wcov ? R.won : null);
+  function wallMap(D, np, SB) {
+    const own = new Map(); for (const r of D.recs) own.set(r.R, r);
+    const gh = [], ghOf = new Map(), cov = new Set();
+    for (const r of D.recs) {
+      const R = r.R; r.wk = wallKey(SB, R); r.wtx = null;
+      const WR = r.wk ? SB.wallOf(R) : null; if (!WR) continue;
+      const pl = R.pl, wtx = r.wtx = new Int32Array(pl.length * 3).fill(-1);
+      for (let j = 0; j < pl.length; j++) { const v = pl[j]; if (WR[v * 3] < 0) continue;
+        const C = R.wcov[R.won[v * 2]]; SB.placesOf(C); cov.add(C);
+        const rc = own.get(C);
+        for (let q = 0; q < 3; q++) { const jc = C.plOf[WR[v * 3 + q]];
+          if (rc) { wtx[j * 3 + q] = rc.p0 + jc; continue; }
+          let m = ghOf.get(C); if (!m) ghOf.set(C, m = new Map());
+          let tx = m.get(jc); if (tx === undefined) { tx = np + gh.length; m.set(jc, tx); gh.push({ C, j: jc, tx }); }
+          wtx[j * 3 + q] = tx; } }
+    }
+    D.gh = gh; D.wCov = [...cov]; D.wKey = null;
+    return gh.length;
+  }
+  // a drawer whose wall records' binding came (or went) since its layout: laid out again (the page, with the joins)
+  function wallStale(D, SB) { return !!(D.recs && D.recs.some(r => r.wk !== wallKey(SB, r.R))); }
   // THE STALE PLACES PACKED into D.cpu: a record whose data moved since it last went up (R.dv: an event) whole, else the
   // places a binding step listed (R.dirtyPl). Returns the rows [r0, r1) to send. Pure (GATE DMGSKINGPU runs it)
   function packStale(D, SB, rest, baseOf) {
     let r0 = Infinity, r1 = -1;
     for (const r of D.recs) {
       const R = r.R;
-      if (R.dvUp !== R.dv) { SB.packPlaces(R, rest, baseOf(r), D.cpu, r.p0);
+      if (R.dvUp !== R.dv) { SB.packPlaces(R, rest, baseOf(r), D.cpu, r.p0); if (SB.packWall) SB.packWall(R, D.cpu, r.p0, r.wtx || null);
         R.dvUp = R.dv; R.dirtyPl = null; r0 = Math.min(r0, Math.floor(r.p0 / PW_W)); r1 = Math.max(r1, Math.ceil((r.p0 + R.pl.length) / PW_W)); }
       else if (R.dirtyPl && R.dirtyPl.length) {
-        for (const j of R.dirtyPl) { SB.packPlaces(R, rest, baseOf(r), D.cpu, r.p0, j, j + 1);
+        for (const j of R.dirtyPl) { SB.packPlaces(R, rest, baseOf(r), D.cpu, r.p0, j, j + 1); if (SB.packWall) SB.packWall(R, D.cpu, r.p0, r.wtx || null, j, j + 1);
           const row = Math.floor((r.p0 + j) / PW_W); if (row < r0) r0 = row; if (row + 1 > r1) r1 = row + 1; }
         R.dirtyPl = null;
       }
+    }
+    // DMGWALL-RIDE: a covering record's weights or riding changed (an event, its first break): every wall texel of the drawer
+    // and its ghosts packed again (a ghost is a covering place another drawer draws: packed here from its record)
+    if (D.wCov && D.wCov.length) {
+      let k = ''; for (const C of D.wCov) k += (C.dv | 0) + (C.active && C.w2 ? 'a,' : ',');
+      if (k !== D.wKey) { D.wKey = k;
+        for (const r of D.recs) if (r.wtx) SB.packWall(r.R, D.cpu, r.p0, r.wtx);
+        for (const g of D.gh) if (g.C.active && g.C.w2) SB.packPlaces(g.C, rest, baseOf({ R: g.C }), D.cpu, g.tx - g.j, g.j, g.j + 1);
+        r0 = 0; r1 = D.rows; }
     }
     return [r0, r1];
   }
@@ -423,7 +479,7 @@
     free(D);
   }
 
-  const API = { RIDE_VS, RIDE_FS, PW_W, TXK, G, packStale, prepare, ready, drawer: kept(drawer), layout: kept(layout),
+  const API = { RIDE_VS, RIDE_FS, PW_W, TXK, G, packStale, wallMap, wallStale, prepare, ready, drawer: kept(drawer), layout: kept(layout),
                 frame: kept(frame), poll, readBack: kept(readBack), release: kept(release) };   // (poll binds only COPY_READ_BUFFER, which three never caches: unwrapped - wrapped, its 39 calls a frame were ~800 getParameter, ~5 ms a frame on the box)
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (W) W.SKIN_GPU = API;

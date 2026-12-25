@@ -26,6 +26,11 @@ const ROOT = path.join(__dirname, '..');
 const WL = require('./_dmg_wall_lib.js');
 const L = require('./_treecrash_lib.js');
 const SB = require(process.env.DMGWALL_SB || path.join(ROOT, 'src', 'viewer', 'skin_break.js'));   // (DMGWALL_SB: GATE DMGWALL's selftest, an older skin_break.js)
+// DMGWALL-RIDE (25 Dec): DMGWALL_WALLRIDE=0 rides the wall as before (its blend + one turn), for the A/B on one tree; the GPU's
+// mirror (skin_gpu.js wallMap / packStale, skin_break.js rideMirror) is held against the CPU's riding on member 0 of a case
+// (every 15th frame, every 3rd wall place: m.mirrorMax, m.mirrorN; DMGWALL_MIRROR=0 skips it, =all on every member)
+if (process.env.DMGWALL_WALLRIDE === '0' && SB.OPT) SB.OPT.wallRide = false;
+const SG = SB.packWall ? require(path.join(ROOT, 'src', 'viewer', 'skin_gpu.js')) : null;
 const SH = require(path.join(ROOT, 'src', 'viewer', 'sim_host.js'));
 const SV = require(path.join(ROOT, 'src', 'viewer', 'sim_view.js'));
 const AS = WL.AS;
@@ -162,9 +167,32 @@ function run(P, caseId) {
       SB.nodeFrames(sc.NF, P.T, D, P.rest, sim.p, true);
       for (const R of sc.recs) { let pos = scratch.get(R.nv); if (!pos) scratch.set(R.nv, pos = new Float32Array(R.nv * 3));
         SB.poseCage(R, P.rest, sim.p, R.g.pos, pos, sc.NF, [0, -1, 0], null, X(R)); SB.tear(R, R.g.pos, R.w); }
+      if (SG && sc.name === 'inh' && (process.env.DMGWALL_MIRROR === 'all' || (process.env.DMGWALL_MIRROR !== '0' && !c.seed)) && (sc.mf = (sc.mf | 0) + 1) % 15 === 1) mirror(sc);
       if (sc.E) for (const E of sc.E) if (E.on) { SB.wallFollow(E, sc.E); if (SB.wallFold) SB.wallFold(E, sc.E, sc.NF, evd); }   // (DMGWALL: as app.js brkCage)
       measure(sc, D);
     }
+  }
+  // the GPU's riding of the wall, mirrored: ONE drawer of the active wall records alone - every covering place a GHOST (the
+  // path of a lining drawn apart from its skin), laid out, packed and ridden as skin_gpu.js does - against poseCage's world
+  // positions this frame (both less the core node's place: float32 near the wreck, as the page's less its CG)
+  function mirror(sc) {
+    const m = sc.m, act = sc.recs.filter(R => R.active && R.w2 && R.won);
+    const key = act.map(R => sc.recs.indexOf(R)).join(',');
+    if (!sc.Dm || sc.Dm.key !== key) {
+      let np = 0; const recs = act.map(R => { SB.placesOf(R); const r = { R, p0: np }; np += R.pl.length; R.dvUp = -1; return r; });
+      const D = { recs, key }, ng = SG.wallMap(D, np, SB);
+      D.rows = Math.max(1, Math.ceil((np + ng) / SB.GPU_W)); D.cpu = SB.placeArrays(D.rows); sc.Dm = D;
+    }
+    const D = sc.Dm; SG.packStale(D, SB, P.rest, e => e.R.g.pos);
+    const cg = [sim.p[core * 3], sim.p[core * 3 + 1], sim.p[core * 3 + 2]], ND = sc.ND && sc.ND.length >= n * 8 ? sc.ND : (sc.ND = new Float32Array(n * 8));
+    SB.packNodes(sc.NF, sim.p, n, cg, ND);
+    const U = { world: true, down: [0, -1, 0] }, out = new Float32Array(3);
+    for (const r of D.recs) { if (!r.wtx) continue; const R = r.R, pl = R.pl, W = R.w;
+      for (let j = 0; j < pl.length; j += 3) { if (r.wtx[j * 3] < 0) continue; const v = pl[j];
+        SB.rideMirror(D.cpu, ND, r.p0 + j, 0, 0, 0, U, out, null, 0, Math.fround);
+        const d = Math.hypot(out[0] - (W[v * 3] - cg[0]), out[1] - (W[v * 3 + 1] - cg[1]), out[2] - (W[v * 3 + 2] - cg[2]));
+        m.mirrorN = (m.mirrorN | 0) + 1; if (!(d <= (m.mirrorMax || 0))) m.mirrorMax = Number.isFinite(d) ? d : Infinity; } }
+    m.mirrorGhosts = D.gh.length;
   }
   function measure(sc, Dd) {
     const m = sc.m; m.frames++;

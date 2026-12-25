@@ -70,7 +70,7 @@
   const REACH = 0.05;
   // (train 41: a covering record's incremental event - FABRIC's ties read across pieces - local / skipped as any (true), or
   // made whole at every event (false: the reference, by construction))
-  const OPT = { localCov: true, looks: false, cut: true };   // (G4102: cut: the cut-through, below)
+  const OPT = { localCov: true, looks: false, cut: true, wallRide: true };   // (G4102: cut: the cut-through, below; DMGWALL-RIDE: wallRide, at wallAt)
   // G3770 (DMG-LOOKS, ?dmglook=1: OPT.looks): THE PARTING RULE - where a broken frame member's drawn places part, by how it
   // broke. Today every broken member is drawn split at exactly half its length (each place on its dominant end: t < 0.5
   // against t > 0.5), its flat ends open; the census (futureDesigns/dmg-looks, study 10.1): 45-103 members a 30 m/s
@@ -795,6 +795,62 @@
       pos[o3] = X; pos[o3 + 1] = Y; pos[o3 + 2] = Z;
     }
   }
+  // ---- DMGWALL-RIDE (25 Dec, A0's ruling; Planes, reviewed by * Deform): THE WALL RIDES ITS COVERING TRIANGLE ----
+  // A wall place (the lining, the door's pad, a bead, a sill: G1855's 'wall') took its closest covering triangle's blended
+  // weights at the binding (inhSteps 3, wallSync after each event) and rode them as any place: its blend of nodes plus ONE
+  // turn q of its rest offset. The covering's own plane is made by its three places, each ridden with its own blend: where a
+  // bay is dented its nodes move APART more than they turn, the plane tilts while q hardly turns the offset, and the wall
+  // stands out through the skin (GATE DMGWALL's metal trunk-2.5: the inner door pad 7.5 cm through the dented door skin, on
+  // every tree since live; trial-3's sizing map makes that crash 3x as common - bisect at 48 members, 25 Dec). So a wall
+  // place with a covering is drawn ON that covering's triangle: the barycentric point of its three places as they are drawn
+  // (each by onNodes on the covering's record, its drape with it), plus its rest offset in the triangle's own frame (edge,
+  // normal, normal x edge) - the depth along the LIVE normal. It cannot come out unless the triangle turns inside out. A
+  // place with no covering within WALL_BOUND (wallFar) rides as before; so does one whose covering record is not riding,
+  // or whose live triangle has no area. Only a record that rides runs this (poseCage / RIDE_VS - after the first break):
+  // an intact aeroplane is not touched. The GPU's riding packs the three covering places' texels (skin_gpu.js layout) and
+  // poses them in the same pass (RIDE_VS ride(), rideMirror line for line). OPT.wallRide false: the old riding (the A/B)
+  const WALL_AREA = 1e-12;    // m^2 (|edge x edge|): a live covering triangle with less has no plane - the place rides as before
+  // the rest side, once a binding: R.wtri the three covering PLACES (welded firsts) a wall place rides (-1: none), R.wre its
+  // rest offset off its foot in the covering triangle's rest frame (along the first edge, the normal, normal x edge)
+  function wallPrep(R) {
+    const nv = R.nv, on = R.won, ob = R.wob, LR = R.wcov, P = R.g.pos;
+    const tri = new Int32Array(nv * 3).fill(-1), e = new Float64Array(nv * 3);
+    for (let v = 0; v < nv; v++) {
+      const r = on[v * 2]; if (r < 0) continue;
+      const C = LR[r], t = on[v * 2 + 1], ix = C.idx0 || C.idx, B = C.g.pos, u = [0, 0, 0];
+      for (let q = 0; q < 3; q++) { const u0 = ix[t * 3 + q]; u[q] = C.rep ? C.rep[u0] : u0; }
+      const a = u[0] * 3, b = u[1] * 3, c = u[2] * 3;
+      const ux = B[b] - B[a], uy = B[b + 1] - B[a + 1], uz = B[b + 2] - B[a + 2], wx = B[c] - B[a], wy = B[c + 1] - B[a + 1], wz = B[c + 2] - B[a + 2];
+      let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
+      if (!(nl > WALL_AREA) || !(ul > 0)) continue;
+      nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
+      const b0 = ob[v * 3], b1 = ob[v * 3 + 1], b2 = ob[v * 3 + 2];
+      const dx = P[v * 3] - (b0 * B[a] + b1 * B[b] + b2 * B[c]), dy = P[v * 3 + 1] - (b0 * B[a + 1] + b1 * B[b + 1] + b2 * B[c + 1]), dz = P[v * 3 + 2] - (b0 * B[a + 2] + b1 * B[b + 2] + b2 * B[c + 2]);
+      e[v * 3] = dx * e1x + dy * e1y + dz * e1z; e[v * 3 + 1] = dx * nx + dy * ny + dz * nz; e[v * 3 + 2] = dx * e2x + dy * e2y + dz * e2z;
+      tri[v * 3] = u[0]; tri[v * 3 + 1] = u[1]; tri[v * 3 + 2] = u[2];
+    }
+    R.wtri = tri; R.wre = e;
+    return tri;
+  }
+  // a wall place's drawn position on its covering triangle (world, as onNodes'), or null: it rides as before
+  const _wo = [0, 0, 0], _wp = new Float64Array(9);
+  function wallAt(R, v, NF, rest, live, down) {
+    const tri = R.wtri, o = v * 3; if (!tri || tri[o] < 0) return null;
+    const C = R.wcov[R.won[v * 2]]; if (!C.active || !C.w2) return null;
+    const B = C.g.pos, sg = C.sag;
+    for (let q = 0; q < 3; q++) { const u = tri[o + q], u3 = u * 3, p = onNodes(C, u, NF, rest, live, B[u3], B[u3 + 1], B[u3 + 2]), h = sg ? sg[u] : 0;
+      _wp[q * 3] = p[0] + h * down[0]; _wp[q * 3 + 1] = p[1] + h * down[1]; _wp[q * 3 + 2] = p[2] + h * down[2]; }
+    const ux = _wp[3] - _wp[0], uy = _wp[4] - _wp[1], uz = _wp[5] - _wp[2], wx = _wp[6] - _wp[0], wy = _wp[7] - _wp[1], wz = _wp[8] - _wp[2];
+    let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
+    if (!(nl > WALL_AREA) || !(ul > 0)) return null;
+    nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
+    const ob = R.wob, b0 = ob[o], b1 = ob[o + 1], b2 = 1 - b0 - b1, E = R.wre, ea = E[o], en = E[o + 1], ec = E[o + 2];   // (b2 as the GPU makes it)
+    _wo[0] = b0 * _wp[0] + b1 * _wp[3] + b2 * _wp[6] + ea * e1x + en * nx + ec * e2x;
+    _wo[1] = b0 * _wp[1] + b1 * _wp[4] + b2 * _wp[7] + ea * e1y + en * ny + ec * e2y;
+    _wo[2] = b0 * _wp[2] + b1 * _wp[5] + b2 * _wp[8] + ea * e1z + en * nz + ec * e2z;
+    return _wo;
+  }
+  const wallOf = R => (OPT.wallRide && R.won && R.wcov ? (R.wtri || wallPrep(R)) : null);
   // ---- THE CAGE SNAPSHOT'S POSE over a break, AFTER its own (rigid body frame, spar stations, hinges): only what the
   // break moved - a vertex off the core or at a broken member's end (its nodes' frames), and the drape. base: the
   // group's rest in the model frame; pos: what the page posed this frame, at model - off (a group rebased about its
@@ -819,15 +875,17 @@
   let _qv = new Float64Array(0);                         // (each first vertex's turn, this pose: its copies' normals)
   function poseCage(R, rest, live, base, pos, NF, down, off, X) {
     const { nv } = R, ride = R.ride, sag = R.sag;
-    const ox = off ? off[0] : 0, oy = off ? off[1] : 0, oz = off ? off[2] : 0;
+    const ox = off ? off[0] : 0, oy = off ? off[1] : 0, oz = off ? off[2] : 0, WR = wallOf(R);
     if (!X) {
       for (let v = 0; v < nv; v++) {
         const o3 = v * 3;
+        let sg = sag && sag[v];
         if (ride[v]) {
-          const q = onNodes(R, v, NF, rest, live, base[o3], base[o3 + 1], base[o3 + 2]);
+          let q = onNodes(R, v, NF, rest, live, base[o3], base[o3 + 1], base[o3 + 2]);
+          if (WR) { const a = wallAt(R, v, NF, rest, live, down); if (a) { q = a; sg = 0; } }   // (DMGWALL-RIDE: its drape is its covering's)
           pos[o3] = q[0] - ox; pos[o3 + 1] = q[1] - oy; pos[o3 + 2] = q[2] - oz;
         }
-        if (sag && sag[v]) { pos[o3] += sag[v] * down[0]; pos[o3 + 1] += sag[v] * down[1]; pos[o3 + 2] += sag[v] * down[2]; }
+        if (sg) { pos[o3] += sag[v] * down[0]; pos[o3 + 1] += sag[v] * down[1]; pos[o3 + 2] += sag[v] * down[2]; }
       }
       return;
     }
@@ -843,7 +901,7 @@
           if (a === NB[u3] && b === NB[u3 + 1] && c === NB[u3 + 2]) { N[o3] = N[u3]; N[o3 + 1] = N[u3 + 1]; N[o3 + 2] = N[u3 + 2]; }
           else if (QV) turnN(QV.subarray(u * 4, u * 4 + 4), a, b, c, B, N, o3); }
         continue; } }
-      let wx, wy, wz;
+      let wx, wy, wz, sg = sag && sag[v];
       if (ride[v]) {
         const q = onNodes(R, v, NF, rest, live, base[o3], base[o3 + 1], base[o3 + 2]);
         wx = q[0]; wy = q[1]; wz = q[2];
@@ -851,11 +909,13 @@
           turnN(_q, NB[o3], NB[o3 + 1], NB[o3 + 2], B, N, o3);
           if (QV) { QV[v * 4] = _q[0]; QV[v * 4 + 1] = _q[1]; QV[v * 4 + 2] = _q[2]; QV[v * 4 + 3] = _q[3]; }
         }
+        // (DMGWALL-RIDE: a wall place on its covering triangle - after its normal, which keeps its own turn; its drape is the covering's)
+        if (WR) { const a = wallAt(R, v, NF, rest, live, down); if (a) { wx = a[0]; wy = a[1]; wz = a[2]; sg = 0; } }
       } else {                                           // the cage's own pose, into the world
         const a = pos[o3] + px, b = pos[o3 + 1] + py, c = pos[o3 + 2] + pz;
         wx = cg[0] + B[0] * a + B[1] * b + B[2] * c; wy = cg[1] + B[3] * a + B[4] * b + B[5] * c; wz = cg[2] + B[6] * a + B[7] * b + B[8] * c;
       }
-      if (sag && sag[v]) { wx += sag[v] * down[0]; wy += sag[v] * down[1]; wz += sag[v] * down[2]; }
+      if (sg) { wx += sag[v] * down[0]; wy += sag[v] * down[1]; wz += sag[v] * down[2]; }
       W[o3] = wx; W[o3 + 1] = wy; W[o3 + 2] = wz;
       if (ride[v] || (sag && sag[v])) {
         const dx = wx - cg[0], dy = wy - cg[1], dz = wz - cg[2];
@@ -902,7 +962,9 @@
     return R;
   }
   // the place textures' CPU side for `rows` rows: { PA, PW0, PW1, PI0, PI1 } (4 floats a texel)
-  const placeArrays = rows => { const n = rows * GPU_W * 4; return { PA: new Float32Array(n), PW0: new Float32Array(n), PW1: new Float32Array(n), PI0: new Float32Array(n), PI1: new Float32Array(n) }; };
+  // (DMGWALL-RIDE: PC / PD - a wall place's covering triangle: its three places' texels + 1 (0: none) and the first
+  // barycentric; the second, and its rest offset in the triangle's frame - packWall)
+  const placeArrays = rows => { const n = rows * GPU_W * 4; return { PA: new Float32Array(n), PW0: new Float32Array(n), PW1: new Float32Array(n), PI0: new Float32Array(n), PI1: new Float32Array(n), PC: new Float32Array(n), PD: new Float32Array(n) }; };
   // places [from, to) of R into the arrays at p0 + j. base: the record's rest in the frame of `rest`. Returns the places
   // whose binding was wider than GPU_K (pruned)
   const _sl = new Int32Array(64), _sw = new Float64Array(64);
@@ -944,6 +1006,23 @@
     R.pruned = (R.pruned || 0) + pruned;
     return pruned;
   }
+  // DMGWALL-RIDE: places [from, to) of R's wall texels (PC / PD) at p0 + j. wtx: the drawer's texels of each place's three
+  // covering places (skin_gpu.js layout; -1: none) or null (no wall: every texel none). A covering record not riding (no
+  // weights yet) leaves the place on its own riding, as wallAt
+  function packWall(R, TX, p0, wtx, from, to) {
+    if (!TX.PC) return;
+    placesOf(R);
+    const pl = R.pl, PC = TX.PC, PD = TX.PD, ob = R.wob, E = R.wre;
+    if (from == null) from = 0; if (to == null) to = pl.length;
+    for (let j = from; j < to; j++) {
+      const t = (p0 + j) * 4, v = pl[j];
+      let ok = !!(wtx && wtx[j * 3] >= 0);
+      if (ok) { const C = R.wcov[R.won[v * 2]]; ok = !!(C.active && C.w2); }
+      if (!ok) { PC[t] = PC[t + 1] = PC[t + 2] = PC[t + 3] = 0; PD[t] = PD[t + 1] = PD[t + 2] = PD[t + 3] = 0; continue; }
+      PC[t] = wtx[j * 3] + 1; PC[t + 1] = wtx[j * 3 + 1] + 1; PC[t + 2] = wtx[j * 3 + 2] + 1; PC[t + 3] = ob[v * 3];
+      PD[t] = ob[v * 3 + 1]; PD[t + 1] = E[v * 3]; PD[t + 2] = E[v * 3 + 1]; PD[t + 3] = E[v * 3 + 2];
+    }
+  }
   // the nodes' texels: 2 a node - (live - origin, 0), (its turn); ND a Float32Array(n * 8)
   function packNodes(NF, live, n, cg, ND) {
     for (let i = 0; i < n; i++) { const o = i * 8;
@@ -954,13 +1033,13 @@
   // U: { Mi, B (both row-major, as app.js makes them), px, down, world (the places mode: P = the world position less the
   // origin, N untouched) }; out: P / N at o3. F: Math.fround to round as float32 does (or none)
   const ID = x => x;
-  function rideMirror(TX, ND, p, n0x, n0y, n0z, U, P, N, o3, F) {
-    F = F || ID;
+  // RIDE_VS ride(): place p's world position less the origin (its blend + its turned offset + its drape) and its turn q
+  function ridePl(TX, ND, p, D, F, q) {
     const t = p * 4, PA = TX.PA;
     const wt = a => (a < 4 ? TX.PW0 : TX.PW1)[t + (a & 3)], raw = a => (a < 4 ? TX.PI0 : TX.PI1)[t + (a & 3)];
     const ix = a => slotNode(raw(a)), tn = a => raw(a) >= 0;   // (G2040: a negative id - a position-only slot)
     const i0 = ix(0) * 8, q0 = [ND[i0 + 4], ND[i0 + 5], ND[i0 + 6], ND[i0 + 7]];
-    const q = [0, 0, 0, 0], l = [0, 0, 0];
+    q[0] = q[1] = q[2] = q[3] = 0; const l = [0, 0, 0];
     for (let a = 0; a < GPU_K; a++) {                   // the slots in order: q += (+-w) q_i on q_0's side, l += w l_i
       const i = ix(a) * 8, w = wt(a), qi = [ND[i + 4], ND[i + 5], ND[i + 6], ND[i + 7]];
       const dt = F(F(F(F(qi[0] * q0[0]) + F(qi[1] * q0[1])) + F(qi[2] * q0[2])) + F(qi[3] * q0[3]));
@@ -970,18 +1049,37 @@
     }
     const L = F(Math.hypot(q[0], q[1], q[2], q[3]));
     if (L > 0) for (let k = 0; k < 4; k++) q[k] = F(q[k] / L);
-    const rot = (x, y, z) => {                          // qrot: v + q.w t + q x t, t = 2 q x v
-      const tx = F(2 * F(F(q[1] * z) - F(q[2] * y))), ty = F(2 * F(F(q[2] * x) - F(q[0] * z))), tz = F(2 * F(F(q[0] * y) - F(q[1] * x)));
-      return [F(F(x + F(q[3] * tx)) + F(F(q[1] * tz) - F(q[2] * ty))), F(F(y + F(q[3] * ty)) + F(F(q[2] * tx) - F(q[0] * tz))), F(F(z + F(q[3] * tz)) + F(F(q[0] * ty) - F(q[1] * tx)))];
-    };
-    const e = rot(PA[t], PA[t + 1], PA[t + 2]), aw = PA[t + 3], D = U.down;
-    const w = [F(F(l[0] + e[0]) + F(aw * D[0])), F(F(l[1] + e[1]) + F(aw * D[1])), F(F(l[2] + e[2]) + F(aw * D[2]))];
+    const e = rotQ(q, PA[t], PA[t + 1], PA[t + 2], F), aw = PA[t + 3];
+    return [F(F(l[0] + e[0]) + F(aw * D[0])), F(F(l[1] + e[1]) + F(aw * D[1])), F(F(l[2] + e[2]) + F(aw * D[2]))];
+  }
+  function rotQ(q, x, y, z, F) {                        // qrot: v + q.w t + q x t, t = 2 q x v
+    const tx = F(2 * F(F(q[1] * z) - F(q[2] * y))), ty = F(2 * F(F(q[2] * x) - F(q[0] * z))), tz = F(2 * F(F(q[0] * y) - F(q[1] * x)));
+    return [F(F(x + F(q[3] * tx)) + F(F(q[1] * tz) - F(q[2] * ty))), F(F(y + F(q[3] * ty)) + F(F(q[2] * tx) - F(q[0] * tz))), F(F(z + F(q[3] * tz)) + F(F(q[0] * ty) - F(q[1] * tx)))];
+  }
+  const _rq = [0, 0, 0, 0], _rqc = [0, 0, 0, 0];
+  function rideMirror(TX, ND, p, n0x, n0y, n0z, U, P, N, o3, F) {
+    F = F || ID;
+    const D = U.down, q = _rq;
+    let w = ridePl(TX, ND, p, D, F, q);
+    // (DMGWALL-RIDE: a wall place on its covering triangle - RIDE_VS's PC branch; the normal keeps its own turn q)
+    if (TX.PC && TX.PC[p * 4] > 0.5) {
+      const t = p * 4, C = TX.PC, Dd = TX.PD;
+      const a = ridePl(TX, ND, Math.round(C[t]) - 1, D, F, _rqc), b = ridePl(TX, ND, Math.round(C[t + 1]) - 1, D, F, _rqc), c = ridePl(TX, ND, Math.round(C[t + 2]) - 1, D, F, _rqc);
+      const u = [F(b[0] - a[0]), F(b[1] - a[1]), F(b[2] - a[2])], v = [F(c[0] - a[0]), F(c[1] - a[1]), F(c[2] - a[2])];
+      const cr = (x, y) => [F(F(x[1] * y[2]) - F(x[2] * y[1])), F(F(x[2] * y[0]) - F(x[0] * y[2])), F(F(x[0] * y[1]) - F(x[1] * y[0]))];
+      const n = cr(u, v), nl = F(Math.hypot(n[0], n[1], n[2])), ul = F(Math.hypot(u[0], u[1], u[2]));
+      if (nl > WALL_AREA && ul > 0) {
+        const nn = [F(n[0] / nl), F(n[1] / nl), F(n[2] / nl)], e1 = [F(u[0] / ul), F(u[1] / ul), F(u[2] / ul)], e2 = cr(nn, e1);
+        const b0 = C[t + 3], b1 = Dd[t], b2 = F(F(1 - b0) - b1), ea = Dd[t + 1], en = Dd[t + 2], ec = Dd[t + 3];
+        w = [0, 1, 2].map(k => F(F(F(F(b0 * a[k]) + F(b1 * b[k])) + F(b2 * c[k])) + F(F(F(ea * e1[k]) + F(en * nn[k])) + F(ec * e2[k]))));
+      }
+    }
     if (U.world) { P[o3] = w[0]; P[o3 + 1] = w[1]; P[o3 + 2] = w[2]; return; }
     const M = U.Mi, B = U.B, px = U.px;
     P[o3] = F(F(F(F(M[0] * w[0]) + F(M[1] * w[1])) + F(M[2] * w[2])) - px[0]);
     P[o3 + 1] = F(F(F(F(M[3] * w[0]) + F(M[4] * w[1])) + F(M[5] * w[2])) - px[1]);
     P[o3 + 2] = F(F(F(F(M[6] * w[0]) + F(M[7] * w[1])) + F(M[8] * w[2])) - px[2]);
-    const a = rot(n0x, n0y, n0z);                       // the normal: B^T (q n0), normalised
+    const a = rotQ(q, n0x, n0y, n0z, F);                // the normal: B^T (q n0), normalised
     const bx = F(F(F(B[0] * a[0]) + F(B[3] * a[1])) + F(B[6] * a[2])), by = F(F(F(B[1] * a[0]) + F(B[4] * a[1])) + F(B[7] * a[2])), bz = F(F(F(B[2] * a[0]) + F(B[5] * a[1])) + F(B[8] * a[2]));
     const bl = F(Math.hypot(bx, by, bz));
     if (bl > 0) { N[o3] = F(bx / bl); N[o3 + 1] = F(by / bl); N[o3 + 2] = F(bz / bl); } else { N[o3] = bx; N[o3 + 1] = by; N[o3 + 2] = bz; }
@@ -1386,9 +1484,10 @@
     // 3. what sits on the covering: its closest point on it at rest, that triangle's places' weights blended
     const walls = L.filter(E => E.cv.indexOf(INH.wall) >= 0);
     if (walls.length) {
-      const G = coverGrid(L);
+      const G = coverGrid(L), LR = L.map(x => x.R);
       for (const E of walls) {
         const R = E.R, K = R.K, P = R.g.pos, on = E.on = new Int32Array(R.nv * 2).fill(-1), ob = E.ob = new Float32Array(R.nv * 3);
+        R.won = on; R.wob = ob; R.wcov = LR; R.wtri = null;   // (DMGWALL-RIDE: the riding reads them - wallAt)
         for (const v of placesOf(E, INH.wall)) {
           if (++_n >= every) { _n = 0; yield st.places; } const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2]; st.places++;
           const h = closestCover(G, L, x, y, z, WALL_BOUND);
@@ -1646,7 +1745,7 @@
     return out;
   }
   const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
-                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
+                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, wallPrep, wallAt, wallOf, packWall, WALL_AREA, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_BREAK = API;
 })();

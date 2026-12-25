@@ -36,7 +36,7 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[
 const BUILDS = { cub: 'trunk-0,trunk-2.5,taxi,noseover,nosein', jodel: 'trunk-0,trunk-2.5,taxi,noseover,nosein', metal: 'trunk-0,trunk-2.5,taxi,noseover,nosein',
                  floats: 'nosein-water', twinFloats: 'nosein-water' };
 const SHEET_MAX = 1.5;   // (train 41, A0: the sheet's bound - see its row)
-const LEAK_SHARE = 0.02, LEAK1_SHARE = 1e-3, LEAK5_SHARE = 1e-4, OVER8_SHARE = 0.02;
+const LEAK_SHARE = 0.02, LEAK1_SHARE = 1e-3, LEAK5_SHARE = 1e-4, OVER8_SHARE = 0.02, MIRROR_TOL = 1e-4;   // (MIRROR_TOL: DMGWALL-RIDE, m)
 const SELFTEST = argv.includes('--selftest');
 const only = SELFTEST ? 'cub' : opt('only', null), keys = Object.keys(BUILDS).filter(k => !only || only.split(',').includes(k)), PAR = +opt('par', 3);
 const ENS = +opt('ens', 8), FAST = new Set(['trunk-0', 'trunk-2.5']);
@@ -103,6 +103,7 @@ const one = J => new Promise(res => {
       yes(!s.weightless, k + ' ' + c.case + ': no weightless place (every kept weight 0: nothing to ride; ' + (s.weightless || 0) + ' place-frames)');
       yes(s.tubeBad === 0, k + ' ' + c.case + ': no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst ' + (+s.tubeWorst || 0).toFixed(3) + ', ' + s.tubeTris + ' triangle-frames)');
       yes(s.inh.over8 <= OVER8_SHARE * s.inh.places, k + ' ' + c.case + ': places past 8 slots ' + s.inh.over8 + ' <= 2 %');
+      mirrorRow(k, c.case, s);
     }
   }
   // the ensemble's rows: member 0 (the run as it was, both schemes) and the nudged members (the inheritance)
@@ -121,6 +122,14 @@ const one = J => new Promise(res => {
     yes(sch.every(s => s.nonFinite === 0), k + ' ' + c0.case + ': every drawn position finite in every member');
     yes(sch.every(s => s.tubeBad === 0), k + ' ' + c0.case + ': no drawn tube triangle past 1.2 x its rest in any member (worst ' + Math.max(...sch.map(s => +s.tubeWorst || 0)).toFixed(3) + ')');
     yes(S8.median <= OVER8_SHARE, k + ' ' + c0.case + ': places past 8 slots, the median ' + pc(S8.median) + ' <= 2 %');
+    if (c0.schemes.inh) mirrorRow(k, c0.case, c0.schemes.inh);
+  }
+  // DMGWALL-RIDE (25 Dec): the GPU's riding of the wall on its covering triangle (skin_gpu.js wallMap / packStale, its ghosts;
+  // skin_break.js rideMirror = RIDE_VS) draws each wall place where the CPU's (poseCage, wallAt) does - member 0, every 15th
+  // frame, every 3rd wall place - within DMGSKINGPU's own bound, 0.1 mm
+  function mirrorRow(k, cs, s) {
+    if (s.mirrorN == null) { console.log('  ok    ' + k + ' ' + cs + ': (no GPU mirror in this skin_break.js)'); return; }
+    yes(s.mirrorN > 0 && s.mirrorMax <= MIRROR_TOL, k + ' ' + cs + ': the GPU\'s mirror draws the wall on its covering where the CPU does: worst ' + (1000 * (s.mirrorMax || 0)).toFixed(4) + ' mm over ' + s.mirrorN + ' place-frames (' + (s.mirrorGhosts | 0) + ' covering places as ghosts) <= ' + 1000 * MIRROR_TOL + ' mm');
   }
   console.log('\n' + checks + ' checks, ' + fails + ' failed, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   console.log('GATE DMGWALL: ' + (fails ? 'FAIL' : 'PASS'));
