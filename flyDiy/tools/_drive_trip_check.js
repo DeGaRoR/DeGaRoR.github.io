@@ -342,9 +342,19 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   // zone (the mountain tracks, the town's lanes) does not bring it on: reachDrive 1 read 0 m to those and failed nine)
   const RP = Object.fromEntries(((I.report && I.report.places) || []).map(r => [r.id, r]));
   const offNet = parks.filter(p => !G.places[p.id]).map(p => { const r = RP[p.id]; return { p, d: r && r.off != null ? r.off : (r ? Infinity : -1), max: p.max != null ? p.max : 80 }; });
-  const offBad = offNet.filter(o => !(o.d > o.max)), apart = parks.filter(p => G.places[p.id] && !isFinite(km(p.id)));
-  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length && !offBad.length : onNet.length === parks.length) && parks.length >= 3 && ok,
-    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from HOME\'s road network than its reach (the island\'s report): ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on a road network of their own (no road from HOME) ' + apart.length + ' (' + apart.map(p => p.name).join(', ') + '); ' : '') +
+  const offBad = offNet.filter(o => !(o.d > o.max));
+  // (A0 25 Dec: a car park beside a road of the car's network that the car cannot reach goes red) - vehicle_island.js counts a
+  // network through its closed steep stretches (> 45 % over 6 m, TOW-LAUNCH), the router does not: a car park on HOME's network
+  // the car cannot reach must be cut off by those stretches ALONE (reachable with them opened) and greyed in the To menu (' - no
+  // drivable road there', the user 13 Nov); cut off for any other reason, it fails by name
+  const unreach = parks.filter(p => G.places[p.id] && !isFinite(km(p.id)));
+  const Gop = Object.assign({}, G, { edges: G.edges.map(E => E.closed ? Object.assign({}, E, { closed: false }) : E) });
+  const DAo = Dr.vehDijkstra(Gop, L0.ahead, null), DBo = Dr.vehDijkstra(Gop, L0.behind, null);
+  const kmOpen = id => Math.min(DAo.dist[G.places[id].node], DBo.dist[G.places[id].node]) / 1000;
+  const unBad = unreach.filter(p => !isFinite(kmOpen(p.id)));
+  const greys = /label: p\.name \+ ' - no drivable road there', ok: false/.test(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'));
+  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length && !offBad.length && !unBad.length && (!unreach.length || greys) : onNet.length === parks.length) && parks.length >= 3 && ok,
+    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from HOME\'s road network than its reach (the island\'s report): ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on HOME\'s network but not reachable by car ' + unreach.length + ', each cut off only by a closed steep stretch: ' + (unBad.length ? 'NO - ' + unBad.map(p => p.name).join(', ') : 'yes') + ' (' + unreach.map(p => p.name + (isFinite(kmOpen(p.id)) ? ' ' + f(kmOpen(p.id), 1) + ' km with the slopes opened' : ' NOT even then')).join(', ') + '), greyed in the To menu: ' + (greys ? 'yes' : 'NO') + '; ' : '') +
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
 // ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
