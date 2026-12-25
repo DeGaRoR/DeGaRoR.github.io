@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T07:36:25Z
+2026-12-25T07:36:47Z
 RUNNING: retire-pair-1 since 07:32Z (* Garage, A0's go)
 QUEUE PLACES: 1 WORKER-4: retire-pair-1 RUNNING since 07:32Z (* Garage, A0 go: T 8dce16395, then B 23bfe0771, then A 580ae4425) / 2 WORKER-4 then: deform-reds2 (* Deform, own container: 9b6ff2caa run.sh, 7 points, ~35 min; script read; QUEUED note pushed ab6961a75; chained after retire-pair-1) / 3 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z; then ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose; QUEUED line 6c60d51a5)) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 22:22Z b3-cook-1: A0 Assist asked for a line; pushed QUEUED.txt to claude/ci-results-b3-cook-1 (2505bf2a0); helper 26 told the branch is its own (add claim on top)
 - gliders-tab1 (* Game ~22:15Z, moved from WORKER-5): fleet_scan --full on f0397c55d + base physics-1 ba48bc7c0 with the new fleet_scan.js, --diff --md; queued on WORKER-4 after gliders-mw1 (Game: run in WORKER-4's own container, helpers never start)
 - 22:25Z sceditopen-1: World switched A to 997a8d1db (fixes a regression in 4d7479d); not started yet, so nothing to stop
 - 22:40Z gliders-mw1 and gliders-tab1 DROPPED by their owner * Game (moved to WORKER-3); neither started, nothing pushed
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - cldskip-2 PARTIAL (helper 26, 1124e9cfc, checked): probes retro SAME, overcast SAME, gamer ERROR (Chrome OOM 6.1 GB); no wrapper needed; caveat: 'A held still: false' on both SAME probes, the verdict rests on B alone, whose means fall by run order
 - ws632-1 DONE (WORKER-4, dd2df5d0f): A a4e323487 13/2/0 vs B 0fbbae8d2 14/1/0 of 15; OBSTACLE NEW red on A (1 row: 'the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell'; its 3 WS-632 rows ok); CONTACT red on both, same 6 rows; LIFE 2c / HITBOX 2b pass but unprinted without --verbose: add-on chained. 07:32Z retire-pair-1 started
 - 07:36Z ws632-2 received (* World): replaces the ws632-1 add-on (stopped before it started); QUEUED line pushed (6c60d51a5); sent to helper 26 after cldskip-2
+- cldskip-2 FAILED (helper 26, c7fb2b7a3, checked): CLOUD PASS; CLOUDGHOST FAIL (3 rows, all among cldskip-1's; the uniforms fix cleared 2); probes retro SAME, overcast SAME (A never held still: verdict on B alone), gamer ERROR (Chrome OOM 6.07 GB)
