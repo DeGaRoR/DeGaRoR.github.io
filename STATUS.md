@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T16:21:30Z
+# WORKER-1 status, 2026-12-25T16:56:38Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-fullb3-7m2  ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 - reds-fullb3-3t  ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
@@ -880,6 +881,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:05Z A0 REDS: VOID order taken for reds-fullt4-8 (not yet started): HOTHIGH and PILOT taken out of its lines 12 and 11, written SKIPPED-VOID (4b) in its summary, counted apart; everything else as listed. fullb3-1/2 run whole. Now: fullb3-1 line 8 of 16 (SIMWORKER-PAGE), PASS 25 / FAIL 5 so far.
 - 16:11Z A0 REDS: the 75-id VOID list taken for reds-fullt4-8 (replaces the HOTHIGH/PILOT one; trial-4 only, not Brutus-3): 9 of list 8's 68 gates are on it and are written SKIPPED-VOID (4b), not run: DESIGNSIM, POD (line 7), SKISFLY (8), PILOT, ENGCONFIG (11), ONEWAYLAND, HOTHIGH, DMGPLOUGH (12), ROLLANIM (13); 59 gates run as listed. No other fullt4 list is on this worker.
 - 16:21Z A0 REDS: re-split taken. reds-fullb3-2 dropped here (never started; split to W10/W6). After reds-fullb3-1 (now line 9 of 16, CLOUD; SIMWORKER-PAGE PASS in 1360 s) comes reds-fullb3-3t (4ca2120cb, fullb3s/fullb3-3t.txt at 6fb5c4125: build, the timer copy, list 3's lines 10-14, 41 gates), then reds-fullt4-8 with the void skip list.
+- 16:56Z A0 REDS: reds-fullb3-7m2 taken (4ca2120cb, fullb3s/fullb3-7m2.txt at 2902b8840: build, timer copy, BENCHTORN,COCKPITCTL,PANELRULES,ENGN, then ROUNDTRIP alone); it runs right after reds-fullb3-1 and before reds-fullb3-3t, in a fresh worktree. reds-fullb3-1 is on line 10 of 16 (DMGCRASHUI since 16:38Z), PASS 27 / FAIL 5; lines 11-16 left (GEARFALL.. 14 gates, DMGCLUSTERS.., STRIPWORKER, DESTTO.., SOFTGPU) - honestly 1-2 h more.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
