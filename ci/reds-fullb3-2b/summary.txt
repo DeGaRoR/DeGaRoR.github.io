@@ -6,7 +6,7 @@ TANKTAIL PASS
 GARAGERES PASS
 TREEHIT PASS
 CTXRESTORE PASS
-WALKSKIP (not run yet)
+WALKSKIP PASS
 ULTRALIGHT (not run yet)
 SKISARDENT (not run yet)
 FINALCLEAR (not run yet)
@@ -31,4 +31,4 @@ ROCKMAP SKIPPED SKIPPED-TIMING (tools/_rockmap_check.js:92-95 row 5: the mean pl
 CLOUDSOFT SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
 LOOKS SKIPPED SKIPPED-TIMING (_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 
-totals: PASS 7 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 18 of 31
+totals: PASS 8 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 17 of 31
