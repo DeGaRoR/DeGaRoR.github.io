@@ -1,0 +1,6 @@
+job: reds-fullb3-6t (* A0 REDS, A0's assignment)
+ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
+git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+list: fullb3s/fullb3-6t.txt from claude/reds-full-jobs 7e8de750a (7 lines); README.txt (fullb3/) beside it
+start: 2026-12-25T19:27:58Z
+each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
