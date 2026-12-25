@@ -1,0 +1,6 @@
+ref: claude/perf-slownote-1
+sha: eae558d403cc65f91ec4e49e00fa8919f12a8bfc (base 00457e2f319d5690143eb84f28a4b85997a1b7a4)
+cmd: see RESULT.txt
+start: 2026-12-25T20:11Z
+end: 2026-12-25T22:18:19Z
+node: v22.24.0

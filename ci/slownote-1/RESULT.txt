@@ -1,7 +1,41 @@
-slownote-1 PROGRESS 2026-12-25T21:16:37Z UTC (not a verdict): branch side, 8/512 jobs done · running ROUNDTRIP 1672 s, RADIALDIV 271 s
-- the first try (plain core, --jobs=2) was stopped after 11 min: a gate's Chromium (6 GB) was killed for memory beside FLYTANK (6 GB).
-- now: core tier minus the 20 browser gates (static scan), GATES_CORE=1 --only=<461 ids> --jobs=2. One more memory kill so far: a 7 GB node gate beside FLYTANK (7.2 GB); every gate killed for memory is run again alone at --jobs=1 after the side.
-- a gate still tried to reach redirector.gvt1.com (refused by the proxy; Chromium's updater host).
-- pace: longest gates first; expect several hours per side. stepprof-3 and stepprof-4 are queued behind it.
+slownote-1: NO VERDICT on the node battery: STOPPED, not finished. GFX (with the SLOW-NOTE row) run on both sides instead.
+branch eae558d403cc65f91ec4e49e00fa8919f12a8bfc, base 00457e2f319d5690143eb84f28a4b85997a1b7a4; each built locally (node flyDiy/tools/build.js, exit 0), never committed.
 
-GATE lines so far:
+== GFX (GATES_CORE=1 node tools/run_gates.js --no-build --only=GFX --verbose) ==
+GATE | branch eae558d40 | base 00457e2f3
+GFX  | PASS (247 ok rows) | PASS (246 ok rows)
+FAIL rows: none on either side.
+The SLOW-NOTE row (branch only; the base has no such row), word for word:
+  ok   SLOW-NOTE: said under 97 % (the game at 65 % speed | the game at 80 % speed | the game at 97 % speed), silent at 97 % / 100 % / no reading; the frame line and the flight pill read GFX.speedText, never on a rig
+(Seen, not judged: the row lists "the game at 97 % speed" among the 'said' cases and also says "silent at 97 %".)
+
+== Why the battery was stopped ==
+1. First try (20:11 UTC): plain core tier, node tools/run_gates.js --no-build --jobs=2. After 11 min the kernel killed a gate's Chromium (6 GB, likely TREESHEETS via page_rig.js) beside FLYTANK (6 GB). The core tier HAS browser gates.
+2. Restart (20:34 UTC): the core tier minus the 20 core gates that reach a browser launcher by a static scan (require / spawn chain to remote-debugging-port, playwright, puppeteer, chromium.launch or --headless):
+   COOKWAIT (_cookwait_check.js -> parked_cook.js)
+   CLOUD (_cloud_check.js -> cloud_shot.js)
+   CLOUDSOFT (_cloudsoft_check.js -> page_rig.js)
+   PHONETAP (_phonetap_check.js -> page_rig.js)
+   HBPHONE (_hbphone_check.js -> page_rig.js)
+   DMGCERTCOST (_dmg_certcost_check.js)
+   DMGGLASS (_dmg_glass_check.js)
+   DMGDETERMINISM (_dmg_determinism_check.js)
+   CARDS (_cards_check.js)
+   ASSETS (_asset_check.js -> asset_census.js -> rollout_perf.js)
+   SPLAT (_splat_check.js)
+   GARAGEBUGS (_garagebugs_check.js -> plane_shot.js)
+   GARAGEBUGS-PAGE (_garagebugs_check.js -> plane_shot.js)
+   SHEETWORKER (_sheetworker_check.js -> master_bench.js)
+   NOCONES (_nocones_check.js -> page_rig.js)
+   TREESHEETS (_treesheets_check.js -> page_rig.js)
+   IMPSHARE (_impshare_check.js -> page_rig.js)
+   TUTORLOCK (_tutorlock_check.js -> tutorial_cubs.js)
+   PAGERIG (_pagerig_check.js)
+   LAZY (_lazy_check.js)
+   = 461 gates (512 jobs with shards), as GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --only=<461 ids> (GATES_CORE=1 set by me: the runner sets it only without --only, and gates scope sweeps by it).
+   (the scan can over-count: CLOUD passed here alone on ws637 with no browser in its output; and it can miss: a gate still reached redirector.gvt1.com, Chromium's updater host, refused by the proxy.)
+   One more memory kill at --jobs=2 (21:24 UTC): a 7 GB node gate beside FLYTANK (7.2 GB).
+3. Pace: 24 of 512 jobs in 2 h 25 min (longest first). The rows' wall hints for those 461 gates sum to 39.8 h (279 hinted, 182 not), about 20 h per side at 2 slots (more on this 4-core box), so ~40 h for both sides; run_gates prints no GATE line until a side ends, so a container restart would lose a side whole.
+4. Your hold (credits low) came 2 h into it. I stopped it at 22:2x UTC rather than spend ~40 h of polling; nothing of the battery has a verdict (gates_stopped.out is its progress log only).
+
+To finish it later, cheaper and safer: the battery in batches of a few gates (each batch's GATE lines land as it ends), --jobs=1 for the heavy ones (FLYTANK, DERIVED, INSTANT, ROUNDTRIP, TOW...), or the gates that read the 4 changed files only. Say which and when.
