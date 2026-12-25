@@ -5,3 +5,7 @@ GOOD candidate a6ee965958bdf3d24f2915ca654c11f664f730fb probe exit 0
 == stage 1: first-parent a6ee965958bdf3d24f2915ca654c11f664f730fb..77f32de9ea04c0f50d62c893732f788797208089
 Bisecting: 21 revisions left to test after this (roughly 5 steps)
 [8710728daa7b4903f378a9d8729bb8d8f99e8a64] brutus-1: merge a0-angled-leg-1 (165b22a63)
+stage 1 first bad: c4a7fe190e72895db5b8b677213d94569e679e9a 2026-12-23 brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: 
+== stage 2: inside the merge, a6ee965958bdf3d24f2915ca654c11f664f730fb..c4a7fe190e72895db5b8b677213d94569e679e9a
+Bisecting: 12 revisions left to test after this (roughly 4 steps)
+[581cd9a0303297d1dd5d3c210a6d6aa17cc4d8d3] cut 3: merge openfus-1 (94675a5e9, WS-009/489/006/035)

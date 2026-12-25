@@ -11,3 +11,70 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [c4a7fe190e72895db5b8b677213d94569e679e9a] brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
 running 'bash' '/tmp/reds-bis/step.sh'
+c4a7fe190e72895db5b8b677213d94569e679e9a is the first bad commit
+commit c4a7fe190e72895db5b8b677213d94569e679e9a
+Merge: a6ee965958 bc6551fe3b
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Dec 23 20:56:35 2026 +0100
+
+    brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                          |  63 ++++
+ flyDiy/builds/player/lazair_2026-12-04.json |   1 +
+ flyDiy/src/core/30_solver.js                |  83 +++--
+ flyDiy/src/core/50_model_codec.js           |  33 +-
+ flyDiy/src/core/60_gen_spec.js              |  80 ++++-
+ flyDiy/src/core/61_gen_frame.js             |  72 +++--
+ flyDiy/src/core/62_gen_aero.js              |  32 +-
+ flyDiy/src/core/64_gen_build.js             |  16 +-
+ flyDiy/src/core/64c_gen_aids.js             |   2 +-
+ flyDiy/src/viewer/aeroskin.js               | 120 ++++++-
+ flyDiy/src/viewer/app.js                    |  99 ++++--
+ flyDiy/src/viewer/audio/audio_params.js     |  56 +++-
+ flyDiy/src/viewer/audio/prop_config.js      |   2 +
+ flyDiy/src/viewer/audio/space.js            |  13 +-
+ flyDiy/src/viewer/audio/src_engine.js       |   2 +-
+ flyDiy/src/viewer/audio/src_prop.js         |   4 +-
+ flyDiy/src/viewer/body.html                 |   1 +
+ flyDiy/src/viewer/cockpit.js                |  19 +-
+ flyDiy/src/viewer/design_flow.js            |  11 +-
+ flyDiy/src/viewer/edit_history.js           |  15 +-
+ flyDiy/src/viewer/editor.css                |  21 ++
+ flyDiy/src/viewer/editor.js                 | 199 +++++++++---
+ flyDiy/src/viewer/flight.css                |  13 +
+ flyDiy/src/viewer/house_tarr.js             |   9 +-
+ flyDiy/src/viewer/input.js                  |  39 ++-
+ flyDiy/src/viewer/rollanim.js               |   8 +-
+ flyDiy/src/viewer/wing_struct.js            |   8 +-
+ flyDiy/tools/_bc7_check.js                  |  15 +-
+ flyDiy/tools/_bugbatch_check.js             | 150 ++++++++-
+ flyDiy/tools/_cage_chain.js                 |   2 +-
+ flyDiy/tools/_cage_cowl.js                  | 239 +++++++++++---
+ flyDiy/tools/_cage_crew.js                  |  30 +-
+ flyDiy/tools/_cage_design.js                |  10 +-
+ flyDiy/tools/_cage_energy.js                |   6 +-
+ flyDiy/tools/_cage_eng.js                   | 207 +++++++++++--
+ flyDiy/tools/_cage_gen.js                   |  83 ++++-
+ flyDiy/tools/_cage_join.js                  |  68 +++-
+ flyDiy/tools/_cage_page5.js                 |  24 +-
+ flyDiy/tools/_cage_panel.js                 |  39 +++
+ flyDiy/tools/_cage_parts.js                 | 464 ++++++++++++++++++++++++----
+ flyDiy/tools/_cage_ui.js                    |  62 +++-
+ flyDiy/tools/_cool_check.js                 |   9 +
+ flyDiy/tools/_cowl_gen.js                   |   9 +-
+ flyDiy/tools/_eng_mesh.js                   |   9 +-
+ flyDiy/tools/_engn_check.js                 | 176 +++++++++++
+ flyDiy/tools/_engunits_check.js             | 336 +++++++++++++++++---
+ flyDiy/tools/_livery_stroke_check.js        |   9 +-
+ flyDiy/tools/_mountmatch_check.js           |  89 ++++++
+ flyDiy/tools/_panel_gen.js                  |   6 +-
+ flyDiy/tools/_parts_check.js                |  26 +-
+ flyDiy/tools/run_gates.js                   |   5 +
+ flyDiy/tools/test_input.js                  |  14 +-
+ flyDiy/tools/test_skinmat.js                |  52 ++++
+ 53 files changed, 2751 insertions(+), 409 deletions(-)
+ create mode 100644 flyDiy/tools/_engn_check.js
+ create mode 100644 flyDiy/tools/_mountmatch_check.js
+bisect found first bad commit

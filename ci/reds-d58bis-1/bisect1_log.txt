@@ -1,0 +1,14 @@
+# bad: [77f32de9ea04c0f50d62c893732f788797208089] WS-553 Part A: the user, 23 Dec ~11:50 - "PFD in front of the pilot, MFD in front of co pilot": v2 stands a pair's MFD and a navigator (portable / panel) on the co-pilot's line (a one-seat / tandem panel's one GPS stays the pilot's, in front of him); GPSFACE's F rows and PANELRULES row 2 judge it (within 0.30 m of the co-pilot's line, on his side; displays on the pilot's line), cited by date; c47b81eb4's row-2 exception dropped
+# good: [a6ee965958bdf3d24f2915ca654c11f664f730fb] hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+git bisect start '--first-parent' '77f32de9ea04c0f50d62c893732f788797208089' 'a6ee965958bdf3d24f2915ca654c11f664f730fb'
+# bad: [8710728daa7b4903f378a9d8729bb8d8f99e8a64] brutus-1: merge a0-angled-leg-1 (165b22a63)
+git bisect bad 8710728daa7b4903f378a9d8729bb8d8f99e8a64
+# bad: [9e1add72941b7ca211c394180d78f46e3e38e33e] brutus-1: merge reds-cowlframe-1 (c801f81c2)
+git bisect bad 9e1add72941b7ca211c394180d78f46e3e38e33e
+# bad: [c7402ddf1a905d471b9846d7f127352dec7287a6] brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
+git bisect bad c7402ddf1a905d471b9846d7f127352dec7287a6
+# bad: [fc0ddf89f4589c378c5a01ab33d2172fbed0d85c] brutus-1: merge cut 4 (claude/a0-cut4 65ce3a232: perf-mem-1, perf-transfree-1, perf-wslice-1, road-side-1, rock-hitbox-2, tree-walk-1, afb0220-1; its reviewed resolutions). _flightrec_check.js: master's SND-LOG block and cut 4's WSLICE/WGUARD block both kept (two independent additions at one spot). Built files ours.
+git bisect bad fc0ddf89f4589c378c5a01ab33d2172fbed0d85c
+# bad: [c4a7fe190e72895db5b8b677213d94569e679e9a] brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
+git bisect bad c4a7fe190e72895db5b8b677213d94569e679e9a
+# first bad commit: [c4a7fe190e72895db5b8b677213d94569e679e9a] brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
