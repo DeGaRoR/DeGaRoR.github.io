@@ -876,10 +876,11 @@ function cageJoinSpec(P, M, T) {
     // a foot moved back to a ring (strutAt) or the A post takes the fitting off; a foot of its own clears a ring the build
     // stated before (the frame would root the strut on the station either way - the spec says the one it is)
     if (M.strutFit === 1 && typeof M.strutFoot === 'number') {
+      // (the ring station is taken off ALWAYS here, not only when the garage's record states one: the page's record is
+      // the merged card, and a card saved on the B pillar kept its strutAt beside the new foot - measured on the Twin
+      // Otter v2's copy, 25 Dec. Only a build with a foot of its own states the null)
       spec.bracing.strutFit = 1;
-      let hadAt = false;
-      try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); hadAt = !!(G && G.bracing && G.bracing.strutAt != null); } catch (e) {}
-      if (hadAt) spec.bracing.strutAt = null;
+      spec.bracing.strutAt = null;
     } else {
       let hadF = false;
       try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); hadF = !!(G && G.bracing && G.bracing.strutFit); } catch (e) {}
