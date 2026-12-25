@@ -4,3 +4,5 @@ LINE 2/12 start 08:43:02: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/12 start 08:43:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANTREL
 LINE 3 exit 0 | memory kills 0 | GATE lines: 1
+LINE 4/12 start 09:11:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+LINE 4 exit 1 | memory kills 0 | GATE lines: 1
