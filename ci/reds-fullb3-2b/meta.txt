@@ -3,3 +3,6 @@ ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (4ca2120cb (claude/a0-brutus-3, the
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T18:11:45Z
 NOTE: List: fullb3s/fullb3-2b.txt at claude/reds-full-jobs 6fb5c4125 (build, the timer copy, 6 gate lines), each line from flyDiy/. Same rules as fullb3/README.txt. End: REDS FULL B3 2b DONE with counts. Skipped on this node-only worker: PAGERIG browser, CARDS browser, LAZY browser, CLOUDSOFT browser, ROCKMAP timing, LOOKS timing (the CLOUDSOFT line is not run, all its gates skipped).
+S1-fetch: 2026-12-25T18:11:49Z -> 2026-12-25T18:12:08Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 && (git worktree remove --force /workspace/wt-reds-fullb3-2b 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullb3-2b 4ca2120cbf4b71b94dc0e3b45f92245196ed9684)
+S2-head: 2026-12-25T18:12:08Z -> 2026-12-25T18:12:08Z exit 0: test "$(git rev-parse HEAD)" = "4ca2120cbf4b71b94dc0e3b45f92245196ed9684" && echo "HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked
