@@ -1,4 +1,4 @@
-RUNNING reds-b3node-1 on WORKER-4: PILOTPAGE done (hard stop 20:00Z)
+REDS B3NODE DONE: PASS 9 / FAIL 1 / NO VERDICT 0 / not run 0
 ref d99873f0c9 (claude/a0-brutus-3 tip as given), WORKER-4 own container, nproc 4, alone; steps, exit codes, times: steps.txt / meta.txt
 
 gate | its own GATE line
