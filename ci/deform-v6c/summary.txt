@@ -1,3 +1,5 @@
+WORKER-2 reading: gates rc 1 comes from SIZING alone. Its own run ends "SIZING PASS 21" and "(exit code 0)", but run_gates (line 1917 of this tree) needs a line "GATE SIZING: PASS", and size_cards.js --check prints none, so run_gates marks it "SIZING FAIL 705.1 s" (BATTERY: FAIL). The other six pass: SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES. No FAIL rows anywhere. 21 re-signed card files are in cards/; trees: builds 4262db4f3752149a6b3b1f9f442dd2949fa7bf23, core 90cb8b2a2ce8ce6647fd13c8b51b1be405b58a94.
+
 DONE deform-v6c
 == build rc 0 13:52:05
 == restamp rc 0 13:56:13
