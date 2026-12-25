@@ -1,0 +1,20 @@
+law "old"
+cub nb 404 28316 ms
+jodel nb 502 41620 ms
+cessna nb 495 48864 ms
+cessnaF ERR ENOENT: no such file or directory, open '/tmp/claude-0/s/571582303081/scratchpad/ws634d/flyDiy/builds/cessna172_floats_2026-11.json'
+pa18f nb 486 31469 ms
+pc6 nb 517 48130 ms
+pc6f nb 617 65331 ms
+etrainer nb 508 55810 ms
+tigermoth nb 685 55099 ms
+stearman nb 711 51854 ms
+camel nb 659 68078 ms
+dc3 nb 621 78284 ms
+ruckus nb 383 50109 ms
+petrel nb 845 107646 ms
+chinook nb 422 33183 ms
+archaeo nb 713 100209 ms
+ls4 nb 492 98584 ms
+works nb 543 46768 ms
+four nb 413 41897 ms
