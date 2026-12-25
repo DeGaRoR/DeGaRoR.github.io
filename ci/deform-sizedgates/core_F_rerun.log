@@ -80,3 +80,18 @@ total             59.6 s
 BATTERY: FAIL — never deliver red.
 ##### end UISMOKE-PHONEFLY rc=1 2026-12-24T23:19:21Z
 ##### rerun alone: STRIPINC  start 2026-12-24T23:19:21Z  (node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC; default timeout raised to 10800 s)
+=== STRIPINC ===
+GATE STRIPINC - build 299e9c5c100a; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 11750 ms; the full repaint 45741 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13694 ms; the full repaint 47254 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   442.6 s
+total            442.6 s
+
+BATTERY: PASS
+##### end STRIPINC rc=0 2026-12-24T23:26:44Z
+##### rerun alone: DESTTO  start 2026-12-24T23:26:44Z  (node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO; default timeout raised to 10800 s)
