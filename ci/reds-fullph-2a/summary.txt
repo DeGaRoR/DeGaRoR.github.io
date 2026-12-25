@@ -1,4 +1,4 @@
-RUNNING
+DONE
 REDS FULL PH 2a (job reds-fullph-2a) on f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only), built here for testing only; list fullph/reds-fullph-2a.txt
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
 
@@ -92,3 +92,5 @@ FAIL rows, word for word (per gate):
     FAIL mosquito level     HOME,w3: completed, h rms 0.87 m (peak 2.79), hands da/dr/de 153.65/58.46/13.49 /min, touch 1.29 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 
 counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 58 / FAIL 3 / NO VERDICT 0
+
+REDS FULL PH 2a DONE  PASS 58 / FAIL 3 / NO VERDICT 0
