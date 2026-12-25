@@ -1,0 +1,4 @@
+A: a68f378f9118130d154d8ef52645376d6ac12603 (world/t2-archretire-d = 239ddd5d + cee9148a)
+B: cee9148a322d33eb6c9886e945ec11a6d7584150 (claude/a0-brutus-3)
+fresh detached worktree per side, HEAD checked, built uncommitted
+NOTE: the "exit" numbers in run.log after the gates and trio read 0 by a fault in my wrapper ($(date) ran before $? was read); the verdicts are the GATE lines, and the trio threw on both sides (see trio_*.log)
