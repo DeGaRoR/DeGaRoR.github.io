@@ -1,9 +1,94 @@
 RUNNING gliders-phB3: batch 1 of 1 since 2026-12-25T07:51:03Z
-COCKPITCTL (not run yet)
-PLANELISTS (not run yet)
-UNIFY (not run yet)
-BENCHTORN (not run yet)
-REALBAND (not run yet)
-REALREFS (not run yet)
+COCKPITCTL PASS
+PLANELISTS PASS
+UNIFY FAIL [4 shards: FAIL,FAIL,FAIL,FAIL] | FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal) (+4 more FAIL rows in G1.log)
+BENCHTORN PASS
+REALBAND FAIL | FAIL archaeo moved, its build file changed (7164d86bb -> 7f99fb1fc): min Vmax 123.823 -> 120.881; min roc 2.53343 -> 3.38418; min TOgrass 52 -> 37; min sm 19.9934 -> 19.4928; typ Vmax 124.321 -> 120.775; typ roc 2.41709 -> 3.23813; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.295; mtow roc 2.01257 -> 2.73254; mtow TOgrass 79 -> 56 (+1 more FAIL rows in G1.log)
+REALREFS PASS
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 6 of 6
+totals: PASS 4 / FAIL 2 / NO VERDICT 0 / SKIPPED 0 of 6
+
+== every FAIL / NO VERDICT row, word for word:
+--- UNIFY: FAIL
+   shard 0: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+   shard 1: GATE UNIFY: FAIL
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 2: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 3: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+--- REALBAND: FAIL
+   GATE REALBAND: FAIL
+      FAIL archaeo moved, its build file changed (7164d86bb -> 7f99fb1fc): min Vmax 123.823 -> 120.881; min roc 2.53343 -> 3.38418; min TOgrass 52 -> 37; min sm 19.9934 -> 19.4928; typ Vmax 124.321 -> 120.775; typ roc 2.41709 -> 3.23813; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.295; mtow roc 2.01257 -> 2.73254; mtow TOgrass 79 -> 56
+      FAIL ls4 moved, its build file changed (7a39b2efe -> 44546321a): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
+
+== UNIFY: its last 60 lines (of 51), verbatim, from G1.log:
+
+--- shard 0/4 (669.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.3 m off, sink 1.65, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (283.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.4 m off, sink 0.48, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.0 m off, sink 0.39, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (141.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.32, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (174.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 4.5 m off, sink 1.72, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+
+== REALBAND: its last 60 lines (of 14), verbatim, from G1.log:
+
+note: the DC-3 stands 5.48 m high, 0.32 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.314 -> 41.12028
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.2111 -> 86.2111
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.4928 -> 20.4928
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL archaeo moved, its build file changed (7164d86bb -> 7f99fb1fc): min Vmax 123.823 -> 120.881; min roc 2.53343 -> 3.38418; min TOgrass 52 -> 37; min sm 19.9934 -> 19.4928; typ Vmax 124.321 -> 120.775; typ roc 2.41709 -> 3.23813; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.295; mtow roc 2.01257 -> 2.73254; mtow TOgrass 79 -> 56
+  FAIL ls4 moved, its build file changed (7a39b2efe -> 44546321a): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
+  18 planes in 173 s
+GATE REALBAND: FAIL
+(exit code 1)
