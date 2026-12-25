@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T12:43:21Z (UTC)
+- updated: 2026-12-25T12:49:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-c172leg-to (pilotfix leg) + regroup-oo-c F1 (F0 killed by OOM, re-run alone after)
-- last progress: 12:43Z torun take-offs pushed; M3 FAIL(7) pushed
+- running job: reds-c172leg-to2 (from * A0 REDS; torun2.sh, 3 flights then t3map) + regroup-oo-c F1 beside (F0 re-run alone after F1)
+- last progress: 12:49Z C172TO DONE pushed; torun2 started. NOTE for * A0 REDS: torun3 must end before 16:30 local - torun2 is 3 full-leg flights then t3map alone (est. ~1.5-2 h), so torun3 may not fit after it; say if you move it
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 5. regroup-oo-c (from * Garage): RUNNING beside REDS' flights - M3 started 12:2xZ; F3, then F0+F1 after
-6. reds-c172leg-to2 (from * A0 REDS on A0's word): torun2.sh @ d26c83595 (physics-trial-3), after torun's final C172TO DONE
 7. reds-c172leg-to3 (from * A0 REDS): torun3.sh @ b90d1da4b after torun2's C172TO2 DONE; must end before 16:30 local
 
 ## Finished jobs
@@ -81,6 +80,7 @@
 - reds-fullph-2b (from * A0 REDS, A0's go; physics-trial-1 f1b796d93 built, list fullph/reds-fullph-2b.txt @ 28680d132, one lane, 13 lines): REDS FULL PH 2b DONE - by gate 52 = 45 PASS / 7 FAIL (DMGSKIN - a TypeError in its cub child, SKIS 6, JOINPARITY 3, MISSIONFEAS 2, BOOTLIFT 1, INSTANT 1 row (cub seatH, edLamp_beacon), DMGWALL 1) / 0 NO VERDICT / 3 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES); DERIVED 5 of 5 PASS. out: claude/ci-results-reds-fullph-2b @ 925aa7f41
 - reds-ph2-a (from * A0 REDS, A0's GO; physics-trial-2 ff5a4dd65 built, list fullph2/reds-ph2-a.txt @ 9d213fefc, TOUR alone): REDS PH2 a DONE - GATE TOUR: FAIL (6) (Cub: load door's aeroplane flies, w2>HOME roll began at the hold; Cessna 172: load door, w3>tw_ski crash 9 g + prop-strike, not landed on its To, tour 2 of 4 legs) / 0 NO VERDICT. Line 3's first try = RUNNER FAULT of the list (no run_gates_long.js; REDS fixed it at 52a4b63fb); the retry was cut once by a container restart (~09:28Z) and run again on run_gates_long.js after a rebuild. out: claude/ci-results-reds-ph2-a @ eb2d1190b
 - reds-c172leg (from * A0 REDS, A0's word; c172leg/ @ 7df75a3f6, ref ff5a4dd65 + a0-physics-1 4df4d06d4): REDS C172LEG DONE - 5 arms all rc 0. w3 > tw_ski: plain CRASH (9.1 g, prop-strike t 913.7, like TOUR); nonoseleg CRASH (fus member broke, 169 yields, 10.4 g, prop-strike); nokeel OK (landed, 6.9 g); cardmap off-strip (landing roll left the box, 2.8 g, no damage); a0phys OK (3.4 g). out: claude/ci-results-reds-c172leg
+- reds-c172leg-to (from * A0 REDS; torun.sh @ 6f0f32c32): REDS C172TO DONE - take-offs off w3, 8 nudges: live 7 strikes/6 crashes, t2 4/3, nokeel 3/1, pilotfix 0/0; then the whole leg HOME > w3 > tw_ski on pilotfix: ok, landed, 6.5 g, no damage. out: claude/ci-results-reds-c172leg (ci/reds-c172leg-to/)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
