@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T16:23:29Z
+2026-12-25T16:28:47Z
 RUNNING: reds-fullb3-3 (A0 REDS) since 15:26Z
-QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf; cut to lines 1-9 by A0 REDS, 10-14 moved to reds-fullb3-3t on W1) / 2 WORKER-4 then: reds-full4b-4 (* A0 REDS, A0 order: c7f0187a23 physics-trial-4b, 6 lines; right after reds-fullb3-3) / 3 WORKER-4 then: ws629-2 gates step (* World: PAUSED after its proof, which ended 15:22Z NO VERDICT; resumes after both REDS lists) / 4 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after ws629-2) / 5 WORKER-4 then: cardtrip-t1b (* Game, WS-464: de44a39f23; chained after engmix-1) / 6 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 7 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 8 helper 27: idle (overrun-2 DONE 3dbf03ee1) / 9 helper 26: idle and disconnected; takes no work
+QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf; cut to lines 1-9 by A0 REDS, 10-14 moved to reds-fullb3-3t on W1) / 2 WORKER-4 then: ws629-2 gates step (* World: PAUSED after its proof, which ended 15:22Z NO VERDICT; resumes after both REDS lists) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after ws629-2) / 4 WORKER-4 then: cardtrip-t1b (* Game, WS-464: de44a39f23; chained after engmix-1) / 5 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 6 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 7 helper 27: idle (overrun-2 DONE 3dbf03ee1) / 8 helper 26: idle and disconnected; takes no work / 9 FROM 20:00Z: WORKER-4 belongs to the reds (A0 REDS), Pilot's helper first; no job starts from then until Pilot's helper sends one; any of the above not started by 20:00Z is HELD
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-2 FAILED (helper 26, c7fb2b7a3, checked): CLOUD PASS; CLOUDGHOST FAIL (3 rows, all among cldskip-1's; the uniforms fix cleared 2); probes retro SAME, overcast SAME (A never held still: verdict on B alone), gamer ERROR (Chrome OOM 6.07 GB)
 - retire-pair-1 DONE (WORKER-4, 4b94ee40c): T 8dce16395 15/0, B 23bfe0771 14/0, A 580ae4425 3/0; no FAIL row anywhere; nothing rerun. deform-reds2 started after it
 - 07:52Z cldskip-3 received (* World airfields): ref checked; QUEUED line pushed (f9fc1599b); sent to helper 26 after ws632-2
 - deform-reds2 DONE (WORKER-4, 07:50-07:52Z): 7/7 points; etrainer 579.626 -> 571.051 kg and carbon base 411.970 -> 408.377 kg first at c4a525f10c (composite wing shear = its skin), with ENERGYBASE rc 1 (4 carbon FAIL rows) there, at bee9695fa4, 9b2a3586f1, f1b796d93; 275d762ee and 4d0145d13 = brutus-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 16:16Z reds-fullb3-3 cut to lines 1-9 (A0 REDS: 10-14 moved to reds-fullb3-3t, W1); then reds-full4b-4
 - 16:19Z wallride-s1 WITHDRAWN before start (Planes fleet/A0: moved to W9); nothing pushed (its QUEUED note stays)
 - deform-sz2core M END (helper 19, d5d776e0e): 479 distinct gates, PASS 436 / FAIL 43 / NO VERDICT 0 (reruns: STRIPINC PASS, INSTANT PASS, DMGGEAR FAIL); joint summary waits for F (helper 9)
+- 16:28Z reds-full4b-4 CANCELLED here (A0 REDS: another worker); never started
