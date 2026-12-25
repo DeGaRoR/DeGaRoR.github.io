@@ -1,18 +1,18 @@
 RUNNING reds-fullph-1b: batch 3 of 14 since 2026-12-25T03:01:24Z
-BOOT (not run yet)
-STAND (not run yet)
-BEACON (not run yet)
-SHADOWSKY (not run yet)
-WS156 (not run yet)
-RAIN (not run yet)
-ENGINEDIALS (not run yet)
-COWL (not run yet)
-STOREDRAW (not run yet)
-GEAR (not run yet)
-PANEL (not run yet)
-HANGAR (not run yet)
-OBSTFRAME (not run yet)
-MEDIA (not run yet)
+BOOT PASS
+STAND PASS
+BEACON PASS
+SHADOWSKY PASS
+WS156 PASS
+RAIN PASS
+ENGINEDIALS FAIL | FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
+COWL PASS
+STOREDRAW PASS
+GEAR PASS
+PANEL PASS
+HANGAR PASS
+OBSTFRAME PASS
+MEDIA FAIL | FAIL index.html names career_core.a60e2ca9.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
 INTROSCENE (not run yet)
 GROUNDQUERY (not run yet)
 CLOUDGHOST (not run yet)
@@ -60,4 +60,136 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 / not run yet 56 of 60
+totals: PASS 12 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 42 of 60
+
+== every FAIL / NO VERDICT row, word for word:
+--- ENGINEDIALS: FAIL
+   GATE ENGINEDIALS: FAIL (1)
+      FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
+--- MEDIA: FAIL
+   GATE MEDIA: FAIL
+      FAIL index.html names career_core.a60e2ca9.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+== ENGINEDIALS: its last 60 lines (of 128), verbatim, from G3.log:
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+  ok     pt6a20_hartzell3     <- P&W PT6A-20: tRpm 2200, bmepK 1.0003, massK 1.10788, tCanL 1.23907  [cg aft 0.658 m, price 291906 vs 291900]
+  ok     pt6a135a_hartzell3   <- P&W PT6A-135A: tRpm 1900, bmepK 1.00021, massK 1.09667, tCanL 1.17481  [cg aft 0.671 m, price 410410 vs 386000]
+  ok     pt6a140_hartzell3    <- P&W PT6A-140: tRpm 1900, bmepK 1.00001, massK 1.20359, tCanL 1.19825  [cg aft 0.699 m, price 482014 vs 646000]
+  ok     pt6a25c_hartzell3    <- P&W PT6A-25C: tRpm 2200, tCanD 0.3873, bmepK 1.00024, massK 1.13156, tCanL 1.20295  [cg aft 0.68 m, price 410652 vs 410700]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane, maker (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: FAIL (1)
+(exit code 1)
+
+== MEDIA: its last 60 lines (of 430), verbatim, from G3.log:
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_123.webp: 1 files, 0.00 MB
+  media/thumbs/list_124.webp: 1 files, 0.00 MB
+  media/thumbs/list_125.webp: 1 files, 0.00 MB
+  media/thumbs/list_126.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_56.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 938 files, 159.82 MB
+  5185 references from 121 manifests, 5185 files in media/ · index.html 21.61 MiB, 7.27 MiB gzipped (budget 7.5), +75.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22656779 B (22125.8 KB, 7449.2 KB gzipped) · the career core career_core.a60e2ca9.js 689.0 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+  FAIL index.html names career_core.a60e2ca9.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+(exit code 1)
+[run_gates] 13/14 jobs done · running COWL 30 s
+[run_gates] 13/14 jobs done · running COWL 60 s

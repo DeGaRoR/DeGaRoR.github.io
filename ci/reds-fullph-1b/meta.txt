@@ -8,3 +8,4 @@ S2-head: 2026-12-25T03:01:03Z -> 2026-12-25T03:01:03Z exit 0: test "$(git rev-pa
 HEAD f1b796d932502ced5fb1470778828672a2f813b5, checked
 G1: 2026-12-25T03:01:10Z -> 2026-12-25T03:01:13Z exit 0: cd flyDiy && node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
 G2: 2026-12-25T03:01:21Z -> 2026-12-25T03:01:21Z exit 0: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+G3: 2026-12-25T03:01:28Z -> 2026-12-25T03:02:35Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
