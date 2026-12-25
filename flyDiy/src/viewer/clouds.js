@@ -646,7 +646,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       #ifndef OVER
       if (uSkip > 0.5 && uDepthK > -0.5) {
         bool farR = false;
-        #ifdef UNDER
+        #if defined(UNDER)
         { vec2 n0 = vUv * 2.0 - 1.0; vec4 v0 = uInvProj * vec4(n0, 1.0, 1.0); vec3 w0 = normalize(mat3(uCamMat) * normalize(v0.xyz / v0.w));
           vec4 p0 = uPrevD * vec4(w0, 0.0); vec2 u0 = p0.xy / max(p0.w, 1e-4) * 0.5 + 0.5; farR = uRP.x > 0.5 && p0.w > 0.0 && (u0.x < 0.0 || u0.x > 1.0 || u0.y < 0.0 || u0.y > 1.0); }
         #endif
