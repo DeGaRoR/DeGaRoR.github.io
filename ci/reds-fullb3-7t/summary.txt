@@ -1,5 +1,5 @@
-reds-fullb3-7t: line 4/7 done 17:39:51
-so far: 15 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 7; not run yet: COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, CARDFUTURE, ENGHEADS, HBPHONE, TREEWALK, RECDIVERGE
+reds-fullb3-7t: line 5/7 done 18:00:22
+so far: 21 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 7; not run yet: CARDFUTURE, ENGHEADS, HBPHONE, TREEWALK, RECDIVERGE
 
 job: reds-fullb3-7t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -24,6 +24,12 @@ UILAYER          PASS       (line 3) GATE UILAYER: PASS
 FLIGHTREC        PASS       (line 3) GATE FLIGHTREC: PASS
 ANIMALS          PASS       (line 3) GATE ANIMALS: PASS
 PARKED           PASS       (line 4) GATE PARKED: PASS
+COVERIDLE        PASS       (line 5) GATE COVERIDLE: PASS
+GARAGEVIEW       PASS       (line 5) GATE GARAGEVIEW: PASS
+APHONEST         PASS       (line 5) GATE APHONEST: PASS
+CLOCKBAKE        PASS       (line 5) GATE CLOCKBAKE: PASS
+ROOMMERGE        PASS       (line 5) GATE ROOMMERGE: PASS
+COMPSTEPS        PASS       (line 5) GATE COMPSTEPS: PASS
 
 -- every FAIL row, word for word
 (none)
