@@ -6,12 +6,12 @@
 // Run: node ci_input/dmgwall_keel/sum.js <outdir>
 'use strict';
 const fs = require('fs'), path = require('path');
-const L = require(path.join(__dirname, '..', '..', 'tools', '_treecrash_lib.js'));
+const L = require(path.join(process.env.FLYDIY_DIR ? path.resolve(process.env.FLYDIY_DIR) : path.join(__dirname, '..', '..'), 'tools', '_treecrash_lib.js'));
 const dir = process.argv[2];
 const steps = fs.existsSync(path.join(dir, 'steps.txt')) ? fs.readFileSync(path.join(dir, 'steps.txt'), 'utf8') : '';
 console.log('dmgwall-keel-1: metal Cessna trunk-2.5, keel vs FLYDIY_NOKEEL=1, both unsized, one tree\n== steps\n' + steps.trim());
 const arms = {};
-for (const f of fs.readdirSync(dir).filter(f => /^[a-z]+_\d+-\d+\.json$/.test(f))) {
+for (const f of fs.readdirSync(dir).filter(f => /^[a-z0-9]+_\d+-\d+\.json$/.test(f))) {
   const arm = f.split('_')[0]; arms[arm] = arms[arm] || [];
   let r; try { r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { console.log('UNREADABLE ' + f); continue; }
   for (const c of r.cases) {
