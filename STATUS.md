@@ -1,13 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T21:15:33Z (UTC)
+- updated: 2026-12-25T21:23:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: livery-ws615-1 HERE
-- last progress: 21:15Z ovm-sweep-1 (rerun), w16dump-1, hometrace-1 DONE; livery-ws615-1 running
+- last progress: 21:23Z patchtrace-1 queued after livery
 - queue: livery-ws615-1 (* Livery; 95f9be5e8): RUNNING HERE since ~21:14Z (summary written by hand at the end)
-(queue empty after it. reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
+patchtrace-1 (* World · rocks & ground; old 3ac6200cf / new 4ef580dfe): after livery-ws615-1, chained (~6 min)
+(reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
