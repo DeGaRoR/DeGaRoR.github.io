@@ -1,0 +1,3 @@
+build exit 0 00:24:36
+archae_self start 00:24:36: node --max-old-space-size=4096 tools/glider_probe.js archae self --trace --dt=1
+archae_self exit 0 00:30:50
