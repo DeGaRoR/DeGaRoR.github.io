@@ -1,0 +1,4 @@
+256c256
+< 51211 census rows, 0 failing, 3.5 s
+---
+> 51211 census rows, 0 failing, 3.0 s

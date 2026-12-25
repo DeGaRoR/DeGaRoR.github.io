@@ -1,1 +1,14 @@
-RUNNING t2b-cook-2 (WORKER-3 box, alone, step 1 cook started 00:17Z)
+STEP 1 done (cooked=yes, A=26c2071f448f29b2d557b7f4a5d1df929209cd50); step 2 gates running
+sha: 9df41c97719360b37224ff4a29dd031ec3ea8e66
+job: * World t2b-cook-2 (moved from WORKER-1); ref world/t2-archretire-b; queued 00:13:39 on the box after reds-fullb2-3a and reds-progbase-1 (box alone by A0's order)
+out: claude/ci-results-t2b-cook-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+00:17:23 ls-remote world/t2-archretire-b = 9df41c97719360b37224ff4a29dd031ec3ea8e66 (checked at start)
+00:17:23 A tree /workspace/wt-weld-g1 HEAD 9df41c97719360b37224ff4a29dd031ec3ea8e66 (git rev-parse HEAD); untracked cleaned (no -x)
+00:17:30 build A exit 0
+00:25:50 parked_feet exit 0
+00:26:01 fleet_spots (before) exit 0
+00:32:42 premises_cook exit 0
+00:32:53 fleet_spots --cook exit 0
+00:33:04 fleet_spots (after) exit 0
+00:33:04 spots before/after diff exit 1 (0 = same)
+00:33:09 cook commit 26c2071f448f29b2d557b7f4a5d1df929209cd50; push ok=1; world/t2-archretire-b now 26c2071f448f29b2d557b7f4a5d1df929209cd50
