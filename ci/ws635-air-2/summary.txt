@@ -1,2 +1,1 @@
-QUEUED ws635-air-2 (* World · airfields, A0 batch 2) on WORKER-4 since 09:40Z 25 Dec, behind fmcut-1 (running since 09:31Z, ~40 min). Expected start ~10:15Z.
-Ref checked: claude/ws635-test-3 = 4e73593064, on ws635-air-1's dcd033aaa4 (+979672399e ?ws635air=0) and base claude/a0-brutus-2 00457e2f31; since dcd033aaa4 (over 979672399e too): app.js, clouds.js.
+RUNNING ws635-air-2 (* World · airfields) on WORKER-4 since 10:04Z
