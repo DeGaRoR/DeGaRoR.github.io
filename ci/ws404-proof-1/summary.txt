@@ -1,4 +1,4 @@
-PARTIAL ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (HEAD checked, built uncommitted); step 3 (DERIVED all shards) running
+RUNNING step 3 ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
 derived126 (list:126) PASS (exit 0)
 LIVERY PASS
 LIVERY10 PASS
@@ -9,3 +9,7 @@ INSTANTREL PASS (3 shards)
 COMMITHYGIENE PASS
 INSTANT PASS (NO VERDICT in quick.txt: killed, exit code null, after an OOM kill; re-run alone --jobs=1: quick_INSTANT_alone.txt)
 PARKED PASS (NO VERDICT in quick.txt: killed, exit code null, after an OOM kill; re-run alone --jobs=1: quick_PARKED_alone.txt)
+
+
+== meta:
+sha: aed5799b48f2ab9f9942de30d49d939a41581f0d
