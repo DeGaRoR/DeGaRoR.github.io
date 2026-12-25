@@ -1,4 +1,4 @@
-RUNNING reds-b3node-1 on WORKER-4: FLIGHTSCRIPT done (hard stop 20:00Z)
+RUNNING reds-b3node-1 on WORKER-4: CITYHOST running (hard stop 20:00Z)
 ref d99873f0c9 (claude/a0-brutus-3 tip as given), WORKER-4 own container, nproc 4, alone; steps, exit codes, times: steps.txt / meta.txt
 
 gate | its own GATE line
