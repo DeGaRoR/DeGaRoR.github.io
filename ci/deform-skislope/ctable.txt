@@ -1,6 +1,6 @@
-C: 342 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 53; NO VERDICT: 21
-gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT TERRAINMATCH DERIVED DESIGNCHECK CREWLOAD
-gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER CONTACT DERIVED DESIGNCHECK CREWLOAD SNOWMUDFX
+C: 422 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 57; NO VERDICT: 21
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT TERRAINMATCH DERIVED DESIGNCHECK CREWLOAD NODUMMY BIOME SETTLE WINGFLEX ENGCONFIG
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER CONTACT DERIVED DESIGNCHECK CREWLOAD SNOWMUDFX NODUMMY GPSFACE BIOME SETTLE WINGFLEX ENGCONFIG
 NO VERDICT: PHONETRIP (fix PASS, base KILLED-CHILD (re-run)); DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGWIND (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base PASS); FRAMECOST (fix KILLED-CHILD (re-run), base FAIL (15)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); TERRAINMATCH (fix FAIL, base KILLED-CHILD (re-run)); DERIVED (fix KILLED-CHILD (re-run), base FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / PASS); SHEDSHADOW (fix PASS, base KILLED-CHILD (re-run)); ROOMMERGE (fix PASS, base KILLED-CHILD (re-run)); APHONEST (fix KILLED-CHILD (re-run), base PASS); PREMCOOK (fix PASS, base KILLED-CHILD (re-run)); COOKRETRY (fix KILLED-CHILD (re-run), base PASS); PARKED (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
 
 FIX-ONLY RED ROWS (word for word):
@@ -521,6 +521,31 @@ DIFFERING LINES (base -, fix +; timings masked):
   == DEPOSITCOST (1)
     -PASS the same work timed in turn: <t> against 75.3 (under half)
     +PASS the same work timed in turn: <t> against 84.1 (under half)
+  == PAVEMENT (1)
+    -PASS and is no dearer a call (best of 5 interleaved: <t> against 38, within 10 %) - the tree fill runs it on every lattice point
+    +PASS and is no dearer a call (best of 5 interleaved: <t> against 55, within 10 %) - the tree fill runs it on every lattice point
+  == GPSFACE (6)
+    -E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+    -  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 32.31, nav 0.31), a key 0.08
+    +E G2813 bytes a call: the PFD 1.45 (plain 1.13), a PFD key 0.50, a tap 0.83; G2815 the pair 1.13
+    +  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.12, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+    -  FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 32.31 / 0.31 bytes
+    -  443 checks, 1 failed
+    -GATE GPSFACE: FAIL
+    -(exit code 1)
+    +  443 checks, 0 failed
+    +GATE GPSFACE: PASS
+  == AUDIOENG (1)
+    -  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5966.7 kB (0 GCs, < 64 kB)
+    +  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5967.0 kB (0 GCs, < 64 kB)
+  == BUILT (5)
+    -fresh build 9a046efa875a (496 named inputs) in /tmp/flydiy-built-bBdZ6j
+    +fresh build 26621020c019 (496 named inputs) in /tmp/flydiy-built-QgA6TS
+    -  HEAD 9bc7a13a5c's committed outputs = the fresh build
+    +  HEAD 6292b0b9f8's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js differ from the fresh build
+    +  the outputs were last committed in 9bc7a13a5 "floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/"
+    +  build inputs moved since 9bc7a13a5: 1 committed (flyDiy/src/core/30_solver.js)
+    +  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
 
 PER GATE:
 COVERIDLE          fix PASS                         base PASS                         differ 0
@@ -865,84 +890,84 @@ GFXLOOK            fix PASS                         base PASS                   
 WHEELSIZE          fix PASS                         base PASS                         differ 0
 ROUGHWHEEL         fix PASS                         base PASS                         differ 0
 MUDLADDER          fix PASS                         base PASS                         differ 0
-WATERDAMP          NOT RUN YET
-WETFX              NOT RUN YET
-PAVEMENT           NOT RUN YET
+WATERDAMP          fix PASS                         base PASS                         differ 0
+WETFX              fix PASS                         base PASS                         differ 0
+PAVEMENT           fix PASS                         base PASS                         differ 1
 MICRO              fix PASS                         base PASS                         differ 0
-AFB0220            NOT RUN YET
-RWYTREES           NOT RUN YET
-COVERBOOT          NOT RUN YET
-ROCKDARK           NOT RUN YET
-IMPHOLD            NOT RUN YET
-LIFE               NOT RUN YET
-FLOATS             NOT RUN YET
-WIPLINE            NOT RUN YET
-HULL               NOT RUN YET
-FLOATSCLASSIC      NOT RUN YET
-PETRELTRIM         NOT RUN YET
-FLOATLETTERS       NOT RUN YET
-PLANEFICHE         NOT RUN YET
-WINGSTRUCT         NOT RUN YET
-PLAYER             NOT RUN YET
-GAMEPREM           NOT RUN YET
-WS156              NOT RUN YET
-STORAGE            NOT RUN YET
-STOREDRAW          NOT RUN YET
-POD                NOT RUN YET
-PODEDITOR          NOT RUN YET
-DMGPOD             NOT RUN YET
-CONTRACTS          NOT RUN YET
-MISSIONS           NOT RUN YET
-PERFBENCH          NOT RUN YET
-PROJECTS           NOT RUN YET
-STORYPACK          NOT RUN YET
-MISSIONPROPS       NOT RUN YET
-MISSIONLIVE        NOT RUN YET
-STAGES             NOT RUN YET
-STORY              NOT RUN YET
-CANDIDATES         NOT RUN YET
-CERTGATES          NOT RUN YET
-NAMES              NOT RUN YET
-ROUTES             NOT RUN YET
-TECH               NOT RUN YET
-ECON               NOT RUN YET
-PRICE              NOT RUN YET
-WEARTAB            NOT RUN YET
-WEARPRICE          NOT RUN YET
-PROCURE            NOT RUN YET
-SNAPSHOTS          NOT RUN YET
-FREIGHT            NOT RUN YET
-PILOTS             NOT RUN YET
-NODUMMY            NOT RUN YET
-HANGAR             NOT RUN YET
-DERELICT           NOT RUN YET
-ENERGYBASE         NOT RUN YET
-ENERGY             NOT RUN YET
-TANKTAIL           NOT RUN YET
-TANKMOUNT          NOT RUN YET
-TANKBAYS           NOT RUN YET
-RPM                NOT RUN YET
-ENGTORQUE          NOT RUN YET
-HEADING            NOT RUN YET
-PANEL              NOT RUN YET
-DASH               NOT RUN YET
-ELEC               NOT RUN YET
-GPSFACE            NOT RUN YET
-WORLD              NOT RUN YET
-HYDRO              NOT RUN YET
-BIOME              NOT RUN YET
-SETTLE             NOT RUN YET
-AERO               NOT RUN YET
-FLEX               NOT RUN YET
-LOAD               NOT RUN YET
-WINGFLEX           NOT RUN YET
-LINKFLEX           NOT RUN YET
-MOUNT              NOT RUN YET
-ENGCONFIG          NOT RUN YET
-ENGDRAWN           NOT RUN YET
-AUDIOENG           NOT RUN YET
-OBSTFRAME          NOT RUN YET
-SCENES             NOT RUN YET
-STRIPGROUND        NOT RUN YET
-GENPAIRS           NOT RUN YET
-BUILT              NOT RUN YET
+AFB0220            fix PASS                         base PASS                         differ 0
+RWYTREES           fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+COVERBOOT          fix PASS                         base PASS                         differ 0
+ROCKDARK           fix PASS                         base PASS                         differ 0
+IMPHOLD            fix PASS                         base PASS                         differ 0
+LIFE               fix PASS                         base PASS                         differ 0
+FLOATS             fix PASS                         base PASS                         differ 0
+WIPLINE            fix PASS                         base PASS                         differ 0
+HULL               fix PASS                         base PASS                         differ 0
+FLOATSCLASSIC      fix PASS                         base PASS                         differ 0
+PETRELTRIM         fix PASS                         base PASS                         differ 0
+FLOATLETTERS       fix PASS                         base PASS                         differ 0
+PLANEFICHE         fix PASS                         base PASS                         differ 0
+WINGSTRUCT         fix PASS                         base PASS                         differ 0
+PLAYER             fix PASS                         base PASS                         differ 0
+GAMEPREM           fix PASS                         base PASS                         differ 0
+WS156              fix PASS                         base PASS                         differ 0
+STORAGE            fix PASS                         base PASS                         differ 0
+STOREDRAW          fix PASS                         base PASS                         differ 0
+POD                fix PASS                         base PASS                         differ 0
+PODEDITOR          fix PASS                         base PASS                         differ 0
+DMGPOD             fix PASS                         base PASS                         differ 0
+CONTRACTS          fix PASS                         base PASS                         differ 0
+MISSIONS           fix PASS                         base PASS                         differ 0
+PERFBENCH          fix PASS                         base PASS                         differ 0
+PROJECTS           fix PASS                         base PASS                         differ 0
+STORYPACK          fix PASS                         base PASS                         differ 0
+MISSIONPROPS       fix PASS                         base PASS                         differ 0
+MISSIONLIVE        fix PASS                         base PASS                         differ 0
+STAGES             fix PASS                         base PASS                         differ 0
+STORY              fix PASS                         base PASS                         differ 0
+CANDIDATES         fix PASS                         base PASS                         differ 0
+CERTGATES          fix PASS                         base PASS                         differ 0
+NAMES              fix PASS                         base PASS                         differ 0
+ROUTES             fix PASS                         base PASS                         differ 0
+TECH               fix PASS                         base PASS                         differ 0
+ECON               fix PASS                         base PASS                         differ 0
+PRICE              fix PASS                         base PASS                         differ 0
+WEARTAB            fix PASS                         base PASS                         differ 0
+WEARPRICE          fix PASS                         base PASS                         differ 0
+PROCURE            fix PASS                         base PASS                         differ 0
+SNAPSHOTS          fix PASS                         base PASS                         differ 0
+FREIGHT            fix PASS                         base PASS                         differ 0
+PILOTS             fix PASS                         base PASS                         differ 0
+NODUMMY            fix FAIL                         base FAIL                         differ 0
+HANGAR             fix PASS                         base PASS                         differ 0
+DERELICT           fix PASS                         base PASS                         differ 0
+ENERGYBASE         fix PASS                         base PASS                         differ 0
+ENERGY             fix PASS                         base PASS                         differ 0
+TANKTAIL           fix PASS                         base PASS                         differ 0
+TANKMOUNT          fix PASS                         base PASS                         differ 0
+TANKBAYS           fix PASS                         base PASS                         differ 0
+RPM                fix PASS                         base PASS                         differ 0
+ENGTORQUE          fix PASS                         base PASS                         differ 0
+HEADING            fix PASS                         base PASS                         differ 0
+PANEL              fix PASS                         base PASS                         differ 0
+DASH               fix PASS                         base PASS                         differ 0
+ELEC               fix PASS                         base PASS                         differ 0
+GPSFACE            fix PASS                         base FAIL                         differ 6
+WORLD              fix PASS                         base PASS                         differ 0
+HYDRO              fix PASS                         base PASS                         differ 0
+BIOME              fix FAIL                         base FAIL                         differ 0
+SETTLE             fix FAIL                         base FAIL                         differ 0
+AERO               fix PASS                         base PASS                         differ 0
+FLEX               fix PASS / PASS / PASS           base PASS / PASS / PASS           differ 0
+LOAD               fix PASS                         base PASS                         differ 0
+WINGFLEX           fix FAIL (1)                     base FAIL (1)                     differ 0
+LINKFLEX           fix PASS                         base PASS                         differ 0
+MOUNT              fix PASS                         base PASS                         differ 0
+ENGCONFIG          fix FAIL                         base FAIL                         differ 0
+ENGDRAWN           fix PASS                         base PASS                         differ 0
+AUDIOENG           fix PASS                         base PASS                         differ 1
+OBSTFRAME          fix PASS                         base PASS                         differ 0
+SCENES             fix PASS                         base PASS                         differ 0
+STRIPGROUND        fix PASS                         base PASS                         differ 0
+GENPAIRS           fix PASS                         base PASS                         differ 0
+BUILT              fix PASS                         base PASS                         differ 5
