@@ -57,6 +57,26 @@
 // strip the run card shows for a live test; `stepOf` maps the sim's own
 // phase name onto it.
 // ---------------------------------------------------------------------------
+// A STORED RESULT IS TEXT (GATE CARDESC): the copy of a result the panel draws - every word of it (the verdict, what it was,
+// why, the days, the suspension's and the re-check's, the report's lines and rungs) escaped here, once, so the row below joins
+// plain text to its markup whatever the save held. No result holds markup of its own (the award card and the report have
+// always escaped them). The key issues, the design rows and the advice go through as they are: their own renderers escape
+function benchText(r) {
+  if (!r || typeof r !== 'object') return null;
+  const own = { key: 1, design: 1, advice: 1, destroy: 1 };
+  const say = v => (v == null || typeof v === 'number' || typeof v === 'boolean' ? v
+    : String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+  const all = o => { const c = {}; for (const k of Object.keys(o)) c[k] = say(o[k]); return c; };
+  const c = {};
+  for (const k of Object.keys(r)) {
+    const v = r[k];
+    c[k] = own[k] ? v : k === 'lines' ? (Array.isArray(v) ? v.filter(l => l && typeof l === 'object').map(all) : null)
+      : k === 'rungs' ? (Array.isArray(v) ? v.map(say) : null)
+      : (k === 'suspended' || k === 'recheck') && v && typeof v === 'object' ? all(v) : say(v);
+  }
+  return c;
+}
+
 // G2640: THE DESIGN CHECK, rendered - one line a row, the level's mark, the
 // value, and for a warn or a fail the reason and what to change. Pure (the
 // rows are data: the core makes them, CERT-SLIM reads the same ones).
@@ -66,7 +86,7 @@ function benchDesignHtml(d) {
   const mark = { pass: '✓', warn: '!', fail: '✗' };
   const n = k => d.rows.filter(r => r.level === k).length;
   return '<div class="bDc"><span>design check · ' + n('pass') + ' pass · ' + n('warn') + ' warn · ' + n('fail') + ' fail</span>' +
-    d.rows.map(r => '<div class="bDcR ' + r.level + '" title="' + esc(r.limit) + '">' +
+    d.rows.map(r => '<div class="bDcR ' + esc(r.level) + '" title="' + esc(r.limit) + '">' +
       '<i>' + mark[r.level] + '</i><b>' + esc(r.label) + '</b><em>' +
       (r.value == null ? (r.level === 'pass' ? 'stable' : '—') : esc(r.value) + (r.unit ? ' ' + esc(r.unit) : '')) + '</em>' +
       (r.level !== 'pass' ? '<div>' + esc(r.why) + (r.fix ? '<br>→ ' + esc(r.fix) : '') + '</div>' : '') +
@@ -1564,7 +1584,7 @@ function benchInit(api) {
     const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const head = A.done ? (A.lines.length ? 'measured on this wing — what each lever buys:' : 'no lever to offer on this wing')
                         : 'measuring what would help… ' + A.lines.length + (A.n ? ' of ' + A.n : '');
-    return '<div class="bAdvice' + (A.done ? ' done' : '') + '"><span>' + head + '</span>' +
+    return '<div class="bAdvice' + (A.done ? ' done' : '') + '"><span>' + esc(head) + '</span>' +
            A.lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div>';
   };
 
@@ -2226,7 +2246,7 @@ function benchInit(api) {
   const openFull = {};
   function render() {
     const bits = [];
-    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): A CAR ON THE STAND earns no
     // flight certificate - no test row, no seal; one line, and its plaque is the car's own (app.js drawCarPlaque)
     if (typeof api.isCar === 'function' && api.isCar()) {
@@ -2265,14 +2285,14 @@ function benchInit(api) {
       '<button id="bRunAll">run the tests</button>' +
       '<div class="bSeals">' +
       BENCH_TESTS.filter(usable).map(t => sealCanvas(t.id, awarded(t.id), 34)).join('') +
-      '<em>' + (line1 != null ? line1
+      '<em>' + (line1 != null ? esc(line1)
                       : nCert ? nCert + ' of ' + BENCH_TESTS.filter(usable).length + ' certificates'
                       : 'no certificate yet') + '</em>' +
       // DESIGN-AIDS: the commercial certificate (robust and practical) beside the airworthiness one - its line only
-      (sh && !sh.stale && !sh.running && benchCommLine(sh) ? '<em class="bComm">' + benchCommLine(sh) + '</em>' : '') +
+      (sh && !sh.stale && !sh.running && benchCommLine(sh) ? '<em class="bComm">' + esc(benchCommLine(sh)) + '</em>' : '') +
       '</div></div>');
     for (const t of BENCH_TESTS) {
-      const r = results[t.id] || null;
+      const r = benchText(results[t.id]);              // (what is drawn: its words escaped)
       const can = usable(t);
       if (!can && t.when) continue;                   // S1 (G451.1): a build-conditional row is absent, not dim
       const cls = !can ? 'dim'
@@ -2285,8 +2305,8 @@ function benchInit(api) {
       if (!can) line = 'not built yet';
       else if (!r) line = 'not run';
       else if (r.running) line = r.running;
-      else if (r.claimed) line = esc(r.was || '') + '<i>from the sender, not checked here — ' + (t.kind === 'flown' ? 'fly it here' : 'run the bench check') + '</i>';   // (WS-464, C7)
-      else if (r.stale) line = '<s>' + esc(r.was || '') + '</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>';   // (ON DEMAND ONLY: the press runs it)
+      else if (r.claimed) line = (r.was || '') + '<i>from the sender, not checked here — ' + (t.kind === 'flown' ? 'fly it here' : 'run the bench check') + '</i>';   // (WS-464, C7)
+      else if (r.stale) line = '<s>' + (r.was || '') + '</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>';   // (ON DEMAND ONLY: the press runs it)
       else if (r.suspended) line = (r.verdict || '') + '<i>suspended after the update of ' + r.suspended.when + '</i>';
       else if (r.newer) line = (r.verdict || '') + '<i>measured under a newer version — run the bench check to confirm</i>';   // (WS-464)
       else if (r.older) line = (r.verdict || '') + '<i>measured under an older version — run the bench check to confirm</i>';   // (R3, on demand only)

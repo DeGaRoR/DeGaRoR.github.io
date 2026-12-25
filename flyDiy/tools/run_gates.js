@@ -1038,13 +1038,13 @@ const GATES = [
   { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
+  { id: 'CARDESC', file: '_cardesc_check.js', argv: ['--selftest'], tier: 'core', wall: 20 },   // a card's text is text: the logbook, the plaque, the bench's stored results, the banner (plan 8.8)
   // ...phase 2 (WS-464, 25 Dec): one writer of the envelope, and no number written as null (CARDWRITERS); a file's tests and
-  // logbook are the sender's word until this bench runs, the share and the backup (CARDTRUST); a card's text is text (CARDESC);
+  // logbook are the sender's word until this bench runs, the share and the backup (CARDTRUST);
   // what the first load moves is noise, measured, or named on the banner, and a second trip changes nothing (CARDTRIP: every
   // plane-list file twice through the page's load chain, ~40 min of one core cold over its shards)
   { id: 'CARDWRITERS', file: '_cardwriters_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
   { id: 'CARDTRUST', file: '_cardtrust_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
-  { id: 'CARDESC', file: '_cardesc_check.js', argv: ['--selftest'], tier: 'core', wall: 20 },
   { id: 'CARDTRIP', file: '_cardtrip_check.js', argv: ['--selftest'], tier: 'full', shards: 4, timeout: 3600_000, wall: 1200 },
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
