@@ -1,0 +1,5 @@
+job reds-fullb3-2b from * A0 REDS (A0's order, 25 Dec ~16:3xZ: the user wants Brutus-3 out tonight; right after fullb3-9, before fullt4-7)
+ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (4ca2120cb (claude/a0-brutus-3, the count ref))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T18:11:45Z
+NOTE: List: fullb3s/fullb3-2b.txt at claude/reds-full-jobs 6fb5c4125 (build, the timer copy, 6 gate lines), each line from flyDiy/. Same rules as fullb3/README.txt. End: REDS FULL B3 2b DONE with counts. Skipped on this node-only worker: PAGERIG browser, CARDS browser, LAZY browser, CLOUDSOFT browser, ROCKMAP timing, LOOKS timing (the CLOUDSOFT line is not run, all its gates skipped).
