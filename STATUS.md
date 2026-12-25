@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T13:27:38Z (UTC)
+- updated: 2026-12-25T13:52:32Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg-to2 (from * A0 REDS; torun2.sh, 3 flights then t3map)
-- last progress: 13:27Z torun2 t3 6/8, pf3 6/8, live 8/8; torun3 dropped; ws632-5b skipped
+- last progress: 13:52Z torun2 t3map 4/8 (first three pushed)
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
-6. Brutus-3 full count, 3 lists (from * A0 REDS; ref to come) - right after torun2
+6. reds-fullb3-4, then -5, then -6 (from * A0 REDS; ref 4ca2120cb claude/a0-brutus-3, lists fullb3/ @ 288cb6fbd; tree /workspace/wt-fullb3 ready) - start right after torun2. SKIPPED-BROWSER (this worker is node only): list 4 DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA; list 5 IMPSHARE; list 6 none. Every other gate of their lines runs.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
