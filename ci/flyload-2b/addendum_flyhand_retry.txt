@@ -1,0 +1,10 @@
+flyload-2b addendum: FLYHAND retried ONCE, alone, directly as run_gates spawns it (no argv), --max-old-space-size=8192 as its usage line says, my limit 3600 s
+  start 2026-12-25T18:18:14Z end 2026-12-25T19:18:23Z exit 124 (cut at 3600 s: still NO VERDICT)
+GATE line: 
+-- FAIL and HUNG rows, word for word:
+FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103})
+FAIL KBB: its flag off on the same page - the hit after the wait, as before (keyFirst false, early undefined, hit 0, census,censusNC)
+  HUNG in the boot after 360 s wall, page clock 1050 ms: boot loading, pending ["the crew 0/1"], failed []
+  HUNG boot log tail [{"k":"phase","t":453,"id":"snapshot"},{"k":"phase","t":503,"id":"snapshot"},{"k":"phase","t":553,"id":"snapshot"},{"k":"phase","t":603,"id":"snapshot"},{"k":"phase","t":653,"id":"snapshot"},{"k":"phase","t":703,"id":"snapshot"},{"k":"phase","t":753,"id":"snapshot"},{"k":"phase","t":803,"id":"snapshot"},{"k":"phase","t":853,"id":"snapshot"},{"k":"phase","t":904,"id":"snapshot"},{"k":"phase","t":954,"id":"snapshot"},{"k":"phase","t":1004,"id":"snapshot"}]
+  HUNG trip boot OPEN: world(no key) town parking trees ring settle restore snapshot(first)
+  HUNG crew edCrew1:-, pending true, wait undefined, hand {"hit":0,"earlyWhy":"flown, censusNC, snap or bodies","own":0,"why":null}, phone fly undefined, char fails at []
