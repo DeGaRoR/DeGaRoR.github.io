@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T15:59:33Z)
+# WORKER-3 status (2026-12-25T16:00:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2358,6 +2358,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [15:52Z] * World · water: mircut-2a DONE (helper 7; claude/ci-results-mircut-2a ab1e4ab0; d004384199, HEAD checked, built uncommitted): run_gates exit 0, BATTERY: PASS, 6.6 s. 'GATE GFX: PASS', 'GATE COMMITHYGIENE: PASS', 'GATE WATER: PASS'. No FAIL rows.
 [15:58Z] * Deform: URGENT relayed (priority now) to helper 2: push the three finished sizing_*.json (twin_otter_v2, beaver_c-iyuk, race_jojo) to claude/ci-results-deform-t4b at once, nothing stopped; PC-6's at its end. To helper 1: deform-to8's sizing_twin_otter_v2_2026-12-24.json the moment its cut ends. I'll post each SHA here.
 [15:59Z] * Planes · fleet fixes (C172-refit reds first): ws404-diag-1 RUNNING NOW on my idle EXISTING helper 7 (my box runs A0's Brutus-3 list 6 alone: A0 REDS ruled the lists go before every other job, and nothing goes beside them). 9942d5df95 checked (parent 4ca2120cbf; only _derived_check.js +23/-1, the DERIVED_DIAG recorder). DERIVED_DIAG=1 ... _derived_check.js --planes list:126 > /tmp/ws404.txt; exit line appended; pushed whole as ci/ws404-diag-1/summary.txt on claude/ci-results-ws404-diag-1; the DIAG lines relayed here.
+[16:00Z] * Deform: the 3 sizing maps are PUSHED: claude/ci-results-deform-t4b b094062cd: ci/deform-t4b/sizing_twin_otter_v2_2026-12-24.json (3722 B), sizing_beaver_c-iyuk_2026-12-10.json (3672 B), sizing_race_jojo_2026-12-24.json (994 B); each JSON parses. Nothing stopped: PC-6 cut in round 5/5 (trims), its sizing_pc6_drafting_2026-11-11.json pushed the moment it ends; deform-to8's map likewise (helper 1).
 
 ## Running now
 none
