@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T05:55:33Z
+2026-12-25T06:06:43Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: ws632-1 (* World, A0 WS-632 batch 2, OWN container: A world/ws632 a4e323487 vs B a0-brutus-2 0fbbae8d2, each built; 14 gates --jobs=2 + HOUSEWORKER --jobs=1; QUEUED line pushed) / 3 helper 26: cldskip-1 (* World airfields, A0 batch 2: f5192af12 probes retro+gamer, CLOUD,CLOUDGHOST,PROGRAMS, CLOUDSOFT; CLAIMED 82e79b1e6, running since 04:48Z) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: ws632-1 (* World, A0 WS-632 batch 2, OWN container: A world/ws632 a4e323487 vs B a0-brutus-2 0fbbae8d2, each built; 14 gates --jobs=2 + HOUSEWORKER --jobs=1; QUEUED line pushed) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- heatfix-wd (* Engines heat ~22:00Z): WATERDAMP --jobs=1 alone, B 3f14612bb / M 30bc6dbc9 x4 alternating, both built; queued on WORKER-4 (timing job: machine must be otherwise idle)
 - b3-cook-1 (* A0 Assist ~22:05Z; job file a0-hp3-jobs @ 01e630310 b3-cook-1.txt): build brutus-3 a3f58d5c2, fleet_spots --cook + premises_cook --island jolene, commit only the binary patch + logs under flyDiy/ci/b3-cook-1 -> queued on helper 26 after phys-stabtie-1
 - 22:00Z helper 23 archived (idle, never took the M brief, no unpushed work); deform-sz2core M given to NEW helper 27 (session_01RorUqEGtntUGX4rek2gs1f), start refused for the limit, pending. regroup-1 (* Garage, 'on A0's order', ~22:00Z): 54 gates (all exist both sides; BETA/GARAGEIDS/PHONETAP/UISMOKE --jobs=1 own run), 03166b1fa vs 88761dc5a; queued on WORKER-4
 - 22:03Z reds-fullb2-3b (* A0 REDS, URGENT with A0's go, ~2.5 h alone): t2-joint-2's base side ABORTED at 3/36 (branch side pushed 15e87b28b, pause noted at 745975693), reds-fullb2-3b started alone on WORKER-4 22:02Z (build exit 0, run_gates_long made); t2-joint-2 base reruns right after
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 05:26Z ws632-1 received (* World): must run on WORKER-4 itself; QUEUED line pushed to its branch (behind reds-fullph-3b, start ~06:45Z)
 - 05:36Z helper 9 machine REBOOT: deform-sz2core F cut at 524/532 jobs (core_F.txt as cut 301eed9fb, checked: 159 GATE lines = 134 gates, no summary block); rerun of the 347 missing gates started 05:38Z (~9 h); told to keep it and log both runs
 - t2-joint-2 DONE (7d78a200f): branch 187143573 25/5/0 vs base fd1af7502 26/4/0 of 30; HITBOX NEW red on branch (2 rows: list:50 a ailerons/flaps 5.8 cm, stock build d wingtip 2.128 m); TAXICLEAR, LINEUP, PLANELISTS, MEDIA red on both (PLANELISTS +1 row on branch: 'core: the career, the Market and the contracts must not read the lists'); RWYTREES PASS on both after uncapped reruns. helper 20 archived (idle, frees a container slot)
+- cldskip-1 FAILED (helper 26, 56594a211, checked): both probes 'PROBE CLDSKIP: ERROR' (retro: 'TypeError: C.active is not a function' _cldskip_probe.js:43 = probe bug; gamer: Chrome OOM-killed at 6.5 GB); CLOUDGHOST FAIL (5) NEW (base 80cca2961 PASS); PROGRAMS FAIL (1) same on base; CLOUD PASS; CLOUDSOFT PASS with the --no-sandbox wrapper (run 1 env). helper 26 archived (idle)
