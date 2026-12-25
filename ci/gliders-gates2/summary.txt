@@ -1,4 +1,4 @@
-IN PROGRESS (33 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (34 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -328,16 +328,16 @@ WS087                  PASS
 WS109                  PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
 PILOTPAGE              SKIPPED-BROWSER  the gate file drives a browser: const a = [path.join(T, 'tour_real.js'), '--root', ROOT, '--build', L.build, '--order', L.order, '--
 SIMWORKER-EDGES        PASS
-SIMWORKER-PLACE        PENDING
-SIMWORKER-FLOAT        PENDING
-SKIP-AMPHIB            PENDING
-GEAR                   PENDING
-BRAKEDRAW              PENDING
-RETRACT                PENDING
-HOUSE                  PENDING
-LODS                   PENDING
-VILLAGE                PENDING
-BAY                    PENDING
+SIMWORKER-PLACE        PASS
+SIMWORKER-FLOAT        PASS
+SKIP-AMPHIB            PASS
+GEAR                   PASS
+BRAKEDRAW              PASS             FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+RETRACT                PASS
+HOUSE                  PASS
+LODS                   PASS
+VILLAGE                PASS
+BAY                    PASS
 BEACON                 PENDING
 PARTS                  PENDING
 ENGUNITS               PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 273, PENDING: 171, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 283, PENDING: 161, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
