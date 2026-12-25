@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T07:36:54Z
+2026-12-25T07:37:25Z
 RUNNING: retire-pair-1 since 07:32Z (* Garage, A0's go)
-QUEUE PLACES: 1 WORKER-4: retire-pair-1 RUNNING since 07:32Z (* Garage, A0 go: T 8dce16395, then B 23bfe0771, then A 580ae4425) / 2 WORKER-4 then: deform-reds2 (* Deform, own container: 9b6ff2caa run.sh, 7 points, ~35 min; script read; QUEUED note pushed ab6961a75; chained after retire-pair-1) / 3 helper 26: ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose), starting 07:36Z after cldskip-2 / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: retire-pair-1 RUNNING since 07:32Z (* Garage, A0 go: T 8dce16395, then B 23bfe0771, then A 580ae4425) / 2 WORKER-4 then: deform-reds2 (* Deform, own container: 9b6ff2caa run.sh, 7 points, ~35 min; script read; QUEUED note pushed ab6961a75; chained after retire-pair-1) / 3 helper 26: ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose), RUNNING since 07:37Z (bb54ecba5) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
