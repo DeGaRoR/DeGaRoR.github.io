@@ -1,0 +1,7 @@
+[run_gates] 0/5 jobs done · running STOL 30 s, SIZING 30 s
+[run_gates] 0/5 jobs done · running STOL 60 s, SIZING 60 s
+[run_gates] 0/5 jobs done · running STOL 90 s, SIZING 90 s
+[run_gates] 0/5 jobs done · running STOL 120 s, SIZING 120 s
+[run_gates] 0/5 jobs done · running STOL 150 s, SIZING 150 s
+[run_gates] 0/5 jobs done · running STOL 180 s, SIZING 180 s
+[run_gates] 0/5 jobs done · running STOL 210 s, SIZING 210 s
