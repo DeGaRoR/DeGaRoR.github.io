@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T17:42:45Z (UTC)
+- updated: 2026-12-25T17:46:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-timing-1 (from * A0 REDS) in the gap; reds-fullb3-5b line 4 waits
-- last progress: 17:42Z drivetrip-1 DONE; timing-1 running
-- queue: 0. reds-timing-1 (RUNNING) (BIOME,DUST,PREMISES,FLOATKIT on live + d99873f0c, HISTPENDING on d99873f0c; BENCHTIME SKIPPED-TIMING) - in the gap after reds-fullb3-5b line 3 (line 4 waits)
-4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
+- running job: reds-fullb3-5b (from * A0 REDS; Brutus-3 4ca2120cb, one lane) - line 4 on
+- last progress: 17:46Z timing-1 DONE; 5b line 4 running
+- queue: 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
@@ -97,6 +96,7 @@
 - reds-trailerz-2 (from * A0 REDS; world/trailer-zones 19cd3d754e19c681397bf7640d5c382c0353e5ca, built): TRAILER PASS (PAGE row ok, 'chooser' with no CHOOSER numbers), DRIVETRAFFIC PASS, NAMES PASS, ZONES PASS; DRIVE-TRIP NO VERDICT - THROW 'ReferenceError: PREM is not defined' (_drive_trip_check.js:380) after its FAIL rows LANE, CARPARKS, ZONES - REDS TRAILERZ2 DONE. out: claude/ci-results-reds-trailerz-2 @ 6462ea650
 - strokepin (from * Livery; claude/livery-strokepin-wip 5baba50d5 then 2a9274d90, built caches off): LIVERYSTROKE PASS on both, COMMITHYGIENE PASS (5baba50d5); verbose: row 6 counts + self-tests (a), (b), (c) ok on both. out: claude/ci-results-strokepin @ 5c2cba2ad
 - reds-drivetrip-1 (from * A0 REDS; _drive_trip_check.js run directly, full logs): live 00457e2f3 rc 0 GATE DRIVE-TRIP PASS; Brutus-3 d99873f0c rc 1 - FAIL LANE, CARPARKS, ZONES then THROW 'ReferenceError: PREM is not defined' (gmHold, _drive_trip_check.js:380); World's 3688644b0 rc 1 - FAIL CARPARKS, ZONES then THROW the same ReferenceError (gmHold via photoEnd, :490); on 3688644b0 TRAILER, DRIVETRAFFIC, NAMES, VEHICLE, ZONES all PASS - REDS DRIVETRIP DONE. out: claude/ci-results-reds-drivetrip-1 @ 46163be69
+- reds-timing-1 (from * A0 REDS): live 00457e2f3 BIOME, DUST, PREMISES, FLOATKIT PASS; Brutus-3 d99873f0c BIOME, DUST, PREMISES PASS, FLOATKIT FAIL ('threw: Error: the chooser's bake said nothing' - TypeError reading 'find'), HISTPENDING PASS; BENCHTIME SKIPPED-TIMING (declined) - REDS TIMING DONE. out: claude/ci-results-reds-timing-1 @ 1b22f078a
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
