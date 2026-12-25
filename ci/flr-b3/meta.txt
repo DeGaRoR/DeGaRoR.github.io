@@ -14,3 +14,4 @@ batch 3: UNIFY,ALTIPORT at --jobs=2
 batch 3 step gates: exit 1  (2026-12-24T23:58:32Z .. 2026-12-25T00:34:37Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ALTIPORT > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/b3.log 2>&1
 aps: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 1.00 1.50 1.79 2/154 24702
 aps step apsmooth: exit 1  (2026-12-25T00:34:49Z .. 2026-12-25T00:53:58Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=APSMOOTH > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/aps.log 2>&1
+finish: /workspace/wtfix restored (tracked files at HEAD 2cd0ca701d16ff3c16e735609f790900013b2a19, build output removed); status: 

@@ -1,4 +1,4 @@
-RUNNING flr-b3: P 2cd0ca701d 12/12 gates run; first runs P/F/NV 6/6/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS, UNIFY FAIL, ALTIPORT FAIL, APSMOOTH FAIL
+DONE flr-b3: P 2cd0ca701d 12/12 gates run; first runs P/F/NV 6/6/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS, UNIFY FAIL, ALTIPORT FAIL, APSMOOTH FAIL
 flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b2a19 (claude/pilot-flarerise-b3). Verdicts from each gate's own "GATE NAME: verdict" lines only; a section read whole from its === header to the next; rows below are every ok / ~ / X / FAIL row of the section word for word (timing-table rows left out); a gate with no GATE line is NO VERDICT.
 
 == meta (exit codes, HEAD check, batches, reruns)
@@ -17,6 +17,7 @@ flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b
   batch 3 step gates: exit 1  (2026-12-24T23:58:32Z .. 2026-12-25T00:34:37Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ALTIPORT > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/b3.log 2>&1
   aps: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 1.00 1.50 1.79 2/154 24702
   aps step apsmooth: exit 1  (2026-12-25T00:34:49Z .. 2026-12-25T00:53:58Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=APSMOOTH > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/aps.log 2>&1
+  finish: /workspace/wtfix restored (tracked files at HEAD 2cd0ca701d16ff3c16e735609f790900013b2a19, build output removed); status: 
 
 == PILOTMATRIX
   [run in pm.log] GATE lines: PASS
