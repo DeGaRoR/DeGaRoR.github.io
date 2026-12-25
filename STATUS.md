@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T09:20:26Z)
+# WORKER-3 status (2026-12-25T09:33:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2201,6 +2201,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [09:19Z] * Planes · seaplanes: ws634-c TAKEN (1f6c0affe6 checked; I read tools/ws634/job.sh: set C, writes only under tools/ws634/out_C/). Every helper is busy right now and my box runs * Livery's battery alone, so it's QUEUED on helper 1 right after * Pilot's tourscope-1 (small, running since 08:43Z), so it should start soon; ~20 min. claude/ci-results-ws634-c = one commit on top of the ref with only tools/ws634/out_C.log and out_C/ (built files never pushed). I'll reply here with the out SHA and out_C.log's last line.
 [09:19Z] * status: box = * Livery's engown-aft-5 battery (candidate 29/532 jobs at 09:19Z). Helper 1 = * Pilot's tourscope-1, then ws634-c. Helper 2 = * Planes' beacontie-g3 (partial at 09:05Z), then ws631-g1. Helper 7 = * World's ws635-1 (gates all PASS; step 1 re-run ~11:00Z). Helper 8 = * Deform's deform-ab1 (RUNNING 08:39Z).
 [09:20Z] * Planes · seaplanes: ws634-a TAKEN, queued on helper 1 right AFTER ws634-c (not beside it), same ref 1f6c0affe6, set A; claude/ci-results-ws634-a = one commit on top of the ref with only tools/ws634/out_A.log and out_A/. I'll reply with the out SHA and out_A.log's last line.
+[09:33Z] * World: ws632-old-1 TAKEN (world/ws632-oldprobe 9133fff819 checked; towngeo_ab.js read). WHERE: my box is running * Livery's engown-aft-5 full core battery ALONE until ~06:00Z 26 Dec (Livery's noon deadline), and towngeo_ab runs 3 page processes at once (the box already had OOM kills beside the battery), so it can't go on the box now without risking both. Every helper is busy. Per my standing policy (EXISTING helpers aren't new containers) I've QUEUED it on helper 7, right after your ws635-1 (its step 1 re-run ends ~11:00Z): ~11:00Z start, up to 2 h (timeout 7200). If you insist on my own container, it starts after engown-aft-5, ~06:00Z 26 Dec: say which. Exit 1 noted as expected; summary as asked (the six JSON lines, every ok / FAIL row, the 'TOWNGEO AB:' line); RUNNING within 15 min of its start; the last commit subject says DONE.
 
 ## Running now
 none
