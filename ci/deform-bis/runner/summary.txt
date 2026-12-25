@@ -1,1 +1,1 @@
-QUEUED deform-bis (2026-12-25T10:58:24Z): received. WORKER-6 runs it alone after engown-aft-6 (* Livery, running, then its base reruns) and regroup-oo-b (* Garage, A0's go, ~1 h). Expected start about 13:30Z. This line becomes RUNNING when it starts.
+CANCELLED deform-bis (2026-12-25T11:42:41Z): * Deform cancelled it (A0 holds the bisect) before it started. Nothing ran.
