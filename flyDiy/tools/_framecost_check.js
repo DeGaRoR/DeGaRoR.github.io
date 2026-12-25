@@ -575,6 +575,12 @@ const ALLOW = [
   // taxi ~588 K -> ~779 K bytes a frame (Cub, 23:55 fold measure); upTo = measured + 5 %. The fix is ticket debris-batch-uploads
   { key: 'taxi/bytes.texSubImage2D', build: 'cub', upTo: 818000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
   { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
+  // PROBEMATCH (SKIN-PROGRAMS, A0 yes 25 Dec after the 3080 timing turn): the garage's probe programs padded to the shed's light layout,
+  // so the stand-ins compile once with the subjects - 37 KB more light uniforms once at the garage's boot, the price of not re-linking 7
+  // programs late. Timed on the 3080 (25 Dec, Gamer medium, Cub, 6 cold garage visits): the 5 late relinks gone in 4 of 4 probematch-on
+  // legs (one stray 0.5 s wait in the first leg); links 151 -> 127/128; sync link time 4.7 s -> 1.6 s. Measured rise (W7 brutus2-short):
+  // cub 990844 -> 1027736, cessna 990844 -> 1026388. ?probematch=0 is the old path.
+  { key: 'boot/garage:compile/bytes.uniforms', build: '*', rise: 36892, why: 'PROBEMATCH: 37 KB more light uniforms once at the garage\'s boot, the price of not re-linking 7 programs late (the 5 late relinks gone in 4 of 4 legs, one stray 0.5 s wait in the first; links 151 -> 127/128; sync link 4.7 s -> 1.6 s; A0 yes 25 Dec)', g: 'PROBEMATCH' },
   // GATE ROUNDTRIP (22 Dec, A0): THE SIDE HANGARS AT THEIR STAGES IN THE BOOT - MOVED, NOT ADDED. The roll-out's 'restore' trip step
   // (RESTORE, 13 Nov: restoreSettleNow, WF.setPlayerSheds, shedTexWarm) joined TRIP_STEPS but never the old boot's list (garage-first's
   // GF_IDS - the real page's default - always ran it before the first roll-out), so roll-out 1 after the boot ran it: ROUNDTRIP's
