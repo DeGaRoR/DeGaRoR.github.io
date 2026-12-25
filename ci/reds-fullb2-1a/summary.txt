@@ -1,4 +1,4 @@
-RUNNING reds-fullb2-1a: 15 PASS / 1 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 38 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 4 of 14
+RUNNING reds-fullb2-1a: 28 PASS / 2 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 24 PENDING of 57 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 5 of 14
 
 ref 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2 as A0 REDS named it = master 88761dc5a + 15 merges (the branch has since moved to eb5cb0083; this count stays on the named SHA); SOURCES ONLY: L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (never committed)), HEAD checked before every line. List: fullb2/reds-fullb2-1a.txt @ 832337700 (claude/reds-full-jobs), half A of list 1, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (playwright (chromium)), FLOATDUP (spawns Chrome (--headless, CDP)), IMPSHARE (require('./page_rig.js')), GARAGEBUGS (spawns tools/plane_shot.js, which launches Chrome) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -21,20 +21,20 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   WORLDRENDER        | PASS            | PASS
   VEHICLE            | PASS            | PASS
   PLANEFICHE         | PASS            | PASS
-  METKIT             | PENDING         | 
-  HINGE              | PENDING         | 
-  LIVERYFRAME        | PENDING         | 
-  HULL               | PENDING         | 
-  COVER              | PENDING         | 
-  DASH               | PENDING         | 
-  FLIGHTQ            | PENDING         | 
-  BIPLANE            | PENDING         | 
-  VILLAGE            | PENDING         | 
-  AUDIOENG           | PENDING         | 
-  DMGINTEGRITY       | PENDING         | 
-  DMGWRECK           | PENDING         | 
-  TAILSKIN           | PENDING         | 
-  DMGFLOATTO         | PENDING         | 
+  METKIT             | PASS            | PASS
+  HINGE              | PASS            | PASS
+  LIVERYFRAME        | PASS            | PASS
+  HULL               | PASS            | PASS
+  COVER              | PASS            | PASS
+  DASH               | PASS            | PASS
+  FLIGHTQ            | FAIL            | FAIL (1)
+  BIPLANE            | PASS            | PASS
+  VILLAGE            | PASS            | PASS
+  AUDIOENG           | PASS            | PASS
+  DMGINTEGRITY       | PASS            | PASS
+  DMGWRECK           | PASS            | PASS
+  TAILSKIN           | PASS            | PASS
+  DMGFLOATTO         | PASS            | PASS
   SPLAT              | PENDING         | 
   DMGGLASS           | SKIPPED-BROWSER | playwright (chromium)
   WETFX-PAGE         | PENDING         | 
@@ -68,3 +68,5 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 == every FAIL row, word for word, by gate
 -- BUILT (FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.8d89651d.js; stray career_core.eb215d47.js))
    (no FAIL row printed; see its GATE line)
+-- FLIGHTQ (FAIL (1))
+   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
