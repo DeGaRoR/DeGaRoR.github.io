@@ -1110,6 +1110,12 @@ function buildGen(specIn) {
     }
     fr.parts.sizing = { applied: true, v: SZ.v, n: Object.keys(SZ.map).length, kg: SZ.kg || null, under: SZ.under || [], short: SZ.short | 0 };
   }
+  // HELD (66_gen_cert genSizeBalance, A0 25 Dec): the pass found that its map would take the worst loading corner from stable
+  // to unstable - no map, the design keeps the answer (its stamp: an edit moves it and the garage works it out again)
+  else if (GEN_SIZE_OVERRIDE === undefined && S.sizing && typeof S.sizing === 'object' && S.sizing.held && S.sizing.of) {
+    const sig = genSizeSig(fr.beams, specIn, S.category), H = S.sizing.held;
+    if (sig === S.sizing.of) fr.parts.sizing = { held: true, v: S.sizing.v, why: H.why || 'balance', at: H.at || null, smDrawn: H.smDrawn, smSized: H.smSized, kg: S.sizing.kg || null };
+  }
   // what the frame chose, kept: a re-fed resolved spec rebuilds this airframe
   // (genFrame's own note), not a new one solved at the re-fed loading
   S._frame = Object.assign({}, fr.frameKeep, { gearIn });

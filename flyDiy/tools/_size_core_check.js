@@ -12,6 +12,8 @@
 // F  one stamp on every path (GEN_SIZE_V 5): joined, def.spec, migrated, preStol, a JSON round trip - and strict (span, chord, strut, engine, material)
 // G  the player's loading never drops the map (GEN_SIZE_V 6): every sized card, every path that rebuilds at a loading - and
 //    strict: a tank's design capacity or station still moves the stamp
+// H  strengthening never makes a plane unstable (A0 25 Dec): the PC-6's map is HELD by the pass, the build flies it as drawn,
+//    the garage never starts a job on a held design - and a card whose map keeps it stable is sized as before
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -210,6 +212,29 @@ console.log('G. THE PLAYER\'S LOADING NEVER DROPS THE MAP (GEN_SIZE_V 6)');
   neg('the tank moved (nose -> wing root)', card, s => { s.energy.vessels[0].bay = 'wingRoot'; s.fuel = Object.assign({}, s.fuel, { tank: 'wing' }); });
   const ls4 = cards.find(x => /ls4/.test(x));
   if (ls4) { const L4 = LB.loadBuild(path.join(ROOT, ls4)).spec; if (L4.water && L4.water.vessels && L4.water.vessels.length) neg('the LS4\'s water tank bigger (x 1.2)', L4, s => { s.water.vessels[0].capacity = +(s.water.vessels[0].capacity * 1.2).toFixed(1); }); }
+}
+
+// H  STRENGTHENING NEVER MAKES A PLANE UNSTABLE (A0 25 Dec): the PC-6's fleet-cut map put 19.7 kg in its tail and took its
+//    full-cabin corner from +0.7 % to -1.4 %; a held-out card is no guard (a player's one edit moves the stamp and the garage's
+//    idle job sized it again), so the rule sits in the pass itself (66_gen_cert genSizeBalance): a map that takes the worst
+//    loading corner from >= 0 to < 0 is never applied - the answer is HELD, written into the design, the structure line says
+//    so, and the garage starts no job on it however long it stays idle
+console.log('H. STRENGTHENING NEVER MAKES A PLANE UNSTABLE');
+{ const P6 = LB.loadBuild(path.join(ROOT, 'builds', 'candidates', 'pc6_drafting_2026-11-11.json')).spec;
+  const FX = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'pc6_sizing_fleetcut_map.json'), 'utf8'));
+  const B = C.genSizeBalance(clone(P6), FX.map);
+  ok(!B.ok && B.smDrawn >= 0 && B.smSized < 0, 'H the PC-6 with its fleet-cut map (' + Object.keys(FX.map).length + ' members, +' + FX.kg.total + ' kg): worst corner ' + B.smDrawn + ' as drawn -> ' + B.smSized + ' with the map (' + B.at + '): held');
+  const Z = C.genSize(clone(P6), { start: FX.map, rounds: 0 });
+  ok(Z && Z.held && !Z.map && Z.held.smSized < 0, 'H the pass itself (genSize from that map) answers HELD, no map (' + JSON.stringify(Z && Z.held) + ')');
+  const S = clone(P6); S.sizing = Z; const dH = C.buildGen(S), dU = C.buildGen(clone(P6));
+  ok(dH.parts.sizing && dH.parts.sizing.held && dH.beams.every((b, i) => b.A === dU.beams[i].A), 'H the held design builds as drawn (every section the unsized one) and reads held');
+  const FP = C.genFicheSizing ? C.genFicheSizing(dH) : null;
+  ok(!C.genFicheSizing || (FP && FP.held), 'H the fiche reads held (' + JSON.stringify(FP) + ')');
+  const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8'), fp = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'fiche_physics.js'), 'utf8');
+  ok(/if \(Z && \(Z\.applied \|\| Z\.held\)\) return null;/.test(app), 'H the garage starts no job on a held design (app.js sizeSigNow: applied or held -> no signature, no job)');
+  ok(/strengthening would make it unstable/.test(fp), 'H the structure line says why (fiche_physics sizingRow)');
+  const cub = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec, BC = C.genSizeBalance(clone(cub), cub.sizing && cub.sizing.map);
+  ok(BC.ok && cub.sizing && cub.sizing.map, 'H the Cub\'s map keeps it stable (' + BC.smDrawn + ' -> ' + BC.smSized + '): sized as before');
 }
 
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');

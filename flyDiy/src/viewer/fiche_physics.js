@@ -1068,6 +1068,8 @@
     if (!Z) return null;
     // (USER 23 Dec: no sized / unsized state for the player - the structure follows the rating and the materials. SIZE-BG,
     //  A0 25 Dec: the roll-out never waits; one quiet line while the garage works it out, counted from the next roll-out)
+    // (A0 25 Dec: strengthening never makes a plane unstable - 66_gen_cert genSizeBalance)
+    if (Z.held) return ['structure', 'as drawn', 'strengthening would make it unstable' + (Z.at ? ' (' + Z.at + ')' : '') + '; fix its balance first'];
     if (Z.stale) return ['structure', 'as drawn', 'worked out for this rating and these materials while the garage is idle; it counts from the next roll-out'];
     const parts = ['fittings', 'tail', 'wing', 'fuselage'].filter(k => Z.kg[k] >= 0.05).map(k => k + ' ' + r1(Z.kg[k]));
     return ['built to its rating', '+' + r1(Z.kgTot) + ' kg', 'members grown to hold the rating\'s loads' + (parts.length ? ': ' + parts.join(', ') + ' kg' : '')
