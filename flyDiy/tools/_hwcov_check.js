@@ -58,7 +58,7 @@ function bootIn(src) {
     setTimeout: C.setTimeout, clearTimeout() {}, performance: { now: () => C.t }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } };
   sb.window = sb; vm.createContext(sb);
   vm.runInContext(src, sb, { filename: 'boot.js' });
-  return { B: sb.BOOT, C };
+  return { B: sb.BOOT, C, sb };
 }
 // a chain of n steps, each resolving after `ms` of virtual time (a promise on the clock)
 const timedSteps = (C, n, ms, extra) => Array.from({ length: n }, (_, i) => ({ id: 's' + i, label: 's' + i, w: 1,
@@ -113,6 +113,27 @@ async function watchdog(src) {
     R.F = { liftAt, fail: (B.log.find(e => e.k === 'fail') || {}).reason || null };
   }
   return R;
+}
+
+// 1H-1J  A SETTINGS PICK WHILE A LIFTED CHAIN STILL RUNS (WS-365, A0 16 Dec): app.js's own settleScreen over the real boot.js.
+// The world is a flag: a pick re-keys it (linked = false), compileSliced links it after 3 s, a frame drawn every 100 ms unless
+// the picture is held. A frame that draws it unlinked is the freeze; with no screen up, the player looks at it
+async function pickInChain(boot, app, stuck) {
+  const { B, C, sb } = bootIn(boot), ran = [], R = { openFreeze: 0, underFreeze: 0 };
+  const a = app.indexOf('  function settleAfter('), b = app.indexOf('  function settleScreen(what) {'), e = app.indexOf('\n  }\n', b);
+  Object.assign(sb, { ran, wait: ms => new Promise(res => C.setTimeout(res, ms)), BOOT: B });
+  vm.runInContext('let holdRender = false, frameWait = null, running = true, inGarage = false, linked = true; const hangarScene = {}, scene = {}, WF = {}, aa = null, renderer = { compileAsync() {} };' +
+    'const loopDone = f => f, shaderProgress = p => p, compileDepthVariants = () => 0, rungPrelink = () => 0, programsReady = () => 0, programsReadyIn = () => 0, warmDrawSliced = () => 0, worldViewWarmDraw = () => 0, cloudsWarm = () => 0, worldPrelinkGfx = () => 0;' +
+    'const compileSliced = () => { ran.push("compile"); return wait(3000).then(() => { linked = true; }); }, framesRendered = n => new Promise(res => { frameWait = { n, res }; });' +
+    app.slice(a >= 0 && a < b ? a : b, e + 4) +
+    'this.S = { pick() { linked = false; settleScreen("ground"); }, tick() { if (holdRender) return null; const bad = !linked; linked = true; if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); } return bad; }, state: () => ({ holdRender, running, linked }), hold: v => { holdRender = v; }, frames: n => framesRendered(n) };', sb);
+  const S = sb.S, step = (id, fn) => ({ id, label: id, w: 1, fn: () => { ran.push(id); return fn(); } });
+  B.run([step('first', () => sb.wait(2000)), step('long', () => stuck ? new Promise(() => {}) : sb.wait(45000)), step('later', () => sb.wait(1000)), step('draws', () => S.frames(2))], { set: 'garage', require: [] });
+  for (let t = 0; t <= 160000; t += 100) { await C.run(t);
+    if (t === 36000) { R.lifted = B.state === 'gone' && B.busy(); S.pick(); R.up = B.state !== 'gone'; }
+    const bad = S.tick(); if (bad && B.state === 'gone') R.openFreeze++; else if (bad) R.underFreeze++;
+    B.frame(); if (t > 36000 && R.goneAt == null && B.state === 'gone') R.goneAt = t; }
+  return Object.assign(R, { ran: ran.join(' ') }, S.state(), { fail: B.log.filter(x => x.k === 'fail').length });
 }
 
 // =====================================================================================================================
@@ -255,6 +276,11 @@ async function verdicts(boot, gfx, rec, app, ana) {
   out.push('1 THE WATCHDOG (WS-525): E ' + JSON.stringify(W.E) + ' | F ' + JSON.stringify(W.F));
   check(W.E.fail === null && W.E.liftAt === null && W.E.held === 4 && W.E.atEnd === 'landing' && W.E.state === 'gone', '1E four program links holding the page 52/48/45/34 s past the hard timeout are a busy page, not a hang: never lifted, four late ticks logged as held, the chain lands');
   check(W.F.fail === 'hard timeout' && W.F.liftAt >= 600000 && W.F.liftAt <= 606000, '1F a program pending for ever with nothing else moving is still lifted at 5x the hard timeout (600 s)');
+  const K = await pickInChain(boot, app, false), L = await pickInChain(boot, app, true);
+  out.push('  a pick in a lifted chain: ' + JSON.stringify(K) + ' | its step stuck: ' + JSON.stringify(L));
+  check(K.lifted && K.up && K.openFreeze === 0 && K.underFreeze === 0, '1H WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame');
+  check(K.ran === 'first long later draws compile compile' && K.goneAt > 47000 && !K.holdRender && K.running && K.fail === 1, "1I ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after");
+  check(L.lifted && L.up && L.openFreeze === 0 && L.underFreeze === 0 && L.goneAt < 75000 && !L.holdRender && L.running, '1J ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked');
   const S = await stepdown(gfx);
   out.push('2 THE STEP-DOWN: ' + JSON.stringify({ table: S.table, off: S.off, explicit: S.explicit }));
   const T = S.table;
@@ -291,6 +317,7 @@ const files = { boot: SRC('src/viewer/boot.js'), gfx: SRC('src/viewer/gfx_settin
 if (SELFTEST) (async () => {
   // each check against a broken twin: the old watchdog, a step-down that never steps / ignores the menu's pick, a recorder without reveal()
   const twins = [
+    ['a pick in a lifted chain falls through (WS-365)', Object.assign({}, files, { app: files.app.replace("    if (BOOT.state !== 'gone') return;\n    // WS-365", "    if (BOOT.state !== 'gone' || BOOT.busy()) return;\n    // WS-365") })],
     ['the train-36 watchdog (no progress test)', Object.assign({}, files, { boot: files.boot.replace('&& !compiling && !moving)', '&& !compiling)') })],
     ['a watchdog that reads a held page as silence (WS-525)', Object.assign({}, files, { boot: files.boot.replace("rec('held', { ms: Math.round(late) }); progress(); }", '}') })],
     ['a watchdog whose pending programs hold it for ever (no 5x cap)', Object.assign({}, files, { boot: files.boot.replace('|| t - B.opt.t0 >= 5 * hard)', ')') })],

@@ -18952,10 +18952,33 @@
   // parallel compile, counted (the world's depth variants too), then two frames. The overlay fades in only
   // after 0.45 s (style.css), so a change that re-keys nothing never shows. gfx_settings.js calls it after a
   // row is picked; the frame rate row, a screen already up and a page without compileAsync skip it.
+  // WS-365: an earlier chain's steps under the settings screen. Its picture is held, so a step that waits for drawn frames is let
+  // go (this screen draws its own at the end); a step that shows no sign of life for 15 s is left behind (the screen's own
+  // watchdog lifts at 20: it would show the world before the pick's programs are linked); one that fails does not stop the rest
+  function settleAfter(left, cur) {
+    const under = p => new Promise(res => {
+      let on = true; const t0 = performance.now(), end = () => { if (on) { on = false; res(); } };
+      Promise.resolve(p).then(end, e => { console.warn('settings, an earlier step:', e && e.message); end(); });
+      const look = () => {
+        if (!on) return;
+        if (holdRender && frameWait) { const w = frameWait; frameWait = null; w.res(); }
+        if (performance.now() - Math.max(t0, BOOT.lastEvent || 0) > 15000) { console.warn('settings: an earlier loading step never ended'); end(); return; }
+        setTimeout(look, 50);
+      };
+      look();
+    });
+    return [{ id: 'earlier', label: 'the loading before', w: 4, fn: () => under(cur) }]
+      .concat(left.map(s => ({ id: s.id, label: s.label, w: s.w, fn: () => { holdRender = true; return under(typeof s.fn === 'function' ? s.fn() : null); } })),
+        [{ id: 'hold', label: 'the new settings', w: 1, fn: () => { holdRender = true; } }]);
+  }
   function settleScreen(what) {
     if (what === 'fps' || typeof BOOT === 'undefined' || typeof BOOT.show !== 'function' || !BOOT.log || typeof renderer.compileAsync !== 'function') return;
-    // a loading screen is up (its own steps compile what they draw), or a lifted one's chain still runs
-    if (BOOT.state !== 'gone' || (typeof BOOT.busy === 'function' && BOOT.busy())) return;
+    // a loading screen is up: its own steps compile what they draw
+    if (BOOT.state !== 'gone') return;
+    // WS-365 (A0, 16 Dec): A LIFTED SCREEN'S CHAIN STILL RUNS (the watchdog, 'skip'). The pick fell through here and its programs
+    // linked in the next drawn frame, in the open. Now the settings screen takes the chain over: the step running is waited
+    // for, the steps left run first, in their order, then this pick's own
+    const left = typeof BOOT.busy === 'function' && BOOT.busy() ? BOOT.steps.slice(BOOT.stepI) : null, cur = left ? BOOT.cur : null;
     const garage = !!inGarage, sc = garage ? hangarScene : scene;
     if (!sc || (!garage && !WF)) return;
     // the flight holds while the screen is up (nobody flies blind), and goes on where it was
@@ -18963,6 +18986,7 @@
     if (held) running = false;
     holdRender = true;
     const steps = [
+      ...(left ? settleAfter(left, cur) : []),
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
           .then(() => garage ? null : damageRekey())   // WS-484: the damage's awake programs re-key too

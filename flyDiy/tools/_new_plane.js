@@ -130,8 +130,14 @@ const STEPS = [
   { key: 'tail', title: 'Tail', help: 'the layout and the fin and stab outline (the presets; the size follows the wing)',
     rows: [
       { key: 'tail', label: 'Layout', opts: () => [
-        O('conv', 'Conventional', '', icon('empennage', 'conv')), O('t', 'T-tail', 'the stab on the fin tip', icon('empennage', 't')),
-        O('cruci', 'Cruciform', '', icon('empennage', 'cruci')), O('v', 'V-tail', 'two canted panels, no fin', icon('empennage', 'v')),
+        // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+        // position, not require to choose"): Conventional / T-tail / Cruciform are STARTING POSITIONS here - each
+        // writes its old option's values (the T-tail on the fin-tip seat, stMount 2); after the birth the tail is
+        // just where the stab sits, and the garage's Empennage row reads its type from there
+        O('conv', 'Conventional', 'a starting position: the stab on the tail cone', icon('empennage', 'conv')),
+        O('t', 'T-tail', 'a starting position: the stab on the fin tip', icon('empennage', 't')),
+        O('cruci', 'Cruciform', 'a starting position: the stab part way up the fin', icon('empennage', 'cruci')),
+        O('v', 'V-tail', 'two canted panels, no fin', icon('empennage', 'v')),
         // G3800 (TAILWHEELS): the inverted V on twin booms - a panel down from each boom, the tailwheels at the tips
         O('iv', 'Inverted V', 'a panel down from each boom; the tailwheels ride the tips', icon('empennage', 'iv')),
         // G3801 (the user 4 Nov: "all possible options, with little wheels if the V is downward"): the other three ways
