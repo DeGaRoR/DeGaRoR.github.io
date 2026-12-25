@@ -1,0 +1,3 @@
+start 2026-12-25T12:53:32Z HEAD 63fc014615b5010f65ff721c6e09eb62fad00e0b (want 63fc014615b5010f65ff721c6e09eb62fad00e0b) nproc 4 kills 0
+jobd.sh rc=0 end 2026-12-25T12:53:41Z HEAD 63fc014615b5010f65ff721c6e09eb62fad00e0b kills 0
+job: w26-d (* Planes · seaplanes, for A0); WORKER-7 alone, no helper; the job's named SHA 63fc01461 was run

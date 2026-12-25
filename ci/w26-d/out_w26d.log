@@ -1,0 +1,19 @@
+START 12:53:32
+/tmp/claude-0/s/037449165271/scratchpad/w26d/wt/flyDiy/tools/w26/walls.js:15
+const kind = (x, z, lvl, g) => { if (Math.abs(lvl) < 1e-9 && g <= 0.05) return 'sea'; if (LB && LB.levelAt(x, z) > 0.05) return 'lakebed'; if (Math.abs(lvl - g - 0.3) < 1e-6) return 'cover'; return 'lake/river'; };
+                                                                                                   ^
+
+TypeError: LB.levelAt is not a function
+    at kind (/tmp/claude-0/s/037449165271/scratchpad/w26d/wt/flyDiy/tools/w26/walls.js:15:100)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/w26d/wt/flyDiy/tools/w26/walls.js:25:104)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+END 12:53:41
+DONE-W26D
