@@ -1,6 +1,8 @@
-RUNNING hblb-1 (WORKER-8; updated 15:18Z): A = world/hitbox-lb dd211dead, B = claude/a0-brutus-3 cecfdc487; each built, never committed; --jobs=1 --only=JOINPARITY,HITBOX,COMMITHYGIENE
+RUNNING hblb-1 (WORKER-8; updated 15:26Z): A = world/hitbox-lb dd211dead, B = claude/a0-brutus-3 cecfdc487; each built, never committed; --jobs=1 --only=JOINPARITY,HITBOX,COMMITHYGIENE
 
 gate           | A                              | B                             
-JOINPARITY     | not run yet                    | not run yet                   
-HITBOX         | not run yet                    | not run yet                   
-COMMITHYGIENE  | not run yet                    | not run yet                   
+JOINPARITY     | PASS                           | not run yet                   
+HITBOX         | PASS                           | not run yet                   
+COMMITHYGIENE  | PASS                           | not run yet                   
+
+== side A FAIL rows (word for word):
