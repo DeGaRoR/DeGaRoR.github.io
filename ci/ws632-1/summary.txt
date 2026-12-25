@@ -53,8 +53,12 @@ Every GATE line:
 The new WS-632 rows on A (full sections in A_LIFE.log, A_HITBOX.log, A_OBSTACLE.log):
   LIFE: GATE LIFE: PASS on A; run_gates without --verbose prints only failing rows, so row 2c ("WS-632: ... appended") passed but is not printed.
   HITBOX: GATE HITBOX: PASS on A, "97/97 checks"; row 2b passed but is not printed (no --verbose).
-  -> A --verbose run of LIFE,HITBOX,OBSTACLE on A (built, alone) follows on WORKER-4 after its current jobs, into A_verbose_LIFE_HITBOX_OBSTACLE.log, to give their full rows.
-  OBSTACLE: WS-632: the sliced raster = the whole raster (printed as a heading; OBSTACLE's one FAIL row on A: "the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell")
+  -> A --verbose run of LIFE and HITBOX on A (built, alone) follows on WORKER-4 after its current jobs, into A_verbose_LIFE_HITBOX.log, to give their full rows.
+  OBSTACLE: "WS-632: the sliced raster = the whole raster" - all 3 rows ok on A:
+    ok   a 400-triangle soup at 0.5 m: cut 1, 7 and 64 at a time, the whole raster's bytes (2803 columns)
+    ok   a 400-triangle soup at 7 cm: cut 1, 7 and 64 at a time, the whole raster's bytes (87229 columns)
+    ok   a 400-triangle soup at 0.5 m over a base: cut 1, 7 and 64 at a time, the whole raster's bytes (2828 columns)
+  OBSTACLE's red on A ("54 checks, 1 failed") is another row, absent from B's log: "FAIL the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell"
 
 Every FAIL: the last 40 lines of its section, per side:
 --- OBSTACLE / A (last 40 lines)
