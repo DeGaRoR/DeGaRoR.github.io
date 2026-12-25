@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T09:17:37Z
+2026-12-25T09:23:52Z
 RUNNING: ws635-air-1 (airfields) since 08:36Z
-QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 then: deform-trim (* Deform, own container: ddab5f48c run.sh, 9 sizing cuts 4 at a time, up to ~4 h each; QUEUED line pushed; chained) / 3 helper 26: ws632-3 (* World: RUNNING since 08:00Z; towngeo on A slow: child A at 38 min with no output, 5.8 GB near its 6144 MB heap; on a timeout at ~10:01Z: NO VERDICT, step 2, then one uncapped retry) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 19 next: fmcut-1 (* World airfields, A0 batch 2: c360bd27e, FMIST,CLOUD,CLOUDGHOST + ceil test + 2 probes; QUEUED line b2061f164; after deform-sz2core M)
+QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 next: fmcut-1 (* World airfields, A0 batch 2: c360bd27e; moved from helper 19 when deform-trim was cancelled; QUEUED line b2061f164; chained after ws635-air-1) / 3 helper 26: ws632-3 (* World: RUNNING since 08:00Z; towngeo on A slow: child A at 38 min with no output, 5.8 GB near its 6144 MB heap; on a timeout at ~10:01Z: NO VERDICT, step 2, then one uncapped retry) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- b3-cook-1 DONE (helper 26, d72275985, checked): brutus-3 c8461963d; patch = 1 file, premises_packs.json jolene 'cooked' date 2026-12-24 -> 2026-12-25 only, no cooked data moved; all 3 tools exit 0; premises.log has 18 'Cannot read properties of null' dress lines (sites s36..s83) despite exit 0. World's ws365-b-1, sceditopen-1, sceditopen-b-1 moved from WORKER-4's queue to helper 26 (free now; WORKER-4 busy till ~01:00Z + t2-joint-2 base)
 - ws365-b-1 CLAIMED by helper 26 (c662c449b, 00:35Z, checked); the three world/ tips equal the A SHAs given
 - 01:01Z slaunch-1 AMENDED by * Pilot: final P = 9bbfddf65; not started; helper 20 told
 - deform-sizedgates DONE (helper 19, 82cbb8143, headline checked): F 402/53/6 vs M 422/38/2 (with solo reruns F 403/56/2, M 424/38/0), F-only reds 25; SIZING prints 'SIZING PASS 21' but no 'GATE SIZING:' line = NO VERDICT (run_gates table FAIL); UISMOKE-PHONEFLY prints 'GATE UISMOKE: FAIL' = NO VERDICT; F's merge base a813c6357 older than M 9bc7a13a5. 01:04Z: deform-sz2core M moved to helper 19 (live container); pending helper 27 archived
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 08:58Z fmcut-1 received (* World airfields): ref checked; QUEUED line b2061f164; to helper 19 after deform-sz2core M
 - ws632-3 towngeo (helper 26): child A ended ~08:58Z (58 min) with ERROR: 'no town geometry waiting (?town=1 did not defer it)' at towngeo_ab.js:35; child B running; timeout 7200 at ~10:01Z
 - deform-sz2core F (helper 9): 2nd machine reboot 09:16Z cut rerun_F_rest at 223/373 with 0 GATE lines (pushed d078a3efa); now the 347 gates in 14 batches of 25, each pushed as it ends (approved)
+- 09:23Z deform-trim CANCELLED by * Deform (A0's call: it moves to WORKER-5) before it started; nothing more pushed (its branch keeps my QUEUED note 500a3610d). fmcut-1 moved from helper 19 to WORKER-4 (chained after ws635-air-1)
