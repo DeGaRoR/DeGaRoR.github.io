@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 14:51Z
+# WORKER-2 status, 2026-12-25 15:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **reds-fullt4-3**, started 14:50Z: reds-fullt4-3: line 2/15 done 14:51:07; so far: 0 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2] of 15; not run yet: SIZECORE, SIZING, CERTGATES, SCENERYLIGHTS, LIVERYREACH, BENCHREPORT, GARAGEFIRST, ENERGYBASE, FLIGHTEVIDENCE, GROUNDBOX, NAVAID, PILOTS, MISSIONLIVE, TARR, GENPAIRS, ATMOS, SNAPSHOT
+- **reds-fullt4-3**, started 14:50Z: reds-fullt4-3: line 4/15 done 15:00:49; so far: 13 PASS / 2 FAIL / 2 NO VERDICT; lines done [1, 2, 3, 4] of 15; not run yet: HITBOX, WEARTAB, SKIN, DUST, WEATHER, RWYLIGHTS, WEATHERPLAN, WINGSTRUCT, PARTS, QSCUT, STORYPACK, SITE, WETFX, AA, STRESS, BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRU
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1128,6 +1128,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:18 NEW deform-v6d (* Deform: SIZING alone through run_gates on sizing-6), planes-stolkeel-c3 (the FINAL STOL re-take on deform-sizing-6 c50cf8d9c + FINKEEL/COMMITHYGIENE) and planes-wbstudy-1 (study e74331019 on c50cf8d9c), all read first; queued in that order after reds-b3x1 (line 4 running); then ws641-1
 - 14:26 NEW reds-fullt4-3 and reds-fullt4-4 (* A0 REDS, A0's assignment: physics-trial-4 62f3d143a; lists from claude/reds-full-jobs b7b11c322 fullt4/, README read first). Queued after deform-v6d and * Planes' stolkeel-c3 + wbstudy-1 (queued earlier, ~40 min together, on the physics release path). List 3 should start about 15:40 UTC; A0 REDS can move it ahead of Planes' two jobs by saying so. Then ws641-1
 - 14:51 DONE reds-b3x1 (brutus-3 2da4199fd): 6 PASS / 1 FAIL (BUILT, expected before the build: working tree index.html, dev.html, sw.js, flight_core.js, version.json, lab/*). COMMITHYGIENE, HISTPENDING, HISTORY, WEARTAB, UISMOKE, GARAGEIDS PASS (GARAGEIDS took ~37 min at ~11 GB, under the 40-min cap). reds-fullt4-3 STARTED 14:51: A0 REDS (in A0's name) puts both trial-4 lists before every other job, so the order is fullt4-3 > fullt4-4 > deform-v6d > planes-stolkeel-c3 > planes-wbstudy-1 > ws641-1
+- 15:01 reds-fullt4-3 line 3 (the must-greens) pushed 89257eeeb: CERTGATES PASS; SIZECORE and SIZING give NO VERDICT (THROW, no GATE line): both throw 'ENOENT ... builds/player/beaver_2026-12-04.json' (_load_build.js:87, from _size_core_check.js:132 and size_cards.js). physics-trial-4 has no such file (REGROUP R1b+R3a 9bf8366c2 dropped it), but size_cards.js:44 still lists it. The README's rerun alone (--jobs=1) comes at the start of the next task; it should throw the same way
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
