@@ -1,0 +1,294 @@
+[run_gates] 0/6 jobs done · running TESTFIELD 30 s, TRAILER 30 s
+[run_gates] 0/6 jobs done · running TESTFIELD 60 s, TRAILER 60 s
+[run_gates] 0/6 jobs done · running TESTFIELD 90 s, TRAILER 90 s
+[run_gates] 0/6 jobs done · running TESTFIELD 120 s, TRAILER 120 s
+[run_gates] 1/6 jobs done · running TRAILER 150 s, BENCH 2 s
+[run_gates] 1/6 jobs done · running TRAILER 180 s, BENCH 32 s
+[run_gates] 2/6 jobs done · running TRAILER 210 s, SNAPSAME 21 s
+[run_gates] 2/6 jobs done · running TRAILER 240 s, SNAPSAME 51 s
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 10 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (904 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.3 s on at 26.8 m/s (1.11 VRot), 182 m down; off the bunks 16.1 s, 228 m up; the car stopped 504 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 10.790 ms on the runway, 10.442 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 9.8 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.429 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 275 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 155 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2267 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 133 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 69 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+FAIL PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn - THREW: TypeError: Cannot read properties of undefined (reading 'x') |     at /workspace/wt-weld-g1/flyDiy/tools/_trailer_check.js:307:89 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5); app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); trailer.js, trailer_model.js lazy
+GATE TRAILER: FAIL
+(exit code 1)
+=== TESTFIELD ===
+THE WORLD
+  made in 8 ms, 0.4 MB of heap (the analytic world: 3779 ms)
+  ok   world.flat: true on the test field, false on the analytic world
+  ok   the test field is made in < 100 ms (8)
+  ok   the test field takes < 8 MB of heap (0.4)
+  ok   the ground is 0 at the strip, the old peak, the old sea, the corners and past them
+  ok   no water off the Lab's lane: the strip, the old peak, the old sea, the corners (waterH -Infinity)
+  ok   HOME and the Lab's water lane (SEA) alone in the registry (HOME, SEA)
+  ok   HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (1100 -> 2325 m)
+  ok   HOME is paved on the test field (surface 5)
+  ok   its site: the hangar, the one building
+  ok   no tree (0)
+  ok   no settlement, road or building box
+  ok   no generated strip, no river, no bake lake (the Lab's lane is its own rectangle)
+  ok   grass everywhere off the strip, paved on it
+THE WATER
+  the lane: 2000 x 200 m, centre -1100, -320, spawn -135,-320, touchdown target -1700,-320
+  ok   its middle: water at 0 over a bed under 2 m, surface WATER
+  ok   its spawn on the water, over 2 m deep
+  ok   the water is the rectangle 2040 x 212 m at level 0 exactly (25083 points)
+  ok   water to its registry box's margin (20 m ends, 6 m sides)
+  ok   dry grass at 0 just past it
+  ok   clear of HOME and of the painted name (its band to 110 m off the centreline; the water's edge 214 m off)
+  ok   on the side away from the apron
+THE TRUNK
+  ok   without the switch the analytic world stands whole (SEA, 24686 trees, 528 reaches, the peak)
+  ok   makeWorld(0, {}) is the analytic world
+THE PAGE
+  ok   the loader publishes the Test field in FLYDIY_WORLDS
+  ok   the loader boots the test field (no island fetched)
+  ok   the world's boot passes flat on the test field
+  ok   the physics worker makes the same flat world
+  ok   the phone's flight variant boots the test field (the sessionStorage intent)
+THE CIRCUITS
+  cub: STOPPED completed at HOME, 356 s, touchdown 0.92 m/s at 56 km/h (69 s wall)
+  ok   cub flies the circuit on the test field and arrives
+  jodel: STOPPED completed at HOME, 384 s, touchdown 1.4 m/s at 66 km/h (111 s wall)
+  ok   jodel flies the circuit on the test field and arrives
+  c172: STOPPED completed at HOME, 368 s, touchdown 1.14 m/s at 86 km/h (147 s wall)
+  ok   c172 flies the circuit on the test field and arrives
+  c172f (floats, the water lane): STOPPED completed at SEA, 375 s; run on the water 341.5 m (23.2 s), touch -554, -319 (3 m deep) at 0.38 m/s, stop -919.6,-320, widest 1 m off the centreline afloat, top 308 m
+  ok   the Cessna on floats flies the water circuit off the Lab's lane and stops on it
+  cub on the analytic world: STOPPED completed at HOME, 363 s
+  cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+[run_gates] 3/6 jobs done · running SNAPSAME 81 s, ROLLANIM 26 s
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 12)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+169/170 checks
+GATE BENCH: FAIL
+(exit code 1)
+[run_gates] 5/6 jobs done · running SNAPSAME 111 s
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4305 with a path: marker on 4304, 1 sent whole; bytes 40.70 MB against 374.15 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 3903 with a path: marker on 3902, 1 sent whole; bytes 35.31 MB against 539.45 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.23 MB against 38.25 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1305 with a path: marker on 1303, 2 sent whole; bytes 27.69 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1305 with a path: marker on 0, 1305 sent whole; bytes 126.52 MB against 126.52 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+=== PARKING ===
+ok   1 an area with parking fills with park spots  (3 of 12)
+  ok   1 the area's spots come first, before any apron or row spot
+  ok   1 every park spot's four corners inside the area
+  ok   2 parking.max caps the area (2), the field's max the list
+  ok   3 the same area without parking: no park spot
+  ok   4 a circle area (24-gon, r 20 m) fills, every corner inside the circle  (1)
+  ok   5 27_premises carries `parking` onto the paved polygon
+  ok   5 fleetField takes a parking area as its own
+  ok   5 the cook (paveOf) hands parking on to fleetSpots
+  ok   5 the editor's draw section has the parking row
+  ok   6 applyRoute starts from the chain (a tie-down spot still first)
+  ok   6 the front when it is free
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+
+──────── summary ────────
+TRAILER   FAIL   244.2 s
+TESTFIELD PASS   148.2 s
+ROLLANIM  PASS    42.4 s
+BENCH     FAIL    40.8 s
+SNAPSAME  PASS   135.8 s
+PARKING   PASS     6.2 s
+total            617.6 s
+wall             324.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
