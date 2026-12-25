@@ -1,5 +1,5 @@
-reds-fullb3-5a: line 2/8 done 16:23:08
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 8; not run yet: SINKVIS, STRUT, AERO, MIRROWN, DERELICT, STRIPGROUND, DEFAULT, MISSIONS, MUDCOAT, KNIFE, RWYKIT, WORLDRENDER, VEHICLE, PLANEFICHE, IMPSHARE, INTROSCENE, GROUNDQUERY, CLOUDGHOST, SMALLFAR, VIEW, HYDRODYN, NODUMMY, CLIMATE, LIVERY, BATTPLACE, CLIP, WEIGHT, MATLIB, ENGDRAWN, BOOTLIFT, CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
+reds-fullb3-5a: line 3/8 done 16:24:16
+so far: 14 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 8; not run yet: IMPSHARE, INTROSCENE, GROUNDQUERY, CLOUDGHOST, SMALLFAR, VIEW, HYDRODYN, NODUMMY, CLIMATE, LIVERY, BATTPLACE, CLIP, WEIGHT, MATLIB, ENGDRAWN, BOOTLIFT, CUTFOLD, REFLOCK, HISTORY, SCENES, LOADS, LIFE, TUTORLOCK, PERFBENCH, REF, STARTER, ASSETBUDGET, PROPFIT, REALREFS, ELEC, SIMWORKER-FLOAT
 
 job: reds-fullb3-5a (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -9,6 +9,20 @@ start: 2026-12-25T16:22:57Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+SINKVIS          PASS       (line 3) GATE SINKVIS: PASS
+STRUT            PASS       (line 3) GATE STRUT: PASS
+AERO             PASS       (line 3) GATE AERO: PASS
+MIRROWN          PASS       (line 3) GATE MIRROWN: PASS
+DERELICT         PASS       (line 3) GATE DERELICT: PASS
+STRIPGROUND      PASS       (line 3) GATE STRIPGROUND: PASS
+DEFAULT          PASS       (line 3) GATE DEFAULT: PASS
+MISSIONS         PASS       (line 3) GATE MISSIONS: PASS
+MUDCOAT          PASS       (line 3) GATE MUDCOAT: PASS
+KNIFE            PASS       (line 3) GATE KNIFE: PASS
+RWYKIT           PASS       (line 3) GATE RWYKIT: PASS
+WORLDRENDER      PASS       (line 3) GATE WORLDRENDER: PASS
+VEHICLE          PASS       (line 3) GATE VEHICLE: PASS
+PLANEFICHE       PASS       (line 3) GATE PLANEFICHE: PASS
 
 -- every FAIL row, word for word
 (none)
