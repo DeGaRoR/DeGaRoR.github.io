@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // towngeo_ab.js - WS-632 (3)'s PROOF: THE TOWN'S LATER GROUND AND ROADS FROM THE HOUSE WORKER ARE THE ONES BUILT HERE
 //
-//   node tools/perf/towngeo_ab.js [--out f.json] [--par 3]   (the six runs, --par at a time, each in its own process)
+//   node tools/perf/towngeo_ab.js [--out f.json] [--par 2]   (the six runs, --par at a time, each in its own process)
 //   node tools/perf/towngeo_ab.js --side A|B|NA|NB|GA|GB      (one run; one JSON line)
 //
 // The page itself (tools/_page_node.js: dev.html's scripts, the real three on a recording GL, the house worker on its own
@@ -22,26 +22,35 @@
 // Each run hashes every mesh of the scene whose name says road / pave / patch (its positions to 1 mm, its index), the
 // hashes sorted (order-free). PASS: A = B, NA = NB and GA = GB; A asked the worker and took at least one answer; NA had answers out
 // at its rebuild; B asked nothing.
+// GUARDS (A0 25 Dec), checked first: A, NA and GA built on the worker (roads, polys and patch all > 0, why 'asked'); B, NB and GB
+// asked it nothing; the edit raised the ground under the road by 3 m on GA and GB (premises.heightAt before / after) and moved
+// the roads (GA's hash is not A's). Any guard off, or a run that did not finish: NO VERDICT (exit 2), never PASS.
+// Every side opens the page with the house worker (GATE PATCHWORKER's door): only ?towngeow=0 tells a pair apart.
 'use strict';
 const { spawn } = require('child_process');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 3);
+const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 2);   // (2: three 6 GB pages do not fit a 15 GB cloud box)
 
 async function side(name) {
   const { openPage } = require('../_page_node.js');
-  const P = await openPage({ quiet: true, query: '?town=1' + (name === 'B' || name === 'NB' || name === 'GB' ? '&towngeow=0' : '') });
+  // the house worker on EVERY side (GATE PATCHWORKER's door: a real worker thread, ?patchw=1&roadw=1 as the game's defaults),
+  // so the only difference between a side and its pair is ?towngeow=0 (without it the node page has no worker: A = B proves nothing)
+  const os = require('os'), fs = require('fs'), path = require('path');
+  const P = await openPage({ quiet: true, query: '?town=1&patchw=1&roadw=1' + (name === 'B' || name === 'NB' || name === 'GB' ? '&towngeow=0' : ''),
+    workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'tg-idb-')), workerWaitMs: 900000 });
   const W = P.win, NEG = name === 'NA' || name === 'NB', GED = name === 'GA' || name === 'GB';
   let started = false, rebuilt = false, outAtRebuild = null, looks = 0, PR = null, road = null, edit = null;
   const groundEdit = () => {   // a raise under the first town road's start: the ground moves, the road's spec does not
-    const R0 = PR.record(), pre = (W.FLYDIY_TOWN && W.FLYDIY_TOWN.off) || ['mk_'];
+    const R0 = typeof PR.record === 'function' ? PR.record() : PR.record,   // (the API's record is a getter)
+          pre = (W.FLYDIY_TOWN && W.FLYDIY_TOWN.off) || ['mk_'];
     const rd = (R0.layers.roads || []).find(q => q && typeof q.id === 'string' && pre.some(p => q.id.startsWith(p)) && q.ribbon !== false && q.pts && q.pts.length >= 2);
     if (!rd) return null;
     const a = rd.pts[0], b = rd.pts[1], ux = b[0] - a[0], uz = b[1] - a[1], L = Math.hypot(ux, uz) || 1, h = 40;
     const cx = a[0] + ux / L * Math.min(h, L / 2), cz = a[1] + uz / L * Math.min(h, L / 2);
     const R1 = JSON.parse(JSON.stringify(R0));
     R1.layers.terrain.push({ id: 'ws632_proof_raise', kind: 'raise', dh: 3, falloff: 8, poly: [[cx - h, cz - h], [cx + h, cz - h], [cx + h, cz + h], [cx - h, cz + h]] });
-    return { rd: rd.id, R1, at: [cx, cz] };
+    return { rd: rd.id, R1, at: [cx, cz], h0: PR.heightAt(cx, cz) };   // (the height under the road before the edit, the record's frame)
   };
   const watch = () => {   // (called inside every wait's condition: the page's clock stops at each call)
     looks++;
@@ -76,7 +85,7 @@ async function side(name) {
   });
   hashes.sort();
   let H = 2166136261; const all = hashes.join('|'); for (let i = 0; i < all.length; i++) H = Math.imul(H ^ all.charCodeAt(i), 16777619);
-  const out = { side: name, looks: f, started, done: !!(PR && !PR.geoPending()), meshes: hashes.length, sig: (H >>> 0).toString(16), rebuilt, outAtRebuild, edit: edit ? { road: edit.rd, at: edit.at, none: !!edit.none } : null,
+  const out = { side: name, looks: f, started, done: !!(PR && !PR.geoPending()), meshes: hashes.length, sig: (H >>> 0).toString(16), rebuilt, outAtRebuild, edit: edit ? { road: edit.rd, at: edit.at, none: !!edit.none, h0: edit.h0, h1: edit.at ? PR.heightAt(edit.at[0], edit.at[1]) : null } : null,
                 townGeoW: PR.townGeoW ? PR.townGeoW() : null, townGeo: PR.stats && PR.stats.townGeo ? PR.stats.townGeo : null };
   console.log('TOWNGEO ' + JSON.stringify(out));
   P.close(); process.exit(0);
@@ -97,6 +106,17 @@ else (async () => {
   const A = res.A, B = res.B, N = res.NA, NB = res.NB, GA = res.GA, GB = res.GB, rows = [];
   const row = (ok, t) => { rows.push((ok ? '  ok   ' : '  FAIL ') + t); return !!ok; };
   let pass = !A.error && !B.error && !N.error && !NB.error && !GA.error && !GB.error;
+  // A0's GUARDS: the proof proves nothing unless the worker really built on the worker's sides, nothing did on the others,
+  // and the ground edit really raised the ground under the road and moved it - any of them off is NO VERDICT, never PASS
+  const guards = [], guard = (ok, t) => { guards.push((ok ? '  ok   ' : '  OFF  ') + t); return !!ok; };
+  let valid = pass;
+  if (pass) {
+    for (const r of [A, N, GA]) { const T = r.townGeoW || {}; valid = guard(T.on === true && T.why === 'asked' && T.roads > 0 && T.polys > 0 && T.patch > 0, r.side + ' built on the worker: roads ' + T.roads + ', polys ' + T.polys + ', patch ' + T.patch + ', why ' + T.why + ' (hw ' + JSON.stringify(T.hw || null) + ')') && valid; }
+    for (const r of [B, NB, GB]) { const T = r.townGeoW || {}; valid = guard(!T.on && !T.roads && !T.polys && !T.patch, r.side + ' asked the worker nothing: on ' + T.on + ', roads ' + T.roads + ', polys ' + T.polys + ', patch ' + T.patch) && valid; }
+    for (const r of [GA, GB]) { const e = r.edit || {}, dh = (e.h1 != null && e.h0 != null) ? e.h1 - e.h0 : NaN; valid = guard(!e.none && dh > 2.5 && dh < 3.5, r.side + ': the edit raised the ground under road ' + e.road + ' by ' + (isFinite(dh) ? dh.toFixed(3) : dh) + ' m (3 asked)') && valid; }
+    valid = guard(GA.sig !== A.sig, 'the edit moved the town\'s roads and patch: GA ' + GA.sig + ' vs the unedited A ' + A.sig) && valid;
+  }
+  console.log('guards:\n' + guards.join('\n'));
   if (pass) {
     const TA = A.townGeoW || {}, TB = B.townGeoW || {}, TN = N.townGeoW || {};
     pass = row(A.started && B.started && N.started && NB.started && A.done && B.done && N.done && NB.done, 'the town\'s later build ran and came in on every run (looks A ' + A.looks + ', B ' + B.looks + ', NA ' + N.looks + ', NB ' + NB.looks + ')') && pass;
@@ -112,7 +132,8 @@ else (async () => {
     row(true, 'where the town came in (eye from its box, m): A ' + (A.townGeo && A.townGeo.eyeD) + ' / B ' + (B.townGeo && B.townGeo.eyeD));
   } else rows.push('  FAIL a run did not finish: ' + (A.error || B.error || N.error || NB.error || GA.error || GB.error));
   console.log(rows.join('\n'));
-  console.log('TOWNGEO AB: ' + (pass ? 'PASS' : 'FAIL'));
-  if (OUT) require('fs').writeFileSync(OUT, JSON.stringify({ res, rows, pass }, null, 1));
-  process.exit(pass ? 0 : 1);
+  const verdict = !valid ? 'NO VERDICT (a guard is off: the runs did not exercise what the rows compare)' : pass ? 'PASS' : 'FAIL';
+  console.log('TOWNGEO AB: ' + verdict);
+  if (OUT) require('fs').writeFileSync(OUT, JSON.stringify({ res, guards, rows, pass: valid && pass, verdict }, null, 1));
+  process.exit(!valid ? 2 : pass ? 0 : 1);
 })();
