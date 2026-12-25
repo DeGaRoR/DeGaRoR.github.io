@@ -1,0 +1,7 @@
+premraster-1 (WORKER-8, from * A0 REDS, for tonight's Brutus-3 rebuild): claude/ready/premraster-1 (World, sources only); HEAD checked: 2ecc7d380a5183818a17c5d76c0a2e87ade237e8 (wanted 2ecc7d380a5183818a17c5d76c0a2e87ade237e8); fresh worktree; from flyDiy/: node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMRASTER,COMMITHYGIENE; build never committed; alone after reds-rocksgr-1, before wallride-u1; RUNNING
+  PREMRASTER: running
+  COMMITHYGIENE: running
+
+PREMRASTER's rows (word for word, the advisory line included):
+
+FAIL rows (word for word):
