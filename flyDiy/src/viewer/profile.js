@@ -71,6 +71,11 @@
   // G3791: THE FLIGHT VARIANT's rows over the profile's own (a profile with none has no test flight)
   const FLIGHT = { phone: { boot: 'testfield' } };
   const FKEY = 'flydiy.phone.fly';
+  // LAB-TRIP (the user, 25 Dec: "the test flight, it pops the main menu in between and I need to reselect Lab"): the test flight
+  // is two page loads (trip 'reload'), and the menu shows at every load since LAB-MENU. The trip is marked in this tab when it
+  // starts; the flight page and the garage page after it (flyEnd, or a reload in flight) boot straight on, with no menu
+  // (welcome.js decideMode reads P.inTrip). The garage page takes the mark: the next load is a start, with its menu
+  const TKEY = 'flydiy.phone.trip';
   const ss = () => { try { return W.sessionStorage || null; } catch (e) { return null; } };
   // the intent, taken once (read and removed): { card } off the bench, or { url: true } off ?testflight=1
   let intent;
@@ -91,9 +96,12 @@
       if (P.flight || !FLIGHT[P.name] || P.is('fly', 'none')) return false;
       const S = ss(); if (!S) return false;
       try { S.setItem(FKEY, JSON.stringify({ card: card || null, at: Date.now() })); } catch (e) { return false; }
+      try { S.setItem(TKEY, '1'); } catch (e) {}
       try { W.location.reload(); } catch (e) { return false; }
       return true;
     },
+    // LAB-TRIP: the trip is over, the next load is a start (the game's own Main menu, app.js gmMainMenu)
+    tripEnd: () => { try { const S = ss(); if (S) S.removeItem(TKEY); } catch (e) {} },
     // ...and the way back: the garage page again (?testflight=1 dropped, so the rigs' door does not fly it twice)
     flyEnd: () => {
       try { const S = ss(); if (S) S.removeItem(FKEY); } catch (e) {}
@@ -248,4 +256,11 @@
   if (W.FLYDIY_LAB_SITE) P.set('phone', P.EXP.phone + '\'s own address (lab/)');
   else if (m) P.set(m[1], '?profile=' + m[1]);
   else if (P.expGet() === 'phone') P.set('phone', 'the player chose ' + P.EXP.phone + ' (' + EXP_KEY + ')');
+  // LAB-TRIP: this load is a test flight's (out: P.flight) or the way back from one (the mark, taken here)
+  P.inTrip = false;
+  try {
+    const S = ss(), on = !!S && S.getItem(TKEY) === '1';
+    P.inTrip = on && P.name === 'phone';
+    if (on && !P.flight) S.removeItem(TKEY);
+  } catch (e) { P.inTrip = false; }
 })();
