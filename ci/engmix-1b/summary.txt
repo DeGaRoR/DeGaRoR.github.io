@@ -1,0 +1,5 @@
+QUEUED/HELD engmix-1b on WORKER-10 (20:44Z, 25 Dec): it CANNOT start within 2 hours. A0's order puts ahead of it: planes-rufusdiff-1 (running),
+planes-stolkeel-c4 (~45 min), the rest of reds-full4b-1 (3 lines), the rest of reds-fullt4-1 (4 lines) and all of reds-fullt4-2 (a long list), then
+garage-drawndoor-1 and dmgwall-row-g1 (FIFO, came before it). Rough start here: not before ~06:00Z on 26 Dec. Please move it if that is too late.
+If it stays: note that run.sh's GATES list holds JOINPARITY, a page gate (headless Chromium); this worker is node-only and would run run.sh with
+JOINPARITY taken out of that list and write it SKIPPED-BROWSER (nothing else changed). Ref claude/ci/engmix-1 61811953f2 seen.
