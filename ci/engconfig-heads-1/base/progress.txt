@@ -2,3 +2,9 @@ L01 START 2026-12-25T09:34:55Z
 L01 END 2026-12-25T09:34:58Z rc=0 kills 0
 L02 START 2026-12-25T09:35:00Z
 L02 END 2026-12-25T09:35:00Z rc=0 kills 0
+L03 START 2026-12-25T09:35:03Z
+RESTART 2026-12-25T09:55:16Z: the container rebooted at ~09:54Z (both lanes lost mid-line); resumed at the interrupted line; batch width now read from JOBS before each line
+L03 START 2026-12-25T09:55:26Z
+STOPPED 2026-12-25T10:15:50Z by WORKER-7: two heavy lines met (5 OOM kills); restarted at the same line with a shared heavy lock (36 gates whose children take >= 3 GB heap; their lines never overlap across the lanes; reruns hold it too)
+L03 START 2026-12-25T10:15:50Z
+STOPPED 2026-12-25T10:26:05Z on * Livery's word (A0's ruling: Physics needs the workers; replaced by engconfig-heads-2)
