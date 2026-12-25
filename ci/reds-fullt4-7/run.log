@@ -19,3 +19,8 @@ tools/flight_core.js (5487.1 KB), index.html (22172.4 KB), dev.html (177.0 KB), 
 ##### G2 exit 0 (2026-12-25T19:03:34Z)
 
 ##### G3 (2026-12-25T19:03:42Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,INSTANTREL,MONOWHEEL
+
+##### S2-head-resume (2026-12-25T19:19:50Z): cd /workspace/wt-reds-fullt4-7 && test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
+
+##### S2-head-resume exit 0 (2026-12-25T19:19:50Z)
