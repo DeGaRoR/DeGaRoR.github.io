@@ -1,5 +1,5 @@
 RUNNING reds-ph2-b: batch 3 of 14 since 2026-12-25T08:55:57Z
-CERTGATES (not run yet)
+CERTGATES PASS
 AUDIOENG (not run yet)
 ENGINEDIALS (not run yet)
 DMGWALL (not run yet)
@@ -13,4 +13,4 @@ SOFTGROUND (not run yet)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 12 of 13
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 11 of 13
