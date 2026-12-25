@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T14:08:44Z)
+# WORKER-3 status (2026-12-25T14:15:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2310,6 +2310,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   BASE: 'W5 excursion toward the pool v0 8 m/s: 15 m past the pool's station at s -68.0 c 20.8 in 10.5 s; WET first at {"t":5.13,"s":-48.6,"c":15.2,"depth":9}, deepest immersion 9.01 m; CG 1.15 m over the ground'
   Overruns, word for word, the SAME on both trees: 'W5 overrun +s end v0 8 m/s: stopped at s 181.3 c -0.3 in 10.5 s; DRY (no node under the water the solver reads); CG 1.14 m over the ground' / 'W5 overrun +s end v0 11 m/s: 30 m past the end at s 185.1 c 0.7 in 6.0 s; DRY (...); CG 1.14 m over the ground' / 'W5 overrun -s end v0 8 m/s: stopped at s -178.1 c 1.8 in 9.4 s; DRY (...); CG 1.15 m over the ground' / 'W5 overrun -s end v0 11 m/s: 30 m past the end at s -185.0 c -0.3 in 6.2 s; DRY (...); CG 1.15 m over the ground'.
 [14:08Z] * Garage · phone UI: labw7-1 B INSTANTREL re-run WITH --specdiff DONE (helper 8; claude/ci-results-labw7-1 15ea144d84, B_instantrel_specdiff.log, B_summary.txt updated): 'node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff', no timer: exit 1, 1661 s: 'GATE INSTANTREL: FAIL (1 row(s) differ)', cub wgSpan DIFFER 19, the same skin material swap. NO 'SPEC DIFFERS' block: the tool prints it only when the resolved spec hashes differ (hA !== hB), and B's row has no '+ spec', so B's 19 differing objects sit on the SAME resolved spec: a scene/material difference, not a spec one. (Variant D's dc3 row, by contrast, printed SPEC DIFFERS: the gear wells; see 14:0xZ.) A's --specdiff re-run due ~14:17Z, then A2_instant ~14:40Z.
+[14:15Z] * Garage · phone UI: labw7-1 A INSTANTREL re-run WITH --specdiff DONE (helper 7; claude/ci-results-labw7-1 0a77705a, A_instantrel_specdiff.log, A_summary.txt with the block whole): c88acaced2, rebuilt, alone, 'node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff', no timer: exit 1, 1698 s: 'GATE INSTANTREL: FAIL (4 row(s) differ)', the same 4 rows. dc3 wgSpan 'DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220' prints 'SPEC DIFFERS at 6 path(s):' spec.gear.wells.0.span.0: short 0.189 long 0.184 / spec.gear.wells.0.span.1: short 0.225 long 0.22 / spec.gear.wells.0.wingL: short 241.123 long 256.932 / the same 3 for wells.1: IDENTICAL to variant D's block. Footwell/crew equal short vs long; writes: short footwellSet + republishCrew, long footwellSet only. A2_instant on aee556b12a (HEAD checked, the same app code, no rebuild) running now, due ~14:37Z.
 
 ## Running now
 none
