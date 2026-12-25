@@ -15,3 +15,4 @@ G3: 2026-12-25T19:19:58Z -> 2026-12-25T19:39:54Z exit 0: cd flyDiy && node tools
 RESUME 2026-12-25T19:56:19Z: stopped by WORKER-6 at 19:40Z, 4 s into line 4, on A0 REDS' word to run reds-listfly-1 first; line 4 runs again whole, same worktree and build; the worktree /workspace/wt-reds-fullt4-7 kept as it was (its built files included), HEAD checked again; batches before 4 not rerun, batch 4 rerun whole
 S2-head-resume: 2026-12-25T19:56:23Z -> 2026-12-25T19:56:23Z exit 0: test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
+G4: 2026-12-25T19:56:30Z -> 2026-12-25T19:58:35Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,NODUMMY,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
