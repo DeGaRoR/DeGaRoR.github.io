@@ -1,7 +1,11 @@
-reds-trailerz-1 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA c115a52f0d8b9d9c6aaa8465083e883fb6f95a50, built here (never committed); TRAILER --jobs=1; alone after reds-audiob3-1, before reds-fullb3-5b; RUNNING (updated 16:54Z)
-build:    gates: 
-  TRAILER: running
+reds-trailerz-1 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA c115a52f0d8b9d9c6aaa8465083e883fb6f95a50, built here (never committed); TRAILER --jobs=1; alone after reds-audiob3-1, before reds-fullb3-5b; DONE
+build: exit 0   gates: exit 1
+  GATE TRAILER: FAIL
 
 FAIL rows (word for word):
+  FAIL PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, CHOOSER {"n":43,"car":true,"rwy":false,"town":true,"given":false,"loop":true,"loopMin":2.4}; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 43 places, its four own, no runway end, the village reaches the town, a given car driven: NO, a loop the harbour front > the town hall > the harbour front: back in 2.4 min; traile
 
 the PAGE row(s):
+  FAIL PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, CHOOSER {"n":43,"car":true,"rwy":false,"town":true,"given":false,"loop":true,"loopMin":2.4}; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 43 places, its four own, no runway end, the village reaches the town, a given car driven: NO, a loop the harbour front > the town hall > the harbour front: back in 2.4 min; trailer.js, trailer_model.js lazy
+
+REDS TRAILERZ DONE
