@@ -1,0 +1,8 @@
+reds-c172leg (WORKER-8, from * A0 REDS on A0's word): c172leg/ @ 7df75a3f6 (claude/reds-full-jobs), run.sh on ref ff5a4dd65 (+ a0-physics-1 4df4d06d4); trees built under /tmp/c172leg, testing only, never committed.
+STATUS: RUNNING (updated 11:00Z)
+W8 note: the out dir was given as an ABSOLUTE path (/workspace/c172out/ci/reds-c172leg) - run.sh cd's into each tree before writing $O/<arm>.log, build_<n>.log and LEG_OUT, so the relative 'ci/reds-c172leg' would not resolve; the files are the same, pushed as ci/reds-c172leg/.
+
+rc.txt:
+
+each log's '== LEG ... > tw_ski' and 'damage' lines:
+  [*]

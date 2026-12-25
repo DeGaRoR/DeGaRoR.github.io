@@ -1,0 +1,1 @@
+start 2026-12-25T10:59:58Z; nproc 4; node v22.24.0; cmd (cwd /workspace/DeGaRoR.github.io): bash /tmp/jobs/c172leg/run.sh /tmp/jobs/c172leg /workspace/c172out/ci/reds-c172leg
