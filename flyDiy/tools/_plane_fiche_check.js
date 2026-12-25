@@ -411,10 +411,18 @@ async function run(S) {
   {
     const IDX = (S.IDX && S.IDX.fiches) || {}, by = {}, gone = new Set(((S.LISTS && S.LISTS.planes) || []).filter(p => p && p.deleted).map(p => p.n)), none = [];
     for (const e of Object.values(IDX)) if (e && e.listRow) by[e.listRow] = e;
-    for (const n of ((S.OFF && S.OFF.rows) || []).map(Number).filter(n => !gone.has(n))) {
+    // (25 Dec, A0: every plane a player can see - the beta's list and the normal game's other shown rows, garage.js planeLists - and the
+    // fiche's fuel line is its card's: the Client Cub's said 21 L of an older bake beside its card's 45)
+    const PC = ['reproduction', 'story', 'original', 'wip', 'boatlab'], offN = ((S.OFF && S.OFF.rows) || []).map(Number);
+    const seen = offN.concat(((S.LISTS && S.LISTS.planes) || []).filter(p => p && PC.includes(p.list) && !p.lab && !p.rides && !offN.includes(p.n)).map(p => p.n));
+    const fuelBad = [];
+    for (const n of seen.filter(n => !gone.has(n))) {
       checks++; const e = by['list:' + n], d = e && e.data, sp = d && d.specs;
       if (!d || !sp || !('Vmax' in sp) || !('rangeKm' in sp) || d.price == null) none.push(n + (d && d.name ? ' ' + d.name : ' (no fiche)'));
+      const card = e && S.FUEL ? S.FUEL[e.listFile] : undefined;
+      if (d && card !== undefined && (d.fuelL || null) !== (card || null)) fuelBad.push(n + ' ' + (d.name || '') + ': fiche ' + d.fuelL + ' L, card ' + card + ' L');
     }
+    if (fuelBad.length) fails.push('FIGURES the fiche\'s fuel is its card\'s (fiche_bake.js --fuel-only) - ' + fuelBad.join('; '));
     if (!(S.OFF && Array.isArray(S.OFF.rows) && S.OFF.rows.length)) fails.push('FIGURES the official list is not there');
     else if (none.length) fails.push('FIGURES every listed plane carries its figures (price, top speed, range) on its fiche - none on ' + none.join(', '));
   }
@@ -423,7 +431,7 @@ async function run(S) {
 (async () => {
   const S = { F: rd('src/viewer/plane_fiche.js'), B: rd('tools/build.js'), FB: rd('src/viewer/fiche_board.js'), BE: rd('src/viewer/bench.js'),
               G: rd('src/viewer/garage.js'), CD: rd('src/viewer/card_drag.js'), N: rd('src/core/01_names.js'), M: rd('src/viewer/fiche_mass.js'),
-              IDX: JSON.parse(rd('media/fiches/index.json')), LISTS: JSON.parse(rd('builds/lists/plane_lists.json')), OFF: JSON.parse(rd('builds/lists/official_planes.json')),
+              IDX: JSON.parse(rd('media/fiches/index.json')), LISTS: JSON.parse(rd('builds/lists/plane_lists.json')), OFF: JSON.parse(rd('builds/lists/official_planes.json')), FUEL: (() => { const o = {}, ix = JSON.parse(rd('media/fiches/index.json')).fiches || {}; for (const e of Object.values(ix)) if (e && e.listFile && fs.existsSync(path.join(ROOT, e.listFile))) { const t = JSON.parse(rd(e.listFile)), sp = t.spec || t; o[e.listFile] = (sp.fuel && sp.fuel.litres) || null; } return o; })(),
               GB: rd('src/core/64_gen_build.js'), AP: rd('src/viewer/app.js') };
   const F = S.F, FB = S.FB;
   const base = await run(S);
@@ -476,6 +484,7 @@ async function run(S) {
     ['RULE: the cutaway always top right', 'FB', FB.replace('if (p) g.drawImage(im, 60 + p.x, 60 + p.y, p.w, p.h);', 'if (p) g.drawImage(im, 1560, 60, p.w, p.h);')],
     ['R3 freeze: no compile after the build-back', 'F', F.replace('await P.compileScreen(root, S); tm.backCompileMs', 'tm.backCompileMs')],
     ['R3 freeze: the compile after the hold lifts', 'F', F.replace(/(\s*if \(held && P\.compileScreen\) \{[\s\S]*?\n      \}\n)(\s*if \(held\) hold\(false\);)/, '$2$1')],
+    ['FIGURES: a fiche\'s fuel from an older bake', 'IDX', (() => { const c = JSON.parse(JSON.stringify(S.IDX)), n = S.OFF.rows[0]; for (const e of Object.values(c.fiches || {})) if (e && e.listRow === 'list:' + n && e.data) e.data.fuelL = (e.data.fuelL || 0) + 21; return c; })()],
     ['FIGURES: a listed plane without its figures', 'IDX', (() => { const c = JSON.parse(JSON.stringify(S.IDX)), n = S.OFF.rows[0]; for (const e of Object.values(c.fiches || {})) if (e && e.listRow === 'list:' + n && e.data) { delete e.data.price; if (e.data.specs) delete e.data.specs.Vmax; } return c; })()],
     ['RULE: the shared index without files', 'IDX', JSON.parse(JSON.stringify(S.IDX, (k, v) => (k === 'file' ? undefined : v)))],
     ['FICHE-WATER: the land roll on floats', 'F', F.replace('data.specs.TORun = done && h.ok && h.lift ? h.lift.dist : null;', '')],

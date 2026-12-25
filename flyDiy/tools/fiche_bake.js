@@ -12,6 +12,7 @@
 //   node tools/fiche_bake.js --gpu [--secs 900] [--only <key,key>] [--keep <dir>] [--hydro-secs 150] [--busy-secs 60]   (a box run: one Chrome, the graphics card)
 //   node tools/fiche_bake.js --dry                                                  the list and the files, no browser
 //   node tools/fiche_bake.js --figures-only                                         the figures below, for every entry with a card, no browser
+//   node tools/fiche_bake.js --fuel-only                                            the fuel line (data.fuelL) off every entry's card, no core
 //
 // A SEAPLANE'S TAKE-OFF (FICHE-WATER, 10 Nov): a float build's fiche prints the hydroplane test's lift-off, never the land
 // estimate (plane_fiche.js numbers: data.sea, specs.TORun = results.hydro.lift.dist, else specs.TOWater). So before its fiche
@@ -105,6 +106,18 @@ if (flag('figures-only')) {
     if (f) { e.data = withFigures(e.data || {}, f); n++; console.log('fiche_bake: ' + k.padEnd(36) + ' Vmax ' + f.Vmax + ' m/s, range ' + f.rangeKm + ' km, price ' + f.price); } }
   fs.writeFileSync(ip, JSON.stringify(ix, null, 1) + '\n');
   console.log('fiche_bake: figures for ' + n + ' of ' + all + ' fiche(s) with a card');
+  process.exit(n === all ? 0 : 2);
+}
+// FUEL-ONLY (A0 25 Dec, the Client Cub's fiche said 21 L of an older bake while its card and its figures carry 45 L): the fiche's
+// fuel line is the card's spec.fuel.litres - what plane_fiche.js numbers() writes at a bake - refreshed alone, no browser, no core
+const fuelOf = file => { try { const t = JSON.parse(fs.readFileSync(path.join(FLY, file), 'utf8')), sp = t.spec || t; return (sp.fuel && sp.fuel.litres) || null; } catch (e) { return undefined; } };
+if (flag('fuel-only')) {
+  const ip = path.join(OUT, 'index.json'), ix = JSON.parse(fs.readFileSync(ip, 'utf8')); let n = 0, all = 0, moved = 0;
+  for (const [k, e] of Object.entries(ix.fiches || {})) { if (!e || !e.listFile) continue; all++; const l = fuelOf(e.listFile);
+    if (l === undefined) { console.log('fiche_bake: the card of ' + k + ' is not there (' + e.listFile + ')'); continue; }
+    n++; const d = e.data || {}; if (d.fuelL !== l) { console.log('fiche_bake: ' + k.padEnd(36) + ' fuel ' + d.fuelL + ' -> ' + l + ' L'); moved++; e.data = Object.assign({}, d, { fuelL: l }); } }
+  fs.writeFileSync(ip, JSON.stringify(ix, null, 1) + '\n');
+  console.log('fiche_bake: fuel for ' + n + ' of ' + all + ' fiche(s) with a card, ' + moved + ' moved');
   process.exit(n === all ? 0 : 2);
 }
 if (flag('mass-only')) {

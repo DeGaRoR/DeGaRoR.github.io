@@ -117,6 +117,9 @@ async function flow(fleetSrc, opt) {
     t(!/Cand C/.test(names()) && names().indexOf('Piper Cub') === 0, "the player's All planes: no candidate, the Real one first: " + names());
     t(HP.indexOf('>Real<') >= 0 && HP.indexOf('>Real<') < HP.indexOf('>Fantasy<'), "the player's headings: Real, then Fantasy");
     t(!/>(Reproductions|Story|Originals|Work in progress|Boat lab)<|Candidates: built here/.test(HP), "the player's page: no other group (no Story, Originals, Work in progress, Boat lab or Candidates)");
+    // (A0 25 Dec) the developer's "reference to add" stays on the developer's page: the player's peek names the class alone
+    F._act('list:1', null); await tick();
+    t(/Real · #1/.test(F._peek()) && !/reference to add/.test(F._peek()), "the player's peek: the class without the developer's note: " + ((F._peek().match(/<dt>Class<\/dt><dd>[^<]*/) || [''])[0]));
     return bad;
   }
   const tile = (k) => { const h = F._html(), i = h.indexOf('data-k="' + k + '"'); if (i < 0) return ''; const s = h.lastIndexOf('<div class="flTile', i), j = h.indexOf('<div class="flTile', i); return h.slice(s, j < 0 ? h.length : j); };
@@ -311,6 +314,7 @@ async function flow(fleetSrc, opt) {
     await red('a sailplane read as "not flown yet"', S.fleet.replace("const none = k => (k in s2", "const none = k => (false && k in s2"));
     // (REGROUP: the player's page)
     const pr = async (what, src) => { const r = await flow(src, { dev: false }); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
+    await pr('"reference to add" on the player\'s page', S.fleet.replace("t.p.refToAdd && devPage() ?", "t.p.refToAdd ?"));
     await pr('the candidates back on the player\'s page', S.fleet.replace('if (g.candidates && g.isDev && g.isDev()) g.candidates()', 'if (g.candidates) g.candidates()'));
     await pr('a tile grouped by its list again (the old classes)', S.fleet.replace("cls: groupOf(p),", "cls: p.list,").replace("const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],", "const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['real', 'Real'], ['fantasy', 'Fantasy'],"));
     await red('a confirm() back', null, () => sourceRows(Object.assign({}, S, { fleet: S.fleet + '\nconfirm("x");' })));
