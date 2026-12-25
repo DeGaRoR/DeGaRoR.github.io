@@ -1,4 +1,4 @@
-IN PROGRESS (31 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (32 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -306,17 +306,17 @@ OPENORDER              PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
 CREWLOAD               FAIL             FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [3513] ms, fetches at [2267,5807,9812] ms)
 CREWSEATS              PASS
 CREWSYM                PASS
-ENGINE                 PENDING
-ENGID                  PENDING
-ENGINEDIALS            PENDING
-STARTER                PENDING
-FLOATKIT               PENDING
-SAVE                   PENDING
-BENCH                  PENDING
+ENGINE                 PASS
+ENGID                  PASS
+ENGINEDIALS            FAIL             FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
+STARTER                PASS
+FLOATKIT               PASS
+SAVE                   PASS
+BENCH                  PASS
 BENCHTIME              SKIPPED-TIMING   a wall-clock speed gate ("AS FAST": the bench computations against a time limit)
-BENCHREPORT            PENDING
-CGBAND                 PENDING
-AIDS                   PENDING
+BENCHREPORT            PASS
+CGBAND                 PASS
+AIDS                   PASS
 COOL                   PENDING
 SIMWORKER              PENDING
 SHEETWORKER            PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 254, PENDING: 191, FAIL: 35, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 263, PENDING: 181, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -694,3 +694,5 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
 -- CREWLOAD --
   FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [3513] ms, fetches at [2267,5807,9812] ms)
   FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
+-- ENGINEDIALS --
+  FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
