@@ -1,5 +1,5 @@
 reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 11 lines done; updated 15:50:25Z
+RUNNING (WORKER-10, its own container, one lane): 5 of 11 lines done; updated 16:04:42Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -9,9 +9,9 @@ TOUR FAIL  | GATE TOUR: PASS ; GATE TOUR: FAIL (3) ; GATE TOUR: PASS ; GATE TOUR
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 911))
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
     FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
-NACLAG running (line 05)
-DMGHEAL running (line 05)
-SIMDIVERGE running (line 05)
+NACLAG PASS  | GATE NACLAG: PASS
+DMGHEAL PASS  | GATE DMGHEAL: PASS
+SIMDIVERGE PASS  | GATE SIMDIVERGE: PASS
 SOAR pending (line 07)
 CONTACT pending (line 07)
 ENGUNITS pending (line 07)
@@ -45,4 +45,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 9
+counts so far: PASS 4 / FAIL 2 / NO VERDICT 0 / SKIPPED 9
