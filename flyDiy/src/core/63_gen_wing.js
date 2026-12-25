@@ -1287,31 +1287,90 @@ function genWingInto(def, out) {
       }
       // FENCES: a chordwise plate over the upper skin at each fence station,
       // h tall at the nose easing to a third of it at 75 % chord, wrapped
-      // a little round the leading edge
+      // a little round the leading edge.
+      // FENCE GEOMETRY (the user, 24 Dec, on the Twin Otter v2: "They are too thin, and they tend to have clipping/shading
+      // issues. Ensure they get proper geometry"): A CLOSED PLATE. It was two open faces 3 mm apart with their base ON the
+      // upper skin (a seam coplanar with nothing but standing on it: the skin and the plate's foot fought) and no edge at
+      // all. Now: the plate is THICK (0.35 % of the local chord, 5 to 10 mm - 7 mm on the Twin Otter's 2 m chord), its foot
+      // SUNK into the wing along the skin's own normal (half the thickness, 3 mm at least: nothing of it lies on the skin),
+      // and RIMMED on every edge the eye can reach - the top, the trailing edge, the front down round the nose and the wrap's
+      // foot - each rim quad on its own vertices, so the faces stay flat and the edges crisp (no normal smoothed across the
+      // plate's edge). The foot's rim is inside the wing and is not drawn. Only the mesh moved: the stations
+      // (genStolFences), the mass and price (61_gen_frame K.fence) and the drag (62_gen_aero) read none of this
       if (ST && ST.fences) {
-        const CTk = CTL;
+        const CTk = CTL, fenceV0 = skin.pos.length / 3;
         for (const zf of genStolFences(ST, semiK, PP.zRoot, aStart, CTk.aileron.span)) {
           if (zf < zIn || zf > zOut) continue;
-          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3);
+          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3), c = F.f.chord;
+          const T2 = 0.5 * Math.max(0.005, Math.min(0.010, 0.0035 * c)), sink = Math.max(0.003, T2) / c;   // (sink in chords)
           const xs = []; for (let i = 0; i <= n; i++) xs.push(0.75 * (1 - CORE_MATH.cos(Math.PI * i / n)) / 2);
-          for (const off of [-0.0015, 0.0015]) {
-            const lo = [], hi = [];
-            const lw = E.lo(0.03), lwP = F.at(lw[0], lw[1]);
-            for (const x of xs) {
-              const u = E.up(Math.max(0.0005, x)), base = F.at(u[0], u[1]);
-              const h = H * F.f.chord * (1 - 0.66 * x / 0.75);
-              lo.push(skin.v(B([base[0], base[1], base[2] + off]), x, genUVPanel(spanV(zf)), inf));
-              const top = genV3.add(base, genV3.mul(F.up, h));
-              hi.push(skin.v(B([top[0], top[1], top[2] + off]), x, genUVPanel(spanV(zf)), inf));
-            }
-            // the wrap: from the lower skin forward of the nose up to the plate's front
-            const w0 = skin.v(B([lwP[0] - 0.02 * F.ch[0] * F.f.chord, lwP[1], lwP[2] + off]), 0, genUVPanel(spanV(zf)), inf);
-            const fw = (off > 0) !== flip;
-            if (fw) skin.tri(w0, lo[0], hi[0]); else skin.tri(w0, hi[0], lo[0]);
-            for (let i = 0; i < n; i++)
-              if (fw) skin.quad(lo[i], lo[i + 1], hi[i + 1], hi[i]); else skin.quad(lo[i], hi[i], hi[i + 1], lo[i + 1]);
+          // the outline in the section's own (x, y) in chords: the foot on the upper contour pushed in along its normal, the
+          // top over the UNSUNK contour by h, the wrap's foot ahead of the lower skin at 3 % (as before)
+          // (the normal OUTWARD - away from the section's middle at quarter chord: at the nose it points forward, so the foot
+          // goes aft into the nose and never pokes out ahead of the leading edge)
+          const ups = xs.map(x => E.up(Math.max(0.0005, x))), mid = [0.25, 0.5 * (E.up(0.25)[1] + E.lo(0.25)[1])];
+          const foot = ups.map((u, i) => { const a = ups[Math.max(0, i - 1)], b = ups[Math.min(n, i + 1)];
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (u[0] - mid[0]) + ny * (u[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
+            return [u[0] - nx * sink, u[1] - ny * sink]; });
+          const top = ups.map((u, i) => [u[0], u[1] + H * (1 - 0.66 * xs[i] / 0.75)]);
+          // THE FRONT, AHEAD OF THE FOOT (the stills, 24 Dec: a band down the plate's front on the Cessna STOL): the old wrap
+          // point (2 % chord ahead of the LOWER skin at 3 %) still lay 1 % chord BEHIND the foot at the nose, so the wrap's
+          // triangle folded back over the face's first column, wound the other way - two coplanar triangles facing opposite
+          // ways, the band (the old fence had the same fold). Now the front runs from the top's first point down to a point
+          // just ahead of the nose at the lower skin's 3 % height (the wrap), back under the nose to the lower skin at 1 %
+          // (sunk, the hug) and up to the foot: no triangle overlaps another
+          const lw = E.lo(0.03), wrap = [-0.005, lw[1]];
+          const hug = (() => { const a = E.lo(0.005), b = E.lo(0.015), q = E.lo(0.01);
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (q[0] - mid[0]) + ny * (q[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
+            return [q[0] - nx * sink, q[1] - ny * sink]; })();
+          const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
+          // THE PLATE'S CHORD COORDINATE IS ITS OWN, NOT THE WING'S (the band, 24 Dec: * Planes on the Cessna STOL's stills): the
+          // skin shader prints the wing's structure off it - the D-skin's aft edge, the spars - so a fence carrying the
+          // wing's chord fraction drew the D-skin's edge as a dark band top to foot at ~20 % chord. Held at one value the
+          // band went and the face sparkled (no gradient for the shader's footprint). So it runs, front to back, over
+          // 0.30-0.60 of the chord: aft of any D-skin edge, clear of both spars' integer rails, and still a gradient
+          // ...AND ITS PAINT IS LAID ON ITS SIDE, NOT FROM ABOVE (24 Dec, the user: "are they properly mapped on the sides?
+          // There's a stray line, suggesting top mapping"): the wing's surface field is (span, chord), the same all the way up a
+          // plate standing at one station - a projection from above, every vertical line on the face one point of the wing.
+          // Each fence vertex reports its HEIGHT up the plate (metres over the unsunk skin, 0 at and under the foot), and the
+          // wing layer lays the plate's field out on its side: along the chord, and up it
+          const hOf = q => Math.max(0, q[1] - E.up(Math.max(0.0005, Math.min(1, q[0])))[1]) * c;
+          const V = (q, dz, x) => { if (out.fenceH) out.fenceH.push(hOf(q));
+            return skin.v(P3(q, dz), 0.30 + 0.30 * Math.max(0, Math.min(1, x / 0.75)), genUVPanel(spanV(zf)), inf); };
+          // EVERY TRIANGLE WOUND BY WHERE IT FACES, not by the side's flag: its normal as drawn against the way out (the
+          // face's side off the midplane, a rim's outward normal in the section) - no mirror or fold can turn one in
+          const S3 = genV3.sub, faces = (pa, pb, pc, out) => genV3.dot(genV3.cross(S3(pb, pa), S3(pc, pa)), out) >= 0;
+          // the two faces: each its own vertices (one an outline point), the front's two triangles and the strip foot->top
+          const pts = [[wrap, 0], [hug, 0.01], ...foot.map((q, i) => [q, xs[i]]), ...top.map((q, i) => [q, xs[i]])];
+          for (const off of [-T2, T2]) {
+            const out = S3(P3(top[0], off), P3(top[0], 0)), id = new Map(pts.map(([q, x]) => [q, V(q, off, x)]));
+            const T = (a, b, c) => { if (faces(P3(a, off), P3(b, off), P3(c, off), out)) skin.tri(id.get(a), id.get(b), id.get(c));
+                                     else skin.tri(id.get(a), id.get(c), id.get(b)); };
+            T(top[0], wrap, foot[0]); T(wrap, hug, foot[0]);
+            for (let i = 0; i < n; i++) { T(foot[i], foot[i + 1], top[i + 1]); T(foot[i], top[i + 1], top[i]); }
           }
+          // the rim, on its own four vertices a quad: the top aft to front, the front down to the wrap, under the nose to
+          // the hug (sunk), and the trailing edge; the foot's run is inside the wing and is not drawn
+          const ring = [...top.slice().reverse(), wrap, hug, ...foot];
+          let area = 0;
+          for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; area += p[0] * q[1] - q[0] * p[1]; }
+          const rim = (p, q) => {
+            // the way out of the edge p->q in the section: its right for a counter-clockwise outline, its left otherwise
+            const dx = q[0][0] - p[0][0], dy = q[0][1] - p[0][1], sg = area > 0 ? 1 : -1, m2 = [p[0][0] + 0.5 * dx, p[0][1] + 0.5 * dy];
+            const out = S3(P3([m2[0] + sg * dy, m2[1] - sg * dx], 0), P3(m2, 0));
+            const pP = V(p[0], T2, p[1]), qP = V(q[0], T2, q[1]), pM = V(p[0], -T2, p[1]), qM = V(q[0], -T2, q[1]);
+            if (faces(P3(p[0], T2), P3(q[0], T2), P3(q[0], -T2), out)) skin.quad(pP, qP, qM, pM); else skin.quad(pP, pM, qM, qP); };
+          const loop = [];
+          for (let i = n; i >= 0; i--) loop.push([top[i], xs[i]]);
+          loop.push([wrap, 0], [hug, 0.01]);
+          for (let i = 0; i + 1 < loop.length; i++) rim(loop[i], loop[i + 1]);
+          rim([foot[n], xs[n]], [top[n], xs[n]]);   // the trailing edge, foot to top
         }
+        // (the fences' own vertex range, reported beside the STOL devices': the wing layer leaves them out of its surface
+        // probes - a fence places no nacelle, no pylon, no strut fitting)
+        if (out.fenceV && skin.pos.length / 3 > fenceV0) out.fenceV.push([fenceV0, skin.pos.length / 3]);
       }
       // THE ENDPLATE: a flat plate at the tip, `plate` tip chords tall
       // (55 % above / 45 % below the chord line) and long (from 5 % ahead of
@@ -1523,8 +1582,8 @@ function genWing(def) {
   const skin = genMesh(), canopy = genMesh(), pitot = genMesh(),
         liftstrut = genMesh(), cabane = genMesh(), interplane = genMesh(),
         wire = genMesh(), longeron = genMesh();               // G274
-  const CTRL_MESH = [], stolV = [];
-  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV });
+  const CTRL_MESH = [], stolV = [], fenceV = [], fenceH = [];
+  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV, fenceV, fenceH });
   // G185: THE SECOND PLANE, into its own meshes — plane 0's groups are the
   // groups they always were, so a monoplane's payload is byte-identical
   const skin2 = genMesh(), canopy2 = genMesh();
@@ -1565,7 +1624,8 @@ function genWing(def) {
     v: 5, generated: true, wingOnly: true,
     // G2829: the first plane's skin vertex ranges [from, to) that are STOL devices (the slat, the cuff, the VGs, the
     // fences, the endplates) - the wing layer's own livery section; absent on a wing without them
-    ...(stolV.length ? { stol: { skin: stolV } } : {}),
+    // (fenceH: each fence vertex's height up its plate, in the ranges' order - the wing layer's side field for the plate)
+    ...(stolV.length ? { stol: fenceV.length ? { skin: stolV, fence: fenceV, fenceH } : { skin: stolV } } : {}),
     linTex: ['bump', 'mr'],
     cover: ['skin', 'canopy'].concat(groups.skin2 ? ['skin2', 'canopy2'] : [], moving.map(m => m.group)),
     groups, moving,

@@ -2014,6 +2014,17 @@ const wingPost = ctx => {
   const sparF = PT.sparFront != null ? PT.sparFront : 0.15;
   const sparR = PT.sparRear != null ? PT.sparRear : 0.65;
   const sparSpan = Math.max(1e-4, sparR - sparF);
+  // A FENCE'S FIELD IS LAID ON ITS SIDE (24 Dec, the user on the fences: "are they properly mapped on the sides? There's a
+  // stray line, suggesting top mapping"). The wing's field is (span, chord), and a plate standing at one station has one
+  // span all the way up: every vertical line on its face read ONE point of the wing - a projection from above, a paint
+  // edge or a structure line drawn top to foot. genWing reports each fence vertex's height up its plate (pay.stol.fenceH,
+  // in the ranges' order), so the plate's x runs UP it from its station (the span it stands at, plus the height) and its
+  // y along its own chord; its rib index sits mid-bay (no rib drawn across a plate), its rail as its chord coordinate
+  // makes it (0.30-0.60 of the chord, clear of both spars)
+  const FEN = (pay && pay.stol && pay.stol.fence && pay.stol.fenceH) ? { R: pay.stol.fence, H: pay.stol.fenceH } : null;
+  const fenceH = i => { if (!FEN) return null; let off = 0;
+    for (const [a, b] of FEN.R) { if (i >= a && i < b) { const h = FEN.H[off + i - a]; return h == null ? null : h; } off += b - a; }
+    return null; };
   const wingField = g => {
     if (!g.uv) return null;
     return (i, cl) => {
@@ -2021,6 +2032,11 @@ const wingPost = ctx => {
       const zb = toBody([g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]])[2];
       const az = Math.abs(zb);
       const chord = PT.chordAt ? PT.chordAt(az) : 1;
+      const fh = g === pay.groups.skin ? fenceH(i) : null;
+      if (fh != null) {
+        let k = 0; while (k < ribZ.length && ribZ[k] < az) k++;
+        return [az - zRoot + fh, cf * chord, k + 0.5, (cf - sparF) / sparSpan];
+      }
       // THE CENTRE SECTION HAS ITS OWN SPAN COORDINATE (G214, the user: "the
       // central part is not correctly mapped"). It is ONE loft bay between
       // the two root rows, and both rows sit at |z| = zRoot — so a field
@@ -2594,9 +2610,20 @@ const wingPost = ctx => {
   if (gs.skin) {
     const parts = pickParts(gs.skin, wingVert(gs.skin), toCage, skinClass,
                             wingField(gs.skin), new Set(['main', 'centre', 'tip', 'stol']));
+    // WING FENCES (the user, 24 Dec: "proper geometry"): THE FENCES ARE DRAWN, NOT PROBED. The surface probes (overAt,
+    // underAt, leAt, the box) place the nacelles, the pylons and the fittings on the wing; a fence standing on the skin is
+    // no part of that surface - the closed plate moved the Twin Otter v2's nacelles 1.7 mm (the spec's engines[].x). The
+    // stol class is probed again without the fence ranges genWing reports (pay.stol.fence); a wing without fences, as before
+    const FENR = (pay && pay.stol && pay.stol.fence) || null;
+    const inFence = i => { for (const [a, b] of FENR) if (i >= a && i < b) return true; return false; };
     for (const cl of ['main', 'centre', 'tip', 'stol']) {
       const pr = add(parts, cl, wingMat(cl));
-      if (pr) { faces += pr.geo.index.count / 3; skinProbe.push(pr.geo); }
+      if (!pr) continue;
+      faces += pr.geo.index.count / 3;
+      if (cl === 'stol' && FENR) {
+        const keepW = wingVert(gs.skin), p2 = pickParts(gs.skin, i => keepW(i) && !inFence(i), toCage, skinClass, wingField(gs.skin), new Set(['stol']));
+        if (p2 && p2.stol) skinProbe.push(p2.stol.geo);
+      } else skinProbe.push(pr.geo);
     }
     // THE CAPS (A7): the root face of a cut centre is a BOLTED PLATE - the
     // wing skin's own finish on a triplanar material (no field to smear), a
