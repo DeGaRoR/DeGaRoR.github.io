@@ -3702,6 +3702,8 @@ function makeSim(def, world) {
       }
       const mx = sx / sN, my = sy / sN, mz = sz / sN;
       gH = world.terrainH(mx, mz);
+      // Shared height for both the induced-flow image and the strip correction.
+      if (typeof world.aeroSurfaceH === 'function') gH = world.aeroSurfaceH(mx, mz, gH);
       // the CG sample used to pass a literal 0 for y. It was silent while the
       // wind field ignored y and wrong the moment it stopped (G72): the wing
       // would have been told the wind at sea level while its own strips, which

@@ -1006,6 +1006,11 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     return -Infinity;
   }
   // (G1406) waterH's build read (the two-argument call, on terrainHBuild)
+  // The aerodynamic reference follows still water. Reuse the solver's terrain sample.
+  function aeroSurfaceH(x, z, ground) {
+    const level = waterAt(ground, x, z);
+    return Number.isFinite(level) && level > ground ? level : ground;
+  }
   function waterHBuild(x, z) { return waterAt(terrainHBuild(x, z), x, z); }
   function waterH(x, z, t) {
     const h = waterAt(terrainH(x, z), x, z);
@@ -1428,7 +1433,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
                     cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, lakes: ISL.lakes || null, hydro: ISL.hydro, cellAt: ISL.cellAt,
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot,
                     places: (ISL.premCook && ISL.premCook.places) || null } : null,   // G841: the premises cook's places (the tallies render_premises dresses on)
-    terrainH, waterH, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
+    terrainH, waterH, aeroSurfaceH, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
     // WS-140 (snow on the buildings): is the ground at a point snow - a snow surface the record laid (SNOW-MUD's
     // packed / powder / wet, the wheels' ground), or the island's own ground drawn white: its TERRAIN TYPE 9 'snow'
     // (island_prep's ttype byte, the code the splat paints and 28c_biomes names - what the user sees on Mount Ardent's
