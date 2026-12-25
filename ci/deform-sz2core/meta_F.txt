@@ -1,0 +1,30 @@
+job: deform-sz2core side F (from * Deform, via WORKER-4)   helper 9   out: claude/ci-results-deform-sz2core (claim 2026-12-24T20:35:36Z; F's files only; merged with the branch before every push, never forced)
+F = 9b2a3586f1bda2ab04b34aee4ef11cfb0aa30bd5 (claude/deform-sizing-2)   git rev-parse HEAD: 9b2a3586f1bda2ab04b34aee4ef11cfb0aa30bd5   is-shallow: false
+tree: a detached worktree of a fresh full-history clone (git clone --filter=blob:none). Build never committed. Run detached, alone.
+commands (from flyDiy/):
+  node tools/build.js > ../ci/deform-sz2core/build_F.log 2>&1
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose > ../ci/deform-sz2core/core_F.txt 2>&1
+NOTE 1 (WORKER-4): Deform's note said "node gates only", but its command (the core tier's default list: 481 core gates = 532 jobs with shards) includes page gates; it was run as given, unfiltered, to match M.
+NOTE 2: OOM kills during the core run (dmesg captured ~21:0xZ, before the reboot; later dmesg was lost to the reboot):
+  [  557.059615] Chrome_DevTools invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+  [  557.059938] Memory cgroup out of memory: Killed process 17062 (chrome) total-vm:1534734656kB, anon-rss:6228444kB, file-rss:2036kB, shmem-rss:198944kB, UID:0 pgtables:34852kB oom_score_adj:300
+  [ 1017.407496] VizCompositorTh invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=200
+  [ 1017.407808] Memory cgroup out of memory: Killed process 17331 (chrome) total-vm:1536933684kB, anon-rss:5845428kB, file-rss:1984kB, shmem-rss:156936kB, UID:0 pgtables:33484kB oom_score_adj:300
+  [ 1364.476179] swsf-build-1 invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=200
+  [ 1364.476425] Memory cgroup out of memory: Killed process 17212 (node) total-vm:115365236kB, anon-rss:9621272kB, file-rss:34696kB, shmem-rss:0kB, UID:0 pgtables:73708kB oom_score_adj:0
+  [ 1571.696511] chrome invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=300
+  [ 1571.696942] Memory cgroup out of memory: Killed process 17554 (chrome) total-vm:1536921196kB, anon-rss:5378448kB, file-rss:2084kB, shmem-rss:153328kB, UID:0 pgtables:29388kB oom_score_adj:300
+THE REBOOT: the machine rebooted at ~05:36Z (uptime 0 at 05:36:55Z; the worker restarted) and killed the core run at "524/532 jobs done · running DMGWRECK 14 s". The cut core_F.txt was pushed at 301eed9fb: GATE lines for 134 of the 481 core gates, none for 347, no summary block.
+THE RERUN (WORKER-4 agreed): ONE run of the 347 gates with no GATE line (names in rerun_F_rest_gates.txt), into rerun_F_rest.txt:
+  sed 's/1800_000/10800_000/g' tools/run_gates.js > tools/run_gates_long.js   (uncapped copy, deleted after)
+  GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<the 347> > ../ci/deform-sz2core/rerun_F_rest.txt 2>&1
+  (GATES_CORE=1 is exported because --only alone would leave it unset; run_gates.js sets it itself in the core tier, so the gates scope as in the core run.)
+  A gate the rerun loses (kill/cut) gets one more run alone, --jobs=1, uncapped, into rerun_F_<GATE>.txt; still nothing = NO VERDICT.
+So F's verdicts come from TWO runs (core_F.txt for 134 gates, rerun_F_rest.txt for the rest), where M's come from one.
+UTC (times.txt of this side):
+  build start 2026-12-24T20:38:31Z
+  build end 2026-12-24T20:38:34Z exit 0
+  core start 2026-12-24T20:38:34Z
+  core KILLED by machine reboot (worker restart; uptime 0 at 05:36:55Z); log stops at '524/532 jobs done · running DMGWRECK 14 s'; no summary block
+  rerun_F_rest start (347 core gates without a GATE line; GATES_CORE=1 exported so the gates scope as in the core run; uncapped copy; --jobs=2) 2026-12-25T05:37:57Z
+nproc: 4   node -v: v22.24.0
