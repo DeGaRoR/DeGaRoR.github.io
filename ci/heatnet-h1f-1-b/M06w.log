@@ -1,0 +1,17 @@
+### M06w master 30bc6dbc9 2026-12-24T14:52:56Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=WATERDAMP
+[run_gates] 0/1 jobs done · running WATERDAMP 30 s
+[run_gates] 0/1 jobs done · running WATERDAMP 60 s
+[run_gates] 0/1 jobs done · running WATERDAMP 90 s
+[run_gates] 0/1 jobs done · running WATERDAMP 120 s
+[run_gates] 0/1 jobs done · running WATERDAMP 150 s
+=== WATERDAMP ===
+(wall 157 s)
+
+GATE WATERDAMP: PASS
+
+──────── summary ────────
+WATERDAMP PASS   157.0 s
+total            157.0 s
+wall             157.0 s  (jobs 2)
+
+BATTERY: PASS
