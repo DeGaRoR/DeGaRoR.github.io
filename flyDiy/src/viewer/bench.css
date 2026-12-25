@@ -257,6 +257,11 @@ body.benchBusy #edInfo { opacity:.72; }
 .bDcR > div { grid-column:2 / 4; color:var(--ed-dim); padding:1px 0 3px; }
 .bDcR.warn i, .bDcR.warn em { color:var(--ed-warn); }
 .bDcR.fail i, .bDcR.fail em, .bDcR.fail b { color:var(--ed-bad); }
+/* HEAT-NET ADVISORY: the cooling row's second opinion, quieter than the row it sits under (it decides nothing) */
+.bDcR > div.bDcA { font-style:italic; }
+.bDcR > div.bDcA em { color:var(--ed-val); }
+.bDcR > div.bDcA.warn em { color:var(--ed-warn); }
+.bDcR > div.bDcA.fail em { color:var(--ed-bad); }
 
 /* ---- DESIGN-AIDS: THE KEY ISSUES (bench.js benchKeyHtml) - first on a failed or warned bench check, each with its
    sized remedy and its certificate; the full report folded under (details.bFull); the commercial line (.bComm/.bAc) */
