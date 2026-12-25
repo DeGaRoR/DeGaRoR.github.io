@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T11:42:59Z (UTC)
+- updated: 2026-12-25T11:45:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (* Garage; step 2 of 4: DERIVED)
-- last progress: 2026-12-25T11:42:59Z queued reds-tour3-b, deform-camel; dropped deform-bis (cancelled), reds-tourv5 (replaced)
+- running: regroup-oo-b (resumed from step 2 after a container restart)
+- last progress: 2026-12-25T11:45:16Z the container restarted ~11:43Z (uptime 0) in step 2; regroup-oo-b resumes from step 2 in the same worktree
 
 ## Queue (in order)
 RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> reds-tour3-b (* A0 REDS, A0's ruling; trial-3 51b0cbf4a + Brutus-3's tour files, TOUR shards 2/4, 3/4, 3600 s each; out claude/ci-results-reds-tour3-b) -> deform-camel (* Deform, A0's order; 36311b376, ~25 min; out claude/ci-results-deform-camel) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
