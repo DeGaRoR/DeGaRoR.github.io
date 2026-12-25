@@ -1,0 +1,21 @@
+MISSING cub_2026-09-20_corrected /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_cub_2026-09-20_corrected.json
+MISSING jodel_2026-09-20_corrected /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_jodel_2026-09-20_corrected.json
+MISSING cessna172r_2026-11-08 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_cessna172r_2026-11-08.json
+MISSING dc3_2026-10 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_dc3_2026-10.json
+MISSING stearman_2026-10 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_stearman_2026-10.json
+MISSING tigermoth_2026-10 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_tigermoth_2026-10.json
+MISSING archaeopteryx_2026-11-10 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_archaeopteryx_2026-11-10.json
+MISSING chinook_modified_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_chinook_modified_2026-12-04.json
+MISSING chinook_stol_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_chinook_stol_2026-12-04.json
+MISSING christen_eagle_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_christen_eagle_2026-12-04.json
+MISSING lazair_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_lazair_2026-12-04.json
+MISSING minimax_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_minimax_2026-12-04.json
+MISSING pa28_cherokee_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_pa28_cherokee_2026-12-04.json
+MISSING risen_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_risen_2026-12-04.json
+MISSING spitfire_wip_2026-12-04 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_spitfire_wip_2026-12-04.json
+MISSING ls4_2026-11 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_ls4_2026-11.json
+MISSING camel_2026-10 /tmp/claude-0/s/571582303081/scratchpad/t4b/ci/deform-t4b/sizing_camel_2026-10.json
+sized twin_otter_v2_2026-12-24                 101 members, +112.51 kg {"fittings":82.58,"tail":5.35,"wing":6.52,"fuselage":17.97,"total":112.51} 8 short, of b9ce9b6c
+sized beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg {"fittings":4.67,"tail":4.61,"wing":0,"fuselage":0,"total":9.29} 1 short, of 24edfb0d
+sized race_jojo_2026-12-24                     17 members, +0.06 kg {"fittings":0,"tail":0.06,"wing":0,"fuselage":0,"total":0.06} 0 short, of d2e0d220
+HELD  pc6_drafting_2026-11-11                  0 members, +16.99 kg {"fittings":9.79,"tail":6.75,"wing":0.42,"fuselage":0,"total":16.99} 5 short, of ac8ed471
