@@ -1,5 +1,5 @@
 reds-fullph-4a on f1b796d932502ced5fb1470778828672a2f813b5 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 6 of 14 lines done; updated 03:26:50Z
+RUNNING (WORKER-10, its own container, one lane): 7 of 14 lines done; updated 03:44:17Z
 
 line 00 (node tools/build.js   # claude/physics-t): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -51,7 +51,10 @@ TERRAINMATCH FAIL  | GATE TERRAINMATCH: FAIL
     FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
 PREMCOOK PASS  | GATE PREMCOOK: PASS
 DMGNOSE PASS  | GATE DMGNOSE: PASS
-ROUTE pending (line 06)
+ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.5 /min over 345 s
 POSEHIDDEN pending (line 07)
 PARKED pending (line 08)
 HOUSEWORKER pending (line 09)
@@ -79,4 +82,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 30 / FAIL 2 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 30 / FAIL 3 / NO VERDICT 0 / SKIPPED 4
