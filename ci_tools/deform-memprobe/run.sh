@@ -1,0 +1,1 @@
+R=$(pwd); O=$R/ci/deform-memprobe; mkdir -p $O; cd flyDiy && node tools/build.js > $O/build.txt 2>&1; node $R/ci_tools/deform-memprobe/probe.js > $O/probe.txt 2>&1; { echo "DONE deform-memprobe"; cat $O/probe.txt; } > $O/summary.txt
