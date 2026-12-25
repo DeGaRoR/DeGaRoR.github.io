@@ -1,0 +1,6 @@
+dmgwall-live-1 (Planes, assigned by A0), WORKER-10, its own container, alone
+SHA 5d0775366e4e4970f818a92334b1ad5692a6866e; git rev-parse HEAD: 5d0775366e4e4970f818a92334b1ad5692a6866e
+start 2026-12-25T11:40:35Z; nproc 4; node v22.24.0; mem 15 GiB, no swap
+commands, from flyDiy/:
+  ARMS=live bash ci_input/dmgwall_keel/run.sh /tmp/dl 1
+  ARMS=live bash ci_input/dmgwall_keel/run.sh /tmp/dl 2
