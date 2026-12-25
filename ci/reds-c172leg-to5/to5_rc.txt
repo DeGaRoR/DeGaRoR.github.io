@@ -4,3 +4,8 @@ hb vs t3 src:  1 file changed, 22 insertions(+), 3 deletions(-)
 build hb rc 0
 build t3 rc 0
 to5 b_hb rc 0
+to5 b_t3 rc 0
+to5 c_hb rc 0
+to5 c_t3 rc 0
+to5 d_hb rc 0
+to5 d_t3 rc 0

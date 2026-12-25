@@ -1,0 +1,241 @@
+{
+ "sum": {
+  "label": "b_t3",
+  "head": "51b0cbf4a9574768a69fbe7121626a27aa786ef8",
+  "nokeel": false,
+  "map": "as the host",
+  "sizing": "{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX",
+  "pose": {
+   "x": 599.1847786567031,
+   "z": -130.8155433861863,
+   "hdg": 1.9908
+  },
+  "poseHow": "ap.lineupPose",
+  "route": "w2>HOME",
+  "n": 3,
+  "minClr": 0.41,
+  "medianClr": 0.43,
+  "meetsBar": 0,
+  "minLowNode": 0.22,
+  "nzMaxTo": 1.3,
+  "strikes": 0,
+  "crashes": 0,
+  "errors": 0,
+  "landed": 3,
+  "offStrip": 0,
+  "offStripTour": 0,
+  "stopped": 3,
+  "latMaxMax": 0.5,
+  "minMarginCross": 22,
+  "brakeOneMainMax": 0.02,
+  "stopLeft": [
+   1522,
+   1521,
+   1522
+  ],
+  "gLandMax": 1.66
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.22,
+   "nzMaxTo": 1.25,
+   "dir": {
+    "takeoffDir": [
+     -0.40776380701977466,
+     0.9130874425183713
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 18.95,
+   "liftD": 245.9,
+   "minClr": 0.43,
+   "minAtS": 1.48,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 1.41,
+   "phase": "STOPPED",
+   "marginCross": 22,
+   "latMaxT": 366.45,
+   "brakeOneMain": 0.02,
+   "oneMainS": 0.27,
+   "stopLeft": 1522,
+   "apLanding": {
+    "run": 236,
+    "sink": 1.13,
+    "V": 23.6,
+    "offCentre": 0.5,
+    "pastAim": 53,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 567,
+    "stopLeft": 1522
+   },
+   "td": {
+    "landB": "HOME",
+    "landBwid": 45,
+    "landBlen": 2325,
+    "t": 366.45,
+    "V": 23.57,
+    "Vg": 23.54,
+    "vy": -1.13,
+    "along": -595.59,
+    "across": 0.5,
+    "hdgErrDeg": -1.32,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 0,
+   "latMax": 0.5,
+   "halfWid": 22.5,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 1.66,
+   "stop": {
+    "t": 392.62,
+    "along": -359.22,
+    "across": -0.01
+   },
+   "says": []
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.24,
+   "nzMaxTo": 1.09,
+   "dir": {
+    "takeoffDir": [
+     -0.40776380701977466,
+     0.9130874425183713
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 19.03,
+   "liftD": 247.8,
+   "minClr": 0.45,
+   "minAtS": 2.37,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 1.37,
+   "phase": "STOPPED",
+   "marginCross": 22.01,
+   "latMaxT": 366.5,
+   "brakeOneMain": 0.02,
+   "oneMainS": 0.27,
+   "stopLeft": 1521,
+   "apLanding": {
+    "run": 237,
+    "sink": 1.13,
+    "V": 23.6,
+    "offCentre": 0.5,
+    "pastAim": 53,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 567,
+    "stopLeft": 1521
+   },
+   "td": {
+    "landB": "HOME",
+    "landBwid": 45,
+    "landBlen": 2325,
+    "t": 366.5,
+    "V": 23.57,
+    "Vg": 23.54,
+    "vy": -1.13,
+    "along": -595.35,
+    "across": 0.49,
+    "hdgErrDeg": -1.31,
+    "crabVsRwyDeg": 2.08
+   },
+   "hops": 0,
+   "latMax": 0.49,
+   "halfWid": 22.5,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 1.66,
+   "stop": {
+    "t": 392.7,
+    "along": -358.35,
+    "across": -0.01
+   },
+   "says": []
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.22,
+   "nzMaxTo": 1.3,
+   "dir": {
+    "takeoffDir": [
+     -0.40776380701977466,
+     0.9130874425183713
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 18.82,
+   "liftD": 243.48,
+   "minClr": 0.41,
+   "minAtS": 1.48,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 1.35,
+   "phase": "STOPPED",
+   "marginCross": 22,
+   "latMaxT": 366.28,
+   "brakeOneMain": 0.02,
+   "oneMainS": 0.27,
+   "stopLeft": 1522,
+   "apLanding": {
+    "run": 236,
+    "sink": 1.13,
+    "V": 23.6,
+    "offCentre": 0.5,
+    "pastAim": 53,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 567,
+    "stopLeft": 1522
+   },
+   "td": {
+    "landB": "HOME",
+    "landBwid": 45,
+    "landBlen": 2325,
+    "t": 366.28,
+    "V": 23.56,
+    "Vg": 23.53,
+    "vy": -1.13,
+    "along": -595.97,
+    "across": 0.5,
+    "hdgErrDeg": -1.33,
+    "crabVsRwyDeg": 2.11
+   },
+   "hops": 0,
+   "latMax": 0.5,
+   "halfWid": 22.5,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 1.66,
+   "stop": {
+    "t": 392.45,
+    "along": -359.76,
+    "across": -0.01
+   },
+   "says": []
+  }
+ ]
+}

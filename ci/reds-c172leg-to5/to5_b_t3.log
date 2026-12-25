@@ -1,2 +1,97 @@
 SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
 POSE w2 > HOME ap.lineupPose {"x":599.1847786567031,"z":-130.8155433861863,"hdg":1.9908}
+  {"i":0,"along":0,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":0.22,"nzMaxTo":1.25,"dir":{"takeoffDir":[-0.40776380701977466,0.9130874425183713],"dirX":-1,"dirWhy":null},"liftT":18.95,"liftD":245.9,"minClr":0.43,"minAtS":1.48,"strike":null,"crashed":false,"gPeak":1.41,"phase":"STOPPED","marginCross":22,"latMaxT":366.45,"brakeOneMain":0.02,"oneMainS":0.27,"stopLeft":1522,"apLanding":{"run":236,"sink":1.13,"V":23.6,"offCentre":0.5,"pastAim":53,"k":1,"three":false,"onStrip":true,"tdIn":567,"stopLeft":1522},"td":{"landB":"HOME","landBwid":45,"landBlen":2325,"t":366.45,"V":23.57,"Vg":23.54,"vy":-1.13,"along":-595.59,"across":0.5,"hdgErrDeg":-1.32,"crabVsRwyDeg":2.09},"hops":0,"latMax":0.5,"halfWid":22.5,"offStrip":null,"offStripTour":null,"gLand":1.66,"stop":{"t":392.62,"along":-359.22,"across":-0.01},"says":[]}
+  nudge 0, the take-off, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
+   13 ROLL 1.16 28.33 0.29 19.07 0.09 0.12 1.08 {"thr":1,"de":0.02,"flap":0.25}
+   13.5 ROLL 1.13 28.31 0.33 19.86 0.27 2.03 1.12 {"thr":1,"de":0.02,"flap":0.25}
+   14 ROLL 1.18 28.24 0.25 20.62 0.19 -0.17 1.28 {"thr":1,"de":0.02,"flap":0.25}
+   14.5 ROLL 1.15 28.32 0.32 21.33 0.61 2.46 1.22 {"thr":1,"de":0.02,"flap":0.25}
+   15 ROLL 1.16 28.39 0.28 22.07 -0.1 -0.3 0.93 {"thr":1,"de":0.02,"flap":0.25}
+   15.5 ROLL 1.13 28.41 0.3 22.76 0.39 1.37 1.27 {"thr":1,"de":0.02,"flap":0.25}
+   16 ROLL 1.14 28.39 0.33 23.48 0.36 2.2 1.2 {"thr":1,"de":0.02,"flap":0.25}
+   16.5 ROLL 1.14 28.54 0.28 24.11 0.39 1.06 1.16 {"thr":1,"de":0.02,"flap":0.25}
+   17 ROLL 1.14 28.58 0.28 24.79 0.07 0.64 1.04 {"thr":1,"de":0.02,"flap":0.25}
+   17.5 ROLL 1.13 28.58 0.28 25.46 0.37 1.19 1.29 {"thr":1,"de":0.02,"flap":0.25}
+   18 ROLL 1.14 28.56 0.27 26.13 -0.37 0.23 0.97 {"thr":1,"de":0.02,"flap":0.25}
+   18.5 ROLL 1.18 28.51 0.41 26.76 0.02 2.75 0.91 {"thr":1,"de":0.14,"flap":0.25}
+   19 LIFTOFF 1.29 28.55 0.5 27.31 0.43 3.62 0.94 {"thr":1,"de":0.2,"flap":0.25}
+   19.5 LIFTOFF 1.34 28.43 0.68 27.84 -0.18 5.37 0.89 {"thr":1,"de":0.21,"flap":0.25}
+   20 LIFTOFF 1.32 28.41 0.58 28.36 -0.3 5.58 0.96 {"thr":1,"de":0.23,"flap":0.25}
+   20.5 LIFTOFF 1.15 28.42 0.45 28.84 0.29 5.28 1.25 {"thr":1,"de":0.23,"flap":0.25}
+   21 LIFTOFF 1.26 28.46 0.51 29.3 0.11 5.48 0.96 {"thr":1,"de":0.21,"flap":0.25}
+   21.5 LIFTOFF 1.21 28.56 0.47 29.74 0.17 5.45 0.99 {"thr":1,"de":0.22,"flap":0.25}
+   22 LIFTOFF 1.32 28.55 0.61 30.16 0.29 5.53 1 {"thr":1,"de":0.21,"flap":0.25}
+   22.5 LIFTOFF 1.5 28.55 0.8 30.54 0.48 5.8 1.01 {"thr":1,"de":0.2,"flap":0.25}
+   23 LIFTOFF 1.83 28.55 1.11 30.87 0.74 6.31 1.03 {"thr":1,"de":0.18,"flap":0.25}
+   23.5 LIFTOFF 2.22 28.56 1.58 31.15 1.08 6.83 1.04 {"thr":1,"de":0.17,"flap":0.25}
+   24 LIFTOFF 3.08 28.36 2.43 31.35 1.46 7.5 1.05 {"thr":1,"de":0.14,"flap":0.25}
+   24.5 LIFTOFF 3.88 28.41 3.22 31.5 1.85 7.99 1.05 {"thr":1,"de":0.13,"flap":0.25}
+   25 LIFTOFF 4.75 28.54 4.11 31.6 2.16 8.19 1.03 {"thr":1,"de":0.11,"flap":0.25}
+   25.5 LIFTOFF 5.88 28.53 5.25 31.68 2.36 8.22 1.01 {"thr":1,"de":0.1,"flap":0.25}
+   26 LIFTOFF 7.07 28.53 6.45 31.74 2.46 8.09 0.99 {"thr":1,"de":0.08,"flap":0.25}
+   26.5 LIFTOFF 8.33 28.53 7.68 31.81 2.46 7.87 0.97 {"thr":1,"de":0.08,"flap":0.25}
+   27 LIFTOFF 9.6 28.46 8.97 31.9 2.41 7.59 0.96 {"thr":1,"de":0.07,"flap":0.25}
+   27.5 LIFTOFF 10.91 28.37 10.21 32 2.31 6.34 0.94 {"thr":1,"de":0.03,"flap":0.25}
+   28 LIFTOFF 11.76 28.47 11.04 32.22 1.62 4.29 0.84 {"thr":1,"de":0.03,"flap":0.25}
+   28.5 LIFTOFF 12.37 28.52 11.58 32.56 0.91 3.17 0.84 {"thr":1,"de":0.04,"flap":0.25}
+   29 LIFTOFF 12.71 28.52 11.92 32.96 0.5 3.13 0.92 {"thr":1,"de":0.06,"flap":0.25}
+   29.5 LIFTOFF 12.91 28.54 12.13 33.35 0.44 3.54 0.98 {"thr":1,"de":0.07,"flap":0.25}
+   30 LIFTOFF 13.24 28.48 12.48 33.69 0.67 4.29 1.04 {"thr":1,"de":0.08,"flap":0.25}
+   30.5 LIFTOFF 13.61 28.54 12.87 33.96 1.07 4.95 1.06 {"thr":1,"de":0.08,"flap":0.25}
+  nudge 0, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+   366.5 ROLLOUT -594.42 0.49 23.49 -0.99 2.06 -0.07 2 {"dr":0.01,"da":0,"brake":0,"thr":0}
+   367 ROLLOUT -582.82 0.23 23 -0.26 1.28 0.43 2 {"dr":-0.01,"da":0,"brake":0.02,"thr":0}
+   367.5 ROLLOUT -571.44 -0.01 22.53 -0.31 0.5 -0.12 2 {"dr":-0.01,"da":0,"brake":0.05,"thr":0}
+   368 ROLLOUT -560.29 -0.18 22.09 -0.15 0.14 -0.1 3 {"dr":-0.01,"da":0,"brake":0.1,"thr":0}
+   368.5 ROLLOUT -549.37 -0.25 21.61 -0.11 0.1 -0.07 3 {"dr":0,"da":0,"brake":0.16,"thr":0}
+   369 ROLLOUT -538.69 -0.26 21.08 -0.1 0.26 -0.04 3 {"dr":0,"da":0,"brake":0.22,"thr":0}
+   369.5 ROLLOUT -528.29 -0.23 20.5 -0.1 0.35 -0.03 3 {"dr":0,"da":0,"brake":0.28,"thr":0}
+   370 ROLLOUT -518.2 -0.18 19.86 -0.09 0.38 -0.02 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   370.5 ROLLOUT -508.43 -0.12 19.22 -0.09 0.34 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   371 ROLLOUT -498.98 -0.06 18.58 -0.09 0.24 0 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   371.5 ROLLOUT -489.85 -0.03 17.93 -0.08 0.12 0 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   372 ROLLOUT -481.05 -0.01 17.27 -0.08 0.02 0 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   372.5 ROLLOUT -472.58 0 16.62 -0.08 0.05 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   373 ROLLOUT -464.44 -0.01 15.96 -0.07 0.07 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   373.5 ROLLOUT -456.62 -0.02 15.3 -0.07 0.05 -0.02 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   374 ROLLOUT -449.14 -0.02 14.64 -0.07 0.02 -0.02 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   374.5 ROLLOUT -441.98 -0.02 13.98 -0.06 0.01 -0.02 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   375 ROLLOUT -435.16 -0.02 13.32 -0.06 0.02 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   375.5 ROLLOUT -428.66 -0.02 12.65 -0.06 0.02 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   376 ROLLOUT -422.5 -0.02 11.99 -0.05 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   376.5 ROLLOUT -416.68 -0.02 11.32 -0.05 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   377 ROLLOUT -411.18 -0.02 10.65 -0.05 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   377.5 ROLLOUT -406.02 -0.02 9.99 -0.05 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   378 ROLLOUT -401.2 -0.01 9.32 -0.04 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   378.5 ROLLOUT -396.71 -0.01 8.65 -0.04 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   379 ROLLOUT -392.55 -0.01 7.98 -0.04 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   379.5 ROLLOUT -388.73 -0.01 7.3 -0.03 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   380 ROLLOUT -385.25 -0.01 6.63 -0.03 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   380.5 ROLLOUT -382.1 -0.01 5.96 -0.03 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   381 ROLLOUT -379.29 -0.01 5.29 -0.02 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   381.5 ROLLOUT -376.81 -0.01 4.61 -0.02 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   382 ROLLOUT -374.67 -0.01 3.94 -0.02 0 -0.01 3 {"dr":0,"da":0,"brake":0.3,"thr":0}
+   382.5 ROLLOUT -372.87 -0.01 3.28 -0.02 0 -0.01 3 {"dr":0,"da":0,"brake":0.27,"thr":0}
+   383 ROLLOUT -371.37 -0.01 2.74 -0.01 0 -0.01 3 {"dr":0,"da":0,"brake":0.19,"thr":0}
+   383.5 ROLLOUT -370.11 -0.01 2.34 -0.01 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.13,"thr":0}
+   384 ROLLOUT -369.02 -0.01 2.04 -0.01 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.08,"thr":0}
+   384.5 ROLLOUT -368.05 -0.01 1.83 -0.01 0.01 -0.01 3 {"dr":0,"da":0,"brake":0.05,"thr":0}
+   385 ROLLOUT -367.18 -0.01 1.67 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0.03,"thr":0}
+   385.5 ROLLOUT -366.38 -0.01 1.56 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0.01,"thr":0}
+   386 ROLLOUT -365.62 -0.01 1.47 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   386.5 ROLLOUT -364.9 -0.01 1.4 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   387 ROLLOUT -364.22 -0.01 1.32 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   387.5 ROLLOUT -363.58 -0.01 1.24 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   388 ROLLOUT -362.98 -0.01 1.17 -0.01 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   388.5 ROLLOUT -362.41 -0.01 1.09 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   389 ROLLOUT -361.89 -0.01 1.01 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   389.5 ROLLOUT -361.4 -0.01 0.94 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   390 ROLLOUT -360.95 -0.01 0.86 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   390.5 ROLLOUT -360.54 -0.01 0.79 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   391 ROLLOUT -360.16 -0.01 0.71 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   391.5 ROLLOUT -359.83 -0.01 0.63 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   392 ROLLOUT -359.53 -0.01 0.56 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+   392.5 ROLLOUT -359.27 -0.01 0.44 0 0.02 -0.01 3 {"dr":0,"da":0,"brake":0,"thr":0}
+  {"i":1,"along":-2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":0.24,"nzMaxTo":1.09,"dir":{"takeoffDir":[-0.40776380701977466,0.9130874425183713],"dirX":-1,"dirWhy":null},"liftT":19.03,"liftD":247.8,"minClr":0.45,"minAtS":2.37,"strike":null,"crashed":false,"gPeak":1.37,"phase":"STOPPED","marginCross":22.01,"latMaxT":366.5,"brakeOneMain":0.02,"oneMainS":0.27,"stopLeft":1521,"apLanding":{"run":237,"sink":1.13,"V":23.6,"offCentre":0.5,"pastAim":53,"k":1,"three":false,"onStrip":true,"tdIn":567,"stopLeft":1521},"td":{"landB":"HOME","landBwid":45,"landBlen":2325,"t":366.5,"V":23.57,"Vg":23.54,"vy":-1.13,"along":-595.35,"across":0.49,"hdgErrDeg":-1.31,"crabVsRwyDeg":2.08},"hops":0,"latMax":0.49,"halfWid":22.5,"offStrip":null,"offStripTour":null,"gLand":1.66,"stop":{"t":392.7,"along":-358.35,"across":-0.01},"says":[]}
+  {"i":2,"along":2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":0.22,"nzMaxTo":1.3,"dir":{"takeoffDir":[-0.40776380701977466,0.9130874425183713],"dirX":-1,"dirWhy":null},"liftT":18.82,"liftD":243.48,"minClr":0.41,"minAtS":1.48,"strike":null,"crashed":false,"gPeak":1.35,"phase":"STOPPED","marginCross":22,"latMaxT":366.28,"brakeOneMain":0.02,"oneMainS":0.27,"stopLeft":1522,"apLanding":{"run":236,"sink":1.13,"V":23.6,"offCentre":0.5,"pastAim":53,"k":1,"three":false,"onStrip":true,"tdIn":567,"stopLeft":1522},"td":{"landB":"HOME","landBwid":45,"landBlen":2325,"t":366.28,"V":23.56,"Vg":23.53,"vy":-1.13,"along":-595.97,"across":0.5,"hdgErrDeg":-1.33,"crabVsRwyDeg":2.11},"hops":0,"latMax":0.5,"halfWid":22.5,"offStrip":null,"offStripTour":null,"gLand":1.66,"stop":{"t":392.45,"along":-359.76,"across":-0.01},"says":[]}
+TO {"label":"b_t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":599.1847786567031,"z":-130.8155433861863,"hdg":1.9908},"poseHow":"ap.lineupPose","route":"w2>HOME","n":3,"minClr":0.41,"medianClr":0.43,"meetsBar":0,"minLowNode":0.22,"nzMaxTo":1.3,"strikes":0,"crashes":0,"errors":0,"landed":3,"offStrip":0,"offStripTour":0,"stopped":3,"latMaxMax":0.5,"minMarginCross":22,"brakeOneMainMax":0.02,"stopLeft":[1522,1521,1522],"gLandMax":1.66}

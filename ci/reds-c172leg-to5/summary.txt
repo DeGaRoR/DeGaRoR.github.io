@@ -1,7 +1,12 @@
-RUNNING reds-c172leg-to5: 20 min in, 16:30:54Z
+RUNNING reds-c172leg-to5: 40 min in, 16:50:56Z
 hb HEAD 51ca99bda3ee79cf4d235a2a5f331020b806b1d4 (want 51ca99bda3ee79cf4d235a2a5f331020b806b1d4)
 t3 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (want 51b0cbf4a9574768a69fbe7121626a27aa786ef8)
 hb vs t3 src:  1 file changed, 22 insertions(+), 3 deletions(-)
 build hb rc 0
 build t3 rc 0
 to5 b_hb rc 0
+to5 b_t3 rc 0
+to5 c_hb rc 0
+to5 c_t3 rc 0
+to5 d_hb rc 0
+to5 d_t3 rc 0
