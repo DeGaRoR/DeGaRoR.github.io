@@ -1,0 +1,927 @@
+{
+ "build": "metal",
+ "cases": [
+  {
+   "case": "trunk-2.5",
+   "firstBreak": 74,
+   "broken": 36,
+   "pieces": 5,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 227,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c8b95a2:wing": 183,
+      "c7d8792:wing": 32
+     },
+     "tornNoStrain": 215,
+     "overStretched": 0,
+     "leak1cm": 0,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {},
+     "leak": 0,
+     "tested": 1487801,
+     "worstLeak": 0,
+     "rigidTris": 3915750,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 21810,
+     "torn": 283,
+     "cut": 21235,
+     "followed": 0,
+     "mirrorN": 122656,
+     "mirrorMax": 0.0019672794356512544,
+     "mh": {
+      "o01": 477,
+      "o1": 20,
+      "worst": [
+       {
+        "d": "1.967 mm",
+        "t": 2.23,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.32,
+         82.05,
+         9.73
+        ],
+        "liveSin": 0.00021,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.774 mm",
+        "t": 2.48,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.31,
+         82.04,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.594 mm",
+        "t": 1.98,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.28,
+         82.01,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.481 mm",
+        "t": 2.73,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.32,
+         82.05,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.473 mm",
+        "t": 2.23,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.32,
+         82.05,
+         9.73
+        ],
+        "liveSin": 0.00021,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.471 mm",
+        "t": 2.23,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.32,
+         82.05,
+         9.73
+        ],
+        "liveSin": 0.00021,
+        "off": [
+         0.02,
+         2.24,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.456 mm",
+        "t": 2.23,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.32,
+         82.05,
+         9.73
+        ],
+        "liveSin": 0.00021,
+        "off": [
+         0.02,
+         -1.67,
+         -6.41
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.328 mm",
+        "t": 2.48,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.31,
+         82.04,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.327 mm",
+        "t": 2.48,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.31,
+         82.04,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         2.24,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.313 mm",
+        "t": 2.48,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.31,
+         82.04,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         -1.67,
+         -6.41
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.282 mm",
+        "t": 4.98,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.3,
+         82.03,
+         9.73
+        ],
+        "liveSin": 0.00021,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.193 mm",
+        "t": 1.98,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.28,
+         82.01,
+         9.73
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       }
+      ]
+     },
+     "mirrorGhosts": 3771,
+     "sheet": {
+      "rigid": {
+       "ratio": 21.853,
+       "len": 0.224,
+       "rest": 0.01,
+       "group": "c9aa2ab",
+       "role": null,
+       "obj": 127,
+       "tri": 6177,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 1.465,
+       "len": 0.409,
+       "rest": 0.279,
+       "group": "c8b95a2",
+       "role": null,
+       "obj": 39,
+       "tri": 956,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.309,
+       "len": 0.224,
+       "rest": 0.171,
+       "group": "c8b95a2",
+       "role": null,
+       "obj": 39,
+       "tri": 2262,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.159,
+       "len": 0.013,
+       "rest": 0.011,
+       "group": "sdoorPanel",
+       "role": "doorPad",
+       "obj": 143,
+       "tri": 1962,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 1.225,
+       "len": 0.018,
+       "rest": 0.015,
+       "group": "sdashFace",
+       "role": "panel",
+       "obj": 143,
+       "tri": 30,
+       "noTear": false
+      }
+     },
+     "leakShare": 0,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 493
+     }
+    }
+   },
+   "ms": 18864
+  },
+  {
+   "case": "trunk-2.5#1",
+   "firstBreak": 1,
+   "broken": 73,
+   "pieces": 6,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 300,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "c7d8792:wing": 23,
+      "c8b95a2:wing": 632,
+      "pillarCabin:-": 138,
+      "body:-": 508,
+      "waistband:-": 106,
+      "aluminium:-": 1448,
+      "pillarPassenger:-": 170,
+      "pillarWindow:-": 174,
+      "taper:-": 45,
+      "c3f8fc0:wing": 29,
+      "floorLoop:-": 99,
+      "ceilingLoop:-": 5,
+      "pillarFront:-": 75,
+      "firewall:-": 69,
+      "c39c46a:stab": 31,
+      "c8b95a2:stab": 27,
+      "c39c46a:fin": 6,
+      "c9aa4b0:fin": 4
+     },
+     "tornNoStrain": 3589,
+     "overStretched": 40280,
+     "leak1cm": 0,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {},
+     "leak": 0,
+     "tested": 1414546,
+     "worstLeak": 0,
+     "rigidTris": 5175000,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 44042,
+     "torn": 10687,
+     "cut": 19652,
+     "followed": 11722,
+     "mirrorN": 153320,
+     "mirrorMax": 0.002327939667306591,
+     "mh": {
+      "o01": 291,
+      "o1": 15,
+      "worst": [
+       {
+        "d": "2.328 mm",
+        "t": 1.02,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.39,
+         82.13,
+         9.74
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "2.054 mm",
+        "t": 0.77,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.36,
+         82.09,
+         9.73
+        ],
+        "liveSin": 0.00024,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.743 mm",
+        "t": 1.02,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.39,
+         82.13,
+         9.74
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.74 mm",
+        "t": 1.02,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.39,
+         82.13,
+         9.74
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         2.24,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.723 mm",
+        "t": 1.02,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.39,
+         82.13,
+         9.74
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0.02,
+         -1.67,
+         -6.41
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.538 mm",
+        "t": 0.77,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.36,
+         82.09,
+         9.73
+        ],
+        "liveSin": 0.00024,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.535 mm",
+        "t": 0.77,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.36,
+         82.09,
+         9.73
+        ],
+        "liveSin": 0.00024,
+        "off": [
+         0.02,
+         2.24,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.52 mm",
+        "t": 0.77,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.36,
+         82.09,
+         9.73
+        ],
+        "liveSin": 0.00024,
+        "off": [
+         0.02,
+         -1.67,
+         -6.41
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.498 mm",
+        "t": 0.52,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.37,
+         82.1,
+         9.73
+        ],
+        "liveSin": 0.00022,
+        "off": [
+         0.02,
+         0.41,
+         -8.93
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.229 mm",
+        "t": 1.52,
+        "tri": [
+         1239,
+         1234,
+         2
+        ],
+        "rest": [
+         92,
+         93.49,
+         17.49
+        ],
+        "restSin": 0.18709,
+        "live": [
+         92,
+         91.79,
+         1.72
+        ],
+        "liveSin": 0.01853,
+        "off": [
+         0,
+         -6.75,
+         -128.12
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.157 mm",
+        "t": 1.02,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.39,
+         82.13,
+         9.74
+        ],
+        "liveSin": 0.00023,
+        "off": [
+         0,
+         -4.46,
+         -0.02
+        ],
+        "cut": false,
+        "recCage": true
+       },
+       {
+        "d": "1.122 mm",
+        "t": 0.52,
+        "tri": [
+         2,
+         485,
+         453
+        ],
+        "rest": [
+         72.35,
+         82.09,
+         9.74
+        ],
+        "restSin": 0.00028,
+        "live": [
+         72.37,
+         82.1,
+         9.73
+        ],
+        "liveSin": 0.00022,
+        "off": [
+         0.01,
+         2.25,
+         -6.3
+        ],
+        "cut": false,
+        "recCage": true
+       }
+      ]
+     },
+     "mirrorGhosts": 3771,
+     "sheet": {
+      "rigid": {
+       "ratio": 32.092,
+       "len": 0.329,
+       "rest": 0.01,
+       "group": "c9aa2ab",
+       "role": null,
+       "obj": 127,
+       "tri": 6179,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 2.332,
+       "len": 0.024,
+       "rest": 0.01,
+       "group": "c9aa4b0",
+       "role": null,
+       "obj": 97,
+       "tri": 9,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.606,
+       "len": 0.03,
+       "rest": 0.019,
+       "group": "spillarPassenger",
+       "role": "pillar",
+       "obj": 143,
+       "tri": 257,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.49,
+       "len": 0.028,
+       "rest": 0.019,
+       "group": "stoele",
+       "role": "liner",
+       "obj": 143,
+       "tri": 2168,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 2.049,
+       "len": 0.022,
+       "rest": 0.011,
+       "group": "sdash",
+       "role": "pad",
+       "obj": 143,
+       "tri": 2036,
+       "noTear": false
+      }
+     },
+     "leakShare": 0,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 465
+     }
+    }
+   },
+   "ms": 23525
+  }
+ ]
+}
