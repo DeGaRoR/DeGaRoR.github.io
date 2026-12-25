@@ -1,0 +1,5 @@
+a6c4d2f49 FAIL jodel level        HOME,HOME: completed, h rms 91.8 m (peak 121.95), hands da/dr/de 4/4/0 /min, touch 1.07 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0.0
+7ce68ccc4 FAIL jodel level        HOME,HOME: completed, h rms 91.81 m (peak 121.95), hands da/dr/de 4/4/0 /min, touch 1.07 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0.
+14cc5d5d1 FAIL jodel level        HOME,HOME: completed, h rms 91.81 m (peak 121.95), hands da/dr/de 4/4/0 /min, touch 1.07 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0.
+4a4a4843f ok   jodel level        HOME,HOME: completed, h rms 0.97 m (peak 5), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 48.47 s (worst 121.96 m; closing judged), past
+2bdec8b22 ok   jodel level        HOME,HOME: completed, h rms 0.73 m (peak 4.99), hands da/dr/de 1.85/1.23/0.62 /min, touch 1.06 Vs, go-arounds 0 | before the capture 48.52 s (worst 121.94 m; closing judged), p
