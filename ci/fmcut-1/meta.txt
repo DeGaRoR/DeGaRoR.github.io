@@ -6,3 +6,4 @@ gates exit 0 09:31:33-09:47:37Z
 ceil exit 0 09:47:37-09:48:10Z
 probe retro try 1 exit 1 09:48:12-09:56:57Z; kills during it 0 
 probe cloudy try 1 exit 1 09:57:00-10:04:15Z; kills during it 1 [ 6098.001225] Memory cgroup out of memory: Killed process 7011 (chrome) total-vm:1536981044kB, anon-rss:7475900kB, file-rss:2120kB, shmem-rss:223832kB, UID:0 p
+end 2026-12-25T10:04:17Z; kernel kills 1
