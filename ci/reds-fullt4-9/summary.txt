@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (10 of 14 lines done) - PASS 41 / FAIL 3 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (11 of 14 lines done) - PASS 52 / FAIL 5 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
@@ -59,19 +59,21 @@ ENGTORQUE          PASS
 HANDLE             PASS
 TREESHEETS         SKIPPED-BROWSER (page_rig.js)
 HOUSEWORKER        PASS
-GROUNDLIB          not run yet
-PLANETHUMB         not run yet
-BUILD              not run yet
-TREE               not run yet
-LIVERYSTICKERS     not run yet
-PROGRAMS           not run yet
-UPDATE             not run yet
-MASS               not run yet
-TREES              not run yet
-QSPARITY           not run yet
-GFXLOOK            not run yet
-PRICE              not run yet
-CITYCOOK           not run yet
+GROUNDLIB          PASS
+PLANETHUMB         PASS
+BUILD              PASS
+TREE               PASS
+LIVERYSTICKERS     PASS
+PROGRAMS           FAIL   | GATE PROGRAMS: FAIL (1)
+    FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+UPDATE             PASS
+MASS               PASS
+TREES              PASS
+QSPARITY           PASS
+GFXLOOK            PASS
+PRICE              PASS
+CITYCOOK           FAIL   | GATE CITYCOOK: FAIL
+    FAIL the manifest entry as committed (inputs fixture 82caf064, record 538f07f3, places 96799798, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
 FLOATSCLASSIC      SKIPPED-VOID (4b)
 DMGCLUSTERS        not run yet
 PROPCLEAR          not run yet
