@@ -18494,6 +18494,11 @@
   };
   // the snapshot in hand was frozen while a tank was still being shaped, and that shaping has landed since: take it again
   const snapTankStale = SNAP_TANK.isStale = () => SNAP_TANK.stale && !tankPending();   // (snapKey reads it)
+  // WS-635: the 'weather' and 'roads' steps ride the GARAGE-FIRST run only (GF_IDS: the page's default boot), where the boot's
+  // background run records their keys before roll-out 1. The old boot (no garage-first) keeps the world exactly as it was - no
+  // eighth boot site (GARAGEFIRST 1c), nothing for roll-out 1 to run (ROUNDTRIP): the work lands at the first frame there, as
+  // under ?ws635air=0. (GF_BOOT is declared later in this scope: a call before it reads false)
+  const ws635On = () => { try { if (!GF_BOOT) return false; } catch (e) { return false; } return !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')); };
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
@@ -18599,6 +18604,46 @@
     { id: 'trees', part: 'world', label: 'the tree models', w: 4, key: () => WF ? 'settled' : null, deps: ['world'], fn: () => {
       if (!WF || !WF.treeSettled || typeof renderer.compileAsync !== 'function') return;
       return Promise.race([WF.treeSettled(), new Promise(res => setTimeout(res, 15000))]);
+    } },
+    // WS-635 (Perf Lead's HP profile, 25 Dec): the clouds' weather noise, three decks of it, was 3.6 s of the HP's ONE worldAtRest frame
+    // (CLOUDS.update -> mapsFor -> CLOUD_FIELD.weatherMap). Made here in slices under the screen (CLOUDS.prepMaps: rows of one deck a
+    // call, the rows per slice sized to the slice's own time); mapsFor then only thresholds it - the same maps to the bit. Its key
+    // is the day's seed: a cache already holding it returns at once. ?ws635air=0: neither this step nor 'roads' (the A/B: the first frame makes them, as before)
+    { id: 'weather', part: 'world', label: 'the weather', w: 2, when: ws635On, key: () => (world && world.day ? 'seed ' + world.day.cloudSeed : null), deps: ['world'], fn: () => {
+      if (typeof CLOUDS === 'undefined' || !CLOUDS.ready || !CLOUDS.prepMaps || !world || !world.day) return;   // (no clouds: the phone's field, PHONE-LIGHT)
+      let rows = 2;
+      return new Promise(res => {
+        const tick = () => {
+          const t0 = performance.now(), budget = gfSliceMs(); let done = true;
+          try { done = CLOUDS.prepMaps(world.day, rows); } catch (e) { console.warn('weather:', e && e.message); res(); return; }
+          const tms = performance.now() - t0; wsliceLog('weather', tms, { rows });
+          if (done) { res(); return; }
+          rows = Math.max(1, Math.min(64, Math.round(rows * Math.max(0.5, Math.min(2, budget / Math.max(1, tms))))));
+          if (wguardHold('weather', tms, tick)) return; setTimeout(tick, 0);
+        };
+        tick();
+      });
+    } },
+    // WS-635 (the same HP frame): the first road LOD tick built every merged road's far index at once, 5.3 s on the HP. Built here in
+    // slices of chunks under the screen (PAVEMENT.roadLodPrep, the chunks per slice sized to the slice's own time); the tick then finds
+    // it built - the same index to the bit (roadLodBuild resumes on the same text). Only while the LOD will be on (render_world's rule:
+    // 'coarse', or 'auto' with a finite reach): a road held FULL keeps no far index
+    { id: 'roads', part: 'world', label: 'the far roads', w: 2, when: ws635On, key: () => (WF ? 'at ' + anchorStr() : null), deps: ['world'], fn: () => {
+      const PV = typeof PAVEMENT !== 'undefined' ? PAVEMENT : null; if (!PV || !PV.roadLodPrep || !PV.ROADLOD) return;
+      const pm = window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full';
+      if (!(pm === 'coarse' || (pm === 'auto' && isFinite(PV.ROADLOD.auto)))) return;
+      let chunks = 16;
+      return new Promise(res => {
+        const tick = () => {
+          const t0 = performance.now(), budget = gfSliceMs(); let done = true;
+          try { done = PV.roadLodPrep(chunks); } catch (e) { console.warn('roads:', e && e.message); res(); return; }
+          const tms = performance.now() - t0; wsliceLog('roads', tms, { chunks });
+          if (done) { res(); return; }
+          chunks = Math.max(1, Math.min(4096, Math.round(chunks * Math.max(0.5, Math.min(2, budget / Math.max(1, tms))))));
+          if (wguardHold('roads', tms, tick)) return; setTimeout(tick, 0);
+        };
+        tick();
+      });
     } },
     // the ring: prewarm ticks of 40 ms until every chunk within RING_REACH stands (G562: the forest out to 9 km was 47 s
     // of a 100 s roll-out; past 3 km the game's own streamer grows it, nearest first, as the player flies). Its key is
@@ -18768,7 +18813,7 @@
   // The world's steps, in the boot's own order, then the aeroplane's programs in the world's light. NOT in the list: the
   // roll-out shot's shadow warm ('shedWarm': it draws in the shed) and the world's warm draws (the 'frames' step's second
   // half) - both run at Go under the roll-out's screen, where round 1 measures what they cost.
-  const GF_IDS = ['world', 'stages', 'restore', 'town', 'parking', 'trees', 'ring', 'settle', 'images', 'upload', 'worldCompile', 'frames', 'craft'];
+  const GF_IDS = ['world', 'stages', 'restore', 'town', 'parking', 'trees', 'weather', 'roads', 'ring', 'settle', 'images', 'upload', 'worldCompile', 'frames', 'craft'];
   function gfLive() { const G = LAB.gfS; return LAB.gf && G.running && !G.fast; }
   // the milliseconds a background task may take: 40 under a screen (as the build always had), else the garage's budget
   function gfSliceMs() { const G = LAB.gfS; if (!gfLive()) return 40; return performance.now() - G.inputAt < 400 ? G.busyMs : G.restMs; }

@@ -3689,10 +3689,19 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     let dy = Math.abs(v.yaw - L.yaw); if (dy > Math.PI) dy = 2 * Math.PI - dy;
     return v.half + dy + Math.asin(d / kR) <= L.W;
   }
-  function roadLodBuild(L) {
+  // WS-635 (Perf Lead's HP profile, 25 Dec: the island's far index was 5.3 s of the HP's ONE worldAtRest frame - the first tick built
+  // every merged road at once). The build RESUMES: maxChunks > 0 adds that many more chunks (ROADLOD.CH stations of one grid) and
+  // returns null until the last grid's last chunk is in (the state on L.bld: the grid, the chunk's first station); no maxChunks (the
+  // tick, as before) finishes it in one go. The grid's preface and the chunk's body are the same text, run in the same order on the
+  // same arrays (the merged index and positions are never written after the merge; a grid's preface is run again, the same, on a
+  // resume), so the far index and the chunks are the same to the bit however it was sliced. roadLodPrep (the loading screen's step
+  // 'roads') drives the slices
+  function roadLodBuild(L, maxChunks) {
     const g = L.g, G = g.userData.pavGrids;
-    const I = L.fullAttr.array, P = g.attributes.position.array, A = point(g), ch = [], far = [];
-    for (const q of G) {
+    const B = L.bld || (L.bld = { k: 0, i0: 0, I: L.fullAttr.array, P: g.attributes.position.array, A: point(g), ch: [], far: [] });
+    const I = B.I, P = B.P, A = B.A, ch = B.ch, far = B.far; let left = maxChunks > 0 ? maxChunks : Infinity;
+    for (; B.k < G.length; B.k++, B.i0 = 0) {
+      const q = G[B.k];
       const m = q.rows - 1, n = q.cols - 1;
       // the vertex at station i, row j, read off the quads (a, b, a+1, a+1, b, b+1: i the station, b the next one)
       const at = (i, j) => { const ii = Math.min(i, n - 1), jj = Math.min(j, m - 1), k = q.at + (ii * m + jj) * 6; return I[k + (i > ii ? (j > jj ? 5 : 1) : (j > jj ? 2 : 0))]; };
@@ -3701,7 +3710,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       const pin = new Set([m]); for (const s of [-1, 1]) for (const t of [0, SINK.liftIn]) { let b = -1, e = 0.05; for (let j = 0; j <= m; j++) if (Math.sign(v(j)) === s && Math.abs(d[j] - t) < e) { b = j; e = Math.abs(d[j] - t); } if (b >= 0) pin.add(b); }
       for (let j = 0; j <= m; j++) if (Math.abs(v(j)) < 1e-4) pin.add(j);
       for (let j = 1; j <= m; j++) if (pin.has(j) || v(j + 1 > m ? m : j + 1) - v(keep[keep.length - 1]) > ROADLOD.GAP) keep.push(j);
-      for (let i0 = 0; i0 < n; i0 += ROADLOD.CH) {
+      for (let i0 = B.i0; i0 < n; i0 += ROADLOD.CH) {
+        if (!(left-- > 0)) { B.i0 = i0; return null; }
         const i1 = Math.min(n, i0 + ROADLOD.CH), f0 = far.length; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
         for (let i = i0; i <= i1; i++) for (const j of [0, m]) { const p = at(i, j) * 3; x0 = Math.min(x0, P[p]); x1 = Math.max(x1, P[p]); y0 = Math.min(y0, P[p + 1]); y1 = Math.max(y1, P[p + 1]); z0 = Math.min(z0, P[p + 2]); z1 = Math.max(z1, P[p + 2]); }
         for (let i = i0; i < i1; i += 2) { const e = Math.min(i1, i + 2);
@@ -3709,8 +3719,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         ch.push({ s: q.at + i0 * m * 6, e: q.at + i1 * m * 6, f0, f1: far.length, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 });
       }
     }
+    L.bld = null;
     L.full = I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;
     return L;
+  }
+  // roadLodPrep(maxChunks) -> true once every registered road has its far index: the next chunks of the first road still without one
+  // (roadLodBuild, sliced). Called only while the LOD will be on (app.js's step, render_world's rule: 'coarse', or 'auto' with a finite
+  // reach) - a road held FULL keeps no far index (Assist 13 Dec: +15.7 MB under 'full')
+  function roadLodPrep(maxChunks) {
+    for (const L of ROADLOD.set) if (!L.far) { roadLodBuild(L, Math.max(1, maxChunks | 0)); return false; }
+    return true;
   }
   // THE UNDER COPY (airfields' review point 2): the depth-only copy under the solid parts of a road (underMerged) is its own mesh with
   // its own index, its triangles in the source's order (underSteps records each one's source triangle, src). A chunk's under triangles
@@ -3884,7 +3902,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
