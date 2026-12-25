@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T18:23:07Z (UTC)
+- updated: 2026-12-25T18:23:12Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-fullb3-2b (* A0 REDS (A0's order, 25 Dec ~16:3xZ: the user wants Brutus-3 out tonight; right after fullb3-9, before fullt4-7); ref 4ca2120cb)
-- last progress: 2026-12-25T18:23:07Z reds-fullb3-2b: batch 4 done
+- last progress: 2026-12-25T18:23:12Z reds-fullb3-2b: batch 5 starts
 
 ## Queue (in order)
 RUNNING: reds-fullb3-2b (* A0 REDS, A0's order: Brutus-3 out tonight; 4ca2120cb; 6 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d). -> ws629-3 (* World, A0's OK; world/ws629 90988c9d1; patchcook_ab.js then 4 gates, PREMISES SKIPPED-TIMING; verdict by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of it: WORKER-6 never received that job.)
