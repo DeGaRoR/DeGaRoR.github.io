@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T03:02:01Z (UTC)
+- updated: 2026-12-25T03:11:46Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY: reds-fullb2-5a here (ONE lane, line 13 of 14), then reds-fullph-5a (chained), then perf-garage-5. Helpers: roster-cards on heat5-four then planes-keel-g1; baron-1 on deform M re-runs then the F side 04-32; heads-1 on gliders B1-B24; garageids-2 idle (done); nine63-d never woke. 5 helper sessions exist (the user's limit; no more).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -47,7 +47,7 @@
 
 ## Running
 - reds-fullb2-5a (from * A0 REDS, A0's priority) RUNNING here since 23:36:02Z, one lane, own container; ref 3d854a84c (built by line 00, never committed); 14 lines; RUNNING summary pushed at start; at 02:22Z 12 of 14 lines done: PASS 42 / FAIL 4 / NO VERDICT 0 / SKIPPED 3 -> claude/ci-results-reds-fullb2-5a
-- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2
+- deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2 | M side DONE 03:05Z (baron-1, claude/ci-results-deform-sizedgates2-m @6afc74e22): 449 PASS / 40 FAIL shard lines, ABSENT-ON-M SIZECORE+SIZING, NO VERDICT STRIPINC (killed), STRIPWORKER FAIL with an OOM-killed child: both re-run alone at 03:15Z.
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
@@ -56,7 +56,7 @@
 - perf-garage-5 (from * Garage · phone UI; A0's order: after reds-fullph-5a and keel-g1; deadline 26 Dec 18:00): HERE after reds-fullph-5a; CARD e804689e1c built (node / heavy with long runner / INSTANTREL alone), BASE ca43f895e6 reused from perf-garage-4's logs (same SHA); 3 browser gates SKIPPED-BROWSER; QUEUED note pushed -> claude/ci-results-perf-garage-5
 - heat5-four (from * Engines · heat, for Brutus-3; ref CHANGED to f59322da7 (heat-5 + brutus-3 8508ba202); re-bake the four's engconfig test copy only, fields diff, ENGCONFIG/ENGUNITS/HEATNET): re-sent to roster-cards at 03:05Z as its NEXT job (it had missed it; asked for 'own container', but here it would sit behind A0's one-lane REDS work; QUEUED note pushed) -> claude/ci-results-heat5-four
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
-- deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
+- deform-sizedgates2 F side: handed at 03:15Z to baron-1 (after its M re-runs), batches 04-32 -> claude/ci-results-deform-sizedgates2-f (b01-03 ran here: claude/ci-results-deform-sizedgates2 F/; plan files in F/plan/)
 - planes-keel-g1 (from * Planes, A0's priority among the Planes jobs; P 094161f00 vs B ba48bc7c0, each built; 10 node gates; FINKEEL ABSENT-ON-B; STOL's key-moving card list from P; no --write): re-sent to roster-cards at 03:05Z, right after heat5-four (it had missed it) -> claude/ci-results-planes-keel-g1
 
 ## Finished
