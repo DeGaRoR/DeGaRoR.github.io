@@ -1,0 +1,64 @@
+DONE deform-comp
+00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f31
+build rc 0
+probe rc 0 21:25:58
+7b8044a5ba HEAD 7b8044a5ba
+build rc 0
+probe rc 0 21:44:41
+bcb69fcd1791634afd36cae5657867727210521b HEAD bcb69fcd17
+build rc 0
+probe rc 0 22:04:04
+086182c8ef2bba8d0c7cee327dc1366e32c47c6b HEAD 086182c8ef
+build rc 0
+probe rc 0 22:24:00
+== probe_00457e2f319d56.txt
+ 41 Super Petrel LS        ERR C.genSizeMapSet is not a function
+ 53 Ruckus Solo 103        ERR C.genSizeMapSet is not a function
+ 54 Ruckus Back-Country    ERR C.genSizeMapSet is not a function
+ 61 Electric trainer       ERR C.genSizeMapSet is not a function
+ 85 Archaeopteryx-alike    ERR C.genSizeMapSet is not a function
+ 97 LS4-alike              ERR C.genSizeMapSet is not a function
+ 18 mosquito               ERR C.genSizeMapSet is not a function
+108 Garage Touring Prototy ERR C.genSizeMapSet is not a function
+110 Pipistrel Starter      ERR C.genSizeMapSet is not a function
+111 Risen                  ERR C.genSizeMapSet is not a function
+  - superpetrel_V4_1.json  ERR C.genSizeMapSet is not a function
+== probe_086182c8ef2bba.txt
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.51 g vs ultimate 5.70 (UNDER, -20.8 %) | wing glass member tension WB-WB | first group wing0R:root at 4.51 g
+ 85 Archaeopteryx-alike    [carbon] | unsized | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.41 g
+ 85 Archaeopteryx-alike    [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.55 g
+ 97 LS4-alike              [glass] | unsized | first break 6.74 g vs ultimate 7.95 (UNDER, -15.2 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 6.79 g
+ 97 LS4-alike              [its map] | SIZED   | first break 6.65 g vs ultimate 7.95 (UNDER, -16.4 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.17 g
+ 18 mosquito               [carbon] | unsized | first break 4.27 g vs ultimate 5.70 (UNDER, -25.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.18 g
+111 Risen                  [carbon] | unsized | first break 5.98 g vs ultimate 5.70 (holds, +5.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.98 g
+111 Risen                  [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WB-WB | first group wing0R:root at 18.05 g
+  - superpetrel_V4_1.json  [carbon] | unsized | first break 5.41 g vs ultimate 5.70 (UNDER, -5.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.41 g
+== probe_7b8044a5ba.txt
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.56 g vs ultimate 5.70 (UNDER, -20.0 %) | wing glass member tension WB-WB | first group wing0R:root at 4.61 g
+ 85 Archaeopteryx-alike    [carbon] | unsized | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.41 g
+ 85 Archaeopteryx-alike    [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.55 g
+ 97 LS4-alike              [glass] | unsized | first break 6.74 g vs ultimate 7.95 (UNDER, -15.2 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.03 g
+ 97 LS4-alike              [its map] | SIZED   | first break 6.60 g vs ultimate 7.95 (UNDER, -16.9 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.17 g
+ 18 mosquito               [carbon] | unsized | first break 4.27 g vs ultimate 5.70 (UNDER, -25.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.18 g
+111 Risen                  [carbon] | unsized | first break 6.03 g vs ultimate 5.70 (holds, +5.8 %) | wing carbon member kink WF-WF | first group wing0R:root at 6.03 g
+111 Risen                  [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WB-WB | first group wing0R:root at 19.66 g
+  - superpetrel_V4_1.json  [carbon] | unsized | first break 5.46 g vs ultimate 5.70 (UNDER, -4.2 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.51 g
+== probe_bcb69fcd179163.txt
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.56 g vs ultimate 5.70 (UNDER, -20.0 %) | wing glass member tension WB-WB | first group wing0R:root at 4.61 g
+ 85 Archaeopteryx-alike    [carbon] | unsized | first break 3.66 g vs ultimate 5.70 (UNDER, -35.8 %) | wing carbon member kink WF-WR | first group wing0L:strut at 5.75 g
+ 85 Archaeopteryx-alike    [its map] | SIZED   | first break 3.66 g vs ultimate 5.70 (UNDER, -35.8 %) | wing carbon member kink WF-WR | first group wing0L:strut at 5.56 g
+ 97 LS4-alike              [glass] | unsized | first break 6.74 g vs ultimate 7.95 (UNDER, -15.2 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.03 g
+ 97 LS4-alike              [its map] | SIZED   | first break 6.60 g vs ultimate 7.95 (UNDER, -16.9 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.17 g
+ 18 mosquito               [carbon] | unsized | first break 4.27 g vs ultimate 5.70 (UNDER, -25.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.18 g
+111 Risen                  [carbon] | unsized | first break 6.03 g vs ultimate 5.70 (holds, +5.8 %) | wing carbon member kink WF-WF | first group wing0R:root at 6.03 g
+111 Risen                  [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WB-WB | first group wing0R:root at 19.66 g
+  - superpetrel_V4_1.json  [carbon] | unsized | first break 5.46 g vs ultimate 5.70 (UNDER, -4.2 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.51 g

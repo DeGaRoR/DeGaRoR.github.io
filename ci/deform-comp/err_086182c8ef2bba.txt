@@ -1,0 +1,9 @@
+ 41 Super Petrel LS        106 s
+ 53 Ruckus Solo 103        30 s
+ 54 Ruckus Back-Country    21 s
+ 61 Electric trainer       59 s
+ 85 Archaeopteryx-alike    179 s
+ 97 LS4-alike              143 s
+ 18 mosquito               45 s
+111 Risen                  82 s
+  - superpetrel_V4_1.json  98 s

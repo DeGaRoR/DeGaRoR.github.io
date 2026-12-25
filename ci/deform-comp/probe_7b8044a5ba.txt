@@ -1,0 +1,12 @@
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.56 g vs ultimate 5.70 (UNDER, -20.0 %) | wing glass member tension WB-WB | first group wing0R:root at 4.61 g
+ 85 Archaeopteryx-alike    [carbon] | unsized | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.41 g
+ 85 Archaeopteryx-alike    [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0R:strut at 6.55 g
+ 97 LS4-alike              [glass] | unsized | first break 6.74 g vs ultimate 7.95 (UNDER, -15.2 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.03 g
+ 97 LS4-alike              [its map] | SIZED   | first break 6.60 g vs ultimate 7.95 (UNDER, -16.9 %) | wing glass fitting tension WF-S2TR | first group wing0R:root at 7.17 g
+ 18 mosquito               [carbon] | unsized | first break 4.27 g vs ultimate 5.70 (UNDER, -25.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.18 g
+111 Risen                  [carbon] | unsized | first break 6.03 g vs ultimate 5.70 (holds, +5.8 %) | wing carbon member kink WF-WF | first group wing0R:root at 6.03 g
+111 Risen                  [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WB-WB | first group wing0R:root at 19.66 g
+  - superpetrel_V4_1.json  [carbon] | unsized | first break 5.46 g vs ultimate 5.70 (UNDER, -4.2 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.51 g
