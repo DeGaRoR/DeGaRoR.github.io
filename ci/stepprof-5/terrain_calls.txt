@@ -1,0 +1,2 @@
+{"label":"C172","taxiSteps":2925,"substeps":135,"terrainH_5435_perStep":15073.4,"perSubstep":111.65,"gradeApply_perStep":44553.7,"gradeApply_perSubstep":330.03,"gearNodes":0}
+{"label":"CUB","taxiSteps":3861,"substeps":75,"terrainH_5435_perStep":7358.1,"perSubstep":98.11,"gradeApply_perStep":21706.7,"gradeApply_perSubstep":289.42,"gearNodes":0}
