@@ -1,5 +1,5 @@
-reds-fullb3-7t: line 2/7 done 17:29:38
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 7; not run yet: COOKWAIT, WORLDRAIL, CAGEFIT, SWAY, REFBLOCK, CARDDRAG, SCENERY, ROADLOD, WINGSPLIT, SURF, WIRES, UILAYER, FLIGHTREC, ANIMALS, PARKED, COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, CARDFUTURE, ENGHEADS, HBPHONE, TREEWALK, RECDIVERGE
+reds-fullb3-7t: line 3/7 done 17:29:48
+so far: 14 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 7; not run yet: PARKED, COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, CARDFUTURE, ENGHEADS, HBPHONE, TREEWALK, RECDIVERGE
 
 job: reds-fullb3-7t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -9,6 +9,20 @@ start: 2026-12-25T17:29:27Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+COOKWAIT         PASS       (line 3) GATE COOKWAIT: PASS
+WORLDRAIL        PASS       (line 3) GATE WORLDRAIL: PASS
+CAGEFIT          PASS       (line 3) GATE CAGEFIT: PASS
+SWAY             PASS       (line 3) GATE SWAY: PASS
+REFBLOCK         PASS       (line 3) GATE REFBLOCK: PASS
+CARDDRAG         PASS       (line 3) GATE CARDDRAG: PASS
+SCENERY          PASS       (line 3) GATE SCENERY: PASS
+ROADLOD          PASS       (line 3) GATE ROADLOD: PASS
+WINGSPLIT        PASS       (line 3) GATE WINGSPLIT: PASS
+SURF             PASS       (line 3) GATE SURF: PASS
+WIRES            PASS       (line 3) GATE WIRES: PASS
+UILAYER          PASS       (line 3) GATE UILAYER: PASS
+FLIGHTREC        PASS       (line 3) GATE FLIGHTREC: PASS
+ANIMALS          PASS       (line 3) GATE ANIMALS: PASS
 
 -- every FAIL row, word for word
 (none)
