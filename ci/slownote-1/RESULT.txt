@@ -1,1 +1,2 @@
-RUNNING slownote-1 since 2026-12-25T20:10:38Z UTC: core tier, node tools/run_gates.js --no-build --jobs=2 after node tools/build.js, on eae558d403cc65f91ec4e49e00fa8919f12a8bfc (gates.out) then on the base 00457e2f319d5690143eb84f28a4b85997a1b7a4 (base.out); then --only=GFX --verbose on each for the SLOW-NOTE row
+RUNNING slownote-1 (restarted 2026-12-25T20:23:53Z UTC). The first try, a plain core run at --jobs=2, was stopped after 11 min: a gate's Chromium (6 GB) was killed for lack of memory beside FLYTANK (6 GB).
+Now: the core tier WITHOUT the 20 core gates that reach a browser launcher (static scan; list in RESULT.txt), as GATES_CORE=1 node tools/run_gates.js --no-build --jobs=2 --only=<461 ids>; any gate killed for memory is run again alone at --jobs=1.
