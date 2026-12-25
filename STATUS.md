@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T02:21:16Z (UTC)
+- updated: 2026-12-25T02:29:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb2-1b (* A0 REDS, with A0's go (24 Dec ~22:1xZ; PRIORITY: the brutus-2 table before every other cloud job tonight); ref 3d854a84c)
-- last progress: 2026-12-25T02:21:16Z reds-fullb2-1b: batch 11 starts
+- running: reds-fullb2-1b (* A0 REDS, priority; line 11 of 14)
+- last progress: 2026-12-25T02:29:37Z reds-fullph-1b (A0 REDS) queued right after reds-fullb2-1b, before the gliders pair
 
 ## Queue (in order)
 PRIORITY (A0's go, 22:1xZ): reds-fullb2-1b (* A0 REDS; 3d854a84c, the 14 lines of fullb2/reds-fullb2-1b.txt, ~2.5 h; out claude/ci-results-reds-fullb2-1b) starts as soon as dsk-b-fix finishes batch 14 (it is PAUSED there, then resumes from batch 15). Alone in this container. A0: 'your other jobs wait till morning', so the deform jobs resume at 06:00Z unless A0 says otherwise.
-NEXT after reds-fullb2-1b (and its lone reruns): gliders-phA3 (88761dc5a) then gliders-phB3 (4d0145d13), * Game, A0's second priority; 6 node gates each, alone. Then the deform jobs at 06:00Z.
+NEXT, one at a time: reds-fullb2-1b's lone reruns (if any) -> reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the same 14 lines; out claude/ci-results-reds-fullph-1b) and its lone reruns -> gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
