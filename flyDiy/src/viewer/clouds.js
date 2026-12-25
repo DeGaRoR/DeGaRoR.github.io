@@ -1446,7 +1446,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // the old way; and a way out - not linked after WARM_MAX ms (?cloudwarmmax=, default 8000), or compileAsync throws or is missing:
   // the next draw links it the old way, never a garage without clouds for good)
   const WARM_MAX = (() => { try { const v = +new URLSearchParams(location.search).get('cloudwarmmax'); return v > 0 ? v : 8000; } catch (e) { return 8000; } })();
-  const perfNow0 = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const perfNow0 = () => (typeof performance !== 'undefined' ? performance.now() : 0);   // (never the wall clock: GATE CLOUD's rule)
   let marchReady = true, marchAsync = null, warmStarted = false, warmT0 = 0;
   function warmAsync(r) {
     if (warmStarted) return marchAsync;
