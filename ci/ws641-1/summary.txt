@@ -1,1 +1,1 @@
-RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
+RUNNING ws641-1: on f3cb8c5f7 (as amended); started 13:25, then stopped at 13:35 (8 min into its page runs) for * Planes' planes-pc6cg-2 (PHYSICS priority; the page runs take ~11 GB, nothing can go beside them); restarts from scratch after it, about 14:00
