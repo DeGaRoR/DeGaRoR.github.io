@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-25T15:00:59Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.17 2.03 1.98
+- State: ALIVE. Updated: 2026-12-25T15:50:25Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.25 1.77 1.83
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
@@ -20,6 +20,7 @@
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
 - RECLAIM 01:24Z (MY MISTAKE): I ended my turn at ~01:14Z with lanes running, and the container was reclaimed ~10 min later (uptime 0, every process gone, files kept). Lost: deform-settle-a's master side at 4/14 (the card side was complete and is saved). Restarted 01:27Z: laneT3m (the master side only, a re-run in the same worktree), then laneLD (pl-labdrag-g2), then lanePL2. From now on I stay in the turn and poll while anything runs.
+- reds-fullt4-1 TOUR (the must-green) ENDED 15:45Z: GATE TOUR FAIL (3), shard 1 of 4 (shards 0, 2, 3 PASS). Its 3 FAIL rows: "FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 911))"; "FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)"; "FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)". Pushed with line 03.
 - RUNNING HERE (14:50Z, 25 Dec): reds-fullt4-1 (* A0 REDS, A0's order: the trial-4 lists before every other job), TOUR first (line 03); then reds-fullt4-2. RUNNING line pushed 14:50Z; logs + summary.txt after every line.
 - DISK FULL at ~11:37Z: the dl worktree's checkout failed ("No space left on device"). Nothing pushed was harmed. I removed my own 11 finished worktrees (fullbr, fullb2, fullph, regroup3b, dk, fig1, cube2, pace2, labdrag-master, monomain-card, tipfloat-card; every result in them was already pushed): 43 GB free. Snowcore's INSTANT run was cut each time a dmgwall job went first (logs kept as hINSTANT.cut*.txt); it resumes from INSTANT.
 - QUEUE ORDER NOW (14:52Z, 25 Dec), here, one lane: (1) reds-fullt4-1 (running) then (2) reds-fullt4-2 -> claude/ci-results-reds-fullt4-1 / -2 (SKIPPED-BROWSER: list 1 IMPSHARE, PRECISE, JOINPARITY, GARAGEBUGS-PAGE, NOCONES, COOKWAIT, UILAYER, FLIGHTREC, FLIGHTSCRIPT; list 2 FLOATDUP, CLOUD, TUTORLOCK, ASSETBUDGET, HBPHONE, SOFTGPU); (3) [boxlive-2's remainder DROPPED 15:05Z at water's word: it runs elsewhere; boxlive-2 is done as it stands]; (4) dmgwall-row-g1 (Planes); (5) progrow3 (PROGRAMS SKIPPED-BROWSER); (6) wallride-u1 (Planes); (7) ws311-1 (SPLAT, CLOUD, PROGRAMS SKIPPED-BROWSER); (8) snow-detail-1 part 3's heavy gates. joinfix-1 CANCELLED by * Garage (run on the box), never started.
