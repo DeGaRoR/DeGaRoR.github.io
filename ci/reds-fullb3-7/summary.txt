@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (3 of 14 lines done) - PASS 11 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+RUNNING - IN PROGRESS (3 of 14 lines done) - PASS 12 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: FLOATDUP, HBPHONE.
 
@@ -15,6 +15,7 @@ DERIVED list:27    FAIL   | GATE DERIVED: FAIL
 DERIVED list:57    PASS
 DERIVED list:103   PASS
 DERIVED list:106   PASS
+DERIVED list:111   PASS
 DERIVED (its planes) RUNNING
 FREIGHT            not run yet
 CESSNAVREF         not run yet
