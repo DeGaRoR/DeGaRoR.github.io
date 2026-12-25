@@ -111,6 +111,9 @@ const TOL = { rel: 0.01, abs: 2 };
 // frozen - updateMatrixWorld 16 538 -> 10 270, updateMatrix 5 114 -> 4 277 on the cub's stand) and the roll-out click's links
 // (perf-lead-28: the prop library's cube variants prelinked, 7 -> 3). A new held row goes back in namedRed the same way.
 const ALLOW = [
+  // WS-206 (Plateau 30; LAKE-UNDER fcb51b4308, on by default; A0 25 Dec, named by the harness's owner trace): bound to 4 -> 7, never open-ended. To be narrowed to what is named once master's +2 is traced
+  { key: 'stand/cb.onBeforeRender', build: '*', rise: 3, why: 'LAKE-UNDER lakes:under callback, +1 per frame, named by trace; +2 already on master 88761dc5ad within the slack, owners not yet named', g: 'WS-206' },
+  { key: 'taxi/cb.onBeforeRender', build: '*', rise: 3, why: 'LAKE-UNDER lakes:under callback, +1 per frame, named by trace; +2 already on master 88761dc5ad within the slack, owners not yet named', g: 'WS-206' },
   // G4180 (GRASS-CARDS, the user 16 Nov: "all mown grass needs to be addressed through grass cards"; variant B on by default, page
   // NfFjULHhqZg4itbvcgQBAS): the lawn ring's cells ask the ground's height at their squares - measured lawn ON vs OFF on one tree
   // (claude/grass-cards on L40e + grass-edge, 17 Nov 06:30): the stand +8 (Cub) / +10 (Cessna) grHeight, the only counter the lawn
