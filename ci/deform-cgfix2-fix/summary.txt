@@ -1,1 +1,1 @@
-RUNNING deform-cgfix2-fix: queued at 12:30 UTC; starts when planes-stolkeel-c2 (running since 12:26) ends, about 12:50
+CANCELLED deform-cgfix2-fix: * Deform cancelled it at 12:47 UTC before it started (superseded by deform-v6); nothing was run
