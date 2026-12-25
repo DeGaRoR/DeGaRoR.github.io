@@ -1,4 +1,4 @@
-RUNNING card-esc
+RUNNING card-esc: batch 1 of 1 since 2026-12-25T19:16:55Z
 CARDESC (not run yet)
 BENCH (not run yet)
 WINGSMITH (not run yet)
