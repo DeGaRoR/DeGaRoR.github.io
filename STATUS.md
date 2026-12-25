@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T13:50:54Z
+2026-12-25T13:51:01Z
 RUNNING: ws629-2 (World) since 13:29Z
 QUEUE PLACES: 1 WORKER-4: ws629-2 RUNNING since 13:29Z (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry) / 2 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after overrun-2) / 3 WORKER-4 then: cardtrip-t1b (* Game, WS-464, A0: de44a39f23, the card trip trace 30-90 min, PART every 15 min; chained after engmix-1) / 4 WORKER-4 then: wallride-s1 (* Planes fleet fixes, A0: d9c28f5b24, DMGWALL ride vs noride 24x2 members, 3 node at a time, 1-2 h; chained after cardtrip-t1b) / 5 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 6 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 7 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
