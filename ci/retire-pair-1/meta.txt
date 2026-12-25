@@ -1,3 +1,2 @@
-QUEUED retire-pair-1 on WORKER-4 since 06:43Z 25 Dec (not running yet)
-WORKER-4 is running ws632-1 (* World, A0's WS-632 batch 2, alone in its own container), started 06:23Z, expected end ~07:45Z. retire-pair-1 starts on WORKER-4 itself (no helper) the moment it ends; this line then reads RUNNING.
-Stack checked: retire-b 23bfe07716 on brutus-1 88761dc5ad; retire-a 580ae4425f on retire-b; a0-claudemd-1 8dce163953 on retire-a (CLAUDE.md only, +12 -18). Every named gate exists on each side.
+RUNNING retire-pair-1
+WORKER-4 own container, nproc 4, alone; start 2026-12-25T07:32:47Z (queued from ~06:45Z behind ws632-1: meta_queued.txt)
