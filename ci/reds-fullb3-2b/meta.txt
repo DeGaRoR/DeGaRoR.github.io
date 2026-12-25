@@ -11,3 +11,4 @@ G2: 2026-12-25T18:12:27Z -> 2026-12-25T18:12:27Z exit 0: cd flyDiy && node -e "c
 G3: 2026-12-25T18:12:35Z -> 2026-12-25T18:13:55Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC,HANDBOOK,TANKTAIL   # registered since 22 Dec
 G4: 2026-12-25T18:14:03Z -> 2026-12-25T18:23:05Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGERES,TREEHIT,CTXRESTORE
 G5: 2026-12-25T18:23:14Z -> 2026-12-25T18:29:29Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+G6: 2026-12-25T18:29:37Z -> 2026-12-25T19:01:54Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
