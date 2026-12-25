@@ -1,5 +1,5 @@
 reds-fullb3-5b (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3s/fullb3-5b.txt @ 6fb5c4125 (claude/reds-full-jobs; list 5's lines 9-14, the re-split). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 8 of 8; updated 2026-12-25T19:15Z)
+STATUS: DONE
 SKIPPED-BROWSER: none.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -66,3 +66,5 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE WS087: PASS
 
 counts so far: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 26 = PASS 22 / FAIL 4 (TERRAINMATCH, TOW, PROGRAMS, CITYCOOK) / NO VERDICT 0 / SKIPPED-BROWSER 0
+REDS FULL B3 5b DONE - by gate: PASS 22 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 29 / FAIL 4 / NO VERDICT 0
