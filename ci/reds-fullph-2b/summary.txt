@@ -94,4 +94,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
 counts so far: PASS 52 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
 by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 52 = PASS 45 / FAIL 7 (DMGSKIN, SKIS, JOINPARITY, MISSIONFEAS, BOOTLIFT, INSTANT, DMGWALL) / NO VERDICT 0 / SKIPPED-BROWSER 3
 note: DMGSKIN (line 4): its FAIL row is a TypeError thrown in the gate's own child for the cub (_dmg_skin_check.js:280, 'Cannot read properties of null (reading 'removed')'); no OOM kill at that time (dmesg) - the gate printed its own GATE line, so FAIL stands.
+
+INSTANT (line 8): its one differing row (the gate marks it DIFFER, not FAIL; word for word): cub seatH previews 4/4 (deformed 0) objects 686/686 DIFFER 2 (noise 3) release: whole (the crew moved in the drag) (13.1 s) ; the 2 objects that differ are Mesh edLamp_beacon @634 and @635 (position sums short -300.29693/-1205.5103 vs long -300.30427/-1205.53972, and -289.19425/-1156.64002 vs -289.20145/-1156.66876).
 REDS FULL PH 2b DONE - by gate: PASS 45 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 3; by GATE line (shards apart): PASS 52 / FAIL 7 / NO VERDICT 0
