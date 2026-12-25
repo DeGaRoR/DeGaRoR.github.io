@@ -300,22 +300,26 @@ const clipWords = c => (c.n ? c.n + ' points inside a tyre (the worst ' + (c.wor
       for (let i = 0; i < 60; i++) { DM.towPre(); ts.step(1 / 60); DM.towPost(1 / 60); DM.towDraw(); }
       const w1 = DM.towWords(), inScene = !!scene.getObjectByName('trailer'), hitch = !!scene.getObjectByName('car:hitch');
       DM.towStop(); did.push('trailer'); did.push(w0 && w1 && inScene && hitch && !scene.getObjectByName('trailer') ? 'drawn' : 'NOT DRAWN');
+      // (WS-541 zones, the user 23 Dec: 'the parking areas will give the location their names'): once the record carries zones,
+      // a car's places are its car_park zones alone, 'park:<zone id>' (drive_mode.js carDest) - the four car places of 13 Nov
+      // and the town hall are their zones now (zones-1 575622b42, Brutus-3; the old 'car:*' ids are no destination any more)
+      const PV = 'park:zc_z_village', PH = 'park:zc_mk_harbormaster', PT = 'park:zc_mk_hall';
       // (13 Nov) THE SANDBOX'S START CHOOSER's car half: the car's places (no runway end), what the village's roads reach, and
       // a GIVEN car (useCar: the roadster's measured sheet, its own mesh) entered in place of the stock pickup
-      const PL = DM.placeList(W), ids = PL.map(p => p.id), R = DM.reachFrom(W, 'car:village');
+      const PL = DM.placeList(W), ids = PL.map(p => p.id), R = DM.reachFrom(W, PV);
       const own = new THREE.Group(); own.name = 'garage:car';
-      await DM.enter({ THREE, scene, world: W, at: [PL.find(p => p.id === 'car:village').x, 0, PL.find(p => p.id === 'car:village').z], to: 'mk_hall',
+      await DM.enter({ THREE, scene, world: W, at: [PL.find(p => p.id === PV).x, 0, PL.find(p => p.id === PV).z], to: PT,
         sheet: require(path.join(ROOT, 'src/cars/car_roadster.json')), mesh: own, name: 'the roadster' });
       for (let i = 0; i < 30; i++) DM.frame(1);
-      const given = !!scene.getObjectByName('garage:car') && DM.name === 'the roadster' && DM.from === 'car:village' && DM.to === 'mk_hall';
+      const given = !!scene.getObjectByName('garage:car') && DM.name === 'the roadster' && DM.from === PV && DM.to === PT;
       DM.leave();
       // ...and a LOOP (the chooser's "out and back"): Cedar Harbour's harbour front out to the town hall (0.5 km by road) and
       //  back to the harbour front (the village > the cannery is 13.6 km by road: a 45-minute loop, too long for a row)
-      const hb = PL.find(p => p.id === 'car:harbour');
-      await DM.enter({ THREE, scene, world: W, at: [hb.x, 0, hb.z], to: 'mk_hall', loop: true });
-      let lp = 0, out = false; while (lp < 60 * 900) { DM.frame(60); lp += 60; const ph = DM.words().phase; if (DM.to === 'car:harbour') out = true; if (out && ph === 'ARRIVED') break; }
-      const loopOk = out && DM.words().phase === 'ARRIVED' && DM.to === 'car:harbour' && !DM.loop; DM.leave();
-      chooser = { n: PL.length, car: ['car:harbour', 'car:village', 'car:tramway', 'car:cannery'].every(i => ids.includes(i)), rwy: ids.some(i => /^rwy:/.test(i)), town: R.has('mk_hall'), given, loop: loopOk, loopMin: +(lp / 3600).toFixed(1) };
+      const hb = PL.find(p => p.id === PH);
+      await DM.enter({ THREE, scene, world: W, at: [hb.x, 0, hb.z], to: PT, loop: true });
+      let lp = 0, out = false; while (lp < 60 * 900) { DM.frame(60); lp += 60; const ph = DM.words().phase; if (DM.to === PH) out = true; if (out && ph === 'ARRIVED') break; }
+      const loopOk = out && DM.words().phase === 'ARRIVED' && DM.to === PH && !DM.loop; DM.leave();
+      chooser = { n: PL.length, car: [PH, PV, 'park:zc_tw_s_valley', 'park:zc_s7'].every(i => ids.includes(i)) && !ids.some(i => /^car:/.test(i)), rwy: ids.some(i => /^rwy:/.test(i)), town: R.has(PT), given, loop: loopOk, loopMin: +(lp / 3600).toFixed(1) };
       did.push(chooser.car && !chooser.rwy && chooser.town && given && loopOk ? 'chooser' : 'CHOOSER ' + JSON.stringify(chooser));
     })().then(finish, e => { errs.push(e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); finish(); });
   } catch (e) { errs.push(e && e.message); finish(); }
