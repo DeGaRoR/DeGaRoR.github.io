@@ -13,5 +13,5 @@ JOB reds-dmgint-1 (* A0 REDS) on WORKER-5, between lines line 4 and the next of 
     FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (32 / 32 live)
     FAIL  each of the 9 groups broken alone: no strip on two pieces, no break-up (eng:mount 0/0, wing0R:root 0/0, wing0R:strut 0/0, wing0L:root 0/0, wing0L:strut 0/0, stab:attach 0/0, fin:attach 0/1, floatL:strut 0/0, floatR:strut 0/0 dropped / the old rule's)
     FAIL  every group broken: no strip on two pieces; the parts off keep their own strips (27 / 27 live)
-2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (Brutus-3, trial-4's first parent): not run yet
+2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (Brutus-3, trial-4's first parent): HEAD 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2; build exit 0; GATE DMGINTEGRITY: PASS 
 62f3d143a52b2a117ef73012fef209ad8addbca8 (trial-4): not run yet
