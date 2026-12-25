@@ -11,3 +11,8 @@ rr start 2026-12-25T13:35:53Z HEAD cc98cd4a20f4142d3c0afaee3be854e2f5fa470f (wan
 rr build rc=0 HEAD after build cc98cd4a20f4142d3c0afaee3be854e2f5fa470f 2026-12-25T13:35:57Z
 rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T13:35:57Z
 rr: rr_instantrel.log rc=137 end 2026-12-25T13:48:08Z OOM kills during 1
+rr: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,DERIVED,UISMOKE,COMMITHYGIENE > rr_core.log  start 2026-12-25T13:48:10Z
+rr: rr_core.log CUT by WORKER-7 at 2026-12-25T13:54:19Z (memory: rr_instantrel had been OOM-killed beside the w26 jobs; the INSTANT run would have hit the limit again) - kept as rr_core_cut.log; P2 and P3 are rerun alone
+rr: rerun alone (split-and-retry once after the OOM kill); HEAD cc98cd4a20f4142d3c0afaee3be854e2f5fa470f, the same built tree
+rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T14:08:04Z [alone]
+rr: rr_instantrel.log rc=0 end 2026-12-25T14:34:30Z OOM kills during 0
