@@ -1,0 +1,9 @@
+RUNNING gliders-phB3
+COCKPITCTL (not run yet)
+PLANELISTS (not run yet)
+UNIFY (not run yet)
+BENCHTORN (not run yet)
+REALBAND (not run yet)
+REALREFS (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 6 of 6
