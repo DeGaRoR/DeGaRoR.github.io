@@ -25,12 +25,15 @@ const C = require('./flight_core.js'), LB = require('./_load_build.js');
 const ROOT = path.join(__dirname, '..');
 const PLANES = [['cub', 'builds/cub_2026-09-20_corrected.json'], ['c172', 'builds/cessna172r_2026-11-08.json'],
                 ['jodel', 'builds/jodel_2026-09-20_corrected.json'], ['dc3', 'builds/candidates/dc3_2026-10.json']];
-const W0 = C.makeWorld();
+// THE GAME'S WORLD (_tour_lib tourWorld: the island's premises, its obstacles and trunks) - C.makeWorld() is the bare test field
+const IN = require('./island_node.js'), TR = require('./_tour_lib.js');
+const mkW = () => TR.tourWorld(C, IN, fs).W;
+const W0 = mkW();
 const strips = W0.aerodromes.filter(a => a && a.kind !== 'meadow' && !(a.surface && a.surface.cls === 'water') && !a.hydro && a.len > 0);
 const home = W0.aerodromes.find(a => a.id === 'HOME');
 const defs = PLANES.map(([k, f]) => { try { const spec = LB.loadBuild(path.join(ROOT, f)).spec; return [k, C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))))]; } catch (e) { return [k, null, e.message]; } });
 for (const wk of ['calm', 'w0', 'w1']) {
-  const W = C.makeWorld();
+  const W = mkW();
   for (const a of strips) {
     const u = [Math.cos(a.hdg), Math.sin(a.hdg)], ws = 5.14;
     const wv = wk === 'calm' ? [0, 0] : wk === 'w0' ? [u[0] * ws, u[1] * ws] : [-u[0] * ws, -u[1] * ws];
@@ -42,7 +45,11 @@ for (const wk of ['calm', 'w0', 'w1']) {
         const sim = C.makeSim(def, W); sim.reset(0);
         C.placeAtAerodrome(sim, a);
         const ap = C.makePilot(sim, def, W);
-        ap.setRoute(a, a.id === 'HOME' ? (W.aerodromes.find(x => x.id === 'w3') || home) : home);
+        const b = a.id === 'HOME' ? (W.aerodromes.find(x => x.id === 'w3') || home) : home;
+        // (the flight's first departure, _tour_lib flyLeg's way: off the stand, the site's way out; the way is planned on the pilot's
+        //  first steps - planDeparture - so it is stepped until ap.takeoffDir is set, 20 s at most, the engine's own taxi)
+        ap.setRoute(a, b); if (typeof ap.departFrom === 'function') ap.departFrom(a, b, C.siteOf ? C.siteOf(a.id) : null);
+        for (let i = 0; i < 1200 && !ap.takeoffDir; i++) { ap.update(1 / 60); sim.step(1 / 60); }
         const t = ap.takeoffDir;
         row.hdg = t ? Math.round(((Math.atan2(t[1], t[0]) * 180 / Math.PI) + 360) % 360) : null;
         row.why = ap.dirWhy || null;
