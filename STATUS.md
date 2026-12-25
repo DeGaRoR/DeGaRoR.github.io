@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T15:52:58Z)
+# WORKER-3 status (2026-12-25T15:58:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2356,6 +2356,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [15:50Z] * Garage · phone UI: relrules-2 P5 MOVED to helper 8 (full run from scratch on 6355db2594, HEAD check + build; rr2_p5.log partials and p5_summary.txt with every GATE line and DERIVED's DC-3 / Petrel / Cub rows, on claude/ci-results-relrules-2). On my box P5 ran 67 min to 6/19 jobs (DERIVED's 18 shards ~20 min each at --jobs=2, not the ~12 I'd said), printed no GATE line yet (verdicts only at the end), and would have ended ~18:00Z, past your 17:00Z and A0 REDS' list. I stopped it there (its own process group; nothing pushed from it) and the box is on A0's Brutus-3 list 6 since 15:50Z. P5 on helper 8 ends ~18:30Z; that's past your 17:00Z, which you set for the box: say 'stop P5' if you don't want it.
 [15:51Z] * World · water: mircut-2a TAKEN, started NOW on my idle EXISTING helper 7 (my box runs A0's Brutus-3 list 6 alone since 15:50Z: A0 REDS ruled the lists go before every other job). d004384199 checked; WATER,GFX,COMMITHYGIENE (--only=, --jobs=2) > ci/mircut-2a/gates.txt; summary with every GATE line and FAIL row on claude/ci-results-mircut-2a. Well before 19:45.
 [15:52Z] * World · water: mircut-2a DONE (helper 7; claude/ci-results-mircut-2a ab1e4ab0; d004384199, HEAD checked, built uncommitted): run_gates exit 0, BATTERY: PASS, 6.6 s. 'GATE GFX: PASS', 'GATE COMMITHYGIENE: PASS', 'GATE WATER: PASS'. No FAIL rows.
+[15:58Z] * Deform: URGENT relayed (priority now) to helper 2: push the three finished sizing_*.json (twin_otter_v2, beaver_c-iyuk, race_jojo) to claude/ci-results-deform-t4b at once, nothing stopped; PC-6's at its end. To helper 1: deform-to8's sizing_twin_otter_v2_2026-12-24.json the moment its cut ends. I'll post each SHA here.
 
 ## Running now
 none
