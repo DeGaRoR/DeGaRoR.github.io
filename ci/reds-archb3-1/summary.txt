@@ -1,1 +1,48 @@
-RUNNING REDS ARCHB3 (started 19:17:44): claude/reds-full-jobs 83d2b7f82, bash archb3/arch_bisect.sh /workspace/DeGaRoR.github.io <out> (read first: 12 refs, worktrees in /tmp/archb3, build + _arch_check.js --only=caravan / archaeopteryx each, 3 at a time); a push about every 4 min as the arch_*.txt land
+== 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
+build 0
+caravan rc 1
+     ok     Caravan-alike: no NaN in flight
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+archaeopteryx rc 1
+     ok     Archaeopteryx-alike: no NaN in flight
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     ok     Archaeopteryx-alike: full stop inside 900 s
+== b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD b6e680b924652c02ba51e8eb3eebc2f98ab0c19d
+build 0
+caravan rc 1
+     ok     Caravan-alike: no NaN in flight
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+archaeopteryx rc 1
+     ok     Archaeopteryx-alike: no NaN in flight
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     ok     Archaeopteryx-alike: full stop inside 900 s
+== 59eff5d4a3 HEAD 59eff5d4a354aa4f84e2021caef6589f7dbb1137
+build 0
+caravan rc 1
+     ok     Caravan-alike: no NaN in flight
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+archaeopteryx rc 1
+     ok     Archaeopteryx-alike: no NaN in flight
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     ok     Archaeopteryx-alike: full stop inside 900 s
+8508ba202d WORKTREE FAIL
+88fda5ec42 WORKTREE FAIL
+b9438a3844 WORKTREE FAIL
+61886294b2 WORKTREE FAIL
+400129cded WORKTREE FAIL
+6365c00b11 WORKTREE FAIL
+184b46a49a WORKTREE FAIL
+8f487b1a8e WORKTREE FAIL
+4ca2120cbf4b71b94dc0e3b45f92245196ed9684 WORKTREE FAIL
+REDS ARCHB3 DONE
+
+reds-archb3-1 (A0 REDS): claude/reds-full-jobs 83d2b7f82, archb3/arch_bisect.sh as written, the repo clone /workspace/DeGaRoR.github.io, out = ci/reds-archb3-1/ (summary.txt, arch_<ref>.txt, arch_<ref>_<key>.log in full, build_<ref>.log). Builds never committed; the 12 worktrees in /tmp/archb3 removed after.
+HEADCHECK git rev-parse HEAD = 83d2b7f8268801a844d25ad54268524368081c71 = the job's ref 83d2b7f8268801a844d25ad54268524368081c71
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T19:17:44Z)
+LINE 1/1 start 19:17:47: bash archb3/arch_bisect.sh /workspace/DeGaRoR.github.io /workspace/wt-job-reds-archb3-1/ci/reds-archb3-1
+HEAD checked (the jobs commit + only my own ci/ commits)
+arch_bisect.sh exit 0 | memory kills 0
+the /tmp/archb3 worktrees removed

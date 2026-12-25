@@ -1,0 +1,10 @@
+== b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD b6e680b924652c02ba51e8eb3eebc2f98ab0c19d
+build 0
+caravan rc 1
+     ok     Caravan-alike: no NaN in flight
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+archaeopteryx rc 1
+     ok     Archaeopteryx-alike: no NaN in flight
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     ok     Archaeopteryx-alike: full stop inside 900 s
