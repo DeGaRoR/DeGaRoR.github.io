@@ -1,4 +1,4 @@
-RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at WORKER-6: 3 of 5 refs done
+RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at WORKER-6: 4 of 5 refs done
 
 == ref 1 of 5: b9438a38449c3167ee4fe3ccd3031996d4a2720a (HEAD after checkout; asked b9438a38449c3167ee4fe3ccd3031996d4a2720a)
    build exit 0; --pins exit 0; its output, whole:
@@ -13,6 +13,12 @@ RUNNING reds-angledpins-1 since 2026-12-25T19:12:24Z at WORKER-6: 3 of 5 refs do
      ['c172r-retract', '49f771d56d66', '6c9ace20333a'],
 
 == ref 3 of 5: cee9148a322d33eb6c9886e945ec11a6d7584150 (HEAD after checkout; asked cee9148a322d33eb6c9886e945ec11a6d7584150)
+   build exit 0; --pins exit 0; its output, whole:
+     ['cub', '1092943d9a09', '83930e1c2fc0'],
+     ['c172r', '7a87678e72ea', '2f48ef863f1c'],
+     ['c172r-retract', '49f771d56d66', '6c9ace20333a'],
+
+== ref 4 of 5: e445286453fcb5d3cd34ee089a8ef2c701618eb0 (HEAD after checkout; asked e445286453fcb5d3cd34ee089a8ef2c701618eb0)
    build exit 0; --pins exit 0; its output, whole:
      ['cub', '1092943d9a09', '83930e1c2fc0'],
      ['c172r', '7a87678e72ea', '2f48ef863f1c'],
