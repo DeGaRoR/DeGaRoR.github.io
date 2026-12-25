@@ -1,1 +1,1 @@
-RUNNING deform-camel (WORKER-3 box, started 12:24Z; W6 had only QUEUED it)
+RUNNING since 2026-12-25T12:29:03Z - deform-camel at [CLOUD] WORKER-9, own container; ref claude/scratch-deform-camel 36311b376ea9b752b96cd889a21940aaf052ad1e; cmd: bash ci_tools/deform-camel/run.sh (read first: build, size_cards --cut/--into/--index/--check, _size_core_check; node only). Built in the worktree, never committed.
