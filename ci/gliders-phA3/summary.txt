@@ -1,4 +1,4 @@
-RUNNING gliders-phA3
+RUNNING gliders-phA3: batch 1 of 1 since 2026-12-25T07:32:52Z
 COCKPITCTL (not run yet)
 PLANELISTS (not run yet)
 UNIFY (not run yet)
