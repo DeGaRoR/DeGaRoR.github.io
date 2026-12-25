@@ -1,6 +1,6 @@
-RUNNING
+HELD - SAVING MODE (* A0 REDS, until 26 Dec 19:00 local)
 REDS FULL4B-3 (job reds-full4b-3) on c7f0187a2332d50d4abb3b749067c5e837ca3852 (claude/physics-trial-4b, sources only), built here for testing only; list fullt4b/reds-full4b-3.txt
-One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
+Line 3 (SIMWORKER-EDGES, DMGDRIVE, RWYTREES, ALTIPORT, GLIDE, RADIALDIV) was STOPPED by WORKER-5 at 21:58:26Z after 37 min on its first shard (0 of 16 jobs done), because A0 REDS' saving-mode word holds this job. Its partial log is L03_STOPPED_saving_mode_not_a_result.log. Line 3 reruns from its start when the hold lifts; lines 4-6 follow.
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
