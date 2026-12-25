@@ -3236,7 +3236,9 @@ function makePilot(sim, def, world, opts) {
         // NO CUSHION. Its power pitches the nose DOWN: the Chinook (a pusher over the wing) held off to 0.83 m/s of sink at 2.5
         // m, the assist came in (0.09 -> 0.39), the nose fell +2 -> -2.3 deg and it touched at 1.68 m/s. highThrust: the hold-off
         // is the elevator's alone
-        const cap = highThrust ? 0 : cap0;
+        // (GLIDER-SLIP, gliders-sl6: the Archaeopteryx's flare at w23 asked 0.13 of a throttle whose motor it stopped on the downwind:
+        //  a glider's landing - glideKind 'glider', its engine off by the circuit's choice - has no power to cushion with)
+        const cap = highThrust || glideKind === 'glider' ? 0 : cap0;
         const tight = ap.shortFld && flLeft < stopDistShort(V) + 40, sinkNow = -vcg[1];
         pAsst = clamp(pAsst + (sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
