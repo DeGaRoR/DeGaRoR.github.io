@@ -1,15 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:53:29Z (UTC)
+- updated: 2026-12-25T12:59:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-a + brutus2-short-2 + w26-d HERE
-- last progress: 12:53Z w26-d started
-- queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z
-brutus2-short-2 (* Livery; PM 2bb84bb97 + SF 103a6283f): RUNNING HERE beside w26-a since 12:52Z
-hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after brutus2-short-2
-w26-d (* Planes · seaplanes; 63fc01461; light): RUNNING HERE beside w26-a since 12:53Z
+- running job: w26-a + w26-d2 HERE
+- last progress: 12:59Z brutus2-short-2 DONE
+- queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z (runs done 12:54Z, gates now)
+w26-d2 (* Planes · seaplanes; d402d5a19; light): RUNNING HERE beside w26-a since 13:00Z
+hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): next
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -112,6 +111,8 @@ w26-d (* Planes · seaplanes; 63fc01461; light): RUNNING HERE beside w26-a since
 - brutus2-short (* Livery; PM 8fe98d82e, SF bf59108a3, base 00457e2f3; HERE 11:53Z-12:30Z): PM FRAMECOST FAIL(2) NEW, PM PROGRAMS NV (throws: location is not defined) NEW, SF SKINMAT FAIL NEW, SF PROGRAMS FAIL(1) known; out claude/ci-results-brutus2-short
 - deform-scarprobe-2 (* Deform; fdba5af35; HERE 12:28Z-12:30Z; try 1 at 12:27Z failed on my runner's wrong script path, its FAILED commit sits below the DONE one): DONE; the stray point -116.83,-0.58 INSIDE THE SWEEP: false, nearest torn grass over 3 m; out claude/ci-results-deform-scarprobe-2
 - deform-cgfix2-base (* Deform; cea925408; HERE 12:30Z-12:38Z): DONE; FLIGHTQ FAIL (2), REALBAND FAIL, 6 PASS; corners rc 0; out claude/ci-results-deform-cgfix2-base
+- brutus2-short-2 (* Livery; PM 2bb84bb97, SF 103a6283f; HERE 12:53Z-12:58Z): PM PROGRAMS FAIL(1) row 3 = master's, FRAMECOST FAIL(2) uniforms bytes (for A0); SF SKINMAT PASS, PROGRAMS row 3 = master's; out claude/ci-results-brutus2-short-2
+- w26-d (* Planes · seaplanes; 63fc01461; HERE 12:53Z): DONE-W26D printed, walls.js threw (the peer's LAKE_BED bug); out claude/ci-results-w26-d
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
