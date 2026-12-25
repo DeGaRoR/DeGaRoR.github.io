@@ -1,0 +1,1 @@
+RUNNING reds-arm2 (WORKER-10, 19:25:20Z): starts in a few minutes, the moment reds-full4b-1's TOUR shards 0-1 end (a clean shard boundary; nothing is lost: their output is kept, shards 2-3 run after arm2).
