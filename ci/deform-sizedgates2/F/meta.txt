@@ -1,0 +1,6 @@
+deform-sizedgates2, F side, share batches 26-32 (split: baron-1 04-19, WORKER-9 20-25, this helper 26-32), run by WORKER-9's helper (roster-cards).
+F SHA f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2, fresh worktree, HEAD checked; built in my tree only (build 299e9c5c100a), never committed.
+Runner: untracked copy tools/run_gates_long.js made the same way as plan/side.sh ('job.gate.timeout || 1800_000' -> '10800_000'), deleted after.
+Each batch: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=<JOBS> --verbose --only=<LIST>, from flyDiy/; any gate with no GATE line or killed -> re-run alone at jobs=1 into bNN_rerun_ID.log.
+Browser check of the 67 gates (gate file + the tools it spawns): only TUTORLOCK touches a browser file (tutorial_cubs.js, whose chromium path runs only with --page; TUTORLOCK runs --selftest and only require()s its lists) -> node, run.
+Started 2026-12-25T10:37:14Z; nproc 4, node v22.24.0.
