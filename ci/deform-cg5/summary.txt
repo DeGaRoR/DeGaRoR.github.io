@@ -1,0 +1,1 @@
+RUNNING deform-cg5 (started 11:44:29): 36311b376 (claude/scratch-deform-camel), bash ci_tools/deform-cg5/run.sh (read first: build, _size_cg_probe.js, cg5.js)
