@@ -1,1 +1,14 @@
-RUNNING posetol-2 since 2026-12-25T10:39:49Z UTC at 2e9b03dae6c76d79d9324b186b16b270d6948630: node flyDiy/tools/run_gates.js --only=POSETOL,FLEX,FRAMECOST,POSEHIDDEN,POSEBACK,DMGSKIN,DMGINST,SNAPSHOTS,FLIGHTREC,ROUNDTRIP,COMMITHYGIENE --jobs=1 > gates.out 2>&1; then the base 00457e2f319d5690143eb84f28a4b85997a1b7a4 for any red but POSETOL
+posetol-2: branch 2e9b03dae6c76d79d9324b186b16b270d6948630 rc 0; base not run (no red but POSETOL, and POSETOL passed); start 2026-12-25T10:39:49Z end 2026-12-25T11:55:13Z; run_gates built locally each side, not committed; alone on the box
+GATE           | branch 2e9b03dae       | base 00457e2f3
+POSETOL        | PASS                   | -
+FLEX           | PASS                   | -
+FRAMECOST      | PASS                   | -
+POSEHIDDEN     | PASS                   | -
+POSEBACK       | PASS                   | -
+DMGSKIN        | PASS                   | -
+DMGINST        | PASS                   | -
+SNAPSHOTS      | PASS                   | -
+FLIGHTREC      | PASS                   | -
+ROUNDTRIP      | PASS                   | -
+COMMITHYGIENE  | PASS                   | -
+rc: branch 0, base -

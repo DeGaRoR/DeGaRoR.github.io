@@ -1,0 +1,6 @@
+ref: claude/perf-posetol-3
+sha: 2e9b03dae6c76d79d9324b186b16b270d6948630 (base 00457e2f319d5690143eb84f28a4b85997a1b7a4)
+cmd: node flyDiy/tools/run_gates.js --only=POSETOL,FLEX,FRAMECOST,POSEHIDDEN,POSEBACK,DMGSKIN,DMGINST,SNAPSHOTS,FLIGHTREC,ROUNDTRIP,COMMITHYGIENE --jobs=1 > gates.out 2>&1 (base: --only=<the reds but POSETOL> > base.out)
+start: 2026-12-25T10:39:49Z
+end: 2026-12-25T11:55:13Z
+node: v22.24.0
