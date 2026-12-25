@@ -1,5 +1,5 @@
 reds-c172leg (WORKER-8, from * A0 REDS on A0's word): c172leg/ @ 7df75a3f6 (claude/reds-full-jobs), run.sh on ref ff5a4dd65 (+ a0-physics-1 4df4d06d4); trees built under /tmp/c172leg, testing only, never committed.
-STATUS: RUNNING (updated 11:27Z)
+STATUS: RUNNING (updated 12:04Z)
 W8 note: the out dir was given as an ABSOLUTE path (/workspace/c172out/ci/reds-c172leg) - run.sh cd's into each tree before writing $O/<arm>.log, build_<n>.log and LEG_OUT, so the relative 'ci/reds-c172leg' would not resolve; the files are the same, pushed as ci/reds-c172leg/.
 
 rc.txt:
@@ -25,10 +25,24 @@ rc.txt:
      damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.9,"propAt":null}  landing {"run":0,"sink":-2.11,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":147}
   batch done: plain nonoseleg nokeel
   batch: cardmap a0phys
+  run a0phys rc 0
+  run cardmap rc 0
+  == cardmap: == LEG w3 > tw_ski: ok false, t 589.267, faults [{"k":"off-strip","note":"the landing roll left tw_ski's box","t":588.8}]
+     damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.8,"propAt":null}  landing {"run":0,"sink":-2.34,"V":22.5,"offCentre":0.9,"pastAim":122,"k":1,"three":false,"onStrip":true,"tdIn":182,"stopLeft":151}
+  == a0phys: == LEG w3 > tw_ski: ok true, t 587.967, faults []
+     damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":3.4,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+  batch done: cardmap a0phys
+  C172LEG DONE
 
 each log's '== LEG ... > tw_ski' and 'damage' lines:
   [a0phys]
+    == LEG w3 > tw_ski: ok true, t 587.967, faults []
+       damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":3.4,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+    LEG a0phys DONE
   [cardmap]
+    == LEG w3 > tw_ski: ok false, t 589.267, faults [{"k":"off-strip","note":"the landing roll left tw_ski's box","t":588.8}]
+       damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.8,"propAt":null}  landing {"run":0,"sink":-2.34,"V":22.5,"offCentre":0.9,"pastAim":122,"k":1,"three":false,"onStrip":true,"tdIn":182,"stopLeft":151}
+    LEG cardmap DONE
   [nokeel]
     == LEG w3 > tw_ski: ok true, t 588.75, faults []
        damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.9,"propAt":null}  landing {"run":0,"sink":-2.11,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":147}

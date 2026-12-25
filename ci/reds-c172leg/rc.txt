@@ -20,3 +20,11 @@ run nokeel rc 0
    damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":6.9,"propAt":null}  landing {"run":0,"sink":-2.11,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":147}
 batch done: plain nonoseleg nokeel
 batch: cardmap a0phys
+run a0phys rc 0
+run cardmap rc 0
+== cardmap: == LEG w3 > tw_ski: ok false, t 589.267, faults [{"k":"off-strip","note":"the landing roll left tw_ski's box","t":588.8}]
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.8,"propAt":null}  landing {"run":0,"sink":-2.34,"V":22.5,"offCentre":0.9,"pastAim":122,"k":1,"three":false,"onStrip":true,"tdIn":182,"stopLeft":151}
+== a0phys: == LEG w3 > tw_ski: ok true, t 587.967, faults []
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":3.4,"propAt":null}  landing {"run":0,"sink":-2.08,"V":22.2,"offCentre":0.7,"pastAim":127,"k":1,"three":false,"onStrip":true,"tdIn":187,"stopLeft":146}
+batch done: cardmap a0phys
+C172LEG DONE
