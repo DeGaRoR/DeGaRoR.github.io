@@ -759,20 +759,26 @@
   // lever to each node: a blend of per-node rotations over a half-bay lever (linear-blend skinning) tore wherever two
   // neighbouring nodes' fits differed by a few degrees - more tears than the cells
   const _o = [0, 0, 0], _q = [0, 0, 0, 1];   // (_q: the vertex's own blended turn, for its normal - G1864)
-  function onNodes(R, v, NF, rest, live, x, y, z) {
+  // norm (WALLGUARD-2, wallAt's covering points only): the blend over the kept weights' OWN sum. They are stored float32, their
+  // sum 1 +- ~1e-7, and this blend reads ABSOLUTE world positions: each point moves by (sum - 1) x its distance from the world
+  // origin - tens of microns a hundred metres out, a different amount at each corner. A wall place's frame divides those by
+  // the triangle's height (DMGWALL's mirror: 0.21 mm on a 0.24 mm-high bay under a 4.5 mm offset, from the first frame on, in
+  // every member) where the GPU blends relative to the CG. Every other caller keeps the blend as it was, to the bit
+  function onNodes(R, v, NF, rest, live, x, y, z, norm) {
     const K = R.K, wi = R.wi, w2 = R.w2, Q = NF.q, o = v * K;
-    let lx = 0, ly = 0, lz = 0, rx = 0, ry = 0, rz = 0, qx = 0, qy = 0, qz = 0, qw = 0, d = -1, dw = -Infinity;
+    let lx = 0, ly = 0, lz = 0, rx = 0, ry = 0, rz = 0, qx = 0, qy = 0, qz = 0, qw = 0, d = -1, dw = -Infinity, sw = 0;
     for (let k = 0; k < K; k++) { const w = w2[o + k]; if (w !== 0 && w > dw) { dw = w; d = wi[o + k]; } }
     const dx0 = Q[d * 4], dy0 = Q[d * 4 + 1], dz0 = Q[d * 4 + 2], dw0 = Q[d * 4 + 3];
     // (G2040: a vertex the covering holds across a parting turns with its OWN piece's nodes - a wall place too, which takes its
     // covering point's weights after the event (wallSync), whatever its record. A vertex all on its piece is as before, to the bit)
     const own = R.pc && R.vp ? R.vp[v] : -1, PC = R.pc;
     for (let k = 0; k < K; k++) { const w = w2[o + k]; if (w === 0) continue; const i = wi[o + k], i3 = i * 3, i4 = i * 4;
-      lx += w * live[i3]; ly += w * live[i3 + 1]; lz += w * live[i3 + 2]; rx += w * rest[i3]; ry += w * rest[i3 + 1]; rz += w * rest[i3 + 2];
+      lx += w * live[i3]; ly += w * live[i3 + 1]; lz += w * live[i3 + 2]; rx += w * rest[i3]; ry += w * rest[i3 + 1]; rz += w * rest[i3 + 2]; sw += w;
       if (own >= 0 && PC[i] !== own) continue;
       const sg = (Q[i4] * dx0 + Q[i4 + 1] * dy0 + Q[i4 + 2] * dz0 + Q[i4 + 3] * dw0) < 0 ? -w : w;
       qx += sg * Q[i4]; qy += sg * Q[i4 + 1]; qz += sg * Q[i4 + 2]; qw += sg * Q[i4 + 3]; }
     const L = Math.hypot(qx, qy, qz, qw) || 1; qx /= L; qy /= L; qz /= L; qw /= L;
+    if (norm && sw > 0) { lx /= sw; ly /= sw; lz /= sw; rx /= sw; ry /= sw; rz /= sw; }
     _q[0] = qx; _q[1] = qy; _q[2] = qz; _q[3] = qw;
     // v' = v + 2 qw (q x v) + 2 q x (q x v)
     const vx = x - rx, vy = y - ry, vz = z - rz;
@@ -856,7 +862,7 @@
     const tri = R.wtri, o = v * 3; if (!tri || tri[o] < 0) return null;
     const C = R.wcov[R.won[v * 2]]; if (!C.active || !C.w2) return null;
     const B = C.g.pos, sg = C.sag;
-    for (let q = 0; q < 3; q++) { const u = tri[o + q], u3 = u * 3, p = onNodes(C, u, NF, rest, live, B[u3], B[u3 + 1], B[u3 + 2]), h = sg ? sg[u] : 0;
+    for (let q = 0; q < 3; q++) { const u = tri[o + q], u3 = u * 3, p = onNodes(C, u, NF, rest, live, B[u3], B[u3 + 1], B[u3 + 2], true), h = sg ? sg[u] : 0;
       _wp[q * 3] = p[0] + h * down[0]; _wp[q * 3 + 1] = p[1] + h * down[1]; _wp[q * 3 + 2] = p[2] + h * down[2]; }
     const ux = _wp[3] - _wp[0], uy = _wp[4] - _wp[1], uz = _wp[5] - _wp[2], wx = _wp[6] - _wp[0], wy = _wp[7] - _wp[1], wz = _wp[8] - _wp[2];
     let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
