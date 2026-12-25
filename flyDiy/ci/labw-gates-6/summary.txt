@@ -1,1 +1,64 @@
-RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
+RUNNING labw-gates-6: branch part 2 started 06:41 UTC (part 1 stopped for storespots-1: UISMOKE, LABEND, BOOT PASS kept)
+
+job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
+branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
+base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
+start: 2026-12-25T05:10:15Z
+branch build exit 0 (4 s)
+branch run 1 STOPPED by me at 05:50:51 (storespots-1, an urgent brutus-3 red, went first); its 3 verdicts (UISMOKE, LABEND, BOOT PASS) are kept in branch_part1_stopped.log; the other 6 gates + INSTANTREL run next
+job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
+branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
+base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
+start: 2026-12-25T06:41:30Z
+
+run: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOTLIFT,INSTANT,BOOT,UISMOKE,FLYPOSE,STAGES,LABEND,COMMITHYGIENE,CREWSEATS > <side>.log, then INSTANTREL alone > <side>_instantrel.log
+
+gate          | branch (lab-workers-6)  | base (lab-workers-2)
+BOOTLIFT      | NOT RUN                 | NOT RUN
+INSTANT       | NOT RUN                 | NOT RUN
+BOOT          | NOT RUN                 | NOT RUN
+UISMOKE       | NOT RUN                 | NOT RUN
+FLYPOSE       | NOT RUN                 | NOT RUN
+STAGES        | NOT RUN                 | NOT RUN
+LABEND        | NOT RUN                 | NOT RUN
+COMMITHYGIENE | NOT RUN                 | NOT RUN
+CREWSEATS     | NOT RUN                 | NOT RUN
+INSTANTREL    | NOT RUN                 | NOT RUN
+
+branch (05f77b3827): GATE lines and every FAIL row word for word:
+  BOOTLIFT: NOT RUN / not landed
+  INSTANT: NOT RUN / not landed
+  BOOT: NOT RUN / not landed
+  UISMOKE: NOT RUN / not landed
+  FLYPOSE: NOT RUN / not landed
+  STAGES: NOT RUN / not landed
+  LABEND: NOT RUN / not landed
+  COMMITHYGIENE: NOT RUN / not landed
+  CREWSEATS: NOT RUN / not landed
+  INSTANTREL: NOT RUN / not landed
+
+branch (05f77b3827): INSTANT and INSTANTREL DIFFER rows with their @N lines:
+  INSTANT:
+    (not run / not landed)
+  INSTANTREL:
+    (not run / not landed)
+
+base (cbb9f096ae, labw-gates-5's base side): GATE lines and every FAIL row word for word:
+  BOOTLIFT: NOT RUN / not landed
+  INSTANT: NOT RUN / not landed
+  BOOT: NOT RUN / not landed
+  UISMOKE: NOT RUN / not landed
+  FLYPOSE: NOT RUN / not landed
+  STAGES: NOT RUN / not landed
+  LABEND: NOT RUN / not landed
+  COMMITHYGIENE: NOT RUN / not landed
+  CREWSEATS: NOT RUN / not landed
+  INSTANTREL: NOT RUN / not landed
+
+base (cbb9f096ae, labw-gates-5's base side): INSTANT and INSTANTREL DIFFER rows with their @N lines:
+  INSTANT:
+    (not run / not landed)
+  INSTANTREL:
+    (not run / not landed)
+
+rows that differ between the sides (FAIL and DIFFER rows):

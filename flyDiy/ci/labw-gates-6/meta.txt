@@ -2,3 +2,9 @@ job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
 base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
 start: 2026-12-25T05:10:15Z
+branch build exit 0 (4 s)
+branch run 1 STOPPED by me at 05:50:51 (storespots-1, an urgent brutus-3 red, went first); its 3 verdicts (UISMOKE, LABEND, BOOT PASS) are kept in branch_part1_stopped.log; the other 6 gates + INSTANTREL run next
+job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
+branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
+base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
+start: 2026-12-25T06:41:30Z
