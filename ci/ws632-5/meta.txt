@@ -1,5 +1,5 @@
 JOB ws632-5; A 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01 HEAD 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01; B 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
-start 2026-12-25T13:42:40Z; RUNNING
+start 2026-12-25T13:42:40Z; end 2026-12-25T15:10:04Z
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine; never more than 2 page runs at once
 part 1: cd flyDiy && timeout 9000 node tools/perf/towngeo_ab.js --par 2 --sides A,B,NA --out ../ci/ws632-5/part1.json
 OOM: part 1 as sent (--par 2) had A and B killed for memory (a page run is ~7 GB RSS; two do not fit in 15 GB). A0 rule 3: one per run, retry once: --par 1 --sides A,B --out ../ci/ws632-5/part1_retry.json; part 2 here also --par 1
