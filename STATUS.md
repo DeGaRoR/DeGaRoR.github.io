@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:59:43Z (UTC)
+- updated: 2026-12-25T13:00:32Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: w26-a + w26-d2 HERE
-- last progress: 12:59Z brutus2-short-2 DONE
+- running job: w26-a + hideck-1b HERE
+- last progress: 13:00Z w26-d2 DONE
 - queue: w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z): RUNNING HERE since 12:39Z (runs done 12:54Z, gates now)
-w26-d2 (* Planes · seaplanes; d402d5a19; light): RUNNING HERE beside w26-a since 13:00Z
-hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): next
+hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): RUNNING HERE beside w26-a since 13:00Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -113,6 +112,7 @@ hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): next
 - deform-cgfix2-base (* Deform; cea925408; HERE 12:30Z-12:38Z): DONE; FLIGHTQ FAIL (2), REALBAND FAIL, 6 PASS; corners rc 0; out claude/ci-results-deform-cgfix2-base
 - brutus2-short-2 (* Livery; PM 2bb84bb97, SF 103a6283f; HERE 12:53Z-12:58Z): PM PROGRAMS FAIL(1) row 3 = master's, FRAMECOST FAIL(2) uniforms bytes (for A0); SF SKINMAT PASS, PROGRAMS row 3 = master's; out claude/ci-results-brutus2-short-2
 - w26-d (* Planes · seaplanes; 63fc01461; HERE 12:53Z): DONE-W26D printed, walls.js threw (the peer's LAKE_BED bug); out claude/ci-results-w26-d
+- w26-d2 (* Planes · seaplanes; d402d5a19; HERE 12:59Z): DONE-W26D, walls census; out claude/ci-results-w26-d2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
