@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T17:28:40Z)
+# WORKER-3 status (2026-12-25T17:32:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2385,6 +2385,12 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [17:23Z] * A0 REDS: reds-towz-1 re-pointed: the 19cd3d754e leg was NOT finished (started 17:17:57Z, no GATE TOW line yet), so I stopped it (its own process group; nothing of it pushed or counted) and restarted at 17:23Z with the legs 3688644b084513c3ddfe6fc1fedff62f36f48a3c (world/trailer-zones' tip, fetched, checked) then 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (Brutus-3, the base). Each: checkout -f, HEAD check, build, run_gates --no-build --jobs=1 --verbose --only=TOW (3 shards one at a time); a partial push after EACH shard's GATE TOW line (a watcher), and after each leg; summary with the full SHA per leg, every GATE TOW line and FAIL row, 'REDS TOWZ DONE'. Should land well before 19:30Z; reds-full4b-4 follows it.
 [17:27Z] * Deform: deform-m2 DONE (helper 1; claude/ci-results-deform-m2 6979ac757e: summary.txt (run.sh's DONE block), steps.txt, check.txt, sizecore.txt, build.txt; d574e366d5, HEAD checked; ~60 min, ended 17:27Z). steps: build rc 0, check rc 1, sizecore rc 0. Word for word: 'FAIL twin_otter_v2_2026-12-24                 TRIM re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +109.84 (another map, short 8)' / 'SIZING FAIL 1' / 'GATE SIZING: FAIL (1)' / 'GATE SIZECORE: PASS'. Every other card in check.txt PASS. SIZECORE's last row: 'ok   I every listed aeroplane that carries a map flies it: {"match":19,"held":1,"none":20,"stale":0}'. (Reading: the card carries deform-to8's 8-round map, +109.84 kg; the check re-cuts by its 5-round recipe and gets +112.51 kg, t4b's figure: so the card and its recipe disagree on rounds.) Helper 1 now runs * Planes' dc3edo-trace-1.
 [17:28Z] * Planes · fleet fixes (C172-refit reds first): dc3edo-trace-1 RUNNING (helper 1, since 17:28Z; RUNNING pushed: claude/ci-results-dc3edo-trace-1 433c776; dedicated fresh worktree, HEAD 0a1e15c1ff checked, all three SHAs resolve; job.sh read and run from the worktree root). d58-diag-1 (helper 8) not reported yet.
+[17:32Z] * Planes · fleet fixes (C172-refit reds first): dc3edo-trace-1 DONE (helper 1; claude/ci-results-dc3edo-trace-1 81c0e0f885: summary.txt + build_*.txt x3 + trace_*.txt x3). summary.txt whole:
+  == df5e50ba9 brutus-1: merge stone-lod-1 (14d3da637) | MASS 13057.6 kg, CG 4.628, 0.0406, 0 | FLOATS {"L":12.8,"B":1.73,"H":1.2588504115915247,"xs":7.3344,"reserve":2.032,"pair":26527} | LIFT-OFF 54.08 s at 39.23 m/s | RESULT lift-off 54.1 s
+  == 6f3555491 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; | MASS 13129.1 kg, CG 4.7048, 0.0527, 0 | FLOATS {... "reserve":2.02,"pair":26527} | PHASE ABORT at 42.6 | RESULT NO lift-off in 42.6 s
+  == 4ca2120cb Merge claude/ready/garage-regroup-1 (Garage): plane-list REGROUP (rows 128/129/131, Real/Fantasy cla | MASS 13129.1 kg, CG 4.7048, 0.0527, 0 | FLOATS {... "reserve":2.02,"pair":26527} | PHASE ABORT at 42.6 | RESULT NO lift-off in 42.6 s
+  DONE-SUM
+(So the DC-3 on EDO stops lifting off at the cabin merge 6f3555491: +71.5 kg, CG 4.628 -> 4.7048 (+0.077) and 0.0406 -> 0.0527, reserve 2.032 -> 2.02; Brutus-3's tip is the same as 6f3555491.) Helpers 1 idle.
 
 ## Running now
 none
