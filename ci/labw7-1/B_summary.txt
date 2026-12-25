@@ -18,12 +18,8 @@ DIFFER rows with their @N lines:
      @134 short: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":
      long:  Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@155: ,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""}||{aeroskin:1,lampCol:16761978,
 
-== B_instantrel.log
-GATE lines:
-(no GATE line: NO VERDICT)
-seed rows:
-(none)
-DIFFER rows with their @N lines:
-(none)
+== B_instantrel.log: still running or not started
+
+== B_core.log: still running or not started
 
 dmesg: no OOM lines (only the boot's mount lines are visible)
