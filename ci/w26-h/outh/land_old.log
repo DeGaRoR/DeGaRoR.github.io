@@ -1,0 +1,6 @@
+LAND old cubf   V 21.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.62} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old cubf   V 21.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.85} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old pa18f  V 23.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.71} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old pa18f  V 23.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.95} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old twinf  V 28.4 m/s sink 1.2 | touch {"t":0.15,"vy":-2.21} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old twinf  V 28.4 m/s sink 1.6 | touch {"t":0.13,"vy":-2.4} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()

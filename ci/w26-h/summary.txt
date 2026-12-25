@@ -1,1 +1,21 @@
-RUNNING w26-h: started 2026-12-25T13:47:38Z on WORKER-7 (own container, no helper); ref be4c0bfe60ec660c878116d87514f7759b0b54b8
+DONE w26-h (the stdout ends with DONE-W26H)
+ref be4c0bfe60ec660c878116d87514f7759b0b54b8; the stdout is out_w26h.log, tools/w26/outh/ is in outh/
+start 2026-12-25T13:47:41Z HEAD be4c0bfe60ec660c878116d87514f7759b0b54b8 (want be4c0bfe60ec660c878116d87514f7759b0b54b8) nproc 4 kills 0
+cmd rc=0 end 2026-12-25T13:53:52Z HEAD be4c0bfe60ec660c878116d87514f7759b0b54b8 kills 1
+job: w26-h (* Planes · seaplanes, for A0); from flyDiy/ of a fresh worktree at the ref: bash tools/w26/jobh.sh; built there, never committed; WORKER-7 alone, no helper
+
+START 13:47:41
+LAND old cubf   V 21.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.62} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old cubf   V 21.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.85} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old pa18f  V 23.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.71} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old pa18f  V 23.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.95} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old twinf  V 28.4 m/s sink 1.2 | touch {"t":0.15,"vy":-2.21} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND old twinf  V 28.4 m/s sink 1.6 | touch {"t":0.13,"vy":-2.4} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new cubf   V 21.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.6} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new cubf   V 21.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.83} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new pa18f  V 23.1 m/s sink 1.2 | touch {"t":0.18,"vy":-1.69} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new pa18f  V 23.1 m/s sink 1.6 | touch {"t":0.15,"vy":-1.94} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new twinf  V 28.4 m/s sink 1.2 | touch {"t":0.15,"vy":-2.2} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+LAND new twinf  V 28.4 m/s sink 1.6 | touch {"t":0.13,"vy":-2.39} | damage ON: breaks 0, yields 0 | probe: worst member -1 at 0 of its cap ()
+END 13:53:52
+DONE-W26H

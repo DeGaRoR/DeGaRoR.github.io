@@ -1,0 +1,3 @@
+start 2026-12-25T13:47:41Z HEAD be4c0bfe60ec660c878116d87514f7759b0b54b8 (want be4c0bfe60ec660c878116d87514f7759b0b54b8) nproc 4 kills 0
+cmd rc=0 end 2026-12-25T13:53:52Z HEAD be4c0bfe60ec660c878116d87514f7759b0b54b8 kills 1
+job: w26-h (* Planes · seaplanes, for A0); from flyDiy/ of a fresh worktree at the ref: bash tools/w26/jobh.sh; built there, never committed; WORKER-7 alone, no helper
