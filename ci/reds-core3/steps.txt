@@ -13,3 +13,5 @@ DMGSKIN start 11:54:01Z
 DMGSKIN exit 1 11:57:22Z
 DMGINST start 11:57:24Z
 DMGINST exit 1 12:02:46Z
+DMGSKIN: the child THREW (TypeError at _dmg_skin_check.js:280) = NO VERDICT -> re-run alone 12:04:39Z
+DMGSKIN re-run exit 1 12:08:12Z
