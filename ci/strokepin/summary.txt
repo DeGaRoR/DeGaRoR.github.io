@@ -1,4 +1,4 @@
-strokepin (WORKER-8, from * Livery, for tonight's Brutus-3): claude/livery-strokepin-wip; each commit checked out -f + clean -fd, built with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 (never committed); RUNNING
+strokepin (WORKER-8, from * Livery, for tonight's Brutus-3): claude/livery-strokepin-wip; each commit checked out -f + clean -fd, built with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 (never committed); DONE
 
 == 5baba50d5 (HEAD 5baba50d507dac3941443475cd7cbede157e1ff6)
   GATE LIVERYSTROKE: PASS
