@@ -11,3 +11,4 @@ B build exit 0 2026-12-25T07:41:43Z
 B gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REFBLOCK,BLUEPRINT,REF,MEDIA,BUILT,COMMITHYGIENE,DESIGN,NAMES,GFX,DRAFTING,CANDIDATES,PLANELISTS -> exit 0 start 2026-12-25T07:41:43Z end 2026-12-25T07:46:20Z
 B uismoke: node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=UISMOKE -> exit 0 start 2026-12-25T07:46:24Z end 2026-12-25T07:49:05Z
 B boot: node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=BOOT -> exit 0 start 2026-12-25T07:49:07Z end 2026-12-25T07:49:07Z
+B tracked changes (the build, never committed): 6
