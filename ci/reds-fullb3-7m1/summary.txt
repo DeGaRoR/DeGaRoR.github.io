@@ -1,8 +1,8 @@
 RUNNING reds-fullb3-7m1: batch 3 of 4 since 2026-12-25T17:35:09Z
-FREIGHT (not run yet)
-CESSNAVREF (not run yet)
-INSTANTREL (not run yet)
-MONOWHEEL (not run yet)
+FREIGHT PASS
+CESSNAVREF PASS [2 shards: PASS,PASS]
+INSTANTREL PASS [3 shards: PASS,PASS,PASS]
+MONOWHEEL PASS
 PHONETRIP (not run yet)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5
+totals: PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 5
