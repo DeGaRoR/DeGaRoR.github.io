@@ -18,6 +18,11 @@
 //   --diff=... --md   the diff as a markdown table, one row per build that moved on ANY column (mass over 0.5 kg, margin
 //     over --sm, the stall over 0.2 m/s, the climb over 0.1 m/s, the glide over 0.3, either load factor over 0.05 g,
 //     the sizing's kg over 0.05), before -> after in every cell
+//   --list[=<lists>] (A0 25 Dec: the table's fleet is the PLANE LIST, not the folders - an archived plane or a test copy is no
+//     player's): the files of builds/lists/plane_lists.json's rows on those lists (default the player's four: reproduction,
+//     original, story, wip), each tree its own list; every scanned row carries its list. In --md a plane the new tree flies
+//     with no sizing map reads 'not strengthened yet' (a stale map: 'not strengthened yet (map out of date)'), and the footer
+//     names every such plane, moved or not
 // A base tree: a clean worktree at the base commit (`git worktree add <dir> <commit>`), built (node tools/build.js), and
 // this file copied in if it is not there yet.
 'use strict';
@@ -58,12 +63,16 @@ if (opt('diff')) {
     // (a note is the card's own change: it stands only when the card moved between the trees - tab3: PHYSICS vs finkeel-2 printed
     //  the gliders' design notes on cards finkeel never touched)
     const what = k => { const cd = cardDiff(k); return NOTES[k] && !/^card unchanged/.test(cd) ? NOTES[k] : (cd || NOTES[k] || ''); };
+    // (A0 25 Dec: a plane the new tree flies without a map reads 'not strengthened yet'; a stale map flies unsized too)
+    const unsz = o => !!o && (o.sizing === 'none' || o.sizing === 'STALE' || o.sizing === '-');
+    const szCell = (x, y) => unsz(y) ? 'not strengthened yet' + (y.sizing === 'STALE' ? ' (map out of date)' : '') + (unsz(x) || typeof x.sizeKg !== 'number' ? '' : ' (was ' + f2(x.sizeKg, 2) + ')') : ba(x, y, 'sizeKg', 2);
     console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | fin keel m2 / yaw stiffness | what changed |');
     console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [k, why, x, y] of rows) console.log('| ' + k.replace(/^builds\//, '') + ' | ' + why + ' | ' + ba(x, y, 'mass', 1) + ' | ' + ba(x, y, 'sm', 1) +
       ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'roc', 2) + ' | ' + ba(x, y, 'Vmax', 1) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
-      ' | ' + ba(x, y, 'sizeKg', 2) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(what(k)).replace(/\|/g, '/') + ' |');
+      ' | ' + szCell(x, y) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(what(k)).replace(/\|/g, '/') + ' |');
     console.log('\n' + rows.length + ' of ' + Object.keys(b).length + ' builds moved');
+    { const U = Object.keys(b).filter(k => unsz(b[k])).sort(); if (U.length) console.log('Not strengthened yet (' + U.length + ' of ' + Object.keys(b).length + ', flown as drawn): ' + U.map(k => k.replace(/^builds\//, '') + (b[k].sizing === 'STALE' ? ' (map out of date)' : '')).join(', ') + '.'); }
     // (FIN-KEEL: the release either flies keel tabs or it does not - said in one line, whichever)
     { const kN = o => Object.values(o).filter(r => r && r.keelS > 0).length, kA = kN(a), kB = kN(b);
       console.log(kA || kB ? 'Fin keel (WS-448): ' + kA + ' builds fly a keel tab before, ' + kB + ' after.' : 'Fin keel (WS-448): not in this release - no build flies a keel tab, before or after.'); }
@@ -79,6 +88,14 @@ const C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_l
 const ls = d => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.json')).map(f => d + '/' + f) : [];
 let files = [...new Set([...Object.values(LB.VALIDATED || {}).map(v => v.build).filter(Boolean), ...ls('builds'), ...ls('builds/candidates'),
   ...(args.includes('--full') || args.includes('--full-nocert') ? ls('builds/player') : [])])];   // (--full: the player cards too - the fleet cut sizes them)
+const LISTARG = args.find(x => x === '--list' || x.startsWith('--list='));
+const LISTOF = {};
+if (LISTARG) {   // (the plane list's files, this tree's own list)
+  const want = (LISTARG.includes('=') ? LISTARG.split('=')[1] : 'reproduction,original,story,wip').split(',');
+  const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8'));
+  for (const r of (PL.planes || [])) if (r && r.file && want.includes(r.list) && !(r.file in LISTOF)) LISTOF[r.file] = r.list;
+  files = Object.keys(LISTOF);
+}
 if (opt('only')) files = files.filter(f => f.includes(opt('only')));
 const out = {}, t0 = Date.now(), FULL = args.includes('--full') || args.includes('--full-nocert'), CERT = args.includes('--full');
 for (const f of files) {
@@ -95,6 +112,8 @@ for (const f of files) {
       const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? (Z.kg.total != null ? +Z.kg.total : Object.entries(Z.kg).reduce((p, [k, q]) => p + (k === 'total' ? 0 : +q || 0), 0)) : 0;   /* (gliders-sz1: the parts AND the total were summed - 3.43 kg for the Archaeopteryx's 1.72) */ o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
     }
     const o = out[f];
+    if (LISTOF[f]) o.list = LISTOF[f];
+    if (FULL && !o.sizing) o.sizing = 'none';
     console.log(f.padEnd(56) + ' ' + f2(o.mass, 1).padStart(7) + ' kg  SM ' + f2(o.sm, 1).padStart(6) + '  cg ' + f2(o.cgX, 3) + ' np ' + f2(o.npX, 3) +
                 '  vTaper ' + f2(o.vTaper) + ' hTaper ' + f2(o.hTaper) + ' postGap ' + f2(o.postGap) +
                 (FULL ? '  Vs ' + f2(o.Vs, 1) + ' climb ' + f2(o.climb) + ' roc ' + f2(o.roc) + ' Vmax ' + f2(o.Vmax, 1) + ' L/D ' + f2(o.LD, 1) + ' cert ' + f2(o.lim) + ' / ' + f2(o.ult) + (o.sizing ? ' sizing ' + o.sizing + ' ' + f2(o.sizeKg) + ' kg' : '') : ''));

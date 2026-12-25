@@ -13,6 +13,7 @@
 #   notes.json        optional, { "builds/<card>.json": "what changed, in plain words" } - the lanes' own lines (the
 #                     sizing's, the Archaeopteryx's design changes); a build without a note lists its changed settings
 #
+# The fleet is each tree's PLANE LIST, the player's four lists (fleet_scan --list, A0 25 Dec), not its folders.
 # Writes <outDir>/table.md (the table), base.json / new.json (the scans) and base.log / new.log. The newest
 # fleet_scan.js (this tree's) is copied into both trees, so the base needs no tool of its own. Removes the two
 # worktrees at the end (the scans and the table stay).
@@ -30,7 +31,7 @@ for side in base new; do
   git -C "$REPO" worktree add -q --detach "$OUT/$side" "$sha" || exit 2
   cp "$HERE/fleet_scan.js" "$OUT/$side/flyDiy/tools/fleet_scan.js"
   ( cd "$OUT/$side/flyDiy" && node tools/build.js > "$OUT/$side.build.log" 2>&1 \
-    && node --max-old-space-size=4096 tools/fleet_scan.js --full --json="$OUT/$side.json" > "$OUT/$side.log" 2>&1 )
+    && node --max-old-space-size=4096 tools/fleet_scan.js --full --list --json="$OUT/$side.json" > "$OUT/$side.log" 2>&1 )
   echo "$side scanned: $(tail -1 "$OUT/$side.log")"
 done
 NARG=; [ -n "$NOTES" ] && NARG="--notes=$NOTES"
