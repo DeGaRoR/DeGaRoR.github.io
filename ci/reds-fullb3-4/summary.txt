@@ -1,5 +1,5 @@
 reds-fullb3-4 (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3/reds-fullb3-4.txt @ 288cb6fbd (claude/reds-full-jobs). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 13 of 14; updated 2026-12-25T16:35Z)
+STATUS: RUNNING (lines done: 14 of 14; updated 2026-12-25T16:36Z)
 SKIPPED-BROWSER: DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -15,7 +15,7 @@ line 10: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
 line 11: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
 line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
 line 13: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
-line 14: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZONES   # registered since brutus-2
+line 14: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZONES   # registered since brutus-2
 
 Per gate (its own GATE line; FAIL rows word for word under it):
   GATE UISMOKE: PASS
@@ -76,9 +76,11 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE DESIGNCHECK: FAIL
       FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
   GATE TANKMOUNT: PASS
+  GATE HEATNET: PASS
+  GATE ZONES: PASS
   DMGCERTCOST: SKIPPED-BROWSER
   PRECISE: SKIPPED-BROWSER
   GARAGEBUGS-PAGE: SKIPPED-BROWSER
   BETA: SKIPPED-BROWSER
 
-counts so far: PASS 44 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 46 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
