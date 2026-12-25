@@ -1,1 +1,1 @@
-RUNNING posetol-1 since 2026-12-25T10:12:56Z UTC at 81eeda298be31d8257add58150338dc601b1ae82: cd flyDiy && node tools/run_gates.js --only=POSETOL --jobs=1 > ../posetol.out 2>&1
+posetol-1 at 81eeda298be31d8257add58150338dc601b1ae82: POSETOL 2 FAIL (taxi and hard landing, mesh 30 "eye" over the 0.0036 bound), rc 1, 770.6 s; 8 GB was available (no out-of-memory; the check process reached 9.5 GB resident, box peak 10.3 GB of 15 GB used, no other job)
