@@ -1,4 +1,4 @@
-PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 10/14 done)
+PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 11/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -62,3 +62,13 @@ FLOATSCLASSIC-WATER PENDING (not run yet)
 PILOTMATRIX PENDING (not run yet)
 
 == DERIVED (5 of 46, an aeroplane a process)
+    GATE DERIVED: PASS
+  ## DERIVED list:8 -> ## exit 0
+    GATE DERIVED: PASS
+  ## DERIVED list:7 -> ## exit 0
+    GATE DERIVED: PASS
+  ## DERIVED list:56 -> ## exit 0
+    GATE DERIVED: PASS
+  ## DERIVED list:109 -> ## exit 0
+    GATE DERIVED: PASS
+  ## DERIVED list:13 -> ## exit 0
