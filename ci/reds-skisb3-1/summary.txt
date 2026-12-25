@@ -1,4 +1,4 @@
-RUNNING reds-skisb3-1 (WORKER-3 box, own worktree, one lane): GATE SKIS per ref, --jobs=1 (6 refs: A0 REDS dropped the tip 4ca2120cbf)
+REDS SKISB3 DONE reds-skisb3-1 (WORKER-3 box, own worktree, one lane): GATE SKIS per ref, --jobs=1 (6 refs: A0 REDS dropped the tip 4ca2120cbf)
 
 == 1 00457e2f319d5690143eb84f28a4b85997a1b7a4  [build 0, exit 0 152 s]
   GATE SKIS: PASS
