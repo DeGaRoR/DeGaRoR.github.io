@@ -1,1 +1,29 @@
-flyload2-gates RUNNING since 2026-12-25T00:06:02Z UTC (branch eeacc90550af162b8716b7b01c2465df4005f9d7: --only=FLYHAND,FLYHAND-DESKTOP,FLYPOSE,FLYTANK,ROUNDTRIP,COMMITHYGIENE --jobs=1 --verbose; then the base 24993ba7973f7732b4886a4f337aa7c3deaac82e for any red gate)
+flyload2-gates: branch HEAD eeacc90550af162b8716b7b01c2465df4005f9d7 (expected eeacc90550af162b8716b7b01c2465df4005f9d7: match), exit 1; base HEAD - (expected 24993ba7973f7732b4886a4f337aa7c3deaac82e), exit -; local builds, never committed; alone on the box; start 2026-12-25T00:06:02Z end 2026-12-25T01:15:47Z
+branch cmd: node flyDiy/tools/build.js && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLYHAND,FLYHAND-DESKTOP,FLYPOSE,FLYTANK,ROUNDTRIP,COMMITHYGIENE
+red on the branch: FLYHAND; run on the base: none; not gate ids at the base (new on the branch), so no base side: FLYHAND
+
+GATE             | branch eeacc9055           | base 24993ba79
+FLYHAND          | (no GATE line)             | (not run on the base)
+FLYHAND-DESKTOP  | PASS                       | (not run on the base)
+FLYPOSE          | PASS                       | (not run on the base)
+FLYTANK          | PASS                       | (not run on the base)
+ROUNDTRIP        | PASS                       | (not run on the base)
+COMMITHYGIENE    | PASS                       | (not run on the base)
+
+==================== FLYHAND ====================
+-- branch FAIL rows, word for word:
+FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103})
+FAIL KBB: its flag off on the same page - the hit after the wait, as before (keyFirst false, early undefined, hit 0, census,censusNC)
+-- base FAIL rows, word for word:
+
+== branch time table ==
+──────── summary ────────
+FLYHAND   FAIL  1800.3 s
+FLYHAND-DESKTOP PASS   246.6 s
+ROUNDTRIP PASS  1303.8 s
+FLYTANK   PASS   702.7 s
+FLYPOSE   PASS    94.9 s
+COMMITHYGIENE PASS    12.3 s
+total           4160.6 s
+
+BATTERY: FAIL — never deliver red.

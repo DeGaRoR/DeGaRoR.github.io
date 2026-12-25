@@ -1,0 +1,6 @@
+ref: flyload2-gates
+sha: eeacc90550af162b8716b7b01c2465df4005f9d7 (base 24993ba7973f7732b4886a4f337aa7c3deaac82e)
+cmd: see summary.txt
+start: 2026-12-25T00:06:02Z
+end: 2026-12-25T01:15:47Z
+node: v22.24.0
