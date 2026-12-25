@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T10:59:53Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T11:42:01Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 10:59Z engconfig-heads-2 DONE
+- running job: gliders-sz3 HERE
+- last progress: 11:42Z gliders-sz3 started
 - queue: 
 
 ## With helpers / alongside
