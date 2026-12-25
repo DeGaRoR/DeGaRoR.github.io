@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T15:51:00Z (UTC)
+- updated: 2026-12-25T16:11:11Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY: REDS lane: fullb3-7 (line 03, DERIVED 14 planes) -> reds-b3x2 between 03 and 04 -> rest of fullb3-7 -> fullb3-8 -> fullt4-9. Nothing beside it. Paused until after: deform F batch 25 and the deform/gliders merges. Helpers: roster-cards free; baron-1 on deform F 04-19; heads-1 on gliders (3 stop notes sent); garageids-2 idle; nine63-d never woke.
@@ -56,11 +56,12 @@
 
 ## Queue (in order)
 - reds-b3x5 (from * A0 REDS; short, between two lines) QUEUED right after reds-b3x2, in the same gap (fullb3-7 lines 03/04), own tree d99873f0c9 -> claude/ci-results-reds-b3x5. BETA (step 4) = SKIPPED-BROWSER (plane_shot.js boots the real garage in Chrome): needs a PC session or the box.
-- reds-fullt4-9 (from * A0 REDS) after reds-fullb3-8, same lane, own tree at 62f3d143a (claude/physics-trial-4), list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9. Its SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS, PILOTPAGE. Its SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96). WETFX-PAGE runs: its page is node (_page_node.js).
+- reds-fullt4-9 (from * A0 REDS) after reds-fullb3-8, same lane, own tree at 62f3d143a (claude/physics-trial-4), list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9. Its SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS, PILOTPAGE. Its SKIPPED-TIMING: MUDDEPOSIT (row 'grid under 600 ms', _muddeposit_check.js:96). WETFX-PAGE runs: its page is node (_page_node.js). SKIPPED-VOID (4b), by A0's order (A0 REDS's second, full list; physics-trial-4 only): UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES. Those are the nine of its 75 ids that list 9 holds.
 - reds-b3x2 (from * A0 REDS; short, between two lines) QUEUED: runs between lines 03 and 04 of reds-fullb3-7, in its own tree (cecfdc487cb), automatically when line 03 (DERIVED, 14 planes, one process each, ~18 min a plane, 4 of 14 done at 15:31Z: ETA ~18:30Z) ends. It is not run inside the line: the README says between two lines, never beside one. A0: if you want it sooner, say so in a message; then fullb3-7 resumes at line 04 -> claude/ci-results-reds-b3x2
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- (baron-1, 16:04Z) CORRECTION to deform-sizedgates2 M: JOINPARITY prints 'GATE JOINPARITY: 2 FAIL', so M has 41 FAIL lines, not 40, and JOINPARITY FAIL (2) belongs in M's list. F share 04-19 is pushed to claude/ci-results-deform-sizedgates2-f. On F: SIZING (b06) NO VERDICT on both runs; STRIPWORKER (b12, OOM) and STRIPINC (b13) both PASS alone; JOINPARITY (b18) FAIL (5).
 - deform-v6b (from * Deform) CANCELLED 13:32Z by * Deform on A0's word (W9 needed for Brutus-3's count). Nothing ran; a CANCELLED line + the node/skip plan (502 node, 28 browser/timing, ~20 h wall here) are on claude/ci-results-deform-v6b.
 - deform-camel (from * Deform, A0's word) DONE 13:09Z -> claude/ci-results-deform-camel (fca0b16c5). Ref 36311b376e. build 0, cut 0 (trims 0-..; the pass from trim 0: 45 members +5.3 kg), into rc 1 (= MISSING sizing files for the other 20+ cards; it DID size the Camel: 22 members, +0.12 kg, 0 short), index 0, check 0, sizecore 0. The card + sizing_index.json are under cards/. My first pushes were refused: the branch already held WORKER-6's QUEUED/DROPPED and a WORKER-3 RUNNING (12:24Z), and my out dir was an orphan. Fixed by cherry-picking my 3 commits onto the remote tip, no force-push; the other workers' notes are kept and quoted.
 - reds-core3 (from * A0 REDS) REDS CORE3 DONE 12:08Z -> claude/ci-results-reds-core3. Ref 51b0cbf4a (physics-trial-3). PASS 4 (SIZECORE, CERTGATES, FINKEEL 14 ok, ENGINEDIALS) / FAIL 2 (DMGMEMBERS: G1894 release rule + bench to destruction rows; DMGINST: 2 rows, the divergence guard never trips) / NO VERDICT 1 (DMGSKIN: the child THREW TypeError at _dmg_skin_check.js:280, r.RG null, on both the run and the re-run alone) / SKIPPED 1 (AUDIOENG SKIPPED-TIMING: a 'ms per 128-frame block < 1.0' row timed with process.hrtime). Every row word for word in summary.txt.
