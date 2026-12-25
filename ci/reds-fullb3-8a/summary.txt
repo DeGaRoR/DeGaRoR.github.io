@@ -26,7 +26,21 @@ line 04 (rc 1): LINEUP DMGSCAR RADIALDIV TOUR
   DMGSCAR            FAIL: GATE DMGSCAR: FAIL (2 of 111)
   RADIALDIV          FAIL: GATE RADIALDIV: FAIL (2)
   TOUR               PASS: GATE TOUR: PASS | GATE TOUR: PASS | GATE TOUR: PASS | GATE TOUR: PASS
-line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
+line 05 (rc 0): SPAWNSEAT HONEST SCENEDETAIL FOG BACKGUARD SHOULDER BC7 ECON CREWLOAD SIMWORKER-START STRIPSURF DESIGN PODEDITOR HEADING
+  SPAWNSEAT          PASS: GATE SPAWNSEAT: PASS
+  HONEST             PASS: GATE HONEST: PASS
+  SCENEDETAIL        PASS: GATE SCENEDETAIL: PASS
+  FOG                PASS: GATE FOG: PASS
+  BACKGUARD          PASS: GATE BACKGUARD: PASS
+  SHOULDER           PASS: GATE SHOULDER: PASS
+  BC7                PASS: GATE BC7: PASS
+  ECON               PASS: GATE ECON: PASS
+  CREWLOAD           PASS: GATE CREWLOAD: PASS
+  SIMWORKER-START    PASS: GATE SIMWORKER-START: PASS
+  STRIPSURF          PASS: GATE STRIPSURF: PASS
+  DESIGN             PASS: GATE DESIGN: PASS
+  PODEDITOR          PASS: GATE PODEDITOR: PASS
+  HEADING            PASS: GATE HEADING: PASS
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
 
@@ -42,4 +56,4 @@ FAIL rows, word for word (per gate):
   FAIL mosquito: FLIGHT airborne inside 300 s
     FAIL mosquito_1: FLIGHT airborne inside 300 s
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 16 / FAIL 3 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 30 / FAIL 3 / NO VERDICT 0
