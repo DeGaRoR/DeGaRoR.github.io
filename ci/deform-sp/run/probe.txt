@@ -1,0 +1,4 @@
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.56 g vs ultimate 5.70 (UNDER, -20.0 %) | wing glass member tension WB-WB | first group wing0R:root at 4.61 g
