@@ -42,7 +42,11 @@ line 04 (rc 0): UISMOKE-PHONEFLY UISMOKE WATERTANK DMGFALL WINCH MUDFLY AFB0220
   WINCH              PASS: GATE WINCH: PASS
   MUDFLY             PASS: GATE MUDFLY: PASS
   AFB0220            PASS: GATE AFB0220: PASS
-line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
+line 05 (rc 1): WINGFLEX UNIFY WS109 APSMOOTH
+  WINGFLEX           FAIL: GATE WINGFLEX: FAIL (2)
+  UNIFY              FAIL: GATE UNIFY: FAIL | GATE UNIFY: FAIL | GATE UNIFY: FAIL | GATE UNIFY: FAIL
+  WS109              PASS: GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS
+  APSMOOTH           FAIL: GATE APSMOOTH: FAIL
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
@@ -50,5 +54,19 @@ line 09 NOT RUN YET: for n in 2 61 38 108 47; do echo "## DERIVED list:$n"; node
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
 
 FAIL rows, word for word (per gate):
+-- WINGFLEX
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+-- UNIFY
+  FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+  FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+-- APSMOOTH
+    FAIL cub level          HOME,w3: completed, h rms 1.49 m (peak 5), hands da/dr/de 19.2/13.5/10.5 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.87 s (worst 9.53 m; closing judged), past the plan 0.82 m (<= 10)
+    FAIL jodel level        HOME,HOME: completed, h rms 50.02 m (peak 121.96), hands da/dr/de 2.35/1.56/0.78 /min, touch 1.07 Vs, go-arounds 0 | before the capture 24.7 s (worst 59.4 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+    FAIL c172 level         HOME,w3: completed, h rms 1.2 m (peak 4.99), hands da/dr/de 21.18/42.7/21.85 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.2 s (worst 13.4 m; closing judged), past the plan 3.86 m (<= 10)
+    FAIL mosquito level     HOME,w3: completed, h rms 0.87 m (peak 2.79), hands da/dr/de 153.65/58.46/13.49 /min, touch 1.29 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 35 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 36 / FAIL 3 / NO VERDICT 0
