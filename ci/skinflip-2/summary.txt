@@ -1,6 +1,1 @@
-skinflip-2 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
-
-build: 6fd3c114de8b 
-
-
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+skinflip-2: STOPPED 2026-12-25T11:46:15Z on * Livery's word (A0's ruling): the candidate battery here (dc7a75ff0, stopped at 11:00Z for reds-c172leg) and its base helper on a3afe4d99 (archived) - no verdicts; skinflip goes by a short gate list on WORKER-7.
