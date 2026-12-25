@@ -20,3 +20,5 @@ line 09 start 2026-12-24T23:42:09Z: node tools/run_gates_long.js --no-build --jo
 line 09 exit 0 end 2026-12-25T00:16:12Z kills so far 0
 line 10 start 2026-12-25T00:16:15Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 line 10 exit 0 end 2026-12-25T00:23:22Z kills so far 0
+line 11 start 2026-12-25T00:23:25Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+line 11 exit 0 end 2026-12-25T01:24:57Z kills so far 0
