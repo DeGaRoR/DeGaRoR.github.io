@@ -11,3 +11,4 @@ G2: 2026-12-25T19:03:34Z -> 2026-12-25T19:03:34Z exit 0: cd flyDiy && node -e "c
 RESUME 2026-12-25T19:19:40Z: stopped by WORKER-6 at ~19:20Z on A0's order to run reds-angledpins-1 first; line 3 was cut there and runs again whole, in the same worktree and build; the worktree /workspace/wt-reds-fullt4-7 kept as it was (its built files included), HEAD checked again; batches before 3 not rerun, batch 3 rerun whole
 S2-head-resume: 2026-12-25T19:19:50Z -> 2026-12-25T19:19:50Z exit 0: test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
+G3: 2026-12-25T19:19:58Z -> 2026-12-25T19:39:54Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,INSTANTREL,MONOWHEEL

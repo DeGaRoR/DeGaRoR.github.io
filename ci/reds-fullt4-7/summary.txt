@@ -1,6 +1,6 @@
 RUNNING reds-fullt4-7: batch 3 of 12 since 2026-12-25T19:19:54Z
-FREIGHT (not run yet)
-INSTANTREL (not run yet)
+FREIGHT PASS
+INSTANTREL PASS [3 shards: PASS,PASS,PASS]
 MONOWHEEL PASS
 INTROSCENE (not run yet)
 GROUNDQUERY (not run yet)
@@ -70,4 +70,4 @@ SNAPSAME SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, th
 LOOKS SKIPPED SKIPPED-TIMING (tools/_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 GAMEPREM SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, the replacing list: on physics-trial-4 these gates are void and run on trial-4b instead)
 
-totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 15 / not run yet 54 of 70
+totals: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED 15 / not run yet 52 of 70
