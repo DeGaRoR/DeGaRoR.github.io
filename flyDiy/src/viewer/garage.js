@@ -1053,7 +1053,8 @@ function garageInit(api) {
       window.FLYDIY_CG_MODEL = [cx / mm, cy / mm];
       try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { settleFloatCg.why = 'build: ' + e.message; break; }
       // (a build that did not stand the step on this CG - a deferred float layer - is not looped on)
-      const now = F && F.cgM;
+      // (FLOATCG-FIX: the CG the float layer READ - it stands its step on that CG's fixpoint, cgM, not on the CG itself)
+      const now = F && (F.cgIn || F.cgM);
       if (now && Math.hypot(now[0] - cx / mm, now[1] - cy / mm) > 1e-6) { settleFloatCg.why = 'the build kept its CG'; break; }
     }
     return builds;
