@@ -7,3 +7,4 @@ build exit 0 (4 s)
 03_archae_cartow: 598 s, EXIT 0
 04_archae_winch: 410 s, EXIT 0
 05_archae_self: 243 s, EXIT 0
+06_archae_self_HOME: 198 s, EXIT 0
