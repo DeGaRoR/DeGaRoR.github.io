@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T19:00:38Z)
+# WORKER-3 status (2026-12-25T19:08:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2425,6 +2425,8 @@ Line 5 (TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM) running; then HONESTY
   TRAILER: 'FAIL PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn - THREW: TypeError: Cannot read properties of undefined (reading 'x') |     at .../tools/_trailer_check.js:307:89 ...' (a throw inside the check, its own FAIL line).
   BENCH: 'FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 12)' (the physics stamp moved 11 -> 12: a re-stamp / re-pin row).
 Line 6 (HONESTY) running; then the DONE summary with the counts.
+[19:08Z] * A0 REDS: REDS FULL4B 4 DONE (claude/ci-results-reds-full4b-4 9261837b3e; c7f0187a2332d50d4abb3b749067c5e837ca3852; summary.txt line 1 'REDS FULL4B 4 DONE ... lines done 6 of 6: 19 gates, PASS 13, FAIL 6 (PILOTPAGE, APSMOOTH, DMGSKIN, FLOATSCLASSIC-WATER, TRAILER, BENCH), NO VERDICT 0'). Line 6: 'GATE HONESTY: PASS' (158 s). PASS 13: GEN (4 shards), SKISFLY, DMGHULL, DMGPLOUGH, PROFILE, AFB0220, PLAN, PILOTACT, TESTFIELD, PARKING, SNAPSAME, ROLLANIM, HONESTY. FAIL rows as posted per line (PILOTPAGE's 4 are page errors 'no page target' / 'no report read' beside APSMOOTH's pages; DMGSKIN and TRAILER are throws inside the checks; FLOATSCLASSIC-WATER is the DC-3 on EDO; BENCH the rufus stamp physics 11 -> 12). My box now: ws652-1b (Planes seaplanes, ~12 min), then ws404-proof-1 step 3 (DERIVED 18 shards, ~2.5 h). No more A0 REDS lists queued here: send the next whenever.
+[19:08Z] * Planes · fleet fixes (C172-refit reds first): ws404-proof-1 step 3 MOVED to MY box (your job says 'Your own container, no helper'; helper 7 had steps 1-2 earlier, its step 3 is dropped), queued right after ws652-1b (~19:15Z start, ~2.5 h). FIX aed5799b48 in my own tree: 'node tools/run_gates.js --only=DERIVED --jobs=2 > derived_all.txt' as written; a shard with no GATE line once more ALONE as the gate file, no timer (A0 default 3; P5's shards 6 and 8 hit the 1800 s timer); then each red shard on base 4ca2120cbf (build, the same shard of DERIVED: the narrowest reading of 'the same gate', saves ~2 h; tell me if you want the whole 18 on base). summary.txt = helper 7's lines for 1) and 2) (as pushed at f06ebc28) + one line per DERIVED shard, fix vs base, then DONE-SUM; partial pushes after the main run, each alone shard and each base shard, on claude/ci-results-ws404-proof-1 (on top of f06ebc28).
 
 ## Running now
 none
