@@ -1,4 +1,4 @@
-RUNNING labw-gates-6: branch part 2 started 06:41 UTC (part 1 stopped for storespots-1: UISMOKE, LABEND, BOOT PASS kept)
+RUNNING labw-gates-6: branch 9 gates done, INSTANTREL next
 
 job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
@@ -10,55 +10,85 @@ job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
 base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
 start: 2026-12-25T06:41:30Z
+branch build exit 0 (3 s)
+branch part 2 (the 6 gates without a verdict in part 1) exit 1 (3456 s)
+base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 07:39:14: 3
 
 run: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOOTLIFT,INSTANT,BOOT,UISMOKE,FLYPOSE,STAGES,LABEND,COMMITHYGIENE,CREWSEATS > <side>.log, then INSTANTREL alone > <side>_instantrel.log
 
 gate          | branch (lab-workers-6)  | base (lab-workers-2)
-BOOTLIFT      | NOT RUN                 | NOT RUN
-INSTANT       | NOT RUN                 | NOT RUN
-BOOT          | NOT RUN                 | NOT RUN
-UISMOKE       | NOT RUN                 | NOT RUN
-FLYPOSE       | NOT RUN                 | NOT RUN
-STAGES        | NOT RUN                 | NOT RUN
-LABEND        | NOT RUN                 | NOT RUN
-COMMITHYGIENE | NOT RUN                 | NOT RUN
-CREWSEATS     | NOT RUN                 | NOT RUN
-INSTANTREL    | NOT RUN                 | NOT RUN
+BOOTLIFT      | FAIL                    | FAIL
+INSTANT       | FAIL                    | PASS
+BOOT          | PASS                    | PASS
+UISMOKE       | PASS                    | PASS
+FLYPOSE       | PASS                    | PASS
+STAGES        | PASS                    | PASS
+LABEND        | PASS                    | PASS
+COMMITHYGIENE | PASS                    | PASS
+CREWSEATS     | PASS                    | PASS
+INSTANTREL    | NOT RUN                 | PASS
 
 branch (05f77b3827): GATE lines and every FAIL row word for word:
-  BOOTLIFT: NOT RUN / not landed
-  INSTANT: NOT RUN / not landed
-  BOOT: NOT RUN / not landed
-  UISMOKE: NOT RUN / not landed
-  FLYPOSE: NOT RUN / not landed
-  STAGES: NOT RUN / not landed
-  LABEND: NOT RUN / not landed
-  COMMITHYGIENE: NOT RUN / not landed
-  CREWSEATS: NOT RUN / not landed
+  BOOTLIFT:
+    GATE BOOTLIFT: FAIL (1)
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  INSTANT:
+    GATE INSTANT: FAIL (1 row(s) differ)
+  BOOT:
+    GATE BOOT: PASS
+  UISMOKE:
+    GATE UISMOKE: PASS
+  FLYPOSE:
+    GATE FLYPOSE: PASS
+  STAGES:
+    GATE STAGES: PASS
+  LABEND:
+    GATE LABEND: the Lab test field, the take-off way from the stand
+    GATE LABEND: PASS
+  COMMITHYGIENE:
+    GATE COMMITHYGIENE: PASS
+  CREWSEATS:
+    GATE CREWSEATS: PASS
   INSTANTREL: NOT RUN / not landed
 
 branch (05f77b3827): INSTANT and INSTANTREL DIFFER rows with their @N lines:
   INSTANT:
-    (not run / not landed)
+    seed         sliced [crew access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+    @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
   INSTANTREL:
     (not run / not landed)
 
 base (cbb9f096ae, labw-gates-5's base side): GATE lines and every FAIL row word for word:
-  BOOTLIFT: NOT RUN / not landed
-  INSTANT: NOT RUN / not landed
-  BOOT: NOT RUN / not landed
-  UISMOKE: NOT RUN / not landed
-  FLYPOSE: NOT RUN / not landed
-  STAGES: NOT RUN / not landed
-  LABEND: NOT RUN / not landed
-  COMMITHYGIENE: NOT RUN / not landed
-  CREWSEATS: NOT RUN / not landed
-  INSTANTREL: NOT RUN / not landed
+  BOOTLIFT:
+    GATE BOOTLIFT: FAIL (1)
+    FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  INSTANT:
+    GATE INSTANT: PASS
+  BOOT:
+    GATE BOOT: PASS
+  UISMOKE:
+    GATE UISMOKE: PASS
+  FLYPOSE:
+    GATE FLYPOSE: PASS
+  STAGES:
+    GATE STAGES: PASS
+  LABEND:
+    GATE LABEND: the Lab test field, the take-off way from the stand
+    GATE LABEND: PASS
+  COMMITHYGIENE:
+    GATE COMMITHYGIENE: PASS
+  CREWSEATS:
+    GATE CREWSEATS: PASS
+  INSTANTREL:
+    GATE INSTANTREL: PASS
 
 base (cbb9f096ae, labw-gates-5's base side): INSTANT and INSTANTREL DIFFER rows with their @N lines:
   INSTANT:
-    (not run / not landed)
+    (none)
   INSTANTREL:
-    (not run / not landed)
+    (none)
 
 rows that differ between the sides (FAIL and DIFFER rows):
+  INSTANT:
+    branch only: @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
+    branch only: seed         sliced [crew access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)

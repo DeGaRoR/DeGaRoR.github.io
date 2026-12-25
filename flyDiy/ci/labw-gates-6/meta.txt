@@ -8,3 +8,6 @@ job: labw-gates-6 (* Garage · phone UI; A0's order 25 Dec, batch 2)
 branch: claude/ready/lab-workers-6, git rev-parse HEAD (/workspace/wt) = 05f77b3827361f9191da349cb67cbb5d0f96e1b9; its tip on origin: 05f77b3827361f9191da349cb67cbb5d0f96e1b9
 base: claude/ready/lab-workers-2 cbb9f096ae = labw-gates-5's base side (run on HELPER-D), its logs reused, not run twice
 start: 2026-12-25T06:41:30Z
+branch build exit 0 (3 s)
+branch part 2 (the 6 gates without a verdict in part 1) exit 1 (3456 s)
+base logs fetched from claude/ci-results-labw-gates-5 @ a95e5005a 07:39:14: 3
