@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (7 of 14 lines done) - PASS 30 / FAIL 3 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (8 of 14 lines done) - PASS 40 / FAIL 3 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
@@ -43,20 +43,20 @@ WS109              FAIL   | GATE WS109: PASS; GATE WS109: FAIL (1); GATE WS109: 
     FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
 APSMOOTH           SKIPPED-VOID (4b)
 DMGUPLOAD          PASS
-MUDLADDER          not run yet
-CONTRACTS          not run yet
-PHONEBENCH         not run yet
-BUGBATCH           not run yet
+MUDLADDER          PASS
+CONTRACTS          PASS
+PHONEBENCH         PASS
+BUGBATCH           PASS
 MUDDEPOSIT         SKIPPED-TIMING (a wall-clock row: 'grid under 600 ms', _muddeposit_check.js:96)
 POSEBACK           SKIPPED-VOID (4b)
-CABINLAMP          not run yet
-SPECFIX            not run yet
-SLOPE              not run yet
+CABINLAMP          PASS
+SPECFIX            PASS
+SLOPE              PASS
 DMGSKIN            SKIPPED-VOID (4b)
-INPUT              not run yet
+INPUT              PASS
 SKIS               SKIPPED-VOID (4b)
-ENGTORQUE          not run yet
-HANDLE             not run yet
+ENGTORQUE          PASS
+HANDLE             PASS
 TREESHEETS         SKIPPED-BROWSER (page_rig.js)
 HOUSEWORKER        not run yet
 GROUNDLIB          not run yet
