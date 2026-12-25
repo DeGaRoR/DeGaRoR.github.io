@@ -1752,7 +1752,7 @@ function genSizeSig(beams, spec, cat) {
 const GEN_SIZE_PASS = { tol: 1.02, rounds: 5, cap: 8 };
 function genSizeClass(b) { return b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
   : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage'; }
-function genSizeRatios(def, cert) {
+function genSizeRatios(def, cert, all) {   // (all: the slack members too, r <= 1 - the trim reads them)
   const K = GEN_CERT, DS = makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true }) }), null);
   const isEng = i => /^(ENG|CGE)/.test(def.nodes[i].tag || '');
   const out = [];
@@ -1768,7 +1768,7 @@ function genSizeRatios(def, cert) {
       if (rc > 1 && crush > 0 && fcP < 0.999 * crush) rc = Math.sqrt(rc);
     }
     const r = Math.max(rt, rc);
-    if (r > 1) out.push({ i, key: genSizeKey(b), r, cls: genSizeClass(b), seam: b.seam, tags: (def.nodes[b.a].tag || b.a) + '-' + (def.nodes[b.b].tag || b.b),
+    if (all || r > 1) out.push({ i, key: genSizeKey(b), r, cls: genSizeClass(b), seam: b.seam, tags: (def.nodes[b.a].tag || b.a) + '-' + (def.nodes[b.b].tag || b.b),
                           by: rt >= rc ? (cert.names[cert.byT[i]] || '?') : (cert.names[cert.byC[i]] || '?') });
   });
   return out;
@@ -1777,12 +1777,12 @@ function* genSizeSteps(spec, opt) {
   const o = Object.assign({}, GEN_SIZE_PASS, opt || {}), CAPF = o.capfit || o.cap;
   const empty = d => { const L = (d.parts && d.parts.ledger) || {}; let e = 0; for (const k in L) if (!L[k].payload) e += L[k].mass; return e; };
   const bld = m => { const prev = GEN_SIZE_OVERRIDE; GEN_SIZE_OVERRIDE = m && Object.keys(m).length ? m : null; try { return buildGen(spec); } finally { GEN_SIZE_OVERRIDE = prev; } };
-  const map = {}, d0 = bld(null);
+  const map = Object.assign({}, o.start || {}), d0 = bld(null);   // (start: a map to grow from - the trim's, A0 25 Dec)
   // THE TWO SIDES ARE BUILT ALIKE (Deform 23 Dec, Game's gliders-size2: the LS4's r0 map grew its left root bay 1.91 and
   // the right 1.68, and some members on one side only - the certificate's asymmetric cases are not mirrored, and each
   // member took its own worst): a member and its mirror (genCertMirrorAll, the frame's own z-mirror) take the larger r
   const mirK = genCertMirrorAll(d0).map(([i, j]) => [genSizeKey(d0.beams[i]), genSizeKey(d0.beams[j])]);
-  let def = d0, short = 0, under = [], rounds = 0;
+  let def = Object.keys(map).length ? bld(map) : d0, short = 0, under = [], rounds = 0;
   for (let k = 0; k <= o.rounds; k++) {
     const world = def.parts && def.parts.floats && typeof makeWorld === 'function' ? makeWorld() : null;
     const cert = yield* genCertifySteps(def, { world });

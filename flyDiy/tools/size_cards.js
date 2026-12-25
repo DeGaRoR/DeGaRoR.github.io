@@ -23,6 +23,10 @@
 //                                              and a report: empty kg and the empty CG (x, z) before/after, kg by class.
 //                                              --rule sets C.GEN_RULES[k] (e.g. tailRootFrame=1) for the cut AND
 //                                              the signature, so fly it with the same rule
+//   ... --cut=<card> --out=<f> --trim=N         then N TRIMS (THE TRIM below: the Camel, A0 25 Dec), the recipe written
+//                                              on the sizing (recipe), so a re-cut lands on the same map
+//   node tools/size_cards.js --recheck=<card>   a trimmed card re-cut by its recipe: PASS within 1 kg of its map (--check
+//                                              runs it on every card that carries a recipe)
 //
 // THE LS4 IS NOT SIZED (USER 23 Dec): its tail fittings are short at the x8 cap under the elevator case; it stays unsized
 // until they are redesigned (the board's row). The kg by part are the probe's split (fittings = a seam 'fitting'; tail;
@@ -96,6 +100,38 @@ function withSizing(f, Z) {
   const strip = o => { const c = JSON.parse(JSON.stringify(o)); delete c.spec.sizing; return JSON.stringify(c); };
   if (strip(back) !== strip(j)) throw new Error(f + ': the rest of the card moved: not written');
   return out;
+}
+// THE TRIM (A0 25 Dec, the Camel: the production pass landed on +37.22 kg and the trimmed map +0.12 kg holds every case
+// - the pass is path-dependent on a wire-braced frame, a stiffer member draws load off its neighbours). The recipe, so a
+// re-cut lands on the same map: the production pass (genSize); then N times: every mapped member its worst case asks
+// less of (r < 0.98, the core's genSizeRatios with the slack members) is taken back to r x its factor (at most halved a
+// step), a member back at 1 leaves the map, the mirror pairs take the larger, and the production pass grows again FROM
+// that map (genSizeSteps start); stop after the pass of a trim that took no member back, or after N (4: deform-trim's run). Deterministic: --recheck re-cuts it
+const TRIM_BELOW = 0.98, TRIM_FLOOR = 0.5;
+function trimCut(spec, Z0, iters, log) {
+  const d0 = build(spec, null), mirK = C.genCertMirrorAll(d0).map(([i, j]) => [C.genSizeKey(d0.beams[i]), C.genSizeKey(d0.beams[j])]);
+  let Z = Z0;
+  for (let it = 0; it < iters; it++) {
+    const map = Object.assign({}, Z.map), d = build(spec, map), world = d.parts && d.parts.floats ? C.makeWorld() : null;
+    const R = {}; for (const x of C.genSizeRatios(d, C.genCertify(d, { world }), true)) R[x.key] = x.r;
+    let cut = 0;
+    for (const k of Object.keys(map)) if (R[k] != null && R[k] < TRIM_BELOW) { map[k] = Math.max(1, map[k] * Math.max(TRIM_FLOOR, R[k])); cut++; }
+    for (const k of Object.keys(map)) if (!(map[k] > 1.0001)) delete map[k];
+    for (const [a, b] of mirK) { const r = Math.max(map[a] || 1, map[b] || 1); if (r > 1) { map[a] = r; map[b] = r; } }
+    log.push('trim ' + it + ': ' + cut + ' members taken back');
+    Z = C.genSize(spec, { start: map });
+    log.push('  the pass from it: ' + Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg, short ' + Z.short + ', ' + Z.rounds + ' rounds');
+    if (!cut) break;
+  }
+  return Z;
+}
+// a trimmed card re-cut by its own recipe (the production pass, then its trims): the same map within 1 kg (A0 25 Dec)
+function recheckOf(f) {
+  const spec = gameSpec(f), Zc = spec.sizing;
+  if (!Zc || !Zc.recipe || !Zc.recipe.trim) return { ok: false, line: 'carries no trim recipe' };
+  const log = [], Z0 = C.genSize(JSON.parse(JSON.stringify(spec))), Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z0, Zc.recipe.trim.n, log);
+  const dk = Math.abs(Zt.kg.total - Zc.kg.total), same = JSON.stringify(Zt.map) === JSON.stringify(Zc.map);
+  return { ok: dk <= 1, log, line: 're-cut by its recipe: the production pass +' + Z0.kg.total + ' kg, trimmed +' + Zt.kg.total + ' kg vs the card +' + Zc.kg.total + ' (' + (same ? 'the same map' : 'another map') + ', short ' + Zt.short + ')' };
 }
 if (args.includes('--list')) {
   for (const f of CARDS.concat(Object.keys(UNSIZED))) {
@@ -234,6 +270,7 @@ if (args.includes('--check')) {
       if (Math.abs(dkg - Z.kg.total) > 0.01) { fail(f, 'kg: the card says +' + Z.kg.total + ', the build adds +' + dkg.toFixed(2)); continue; }
       const hit = d1.beams.filter(b => Z.map[C.genSizeKey(b)] > 1).length;
       if (hit < Object.keys(Z.map).length) { fail(f, 'only ' + hit + ' of ' + Object.keys(Z.map).length + ' mapped members found'); continue; }
+      if (Z.recipe && Z.recipe.trim) { const q = recheckOf(f); if (!q.ok) { fail(f, 'TRIM ' + q.line); continue; } console.log('     ', base(f).padEnd(40), q.line); }
       console.log('PASS', base(f).padEnd(40), hit + ' members, +' + dkg.toFixed(2) + ' kg, ' + (Z.short | 0) + ' short');
     } catch (e) { fail(f, 'ERR ' + e.message.slice(0, 160)); }
   }
@@ -256,7 +293,12 @@ if (opt('cut')) {
   const g = C.genSizeSteps(JSON.parse(JSON.stringify(spec)), o);
   let r = g.next();
   while (!r.done) { if (r.value && r.value.round != null) console.log('round', r.value.round + '/' + r.value.of, 'under', r.value.under, ((Date.now() - t0) / 1000).toFixed(0) + ' s'); r = g.next(); }
-  const Z = Object.assign(r.value, { cut: 'size_cards --cut ' + new Date().toISOString().slice(0, 10) + (args.filter(x => x.startsWith('--rule=')).map(x => ' ' + x.slice(2)).join('')), user: 'USER 23 Dec' });
+  let Z = Object.assign(r.value, { cut: 'size_cards --cut ' + new Date().toISOString().slice(0, 10) + (args.filter(x => x.startsWith('--rule=')).map(x => ' ' + x.slice(2)).join('')), user: 'USER 23 Dec' });
+  if (opt('trim')) {   // (the trim's recipe rides on the card: --recheck re-cuts it)
+    const n = +opt('trim'), log = [], Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z, n, log);
+    for (const l of log) console.log(l);
+    Z = Object.assign(Zt, { cut: Z.cut + ' --trim=' + n, user: Z.user, recipe: { start: 'the production pass (genSize)', trim: { n, below: TRIM_BELOW, floor: TRIM_FLOOR }, then: 'the production pass from the trimmed map (genSizeSteps start)', from: Z.kg.total, log } });
+  }
   // the empty CG: every node's mass, the payload's ledger rows taken off where the ledger says (else the node masses as built)
   const cg = d => { let m = 0, x = 0, z = 0; for (const n of d.nodes) { m += n.m; x += n.m * n.p[0]; z += n.m * n.p[1]; } return { m: +m.toFixed(2), x: +(x / m).toFixed(4), z: +(z / m).toFixed(4) }; };
   const d0 = build(spec, null), d1 = build(spec, Z.map);
@@ -266,6 +308,12 @@ if (opt('cut')) {
   fs.writeFileSync(out.replace(/\.json$/, '') + '.report.json', JSON.stringify(rep, null, 1));
   console.log(JSON.stringify(rep, null, 1));
   process.exit(0);
+}
+if (opt('recheck')) {   // a trimmed card re-cut by its own recipe: the same map within 1 kg (A0 25 Dec)
+  const f = opt('recheck'), q = recheckOf(f);
+  for (const l of q.log || []) console.log(l);
+  console.log((q.ok ? 'RECHECK PASS ' : 'RECHECK FAIL ') + base(f) + ': ' + q.line);
+  process.exit(q.ok ? 0 : 1);
 }
 console.log('usage: node tools/size_cards.js --from=<dir> | --into=<dir> | --check | --list | --cut=<card> --out=<f>');
 process.exit(2);
