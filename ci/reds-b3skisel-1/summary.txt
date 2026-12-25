@@ -1,0 +1,1 @@
+RUNNING reds-b3skisel-1 (WORKER-10, queued 20:24:13Z): starts in a few minutes, when reds-full4b-1's last TOUR shard (3 of 4, 13 min in, ~13 min in trial-4) ends; worktree 4ca2120cb ready.
