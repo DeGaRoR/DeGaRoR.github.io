@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-25T21:40:53Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.83 1.46 1.43
+- State: ALIVE. Updated: 2026-12-25T21:49:18Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.79 3.02 2.24
 
 ## Running now (here)
+- SAVING MODE (* A0 REDS, 22:00Z 25 Dec, credits): until 26 Dec 19:00 local (read as 18:00Z: the user's commits are +0100). The running job, reds-full4b-1 (lines 04-06), is let end unattended; then this worker STOPS. ON HOLD until then: parks-1, the paused reds-fullt4-1 (from line 08) and reds-fullt4-2, garage-drawndoor-1, dmgwall-row-g1, engmix-1b (HELD), planes-ws657-g1, ws311-1, snow-detail-1 part 3. NOTE for A0 / * Planes: planes-ws657-g1 is due 14:00Z 26 Dec, before saving mode ends here; move it if it must meet that.
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-skislope (Deform, 10:17Z: FIX 6292b0b9f vs master 9bc7a13a5; A 11 ski/ground gates, B _skiroll_probe, C the core battery), then deform-skiplough-gates (Deform, 11:30Z: FIX f57a00a72 vs the same master; A 11 ski/mud gates at --jobs=1, B the core on FIX, reusing skislope's base), then deform-stabtie.
 - Helper session_01RorUqJ2pa4ZE6sZbqs1P7u (fly): NOT WAKING. Its last turn ended 20:13Z; my messages of 20:3xZ, 21:26Z and 22:02Z never started a turn. figures-1 was taken back here (see the queue). skincensus-1 was DROPPED at 22:02Z, never started, as A0 asked (it moved to the Perf Lead's worker).
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
