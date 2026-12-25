@@ -1,0 +1,5 @@
+id: wallride-s1
+ref: d9c28f5b248a8e78ebe86c40969e7bcd86a142f8
+start UTC: 2026-12-25T21:00:35Z
+nproc: 4
+cmd (from flyDiy/): bash ci_input/dmgwall_ride/job.sh /tmp/claude-0/s/877877209957/scratchpad/wr_res sized
