@@ -91,7 +91,7 @@ function meshAt(M, x, z) {
     const RS = PAV.resolve(pp, rec, L);
     const poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
     const g = PAV.polyGeometry(THREE, { poly, cls: RS.cls, seed: 1, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), heightAt: hAt, lift: LK * 0.08, res: 2,
-      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe) });
+      yaw: (pp.yaw || 0) + O.frame.yaw, sinkD0: PAV.opaqueDepth(RS.cls, 1e3, RS.recipe), liftCut: !!pp.park });   // LIFT-CUT: a plane park only, as render_premises' polySpec
     indexMesh('pave:' + pp.id, 'apron', 2 + (pp.z || 0) * 0.01, g, PAV.opaqueDepth(RS.cls, 1e3, RS.recipe));
   }
   // the game's strips (render_world.js standStrip), on the patch

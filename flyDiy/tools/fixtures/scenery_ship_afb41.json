@@ -537,7 +537,22 @@
     "rut": 7,
     "hazards": 3,
     "rocks": 0.62
-   }
+   },
+   "stand": {
+    "x": 4736.43,
+    "z": -20269.85,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     4729.81,
+     -20255.28
+    ],
+    [
+     4724.63,
+     -20243.9
+    ]
+   ]
   },
   "w13": {
    "band": 12,
@@ -548,7 +563,22 @@
     "lumps": 2.3,
     "swell": 11.7,
     "rocks": 0.57
-   }
+   },
+   "stand": {
+    "x": 3201.51,
+    "z": -6056.42,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     3189.93,
+     -6067.46
+    ],
+    [
+     3181.24,
+     -6075.74
+    ]
+   ]
   },
   "w14": {
    "approach": 0,
@@ -562,7 +592,22 @@
     "chaos": 0.25,
     "seed": 442,
     "ruts": 0
-   }
+   },
+   "stand": {
+    "x": -4803.38,
+    "z": -13485.77,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -4796.34,
+     -13458.67
+    ],
+    [
+     -4793.32,
+     -13447.06
+    ]
+   ]
   },
   "w15": {
    "approach": 0,
@@ -606,12 +651,42 @@
     "edge": "none",
     "lights": "off",
     "sock": "off"
-   }
+   },
+   "stand": {
+    "x": 1107.18,
+    "z": -9098.9,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     1110.11,
+     -9083.17
+    ],
+    [
+     1114.01,
+     -9062.28
+    ]
+   ]
   },
   "w16": {
    "kit": {
     "sock": "off"
-   }
+   },
+   "stand": {
+    "x": -611.03,
+    "z": -17182.33,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -596.6,
+     -17189.23
+    ],
+    [
+     -594.34,
+     -17190.3
+    ]
+   ]
   },
   "mk_social": {
    "at": {
@@ -2432,10 +2507,179 @@
    ]
   },
   "w24": {
-   "name": "Deer's Bar"
+   "name": "Deer's Bar",
+   "stand": {
+    "x": -4685.63,
+    "z": -15553.95,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -4685.37,
+     -15537.95
+    ],
+    [
+     -4685.32,
+     -15535.45
+    ]
+   ]
+  },
+  "w5": {
+   "stand": {
+    "x": 2948.6,
+    "z": -2897.76,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     2943.66,
+     -2882.55
+    ],
+    [
+     2941.03,
+     -2874.46
+    ]
+   ]
+  },
+  "w6": {
+   "stand": {
+    "x": -4122.52,
+    "z": -22132.23,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -4122.79,
+     -22116.23
+    ],
+    [
+     -4122.91,
+     -22109.23
+    ]
+   ]
+  },
+  "w8": {
+   "stand": {
+    "x": 4449.33,
+    "z": -16189.23,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     4437.88,
+     -16178.05
+    ],
+    [
+     4432.52,
+     -16172.81
+    ]
+   ]
+  },
+  "w12": {
+   "stand": {
+    "x": -3891.68,
+    "z": -15742.84,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -3875.68,
+     -15742.74
+    ],
+    [
+     -3868.18,
+     -15742.7
+    ]
+   ]
+  },
+  "w18": {
+   "stand": {
+    "x": 8063.97,
+    "z": 170.89,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     8076.91,
+     180.3
+    ],
+    [
+     8078.93,
+     181.77
+    ]
+   ]
+  },
+  "a15": {
+   "name": "Bayside general store",
+   "props": {
+    "zone": {
+     "type": "car_park",
+     "cat": "town"
+    },
+    "wheels": {
+     "surface": 5
+    },
+    "draw": {
+     "look": "concrete",
+     "z": 0,
+     "yaw": -0.4537856055185257
+    },
+    "marks": {
+     "kind": "parking",
+     "rows": 6,
+     "colour": "white"
+    },
+    "terraform": {
+     "kind": "flatten",
+     "level": -25.6,
+     "falloff": 10,
+     "abs": false,
+     "order": 0
+    }
+   }
+  },
+  "a22": {
+   "name": "Ferry dock",
+   "props": {
+    "zone": {
+     "type": "car_park",
+     "cat": "harbour"
+    },
+    "wheels": {
+     "surface": 5
+    },
+    "draw": {
+     "look": "concrete",
+     "z": 0,
+     "yaw": 0.2617993877991494
+    },
+    "marks": {
+     "kind": "parking"
+    }
+   }
+  },
+  "a23": {
+   "name": "Ferry dock east lot",
+   "props": {
+    "zone": {
+     "type": "car_park",
+     "cat": "harbour"
+    },
+    "wheels": {
+     "surface": 5
+    },
+    "draw": {
+     "look": "concrete",
+     "z": 0,
+     "yaw": 1.5708
+    },
+    "marks": {
+     "kind": "parking"
+    }
+   }
   }
  },
- "fieldPatchesWhy": "changed on master after this save's base 3874be80b - by rev 39 (the user's AFB (39) save) and its agreed fixes (scenery_ship_afb39.json's fieldPatches: r59's smooth, a57, o260, the life flags ...): the record's values of exactly the fields that changed. r1: rev 39's start on Cedar Harbour's streets (jd50) with AFB (41)'s two new joins (j25, j21). w11: the width held at 7 m (the save's 2 m; the user 13 Dec: 'defaults OK, width 7'). w24: the name the user gave it after the save (14 Dec: 'I'd rather call this one Deer's Bar'; the save says 'strip 29'). w2's pav: its border stones out to 25 m and thinning out, stoneW 25 and stoneThin 2 (WS-389, the user 20 Dec 2026, of 02/20: 'The border or the band should be set to 25 meters, so the rocks disperse more naturally around the runway').",
+ "fieldPatchesWhy": "changed on master after this save's base 3874be80b - by rev 39 (the user's AFB (39) save) and its agreed fixes (scenery_ship_afb39.json's fieldPatches: r59's smooth, a57, o260, the life flags ...): the record's values of exactly the fields that changed. r1: rev 39's start on Cedar Harbour's streets (jd50) with AFB (41)'s two new joins (j25, j21). w11: the width held at 7 m (the save's 2 m; the user 13 Dec: 'defaults OK, width 7'). w24: the name the user gave it after the save (14 Dec: 'I'd rather call this one Deer's Bar'; the save says 'strip 29'). w2's pav: its border stones out to 25 m and thinning out, stoneW 25 and stoneThin 2 (WS-389, the user 20 Dec 2026, of 02/20: 'The border or the band should be set to 25 meters, so the rocks disperse more naturally around the runway'). WS-541 ZONES (24 Dec, * World): every land strip has a plane park and a stand with its way out (the user 23 Dec: \"Remote strips should have tiny patches of dirt as parking, but all should have at least 1\") - the record's stand / taxiOut of w5, w6, w8, w9, w12, w13, w14, w15, w16, w18, w24, which the save, made before the zones, does not have. WS-541 ZONES car parks (24 Dec, * World): a15 (Bayside general store), a22 (Ferry dock) and a23 (Ferry dock east lot) carry their names and their zone (car_park, town / harbour) - the record's areas, which the save, made before the zones, names nothing of.",
  "removedFromRecord": [
   "s79",
   "s80",

@@ -42,6 +42,12 @@
 //     into the card by applyEngPreset as WIDTH-1's cylK is; drawing only (no src/core file reads it; GATE ENGID 11c)
 // The nose tank is back to the energy layer's own 60 L deck auto-fit (genfuel-4's lifted 90 L box left with its merge).
 // No other field of the four moved.
+//
+// REBAKED 24 Dec 2026 (* Planes - seaplanes, WS-270 float kit, floatkit-props-4 on brutus-1 c6ff5cd98): THE FOUR ONLY, one
+// leaf: cage.fltKitPrevDrop 0 added - the float kit's new undo memory (_cage_float.js PAGE.defaults: the keel height it gives
+// back when the floats come off), written into every card at its default as fltKitPrevPitch already is. Leaf diff and the
+// file from cloud JOB floatkit-r6 (claude/ci-results-floatkit-r6 6eaff53b2); the four's cut-engine circuit, certificate and
+// bench rows read word for word as on c6ff5cd98. The push-pull and the trimotor still differ as on brutus-1 (not rewritten).
 'use strict';
 const fs = require('fs'), path = require('path');
 const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
