@@ -1,0 +1,19 @@
+labw7-1 variant A (helper 7): A = c88acaced28e4fc0e876b46de0c983c2eed04c35 (claude/labw-7-crewin), HEAD checked, built uncommitted
+
+== step 1 INSTANT (run_gates --jobs=1): exit 1, 1261 s
+GATE INSTANT: FAIL (1 row(s) differ)
+
+DIFFER rows with their @N lines (word for word):
+  seed         sliced [access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+     @104 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_S
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,0.09162,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":""
+     @121 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKIN_
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.1092,1.5107,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD":"
+     @134 seed: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.12697,1.42105,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshPhysicalMaterial||e8e4d8|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"AEROSKI
+     long: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.12697,1.42105,-0.09118,1 # 80:360:0.2425:0.9768:99109:aCav,normal,position: # MeshStandardMaterial||997547|ffc47a|1|false|2|true|true|false|0|true|0|0.26|0|{"STANDARD"
+
+seed rows:
+  seed         sliced [access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
+  seed         sliced [access light energy hinge]  objects 943/943  same  (noise 3)
+
+steps 2 (INSTANTREL) and 3 (core) running
