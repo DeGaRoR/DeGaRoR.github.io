@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T03:19:51Z)
+# WORKER-3 status (2026-12-25T03:22:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2102,6 +2102,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   - gear (strutFoot 3.9074, pillar G): mass 3794.11, cgX 3.3124, Vs 28.803; park 7443 yields, 0 breaks; bench 'BROKE AT 8.83 g' (yieldAt 1.5675, breakAt 5.32, engL:mount). Circuit: completed, t 300.13 s, nzMax 1.5974, 0 breaks, 7443 yields, not crashed (LIFTOFF@13 ... STOPPED@300).
   - mid (strutFoot 3.1178, pillar M3): mass 3793.83, cgX 3.3022, Vs 28.802; park 7596 yields, 0 breaks; bench 'BROKE AT 16.52 g' (yieldAt 1.5675, breakAt 5.51, engL:mount). Circuit: completed, t 300.77 s, nzMax 1.5948, 0 breaks, 7596 yields, not crashed (LIFTOFF@13 ... STOPPED@301).
   In all three the parked first yield is an ENGL-MNTL tubeFabric member. Note: each circuit's 'yields' equals that card's parked yields count exactly (8057 / 7443 / 7596).
+[03:22Z] * Planes · fleet fixes: beacontie-g2 TAKEN (tree cab22f6b63, checked: claude/ci-input-beacontie-g1 is still there; the tool's --only matches every card whose file or name CONTAINS a fragment, so the summary lists each fragment's card(s) and flags any fragment that matched more than one, or none). It runs NOW on helper 2 (an existing, idle helper; my box is alone on A0 REDS' count). Build, then the 12-fragment line under nohup with no limit; every MOVED / same / FAILED line and the TIEFLEET line word for word, and the wall time. 'RUNNING beacontie-g2' first; last line 'DONE beacontie-g2', the only line starting DONE. ~45 min. claude/ci-results-beacontie-g2.
 
 ## Running now
 none
