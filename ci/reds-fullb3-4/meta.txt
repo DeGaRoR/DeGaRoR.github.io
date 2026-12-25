@@ -40,3 +40,5 @@ line 11 start 2026-12-25T16:13:30Z
 line 11 end 2026-12-25T16:21:21Z exit 1
 line 12 start 2026-12-25T16:21:23Z
 line 12 end 2026-12-25T16:30:40Z exit 0
+line 13 start 2026-12-25T16:30:43Z
+line 13 end 2026-12-25T16:35:59Z exit 1
