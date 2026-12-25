@@ -4,3 +4,4 @@ cmd (as given, in separate steps, same order), from the worktree's top: cd flyDi
 Chrome: /usr/bin/google-chrome = wrapper adding --no-sandbox as root (exec /opt/pw-browsers/chromium), as on cldskip-1; the probe also passes it itself at this ref
 build exit 0 07:55:06Z
 CLOUDGHOST exit 0 07:55:06-07:55:06Z
+probe retro exit 1 07:55:08-08:03:52Z; kills during it 0
