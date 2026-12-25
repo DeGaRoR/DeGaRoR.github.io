@@ -1,0 +1,10 @@
+===== LINE 8/11 2026-12-25T03:59:33Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKISEL    PASS   824.8 s
+total            824.8 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-25T04:13:17Z
