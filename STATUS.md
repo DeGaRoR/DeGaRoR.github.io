@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T10:25:05Z
+2026-12-25T10:25:27Z
 RUNNING: fmcut-1 cloudy retry since 10:25Z
-QUEUE PLACES: 1 WORKER-4: ws635-air-2 RUNNING since 10:04Z (* World airfields: 4e7359306) / 2 WORKER-4 next: fmcut-1 cloudy probe retry (once, alone; chained) / 3 WORKER-4 then: ws629-1 (* World, own container: world/ws629 2bbc78a82, the patch cook + its proof, cooked files committed; QUEUED line 0701df829; chained after ws635-air-2) / 4 WORKER-4 then: regroup-oo-a (* Garage, A0 go: OPENORDER F e7ae60574 shards 1+2 side by side, M 064b3ddb1 shard 3; QUEUED note fffe11f8a; chained after ws629-1) / 5 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 6 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 7 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: fmcut-1 cloudy probe retry RUNNING since 10:25Z / 2 WORKER-4 then: ws629-1 (* World, own container: world/ws629 2bbc78a82, the patch cook + its proof, cooked files committed; QUEUED line 0701df829; chained after ws635-air-2) / 3 WORKER-4 then: regroup-oo-a (* Garage, A0 go: OPENORDER F e7ae60574 shards 1+2 side by side, M 064b3ddb1 shard 3; QUEUED note fffe11f8a; chained after ws629-1) / 4 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- b3trio-1 DONE (helper 20, cb8422605, checked): REF B 3fc6b50ed 3/5/0 of 8 distinct gates: PASS WS109, PILOT, STOL; FAIL PILOTMATRIX (6 regressed, same as A), UNIFY x4 (same as A, C), TAKEOFF (same East Point cub row), ALTIPORT 3 shards (same 6 rows as C); B ws109 --selftest 'GATE WS109 SELFTEST: PASS (rows 1, 3, 4, 6 caught the old pilot)'; no reruns, no kills
 - slaunch-1 CLAIMED by helper 20 (8c8336dc1, checked), P 9bbfddf65 first, then B
 - ws365-b-1 DONE (helper 26, f3b0f0760, checked): A 068526967 and B 88761dc5a all 7 PASS (ROUNDTRIP first runs CUT at 1800 s both sides = NO VERDICT; reruns alone uncapped PASS A 34 min, B 27 min); HWCOV SELFTEST PASS, 'caught a pick in a lifted chain falls through (WS-365) (3 checks failed)' reads red; NEW on A: HWCOV 1H-1J + 3 WS-365 ROUNDTRIP rows, all ok; GONE none
 - sceditopen-1 CLAIMED by helper 26 (d8a36ee74, checked); world/sceditopen tip = e42dd6d2d = A
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws632-3 (helper 26): towngeo ran to timeout 7200 (exit 124, 10:01Z; only A's ERROR line) before the stop landed; told again: no retry, towngeo line 'stopped on World's word (superseded by ws632-4)'; step 2 running on A
 - fmcut-1 (WORKER-4): FMIST/CLOUD/CLOUDGHOST PASS, CEIL SAME; retro DIFFERENT (STILL held; forced +1200 m: 2375-2738 px differ, max 168); cloudy ERROR (page-call time-out after Chrome OOM 7.5 GB) -> one retry chained after ws635-air-2
 - 10:23Z regroup-oo-a received (* Garage, A0 go): refs checked; QUEUED note (meta.txt) fffe11f8a; chained after ws629-1
+- ws635-air-2 FAILED (WORKER-4): 5/1 of 6; GARAGEFIRST 1c NEW ('... and no other (8 sites)'; base PASS); RAIN and ROUNDTRIP fixed; FRAMECOST PASS
