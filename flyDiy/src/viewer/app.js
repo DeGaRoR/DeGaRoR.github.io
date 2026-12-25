@@ -18088,11 +18088,6 @@
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
-  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
-  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
-  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
-  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
-  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
@@ -19696,6 +19691,7 @@
     if (edSeeded || !E || !E.applySpecSteps || !genSpec || !genSpec.cage || !Object.keys(genSpec.cage).length) { seedEditor(); return; }
     edSeeded = true;
     try {
+      if (E.armSeedCut) E.armSeedCut();   // LAB-WORKERS 4: its whole build leaves the detail layers to the slices (the seed step runs them)
       let g; try { garageFloodArm(slotOnStand() || ''); g = E.applySpecSteps(genSpec); } finally { garageFloodArm(null); }   // (G3358)
       yield* g;
     }
@@ -25332,6 +25328,9 @@
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
   bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
+  // (the seed's assets in flight: the seed step waits for them, SEED_WARM_MS at most - LAB-WORKERS 3 below)
+  let seedWarm = null, seedAskT = 0;
+  const SEED_WARM_MS = 6000, SEED_IDLE_MS = 1000;   // (LAB-WORKERS 6: of that, idle - nothing else to run - 1 s in all)
   const aircraftStep = () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
@@ -25383,6 +25382,15 @@
   // the Cub as the garage's spec - then this step reads it as it reads a restored working build, and builds ONE aeroplane.
   // Not a first visit (a saved build, a rig): no seed to wait for, as before
   bootStep('aircraft', 'building your aeroplane', 6, () => {
+    // LAB-WORKERS 3 (A0 24 Dec, item 5 of the HP Lab profile): THE SEED'S ASSETS AHEAD OF IT. The pilot's character (the racer, or
+    // the career's pilot) and the panel's hardware kit were first asked for INSIDE the seed's build (_cage_crew charOf,
+    // _cage_panel hwGet), and each landing rebuilt the whole aeroplane: on the HP 1.45 s (the kit) and 0.8 s (the pilot),
+    // two long tasks before the garage was up. Asked here, ~6 s before the seed, they are in when it builds and neither
+    // rebuild runs. A load still in flight at the seed: charOf / hwGet join it and rebuild when it lands, as before.
+    seedWarm = []; seedAskT = perfNow();   // (LAB-WORKERS 6: the guarded clock - GATE UISMOKE's sandbox has no performance)
+    try { const CC = window.CAGE_CHAR, k = CC && (window.FLYDIY_CREW_PILOT || CC.RACER); if (k && CC.load && !CC.ready(k)) seedWarm.push(CC.load(k)); } catch (e) {}
+    try { if (typeof propWarm === 'function' && typeof PROP_REG !== 'undefined' && PROP_REG.props) for (const k of ['hw_knob', 'hw_key']) if (PROP_REG.props[k]) seedWarm.push(propWarm(k)); } catch (e) {}
+    // (WS-618: asked before the first visit waits for its Cub - in flight while the list and the Cub's file come)
     const seedP = typeof window.GARAGE_BOOT_SEED === 'function' ? window.GARAGE_BOOT_SEED() : null;
     if (!seedP) return aircraftStep();
     return seedP.then(() => aircraftStep(), e => { console.error('first seed:', e); return aircraftStep(); });
@@ -25426,9 +25434,22 @@
     const H = edHold; edHold = null;
     if (!edSeedOwed || !H) { if (H) H.release(); return; }
     edSeedOwed = false;
+    // LAB-WORKERS 5 (GATE BOOTLIFT, 24 Dec: LAB-WORKERS 3 made this step WAIT up to 6 s for them before the seed - dead time to the
+    // boot's watchdog, which lifts any chain at five times its hard timeout: the gate's 1.5 s case lifted it). The seed builds at
+    // once. Its pilot and the panel's kit are read by ONE layer, the crew (CAGE_PANEL.build is the crew's), which the seed
+    // leaves to its slices (LAB-WORKERS 4): only the crew's slice waits for them, while the slices that do not read it run,
+    // until SEED_WARM_MS after the ask, and never past half the watchdog's last resort. Late or failed: the crew builds without
+    // them and their landing rebuilds, as before
+    const W = seedWarm; seedWarm = null;
+    const warm = W && W.length ? { wait: Promise.all(W.map(p => Promise.resolve(p).catch(() => null))), idle: SEED_IDLE_MS, until: () => {
+      const B = window.BOOT, k = (window.GFX && window.GFX.soft && window.GFX.soft()) ? 20 : 1;   // (boot.js's own factor)
+      const last = B && B.opt && B.state === 'loading' ? B.opt.t0 + 2.5 * (B.opt.hard || 120000) * k : Infinity;
+      return Math.min(seedAskT + SEED_WARM_MS, last); } } : null;
     const g = seedEditorSteps();
     function* held() { for (;;) { const r = H.run(() => g.next()); if (r.done) return r.value; yield r.value; } }
     return sliced(held(), 'seed', 'your aeroplane on the stand')
+      // LAB-WORKERS 4: ...then the detail layers it left, a task each (CAGE_UI.seedCutRun), still under the hold
+      .then(() => { const U = window.CAGE_UI; return U && U.seedCutRun ? U.seedCutRun(8000, warm) : null; })
       .then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
   });
   // ...AND THE AEROPLANE BEHIND THE CAGE IS THE CAGE. Until now the first
