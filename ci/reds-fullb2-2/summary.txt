@@ -89,7 +89,8 @@ line 09 (rc 1): WINGFLEX UNIFY WS109 APSMOOTH
   UNIFY              FAIL: GATE UNIFY: FAIL | GATE UNIFY: FAIL | GATE UNIFY: FAIL | GATE UNIFY: FAIL
   WS109              PASS: GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS | GATE WS109: PASS
   APSMOOTH           FAIL: GATE APSMOOTH: FAIL
-line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+line 10 (rc 0): NOCONES
+  NOCONES            PASS: GATE NOCONES: PASS
 line 11 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
 line 12 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 line 13 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
@@ -122,4 +123,4 @@ FAIL rows, word for word (per gate):
     FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 72 / FAIL 5 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 73 / FAIL 5 / NO VERDICT 0
