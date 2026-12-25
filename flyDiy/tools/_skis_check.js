@@ -34,6 +34,11 @@
 //   metal 877.84 -> 878.76 kg, CG x 0.6570 -> 0.6551, Vs 22.04 -> 22.05 m/s, take-off run 142 -> 143 m, climb 7.16 -> 7.15
 //   m/s; floats 941.45 -> 942.54 kg, CG x 0.6645 -> 0.6627, Vs 24.23 -> 24.24, run 205 -> 206 m, climb 6.58 -> 6.56. The
 //   other two records unchanged.
+//   RE-BLESSED 25 Dec (brutus-3 d99873f0c, A0's grant, read by REDS; bisected by REDS, reds-skisb3-1): SEVEN DEFS, ONE
+//   CAUSE, DEF ONLY - floatkit-props-4 (merged at b6e680b924) adds the float kit's undo memory cage.fltKitPrevDrop = 0 to
+//   the page's defaults, written into every joined build. Inert: read only by the editor's float page (_cage_float.js
+//   store / restore) and GATE FLOATKIT, nothing in src; GEN_CAGE_ROW_NEUTRAL keeps it out of every key. The seven sheets
+//   and 300 steps stay to the bit (planes-rebless-b3).
 //
 //  1 ABSENT IS AS TODAY: seven builds without skis (the validated six and the Carbon Cub) build the def, the shakedown
 //    sheet and 300 flown steps of the core before the skis, to the bit (tools/_skis_bytes.js, a process a build;
