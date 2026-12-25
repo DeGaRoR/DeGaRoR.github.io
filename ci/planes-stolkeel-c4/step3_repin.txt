@@ -1,0 +1,35 @@
+step 1 FAIL rows read: 5
+builds.cub: def ebd6cf7a3036bb4e -> 740dbfc6730aa622 | fly e1acfadba1a65a95 -> a9ada680b82b90c3 | draw f2c003f9d86628a7 -> 2f9a85e47a09c4d3 | check 6e1a2a4da24292ad -> 7d15525b01cc7560
+   checkWords old: warn Vref 67.28 km/h, Vs0 51.75, TO 158 m
+   checkWords new: warn Vref 67.31 km/h, Vs0 51.78, TO 158 m
+builds.jodel: def 404708ef5a499d82 -> 3bc2c845eef9450c | fly 847a53bed74048e7 -> f533e6ac435618ce | draw 4a1369f452f3d2ce -> c9231e045d09dd89 | check e5ae54c33a1258a9 -> 4705cf3eb4f7f9a3
+   checkWords old: warn Vref 80.22 km/h, Vs0 61.71, TO 211 m
+   checkWords new: warn Vref 80.21 km/h, Vs0 61.70, TO 211 m
+builds.metal: def a47b7f25ae809033 -> a01cba00f534261f | fly 93e2bf3ce7fea1a2 -> df97be7370acb3e9 | draw 2c9cba40a0131d22 -> b89e2c64cf63f7de | check 5d19a0ca722b0378 -> 834128b4d42b7d81
+   checkWords old: pass Vref 102.22 km/h, Vs0 78.63, TO 407 m
+   checkWords new: pass Vref 102.54 km/h, Vs0 78.88, TO 415 m
+builds.floats: def 3a7be2feea6b5a8b -> 2f134273d35d01c6 | fly ffe55ef882af2fda -> 83b6d5a95ecead5f | draw a11c1e19ef74b0ac -> ae6f6ea20c70c8d1 | check 4ec39c5e85374461 -> 23fc3ebb616ab35f
+   checkWords old: pass Vref 113.40 km/h, Vs0 87.23, TO 205 m
+   checkWords new: pass Vref 113.43 km/h, Vs0 87.25, TO 204 m
+cards.c172: def 7cf3943003488c39 -> 2efb88784f238589 | fly f35eda90daae4505 -> 87a4011378146ab3 | draw 196e79605c7c4618 -> f2203b5ab6419882
+cards.caravan: def 5c81b2a84cd1e3d5 -> ae7cc9dabd8a772c | fly 7b4c27fc805db3c7 -> 88aa71d247d7afd1 | draw 22acc63de9d84685 -> 2d1c77e4f1d602b0
+cards.rv: def daa1ffa7e4c1a510 -> e9c7b07ceee25e62 | fly f8878f438bff5964 -> 5bbb4cec56ee39cf | draw 8fd33d4e434e4ff3 -> 9c153c4acbe583f8
+cards.roadster: def 60ad1f0cc97ba956 -> 60ad1f0cc97ba956 | fly f6d302f00d5ba2ec -> 153fe662c88c4566 | draw 4971c06dcaa4db99 -> 4971c06dcaa4db99
+cards.pusherPod: def 841f2b8eb9da5c88 -> df1c68d431692f50 | fly 1d9fc4ef935ec2a9 -> 51efe63c4af7c4b6 | draw c53e5e475b9aafcf -> a3230c08b8a8f934
+cards.motorglider: def 86b17c87f306b342 -> 4f54615460b8d360 | fly 7c6b1fe90f45203c -> 6a1f09a8ca84e2c7 | draw da02ed1676d6b005 -> 24e3a2b9c05bf1d0
+cards.etrainer: def d5c6310fcfceeeab -> ffeffd6f85b22e1b | fly bd2b83027e3b279b -> 999178b0384c41fb | draw b34aa49240e0ffd6 -> e51e4845d69b5c8e
+cards.ttail: def d8b35f2f52c2aa7b -> e82e7e3e18384bc6 | fly 80b10ac784a144a3 -> 5016a0bb6821614a | draw 8e85aadedabcf9de -> b163ba461a9c267c
+cards.vtail: def b1a62646530079b4 -> 07c9eeead06f7021 | fly b3f13e270e7cc0e2 -> 18d5a729d5fa1dde | draw 8f901abbb8c1a08e -> 8f901abbb8c1a08e
+cards.mw5: def 731177fc30ad4e29 -> 731177fc30ad4e29 | fly 88e54c0d5f4d55f4 -> 7ec6f302741505df | draw c5739f8eda056b34 -> c5739f8eda056b34
+cards.archaeopteryx: def 67adf5ddad28fe35 -> 8c6a7e51fc9161b8 | fly 144e1ac696d99629 -> 8c7424d313b09343 | draw d52b4de848877383 -> 75173cd6bef38179
+cards.ls4: def ec69e52cdf855fbd -> d355e59982718ceb | fly 34857bf83b6ed3ca -> 6d63c68faf3b4139 | draw d547b1937ed7c083 -> 4562754c93b678a3
+cards.da62: def 243d7396ad8229f2 -> e30a80e8647cfc6f | fly acf7aac31b2597e5 -> 70fa7bcd4c9e31cb | draw 7751683333718ad0 -> bc620d7de2f8301a
+cards.twinBush: def f415a9c692120d2c -> 5fbde4d63aad0b66 | fly 403ac9b5a7a732ac -> b7370e87d2efb9e9 | draw 91a54b2512fd5e77 -> a637e99b6f07651a
+cards.skymaster: def b389a5d476f6f033 -> 63e433d2f598b109 | fly 4b7a078cbda6f3cb -> b13b18ae38195053 | draw b035fc494861f62e -> b035fc494861f62e
+cards.p38: def c92295d7333c1850 -> c92295d7333c1850 | fly 2dd101acca85276c -> 534f3ec9fd3b4297 | draw fa5c77823eb3eece -> fa5c77823eb3eece
+cards.pushPull: def 415e9e30b7fe295f -> 0ce31f17030004b7 | fly 9ca8e03dcdce7d0d -> 1dfacdb85be98c88 | draw b69ae47422783fe4 -> b69ae47422783fe4
+cards.trimotor: def 63f472ede18c4991 -> 916807c6be4958d1 | fly 2402958b145bdd23 -> d8bcd160d4853f81 | draw 34ca53677a0b0569 -> 2cea8ab325d05cc4
+cards.fourEngine: def ef66f94888d3256b -> 92381ddd3dbf914f | fly 2502d98db85e7edd -> d87ab16078ef9d0d | draw eaac9abaa2af1e60 -> cdb480f25cf17fa4
+cub lap old: {"hash":"65d6f7dc1442c35b","phases":10,"t":362.8833333333333,"liftRun":105.48686568505582,"ldgRun":93,"outcome":"completed"}
+cub lap new: {"hash":"b47a1afa16e20e52","phases":10,"t":363.0833333333333,"liftRun":105.33915375454325,"ldgRun":93,"outcome":"completed"} (re-taken)
+REPLACED: builds.cub builds.jodel builds.metal builds.floats cards.c172 cards.caravan cards.rv cards.roadster cards.pusherPod cards.motorglider cards.etrainer cards.ttail cards.vtail cards.mw5 cards.archaeopteryx cards.ls4 cards.da62 cards.twinBush cards.skymaster cards.p38 cards.pushPull cards.trimotor cards.fourEngine
