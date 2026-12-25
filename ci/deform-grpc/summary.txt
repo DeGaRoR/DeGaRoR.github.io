@@ -1,0 +1,1 @@
+RUNNING deform-grpc, SECOND TRY (the first stopped at my own HEAD check, which ran after my RUNNING commit: nothing ran) (started 10:01:17): 8fa922da0 (claude/scratch-deform-grpc), bash ci_tools/deform-grpc/run.sh (read first: build, then DMGWALL metal as is + unsized, then DMGCLUSTERS as is + unsized, 2 at a time; the unsized preload only calls genSizeMapSet(null))
