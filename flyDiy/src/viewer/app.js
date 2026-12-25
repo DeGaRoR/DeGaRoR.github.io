@@ -60,6 +60,7 @@
   // THE WORLD EDITOR (G387): open = the host places the camera and the sim is held; PREM.host is
   // premises_host.js's, PREM.ed the mounted premises_ui.js; the panel is a right-hand column over
   // the flight screen and the view a transparent sheet over the canvas that takes the mouse
+  const PREM_OPEN_DIST = 90, PREM_OPEN_PITCH = 0.9;   // SCENERY-EDIT-OPEN: the editor's first eye - 90 m off, 52 deg down (an apron and its discs)
   const PREM = { open: false, host: null, ed: null, panel: null, view: null, R: null,
     openEditor() {
       if (PREM.open) return;
@@ -77,6 +78,9 @@
       PREM.R = WF0.premisesStart(); if (!PREM.R) return;
       window.PREMISES_HOST_OPEN = true;
       PREM.wasRunning = running; running = false;   // REVIEW 2026-10-04 (B24): the editor holds the flight; close() hands it back
+      // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof: the aeroplane taxied on the autopilot under the open editor): the pause
+      // menu's whole hold - the world's clocks too (FLYDIY_HELD: traffic, the sea, the trees stand), handed back by close()
+      PREM.wasUser = userPaused; userPaused = true;
       if (!PREM.panel) {
         // THE EDITOR'S CHROME (G398): inside #ui, so it wears the flight screen's own grammar
         // (flight.css section 9: the plate, the rail buttons, the rows, pills, switches and
@@ -108,11 +112,20 @@
       // THE CAMERA WHERE THE WORLD WAS, WASD BY DEFAULT (the user, 24 Oct: "WASD by default; open the world editor with the camera
       // where the world was, not miles away"): the flight's eye kept before the host takes the camera; the orbit's centre on the
       // aeroplane (not the island-wide extent), and the editor opens in FLY seeded from that eye - Tab for the orbit or the map
-      const eye0 = camera.position.clone(), q0 = camera.quaternion.clone();
+      const eye0 = camera.position.clone();
       PREM.host.attach();
-      { const cg = sim.cgPos(); PREM.host.cameras.centreOn(cg[0], cg[2]); }
-      if (PREM.host.cameras.flyOk()) { camera.position.copy(eye0); camera.quaternion.copy(q0); PREM.host.cameras.set('fly'); }
-      else PREM.host.cameras.set(PREM.host.cameras.mode());
+      // SCENERY-EDIT-OPEN (A0 24 Dec, the browser proof: the fly camera opened ~2 m off the ground, the discs specks, the rim off the
+      // screen): still WASD by default and where the world was, but LOOKING DOWN at where the aeroplane stood, PREM_OPEN_DIST metres
+      // from it, PREM_OPEN_PITCH down, from the flight eye's side (the orbit aimed the same, Tab)
+      { const cg = sim.cgPos(), cs = PREM.host.cameras; cs.centreOn(cg[0], cg[2]);
+        const yo = Math.atan2(eye0.x - cg[0], eye0.z - cg[2]), y0 = isFinite(yo) && Math.hypot(eye0.x - cg[0], eye0.z - cg[2]) > 0.5 ? yo : undefined;
+        if (cs.aim) cs.aim(PREM_OPEN_DIST, PREM_OPEN_PITCH, y0);
+        if (cs.flyOk()) {
+          const yy = y0 !== undefined ? y0 : 0, gy = world.terrainH(cg[0], cg[2]), h = Math.cos(PREM_OPEN_PITCH) * PREM_OPEN_DIST;
+          const ex = cg[0] + h * Math.sin(yy), ez = cg[2] + h * Math.cos(yy), ey = Math.max(gy + Math.sin(PREM_OPEN_PITCH) * PREM_OPEN_DIST, world.terrainH(ex, ez) + 15);
+          camera.up.set(0, 1, 0); camera.position.set(ex, ey, ez); camera.lookAt(cg[0], gy, cg[2]); cs.set('fly');
+        } else cs.set('orbit');
+      }
       const els = { chk: document.getElementById('premChk'), plaque: document.getElementById('premPlaque'), strip: document.getElementById('premStrip'), rail: document.getElementById('premRail') };
       const rec0 = world.premises.rec ? PREMISES_GEN.envelope(world.premises.rec.name || null, world.premises.rec) : null;   // BEFORE the mount: the mount's first rebuild recomposes the world with what the editor holds
       PREM.ed = window.PREMISES_UI.mount(PREM.body, {
@@ -173,7 +186,7 @@
       PREM.open = false; window.PREMISES_HOST_OPEN = false;
       // REVIEW 2026-10-04 (B24): close() left `running` false without `userPaused` - the aeroplane held while the sea, the
       // trees and the animals ran on (FLYDIY_HELD false), and the pause button showed the editor's hold as the player's
-      running = PREM.wasRunning !== false;
+      running = PREM.wasRunning !== false; userPaused = running ? false : !!PREM.wasUser;   // (SCENERY-EDIT-OPEN: the world's clocks back as they were)
       $('bPause').textContent = running ? 'Pause' : 'Resume'; $('bPause').classList.toggle('on', !running);
       if (PREM.ed) { PREM.ed.close(); PREM.ed = null; }
       if (PREM.host) { PREM.host.detach(); }
@@ -17437,6 +17450,7 @@
     // they fly to the strip bolted to the wing.
     rigLift = 0; clearLoadViz();
     inGarage = false; rolledOut = true;
+    try { flLayout(); } catch (e) {}   // EDIT-FAST (a): the flight screen laid out on the way out (the loop skips it in the shed)
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
@@ -18048,6 +18062,11 @@
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
+  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
+  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
+  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
+  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
+  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
@@ -18952,10 +18971,33 @@
   // parallel compile, counted (the world's depth variants too), then two frames. The overlay fades in only
   // after 0.45 s (style.css), so a change that re-keys nothing never shows. gfx_settings.js calls it after a
   // row is picked; the frame rate row, a screen already up and a page without compileAsync skip it.
+  // WS-365: an earlier chain's steps under the settings screen. Its picture is held, so a step that waits for drawn frames is let
+  // go (this screen draws its own at the end); a step that shows no sign of life for 15 s is left behind (the screen's own
+  // watchdog lifts at 20: it would show the world before the pick's programs are linked); one that fails does not stop the rest
+  function settleAfter(left, cur) {
+    const under = p => new Promise(res => {
+      let on = true; const t0 = performance.now(), end = () => { if (on) { on = false; res(); } };
+      Promise.resolve(p).then(end, e => { console.warn('settings, an earlier step:', e && e.message); end(); });
+      const look = () => {
+        if (!on) return;
+        if (holdRender && frameWait) { const w = frameWait; frameWait = null; w.res(); }
+        if (performance.now() - Math.max(t0, BOOT.lastEvent || 0) > 15000) { console.warn('settings: an earlier loading step never ended'); end(); return; }
+        setTimeout(look, 50);
+      };
+      look();
+    });
+    return [{ id: 'earlier', label: 'the loading before', w: 4, fn: () => under(cur) }]
+      .concat(left.map(s => ({ id: s.id, label: s.label, w: s.w, fn: () => { holdRender = true; return under(typeof s.fn === 'function' ? s.fn() : null); } })),
+        [{ id: 'hold', label: 'the new settings', w: 1, fn: () => { holdRender = true; } }]);
+  }
   function settleScreen(what) {
     if (what === 'fps' || typeof BOOT === 'undefined' || typeof BOOT.show !== 'function' || !BOOT.log || typeof renderer.compileAsync !== 'function') return;
-    // a loading screen is up (its own steps compile what they draw), or a lifted one's chain still runs
-    if (BOOT.state !== 'gone' || (typeof BOOT.busy === 'function' && BOOT.busy())) return;
+    // a loading screen is up: its own steps compile what they draw
+    if (BOOT.state !== 'gone') return;
+    // WS-365 (A0, 16 Dec): A LIFTED SCREEN'S CHAIN STILL RUNS (the watchdog, 'skip'). The pick fell through here and its programs
+    // linked in the next drawn frame, in the open. Now the settings screen takes the chain over: the step running is waited
+    // for, the steps left run first, in their order, then this pick's own
+    const left = typeof BOOT.busy === 'function' && BOOT.busy() ? BOOT.steps.slice(BOOT.stepI) : null, cur = left ? BOOT.cur : null;
     const garage = !!inGarage, sc = garage ? hangarScene : scene;
     if (!sc || (!garage && !WF)) return;
     // the flight holds while the screen is up (nobody flies blind), and goes on where it was
@@ -18963,6 +19005,7 @@
     if (held) running = false;
     holdRender = true;
     const steps = [
+      ...(left ? settleAfter(left, cur) : []),
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
           .then(() => garage ? null : damageRekey())   // WS-484: the damage's awake programs re-key too
@@ -23202,7 +23245,10 @@
     if (bad && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw) $('flNoticeV').textContent = st.any
       ? 'the bench has not passed for this build'
       : 'nothing on the bench has been run for this build';
-    if (shakeDeferred()) flVs = 0;                                // G1302: re-read post-idle
+    // LAB-WORKERS 2 (the HP's Lab profile, 24 Dec): flVs is a FLIGHT's number (the stall warning, the IAS floor) - off a flight it
+    // is not computed. The bench's first render (benchInit, at the page's evaluation, before the boot) ran the TEMPLATE's
+    // shakedown here on a new core: 1.25 s on the HP for an aeroplane nobody sees. A flight's phase moves call this again.
+    if (shakeDeferred() || !started) flVs = 0;                    // G1302: re-read post-idle
     else try { const sh = shakeOf(); flVs = (sh && sh.Vs) || 0; } catch (e) { flVs = 0; }
     flLayout();                 // the phase name is half of the PFD's width
   }
@@ -23266,6 +23312,9 @@
       !!(window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen && window.FLEET_SCREEN.isOpen());   // (FLEET: and the Fleet screen's)
   };
   function gmHold(on) {   // #bPause's own click, said from here
+    // SCENERY-EDIT-OPEN (A0 24 Dec): the menu's 'open the scenery editor' - the menu then closes and let go of ITS hold, under the
+    // editor's (the aeroplane flew on under the open editor); its let-go is the editor's to give at its close
+    if (!on && PREM.open) { PREM.wasRunning = true; PREM.wasUser = false; return; }
     { const DM = driveOn(); if (DM) { DM.paused = !!on; userPaused = !!on; return; } }   // TOW-LAUNCH: the car holds, the aeroplane stays held
     running = !on; userPaused = !!on;
     const b = $('bPause'); if (b) { b.textContent = running ? 'Pause' : 'Run'; b.classList.toggle('on', !running); }
@@ -24597,6 +24646,8 @@
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
+  // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps
+  try { if (/[?&]phys2=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS2 = false; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
@@ -24777,7 +24828,7 @@
     // SHED (the craft phase's screen, after an edit): the page's sim stands in the room there, the worker's on the stand, so
     // the flight begun was refused ("the worker placed another aeroplane") and begun again on the reveal - a wasted init
     else if (rollHold) { PACE.hold(); if (SIMW && !inGarage) SIMW.warm(); }
-    else if (running && !inGarage) {
+    else if (running && !inGarage && !PREM.open) {   // (SCENERY-EDIT-OPEN: nothing steps under the open editor, whoever set running)
       // A9: 2× steps twice a frame on the test flight; a doubled step that
       // costs more than a frame for half a second drops itself back to 1×
       // G586: THE STEPS THE REAL TIME OWES (PACE.frame), each the solver's own 1/60 s - one at a steady 60,
@@ -25105,7 +25156,12 @@
     // out of the shed its static depths are let go
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
-    const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
+    // WS-554 D: A RELEASE IN SLICES HOLDS THE GARAGE PICTURE. While the editor's release runs its layers a task each
+    // (_cage_ui.js sliceRun, CAGE_UI.slicing()), the aeroplane in the scene is half old, half new: no new frame is drawn
+    // (nor the shed's shadow passes), the canvas keeps the last whole aeroplane and the main thread is the interface's
+    // between slices; the last slice's frame shows the new one. Off: window.FLYDIY_RELHOLD = false
+    const relHold = inGarage && !introAt && window.FLYDIY_RELHOLD !== false && !!(window.CAGE_UI && (window.CAGE_UI.held ? window.CAGE_UI.held() : window.CAGE_UI.slicing && window.CAGE_UI.slicing()));
+    const shedSh = inShed && !studioOn && !relHold && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
     // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again
     if (inShed && !studioOn && window.SHED_SHADOW && inGarage && !introAt && matOnceHold(garageScene(), false)) MAT1.shed++;
@@ -25117,7 +25173,8 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
-    if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+    if (relHold) framePresented = false;
+    else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -25275,7 +25332,10 @@
       } catch (e) { console.error('wip restore:', e); }
     }
     // G999: the shakedown of the aeroplane about to be built, in this task; the build in the next
-    if (screenCan() && typeof buildGen === 'function' && typeof genShakedown === 'function') {
+    // LAB-WORKERS 2: ...but only where no sheet thread will compute it (G2920): with the thread the garage's readouts ask it
+    // and step down until it lands (G1302) - nothing in the boot reads the sheet (the HP: 1.2-1.5 s off the page, the same
+    // numbers ~15 s after the garage is up). No thread (file://, ?sheetw=0, a dead link): the warm, as before
+    if (screenCan() && (!SHEET || SHEET.dead) && typeof buildGen === 'function' && typeof genShakedown === 'function') {
       try { shakeFetch(buildGen(genSpec)); } catch (e) { console.warn('shakedown warm:', e && e.message); }
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }

@@ -141,6 +141,7 @@
     return metaIdx.get(k) || null;
   };
   const num = v => { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); };
+  let view = null;   // (LAB-HIST: the Workshop's history view host, H.into below)
   const H = makeHistory({
     P: () => { const c = C(); return c && c.P; },
     view: k => k in VK(),
@@ -248,6 +249,24 @@
     const em = h.querySelector('em'); if (em) em.textContent = H.size() ? H.size() + (H.size() === 1 ? ' step' : ' steps') : '';
     rowsInto(h.querySelector('#edHistRows'));
     if (sheet && !sheet.hidden) rowsInto(sheet.querySelector('.ehRows'));
+    viewPaint();
+  }
+  // LAB-HIST (the user 24 Dec: "replace the now defunct wear tab with the history"): THE WORKSHOP'S HISTORY VIEW - the same
+  // list as a view of the properties column (editor.js setView('history'), in the hidden Wear tab's place), drawn into the
+  // host the view hands over, and redrawn with the others while it stands
+  H.into = el => {
+    view = el || null;
+    if (!el) return;
+    el.innerHTML = '<div class="ehLead"></div><div class="ehRows"></div>';
+    el.querySelector('.ehRows').addEventListener('click', onList);
+    viewPaint();
+  };
+  function viewPaint() {
+    if (!view || !view.isConnected) return;
+    const n = H.size(), lead = view.querySelector('.ehLead');
+    if (lead) lead.textContent = n ? n + (n === 1 ? ' step' : ' steps') + ', newest first: tap one to go back to it, × removes only that step.'
+      : 'No edits yet: each change you make lands here, newest first, and a tap goes back to it.';
+    rowsInto(view.querySelector('.ehRows'));
   }
   // THE PHONE: the same list in a bottom sheet (the long press on undo, editor.js QUICK's alt)
   H.sheet = open => {

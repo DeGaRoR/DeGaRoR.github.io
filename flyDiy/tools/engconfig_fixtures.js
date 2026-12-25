@@ -42,6 +42,20 @@
 //     into the card by applyEngPreset as WIDTH-1's cylK is; drawing only (no src/core file reads it; GATE ENGID 11c)
 // The nose tank is back to the energy layer's own 60 L deck auto-fit (genfuel-4's lifted 90 L box left with its merge).
 // No other field of the four moved.
+//
+// REBAKED 24 Dec 2026 (* Planes - seaplanes, WS-270 float kit, floatkit-props-4 on brutus-1 c6ff5cd98): THE FOUR ONLY, one
+// leaf: cage.fltKitPrevDrop 0 added - the float kit's new undo memory (_cage_float.js PAGE.defaults: the keel height it gives
+// back when the floats come off), written into every card at its default as fltKitPrevPitch already is. Leaf diff and the
+// file from cloud JOB floatkit-r6 (claude/ci-results-floatkit-r6 6eaff53b2); the four's cut-engine circuit, certificate and
+// bench rows read word for word as on c6ff5cd98. The push-pull and the trimotor still differ as on brutus-1 (not rewritten).
+//
+// REBAKED 25 Dec 2026 (* Engines - heat, HEAT-NET H1b WS-520, engines-heat-5 on brutus-3 8508ba202 = f59322da7; A0 Assist's
+// word): THE FOUR ONLY, ten leaves added, all 0: spec.cooling.ring/band and spec.cooling.units[0..3].ring/band - the
+// advisory heat network's cowl ring (the cowl outside its firewall, m2) and band (aft perimeter x gap, m2) per shell, written
+// by _cage_join.js from the cowl layer's coolRing. Advisory only (the user, 23 Dec): genCooling's margin does not read them
+// and the certificate key drops them (62_gen_aero genHeatAdviceOff), so no verdict moves. floatkit-props-4's
+// cage.fltKitPrevDrop above is kept. Leaf diff and the file from cloud JOB heat5-four (claude/ci-results-heat5-four):
+// ENGCONFIG's card row then reads "four: the saved file is the bake"; the push-pull and the trimotor still differ (master's).
 'use strict';
 const fs = require('fs'), path = require('path');
 const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)

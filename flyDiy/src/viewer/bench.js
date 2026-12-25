@@ -70,7 +70,17 @@ function benchDesignHtml(d) {
       '<i>' + mark[r.level] + '</i><b>' + esc(r.label) + '</b><em>' +
       (r.value == null ? (r.level === 'pass' ? 'stable' : '—') : esc(r.value) + (r.unit ? ' ' + esc(r.unit) : '')) + '</em>' +
       (r.level !== 'pass' ? '<div>' + esc(r.why) + (r.fix ? '<br>→ ' + esc(r.fix) : '') + '</div>' : '') +
+      benchAdviceHtml(r.advice, esc) +
       '</div>').join('') + '</div>';
+}
+// HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now, with the new model"): the cooling row's second opinion, one
+// line under it - the new air model's margin, its level, what limits and the hint. Shown, never the row's level: today's
+// law still decides the certificate (62_gen_aero genHeatAdvice, GATE HEATNET ADVISORY)
+function benchAdviceHtml(a, esc) {
+  if (!a || a.margin == null) return '';
+  const lim = { engine: 'the engine\'s fins limit', outlet: 'the way out limits', inlet: 'the inlets limit' }[a.limit] || '';
+  return '<div class="bDcA ' + esc(a.level) + '">new air model (advisory): <em>' + esc(a.margin) + ' x</em> ' + esc(a.level) +
+    (lim ? ' · ' + lim : '') + (a.hint ? ' — ' + esc(a.hint) : '') + '</div>';
 }
 
 // EDITOR-WINS 1b (the user 6 Dec): THE ROWS OUTSIDE THEIR TESTED RANGE - a typed value past a slider's end is accepted and
@@ -504,7 +514,7 @@ const BENCH_TESTS = [
       } catch (e) {}
       if (aidRows.length) {
         const keep = r => ({ id: r.id, group: r.group, label: r.label, level: r.level, value: r.value, unit: r.unit, limit: r.limit,
-                             why: r.why, fix: r.fix, tier: r.tier, proposed: !!r.proposed });
+                             why: r.why, fix: r.fix, tier: r.tier, proposed: !!r.proposed, ...(r.advice ? { advice: r.advice } : {}) });
         if (dsg) dsg.rows = dsg.rows.concat(aidRows.map(keep));
       }
       // TANK-FIT (the user, 3 Nov: an unfit tank is "red warning and refusal of certification, but flies"): each tank

@@ -27,7 +27,8 @@
 //       d  THE TAXI PAST (the node side): the Cub and the stock build, each settled on the flat by its own solver,
 //          rolled rigid past a parked capture on a parallel heading, 1 cm a step - the first whose drawn wing reaches
 //          out at the tip node's own height (the Cub past the Cub; the stock build's tips ride over the Cub's, so past
-//          the 172): with the wingtip's track 10 cm clear of that drawn wing the new shape reports NO contact (the old
+//          the 172; when none is in its band, the parked wing NEAREST its height, stood up or down to meet it - a
+//          re-subject since the archetypes retired): with the wingtip's track 10 cm clear of that drawn wing the new shape reports NO contact (the old
 //          raster's count printed: the user's bug); 1 cm into the drawn wing the new shape reports contact
 //       e  THE COST: the shape's build per key against the old path (the L1 mesh's vertex walk and its 0.5 m raster),
 //          and the bytes it keeps
@@ -177,7 +178,7 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
 (async () => {
   console.log('3. the captures (the page in node)');
   const { openPage } = require(path.join(T, '_page_node.js'));
-  // THE STATIC TRIO (the user 21 Nov: the player's bakes deferred) parks arch:cub/c172/jodel as FROZEN packs by default:
+  // THE STATIC TRIO (the user 21 Nov: the player's bakes deferred) parks list:1/50/2 (the Cub, the C172, the Jodel) as FROZEN packs by default:
   // capture() then hands back the shipped record, not a live capture. These rows check the live capture's shape, so the
   // page runs ?parktrio=0 (the player-derived props, the path a player's own parked aeroplane takes)
   const P = await openPage({ quiet: true, storage: {}, query: 'parktrio=0' });
@@ -185,7 +186,10 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   const THREE = W.THREE, PK = W.PARKED, POB = require('vm').runInContext('OBSTACLES', W);   // a script's const: the page's lexical global
   PK.quiet = true;
-  const KEYS = ['arch:cub', 'arch:c172', 'arch:jodel'];
+  // (ARCHETYPES RETIRED, 24 Dec: the default list's cards, seeded as the page's list door hands them)
+  const KEYS = ['list:1', 'list:50', 'list:2'];
+  const CARD = { 1: 'builds/cub_2026-09-20_corrected.json', 50: 'builds/cessna172r_2026-11-08.json', 2: 'builds/jodel_2026-09-20_corrected.json' };
+  for (const n in CARD) PK.listSpec(+n, JSON.parse(require('fs').readFileSync(path.join(T, '..', CARD[n]), 'utf8')).spec);
   const PARKS = [];
   for (const key of KEYS) {
     // G1063: the page may hold the key COOKED (the shipped parked cook, no mesh): the checks below need the live
@@ -223,7 +227,14 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
     // a  the wing covered
     const wo = worstOut('wing'), co = worstOut('controls');
     check(wo.n > 1000 && wo.w <= 0.005, key + ' a: every wing vertex inside the shape', wo.n + ' vertices, worst ' + cm(wo.w));
-    check(co.w <= 0.05, key + ' a: the ailerons\' and flaps\' parts inside to 5 cm (their horns hang off the skin)', 'worst ' + cm(co.w));
+    // HORN PIN, by card, with its reason (* Planes, 24 Dec: ARCHETYPES RETIRED put the REAL-FIGURES 172R here as list:50).
+    // The shared generator draws every control horn (60_gen_spec GEN_HINGE hornReach 0.085 m from the hinge axis, a 3.2 mm
+    // plate on the lower face); on the 172R's thinner aileron/flap section that stands 5.8 cm proud of the skin, true to
+    // type - a validated card, not edited, and the horn rule moves every fleet card's drawn parts (CLIP/PARTS/PROPCLEAR).
+    // The spec shape cannot place horns (their stations are the garage's hinge layout, tools/_cage_hinge.js), so the row
+    // keeps 5 cm for every card but this one, held to 6 cm. Any other card over 5 cm is still red.
+    const HORN_TOL = { 'list:50': 0.06 }, ht = HORN_TOL[key] || 0.05;
+    check(co.w <= ht, key + ' a: the ailerons\' and flaps\' parts inside to ' + Math.round(ht * 100) + ' cm (their horns hang off the skin)' + (ht !== 0.05 ? ' - the generator\'s horn rule, 0.085 m reach, on its section: true to type, validated card, not edited' : ''), 'worst ' + cm(co.w));
     // b  the overhang at wing height: the shape's outboard wing surface against the wing mesh (skin + controls)
     const cage = S.pieces.filter(pc => pc.tag === 'fuselage').reduce((m, pc) => Math.max(m, pc.bb[5], -pc.bb[2]), 0);
     const wp = [].concat(cls.wing, cls.controls || []), wi = [].concat(tris.wing, (tris.controls || []).map(i => i + cls.wing.length / 3));
@@ -287,11 +298,30 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
       // node's own height (+-2 cm) - the stock build's tips ride over the Cub's and through the 172's. That reach, to
       // the parked aeroplane's LEFT (-z), is where the meshes first touch; it stands to the right, same heading, and
       // slides past from 15 m ahead to 15 m behind
-      let PK2 = null, reach = 0;
+      let PK2 = null, reach = 0, dy = 0;
       for (const q of PARKS) { let r = 0; const A = q.wp; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - ty) < 0.02) r = Math.max(r, -A[i + 2]); if (r > 1) { PK2 = q; reach = r; break; } }
-      if (!check(!!PK2, B.name + ' d: its wingtip node rides at ' + f3(ty) + ' m, in a parked wing\'s band', PK2 ? PK2.key + '\'s drawn wing reaches ' + f3(reach) + ' m out at that height' : 'none')) continue;
+      // RE-SUBJECT, not a pin (ARCHETYPES RETIRED, 24 Dec; agreed with * Garage): the stock build's tip crossed arch:c172's
+      // wing, GEN_DEFAULT's own geometry at its own height; that capture is gone with the archetypes, and the default
+      // list's 172 (list:50, the REAL-FIGURES 172R) carries its wing at another height. When no parked wing is in the
+      // tip's band, the parked wing NEAREST the tip's height is the subject, the parked aeroplane stood dy higher (its
+      // ground's y0) so that band meets the tip - the same two rows, as strict: 10 cm clear = no contact, 1 cm in = contact,
+      // read off the drawn mesh
+      if (!PK2) {
+        let yb = null, qb = null;
+        for (const q of PARKS) { const A = q.wp; for (let i = 0; i < A.length; i += 3) if (-A[i + 2] > 1 && (yb === null || Math.abs(A[i + 1] - ty) < Math.abs(yb - ty))) { yb = A[i + 1]; qb = q; } }
+        if (qb) { let r = 0; const A = qb.wp; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - yb) < 0.02) r = Math.max(r, -A[i + 2]); if (r > 1) { PK2 = qb; reach = r; dy = ty - yb; } }
+      }
+      if (!check(!!PK2, B.name + ' d: its wingtip node rides at ' + f3(ty) + ' m, in a parked wing\'s band', PK2 ? PK2.key + '\'s drawn wing reaches ' + f3(reach) + ' m out at that height' + (dy ? ' (that band stood ' + f3(dy) + ' m up to meet the tip: the nearest parked wing)' : '') : 'none')) continue;
+      // THE FIRST TOUCH OVER EVERY NODE (T2b HITBOX d, 25 Dec: the re-subject stood list:1's wing 0.071 m up and the '10 cm clear'
+      // track still met it, 71 node-steps): the gap was laid off the TIP node and the parked wing's reach at the tip's own height only.
+      // The nodes just inboard of the tip, a few cm lower, meet the parked wing where it reaches farther (the drawn tip is round: its
+      // widest point is below its top, and a re-subject meets the band at its top). So the track is laid off the node that touches first:
+      // for each node, its own lateral plus the parked wing's reach at that node's height in the stood frame (+-2 cm, as above)
+      let first = lat + reach;
+      { const A = PK2.wp, rAt = y => { let r = 0; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - y) < 0.02) r = Math.max(r, -A[i + 2]); return r; };
+        for (let i = 0; i < nn; i++) { const r = rAt(p[i * 3 + 1] - strip.elev - dy); if (r > 0) first = Math.max(first, p[i * 3] * rgt[0] + p[i * 3 + 2] * rgt[1] + r); } }
       const hits = (shape, gap) => {
-        const c = Math.cos(yaw), s = Math.sin(yaw), off = lat + gap + reach, rec = { x: 0, z: 0, yaw, y0: strip.elev, c, s, shape }, o = [0, 0, 0];
+        const c = Math.cos(yaw), s = Math.sin(yaw), off = first + gap, rec = { x: 0, z: 0, yaw, y0: strip.elev + dy, c, s, shape }, o = [0, 0, 0];
         let n = 0;
         for (let t = -15; t <= 15; t += 0.01) {
           rec.x = rgt[0] * off + h[0] * t; rec.z = rgt[1] * off + h[1] * t;

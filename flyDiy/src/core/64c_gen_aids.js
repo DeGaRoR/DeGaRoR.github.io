@@ -164,6 +164,8 @@ function genCoolRows(def) {
   const lim = 'FAR 23.1043\'s climb cooling day: 38 C at sea level, full power at Vy. Fail under ' + K.pass.toFixed(2) +
               ' x the air the engine needs, warn under ' + K.warn.toFixed(2);
   const H = C.hot, T = C.taxi, m = H.margin;
+  // (HEAT-NET ADVISORY: the network's verdict rides on the climb row as row.advice - shown, never the row's level)
+  const adv = rows => { if (C.advice) for (const r of rows) if (r.id === 'cool.climb') r.advice = C.advice; return rows; };
   const lvlOf = v => v < K.pass ? 'fail' : v < K.warn ? 'warn' : 'pass';
   // ENGINE-COOLING 3 (the user: "check Rufus ... completely open engines, what kind of figure we get"): a bare engine's
   // own figure - its cylinders' frontal in the wind
@@ -239,7 +241,7 @@ function genCoolRows(def) {
               limit: 'the hot strip (38 C), 5 m/s at 20 % power, the slipstream doing the work: a warning under ' + K.pass.toFixed(2),
               why: (C.pushes ? 'a pusher\'s inlets get only the propeller\'s inflow on the ground' : 'the slipstream alone') + ': ' + r2(T.margin) + ' x the ' + r2(T.need) + ' kg/s needed',
               fix: tl === 'pass' ? '' : 'it runs hot waiting at the hold: a bigger inlet, or keep ground runs short' });
-  return rows;
+  return adv(rows);
 }
 
 function genDesignAids(def, bal, opts) {

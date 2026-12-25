@@ -47,6 +47,46 @@ const curSpec = () => {
   try { return GS() ? GS().get() : null; } catch (e) { return null; }
 };
 
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): A ROW'S READ-ONLY TAG (row.tag(P, S) -> text or null) - the Empennage row's
+// deduced tail type. The phone garage is these same elements in its sheet (phone.js builds no editor of its own), so
+// one renderer serves both. It refreshes on every sync, and costs a few property reads there:
+// - what P says is LIVE (the seat: 'Stab sits' > On the fin tip is a T-tail at once; a V; twin booms);
+// - the stab's HEIGHT is the join's MEASURED tail.stabH, and that is COMMIT-ONLY: the card's own as loaded (the
+//   value its last commit measured; the load's re-join merges without an event, and GATE JOIN's STAB-TYPE row holds
+//   the type read off the stored value to the one off the re-join's), then each commit's (a bench run, a roll-out, a
+//   save - app.js syncBuild -> GARAGE_SPEC.update, flydiy:specUpdated).
+//   A0 (24 Dec): no join export while the user pauses in a drag. And no layer holds it: the join reads it off the
+//   built tail's vertices in the mount's frame (tailSurfBounds: the stab's bounding middle, the fin's top vertex
+//   outside the stab's box) against the resolved airframe's tail post (cageResolve, AF.surf), and a layer-only
+//   stand-in (the stab's lay, the fin sheet's apex, the deck at the stab) disagrees with it - the stab's dihedral, a
+//   T-tail's fin top under its stab - by more than the type lines can bear; flying the join off it instead would
+//   move every card's flown stabH (a physics change, not this step's). So a stab dragged up the fin is re-typed
+//   at the next commit.
+// The stored tail is held (one clone, not one a drag tick) until the spec changes (flydiy:specUpdated, a load).
+// A0 (24 Dec): a tag never states a type it no longer knows - the tail's cage rows (st*, fin*, tail*, boom*) are
+// signed when the stored tail is taken; once they differ (a stab dragged, a fin resized) the stored stabH is stale and
+// the row says so (S.stale) until the next commit measures it again.
+let tagTail, tagSig = '';
+const TAG_KEYS = /^(st[A-Z]|fin|tail|boom)/;
+const tagSigOf = P => { let s = ''; for (const k of Object.keys(P).sort()) if (TAG_KEYS.test(k)) s += k + '=' + P[k] + ';'; return s; };
+const tagSpec = P => {
+  if (tagTail === undefined) {
+    const s = curSpec();
+    tagTail = s && s.tail ? { tail: { stabH: s.tail.stabH } } : null;
+    tagSig = tagSigOf(P);
+  }
+  return tagTail && tagSigOf(P) !== tagSig ? { tail: { stabH: NaN }, stale: true } : tagTail;
+};
+function tagText(row, P) {
+  if (!row.tag || !P) return '';
+  try { return row.tag(P, tagSpec(P)) || ''; } catch (e) { return ''; }
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('flydiy:specUpdated', () => { tagTail = undefined; });
+  window.addEventListener('flydiy:specApplied', () => { tagTail = undefined; });
+}
+
 // ---------------------------------------------------------------------------
 // svg — icons are {vb, paths:[{d, w?, fill?}]}; stroke styling is ours, so
 // every tile reads as one family whatever mix of generated and drawn paths
@@ -207,6 +247,11 @@ function pick(row, opt) {
   if (opt.inactive) return;
   // CONFIG-MATRIX step 4: a tile greyed in this state (its `off` reason) is never applied
   if (opt.off) { try { if (opt.off(CU().P)) return; } catch (e) {} }
+  // WS-503 follow-up: the lit tile of a `lit` row is the state the aeroplane is in - picking it again moves nothing
+  // (the 'Fin + tailplane' tile never puts a cruciform's or a T-tail's stab back on the cone)
+  if (row.lit && row.read) {
+    try { const cur = row.read(CU().P, curSpec()); if (cur !== opt.value && row.lit(cur) === opt.value) return; } catch (e) {}
+  }
   // G132: THE PANEL APPLIES THE LIVE WRITES ALONE (seeds:false) — a role or
   // class pick is its label, instantly and non-destructively; the one-shot
   // starting values ride the seed pill below, and the birth flow, which
@@ -301,7 +346,12 @@ function tileGrid(row, cur) {
   const g = document.createElement('div');
   g.className = 'dfGrid';
   const P = CU() && CU().P;
+  // WS-503 follow-up (24 Dec): a row whose read names more states than it has tiles (`lit`: the Empennage row's
+  // conventional / cruciform / T-tail are its one 'Fin + tailplane' tile) lights the tile the state belongs to
+  if (row.lit) { try { cur = row.lit(cur); } catch (e) {} }
   for (const opt of D().rowOptions(row)) {
+    // ...and an option with `tile: false` is a starting position the recipes apply, never a tile
+    if (opt.tile === false) continue;
     // an option that means nothing in this state stays off the grid, unless
     // it is what the aeroplane holds (a saved value is never hidden)
     if (opt.hide && opt.value !== cur && P) {
@@ -347,6 +397,16 @@ function rowBlock(row) {
   h.lastChild.textContent = (row.help || '') +
     (row.once && !row.plain ? (row.help ? ' — ' : '') + 'applies once' : '');
   wrap.appendChild(h);
+  // WS-503 follow-up (24 Dec): the row's READ-ONLY TAG - what it deduces rather than offers (tagText); the element is
+  // there, empty and hidden, whenever the row has a tag, so sync() knows one is on screen
+  if (row.tag) {
+    const tg = document.createElement('div');
+    tg.className = 'dfTag';
+    tg.dataset.row = row.key;
+    tg.textContent = tagText(row, cu && cu.P);
+    tg.hidden = !tg.textContent;
+    wrap.appendChild(tg);
+  }
 
   if (row.kind === 'field') {
     const inp = document.createElement('input');
@@ -485,6 +545,7 @@ function sigOf(rows) {
       try { s += r.key + '=' + r.read(P) + ';'; } catch (e) { s += r.key + '!;'; }
     }
     if (r.when) { try { s += r.when(P) ? '+' : '-'; } catch (e) {} }
+    if (r.tag) s += r.key + '~' + tagText(r, P) + ';';   // WS-503 follow-up: the tag relights its block
     for (const o of hidersOf(r)) {
       try { if (o.hide) s += o.hide(P) ? 'h' : 'v'; } catch (e) {}
       try { if (o.off) s += o.off(P) ? 'x' : 'o'; } catch (e) {}   // CONFIG-MATRIX step 4: greyed / live
@@ -521,6 +582,18 @@ function slotBlock(row) {
 function slotReset() { slots = []; }
 // called by the editor at the end of every visibility pass
 function sync() {
+  relight();
+  // WS-503 follow-up: every tag on screen in place - the Custom-build grid's too, which nothing above relights
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  const P = CU() && CU().P;
+  for (const el of document.querySelectorAll('.dfTag')) {
+    const r = D() && D().rowByKey[el.dataset.row];
+    if (!r) continue;
+    const t = tagText(r, P);
+    if (t !== el.textContent) { el.textContent = t; el.hidden = !t; }
+  }
+}
+function relight() {
   for (const s of slots)
     if (s.el.isConnected && slotSig(s.row) !== s.el._dfSig) slotFill(s.el, s.row);
   if (inlineHost && inlineHost.el.isConnected) {

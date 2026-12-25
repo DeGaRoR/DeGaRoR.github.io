@@ -408,6 +408,11 @@
     { k: 'lakeReach', label: 'lake reflections', free: true, def: 'near', steps: [
         { v: 'near', label: 'near', why: 'the shore and the trees reflected in a lake until 105 m from it, then the sky alone (the default: a pond far behind you costs nothing)' },
         { v: 'far',  label: 'far', why: 'until 150 m from the lake: a second, smaller picture of the world is drawn for longer as you fly away from it' } ] },
+    // MIRROR CUT (WS-575; THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI, so we can change later, but priority to
+    // smoothness. 20 fps on the water on the 3080 is unacceptable'): the cover and the grass in a lake's mirror (water.js MIR.cutCover), live; the sea's mirror never had them
+    { k: 'mirPlants', label: 'plants in lake reflections', free: true, def: 'off', steps: [
+        { v: 'off', label: 'off', why: 'the grass and the bushes along a lake\'s shore are left out of its reflection (the trees, the hills and the aeroplane stay): a lighter mirror (the default)' },
+        { v: 'on',  label: 'on', why: 'the grass and the bushes reflected in a lake too: a fuller picture, ~4 ms more on a 3080 by a grassy shore' } ] },
     // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
     //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
@@ -701,6 +706,14 @@
     // never reached the graphics menu: the GTX 660 loaded on gamer and drew nothing). The player's later choice still wins
     // G1460: the software rung starts on potato when nothing was chosen (no saved choice, no ?gfx=, no welcome pick)
     if (SOFT && !saved && !/[?&]gfx=/.test((W.location && W.location.search) || '') && !(W.WELCOME && W.WELCOME.pick)) { Object.assign(S, PRESETS.potato); S.preset = 'potato'; S.build = 'potato'; if (!S.fpsOwn) S.fps = FPS_OF('potato'); }
+    // PRESET-PICK (Perf Lead 24 Dec, the user's rule of 9 Dec: "the preset auto-picked to match the card"): nothing saved, no ?gfx=,
+    // no welcome pick, and a player's browser (not a rig, not localhost: their benches and gates start on DEFAULT as ever) -
+    // the card's own suggestion (welcome.js decide), never DEFAULT's gamer. Not saved: the next pick or the menu decides. The
+    // phone profile's preset (below) still wins; WS-455: the full game's lightest rung is 1 Laptop (potato)
+    try { const WD = W.WELCOME && W.WELCOME.decision; let sg = WD && WD.suggest;
+          if (!SOFT && !saved && sg && !W.WELCOME.RIG && !W.WELCOME.pick && !/^localhost/.test(WD.why || '') && !/[?&]gfx=/.test((W.location && W.location.search) || '')) {
+            if (sg === 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) sg = 'potato';
+            if (PRESETS[sg] && S.preset !== sg) { Object.assign(S, PRESETS[sg]); S.preset = sg; S.build = sg; if (!S.fpsOwn) S.fps = FPS_OF(sg); } } } catch (e) {}
     try { const q = /[?&]gfx=([a-z]+)/.exec((W.location && W.location.search) || ''); const want = q && q[1];
           if (want && PRESETS[want] && (S.preset !== want || S.build !== want)) { Object.assign(S, PRESETS[want]); S.preset = want; S.build = want; if (!S.fpsOwn) S.fps = FPS_OF(want); save(); } } catch (e) {}
     // G1210 (WELCOME): the welcome screen's pick (or the device gate's "try anyway": potato), taken the same way - it ran
@@ -747,6 +760,13 @@
   const MEM_OF = { potato: true, retro: true };
   const memRung = () => S.litePics === 'on' || S.litePics !== 'off' && !!(MEM_OF[S.preset] || !PRESETS[S.preset] && MEM_OF[S.build]);
   let BOOT_MEM = false;   // set right after load(), like BOOT_PAVD
+  // PAV-FAST (THE USER via A0, 24 Dec: "they all look equivalent to me, choose the fastest. Ensure all strips get these speed ups"): the
+  // presets whose pavement program takes pavement.js PAV-FAST (the 1060's X2: the loose surfaces' second ground, tufts and stones out, one
+  // tap a set, the fbm table, the strip's near pieces at 4 px). Retro alone; another preset's turn waits for the user. Fixed for this load
+  // (the program is compiled with it); a custom mix follows its build; ?pavfast=1|0 a rig over it (pavement.js)
+  const PAVFAST_OF = { retro: true };
+  const fastRung = () => !!(PAVFAST_OF[S.preset] || !PRESETS[S.preset] && PAVFAST_OF[S.build]);
+  let BOOT_PAVFAST = false;   // set right after load(), like BOOT_PAVD
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -940,6 +960,7 @@
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
     if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
+    if (W.WATER && applied.mirPlants !== S.mirPlants) { W.WATER.set({ mirPlants: S.mirPlants }); applied.mirPlants = S.mirPlants; }   // MIRROR CUT (WS-575)
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
@@ -1052,7 +1073,7 @@
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
-    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
+    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
@@ -1325,7 +1346,7 @@
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
     { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
@@ -1579,6 +1600,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
   BOOT_MEM = memRung();   // MEM-PRESETS: fixed for this load
+  BOOT_PAVFAST = fastRung();   // PAV-FAST: fixed for this load
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -1588,7 +1610,8 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
-    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
+    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),
+    pavfast: () => ({ on: BOOT_PAVFAST, of: Object.assign({}, PAVFAST_OF) }),   // PAV-FAST: this load's (pavement.js fast())   // PAVE-MIN: this load's rung (pavement.js detail())
     mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,

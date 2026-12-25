@@ -25,18 +25,20 @@
 // NEVER interpolate a per-material value into the injected GLSL. The cache
 // key is the function's SOURCE, not the generated source, so two materials
 // with different source and the same .toString() silently share the first
-// one's program. Every per-section number is a uniform; the only thing
-// allowed to vary in `defines` is AEROSKIN_SURF.
+// one's program. Every per-section number is a uniform; nothing of the skin's own varies in `defines` (SKIN-PROGRAMS,
+// 24 Dec: AEROSKIN_SURF was the last, and it split every skin program in two).
 //
-// TWO COORDINATE BRANCHES, chosen by #define, never by a runtime `if`:
-//   AEROSKIN_SURF 1  the metric surface field (G66) — aStruct.xy is metres
-//                    along and around the body, so one tile number gives
-//                    every surface the same real texel density
-//   AEROSKIN_SURF 0  object-space triplanar with a whiteout blend, for
-//                    geometry that has no lattice (rim beads, interior
-//                    liners and frames, and every layer that is not the cage)
-// A runtime mix would cost four fetches everywhere and put texture2D in
-// divergent control flow, where derivatives are undefined.
+// TWO COORDINATE BRANCHES, chosen by the UNIFORM uSurf (aeroU, per material, set from o.surf):
+//   uSurf 1  the metric surface field (G66) — aStruct.xy is metres
+//            along and around the body, so one tile number gives
+//            every surface the same real texel density
+//   uSurf 0  object-space triplanar with a whiteout blend, for
+//            geometry that has no lattice (rim beads, interior
+//            liners and frames, and every layer that is not the cage)
+// An `if` on a UNIFORM is dynamically uniform control flow: every fragment of a draw takes the same path, so a
+// texture2D or a derivative inside it is defined (GLSL ES 3.00 s8.9) and only the chosen path's fetches are made.
+// What stays forbidden is a MIX of the two (four fetches everywhere) or a branch on a per-fragment value.
+// (It was a #define until 24 Dec: the census on the 3080 read 92 skin programs, 81 with the fold.)
 //
 // THE ALBEDO IS THE PARAMETER, THE LOOK IS THE NORMAL (user's own ruling:
 // "the look of the material would essentially come from its normal and
@@ -2676,8 +2678,8 @@ const AERO_KIT = [
     } },
 
   { name: 'flash', cn: ['band', 'keyline'],
-    help: 'the kinked stripe — the Cub lightning bolt, and every stripe that ' +
-          'steps up over the cabin',
+    help: 'the kinked stripe — every stripe that steps up over the cabin ' +
+          '(the Piper Cub\u2019s own lightning bolt is the Cub flash)',
     k: [{ n: 'band width', lo: 0.04, hi: 0.50, st: 0.01, def: 0.16 },
         { n: 'step', lo: 0, hi: 0.60, st: 0.01, def: 0.28 }],
     draw(g, P, o) {
@@ -3087,7 +3089,81 @@ const AERO_KIT = [
         { n: 'mouth length (of the length)', lo: 0.3, hi: 0.97, st: 0.01, def: 0.95 },
         { n: 'eye position (along the mouth)', lo: 0, hi: 0.9, st: 0.01, def: 0.3 }],
     draw(g, P, o) { aeroSharkDraw(g, P, o); } },
+
+  // THE CUB FLASH (the user 24 Dec, the J-3's lightning bolt; aeroCubFlashGeom): one colour, black when picked, at a
+  // Cub's size (the cowl's back edge to the tail, 5.2 m; the bolt's height, 0.27 m) - placed and sized like any layer
+  { name: 'Cub flash', cn: ['bolt', 'keyline'], asp: 1, fit: 0,
+    // placed as well as sized (24 Dec, the first stills): the field frame, its front edge on the firewall (L = half its 5.2 m) and
+    // at a Cub's registration height (C -0.18 m, under the cabin windows: higher, the bolt falls on the glass, which takes no paint)
+    pick: { A: 0x141210, B: 0xfbfaf6, Clr: 0, W: 5.2, H: 0.27, Mode: 0, L: 2.6, C: -0.18 },
+    help: 'the Piper Cub\u2019s lightning bolt: a thin spear from the cowl, one sharp tooth pointing down, then the ' +
+          'stripe to the tail - on both flanks, the spear forward on each. Picked, it comes black at a Cub\u2019s size ' +
+          '(5.2 m long), just under the windows. Bolt length sets spear and tooth; the stripe\u2019s tail ' +
+          'follows the layer\u2019s length. A keyline (off by default, as on the J-3) rings the whole bolt in the second colour; give the layer a little more height with it, or the page edge trims it at the stripe\u2019s top and the tooth\u2019s point',
+    k: [{ n: 'stripe width (of the height)', lo: 0.15, hi: 0.6, st: 0.01, def: 0.40 },
+        { n: 'bolt length (spear tip to tooth, of the height)', lo: 1, hi: 5, st: 0.05, def: 2.2 },
+        { n: 'drop toward the tail (of the height)', lo: -1, hi: 1, st: 0.01, def: 0 },
+        { n: 'keyline (of the height, 0 = none)', lo: 0, hi: 0.15, st: 0.005, def: 0 }],
+    draw(g, P, o) { aeroCubFlashDraw(g, P, o); } },
 ];
+
+// ---- THE CUB FLASH (AERO_KIT 'Cub flash', the user 24 Dec: "to finish the cub once and for all, I need this livery, the
+// flash, or the lighting bolt"). The classic J-3 bolt, measured off the user's photo (its outline traced from the dark
+// pixels, in units of the stripe's width w): a thin SPEAR from the cowl's back edge, its top edge level 1.22-1.27 w under
+// the stripe's top, its bottom edge falling 0.207 w a w aft to the TOOTH's point (5.35 w aft of the spear's tip, 2.34 w
+// down); the STRIPE starts 2.9 w aft of the tip, its forward end leaning forward at the top (it reaches the spear 0.8 w aft
+// and 1.27 w down), and runs straight to the tail; the NOTCH climbs from the tooth's point to the stripe's bottom edge at
+// 1.59 w aft (1.5 down for 1 along). One polygon, one colour. Worked in METRES-OVER-HEIGHT like the shark mouth: the
+// layer is 1 high and `a` long, X forward (0) to aft (a), Y up; the bolt fills the height (3 % top and bottom), the
+// knobs are fractions of the height so a longer or shorter layer only moves the stripe's tail, never the bolt. Every
+// kit layer holds one physical direction on both flanks (noMirror), so the tooth points down on each and the spear
+// leads from the cowl on each
+function aeroCubFlashGeom(o) {
+  const k = o.k || [];
+  const kv = (j, d) => (k[j] == null || !isFinite(+k[j]) ? d : +k[j]);
+  const a = o.asp || 1;
+  const w = Math.max(0.15, Math.min(0.6, kv(0, 0.40)));      // the stripe's width, of the height
+  const Lb = Math.max(1, Math.min(5, kv(1, 2.2)));            // the spear's tip to the tooth's point, of the height
+  const drop = Math.max(-1, Math.min(1, kv(2, 0)));           // the stripe's fall toward the tail, of the height
+  const top = 0.97, D = 0.94;                                  // the stripe's top; the tooth's point D below it
+  const u = Lb / 5.35, x0 = 0.02;                              // along: one photo w of length; the spear's tip
+  const X = t => x0 + t * u;
+  const yS = t => D * t / 2.34;                                // down from the stripe's top, the photo's spear and tooth
+  const xC = X(2.9), xEnd = a + 0.02, sl = drop / Math.max(1e-6, xEnd - xC);
+  const fall = x => (x > xC ? (x - xC) * sl : 0);              // the stripe's own fall aft of its forward end
+  const T = [X(5.35), top - D];
+  const pts = [
+    [x0, top - yS(1.22)],                                      // the spear's tip
+    [X(3.7), top - yS(1.27)],                                  // the spear's top meets the stripe's forward end
+    [xC, top],                                                 // the stripe's forward top corner
+    [xEnd, top - drop],                                        // the tail
+    [xEnd, top - drop - w],
+    [X(4.49), top - w - fall(X(4.49))],                        // the notch's top, on the stripe's bottom edge
+    T,                                                         // the tooth's point
+  ];
+  const kl = Math.max(0, Math.min(0.15, kv(3, 0)));
+  return { a, w, D, top, pts, tip: pts[0], tooth: T, notch: pts[5], corner: pts[2], kl, ring: kl > 0 ? aeroPolyGrow(pts, kl, 3) : null };
+}
+// A POLYGON GROWN BY e (the keyline's outer edge): every edge pushed out by e, each corner the meeting of its two pushed
+// edges (a mitre), the mitre held to `cap` times e - the spear's tip and the tooth are needles, and an unheld mitre there
+// would run a keyline spike a metre past the bolt. Outward is read off the polygon's own winding (its signed area).
+function aeroPolyGrow(pts, e, cap) {
+  const n = pts.length; let ar = 0;
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; ar += p[0] * q[1] - q[0] * p[1]; }
+  const s = ar >= 0 ? 1 : -1, nrm = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [s * dy / l, -s * dx / l]; };
+  return pts.map((p, i) => {
+    const a = nrm(pts[(i + n - 1) % n], p), b = nrm(p, pts[(i + 1) % n]), d = 1 + a[0] * b[0] + a[1] * b[1];
+    let mx = (a[0] + b[0]) / Math.max(d, 1e-6), my = (a[1] + b[1]) / Math.max(d, 1e-6); const m = Math.hypot(mx, my);
+    if (m > cap) { mx *= cap / m; my *= cap / m; }
+    return [p[0] + e * mx, p[1] + e * my];
+  });
+}
+function aeroCubFlashDraw(g, P, o) {
+  const G = aeroCubFlashGeom(o), kx = P / G.a;
+  const fill = (pts, c) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p[0] * kx, (1 - p[1]) * P)); g.closePath(); aeroKitInk(g, c); g.fill(); };
+  if (G.ring) fill(G.ring, o.b);   // the keyline under the bolt: what shows is the ring
+  fill(G.pts, o.a);
+}
 
 // ---- THE SHARK MOUTH'S DRAW (AERO_KIT 'shark mouth'). Worked in METRES-OVER-HEIGHT: the layer is 1 high and `a` (its
 // aspect, W / H) long; X runs forward (0) to aft (a), Y up from the bottom; a point lands on the page at
@@ -4339,6 +4415,7 @@ uniform vec4 uG4;   // x realRise  y realHalfW(m)  z lePolish(chord frac)  w rea
 uniform vec4 uG5;   // x sparFront(chord frac)  y sparSpan  z tipStart  w class
 uniform vec2  uTileM;      // metres per repeat of the detail sheet
 uniform float uFieldM;     // metres per unit of aStruct.xy / of object space
+uniform float uSurf;       // SKIN-PROGRAMS: 1 the metric surface field, 0 the triplanar (the header; was AEROSKIN_SURF)
 uniform vec2  uDetail;     // x normal scale, y roughness gain
 uniform float uAlb;        // how much the detail modulates the albedo
 // TRANSPOSE THE TRIPLANAR DETAIL (G125.1): 1 swaps the sheet's axes, so a
@@ -4868,18 +4945,17 @@ const AERO_ALBEDO_FS = `
   float aeroDecR = 0.0;
   float aeroDecM = 0.0;      // G215: how much of the pixel a METALLIC marking covers
   float aeroD = 0.0;
-  #if AEROSKIN_SURF == 1
-    // MIXED, never branched: a branch around texture2D makes the mip level
-    // undefined, which is this file's oldest shader rule.
+  if (uSurf > 0.5) {
+    // (a branch on a UNIFORM: every fragment of the draw takes it, so the mip level stays defined - the header)
     aeroD = texture2D(tDetail, aeroDetST()).b;
-  #else
+  } else {
     vec3 aeroW0 = pow(abs(normalize(vObjNrm)), vec3(4.0));
     aeroW0 /= (aeroW0.x + aeroW0.y + aeroW0.z);
     vec3 aeroP0 = vObjPos * uFieldM;
     aeroD = texture2D(tDetail, aeroP0.zy / uTileM).b * aeroW0.x
           + texture2D(tDetail, aeroP0.xz / uTileM).b * aeroW0.y
           + texture2D(tDetail, aeroP0.xy / uTileM).b * aeroW0.z;
-  #endif
+  }
   diffuseColor.rgb *= 1.0 + uAlb * (aeroD - 0.85);
   // THE DECALS, last in the albedo stack — "base material from the
   // configurator, per section -> color picker tinting the albedo ->
@@ -4977,16 +5053,18 @@ const AERO_ALBEDO_FS = `
                         aeroA.z - uDecA[di].y);
     vec2 planC = vec2((aeroA.x - uDecA[di].x) * pmir, aeroA.y - uDecA[di].y);
     vec2 boxC = mix(sideC2, planC, step(1.5, mode));
-    #if AEROSKIN_SURF == 1
-      vec2 dd = mix(fieldC, boxC, step(0.5, mode));
-    #else
+    // (SKIN-PROGRAMS: the AEROSKIN_SURF define is the uSurf uniform now. The field/box choice stays the MIX - GATE
+    // SKINMAT's projector row: the fetch below must see one coordinate per quad - and the triplanar case is a UNIFORM
+    // branch after it, which is uniform control flow, so the derivatives stay defined.)
+    vec2 dd = mix(fieldC, boxC, step(0.5, mode));
+    if (uSurf < 0.5) {
       // no field here: a triplanar surface has no aStruct to read, so the
       // only honest coordinate is the box one. This is what lets a marking
       // reach the COWL at all — the loop used to be inside the field's own
       // #if, and every analytic surface was outside it.
-      vec2 dd = boxC;
+      dd = boxC;
       if (mode < 0.5) onMe = 0.0;
-    #endif
+    }
     // REG-TURN-MIRROR (the user 21 Nov: "For the 2 sides registration, the turn parameter should be applied the other
     // direction to the other face, otherwise they drift in orientation"): a mirrored face (the far flank, the underside)
     // lays the letters along a negated axis, so the same turn tilts them the other way in space - one rising aft, the
@@ -5057,12 +5135,10 @@ const AERO_ALBEDO_FS = `
   // fresh"). The wash is paint worn off by rain and bugs, so it rides the
   // condition dial: nothing at factory fresh, full by 'flown' (0.35). The
   // roughness polish above stays — a smooth D-skin is how it is built.
-  #if AEROSKIN_SURF == 1
-    if (uG4.z > 0.0 && uG5.w > 0.5)
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
-        (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
-        * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
-  #endif
+  if (uSurf > 0.5 && uG4.z > 0.0 && uG5.w > 0.5)
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
+      (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
+      * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
   // THE WEATHERING itself (G345) runs at the tail of the SURFACE pass, where
   // the grammar's cavity and the perturbed normal exist — see aeroweather.js.
 
@@ -5079,7 +5155,7 @@ const AERO_ALBEDO_FS = `
 // in three DIFFERENT frames, and whiteout is the blend that reorients each
 // into object space before mixing.
 const AERO_SURFACE_FS = `
-#if AEROSKIN_SURF == 1
+if (uSurf > 0.5) {
   vec2 aeroST = aeroDetST();
   vec4 aeroT = texture2D(tDetail, aeroST);
   vec3 aeroN = aeroUnpack(aeroT, uDetail.x);
@@ -5110,7 +5186,7 @@ const AERO_SURFACE_FS = `
       aeroFlake * 0.6);
     metalnessFactor = mix(metalnessFactor, 0.85, aeroDecM);
   }
-#else
+} else {
   vec3 aeroGN = normalize(vObjNrm) * faceDirection;
   vec3 aeroW = pow(abs(aeroGN), vec3(4.0));
   aeroW /= (aeroW.x + aeroW.y + aeroW.z);
@@ -5164,7 +5240,7 @@ const AERO_SURFACE_FS = `
     normal = normalize(aeroFT * aeroFN.x + aeroFB * aeroFN.y + normal * aeroFN.z);
     roughnessFactor += aeroFR;
   }
-#endif
+}
 
 `;
 
@@ -5177,7 +5253,7 @@ const AERO_NMAT_FS = 'uniform mat3 normalMatrix;\n';
 
 // ONE FUNCTION OBJECT, module scope. Its .toString() IS the program cache key
 // (see the header), so every AEROSKIN material shares it by REFERENCE and the
-// build compiles one program per AEROSKIN_SURF value — two, not thirty.
+// build compiles ONE program for both branches (uSurf, the header) — not two, not thirty.
 const AEROSKIN_HOOK = function (shader) {
   if (typeof ATMO !== 'undefined') ATMO.inject(shader);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
   // THE WEATHERING (G345): read here, at compile, and spliced in as text —
@@ -5998,6 +6074,9 @@ function aeroMaterial(THREE, o) {
   const U = {
     tDetail:  { value: aeroDetailTex(THREE, o.finish) },
     uFieldM:  { value: o.fieldM != null ? o.fieldM : 1 },
+    // SKIN-PROGRAMS (24 Dec): the branch, a uniform (was the AEROSKIN_SURF define: two programs for one hook). A copy
+    // that keeps userData.aeroU (aeroDupe, the twins, dmglook) keeps it by reference - a define was lost by every copy
+    uSurf:    { value: o.surf ? 1 : 0 },
     // uTileM, uDetail, uAlb, uField: aeroFinishU below, shared with the lab
     // per material, because how fast a thing ages is a property of what it
     // is made of — the dial itself is aeroplane-wide and shared by reference
@@ -6079,7 +6158,7 @@ function aeroMaterial(THREE, o) {
     opacity: op,
     depthWrite: op >= 1,
   });
-  m.defines = { AEROSKIN_SURF: o.surf ? 1 : 0 };
+  m.defines = {};      // (SKIN-PROGRAMS: no STANDARD for a plain Standard skin, as before; the branch is uSurf)
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
     m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
@@ -6692,6 +6771,7 @@ if (typeof window !== 'undefined')
                       aeroLabExport };
 if (typeof module !== 'undefined')
   module.exports = { aeroSharkGeom, AERO_SHARK_TEETH, AERO_SHARK_SEED,   // the shark mouth (GATE SKINMAT)
+                     aeroCubFlashGeom,   // the Cub flash (GATE SKINMAT)
                      AERO_FINISH, AERO_ROLE, AERO_BY_CONS, AERO_LINER,
                      AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                      aeroLinear, AERO_TEX, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,

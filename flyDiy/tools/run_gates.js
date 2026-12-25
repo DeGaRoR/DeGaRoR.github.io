@@ -48,6 +48,7 @@ const path = require('path');
 // CHINOOK, PA18, C172M, MODEL, CTRL, XCTY/2/3/4/5 — went with the fiches.)
 const GATES = [
   { id: 'COVERIDLE', file: '_coveridle_check.js', tier: 'core' },
+  { id: 'EDITFAST', file: '_editfast_check.js', tier: 'core' },   // EDIT-FAST (23 Dec): no flight-screen layout in the shed; the station buckets in place, switchable, self-checking
   { id: 'NIGHTVISIBILITY', file: '_nightvisibility_check.js', tier: 'core' },
   { id: 'NIGHTEXPOSURE', file: '_nightexposure_check.js', tier: 'core' },
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
@@ -876,6 +877,7 @@ const GATES = [
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
   // among them (a row that turns the sit: the Cub's tank, the limbs) - _instant_rel_check.js
   // (A0, 23 Nov: 1 405 s alone was the battery's longest chunk - one aeroplane a shard: the DC-3 ~7 min, the Petrel ~13, the Cub ~4)
+  { id: 'EDITFASTEQ', file: '_editfast_eq_check.js', tier: 'full', shards: 4, shardAlone: true, wall: 1500 },   // EDIT-FAST (23 Dec): the station buckets answer as the full walks, bit for bit, on 40 sliders of each of four aeroplanes (--all: every slider); shardAlone (24 Dec): one aeroplane a shard, each with its own timeout - the four in one --jobs=1 process were cut at 1800 s (DC-3 alone ~1130 s)
   { id: 'INSTANTREL', file: '_instant_rel_check.js', tier: 'full', shards: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 12.2 min after reds-17 a core run for a narrow check; the nightly --all runs it
   // PERF-SLIDERS: A DERIVED READ GIVES THE AEROPLANE THE RAW READ GAVE (CAGE_CHAIN.derived: the dash's gear selector asks
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
@@ -1058,12 +1060,17 @@ const GATES = [
   // reference-fitted cowls' hot-day margins, the cowled pusher's remedy path, the momentum drag, the proposed rows and
   // the fingerprint, the turned scoop. ~75 s (six cards through the load door)
   { id: 'COOL', file: '_cool_check.js', tier: 'core', wall: 420 },
+  { id: 'HEATNET', file: '_heatnet_check.js', tier: 'core', wall: 90 },   // H1 (* Engines · heat, 22 Dec): the engine bay's air network, GEN_RULES.heatNet
   // G810 (ARCH-2026-09-27 §2.4): the solver on its own thread - src/viewer/sim_host.js in a worker_threads Worker
   // (the core only, the trimmed boot) driven through sim_view.js flies the page's inline loop to the bit on Jolene
   // (stock + the metal Cessna, a scripted input list stamped by step), its real-time log replays inline to the bit,
   // the fetch path and the Blob's glue; the transport, the pose age and the dilation printed; G1365: the page's freeze
   // HOLDS the flight (60 s on a fake clock, 1.5 s on the real thread) and it goes on from there; ~60 s
   { id: 'SIMWORKER', file: '_simworker_check.js', tier: 'core', wall: 70 },
+  // PHYS2-SNAP (Perf Lead 23 Dec): the pilot's paths (ap.intent's air path and taxi path) go to the page once - sim_host.js sends
+  // SIM_HOST_SAME while the pilot holds the object it sent, sim_view.js puts its copy back; every snapshot of the Cub's and the
+  // DC-3's circuits, a taxi, a reset and a new view: the view's ap.intent equals the full copy as cloned (same keys, order, numbers by Object.is); ~2 min
+  { id: 'SNAPSAME', file: '_snapsame_check.js', tier: 'core', wall: 90 },
   // G2920 (GARAGE-SHEET): the performance sheet (genShakedown) on bench_worker.js's thread - the Blob's source in a real
   // thread answers the main thread's sheet TO THE BIT for the validated five + the metal Cessna + two synthetic builds
   // (and the design strip's ledger sheet); sheet_link.js on a fake clock (a 10-tick drag runs ONE sheet, a newer
@@ -1265,6 +1272,10 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
+  // WS-541 ZONES: the places' zones (an area's props.zone, 27_premises zonesOf): well made, every menu place has its named
+  // zone (each runway a plane_park, each land runway a road reaches and each car place a car_park, the hangar spawns), a zone
+  // composes nothing and stales no cook (recordForCook), the editor's parkzone tool; ~2 s. `--selftest`: nine breaks, each red
+  { id: 'ZONES', file: '_zones_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
   // WS-140: the buildings take the light - every generator's preset over an albedo floor (the real three, the library's
   // own table), the ground's snow round the meteo station and not round HOME (world.snowAt), the house hook's snow term
   { id: 'BLDLIGHT', file: '_bldlight_check.js', tier: 'core' },

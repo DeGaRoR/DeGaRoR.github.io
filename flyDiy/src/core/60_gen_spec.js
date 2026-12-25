@@ -2260,6 +2260,43 @@ const GEN_COOL = {
   engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
+  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3 and 3.5b, solved as one fixed sequence): every opening an orifice between the bay and the air AT ITS OWN
+  // local pressure, p = p_local + q_local x Cp(facing); starting values from the NACA cowling reports and Hoerner, to be
+  // replaced per engine by the makers' cooling data (H1c):
+  //   Cd        an opening's discharge coefficient (sharp to rounded edges 0.6-0.8)
+  //   etaR      a mouth facing the local flow recovers etaR of its dynamic pressure (clean lip 0.8-0.95)
+  //   cpFlush   a flush opening along the mid-body, Cp (-0.05 to -0.15)
+  //   cpShoulder a flush opening on the cowl's propeller-end shoulder, the forward 30 % (-0.3 to -0.6)
+  //   cpBase    an opening facing aft, the base pressure (-0.1 to -0.25)
+  //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
+  //   dpNeed    (H1a's one figure, kept for an engine the law below cannot read) the fins' pressure drop, Pa
+  //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
+  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the air the HOT climb needs (the installation figure is what
+  // the airframe must give in its certification cooling test, judged hot-day corrected; impact table 2, 22 Dec):
+  //   an engine's own GEN_COOL.engines row's dpNeed when a maker gives one; else
+  //   AIR-COOLED HEADS: dpRef x (power per cylinder / cylRef) ^ dpExp - anchored on Lycoming's installation figure for
+  //     the O-320, 5.5 in H2O = 1370 Pa at 40 hp a cylinder (the O-360's 6.5 in at 45 hp a cylinder gives the exponent
+  //     between 1.1 and 1.4; 1.1 is what the fins' own scaling gives - heat per cylinder over a fin area growing with
+  //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
+  //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
+  // H1f, THE ANCHOR ON THE MAKERS' OWN FIGURES (the real-type check, 23 Dec, plans/heat/realtype-check_2026-12-23.md;
+  // advisory network only - today's law and every certificate read none of these):
+  //   needAir   the network's air need for AIR-COOLED heads x this. Lycoming's IO-360-N1A Installation and Operation
+  //             Manual (Feb 2016), Fig. C-4 "Cooling Air Requirements": 180 bhp on a 100 F day holding 500 F CHT takes
+  //             1.8 lb/s = 0.8165 kg/s; the heat sheet (cool.air 0.45 x 134 kW) over cp x the air path's rise (36.7 K
+  //             at 38 C) reads 1.64 kg/s - the air leaves the fins about twice as warm as the path's eps says, so the
+  //             need is 0.8165 / 1.64 = 0.50 of it (the product decides; which of heat or rise is off, the chart does not)
+  //   dpRef/dpExp/cylKnee/dpExpHi  the fins' drop at RATED power per cylinder, carried down the fins' own square law to
+  //             the hot climb's air (the drop goes with the air squared, and the air with the power): the same chart,
+  //             4.7 in H2O = 1170 Pa at 1.8 lb/s for 180 hp on 4 cylinders (33.5 kW each) - so dpRef 1030 at cylRef
+  //             with the law's exponent 1.1 below that cylinder (the A-65 / O-320 side keeps its shape, scaled), and
+  //             above it the growth flattened (dpExpHi) to NACA ARR 3H16 (Silverstein & Kinghorn, 1943): an R-1830-43
+  //             (14 cylinders, 64 kW each) cooled on 4.5 in = 1120 Pa near its rating. (The old anchor - AOPA's 5.5 /
+  //             6.5 in quoting Lycoming for the O-320 / O-360 - sits on the same chart's 435 F CHT, 135 bhp curve: the
+  //             cooler cruise CHT, not the climb's limit.)
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
+         dpRef: 1030, cylRef: 29830, dpExp: 1.1, cylKnee: 33500, dpExpHi: -0.066, dpLiquid: 500, finZ: 0.5,
+         needAir: 0.50 },
 };
 
 const GEN_GAUGE = {
@@ -3326,12 +3363,24 @@ const GEN_PROP_PITCH = {
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).
-// A float model with no row here fits no propeller: the aeroplane keeps its own (the user: other planes left alone).
+// A float model with no row here has no propeller we could SOURCE (an STC, a TCDS or the maker's own page: never invented):
+// the aeroplane keeps its own and the kit sets the pitch alone (WS-270, the user 15 Dec: "we already have the mechanics
+// that sets the right propeller when fitting floats ... Let's use this, and if broken, fix it").
+//   2100      Wipaire's Cessna 172/175 page, its 2100 table: the 172I-N at 2,300 lb and the 172P at 2,400 lb carry the
+//             McCauley 1A200/DFA8243 (https://www.wipaire.com/aircraft_page/cessna-172-175-skyhawk/, read 15 Dec 2026)
+//   EDO 1320  FAA TCDS A-691 rev 34 (the J3C-65), propeller item 2: McCauley 1A90CF / 1B90CM, with its own seaplane
+//             static limits (2050-2250 rpm), 72.5 to 74 in
+//   none found on Wipaire's pages for the 1450 (Carbon Cub), 3000, 3450, 6000 and up: the 82 / 84 in Hartzell
+//             Trailblazers there belong to an engine conversion, not to the floats
 // Read by the editor's float layer (tools/_cage_float.js) when floats are fitted; `D` m, `blades`, `material` the
 // cowl page's blade rows, `pitch` a GEN_PROP_PITCH class.
 const GEN_SEAPLANE_PROPS = {
   'Wipline 2350': { name: 'McCauley 1A200/WFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
                     for: 'Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)' },
+  'Wipline 2100': { name: 'McCauley 1A200/DFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
+                    for: 'Cessna 172I-N / 172P on Wipline 2100 (Wipaire\'s 172 page)' },
+  'EDO 1320': { name: 'McCauley 1A90CF / 1B90CM (74 in)', D: 1.880, blades: 2, material: 'alu', pitch: 'seaplane',
+                for: 'Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)' },
 };
 
 // COWL INTAKES. Texture only, deliberately (and still: ENGINE-COOLING measures the cowl's DRAWN openings - its
@@ -3873,8 +3922,12 @@ const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK:
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
-                               vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
+                               vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,
+                               fltKitPrevDrop: 0 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
+                               // (BRUTUS-3, 25 Dec: the float kit's undo memory fltKitPrevDrop - the keel height it gives back when the floats
+                               //  come off, _cage_float.js PAGE.defaults 0 - the join writes it into every cage; at 0 it is absent from every key,
+                               //  or GATE STOL saw the six validated builds' certificates withdrawn by a field nobody set)
 // STRUT-OPTIONS (2026-11-10): THE LIFT STRUT'S OPTIONS - the figures the frame (61_gen_frame, the jury strut's members)
 // and the aero (62_gen_aero genStrutOptCdA, the drag of a round strut and of the jury) read. None is read by a build
 // without bracing.section / bracing.jury.
@@ -4311,6 +4364,12 @@ const GEN_RULES = {
   // the tailplane lends the fin at its root, by tail type (Raymer's
   // figures); a V-tail has no fin to plate
   finEndPlate: { conv: 1.55, cruci: 1.4, t: 1.7, v: 1.0 },
+  // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+  // position, not require to choose"): THE TAIL TYPE IS READ OFF WHERE THE STAB SITS (genStabType below), on the
+  // join's measured tail.stabH = (stab - tail cone mid) / (fin top - cone mid). cruci: the 68 stored cards split
+  // cleanly - every stab seated on its cone measures 0.10-0.224, the Super Petrel 0.287-0.298 (the user's photos
+  // ~0.27). t: the stab at the fin's top. (62_gen_aero's own end-plate bands, 0.3 / 0.8, are not this yet.)
+  stabType: { cruci: 0.25, t: 0.8 },
   // THE TAIL'S SECTION, as a fraction of the wing row's (lin, k and c all
   // scale with it — k and c by the same factor as the mass, the way a
   // smaller tube of the same wall is stiffer and heavier in proportion): a
@@ -4579,7 +4638,29 @@ const GEN_RULES = {
   // featherweight build: no construction row for it yet). reports/evidence/MASS-SCALE-2026-11-09/biplane_sweep.txt
   trussSparK:  [0.35, 1],
   trussBoxK:   1,
+  // HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md): the cowl as an AIR NETWORK
+  // (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_COOL.net). OFF: the series law as it was, bit for
+  // bit; on only after the impact table has gone to the user. DECISIVE: the network decides the certificate - OFF until
+  // the plane roster is validated (the user, 23 Dec: "advisory only for now, with the new model. I don't want to roughly
+  // add many intakes. We'll do that proper once we validate the plane roster")
+  heatNet:     false,
+  // ADVISORY (23 Dec): with heatNet off, genCooling also solves the network and hangs its verdict on the answer
+  // (C.advice: margin, what limits, the hint; genCoolRows' cool.climb row carries it as row.advice) - it never moves a
+  // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
+  heatAdvice:  true,
 };
+
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): THE ONE DEDUCTION of the ordinary tail's type from the stab's position - 't' on
+// the fin-tip seat (the cage's stMount 2) or at and above GEN_RULES.stabType.t, 'cruci' at and above .cruci, else
+// 'conv'; null when nothing says (no finite stabH and not on the fin tip). READ ONLY: a label the garage shows, never
+// written into a card (spec.tail.type keeps 'conventional' / 'v' / 'twinBoom'). A V or twin booms are the caller's.
+function genStabType(stabH, seat) {
+  const R = GEN_RULES.stabType;
+  if (seat === 2) return 't';
+  if (typeof stabH !== 'number' || !isFinite(stabH)) return null;
+  return stabH >= R.t ? 't' : stabH >= R.cruci ? 'cruci' : 'conv';
+}
 
 // SECTIONS (G3). The spec is organised the way the aeroplane is, and the way
 // the editor presents it: one block per component, each with its discrete
@@ -6647,6 +6728,11 @@ function clampSpec(spec) {
   // STRUT-FOOT (16 Nov, the 172): the lift strut's foot at its own station, metres aft of the firewall (absent: its ring)
   if (S.bracing.strutFoot != null && Number.isFinite(+S.bracing.strutFoot) && +S.bracing.strutFoot > 0)
     S.bracing.strutFoot = genClamp(+S.bracing.strutFoot, 0.05, 8); else delete S.bracing.strutFoot;
+  // WS-610a (24 Dec, the user on the Twin Otter: "more freedom for the foot placement ... anchor to every passenger section
+  // intermediate pillar"): the foot stands on a FITTING of its own - a local frame stub and its lug, drawn and weighed
+  // (61_gen_frame) - when the strut pillar row put it on a mid pillar, the main gear's station or a free station. 1 or
+  // absent, and only with a foot station (the A post's foot, every build before, stays the massless node it was)
+  if (S.bracing.strutFit && S.bracing.strutFoot > 0) S.bracing.strutFit = 1; else delete S.bracing.strutFit;
   // STRUT-AXLE (24 Nov): the lift struts' feet on the main axles (61_gen_frame) - 1 or absent
   if (S.bracing.strutAxle) S.bracing.strutAxle = 1; else delete S.bracing.strutAxle;
   if (S.bracing.jury !== 'wing' && S.bracing.jury !== 'cabin') delete S.bracing.jury;

@@ -11,12 +11,16 @@
 //
 //   node tools/_taxiclear_check.js            -> "GATE TAXICLEAR: PASS|FAIL"
 //   node tools/_taxiclear_check.js --show     -> every line, passed ones too
+//   node tools/_taxiclear_check.js --calmutant -> 11's two calibrations fly their 17 Nov poses (before the user's AFB (30)
+//                                               turned the summit): both calibration rows must go red
 //
 // WHAT IT ASSERTS
-//   1 the footprint table (GP_PARKED_FOOT) holds every archetype's own nodes
-//     (designBake -> buildGen): half-span, nose + 0.3 m of propeller, tail -
-//     a table that drifted under a real aeroplane would plan a way through it
-//   2 every parked aeroplane on Jolene is known by key (arch:<k> in the table)
+//   1 the footprint table (GP_PARKED_FOOT) holds every DEFAULT-LIST card's own nodes
+//     as the game loads it (tools/parked_feet.js: loadBuild -> buildGen): half-span,
+//     nose + 0.3 m of propeller, tail - a table that drifted under a real aeroplane
+//     would plan a way through it; and every card fits FLEET_SPOT_FOOT (held at the
+//     archetypes' envelope, ARCHETYPES RETIRED 24 Dec: no tie-down spot moves)
+//   2 every parked aeroplane on Jolene is known by key (list:<n> in the table)
 //     and within 400 m of a stand's way is on that site's `parked` list
 //   3 PLANNED: every Jolene stand's routes out[0] and out[1], built for the
 //     stock build's and the aluminium C172's span (bugReports/cessnaMetal (1)
@@ -59,13 +63,12 @@
 // of it runs here in file order, as before
 'use strict';
 const fs = require('fs'), path = require('path');
-const TPL = require('./_test_planes.js');   // the test planes (archetypes retired, tools only)
 const T = __dirname;
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js'));
 const IN = require(path.join(T, 'island_node.js'));
-const D = require(path.join(T, '_cage_design.js'));
+const PF = require(path.join(T, 'parked_feet.js'));   // the default-list cards and their footprints (ARCHETYPES RETIRED)
 const SHOW = process.argv.includes('--show');
 let bad = 0;
 const check = (ok, what, detail) => {
@@ -89,22 +92,34 @@ const wingNeed = (B, at) => (B.key === METAL && /house[34]\b/.test(at || '')) ? 
 const SHD = require(path.join(T, '_shard.js'));
 const BASE = SHD.take();   // heavy job 1: sections 1-5
 
-// 1 the footprint table against the archetypes' own nodes
+// 1 the footprint table against the default-list cards' own nodes, as the game loads each (ARCHETYPES RETIRED, 24 Dec)
 if (BASE) {
+  const LB = require(path.join(T, '_load_build.js'));
+  const E = C.FLEET_SPOT_FOOT, cards = PF.cards();
+  // THE CARDS A TIE-DOWN SPOT IS TOO SMALL FOR, by name (ARCHETYPES RETIRED, 24 Dec: FLEET_SPOT_FOOT is held at the archetypes'
+  // envelope so no spot moves; the default list holds bigger aeroplanes than any archetype was). Each is printed every run with
+  // its footprint; the based fleet (on hold since 22 Nov) must not stand one on a spot. A card that grows past the spot, or
+  // one of these that shrinks into it, turns the row red until this list says so.
+  const NOFIT = { 4: 'the career C172 on floats: nose 2.5 m (its float bows)', 12: 'the DC-3-alike: 29 m span, 17.2 m tail',
+    24: 'the Pawnee: nose 2.3 m', 57: 'the PC-6: nose 3.0 m, tail 7.5 m', 58: 'the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m',
+    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m' };
   let worst = null, n = 0;
-  for (const a of TPL.of(D).TEST_PLANES) {
-    if (TPL.of(D).testInactive(a)) continue;
-    const F = C.GP_PARKED_FOOT[a.key];
-    if (!check(!!F, '1 archetype ' + a.key + ' has a footprint row')) continue;
-    const def = C.buildGen(D.designBake(a.sel, a.over));
-    let x0 = Infinity, x1 = -Infinity, zm = 0;
-    for (const nd of def.nodes) { x0 = Math.min(x0, nd.p[0]); x1 = Math.max(x1, nd.p[0]); zm = Math.max(zm, Math.abs(nd.p[2])); }
-    const short = Math.max(zm - F[0], (-x0 + 0.3) - F[1], x1 - F[2]);
-    if (!worst || short > worst.s) worst = { s: short, k: a.key };
-    check(short <= 0.01, '1 ' + a.key + ' footprint holds its nodes', 'half ' + zm.toFixed(2) + '/' + F[0] + ', nose ' + (-x0 + 0.3).toFixed(2) + '/' + F[1] + ', tail ' + x1.toFixed(2) + '/' + F[2]);
+  for (const c of cards) {
+    const k = 'list:' + c.n, F = C.GP_PARKED_FOOT[k];
+    if (!check(!!F, '1 ' + k + ' (' + c.name + ') has a footprint row')) continue;
+    let r;
+    try { r = PF.footOf(C, LB.loadBuild(c.file).spec).raw; } catch (e) { check(false, '1 ' + k + ' (' + c.name + ') loads', String(e && e.message || e).slice(0, 160)); continue; }
+    const short = Math.max(r[0] - F[0], r[1] - F[1], r[2] - F[2]);
+    if (!worst || short > worst.s) worst = { s: short, k };
+    check(short <= 0.01, '1 ' + k + ' footprint holds its nodes', 'half ' + r[0].toFixed(2) + '/' + F[0] + ', nose ' + r[1].toFixed(2) + '/' + F[1] + ', tail ' + r[2].toFixed(2) + '/' + F[2] + ' - ' + c.name);
+    const fits = F[0] <= E.half + 1e-9 && F[1] <= E.fwd + 1e-9 && F[2] <= E.aft + 1e-9;
+    if (NOFIT[c.n]) { check(!fits, '1 ' + k + ' is too big for a tie-down spot, as named', F.join(' / ') + ' - ' + NOFIT[c.n]); if (!fits) console.log('  KNOWN ' + k + ' parks on no tie-down spot: ' + F.join(' / ') + ' over ' + E.half + ' / ' + E.fwd + ' / ' + E.aft + ' (' + NOFIT[c.n] + ')'); }
+    else check(fits, '1 ' + k + ' fits the tie-down spot (FLEET_SPOT_FOOT ' + E.half + ' / ' + E.fwd + ' / ' + E.aft + ')', F.join(' / ') + ' - ' + c.name);
     n++;
   }
-  check(n >= 20, '1 the table was checked against ' + n + ' archetypes', worst ? 'tightest ' + worst.k + ' ' + worst.s.toFixed(2) + ' m' : '');
+  check(n === cards.length && n >= 40, '1 the table was checked against ' + n + ' of ' + cards.length + ' default-list cards', worst ? 'tightest ' + worst.k + ' ' + worst.s.toFixed(2) + ' m' : '');
+  const extra = Object.keys(C.GP_PARKED_FOOT).filter(k => !cards.some(c => 'list:' + c.n === k));
+  check(!extra.length, '1 the table holds no row for a card the list does not show', extra.join(', '));
 }
 
 const txt = fs.readFileSync(FX, 'utf8'), REC = JSON.parse(txt);
@@ -115,7 +130,7 @@ const stands = WI.aerodromes.filter(a => { const s = C.siteOf(a.id); return s &&
 // 2 the parked records on the sites
 if (BASE) {
   check(planes.length >= 5 && stands.length >= 4, '2 Jolene has its parked aeroplanes and its stands', planes.length + ' parked, ' + stands.length + ' stands');
-  for (const o of planes) check(/^arch:/.test(o.key) && !!C.GP_PARKED_FOOT[o.key.slice(5)], '2 parked ' + o.id + ' (' + o.key + ') has a footprint of its own');
+  for (const o of planes) check(/^list:\d+$/.test(o.key) && !!C.GP_PARKED_FOOT[o.key], '2 parked ' + o.id + ' (' + o.key + ') has a footprint of its own');
   for (const a of stands) {
     const s = C.siteOf(a.id), way = [[s.stand.x, s.stand.z]].concat(s.taxiOut);
     const want = planes.filter(o => way.some(q => Math.hypot(q[0] - o.x, q[1] - o.z) < 400)).map(o => o.id).sort();   // the frame is the identity on Jolene
@@ -160,7 +175,7 @@ for (const B of BUILDS) {
       const need4 = half + 3;
       // (t53, SCENERY-ED-1 G2893: the user's rev 28 moved their Cub o1 off that old way - the calibration stands its OWN Cub
       //  on the unbent way's second leg, so the row keeps proving the clearance check reads the fault whatever the user parks)
-      const cal = [{ id: 'o1', key: 'arch:cub', x: -134, z: 622, ry: -1.5708 }].concat((s.parked || []).filter(q => q.id !== 'o1'));
+      const cal = [{ id: 'o1', key: 'list:1', x: -134, z: 622, ry: -1.5708 }].concat((s.parked || []).filter(q => q.id !== 'o1'));
       const w0 = worstOf(P0, cal, P0.routes.out[0], need4);
       check(!!w0 && w0.d < -1 && w0.id === 'o1', '4 ' + B.name + ' calibration: the unbent HOME way passes inside the Cub o1\'s clearance',
             w0 ? w0.id + ' at ' + (w0.d + need4).toFixed(2) + ' m of ' + need4.toFixed(1) : 'nothing near');
@@ -282,7 +297,8 @@ if (MILL_IN) {
 // list the same on a second call; HOME's first spots its painted stands; a CALIBRATION: the stand's own box and a box
 // on the mill read as faults
 if (SHD.take()) {   // heavy job 6 (REDS 14 Dec)
-  const foots = {}; for (const k in C.GP_PARKED_FOOT) { const f = C.GP_PARKED_FOOT[k]; foots[k] = { half: f[0], fwd: f[1], aft: f[2] }; }
+  // (ARCHETYPES RETIRED: the footprint set the spots are cooked against, frozen - FLEET_SPOT_FEET, fleetSpots' flatness test's own)
+  const foots = {}; for (const k in C.FLEET_SPOT_FEET) { const f = C.FLEET_SPOT_FEET[k]; foots[k] = { half: f[0], fwd: f[1], aft: f[2] }; }
   foots.default = { half: C.GP_PARKED_DEFAULT[0], fwd: C.GP_PARKED_DEFAULT[1], aft: C.GP_PARKED_DEFAULT[2] };
   const t0 = Date.now(), SC = L.spotCensus(C, WI, IX, VB, foots);
   // (G3014: the user's rev 26 shipped strips 10 and 11 (w5, w6) - ten runways; the count is the shipped record's)
@@ -402,7 +418,21 @@ if (SHD.take()) {   // heavy job 6 (REDS 14 Dec)
   //  contacts. Re-searched as this row flies it (dBl: taxiPivAll false, every land strip's solids in the world; a 14-34 m
   //  from the top, c -10..-14 toward the station, 3 headings): CAL_C 18 m down, 10 m toward it, nose 0.5 rad further round
   //  (-1.55) - the blind Cub into the station, 17 contacts at t 2 s (6 poses of the search hit; this the strongest that drives)
-  const CAL_B = { x: 328.67, z: -7841.60, hdg: -1.05 }, CAL_C = { x: 334.34, z: -7861.42, hdg: -1.55 };
+  // (PILOT-REDS 23 Dec, the Pilot coordinator's step 3a: THE THIRD TIME. The user's Jolene AFB (30) save, merged by train L40T
+  //  (50b258b96, SCENERY-SHIP-30, 1 Dec), turned the summit site tw_s_summit 10 deg (yaw 0 -> 0.1745) and re-drew tw_ski's
+  //  way out (taxiOut [328.5,-7839.4]... -> [323.2,-7846.5]...). From the 17 Nov poses, the blind pilot's route then ran
+  //  2.09 m clear of a bin beside the pilot hut (11b: driven 1.94 m from tw_s_summit/pilothut on master 28eb53644), and the
+  //  blind Cub stopped 0.01 m short of the station with 0 node contacts (11c). The rows were red from 50b258b96 on (bisected,
+  //  each commit's own core: green at 6c43b5db8, red at 50b258b96). Nothing in the pilot changed. The rows still ask what
+  //  they asked; only the poses moved, re-searched as the rows fly them, in the strip's frame (along from the centre toward
+  //  the top end, across toward the station, the nose off the strip's heading). 11b: along 96-170 m, across -16..16, 6 noses,
+  //  29 poses do both (blind into the station, seeing a turn on the spot); CAL_B the one that drives deepest at the game's
+  //  own heading: 152 m, 5 m toward the station, -2.88 m into it. 11c: 24 poses flown; 7 hit the station (contacts, the wing
+  //  on it); CAL_C the one that drives into it hardest: 144 m, 12 m toward it, nose 0.5 rad round - 55 contacts, not crashed.
+  //  --calmutant flies the 17 Nov poses: both calibration rows go red, as on master (the instrument still sees a lost subject)
+  const CAL_OLD = process.argv.includes('--calmutant');
+  const CAL_B = CAL_OLD ? { x: 328.67, z: -7841.60, hdg: -1.05 } : { x: 340.09, z: -7861.74, hdg: -1.031 };
+  const CAL_C = CAL_OLD ? { x: 334.34, z: -7861.42, hdg: -1.55 } : { x: 329.97, z: -7858.48, hdg: -1.531 };
   if (SHD.take()) {
     const r0 = L.planAt(C, WI, IX, LB[0].def, tw, nv, CAL_B, { blindPilot: true }), r1 = L.planAt(C, WI, IX, LB[0].def, tw, nv, CAL_B);
     check(!r0.turn && r0.drawn.d >= L.MARGIN && r0.driven.d < 0 && /station$/.test(r0.driven.what || ''), '11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn ' + L.MARGIN + ' m clear, driven into the tram station',

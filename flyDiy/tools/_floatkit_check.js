@@ -6,11 +6,16 @@
 // left alone) and "have a popup or something when we choose floats, it says what else it changes". The kit lives in
 // the editor's float layer (tools/_cage_float.js, floatKitStep / floatKitCard) and the propeller in the core
 // (60_gen_spec.js: the 'seaplane' pitch class, GEN_SEAPLANE_PROPS per float model). This holds:
-//   KIT     the float layer's own step, driven without a scene (GATE STARTER's shim): floats on with no certified
-//           model -> the propeller unchanged; the Wipline 2350 -> the 82 x 43 McCauley (D 2.083 m, 2 blades, alu,
-//           'seaplane' through GARAGE_SPEC.update) and the old one kept; a model with no row, or the floats off ->
-//           the old propeller back EXACTLY; a builder's change after the fit is not fought; A LOAD NEVER REFITS
-//           (a saved 2350 floatplane opened is left as it was saved).
+//   KIT     the float layer's own step, driven without a scene (GATE STARTER's shim): the Wipline 2350 -> the 82 x 43
+//           McCauley (D 2.083 m, 2 blades, alu, 'seaplane' through GARAGE_SPEC.update) and the old one kept; a model
+//           with no certified propeller (or no catalogue model) -> the aeroplane's OWN propeller with the 'seaplane'
+//           pitch (WS-270, the user 15 Dec: a Cub on floats kept its land pitch and never left the water); the floats
+//           off -> the old propeller, its pitch and the height back EXACTLY; a builder's change after the fit is not
+//           fought; A LOAD NEVER REFITS (a saved floatplane opened is left as it was saved).
+//   ROWS    every certified propeller names its source; the models without one are said.
+//   HEIGHT  (WS-270) the keel is lowered until the disc clears the water, never raised, and by the design check's own
+//           measure (aid.prop); the chooser's Cub on floats is born clear, with the seaplane pitch.
+//   SAVED   the saved floatplanes come back from the load door with the propeller, the pitch and the height they have.
 //   CARD    the card names what else changes: the propeller (by name), the ventral fin, the water rudders, the weight
 //           and the float's rated gross; OK and undo; undo puts the floats off.
 //   CLASS   'seaplane' is never 'auto''s pick (GEN_PROP_AUTO_ORDER); 'climb' is master's 0.530 (G3443 reverted).
@@ -47,7 +52,7 @@ function loadPanel() {
 (async () => {
   const { W, CORE } = loadPanel();
   const PAGE = W.CAGE_PAGE, KIT = W.CAGE_FLOAT_KIT, CARD = W.CAGE_FLOAT_KIT_CARD;
-  const NAMES = CORE.HYDRO.FLOAT_PRESET_NAMES.concat(['custom']);
+  const NAMES = CORE.HYDRO.FLOAT_PRESET_NAMES.concat(['custom'], CORE.HYDRO.EDO_PRESET_NAMES);
   const idx = n => NAMES.indexOf(n);
   const SP = CORE.GEN_SEAPLANE_PROPS, ROW = SP['Wipline 2350'];
 
@@ -70,10 +75,13 @@ function loadPanel() {
   ok(KIT(P) === null, 'the first look records and fires nothing');
   P.gearFloats = 1;
   let e = KIT(P);
-  ok(e && e.kind === 'floats' && P.cw_propD === 1.905 && +P.fltKit === 0, 'floats on, no catalogue model: the propeller unchanged (' + (e && e.kind) + ', D ' + P.cw_propD + ')');
-  P.fltPreset = idx('Wipline 2100');
-  e = KIT(P);
-  ok(e && e.kind === 'floats' && P.cw_propD === 1.905, 'the 2100 (no certified propeller listed): unchanged');
+  await tick();
+  const ownProp = () => P.cw_propD === 1.905 && P.cw_bladeN === 2 && P.cw_material === 2;
+  ok(e && e.kind === 'pitch' && ownProp() && +P.fltKit === 2 && pitch === 'seaplane', 'floats on, no catalogue model: its own propeller, the pitch seaplane (' + (e && e.kind) + ', D ' + P.cw_propD + ', ' + pitch + ')');
+  ok(+P.fltKitPrevPitch === 2 && +P.fltKitPrevDrop === PAGE.defaults.fltDrop, 'the old pitch and the old height kept (standard, ' + P.fltKitPrevDrop + ' m)');
+  P.fltPreset = idx('Wipline 1450');
+  e = KIT(P); await tick();
+  ok(e && e.kind === 'floats' && ownProp() && +P.fltKit === 2 && pitch === 'seaplane', 'the 1450 (no certified propeller listed): its own propeller, still the seaplane pitch');
   P.fltPreset = idx('Wipline 2350');
   e = KIT(P); await tick();
   ok(e && e.kind === 'fit' && P.cw_propD === ROW.D && P.cw_bladeN === 2 && P.cw_material === 2 && +P.fltKit === 1 && pitch === 'seaplane',
@@ -84,16 +92,40 @@ function loadPanel() {
   P.cw_propD = ROW.D;
   P.fltPreset = idx('Wipline 3000');
   e = KIT(P); await tick();
-  ok(e && e.kind === 'restore' && P.cw_propD === 1.905 && P.cw_bladeN === 2 && P.cw_material === 2 && +P.fltKit === 0 && pitch === 'standard',
-     'a model with no row: the old propeller back exactly (D ' + P.cw_propD + ', pitch ' + pitch + ')');
+  ok(e && e.kind === 'pitch' && ownProp() && +P.fltKit === 2 && pitch === 'seaplane',
+     'a model with no row after one with: the old propeller back exactly, the pitch seaplane (D ' + P.cw_propD + ', pitch ' + pitch + ')');
   P.fltPreset = idx('Wipline 2350'); KIT(P); await tick();
+  ok(W.CAGE_FLOAT_HEIGHT.passes() === 3, 'a model change arms the height fit');
+  P.fltDrop = 1.2;
   P.gearFloats = 0;
   e = KIT(P); await tick();
   ok(e && e.kind === 'restore' && P.cw_propD === 1.905 && pitch === 'standard' && +P.fltKit === 0, 'the floats off: the old propeller back (D ' + P.cw_propD + ', pitch ' + pitch + ')');
+  ok(P.fltDrop === PAGE.defaults.fltDrop && W.CAGE_FLOAT_HEIGHT.passes() === 0, '...and the height (' + P.fltDrop + ' m)');
+  // from the pitch alone, off again: every pitch class comes back as it was
+  for (const was of ['auto', 'climb', 'standard', 'cruise']) {
+    pitch = was;
+    const Q = Object.assign({}, PAGE.defaults, { cw_propD: 1.91, cw_bladeN: 2, cw_material: 0, gearFloats: 0, fltPreset: idx('Wipline 3000') });
+    PAGE.load(); KIT(Q); Q.gearFloats = 1; KIT(Q); await tick(); const on = pitch;
+    Q.gearFloats = 0; const b = KIT(Q); await tick();
+    ok(on === 'seaplane' && pitch === was && b.kind === 'restore' && Q.cw_propD === 1.91 && Q.cw_material === 0 && +Q.fltKit === 0, "a 1.91 m wooden propeller pitched '" + was + "': seaplane on the floats, '" + pitch + "' off them");
+  }
+  pitch = 'standard';
   {
     const Q = Object.assign({}, PAGE.defaults, { cw_propD: 2.06, cw_bladeN: 2, cw_material: 2, gearFloats: 1, fltPreset: idx('Wipline 2350'), fltKit: 0 });
     PAGE.load();
     ok(KIT(Q) === null && Q.cw_propD === 2.06 && +Q.fltKit === 0, 'A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller');
+    const Q2 = Object.assign({}, PAGE.defaults, { cw_propD: 1.91, cw_bladeN: 2, cw_material: 0, gearFloats: 1, fltPreset: idx('Wipline 1450'), fltKit: 0 });
+    const was = JSON.stringify(Q2); PAGE.load(); pitch = 'standard';
+    const none = KIT(Q2); await tick();
+    ok(none === null && JSON.stringify(Q2) === was && pitch === 'standard' && W.CAGE_FLOAT_HEIGHT.passes() === 0, '...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed');
+  }
+
+  console.log('ROWS');
+  {
+    const src = fs.readFileSync(path.join(FLY, 'src', 'core', '60_gen_spec.js'), 'utf8');
+    for (const n of Object.keys(SP)) ok(idx(n) >= 0 && SP[n].D > 1.5 && SP[n].pitch === 'seaplane' && /(Wipaire|TCDS)/.test(SP[n].for), n + ': ' + SP[n].name + ' - ' + SP[n].for);
+    ok(/aircraft_page\/cessna-172-175-skyhawk/.test(src) && /A-691/.test(src), 'their sources are written beside them');
+    console.log('  note   no certified propeller found, the pitch alone: ' + NAMES.filter(n => n !== 'custom' && !SP[n]).join(', '));
   }
 
   console.log('CARD');
@@ -113,6 +145,76 @@ function loadPanel() {
     if (els.fkUndo && els.fkUndo.onclick) els.fkUndo.onclick();
     ok(R.gearFloats === 0 && built === 1 && els.fkCard.hidden === true, 'undo puts the floats off and rebuilds');
     delete global.document;
+  }
+
+  {
+    const els = {}, mk = id => ({ id, hidden: true, innerHTML: '' });
+    global.document = { createElement: () => mk(''), body: { appendChild: el => { els[el.id] = el; } }, getElementById: id => els[id] || (id === 'fkOk' || id === 'fkUndo' ? (els[id] = mk(id)) : null) };
+    const R = Object.assign({}, PAGE.defaults, { cw_propD: 1.91, cw_bladeN: 2, cw_material: 0, gearFloats: 1, fltPreset: idx('Wipline 1450') });
+    CARD({ kind: 'pitch', model: 'Wipline 1450', row: null, prev: { D: 1.91, N: 2, pitch: 'standard' }, drop: { from: 0.55, to: 1 } }, R);
+    const h = (els.fkCard && els.fkCard.innerHTML) || '';
+    ok(/pitch now seaplane/.test(h) && /instead of standard/.test(h) && /1\.91 m/.test(h) && /No certified seaplane propeller is listed for the Wipline 1450/.test(h), 'a model with no row: the card says the pitch changed, from what, and why');
+    ok(/Height/.test(h) && /1\.00 m/.test(h) && /0\.55 m/.test(h), '...and the height, from and to');
+    delete global.document;
+  }
+
+  console.log('HEIGHT');
+  {
+    const HF = W.CAGE_FLOAT_HEIGHT, LB = require(path.join(T, '_load_build.js')), clone = o => JSON.parse(JSON.stringify(o));
+    ok(HF.clear() === CORE.GEN_AIDS.propWater, "the clearance is the design check's own (" + HF.clear() + ' m)');
+    ok(HF.fit(0.55, 0, 0.3, [{ hubY: 0.5, R: 0.9 }]) === 1.0, 'a disc short of it: the keel goes down to it (0.55 -> 1.00)');
+    ok(HF.fit(1.2, 0, 0.3, [{ hubY: 0.5, R: 0.9 }]) === null && HF.fit(0.55, 0, 0.3, [{ hubY: 2, R: 0.9 }]) === null, 'a disc already clear: not moved (never raised)');
+    const NP = require(path.join(T, '_new_plane.js'));
+    // the chooser's two bakes, in a process of their own: the bake reads every drawing layer's rows (the engines' list), this
+    // gate's panel holds the float layer's alone, and a layer loads once per process
+    const child = require('child_process').spawnSync(process.execPath, ['-e', `
+      const L = require('./_bake_joined.js').loadPanel(), D = L.D, NP = require('./_new_plane.js');
+      const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
+      const fl = NP.bake(NP.complete(Object.assign(NP.complete(cub).choices, { gear: 'floats' })).choices), land = NP.bake(NP.complete(cub).choices);
+      const EP = L.W.ENG_PAGE, engines = EP && EP.presetNames ? EP.presetNames() : [];
+      process.stdout.write('@@' + JSON.stringify({ engines, cubEng: D.designPresetIndex('continental O-200'), b: { spec: fl.spec }, land: { spec: land.spec } }) + '@@');`], { cwd: T, encoding: 'utf8', maxBuffer: 1 << 26 });
+    const said = /@@([\s\S]*)@@/.exec(child.stdout || '');
+    if (!said) throw new Error("the chooser's bake said nothing: " + String(child.stderr || child.error || '').slice(0, 600));
+    const { b, land, engines, cubEng } = JSON.parse(said[1]);
+    ok(engines.length > 10 && cubEng >= 0 && engines[cubEng] === 'continental O-200', "the bake reads the engine panel's list (" + engines.length + " engines, the Cub's O-200 is no. " + cubEng + ')');
+    {
+      const src = fs.readFileSync(path.join(T, 'build.js'), 'utf8'), at = n => src.indexOf("'" + n + "'");
+      ok(at('_eng_page.js') > 0 && at('_eng_page.js') < at('_cage_eng.js') && at('_cage_eng.js') < at('_cage_float.js'), 'the page loads the engine list before the float kit (build.js)');
+    }
+    ok(NP.FIT.propWater === CORE.GEN_AIDS.propWater, "the new aeroplane's fit reads the same clearance");
+    const waterOf = s => { const d = CORE.buildGen(CORE.genMigrateSpec(clone(s))), A = CORE.genDesignAids(d, null, {}); return { w: Math.min(...A.prop.map(p => p.water)), d, A }; };
+    // the chooser's Cub on floats, as new_plane.js generate() bears it: the bake, the birth load, the stance fit
+    let s = LB.gameSpecFull({ v: b.spec.v, birth: 1, spec: b.spec }).spec; const w0 = waterOf(s).w;
+    for (let p = 0; p < NP.FIT_PASSES; p++) { const f = NP.stanceFit(s, null); if (!f) break; s = clone(s); s.cage = Object.assign({}, s.cage, f); s = LB.gameSpecFull({ v: s.v, spec: s }).spec; }
+    const w1 = waterOf(s).w;
+    ok(s.gear.type === 'floats' && w0 < 0 && w1 >= CORE.GEN_AIDS.propWater - 0.02, "the chooser's Cub on floats: its disc " + w0.toFixed(2) + ' m over the water as baked, ' + w1.toFixed(2) + ' m as born (keel ' + s.cage.fltDrop + ' m)');
+    ok(s.prop.pitch === 'seaplane' && +s.cage.fltKit === 2 && +s.cage.fltKitPrevPitch >= 0, '...with the seaplane pitch, its land pitch kept (' + s.prop.pitch + ')');
+    ok(!land.spec.cage.fltKit && (land.spec.prop || {}).pitch !== 'seaplane', '...and the Cub on wheels is born without them');
+    // the editor's own formula against the design check, on the same aeroplane (the frames: the cage's, the model's)
+    const probe = path.join(require('os').tmpdir(), 'floatkit_probe_' + process.pid + '.js');
+    fs.writeFileSync(probe, 'const F = window.CAGE_FLOAT, D = window.CAGE_DATUM, P = window.CAGE_UI.P; return { keelY: F.keelY, yD: D.yD, drop: +P.fltDrop, propD: +P.cw_propD };');
+    process.env.FLYDIY_JOIN_PROBE = probe;
+    let q; try { q = LB.gameSpecFull({ v: s.v, spec: Object.assign(clone(s), { cage: Object.assign({}, s.cage, { fltDrop: 0.55 }) }) }); } finally { delete process.env.FLYDIY_JOIN_PROBE; fs.unlinkSync(probe); }
+    const t = waterOf(q.spec), m = t.d.nodes.reduce((a, n) => a + n.m, 0), rec = t.d.parts.floats[0].P;
+    const F2 = CORE.HYDRO.makeFloat(Object.assign({}, rec, { mLoad: 0, cgLoad: [0, 0, 0], loadI: [0, 0, 0] })), dr = HF.draft(F2, m, rec.rho);
+    const pr = q.probe || {}, belly = pr.keelY + pr.drop, discs = CORE.HYDRO.propDiscs(t.d).map(d => ({ hubY: d.y + pr.yD, R: pr.propD > 0 ? pr.propD / 2 : d.R }));
+    const ed = Math.min(...discs.map(d => d.hubY - d.R - pr.keelY - dr));
+    ok(Math.abs(ed - t.w) < 0.02, "the editor's reading of the disc over the water agrees with the design check's (" + ed.toFixed(3) + ' / ' + t.w.toFixed(3) + ' m)');
+    const to = HF.fit(pr.drop, belly, dr, discs);
+    ok(to != null && Math.abs(to - s.cage.fltDrop) < 0.06, 'and lowers the same Cub to the same height (' + to + ' m; the birth ' + s.cage.fltDrop + ')');
+  }
+
+  console.log('SAVED');
+  {
+    const LB = require(path.join(T, '_load_build.js'));
+    for (const f of ['builds/pa18_floats_2026-10-23.json', 'builds/client_cub_floats_2026-11-13.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/candidates/Twin_busher_floats_4b.json', 'builds/candidates/pc6_floats_2026-11-13.json']) {
+      const j = JSON.parse(fs.readFileSync(path.join(FLY, f), 'utf8')), a = j.spec || j, o = LB.gameSpecFull(j).spec;
+      // (the propeller's size is the DRAWN one, the file's cage row: the load door's join writes it over the section's number. The
+      // PC-6 was saved with 2.70 m in its section and 2.54 m drawn; it opens at 2.54 on master and here - 15 Dec, full specs compared)
+      const D = a.cage && a.cage.cw_propD > 0 ? a.cage.cw_propD : a.prop.D;
+      const pick = x => JSON.stringify([x === a ? D : x.prop && x.prop.D, x.prop && x.prop.pitch, x.prop && x.prop.blades, x.cage && x.cage.fltDrop, x.cage && x.cage.fltKit || 0, x.cage && x.cage.cw_propD]);
+      ok(pick(a) === pick(o), path.basename(f) + ' opened: ' + pick(o) + (pick(a) === pick(o) ? '' : ' (saved ' + pick(a) + ')'));
+    }
   }
 
   console.log('FLOWN');

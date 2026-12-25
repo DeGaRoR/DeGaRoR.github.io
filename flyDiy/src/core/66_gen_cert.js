@@ -164,6 +164,9 @@ function genCertKeySpec(spec) {
   const c = {};
   for (const k of Object.keys(spec)) if (GEN_CERT_KEY_LOOK.indexOf(k) < 0) c[k] = spec[k];
   if (spec.paint && typeof spec.paint === 'object' && spec.paint.job != null) c.paint = { job: spec.paint.job };
+  // (HEAT-NET ADVISORY: the keys the join measures for the advisory air model alone are not the certificate's - 62_gen_aero
+  // genHeatAdviceOff, a no-op while nothing advisory is written or once the network decides)
+  if (c.cooling && typeof genHeatAdviceOff === 'function') c.cooling = genHeatAdviceOff(c.cooling);
   return c;
 }
 // ---- the build's key: the spec, else the frame's own numbers -----------------------------------------------------

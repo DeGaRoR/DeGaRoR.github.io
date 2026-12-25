@@ -245,6 +245,40 @@ console.log('1. OFF IS THE BITS (' + Object.keys(CARDS).length + ' cards against
         ok(Object.keys(NEU).length > 0 && Object.keys(C.genStolCageOff(Object.assign({}, NEU))).length === 0,
            'the neutral engine dials here are the core\'s (genStolCageOff drops all ' + Object.keys(NEU).length + ')');
       for (const r of Object.keys(NEU)) if (J2.cage && J2.cage[r] === NEU[r]) delete J2.cage[r];
+      // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys the join measures for the advisory air model
+      // alone (ring, band, gill plate) go as the STOL rows go - through the core's own genHeatAdviceOff, the same function
+      // the certificate store's key leaves them out with (so the key check below stays strict: it hashes the spec as joined)
+      if (k === Object.keys(BUILDS)[0] && typeof C.genHeatAdviceOff === 'function') {
+        // THE GATE'S OWN LIST (A0 23 Dec: the gate must not follow a core mistake): the keys it lets go, BY NAME - the ring,
+        // the gap's band, the gill plate, on the cowl and on each unit. The core's list must be exactly these, and the core's
+        // function must drop exactly these and nothing else, on a block that carries a real key beside each
+        const HEAT_ADVICE_EXPECT = ['band', 'gillsPlate', 'ring'];
+        const probe = { face: 0.02, exit: 0.01, gills: 0.006, scoop: 0.003, ring: 0.03, band: 0.01, gillsPlate: 0.06,
+                        units: [{ face: 0.01, exit: 0.005, ring: 0.02, band: 0.004, gillsPlate: 0.03 }] };
+        const dropsOnly = () => { const o = C.genHeatAdviceOff(probe), gone = b => Object.keys(b).filter(r => r !== 'units' && !(r in (b === probe ? o : o.units[0]))).sort().join();
+          return C.GEN_HEAT_ADVICE_KEYS.slice().sort().join() === HEAT_ADVICE_EXPECT.join()
+            && gone(probe) === HEAT_ADVICE_EXPECT.join() && gone(probe.units[0]) === HEAT_ADVICE_EXPECT.join(); };
+        ok(dropsOnly(), 'the advisory air model\'s measured keys are the gate\'s own list (' + HEAT_ADVICE_EXPECT.join(', ') +
+           '), on the cowl and on each unit; the core drops these and nothing else (the core: ' + C.GEN_HEAT_ADVICE_KEYS.join(', ') + ')');
+        // NEGATIVE-VERIFIED: a real key slipped into the core's drop list (the face, a radiator-sized inlet) turns the row red -
+        // and that same mistake would have let a real cooling change through the certificate key unseen
+        C.GEN_HEAT_ADVICE_KEYS.push('face');
+        const caught = !dropsOnly();
+        const blind = JSON.stringify(C.genCertKeySpec({ cooling: probe })) === JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { face: 0.05 }) }));
+        C.GEN_HEAT_ADVICE_KEYS.pop();
+        ok(caught && blind && dropsOnly(), 'NEG: the face added to the core\'s drop list turns the row above red (and would have hidden a real inlet change from the certificate key); restored');
+        // the decisive network: once GEN_RULES.heatNet is on, the ring, band and gill plate ARE the certificate's - hashed
+        const R = C.GEN_RULES, was = R.heatNet;
+        R.heatNet = true;
+        const onKeys = JSON.stringify(C.genCertKeySpec({ cooling: probe })) !== JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { ring: 0.04 }) }));
+        R.heatNet = was;
+        const offKeys = JSON.stringify(C.genCertKeySpec({ cooling: probe })) === JSON.stringify(C.genCertKeySpec({ cooling: Object.assign({}, probe, { ring: 0.04 }) }));
+        ok(onKeys && offKeys && R.heatNet === was, 'heatNet ON: a ring change moves the certificate key; advisory (off): it does not (restored to ' + was + ')');
+        const cj = J.cooling || {}, off = C.genHeatAdviceOff(cj);
+        ok(Object.keys(cj).filter(r => !(r in off)).every(r => HEAT_ADVICE_EXPECT.indexOf(r) >= 0),
+           k + '\'s own cooling block as joined loses only those (' + Object.keys(cj).filter(r => !(r in off)).join(', ') + ')');
+      }
+      if (J2.cooling && typeof C.genHeatAdviceOff === 'function') J2.cooling = C.genHeatAdviceOff(J2.cooling);
       const sameSpec = atDef && JSON.stringify(J2) === JSON.stringify(B.spec);
       // G2827: EVERY key the game hashes a build by is master's - the certificate (against the page's defaults), the
       // parked fleet's bakes (no defaults: parked.js fleetSig), the certificate store's (genCertKey), the procurement's
@@ -567,6 +601,41 @@ console.log('4. THE DRAWING');
   const def2 = buildA('savannah', s => { W0(s).stol = { fences: 2 }; });
   const want = C.genStolFences(def2.spec.wings[0].stol, def2.spec.geom.semi, def2.parts.zRoot, (1 - def2.spec.controls.aileron.span) * def2.spec.geom.semi, def2.spec.controls.aileron.span);
   ok(want.length === 2 && want.every(z => fz.some(q => Math.abs(q - z) < 0.03)), `two fences a side, drawn at the strips' stations (${want.map(z => z.toFixed(2)).join(', ')} m)`);
+  // FENCE GEOMETRY (the user, 24 Dec: "too thin ... clipping/shading issues ... Ensure they get proper geometry"): each fence
+  // a CLOSED plate - two faces of 2 + 2 x 13 vertices each (the wrap ahead of the nose, the hug under it, the foot, the top)
+  // a thickness apart (0.35 % of the chord, 5 to 10 mm: each face vertex and its twin on the other face), and a rim of 15
+  // quads on vertices of their own (no normal smoothed across the plate's edge): 116 vertices a fence. And EVERY triangle
+  // of a fence faces OUT of the plate (the first plate's wrap triangle folded back over the face, wound the other way: the
+  // band down the Cessna STOL's fence in the stills)
+  {
+    const ad = added(f2), per = 2 * 28 + 4 * 15;
+    const groups = want.flatMap(z => [1, -1].map(sg => ad.filter(p => Math.sign(p[2]) === sg && Math.abs(Math.abs(p[2]) - z) < 0.04)));
+    const th = groups.map(g => g.length === per ? Math.min(...g.slice(0, 28).map((p, k) => Math.hypot(...p.map((x, j) => x - g[k + 28][j])))) : 0);
+    const thMax = groups.map(g => g.length === per ? Math.max(...g.slice(0, 28).map((p, k) => Math.hypot(...p.map((x, j) => x - g[k + 28][j])))) : 0);
+    ok(groups.length === 4 && groups.every(g => g.length === per) && th.every((t, i) => t >= 0.005 - 1e-5 && thMax[i] <= 0.010 + 1e-5 && thMax[i] - t < 1e-5),
+       `...each a closed plate: ${groups.map(g => g.length).join('/')} vertices (${per} a fence, a rim on its own), ${th.map(t => (t * 1000).toFixed(1)).join('/')} mm thick`);
+    // the facing: each fence's triangles (all three corners its own) - a face triangle's normal leaves the midplane, a rim
+    // triangle's leaves the outline (a step along it from the triangle's middle lands outside the plate's outline, in the
+    // plate's plane: the outline is face A's ring - the top aft to front, the wrap, the hug, the foot)
+    const g = f2.w.groups.skin, FR = (f2.w.stol && f2.w.stol.fence) || [], Pv = i => [g.pos[i * 3], g.pos[i * 3 + 1], g.pos[i * 3 + 2]];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => { const L = Math.hypot(...a) || 1; return a.map(x => x / L); };
+    let inward = 0, tris = 0, fences = 0;
+    for (const [a0, b0] of FR) for (let f0 = a0; f0 + per <= b0; f0 += per) { fences++;
+      const A = k => Pv(f0 + k), mid = [0, 1, 2].map(q => 0.5 * (A(0)[q] + A(28)[q]));       // (the wrap's two twins)
+      const nP = unit(sub(A(28), A(0))), u = unit(sub(A(2 + 12), A(2))), v = cr(nP, u);        // (foot[0] -> foot[12])
+      const ring = [...Array(13).keys()].map(i => A(15 + 12 - i)).concat([A(0), A(1)], [...Array(13).keys()].map(i => A(2 + i)))
+        .map(p => [dot(sub(p, mid), u), dot(sub(p, mid), v)]);
+      const inside = (x, y) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      for (let t = 0; t < g.nt; t++) { const x = g.idx[t * 3], y = g.idx[t * 3 + 1], z = g.idx[t * 3 + 2];
+        if (x < f0 || x >= f0 + per || y < f0 || y >= f0 + per || z < f0 || z >= f0 + per) continue;
+        tris++; const n = unit(cr(sub(Pv(y), Pv(x)), sub(Pv(z), Pv(x)))), m = [0, 1, 2].map(q => (Pv(x)[q] + Pv(y)[q] + Pv(z)[q]) / 3);
+        const side = dot(sub(m, mid), nP);
+        if (Math.abs(dot(n, nP)) > 0.9) { if (dot(n, nP) * side <= 0) inward++; }                // a face
+        else { const p = sub(m, mid), st = 0.001; if (inside(dot(p, u) + st * dot(n, u), dot(p, v) + st * dot(n, v))) inward++; } } }
+    ok(fences === 4 && tris === 4 * (2 * 26 + 2 * 15) && !inward, `...every triangle faces out of its plate: ${tris} triangles on ${fences} fences, ${inward} facing in`);
+  }
   const e = geo(buildA('savannah', s => { W0(s).tip = 'endplate'; }));
   const ex = added(e);
   ok(ex.length && Math.min(...ex.map(p => Math.abs(p[2]))) > semi - 0.01, 'the endplate stands at the tip, outboard of the skin');

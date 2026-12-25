@@ -901,6 +901,12 @@ function editorInit(api) {
     }
     if (view === 'finish') { renderFinish(); applyVis(); reopenFly(); return; }
     if (view === 'wear') { renderWear(); applyVis(); reopenFly(); return; }
+    // LAB-HIST: the edit history as the column's view (the parking loop above takes this host out on the next render)
+    if (view === 'history') {
+      const h = document.createElement('div'); h.id = 'edHistView'; rowsEl.appendChild(h);
+      if (window.EDIT_HISTORY && window.EDIT_HISTORY.into) window.EDIT_HISTORY.into(h);
+      applyVis(); reopenFly(); return;
+    }
     // (`solo`: the Powerplant and the engines show their own rows, and their children theirs: the tree is the cascade)
     const lone = PT.partByKey[sel] && PT.partByKey[sel].solo ? PT.partByKey[sel] : null;
     const shown = lone ? [lone] : partsShown(sel);
@@ -1579,7 +1585,7 @@ function editorInit(api) {
   // hover-only). finishOnly(null) lifts it. The story sets it from its mask (app.js storyMaskNote); the sandbox never does.
   let lockWhy = null;
   function lockSync() {
-    for (const id of ['edTabShape', 'edTabDesign', 'edTabWear']) { const t = $(id); if (t) { t.disabled = !!lockWhy; t.classList.toggle('locked', !!lockWhy); } }
+    for (const id of ['edTabShape', 'edTabDesign', 'edTabWear', 'edTabHist']) { const t = $(id); if (t) { t.disabled = !!lockWhy; t.classList.toggle('locked', !!lockWhy); } }
     let n = $('edLockNote');
     if (lockWhy && !n) { const tabs = $('edTabShape') && $('edTabShape').parentNode; if (tabs) { n = document.createElement('div'); n.id = 'edLockNote'; tabs.parentNode.insertBefore(n, tabs.nextSibling); } }
     if (n) { n.hidden = !lockWhy; n.textContent = lockWhy || ''; }
@@ -1703,12 +1709,16 @@ function editorInit(api) {
     apply: techApply,
   };
   // ---- G3230 TECH-MASK (end) -------------------------------------------------------------------------------------------
+  // LAB-HIST: the history view is the Workshop's (html.phone: the Lab), in the hidden Wear tab's place; the desktop keeps its
+  // History section under the parts column (edit_history.js) and has no such view
+  function histView() { const de = document.documentElement; return !!(de && de.classList && de.classList.contains('phone')); }
   function setView(v) {
     if (lockWhy && v !== 'finish') { lockSync(); return; }   // G3350: the story's lock holds the finish view
-    view = ['finish', 'design', 'wear'].includes(v) ? v : 'shape';
+    view = ['finish', 'design', 'wear'].includes(v) || (v === 'history' && histView()) ? v : 'shape';
     pref(LS_VIEW, view);
     wrap.classList.toggle('fin', view === 'finish');
     wrap.classList.toggle('wea', view === 'wear');   // WEAR-TAB: no per-part reset there; the expert switch stays
+    wrap.classList.toggle('his', view === 'history');   // LAB-HIST: the whole design's steps - no part to reset, no expert rows
     // G153: and DESIGN carries its own class for the same reason FINISH does —
     // the tiles are the whole aeroplane's, so there is no selected part to
     // reset and no expert rows among them. The two pills were left visible and
@@ -1720,6 +1730,7 @@ function editorInit(api) {
     if (b) b.classList.toggle('on', view === 'finish');
     if (c) c.classList.toggle('on', view === 'design');
     if (d) d.classList.toggle('on', view === 'wear');
+    { const h = $('edTabHist'); if (h) h.classList.toggle('on', view === 'history'); }
     // the transient design fold — see partsAuto's own note
     partsAuto = view === 'design';
     wrap.classList.toggle('pcol-off', partsAway());
@@ -2097,7 +2108,10 @@ function editorInit(api) {
     // a root that was showing stops showing
     { const was = rootFor(sel);
       if (was && was !== rdef && was.shown) was.shown(false); }
+    const selMoved = key !== sel;
     sel = key;
+    // LAB-HIST: another part picked while the history view stands opens that part's rows (the phone's Edit tab shows them)
+    if (selMoved && view === 'history') setView('shape');
     rootPicked = key === 'craft' && !!picked;
     pref(LS_SEL, key);
     // REF-WIZARD 4: the blueprint view draws the selected part's outline brighter
@@ -4691,6 +4705,10 @@ function editorInit(api) {
     const t2 = $('edTabFinish'); if (t2) t2.onclick = () => setView('finish');
     const t3 = $('edTabDesign'); if (t3) t3.onclick = () => setView('design');
     const t4 = $('edTabWear'); if (t4) t4.onclick = () => setView('wear');
+    const t5 = $('edTabHist'); if (t5) t5.onclick = () => setView('history');   // LAB-HIST (the Workshop only: histView)
+    // (LAB-HIST: the Workshop hides Wear - a view saved on the desktop's garage, the same origin's flydiy.edView, does not come
+    // back as a view whose tab is not there; a broken airframe's roll-out still opens it on its repair, app.js brokenRollRefused)
+    if (view === 'wear' && histView()) view = 'shape';
     // NEW > Custom build and the tiles' own "back" pill switch the view
     window.EDITOR_SET_VIEW = setView;
     wrap.classList.toggle('fin', view === 'finish');

@@ -1009,7 +1009,10 @@ function makePilot(sim, def, world, opts) {
   // water lane: surface 4 / water, stripAllows' own test); on the surface, the one under the aeroplane (the world's
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
-  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);
+  // SKI-HOLD 5: deep snow under (x, z) - a GROUND_SOFT row that bulldozes (powder, wet): HOLD takes no backtrack there
+  const deepAt = (x, z) => { if (typeof GROUND_SOFT === 'undefined' || !world || typeof world.surface !== 'function') return false;
+    const r = GROUND_SOFT[world.surface(x, z)]; return !!(r && r.bull); };   // SKIS-PC6: a hydraulic wheel-ski
   // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
   // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
   // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
@@ -2448,10 +2451,20 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // LINEUP-SHORT (World, WS-541 zones: w17 / w24 given stands with a taxiOut; w18 red on master): ...AND EVERY SHORT STRIP, BY HOLD'S
+      // OWN TEST. PILOT-UNIFY backtracks a taildragger under 300 m from the hold whose take-off does not fit ahead (0.85 of the sheet's
+      // run + the reserve over the strip left) with 20 m or more to gain - the skip handed it the hold where the stand's route meets
+      // the strip, and HOLD went straight back to TAXI ('straight onto the hold' and 'roll inside 8 s' red). The pose takes HOLD's
+      // condition to the letter (an altiport's top always, with 8 m; not in deep snow when the run fits - A0-SKIS), so the skip lands
+      // where the taxi ends
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
+          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2, left = from.len - behind;
+          const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
+          const cS = world && world.surface ? world.surface(q[0], q[1]) : -1;
+          const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
+          if ((fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
+            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -2560,7 +2573,7 @@ function makePilot(sim, def, world, opts) {
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
-              : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
+              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup)) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
@@ -3235,7 +3248,30 @@ function makePilot(sim, def, world, opts) {
         // is the elevator's alone
         const cap = highThrust ? 0 : cap0;
         const tight = ap.shortFld && flLeft < stopDistShort(V) + 40, sinkNow = -vcg[1];
-        pAsst = clamp(pAsst + (sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
+        // FLARE-RISE (Planes' reds-shapefit-1, 24 Dec: the Skymaster-alike's game birth, 1009 kg, Vs 27.1, a push-pull twin): THE
+        // CUSHION NEVER HOLDS THE AEROPLANE UP. Its hold-off sat on 0.22-0.29 of elevator - neither past 0.30 nor under 0.22 - at
+        // 31.4 m/s, on the 1.15 Vs0 floor, so the assist wound up to its 0.30 and nothing took it off: two IO-360s at 0.30 climbed
+        // it +0.3 to +1.0 m/s from 1.4 m and it floated to 'go-around floating with 428 m left', twice. Rising in the flare the
+        // assist comes off (1/s), as on a tight strip
+        // (flr-2, the Push-pull starter's fitted birth - flap 0.85, 1001 kg, 25-29 m/s: the round-out ballooned to 6 m and the
+        //  assist, under 1.15 Vs0 at 0.40, then HELD it level at 4-6 m for 15 s, sawing 0-0.40 on the rise alone - vs 0 +- 0.3,
+        //  the hold-off asking -1.2: 'floating with 534 m left' again. The cushion is for a sink FASTER than the hold-off asks:
+        //  sinking slower than that by 0.3 m/s, or rising, it comes off)
+        // (flr-3 / flr-1, the gate table: the sink clause took the Cub's cushion away in its last metre at HOME - calm, sand, club,
+        //  bush and A3: sink 0.73-0.87 -> 1.63-1.80 m/s, five PILOTMATRIX cells. The hold-off over the ground is the elevator's
+        //  and the cushion's together; the HOVER it was for sat at 4-6 m. So the sink clause only from 2 m up: under that the
+        //  cushion stays the one every landing had, and only a real rise takes it off)
+        // FLARE-RISE 4 (the Pilot's reds: cub:HOME:calm:bush went true -> warn on FLARE-RISE 3 alone, sink 1.24 -> 1.57 m/s, aim
+        // 33 -> -2 m): "SLOWER THAN ASKED" IS READ AGAINST THE HOLD-OFF'S OWN ASK, NOT THE SLOW ARRIVAL'S FLOOR. Under 1.15 Vs0 the
+        // ask carries G970's 1.0 m/s floor, and that floor is already the answer to a float on the assist (its own words above).
+        // Read against it, every slow cushioned hold-off looked like the hover: the bush Cub at 2.50 m, sinking 0.47 of the 1.00
+        // asked (0.68 of it the law's, h / flTau), lost its cushion (0.32 -> 0.09), the sink rebuilt to 1.97 m/s, the assist wound
+        // back to 0.40 in the last metre and it touched short at 1.57. Against the law's ask without the floor (vsE): 1.09 m/s,
+        // aim 3; hamfist's balloon at 2.25 m (an ask of 0.98, all the law's) still takes it off at once (0.32 m/s, as FLARE-RISE
+        // 3); and the Push-pull starter's hover at 4-6 m (an ask of 1.3-2.0, the law's) still lands (STOPPED 266 s)
+        const slowSink = aglG > 2 && flDbg && Number.isFinite(flDbg.vsE) && vcg[1] > flDbg.vsE + 0.3;
+        const rising = vcg[1] > 0.15 || slowSink;
+        pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
       AF.fd = { pitch: SV.thCA, bank: SV.phCA };
@@ -4046,7 +4082,13 @@ function makePilot(sim, def, world, opts) {
       const fr = ap.route && ap.route.from;
       let want = null;
       if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') want = 0;
-      else if ((ph === 'HOLD' || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      // SKI-HOLD (skis-4, 24 Dec: the PC-6 at Ardent's packed hold, 5 m off the centreline, lowered its skis, waited the cycle,
+      // was not lined up - LINEUP, on its wheels: the skis up - HOLD: down again ... four times in 150 s, never rolled): AT THE
+      // HOLD THE SKIS COME DOWN ONLY FOR THE ROLL - once the hold has judged the line-up and the run good (ap.skiHold, set by
+      // the HOLD and kept till the aeroplane leaves the hold for a line-up or a taxi); before that it holds on its wheels
+      if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') ap.skiHold = false;
+      else if (((ph === 'HOLD' && ap.skiHold) || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      else if (ph === 'HOLD') want = 0;
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
@@ -4615,14 +4657,33 @@ function makePilot(sim, def, world, opts) {
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
+        // SKI-HOLD 3 (brutus-1's packed take-off at Ardent): A WHEEL-SKI LINES UP ON ITS WHEELS ONTO THE CENTRELINE, as the
+        // tricycle's merge (G1949). Content within 8 m, its line-up stopped 5.3 m off the 12 m strip, the HOLD (onStrip: 5 m)
+        // could not roll, lined up again - already aligned, done at once - and replanned; then 11.2 m off. It walks on
+        // (2.4 m/s, 1.2 on an altiport, the short strip's look) and stops lined up as HOLD wants it - the tricycle's own test
+        // (SKI-HOLD 4: stopped within half the width - 1.5 m, brutus's powder roll ran 2.8 m off and struck: 18 yields)
+        // SKI-HOLD 5 (skihold-3's B4: brutus's packed take-off never lifted off in 150 s): the walk only where the HOLD
+        // will roll from where it stops - deep snow, where it takes no backtrack (A0-SKIS). Elsewhere (packed, an
+        // altiport's top) the backtrack follows and its pivot at the end lines it up; walked there, the PC-6 crept 48 m
+        // down Ardent's slope at 1.2 m/s for 40 s and was committed at 148 s. There it lines up within half the width
+        // - 1.5 m, at the usual pace (SKI-HOLD 3)
+        const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup && deepAt(cg[0], cg[2]);
+        const skiEdge = !trikeMerge && !skiMerge && SKISEL && ap.stopAfterLineup;
         // ALTI-LINEUP (SKYLINE-RESORT via A0, 16 Nov: "lines up 30-47 m below the top end"): ON AN ALTIPORT THE MERGE IS WALKED.
         // The C172 on Skyline's 190 x 9 m strip (d48b4501a) set its turn up 6.2 m from the upper end, swung 3.8 m off the
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
         // the hold 29.5 m down. On an altiport the walk is 1.2 m/s on a 10 m look (ap's altiLook): every metre there is the
         // flat run before the slope
-        const altiM = trikeMerge && !!ap.route.from.altiport;
+        // SKI-HOLD 7 (skihold-3's H6/B6: the backtrack straight from the hold, 41 deg off, turned off the strip's edge and down the
+        // side slope - SKI-HOLD 6 withdrawn): a wheel-ski's line-up from the HOLD walks on the short strip's look on EVERY snow
+        // (SKI-HOLD 3: brutus's packed take-off off in 52 m, master's rows the same); only the test it stops on depends on the
+        // snow - lined up as HOLD wants it in deep snow, where the HOLD rolls from where it stops (SKI-HOLD 4: brutus's powder),
+        // within half the width - 1.5 m elsewhere, where the backtrack's pivot lines it up (SKI-HOLD 5: the tight test crept
+        // 48 m down the packed slope; the merge at the usual pace and look, SKI-HOLD 5, ran 143 m down it)
+        const skiWalk = skiMerge || skiEdge;
+        const altiM = (trikeMerge || skiWalk) && !!ap.route.from.altiport;
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
-                                        gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
+                                        gsp: alig > 0.5 && !trikeMerge && !skiWalk && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
         setStatus('lining up on the centreline', [
           cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
@@ -4630,8 +4691,8 @@ function makePilot(sim, def, world, opts) {
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
-        if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-                       : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
+        if ((trikeMerge || skiMerge) ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+                       : (alig > 0.988 && Math.abs(sCr) < (skiEdge ? Math.min(8, (ap.route.from.wid || 30) / 2 - 1.5) : 8) && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
@@ -4663,7 +4724,10 @@ function makePilot(sim, def, world, opts) {
       }
       case 'HOLD': {
         engage('NONE', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0.3 * taxiFF() });
-        c.brake = 0.5;
+        // HOLD-GRADE (LINEUP w17, 25 Dec): HELD ON A GRADE IS HELD ON THE BRAKES - STOPPED's own law (WS-112). Barely A's spawn
+        // sits on its bowl's 27-32 % end, nose up the strip: half the brakes let the Cub roll back 1.2 m/s in HOLD's 2 s (the
+        // CG falling 0.39 m/s down the grade, GATE LINEUP's 'no drop'). Over 2 % the brakes are full; on the level the old 0.5
+        c.brake = Math.abs(gGrade) > 0.02 ? 1 : 0.5;
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         const lined = alig > 0.9945 && Math.abs(sCr) < 2.5;
         const left = runwayLeft();
@@ -4774,14 +4838,28 @@ function makePilot(sim, def, world, opts) {
           }
           // SKIS-PC6-2: a wheel-ski rolls only with its skis where the hold set them (the kit's ~15 s cycle: the selector's
           // own position, out.ski) - none: the line as it was
+          // SKI-HOLD: the roll is judged on the wheels; judged good, the skis come down (the selector, next step) and the hold
+          // waits out their cycle - lined up when they started, it rolls when they are set even if the soles let it slew a
+          // little (no brakes on skis): still on the strip, within 18 deg (0.95), the run still ahead
+          const rollOK = (lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need;
+          if (SKISEL && rollOK) ap.skiHold = true;
+          if (SKISEL && ap.skiHold) {   // (the selector writes the choice on the next step: until then, wait)
+            const fr2 = ap.route.from, cW = world && world.surface ? world.surface(fr2.x, fr2.z) : -1;
+            const wantS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cW] && GROUND_SOFT[cW].skis ? 1 : 0;
+            if (sim.ctl.ski !== wantS) { setStatus('holding: lined up - the wheel-skis ' + (wantS ? 'coming down for the snow' : 'going up for the wheels'), []); break; }
+          }
           if (SKISEL && sim.ctl.ski != null && Math.abs((sim.out.ski != null ? sim.out.ski : sim.ctl.ski) - sim.ctl.ski) > 0.02) {
             setStatus('holding: the wheel-skis ' + (sim.ctl.ski ? 'coming down for the snow' : 'going up for the wheels'), []);
             break;
           }
-          if ((lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need) {
+          if (rollOK || (SKISEL && ap.skiHold && onStrip && alig > 0.95 && left >= need)) {
             go('ROLL'); ap.t = Math.max(ap.t, 1);
             ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null;
-          } else if (holdN < 2 && onStrip && left >= need) {
+          // SKI-HOLD 2 (skihold-1: master's PC-6 at Ardent's packed hold, 5.3 m off the centreline of a 12 m strip - onStrip asks
+          // half - 1 = 5 m - could neither line up nor roll and replanned to the same hold; on master the skis lowered at the hold
+          // let it creep inside 5 m by luck, braked on its wheels it never did): A HOLD AT THE STRIP'S EDGE LINES UP. Within the
+          // strip's half-width + 3 m the line-up turn (on its wheels) brings it onto the centreline
+          } else if (holdN < 2 && (onStrip || (SKISEL && Math.abs(sCr) <= half + 3)) && left >= need) {
             holdN++;
             ap.stopAfterLineup = true; ap.trackHold = true;
             go('LINEUP');
@@ -6187,7 +6265,8 @@ function makePilot(sim, def, world, opts) {
           // WS-109 (ws109-final-2, 2 Dec): ...AND ON A HIGH THRUST LINE THE HOLD-OFF ASKS 0.1 LESS (flareSinkHT): nothing floats it,
           // so the ask is the touch plus the hand's lag - the Chinook touched at 0.94 (Expert) and 1.05 m/s (the Student, who flares
           // late by design) against the user's "well under 1 m/s"
-          const sinkF = Math.max((A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1),
+          const sinkF0 = (A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1);
+          const sinkF = Math.max(sinkF0,
                                  !highThrust && V < (A.flareFloorK ?? 1.15) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99) ? 1.0 : 0);
           // WS-109: ...BUT NOT ON A HIGH THRUST LINE. The floor is the power's (the float G970 measured was a float on the assist's
           // 0.40); a high thrust line has no assist (the cap 0, below), so nothing floats it - and the 1.0 asked of a sink flown at
@@ -6216,6 +6295,8 @@ function makePilot(sim, def, world, opts) {
           const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : hLine;
           const vsC = upF ? Math.max(ap.flVs0 ?? -9, -Math.max(A.altiSink ?? 0.8, Math.max(0, hFl) / (A.altiTau ?? 2.0)) + gAh * Vh)   // (never more sink than it arrived with: armed early, over lower ground)
                           :-Math.max(sinkF, Math.max(0, hFl) / flTau) + altG * Vh;
+          // FLARE-RISE 4: the ask without the slow arrival's 1.0 floor (sinkF, above), for the assist's hover test
+          const vsE = upF ? vsC : -Math.max(sinkF0, Math.max(0, hFl) / flTau) + altG * Vh;
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
@@ -6275,7 +6356,7 @@ function makePilot(sim, def, world, opts) {
           // (gain 4: 1.37 m/s calm, 1.65 breeze; 10: 1.24 / 1.60. Fired whenever the nose was slow to close the gap it pulled the
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
-          flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
+          flDbg = { vsC, vsE, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
@@ -6313,6 +6394,10 @@ function makePilot(sim, def, world, opts) {
         }
         if (onG > 0) {
           go('ROLLOUT'); bounceT = 0; bounceOn = false;
+          // FLARE-RISE 5: the decrab's rudder - the crosswind's - handed to the ground's heading law (39b groundSteer). Only the
+          // decrab's: any other rudder at the touch holds no wind (flare-2's WS109 4, the Expert Jodel's hop into Mountainside's
+          // 31 % on the push's power: whatever rudder the hop held, handed on, tipped it into a 37 deg swing and a park 78 m short)
+          if (AF.lat === 'DECRAB' && Number.isFinite(c.dr)) SV.gHand = c.dr;
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
@@ -6365,7 +6450,16 @@ function makePilot(sim, def, world, opts) {
             // drove it on off the strip into the trees and it broke up; master closed the throttle there and stopped)
             const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < CORE_MATH.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
             const back = vAl < -0.2, stuck = flatRoll.capT > 2;
-            if ((back || stuck || loop) && dRem >= 3) {
+            // PILOT-REDS (23 Dec, GATE WS109 jodel:w4:student 'capsized, 0 GA'): ...AND JUDGED ON ITS WHEELS ONLY. The push comes in
+            // at the first wheel down (ALTI-ENERGY), and a touch at 16 m/s into Mountainside's 31 % throws the Jodel off it again
+            // (vs +8 m/s at the touch, 2.9 m over the slope, the pitch to 48-51 deg on the wheels' own kick). In that hop the nose
+            // swings with the bank, and the park read it as a ground loop: the throttle shut 2.7 m up at 9 m/s, the stalled wing
+            // dropped the nose with no wash over the elevator, it met the 17 deg grade nose first (9.5 deg against it) and went over
+            // on its back. Off its wheels the push flies the hop down onto the rising ground (WS-112's own word for a hop off an
+            // altiport); the loop, the roll back and the stall are judged once a wheel is down again. (Bisected: b180fa2d6's
+            // continuous path tangent moved the flight's touch by 0.8 s and exposed it; the control parked in its hop too, banked
+            // 19 deg, and survived by luck - 'parked-loop', 94 m short)
+            if ((back || stuck || loop) && dRem >= 3 && onG >= 1) {
               ap.slopePark = true; ap.report.slopeRoll = { end: loop ? 'parked-loop' : back ? 'parked-back' : 'parked-stuck', short: Math.round(dRem) };
               engage('RWY', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0 }); c.brake = 1;
               say('slope-parked', (loop ? 'the nose swung off the roll' : back ? 'rolling back down the grade' : 'full power will not climb the grade') + ' - stopped on the brakes ' + Math.round(dRem) + ' m short of the top');

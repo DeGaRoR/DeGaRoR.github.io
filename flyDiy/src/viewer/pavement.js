@@ -105,6 +105,58 @@ const PAVEMENT = (() => {
     if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
     return s;
   }
+
+  // PAV-FAST (WS-579; THE USER via A0, 24 Dec, after the Plateau ground stills today / X2 / B on the 1060: "they all look equivalent to me,
+  // choose the fastest. Ensure all strips get these speed ups, not just plateau of course"): the 1060's X2 arm as ONE switch, the DEFAULT on
+  // Retro (gfx_settings PAVFAST_OF: this load's preset, read when the program is built - like the detail rung; a preset's change takes the
+  // next load). ?pavfast=1|0 a rig over it; 0 is today's text byte for byte. It is the one shared program, so every strip, apron and road of
+  // a loose class takes it at once, and a paved one the parts that reach it (the one-tap sets, the fbm table, the near pieces). Four cuts:
+  //   1. the LOOSE surfaces' layers dropped from the text (section 4b): the second ground and the coarse patches (mx, cx: two fbm, two noise
+  //      and up to two hex sets a pixel), the grass tufts' set over the worn ground, the drawn stones; the edge zone's band and creeping
+  //      grass on one octave (fbm -> noise). Paved classes never run these branches.
+  //   2. every set ONE TAP (pvTile's plain path: no hex blend of three rotated reads) - every class.
+  //   3. pvFbm ONE READ of a baked table: the same three octaves (0.5 / 0.3 / 0.2) of value noise baked once into a 2048 x 2048 R8 tile,
+  //      128 noise units across, octaves x2 / x4 so it wraps (same mean 0.500, sd 0.132 as the live fbm) - every class.
+  //   4. the strip's near pieces at 4 px of height error (STRIP-NEAR-LOD; 0.35 otherwise): a coarser lattice where its relief cannot be told.
+  // 1060 Retro, Cub, w15, GPU p50 (24 Dec): the strip view 38.4 -> 31.5 ms (steady30 96.8 %), the low pass 29.0 -> 25.8. VISUAL ONLY: the
+  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH
+  const FAST_Q = (/[?&]pavfast=([01])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
+  const fast = () => { if (FAST_Q) return FAST_Q === '1';
+    return !!(typeof window !== 'undefined' && window.GFX && window.GFX.pavfast && window.GFX.pavfast().on); };
+  const fastKey = () => (fast() ? 'fast:' : '');
+  const FAST_SUB = [
+    ['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'float mx = 0.0;   // PAV-FAST 1'],
+    ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = 0.0;   // PAV-FAST 1'],
+    ['grassK *= smoothstep(0.25, 0.85, pvNoise(uvS / 1.4 + 23.0) * 0.6 + pvNoise(uvS / 5.0 + 3.0) * 0.4) * cueK;', 'grassK = 0.0;   // PAV-FAST 1'],
+    ['if (rkK > 0.01) for (int bI = 1; bI < 2; bI++) {', 'if (false) for (int bI = 1; bI < 2; bI++) {   // PAV-FAST 1'],
+    ['float bn = pvFbm(uvS / 2.5 + 31.0);', 'float bn = pvNoise(uvS / 2.5 + 31.0);   // PAV-FAST 1'],
+    ['pvFbm(uvS / 1.7 + 77.0)', 'pvNoise(uvS / 1.7 + 77.0)'],
+    ['0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5)', '0.7 * (pvNoise(uvS / 4.0 + 23.0) - 0.5)'],
+    ['  if (uHex.y < 0.5 || gPlain > 0.999) return pvFetch(layer, st, vec2(1.0, 0.0), slot);\n', '  if (uHex.y > -1e9) return pvFetch(layer, st, vec2(1.0, 0.0), slot);   // PAV-FAST 2\n'],
+    ['float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }\n',
+     'uniform highp sampler2D uPvFbmT;\nfloat pvFbm(vec2 p) { return textureLod(uPvFbmT, p * 0.0078125, 0.0).r; }   // PAV-FAST 3 (128 units a tile)\n']];
+  const pavFast = s => { if (!fast()) return s; const miss = [];
+    for (const [x, y] of FAST_SUB) { if (s.indexOf(x) < 0) { miss.push(x.slice(0, 48)); continue; } s = s.split(x).join(y); }
+    if (miss.length) console.error('pavement PAV-FAST: not in this program: ' + miss.join(' | '));
+    return s; };
+  const stripPx = () => (fast() ? 4 : STRIPNEAR.px);
+  let FBMT_U = null;
+  const fbmTex = THREE => {   // (PAV-FAST 3) one bake a page, separable per octave: 4 M texels x 3 octaves
+    if (FBMT_U) return FBMT_U;
+    const N = 2048, B = 128, acc = new Float32Array(N * N), d = new Uint8Array(N * N), t0 = Date.now();
+    const lat = (P, seed) => { const a = new Float32Array(P * P); let s = (0x9e3779b9 ^ seed) | 0; for (let i = 0; i < a.length; i++) { s = (s + 0x6d2b79f5) | 0; let z = Math.imul(s ^ (s >>> 15), 1 | s); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; a[i] = (((z ^ (z >>> 14)) >>> 0) & 65535) / 65535; } return a; };
+    for (const [P, w, seed] of [[B, 0.5, 11], [B * 2, 0.3, 23], [B * 4, 0.2, 37]]) {
+      const a = lat(P, seed), I0 = new Int32Array(N), I1 = new Int32Array(N), F = new Float32Array(N);
+      for (let x = 0; x < N; x++) { const p = (x + 0.5) * P / N, i = Math.floor(p); let f = p - i; f = f * f * (3 - 2 * f); I0[x] = i; I1[x] = (i + 1) % P; F[x] = f; }
+      for (let y = 0; y < N; y++) { const r0 = I0[y] * P, r1 = I1[y] * P, fy = F[y], o = y * N;
+        for (let x = 0; x < N; x++) { const i0 = I0[x], i1 = I1[x], fx = F[x], h0 = a[r0 + i0] + (a[r0 + i1] - a[r0 + i0]) * fx, h1 = a[r1 + i0] + (a[r1 + i1] - a[r1 + i0]) * fx;
+          acc[o + x] += w * (h0 + (h1 - h0) * fy); } } }
+    for (let i = 0; i < d.length; i++) { const v = Math.round(acc[i] * 255); d[i] = v < 0 ? 0 : v > 255 ? 255 : v; }
+    const tx = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.generateMipmaps = false; tx.flipY = false; tx.name = 'pavement:fbm'; tx.needsUpdate = true;
+    try { if (typeof window !== 'undefined') window.FLYDIY_PAVFAST = { bakeMs: Date.now() - t0, N, B }; } catch (e) {}
+    return (FBMT_U = { value: tx });
+  };
   // PAVE-EXIT (A0 15 Dec; Perf Lead 16 Dec: at w15, a 42 m grass strip, the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen):
   // TWO CUTS OF WORK THAT SHOWS NOWHERE, both ON (CUTS_DEF; 16 Dec, RTX 3080, 5120 x 1440, w15, full detail, the pair -2.9 ms of 47). exit: a grass strip's see-through pixels leave before
   // the whole chain. lean: work whose result is thrown away is not done. Each is a CONSTANT of the program text (PV_EXIT, PV_LEAN): off, the
@@ -494,6 +546,17 @@ const PAVEMENT = (() => {
   // game's premises) - the analytic world's strips keep their constant lift and their rows - and on a strip, or a road or a
   // polygon the caller marks (o.refine: render_premises, the aerodromes' own - within REFINE_NEAR of a runway); every
   // pavement refined cost 355 k triangles over Jolene's village roads and harbour aprons, for no wheel
+  // LIFT-CUT (WS-541's parks, 24 Dec): a polygon's lift (G1001: `lift` at the edge -> 0 at SINK.liftIn inside it) lives on its 2 m lattice's
+  // vertices, so a cell reaching across the liftIn line carried the lift of its inner corners past it, where the law draws the pavement at
+  // terrainH: a 10 m disc on flat ground read p95 9.2 mm, worst 24.6 mm at 1.7 m inside its edge (GATE TERRAINMATCH's stands at the zones
+  // parks: p95 6-10, worst 25-40). Each triangle the liftIn line crosses is cut along it (a vertex on each crossed side, at the polygon's
+  // own distance liftIn, found by bisection; shared by the two triangles of that side): past the line every vertex is at terrainH + 0.
+  // Off with ?pavliftcut=0 (an A/B). Strips and roads pin their rows at liftIn already (inPin).
+  // ONLY A PLANE PARK (World + A0, 24 Dec): o.liftCut - render_premises' polySpec, from the record (a plane_park zone's draw: 27_premises
+  // pavePolys' park). Over the whole island the cut moved 79 polygons and added 74 k triangles (+6.8 %), and re-triangulating a cell over
+  // steep or curved ground moves some samples away from terrainH as well as onto it; an area rule (<= 400 m2) still moved 9 polygons that
+  // are not parks (disc-e): every other polygon keeps its lattice to the byte
+  const LIFTCUT = { on: !(typeof location !== 'undefined' && location && /[?&]pavliftcut=0(?:&|$)/.test(location.search || '')) };
   const REFINE = { tol: 0.005, min: 0.75, roadV: false, poly: true, reuseHeight: !(typeof location !== 'undefined' && /[?&]pavereuse=0(?:&|$)/.test(location.search || '')) };   // roadV stays off; (PERF-WORLDBUILD, 22 Nov) the height reuse is the DEFAULT - the heights the refinement read are the ones the vertices are written with; ?pavereuse=0 reads them again, as before (GATE PAVEXACT: the island byte for byte either way)
   // refineAxis(A, B, H, inside): A, B the two axes' stations (sorted); H(a, b) the ground at a on A's axis, b on B's;
   // inside(a, b) the point is paved. -> A with stations inserted
@@ -670,7 +733,7 @@ const PAVEMENT = (() => {
   // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
   // (reach: STRIP-REACH's metres past the box's edge, stripReach; none: the whole width)
   function stripNearTick(L, x, y, z, ppr, whole, reach) {
-    const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
+    const all = !STRIPNEAR.on || !!whole; let px = stripPx(), ch = !L.attr && !all;
     if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; L.reach = Infinity; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
     const to = STRIPNEAR.trim && reach > 0 ? reach : Infinity; if (to !== L.reach) { L.reach = to; ch = true; }
     ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
@@ -926,6 +989,19 @@ const PAVEMENT = (() => {
     let n = 0; for (let g = 0; g < ng; g++) if (id[g] === 0) id[g] = n++;
     const LQ = o.local && o.local.length ? localSplit(o, X, Z, D, quad, sd, (x, z, dE) => (o.heightAt ? o.heightAt(x, z) : 0) + liftOf(o, lift, dE, x, z), n) : null;   // (EASTPOINT: the cells split round a strip)
     if (LQ) { n = LQ.n; nq += LQ.split.size * 3; }
+    // LIFT-CUT: the vertices where the liftIn line crosses a kept cell's triangle sides (cells LQ split keep their own)
+    const CUT = LIFTCUT.on && o.liftCut && lift > 0 && o.sinkD0 !== undefined && o.sinkD0 !== null ? { L: SINK.liftIn, at: new Map(), verts: [] } : null;
+    if (CUT) {
+      const L = CUT.L, xOf = g => X[Math.floor(g / (nz + 1))], zOf = g => Z[g % (nz + 1)];
+      const side = (g0, g1) => { if ((D[g0] >= L) === (D[g1] >= L)) return; const key = g0 < g1 ? g0 * ng + g1 : g1 * ng + g0; if (CUT.at.has(key)) return;
+        const ax = xOf(g0), az = zOf(g0), bx = xOf(g1), bz = zOf(g1); let lo = 0, hi = 1; const fa = D[g0] - L;
+        for (let it = 0; it < 24; it++) { const m = (lo + hi) / 2, f = sd(ax + (bx - ax) * m, az + (bz - az) * m) - L; if ((f >= 0) === (fa >= 0)) lo = m; else hi = m; }
+        const s = (lo + hi) / 2; if (s < 1e-4 || s > 1 - 1e-4) { CUT.at.set(key, -1 - (s < 0.5 ? g0 : g1)); return; }   // (on a corner: that corner)
+        const p = { k: n++, x: ax + (bx - ax) * s, z: az + (bz - az) * s, dE: L }; CUT.at.set(key, p.k); CUT.verts.push(p); };
+      const tri = (g0, g1, g2) => { const s0 = D[g0] >= L, s1 = D[g1] >= L, s2 = D[g2] >= L; if (s0 === s1 && s1 === s2) return 0; side(g0, g1); side(g1, g2); side(g2, g0); return 2; };
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j) || (LQ && LQ.split.has(i * nz + j))) continue; const a = i * (nz + 1) + j, b = a + nz + 1;
+        nq += (tri(a, a + 1, b) + tri(a + 1, b + 1, b)) / 2; }
+    }
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
     for (let i = 0, g = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, g++) {
       const k = id[g]; if (k < 0) continue;
@@ -946,13 +1022,29 @@ const PAVEMENT = (() => {
       pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
       uv[k * 2] = u; uv[k * 2 + 1] = v;
     }
+    if (CUT) for (const p of CUT.verts) {   // (LIFT-CUT's vertices: on the liftIn line, the law's lift there - 0 - over heightAt)
+      const k = p.k, dx = p.x - cx, dz = p.z - cz, u = dx * c + dz * sn, v = -dx * sn + dz * c;
+      pos[k * 3] = p.x; pos[k * 3 + 1] = (o.heightAt ? o.heightAt(p.x, p.z) : 0) + liftOf(o, lift, p.dE, p.x, p.z); pos[k * 3 + 2] = p.z;
+      pav[k * 4] = u + halfW; pav[k * 4 + 1] = v; pav[k * 4 + 2] = p.dE; pav[k * 4 + 3] = shW;
+      pk[k * 4] = cls; pk[k * 4 + 1] = seed; pk[k * 4 + 2] = halfW; pk[k * 4 + 3] = halfW;
+      pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
+      uv[k * 2] = u; uv[k * 2 + 1] = v;
+    }
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)(nq * 6);
     let q = 0;
+    // LIFT-CUT: a triangle (grid ids g, vertex ids k, in its winding) cut along the liftIn line: the lone corner's triangle, then the other side's quad
+    const ek = (g0, g1) => { const v = CUT.at.get(g0 < g1 ? g0 * ng + g1 : g1 * ng + g0); return v >= 0 ? v : id[-1 - v]; };
+    const tri3 = (a, b, c3) => { idx[q++] = a; idx[q++] = b; idx[q++] = c3; };
+    const triCut = (g0, g1, g2) => { const L = CUT.L, s0 = D[g0] >= L, s1 = D[g1] >= L, s2 = D[g2] >= L;
+      if (s0 === s1 && s1 === s2) { tri3(id[g0], id[g1], id[g2]); return; }
+      const [p, r, w] = s1 === s2 ? [g0, g1, g2] : s0 === s2 ? [g1, g2, g0] : [g2, g0, g1];   // p: the lone corner, the winding kept
+      const e1 = ek(p, r), e2 = ek(w, p); tri3(id[p], e1, e2); tri3(e1, id[r], id[w]); tri3(e1, id[w], e2); };
     const cell = (A, A1, B, B1) => { idx[q++] = A; idx[q++] = A1; idx[q++] = B; idx[q++] = A1; idx[q++] = B1; idx[q++] = B; };
     // x then z is the left-handed order of the strip's u then v: wound the other way so the faces look up
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j)) continue; const a = i * (nz + 1) + j, b = a + nz + 1, A = id[a], A1 = id[a + 1], B = id[b], B1 = id[b + 1];
       const S = LQ && LQ.split.get(i * nz + j);   // S: [the x side's middle at z0, at z1, the z side's at x0, at x1, the centre]
-      if (S) { cell(A, S[2], S[0], S[4]); cell(S[2], A1, S[4], S[1]); cell(S[0], S[4], B, S[3]); cell(S[4], S[1], S[3], B1); } else cell(A, A1, B, B1); }
+      if (S) { cell(A, S[2], S[0], S[4]); cell(S[2], A1, S[4], S[1]); cell(S[0], S[4], B, S[3]); cell(S[4], S[1], S[3], B1); } else if (CUT) { triCut(a, a + 1, b); triCut(a + 1, b + 1, b); } else cell(A, A1, B, B1); }
+    if (q !== idx.length) throw new Error('polyGeometry: ' + q + ' indices for ' + idx.length);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('aPav', new THREE.BufferAttribute(pav, 4));
@@ -2895,8 +2987,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3176,8 +3269,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (o.keep) setKeep(m, o.keep);
       return tableMat(THREE);
     }
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3830,7 +3924,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

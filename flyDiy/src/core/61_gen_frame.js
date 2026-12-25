@@ -1457,6 +1457,12 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         if (up != null) B(nf, up, 'fus', false, 'inner', false, { noMass: true });
         strutRoot = nf;
         sftFoot[sd] = { nf, i1 };
+        // WS-610a: A FOOT OF ITS OWN IS A FITTING OF ITS OWN (bracing.strutFit: a mid pillar, the main gear's station, a free
+        // station - the A post's foot keeps the stand-ins above, massless, the bytes it built). Where no ring stands, the
+        // generator puts real structure there: the local frame stub (the tie up the side to the upper longeron) and the
+        // lug fitting, billed at the node - GEN_RULES-free 0.45 kg a side (INFERRED: a 4130 lug and doubler ~0.2 kg, a
+        // 25 x 1 mm alloy stub ~0.6 m at 0.2 kg/m plus its clips). On a ring (tt at either end) the ring is the structure
+        if (S.bracing.strutFit) pt(nf, 0.45);
       }
     }
     if (STRUT_AXLE && k === 0 && !cabane && !hangK) strutRoot = axlePre()[s > 0 ? 1 : 0];   // STRUT-AXLE: the foot on the axle

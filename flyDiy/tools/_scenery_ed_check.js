@@ -565,7 +565,7 @@ if (plots.length) {
   check(R.rebuilds === b0 + 1 && R.fastCalls === f0, '14b a renderer that cannot: the rebuild as before');
   R.fastOn = true;
   [b0, f0] = r0();
-  const aid = ed.cmd('place', { x: 300, z: 300, key: 'stub|box' }); ed.cmd('set', { id: aid, patch: { kind: 'aircraft', key: 'arch:cub' } });
+  const aid = ed.cmd('place', { x: 300, z: 300, key: 'stub|box' }); ed.cmd('set', { id: aid, patch: { kind: 'aircraft', key: 'list:1' } });
   check(R.rebuilds === b0 + 1 && R.fastCalls === f0 + 1, '14b an aeroplane is not an object alone (the strips\' way out clears it): rebuilt', JSON.stringify(r0()) + ' from ' + JSON.stringify([b0, f0]));
   [b0, f0] = r0();
   ed.cmd('set', { id: 'r1', patch: { traffic: 3 } });
@@ -678,7 +678,10 @@ if (plots.length) {
   //  tw_t_valley: + wheels + draw; tw_m_parking: + wheels + marks) ships as v1 sources and folds back with its props in the
   //  fold's order and its marks inside its draw - the same ground, another spelling
   const sk = v => Array.isArray(v) ? v.map(sk) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => (o[k] = sk(v[k]), o), {}) : v;
-  const canA = s => { const c = JSON.parse(s); if (c.props) c.props = PG.areaEntries(Object.assign({}, c, { src: null })).map(q => { const x = Object.assign({}, q.entry); delete x.id; delete x.poly; return [q.layer, sk(x)]; }).sort((p, q) => p[0] < q[0] ? -1 : 1); return JSON.stringify(c); };
+  const canA = s => { const c = JSON.parse(s); if (c.props) c.props = PG.areaEntries(Object.assign({}, c, { src: null })).map(q => { const x = Object.assign({}, q.entry); delete x.id; delete x.poly; return [q.layer, sk(x)]; }).sort((p, q) => p[0] < q[0] ? -1 : 1); return JSON.stringify(sk(c)); };
+  // (WS-541 ZONES, 24 Dec: and its own keys sorted too, as DIRT-STRIP sorts every other layer's - a field patch the save's area lacks
+  //  (a15 / a22 / a23: their zone NAME, which the save never had) lands last in it, second in the shipped one: the same area, another
+  //  key order. Every value is still compared, the props through their composed entries as before)
   // (JOLENE-FOLD) a staged item the save has not at all - shown only below its track's max, so not in the sandbox's view - is
   //  the shipped entry's own (the old club hangar, the mine's mill)
   const svItems = (x, y) => { if (!Array.isArray(x.items) || !Array.isArray(y.items)) return x; const ids = new Set(y.items.map(q => q && q.id));
@@ -1048,7 +1051,7 @@ if (plots.length) {
   check(find(rw).entry.stand.x === 3010 && find(rw).entry.stand.z === 3075, '23 ...and the stand follows', JSON.stringify(find(rw).entry.stand));
   ed.select(null);
   check(ed.cmd('grab', { x: 3200, z: 3200 }) === false && ed.selected === null, '23 a press on nothing of a strip grabs nothing');
-  const ac = ed.cmd('add', { layer: 'objects', entry: { kind: 'aircraft', key: 'arch:cub', x: 3010, z: 3075, yaw: 0 } });
+  const ac = ed.cmd('add', { layer: 'objects', entry: { kind: 'aircraft', key: 'list:1', x: 3010, z: 3075, yaw: 0 } });
   ed.select(null);
   check(ed.cmd('grab', { x: 3010.5, z: 3075.5 }) === false, '23 a parked aeroplane on the stand is not grabbed through');
   check(roundTrip(), '23 the record round-trips');
@@ -1060,7 +1063,7 @@ if (plots.length) {
 {
   check(PG.objectPickR({ kind: 'aircraft' }) === 6 && PG.objectPickR({ kind: 'aircraft' }, 10) === 8.5 && PG.objectPickR({ kind: 'prop' }) === 2.5 && PG.objectPickR({ kind: 'prop', s: 2 }) === 5,
     '24 objectPickR: an aeroplane 6 m (its built radius x 0.85 when known), a prop 2.5 m x its scale');
-  const ac = ed.cmd('add', { layer: 'objects', entry: { kind: 'aircraft', key: 'arch:c172', x: 3500, z: 3500, yaw: 0 } });
+  const ac = ed.cmd('add', { layer: 'objects', entry: { kind: 'aircraft', key: 'list:50', x: 3500, z: 3500, yaw: 0 } });
   const top = R.hitAll(...(() => { const w = R.overlay.frame.toWorld(3504.5, 3500); return [w[0], w[1]]; })())[0];
   check(top && top.id === ac, '24 a click 4.5 m out on a parked aeroplane\'s wing picks it');
   const RPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8');
@@ -1491,8 +1494,12 @@ if (plots.length) {
   // the checks panel: what is wrong, never the list of what is right
   check(!/✓/.test(String(UI_SRC.match(/function checks\(\) \{[\s\S]*?\n  \}/)[0].split('els.chk.innerHTML')[1] || '')), '41 the checks panel lists no passed check (the long list gone): a failed check, the first issue, the warnings\' count');
   ed41.close();
-  check(/const eye0 = camera\.position\.clone\(\), q0 = camera\.quaternion\.clone\(\);/.test(APs) && /camera\.position\.copy\(eye0\); camera\.quaternion\.copy\(q0\); PREM\.host\.cameras\.set\('fly'\);/.test(APs) && !/cameras\.frame\(ov\.extent\)/.test(APs),
-        '41 the editor opens in FLY (WASD) from the flight\'s eye, the orbit centred on the aeroplane - not framed on the island-wide extent');
+  // (RE-PIN, SCENERY-EDIT-OPEN, A0 24 Dec after the browser proof: the flight's own eye opened the editor ~2 m off the ground, the discs
+  //  specks - the eye is now PREM_OPEN_DIST m from the aeroplane looking down; still FLY (the user, 24 Oct: "WASD by default ... where
+  //  the world was"), still centred on the aeroplane, never the island-wide extent)
+  check(/const eye0 = camera\.position\.clone\(\);/.test(APs) && /cs\.centreOn\(cg\[0\], cg\[2\]\)/.test(APs) && /camera\.position\.set\(ex, ey, ez\); camera\.lookAt\(cg\[0\], gy, cg\[2\]\); cs\.set\('fly'\);/.test(APs)
+        && /const PREM_OPEN_DIST = \d+, PREM_OPEN_PITCH = [0-9.]+;/.test(APs) && !/cameras\.frame\(ov\.extent\)/.test(APs),
+        '41 the editor opens in FLY (WASD) where the world was, looking down at the aeroplane from PREM_OPEN_DIST m, the orbit centred on it - not framed on the island-wide extent');
 }
 // 42 SCENERY VERSIONS (41 is EDITOR-ITEMS, ED-1) (ED-2; the user, 24 Oct: "the fact that the game and the player edits can diverge is problematic ... keep some sort
 //    of master, so there is no confusion" - and 25 Oct: "the game always loads master. When getting into the scenery editor, there is an

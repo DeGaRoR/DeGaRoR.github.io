@@ -1029,6 +1029,41 @@ try {
   ok(false, 'TAIL-ENV block threw: ' + e.message);
 }
 
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): THE GARAGE'S TAIL-TYPE TAG READS THE JOIN'S OWN stabH. It is commit-only (A0: no
+// join export mid-drag; no drawing layer holds the join's value - design_flow.js says why), so the value it shows is
+// the card's stored one until the next commit, and the re-join's after. One row, three aeroplanes as the game loads
+// them (_load_build: the page's chain and join): the Empennage row's read off the RE-JOINED spec is the expected type
+// and the core's genStabType of that stabH and seat, and the read off the STORED card is the same type. The stabH
+// itself is not held to 1e-6 here: a stored card keeps the value its last commit measured, and older joins differ
+// (the Cub's card says 0, the G2640 clamp's floor then; today's join reads -0.039 below the cone's mid) - the type is
+// what the tag shows, and each delta is printed.
+try {
+  const fs = require('fs'), path = require('path'), LB = require('./_load_build.js'), R = path.join(__dirname, '..');
+  if (typeof C.genStabType === 'function') global.genStabType = C.genStabType;
+  const D = require('./_cage_design.js'), row = D.rowByKey.empennage;
+  const latest = (dir, re) => dir + '/' + fs.readdirSync(path.join(R, dir)).filter(f => re.test(f)).sort().pop();
+  const CASES = [
+    ['the Super Petrel (test copy)', 'tools/fixtures/test_copies/superpetrel_V4_1.json', 'cruci'],
+    ['a Cub', latest('builds', /^cub_.*\.json$/), 'conv'],
+    ['a T-tail on the fin-tip seat', latest('builds/player', /^garage_touring_prototype.*\.json$/), 't'],
+  ];
+  const bad = [], said = [];
+  for (const [name, file, want] of CASES) {
+    const raw = JSON.parse(fs.readFileSync(path.join(R, file), 'utf8')), S0 = raw.spec || raw;
+    const g = LB.loadBuild(file), S1 = g.spec, P = Object.assign({}, S0.cage || {});
+    const h0 = S0.tail && S0.tail.stabH, h1 = S1.tail && S1.tail.stabH;
+    const core = typeof C.genStabType === 'function' ? C.genStabType(h1, Math.round(+P.stMount || 0)) : 'no genStabType in the core';
+    const r1 = row.read(P, S1), r0 = row.read(P, S0);
+    said.push(`${name} ${r1} (stabH stored ${(+h0).toFixed(4)}, joined ${(+h1).toFixed(4)}, delta ${(Math.abs(h1 - h0)).toExponential(1)})`);
+    if (r1 !== want || core !== want || r0 !== want) bad.push(`${name}: want ${want}, read joined ${r1} / core ${core} / read stored ${r0}`);
+  }
+  ok(bad.length === 0, 'STAB-TYPE: the garage tag\'s type off the join\'s measured stabH, as loaded, and off the stored card: ' +
+     (bad.length ? 'NOT: ' + bad.join(' | ') : said.join('; ')));
+} catch (e) {
+  ok(false, 'STAB-TYPE block threw: ' + e.message);
+}
+
 // THE VERDICT CONTRACT (G67.1): this checker joins the battery, and the
 // runner requires BOTH signals — the line and the exit code.
 if (fails) console.log('\n  ' + fails + ' check(s) failed');

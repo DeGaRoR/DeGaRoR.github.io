@@ -427,8 +427,8 @@ function cowlSite(row, P) {
   if (n[0] * c[0] + n[1] * (c[1] - cy) < 0) n = [-n[0], -n[1], -n[2]];
   // the group's own offset: the cowl's origin is its firewall, and the layer
   // moves it onto the nose aperture (_cage_cowl.js:488)
-  // (FIREWALL RULE, _cage_cowl.js: the stand-off applies off the body only)
-  const off = [0, CC.face.yc, CC.face.z + (CC.face.synthetic ? (P.cowlGap || 0) : 0)];
+  // (FIREWALL RULE, _cage_cowl.js: the stand-off applies off the body only; on it, its own gap row, cowlBodyGap, absent 0)
+  const off = [0, CC.face.yc, CC.face.z + (CC.face.synthetic ? (P.cowlGap || 0) : (+P.cowlBodyGap || 0))];
   return { p: [c[0] + off[0], c[1] + off[1], c[2] + off[2]], n,
            sL: 0, sC: 0, st: 0, lv: 0, mat: 'cowl',
            side: c[0] < 0 ? 'port' : 'star' };

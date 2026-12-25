@@ -113,7 +113,8 @@ PAGE.defaults = Object.assign({
   // spec.cage at 1 (CAGE_DEFAULT_ABSENT: a saved build keeps every key it had), 0 written only when a builder
   // turns it off. It moves drawings only: the frame already roots these loads on the pillars' rings
   pilSnap: 1,
-  wgStrutPil: 0,                   // P4: the lift strut's pillar - 0 auto (the frame's own ring), 1 A, 2 B, 3 C
+  wgStrutPil: 0,                   // P4: the lift strut's pillar - 0 auto (the frame's own ring), 1 A, 2 B, 3 C, 4 the axle, 5 along the cabin
+  wgStrutSta: 0.5,                 // WS-610a: the foot's station along the passenger section (B pillar 0 .. C pillar 1), with stop 5
   // STRUT-OPTIONS (2026-11-10): the lift strut's section (0 profiled = every build before, 1 round tube) and its
   // jury strut (0 none, 1 up to the wing's spar - the J-3 / PA-18's, 2 aft to the cabin - the Ruckus's). Both at 0
   // are absent from every key (GEN_CAGE_ROW_NEUTRAL) and from the spec (bracing.section / .jury, 60_gen_spec)
@@ -396,8 +397,15 @@ const WING_ITEMS = [
     // WS-129 (the user, 30 Nov, the Mini-Max: "this should be another pillar anchor option, not a separate option"):
     // the fifth stop stands the strut's foot on the MAIN GEAR's axle, outboard of the wheel (STRUT-AXLE, strutAxleOf);
     // offered with the mains' cross axle, else it reads as auto
-    ['wgStrutPil', 'strut pillar', 0, 4, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar', 'on the main gear (outboard of the wheel)'],
+    ['wgStrutPil', 'strut pillar', 0, 5, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar', 'on the main gear (outboard of the wheel)', 'along the cabin (its own fitting)'],
      { when: P => +P.wingOn && !Math.round(P.wgBrace) && Math.round(+P.pilSnap) === 1 }],
+    // WS-610a (24 Dec, the user on the Twin Otter: "more freedom for the foot placement? Or ability to anchor to every
+    // passenger section intermediate pillar?"): the sixth stop's slider - the foot's station from the B pillar (0) to the
+    // C pillar (1). It snaps lightly (5 cm) to every mid pillar and to the main gear's station, and the foot stands on a
+    // fitting of its own there (bracing.strutFoot + strutFit: a node on the lower longeron, its frame stub, 0.45 kg a
+    // side); the row's line says what it stands on ('mid pillar 2', 'the main gear frame', 'its own frame')
+    ['wgStrutSta', 'foot station', 0, 1, 0.005,
+     { when: P => +P.wingOn && !Math.round(P.wgBrace) && Math.round(+P.pilSnap) === 1 && Math.round(+P.wgStrutPil) === 5 }],
     // STRUT-OPTIONS (2026-11-10, the user: "we have by default these profile struts. I would like an option so that
     // these are simply tubes ... from the middle of the truss, you got another half one going back towards the
     // cabin ... maybe all of these could be options of the struts"). The section is the drawing AND the drag (a round
@@ -474,7 +482,7 @@ const WING_ITEMS = [
 // (biplane audit, 2026-09-21: wgDy dropped too — the second plane's
 // `up / down` is the explicit row below, in the spec's own metres; the
 // generated twin was a second row of the same key that moved nothing)
-const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
+const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSta', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
                          'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH',
                          'wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft',   // (QOL 6: the first plane's)
@@ -1584,9 +1592,49 @@ let STRUT_PIL = null;                 // PILLAR-ANCHORS P4: this build's picked 
 const WF = { NS: 40, NA: 22, NJ: 12, NB: 200, kLE: 0.25, ramp: 0.15, ext: 6.0, sink: 0.0015 };
 // the body's section at station z (metres, cage frame): the drawn sheet cut by the plane, its outline read by rays from
 // the section's centre (the outermost hit an angle), the +x half from the keel (k 0) to the crown -> [[x, y], ...]
-function wfSection(mesh, FS, z) {
+// EDIT-LOCAL (22 Dec 2026, the DC-3 on the user's HP: wfSection was ~170 ms of every build that drew the fillet - each
+// of its ~70 sections walked every face of the sheet): THE SHEET'S FACES BUCKETED BY STATION, built once a draw. A face
+// is listed in every bucket its [zmin, zmax] touches, in the sheet's own order; a section walks its bucket - every face
+// that can cross its plane, in the same order - so the outline is the full walk's to the last bit. A face with a corner
+// that is not a finite number is in every bucket (the walk decides, as before). Off: window.EDITLOCAL_OFF.
+function wfIndex(mesh) {
+  if (typeof window !== 'undefined' && window.EDITLOCAL_OFF) return null;
+  const V = mesh.V, F = mesh.F, lo = [], hi = [];
+  let zMin = Infinity, zMax = -Infinity;
+  for (let i = 0; i < F.length; i++) {
+    const q = F[i] && (F[i].v || F[i]); let a = Infinity, b = -Infinity, ok = !!(q && q.length);
+    if (ok) for (let k = 0; k < q.length; k++) { const p = V[q[k]], z = p && p[2]; if (typeof z !== 'number' || !Number.isFinite(z)) { ok = false; break; } if (z < a) a = z; if (z > b) b = z; }
+    lo.push(ok ? a : NaN); hi.push(ok ? b : NaN);
+    if (ok) { if (a < zMin) zMin = a; if (b > zMax) zMax = b; }
+  }
+  if (!(zMin <= zMax)) return null;
+  const NB = 256, bw = (zMax - zMin) / NB || 1, key = z => Math.min(NB - 1, Math.max(0, Math.floor((z - zMin) / bw)));
+  const BK = Array.from({ length: NB }, () => []), ODD = [];
+  for (let i = 0; i < F.length; i++) {
+    if (Number.isNaN(lo[i])) { ODD.push(F[i]); for (const L of BK) L.push(F[i]); continue; }
+    for (let b = key(lo[i]), e = key(hi[i]); b <= e; b++) BK[b].push(F[i]);
+  }
+  // a plane outside the sheet's extent crosses only the odd faces; a plane that is not a number, every face (the walk's tests)
+  return { at: zc => Number.isNaN(zc) ? F : (zc < zMin || zc > zMax) ? ODD : BK[key(zc)] };
+}
+// EDIT-FAST: window.EDITFAST_CHECK = {} makes every indexed section walk every face too and count any outline that is not
+// the bucket's own to the bit (sec / miss / first) - GATE EDITFAST's proof, on every section a real build cuts
+function wfSection(mesh, FS, z, ix) {
+  const r = wfSectionOver(mesh, FS, z, ix ? ix.at(z / FS) : mesh.F), CK = typeof window !== 'undefined' && window.EDITFAST_CHECK;
+  if (CK && ix) { const f = wfSectionOver(mesh, FS, z, mesh.F); CK.sec = (CK.sec || 0) + 1;
+    if (!wfSame(r, f)) { CK.miss = (CK.miss || 0) + 1; if (!CK.first) CK.first = 'wfSection z ' + z + ': ' + JSON.stringify(r).slice(0, 80) + ' vs ' + JSON.stringify(f).slice(0, 80); } }
+  return r;
+}
+function wfSame(a, b) {
+  if (typeof a === 'number' || typeof b === 'number') return Object.is(a, b);
+  if (a == null || b == null) return a === b;
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!wfSame(a[i], b[i])) return false;
+  return true;
+}
+function wfSectionOver(mesh, FS, z, list) {
   const V = mesh.V, F = mesh.F, zc = z / FS, segs = [];
-  for (const f of F) {
+  for (const f of list) {
     const q = f.v || f, n = q.length; let p0 = null, done = false;
     for (let k = 0; k < n && !done; k++) {
       const a = V[q[k]], b = V[q[(k + 1) % n]], da = a[2] - zc, db = b[2] - zc;
@@ -1648,9 +1696,10 @@ function wfDraw(P, mesh, FS, W, tag) {
   if (!(R0 > 0) || !mesh || !mesh.V || !mesh.F || !W.overAt || !W.underAt || !W.leAt || !W.teAt || !W.group) return;
   // the root: just outboard of the body at the wing's mid chord
   const probe = W.leAt(0.02) || W.leAt(0.3); if (!probe) return;
+  const IX = wfIndex(mesh);              // EDIT-LOCAL: the sheet's faces by station, for this draw's sections
   let xr = 0.3;
   { const te0 = W.teAt(0.02) || W.teAt(0.3); if (!te0) return;
-    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z)), ym = 0.5 * (probe.yTop + probe.yBot);
+    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z), IX), ym = 0.5 * (probe.yTop + probe.yBot);
     if (B) { let best = null; for (const q of B) if (best == null || Math.abs(q[1] - ym) < Math.abs(best[1] - ym)) best = q; if (best) xr = Math.max(0.05, best[0]) + 0.04; } }
   const le = W.leAt(xr), te = W.teAt(xr);
   if (!le || !te) return;
@@ -1701,11 +1750,11 @@ function wfDraw(P, mesh, FS, W, tag) {
   // (THE TAIL ENDS WHERE THE BODY LETS IT: walked first at half the radius to find how far aft the body still stands
   //  over the wing's line - a belly that lifts away ends it early - and the radius then runs out exactly there)
   let extU = ext;
-  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z), L = virt(z, hT), Lb = virt(z, hB);
+  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z, IX), L = virt(z, hT), Lb = virt(z, hB);
       const ok = B && (wfBall(B, x => L.y0 + L.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, 1) || wfBall(B, x => Lb.y0 + Lb.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, -1));
       if (!ok) { extU = ext * (i - 1) / 24; break; } } }
   if (extU > 0.3 * R) for (let i = 1; i <= WF.NA; i++) { const u = i / WF.NA, z = zA - u * extU; ST.push({ z, r: R * (1 - sm(u)), aft: true, up: virt(z, hT), dn: virt(z, hB) }); }
-  for (const s of ST) s.B = wfSection(mesh, FS, s.z);
+  for (const s of ST) s.B = wfSection(mesh, FS, s.z, IX);
   const pos = [], idx = [];
   const put = row => { if (row.vAt == null) { row.vAt = pos.length / 3; for (const q of row) pos.push(q[0], q[1], q[2]); } return row.vAt; };   // (not `.at`: that is Array's own)
   // (each row's vertices are written once and shared by the strips either side of it: the normals run smooth)
@@ -2019,6 +2068,17 @@ const wingPost = ctx => {
   const sparF = PT.sparFront != null ? PT.sparFront : 0.15;
   const sparR = PT.sparRear != null ? PT.sparRear : 0.65;
   const sparSpan = Math.max(1e-4, sparR - sparF);
+  // A FENCE'S FIELD IS LAID ON ITS SIDE (24 Dec, the user on the fences: "are they properly mapped on the sides? There's a
+  // stray line, suggesting top mapping"). The wing's field is (span, chord), and a plate standing at one station has one
+  // span all the way up: every vertical line on its face read ONE point of the wing - a projection from above, a paint
+  // edge or a structure line drawn top to foot. genWing reports each fence vertex's height up its plate (pay.stol.fenceH,
+  // in the ranges' order), so the plate's x runs UP it from its station (the span it stands at, plus the height) and its
+  // y along its own chord; its rib index sits mid-bay (no rib drawn across a plate), its rail as its chord coordinate
+  // makes it (0.30-0.60 of the chord, clear of both spars)
+  const FEN = (pay && pay.stol && pay.stol.fence && pay.stol.fenceH) ? { R: pay.stol.fence, H: pay.stol.fenceH } : null;
+  const fenceH = i => { if (!FEN) return null; let off = 0;
+    for (const [a, b] of FEN.R) { if (i >= a && i < b) { const h = FEN.H[off + i - a]; return h == null ? null : h; } off += b - a; }
+    return null; };
   const wingField = g => {
     if (!g.uv) return null;
     return (i, cl) => {
@@ -2026,6 +2086,11 @@ const wingPost = ctx => {
       const zb = toBody([g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]])[2];
       const az = Math.abs(zb);
       const chord = PT.chordAt ? PT.chordAt(az) : 1;
+      const fh = g === pay.groups.skin ? fenceH(i) : null;
+      if (fh != null) {
+        let k = 0; while (k < ribZ.length && ribZ[k] < az) k++;
+        return [az - zRoot + fh, cf * chord, k + 0.5, (cf - sparF) / sparSpan];
+      }
       // THE CENTRE SECTION HAS ITS OWN SPAN COORDINATE (G214, the user: "the
       // central part is not correctly mapped"). It is ONE loft bay between
       // the two root rows, and both rows sit at |z| = zRoot — so a field
@@ -2599,9 +2664,20 @@ const wingPost = ctx => {
   if (gs.skin) {
     const parts = pickParts(gs.skin, wingVert(gs.skin), toCage, skinClass,
                             wingField(gs.skin), new Set(['main', 'centre', 'tip', 'stol']));
+    // WING FENCES (the user, 24 Dec: "proper geometry"): THE FENCES ARE DRAWN, NOT PROBED. The surface probes (overAt,
+    // underAt, leAt, the box) place the nacelles, the pylons and the fittings on the wing; a fence standing on the skin is
+    // no part of that surface - the closed plate moved the Twin Otter v2's nacelles 1.7 mm (the spec's engines[].x). The
+    // stol class is probed again without the fence ranges genWing reports (pay.stol.fence); a wing without fences, as before
+    const FENR = (pay && pay.stol && pay.stol.fence) || null;
+    const inFence = i => { for (const [a, b] of FENR) if (i >= a && i < b) return true; return false; };
     for (const cl of ['main', 'centre', 'tip', 'stol']) {
       const pr = add(parts, cl, wingMat(cl));
-      if (pr) { faces += pr.geo.index.count / 3; skinProbe.push(pr.geo); }
+      if (!pr) continue;
+      faces += pr.geo.index.count / 3;
+      if (cl === 'stol' && FENR) {
+        const keepW = wingVert(gs.skin), p2 = pickParts(gs.skin, i => keepW(i) && !inFence(i), toCage, skinClass, wingField(gs.skin), new Set(['stol']));
+        if (p2 && p2.stol) skinProbe.push(p2.stol.geo);
+      } else skinProbe.push(pr.geo);
     }
     // THE CAPS (A7): the root face of a cut centre is a BOLTED PLATE - the
     // wing skin's own finish on a triplanar material (no field to smear), a
@@ -2947,7 +3023,28 @@ const wingPost = ctx => {
         // frame node (the join writes its station into bracing.strutFoot; 61_gen_frame stands the node there)
         if (!picked && pick === 'A' && PSm.windscreenPost) picked = PSm.windscreenPost(CG2.cageResolve(spec), FS);
         if (pick && !picked) pilWhy = 'the ' + pick + ' pillar carries no frame ring here - auto';
-        if (picked) { pil = picked; STRUT_PIL = { key: picked.key, zNode: picked.zNode }; }
+        // WS-610a: ALONG THE CABIN - the foot at its own station between the B and the C pillar, snapped lightly to a mid
+        // pillar or the main gear's station (the drawn wheels', CAGE_GEAR: the axle the frame's mains stand at); the join
+        // writes the station into bracing.strutFoot with strutFit, and 61_gen_frame stands a node and its fitting there
+        if (Math.round(+P.wgStrutPil || 0) === 5) {
+          const pB = PSx.pillars.find(q => q.key === 'B'), pC = PSx.pillars.find(q => q.key === 'C');
+          if (pB && pC && pB.zNode != null && pC.zNode != null) {
+            const t = Math.max(0, Math.min(1, +P.wgStrutSta >= 0 ? +P.wgStrutSta : 0.5));
+            let zf = pB.zNode + (pC.zNode - pB.zNode) * t, key = 'S', label = 'foot\'s own frame', best = 0.05;
+            for (const q of PSx.pillars) if (/^M\d+$/.test(q.key) && Math.abs(q.zc - zf) < best) { best = Math.abs(q.zc - zf); key = q.key; label = q.label; }
+            const GR = window.CAGE_GEAR;
+            const mains = GR && Array.isArray(GR.contacts) ? GR.contacts.filter(q => q && q.p && Math.abs(q.p[0]) > 0.05) : [];
+            const zg = mains.length ? mains.reduce((a, q) => a + q.p[2], 0) / mains.length : null;
+            if (zg != null && Math.abs(zg - zf) < best) { best = Math.abs(zg - zf); key = 'G'; label = 'main gear frame'; }
+            if (key !== 'S') zf = key === 'G' ? zg : PSx.pillars.find(q => q.key === key).zc;
+            // (span: the run's two ends and the gear's station, slider units - the row's line and the checks read them)
+            const tOf = z => +((z - pB.zNode) / (pC.zNode - pB.zNode)).toFixed(4);
+            picked = { key, label, zc: zf, z0: zf - 0.03, z1: zf + 0.03, zNode: zf, fit: true,
+                       span: { zB: pB.zNode, zC: pC.zNode, tGear: zg != null ? tOf(zg) : null,
+                               tMids: PSx.pillars.filter(q => /^M\d+$/.test(q.key)).map(q => tOf(q.zc)) } };
+          } else pilWhy = 'no B and C pillar to run between - auto';
+        }
+        if (picked) { pil = picked; STRUT_PIL = { key: picked.key, zNode: picked.zNode, ...(picked.fit ? { fit: true, label: picked.label, span: picked.span } : {}) }; }
         else {
           const rs = PSm.strutRootStation(st, nodeCage(refP)[2]);
           pil = rs && rs.pillar ? rs.pillar : null;

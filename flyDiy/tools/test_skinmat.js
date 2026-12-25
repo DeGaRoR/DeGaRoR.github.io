@@ -256,9 +256,15 @@ check(!/onBeforeCompile\s*=\s*(function|\()/.test(
            .replace(/const AEROGLASS_HOOK = function/g, '')),
   'a per-material onBeforeCompile closure would compile one program each');
 const defs = SRC.match(/m\.defines\s*=\s*\{([^}]*)\}/g) || [];
+// (SKIN-PROGRAMS, * Livery 24 Dec - the row made STRICTER, not looser: the one switch the defines carried,
+// AEROSKIN_SURF, is the uSurf UNIFORM now, so every skin material shares one program per tier; the defines carry
+// NOTHING, the uniform is wired from the option, and no #if on the old define is left in the shader text)
+check(defs.length >= 1, 'the skin material\'s defines assignment not found', defs.length);
 for (const d of defs)
-  check(/^m\.defines\s*=\s*\{\s*AEROSKIN_SURF:[^,}]*\}$/.test(d.trim()),
-    'defines carries something other than AEROSKIN_SURF', d);
+  check(/^m\.defines\s*=\s*\{\s*\}$/.test(d.trim()),
+    'defines carries something (the skin\'s one switch is the uSurf uniform now)', d);
+check(/uSurf:\s*\{\s*value:\s*o\.surf\s*\?\s*1\s*:\s*0\s*\}/.test(SRC), 'the uSurf uniform is not wired from the option (o.surf)');
+check(!/#if\s+AEROSKIN_SURF/.test(SRC), 'a #if on the old AEROSKIN_SURF define is left in the skin shader');
 // every per-section value must be a UNIFORM, never baked into the GLSL: a
 // template literal with an interpolation inside the shader strings is the
 // shape of that bug
@@ -947,6 +953,7 @@ if (process.argv.includes('--selftest')) {
     ['metalness 0.9 on a painted finish', () => !(0.9 <= 0.25)],
     ['a pure white base', () => !(0xffffff < 0xfafafa)],
     ['an interpolated shader block', () => /\$\{/.test('a ${x} b')],
+    ['a define back on the skin material', () => !/^m\.defines\s*=\s*\{\s*\}$/.test('m.defines = { AEROSKIN_SURF: 1 }')],
     ['a r132 API', () => /thickness\s*:/.test('  thickness: 0.5,')],
     ['a non-POT sheet', () => (513 & 512) !== 0],
     ['two identical skins', () => new Set(['fabric', 'fabric', 'ply', 'ply'])
@@ -2046,6 +2053,66 @@ function patternGate() {
   const shl = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: Object.assign({ m1On: 1 }, SD) } }));
   check(JSON.stringify(shl).indexOf('"noMirror":1') >= 0,
     'shark mouth: it holds the physical direction on both flanks (noMirror) - it bites forward on each');
+
+  // THE CUB FLASH (the user 24 Dec: "the flash, or the lighting bolt" - the J-3's bolt off the user's photo): appended
+  // after the shark mouth (every saved index kept); one colour, black and a Cub's size when picked; ONE polygon; the
+  // spear forward, the tooth's point the lowest point; each knob moves what it says and nothing else; a longer layer
+  // only lengthens the stripe's tail; both flanks keep the spear forward (noMirror)
+  const CF = idx('Cub flash');
+  if (!check(CF === SH + 1 && CF === A.AERO_KIT.length - 1 && typeof A.aeroCubFlashGeom === 'function',
+    'Cub flash: appended after the shark mouth, the last pattern (every saved index kept), its geometry exported', CF)) return;
+  const cfp = A.AERO_KIT[CF];
+  check(cfp.cn.join() === 'bolt,keyline' && cfp.asp === 1 && cfp.fit === 0 && cfp.k.length === 4
+        && /stripe width/.test(cfp.k[0].n) && /bolt length/.test(cfp.k[1].n) && /drop/.test(cfp.k[2].n)
+        && /keyline/.test(cfp.k[3].n) && cfp.k[3].def === 0,
+    'Cub flash: two colours (the bolt, its keyline), metric, hand-placed, and its four knobs in order (stripe width, bolt length, drop, keyline - off by default)',
+    cfp.k.map(k => k.n).join(' / '));
+  check(cfp.pick && cfp.pick.A === 0x141210 && cfp.pick.B === 0xfbfaf6 && cfp.pick.Clr === 0
+        && Math.abs(cfp.pick.W - 5.2) < 1e-9 && Math.abs(cfp.pick.H - 0.27) < 1e-9
+        && cfp.pick.Mode === 0 && Math.abs(cfp.pick.L - 2.6) < 1e-9 && Math.abs(cfp.pick.C + 0.18) < 1e-9,
+    'Cub flash: picked, it arrives black at a Cub\'s size (5.2 m x 0.27 m) and in place (field frame, its front edge on the firewall, under the cabin windows; the editor applies a pattern\'s pick)');
+  const FD = { m1Pat: CF, m1W: 5.2, m1H: 0.27 };
+  const f0 = run(FD), ff = f0.ops.filter(q => q.op === 'fill');
+  check(f0.ops.length === 1 && ff.length === 1 && ff[0].path.length === 7
+        && ff[0].path.every((p, j) => p[0] === (j ? 'L' : 'M') && isFinite(p[1]) && isFinite(p[2])),
+    'Cub flash: polygons only - ONE fill of seven points (spear, stripe, notch, tooth)', f0.ops.length + ' ops');
+  check(JSON.stringify(run(FD).ops) === JSON.stringify(f0.ops), 'Cub flash: two draws are identical');
+  const fk = run(Object.assign({ m1S: 0.04, m1A: 0x141210, m1B: 0xfbfaf6 }, FD)).ops.filter(q => q.op === 'fill');
+  const xr = f => { const x = f.path.map(p => p[1]), y = f.path.map(p => p[2]); return [Math.min.apply(null, x), Math.max.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, y)]; };
+  check(fk.length === 2 && fk[0].path.length === 7 && fk[1].path.length === 7 && /fbfaf6/i.test(String(fk[0].style))
+        && /141210/.test(String(fk[1].style)) && JSON.stringify(fk[1].path) === JSON.stringify(ff[0].path)
+        && xr(fk[0])[0] < xr(fk[1])[0] && xr(fk[0])[2] < xr(fk[1])[2] && xr(fk[0])[3] > xr(fk[1])[3],
+    'Cub flash: a keyline is a second fill UNDER the bolt, in the second colour and larger all round; the bolt itself unchanged',
+    fk.map(f => f.style + ' ' + f.path.length).join(' | '));
+  const Fk = A.aeroCubFlashGeom({ asp: 5.2 / 0.27, k: [0.4, 2.2, 0, 0.04] });
+  const kq = 0.04, Tp = Fk.top, Wd = Fk.w;
+  check(Math.abs(Fk.ring[2][1] - (Tp + kq)) < 1e-9 && Math.abs(Fk.ring[3][1] - (Tp + kq)) < 1e-9 && Math.abs(Fk.ring[4][1] - (Tp - Wd - kq)) < 1e-9
+        && Fk.ring.every((q, j) => Math.hypot(q[0] - Fk.pts[j][0], q[1] - Fk.pts[j][1]) <= 3 * kq + 1e-9),
+    'Cub flash: the keyline is even in metres (the stripe\'s top and bottom edges pushed out by exactly its width, every mitre held to three widths at the needles)');
+
+  const fasp = 5.2 / 0.27, F0 = A.aeroCubFlashGeom({ asp: fasp, k: [] });
+  const ys = F0.pts.map(p => p[1]), xs = F0.pts.map(p => p[0]);
+  check(F0.tip[0] === Math.min.apply(null, xs) && F0.tip[0] < 0.05 && F0.tooth[1] === Math.min.apply(null, ys)
+        && F0.tip[0] < F0.corner[0] && F0.corner[0] < F0.notch[0] && F0.notch[0] < F0.tooth[0]
+        && F0.tooth[1] < F0.tip[1] && F0.tip[1] < F0.notch[1] && F0.notch[1] < F0.corner[1],
+    'Cub flash: the spear\'s tip FORWARD at the layer\'s front (the canvas left), then the stripe\'s corner, the notch, ' +
+    'the tooth - its point the lowest point', JSON.stringify(F0.pts.map(p => p.map(v => +v.toFixed(3)))));
+  const Fw = A.aeroCubFlashGeom({ asp: fasp, k: [0.5] }), Fl = A.aeroCubFlashGeom({ asp: fasp, k: [0.4, 3.5] });
+  const Fd = A.aeroCubFlashGeom({ asp: fasp, k: [0.4, 2.2, 0.4] }), Fa = A.aeroCubFlashGeom({ asp: fasp * 1.3, k: [] });
+  const same = (G, H, js) => js.every(j => Math.abs(G.pts[j][0] - H.pts[j][0]) < 1e-9 && Math.abs(G.pts[j][1] - H.pts[j][1]) < 1e-9);
+  check(Math.abs((Fw.pts[3][1] - Fw.pts[4][1]) - 0.5) < 1e-9 && Math.abs((F0.pts[3][1] - F0.pts[4][1]) - 0.4) < 1e-9
+        && same(Fw, F0, [0, 1, 2, 3, 6]),
+    'Cub flash: the stripe width sets the stripe (0.40 of the height by default) and moves nothing but its bottom edge');
+  check(Fl.tooth[0] > F0.tooth[0] + 0.5 && same(Fl, F0, [3, 4]) && Math.abs(Fl.tip[0] - F0.tip[0]) < 1e-9,
+    'Cub flash: the bolt length moves the stripe\'s corner, the notch and the tooth aft, the spear\'s tip and the tail stay',
+    F0.tooth[0].toFixed(3) + ' -> ' + Fl.tooth[0].toFixed(3));
+  check(Math.abs(Fd.pts[3][1] - (F0.pts[3][1] - 0.4)) < 1e-9 && same(Fd, F0, [0, 1, 2, 6]),
+    'Cub flash: the drop lowers the stripe toward the tail and leaves the spear, the corner and the tooth');
+  check(same(Fa, F0, [0, 1, 2, 5, 6]) && Fa.pts[3][0] > F0.pts[3][0],
+    'Cub flash: a longer layer only lengthens the stripe\'s tail - the bolt keeps its shape');
+  const cfl = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: Object.assign({ m1On: 1 }, FD) } }));
+  check(JSON.stringify(cfl).indexOf('"noMirror":1') >= 0,
+    'Cub flash: it holds the physical direction on both flanks (noMirror) - the spear leads from the cowl on each');
 }
 
 // THE MARKING KIT (G162)

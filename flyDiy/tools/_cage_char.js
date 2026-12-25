@@ -293,7 +293,16 @@ function material(c, mi) {
     side: m.ds ? THREE.DoubleSide : THREE.FrontSide,
   };
   const gu = { value: 0 };                    // uGloss: 1 once the normal carrying this material's gloss has landed
-  if (bud) {
+  // TWIN-OTTER PERF (24 Dec 2026; the user: "do we still pay anything for [the passengers] in the lab?"): THE PHONE'S TEST
+  // FLIGHT NEVER DRAWS A FIGURE (app.js phoneOutsideOnly, WS-391: the people and their materials leave the flown model,
+  // ?phonecrew=1 keeps them), yet its design build still dressed every seat and asked for each figure's maps: on the user's
+  // Twin Otter 7.4 MB of KTX2 for three figures, transcoded in the workers while the loading screen waited for them
+  // ('crewTex'). There the material takes no maps: the colour alone, never seen. The MESH still loads and dresses as before
+  // - the dressed feet and hands shape a body tank (G1985) and the seat masses are the rows' - so the aeroplane that flies
+  // is the same one. ?phonecrew=1 (the figures drawn) or ?crewtex=1 (the A/B arm) keep the maps.
+  const bare = !!(window.PROFILE && window.PROFILE.flight) && !/[?&](phonecrew|crewtex)=1(&|$)/.test((window.location && window.location.search) || '');
+  if (bare) { /* (no maps: see above) */ }
+  else if (bud) {
     if (bud.map) o.map = budgetTexture(c, bud.map, true, m.map);
     if (bud.nrm) o.normalMap = budgetTexture(c, bud.nrm, false, m.nrm, ktx => { if (bud.gloss) gu.value = ktx ? 1 : 0; });
   } else {

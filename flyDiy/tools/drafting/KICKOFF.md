@@ -30,7 +30,7 @@ flyDiy/tools/DRAFTING_TABLE.md in full: its rounds 1-15 are the PC-6 done with t
    for a scoped search of one step's rows. Order: the base geometry, the cabin and windows, the nose and cowl, the
    wing and struts, the tail, the gear, the engine. Send me the overlays (a published page, pictures in it, I am often
    on the phone) after each step and wait for my eye: where the drawing and my eye differ, my eye wins.
-4. Every change is a garage row. A shape the garage cannot make: STOP, tell me, add it to REF_MATCH.md section 7,
+4. Every change is a garage row. A shape the garage cannot make: STOP, tell me, add it to DRAFTING_TABLE.md "Garage gaps",
    build the row on its own garage branch (claude/<branch>-garage) for A0, ABSENT at its default (no saved build,
    preset or join may gain a key: GATE STOL and PROCURE catch it), with its gate run, then use it.
 5. Does it fly: bake the joined spec (tools/_bake_joined.js) and run tools/perf_study.js --build=<joined> --vs=<key>
