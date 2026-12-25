@@ -1,0 +1,9 @@
+=== HISTPENDING ===
+PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback
+(exit code 0)
+
+──────── summary ────────
+HISTPENDING FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
