@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T03:11:00Z
+2026-12-25T03:27:49Z
 RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted twice for urgent REDS jobs, at 3 and 2 of 36; branch side done), then the RWYTREES reruns / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: slaunch-1 (Pilot: P 9bbfddf65 final vs B ba48bc7c0; TOW,GLIDE,SAILPLANE), CLAIMED 8c8336dc1, running since 02:53Z / 6 helper 26: sceditopen-1 (A e42dd6d2d) running since 02:58Z, then sceditopen-b-1 (* World, due 26 Dec)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted twice for urgent REDS jobs, at 3 and 2 of 36; branch side done), then the RWYTREES reruns / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: slaunch-1 (Pilot: P 9bbfddf65 final vs B ba48bc7c0; TOW,GLIDE,SAILPLANE), CLAIMED 8c8336dc1, running since 02:53Z / 6 helper 26: sceditopen-b-1 (A 1aa29c724 vs B e42dd6d2d) CLAIMED e64fe43fe, running since 03:26Z (* World, due 26 Dec)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 20:36Z deform-sz2core F claimed by helper 9 (4315a4115, 20:35Z), running; M not claimed by helper 23 (session disconnected, never took the 19:55Z brief): interrupted and re-sent at 20:37Z
 - phys-stabtie-1 (* A0 Assist ~20:44Z; job file claude/a0-hp3-jobs @ b24f1e2df phys-stabtie-1.txt): 15 node gates, a0-physics-1 ba48bc7c0 vs master 88761dc5a, results under flyDiy/ci/phys-stabtie-1 -> new helper 26 (session_01RorUqGEHq5T4ysk8Bsgayc); idle helper 8 archived (no unpushed work) to free its slot
 - 20:59Z helper 26 still PENDING (start refused for the session limit) and helper 23 idle, deform-sz2core M unclaimed: likely the same running-session limit blocking both wakes; retry later, fallback: run M / phys-stabtie-1 on WORKER-4 after t2-joint-2
 - gliders-mw1 (* Game ~21:05Z): b66be60a2 MONOWHEEL,TAILWHEEL --jobs=2 (with run_gates' own build); queued on WORKER-4 after t2-joint-2
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws365-b-1 DONE (helper 26, f3b0f0760, checked): A 068526967 and B 88761dc5a all 7 PASS (ROUNDTRIP first runs CUT at 1800 s both sides = NO VERDICT; reruns alone uncapped PASS A 34 min, B 27 min); HWCOV SELFTEST PASS, 'caught a pick in a lifted chain falls through (WS-365) (3 checks failed)' reads red; NEW on A: HWCOV 1H-1J + 3 WS-365 ROUNDTRIP rows, all ok; GONE none
 - sceditopen-1 CLAIMED by helper 26 (d8a36ee74, checked); world/sceditopen tip = e42dd6d2d = A
 - 03:11Z CONTAINER RESTART ~03:07Z during reds-fullph-3b line 5; worktree/build/logs kept; resumed from line 5 at 03:10Z (run_gates_long.js made again per README)
+- sceditopen-1 DONE (helper 26, eb3434075): A e42dd6d2d 6/6 PASS, B 88761dc5a 6/6 PASS; no FAIL, no '!', no SKIP; rows SAME 19/19; COMMITHYGIENE 3 vs 0 commits. sceditopen-b-1 CLAIMED (e64fe43fe)
