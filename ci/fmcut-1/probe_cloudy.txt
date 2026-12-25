@@ -1,0 +1,16 @@
+[09:57:00] fmcut: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[09:57:00] fmcut: load http://localhost:38963/flyDiy/index.html?gfx=retro&cloud=0.6
+[09:58:01] fmcut: boot gone after 61 s
+[09:58:03] fmcut: PAGE_RIG ok
+[09:58:08] fmcut: Go pressed (1 of 8)
+[09:58:14] fmcut: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[09:58:30] fmcut: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[09:58:46] fmcut: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its geometry"}
+[10:00:45] fmcut: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+[10:01:11] fmcut: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 110 / 118"}
+[10:01:37] fmcut: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"uploading the textures 119 / 407"}
+  ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt-fmcut-1/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+PROBE FMCUT: ERROR
