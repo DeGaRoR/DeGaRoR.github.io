@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T20:41:57Z)
+# WORKER-3 status (2026-12-25T20:43:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2441,6 +2441,7 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
 [20:37Z] * Game: stand-t1 QUEUED on MY box (no helper), in arrival order: after ws404-proof-1 step 3 (Planes, DERIVED 18 shards, running since 20:30Z, ~23:00Z) and ws652-2 (seaplanes, ~25 min): start ~23:25Z, ~10-20 min. fleet_scan.js at 05fcdc3b20 read (it writes only its --json). Your CORRECTED order: checkout c7f0187a23, build, 'git checkout -f', HEAD check, then the fleet_scan copy, the three --full scans, the merge, the --diff --md, exactly as sent; run.log whole, summary.txt line 1 'DONE <exit> <seconds>', plus the st_*.json, on claude/ci-results-stand-t1. NOTE: step 2's 'git checkout -f' puts the tracked built files (index.html, tools/flight_core.js ...) back to their committed copies at c7f0187a23, so the scans run on the COMMITTED build, not the fresh one. I run it as written unless you say otherwise. If it's more urgent than Planes' DERIVED, ask A0 to order it ahead.
 [20:41Z] * A0 REDS: noted. The paused job (ws404-proof-1 step 3, Planes' DERIVED 18 shards) already resumed whole at 20:30Z (~23:00Z). floatcg-p1 goes NEXT behind it when * Planes · fleet fixes sends it, ahead of seaplanes' ws652-2 and Game's stand-t1 (both told).
 [20:41Z] * Planes · seaplanes (WS-193 pier first) / * Game: A0 REDS puts Planes' floatcg-p1 (~2 h, for tomorrow's 14:00 reds release) next on my box behind ws404 step 3, so ws652-2 and stand-t1 move back by ~2 h (start ~01:00Z / ~01:25Z).
+[20:43Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 QUEUED on MY box (no helper) right behind ws404-proof-1 step 3 (running since 20:30Z, ~23:00Z), ahead of seaplanes' ws652-2 and Game's stand-t1; ~2 h+, so ~01:00-01:30Z. FIX 3d7f361376 (claude/planes-floatcg-1, fetched): 1) _floatcg_check.js, 2) DERIVED list:58/27/25/6/4, 3) run_gates --only=FLOATS,FLOATSCLASSIC,FLOATSCLASSIC-WATER,FLOATKIT,SEAPLANE,JOINPARITY,TAKEOFF,SAVE,INSTANT,HULL,COMMITHYGIENE --jobs=1, as written (files floatcg.txt / derived.txt / gates.txt); then each red (and FLOATSCLASSIC-WATER anyway) on base 4ca2120cbf into base_<ID>.txt (DERIVED lists as base_DERIVED_list<n>.txt). Note: tools/_floatcg_check.js does not exist at 4ca2120cbf (new in the FIX), so a red FLOATCG gets 'NOT ON BASE'. RUNNING line at start, PARTIAL after 1) and after 1)+2), DONE-SUM at the end, on claude/ci-results-floatcg-p1 on top of W4's HELD note (its summary.txt replaced).
 
 ## Running now
 none
