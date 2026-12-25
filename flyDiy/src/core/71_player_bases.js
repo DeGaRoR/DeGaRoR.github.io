@@ -249,10 +249,13 @@ const PREM_STORE = {
   // (map rev 40, 14 Dec, the user's AFB (41) save as cooked: w4 12 -> 11 - their new gravel road r66 runs 13 m past an apron row's
   //  spot; w1 3 -> 4 - r46's bed as they re-drew it frees a ring spot; w11 12 -> 9 - Cabin Lake Meadow made an altiport, its apron
   //  re-cut, and the cook's flat test now the census's (25_airfield fleetSpots: every footprint's corners); w24 Deer's Bar new, 1)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 11, w1: 4, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 9, w12: 0, w13: 12, w14: 12, w15: 3, w16: 1, w17: 0, w18: 12, w19: 0, xw_rough: 0,
+  // (ZONES, World 25 Dec, brutus-3's STORAGE red: zones-1's cook (zones-fix-2, 591c53b14) undrew the 14 plane parks - no disc,
+  //  no wheels surface - and the fleet cook stands its spots on what is left: w5 7 -> 8, w12 0 -> 1, w15 3 -> 8, w16 1 -> 4,
+  //  w18 12 -> 11, w24 1 -> 2; this table had not followed. T2's re-cook (archetypes retired) keeps every count)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 8, w6: 3, w7: 12, w8: 12, w4: 11, w1: 4, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 1, w13: 12, w14: 12, w15: 8, w16: 4, w17: 0, w18: 11, w19: 0, xw_rough: 0,
            // (AFB39, 10 Dec, the user's AFB (39) save as cooked: Skyline's one spot went with its car park; w11, w13 and w15 reshaped; w20-w23 new)
-           w20: 12, w21: 12, w22: 0, w23: 12, w24: 1 },
+           w20: 12, w21: 12, w22: 0, w23: 12, w24: 2 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
