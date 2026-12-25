@@ -1,0 +1,18 @@
+build exit 0
+sizing stripped (had one: false)
+probe NOKEEL=0 keel null sizing unsized beams 495 nodes 117
+probe NOKEEL=1 keel null sizing unsized beams 495 nodes 117
+chunk 48 start 12:35:01
+3686 0-3 exit 0
+3686 4-7 exit 0
+3686 8-11 exit 0
+3686 16-19 exit 0
+3686 12-15 exit 0
+3686 20-23 exit 0
+3686 28-31 exit 0
+3686 32-35 exit 0
+3686 24-27 exit 0
+3686 44-47 exit 0
+3686 40-43 exit 0
+3686 36-39 exit 0
+chunk 48 end 12:43:50
