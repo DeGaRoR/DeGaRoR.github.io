@@ -1,4 +1,9 @@
-PART physics-table-prelim: 2026-12-25T22:31:21Z, started
+PART physics-table-prelim: 2026-12-25T22:51:23Z, 20 min in
 job physics-table-prelim (* Game, A0 25 Dec: PRELIMINARY release table); run tree c7f0187a2332d50d4abb3b749067c5e837ca3852 (want c7f0187a2332d50d4abb3b749067c5e837ca3852); nproc 4; UTC start 2026-12-25T22:31:21Z; kills before 0
 tools (fleet_scan.js, physics_table.sh, physics_table_notes.json) from 05fcdc3b201fd5b7997c7c74f184a2502d88965f; physics_table.sh makes its own worktrees ptab/base (2da4199fd9) and ptab/new (c7f0187a23), copies fleet_scan.js into each, builds each for testing (never committed), then fleet_scan --full --list='cls,!boatlab'; worktrees removed at the end by the script
 == ptab.log so far:
+base = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2)
+== base.log tail:
+builds/player/skymaster_2026-12-21.json                   1063.6 kg  SM   12.8  cg 1.338 np 1.506  vTaper 0.50 hTaper 0.83 postGap 0.67  Vs 27.3 climb 9.76 roc 7.66 Vmax 72.1 L/D 9.0 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
+builds/archaeopteryx_2026-11-10.json                       166.1 kg  SM   21.8  cg 1.318 np 1.539  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.18 roc 2.43 Vmax 34.4 L/D 17.3 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
+builds/candidates/pc6_drafting_2026-11-11.json            1703.9 kg  SM   11.4  cg 1.158 np 1.375  vTaper 0.99 hTaper 1.00 postGap 0.13  Vs 23.1 climb 11.93 roc 8.90 Vmax 79.6 L/D 11.8 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
