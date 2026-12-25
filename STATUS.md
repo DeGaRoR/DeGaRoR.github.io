@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T11:16:23Z (UTC)
+- updated: 2026-12-25T11:20:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b step 1 (OPENORDER 2/4 alone now; runner held)
-- last progress: 2026-12-25T11:16:23Z regroup-oo-b: 4/4 is invalid (0-based shards), 2/4 run in its place; 3/4 OOM-killed side by side, to be rerun alone; see the notes
+- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
+- last progress: 2026-12-25T11:20:01Z regroup-oo-b: batch 1 done
 
 ## Queue (in order)
 RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> deform-bis (* Deform, A0's order: the DMGWALL bisect, 7 points, ci_tools/deform-bis/run.sh @3377c180f; out claude/ci-results-deform-bis) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
