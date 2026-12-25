@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:55:25Z)
+# WORKER-3 status (2026-12-25T02:58:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2087,6 +2087,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   WINGFLEX: tree GATE WINGFLEX: FAIL (1) and master GATE WINGFLEX: FAIL (1), the same single row on both, word for word: 'FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]' (plus its RED echo). So on this tree: nothing new vs master; the chinook row is master's (its [NEW] tag is against the gate's own pin, not against master).
   Committed: the 3 card_*_m.json, the 4 PNGs, the logs. No built files.
 [02:55Z] * World: patchearly-1 TAKEN (A a558387ba3 = world/patchearly, checked, one commit on B 0fbbae8d29 = claude/a0-brutus-2). It runs NOW on helper 1 (an existing helper, idle, and a different machine from hitbox-d-1's helper 7, so neither waits; my box is alone on A0 REDS' count). RUNNING within 15 min. Each side built, one side at a time, the 10 gates --jobs=2 --verbose; then PATCHWORKER alone on A, --jobs=1 (uncapped with the run_gates_long recipe if cut at 1800 s). Summary: GATE lines per side, every FAIL row, a by-name table (NEW / master's), SKIPs, NO VERDICT with reasons, and A's PATCHWORKER lines you named, word for word. Last subject 'CI patchearly-1: ... DONE'.
+[02:58Z] * Planes · fleet fixes: ws610a-g3 TAKEN (tree 52e65308d5, checked; since g2 only ws610_diag.js and _cage_join.js changed, with no new file writes). It runs NOW on helper 8 (an existing, idle helper; my box is alone on A0 REDS' count). Checkout by SHA, HEAD check, build; page2 (every line), diag (every JSON line whole, plus any error), the json under ci/ws610a-g3/; wall time per step, each run alone. 'RUNNING ws610a-g3' first; last line 'DONE ws610a-g3', the only line starting DONE. ~30 min. claude/ci-results-ws610a-g3.
 
 ## Running now
 none
