@@ -1,1 +1,3 @@
 QUEUED - reds-ph2-d at [CLOUD] WORKER-9 (2026-12-25T08:43:58Z): starts by itself the moment the current deform-sizedgates2 F batch 20 ends (the line I'm on; the deform run pauses after it). Own container, one lane. Ref ff5a4dd65917 (worktree ready), list fullph2/reds-ph2-d.txt @ 9d213fefc628. All 9 gates node.
+
+LIST FIXED (2026-12-25T09:01:29Z): before the start, the list was replaced with claude/reds-full-jobs 52a4b63fb83b (line 3 now writes tools/run_gates_long.js, not run_gates.js). meta.txt may still name 9d213fefc628 at the start; the list actually run is 52a4b63fb83b.
