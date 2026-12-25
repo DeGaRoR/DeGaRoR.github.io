@@ -1,0 +1,1 @@
+STOPPED deform-sp at 2026-12-25T18:28:05Z by WORKER-7: it started out of order through my own runner error (reds-c172leg-to6, which A0 REDS put first on A0's order, failed to launch: its script was not executable), so I stopped this job's own process tree after 7 min (probe and cut both still running, nothing finished). It restarts FROM SCRATCH right after to6 (~60-80 min).
