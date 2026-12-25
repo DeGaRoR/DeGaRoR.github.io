@@ -30,7 +30,7 @@
 const { spawn } = require('child_process');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 2);   // (2: three 6 GB pages do not fit a 15 GB cloud box)
+const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 2), LIST = opt('list', null);   // (--list DIR: each side's mesh fingerprints, DIR/<side>.fp.json)   // (2: three 6 GB pages do not fit a 15 GB cloud box)
 
 async function side(name) {
   const { openPage } = require('../_page_node.js');
@@ -73,7 +73,7 @@ async function side(name) {
   await P.until(() => (watch(), townIn()), 3600000);
   const f = looks;
   await P.frames(60);   // (the ground's refresh under the new chunks, and what the rebuild left)
-  const hashes = [];
+  const hashes = [], FP = [];   // FP (--list DIR): a fingerprint a mesh - where, how many vertices, the layout's hash and the heights' apart
   W.WORLD.scene.traverse(m => {
     if (!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position) return;
     if (!/road|pave|patch/i.test(m.name || '')) return;
@@ -82,11 +82,17 @@ async function side(name) {
     for (let i = 0; i < p.length; i++) h = Math.imul(h ^ Math.round(p[i] * 1000), 16777619);
     if (ix) for (let i = 0; i < ix.length; i++) h = Math.imul(h ^ ix[i], 16777619);
     hashes.push((m.name || '') + ':' + p.length + ':' + (h >>> 0).toString(16));
+    if (LIST) { let hx = 2166136261, hy = 2166136261, hi = 2166136261, ys = 0, y0 = 1e9, y1 = -1e9;
+      for (let i = 0; i < p.length; i += 3) { hx = Math.imul(Math.imul(hx ^ Math.round(p[i] * 1000), 16777619) ^ Math.round(p[i + 2] * 1000), 16777619); hy = Math.imul(hy ^ Math.round(p[i + 1] * 1000), 16777619); ys += p[i + 1]; if (p[i + 1] < y0) y0 = p[i + 1]; if (p[i + 1] > y1) y1 = p[i + 1]; }
+      if (ix) for (let i = 0; i < ix.length; i++) hi = Math.imul(hi ^ ix[i], 16777619);
+      const wp = m.getWorldPosition ? m.getWorldPosition(new W.THREE.Vector3()) : { x: 0, z: 0 };
+      FP.push({ k: (m.name || '') + '@' + Math.round(wp.x + (p[0] || 0)) + ',' + Math.round(wp.z + (p[2] || 0)) + '#' + p.length / 3, xz: (hx >>> 0).toString(16), y: (hy >>> 0).toString(16), ix: (hi >>> 0).toString(16), ym: +(ys / Math.max(1, p.length / 3)).toFixed(4), y0: +y0.toFixed(3), y1: +y1.toFixed(3) }); }
   });
   hashes.sort();
   let H = 2166136261; const all = hashes.join('|'); for (let i = 0; i < all.length; i++) H = Math.imul(H ^ all.charCodeAt(i), 16777619);
   const out = { side: name, looks: f, started, done: !!(PR && !PR.geoPending()), meshes: hashes.length, sig: (H >>> 0).toString(16), rebuilt, outAtRebuild, edit: edit ? { road: edit.rd, at: edit.at, none: !!edit.none, h0: edit.h0, h1: edit.at ? PR.heightAt(edit.at[0], edit.at[1]) : null } : null,
                 townGeoW: PR.townGeoW ? PR.townGeoW() : null, townGeo: PR.stats && PR.stats.townGeo ? PR.stats.townGeo : null };
+  if (LIST) { FP.sort((a, b) => a.k < b.k ? -1 : 1); require('fs').writeFileSync(require('path').join(LIST, name + '.fp.json'), JSON.stringify(FP)); }
   console.log('TOWNGEO ' + JSON.stringify(out));
   P.close(); process.exit(0);
 }
@@ -95,7 +101,7 @@ if (SIDE) side(SIDE).catch(e => { console.log('TOWNGEO ' + JSON.stringify({ side
 else (async () => {
   const res = {};
   const one = sd => new Promise(done => {
-    const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--side', sd], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--side', sd].concat(LIST ? ['--list', LIST] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => so += d); c.stderr.on('data', d => { se += d; if (se.length > 200000) se = se.slice(-100000); });
     c.on('close', code => { const line = so.split('\n').find(l => l.startsWith('TOWNGEO '));
       res[sd] = line ? JSON.parse(line.slice(8)) : { side: sd, error: 'no result line', exit: code, tail: se.slice(-2000) };
