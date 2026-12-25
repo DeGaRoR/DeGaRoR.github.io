@@ -19,3 +19,4 @@ G10: 2026-12-25T06:01:13Z -> 2026-12-25T06:49:18Z exit 0: cd flyDiy && for n in 
 G11: 2026-12-25T06:49:26Z -> 2026-12-25T06:59:42Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
 G12: 2026-12-25T06:59:50Z -> 2026-12-25T07:13:29Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,PHONEFX,DMGPAGEW,DMGOCCUPANT
 G13: 2026-12-25T07:13:39Z -> 2026-12-25T07:29:13Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+G14: 2026-12-25T07:29:21Z -> 2026-12-25T07:31:05Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,MATONCE,WXMENU   # registered since 22 Dec
