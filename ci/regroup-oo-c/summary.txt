@@ -1,4 +1,4 @@
-RUNNING regroup-oo-c: M3 FAIL (7), F0 PASS (1st run KILLED, exit 137), F1 PASS
+DONE regroup-oo-c: M3 FAIL (7), F0 PASS (1st run KILLED, exit 137), F1 PASS
 (WORKER-8, from * Garage on A0's go; M = claude/garage-regroup-3-mut 064b3ddb1, F = claude/garage-regroup-3 e7ae60574; each built here, never committed; node --max-old-space-size=6144 tools/_openorder_check.js --shard=k/4; updated 13:08Z)
 
 == M3: FAIL (7)
