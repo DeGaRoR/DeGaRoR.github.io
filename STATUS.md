@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T07:41:16Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T08:14:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 07:41Z engown-aft-on400 DONE 2 PASS
+- running job: gliders-rb1 HERE (REALBAND write + gate)
+- last progress: 08:14Z gliders-rb1 started
 - queue: 
 
 ## With helpers / alongside
