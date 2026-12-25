@@ -20,3 +20,5 @@ LINE 10/16 start 16:38:10: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 1
 LINE 11/16 start 17:02:36: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES
 LINE 11 exit 0 | memory kills 0 | GATE lines: 14
+LINE 12/16 start 17:19:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
+LINE 12 exit 1 | memory kills 0 | GATE lines: 5

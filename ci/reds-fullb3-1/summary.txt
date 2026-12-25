@@ -1,4 +1,4 @@
-RUNNING REDS FULL B3 1 (so far: PASS 42 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL B3 1 (so far: PASS 44 / FAIL 7 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullb3-1 (A0 REDS, Brutus-3 wave-1 tip): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3; SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 288cb6fbd fullb3/reds-fullb3-1.txt (rules: fullb3/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L15.log (one per line), R_<gate>.log (retries).
 LINE 1/16 start 13:39:31: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE
 LINE 1 exit 1 | memory kills 0 | GATE lines: 2
@@ -22,6 +22,8 @@ LINE 10/16 start 16:38:10: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 1
 LINE 11/16 start 17:02:36: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES
 LINE 11 exit 0 | memory kills 0 | GATE lines: 14
+LINE 12/16 start 17:19:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
+LINE 12 exit 1 | memory kills 0 | GATE lines: 5
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   BUILT            FAIL   GATE: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js)
@@ -63,10 +65,14 @@ LINE 11 exit 0 | memory kills 0 | GATE lines: 14
   BOATLAB          PASS
   OBSTACLE         PASS
   COOKRETRY        PASS
-  DMGCLUSTERS      NOT RUN YET
-  PROPCLEAR        NOT RUN YET
-  DMGWIND          NOT RUN YET
-  TAILWHEEL        NOT RUN YET
+  DMGCLUSTERS      FAIL   GATE: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0
+  PROPCLEAR        PASS
+  DMGWIND          PASS
+  TAILWHEEL        FAIL   GATE: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
   STRIPWORKER      NOT RUN YET
   DESTTO           NOT RUN YET
   ARCHETYPES       NOT RUN YET
