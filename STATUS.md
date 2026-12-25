@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T21:42:59Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T22:32:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 21:42Z livery-ws615-1 and patchtrace-1 DONE; queue empty
-- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
+- running job: physics-table-prelim HERE
+- last progress: 22:32Z physics-table-prelim started
+- queue: - physics-table-prelim (* Game, A0 25 Dec, the night's only job; run tree c7f0187a2, base 2da4199fd9 / new c7f0187a23): RUNNING HERE since 22:31Z (~2 h), PART pushes every 20 min
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
