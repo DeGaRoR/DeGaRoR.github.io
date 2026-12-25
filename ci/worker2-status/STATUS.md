@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 20:07Z
+# WORKER-2 status, 2026-12-25 20:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 18:26Z: PAUSED for fullb3-3t (A0 via A0 REDS, 18:33 UTC): lines 1-2 done; line 3 (SIZECORE,SIZING,CERTGATES) was stopped mid-run and reruns whole on resume (its partial log L03.log is kept); so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 6; not run yet: SIZECORE, SIZING
-- **reds-fullb3-6t**, started 19:59Z: reds-fullb3-6t: line 5/7 done 19:59:29; so far: 16 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 7; not run yet: COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, SKISEL; job: reds-fullb3-6t (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (
+- **reds-fullb3-6t**, started 19:59Z: check; so far: 16 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 7] of 7; not run yet: COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT; job: reds-fullb3-6t (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sou
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1144,6 +1144,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:27 DONE planes-rebless-b3-g1 (0951209498): SKIS PASS, COMMITHYGIENE PASS. DONE planes-angledpins-g1 (ca65ef917): GATE COMMITHYGIENE: PASS GATE ANGLEDLEG: PASS . reds-fullb3-6t STARTED 19:27
 - 19:52 reds-fullb3-3t: lines 6-7 moved to W10 as reds-fullb3-3u (A0 REDS); its results branch says so. Lines 1-5 here: 25 PASS / 4 FAIL / 0 NO VERDICT. After fullb3-6t: reds-full4b-2 (resume)
 - 20:07 NEW reds-b3cloud-1 (A0 REDS: CLOUDSOFT on brutus-3 d99873f0c, page gate) queued right after fullb3-6t, before reds-full4b-2
+- 20:23 reds-fullb3-6t line 6: FLIGHTSCRIPT had already ended (GATE FLIGHTSCRIPT: PASS) when the order to stop it came; ACCEPT and COVERBLOCKS are done, DMGCERT is running. Line 7 (SKISEL) moved to W10: marked so, it won't start here. Line 6 is pushed the moment it ends, then reds-b3cloud-1 at once. planes-stolkeel-c3 is OUT of my queue (A0's order via * Planes: it goes to W10 as c4); nothing more goes to its branch. Queue after b3cloud: reds-full4b-2 > fullt4-3 (lines 10-14) > fullt4-4 > deform-v6d > planes-wbstudy-1 > ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
