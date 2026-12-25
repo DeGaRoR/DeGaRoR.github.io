@@ -14,3 +14,5 @@ LINE 7/14 start 00:53:25: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 7 exit 0 | memory kills 0 | GATE lines: 1
 LINE 8/14 start 01:08:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 LINE 8 exit 0 | memory kills 0 | GATE lines: 1
+LINE 9/14 start 01:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+LINE 9 exit 0 | memory kills 0 | GATE lines: 1
