@@ -1,5 +1,5 @@
 deform-sizedgates2 side M (baron-1)
-SHA 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master); worktree HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked
+SHA 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master); worktree HEAD  checked
 build: node flyDiy/tools/build.js (uncommitted) -> build 9a046efa875a, rc 0
 batches/skips: ci/deform-sizedgates2/batches.txt + skipped.txt at claude/ci-results-deform-sizedgates2 5455e8eafe7a3c1c8779c157617acda16b0080f5
 runner: untracked copy flyDiy/tools/run_gates_long.js ('job.gate.timeout || 1800_000' -> '10800_000'), deleted after
@@ -8,3 +8,8 @@ nproc: 4
 node: v22.24.0
 START 2026-12-24T12:43:00Z
 ALL END 2026-12-25T03:05:26Z
+--- re-runs (after ALL END; WORKER-9 asked)
+rerun prep: fresh worktree HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 checked; rebuild rc=0 build 9a046efa875a
+rerun STRIPINC (from b13) alone jobs=1 start=2026-12-25T03:15:01Z end=2026-12-25T03:23:40Z rc=0 verdict-line: GATE STRIPINC: PASS check: 
+rerun STRIPWORKER (from b12) alone jobs=1 start=2026-12-25T03:23:40Z end=2026-12-25T03:39:19Z rc=0 verdict-line: GATE STRIPWORKER: PASS check: 
+rerun END 2026-12-25T03:39:22Z
