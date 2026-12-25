@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T17:37:51Z
+2026-12-25T17:38:11Z
 RUNNING: reds-b3node-1 (A0 REDS) since 17:37Z, hard stop 20:00Z
-QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf; cut to lines 1-9 by A0 REDS, 10-14 moved to reds-fullb3-3t on W1) / 2 WORKER-4 then: reds-b3node-1 (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after reds-b3node-1; held if not started by 20:00Z) / 4 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 5 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 6 helper 27: idle (tmbuilt-1 DONE b44131f61) / 7 helper 26: idle and disconnected; takes no work / 8 FROM 20:00Z: WORKER-4 belongs to the reds (A0 REDS), Pilot's helper first; no job starts from then until Pilot's helper sends one; any of the above not started by 20:00Z is HELD
+QUEUE PLACES: 1 WORKER-4: reds-b3node-1 RUNNING since 17:37Z (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 2 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after reds-b3node-1; held if not started by 20:00Z) / 3 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 4 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 5 helper 27: idle (tmbuilt-1 DONE b44131f61) / 6 helper 26: idle and disconnected; takes no work / 7 FROM 20:00Z: WORKER-4 belongs to the reds (A0 REDS), Pilot's helper first; no job starts from then until Pilot's helper sends one; any of the above not started by 20:00Z is HELD
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-3 moved to WORKER-4 (freed at 07:52Z; helper 26 told to drop it); a 07:53Z start ran nothing (results folder not a worktree), restarted 07:55Z; CLOUDGHOST PASS 37/37 (PARTIAL pushed)
 - ws632-2 DONE (helper 26, 4dd4a5e1b, checked): A b1cc793ed 4/0, B 00457e2f3 4/0; OBSTACLE 'placed car' row ok on both; A's WS-632 rows: HITBOX 2b (12 ok), LIFE 'PASS WS-632: 4 landings appended to the pack (of 4)...'
 - 07:59Z ws632-3 received (* World): QUEUED line 965346c73; to helper 26
 - 08:07Z ws635-1 (airfields) received: out claude/ci-results-ws635-1-af (the -1 branch is WORKER-3 helper 7's own ws635-1); QUEUED line aa71e4308; chained after cldskip-3
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 16:39Z cardtrip-t1b DROPPED before start (Game: moved to WORKER-3); nothing more pushed
 - 17:14Z ws629-2 DONE as superseded/withdrawn (World/A0): proof exit 2 NO VERDICT, gates not run (6a125f822); ws629-3 withdrawn before start
 - tmbuilt-1 DONE (helper 27, b44131f61): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows); the w16/w17/w18 strip rows identical b vs m; no worst-points list in the json
+- reds-fullb3-3 STOPPED after line 9 (A0 REDS; 10-14 to W1) 17:37Z (2e822c35d): lines 1-9 PASS 21 / FAIL 5 (SKIS, MISSIONFEAS, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH) / NO VERDICT 0
