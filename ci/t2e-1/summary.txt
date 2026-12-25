@@ -13,9 +13,9 @@ gate          | A 438bd7d18 (t2-archretire-d) | B e44528645 (brutus-3)
 PLANELISTS    | PASS                          | PASS
 COMMITHYGIENE | PASS                          | PASS
 
-A: the row "core: the career, the Market and the contracts must not read the lists": does not appear
+A: the row "core: the career, the Market and the contracts must not read the lists": does not appear (it is a "bad" row: _planelists_check.js line 208 pushes it only when /plane_lists/ is found in the core sources, and prints only bad rows as "  FAIL ..."; "bad" list empty on this side)
 
-B: the row "core: the career, the Market and the contracts must not read the lists": does not appear
+B: the row "core: the career, the Market and the contracts must not read the lists": does not appear (it is a "bad" row: _planelists_check.js line 208 pushes it only when /plane_lists/ is found in the core sources, and prints only bad rows as "  FAIL ..."; "bad" list empty on this side)
 
 A: GATE lines and every FAIL row, verbatim:
   GATE PLANELISTS: PASS
