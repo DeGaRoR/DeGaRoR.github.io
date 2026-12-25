@@ -60,3 +60,14 @@ worktree removed
 CLD2DONE
 
 dmesg kill during run 2: Memory cgroup out of memory: Killed process 15640 (chrome) (the gamer probe)
+
+== the CHROME wrapper of run 2 and of the base runs (a scratch file, never committed) ==
+  #!/bin/sh
+  # CHROME wrapper (helper 26): the box runs as root, and page_rig.js does not pass --no-sandbox
+  exec /opt/pw-browsers/chromium --no-sandbox "$@"
+  This is equivalent to WORKER-4's /usr/bin/google-chrome wrapper, which uses the same one:
+    #!/bin/sh
+    [ "$(id -u)" -ne 0 ] || set -- --no-sandbox "$@"
+    exec /opt/pw-browsers/chromium "$@"
+  (This box always runs as root, so the unconditional --no-sandbox here has the same effect.)
+  Run 1 (probe_retro.txt, probe_gamer.txt, cloudsoft.log): ENV: Chrome refused to start as root without --no-sandbox.
