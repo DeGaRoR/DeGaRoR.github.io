@@ -1,0 +1,156 @@
+[run_gates] 0/5 jobs done · running PATCHWORKER 30 s, COMPSTEPS 30 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 60 s, COMPSTEPS 60 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 90 s, COMPSTEPS 90 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 120 s, COMPSTEPS 120 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 150 s, COMPSTEPS 150 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 180 s, COMPSTEPS 180 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 210 s, COMPSTEPS 210 s
+[run_gates] 0/5 jobs done · running PATCHWORKER 240 s, COMPSTEPS 240 s
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+  FAIL the inline child: exit null 
+GATE PATCHWORKER: FAIL
+(exit code 1)
+[run_gates] 1/5 jobs done · running COMPSTEPS 270 s, PREMCOOK 24 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 300 s, PREMCOOK 54 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 330 s, PREMCOOK 84 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 360 s, PREMCOOK 114 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 390 s, PREMCOOK 144 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 420 s, PREMCOOK 174 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 450 s, PREMCOOK 204 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 480 s, PREMCOOK 234 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 510 s, PREMCOOK 264 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 541 s, PREMCOOK 294 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 571 s, PREMCOOK 324 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 601 s, PREMCOOK 354 s
+[run_gates] 1/5 jobs done · running COMPSTEPS 631 s, PREMCOOK 384 s
+=== COMPSTEPS ===
+GATE COMPSTEPS - build fe80822c7826; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65
+   pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e2f75b4512c0be4c, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 4f1e60d510fe5e2b, 3095x3920 48529600 782babf5679def1c)
+4. REPORT (node ms): inline, the one task 10465.3 ms | in steps: 572 steps, 12776 ms in all, the longest 365 ms (a station), 176 over 20 ms, 49 over 50 ms
+   by label (n, sum, longest): a station 6 / 1435 / 365 | a site 153 / 2307 / 348 | the roads 1 / 325 / 325 | the swap 1 / 190 / 190 | the shelves 1 / 176 / 176 | plots 186 / 2497 / 83 | a wood 209 / 5717 / 75 | the overlay 1 / 31 / 31 | the built links 7 / 60 / 18 | the renderer (make) 1 / 15 / 15 | the runways 1 / 15 / 15 | the records 1 / 6 / 6 | the placement 1 / 1 / 1 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+[run_gates] 2/5 jobs done · running PREMCOOK 414 s, PREMISES 19 s
+[run_gates] 2/5 jobs done · running PREMCOOK 444 s, PREMISES 49 s
+[run_gates] 2/5 jobs done · running PREMCOOK 474 s, PREMISES 79 s
+[run_gates] 2/5 jobs done · running PREMCOOK 505 s, PREMISES 109 s
+[run_gates] 2/5 jobs done · running PREMCOOK 535 s, PREMISES 139 s
+=== COMMITHYGIENE ===
+note: 55 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+[run_gates] 4/5 jobs done · running PREMCOOK 565 s
+[run_gates] 4/5 jobs done · running PREMCOOK 595 s
+[run_gates] 4/5 jobs done · running PREMCOOK 625 s
+[run_gates] 4/5 jobs done · running PREMCOOK 655 s
+[run_gates] 4/5 jobs done · running PREMCOOK 685 s
+[run_gates] 4/5 jobs done · running PREMCOOK 715 s
+[run_gates] 4/5 jobs done · running PREMCOOK 745 s
+[run_gates] 4/5 jobs done · running PREMCOOK 775 s
+[run_gates] 4/5 jobs done · running PREMCOOK 805 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.29 MB; places default 78 cells 299.3 KB, town 107 cells 1067.9 KB (total 135806 KB)
+2. the cook is fresh
+     re-cooked in memory in 547.1 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (a163270837a91f9c / a163270837a91f9c)
+  ok   default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 68874e9d5e5172fe
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 92d45387ca57dc33)
+  ok   town: the record is the one cooked (615752c0429b9a86 / 615752c0429b9a86)
+  ok   town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 6329ac294ab9bf36
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, 8cc51d809b689d42)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 4548 ms with the cook, 4541 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 113 refused; 776 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 2935 ms, 0.059 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 118100 ms (2.383 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 68874e9d5e5172fe / 68874e9d5e5172fe, 0 cells differ; 30.2 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+
+──────── summary ────────
+PATCHWORKER FAIL   246.2 s
+COMPSTEPS PASS   641.2 s
+COMMITHYGIENE PASS     3.3 s
+PREMISES  PASS   146.8 s
+PREMCOOK  PASS   817.7 s  [1 row PARKED]
+total           1855.2 s
+wall            1063.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

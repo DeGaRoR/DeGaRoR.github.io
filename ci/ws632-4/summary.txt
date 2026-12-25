@@ -1,4 +1,4 @@
-RUNNING (side A gates again from the start)
+RUNNING (gates side A done)
 JOB ws632-4 (* World) on WORKER-5: A 8417c0b87ee38d670871697da0192aa165d46170 (HEAD 8417c0b87ee38d670871697da0192aa165d46170), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed); build exits A 0 B 0
 towngeo RUN 1 (as sent) had page runs killed for memory (each ~5.5 GB, three at once on a 15 GB box): A0's rule, one more run split: --par 1
 NOTE (WORKER-5): the first side-A gates run (12:30Z) was stopped at 12:43Z by WORKER-5's own mistake (stopping its runner script, it also stopped the run): PATCHWORKER had FAILed there with 'FAIL the inline child: exit null' (a node killed for memory at 12:35:02Z), COMPSTEPS PASS, the rest cut. That log is kept as gates_A_STOPPED_BY_WORKER5_not_a_result.txt and is NOT used; side A was run again from its start.
@@ -29,10 +29,12 @@ NOTE (WORKER-5): the first side-A gates run (12:30Z) was stopped at 12:43Z by WO
 
 == gates (both sides, --jobs=2)
 gate           | A (world/ws632 8417c0b87)                | B (claude/a0-brutus-2 00457e2f3)
-PATCHWORKER    | not run yet                              | not run yet
-COMPSTEPS      | not run yet                              | not run yet
-PREMISES       | not run yet                              | not run yet
-PREMCOOK       | not run yet                              | not run yet
-COMMITHYGIENE  | not run yet                              | not run yet
+PATCHWORKER    | GATE PATCHWORKER: FAIL                   | not run yet
+COMPSTEPS      | GATE COMPSTEPS: PASS                     | not run yet
+PREMISES       | GATE PREMISES: PASS                      | not run yet
+PREMCOOK       | GATE PREMCOOK: PASS                      | not run yet
+COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                 | not run yet
 
 == FAIL rows, word for word, per side
+-- A PATCHWORKER
+  FAIL the inline child: exit null

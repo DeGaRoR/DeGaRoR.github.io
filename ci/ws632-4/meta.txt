@@ -7,3 +7,4 @@ OOM kills since start:
 [Fri Dec 25 10:09:19 2026] Memory cgroup out of memory: Killed process 25372 (node) total-vm:58958856kB, anon-rss:5391656kB, file-rss:33720kB, shmem-rss:0kB, UID:0 pgtabl
 [Fri Dec 25 10:11:27 2026] Memory cgroup out of memory: Killed process 26555 (node) total-vm:58867532kB, anon-rss:5533164kB, file-rss:33528kB, shmem-rss:0kB, UID:0 pgtabl
 [Fri Dec 25 12:35:02 2026] Memory cgroup out of memory: Killed process 8435 (node) total-vm:71621824kB, anon-rss:6919884kB, file-rss:36144kB, shmem-rss:0kB, UID:0 pgtable
+[Fri Dec 25 12:45:50 2026] Memory cgroup out of memory: Killed process 11680 (node) total-vm:71550544kB, anon-rss:6928276kB, file-rss:36344kB, shmem-rss:0kB, UID:0 pgtabl
