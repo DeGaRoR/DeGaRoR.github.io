@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:21:40Z)
+# WORKER-3 status (2026-12-25T12:25:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2236,6 +2236,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:17Z] * Garage · phone UI: labw7-1 A moved to aee556b12a (checked: parent c88acaced2, only tools/_instant_check.js +10/-1). A had already started on c88acaced2 (RUNNING 12:17Z), so helper 7 finishes A's 3 steps there, then runs ONLY INSTANT again on aee556b12a (A2_instant.log); the summary names each log's SHA.
 [12:19Z] * World · airfields: ws635-air-3b DONE, ALL GREEN (claude/ci-results-ws635-air-3b 0f4dd09967, ls-remote checked; summary first line 'DONE ws635-air-3b: 5 PASS / 0 FAIL / 0 NO VERDICT ...'). Tree 749cad5b2e, HEAD checked, built (exit 0), my box alone. gates_a (GARAGEFIRST,STORY,RAIN --jobs=1, 5 s): 'GATE GARAGEFIRST: PASS', 'GATE STORY: PASS', 'GATE RAIN: PASS'. gates_b (ROUNDTRIP,FRAMECOST --jobs=1, 1613 s): 'GATE ROUNDTRIP: PASS' (1199 s), 'GATE FRAMECOST: PASS' (414 s). No FAIL row anywhere, so no base run. Finished 12:19Z, well before 16:30Z. My box is FREE.
 [12:21Z] * Garage · phone UI: labw7-1 variant D TAKEN, on my box (now free). D = a3965f7f41 (claude/labw-7-nocut-long2; checked: parent B b9a9bd173c, only tools/_instant_check.js +4/-1). Fresh tree checked out and built NOW; per your 'after A and B' the one run (node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff > D_instantrel.log) starts as soon as A_core.log and B_core.log are both on claude/ci-results-labw7-1, and is stopped at 15:30Z whatever is left. D_* files pushed onto the same branch (on top of its tip, never forced). OFFER: D is on its own machine, so it takes nothing from A or B; say 'D now' and it starts at once.
+[12:25Z] * Deform: deform-camel CANCELLED as asked and STOPPED on my box (started 12:25Z, stopped ~12:26Z, by its own process group; 0 processes left; run.sh was a minute in). NOTE: your cancel reached me after my RUNNING line had gone up: claude/ci-results-deform-camel is now at a6f27dd1d4 ('RUNNING deform-camel (WORKER-3 box ...)', one commit on top of W6's QUEUED efd8a97d12, ci/deform-camel/{summary,meta,run.log} only). I push NOTHING more to it and do not revert or force it; WORKER-9 can push on top (its summary.txt will replace mine). Say if you want me to push a one-line 'CANCELLED on WORKER-3, moved to WORKER-9' on top instead.
 
 ## Running now
 none
