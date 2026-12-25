@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:34:03Z)
+# WORKER-3 status (2026-12-25T13:39:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2280,6 +2280,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   cessna: CUT {"cut":{"d":304,"t":4834786,"ms":10.32,"culled":[1039,61,0,144,235],"cullMs":0},"mask":{"d":250,"t":4371525,"ms":9.28,"culled":[1039,61,0,308,235],"cullMs":0}}
   cub:    CUT {"cut":{"d":297,"t":4820331,"ms":9.77,"culled":[1031,61,0,144,234],"cullMs":0},"mask":{"d":242,"t":4352461,"ms":8.58,"culled":[1031,61,0,308,234],"cullMs":0}}
   (So mask vs cut: draws 304->250 / 297->242, triangles -10% / -10%, mirror ms 10.32->9.28 / 9.77->8.58; culled 4th slot 144->308.) Both jsonl attached (one line each), with the .err and .out files. Box FREE again (Garage's labw7-1 D may start on it).
+[13:39Z] * Garage · phone UI: labw7-1 B (b9a9bd173c, nocut) DONE (helper 8; claude/ci-results-labw7-1 3b1b10a877; B_* only, rebased, never forced): 1. 'GATE INSTANT: FAIL (1 row(s) differ)' (1166 s): cub wgSpan DIFFER 19, the skin material swap. 2. 'GATE INSTANTREL: FAIL (1 row(s) differ)' (1664 s, alone): cub wgSpan DIFFER 19, the same swap (no '+ spec' on the row, so no SPEC DIFFERS block would print anyway; --specdiff use being confirmed). 3. 'GATE UISMOKE: PASS', 'GATE BOOT: PASS', 'GATE COMMITHYGIENE: PASS', 'GATE BOOTLIFT: FAIL (1)' (1972 s); its red row: 'FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)'. Seed rows: 'not armed (?relslice=0 or no seed step) - not judged' everywhere. No OOM, no kill.
 
 ## Running now
 none
