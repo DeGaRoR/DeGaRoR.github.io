@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T13:05:20Z
+2026-12-25T13:06:33Z
 RUNNING: undo26-1 (Garage phone UI) since 12:58Z
-QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 3 WORKER-4 then: ws629-1 proof retry (* World, A0 default 3: uncapped to 10800 s, cooked files copied in; chained after deform-dmgm2) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 3 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-1 CLAIMED by helper 26 (82e79b1e6, checked)
 - cldskip-1 PARTIAL (helper 26): both probes crashed 'Chrome never opened its debugging port' (root, no --no-sandbox); told to rerun with the same --no-sandbox wrapper WORKER-4 uses (/usr/bin/google-chrome), both tries kept
 - 05:26Z ws632-1 received (* World): must run on WORKER-4 itself; QUEUED line pushed to its branch (behind reds-fullph-3b, start ~06:45Z)
 - 05:36Z helper 9 machine REBOOT: deform-sz2core F cut at 524/532 jobs (core_F.txt as cut 301eed9fb, checked: 159 GATE lines = 134 gates, no summary block); rerun of the 347 missing gates started 05:38Z (~9 h); told to keep it and log both runs
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 12:40Z deform-keydiff CANCELLED before start (Deform: superseded by deform-v6 on W2); deform-dmgm moved next, ahead of undo26-1
 - ws629-1 DONE (WORKER-4, World): cook exit 0, 789 cells/789 files (4120037 B) committed; proof NO VERDICT (timeout 5400; A: TypeError PR.record is not a function; B cut); one uncapped retry queued after undo26-1
 - deform-dmgm FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: 'NEG the sized bench at half strength' red on Cub (28.17 g) and metal Cessna (9.59 g); 66 s
+- 13:06Z ws629-1 retry DROPPED (World), replaced by ws629-2 (cb75104780) in its place
