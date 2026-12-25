@@ -240,3 +240,11 @@ GATE STOL: FAIL
 [run_gates] 3/5 jobs done · running SIZING 1411 s
 [run_gates] 3/5 jobs done · running SIZING 1441 s
 [run_gates] 3/5 jobs done · running SIZING 1471 s
+[run_gates] 3/5 jobs done · running SIZING 1501 s
+[run_gates] 3/5 jobs done · running SIZING 1531 s
+[run_gates] 3/5 jobs done · running SIZING 1561 s
+[run_gates] 3/5 jobs done · running SIZING 1591 s
+[run_gates] 3/5 jobs done · running SIZING 1622 s
+[run_gates] 3/5 jobs done · running SIZING 1652 s
+[run_gates] 3/5 jobs done · running SIZING 1682 s
+[run_gates] 3/5 jobs done · running SIZING 1712 s
