@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 12:39Z
+# WORKER-2 status, 2026-12-25 12:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1115,6 +1115,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:23 ws640-1 step 1 pushed (63f3469e6): LIFEMAST AB: PASS (4745 s, no OOM); the row 'the 64 m index against the scan' is ok (quoted in summary). I stopped that task just after step 1 so * Planes' PHYSICS jobs go first; its gates (step 2) run later in their own task (wsab/gates.sh). planes-wbsweep-1 STARTED 12:23, then planes-stolkeel-c2, then deform-cgfix-base, ws640-1 step 2, ws641-1
 - 12:30 deform-cgfix-base CANCELLED by * Deform before it started (CANCELLED line pushed); NEW deform-cgfix2-fix (scratch-deform-cgfix2 cea925408: 9 envelope gates at --jobs=4, A0 wants a verdict by ~15:00) queued right after planes-stolkeel-c2 (running). planes-wbsweep-1 DONE 12:25
 - 12:39 NEW planes-pc6cg-1 (* Planes, A0 wants it NOW, replacing the first version): STARTED 12:39 beside planes-stolkeel-c2 (c2 was mid-capture and can't pause; pc6cg is light: 7 builds + a node probe each, ~1 GB). Then deform-cgfix2-fix, ws640-1 step 2, ws641-1. planes-wbsweep-1 DONE (pushed 12:25)
+- 12:47 deform-cgfix2-fix CANCELLED by * Deform before it started (CANCELLED line pushed); NEW deform-v6 (scratch-deform-v6 a64957474: build, re-sign 20 cards in its own worktree, SIZING, SIZECORE, 2 probes, 10 gates at --jobs=4; A0's top item, trial-4 waits; read first) goes right after planes-stolkeel-c2 (on step 4). Then ws640-1 step 2, ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
