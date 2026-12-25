@@ -1,0 +1,1 @@
+QUEUED - reds-ph2-d at [CLOUD] WORKER-9 (2026-12-25T08:43:58Z): starts by itself the moment the current deform-sizedgates2 F batch 20 ends (the line I'm on; the deform run pauses after it). Own container, one lane. Ref ff5a4dd65917 (worktree ready), list fullph2/reds-ph2-d.txt @ 9d213fefc628. All 9 gates node.
