@@ -1724,8 +1724,8 @@
     },
     "category": "light",
     "sizing": {
-      "v": 5,
-      "of": "52e8564a",
+      "v": 6,
+      "of": "99dd27cb",
       "rating": "light",
       "kg": {
         "fittings": 0.62,
@@ -1771,7 +1771,7 @@
       },
       "cut": "size_cards --cut 2026-12-25",
       "user": "USER 23 Dec",
-      "restamp": "v4 a169802b proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
+      "restamp": "v5 52e8564a proven on this design, re-signed v6 (A0 25 Dec: the player's loading out of the key; no re-cut)"
     }
   },
   "liveries": [

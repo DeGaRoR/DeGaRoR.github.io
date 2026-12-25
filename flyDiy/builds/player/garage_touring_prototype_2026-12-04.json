@@ -1602,8 +1602,8 @@
       "headsAll": 0.26756
     },
     "sizing": {
-      "v": 5,
-      "of": "a5ca5c0c",
+      "v": 6,
+      "of": "f3b88857",
       "rating": "normal",
       "kg": {
         "fittings": 8.92,
@@ -1720,7 +1720,7 @@
       },
       "cut": "size_cards --cut 2026-12-25",
       "user": "USER 23 Dec",
-      "restamp": "v4 f0424695 proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
+      "restamp": "v5 a5ca5c0c proven on this design, re-signed v6 (A0 25 Dec: the player's loading out of the key; no re-cut)"
     }
   }
 }

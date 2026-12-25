@@ -1747,8 +1747,8 @@
     },
     "category": "aerobatic",
     "sizing": {
-      "v": 5,
-      "of": "67cdc415",
+      "v": 6,
+      "of": "9ea1b9a0",
       "rating": "aerobatic",
       "kg": {
         "fittings": 0.94,
@@ -1794,7 +1794,7 @@
       },
       "cut": "size_cards --cut 2026-12-25",
       "user": "USER 23 Dec",
-      "restamp": "v4 ee0ba4d4 proven on this design, re-signed v5 (A0 25 Dec: the key read on what the builder reads; no re-cut)"
+      "restamp": "v5 67cdc415 proven on this design, re-signed v6 (A0 25 Dec: the player's loading out of the key; no re-cut)"
     }
   }
 }
