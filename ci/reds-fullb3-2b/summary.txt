@@ -11,19 +11,19 @@ ULTRALIGHT PASS
 SKISARDENT FAIL | FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6073 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 FINALCLEAR PASS
 ALTIPORT FAIL [4 shards: FAIL,FAIL,FAIL,PASS] | FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m)) (+5 more FAIL rows in G6.log)
-FLOATLETTERS (not run yet)
-HYDRO (not run yet)
-PIERS (not run yet)
-PWA (not run yet)
-LAKEBED (not run yet)
-FRAMES (not run yet)
-DRAG (not run yet)
-STARTCHOOSER (not run yet)
-PLANELISTS (not run yet)
-GAMEPREM (not run yet)
-HULLWARM (not run yet)
-POSTFX (not run yet)
-CHARS (not run yet)
+FLOATLETTERS PASS
+HYDRO PASS
+PIERS PASS
+PWA PASS
+LAKEBED PASS
+FRAMES PASS
+DRAG PASS
+STARTCHOOSER PASS
+PLANELISTS PASS
+GAMEPREM PASS
+HULLWARM PASS
+POSTFX PASS
+CHARS PASS
 PAGERIG SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
 CARDS SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
 LAZY SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
@@ -31,7 +31,7 @@ ROCKMAP SKIPPED SKIPPED-TIMING (tools/_rockmap_check.js:92-95 row 5: the mean pl
 CLOUDSOFT SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
 LOOKS SKIPPED SKIPPED-TIMING (_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 
-totals: PASS 10 / FAIL 2 / NO VERDICT 0 / SKIPPED 6 / not run yet 13 of 31
+totals: PASS 23 / FAIL 2 / NO VERDICT 0 / SKIPPED 6 of 31
 
 == every FAIL / NO VERDICT row, word for word:
 --- SKISARDENT: FAIL
