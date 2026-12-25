@@ -1,0 +1,7 @@
+id: reds-fullph-5a
+ref: f1b796d932502ced5fb1470778828672a2f813b5
+list: claude/reds-full-jobs 28680d132401eb95b9d40fd2ffa8023fd6c723cd fullph/reds-fullph-5a.txt
+start UTC: 2026-12-25T04:15:39Z
+nproc: 4
+runner: [CLOUD] WORKER-9, worktree w_fph, every line run with bash from flyDiy/
+skipped by the node-only rule: BENCHTIME (SKIPPED-TIMING), GARAGETAPS, PILOTPAGE (SKIPPED-BROWSER); EDITFAST, EDITFASTEQ, SNAPSAME are not in this ref (neither registered nor present): ABSENT ON THIS REF
