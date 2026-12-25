@@ -1,0 +1,7 @@
+ref: 00457e2f319d5690143eb84f28a4b85997a1b7a4 (detached)
+sha: 00457e2f319d5690143eb84f28a4b85997a1b7a4
+cmd: node --cpu-prof --cpu-prof-dir=<scratch>/prof_<dc3|cub>/run<1|2> stepprof.js flyDiy <build> <label>, twice per plane, from the repo root
+start: 2026-12-25T19:41:41Z
+end: 2026-12-25T19:51:16Z
+node: v22.24.0
+no build run; the .cpuprofile files are kept in my scratchpad, not committed (ask if you want them)
