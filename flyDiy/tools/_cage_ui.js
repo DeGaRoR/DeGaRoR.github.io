@@ -7039,6 +7039,7 @@ window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS rea
   // G2920 (GARAGE-SHEET): a hand on a slider, or its settle build still owed - the performance sheet's thread is asked
   // for the aeroplane the drag ends on, not for each tick (app.js sheetAsk, sheet_link.js held)
   dragging: () => !!(DRAG_ON || DRAG_T || DRAG_LATE || REL_PEND),
+  slicing: () => !!(SLICE && !SLICE.done),   // GARAGE-BATCH 10: a release's detail layers still to run (app.js holds its re-merge)
   // THE TWO HALVES OF A LOAD (G63). `applySpec` puts a build into the editor;
   // `toSpec` takes the editor's whole parameter set out as the spec's `cage`
   // fragment — layer keys included, view keys excluded. Every shelf load,

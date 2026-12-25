@@ -22934,7 +22934,18 @@
     // its settle build, or a build less than SETTLE ms ago (CAGE_ON_BUILD calls touch()) - no new merge then; a group whose
     // members changed is still dropped at once (its parts drawn as they are, live)
     B.touch = () => { B.editAt = performance.now(); };
-    const editLive = () => { try { const U = window.CAGE_UI; if (U && U.dragging && U.dragging()) return true; } catch (e) {} return performance.now() - B.editAt < B.SETTLE; };
+    // GARAGE-BATCH 10 (the card turn, 25 Dec: a slider's release cost 2-2.7x the shed's shadow bakes with the batch on, its worst
+    // frame worse on 3 of 8 - A0 / Perf Lead: "ONE merge + ONE bake when the last stage has landed"): a release lands in STAGES -
+    // the structure, then the detail layers one task each (CAGE_UI.slicing), then on a floatplane the CG handshake's build
+    // (CAGE_ENERGY.balanceQuiet) - and each stage swapped meshes of a chunk: dropped, re-merged in the gap, dropped again by the
+    // next stage, a shadow bake each time. Now every stage still to come counts as the edit (the dropped chunks' members draw as
+    // they are meanwhile) and the SETTLE window runs from the last of them: one merge, one bake, after the whole release
+    const editLive = () => {
+      try { const U = window.CAGE_UI, E = window.CAGE_ENERGY;
+        const busy = U && ((U.dragging && U.dragging()) || (U.slicing && U.slicing()) ||
+          (E && E.balanceQuiet && U.P && +U.P.gearFloats > 0 && !E.balanceQuiet()));
+        if (busy) { B.editAt = performance.now(); return true; } } catch (e) {}
+      return performance.now() - B.editAt < B.SETTLE; };
     const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
     const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     // eligible: false, 'W' (a plain material: shares a material of the same settings) or 'F' (a hooked skin: its material object only)
