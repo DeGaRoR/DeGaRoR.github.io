@@ -323587,6 +323587,7 @@ THE USER, 15 Dec: "we already have the mechanics that sets the right propeller w
 - GATE FLOATKIT: ROWS, HEIGHT and SAVED sections are new; three old expectations ("a model with no certified propeller moves nothing") changed on purpose with the ruling. tutorial_cubs.js: its page proof ignores cage.fltKit*.
 - Node flights on mk_sea, full throttle (floatkit-3, WORKER-5): the chooser's Cub on floats airborne in 18 s, the tutorial Cub's own tile with the kit 29 s, the client's Cub 12 s; the disc never under 0.31 m from the water, the engine never stops.
 - 24 Dec: floatkit-props-1 3186d8f4a merged onto brutus-1 c6ff5cd98 clean (A0: the next train, after brutus-1). The four engine card re-baked on this base for the one new default leaf cage.fltKitPrevDrop 0 (floatkit-props-3 on the older e3848d64a carried genfuel-4's tank and was withdrawn); gates vs the brutus tip in the cloud (floatkit-r6).
+- 25 Dec (floatkit-tpl-1, a TOOL cure on brutus-3 d99873f0c9): GATE FLOATKIT threw "the chooser's bake said nothing: [eval]:3" on Brutus-3 - its child process read D.ARCHETYPES, which the archetypes' retirement emptied (the table is _test_planes.js now). The child reads TPL.of(D).TEST_PLANES; the page (src/viewer/new_plane.js) never read the archetypes, so a player choosing floats was never touched.
 
 ## WS-541 ZONES: every menu place is a named zone (23 Dec 2026, * World)
 

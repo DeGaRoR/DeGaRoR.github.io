@@ -169,7 +169,7 @@ function loadPanel() {
     // gate's panel holds the float layer's alone, and a layer loads once per process
     const child = require('child_process').spawnSync(process.execPath, ['-e', `
       const L = require('./_bake_joined.js').loadPanel(), D = L.D, NP = require('./_new_plane.js');
-      const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
+      const cub = NP.fromArchetype(require('./_test_planes.js').of(D).TEST_PLANES.find(a => a.key === 'cub'));   // (the archetypes' retirement: the table is the test planes')
       const fl = NP.bake(NP.complete(Object.assign(NP.complete(cub).choices, { gear: 'floats' })).choices), land = NP.bake(NP.complete(cub).choices);
       const EP = L.W.ENG_PAGE, engines = EP && EP.presetNames ? EP.presetNames() : [];
       process.stdout.write('@@' + JSON.stringify({ engines, cubEng: D.designPresetIndex('continental O-200'), b: { spec: fl.spec }, land: { spec: land.spec } }) + '@@');`], { cwd: T, encoding: 'utf8', maxBuffer: 1 << 26 });
