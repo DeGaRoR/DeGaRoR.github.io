@@ -18603,8 +18603,8 @@
     // WS-635 (Perf Lead's HP profile, 25 Dec): the clouds' weather noise, three decks of it, was 3.6 s of the HP's ONE worldAtRest frame
     // (CLOUDS.update -> mapsFor -> CLOUD_FIELD.weatherMap). Made here in slices under the screen (CLOUDS.prepMaps: rows of one deck a
     // call, the rows per slice sized to the slice's own time); mapsFor then only thresholds it - the same maps to the bit. Its key
-    // is the day's seed: a cache already holding it returns at once
-    { id: 'weather', part: 'world', label: 'the weather', w: 2, key: () => (world && world.day ? 'seed ' + world.day.cloudSeed : null), deps: ['world'], fn: () => {
+    // is the day's seed: a cache already holding it returns at once. ?ws635air=0: neither this step nor 'roads' (the A/B: the first frame makes them, as before)
+    { id: 'weather', part: 'world', label: 'the weather', w: 2, when: () => !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')), key: () => (world && world.day ? 'seed ' + world.day.cloudSeed : null), deps: ['world'], fn: () => {
       if (typeof CLOUDS === 'undefined' || !CLOUDS.ready || !CLOUDS.prepMaps || !world || !world.day) return;   // (no clouds: the phone's field, PHONE-LIGHT)
       let rows = 2;
       return new Promise(res => {
@@ -18623,7 +18623,7 @@
     // slices of chunks under the screen (PAVEMENT.roadLodPrep, the chunks per slice sized to the slice's own time); the tick then finds
     // it built - the same index to the bit (roadLodBuild resumes on the same text). Only while the LOD will be on (render_world's rule:
     // 'coarse', or 'auto' with a finite reach): a road held FULL keeps no far index
-    { id: 'roads', part: 'world', label: 'the far roads', w: 2, key: () => (WF ? 'at ' + anchorStr() : null), deps: ['world'], fn: () => {
+    { id: 'roads', part: 'world', label: 'the far roads', w: 2, when: () => !(typeof location !== 'undefined' && /[?&]ws635air=0(?:&|$)/.test(location.search || '')), key: () => (WF ? 'at ' + anchorStr() : null), deps: ['world'], fn: () => {
       const PV = typeof PAVEMENT !== 'undefined' ? PAVEMENT : null; if (!PV || !PV.roadLodPrep || !PV.ROADLOD) return;
       const pm = window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full';
       if (!(pm === 'coarse' || (pm === 'auto' && isFinite(PV.ROADLOD.auto)))) return;
