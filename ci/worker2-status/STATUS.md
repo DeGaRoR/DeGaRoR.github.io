@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
+- **reds-b3x1**, started 14:09Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1123,6 +1124,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:52 NEW deform-v6c (* Deform, A0's critical path; * Planes says pc6cg-2 yields): STARTED 13:52 at once. planes-pc6cg-2 was 5 min from its end (point 2 of 2, light, ~1 GB), so I let it finish beside v6c rather than pause it (deform-v6 and pc6cg-1 ran side by side the same way with no trouble). Then ws641-1 (restart)
 - 14:00 DONE planes-pc6cg-2 (70564a92f): CABIN-1 merge 6f3555491 vs df5e50ba9: 4 of 36 cards shift over 0.5 % MAC (table, kg column and the PC-6 ledgers side by side in its summary). NEW reds-b3x1 (* A0 REDS: brutus-3 2da4199fd, 3 lines, must end before 17:00 UTC) queued right after deform-v6c (running); then ws641-1 (restart)
 - 14:09 DONE deform-v6c: 6 gates PASS (SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES); SIZING says 'SIZING PASS 21' with exit 0, but run_gates marks it FAIL because size_cards.js --check prints no 'GATE SIZING: PASS' line (run_gates line 1917). Trees: builds 4262db4f3, core 90cb8b2a2; 21 cards in cards/. reds-b3x1 STARTED 14:08 (must end by 17:00 UTC); then ws641-1
+- 14:09 reds-b3x1 STARTED 14:09:41 (RUNNING pushed). Note: it waited 1 min on the lane lock, held by a 'sleep 600' left by deform-v6c's snapshot loop (my own; stopped); the loop now closes the lock fds
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
