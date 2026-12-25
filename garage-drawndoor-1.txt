@@ -1,0 +1,8 @@
+# JOB garage-drawndoor-1: for * Garage (A0's order 25 Dec eve), sent by A0 Assist. Own container, NO helper. WAIT behind both counts (REDS' fullb3 / fullt4 lists). Out: claude/ci-results-garage-drawndoor-1 (commit flyDiy/ci/garage-drawndoor-1 only; never a build or a source file).
+# TREE = claude/ci/drawndoor-1 51437b44a4 (on brutus-3 0c84ead24d, sources only: BUILD it).
+# git fetch -q origin claude/ci/drawndoor-1 && git checkout -q -f 51437b44a4 && test "$(git rev-parse --short=10 HEAD)" = "51437b44a4" || exit 9
+# mkdir -p flyDiy/ci/garage-drawndoor-1; (cd flyDiy && node tools/build.js > ci/garage-drawndoor-1/build.log 2>&1)
+# Post a RUNNING line in flyDiy/ci/garage-drawndoor-1/summary.txt and push it as soon as the build is done.
+# (cd flyDiy && node tools/_drawndoor_check.js --selftest > ci/garage-drawndoor-1/selftest.log 2>&1)
+# (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRAWNDOOR,KNIFE,HANDLE,INTERIORCUT,QUADWIN,PILLAR,PARTS,FIT,CLIP > ci/garage-drawndoor-1/gates.log 2>&1)
+# summary.txt: selftest verdict, then gate | verdict, every FAIL row word for word.
