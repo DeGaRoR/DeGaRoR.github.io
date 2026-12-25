@@ -1,1 +1,1 @@
-RUNNING cldskip-3 on WORKER-4 since 07:53Z
+RUNNING cldskip-3 on WORKER-4 since 07:55Z (restarted: the 07:53Z start ran nothing, its results folder was not a git worktree)
