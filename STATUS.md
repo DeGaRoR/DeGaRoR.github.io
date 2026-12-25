@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 21:28Z
+# WORKER-2 status, 2026-12-25 21:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
-- **deform-dmg8d**, started 21:27Z
+- **cherokee-cowl-1**, started 21:31Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1147,6 +1147,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:25 DONE reds-fullb3-6t: 20 PASS / 0 FAIL / 0 NO VERDICT (SKISEL moved to W10). reds-b3cloud-1 STARTED 20:25
 - 20:44 DONE reds-b3cloud-1 (brutus-3 d99873f0c): GATE CLOUDSOFT: PASS (the page opened here, ~19 min). reds-full4b-2 RESUMED 20:44 at line 3 (in /workspace/wt4b, progress 1-2 kept)
 - 21:28 reds-full4b-2 line 3 pushed: the must-greens SIZECORE, SIZING, CERTGATES all PASS on trial-4b (SIZING took 2368 s here, --jobs=1). 4b paused at that line boundary (progress 1-3) for A0 REDS' two jobs: deform-dmg8d (ref ce565f15f) STARTED 21:28, then cherokee-cowl-1 (2b64f0eab), then 4b goes on at line 4
+- 21:31 DONE deform-dmg8d (ce565f15f): GATE DMGMEMBERS: PASS dmgmembers rc 0. cherokee-cowl-1 STARTED 21:31
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1155,6 +1156,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-dmg8d | 21:31 | end | DONE deform-dmg8d; HEAD ce565f15f; build rc 0; dmgmembers rc 0; Cub:; Jodel:; Cessna floats:; GATE DMGMEMBERS: PASS; -- WORKER-2: claude/scratch-deform-dmg8d-2 HEAD ce565f15fa129ae3042345f947198093d7946df0; bash ci_tools/deform-dmg8d/run.sh exit 0 (127 s); end 2026-12-25T21:31:15Z; OOM kills (whole night): 0 |
 | reds-b3cloud-1 | 20:44 | end | DONE reds-b3cloud-1: GATE CLOUDSOFT: PASS; HEAD d99873f0c9d704122ad291e5aefc232ecc959616; build exit 0; CLOUDSOFT 1024 s; -- every row of the CLOUDSOFT section, word for word:; ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth; GATE CLOUDSOFT: PASS; DONE reds-b3cloud-1 |
 | reds-fullb3-6t | 20:25 | end | REDS FULL B3 6t DONE: 20 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 20 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -; job: reds-fullb3-6t (* A0 REDS, A0's assignment); ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3; git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; list: fullb3s/fullb3-6t.txt from claude/reds-full-jobs 7e8de750a (7 lines); README.txt (fullb3/) beside i |
 | planes-angledpins-g1 | 19:27 | end | HEAD ca65ef9176c317c560bc11655a6c392919ebc535 (claude/ready/planes-angledpins-b3-1 on origin now: ca65ef9176c317c560bc11655a6c392919ebc535); build exit 0; GATE COMMITHYGIENE: PASS; GATE ANGLEDLEG: PASS; DONE planes-angledpins-g1 |
