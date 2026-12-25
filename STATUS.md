@@ -1,14 +1,13 @@
-2026-12-25T00:11:52Z
-RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; lines 0-8 pushed; a CONTAINER RESTART at ~00:08Z cut line 9 - its cut log is not a result; run_gates_long.js made again, the same worktree and build kept, line 9 restarted 00:11Z from its start) | DONE since: labw-gates-4 340077073 (helper), reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0), gliders-gates1m 89aab1c2a, perf-garage-2 + 2b 3fa6ac177 | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | ON HELPERS: gliders-tab1 (* Game, user-asked; running on its helper since ~22:50Z, partial pushed 3ab5c160c)
-QUEUE PLACES: 1 reds-fullb2-2 (here, one lane, line 9 of 23) / 2 reds-d58bis-1 (here, after fullb2-2; waiter relaunched after the restart) / 3 gliders-tab1 (helper)
+2026-12-25T01:41:23Z
+RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; at line 14 of 23; a container restart ~00:08Z cut line 9, rerun from its start (RESTART.txt in the results)) | DONE since: gliders-tab1 (* Game) - the result on claude/ci-results-gliders-tab1 f0aa2c0f1 was pushed by another session (session_01RorUqGN5dus4afKezCeetL), verified here: DONE, both scans exit 0, 59/59 builds each, 2 of 59 moved (archaeopteryx climb, ls4 margin); WORKER-5's own helper's duplicate run (same 2 builds, by its record) was not pushed | labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0) | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
+QUEUE PLACES: 1 reds-fullb2-2 (here, one lane, line 14 of 23) / 2 reds-d58bis-1 (here, after fullb2-2)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 195; every result is on its claude/ci-results-<id> branch)
-- gliders-drive3 DONE (here; b28721b8d built): Ruppert preset; self x3 lift off 6.3-10.6 s, 39-64 m, no break, CLIMB at 75 s
+(last 36 of 196; every result is on its claude/ci-results-<id> branch)
 - gliders-prop3 DONE (here; 7673cce77 built): 15 prop runs; tail-down margin reaches +0.003 only at engY -0.09 D 0.95
 - heat-impact-5 DONE (here; d63be1362 built): HEATNET FAIL 6, COOL PASS; PASS->FAIL 30/119
 - reds-jp6-bis-1 DONE (helper; verified): END 0; stage 1 first bad 0b7b349fb, stage 2 first bad 04d475f47 (tools-only commit, same page build both sides - noted)
@@ -44,3 +43,4 @@ perf-garage-2b
 gliders-gates1m
 reds-fulltip-3
 labw-gates-4
+gliders-tab1
