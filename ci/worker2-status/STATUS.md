@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 06:18Z
+# WORKER-2 status, 2026-12-25 06:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **labw-gates-6**, started 05:10Z: RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
-- **storespots-1**, started 05:50Z: RUNNING storespots-1: side A done; job: storespots-1 (* World, brutus-3 red); A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62); A build exit 0 (3 s); A gates: 1388 s; gate          | A a0e555dcc (storespots) 
+- **t2e-1**, started 06:39Z: RUNNING t2e-1: side A done; job: t2e-1 (* World); A: world/t2-archretire-d, git rev-parse HEAD = 438bd7d180c00d4879a332388dd2051c31821ef7 (on origin now: 438bd7d180c00d4879a332388dd2051c31821ef7); A build exit 0 (3 s); A gates: 17 s; gate          | A 438bd7d18 (t2-archretire-d) | B e44528645 (brutu
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1091,6 +1091,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:51 NEW storespots-1 (* World: a brutus-3 red, small and urgent; A world/storespots a0e555dcc vs B brutus-3 e44528645, 6 gates --jobs=2) STARTED 05:50, RUNNING pushed fb3abb44b. To make room I STOPPED labw-gates-6's branch run (40 min in; batch 2): its 3 verdicts are kept (UISMOKE, LABEND, BOOT PASS) and only the other 6 gates + INSTANTREL run after storespots-1 (lw6/run2.sh)
 - 06:01 NEW t2e-1 (* World: A world/t2-archretire-d 438bd7d18 vs B brutus-3 e44528645; PLANELISTS, COMMITHYGIENE --jobs=2) queued right after storespots-1 (RUNNING (queued) line pushed); then labw-gates-6 part 2
 - 06:18 NEW livery-diffs-5 (* Livery for * A0 REDS, WS-626: claude/livery-jobs 58bdd6a95 jobs/livery_diffs_5.sh, read first: 2 builds + 2 probes that only print) queued after t2e-1, before labw-gates-6 part 2. storespots-1 side A pushed (d649db634): STORAGE PASS, DESTTO 1 shard FAIL; side B running
+- 06:39 DONE storespots-1 (e6b2c3b8a): A world/storespots STORAGE PASS, GAMEPREM PASS, DESTTO FAIL, PARKING PASS, MISSIONS PASS, COMMITHYGIENE PASS; B brutus-3 the same but STORAGE FAIL (1 of 100: the PREM_STORE.spots row, quoted). As expected: FAIL on B, ok on A. DESTTO's one red row ('store:cub outside: took off (30 m up)') is the same on both sides (also red in the REDS counts). t2e-1 STARTED 06:39, then livery-diffs-5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1099,6 +1100,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| storespots-1 | 06:39 | end | DONE storespots-1: A (world/storespots) STORAGE PASS GAMEPREM PASS DESTTO FAIL PARKING PASS MISSIONS PASS COMMITHYGIENE PASS / B (brutus-3) STORAGE FAIL GAMEPREM PASS DESTTO FAIL PARKING PASS MISSIONS PASS COMMITHYGIENE PASS; job: storespots-1 (* World, brutus-3 red); A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62); A build exit 0 (3 s); A gates: 1388 s; B: claude/a0-brutus-3, git rev-parse HEAD = e445286453fcb5d3cd34ee089a8ef2c701618eb0 (on origin now: 346b7038192ec49cc58fda128c713b487ab06505); B buil |
 | planes-keelscan-1 | 05:10 | end | DONE planes-keelscan-1: 70 non-JSON lines of 70 (keelscan.txt whole beside this); job: planes-keelscan-1 (* Planes for Deform); worktree /workspace/pks_wt, git rev-parse HEAD = fecf841325e8e5cf14ed87882622f8800c66a732 (claude/scratch-keelscan on origin: fecf841325e8e5cf14ed87882622f8800c66a732); start: 2026-12-25T05:06:15Z; build exit 0 (3 s); _keelscan.js exit 0 (214 s; 124 = cut); end: 2026-12-25T05:09:55Z; -- keelscan.txt, its non-JSON lines; KEEL builds/cub_2026-09-20_corrected.json  beams 404 -> 404  nodes 97 -> 97  nodes same place 85/97  members common 404 gone 0 added 0 moved 295  keel |
 | planes-fltdrop-g1 | 04:57 | end | DONE planes-fltdrop-g1: P (cde2cda99) STOL PASS ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS; B (6eb230f69) STOL FAIL ENGCONFIG FAIL FLOATKIT PASS COMMITHYGIENE PASS; job: planes-fltdrop-g1 (* Planes, A0's priority); claude/planes-fltdrop-1 on origin now: cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; claude/a0-brutus-3 now: 6eb230f69023e29ba881f8d9dd0f49aa625b4775 (B pinned at 6eb230f69); P: worktree /workspace/pfd_P, git rev-parse HEAD = cde2cda99d26c1de1e20ec1ea3561e2ea0383c24; P build exit 0 (3 s); P gates: 621 s; B: worktree /workspace/pfd_B, git rev-parse HEAD = 6eb230f69023e29ba881f8d9dd0 |
 | reds-fullph-5b | 05:05 | end | REDS FULL PH 5b DONE: 40 PASS / 6 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below); DERIVED (4 of 46 aeroplanes, a process each): 3 PASS / 1 FAIL / 0 NO VERDICT (FAIL list:58 PC-6 on Wiplines; PASS list:54, list:23, list:105); so far: 40 PASS / 6 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: f1b796d932502ced5fb1470778828672a2f813b5; list: fullph/r |
