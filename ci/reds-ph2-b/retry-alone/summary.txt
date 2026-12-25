@@ -1,4 +1,4 @@
-RUNNING reds-ph2-b-retry: batch 2 of 3 since 2026-12-25T09:46:14Z
+RUNNING reds-ph2-b-retry: batch 3 of 3 since 2026-12-25T09:46:22Z
 SIZING (not run yet)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
