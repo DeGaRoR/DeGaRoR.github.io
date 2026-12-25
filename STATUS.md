@@ -1,14 +1,13 @@
-2026-12-25T13:33:41Z
-RUNNING: ws632-4 since 10:01Z (* World): gates both sides done; the two gates whose child was killed for memory run once more alone --jobs=1 (PATCHWORKER side A: rerun PASS; COMPSTEPS side B: rerun now); then DONE. towngeo SKIPPED, superseded by ws632-5 | DONE since: deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6 | CANCELLED/DROPPED at the owner's word, never started: reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
-QUEUE PLACES: 1 ws632-4 (here, last rerun) / 2 ws632-5 (* World, A0's priority; 2c4f7ab4f) / 3 w26-b / 4 w26-f / 5 w26-c (* Planes · seaplanes) / 6 liftground-1 (* Pilot, final P e5d44b72f vs B 4df4d06d4; TOUR, ALTIPORT, DMGTYRE, PILOTMATRIX first) / 7 retro2x-1 (* World · airfields)
+2026-12-25T13:43:52Z
+RUNNING: ws632-5 since 13:5xZ (* World, A0's priority; A world/ws632 2c4f7ab4f, B claude/a0-brutus-2 00457e2f3, both built): part 1 (A,B,NA, two page runs at a time, timeout 9000); part 2 here only if claude/ci-results-ws632-5b has no RUNNING commit when part 1 ends; then 3 gates on each side; merge if part2.json is available | DONE since: ws632-4 9313c58ca (* World: gates A|B - PATCHWORKER FAIL|PASS, COMPSTEPS PASS|FAIL, the two FAILs = a child killed for memory, both PASS rerun alone; the rest PASS; towngeo superseded by ws632-5), deform-trim f1bf5729f, reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa | CANCELLED/DROPPED at the owner's word, never started: w26-b, w26-c (+c2), w26-f (moved to WORKER-7), reds-c172leg, pilotreds-lineup-1 and -1-m, flyprof-1 | no helpers running
+QUEUE PLACES: 1 ws632-5 (here) / 2 liftground-1 (* Pilot, P e5d44b72f vs B 4df4d06d4; TOUR, ALTIPORT, DMGTYRE, PILOTMATRIX first) / 3 retro2x-1 (* World · airfields, a56ede8e0) / 4 polefar-1 (* A0 Assist, 0f73d6da8c)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 200; every result is on its claude/ci-results-<id> branch)
-- hbphone-1 DONE (helper; verified e695b3f77): A PASS; B FAIL 3 (lifted, no stuck; chapters 04A/04B not build, not Lab deck; miss showed a chapter); C FAIL 3 (lifted; no chapter / picker next / Lab deck); no rig line on touch emulation
+(last 36 of 201; every result is on its claude/ci-results-<id> branch)
 pl-aero-g1 FINAL 4513db745
 heads-3 DONE
 gliders-size2 132d17437
@@ -44,3 +43,4 @@ reds-fullb2-2
 reds-fullph-2a
 reds-d58bis-1
 deform-trim
+ws632-4
