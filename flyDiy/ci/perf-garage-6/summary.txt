@@ -1,4 +1,4 @@
-RUNNING (partial, 2026-12-25T09:54:41Z) - steps run one at a time
+RUNNING (partial, 2026-12-25T10:18:10Z) - steps run one at a time
 JOB perf-garage-6 (from * Garage · phone UI via WORKER-9): perf-garage-5 again on the new card tip, run by WORKER-9's helper.
 CARD claude/perf-garage-2 64d001d453854394f79cb936eabb2499d377dcae (build 9312c6b1fccd), fresh worktree, HEAD checked, built there only (never committed). BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada): NOT re-run - its logs are perf-garage-4's (claude/ci-results-perf-garage-4 a7c4954fa). nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with the 10800 s default timeout (tools/_run_gates_long.js, deleted after).
