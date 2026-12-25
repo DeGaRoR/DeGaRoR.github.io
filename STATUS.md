@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T16:10:21Z (UTC)
+- updated: 2026-12-25T16:11:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-t4c HERE
-- last progress: 16:10Z re-sequenced: to5, deform-sp, ws615, walls
-- queue: deform-t4c (* Deform; 11bb3c027): RUNNING HERE since 15:49Z (last steps)
-reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time, ~60-80 min): next (A0 priority, first), chained
+- running job: reds-c172leg-to5 HERE
+- last progress: 16:11Z deform-t4c DONE, to5 started
+- queue: reds-c172leg-to5 (* A0 REDS; 5de7334f9; 8 flights 3 at a time, ~60-80 min): RUNNING HERE since 16:10Z
 deform-sp (* Deform; 966e94775; probe.txt pushed as soon as the probe ends): after to5, chained
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp (A0: physics first), chained
 planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
@@ -129,6 +128,7 @@ planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, 
 - w26-h2 (* Planes · seaplanes; fc16cdc16; HERE 13:58Z-14:02Z): DONE-W26H; LAND rows with cert + worst member; out claude/ci-results-w26-h2
 - relrules-1 (* Garage · phone UI; HERE 13:12Z-14:56Z): STOPPED on request 14:56Z; P1 RED FAIL (3 rows), GREEN FAIL (1 row: seed); P2 instant_rel alone PASS; P2 core cut (INSTANT OOM = NV, UISMOKE PASS); P3 not run; out claude/ci-results-relrules-1
 - reds-c172leg-to4 (* A0 REDS; 932b18515; HERE 14:57Z-15:48Z): C172TO4 DONE; leg HOME>w3 ok, w3>tw_ski crash 9 g + prop-strike; out claude/ci-results-reds-c172leg-to4
+- deform-t4c (* Deform; 11bb3c027; HERE 15:49Z-16:10Z): DONE; sizecore-before rc 1, resign rc 0, check rc 1, sizecore rc 1, list rc 0; out claude/ci-results-deform-t4c
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
