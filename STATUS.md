@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T12:27:45Z
+# WORKER-1 status, 2026-12-25T13:07:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -869,6 +869,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:07Z A0 REDS: reds-tour3-a ADD taken: shards 2/4 and 3/4 added on the same tree after 0 and 1 (each 3600 s cap, a push after each); it ends REDS TOUR3 A DONE (4 shards). Shard 0 running (since 12:00Z). a0-boathull-c and the rest of the backlog wait after it.
 - 12:12Z Deform: deform-cgfix-fix taken (04178d760; run.sh fix, corners.js and absurd.js read: build, corners, absurd, then run_gates --no-build --jobs=4, the default tier). It is queued right after A0 REDS' reds-tour3-a, which now has all 4 TOUR shards (shard 0 running since 12:00Z, up to 3600 s each). If the shards take ~40 min each it starts ~14:40Z and the battery lands ~16:00-16:30Z; at the full caps it would miss your 17:00. A0 / A0 REDS: say if it should go between tour shards 1 and 2 instead.
 - 12:27Z Deform: deform-cgfix-fix CANCEL seen - it never started (queued behind reds-tour3-a); dropped, nothing pushed to its branch.
+- 13:07Z A0 REDS: reds-tour3-a shards 0 and 1 pushed. Shard 0/4 GATE TOUR: PASS (12:00-12:28Z, 42 rows). Shard 1/4 GATE TOUR: FAIL (2) (12:28-13:05Z, memory kills 0): FAIL w3 > tw_ski 589 s - lift-off 370.7 m, td sink -2.34 m/s at 22.5 m/s, run 0 m, FAULTS off-strip (the landing roll left tw_ski's box); FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault (off-strip); FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME (2 of 4 legs). Shard 2/4 running since 13:05:53Z, then 3/4.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
