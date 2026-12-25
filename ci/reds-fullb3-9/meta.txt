@@ -14,3 +14,4 @@ G5: 2026-12-25T16:00:01Z -> 2026-12-25T16:01:44Z exit 0: cd flyDiy && node tools
 G6: 2026-12-25T16:01:51Z -> 2026-12-25T16:03:28Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
 G7: 2026-12-25T16:03:36Z -> 2026-12-25T16:11:12Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,ENGINELESS
 G8: 2026-12-25T16:11:20Z -> 2026-12-25T16:21:46Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+G9: 2026-12-25T16:21:54Z -> 2026-12-25T16:47:19Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,DESIGNSIM,PILLAR,POD,REALBAND,STICKERFIT
