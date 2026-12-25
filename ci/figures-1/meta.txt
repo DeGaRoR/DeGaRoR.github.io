@@ -1,0 +1,7 @@
+job figures-1 (* Garage), WORKER-10 (its own container; the helper it was given to did not wake)
+ref 1ecb1ae9b0d1ca0e311785742adeb4954a81bc1a (git rev-parse HEAD)
+start 2026-12-25T05:59:35Z end 2026-12-25T06:09:51Z; nproc 4; node v22.24.0
+commands, from flyDiy/:
+  node tools/build.js   (built uncommitted, never pushed)
+  node tools/fiche_bake.js --figures-only > figures.log 2>&1 ; echo "exit $?" >> figures.log
+index.json = the rewritten flyDiy/media/fiches/index.json

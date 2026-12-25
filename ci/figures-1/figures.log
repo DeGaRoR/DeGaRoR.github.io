@@ -1,0 +1,54 @@
+fiche_bake: design:cub                           Vmax 39.404 m/s, range 374.5 km, price 51100
+fiche_bake: design:jodel                         Vmax 44.106 m/s, range 466.6 km, price 52900
+fiche_bake: cand:Twin_busher_floats_4b.json      Vmax 52.169 m/s, range 570.4 km, price 154700
+fiche_bake: list:7                               Vmax 42.608 m/s, range 113.2 km, price 54600
+fiche_bake: stock:chinook                        Vmax 41.816 m/s, range 204 km, price 29500
+fiche_bake: cand:stol_cub_showcase.json          Vmax 48.073 m/s, range 92.7 km, price 107000
+fiche_bake: list:25                              Vmax 48.615 m/s, range 601.3 km, price 163600
+fiche_bake: list:26                              Vmax 39.404 m/s, range 374.5 km, price 51100
+fiche_bake: cand:stearman_2026-10.json           Vmax 51.695 m/s, range 559.6 km, price 140000
+fiche_bake: cand:tigermoth_2026-10.json          Vmax 49.22 m/s, range 456.9 km, price 100400
+fiche_bake: cand:camel_2026-10.json              Vmax 50.279 m/s, range 547.7 km, price 82300
+fiche_bake: cand:dc3_2026-10.json                Vmax 90.265 m/s, range 4405 km, price 888500
+fiche_bake: list:41                              Vmax 54.764 m/s, range 560.9 km, price 100400
+fiche_bake: list:47                              Vmax 53.902 m/s, range 336.1 km, price 106100
+fiche_bake: list:50                              Vmax 64.301 m/s, range 1233.4 km, price 140100
+fiche_bake: design:c172f                         Vmax 63.327 m/s, range 97.8 km, price 189300
+fiche_bake: list:40                              Vmax 69.137 m/s, range 90.5 km, price 158500
+fiche_bake: cand:ugly_bi.json                    Vmax 44.622 m/s, range 746.3 km, price 99400
+fiche_bake: cand:mosquito.json                   Vmax 86.263 m/s, range 299.5 km, price 130200
+fiche_bake: cand:build_v8_pusher_2026-09-11.json Vmax 46.729 m/s, range 112 km, price 42600
+fiche_bake: cand:flydiy-build (4).json           Vmax 46.921 m/s, range 6.4 km, price 66300
+fiche_bake: cand:B-ITES.json                     Vmax 71.11 m/s, range 100.6 km, price 110000
+fiche_bake: design:twinf                         Vmax 47.584 m/s, range 46.4 km, price 87200
+fiche_bake: the figures of builds/candidates/pawnee (1).json failed: ENOENT: no such file or directory, open '/workspace/wt/fig1/flyDiy/builds/candidates/pawnee (1).json'
+fiche_bake: list:53                              Vmax 25.445 m/s, range 109.3 km, price 31200
+fiche_bake: list:54                              Vmax 31.121 m/s, range 152.5 km, price 36900
+fiche_bake: list:61                              Vmax 53.966 m/s, range 85.3 km, price 112000
+fiche_bake: the figures of builds/candidates/sailPlane.json failed: ENOENT: no such file or directory, open '/workspace/wt/fig1/flyDiy/builds/candidates/sailPlane.json'
+fiche_bake: list:85                              Vmax 34.364 m/s, range 20.1 km, price 20100
+fiche_bake: cand:pc6_drafting_2026-11-11.json    Vmax 79.628 m/s, range 772 km, price 634600
+fiche_bake: cand:pc6_floats_2026-11-13.json      Vmax 67.724 m/s, range 848.6 km, price 792900
+fiche_bake: cand:ls4_2026-11.json                Vmax null m/s, range null km, price 45200
+fiche_bake: list:8                               Vmax 41.819 m/s, range 204 km, price 29500
+fiche_bake: the figures of builds/player/beaver_2026-12-04.json failed: ENOENT: no such file or directory, open '/workspace/wt/fig1/flyDiy/builds/player/beaver_2026-12-04.json'
+fiche_bake: list:103                             Vmax 56.379 m/s, range 412.3 km, price 127900
+fiche_bake: list:104                             Vmax 25.397 m/s, range 188.6 km, price 28400
+fiche_bake: list:105                             Vmax 38.578 m/s, range 119.9 km, price 28200
+fiche_bake: list:106                             Vmax 132.293 m/s, range 236.9 km, price 426100
+fiche_bake: list:107                             Vmax 37.206 m/s, range 232.6 km, price 37000
+fiche_bake: the figures of builds/player/garage_touring_prototype_2026-12-04.json failed: ENOENT: no such file or directory, open '/workspace/wt/fig1/flyDiy/builds/player/garage_touring_prototype_2026-12-04.jso
+fiche_bake: list:109                             Vmax 69.346 m/s, range 350.9 km, price 138200
+fiche_bake: the figures of builds/player/pipistrel_starter_2026-12-04.json failed: ENOENT: no such file or directory, open '/workspace/wt/fig1/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+fiche_bake: list:111                             Vmax 63.571 m/s, range 689.5 km, price 78900
+fiche_bake: list:113                             Vmax 59.657 m/s, range 743.6 km, price 179800
+fiche_bake: list:56                              Vmax 72.115 m/s, range 530.9 km, price 206100
+fiche_bake: list:123                             Vmax 61.084 m/s, range 664.2 km, price 118900
+fiche_bake: list:125                             Vmax 58.061 m/s, range 163 km, price 93700
+fiche_bake: list:126                             Vmax 69.537 m/s, range 1096 km, price 211400
+fiche_bake: list:124                             Vmax 72.204 m/s, range 490.2 km, price 136900
+fiche_bake: list:128                             Vmax 83.294 m/s, range 1532 km, price 975200
+fiche_bake: list:129                             Vmax 75.023 m/s, range 757.9 km, price 177100
+fiche_bake: list:131                             Vmax 62.141 m/s, range 718.8 km, price 116000
+fiche_bake: figures for 47 of 52 fiche(s) with a card
+exit 2
