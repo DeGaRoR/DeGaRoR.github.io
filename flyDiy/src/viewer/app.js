@@ -1365,11 +1365,10 @@
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
     const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
-    if (aside) hangarScene.remove(sg0);
-    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
-    if (!enabled || craftInProbe || !hangarScene) return back;
+    // (?probematch=1) the stand-ins are counted with the subjects, while still in the scene: the pads replace them too
+    const match = /[?&]probematch=1(&|$)/.test(location.search) && !craftInProbe && !!hangarScene, subs = match && aside ? subjects.concat([sg0]) : subjects;
     const count = { point: 0, spot: 0 }, seen = new Set();
-    for (const subject of subjects) {
+    if ((enabled || match) && !craftInProbe && hangarScene) for (const subject of subs) {
       if (!subject || !subject.traverseVisible) continue;
       let parent = subject; while (parent && parent !== hangarScene && parent.visible !== false) parent = parent.parent;
       if (parent !== hangarScene) continue;
@@ -1379,6 +1378,10 @@
         if (light.isPointLight) count.point++; else if (light.isSpotLight) count.spot++;
       });
     }
+    if (aside) hangarScene.remove(sg0);
+    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
+    if ((!enabled && !match) || craftInProbe || !hangarScene) return back;
+    if (match && typeof LAB !== 'undefined') { const pm = LAB.probeMatch || (LAB.probeMatch = { n: 0 }); pm.n++; pm.point = count.point; pm.spot = count.spot; }
     const added = [];
     for (const kind of ['point', 'spot']) for (let i = 0; i < count[kind]; i++) {
       let light = probePadPool[kind][i];
@@ -8110,8 +8113,11 @@
   // compiled as scuffPrelink's (compileSliced: the craft dressed in the world, its lights key them) and first-drawn
   // (warmDrawSliced). FLYDIY_CRASH_PRELINK = false: off (the A/B).
   if (typeof window !== 'undefined') window.FLYDIY_CRASH_PRE = () => (model && model.crashPre ? Object.assign({}, model.crashPre, { job: undefined }) : null);
-  function crashPrelink(inW) {
+  function crashPrelink(inW, bg) {
     if (window.FLYDIY_CRASH_PRELINK === false || !model || model.gen || !craft || typeof PROG_WARM === 'undefined' || !PROG_WARM.standIn) return null;
+    // (SLICED LATE LINKS 2a, ?latelinks=bg: bg = the background run in the LIVE garage - asleep, no wake of the live materials; the
+    //  roll-out's call, awake, runs it once more for what keys differ awake: the two-state glass)
+    if (model.crashPre && model.crashPre.asleep && !bg) { const J = model.crashPre.job; if (!model.crashPre.done && J) return J.then(() => crashPrelink(inW)); model.crashPre = null; }
     // ONCE A MODEL (PERF-LEAD 23 Nov, the user's row 3: world loading 60 s with its background work, ideally in the garage):
     // the loading's 'spec' (craftStart: craftEarly) runs it in the background; the craft step's second compileCraftLinks,
     // under the roll-out's screen, finds it done and pays nothing. Its cost: model.crashPre (FLYDIY_CRASH_PRE())
@@ -8124,7 +8130,8 @@
     const plain = (g, m, nm) => { if (!m || !g) return; const k = 'P|' + g.uuid + '|' + m.uuid; if (seen.has(k)) return; seen.add(k);
       const p = new THREE.Mesh(g, m); p.name = nm; p.frustumCulled = false; CG.add(p); only.push(p); };
     const mats = o => (Array.isArray(o.material) ? o.material : [o.material]).filter(Boolean);
-    if (W && S) { W.pre++; S.wakeSet(W); }
+    const wake = !bg;
+    if (wake && W && S) { W.pre++; S.wakeSet(W); }
     try {
       craft.traverse(o => {
         if (!o.isMesh || !o.geometry || (o.userData && o.userData.cutTwin)) return;
@@ -8156,14 +8163,14 @@
         for (const m of WSG.children) for (const mt of mats(m)) { plain(m.geometry, mt, 'crashPrelink:ws'); if (typeof brkCutMat === 'function') plain(m.geometry, brkCutMat(mt), 'crashPrelink:wscut'); }
       }
     } catch (e) { console.warn('crash prelink (wing structure):', e && e.message); }
-    const done = () => { if (W && S) { W.pre--; S.wakeSet(W); } if (WSG) { try { WING_STRUCT.dispose(WSG); } catch (e) {} WSG = null; } };
+    const done = () => { if (wake && W && S) { W.pre--; S.wakeSet(W); } if (WSG) { try { WING_STRUCT.dispose(WSG); } catch (e) {} WSG = null; } };
     if (!CG.children.length) { done(); model.crashPre = { n: 0, done: true }; return null; }
     let job;
     try {
       job = compileSliced(CG, tgt, scene, false, inW)
-        .then(() => warmDrawSliced(scene, tgt, null, only, inW));
+        .then(() => { lateBgPh('crash-warm'); return warmDrawSliced(scene, tgt, null, only, inW, bg ? { ready: true } : undefined); });
     } catch (e) { job = Promise.reject(e); }
-    const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0 };
+    const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0, asleep: !wake };
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
       .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000, 'crash');
     return CP.job;
@@ -17797,6 +17804,14 @@
     if (BOOT.state === 'gone' || (BOOT.set && BOOT.set !== 'garage')) { B.revealed = true; B.revealAt = performance.now(); }
     return B.revealed;
   }
+  // SLICED LATE LINKS (Livery, 24 Dec), step 1 - THE ATTRIBUTION: the background run's 2.2-2.4 s long task in the live garage
+  // (Perf Lead's 4-arm A/B, 3080 cold) named before it is cut. The run's phases marked (LAB.bg.marks: [t, phase], on the page's
+  // clock - a long task's startTime joins them), and each task of compileSliced (its compile slices, its link poll) and of
+  // warmDrawSliced, longest and summed by phase (LAB.bg.taskMax['<phase>:compile|poll|warm']). Nothing outside ?latelinks=bg's
+  // own run records (B.running).
+  function lateBgPh(p) { const B = LAB.bg; if (!B.running) return; B.ph = p; (B.marks = B.marks || []).push([Math.round(performance.now()), p]); }
+  function lateBgTask(kind, ms) { const B = LAB.bg; if (!B.running) return; const T = B.taskMax = B.taskMax || {}, k = (B.ph || '?') + ':' + kind;
+    const r = T[k] = T[k] || { n: 0, max: 0, sum: 0 }; r.n++; r.sum = Math.round(r.sum + ms); if (ms > r.max) r.max = Math.round(ms); }
   function lateBgArm() {
     const B = LAB.bg; if (B.armed) return; B.armed = true;
     const wait = () => {
@@ -17814,9 +17829,10 @@
     B.running = true; B.startedAt = performance.now();
     const progs = () => (renderer.info && renderer.info.programs ? renderer.info.programs.length : 0), n0 = progs();
     B.xrayRun = true;
+    lateBgPh('xray');
     Promise.resolve().then(() => compileXrayVariants())
-      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; return Promise.resolve(lateBgScuff()).then(() => crashPrelink(craftInWorldNow)); })   // (ROW 14: the crash's programs after the scuff's, here too)
-      .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; B.done = true; B.running = false; },
+      .then(() => { B.xrayRun = false; B.xrayMs = Math.round(performance.now() - B.startedAt); B.xrayLinks = progs() - n0; lateBgPh('scuff'); return Promise.resolve(lateBgScuff()).then(() => { lateBgPh('crash'); return crashPrelink(craftInWorldNow, true); }); })   // (ROW 14: the crash's programs after the scuff's, here too)
+      .then(() => { B.ms = Math.round(performance.now() - B.startedAt); B.scuffLinks = progs() - n0 - B.xrayLinks; lateBgPh('done'); B.done = true; B.running = false; },
             e => { B.xrayRun = false; B.running = false; B.err = String(e && e.message); console.warn('late links (background):', e && e.message); });
   }
   function lateBgScuff() {
@@ -18082,6 +18098,14 @@
     if (L) for (const l of L) if (drawnIn(l, S)) { if (l.isPointLight) p++; else if (l.isSpotLight) s++; }
     return [p, s];
   }
+  // (SLICED LATE LINKS 6, ?lsifix=1): the craft's own lights COUNTED in a scene - drawn there (every parent shown) and on layer 0
+  const LSI_FIX = LABQ('lsifix=1'); if (LSI_FIX) LAB.lsiFix = true;
+  function craftLightsCounted(S) {
+    let p = 0, s = 0; if (!model || !model.grp) return [0, 0];
+    if (LSI.lm !== model || LSI.ln !== LSI.n || !LSI.ll) { LSI.lm = model; LSI.ln = LSI.n; LSI.ll = []; model.grp.traverse(o => { if (o.isPointLight || o.isSpotLight) LSI.ll.push(o); }); }
+    for (const l of LSI.ll) if ((l.layers.mask & 1) && drawnIn(l, S)) { if (l.isPointLight) p++; else s++; }
+    return [p, s];
+  }
   function lightStandIns(want, S) {
     const k = LIGHT_LAYOUT && S ? S : 'task';
     let g = LSI.by.get(k);
@@ -18093,7 +18117,7 @@
       g.userData.sig = want; g.name = 'craftLightStandIns';
       if (k !== 'task') {
         Object.defineProperty(g, 'visible', { configurable: true,
-          get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+          get() { if (LSI_FIX) return true; const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
           set(v) {} });
         // (the cage's lamps shown in this group's scene take the first stand-ins of their kind)
         let ip = 0, is = 0;
@@ -18101,7 +18125,8 @@
           const pt = !!c.isPointLight, i = c.isPointLight ? ip++ : c.isSpotLight ? is++ : -1;
           if (i < 0) continue;
           Object.defineProperty(c, 'visible', { configurable: true,
-            get() { const P = g.parent; return !P || i >= cageLampsIn(P)[pt ? 0 : 1]; },
+            get() { const P = g.parent; if (!P) return true; const j = pt ? 0 : 1;
+              return LSI_FIX ? i >= cageLampsIn(P)[j] + craftLightsCounted(P)[j] : i >= cageLampsIn(P)[j]; },
             set(v) {} });
         }
       }
@@ -18129,6 +18154,41 @@
     const sg = LSI.sig, has = sg && sg !== '0,0';
     const g = lightStandIns(has ? sg : craftLightsWant(), S);
     if (g.children.length && g.parent !== S) { S.add(g); if (MAT1.held === S) g.updateMatrixWorld(true); }   // (MATONCE: added after the frame's walk)
+  }
+  // (SLICED LATE LINKS 5, ?lightlog=1, a measure): every change of the light set three counts in the shed / the world, with what
+  // decides it (lever 2's stand-ins, the craft's place, the cage's lamps) - the re-key at the boot's end names itself
+  if (LABQ('lightlog=1') && typeof window !== 'undefined') {
+    const LL = LAB.lightLog = [], last = new Map();
+    const cnt = S => { let p = 0, sp = 0, d = 0, h = 0; S.traverseVisible(o => { if (!o.isLight || !(o.layers.mask & 1)) return;
+      if (o.isPointLight) p++; else if (o.isSpotLight) sp++; else if (o.isDirectionalLight) d++; else if (o.isHemisphereLight) h++; }); return p + ',' + sp + ',' + d + ',' + h; };
+    const det = S => { try {
+      const g = LSI.by.get(S), cp = craft && craft.parent;
+      return { sig: LSI.sig, si: g ? (g.parent === S ? 'in' : g.parent ? 'elsewhere' : 'out') + '/' + (g.parent ? (g.visible ? 'shown' : 'hidden') : '-') + '/' + g.userData.sig : 'none',
+        craft: cp ? (cp === S ? 'here' : cp === scene ? 'world' : cp === garageScene() ? 'shed' : (cp.name || cp.type)) : 'none',
+        grp: model && model.grp ? (model.grp.visible ? 'shown' : 'hidden') + (craftLightsDrawnIn(S) ? '/drawn' : '/not-drawn') : 'no model',
+        cage: cageLampsIn(S).join(','), inGarage: !!inGarage,
+        boot: typeof BOOT !== 'undefined' ? (BOOT.state || '') : '' };
+    } catch (e) { return { err: String(e && e.message) }; } };
+    const tick = () => {
+      try {
+        const gs = typeof garageScene === 'function' ? garageScene() : null;
+        for (const [nm, S] of [['shed', gs], ['world', scene !== gs ? scene : null]]) {
+          if (!S || !S.traverseVisible) continue;
+          const c = cnt(S); if (last.get(nm) === c) continue;
+          last.set(nm, c); if (LL.length < 400) LL.push([Math.round(performance.now()), nm, c, det(S)]);
+        }
+      } catch (e) {}
+      setTimeout(tick, 100);
+    };
+    setTimeout(tick, 100);
+    // (5b) the state at a link: called by the tape from inside linkProgram, i.e. inside the render that keys the program
+    window.FLYDIY_LIGHTSTATE = () => { try {
+      const gs = garageScene(), g = LSI.by.get(gs), L = [];
+      if (model && model.grp) model.grp.traverse(o => { if (o.isPointLight || o.isSpotLight) L.push((o.isPointLight ? 'p' : 's') + (o.visible ? '' : '!vis') + (drawnIn(o, gs) ? '' : '!drawn') + ((o.layers.mask & 1) ? '' : '!L0') + ':' + (o.name || '')); });
+      return { shed: cnt(gs), si: g ? (g.parent === gs ? 'in' : g.parent ? 'elsewhere' : 'out') + '/' + (g.visible ? 'shown' : 'hidden') + '/' + g.children.filter(c => c.isLight).map(c => c.visible ? 1 : 0).join('') : 'none',
+        craftLights: L.join(' '), grp: model && model.grp ? (model.grp.visible ? 'shown' : 'hidden') + (craftLightsDrawnIn(gs) ? '/drawn' : '/not-drawn') : 'no model',
+        cage: cageLampsIn(gs).join(','), cageVis: edSit ? !!edSit.visible : null, craft: craft && craft.parent ? (craft.parent === gs ? 'shed' : craft.parent === scene ? 'world' : (craft.parent.name || craft.parent.type)) : 'none' };
+    } catch (e) { return { err: String(e && e.message) }; } };
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -25691,11 +25751,12 @@
             }
           } finally { renderer.setRenderTarget(prev); if (fogless) litScene.fog = fog; }
         });
+        lateBgTask('compile', performance.now() - t0);   // (SLICED LATE LINKS step 1: no-op outside ?latelinks=bg's run)
         if (i < reps.length) { setTimeout(tick, PACE_N && linkingNow() >= PACE_N ? 25 : 0); return; }
         // the link: compileAsync's own poll - over EVERY program of the material (G992: compileAsync reads only its
         // currentProgram, the last one keyed; a material met as two object kinds, or lit and fogless, has one program
         // per key, and the ones still linking made the settings screen's first frame wait 1.1 s in getProgramInfoLog)
-        const poll = () => {
+        const poll = () => { const tp = performance.now();
           // Many materials share a program. Query each pending program once
           // per tick, including currentProgram's duplicate in programs. Keep
           // this cache local to the tick: a false result must be polled again.
@@ -25708,6 +25769,7 @@
           for (const m of mats) { const pr = renderer.properties.get(m); let ok = ready(pr.currentProgram);
             if (ok && pr.programs) for (const p of pr.programs.values()) if (!ready(p)) { ok = false; break; }
             if (ok) mats.delete(m); }
+          lateBgTask('poll', performance.now() - tp);
           if (!mats.size) res(sc); else setTimeout(poll, 10);
         };
         poll();
@@ -25824,6 +25886,8 @@
     const scratchFree = () => { for (const m of scratch.values()) { try { if (m.depthTexture) m.depthTexture.dispose(); m.dispose(); } catch (e) {} } scratch.clear(); };
     const GMAX = wopt && wopt.groupMax ? Math.max(1, Math.min(64, wopt.groupMax | 0)) : 64;
     let i = 0, drawn = 0, G = Math.min(8, GMAX);
+    // (SLICED LATE LINKS 4, wopt.ready): a stand-in whose program is still linking is not drawn - it goes back to the end
+    const RG = !!(wopt && wopt.ready) && typeof renderer.compile === 'function', RG0 = performance.now(); let rgWait = false;
     return new Promise(res => {
       const tick = () => D(() => {   // (each slice inside the dress)
         const t0 = performance.now();
@@ -25840,11 +25904,30 @@
           // until the slice's 30 ms are spent (a first draw is ~16 ms on the box it was cut for)
           while (i < reps.length && performance.now() - t0 < Math.min(30, gfSliceMs())) {
             const n = Math.min(G, reps.length - i), narrowed = new Map(), t1 = performance.now();
-            for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { grp.add(one(o, m, narrowed)); } catch (e) {} }
+            const added = [];
+            for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { const st = one(o, m, narrowed); grp.add(st); added.push([st, reps[i + k]]); } catch (e) {} }
             i += n;
+            if (RG) {
+              let cErr = false;
+              try { renderer.compile(grp, cam, sc); } catch (e) { cErr = true; if (LAB.bg) { LAB.bg.warmCompileErr = (LAB.bg.warmCompileErr || 0) + 1; LAB.bg.warmCompileMsg = String(e && e.message).slice(0, 120); } }
+              const late = performance.now() - RG0 > 30000;
+              for (const [st, r] of added) {
+                const mats = Array.isArray(st.material) ? st.material : [st.material];
+                // (step 5: no program, a not-ready one, or a group whose compile threw = not drawn now)
+                const unready = cErr || mats.some(mt => { const pr = mt && renderer.properties.get(mt).currentProgram; return !pr || (typeof pr.isReady === 'function' && !pr.isReady()); });
+                if (unready) {
+                  grp.remove(st);
+                  if (late) { if (LAB.bg) LAB.bg.warmDropped = (LAB.bg.warmDropped || 0) + 1; }
+                  else { reps.push(r); if (LAB.bg) LAB.bg.warmDeferred = (LAB.bg.warmDeferred || 0) + 1; }
+                }
+              }
+              if (!grp.children.length) { rgWait = true; break; }   // (none ready: the next slice a frame later)
+            }
+            const born0 = RG && renderer.info.programs ? renderer.info.programs.length : -1;
             try { renderer.render(sc, cam); drawn += grp.children.length; }
             catch (e) { console.warn('warm draw:', e && e.message); }
-            finally { for (const [g, r] of narrowed) { g.drawRange.start = r[0]; g.drawRange.count = r[1]; } grp.clear(); }
+            finally { for (const [g, r] of narrowed) { g.drawRange.start = r[0]; g.drawRange.count = r[1]; } grp.clear();
+              if (born0 >= 0 && LAB.bg && renderer.info.programs.length > born0) LAB.bg.warmBorn = (LAB.bg.warmBorn || 0) + renderer.info.programs.length - born0; }
             const dt = performance.now() - t1;
             G = Math.max(1, Math.min(GMAX, Math.round(G * (dt > 1 ? 20 / dt : 2))));
           }
@@ -25856,7 +25939,8 @@
           renderer.setRenderTarget(prevRT);
         }
         if (typeof BOOT !== 'undefined' && BOOT.phase && label) BOOT.phase('frames', label, reps.length ? i / reps.length : 1);
-        if (i < reps.length) { setTimeout(tick, 0); return; }
+        lateBgTask('warm', performance.now() - t0);   // (SLICED LATE LINKS step 1)
+        if (i < reps.length) { const w = rgWait ? 16 : 0; rgWait = false; setTimeout(tick, w); return; }
         scratchFree();
         if (window.FLYDIY_LOG_COMPILE) console.log('warm draw: ' + drawn + ' stand-ins of ' + reps.length + (shadowW ? ' (shadow pass, ' + shadowLs.length + ' lights)' : ''));
         res(drawn);
@@ -26560,5 +26644,23 @@
     require: ['sky', 'env', 'room', 'props', 'propTex', 'skin', 'crew', 'crewTex', 'crewBuild'],
     // the program count rides on every step's log entry: what each step compiled
     probe: () => ({ programs: renderer.info && renderer.info.programs ? renderer.info.programs.length : -1 }) };
+  // SLICED LATE LINKS 2b (A0, 24 Dec; ?revealdrain=1, off by default): THE SCREEN LIFTS ON AN EMPTY LINK QUEUE. A last step polls
+  // three's isReady (COMPLETION_STATUS_KHR: non-blocking) over every program still linking until none is, or 8 s - the garage's
+  // first frames then never wait in the driver on a link still in flight (?latelinks=bg's 2.7 s at +0.8 s, cold 3080)
+  if (LABQ('revealdrain=1')) {
+    const D = LAB.drain = { pending0: -1, pending: -1, ms: 0, polls: 0, timedOut: false };
+    bootStep('drain', 'the last shaders', 1, () => new Promise(res => {
+      const t0 = performance.now();
+      const poll = () => {
+        let n = 0; const L = (renderer.info && renderer.info.programs) || [];
+        for (const p of L) { try { if (p && typeof p.isReady === 'function' && !p.isReady()) n++; } catch (e) {} }
+        D.polls++; if (D.pending0 < 0) D.pending0 = n; D.pending = n; D.ms = Math.round(performance.now() - t0);
+        if (!n) { res(); return; }
+        if (D.ms > 8000) { D.timedOut = true; res(); return; }
+        setTimeout(poll, 16);
+      };
+      poll();
+    }));
+  }
   BOOT.run(bootSteps, bootOpts);
 })();
