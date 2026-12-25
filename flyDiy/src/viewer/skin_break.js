@@ -811,6 +811,18 @@
   // an intact aeroplane is not touched. The GPU's riding packs the three covering places' texels (skin_gpu.js layout) and
   // poses them in the same pass (RIDE_VS ride(), rideMirror line for line). OPT.wallRide false: the old riding (the A/B)
   const WALL_AREA = 1e-12;    // m^2 (|edge x edge|): a live covering triangle with less has no plane - the place rides as before
+  // WALLGUARD (Deform 25 Dec): a SLIVER frame. Near a degenerate triangle the cross product loses ~1/sine of its digits and
+  // the edge frame turns on a position's rounding over the triangle's height: float32 (the GPU) and float64 (the CPU) part
+  // by mm (wallride-u1: 1.97 mm, the row allows 0.1). The place leaves its covering for its old riding over a RAMP of the
+  // frame's sine (|u x v| / |u||v|) and of its height over the first edge (|u x v| / |u|): weight 1 above both tops, 0
+  // under either foot, linear between - so the two paths, the same test on both sides, part by no more than the ramp's
+  // slope times a rounding at a threshold. The same weight in wallPrep (at rest: a wall place only on a full-weight frame),
+  // wallAt (the CPU), rideMirror and RIDE_VS (skin_gpu.js WALL_SIN_GL / WALL_H_GL - the same numbers as text)
+  const WALL_SIN = [0.05, 0.10], WALL_H = [1e-3, 2e-3];   // sine, m
+  const wallW = (nl, ul, vl) => { if (!(nl > WALL_AREA) || !(ul > 0) || !(vl > 0)) return 0;
+    const a = Math.min(1, Math.max(0, (nl / (ul * vl) - WALL_SIN[0]) / (WALL_SIN[1] - WALL_SIN[0]))), b = Math.min(1, Math.max(0, (nl / ul - WALL_H[0]) / (WALL_H[1] - WALL_H[0])));
+    return a * b; };
+  const wallGuard = { frames: 0, part: 0, out: 0 };   // (per wallAt call: a place on a ramp, a place off its covering by the guard)
   // the rest side, once a binding: R.wtri the three covering PLACES (welded firsts) a wall place rides (-1: none), R.wre its
   // rest offset off its foot in the covering triangle's rest frame (along the first edge, the normal, normal x edge)
   function wallPrep(R) {
@@ -823,7 +835,7 @@
       const a = u[0] * 3, b = u[1] * 3, c = u[2] * 3;
       const ux = B[b] - B[a], uy = B[b + 1] - B[a + 1], uz = B[b + 2] - B[a + 2], wx = B[c] - B[a], wy = B[c + 1] - B[a + 1], wz = B[c + 2] - B[a + 2];
       let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
-      if (!(nl > WALL_AREA) || !(ul > 0)) continue;
+      if (!(wallW(nl, ul, Math.hypot(wx, wy, wz)) >= 1)) continue;   // (WALLGUARD: a sliver at rest never binds)
       nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
       const b0 = ob[v * 3], b1 = ob[v * 3 + 1], b2 = ob[v * 3 + 2];
       const dx = P[v * 3] - (b0 * B[a] + b1 * B[b] + b2 * B[c]), dy = P[v * 3 + 1] - (b0 * B[a + 1] + b1 * B[b + 1] + b2 * B[c + 1]), dz = P[v * 3 + 2] - (b0 * B[a + 2] + b1 * B[b + 2] + b2 * B[c + 2]);
@@ -834,7 +846,7 @@
     return tri;
   }
   // a wall place's drawn position on its covering triangle (world, as onNodes'), or null: it rides as before
-  const _wo = [0, 0, 0], _wp = new Float64Array(9);
+  const _wo = [0, 0, 0, 1], _wp = new Float64Array(9);
   function wallAt(R, v, NF, rest, live, down) {
     const tri = R.wtri, o = v * 3; if (!tri || tri[o] < 0) return null;
     const C = R.wcov[R.won[v * 2]]; if (!C.active || !C.w2) return null;
@@ -843,12 +855,15 @@
       _wp[q * 3] = p[0] + h * down[0]; _wp[q * 3 + 1] = p[1] + h * down[1]; _wp[q * 3 + 2] = p[2] + h * down[2]; }
     const ux = _wp[3] - _wp[0], uy = _wp[4] - _wp[1], uz = _wp[5] - _wp[2], wx = _wp[6] - _wp[0], wy = _wp[7] - _wp[1], wz = _wp[8] - _wp[2];
     let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const nl = Math.hypot(nx, ny, nz), ul = Math.hypot(ux, uy, uz);
-    if (!(nl > WALL_AREA) || !(ul > 0)) return null;
+    const sw = wallW(nl, ul, Math.hypot(wx, wy, wz)); wallGuard.frames++;
+    if (!(sw > 0)) { wallGuard.out++; return null; }
+    if (sw < 1) wallGuard.part++;
     nx /= nl; ny /= nl; nz /= nl; const e1x = ux / ul, e1y = uy / ul, e1z = uz / ul, e2x = ny * e1z - nz * e1y, e2y = nz * e1x - nx * e1z, e2z = nx * e1y - ny * e1x;
     const ob = R.wob, b0 = ob[o], b1 = ob[o + 1], b2 = 1 - b0 - b1, E = R.wre, ea = E[o], en = E[o + 1], ec = E[o + 2];   // (b2 as the GPU makes it)
     _wo[0] = b0 * _wp[0] + b1 * _wp[3] + b2 * _wp[6] + ea * e1x + en * nx + ec * e2x;
     _wo[1] = b0 * _wp[1] + b1 * _wp[4] + b2 * _wp[7] + ea * e1y + en * ny + ec * e2y;
     _wo[2] = b0 * _wp[2] + b1 * _wp[5] + b2 * _wp[8] + ea * e1z + en * nz + ec * e2z;
+    _wo[3] = sw;                                         // (WALLGUARD: its weight - the caller mixes it with the old riding)
     return _wo;
   }
   const wallOf = R => (OPT.wallRide && R.won && R.wcov ? (R.wtri || wallPrep(R)) : null);
@@ -883,7 +898,9 @@
         let sg = sag && sag[v];
         if (ride[v]) {
           let q = onNodes(R, v, NF, rest, live, base[o3], base[o3 + 1], base[o3 + 2]);
-          if (WR) { const a = wallAt(R, v, NF, rest, live, down); if (a) { q = a; sg = 0; } }   // (DMGWALL-RIDE: its drape is its covering's)
+          if (WR) { const h = sg || 0, ox0 = q[0] + h * down[0], oy0 = q[1] + h * down[1], oz0 = q[2] + h * down[2];   // (the old riding, its drape with it)
+            const a = wallAt(R, v, NF, rest, live, down);   // (DMGWALL-RIDE: its drape is its covering's; WALLGUARD: mixed over the ramp)
+            if (a) { const w = a[3]; q = [ox0 + w * (a[0] - ox0), oy0 + w * (a[1] - oy0), oz0 + w * (a[2] - oz0)]; sg = 0; } }
           pos[o3] = q[0] - ox; pos[o3 + 1] = q[1] - oy; pos[o3 + 2] = q[2] - oz;
         }
         if (sg) { pos[o3] += sag[v] * down[0]; pos[o3 + 1] += sag[v] * down[1]; pos[o3 + 2] += sag[v] * down[2]; }
@@ -911,7 +928,9 @@
           if (QV) { QV[v * 4] = _q[0]; QV[v * 4 + 1] = _q[1]; QV[v * 4 + 2] = _q[2]; QV[v * 4 + 3] = _q[3]; }
         }
         // (DMGWALL-RIDE: a wall place on its covering triangle - after its normal, which keeps its own turn; its drape is the covering's)
-        if (WR) { const a = wallAt(R, v, NF, rest, live, down); if (a) { wx = a[0]; wy = a[1]; wz = a[2]; sg = 0; } }
+        if (WR) { const h = sg || 0, ox0 = wx + h * down[0], oy0 = wy + h * down[1], oz0 = wz + h * down[2];
+          const a = wallAt(R, v, NF, rest, live, down);
+          if (a) { const w = a[3]; wx = ox0 + w * (a[0] - ox0); wy = oy0 + w * (a[1] - oy0); wz = oz0 + w * (a[2] - oz0); sg = 0; } }
       } else {                                           // the cage's own pose, into the world
         const a = pos[o3] + px, b = pos[o3 + 1] + py, c = pos[o3 + 2] + pz;
         wx = cg[0] + B[0] * a + B[1] * b + B[2] * c; wy = cg[1] + B[3] * a + B[4] * b + B[5] * c; wz = cg[2] + B[6] * a + B[7] * b + B[8] * c;
@@ -1058,6 +1077,12 @@
     return [F(F(x + F(q[3] * tx)) + F(F(q[1] * tz) - F(q[2] * ty))), F(F(y + F(q[3] * ty)) + F(F(q[2] * tx) - F(q[0] * tz))), F(F(z + F(q[3] * tz)) + F(F(q[0] * ty) - F(q[1] * tx)))];
   }
   const _rq = [0, 0, 0, 0], _rqc = [0, 0, 0, 0];
+  function wallWF(nl, ul, vl, F) {                      // (WALLGUARD in the shader's arithmetic: RIDE_VS wallW)
+    if (!(nl > WALL_AREA) || !(ul > 0) || !(vl > 0)) return 0;
+    const sn = F(nl / F(ul * vl)), h = F(nl / ul);
+    const a = Math.min(1, Math.max(0, F(F(sn - WALL_SIN[0]) / F(WALL_SIN[1] - WALL_SIN[0])))), b = Math.min(1, Math.max(0, F(F(h - WALL_H[0]) / F(WALL_H[1] - WALL_H[0]))));
+    return F(a * b);
+  }
   function rideMirror(TX, ND, p, n0x, n0y, n0z, U, P, N, o3, F) {
     F = F || ID;
     const D = U.down, q = _rq;
@@ -1068,11 +1093,13 @@
       const a = ridePl(TX, ND, Math.round(C[t]) - 1, D, F, _rqc), b = ridePl(TX, ND, Math.round(C[t + 1]) - 1, D, F, _rqc), c = ridePl(TX, ND, Math.round(C[t + 2]) - 1, D, F, _rqc);
       const u = [F(b[0] - a[0]), F(b[1] - a[1]), F(b[2] - a[2])], v = [F(c[0] - a[0]), F(c[1] - a[1]), F(c[2] - a[2])];
       const cr = (x, y) => [F(F(x[1] * y[2]) - F(x[2] * y[1])), F(F(x[2] * y[0]) - F(x[0] * y[2])), F(F(x[0] * y[1]) - F(x[1] * y[0]))];
-      const n = cr(u, v), nl = F(Math.hypot(n[0], n[1], n[2])), ul = F(Math.hypot(u[0], u[1], u[2]));
-      if (nl > WALL_AREA && ul > 0) {
+      const n = cr(u, v), nl = F(Math.hypot(n[0], n[1], n[2])), ul = F(Math.hypot(u[0], u[1], u[2])), vl = F(Math.hypot(v[0], v[1], v[2]));
+      const sw = wallWF(nl, ul, vl, F);                  // (WALLGUARD: RIDE_VS's wallW, line for line)
+      if (sw > 0) {
         const nn = [F(n[0] / nl), F(n[1] / nl), F(n[2] / nl)], e1 = [F(u[0] / ul), F(u[1] / ul), F(u[2] / ul)], e2 = cr(nn, e1);
         const b0 = C[t + 3], b1 = Dd[t], b2 = F(F(1 - b0) - b1), ea = Dd[t + 1], en = Dd[t + 2], ec = Dd[t + 3];
-        w = [0, 1, 2].map(k => F(F(F(F(b0 * a[k]) + F(b1 * b[k])) + F(b2 * c[k])) + F(F(F(ea * e1[k]) + F(en * nn[k])) + F(ec * e2[k]))));
+        const pw = [0, 1, 2].map(k => F(F(F(F(b0 * a[k]) + F(b1 * b[k])) + F(b2 * c[k])) + F(F(F(ea * e1[k]) + F(en * nn[k])) + F(ec * e2[k]))));
+        w = [0, 1, 2].map(k => F(w[k] + F(sw * F(pw[k] - w[k]))));   // (GLSL mix(x, y, a) = x + (y - x) a)
       }
     }
     if (U.world) { P[o3] = w[0]; P[o3 + 1] = w[1]; P[o3 + 2] = w[2]; return; }
@@ -1746,7 +1773,7 @@
     return out;
   }
   const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
-                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, wallPrep, wallAt, wallOf, packWall, WALL_AREA, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
+                GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, wallPrep, wallAt, wallOf, packWall, WALL_AREA, WALL_SIN, WALL_H, wallW, wallWF, wallGuard, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_BREAK = API;
 })();

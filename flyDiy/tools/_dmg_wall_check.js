@@ -129,7 +129,9 @@ const one = J => new Promise(res => {
   // frame, every 3rd wall place - within DMGSKINGPU's own bound, 0.1 mm
   function mirrorRow(k, cs, s) {
     if (s.mirrorN == null) { console.log('  ok    ' + k + ' ' + cs + ': (no GPU mirror in this skin_break.js)'); return; }
-    yes(s.mirrorN > 0 && s.mirrorMax <= MIRROR_TOL, k + ' ' + cs + ': the GPU\'s mirror draws the wall on its covering where the CPU does: worst ' + (1000 * (s.mirrorMax || 0)).toFixed(4) + ' mm over ' + s.mirrorN + ' place-frames (' + (s.mirrorGhosts | 0) + ' covering places as ghosts) <= ' + 1000 * MIRROR_TOL + ' mm');
+    // (WALLGUARD, Deform 25 Dec: the 0.1 mm stays; the cure is the sliver guard - its count printed beside the row)
+    const gd = s.guard ? '; WALLGUARD: ' + s.guard.out + ' place-frames off their covering, ' + s.guard.part + ' on the ramp, of ' + s.guard.frames : '';
+    yes(s.mirrorN > 0 && s.mirrorMax <= MIRROR_TOL, k + ' ' + cs + ': the GPU\'s mirror draws the wall on its covering where the CPU does: worst ' + (1000 * (s.mirrorMax || 0)).toFixed(4) + ' mm over ' + s.mirrorN + ' place-frames (' + (s.mirrorGhosts | 0) + ' covering places as ghosts) <= ' + 1000 * MIRROR_TOL + ' mm' + gd);
   }
   console.log('\n' + checks + ' checks, ' + fails + ' failed, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
   console.log('GATE DMGWALL: ' + (fails ? 'FAIL' : 'PASS'));
