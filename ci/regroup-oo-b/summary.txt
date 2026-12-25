@@ -1,4 +1,4 @@
-RUNNING regroup-oo-b: batch 2 of 4 since 2026-12-25T11:45:29Z
+RUNNING regroup-oo-b: batch 3 of 4 since 2026-12-25T14:54:30Z
 JOIN PASS
 PILLAR PASS
 JOINPARITY PASS
