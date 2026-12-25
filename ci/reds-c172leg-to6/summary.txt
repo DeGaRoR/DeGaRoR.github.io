@@ -1,0 +1,1 @@
+RUNNING reds-c172leg-to6: started 2026-12-25T18:28:18Z on WORKER-7 (own container, no helper); ref 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3; partial pushes every ~20 min (to6_rc.txt so far)
