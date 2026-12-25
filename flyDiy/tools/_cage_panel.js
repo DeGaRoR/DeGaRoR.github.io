@@ -1478,7 +1478,7 @@ function pushPullAt(parent, x, y, z, key, on) {
 // group so it turns with the position it marks. `r` is the nose's radius
 // from the axis, `zTop` the knob's top face.
 function knobBead(g, r, zTop) {
-  const CL = window.CAGE_LIGHT, K = KIT();
+  const CL = window.CAGE_LIGHT || window.CAGE_LIGHT_MATS, K = KIT();   // (LENSMATS-1: the light layer may not have run yet)
   const bead = K.Bag();
   K.revolve(bead, [0, r, zTop], [0, 0, -1], [[0.0014, 0], [0.0014, 0.0006], [0.0008, 0.0012], [0, 0.0014]], 10, false);
   bead.mesh(g, CL && CL.lensMat ? CL.lensMat('instr', 0, 0xffc47a) : matFor('needle'));
@@ -1561,7 +1561,7 @@ const litCaps = {};
 function litCapMat(key, on) {
   const id = key + (on ? ':on' : ':off');
   if (litCaps[id]) return litCaps[id];
-  const L = window.CAGE_LIGHT;
+  const L = window.CAGE_LIGHT || window.CAGE_LIGHT_MATS;   // (LENSMATS-1)
   let m = L && L.cupMat ? L.cupMat(on ? 0.6 : 0, 0xf2ead6, true, key) : null;
   if (!m) { m = matFor('rocker'); return m; }
   return (litCaps[id] = m);
@@ -1727,7 +1727,7 @@ const GEAR_LAMP_COL = { gearG: 0x38ff5c, gearR: 0xff2a18, gearB: 0x3a86ff };
 const gearLampMats = {};
 function gearLampMat(key) {
   if (gearLampMats[key]) return gearLampMats[key];
-  const Lg = window.CAGE_LIGHT;
+  const Lg = window.CAGE_LIGHT || window.CAGE_LIGHT_MATS;   // (LENSMATS-1)
   const m = Lg && Lg.cupMat ? Lg.cupMat(0, GEAR_LAMP_COL[key], true, key, 3) : matFor('amber');
   return (gearLampMats[key] = m);
 }
@@ -2436,7 +2436,7 @@ function build(parent, A, P, pilotX) {
       if (!d.coaming) {
         postsAt(post, postLens, cx, cy, zB, r);
         post.mesh(dg, matFor('hub'));                    // G442.2: a black hood, not a plated horn
-        const CL = window.CAGE_LIGHT;
+        const CL = window.CAGE_LIGHT || window.CAGE_LIGHT_MATS;   // (LENSMATS-1)
         postLens.mesh(dg, CL && CL.lensMat ? CL.lensMat('instr', faceDim(P), 0xffc47a) : matFor('needle'));
       }
       bez.mesh(dg, matFor(lookBezel())); hub.mesh(dg, matFor('hub')); sym.mesh(dg, matFor('symbol'));   // G371
