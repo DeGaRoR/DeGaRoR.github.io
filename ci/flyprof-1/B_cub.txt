@@ -1,0 +1,112 @@
+phases met: DEPART > TAXI > STOP | left the ground (by phase) after 7392 frames
+window: 1800 frames, sim t 128.2 -> 158.2 s, phase ROLL -> CLIMB | process CPU 216523 ms = 120.29 ms a frame | wall 178542 ms
+sampled 179349 ms = 99.64 ms a frame
+-- by FILE (self)
+   106405.0  59.114 ms/fr  three.min.js
+    16315.0   9.064 ms/fr  _fake_gl.js
+     6199.2   3.444 ms/fr  app.js
+     5220.1   2.900 ms/fr  ((garbage collector))
+     5115.7   2.842 ms/fr  cover_ring.js
+     5037.5   2.799 ms/fr  20_world.js
+     4133.7   2.297 ms/fr  30_solver.js
+     3472.4   1.929 ms/fr  shadow_near.js
+     3289.7   1.828 ms/fr  27_premises.js
+     3033.5   1.685 ms/fr  50_model_codec.js
+     2694.8   1.497 ms/fr  render_world.js
+     1920.7   1.067 ms/fr  atmo.js
+     1875.6   1.042 ms/fr  water.js
+     1311.3   0.728 ms/fr  00_registry.js
+     1158.8   0.644 ms/fr  flight_recorder.js
+     1032.2   0.573 ms/fr  node:inspector
+     1026.1   0.570 ms/fr  props.js
+     1021.4   0.567 ms/fr  d0776442
+      903.2   0.502 ms/fr  19_terrain_codec.js
+      870.0   0.483 ms/fr  animals.js
+      769.7   0.428 ms/fr  render_premises.js
+      751.0   0.417 ms/fr  28c_biomes.js
+      486.0   0.270 ms/fr  _page_dom.js
+      405.9   0.226 ms/fr  28_island.js
+      398.5   0.221 ms/fr  21_world_hydro.js
+-- by self
+    16461.9   9.146 ms/fr  Zh three.min.js:4222
+     9915.9   5.509 ms/fr  updateMatrixWorld three.min.js:3
+     8947.1   4.971 ms/fr  get _fake_gl.js:206
+     7594.3   4.219 ms/fr  Jd.renderBufferDirect three.min.js:4222
+     5426.8   3.015 ms/fr  x three.min.js:4198
+     5224.5   2.903 ms/fr  og three.min.js:4222
+     5220.1   2.900 ms/fr  (garbage collector) :0
+     4916.6   2.731 ms/fr  traverseVisible three.min.js:3
+     4320.4   2.400 ms/fr  onBeforeRender three.min.js:3
+     3002.2   1.668 ms/fr  applySkinDeform 50_model_codec.js:197
+     2519.5   1.400 ms/fr  o three.min.js:3825
+     2518.9   1.399 ms/fr  toArray three.min.js:3
+     2313.6   1.285 ms/fr  poseModel app.js:5509
+     2283.2   1.268 ms/fr  terrainH 20_world.js:631
+     2123.5   1.180 ms/fr  a three.min.js:4074
+     2078.4   1.155 ms/fr  Gr three.min.js:4120
+     1884.8   1.047 ms/fr  multiplyMatrices three.min.js:3
+     1874.1   1.041 ms/fr  ef three.min.js:4222
+     1869.8   1.039 ms/fr  Sy three.min.js:4120
+     1868.8   1.038 ms/fr  a three.min.js:7
+     1830.7   1.017 ms/fr  setValue three.min.js:4120
+     1631.8   0.907 ms/fr  byteCount _fake_gl.js:116
+     1616.1   0.898 ms/fr  r three.min.js:4222
+     1540.9   0.856 ms/fr  d three.min.js:3825
+     1517.9   0.843 ms/fr  sort app.js:243
+     1432.4   0.796 ms/fr  yl three.min.js:4222
+     1412.9   0.785 ms/fr  w _fake_gl.js:204
+     1395.4   0.775 ms/fr  P.update shadow_near.js:330
+     1387.5   0.771 ms/fr  aeroPass 30_solver.js:3635
+     1323.4   0.735 ms/fr  wearDelta 27_premises.js:3964
+     1296.8   0.720 ms/fr  upload three.min.js:4120
+     1293.6   0.719 ms/fr  Hu three.min.js:7
+     1233.6   0.685 ms/fr  st three.min.js:4198
+     1213.0   0.674 ms/fr  k _fake_gl.js:133
+     1086.1   0.603 ms/fr  intersectsFrustum three.min.js:3
+     1066.3   0.592 ms/fr  update cover_ring.js:2372
+     1032.2   0.573 ms/fr  post node:inspector:118
+     1024.7   0.569 ms/fr  updateBody cover_ring.js:2221
+     1019.3   0.566 ms/fr  wasm-function[0] d0776442:1
+      994.9   0.553 ms/fr  bedKeep cover_ring.js:142
+-- by total
+   179348.9  99.638 ms/fr  (root) :0
+   172982.0  96.101 ms/fr  tick _page_node.js:517
+   171972.8  95.540 ms/fr  loop app.js:24663
+   109103.1  60.613 ms/fr  renderer.render flight_recorder.js:857
+   109005.0  60.558 ms/fr  Jd.render three.min.js:4222
+    94379.6  52.433 ms/fr  render aa_resolve.js:554
+    61582.5  34.213 ms/fr  jd three.min.js:4222
+    61013.6  33.896 ms/fr  yl three.min.js:4222
+    59508.0  33.060 ms/fr  ef three.min.js:4222
+    59019.6  32.789 ms/fr  renderer.renderBufferDirect shader_warm.js:173
+    58555.2  32.531 ms/fr  renderer.renderBufferDirect flight_recorder.js:913
+    57533.3  31.963 ms/fr  Jd.renderBufferDirect three.min.js:4222
+    37112.9  20.618 ms/fr  og three.min.js:4222
+    26325.2  14.625 ms/fr  Zh three.min.js:4222
+    21854.9  12.142 ms/fr  worldUpdate render_world.js:9770
+    20758.2  11.532 ms/fr  mirrorRender water.js:1517
+    16643.5   9.246 ms/fr  upload three.min.js:4120
+    16235.4   9.020 ms/fr  sm2.render flight_recorder.js:941
+    16116.9   8.954 ms/fr  sm.render flight_recorder.js:876
+    16069.2   8.927 ms/fr  SM.render shadow_near.js:350
+    15990.1   8.883 ms/fr  WS.render three.min.js:4198
+    15028.6   8.349 ms/fr  mirrorSecond water.js:1804
+    14752.9   8.196 ms/fr  x three.min.js:4198
+    11507.8   6.393 ms/fr  setValue three.min.js:4120
+    11470.1   6.372 ms/fr  updateMatrixWorld three.min.js:3
+    10959.9   6.089 ms/fr  matOnceHold app.js:18054
+    10666.4   5.926 ms/fr  get _fake_gl.js:206
+    10384.3   5.769 ms/fr  step 30_solver.js:5324
+    10264.0   5.702 ms/fr  update cover_ring.js:2372
+     9716.0   5.398 ms/fr  substep 30_solver.js:4945
+     9180.9   5.100 ms/fr  updateBody cover_ring.js:2221
+     7484.3   4.158 ms/fr  a three.min.js:4074
+     7469.3   4.150 ms/fr  st three.min.js:4198
+     7263.9   4.035 ms/fr  Iy three.min.js:4120
+     7145.6   3.970 ms/fr  poseModel app.js:5509
+     6389.6   3.550 ms/fr  terrainH 20_world.js:631
+     6264.0   3.480 ms/fr  o three.min.js:3825
+     6160.4   3.422 ms/fr  traverseVisible three.min.js:3
+     5390.8   2.995 ms/fr  aeroPass 30_solver.js:3635
+     5220.1   2.900 ms/fr  (garbage collector) :0
+profile: /tmp/claude-0/s/644629377003/scratchpad/bis/cube/flyprof-1-1798153333/out/B_cub.cpuprofile

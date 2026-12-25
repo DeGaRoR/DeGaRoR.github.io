@@ -1,1 +1,26 @@
-flyprof-1 RUNNING since 2026-12-24T23:02:13Z UTC (B_cessna, D_cessna, B_cub, D_cub; each alone in a fresh worktree)
+flyprof-1: each run ALONE in a fresh worktree at its sha, node tools/build.js (uncommitted), then flyDiy/tools/_flycpu.js and _cpuprof_top.js copied from 71b5e2d0a7; from flyDiy/:
+  node --max-old-space-size=4096 tools/_flycpu.js --build <builds/cessna172r_2026-11-08.json | -> --query gfx=gamer --tag <ARM>_<k> --out <out>   (<out> a scratchpad dir here instead of ../ci/flyprof-1; files land in ci/flyprof-1/ all the same)
+heads:
+  B_cessna head 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+  D_cessna head 3000143ba57b92ab8e8e74c7a2af31e49051d727
+  B_cub head 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+  D_cub head 3000143ba57b92ab8e8e74c7a2af31e49051d727
+exits:
+  B_cessna exit 0 (inferred: its loop was paused for skincensus-2; the run printed its 'sampled' line)
+  D_cessna exit 0
+  B_cub exit 0
+  D_cub exit 0
+order run: B_cessna, (skincensus-2 / -3 and flyload2-gates on A0's word), D_cessna, B_cub, D_cub; no .cpuprofile over 50 MB (largest 7.1M), none gzipped
+
+-- B_cessna:
+window: 1800 frames, sim t 123.3 -> 153.3 s, phase ROLL -> LIFTOFF | process CPU 178204 ms = 99.00 ms a frame | wall 151761 ms
+sampled 152579 ms = 84.77 ms a frame
+-- D_cessna:
+window: 1800 frames, sim t 155.0 -> 185.0 s, phase TAXI -> ROLL | process CPU 268451 ms = 149.14 ms a frame | wall 225935 ms
+sampled 227444 ms = 126.36 ms a frame
+-- B_cub:
+window: 1800 frames, sim t 128.2 -> 158.2 s, phase ROLL -> CLIMB | process CPU 216523 ms = 120.29 ms a frame | wall 178542 ms
+sampled 179349 ms = 99.64 ms a frame
+-- D_cub:
+window: 1800 frames, sim t 155.0 -> 185.0 s, phase TAXI -> ROLL | process CPU 225319 ms = 125.18 ms a frame | wall 188131 ms
+sampled 189004 ms = 105.00 ms a frame
