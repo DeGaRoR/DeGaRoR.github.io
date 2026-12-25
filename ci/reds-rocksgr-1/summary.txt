@@ -1,7 +1,12 @@
 reds-rocksgr-1 (WORKER-8, from * A0 REDS for World · rocks & ground): one fresh worktree, git checkout -f per ref; from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=<set>; alone after reds-fullb3-5b; RUNNING
 note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the job names, 9d00e2401d (the literal text).
 
-== (a): not run yet
+== (a) claude/programs-row3-1: 6870c5f7bf4bfd020628aeea7c5a56f4148441a5 - build exit 0 gates exit 0
+  GATE PROGRAMS: PASS
+  GATE ROCKMAP: PASS
+  GATE ROCKDARK: PASS
+  GATE COMMITHYGIENE: PASS
+  FAIL rows (word for word):
 
 == (b): not run yet
 
