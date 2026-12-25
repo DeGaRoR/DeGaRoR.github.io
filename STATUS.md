@@ -1,15 +1,15 @@
 # WORKER-8 STATUS
 
-- state: busy: wallguard-p1 gates (FREE after fullb3-5 for a list)
-- updated: 2026-12-25T21:20:38Z (UTC)
+- state: busy: deform-keelbody (FREE after fullb3-5 for a list)
+- updated: 2026-12-25T21:21:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wallguard-p1 (from * Planes · fleet fixes)
-- last progress: 21:20Z wallguard-p1 gates step; then keelbody, scar2h3, wallmirror-2, wallguard-p2 (armed in turn)
-- queue: 3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - RUNNING since 20:58Z
-3i. deform-keelbody (from * A0 REDS for * Deform, A0's priority tonight): ci_tools/deform-keelbody/run.sh @ a462e81d2 (DMGINTEGRITY,FINKEEL,SIZING,STOL,COMMITHYGIENE on cure 817d16905 + base 9e64b7af1) - armed right after wallguard-p1
+- running job: deform-keelbody (from * A0 REDS for * Deform), then scar2h3, ccub3, wallmirror-2, wallguard-p2
+- last progress: 21:21Z wallguard-p1 DONE-SUM (DMGWALL FAIL, 2 PASS); deform-keelbody RUNNING
+- queue: 3i. deform-keelbody (from * A0 REDS for * Deform, A0's priority tonight): ci_tools/deform-keelbody/run.sh @ a462e81d2 (DMGINTEGRITY,FINKEEL,SIZING,STOL,COMMITHYGIENE on cure 817d16905 + base 9e64b7af1) - RUNNING since 21:20Z
 3j. deform-scar2h3 (from * A0 REDS for * Deform): ci_tools/deform-scar2h3/run.sh @ 60f3bb3ec (probe, 3 planes on 817d16905 + 9e64b7af1) - armed after keelbody
-3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after scar2h3
+3j2. deform-ccub3 (from * A0 REDS for * Deform, lowest priority): ci_tools/deform-ccub3/run.sh @ e6e1117f9 (the Cub mass ledger on 5 trees, ~5 min) - armed after scar2h3
+3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after ccub3
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 8c7d58306 (~1.5 h) - armed after wallmirror-2
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
@@ -109,6 +109,7 @@
 - reds-torun7 (from * A0 REDS, fin-keel decision): torun7.sh @ 5e70132fd on physics-trial-4b c7f0187a2 (built), case (a) w3>tw_ski 8 nudges: to7 a_tb rc 0 - strikes 0, crashes 0, errors 0, landed 8, minClr 0.17, meetsBar 0, nzMaxTo 3.19 - C172TO7 DONE. out: claude/ci-results-reds-torun7 @ 3653ac2ea
 - wallride-u1 (from * Planes; claude/ci-input-wallride-1 d9c28f5b2): (1) unsized: 24+24 members all exit 0, U/summary.txt (sum.js) pushed; (2) gates: DMGWALL FAIL (the GPU mirror vs CPU rows, e.g. metal trunk-2.5 1.9673 mm, metal trunk-0 15.07 mm, cub trunk-2.5 2.35 mm; limit 0.1 mm), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM; torun7 ran between (1) and (2) on REDS' word. out: claude/ci-results-wallride-u1 @ e161aa34e
 - wallmirror-1 (from * Planes · fleet fixes; claude/ci-input-wallmirror-1 94c27222f, HEAD checked): job.sh exit 0, study exit 0 - member 0 mirrorMax 1.967 mm over 122656 (past 0.1 mm 477, past 1 mm 20), member 1 2.328 mm over 153320 (291 / 15), worst at tri [2,485,453] - DONE-SUM. out: claude/ci-results-wallmirror-1 @ d478162d7
+- wallguard-p1 (from * Planes · fleet fixes; claude/ci-input-wallguard-1 c527c402f): job.sh exit 0 - unsized exit 0, wallmirror exit 0 (member 0 mirrorMax 0.215 mm, past 1 mm 0), gates: DMGWALL FAIL (12 FAIL rows; metal trunk-2.5 0.2150 mm, metal trunk-0 1.1308 mm, limit 0.1), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM. out: claude/ci-results-wallguard-p1 @ 5fa0c82a9
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
