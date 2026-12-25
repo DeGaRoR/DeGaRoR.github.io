@@ -1,2 +1,74 @@
 SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
   ok   HOME > w3              686 s | dep: turned 259.5 deg (U-turn), roll 323.9 m in, lift-off 262.8 m | final 1445.8 m / 131.2 m, clear 15.6 m (ground) | td sink 1.17 m/s, 24.5 m/s, run 197 m, off -0.6 m | fuel 207.8 L
+  FAIL w3 > tw_ski            229 s | dep: turned 391.7 deg (U-turn), roll 109 m in, lift-off 370.7 m | final -, clear - | td - | fuel 206.8 L | FAULTS crash (the damage ended the flight: an impact of 9 g); prop-strike (the propeller struck (ground, t 911)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF
+== hb_leg {"label":"hb_leg","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the tour","card":{"v":5,"of":"97b075e4","n":99,"kg":{"fittings":3.84,"tail":2.96,"wing":0,"fuselage":0,"total":6.81}},"hasGenSizeMapSet":true,"defMass":1076.166,"defSizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"HB-HF\",\"tail\",1.03,\"elevUpD\"]],\"short\":12}","defKeel":"{\"S\":0.07669,\"dy\":0.1413,\"dx\":0.3265,\"c\":0.4009}","hostMass":1072.392,"hostSizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"VX-TPB\",\"fittings\",1.03,\"flownRud\"],[\"HB-HF\",\"tail\",1.03,\"elevUpD\"]],\"short\":12}","hostKeel":"{\"S\":0.07669,\"dy\":0.1413,\"dx\":0.3265,\"c\":0.4009}","wallS":2339}
+== ROLL START {"tH":289.717,"x":-938.055,"z":-324.368,"takeoffDir":[0.7546997348683575,0.6560703546035525],"dirX":-1,"dirWhy":"\"calm 0.0 m/s, taxi 1530 m\"","from":"HOME"}
+== ROLL START {"tH":883.217,"x":-654.343,"z":-2439.007,"takeoffDir":[-0.9659793123979747,0.25861934966111083],"dirX":-1,"dirWhy":"\"wind 0.0, uphill 2.6%, climb-out 7.1%\"","from":"w3"}
+== LEG HOME > w3: ok true, t 686.167, faults []
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.8,"propAt":null}  landing {"run":197,"sink":1.17,"V":24.5,"offCentre":-0.6,"pastAim":27,"k":1,"three":false,"onStrip":true,"tdIn":92,"stopLeft":254}
+   phases ["TAXI","STOP","HOLD","LINEUP","STOP","HOLD","LINEUP","STOP","HOLD","ROLL","LIFTOFF","CLIMB","ENROUTE","DOWNWIND","BASE","FINAL","FLARE","ROLLOUT","STOPPED"]
+== LEG w3 > tw_ski: ok false, t 228.867, faults [{"k":"crash","note":"the damage ended the flight: an impact of 9 g","t":228.9},{"k":"prop-strike","note":"the propeller struck (ground, t 911)","t":228.9}]
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":true,"gPeak":9.2,"propAt":{"what":"ground","t":911}}  landing null
+   phases ["TAXI","STOP","HOLD","ROLL","LIFTOFF"]
+   the take-off off w3, LIFTOFF -6 s .. +12 s at 0.5 s: tH phase agl y V vs pitch alpha nz roll wheels ctl
+   901.517 ROLL 1.141 26.584 22.943 0.905 3.17 0.087 1.016 -0.48 3 {"thr":1,"de":0.02,"da":0,"dr":-0.097,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   902.017 ROLL 1.141 26.959 23.459 0.721 2.665 0.087 0.971 -0.476 3 {"thr":1,"de":0.02,"da":0,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   902.517 ROLL 1.153 27.416 23.927 0.852 2.884 0.086 0.93 -0.415 3 {"thr":1,"de":0.02,"da":0,"dr":-0.082,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   903.017 ROLL 1.151 27.831 24.414 0.83 2.774 0.085 0.978 -0.116 3 {"thr":1,"de":0.02,"da":0,"dr":-0.077,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   903.517 ROLL 1.152 28.2 24.921 0.707 1.959 0.077 0.978 -0.121 3 {"thr":1,"de":0.02,"da":0,"dr":-0.076,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   904.017 ROLL 1.153 28.606 25.401 0.815 1.972 0.074 0.976 0.204 3 {"thr":1,"de":0.02,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   904.517 ROLL 1.164 28.947 25.933 0.499 1.848 0.084 0.887 0.17 3 {"thr":1,"de":0.02,"da":0,"dr":-0.064,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.017 ROLL 1.17 29.252 26.448 0.621 1.923 0.081 0.987 0.058 3 {"thr":1,"de":0.137,"da":0,"dr":-0.06,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.517 ROLL 1.19 29.569 26.945 0.542 2.992 0.103 0.927 -0.088 2 {"thr":1,"de":0.215,"da":0,"dr":-0.07,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.017 ROLL 1.166 29.828 27.42 0.441 5.202 0.145 0.947 0.14 2 {"thr":1,"de":0.219,"da":0,"dr":-0.084,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.517 ROLL 1.195 30.144 27.821 0.515 7.053 0.174 0.917 -0.532 2 {"thr":1,"de":0.242,"da":0,"dr":-0.093,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.017 ROLL 1.214 30.417 28.171 0.628 8.255 0.191 0.997 -0.942 1 {"thr":1,"de":0.29,"da":0.013,"dr":-0.102,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.517 LIFTOFF 1.318 30.823 28.448 0.987 6.413 0.148 1.019 -0.496 0 {"thr":1,"de":0.106,"da":0.031,"dr":-0.088,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.017 LIFTOFF 1.271 31.044 28.968 -0.096 2.913 0.125 0.783 -0.066 0 {"thr":1,"de":0.13,"da":0.028,"dr":-0.104,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.517 LIFTOFF 1.196 31.226 29.424 0.574 2.308 0.092 0.915 0.312 1 {"thr":1,"de":0.164,"da":0.022,"dr":-0.084,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.017 LIFTOFF 1.191 31.51 29.887 0.475 2.57 0.1 0.86 -0.236 2 {"thr":1,"de":0.193,"da":0.052,"dr":-0.095,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.517 LIFTOFF 1.341 31.819 30.327 0.424 3.937 0.125 0.876 0.023 0 {"thr":1,"de":0.157,"da":0.034,"dr":-0.1,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.017 LIFTOFF 1.51 31.989 30.758 0.323 4.927 0.146 0.97 0.53 0 {"thr":1,"de":0.189,"da":0.02,"dr":-0.098,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.517 LIFTOFF 1.717 32.198 31.129 0.566 5.906 0.155 1.035 0.776 0 {"thr":1,"de":0.195,"da":0.016,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.017 LIFTOFF 0.94 32.843 29.894 7.743 13.329 0.037 5.068 0.234 3 {"thr":1,"de":0.076,"da":0.034,"dr":-0.032,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.517 LIFTOFF 4.833 39.281 27.884 13.641 35.168 0.171 1.511 -0.071 0 {"thr":1,"de":-0.3,"da":0.011,"dr":-0.103,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.017 LIFTOFF 10.596 45.55 26.327 10.63 17.408 -0.041 0.164 -0.688 0 {"thr":1,"de":0.056,"da":0.027,"dr":-0.129,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.517 LIFTOFF 15.217 49.973 25.462 7.248 13.704 0.022 0.314 -0.686 0 {"thr":1,"de":-0.085,"da":0.024,"dr":-0.116,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.017 LIFTOFF 18.465 52.846 25.144 4.32 8.729 0.051 0.392 -0.726 0 {"thr":1,"de":-0.066,"da":0.025,"dr":-0.117,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.517 LIFTOFF 20.322 54.339 25.335 1.665 3.155 0.061 0.439 -0.766 0 {"thr":1,"de":-0.049,"da":0.026,"dr":-0.116,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.017 LIFTOFF 20.799 54.521 26.022 -0.923 -2.412 0.065 0.467 -0.736 0 {"thr":1,"de":-0.036,"da":0.026,"dr":-0.113,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.517 LIFTOFF 20.098 53.436 27.154 -3.384 -7.18 0.071 0.514 -0.659 0 {"thr":1,"de":-0.016,"da":0.023,"dr":-0.11,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   915.017 LIFTOFF 18.069 51.181 28.611 -5.437 -7.195 0.136 0.667 -0.55 0 {"thr":1,"de":0.14,"da":0.02,"dr":-0.106,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   the last 15 s at 0.5 s: tH phase agl V vs pitch alpha nz roll wheels ctl
+   900.017 ROLL 1.153 21.405 0.925 1.44 0.054 1.112 -0.456 3 {"thr":1,"de":0.02,"da":0,"dr":-0.081,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   900.517 ROLL 1.154 21.944 0.686 2.376 0.082 0.958 -0.131 3 {"thr":1,"de":0.02,"da":0,"dr":-0.092,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   901.017 ROLL 1.149 22.456 0.773 2.645 0.083 0.996 -0.311 3 {"thr":1,"de":0.02,"da":0,"dr":-0.1,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   901.517 ROLL 1.141 22.943 0.905 3.17 0.087 1.016 -0.48 3 {"thr":1,"de":0.02,"da":0,"dr":-0.097,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   902.017 ROLL 1.141 23.459 0.721 2.665 0.087 0.971 -0.476 3 {"thr":1,"de":0.02,"da":0,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   902.517 ROLL 1.153 23.927 0.852 2.884 0.086 0.93 -0.415 3 {"thr":1,"de":0.02,"da":0,"dr":-0.082,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   903.017 ROLL 1.151 24.414 0.83 2.774 0.085 0.978 -0.116 3 {"thr":1,"de":0.02,"da":0,"dr":-0.077,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   903.517 ROLL 1.152 24.921 0.707 1.959 0.077 0.978 -0.121 3 {"thr":1,"de":0.02,"da":0,"dr":-0.076,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   904.017 ROLL 1.153 25.401 0.815 1.972 0.074 0.976 0.204 3 {"thr":1,"de":0.02,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   904.517 ROLL 1.164 25.933 0.499 1.848 0.084 0.887 0.17 3 {"thr":1,"de":0.02,"da":0,"dr":-0.064,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.017 ROLL 1.17 26.448 0.621 1.923 0.081 0.987 0.058 3 {"thr":1,"de":0.137,"da":0,"dr":-0.06,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   905.517 ROLL 1.19 26.945 0.542 2.992 0.103 0.927 -0.088 2 {"thr":1,"de":0.215,"da":0,"dr":-0.07,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.017 ROLL 1.166 27.42 0.441 5.202 0.145 0.947 0.14 2 {"thr":1,"de":0.219,"da":0,"dr":-0.084,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   906.517 ROLL 1.195 27.821 0.515 7.053 0.174 0.917 -0.532 2 {"thr":1,"de":0.242,"da":0,"dr":-0.093,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.017 ROLL 1.214 28.171 0.628 8.255 0.191 0.997 -0.942 1 {"thr":1,"de":0.29,"da":0.013,"dr":-0.102,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   907.517 LIFTOFF 1.318 28.448 0.987 6.413 0.148 1.019 -0.496 0 {"thr":1,"de":0.106,"da":0.031,"dr":-0.088,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.017 LIFTOFF 1.271 28.968 -0.096 2.913 0.125 0.783 -0.066 0 {"thr":1,"de":0.13,"da":0.028,"dr":-0.104,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   908.517 LIFTOFF 1.196 29.424 0.574 2.308 0.092 0.915 0.312 1 {"thr":1,"de":0.164,"da":0.022,"dr":-0.084,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.017 LIFTOFF 1.191 29.887 0.475 2.57 0.1 0.86 -0.236 2 {"thr":1,"de":0.193,"da":0.052,"dr":-0.095,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   909.517 LIFTOFF 1.341 30.327 0.424 3.937 0.125 0.876 0.023 0 {"thr":1,"de":0.157,"da":0.034,"dr":-0.1,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.017 LIFTOFF 1.51 30.758 0.323 4.927 0.146 0.97 0.53 0 {"thr":1,"de":0.189,"da":0.02,"dr":-0.098,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   910.517 LIFTOFF 1.717 31.129 0.566 5.906 0.155 1.035 0.776 0 {"thr":1,"de":0.195,"da":0.016,"dr":-0.094,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.017 LIFTOFF 0.94 29.894 7.743 13.329 0.037 5.068 0.234 3 {"thr":1,"de":0.076,"da":0.034,"dr":-0.032,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   911.517 LIFTOFF 4.833 27.884 13.641 35.168 0.171 1.511 -0.071 0 {"thr":1,"de":-0.3,"da":0.011,"dr":-0.103,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.017 LIFTOFF 10.596 26.327 10.63 17.408 -0.041 0.164 -0.688 0 {"thr":1,"de":0.056,"da":0.027,"dr":-0.129,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   912.517 LIFTOFF 15.217 25.462 7.248 13.704 0.022 0.314 -0.686 0 {"thr":1,"de":-0.085,"da":0.024,"dr":-0.116,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.017 LIFTOFF 18.465 25.144 4.32 8.729 0.051 0.392 -0.726 0 {"thr":1,"de":-0.066,"da":0.025,"dr":-0.117,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   913.517 LIFTOFF 20.322 25.335 1.665 3.155 0.061 0.439 -0.766 0 {"thr":1,"de":-0.049,"da":0.026,"dr":-0.116,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.017 LIFTOFF 20.799 26.022 -0.923 -2.412 0.065 0.467 -0.736 0 {"thr":1,"de":-0.036,"da":0.026,"dr":-0.113,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   914.517 LIFTOFF 20.098 27.154 -3.384 -7.18 0.071 0.514 -0.659 0 {"thr":1,"de":-0.016,"da":0.023,"dr":-0.11,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+   915.017 LIFTOFF 18.069 28.611 -5.437 -7.195 0.136 0.667 -0.55 0 {"thr":1,"de":0.14,"da":0.02,"dr":-0.106,"brake":0,"flap":0.25,"brakeD":0,"twLock":1}
+LEG hb_leg DONE
