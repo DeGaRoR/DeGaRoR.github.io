@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T10:58:26Z (UTC)
+- updated: 2026-12-25T10:58:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: engown-aft-6 (* Livery; FIX side)
-- last progress: 2026-12-25T10:58:26Z deform-bis (* Deform) queued after regroup-oo-b; regroup-oo-b gets step 4 GARAGEIDS
+- running: engown-aft-6-base (* Livery (A0's ruling, 25 Dec ~10:3xZ; replaces engown-aft-5b, which was never started); ref e44528645)
+- last progress: 2026-12-25T10:58:44Z engown-aft-6-base: ready, gates next
 
 ## Queue (in order)
-RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z; batch 18 of 18) -> engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS) -> deform-bis (* Deform, A0's order: the DMGWALL bisect, 7 points, ci_tools/deform-bis/run.sh @3377c180f; out claude/ci-results-deform-bis) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: engown-aft-6 (* Livery, A0's ruling; ab7583d64, 10 gates (CARDS SKIPPED-BROWSER), caches off; then each non-PASS gate alone on the base a0-brutus-3 e44528645; out claude/ci-results-engown-aft-6) -> regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS) -> deform-bis (* Deform, A0's order: the DMGWALL bisect, 7 points, ci_tools/deform-bis/run.sh @3377c180f; out claude/ci-results-deform-bis) -> dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
