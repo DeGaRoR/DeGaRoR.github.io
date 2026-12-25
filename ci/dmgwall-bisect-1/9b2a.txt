@@ -1,0 +1,77 @@
+dmgwall-keel-1: metal Cessna trunk-2.5, keel vs FLYDIY_NOKEEL=1, both unsized, one tree
+== steps
+build exit 0
+sizing stripped (had one: false)
+probe NOKEEL=0 keel null sizing unsized beams 495 nodes 117
+probe NOKEEL=1 keel null sizing unsized beams 495 nodes 117
+chunk 48 start 12:26:01
+9b2a 0-3 exit 0
+9b2a 8-11 exit 0
+9b2a 4-7 exit 0
+9b2a 16-19 exit 0
+9b2a 12-15 exit 0
+9b2a 20-23 exit 0
+9b2a 32-35 exit 0
+9b2a 24-27 exit 0
+9b2a 28-31 exit 0
+9b2a 44-47 exit 0
+9b2a 40-43 exit 0
+9b2a 36-39 exit 0
+chunk 48 end 12:34:44
+
+== 9b2a (48 members)
+  #0   broken   35  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #1   broken   83  1mm   1.482 %  1cm   0.450 %  5cm   0.011 %  worst 0.0613 m  by joint 0.806%, doorPanel 0.616%, reveal 0.025%, drawnPane 0.013%
+  #2   broken   36  1mm   0.123 %  1cm   0.003 %  5cm   0.000 %  worst 0.0477 m  by joint 0.112%, windshield 0.010%, paneEdge 0.001%
+  #3   broken  110  1mm   0.320 %  1cm   0.000 %  5cm   0.000 %  worst 0.0085 m  by joint 0.320%
+  #4   broken  131  1mm   2.877 %  1cm   0.221 %  5cm   0.010 %  worst 0.0741 m  by joint 1.925%, doorPanel 0.380%, reveal 0.202%, toele 0.202%
+  #5   broken   36  1mm   0.163 %  1cm   0.011 %  5cm   0.000 %  worst 0.0476 m  by joint 0.139%, windshield 0.018%, paneEdge 0.004%, doorPanel 0.002%
+  #6   broken   55  1mm   2.985 %  1cm   1.175 %  5cm   0.190 %  worst 0.0789 m  by doorPanel 2.050%, joint 0.874%, windshield 0.029%, paneEdge 0.012%
+  #7   broken   83  1mm   0.046 %  1cm   0.006 %  5cm   0.000 %  worst 0.0329 m  by joint 0.022%, windshield 0.010%, doorPanel 0.004%, drawnPane 0.004%
+  #8   broken   64  1mm   1.644 %  1cm   1.156 %  5cm   0.022 %  worst 0.0651 m  by doorPanel 1.418%, joint 0.207%, windshield 0.007%, fireProof 0.004%
+  #9   broken   42  1mm   0.035 %  1cm   0.000 %  5cm   0.000 %  worst 0.0074 m  by joint 0.033%, drawnPane 0.001%, reveal 0.001%, toele 0.001%
+  #10  broken   50  1mm   0.082 %  1cm   0.004 %  5cm   0.000 %  worst 0.0477 m  by joint 0.056%, windshield 0.009%, drawnPane 0.004%, reveal 0.004%
+  #11  broken   37  1mm   0.047 %  1cm   0.001 %  5cm   0.000 %  worst 0.0475 m  by joint 0.045%, windshield 0.002%, paneEdge 0.000%
+  #12  broken  112  1mm   0.175 %  1cm   0.036 %  5cm   0.000 %  worst 0.0477 m  by joint 0.103%, doorPanel 0.057%, windshield 0.011%, paneEdge 0.001%
+  #13  broken   59  1mm   8.260 %  1cm   3.812 %  5cm   0.099 %  worst 0.0667 m  by doorPanel 5.573%, joint 2.425%, fireProof 0.086%, reveal 0.067%
+  #14  broken   93  1mm   0.135 %  1cm   0.091 %  5cm   0.000 %  worst 0.0446 m  by doorPanel 0.100%, joint 0.032%, windshield 0.003%, paneEdge 0.000%
+  #15  broken  100  1mm   0.114 %  1cm   0.000 %  5cm   0.000 %  worst 0.009 m  by joint 0.113%, paneEdge 0.000%
+  #16  broken   42  1mm   0.007 %  1cm   0.000 %  5cm   0.000 %  worst 0.0016 m  by joint 0.007%
+  #17  broken   90  1mm   0.107 %  1cm   0.000 %  5cm   0.000 %  worst 0.0094 m  by joint 0.105%, drawnPane 0.001%, reveal 0.001%
+  #18  broken   67  1mm   0.496 %  1cm   0.135 %  5cm   0.000 %  worst 0.0417 m  by joint 0.245%, doorPanel 0.241%, windshield 0.008%, paneEdge 0.000%
+  #19  broken  136  1mm   1.040 %  1cm   0.355 %  5cm   0.015 %  worst 0.0642 m  by doorPanel 0.646%, joint 0.360%, windshield 0.016%, fireProof 0.010%
+  #20  broken   39  1mm   0.067 %  1cm   0.004 %  5cm   0.000 %  worst 0.039 m  by joint 0.060%, windshield 0.007%
+  #21  broken   45  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #22  broken   57  1mm   0.543 %  1cm   0.019 %  5cm   0.000 %  worst 0.0477 m  by joint 0.464%, windshield 0.027%, doorPanel 0.023%, drawnPane 0.007%
+  #23  broken   60  1mm   0.096 %  1cm   0.008 %  5cm   0.000 %  worst 0.0475 m  by joint 0.073%, windshield 0.017%, paneEdge 0.002%, reveal 0.002%
+  #24  broken   63  1mm   1.188 %  1cm   0.410 %  5cm   0.029 %  worst 0.0714 m  by doorPanel 0.579%, joint 0.550%, reveal 0.028%, drawnPane 0.008%
+  #25  broken  111  1mm   3.084 %  1cm   0.937 %  5cm   0.232 %  worst 0.0756 m  by joint 1.574%, doorPanel 1.196%, reveal 0.086%, drawnPane 0.068%
+  #26  broken   52  1mm   0.087 %  1cm   0.002 %  5cm   0.000 %  worst 0.0638 m  by joint 0.080%, windshield 0.007%
+  #27  broken   80  1mm   1.352 %  1cm   0.583 %  5cm   0.014 %  worst 0.059 m  by doorPanel 1.005%, joint 0.315%, windshield 0.014%, drawnPane 0.004%
+  #28  broken   37  1mm   0.001 %  1cm   0.000 %  5cm   0.000 %  worst 0.0088 m  by joint 0.001%, windshield 0.000%
+  #29  broken   52  1mm   0.206 %  1cm   0.000 %  5cm   0.000 %  worst 0.0067 m  by joint 0.198%, paneEdge 0.008%
+  #30  broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #31  broken   35  1mm   0.136 %  1cm   0.002 %  5cm   0.000 %  worst 0.0382 m  by joint 0.129%, windshield 0.006%, paneEdge 0.001%, drawnPane 0.000%
+  #32  broken   38  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  #33  broken  104  1mm   0.017 %  1cm   0.000 %  5cm   0.000 %  worst 0.0069 m  by joint 0.017%
+  #34  broken   38  1mm   0.110 %  1cm   0.006 %  5cm   0.000 %  worst 0.0473 m  by joint 0.092%, windshield 0.016%, paneEdge 0.002%
+  #35  broken   39  1mm   0.107 %  1cm   0.010 %  5cm   0.000 %  worst 0.0474 m  by joint 0.082%, windshield 0.019%, paneEdge 0.003%, reveal 0.001%
+  #36  broken   32  1mm   0.070 %  1cm   0.009 %  5cm   0.000 %  worst 0.0383 m  by joint 0.055%, windshield 0.015%
+  #37  broken   44  1mm   0.057 %  1cm   0.005 %  5cm   0.000 %  worst 0.0453 m  by joint 0.049%, windshield 0.008%
+  #38  broken   35  1mm   0.110 %  1cm   0.007 %  5cm   0.000 %  worst 0.0478 m  by joint 0.098%, windshield 0.011%, paneEdge 0.001%, drawnPane 0.000%
+  #39  broken   35  1mm   0.057 %  1cm   0.000 %  5cm   0.000 %  worst 0.0289 m  by joint 0.056%, windshield 0.001%, paneEdge 0.000%
+  #40  broken   80  1mm   0.747 %  1cm   0.122 %  5cm   0.006 %  worst 0.0973 m  by joint 0.547%, doorPanel 0.148%, windshield 0.023%, reveal 0.010%
+  #41  broken   32  1mm   0.083 %  1cm   0.001 %  5cm   0.000 %  worst 0.0258 m  by joint 0.079%, windshield 0.004%, paneEdge 0.000%
+  #42  broken   35  1mm   0.097 %  1cm   0.005 %  5cm   0.000 %  worst 0.0413 m  by joint 0.089%, windshield 0.008%
+  #43  broken   35  1mm   0.104 %  1cm   0.002 %  5cm   0.000 %  worst 0.0371 m  by joint 0.096%, windshield 0.005%, drawnPane 0.001%, reveal 0.001%
+  #44  broken   89  1mm   1.135 %  1cm   0.449 %  5cm   0.106 %  worst 0.092 m  by doorPanel 0.598%, joint 0.478%, windshield 0.029%, reveal 0.011%
+  #45  broken  122  1mm   1.163 %  1cm   0.500 %  5cm   0.044 %  worst 0.0775 m  by doorPanel 0.607%, joint 0.476%, windshield 0.022%, fireProof 0.018%
+  #46  broken  118  1mm   2.224 %  1cm   0.278 %  5cm   0.003 %  worst 0.082 m  by joint 1.420%, doorPanel 0.378%, reveal 0.147%, toele 0.133%
+  #47  broken   38  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  by 
+  DOOR-PAD-OUT group (past 1 cm over 0.1 %): 14/48   doorPanel leak >= 0.1 %: 14/48
+  mm     median 0.110 %  p10 0.001 %  p90 1.818 %  members over the gate limit 5/48
+  cm     median 0.006 %  p10 0.000 %  p90 0.525 %  members over the gate limit 14/48
+  cm5    median 0.000 %  p10 0.000 %  p90 0.033 %  members over the gate limit 11/48
+  broken median 52  p10 35  p90 111.30000000000001
+
+DONE-SUM members 9b2a 48

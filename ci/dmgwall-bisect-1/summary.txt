@@ -1,4 +1,4 @@
-POINT 3/9 4d01 done 12:25:45Z
+POINT 4/9 9b2a done 12:34:45Z
 dmgwall-bisect-1: metal Cessna trunk-2.5, 48 members per point (the gate's ensemble seeds 0-47)
 == points
 live 00457e2f31 sized=0 start 11:58:15
@@ -10,11 +10,15 @@ c992 end 12:16:50
 4d01 4d0145d131 sized=0 start 12:16:51
 4d01 HEAD 4d0145d131edd0d0c5a30c831283d94ec007f433
 4d01 end 12:25:44
+9b2a 9b2a3586f1 sized=0 start 12:25:47
+9b2a HEAD 9b2a3586f1bda2ab04b34aee4ef11cfb0aa30bd5
+9b2a end 12:34:45
 
 point        n   DOOR-PAD-OUT  share   upper95  doorPanel  | median 1cm  5cm    1mm    | first 24: 1cm  5cm   out | broken | Fisher vs live
 live        48     9/48       18.8%   30.4%    10      |   0.005%  0.000%  0.102% |   0.007%  0.000%  4/24 |     52 | -
 c992        48     9/48       18.8%   30.4%    10      |   0.005%  0.000%  0.102% |   0.007%  0.000%  4/24 |     52 | p 1.0000
 4d01        48     9/48       18.8%   30.4%    10      |   0.005%  0.000%  0.102% |   0.007%  0.000%  4/24 |     52 | p 1.0000
+9b2a        48    14/48       29.2%   41.8%    14      |   0.006%  0.000%  0.110% |   0.007%  0.000%  7/24 |     52 | p 0.3390
 
 (DOOR-PAD-OUT = members whose wall is out past 1 cm in more than 0.1 % of their place-frames; upper95 = the exact one-sided 95 % bound on that share; the gate today: median past 1 cm <= 0.1 %, past 5 cm <= 0.01 %)
-DONE-BISECT-SUM points 3
+DONE-BISECT-SUM points 4
