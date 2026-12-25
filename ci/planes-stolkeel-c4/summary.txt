@@ -1,10 +1,24 @@
-RUNNING planes-stolkeel-c4 (21:08:01Z): step 3 done; step 4 next
+WITH THE FIN KEEL
+planes-stolkeel-c4 on c50cf8d9c998ff73101b0943d3d9785d5838dff9 (claude/deform-sizing-6; origin's head c50cf8d9c998ff73101b0943d3d9785d5838dff9), WORKER-10 21:15:20Z; built here, never committed; NEW fixture = stol_baseline.json.gz in this folder
+
+== steps
 build exit 0
 step 1 STOL before: run_gates exit 1 ; GATE STOL: FAIL
 step 2 capture exit 0
 step 2: the old fixture restored (identical)
 step 3 recipe exit 0
+step 4 STOL after: run_gates exit 0 ; GATE STOL: PASS
+step 4 FINKEEL,COMMITHYGIENE: run_gates exit 0
 
+== step 1, STOL before: GATE line and every FAIL line
+GATE STOL: FAIL
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m)
+
+== step 3, the re-pin (old vs new per replaced record, the cub's lap, REPLACED)
 step 1 FAIL rows read: 5
 builds.cub: def ebd6cf7a3036bb4e -> 740dbfc6730aa622 | fly e1acfadba1a65a95 -> a9ada680b82b90c3 | draw f2c003f9d86628a7 -> 2f9a85e47a09c4d3 | check 6e1a2a4da24292ad -> 7d15525b01cc7560
    checkWords old: warn Vref 67.28 km/h, Vs0 51.75, TO 158 m
@@ -40,3 +54,12 @@ cards.fourEngine: def ef66f94888d3256b -> 92381ddd3dbf914f | fly 2502d98db85e7ed
 cub lap old: {"hash":"65d6f7dc1442c35b","phases":10,"t":362.8833333333333,"liftRun":105.48686568505582,"ldgRun":93,"outcome":"completed"}
 cub lap new: {"hash":"b47a1afa16e20e52","phases":10,"t":363.0833333333333,"liftRun":105.33915375454325,"ldgRun":93,"outcome":"completed"} (re-taken)
 REPLACED: builds.cub builds.jodel builds.metal builds.floats cards.c172 cards.caravan cards.rv cards.roadster cards.pusherPod cards.motorglider cards.etrainer cards.ttail cards.vtail cards.mw5 cards.archaeopteryx cards.ls4 cards.da62 cards.twinBush cards.skymaster cards.p38 cards.pushPull cards.trimotor cards.fourEngine
+
+== step 4, STOL after (NEW in place)
+GATE STOL: PASS
+
+== step 4, FINKEEL and COMMITHYGIENE (verdicts verbatim)
+GATE FINKEEL: PASS
+GATE COMMITHYGIENE: PASS
+
+DONE planes-stolkeel-c4

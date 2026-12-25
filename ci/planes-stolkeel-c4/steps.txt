@@ -3,3 +3,5 @@ step 1 STOL before: run_gates exit 1 ; GATE STOL: FAIL
 step 2 capture exit 0
 step 2: the old fixture restored (identical)
 step 3 recipe exit 0
+step 4 STOL after: run_gates exit 0 ; GATE STOL: PASS
+step 4 FINKEEL,COMMITHYGIENE: run_gates exit 0

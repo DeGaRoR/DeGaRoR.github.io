@@ -1,0 +1,32 @@
+=== FINKEEL ===
+ok   builds/cub_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.15174 m2, 0.1589 m under the post top, c 0.5043)
+  ok   builds/cub_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/cub_2026-09-20_corrected.json: K3 no new node (97 / 97), one strip more (29 / 28)
+  ok   builds/cub_2026-09-20_corrected.json: K4 the mutant (the old rule) is caught: 0 keel strips; truss 0.9829 vs Sv - S 0.8311
+  ok   builds/candidates/jodel_geo.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1623 m under the post top, c 0.4697)
+  ok   builds/candidates/jodel_geo.json: K1 flown where drawn
+  ok   builds/candidates/jodel_geo.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/cessna172r_2026-11-08.json: K1 the join says the drawn keel tab (S 0.07669 m2, 0.1413 m under the post top, c 0.4009)
+  ok   builds/cessna172r_2026-11-08.json: K1 flown where drawn
+  ok   builds/cessna172r_2026-11-08.json: K3 no new node (117 / 117), one strip more (34 / 33)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 the join says the drawn keel tab (S 0.12261 m2, 0.1622 m under the post top, c 0.4697)
+  ok   builds/jodel_2026-09-20_corrected.json: K1 flown where drawn
+  ok   builds/jodel_2026-09-20_corrected.json: K3 no new node (115 / 115), one strip more (29 / 28)
+  ok   builds/player/pa28_cherokee_2026-12-04.json: K2 no keel drawn, none flown
+FINKEEL: 14 ok, 0 failed
+GATE FINKEEL: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (d6a7d638, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (66988f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (64af7681, v6): flown UNSIZED
+=== COMMITHYGIENE ===
+note: 654 commit(s) since origin/master (merge-base 153f9bd52)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+FINKEEL   PASS    65.2 s
+COMMITHYGIENE PASS    14.5 s
+total             79.7 s
+
+BATTERY: PASS
