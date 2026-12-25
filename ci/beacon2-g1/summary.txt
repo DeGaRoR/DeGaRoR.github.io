@@ -1,1 +1,7 @@
-RUNNING beacon2-g1 (helper 2, 04:42Z)
+RUNNING beacon2-g1 (helper 2, partial 05:11Z): step 1 done, step 2 running
+
+build start 04:42:39
+build exit 0 wall 3 s end 04:42:42
+instant_default start 04:42:42
+instant_default exit 0 wall 1487 s end 05:07:29
+instant_stSpan start 05:07:29
