@@ -1,25 +1,28 @@
-RUNNING REDS FULL PH 4b (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL PH 4b (so far: PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullph-4b (A0 REDS, the physics-trial full count, list 4b): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 28680d132 fullph/reds-fullph-4b.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = f1b796d932502ced5fb1470778828672a2f813b5 (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 03:25:25: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
 LINE 2/14 start 03:25:32: node -e 'const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a=
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
+LINE 3/14 start 03:25:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,G
+LINE 3 exit 1 | memory kills 0 | GATE lines: 14
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
-  GROUNDLIB        NOT RUN YET
-  PLANETHUMB       NOT RUN YET
-  BUILD            NOT RUN YET
-  TREE             NOT RUN YET
-  LIVERYSTICKERS   NOT RUN YET
-  PROGRAMS         NOT RUN YET
-  UPDATE           NOT RUN YET
-  MASS             NOT RUN YET
-  TREES            NOT RUN YET
-  QSPARITY         NOT RUN YET
-  GFXLOOK          NOT RUN YET
-  PRICE            NOT RUN YET
-  CITYCOOK         NOT RUN YET
-  FLOATSCLASSIC    NOT RUN YET
+  GROUNDLIB        PASS
+  PLANETHUMB       PASS
+  BUILD            PASS
+  TREE             PASS
+  LIVERYSTICKERS   PASS
+  PROGRAMS         FAIL   GATE: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  UPDATE           PASS
+  MASS             PASS
+  TREES            PASS
+  QSPARITY         PASS
+  GFXLOOK          PASS
+  PRICE            PASS
+  CITYCOOK         PASS
+  FLOATSCLASSIC    PASS
   PHONELAND        NOT RUN YET
   BRAKEDRAW        NOT RUN YET
   DMGMEMBERS       NOT RUN YET
