@@ -1,0 +1,15 @@
+START 13:58:23
+LAND old cubf   V 21.1 m/s sink 1.2 | touch {"t":0.07,"vy":-1.37} | cert stamped true (nb 495) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.275 of its cap (tension)
+LAND old cubf   V 21.1 m/s sink 1.6 | touch {"t":0.05,"vy":-1.7} | cert stamped true (nb 495) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.301 of its cap (tension)
+LAND old pa18f  V 23.1 m/s sink 1.2 | touch {"t":0.07,"vy":-1.45} | cert stamped true (nb 486) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.243 of its cap (tension)
+LAND old pa18f  V 23.1 m/s sink 1.6 | touch {"t":0.05,"vy":-1.76} | cert stamped true (nb 486) | damage ON: breaks 0, yields 0 | probe: worst member 482 at 0.276 of its cap (tension)
+LAND old twinf  V 28.4 m/s sink 1.2 | touch {"t":0.07,"vy":-1.66} | cert stamped true (nb 649) | damage ON: breaks 0, yields 0 | probe: worst member 645 at 0.208 of its cap (tension)
+LAND old twinf  V 28.4 m/s sink 1.6 | touch {"t":0.05,"vy":-1.93} | cert stamped true (nb 649) | damage ON: breaks 0, yields 0 | probe: worst member 645 at 0.236 of its cap (tension)
+LAND new cubf   V 21.1 m/s sink 1.2 | touch {"t":0.07,"vy":-1.36} | cert stamped true (nb 495) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.276 of its cap (tension)
+LAND new cubf   V 21.1 m/s sink 1.6 | touch {"t":0.05,"vy":-1.69} | cert stamped true (nb 495) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.302 of its cap (tension)
+LAND new pa18f  V 23.1 m/s sink 1.2 | touch {"t":0.07,"vy":-1.44} | cert stamped true (nb 486) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.242 of its cap (tension)
+LAND new pa18f  V 23.1 m/s sink 1.6 | touch {"t":0.05,"vy":-1.75} | cert stamped true (nb 486) | damage ON: breaks 0, yields 0 | probe: worst member 6 at 0.264 of its cap (tension)
+LAND new twinf  V 28.4 m/s sink 1.2 | touch {"t":0.07,"vy":-1.66} | cert stamped true (nb 649) | damage ON: breaks 0, yields 0 | probe: worst member 645 at 0.208 of its cap (tension)
+LAND new twinf  V 28.4 m/s sink 1.6 | touch {"t":0.05,"vy":-1.93} | cert stamped true (nb 649) | damage ON: breaks 0, yields 0 | probe: worst member 645 at 0.237 of its cap (tension)
+END 14:02:08
+DONE-W26H
