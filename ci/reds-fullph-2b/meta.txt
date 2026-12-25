@@ -18,3 +18,4 @@ the 13 lines as run:
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 line 1 start 2026-12-25T02:36:43Z
+line 1 end 2026-12-25T02:36:47Z exit 0

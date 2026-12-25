@@ -1,7 +1,8 @@
 reds-fullph-2b (WORKER-8): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built by line 1, never committed), list fullph/reds-fullph-2b.txt @ 28680d132 (claude/reds-full-jobs). One lane, nothing beside it.
+STATUS: RUNNING (lines done: 1 of 13; updated 2026-12-25T02:37Z)
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES (plane_shot.js / page_rig.js / own Chrome).
 
-line 1: RUNNING | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 1: exit 0 | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: not run yet | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces
 line 3: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWM
 line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
