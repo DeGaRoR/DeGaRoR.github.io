@@ -1,0 +1,701 @@
+{
+ "sum": {
+  "label": "t3",
+  "head": "51b0cbf4a9574768a69fbe7121626a27aa786ef8",
+  "nokeel": false,
+  "map": "as the host",
+  "sizing": "{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX",
+  "pose": {
+   "x": -654.345,
+   "z": -2439.005,
+   "hdg": 2.8679218911710107
+  },
+  "n": 8,
+  "minClr": 0.17,
+  "medianClr": 0.26,
+  "meetsBar": 0,
+  "minLowNode": 0.07,
+  "nzMaxTo": 3.19,
+  "strikes": 0,
+  "crashes": 0,
+  "errors": 0,
+  "landed": 8,
+  "offStrip": 6,
+  "offStripTour": 6,
+  "stopped": 8,
+  "latMaxMax": 3.22,
+  "minMarginCross": -0.22,
+  "brakeOneMainMax": 0.3,
+  "stopLeft": [
+   152,
+   152,
+   152,
+   152,
+   152,
+   152,
+   152,
+   152
+  ],
+  "gLandMax": 2.35
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.16,
+   "nzMaxTo": 1.76,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.2,
+   "liftD": 372.15,
+   "minClr": 0.28,
+   "minAtS": 4.3,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.87,
+   "phase": "STOPPED",
+   "marginCross": -0.04,
+   "latMaxT": 390.38,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.62,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.55,
+    "V": 23.32,
+    "Vg": 23.21,
+    "vy": 2.31,
+    "along": 14.04,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.04,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 390.22,
+    "along": 66.03,
+    "across": 3.01,
+    "Vg": 16.79
+   },
+   "offStripTour": {
+    "t": 390.22,
+    "ph": "ROLLOUT",
+    "along": 66.03,
+    "across": 3.01,
+    "Vg": 16.79
+   },
+   "gLand": 2.33,
+   "stop": {
+    "t": 390.63,
+    "along": 72.9,
+    "across": 2.96
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 104 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 1.9,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.12,
+   "liftD": 371.03,
+   "minClr": 0.27,
+   "minAtS": 4.38,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.92,
+   "phase": "STOPPED",
+   "marginCross": 0.1,
+   "latMaxT": 390.32,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.57,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.5,
+    "V": 23.32,
+    "Vg": 23.21,
+    "vy": 2.31,
+    "along": 14.1,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.9,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.35,
+   "stop": {
+    "t": 390.58,
+    "along": 72.99,
+    "across": 2.81
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 246 m left — Vr in 103 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 673 m (planned 672)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 2.14,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.15,
+   "liftD": 369.88,
+   "minClr": 0.26,
+   "minAtS": 4.17,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.86,
+   "phase": "STOPPED",
+   "marginCross": -0.06,
+   "latMaxT": 390.42,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.65,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.6,
+    "V": 23.31,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.23,
+    "across": 0.87,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.06,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 390.2,
+    "along": 65.09,
+    "across": 3,
+    "Vg": 16.91
+   },
+   "offStripTour": {
+    "t": 390.2,
+    "ph": "ROLLOUT",
+    "along": 65.09,
+    "across": 3,
+    "Vg": 16.91
+   },
+   "gLand": 2.32,
+   "stop": {
+    "t": 390.68,
+    "along": 73.08,
+    "across": 2.96
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 244 m left — Vr in 106 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 3,
+   "along": -4,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 2.21,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.02,
+   "liftD": 369.67,
+   "minClr": 0.26,
+   "minAtS": 4.33,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.93,
+   "phase": "STOPPED",
+   "marginCross": 0.06,
+   "latMaxT": 390.27,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.6,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.45,
+    "V": 23.32,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.15,
+    "across": 0.88,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 2.94,
+   "halfWid": 3,
+   "offStrip": null,
+   "offStripTour": null,
+   "gLand": 2.34,
+   "stop": {
+    "t": 390.53,
+    "along": 73.04,
+    "across": 2.84
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.5 with 247 m left — Vr in 102 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 673 m (planned 672)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 662)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 4,
+   "along": 4,
+   "across": 0,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 2.12,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.13,
+   "liftD": 369.67,
+   "minClr": 0.26,
+   "minAtS": 4.13,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.84,
+   "phase": "STOPPED",
+   "marginCross": -0.11,
+   "latMaxT": 390.45,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.63,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.63,
+    "V": 23.31,
+    "Vg": 23.2,
+    "vy": 2.31,
+    "along": 14.27,
+    "across": 0.87,
+    "hdgErrDeg": -1.52,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.11,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 390.15,
+    "along": 63.7,
+    "across": 3.01,
+    "Vg": 17.07
+   },
+   "offStripTour": {
+    "t": 390.15,
+    "ph": "ROLLOUT",
+    "along": 63.7,
+    "across": 3.01,
+    "Vg": 17.07
+   },
+   "gLand": 2.31,
+   "stop": {
+    "t": 390.72,
+    "along": 73.1,
+    "across": 3
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 243 m left — Vr in 107 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 5,
+   "along": 0,
+   "across": -0.5,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 1.95,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.17,
+   "liftD": 371.91,
+   "minClr": 0.26,
+   "minAtS": 4.28,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.74,
+   "phase": "STOPPED",
+   "marginCross": -0.2,
+   "latMaxT": 390.37,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.68,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.55,
+    "V": 23.31,
+    "Vg": 23.19,
+    "vy": 2.31,
+    "along": 14.33,
+    "across": 0.87,
+    "hdgErrDeg": -1.53,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.2,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 389.97,
+    "along": 62.04,
+    "across": 3,
+    "Vg": 17.24
+   },
+   "offStripTour": {
+    "t": 389.97,
+    "ph": "ROLLOUT",
+    "along": 62.04,
+    "across": 3,
+    "Vg": 17.24
+   },
+   "gLand": 2.28,
+   "stop": {
+    "t": 390.63,
+    "along": 73.15,
+    "across": 3.09
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 104 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 6,
+   "along": 0,
+   "across": 0.5,
+   "dhDeg": 0,
+   "bar": "FAILS",
+   "minLowNode": 0.07,
+   "nzMaxTo": 3.19,
+   "dir": {
+    "takeoffDir": [
+     -0.9627852976744072,
+     0.2702674056966602
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.13,
+   "liftD": 370.11,
+   "minClr": 0.17,
+   "minAtS": 4.08,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 4.09,
+   "phase": "STOPPED",
+   "marginCross": -0.22,
+   "latMaxT": 390.73,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.67,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 122,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 182,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.95,
+    "V": 23.29,
+    "Vg": 23.17,
+    "vy": 2.31,
+    "along": 14.78,
+    "across": 0.87,
+    "hdgErrDeg": -1.53,
+    "crabVsRwyDeg": 2.1
+   },
+   "hops": 1,
+   "latMax": 3.22,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 390.32,
+    "along": 61.63,
+    "across": 3,
+    "Vg": 17.32
+   },
+   "offStripTour": {
+    "t": 390.32,
+    "ph": "ROLLOUT",
+    "along": 61.63,
+    "across": 3,
+    "Vg": 17.32
+   },
+   "gLand": 2.25,
+   "stop": {
+    "t": 391.03,
+    "along": 73.62,
+    "across": 3.08
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 105 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 665 m (planned 664)",
+    "slope: rolling up a 13.0 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  },
+  {
+   "i": 7,
+   "along": 1,
+   "across": 0,
+   "dhDeg": 0.3,
+   "bar": "FAILS",
+   "minLowNode": 0.15,
+   "nzMaxTo": 2.05,
+   "dir": {
+    "takeoffDir": [
+     -0.9641872104010032,
+     0.26522259198479214
+    ],
+    "dirX": -1,
+    "dirWhy": null
+   },
+   "liftT": 26.18,
+   "liftD": 371.15,
+   "minClr": 0.26,
+   "minAtS": 4.25,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.78,
+   "phase": "STOPPED",
+   "marginCross": -0.16,
+   "latMaxT": 390.42,
+   "brakeOneMain": 0.3,
+   "oneMainS": 0.65,
+   "stopLeft": 152,
+   "apLanding": {
+    "run": 0,
+    "sink": -2.31,
+    "V": 22.6,
+    "offCentre": 0.9,
+    "pastAim": 121,
+    "k": 1,
+    "three": false,
+    "onStrip": true,
+    "tdIn": 181,
+    "stopLeft": 152
+   },
+   "td": {
+    "landB": "tw_ski",
+    "landBwid": 6,
+    "landBlen": 333.7,
+    "t": 387.6,
+    "V": 23.31,
+    "Vg": 23.19,
+    "vy": 2.31,
+    "along": 14.34,
+    "across": 0.87,
+    "hdgErrDeg": -1.53,
+    "crabVsRwyDeg": 2.09
+   },
+   "hops": 1,
+   "latMax": 3.16,
+   "halfWid": 3,
+   "offStrip": {
+    "t": 390.05,
+    "along": 62.62,
+    "across": 3,
+    "Vg": 17.2
+   },
+   "offStripTour": {
+    "t": 390.05,
+    "ph": "ROLLOUT",
+    "along": 62.62,
+    "across": 3,
+    "Vg": 17.2
+   },
+   "gLand": 2.29,
+   "stop": {
+    "t": 390.68,
+    "along": 73.16,
+    "across": 3.05
+   },
+   "says": [
+    "committed-takeoff: past the point of stopping at V=21.3 with 245 m left — Vr in 105 m, continuing",
+    "vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)",
+    "terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)",
+    "slope: rolling up a 13.1 % grade - power on to the top, 60 m",
+    "slope-top: at the top of the strip"
+   ]
+  }
+ ]
+}

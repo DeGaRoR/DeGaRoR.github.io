@@ -5,3 +5,13 @@ build hb rc 0
 build t3 rc 0
 to hb rc 0
 leg hb_leg rc 0
+to t3 rc 0
+TO {"label":"hb","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.08,"medianClr":-0.07,"meetsBar":0,"minLowNode":-0.13,"nzMaxTo":6.26,"strikes":8,"crashes":7,"errors":0,"landed":1,"offStrip":0,"offStripTour":0,"stopped":1,"latMaxMax":2.52,"minMarginCross":0.48,"brakeOneMainMax":0.3,"stopLeft":[null,null,152,null,null,null,null,null],"gLandMax":2.38}
+TO {"label":"t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"meetsBar":0,"minLowNode":0.07,"nzMaxTo":3.19,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"minMarginCross":-0.22,"brakeOneMainMax":0.3,"stopLeft":[152,152,152,152,152,152,152,152],"gLandMax":2.35}
+== ROLL START {"tH":289.717,"x":-938.055,"z":-324.368,"takeoffDir":[0.7546997348683575,0.6560703546035525],"dirX":-1,"dirWhy":"\"calm 0.0 m/s, taxi 1530 m\"","from":"HOME"}
+== ROLL START {"tH":883.217,"x":-654.343,"z":-2439.007,"takeoffDir":[-0.9659793123979747,0.25861934966111083],"dirX":-1,"dirWhy":"\"wind 0.0, uphill 2.6%, climb-out 7.1%\"","from":"w3"}
+== LEG HOME > w3: ok true, t 686.167, faults []
+== LEG w3 > tw_ski: ok false, t 228.867, faults [{"k":"crash","note":"the damage ended the flight: an impact of 9 g","t":228.9},{"k":"prop-strike","note":"the propeller struck (ground, t 911)","t":228.9}]
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":2.8,"propAt":null}  landing {"run":197,"sink":1.17,"V":24.5,"offCentre":-0.6,"pastAim":27,"k":1,"three":false,"onStrip":true,"tdIn":92,"stopLeft":254}
+   damage {"yields":0,"breaks":0,"dented":false,"crashed":true,"gPeak":9.2,"propAt":{"what":"ground","t":911}}  landing null
+C172TO4 DONE
