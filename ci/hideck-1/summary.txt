@@ -1,0 +1,1 @@
+QUEUED hideck-1 (* World · airfields, A0 batch 2) on WORKER-4 since 11:20Z: after ws629-1 (running), regroup-oo-a and ws635-air-3; expected start ~13:30Z. Ref checked: claude/hideck-test-1 = 8bb629c5b7, on claude/ready/cldskip-1 524d622c17; it changes clouds.js only (+18 -9).
