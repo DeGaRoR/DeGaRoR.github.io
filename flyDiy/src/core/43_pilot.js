@@ -4196,7 +4196,16 @@ function makePilot(sim, def, world, opts) {
           // THE FINAL GLIDE, CHECKED AS FLOWN (gliderDivert): from 12 s in, before the key, the field is still reached
           // when the height over its aim covers the way to it at the ratio flown; when not, the nearest the flown ratio
           // reaches is taken (said), else the straight glide of a forced landing
-          if (G.stage === 'key' && ap.t - G.t0 > 12 && h < need(Math.hypot(G.sAim - sN, cN)) - 20) {
+          // TOW-REACH (the Pilot's reds, GATE TOW ALTIPORT; the Pilot's law, 25 Dec): ...ON THE ENERGY IN HAND, ONCE THE GLIDE IS FLOWN.
+          // The motorglider pushed off Skyline is handed over at 25 m/s and slows to its best glide (vbg 21.4, the shakedown's VbestLD);
+          // the check fired at its first second (12 s in) on the ratio of that deceleration - Em 12.6 where the polar flies 17.3 - and
+          // judged Jolene (7.3 km, 599 m over it) out of reach by 34 m of height: 'diverting to Glider Field'. A pilot counts the speed
+          // in hand: (b) the height the test weighs is the energy height, h + (V^2 - vbg^2) / 2g over the glide speed (never less than
+          // h); (a) the flown ratio is trusted only once the speed has settled within 2 m/s of vbg (12 s at the least, as before) or
+          // 30 s after the hand-over, whichever comes first - till then the hand-over's pick stands. The margin and the 20 m slack as they were
+          if (!G.Etrust && ap.t - G.t0 > 12 && (Math.abs(V - vbg) < 2 || ap.t - G.t0 > 30)) G.Etrust = true;
+          const hE = h + Math.max(0, V * V - vbg * vbg) / (2 * 9.81);
+          if (G.stage === 'key' && G.Etrust && hE < need(Math.hypot(G.sAim - sN, cN)) - 20) {
             const alt = gliderPick(G.E, G.id, ap.route && ap.route.from && ap.route.to && ap.route.from.id !== ap.route.to.id ? ap.route.from.id : null);
             if (alt) { say('glider-divert', G.name + ' is out of reach at the ratio flown (' + G.E.toFixed(1) + ') - diverting to ' + (alt.name || alt.id)); const g2 = gliderCircuitPlan(alt); if (g2) { g2.log = G.log.concat([{ t: +ap.t.toFixed(1), stage: 'divert ' + (alt.name || alt.id), h: Math.round(h) }]); g2.Em = G.Em; gcirc = g2; glideTo = alt; } }
             else { say('glider-divert', G.name + ' is out of reach and no field is in reach - a forced landing ahead'); gcirc = null; glideTo = null; glideHdg = Math.atan2(vcg[2], vcg[0]); }
