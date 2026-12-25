@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T21:21:22Z
+2026-12-25T22:47:12Z
 RUNNING: recut2-base (Pilot reds helper) since 19:13Z
 QUEUE PLACES: 1 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, for the Pilot reds helper on A0's booking: d99873f0c9, 30 gates --jobs=2, then TOUR alone) / 2 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 3 helper 27: w16ref-1 (* World rocks & ground: 9d00e2401d V0/Va/Vb/Vc, terrain_match w16 + strip tris; ~10 min) sent 21:21Z / 4 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 5 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 08:36Z deform-trim received (* Deform, own container): run.sh + trim.js read; QUEUED line pushed; chained after ws635-air-1
 - cldskip-3 DONE (WORKER-4, 39f4a3908): CLOUDGHOST PASS 37/37 (cldskip-2's 3 reds gone); retro SAME on its one retry (first ERROR: page_rig 150 s), overcast SAME (STILL held, 0 px), gamer NO VERDICT (Chrome OOM ~6.5 GB at 480x270; container restart)
 - 08:58Z fmcut-1 received (* World airfields): ref checked; QUEUED line b2061f164; to helper 19 after deform-sz2core M
 - ws632-3 towngeo (helper 26): child A ended ~08:58Z (58 min) with ERROR: 'no town geometry waiting (?town=1 did not defer it)' at towngeo_ab.js:35; child B running; timeout 7200 at ~10:01Z
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-b3node-1 DONE 19:13Z (A0 REDS, 7136ece73+): PASS 9 / FAIL 1 (PILOTPAGE (4): 'no page target', a page that never came up) / NO VERDICT 0
 - 20:37Z engmix-1 DROPPED (Engines heat: moved to WORKER-10 as engmix-1b); never started; worktrees removed
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
+- w16ref-1 DONE (helper 27, 15bfd964f): w16 strip p95 V0 7.1 / Va 3.0 / Vb 7.1 / Vc 3.0; all-strip tris 10.6M / 18.7M / 13.5M / 24.6M; (2) needed tris.js (node -e argv fault in the job's command)
