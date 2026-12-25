@@ -10,3 +10,5 @@ run list (the list's lines; browser gates replaced by an echo SKIPPED-BROWSER / 
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME   # registered on brutus-2 (editfast-3, flybench-1 / SNAPSAME)
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+line 1 start 2026-12-25T17:12:39Z
+line 1 end 2026-12-25T17:12:42Z exit 0
