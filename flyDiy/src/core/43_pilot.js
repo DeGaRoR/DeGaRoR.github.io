@@ -912,7 +912,7 @@ function makePilot(sim, def, world, opts) {
   // `report.trimDe` for the bench's trim advisor — the test flight is a real
   // flight on THIS pilot now, so the reading has to come from here
   let trimAcc = { n: 0, de: 0 };
-  let thFlare0 = 0, thLift0 = 0, brakeRamp = 0;
+  let thFlare0 = 0, thLift0 = 0, brakeRamp = 0, mainsT = 0, mainsLost = false;   // (HOP-BRAKE: the mains' time down, a hop seen)
   // THE FEEL STOP (the user, 9 Nov - the technique given to the first Cub, written down at last): a taildragger's short-field
   // roll-out flown by feel. A.tailStop 'feel' turns it on (the G1936 law stays the default until it is proven - branch
   // claude/practical-cerf-7fjpwp). The state: the stick and the brake as the hands hold them, the touchdown speed
@@ -6613,7 +6613,23 @@ function makePilot(sim, def, world, opts) {
         // wheels are back.
         if (onG === 0 && phaseT < 6 && AF.lat === 'RWY') { AF.lat = 'DECRAB'; ap.trackHold = true; }
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
-        c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
+        // HOP-BRAKE (A0 25 Dec, TOUR on trial-3: the user's C172 onto Skyline's 6 m strip, calm, touched 0.9 m off the line at
+        // 22.5 m/s and hopped a few cm over the crest - under bounceH, so the 0.3 of brake stayed on in the air; it came back
+        // down on ONE main, braked, the track swung 5 deg and it ran 3.07 m off the line, out of the box): NO BRAKE ON ONE
+        // MAIN. The brake waits for both mains on the ground (the tailwheel and the nosewheel are not asked), and after a hop
+        // for 0.3 s of both down (the re-contact settled). The ramp keeps its value - only what reaches the pedals waits
+        if (phaseT < 0.05) { mainsT = 0; mainsLost = false; }
+        let brakeHold = false;
+        if (!sim.hydro && typeof sim.wheelContacts === 'function') {
+          const WCh = sim.wheelContacts(), M = WCh && WCh.mains;
+          if (M && M.length >= 2 && !WCh.water) {
+            const both = M.every(Boolean);
+            if (!both && mainsT > 0) mainsLost = true;
+            mainsT = both ? mainsT + dt : 0;
+            brakeHold = !both || (mainsLost && mainsT < (A.hopBrakeSettle ?? 0.3));
+          }
+        }
+        c.brake = brakeHold ? 0 : brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
         const landRep = () => {
