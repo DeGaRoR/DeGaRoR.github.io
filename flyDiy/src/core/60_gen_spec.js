@@ -6913,6 +6913,8 @@ function clampSpec(spec) {
   // FIN-KEEL (21 Dec): the keel tab's area flown where it is drawn, under the post (the join's tail.keel: S m2 of Sv,
   // dy m its quarter chord under the post's top, dx m aft of the fin root's mid-chord, c m its chord). Absent or not a
   // number: deleted - the whole of Sv flies on the fin's truss, as every build before it
+  // (ci input dmgwall-keel-1, not for merging: FLYDIY_NOKEEL=1 flies the old arithmetic, no keel)
+  if (typeof process !== 'undefined' && process.env && process.env.FLYDIY_NOKEEL === '1') delete S.tail.keel;
   { const K = S.tail.keel;
     if (K && typeof K === 'object' && [K.S, K.dy, K.dx, K.c].every(v => v != null && isFinite(+v)) && +K.S > 0 && S.tail.Sv > 0)
       S.tail.keel = { S: genClamp(+K.S, 0, 0.5 * S.tail.Sv), dy: genClamp(+K.dy, 0, 2), dx: genClamp(+K.dx, -2, 3),
