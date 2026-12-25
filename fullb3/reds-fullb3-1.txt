@@ -1,0 +1,16 @@
+# JOB reds-fullb3-1: ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684 cmd= (41 gates + DERIVED 15 of 44; each line is one command, run from flyDiy/, in this order; BUILD first: the ref is sources only)
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds at merge)
+node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=JOIN,JOINPARITY   # FIRST: never run on the plane list yet (A0 25 Dec)
+for n in 1 9 12 53 50 26 17 22 56 58 104 107 113 125 129; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 15 of 44; a row per aeroplane in summary.txt
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES,TUTORFLY
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU

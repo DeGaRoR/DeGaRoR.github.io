@@ -1,0 +1,15 @@
+# JOB reds-fullb3-7: ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684 cmd= (38 gates + DERIVED 14 of 44; each line is one command, run from flyDiy/, in this order; BUILD first: the ref is sources only)
+node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS   # FIRST: never run on the plane list yet (A0 25 Dec)
+for n in 8 11 41 47 7 13 21 27 57 103 106 111 124 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 14 of 44; a row per aeroplane in summary.txt
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,PANELRULES,ENGN   # registered since 22 Dec
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,HBPHONE,TREEWALK   # registered since 22 Dec
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
