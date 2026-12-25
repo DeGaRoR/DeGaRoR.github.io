@@ -6234,3 +6234,9 @@ SHARD 2/3: 8 of 24 heavy jobs
 [run_gates] 522/532 jobs done · running FRAMECOST 188 s
 [run_gates] 522/532 jobs done · running FRAMECOST 218 s
 [run_gates] 523/532 jobs done · running DMGPAGEW 25 s
+[run_gates] 523/532 jobs done · running DMGPAGEW 55 s
+[run_gates] 523/532 jobs done · running DMGPAGEW 85 s
+[run_gates] 523/532 jobs done · running DMGPAGEW 115 s
+[run_gates] 523/532 jobs done · running DMGPAGEW 145 s
+[run_gates] 523/532 jobs done · running DMGPAGEW 175 s
+[run_gates] 524/532 jobs done · running DMGWRECK 14 s
