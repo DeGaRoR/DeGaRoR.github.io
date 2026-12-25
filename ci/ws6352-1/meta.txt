@@ -10,3 +10,5 @@ W=$PWD; O=$W/ci/ws6352-1; BW=/workspace/wt-job-ws6352b; echo "LINE B start $(dat
 HEADCHECK git rev-parse HEAD = 7a589c777b411d70fc87854e7e8f72f16603e5a7 = the job's ref 7a589c777b411d70fc87854e7e8f72f16603e5a7
 resumed 2026-12-25T19:22:02Z (container restart)
 HEADCHECK after the restart: HEAD fe5ebbbb4b97638542bc575a572b78b0f3bbf7ed is this job's own result commits on top of the ref 7a589c777b411d70fc87854e7e8f72f16603e5a7 (only ci/ differs; the code is exactly the ref)
+resumed 2026-12-25T19:49:34Z (container restart)
+HEADCHECK after the restart: HEAD 829441045493d45ba0da8a8f6db59a402ccb3209 is this job's own result commits on top of the ref 7a589c777b411d70fc87854e7e8f72f16603e5a7 (only ci/ differs; the code is exactly the ref)
