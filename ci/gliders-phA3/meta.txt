@@ -3,3 +3,6 @@ ref 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (88761dc5a (A: PHYSICS) (build.js i
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T07:31:55Z
 NOTE: A/B: PHYSICS against * Game's gliders-2 branch, on the gates that read the cards. The command as sent (build, then run_gates). All 6 gates are node (no browser launch; their Date.now() only prints durations, no verdict on time). Alone in WORKER-6's own container, after reds-fullb2-1b.
+S1-fetch: 2026-12-25T07:32:16Z -> 2026-12-25T07:32:47Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 88761dc5ad6603124e130cdbaa07d5c7babbafe1 && (git worktree remove --force /workspace/wt-gliders-phA3 2>/dev/null; git worktree add -q --detach /workspace/wt-gliders-phA3 88761dc5ad6603124e130cdbaa07d5c7babbafe1)
+S2-head: 2026-12-25T07:32:47Z -> 2026-12-25T07:32:47Z exit 0: test "$(git rev-parse HEAD)" = "88761dc5ad6603124e130cdbaa07d5c7babbafe1" && echo "HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1, checked
