@@ -6,3 +6,6 @@ T gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REFBLOCK,BLUE
 T uismoke: node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=UISMOKE -> exit 0 start 2026-12-25T07:37:55Z end 2026-12-25T07:41:14Z
 T boot: node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=BOOT -> exit 0 start 2026-12-25T07:41:17Z end 2026-12-25T07:41:17Z
 T tracked changes (the build, never committed): 6
+B sha 23bfe077160358b52d5930d1de3e84ad91b8b09f HEAD 23bfe077160358b52d5930d1de3e84ad91b8b09f
+B build exit 0 2026-12-25T07:41:43Z
+B gates: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REFBLOCK,BLUEPRINT,REF,MEDIA,BUILT,COMMITHYGIENE,DESIGN,NAMES,GFX,DRAFTING,CANDIDATES,PLANELISTS -> exit 0 start 2026-12-25T07:41:43Z end 2026-12-25T07:46:20Z
