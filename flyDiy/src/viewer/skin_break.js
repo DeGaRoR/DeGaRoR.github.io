@@ -313,6 +313,7 @@
     if (R.nodeMask) { const K = R.K, wi = R.wi, M = R.nodeMask; for (const v of now) for (let k = 0; k < K; k++) M[wi[v * K + k]] = 1; }
     // (G1818: these places are stale on the GPU - listed, unless the whole record already is)
     if (R.pl && R.dv === R.dvUp) { const L = R.dirtyPl || (R.dirtyPl = []); for (const v of now) L.push(R.plOf[v]); }
+    R.bv = (R.bv | 0) + 1;   // (DMGWALL-RIDE, * Deform's review: a GHOST copy of these places in another drawer reads this, not dirtyPl - skin_gpu.js packStale)
     const nv = R.nv, rp = R.rep, done = new Uint8Array(nv); for (const v of now) done[v] = 1;
     if (rp) { const vp = R.vp, dom = R.dom, ride = R.ride;          // (G1818: once a place, its copies' bytes after)
       for (const v of now) prepV(R, v, R.BP, R.pc);

@@ -238,12 +238,16 @@
     }
     // DMGWALL-RIDE: a covering record's weights or riding changed (an event, its first break): every wall texel of the drawer
     // and its ghosts packed again (a ghost is a covering place another drawer draws: packed here from its record)
+    // (* Deform's review: bindMore rewrites a covering's weights between events without its dv - only dirtyPl, which its own
+    // drawer clears - so each covering's key is dv + bv (bindMore's count) + riding; only a changed covering's ghosts go again)
     if (D.wCov && D.wCov.length) {
-      let k = ''; for (const C of D.wCov) k += (C.dv | 0) + (C.active && C.w2 ? 'a,' : ',');
-      if (k !== D.wKey) { D.wKey = k;
-        for (const r of D.recs) if (r.wtx) SB.packWall(r.R, D.cpu, r.p0, r.wtx);
-        for (const g of D.gh) if (g.C.active && g.C.w2) SB.packPlaces(g.C, rest, baseOf({ R: g.C }), D.cpu, g.tx - g.j, g.j, g.j + 1);
-        r0 = 0; r1 = D.rows; }
+      const K = D.wKey || (D.wKey = new Map()); let walls = false, any = false;
+      for (const C of D.wCov) { const on = !!(C.active && C.w2), k = (C.dv | 0) + ',' + (C.bv | 0) + (on ? 'a' : ''), was = K.get(C);
+        if (k === was) continue; K.set(C, k); any = true;
+        if (was === undefined || was.endsWith('a') !== on) walls = true;
+        if (on) for (const g of D.gh) if (g.C === C) SB.packPlaces(C, rest, baseOf({ R: C }), D.cpu, g.tx - g.j, g.j, g.j + 1); }
+      if (walls) for (const r of D.recs) if (r.wtx) SB.packWall(r.R, D.cpu, r.p0, r.wtx);
+      if (any) { r0 = 0; r1 = D.rows; }
     }
     return [r0, r1];
   }
