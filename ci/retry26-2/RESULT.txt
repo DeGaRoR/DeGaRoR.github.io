@@ -1,4 +1,43 @@
-retry26-2: run 3 of 4 done (not a verdict)
-gates_rt.out rc 0 wall 1348 s
-base_rt.out rc 0 wall 1375 s
-gates_bl.out rc 1 wall 2366 s
+retry26-2: 4 separate runs, each alone on the box, no outer timeout; run_gates built locally each run, not committed; start 2026-12-25T16:12:00Z end 2026-12-25T18:18:00Z
+  gates_rt.out 935545347a069ec1a07d246148aa13188267c624
+  base_rt.out 00457e2f319d5690143eb84f28a4b85997a1b7a4
+  gates_bl.out 935545347a069ec1a07d246148aa13188267c624
+  base_bl.out 00457e2f319d5690143eb84f28a4b85997a1b7a4
+  gates_rt.out rc 0 wall 1348 s
+  base_rt.out rc 0 wall 1375 s
+  gates_bl.out rc 1 wall 2366 s
+  base_bl.out rc 1 wall 2384 s
+
+GATE       | branch 935545347       | base 00457e2f3
+ROUNDTRIP  | PASS                   | PASS
+BOOTLIFT   | FAIL (1)               | FAIL (1)
+
+== BOOTLIFT: each child's wall seconds, as the gate prints them ==
+-- gates (gates_bl.out):
+  fly (335 s)
+  stay (333 s)
+  hard (237 s)
+  under (344 s)
+  diag (1112 s)
+-- base (base_bl.out):
+  fly (324 s)
+  stay (322 s)
+  hard (224 s)
+  under (310 s)
+  diag (1199 s)
+
+== ROUNDTRIP: FAIL rows, word for word ==
+-- branch:
+-- base:
+-- each branch red on the base?
+-- base reds not on the branch:
+
+== BOOTLIFT: FAIL rows, word for word ==
+-- branch:
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+-- base:
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+-- each branch red on the base?
+  ALSO ON BASE (word for word):   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+-- base reds not on the branch:
+verdict: ROUNDTRIP passes on both; BOOTLIFT's one red (hard) is on the base word for word: pre-existing, nothing new is red.
