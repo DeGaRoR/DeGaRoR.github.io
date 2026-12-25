@@ -62,7 +62,7 @@ DMGLOOK PASS
 GEOPARITY PASS
 LIVERY10 PASS
 COVERBOOT PASS
-GAUGECULL (not run yet)
+GAUGECULL PASS
 DUST SKIPPED SKIPPED-TIMING (tools/_dust_check.js:387 yes(dry.ms99 < 1.0, 'p99 under 1 ms a frame'), hrtime-measured at :77-79)
 NOCONES SKIPPED SKIPPED-BROWSER (_nocones_check.js > page_rig.js opens Chrome; node-only worker)
 PREMISES SKIPPED SKIPPED-TIMING (tools/_premises_check.js:231 check(ms < 500, 'two hundred thousand terrainH calls under 500 ms'))
@@ -71,7 +71,7 @@ BIOME SKIPPED SKIPPED-TIMING (tools/test_biome.js:133 checks['surface perf<5us']
 BENCHTIME SKIPPED SKIPPED-TIMING (tools/_benchtime_check.js:75-78 the bench check / density altitude / wing loading within ms ceilings)
 GARAGETAPS SKIPPED SKIPPED-BROWSER (_garagetaps_check.js > plane_shot.js, the real garage in Chrome; node-only worker)
 
-totals: PASS 62 / FAIL 1 / NO VERDICT 0 / SKIPPED 7 / not run yet 1 of 71
+totals: PASS 63 / FAIL 1 / NO VERDICT 0 / SKIPPED 7 of 71
 
 == every FAIL / NO VERDICT row, word for word:
 --- FLOATKIT: FAIL

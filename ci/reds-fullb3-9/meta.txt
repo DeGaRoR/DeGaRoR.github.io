@@ -18,3 +18,4 @@ G9: 2026-12-25T16:21:54Z -> 2026-12-25T16:47:19Z exit 0: cd flyDiy && node tools
 G10: 2026-12-25T16:47:26Z -> 2026-12-25T17:11:50Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
 G11: 2026-12-25T17:11:59Z -> 2026-12-25T17:14:56Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10
 G12: 2026-12-25T17:15:04Z -> 2026-12-25T17:20:28Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+G13: 2026-12-25T17:20:36Z -> 2026-12-25T17:33:51Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
