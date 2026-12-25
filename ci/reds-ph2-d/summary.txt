@@ -1,1 +1,4 @@
-RUNNING since 2026-12-25T09:07:40Z - reds-ph2-d at [CLOUD] WORKER-9 (own container, one lane, nothing beside it); ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list (never committed); list fullph2/reds-ph2-d.txt @ 9d213fefc628. Logs and this summary pushed after every line.
+IN PROGRESS (1 of 11 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+
+One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
+
