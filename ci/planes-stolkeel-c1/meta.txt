@@ -1,2 +1,9 @@
 job: planes-stolkeel-c1 (* Planes, A0's priority)
 W /workspace/psk_wt, git rev-parse HEAD = 62e82484c10b0e96b2f9f599303e03e24f919c45 (claude/deform-sizing-4 on origin now: 62e82484c10b0e96b2f9f599303e03e24f919c45; pinned)
+build exit 0
+step 1 STOL before: 361 s; GATE STOL: FAIL
+step 2 capture exit 0 (725 s): captured 34 cards + 6 builds from /workspace/psk_wt/flyDiy (62e82484c) -> tools/fixtures/stol_baseline.json.gz
+step 2: old fixture restored (git status clean on it)
+step 3 repin exit 0
+step 4 STOL after (NEW fixture): 246 s; GATE STOL: FAIL
+end 2026-12-25T09:50:34Z
