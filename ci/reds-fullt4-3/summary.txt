@@ -1,5 +1,5 @@
-reds-fullt4-3: line 3/15 done 15:00:42
-so far: 1 PASS / 0 FAIL / 2 NO VERDICT; lines done [1, 2, 3] of 15; not run yet: SCENERYLIGHTS, LIVERYREACH, BENCHREPORT, GARAGEFIRST, ENERGYBASE, FLIGHTEVIDENCE, GROUNDBOX, NAVAID, PILOTS, MISSIONLIVE, TARR, GENPAIRS, ATMOS, SNAPSHOTS, HITBOX, WEARTAB, SKIN, DUST, WEATHER, RWYLIGHTS, WEATHERPLAN, WINGSTRUCT, PARTS, QSCUT, STORYPACK, SITE, WETFX, AA, STRESS, BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
+reds-fullt4-3: line 4/15 done 15:00:49
+so far: 13 PASS / 2 FAIL / 2 NO VERDICT; lines done [1, 2, 3, 4] of 15; not run yet: HITBOX, WEARTAB, SKIN, DUST, WEATHER, RWYLIGHTS, WEATHERPLAN, WINGSTRUCT, PARTS, QSCUT, STORYPACK, SITE, WETFX, AA, STRESS, BOOTLIFT, BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
 ref: 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only: line 1 builds, never committed) in /workspace/wt
@@ -12,10 +12,33 @@ each line run with bash from /workspace/wt/flyDiy in order; a task runs the next
 SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
 SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
 CERTGATES        PASS       (line 3) GATE CERTGATES: PASS
+SCENERYLIGHTS    PASS       (line 4) GATE SCENERYLIGHTS: PASS
+LIVERYREACH      PASS       (line 4) GATE LIVERYREACH: PASS
+BENCHREPORT      PASS       (line 4) GATE BENCHREPORT: PASS
+GARAGEFIRST      PASS       (line 4) GATE GARAGEFIRST: PASS
+ENERGYBASE       FAIL       (line 4) GATE ENERGYBASE: FAIL
+FLIGHTEVIDENCE   PASS       (line 4) GATE FLIGHTEVIDENCE: PASS
+GROUNDBOX        PASS       (line 4) GATE GROUNDBOX: PASS
+NAVAID           PASS       (line 4) GATE NAVAID: PASS
+PILOTS           PASS       (line 4) GATE PILOTS: PASS
+MISSIONLIVE      PASS       (line 4) GATE MISSIONLIVE: PASS
+TARR             PASS       (line 4) GATE TARR: PASS
+GENPAIRS         PASS       (line 4) GATE GENPAIRS: PASS
+ATMOS            PASS       (line 4) GATE ATMOS: PASS
+SNAPSHOTS        FAIL       (line 4) GATE SNAPSHOTS: FAIL
 
 -- every FAIL row, word for word
 SIZING
     FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
     FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
     FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+
+ENERGYBASE
+    FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+    FAIL carbon: node masses moved
+    FAIL carbon: node positions moved
+    FAIL carbon: ledger moved
+
+SNAPSHOTS
+    FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped 78f57a0df9712358, the files 3e7755dc0d51970c - run node tools/snapshots.js --write
 
