@@ -5,3 +5,8 @@ LINE 1/5 start 07:29:49: claude/pilot-probe-skichain5 cb427b87a (never to land),
 HEAD checked
 build exit 0
 SKISARDENT exit 1: GATE SKISARDENT: FAIL (2)
+pushed step 1 SKISARDENT: f543f63ce5
+=== CMD exit=0 2026-12-25T07:42:05Z
+=== CMD 2026-12-25T07:42:05Z: W=$PWD; O=$W/ci/skitable-2; mkdir -p $O; cd flyDiy; echo "LINE 2/5 start $(date -u +%T): _skis_ardent.js --case skis_packed,skis_powder,cub_packed,cub_powder --trace ../ci/skitable-2/tr into direct.log"; node tools/_skis_ardent.js --case skis_packed,skis_powder,cub_packed,cub_powder --trace ../ci/skitable-2/tr > ../ci/skitable-2/direct.log 2>&1; echo "direct exit $?: $(grep -c "^ARDENT" $O/direct.log) ARDENT lines"; cd $W; git add -f ci/skitable-2 && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI skitable-2: partial (step 2 direct)" -m "$(printf 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RorUqHJT9HpCJSzLwJfpEu')"; bash /tmp/claude-0/s/347597138356/scratchpad/safepush.sh claude/ci-results-skitable-2 >/dev/null 2>&1; echo "pushed step 2 direct: $(git -C /workspace/DeGaRoR.github.io ls-remote origin refs/heads/claude/ci-results-skitable-2 | cut -c1-10)"
+LINE 2/5 start 07:42:05: _skis_ardent.js --case skis_packed,skis_powder,cub_packed,cub_powder --trace ../ci/skitable-2/tr into direct.log
+direct exit 0: 8 ARDENT lines
