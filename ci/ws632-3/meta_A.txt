@@ -1,0 +1,12 @@
+side=A sha=dbf65058bd6bee1f3de9780f6bed6cc101328504
+HEAD check: git rev-parse HEAD = dbf65058bd6bee1f3de9780f6bed6cc101328504
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+kills_before: 1
+start_utc: 2026-12-25T08:01:03Z
+cmd: node tools/build.js > A_build.log 2>&1 (written to the results dir, not committed)
+  exit: 0
+cmd (step 1, alone): timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json > towngeo.log 2>&1
+  exit: 124  (2026-12-25T10:01:06Z)  kills now: 1
+  (no towngeo.json written)

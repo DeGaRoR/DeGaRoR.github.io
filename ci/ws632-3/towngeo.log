@@ -1,0 +1,1 @@
+A: {"side":"A","error":"Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js:35:49)"}

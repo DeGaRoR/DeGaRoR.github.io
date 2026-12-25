@@ -1,2 +1,3 @@
-RUNNING ws632-3 on helper 26 since 2026-12-25T08:00:20Z
-Refs checked: A world/ws632 dbf65058bd (contains b1cc793ed3; render_premises.js, render_world.js, tools/perf/towngeo_ab.js new); B claude/a0-brutus-2 00457e2f31. ws632-2 had already finished (DONE 4dd4a5e1b: A 4/0, B 4/0).
+PARTIAL ws632-3: towngeo done on A, the gates next (helper 26)
+
+towngeo last line: A: {"side":"A","error":"Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js:35:49)"}
