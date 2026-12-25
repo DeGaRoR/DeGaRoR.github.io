@@ -15,3 +15,5 @@ worktree after the cook (git status --porcelain, the build's files excluded from
 ?? flyDiy/media/world/jolene/patchg/
 ?? flyDiy/src/core/patch_packs.json
 patchg: 789 .bin files, 4120037 bytes (all files in the dir: 789); patch_packs.json 187987 bytes
+proof exit 124 start 2026-12-25T11:26:18Z end 2026-12-25T12:56:18Z; kills during it 0
+end 2026-12-25T12:56:18Z; kernel kills 0
