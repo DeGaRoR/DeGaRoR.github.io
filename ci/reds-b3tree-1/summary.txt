@@ -1,0 +1,6 @@
+RUNNING reds-b3tree-1 on d99873f0c9d704122ad291e5aefc232ecc959616 (WORKER-3 box, own worktree, alone): TREESHEETS --jobs=1
+(no GATE TREESHEETS line yet)
+
+
+== meta:
+sha: d99873f0c9d704122ad291e5aefc232ecc959616
