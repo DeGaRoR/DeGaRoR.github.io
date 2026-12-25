@@ -1,4 +1,4 @@
-IN PROGRESS (35 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (36 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -348,16 +348,16 @@ NEWPLANE               PASS
 FLEET                  PASS
 STARTCHOOSER           PASS
 NEWPLANE-BUILDS        PASS
-ARCHETYPES             PENDING
-PILOTMATRIX            PENDING
-APSMOOTH               PENDING
-VIEW                   PENDING
-STRUT                  PENDING
-STRUTOPT               PENDING
-WIRES                  PENDING
-PROPFIT                PENDING
-IDLEPROP               PENDING
-DRAGROWS               PENDING
+ARCHETYPES             FAIL             [0:PASS 1:PASS 2:FAIL 3:FAIL] FAIL   Caravan-alike: the circuit completes — null
+PILOTMATRIX            FAIL             GATE PILOTMATRIX: FAIL (6 regressed)
+APSMOOTH               FAIL             FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+VIEW                   PASS
+STRUT                  PASS
+STRUTOPT               PASS
+WIRES                  PASS
+PROPFIT                PASS
+IDLEPROP               PASS
+DRAGROWS               PASS
 REF                    PENDING
 BLUEPRINT              PENDING
 REFBLOCK               PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 293, PENDING: 151, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 300, PENDING: 141, FAIL: 39, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -696,3 +696,18 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
   FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
 -- ENGINEDIALS --
   FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
+-- ARCHETYPES --
+  [ARCHETYPES/2 of 4]
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  [ARCHETYPES/3 of 4]
+  FAIL   LS4-alike: the circuit completes — capsized
+-- PILOTMATRIX --
+  (no FAIL row printed; verdict from the GATE line)
+-- APSMOOTH --
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
