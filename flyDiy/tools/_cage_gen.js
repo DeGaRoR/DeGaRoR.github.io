@@ -10667,7 +10667,12 @@ function cageSpec(P) {
   const nz = F.waist.z + P.noseLen;                   // nose ring deck flank z
   const nX = x => x * rW * P.noseW;
   const nY0 = y => y >= T.waistY ? y : dn(dnT(y));
-  const nY = y => P.waistY + (nY0(y) - P.waistY) * P.noseH - P.noseDroop;
+  // WS-652 (noseKeelFollow): the nose ring's keel IN LINE WITH THE CABIN'S (the windscreen front frame's keel, F.keelY) -
+  // the depth scale read off it instead of the height row, so every class's nose bottom meets its cabin bottom (the
+  // droop still lowers the nose end below that line)
+  const nHk = nY0(nr.keel.y) - P.waistY;
+  const noseHk = (+P.noseKeelFollow > 0 && nHk < -1e-6) ? Math.max(0.05, (F.keelY - P.waistY) / nHk) : P.noseH;
+  const nY = y => P.waistY + (nY0(y) - P.waistY) * noseHk - P.noseDroop;
   const mkN = (tpl, z0) => ({
     deck:  { x: nX(tpl.deck.x), z: z0,
              zC: z0 + (tpl.deck.zC - tpl.deck.z) },

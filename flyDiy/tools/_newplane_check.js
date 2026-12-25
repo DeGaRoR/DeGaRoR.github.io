@@ -102,7 +102,7 @@ function ruleUnits(np) {
   // the cowl: one preset per engine type, each a key of the cowl layer's table
   const keys = W.CAGE_COWL_PRESET_KEYS || [];
   const fam = D.designEngineFamilies().map(f => f.value);
-  const bad = fam.filter(f => keys.indexOf(np.cowlPresetFor({ engType: f, engArch: 'nose' }).split('@')[0]) < 0);
+  const bad = fam.filter(f => keys.indexOf(np.cowlPresetFor({ engType: f, engArch: 'nose' }).split('@')[0].split('~')[0]) < 0);
   t(!bad.length && fam.length === 6, 'one cowl preset per engine type (' + fam.map(f => f + '->' + np.cowlPresetFor({ engType: f, engArch: 'nose' })).join(' ') + ')', bad.join(','));
   t(np.cowlPresetFor({ engType: 'flat', engArch: 'pusher' }) === 'flat@pusher', 'the pusher\'s preset is its type\'s, marked @pusher');
   // the aero nose and the pusher's back cowl

@@ -578,6 +578,10 @@ window.CAGE_PAGE = {
     ['3 · nose', [
       ['noseW',     'width ×',         0.50, 1.50, 0.01],
       ['noseH',     'height ×',         0.05, 1.20, 0.01],
+      // WS-652 (the user, 25 Dec: "the default bottom of the nose part is too high, it should be inline with the cabin
+      // bottom"): the nose ring's bottom at the cabin's own keel (the windscreen frame's), whatever the class - the height
+      // row is then read off it; absent 0: every nose as before
+      ['noseKeelFollow', 'bottom follows the cabin', 0, 1, 1, ['height row (as built)', 'in line with the cabin bottom'], { absent: 0 }],
       ['noseDroop', 'droop',          -0.20, 0.60, 0.005],
       ['noseCrown', 'deck crown',      0.00, 1.00, 0.005],
       // (12 Nov, FIT-PROCEDURE: "the bottom roundness of the nose") the nose ring's bottom corners, chamfered (0) to square

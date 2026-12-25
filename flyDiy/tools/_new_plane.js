@@ -580,13 +580,16 @@ const NOSE_NP = () => Object.assign({}, D().NOSE_AERO, { cowlLoops: 3, cowlEase:
 const NOSE_FREE = new Set(['pusher', 'wingTop', 'twin', 'four']);
 // THE COWL PRESET per engine type (x architecture): _cage_cowl.js COWL_PRESETS' keys; a V on the nose of a low-wing
 // fighter-ish build takes the faired V. Every value is the user's to fiddle with in the editor afterwards.
+const TOUR_COWL = new Set(['flat', 'inline', 'vee', 'electric']);
 function cowlPresetFor(ch) {
   const t = ch.engType;
   let k = { flat: 'flat', inline: 'inline', vee: 'vee', radial: 'radial', electric: 'electric', turbine: 'turbine' }[t] || 'flat';
   if (t === 'vee' && ch.wing === 'low' && ch.planform === 'elliptic') k = 'faired';
   if (ch.engArch === 'pusher') k += '@pusher';
-  // QOL 7 (2 Dec): the n23 tourer's flat cowl as the user tuned it (a variant of the flat preset, _cage_cowl.js)
-  else if (k === 'flat' && ch.class === 'n23') k += '~tour';
+  // QOL 7 (2 Dec): the n23 tourer's flat cowl as the user tuned it (a variant of the flat preset, _cage_cowl.js);
+  // WS-652 (25 Dec): the user's section on every nose cowl of every class, each type keeping what its engine needs
+  // (_cage_cowl.js COWL_VARIANTS; the radial, the turbine and the faired V keep their own)
+  else if (TOUR_COWL.has(k) && ch.engArch === 'nose') k += '~tour';
   return k;
 }
 // the propeller per engine type (the user: "drop the amount of blades on prop, that's not key")
@@ -690,9 +693,14 @@ function compose(chIn) {
   // ease and no bulge; no pilot door under a bubble canopy (the flat cowl's own: _cage_cowl.js's flat preset; its taper
   // is the cowl fit's - the engine inside - not a default). A new plane only: no saved build and no archetype card moves
   Object.assign(cage, { finDorsal: 0, li_flood: 1, hgFinish: 0 });
-  if (ch.engArch === 'nose' && ch.class === 'n23')   // (the class the user tuned: the LSA's nose wheel load stays in its band)
+  // WS-652 (the user, 25 Dec: "the default bottom of the nose part is too high, it should be inline with the cabin
+  // bottom" · "That plane has cleanest base settings for the cowls and the different sections"): the nose section of
+  // QOL 7 on EVERY class's nose engine (it was the n23's alone, for the LSA's nose wheel: the stance fit cures that, not
+  // the look), and every nose's bottom in line with its cabin's (noseKeelFollow, the aero nose's droop still below it)
+  if (ch.engArch === 'nose')
     Object.assign(cage, { noseW: 1, noseH: 1, noseCrown: 0.005, noseKeelSq: 1, wsBaseLift: 0,
                           cowlBulge: 1, cowlEase: 0, cowlLoops: 1, ringCowl2W: 0 });
+  cage.noseKeelFollow = 1;
   if (sel.canopy === 'bubble') cage.doorOn = 0;
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
   const tint = { ...D().BODY_PAINT(ch.colour), wingSkin: { tint: ch.colour }, finSkin: { tint: ch.colour },

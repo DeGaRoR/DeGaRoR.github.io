@@ -1426,12 +1426,21 @@ const inRange = (k, v) => {
 // 'flat~tour' is the n23 tourer's flat cowl as the user tuned it (a round bowl, the deck and keel at the body's own
 // heights, the waistline lower, gentler sweeps, squarer aft and rounder fore, no cylinder bulges); New Plane asks for
 // it for a nose flat engine in the n23 class only (the LSA's flat stays the plain preset: its nose wheel load)
+// WS-652 (the user, 25 Dec: "That plane has cleanest base settings for the cowls ... can you look at it and update the new
+// plane generation?"): THE USER'S SECTION for every nose cowl New Plane draws - the bowl, the deck and keel at the body's
+// own heights, the waistline, the sweeps, the squareness - each type keeping only what its engine needs: its inlets and
+// scoop (the type's own preset), the V's cheeks over its two banks (lobes), the motor's closed nose (no scoop). The
+// radial's ring and the turbine's nose are the engine's own shapes (COWL_BY_ARCH) and the faired V is a chosen look:
+// no variant. A new plane only (New Plane asks for it): no saved build and no card moves
+const USER_SECTION = { cw_lidRise: 0, cw_lidShoulder: 0.01, cw_lidRound: 0.99, cw_faceRise: 0,
+                       cw_deckSweep: 0.25, cw_keelSweep: 0.25, cw_waistSweep: 0,
+                       cw_deckH: 1, cw_keelH: 1, cw_waist: 0.31,
+                       cw_sqAftTop: 0.57, cw_sqAftBot: 0.8, cw_sqFrontTop: 0.5, cw_sqFrontBot: 0.5 };
 const COWL_VARIANTS = {
-  'flat~tour': { cw_lidRise: 0, cw_lidShoulder: 0.01, cw_lidRound: 0.99, cw_faceRise: 0,
-                 cw_deckSweep: 0.25, cw_keelSweep: 0.25, cw_waistSweep: 0,
-                 cw_deckH: 1, cw_keelH: 1, cw_waist: 0.31,
-                 cw_sqAftTop: 0.57, cw_sqAftBot: 0.8, cw_sqFrontTop: 0.5, cw_sqFrontBot: 0.5,
-                 cw_lobeN: 0 },
+  'flat~tour': Object.assign({}, USER_SECTION, { cw_lobeN: 0 }),          // (no cylinder bulges: the user's)
+  'inline~tour': Object.assign({}, USER_SECTION, { cw_lobeN: 0 }),
+  'vee~tour': Object.assign({}, USER_SECTION),                             // (the cheeks stay: the two banks)
+  'electric~tour': Object.assign({}, USER_SECTION, { cw_lobeN: 0 }),
 };
 function cowlPreset(P, face, stat, keyIn) {
   const [key, variant] = String(keyIn).split('~');
