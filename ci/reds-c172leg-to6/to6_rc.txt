@@ -4,8 +4,5 @@ nk HEAD 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046 (want 906746f11dc0f6e14b5cbd9a0
 hr vs t3 src:  1 file changed, 21 insertions(+)
 nk vs t3 src:  68 files changed, 2311 insertions(+), 1076 deletions(-)
 build t3 rc 0
-build hr rc 0
 build nk rc 0
-to6 a_nk rc 143
-to6 a_hr rc 143
-to6 a_t3 rc 143
+build hr rc 0
