@@ -5,3 +5,7 @@ same   list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)  slices 3  
 same   list:41 Super Petrel LS  (builds/candidates/superpetrel_V4_2.json)  slices 3  lamps 27  392 s
 same   list:50 Cessna 172  (builds/cessna172r_2026-11-08.json)  slices 3  lamps 32  327 s
 same   list:6 Twin busher floats 4b  (builds/candidates/Twin_busher_floats_4b.json)  slices 6  lamps 39  354 s
+same   list:18 mosquito  (builds/candidates/mosquito.json)  slices 3  lamps 23  305 s
+same   list:38 sailPlane  (builds/candidates/sailPlane.json)  slices 3  lamps 23  280 s
+same   list:56 Skymaster  (builds/player/skymaster_2026-12-21.json)  slices 6  lamps 37  285 s
+same   list:85 Archaeopteryx-alike  (builds/archaeopteryx_2026-11-10.json)  slices 0  lamps 0  307 s
