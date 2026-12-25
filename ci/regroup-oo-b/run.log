@@ -74,3 +74,8 @@ SHARD 2/4: 1 of 4 heavy jobs
 ##### G1 exit 0 (2026-12-25T11:19:59Z)
 
 ##### G2 (2026-12-25T11:20:06Z): cd /workspace/wt-regroup-oo-b && cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=JOIN,PILLAR,JOINPARITY,DERIVED
+
+##### S2-head-resume (2026-12-25T11:45:26Z): cd /workspace/wt-regroup-oo-b && test "$(git rev-parse HEAD)" = "e7ae6057407af4c514c80a472bc183a3608ed822" && echo "HEAD e7ae6057407af4c514c80a472bc183a3608ed822, checked" || { echo WRONG HEAD; exit 9; }
+HEAD e7ae6057407af4c514c80a472bc183a3608ed822, checked
+
+##### S2-head-resume exit 0 (2026-12-25T11:45:26Z)
