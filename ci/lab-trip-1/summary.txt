@@ -9,7 +9,31 @@ PHONETRIP | GATE PHONETRIP: PASS
 COMMITHYGIENE | GATE COMMITHYGIENE: PASS
 BETA | NOT RUN: a browser gate (_beta_check.js drives a headless Chromium page); this worker is node-only
 
-== EXPERIENCE's selftest lines, word for word
+== EXPERIENCE's selftest lines, word for word: no line of its block names a selftest (run_gates runs it with no --selftest argument); its whole block, word for word:
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+  ok   6a the Lab's test flight shows no menu on the way out, on the way back, or after a reload in flight; a start does, and so does Main menu pressed in flight  (null > garage > garage > null > garage > null > null)
+  ok   6b an address that names its mode still wins over the trip  (career, sandbox, null)
+  ok   6c the game's own Main menu ends the trip before it loads the page
+  ok   6d selftest: without the mark the menu is back in between  (null > null > null > null > null > null > null)
+GATE EXPERIENCE: PASS
   ok   6d selftest: without the mark the menu is back in between  (null > null > null > null > null > null > null)
 
 == FAIL rows, word for word
