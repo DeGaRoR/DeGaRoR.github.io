@@ -1,0 +1,9 @@
+fleet: the plane list, cls,!boatlab: 44 files (real 28, fantasy 16)
+builds/cub_2026-09-20_corrected.json                       477.8 kg  SM   17.0  cg 0.676 np 0.966  vTaper 0.59 hTaper 0.55 postGap 0.12  Vs 16.0 climb 2.95 roc 2.32 Vmax 39.4 L/D 9.4 cert 3.80 / 5.70 sizing applied 0.80 kg stand 0y/0b
+builds/jodel_2026-09-20_corrected.json                     469.6 kg  SM    5.5  cg 0.408 np 0.500  vTaper 0.69 hTaper 0.97 postGap 0.13  Vs 18.9 climb 2.50 roc 1.83 Vmax 44.1 L/D 9.0 cert 3.80 / 5.70 sizing applied 0.15 kg stand 0y/0b
+builds/player/chinook_modified_2026-12-04.json             389.4 kg  SM    7.5  cg 1.788 np 1.879  vTaper 0.57 hTaper 0.50 postGap 0.67  Vs 17.8 climb 3.16 roc 3.18 Vmax 41.8 L/D 9.3 cert 3.80 / 5.70 sizing applied 3.67 kg stand 0y/0b
+builds/candidates/stearman_2026-10.json                   1213.5 kg  SM    2.7  cg 0.912 np 0.953  vTaper 0.51 hTaper 0.87 postGap 0.13  Vs 22.1 climb 3.71 roc 3.88 Vmax 51.6 L/D 7.8 cert 3.80 / 5.70 sizing applied 6.66 kg stand 0y/0b
+builds/candidates/tigermoth_2026-10.json                   767.7 kg  SM    3.4  cg 0.783 np 0.830  vTaper 0.59 hTaper 0.63 postGap 0.13  Vs 18.8 climb 3.22 roc 3.61 Vmax 49.2 L/D 8.9 cert 3.80 / 5.70 sizing applied 0.32 kg stand 0y/0b
+builds/candidates/camel_2026-10.json                       728.7 kg  SM    2.1  cg 0.398 np 0.426  vTaper 0.63 hTaper 1.00 postGap 0.13  Vs 19.0 climb 3.97 roc 4.39 Vmax 50.3 L/D 8.7 cert 3.80 / 5.70 sizing applied 0.12 kg stand 0y/0b
+builds/candidates/dc3_2026-10.json                       11030.9 kg  SM   11.7  cg 4.741 np 5.170  vTaper 0.71 hTaper 0.64 postGap 0.48  Vs 34.0 climb 7.46 roc 6.32 Vmax 90.2 L/D 13.2 cert 3.80 / 5.70 sizing applied 41.31 kg stand 3311y/0b first gear at 0.90 s
+builds/pa18_floats_2026-10-23.json                         734.5 kg  SM   16.8  cg 0.686 np 0.971  vTaper 0.59 hTaper 0.55 postGap 0.12  Vs 19.9 climb 4.26 roc 3.73 Vmax 48.6 L/D 8.3 cert 3.80 / 5.70 sizing none - kg stand 0y/0b

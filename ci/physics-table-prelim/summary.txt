@@ -1,9 +1,15 @@
-PART physics-table-prelim: 2026-12-25T22:51:23Z, 20 min in
+PART physics-table-prelim: 2026-12-25T23:11:25Z, 40 min in
 job physics-table-prelim (* Game, A0 25 Dec: PRELIMINARY release table); run tree c7f0187a2332d50d4abb3b749067c5e837ca3852 (want c7f0187a2332d50d4abb3b749067c5e837ca3852); nproc 4; UTC start 2026-12-25T22:31:21Z; kills before 0
 tools (fleet_scan.js, physics_table.sh, physics_table_notes.json) from 05fcdc3b201fd5b7997c7c74f184a2502d88965f; physics_table.sh makes its own worktrees ptab/base (2da4199fd9) and ptab/new (c7f0187a23), copies fleet_scan.js into each, builds each for testing (never committed), then fleet_scan --full --list='cls,!boatlab'; worktrees removed at the end by the script
 == ptab.log so far:
 base = 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2)
+base scanned: 44 builds in 1992 s
+new = c7f0187a2332d50d4abb3b749067c5e837ca3852 (c7f0187a2332d50d4abb3b749067c5e837ca3852)
 == base.log tail:
-builds/player/skymaster_2026-12-21.json                   1063.6 kg  SM   12.8  cg 1.338 np 1.506  vTaper 0.50 hTaper 0.83 postGap 0.67  Vs 27.3 climb 9.76 roc 7.66 Vmax 72.1 L/D 9.0 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
-builds/archaeopteryx_2026-11-10.json                       166.1 kg  SM   21.8  cg 1.318 np 1.539  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.18 roc 2.43 Vmax 34.4 L/D 17.3 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
-builds/candidates/pc6_drafting_2026-11-11.json            1703.9 kg  SM   11.4  cg 1.158 np 1.375  vTaper 0.99 hTaper 1.00 postGap 0.13  Vs 23.1 climb 11.93 roc 8.90 Vmax 79.6 L/D 11.8 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
+builds/player/beaver_c-iyuk_2026-12-10.json               1657.4 kg  SM   22.1  cg 1.343 np 1.697  vTaper 0.53 hTaper 0.87 postGap 0.45  Vs 26.8 climb 8.13 roc 5.20 Vmax 75.0 L/D 11.2 cert 3.80 / 5.70 sizing none - kg stand 698y/0b first gear at 0.51 s
+builds/player/race_jojo_2026-12-24.json                    648.8 kg  SM    7.4  cg 0.538 np 0.661  vTaper 0.74 hTaper 0.97 postGap 0.13  Vs 22.3 climb 4.30 roc 4.85 Vmax 62.1 L/D 9.9 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
+44 builds in 1992 s
+== new.log tail:
+builds/candidates/camel_2026-10.json                       728.7 kg  SM    2.1  cg 0.398 np 0.426  vTaper 0.63 hTaper 1.00 postGap 0.13  Vs 19.0 climb 3.97 roc 4.39 Vmax 50.3 L/D 8.7 cert 3.80 / 5.70 sizing applied 0.12 kg stand 0y/0b
+builds/candidates/dc3_2026-10.json                       11030.9 kg  SM   11.7  cg 4.741 np 5.170  vTaper 0.71 hTaper 0.64 postGap 0.48  Vs 34.0 climb 7.46 roc 6.32 Vmax 90.2 L/D 13.2 cert 3.80 / 5.70 sizing applied 41.31 kg stand 3311y/0b first gear at 0.90 s
+builds/pa18_floats_2026-10-23.json                         734.5 kg  SM   16.8  cg 0.686 np 0.971  vTaper 0.59 hTaper 0.55 postGap 0.12  Vs 19.9 climb 4.26 roc 3.73 Vmax 48.6 L/D 8.3 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
