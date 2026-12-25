@@ -1,4 +1,6 @@
-RUNNING boxlive-2 (WORKER-10, 14:49:29Z): 5a done (phantom_base.txt); gates next
+PARTIAL boxlive-2 (WORKER-10, 14:50:03Z): CUT TO THE HASH PROOF on A0's word (A0 REDS: the trial-4 lists first). HASH after = base: waterH and waterHBuild both 510a3cc283a21ad08e7c0e1d2d55950f82299f3b on 3add6ff37c AND on 51b0cbf4a9 (3841600 points, 20 m). Steps 6 and 5b queued after the lists.
+
+== exit codes
 step 1 build exit 0 13:26:43
 step 2 phantom exit 0 13:27:12
 step 3 takeoff exit 0 14:07:43
@@ -6,3 +8,49 @@ step 4 STOPPED 14:48:23 on * World · water's change (A0's order): TOUR, TAKEOFF
 base HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
 step 5 base build exit 0 14:49:05
 step 5a base --hash --walls exit 0 14:49:29
+CUT 14:50:03 after 5a on * A0 REDS's word in A0's name ("the lists go before every other job; cut boxlive-2 to its hash proof"): step 6 (HYDRODYN, WATER, LAKEBED) and 5b (base take-offs) NOT run now; queued here after reds-fullt4-1 and -2
+
+== HASH (after vs base)
+phantom_after.txt:HASH 3841600 points (20 m): waterH 510a3cc283a21ad08e7c0e1d2d55950f82299f3b waterHBuild 510a3cc283a21ad08e7c0e1d2d55950f82299f3b  [29 s]
+phantom_base.txt:HASH 3841600 points (20 m): waterH 510a3cc283a21ad08e7c0e1d2d55950f82299f3b waterHBuild 510a3cc283a21ad08e7c0e1d2d55950f82299f3b  [24 s]
+
+== TAKEOFF (after only; the base side is step 5b, not run yet)
+takeoff_after.txt:TAKEOFF 6 water lanes: SEA, mk_sea, cb_sea, w10, w19, w22
+takeoff_after.txt:TAKEOFF SEA      -> w22      NOT ok, take-off run 335.9 m, faults [{"k":"crash","note":"the damage ended the flight: an impact of 12 g","t":495.2},{"k":"yield","note":"4397 member(s) yielded (first: {\"beam\":124,\"cls\":\"fus\",\"t\":501.2473611343715})","t":495.2},{"k":"break","note":"28 member(s) broke","t":495.2},{"k":"prop-strike","note":"the propeller struck (ground, t 501.4)","t":495.2}], 495 s sim [151 s] outcome capsized, landed on null, dep {"turned":5.8,"uturn":false,"latMax":0,"rollS":35,"rollFromEnd":35,"toDist":335.9,"taxiT":2}, damage {"y":4397,"b":28,"crashed":true}
+takeoff_after.txt:TAKEOFF mk_sea   -> SEA      ok, take-off run 335.4 m, faults [], 516 s sim [184 s] outcome completed, landed on SEA, dep {"turned":5.8,"uturn":false,"latMax":0,"rollS":35,"rollFromEnd":35,"toDist":335.4,"taxiT":2}, damage {"y":0,"b":0,"crashed":false}
+takeoff_after.txt:TAKEOFF cb_sea   -> w10      ok, take-off run 352.1 m, faults [], 918 s sim [492 s] outcome completed, landed on w10, dep {"turned":233.9,"uturn":true,"latMax":35.4,"rollS":359.3,"rollFromEnd":359.3,"toDist":352.1,"taxiT":440.3}, damage {"y":0,"b":0,"crashed":false}
+takeoff_after.txt:TAKEOFF w10      -> cb_sea   ok, take-off run 334.5 m, faults [], 893 s sim [443 s] outcome completed, landed on cb_sea, dep {"turned":229.9,"uturn":true,"latMax":27.7,"rollS":146.5,"rollFromEnd":146.5,"toDist":334.5,"taxiT":459.9}, damage {"y":0,"b":0,"crashed":false}
+takeoff_after.txt:TAKEOFF w19      -> w22      NOT ok, take-off run 346.5 m, faults [{"k":"crash","note":"the damage ended the flight: an impact of 12 g","t":746.9},{"k":"yield","note":"4258 member(s) yielded (first: {\"beam\":124,\"cls\":\"fus\",\"t\":753.081666608208})","t":746.9},{"k":"break","note":"28 member(s) broke","t":746.9},{"k":"prop-strike","note":"the propeller struck (ground, t 753.2)","t":746.9}], 747 s sim [354 s] outcome capsized, landed on null, dep {"turned":229.9,"uturn":true,"latMax":27.2,"rollS":145.8,"rollFromEnd":145.8,"toDist":346.5,"taxiT":272.9}, damage {"y":4258,"b":28,"crashed":true}
+takeoff_after.txt:TAKEOFF w22      -> w19      NOT ok, take-off run 350.3 m, faults [{"k":"crash","note":"the damage ended the flight: an impact of 10 g","t":957.6},{"k":"yield","note":"1677 member(s) yielded (first: {\"beam\":124,\"cls\":\"fus\",\"t\":963.5666665362285})","t":957.6},{"k":"break","note":"22 member(s) broke","t":957.6},{"k":"prop-strike","note":"the propeller struck (ground, t 963.7)","t":957.6}], 958 s sim [781 s] outcome gave-up, landed on null, dep {"turned":217.8,"uturn":true,"latMax":18,"rollS":148.7,"rollFromEnd":148.7,"toDist":350.3,"taxiT":792.4}, damage {"y":1677,"b":22,"crashed":true}
+
+== GATE lines (step 4 before it was stopped)
+
+== CENSUS / CLUSTER / STRIP / LOST / WALLS
+phantom_after.txt:CENSUS phantom water (build-wet, dry live, 10 m cells): 1550 cells = 15.5 ha in 62 clusters of 200 m; deepest 24.82 m at 6605,-5115 (level 59.22)  [8 s]
+phantom_after.txt:CENSUS depth: >= 0.3 m 14.6 ha, >= 1 m 12.2 ha, >= 2 m 10.6 ha, >= 5 m 8.0 ha, >= 10 m 3.7 ha
+phantom_after.txt:CLUSTER max 24.82 m, 0.92 ha, level 59.22 at 6605,-5115, nearest w19 1084 m
+phantom_after.txt:CLUSTER max 23.98 m, 1.57 ha, level 59.22 at 6595,-5115, nearest w19 1082 m
+phantom_after.txt:CLUSTER max 22.00 m, 1.41 ha, level 103.14 at 3195,-18725, nearest cb_sea 1856 m
+phantom_after.txt:CLUSTER max 21.94 m, 0.40 ha, level 103.14 at 3205,-18755, nearest cb_sea 1877 m
+phantom_after.txt:CLUSTER max 19.04 m, 0.16 ha, level 103.14 at 3205,-18805, nearest cb_sea 1896 m
+phantom_after.txt:CLUSTER max 18.83 m, 0.54 ha, level 103.14 at 3195,-18805, nearest cb_sea 1886 m
+phantom_after.txt:CLUSTER max 13.53 m, 1.70 ha, level 56.72 at -495,-10695, nearest w15 2122 m
+phantom_after.txt:CLUSTER max 12.32 m, 0.24 ha, level 321.10 at 9105,-7575, nearest mt_strip 1627 m
+phantom_after.txt:CLUSTER max 12.04 m, 0.76 ha, level 59.22 at 6395,-5115, nearest w19 1050 m
+phantom_after.txt:CLUSTER max 12.01 m, 0.04 ha, level 304.67 at 9205,-8065, nearest mt_strip 2106 m
+phantom_after.txt:CLUSTER max 11.00 m, 1.46 ha, level 59.22 at 6625,-5205, nearest w19 1004 m
+phantom_after.txt:CLUSTER max 8.00 m, 1.18 ha, level 56.72 at -395,-10625, nearest w15 2006 m
+phantom_after.txt:CLUSTER max 7.88 m, 0.20 ha, level 24.89 at 3115,-2845, nearest w5 60 m
+phantom_after.txt:CLUSTER max 7.03 m, 0.21 ha, level 59.22 at 6595,-5205, nearest w19 995 m
+phantom_after.txt:CLUSTER max 6.64 m, 0.10 ha, level 56.72 at -495,-10595, nearest w15 2043 m
+phantom_after.txt:STRIP land  w2           within 300 m: 0.59 m deep at 245,255, 159 m off the strip; approach: none
+phantom_after.txt:STRIP land  xw_rough     within 300 m: 0.59 m deep at 245,255, 180 m off the strip; approach: 0.39 m deep 37 m past the end
+phantom_after.txt:STRIP land  HOME         within 300 m: 0.36 m deep at 235,265, 296 m off the strip; approach: none
+phantom_after.txt:STRIP land  w5           within 300 m: 7.88 m deep at 3115,-2845, 17 m off the strip; approach: 4.94 m deep 14 m past the end
+phantom_after.txt:STRIP water w19          within 300 m: none; approach: 1.81 m deep 1681 m past the end
+phantom_after.txt:CENSUS strips: 4 of 33 have phantom water within 300 m, 3 in an approach corridor  [8 s]
+phantom_after.txt:LOST drawn water cells (lake field > -3 m, 10 m cells in every box): 184047 drawn, 0 where the live read differs, 0 lost  [9 s]
+phantom_after.txt:WALLS before (build read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [17 s]
+phantom_after.txt:WALLS after (live read): 180 clusters of 200 m, 3090 pairs >= 1 m, largest 8.17 m  [25 s]
+phantom_base.txt:WALLS before (build read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [14 s]
+phantom_base.txt:WALLS after (live read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [21 s]

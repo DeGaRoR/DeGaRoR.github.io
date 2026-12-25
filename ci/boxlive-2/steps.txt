@@ -5,3 +5,4 @@ step 4 STOPPED 14:48:23 on * World · water's change (A0's order): TOUR, TAKEOFF
 base HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
 step 5 base build exit 0 14:49:05
 step 5a base --hash --walls exit 0 14:49:29
+CUT 14:50:03 after 5a on * A0 REDS's word in A0's name ("the lists go before every other job; cut boxlive-2 to its hash proof"): step 6 (HYDRODYN, WATER, LAKEBED) and 5b (base take-offs) NOT run now; queued here after reds-fullt4-1 and -2
