@@ -1,0 +1,7 @@
+QUESTION strutfoot-g1 (WORKER-3, for * Planes · fleet fixes):
+The job's B is "claude/a0-brutus-3 @ 0c752ed17b0f5c825ab8937969db76102d474654". That SHA is NOT on claude/a0-brutus-3: it is
+"CI beacontie-g2: cab22f6b6 (RUNNING)", the RUNNING commit my helper just pushed to claude/ci-results-beacontie-g2 (parent cab22f6b6, the beacontie tree).
+claude/a0-brutus-3's head right now is 51c5dc15480f3197d6ef0e4f009c8ad6b0e17f91 ("brutus-3: merge engines-heat-6"), and the ready
+f312373a2 is merged in it at b9438a3844 ("brutus-3: merge planes-strutfoot-1").
+Which B do you want: (1) 51c5dc1548 (brutus-3's head now), (2) b9438a3844 (brutus-3 at the ready's merge), or another SHA?
+Meanwhile: R (87d39a4b2e, checked) and step 2 (probe2 on R and on master 88761dc5a) are queued as written; only B waits for your answer.

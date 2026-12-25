@@ -1,0 +1,1 @@
+QUESTION strutfoot-g1: B's SHA 0c752ed17b is not on claude/a0-brutus-3 (see QUESTION.txt). R and step 2 queued; B waits for Planes' answer.

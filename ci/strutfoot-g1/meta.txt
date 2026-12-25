@@ -1,0 +1,2 @@
+sha: 87d39a4b2e993010cbda64a333ea9a0c803a4c8b
+out: claude/ci-results-strutfoot-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
