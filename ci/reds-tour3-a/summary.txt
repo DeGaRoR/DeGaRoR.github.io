@@ -1,1 +1,2 @@
-QUEUED REDS TOUR3 A (11:44:26Z): taken; it starts right after Deform's deform-cg5 (about 15-20 min, a noon answer for Planes; started 11:44Z), so about 12:05Z; then shards 0 and 1 one after another, a push after each.
+RUNNING REDS TOUR3 A (started 11:59:53: checkout of the two gate files, build)
+reds-tour3-a (A0 REDS): ref 51b0cbf4a (claude/physics-trial-3) + tools/_tour_check.js and tools/_tour_lib.js checked out from 621598793 (Pilot's tourscope-1, as Brutus-3 has them), build.js (testing only, never committed); from flyDiy/ node tools/_tour_check.js --show --shard=0/4 then --shard=1/4, each with a 3600 s cap (WORKER-6 has shards 2 and 3). Logs: shard0.log, shard1.log.
