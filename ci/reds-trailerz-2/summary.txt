@@ -2,7 +2,7 @@ reds-trailerz-2 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA 19cd3d7
 build: exit 0   gates: exit 1
   GATE TRAILER: PASS
   GATE DRIVETRAFFIC: PASS
-  DRIVE-TRIP: running
+  DRIVE-TRIP: NO VERDICT (THROW, no GATE line: ReferenceError: PREM is not defined, at _drive_trip_check.js:380; exit code 1 - a code error, not a kill, so not re-run)
   GATE NAMES: PASS
   GATE ZONES: PASS
 
