@@ -1,0 +1,2 @@
+LINE 1/14 start 03:25:25: node tools/build.js
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0
