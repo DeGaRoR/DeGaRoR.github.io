@@ -1,0 +1,102 @@
+(0 s, 6 builds + the V-tail Cub)
+Cub:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+Jodel:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+metal Cessna:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+Cessna floats:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+twin floatplane:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+Super Petrel:
+  FAIL  the child ran: laude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:39:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+The V-tail Cub (its tail strips read the body axes: the SPLIT path):
+  FAIL  the child ran: aude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_deform-dmgint/flyDiy/tools/_dmg_integrity_check.js:126:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+Broke up (the flight over at once): none of the crash runs
+  0/7 checks
+GATE DMGINTEGRITY: FAIL
