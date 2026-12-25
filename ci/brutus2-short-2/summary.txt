@@ -1,0 +1,22 @@
+DONE brutus2-short-2: PM 2bb84bb97 2 PASS / 2 FAIL; SF 103a6283f 3 PASS / 1 FAIL
+  - PM PROGRAMS now GETS A VERDICT: FAIL (1), row 3 only = master's red word for word (master 00457e2f3 alone, brutus2-short); no throw any more
+  - PM FRAMECOST still FAIL (2), the same two uniforms-bytes rows as brutus2-short (master alone PASS there) -> for A0
+  - SF SKINMAT PASS now; SF PROGRAMS FAIL (1), row 3 only = master's
+  - run at --jobs=1 per tree (beside w26-a, to spare its CPU); each tree checkout -f + clean, HEAD checked before and after build, caches off; built, never committed; 0 OOM kills; no browser started (watchdog fired 0 times); WORKER-7 alone, no helper
+
+== PM 2bb84bb9721e445e19b21645bca3538dd696f296: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PROGRAMS,FRAMECOST,BUILT,COMMITHYGIENE
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE FRAMECOST: FAIL (2)
+      FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1027736
+      FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1026388
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+
+== SF 103a6283fcee40852efafc3d0d4fa0d6a43f9d94: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=SKINMAT,PROGRAMS,BUILT,COMMITHYGIENE
+  GATE SKINMAT: PASS
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+

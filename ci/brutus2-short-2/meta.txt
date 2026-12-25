@@ -1,0 +1,11 @@
+pm start 2026-12-25T12:52:58Z
+pm end 2026-12-25T12:58:17Z
+sf end 2026-12-25T12:58:31Z
+base end 2026-12-25T12:58:31Z
+# HEAD 2bb84bb9721e445e19b21645bca3538dd696f296 (want 2bb84bb9721e445e19b21645bca3538dd696f296) 2026-12-25T12:52:59Z; worktree cleaned; caches off; nproc 4
+# build rc=0 HEAD after build 2bb84bb9721e445e19b21645bca3538dd696f296
+# rc=1 end 2026-12-25T12:58:17Z; OOM kills during: 0
+# HEAD 103a6283fcee40852efafc3d0d4fa0d6a43f9d94 (want 103a6283fcee40852efafc3d0d4fa0d6a43f9d94) 2026-12-25T12:58:17Z; worktree cleaned; caches off; nproc 4
+# build rc=0 HEAD after build 103a6283fcee40852efafc3d0d4fa0d6a43f9d94
+# rc=1 end 2026-12-25T12:58:31Z; OOM kills during: 0
+job: brutus2-short-2 (* Livery)
