@@ -17450,6 +17450,7 @@
     // they fly to the strip bolted to the wing.
     rigLift = 0; clearLoadViz();
     inGarage = false; rolledOut = true;
+    try { flLayout(); } catch (e) {}   // EDIT-FAST (a): the flight screen laid out on the way out (the loop skips it in the shed)
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
@@ -18061,6 +18062,11 @@
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
+  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
+  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
+  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
+  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
+  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
@@ -23239,7 +23245,10 @@
     if (bad && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw) $('flNoticeV').textContent = st.any
       ? 'the bench has not passed for this build'
       : 'nothing on the bench has been run for this build';
-    if (shakeDeferred()) flVs = 0;                                // G1302: re-read post-idle
+    // LAB-WORKERS 2 (the HP's Lab profile, 24 Dec): flVs is a FLIGHT's number (the stall warning, the IAS floor) - off a flight it
+    // is not computed. The bench's first render (benchInit, at the page's evaluation, before the boot) ran the TEMPLATE's
+    // shakedown here on a new core: 1.25 s on the HP for an aeroplane nobody sees. A flight's phase moves call this again.
+    if (shakeDeferred() || !started) flVs = 0;                    // G1302: re-read post-idle
     else try { const sh = shakeOf(); flVs = (sh && sh.Vs) || 0; } catch (e) { flVs = 0; }
     flLayout();                 // the phase name is half of the PFD's width
   }
@@ -24636,6 +24645,8 @@
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
+  // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps
+  try { if (/[?&]phys2=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS2 = false; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
@@ -25320,7 +25331,10 @@
       } catch (e) { console.error('wip restore:', e); }
     }
     // G999: the shakedown of the aeroplane about to be built, in this task; the build in the next
-    if (screenCan() && typeof buildGen === 'function' && typeof genShakedown === 'function') {
+    // LAB-WORKERS 2: ...but only where no sheet thread will compute it (G2920): with the thread the garage's readouts ask it
+    // and step down until it lands (G1302) - nothing in the boot reads the sheet (the HP: 1.2-1.5 s off the page, the same
+    // numbers ~15 s after the garage is up). No thread (file://, ?sheetw=0, a dead link): the warm, as before
+    if (screenCan() && (!SHEET || SHEET.dead) && typeof buildGen === 'function' && typeof genShakedown === 'function') {
       try { shakeFetch(buildGen(genSpec)); } catch (e) { console.warn('shakedown warm:', e && e.message); }
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }

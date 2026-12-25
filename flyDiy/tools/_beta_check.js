@@ -133,6 +133,14 @@ console.log('BETA the beta rows\' pictures on disk');
   const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'official_planes.json'), 'utf8')).rows;
   const TH = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'thumbs', 'index.json'), 'utf8')).thumbs;
   const HE = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'heroes', 'index.json'), 'utf8')).heroes;
+  // BAKED-FROM (BETA-CONTENT, 24 Dec): the bake records the card file and its content (git hash-object) each list: picture was
+  // drawn from (thumb_bake.js index.from). A picture whose record names this row's file with the file's content as it is now is
+  // CURRENT whatever the dates say: a card change that does not touch the drawing (WS-553 Part A's layoutV insert, 23 Dec) re-bakes
+  // byte for byte, and git then has no newer picture to date. No record, another file, or other content: the date rule as before.
+  const TF = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'thumbs', 'index.json'), 'utf8')).from || {};
+  const HF = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'heroes', 'index.json'), 'utf8')).from || {};
+  const blobOf = f => { try { return execFileSync('git', ['hash-object', '--', f], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) { return ''; } };
+  const sameAs = (R, key, f) => !!(R[key] && R[key].file === f && R[key].blob && R[key].blob === blobOf(f));
   // a file's date: its last commit, or (changed in the tree, not committed) its mtime
   const dirty = new Set(String(execFileSync('git', ['status', '--porcelain', '--', 'builds', 'media/thumbs', 'media/heroes'], { cwd: ROOT, encoding: 'utf8' }))
     .split('\n').filter(Boolean).map(l => l.slice(3).replace(/^"|"$/g, '').replace(/^flyDiy\//, '')));
@@ -144,7 +152,7 @@ console.log('BETA the beta rows\' pictures on disk');
     const key = p.thumb || 'list:' + n, t = TH[key], h = HE[key];
     if (!t || !fs.existsSync(path.join(ROOT, 'media', 'thumbs', t)) || !h || !fs.existsSync(path.join(ROOT, 'media', 'heroes', h))) { bad.push(n + ' ' + key); continue; }
     if (p.file) { const b = when(p.file), tt = when('media/thumbs/' + t), hh = when('media/heroes/' + h);
-      if (tt < b || hh < b) old.push(n + ' ' + key + ' (build ' + new Date(b * 1000).toISOString().slice(0, 10) + ')'); }
+      if ((tt < b && !sameAs(TF, key, p.file)) || (hh < b && !sameAs(HF, key, p.file))) old.push(n + ' ' + key + ' (build ' + new Date(b * 1000).toISOString().slice(0, 10) + ')'); }
   }
   ok(!bad.length, 'BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)', bad.join(', ') || B.length + ' rows');
   ok(!old.length, 'BETA: every beta row\'s pictures are current (baked after its build file\'s last change)', old.join(', ') || B.length + ' rows');

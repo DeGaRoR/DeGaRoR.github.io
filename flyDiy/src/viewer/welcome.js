@@ -265,7 +265,16 @@
     if (force('welcome', q)) { out.screen = 'welcome'; out.why = '?welcome=1'; return out; }
     if (rec && rec.exp === 'phone' && exp === 'desktop' && env.webgl2) { out.screen = 'welcome'; out.why = 'the full game, chosen after the light experience: its graphics asked once'; return out; }   // WS-455
     if (rec && rec.gpu === gpuName) { out.why = 'this card was seen (' + rec.preset + ')'; return out; }
-    if (!rec && read(store, 'flydiy.gfx')) { out.why = 'a choice saved in the menu'; out.adopt = true; return out; }
+    // PRESET-PICK (Perf Lead 24 Dec, A0's go for the user's rule of 9 Dec: "the preset auto-picked to match the card, smooth and not
+    // too degraded"): a choice saved before the welcome existed (October: those saves hold the old default, gamer) was adopted
+    // silently - the user's own GTX 1060 and HD 620 loaded on gamer. A saved preset ABOVE this card's suggestion shows the welcome
+    // ONCE for this card (remember() then records it), the saved one a button away (out.saved: the screen's start); a saved preset
+    // at or below the suggestion, or a custom mix, is adopted as before
+    if (!rec && read(store, 'flydiy.gfx')) {
+      let sp = null; try { sp = JSON.parse(read(store, 'flydiy.gfx')).preset; } catch (e) {}
+      if (rank(sp) >= 0 && rank(out.suggest) >= 0 && rank(sp) > rank(out.suggest)) { out.screen = 'welcome'; out.saved = sp; out.why = 'a suggestion for this card (the saved choice, ' + sp + ', is above it)'; return out; }
+      out.why = 'a choice saved in the menu'; out.adopt = true; return out;
+    }
     out.screen = 'welcome'; out.why = rec ? 'a new graphics card' : 'the first visit';
     return out;
   };
@@ -442,6 +451,8 @@
     const other = el('button', 'wlink', 'choose another'); other.type = 'button';
     other.onclick = () => { pills.hidden = !pills.hidden; };
     foot.appendChild(play); foot.appendChild(other);
+    // PRESET-PICK: an old save above the suggestion (decide's out.saved) - the suggestion is offered, the saved preset one click away
+    if (d.saved && LABEL[d.saved] && !(opt && (opt.back || opt.recheck))) { const keep = el('button', 'wlink', 'keep ' + LABEL[d.saved]); keep.type = 'button'; keep.dataset.act = 'keep'; keep.title = 'the preset this browser had saved'; keep.onclick = () => { o.remove(); res(d.saved); }; foot.appendChild(keep); }
     // G2210: the menu's Settings can be left as it was (resolves null: nothing chosen)
     if (opt && opt.back) { const back = el('button', 'wlink', 'back'); back.type = 'button'; back.onclick = () => { o.remove(); res(null); }; foot.appendChild(back); }
     card.appendChild(foot);

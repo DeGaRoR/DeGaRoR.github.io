@@ -234,6 +234,10 @@ const DOORS = {
     // (WS-247, 7 Dec: GATE SKISEL boots the page under node (_page_node.js) with the Cub's file, its skis row set, as the
     // autosave (flydiy.wip) - the page's own load chain, in the worker and inline)
     '_skisel_check',
+    // (EDIT-FAST, REDS 25 Dec: GATE EDITFASTEQ boots the page under node (_page_node.js) with each build's file as its autosave
+    // (flydiy.wip) and moves the page's own sliders - the page's own load chain. Through _load_build the page would be handed
+    // an already-joined spec and join it again: not the user's file through the page's door any more)
+    '_editfast_eq_check',
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',

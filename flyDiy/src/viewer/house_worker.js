@@ -419,7 +419,7 @@ const HOUSE_WORKER = (() => {
       if (!flag()) return off('off (?housew=0)');
       if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return off('no worker here');
       if (!o || !o.island || !o.premises) return off('no island premises');
-      const base = new URL('.', location.href).href, ver = W.FLYDIY_BUILD, core = W.FLYDIY_CORE_SHA;
+      const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href, ver = W.FLYDIY_BUILD, core = W.FLYDIY_CORE_SHA;
       const urls = { three: urlOf(base, 'vendor/three.min.js'), core: base + 'tools/flight_core.js' + (core ? '?v=' + encodeURIComponent(core) : ''), simHost: urlOf(base, 'src/viewer/sim_host.js', ver) };
       for (const [, f] of HW_FILES.concat(HW_LAZY)) urls[f] = urlOf(base, f, ver);
       const self = urlOf(base, 'src/viewer/house_worker.js', ver);

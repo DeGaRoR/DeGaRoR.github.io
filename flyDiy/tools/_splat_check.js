@@ -487,7 +487,11 @@ function checkV2(splice, splice0, quiet, stage = 0) {
   // vary) in registers; stage 0 (TERRAIN STEP 1, the ladder's 'quick') keeps none of it
   if (stage === 0) say(!/#define V2_PATCH/.test(tx) && !/gfMixNoise|uSMatM|uSVary/.test(tx.replace(/#ifdef V2_PATCH[\s\S]*?#endif/g, '')), 'v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)');
   else { const U = splice.uniforms;
-    say(/#define V2_PATCH/.test(tx) && /float gfMixNoise\(/.test(tx) && /float v2MixN\(/.test(tx) && /gV2sh = gfShade\(/.test(tx), 'v2 stage 1: the fields\' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)');
+    say(/#define V2_PATCH/.test(tx) && /float gfMixNoise\(/.test(tx) && /float v2MixN\(/.test(tx) && /gV2sh = (gfShade|v2Shade)\(/.test(tx), 'v2 stage 1: the fields\' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade / v2Shade)');
+    // PLATEAU 30 (the user, 24 Dec: "A and B look OK"): by default the vary reads its baked texture (v2Shade over uV2VNoise, no ALU hashes) and a
+    // code wears ONE set (GS_V2NOTRI defined in the text: no mask read, so no mask texture declared); ?v2vary=0 / ?v2notri=0 give the text as before
+    say(/gV2sh = v2Shade\(/.test(tx) && /uniform sampler2D uV2VNoise;/.test(tx) && /#define GS_V2NOTRI 1/.test(tx) && !/uniform sampler2D uV2Noise;/.test(tx),
+      'v2 stage 1+ default: the vary from its baked texture (v2Shade, uV2VNoise) and one colour set a code (GS_V2NOTRI; no mask texture) - the user 24 Dec');
     say(['uV2NA', 'uV2NB', 'uV2NC', 'uV2FA', 'uV2FB', 'uV2FC'].every(k => U[k] && U[k].value.length === 17), 'v2 stage 1: the per-code set rows near and far, 17 wide'); }
   // S0.3 ('textured', the user 9 Dec: "we need to have a level doing that"): stage 2 = stage 1 + the texel in colour over its
   // set's mean rgb (V2_TEX; the same fetch sites, held above); stages 0 and 1 wear the luminance alone

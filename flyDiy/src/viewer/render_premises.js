@@ -3132,10 +3132,20 @@ function make(THREE, scene, world, rec0, opts) {
   // THE BAKE'S PROGRAMS OFF THE FRAME (G593): a town material's first variant, or a canonical finish no house had
   // drawn with, linked synchronously on the first frame that drew the cell. compileAsync (KHR_parallel_shader_compile)
   // links them in the background; three reuses the program on the draw.
+  // TOWN-FOLD 1 (HLOD-RT, 24 Dec, the HP world-up plan's line 2): KEYED FOR THE TARGET THE FRAME DRAWS INTO. hlodWarm runs in
+  // the tick, between frames, where the bound target is the canvas: three keyed every program for the canvas's tone map and
+  // colour space (TONE=Cineon OUT=sRGB) while the world draws into the resolve's linear target (OUT=linear) - each program
+  // linked twice, the canvas one never drawn (1060 Retro census, brutus-1: 21 town/shed programs compiled 'canvas' in the
+  // ring and settle, useT null; ~1.5 s a link on the HP's HD 620). o.target() is app.js's worldCompile target (aa.target(),
+  // null where the canvas IS the target); undefined = no opinion, the bound one as before. ?hlodrt=0: as before
   function hlodWarm() {
     const R = o.renderer && o.renderer(), cam = o.camera && o.camera();
     if (!HLOD.warm.length || !R || !cam || typeof R.compileAsync !== 'function') { HLOD.warm.length = 0; return; }
-    for (const ng of HLOD.warm.splice(0)) { try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    const T = o.target ? o.target() : undefined, bind = T !== undefined && typeof R.setRenderTarget === 'function', prev = bind ? R.getRenderTarget() : null;
+    try {
+      if (bind) R.setRenderTarget(T);
+      for (const ng of HLOD.warm.splice(0)) { try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    } finally { if (bind) R.setRenderTarget(prev); }
   }
   function hlodStats() {
     let nd = 0, nm = 0, td = 0, tm = 0;

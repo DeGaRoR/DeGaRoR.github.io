@@ -323624,3 +323624,24 @@ THE USER, 15 Dec: "we already have the mechanics that sets the right propeller w
 - THE BEACON TIE (_cage_light.js sites, the top slice's bins): the interrupt step turned the Cub red on four rows (seatH, halfW, roofY, noseDroop), the beacon's two lamp meshes 35 um off - and it stayed red with slicing off altogether, so not D1. Cause: the rudder's top has 12 vertices within 1 um of one height at two chord places 4 mm apart; the strict '>' kept whichever came first, the full rebuild and the short path stand the craft 4.7 um apart, the pick flipped, the fitted slope moved 1 % and the beacon with it. Now of the vertices within 1 um of a bin's top the least z is the bin's point, every time. The long build already took that point on the Cub: no card edited.
 - FLEET: tools/_beacon_tie_fleet.js (every lamp of a card, old rule vs new) on 20 of the 106 cards (W3 beacontie-g1/g2: Cub, Jodel, Chinook, Stearman, Tiger Moth, Camel, DC-3, PA-18 floats, Super Petrel, Ruckus x2, Carbon Cub, Cessna 172, Twin busher floats 4b, mosquito, sailPlane, Skymaster, Archaeopteryx, PC-6, the four-engine test copy): TIEFLEET 0 moved, 0 failed. The other 86 not run.
 - Gates: see the ready message (D1 on its own: INSTANTREL x3, INSTANT, UISMOKE, UISMOKE-PHONE, FLYPOSE, GARAGEBUGS, GEAR, RETRACT, COMMITHYGIENE PASS on W9 ws554d-g1; DERIVED's Baron engNacAt and PC-6 Wiplines stand fail the same on base 1c53c0eea).
+
+
+## PHYS2 - THE SNAPSHOT IN THE CIRCUIT WAS ALMOST A SECOND PHYSICS STEP (23 Dec 2026, Perf Lead's FORK-PHYS)
+The user (23 Dec): the Cub at 100 % real time in the Lab's flight, the DC-3 at 95 %. The HP laptop ran the worker at a dilation of
+0.94 with stepMs 14-16 ms. `tools/perf/phys2_prof.js` (the worker's own host made in node on the test field, makeWorld opts.flat as
+the Lab; per frame H.step, then H.write + H.meta + a structuredClone, as a publish costs; `--prof` an in-process V8 profile with the
+hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved A/B of two cores and hosts) found, on WORKER-3:
+- in the circuit the SNAPSHOT cost 0.9x the Cub's step (H.meta 0.46 + clone 0.71 ms against 1.33 ms; ground and climb 0.14 ms), the
+  DC-3 0.54x (0.62 + 1.05 against 3.07). ap.intent.path (43_pilot G710: the filleted air path, up to 4000 points) was 78 kB on the
+  Cub's downwind and 120 kB on the DC-3's, copied and cloned on every snapshot; above stepMs 15 ms the worker publishes every step
+  (SLOW-EVEN, WS-391) - stepMs does not show it, the dilation does.
+- PHYS2-SNAP: sim_host.js sends intent.path and intent.taxi as SIM_HOST_SAME while the pilot holds the object it sent last (the rule
+  SIM_HOST_AP_RARE flies ap.path / ap.legs by: a patternPath object is new for a new plan, never changed in place); sim_view.js take
+  puts its copy back at the key's own place. apNew and 'resend' clear it with the rare fields. GATE SNAPSAME (core): every snapshot
+  of the Cub's and DC-3's circuits, a taxi, a reset and a new view, the real view's ap.intent = the full copy as cloned (same keys in
+  the same order, numbers by Object.is; NOT v8.serialize bytes: a clone turns a whole double into a small integer); --selftest: a path changed in place is caught. If a pilot ever edits a path IN PLACE, give it a new object (or a version).
+- two solver sweeps that change no number (30_solver.js substep): a held AEROSTEP substep's forces in one sweep (0 + a, G m + a), and
+  out.alt only on the substeps that write the readouts (subOut).
+- ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
+- the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
+  integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.

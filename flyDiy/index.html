@@ -5317,7 +5317,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='38bb8e18b82c';window.FLYDIY_BUILD_DATE='2026-12-24T15:15:27.899Z';</script>
+<script>window.FLYDIY_BUILD='816a65f3c73f';window.FLYDIY_BUILD_DATE='2026-12-25T03:00:17.355Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -7389,7 +7389,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MENU_MUSIC
     if (force('welcome', q)) { out.screen = 'welcome'; out.why = '?welcome=1'; return out; }
     if (rec && rec.exp === 'phone' && exp === 'desktop' && env.webgl2) { out.screen = 'welcome'; out.why = 'the full game, chosen after the light experience: its graphics asked once'; return out; }   // WS-455
     if (rec && rec.gpu === gpuName) { out.why = 'this card was seen (' + rec.preset + ')'; return out; }
-    if (!rec && read(store, 'flydiy.gfx')) { out.why = 'a choice saved in the menu'; out.adopt = true; return out; }
+    // PRESET-PICK (Perf Lead 24 Dec, A0's go for the user's rule of 9 Dec: "the preset auto-picked to match the card, smooth and not
+    // too degraded"): a choice saved before the welcome existed (October: those saves hold the old default, gamer) was adopted
+    // silently - the user's own GTX 1060 and HD 620 loaded on gamer. A saved preset ABOVE this card's suggestion shows the welcome
+    // ONCE for this card (remember() then records it), the saved one a button away (out.saved: the screen's start); a saved preset
+    // at or below the suggestion, or a custom mix, is adopted as before
+    if (!rec && read(store, 'flydiy.gfx')) {
+      let sp = null; try { sp = JSON.parse(read(store, 'flydiy.gfx')).preset; } catch (e) {}
+      if (rank(sp) >= 0 && rank(out.suggest) >= 0 && rank(sp) > rank(out.suggest)) { out.screen = 'welcome'; out.saved = sp; out.why = 'a suggestion for this card (the saved choice, ' + sp + ', is above it)'; return out; }
+      out.why = 'a choice saved in the menu'; out.adopt = true; return out;
+    }
     out.screen = 'welcome'; out.why = rec ? 'a new graphics card' : 'the first visit';
     return out;
   };
@@ -7566,6 +7575,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MENU_MUSIC
     const other = el('button', 'wlink', 'choose another'); other.type = 'button';
     other.onclick = () => { pills.hidden = !pills.hidden; };
     foot.appendChild(play); foot.appendChild(other);
+    // PRESET-PICK: an old save above the suggestion (decide's out.saved) - the suggestion is offered, the saved preset one click away
+    if (d.saved && LABEL[d.saved] && !(opt && (opt.back || opt.recheck))) { const keep = el('button', 'wlink', 'keep ' + LABEL[d.saved]); keep.type = 'button'; keep.dataset.act = 'keep'; keep.title = 'the preset this browser had saved'; keep.onclick = () => { o.remove(); res(d.saved); }; foot.appendChild(keep); }
     // G2210: the menu's Settings can be left as it was (resolves null: nothing chosen)
     if (opt && opt.back) { const back = el('button', 'wlink', 'back'); back.type = 'button'; back.onclick = () => { o.remove(); res(null); }; foot.appendChild(back); }
     card.appendChild(foot);
@@ -13059,7 +13070,7 @@ function simHostFetchAgain(F, S) {
 <script>
 (function () {
   window.FLYDIY_CAREER_WANT = function () { return /[?&](career|map|freight)=1(&|$)/.test(location.search || '') || window.FLYDIY_MODE === 'career'; };
-  var SRC = window.FLYDIY_CAREER_SRC = "career_core.eb215d47.js";
+  var SRC = window.FLYDIY_CAREER_SRC = "career_core.8d89651d.js";
   var mode = window.FLYDIY_WELCOME ? Promise.resolve(window.FLYDIY_WELCOME).then(null, function () {}) : Promise.resolve();
   var load = window.FLYDIY_CAREER_LOAD = mode.then(function () {
     if (!window.FLYDIY_CAREER_WANT()) return false;
@@ -35857,13 +35868,24 @@ function makeSim(def, world) {
   // stays on the ground is K 1 to the bit (a taxi, a take-off roll up to the lift-off, a landing from its touchdown frame on).
   const AERO_VLOW = 15;   // m/s, the out.V the last pass wrote (under any of our aeroplanes' stall)
   let gTouch = true, kF = AERO_K;
+  // PHYS2 (Perf Lead 23 Dec): the step's sweeps that change no number (substep below); FLYDIY_PHYS2 false (the page's ?phys2=0,
+  // the worker's through its init) flies the old sweeps - the HP's A/B on one page
+  const PHYS2_ON = !(typeof FLYDIY_PHYS2 === 'boolean' && FLYDIY_PHYS2 === false);
   function substep(dt) {
+    // PHYS2 (Perf Lead 23 Dec, the Cub's real time on the HP): A HELD SUBSTEP SETS ITS FORCES IN ONE SWEEP - the weight and the
+    // held air, the same two operations on each number as the zeroing sweep and the add sweep did ((0 + a), (G m + a), (0 + a);
+    // `0 + a` written out: it is +0 for a = -0, as the old add made it), so every bit is the old two sweeps'
+    if (kF !== 1 && aeroPh !== 0 && PHYS2_ON) {
+      for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] = 0 + fAero[i3]; f[i3+1] = G*m[i] + fAero[i3+1]; f[i3+2] = 0 + fAero[i3+2]; }
+      if (++aeroPh === AERO_K) aeroPh = 0;
+    } else {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
     if (kF === 1) aeroPass(false);
     else {
       if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAero[i3+1] = f[i3+1] - G*m[i]; fAero[i3+2] = f[i3+2]; } }
-      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }   // (PHYS2 off: the old add sweep)
       if (++aeroPh === AERO_K) aeroPh = 0;
+    }
     }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
@@ -36223,9 +36245,13 @@ function makeSim(def, world) {
     for (const C of clusters) { if (C.off) continue; shapeMatch(C, dt); twistHold(C, dt); }
     if (clDirty) { for (const C of clusters) if (C.dirty) { C.dirty = false; clusterRest(C); twistRest(C); } clDirty = false; }
     // altitude of CG (wheel-corrected later by caller if needed)
+    // PHYS2: a readout nothing in a substep reads (the solver only writes it; a per-substep hook's frame has subOut on every
+    // substep) - written on the substeps that write the readouts (subOut: every one but on a BEAM-FLAT frame, its last)
+    if (subOut || !PHYS2_ON) {
     let cy = 0;
     for (let i = 0; i < n; i++) cy += p[i*3+1]*m[i];
     out.alt = cy/totalM;
+    }
   }
 
   // THE ACTUAL WING (G610): this sim flies the true box until its next reset() - every softened beam back
@@ -79511,7 +79537,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='c3718a886a10';window.FLYDIY_BUILD='38bb8e18b82c';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='c6a8d4aef754';window.FLYDIY_BUILD='816a65f3c73f';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -108763,7 +108789,16 @@ function material(c, mi) {
     side: m.ds ? THREE.DoubleSide : THREE.FrontSide,
   };
   const gu = { value: 0 };                    // uGloss: 1 once the normal carrying this material's gloss has landed
-  if (bud) {
+  // TWIN-OTTER PERF (24 Dec 2026; the user: "do we still pay anything for [the passengers] in the lab?"): THE PHONE'S TEST
+  // FLIGHT NEVER DRAWS A FIGURE (app.js phoneOutsideOnly, WS-391: the people and their materials leave the flown model,
+  // ?phonecrew=1 keeps them), yet its design build still dressed every seat and asked for each figure's maps: on the user's
+  // Twin Otter 7.4 MB of KTX2 for three figures, transcoded in the workers while the loading screen waited for them
+  // ('crewTex'). There the material takes no maps: the colour alone, never seen. The MESH still loads and dresses as before
+  // - the dressed feet and hands shape a body tank (G1985) and the seat masses are the rows' - so the aeroplane that flies
+  // is the same one. ?phonecrew=1 (the figures drawn) or ?crewtex=1 (the A/B arm) keep the maps.
+  const bare = !!(window.PROFILE && window.PROFILE.flight) && !/[?&](phonecrew|crewtex)=1(&|$)/.test((window.location && window.location.search) || '');
+  if (bare) { /* (no maps: see above) */ }
+  else if (bud) {
     if (bud.map) o.map = budgetTexture(c, bud.map, true, m.map);
     if (bud.nrm) o.normalMap = budgetTexture(c, bud.nrm, false, m.nrm, ktx => { if (bud.gloss) gu.value = ktx ? 1 : 0; });
   } else {
@@ -113591,9 +113626,32 @@ function floorWalls(mesh, k, yAt, zF, zA) {
   // the bottom of the rim each cast their ray, the innermost wins, and the
   // edge stands FLOOR_MARGIN inside it — a belly curving inward under the
   // sill no longer shows the rim outside the skin
+  // EDIT-LOCAL (22 Dec 2026, the DC-3's gear and tank edits on the user's HP: this ray was 0.2-0.75 s of a 3 s
+  // freeze - every station asked every wall triangle): THE WALLS BUCKETED BY STATION. A triangle is listed in every
+  // 5 cm bucket its [z0, z1] touches, in the list's own order, so a station walks the same triangles the full list
+  // would let through its bounds test, in the same order - the same answer to the last bit. A triangle whose bounds
+  // are not finite numbers is in every bucket (the full test decides, as before). Off: window.EDITLOCAL_OFF.
+  const ZB = 0.05, zKey = z => Math.floor(z / ZB);
+  let zLo = Infinity, zHi = -Infinity;
+  for (const w of wall) if (Number.isFinite(w.z0) && Number.isFinite(w.z1)) { if (w.z0 < zLo) zLo = w.z0; if (w.z1 > zHi) zHi = w.z1; }
+  const useIdx = !(typeof window !== 'undefined' && window.EDITLOCAL_OFF) && zLo <= zHi && (zKey(zHi) - zKey(zLo)) < 20000;
+  const kLo = useIdx ? zKey(zLo) : 0, BK = useIdx ? Array.from({ length: zKey(zHi) - kLo + 1 }, () => []) : null, ODD = [];
+  if (useIdx) for (const w of wall) {
+    if (Number.isFinite(w.z0) && Number.isFinite(w.z1)) { for (let b = zKey(w.z0) - kLo, e = zKey(w.z1) - kLo; b <= e; b++) BK[b].push(w); }
+    else { ODD.push(w); for (const L of BK) L.push(w); }
+  }
+  const wallsAt = zi => { if (!useIdx) return wall; const b = zKey(zi) - kLo; return b >= 0 && b < BK.length ? BK[b] : (Number.isFinite(zi) ? ODD : wall); };
+  // EDIT-FAST: window.EDITFAST_CHECK = {} makes every ray walk the full list too and count any answer that is not the
+  // bucket's own to the bit (ray / miss / first) - GATE EDITFAST's proof, on every ray a real build casts
   const rayAt = (yi, zi, sd) => {
+    const r = rayOver(wallsAt(zi), yi, zi, sd), CK = typeof window !== 'undefined' && window.EDITFAST_CHECK;
+    if (CK && useIdx) { const f = rayOver(wall, yi, zi, sd); CK.ray = (CK.ray || 0) + 1;
+      if (!Object.is(r, f)) { CK.miss = (CK.miss || 0) + 1; if (!CK.first) CK.first = 'rayAt y ' + yi + ' z ' + zi + ' side ' + sd + ': ' + r + ' vs ' + f; } }
+    return r;
+  };
+  function rayOver(L, yi, zi, sd) {
     let best = Infinity;
-    for (const w of wall) {
+    for (const w of L) {
       if (yi < w.y0 || yi > w.y1 || zi < w.z0 || zi > w.z1) continue;
       const [a, b, c] = w.t;
       const d = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]);
@@ -113605,7 +113663,7 @@ function floorWalls(mesh, k, yAt, zF, zA) {
       if (x > 0.03 && x < best) best = x;
     }
     return best < Infinity ? best : null;
-  };
+  }
   const edgeAt = (zi, sd) => {
     const y0 = yAt(zi);
     let best = null;
@@ -143837,9 +143895,49 @@ let STRUT_PIL = null;                 // PILLAR-ANCHORS P4: this build's picked 
 const WF = { NS: 40, NA: 22, NJ: 12, NB: 200, kLE: 0.25, ramp: 0.15, ext: 6.0, sink: 0.0015 };
 // the body's section at station z (metres, cage frame): the drawn sheet cut by the plane, its outline read by rays from
 // the section's centre (the outermost hit an angle), the +x half from the keel (k 0) to the crown -> [[x, y], ...]
-function wfSection(mesh, FS, z) {
+// EDIT-LOCAL (22 Dec 2026, the DC-3 on the user's HP: wfSection was ~170 ms of every build that drew the fillet - each
+// of its ~70 sections walked every face of the sheet): THE SHEET'S FACES BUCKETED BY STATION, built once a draw. A face
+// is listed in every bucket its [zmin, zmax] touches, in the sheet's own order; a section walks its bucket - every face
+// that can cross its plane, in the same order - so the outline is the full walk's to the last bit. A face with a corner
+// that is not a finite number is in every bucket (the walk decides, as before). Off: window.EDITLOCAL_OFF.
+function wfIndex(mesh) {
+  if (typeof window !== 'undefined' && window.EDITLOCAL_OFF) return null;
+  const V = mesh.V, F = mesh.F, lo = [], hi = [];
+  let zMin = Infinity, zMax = -Infinity;
+  for (let i = 0; i < F.length; i++) {
+    const q = F[i] && (F[i].v || F[i]); let a = Infinity, b = -Infinity, ok = !!(q && q.length);
+    if (ok) for (let k = 0; k < q.length; k++) { const p = V[q[k]], z = p && p[2]; if (typeof z !== 'number' || !Number.isFinite(z)) { ok = false; break; } if (z < a) a = z; if (z > b) b = z; }
+    lo.push(ok ? a : NaN); hi.push(ok ? b : NaN);
+    if (ok) { if (a < zMin) zMin = a; if (b > zMax) zMax = b; }
+  }
+  if (!(zMin <= zMax)) return null;
+  const NB = 256, bw = (zMax - zMin) / NB || 1, key = z => Math.min(NB - 1, Math.max(0, Math.floor((z - zMin) / bw)));
+  const BK = Array.from({ length: NB }, () => []), ODD = [];
+  for (let i = 0; i < F.length; i++) {
+    if (Number.isNaN(lo[i])) { ODD.push(F[i]); for (const L of BK) L.push(F[i]); continue; }
+    for (let b = key(lo[i]), e = key(hi[i]); b <= e; b++) BK[b].push(F[i]);
+  }
+  // a plane outside the sheet's extent crosses only the odd faces; a plane that is not a number, every face (the walk's tests)
+  return { at: zc => Number.isNaN(zc) ? F : (zc < zMin || zc > zMax) ? ODD : BK[key(zc)] };
+}
+// EDIT-FAST: window.EDITFAST_CHECK = {} makes every indexed section walk every face too and count any outline that is not
+// the bucket's own to the bit (sec / miss / first) - GATE EDITFAST's proof, on every section a real build cuts
+function wfSection(mesh, FS, z, ix) {
+  const r = wfSectionOver(mesh, FS, z, ix ? ix.at(z / FS) : mesh.F), CK = typeof window !== 'undefined' && window.EDITFAST_CHECK;
+  if (CK && ix) { const f = wfSectionOver(mesh, FS, z, mesh.F); CK.sec = (CK.sec || 0) + 1;
+    if (!wfSame(r, f)) { CK.miss = (CK.miss || 0) + 1; if (!CK.first) CK.first = 'wfSection z ' + z + ': ' + JSON.stringify(r).slice(0, 80) + ' vs ' + JSON.stringify(f).slice(0, 80); } }
+  return r;
+}
+function wfSame(a, b) {
+  if (typeof a === 'number' || typeof b === 'number') return Object.is(a, b);
+  if (a == null || b == null) return a === b;
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!wfSame(a[i], b[i])) return false;
+  return true;
+}
+function wfSectionOver(mesh, FS, z, list) {
   const V = mesh.V, F = mesh.F, zc = z / FS, segs = [];
-  for (const f of F) {
+  for (const f of list) {
     const q = f.v || f, n = q.length; let p0 = null, done = false;
     for (let k = 0; k < n && !done; k++) {
       const a = V[q[k]], b = V[q[(k + 1) % n]], da = a[2] - zc, db = b[2] - zc;
@@ -143901,9 +143999,10 @@ function wfDraw(P, mesh, FS, W, tag) {
   if (!(R0 > 0) || !mesh || !mesh.V || !mesh.F || !W.overAt || !W.underAt || !W.leAt || !W.teAt || !W.group) return;
   // the root: just outboard of the body at the wing's mid chord
   const probe = W.leAt(0.02) || W.leAt(0.3); if (!probe) return;
+  const IX = wfIndex(mesh);              // EDIT-LOCAL: the sheet's faces by station, for this draw's sections
   let xr = 0.3;
   { const te0 = W.teAt(0.02) || W.teAt(0.3); if (!te0) return;
-    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z)), ym = 0.5 * (probe.yTop + probe.yBot);
+    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z), IX), ym = 0.5 * (probe.yTop + probe.yBot);
     if (B) { let best = null; for (const q of B) if (best == null || Math.abs(q[1] - ym) < Math.abs(best[1] - ym)) best = q; if (best) xr = Math.max(0.05, best[0]) + 0.04; } }
   const le = W.leAt(xr), te = W.teAt(xr);
   if (!le || !te) return;
@@ -143954,11 +144053,11 @@ function wfDraw(P, mesh, FS, W, tag) {
   // (THE TAIL ENDS WHERE THE BODY LETS IT: walked first at half the radius to find how far aft the body still stands
   //  over the wing's line - a belly that lifts away ends it early - and the radius then runs out exactly there)
   let extU = ext;
-  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z), L = virt(z, hT), Lb = virt(z, hB);
+  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z, IX), L = virt(z, hT), Lb = virt(z, hB);
       const ok = B && (wfBall(B, x => L.y0 + L.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, 1) || wfBall(B, x => Lb.y0 + Lb.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, -1));
       if (!ok) { extU = ext * (i - 1) / 24; break; } } }
   if (extU > 0.3 * R) for (let i = 1; i <= WF.NA; i++) { const u = i / WF.NA, z = zA - u * extU; ST.push({ z, r: R * (1 - sm(u)), aft: true, up: virt(z, hT), dn: virt(z, hB) }); }
-  for (const s of ST) s.B = wfSection(mesh, FS, s.z);
+  for (const s of ST) s.B = wfSection(mesh, FS, s.z, IX);
   const pos = [], idx = [];
   const put = row => { if (row.vAt == null) { row.vAt = pos.length / 3; for (const q of row) pos.push(q[0], q[1], q[2]); } return row.vAt; };   // (not `.at`: that is Array's own)
   // (each row's vertices are written once and shared by the strips either side of it: the normals run smooth)
@@ -164220,7 +164319,7 @@ function balanceApply(r, stale) {
   }
   // ENGUNITS E3: the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
   // them standing at the old ones until the next load)
-  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+  if (HAS_DOM) for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
     if (t && r.mass >= 5 && r.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, r.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, r.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from
@@ -164313,7 +164412,7 @@ function readoutWorker() {
   try {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' ||
         !/^https?:$/.test(location.protocol)) throw new Error('no worker here');
-    const base = new URL('.', location.href).href;   // dev.html and index.html both sit in flyDiy/
+    const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href;   // LAB-WORKERS: the page's base, not its address - lab/index.html sits in flyDiy/lab/ with <base href="../"> (its workers 404ed there and ran on the page)
     const src = 'self.module = { exports: {} };\n' +
       'importScripts(' + JSON.stringify(base + 'src/viewer/balance.js') + ');\n' +
       'const BAL = self.module.exports; self.module = { exports: {} };\n' +
@@ -194500,8 +194599,15 @@ const GROUND_V2 = (() => {
   // THE VARY'S NOISE FROM A TEXTURE too (item 2: the vary - 28b gfShade's 4 value noises, 16 hashes - and its hue turn were ~0.8 ms at w15):
   // one gfVnoise wrapped every P cells, 8 texels a cell (P 64: 512^2 half floats, 0.5 MiB), read where gfShade read it - the function's
   // own text with gfVnoise( -> v2VN( (so its octaves, offsets and weights stay 28b's). Behind ?v2vary=1, apart from ?v2noise=1
+  // ON BY DEFAULT (PLATEAU 30 - the user, 24 Dec, on the 1060 w15 sheet: "A and B look OK"): A = the vary from its texture (?v2vary=0 = the
+  // ALU's 16 hashes, as before), B = ONESET below (?v2notri=0 = the three sets by the mask, as before). With B on the mask noise is read by
+  // nothing (one set a code: no mask), so its texture is neither baked nor declared; with B off, ?v2noise=0 keeps the ALU's mask noise
   const NOISE = { on: false, K: 8, R: 1024, tex: null, vary: false, P: 64, RV: 512, vtex: null, ms: 0 };
-  try { NOISE.on = /[?&]v2noise=1(&|$)/.test(location.search); NOISE.vary = /[?&]v2vary=1(&|$)/.test(location.search); } catch (e) {}
+  // B - ONE COLOUR SET A CODE (the probe strip GS_V2NOTRI, now the default): a code wears its first set near and far, no 3-set mix by the
+  // two mask noises (1060 Retro w15: -2.6 ms alone, 23 Dec probe). ?v2notri=0 = before. The strip 'v2notri' still forces it (GROUND-COST)
+  const ONESET = { on: true };
+  { let q = ''; try { q = String(location.search || ''); } catch (e) {}
+    ONESET.on = !/[?&]v2notri=0(&|$)/.test(q); NOISE.vary = !/[?&]v2vary=0(&|$)/.test(q); NOISE.on = !ONESET.on && !/[?&]v2noise=0(&|$)/.test(q); }
   const BKV = '\n  float bkV(float px, float pz, int P){   // gfVnoise, the lattice wrapped every P cells\n' +
     '    int iu = int(floor(px)), iw = int(floor(pz)); float tu = px - float(iu), tw = pz - float(iw);\n' +
     '    tu = tu * tu * (3.0 - 2.0 * tu); tw = tw * tw * (3.0 - 2.0 * tw);\n' +
@@ -194621,7 +194727,7 @@ const GROUND_V2 = (() => {
   const v2ShadeTex = G => { const m = /vec2 gfShade\(vec2 xz, float cell\)\{[\s\S]*?\n  \}/.exec(G.glsl); if (!m) throw new Error('ground v2: gfShade not found in 28b');
     return `
   uniform sampler2D uV2VNoise;   // the vary's value noise, baked (NOISE above)
-  float v2VN(float px, float pz){ return textureLod(uV2VNoise, vec2(px, pz) * ${(1 / NOISE.P).toFixed(6)}, 0.0).r; }
+  float v2VN(float px, float pz){ return texture(uV2VNoise, vec2(px, pz) * ${(1 / NOISE.P).toFixed(6)}).r; }   // (no mips: texture() reads level 0, as textureLod did - GATE SPLAT 3b's rule)
   `
       + m[0].replace('vec2 gfShade(', 'vec2 v2Shade(').split('gfVnoise(').join('v2VN(') + '\n'; };
   const mixN = C => `
@@ -194629,7 +194735,7 @@ const GROUND_V2 = (() => {
     float u = xz.x / period, w = xz.y / period;
     float u2 = (${C.mix.rot[0].toFixed(4)} * u + ${C.mix.rot[1].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[0].toFixed(4)};
     float w2 = (${C.mix.rot[2].toFixed(4)} * u + ${C.mix.rot[3].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[1].toFixed(4)};
-    return ${NOISE.on ? `${C.mix.w1.toFixed(4)} * textureLod(uV2Noise, vec2(u, w) * ${(1 / NOISE.K).toFixed(6)}, 0.0).r + ${C.mix.w2.toFixed(4)} * textureLod(uV2Noise, vec2(u2, w2) * ${(1 / NOISE.K).toFixed(6)}, 0.0).r`
+    return ${NOISE.on ? `${C.mix.w1.toFixed(4)} * texture(uV2Noise, vec2(u, w) * ${(1 / NOISE.K).toFixed(6)}).r + ${C.mix.w2.toFixed(4)} * texture(uV2Noise, vec2(u2, w2) * ${(1 / NOISE.K).toFixed(6)}).r`
       : `${C.mix.w1.toFixed(4)} * gfMixNoise(u, w) + ${C.mix.w2.toFixed(4)} * gfMixNoise(u2, w2)`};
   }`;
   // G: GROUND_FIELDS (its GLSL and constants) - stage 1 needs it; without it stage 1 compiles as stage 0
@@ -194644,7 +194750,7 @@ const GROUND_V2 = (() => {
   uniform vec4 uV2K, uV2O;
   float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
 ${patch ? `#define V2_PATCH
-  uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
+${ONESET.on ? '#ifndef GS_V2NOTRI\n#define GS_V2NOTRI 1\n#endif\n' : ''}  uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
   uniform vec4 uV2NA[${NCODE}], uV2NB[${NCODE}], uV2NC[${NCODE}], uV2FA[${NCODE}], uV2FB[${NCODE}], uV2FC[${NCODE}];
 ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE above)\n' : ''}  ${G.glsl}${NOISE.vary ? v2ShadeTex(G) : ''}
   ${mixN(G.C)}
@@ -194660,7 +194766,7 @@ ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE ab
   vec3 v2C(int i){
     vec4 M = uSMatM[i]; float sh = M.y * 2.0;
     float m1 = clamp((gV2n1 - (0.52 - M.z)) * sh + 0.5, 0.0, 1.0), m2 = clamp((gV2n2 - (0.52 - M.w)) * sh + 0.5, 0.0, 1.0);
-    // (PLATEAU-30 PROBE STRIPS, 23 Dec - dormant, a strip each: GS_V2NOTRI one set per code (no triple), GS_V2NOVARY no hue turn,
+    // (PLATEAU-30 PROBE STRIPS, 23 Dec - a strip each: GS_V2NOTRI one set per code (no triple; the DEFAULT since 24 Dec, ONESET), GS_V2NOVARY no hue turn,
     //  GS_V2ONECODE the dominant slot's colour only - what stage 1's patch costs, part by part)
 #ifdef GS_V2NOTRI
     vec3 c = mix(uV2NA[i].rgb, uV2FA[i].rgb, gV2fb);
@@ -194880,7 +194986,7 @@ ${pools ? `#define V2_POOLS
   if (gV2pool > 0.0) roughnessFactor = mix(roughnessFactor, 1.0 - (1.0 - gV2poolR) * uSNrm.y, gV2pool);
 ` : '';
   const stageOf = search => { const m = /[?&]ground=v2s(\d+)(?:&|$)/.exec(search || ''); const n = m ? +m[1] : -1; return STAGES.includes(n) ? n : -1; };
-  return { NCODE, STAGES, POOLS, NOISE, noiseBake, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
+  return { NCODE, STAGES, POOLS, NOISE, ONESET, noiseBake, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
 })();
 if (typeof window !== 'undefined') window.GROUND_V2 = GROUND_V2;
 if (typeof module !== 'undefined' && module.exports) module.exports = GROUND_V2;
@@ -198362,6 +198468,58 @@ const PAVEMENT = (() => {
     if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
     return s;
   }
+
+  // PAV-FAST (WS-579; THE USER via A0, 24 Dec, after the Plateau ground stills today / X2 / B on the 1060: "they all look equivalent to me,
+  // choose the fastest. Ensure all strips get these speed ups, not just plateau of course"): the 1060's X2 arm as ONE switch, the DEFAULT on
+  // Retro (gfx_settings PAVFAST_OF: this load's preset, read when the program is built - like the detail rung; a preset's change takes the
+  // next load). ?pavfast=1|0 a rig over it; 0 is today's text byte for byte. It is the one shared program, so every strip, apron and road of
+  // a loose class takes it at once, and a paved one the parts that reach it (the one-tap sets, the fbm table, the near pieces). Four cuts:
+  //   1. the LOOSE surfaces' layers dropped from the text (section 4b): the second ground and the coarse patches (mx, cx: two fbm, two noise
+  //      and up to two hex sets a pixel), the grass tufts' set over the worn ground, the drawn stones; the edge zone's band and creeping
+  //      grass on one octave (fbm -> noise). Paved classes never run these branches.
+  //   2. every set ONE TAP (pvTile's plain path: no hex blend of three rotated reads) - every class.
+  //   3. pvFbm ONE READ of a baked table: the same three octaves (0.5 / 0.3 / 0.2) of value noise baked once into a 2048 x 2048 R8 tile,
+  //      128 noise units across, octaves x2 / x4 so it wraps (same mean 0.500, sd 0.132 as the live fbm) - every class.
+  //   4. the strip's near pieces at 4 px of height error (STRIP-NEAR-LOD; 0.35 otherwise): a coarser lattice where its relief cannot be told.
+  // 1060 Retro, Cub, w15, GPU p50 (24 Dec): the strip view 38.4 -> 31.5 ms (steady30 96.8 %), the low pass 29.0 -> 25.8. VISUAL ONLY: the
+  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH
+  const FAST_Q = (/[?&]pavfast=([01])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
+  const fast = () => { if (FAST_Q) return FAST_Q === '1';
+    return !!(typeof window !== 'undefined' && window.GFX && window.GFX.pavfast && window.GFX.pavfast().on); };
+  const fastKey = () => (fast() ? 'fast:' : '');
+  const FAST_SUB = [
+    ['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'float mx = 0.0;   // PAV-FAST 1'],
+    ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = 0.0;   // PAV-FAST 1'],
+    ['grassK *= smoothstep(0.25, 0.85, pvNoise(uvS / 1.4 + 23.0) * 0.6 + pvNoise(uvS / 5.0 + 3.0) * 0.4) * cueK;', 'grassK = 0.0;   // PAV-FAST 1'],
+    ['if (rkK > 0.01) for (int bI = 1; bI < 2; bI++) {', 'if (false) for (int bI = 1; bI < 2; bI++) {   // PAV-FAST 1'],
+    ['float bn = pvFbm(uvS / 2.5 + 31.0);', 'float bn = pvNoise(uvS / 2.5 + 31.0);   // PAV-FAST 1'],
+    ['pvFbm(uvS / 1.7 + 77.0)', 'pvNoise(uvS / 1.7 + 77.0)'],
+    ['0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5)', '0.7 * (pvNoise(uvS / 4.0 + 23.0) - 0.5)'],
+    ['  if (uHex.y < 0.5 || gPlain > 0.999) return pvFetch(layer, st, vec2(1.0, 0.0), slot);\n', '  if (uHex.y > -1e9) return pvFetch(layer, st, vec2(1.0, 0.0), slot);   // PAV-FAST 2\n'],
+    ['float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }\n',
+     'uniform highp sampler2D uPvFbmT;\nfloat pvFbm(vec2 p) { return textureLod(uPvFbmT, p * 0.0078125, 0.0).r; }   // PAV-FAST 3 (128 units a tile)\n']];
+  const pavFast = s => { if (!fast()) return s; const miss = [];
+    for (const [x, y] of FAST_SUB) { if (s.indexOf(x) < 0) { miss.push(x.slice(0, 48)); continue; } s = s.split(x).join(y); }
+    if (miss.length) console.error('pavement PAV-FAST: not in this program: ' + miss.join(' | '));
+    return s; };
+  const stripPx = () => (fast() ? 4 : STRIPNEAR.px);
+  let FBMT_U = null;
+  const fbmTex = THREE => {   // (PAV-FAST 3) one bake a page, separable per octave: 4 M texels x 3 octaves
+    if (FBMT_U) return FBMT_U;
+    const N = 2048, B = 128, acc = new Float32Array(N * N), d = new Uint8Array(N * N), t0 = Date.now();
+    const lat = (P, seed) => { const a = new Float32Array(P * P); let s = (0x9e3779b9 ^ seed) | 0; for (let i = 0; i < a.length; i++) { s = (s + 0x6d2b79f5) | 0; let z = Math.imul(s ^ (s >>> 15), 1 | s); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; a[i] = (((z ^ (z >>> 14)) >>> 0) & 65535) / 65535; } return a; };
+    for (const [P, w, seed] of [[B, 0.5, 11], [B * 2, 0.3, 23], [B * 4, 0.2, 37]]) {
+      const a = lat(P, seed), I0 = new Int32Array(N), I1 = new Int32Array(N), F = new Float32Array(N);
+      for (let x = 0; x < N; x++) { const p = (x + 0.5) * P / N, i = Math.floor(p); let f = p - i; f = f * f * (3 - 2 * f); I0[x] = i; I1[x] = (i + 1) % P; F[x] = f; }
+      for (let y = 0; y < N; y++) { const r0 = I0[y] * P, r1 = I1[y] * P, fy = F[y], o = y * N;
+        for (let x = 0; x < N; x++) { const i0 = I0[x], i1 = I1[x], fx = F[x], h0 = a[r0 + i0] + (a[r0 + i1] - a[r0 + i0]) * fx, h1 = a[r1 + i0] + (a[r1 + i1] - a[r1 + i0]) * fx;
+          acc[o + x] += w * (h0 + (h1 - h0) * fy); } } }
+    for (let i = 0; i < d.length; i++) { const v = Math.round(acc[i] * 255); d[i] = v < 0 ? 0 : v > 255 ? 255 : v; }
+    const tx = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.generateMipmaps = false; tx.flipY = false; tx.name = 'pavement:fbm'; tx.needsUpdate = true;
+    try { if (typeof window !== 'undefined') window.FLYDIY_PAVFAST = { bakeMs: Date.now() - t0, N, B }; } catch (e) {}
+    return (FBMT_U = { value: tx });
+  };
   // PAVE-EXIT (A0 15 Dec; Perf Lead 16 Dec: at w15, a 42 m grass strip, the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen):
   // TWO CUTS OF WORK THAT SHOWS NOWHERE, both ON (CUTS_DEF; 16 Dec, RTX 3080, 5120 x 1440, w15, full detail, the pair -2.9 ms of 47). exit: a grass strip's see-through pixels leave before
   // the whole chain. lean: work whose result is thrown away is not done. Each is a CONSTANT of the program text (PV_EXIT, PV_LEAN): off, the
@@ -198927,7 +199085,7 @@ const PAVEMENT = (() => {
   // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
   // (reach: STRIP-REACH's metres past the box's edge, stripReach; none: the whole width)
   function stripNearTick(L, x, y, z, ppr, whole, reach) {
-    const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
+    const all = !STRIPNEAR.on || !!whole; let px = stripPx(), ch = !L.attr && !all;
     if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; L.reach = Infinity; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
     const to = STRIPNEAR.trim && reach > 0 ? reach : Infinity; if (to !== L.reach) { L.reach = to; ch = true; }
     ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
@@ -201152,8 +201310,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -201433,8 +201592,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (o.keep) setKeep(m, o.keep);
       return tableMat(THREE);
     }
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -202087,7 +202247,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
@@ -203861,7 +204021,25 @@ const WATER = (() => {
     // N = 1 BY DEFAULT AGAIN (A0, 23 Dec 20:30): the user tried N3 in flight, "N3 is quite noticeable in flight" - the reused frames swim by the eye's move and
     // snap back on each capture. Every frame until the user has seen a reprojected N3; ?mirrorevery=3 = the user's N3 try (the parked fix stays)
     everyN: 1, everyC: 0, everyK: 1, everyKept: 0,
-    cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
+    // MIRROR FLAT LIST (WS-575, 24 Dec; Perf Lead's probe v2 on the floats over the sea: the capture's scene render 11-12 ms, ~5 of it three's walk of the
+    // scene graph and its sort, ~2 more the cull's own walk, every frame - the user keeps the mirror every frame). The cull's walk (mirrorCull) already visits
+    // every visible node: it now also lists the OUTERMOST things three would draw (a mesh, points, a line, a sprite on the mirror's layers; a light, an LOD, a group
+    // with its own renderOrder: whole), and the capture's render walks that list in place of the scene's tree (mirrorRender: scene.children swapped for the
+    // draw). The groups, the culled things and every hidden subtree are no longer walked twice; three draws the same objects with the same keys in the same
+    // order (its sort ends on the objects' own ids). Only under MATRIX ONCE (the scene's matrix walk off). flatE: the list's length. ON BY DEFAULT (A0, 24 Dec: the node page's
+    // same-frame proof drew the capture draw for draw identical both ways, 12 of 12 frames on two pages; the 1060's A/B took 0.9-1.45 ms off each rolling capture,
+    // the cull's own cost unchanged): no look change. ?mirflat=0 = before
+    flat: true, flatE: 0, flatN: 0,
+    // MIRROR CUT (WS-575, A0 24 Dec: Perf Lead read the mirror at 15-22 ms of CPU a frame on the 3080, Cessna floats taxiing; the user rules the mirror refreshes
+    // EVERY frame, so the capture's own draw list is the lever). ON BY DEFAULT - THE USER, 25 Dec 00:1x, after the stills: 'get rid of the plant's reflections for now,
+    // behind an option in the UI, so we can change later, but priority to smoothness' (it replaces the rule of 20 Oct below). ?mircut=1 leaves out of the capture
+    // the small things (MIR_CUT: animals, the life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover ring and the grass (as the sea
+    // ring's skip does), anything under cutPx of the capture's pixels (smallPx's test, raised), and the aeroplane's parts under cutCraftPx (they are never
+    // frustum-culled, so no size test reached them). ?mircut=2: the same, the cover and the grass KEPT (= the menu's 'plants in lake reflections: on'); ?mircut=0 = before.
+    // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
+    // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
+    cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
+    cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
@@ -203877,6 +204055,8 @@ const WATER = (() => {
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
+    MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -204301,8 +204481,11 @@ const WATER = (() => {
     // and a pond showed white where the forest stood. The depth is cleared after it: nothing of it stands before the scene
     const cq = typeof CLOUDS !== 'undefined' && CLOUDS.compositeMesh ? CLOUDS.compositeMesh() : null;
     if (opts.clouds && (!RG || MIR.ringSky)) { try { opts.clouds(renderer, mc, MIR.rt); } catch (e) {}
-      if (cq && cq.visible && cq.parent && MIR.cloudsFirst !== false) { const par = cq.parent, cs = MIR.cloudScene || (MIR.cloudScene = new THREE.Scene()); cs.add(cq); renderer.autoClear = false; renderer.setRenderTarget(MIR.rt); renderer.render(cs, mc); par.add(cq); renderer.clear(false, true, true); cq.visible = false; } }
-    if (skyPar) { const sky = opts.sky; sky.position.set(0, 0, 0); skyPar.add(sky); }
+      if (cq && cq.visible && cq.parent && MIR.cloudsFirst !== false) { const par = cq.parent, cs = MIR.cloudScene || (MIR.cloudScene = new THREE.Scene()); cs.add(cq); renderer.autoClear = false; renderer.setRenderTarget(MIR.rt); renderer.render(cs, mc); par.add(cq); cq.updateMatrixWorld(true); renderer.clear(false, true, true); cq.visible = false; } }
+    // BLACK SKY (25 Dec): the sky's draw above left the dome's matrixWorld at the MIRRORED eye (its own scene walked it there); under MATONCE (app.js) the main
+    // pass does not walk the scene again, so a frame with a capture drew the camera's 2 m dome round a point 2h under the eye - the eye outside it, the sky the
+    // clear colour (black). The dome and the cloud quad are walked back under their own parents here, before anything else draws them
+    if (skyPar) { const sky = opts.sky; sky.position.set(0, 0, 0); skyPar.add(sky); sky.updateMatrixWorld(true); }
     // the scene's own far CAPPED (the capture's cost is its draw calls; the decor past it is the sky's in the reflection)
     mc.far = Math.min(camera.far, RG ? MIR.ringFar : MIR.far); mc.updateProjectionMatrix();
     // (round 2) THE FRUSTUM OFFSET: only the rows under the water's horizon (+ the walk's margin) are read - the camera's frustum is
@@ -204325,6 +204508,8 @@ const WATER = (() => {
     //  GATE WATER pins the line above; the lab's first cut of 22 Nov had rewritten it and the gate was red on every perf-lead ready)
     const skipLean = lean ? MIR.skip.concat(scene.children.filter(o => /^(coverRing|patternVis|grassField|grass)/.test(o.name || ''))) : null;
     for (const o of (skipLean || skipList)) if (o && o.visible) { o.visible = false; skipped.push(o); }
+    // MIRROR CUT (?mircut=1, off by default): the cover ring and the grass out of the capture, as the sea ring's skip does (?mircut=2 keeps them)
+    if (MIR.cut && MIR.cutCover && !skipLean && !(RG && MIR.ringSkip)) for (const o of scene.children) if (o.visible && /^(coverRing|patternVis|grassField|grass)/.test(o.name || '')) { o.visible = false; skipped.push(o); }
     // (G2836 ring guard) THE SCISSOR: a water pixel reads the capture at its own screen row (G460.11.4: projected uv = pixel uv on y),
     // so only the rows under the water's horizon (+ a margin for the slope's walk and the edge fade) are ever read - the rest is not
     // rasterised. The horizon: the plane's far points along the view's left / centre / right headings, through the MAIN camera
@@ -204345,7 +204530,9 @@ const WATER = (() => {
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    // MIRROR FLAT LIST (WS-575): the draw walks the cull's list in place of the scene's tree (its own children back in the finally)
+    const kids = once && MIR.flat && MIR_FL.length ? scene.children : null, n0 = MIR_FL.length; if (kids) { scene.children = MIR_FL; MIR.flatN++; }
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
@@ -204408,7 +204595,7 @@ const WATER = (() => {
   //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
   //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
   // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
-  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
+  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
   // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
   // (all: an array that takes each lake's own rectangle - PER LAKE, below)
   function lakesRect(camera, quads, T, all, G) {
@@ -204435,7 +204622,7 @@ const WATER = (() => {
     return { R: wide(R), all: all && all.length && all.length <= 8 ? all.map(wide) : null };
   }
   function mirrorCull(scene, camera, mc, waterY, G, h, RB) {
-    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = 0; CULLED.length = 0;
+    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; CULLED.length = 0;
     if (!RB) RB = mirrorRect(camera, waterY, G); const R = RB.R; let L = null;
     if (R) {
       const A = mc.projectionMatrix.elements, B = mc.matrixWorldInverse.elements, at = (r, c) => A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
@@ -204446,26 +204633,52 @@ const WATER = (() => {
       L = RB.all ? RB.all.map(cone) : [cone(R)]; }
     // THE AEROPLANE'S PARTS are never frustum-culled by three (their skins move): here each is judged by its own sphere + 4 m, so an aeroplane that
     // no pond can show costs the capture nothing (112 draws). Without a cone (a river, the sea) they all stay, as before
-    const CRAFT = L && MIR.perLake ? new Set() : null; if (CRAFT) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.traverse(o => { if (o.isMesh) CRAFT.add(o); });
+    const CRAFT = (L && MIR.perLake) || MIR.cut ? new Set() : null;   // (MIRROR CUT: the aeroplane's parts get a size test, below)
+    if (CRAFT) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.traverse(o => { if (o.isMesh) CRAFT.add(o); });
     const e0 = mc.matrixWorld.elements, cx = e0[12], cy = e0[13], cz = e0[14], foc = h / 2 / Math.tan(Math.PI / 360 * mc.fov), out = (o, k) => { CULLED.push(o, o.layers.mask); o.layers.mask = 0; N[k]++; };
     // (WS-575, 23 Dec: the cull ran 2.1 ms a capture over ~1 150 meshes, every frame low over the sea. The same tests, the names' two
     // regexes kept per mesh (MIR_KIND, again when the name changes) and no Math.hypot: the culled set is unchanged)
-    scene.traverseVisible(o => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
+    const visit = o => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
       if (!o.isMesh || !o.layers.mask) return; N[0]++;
-      let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name) });
+      let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
       if (K.flat) return out(o, 1);
+      if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
       const own = CRAFT && CRAFT.has(o); if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
       const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
       const r = (own ? 4 : 0) + s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
       if (L && L.every(C => C.some(p => p[0] * x + p[1] * y + p[2] * z + p[3] < -r))) return out(o, 2);
-      if (!o.frustumCulled) return;
+      if (!o.frustumCulled) { if (own && MIR.cut) { const dx = x - cx, dy = y - cy, dz = z - cz; if ((r - 4) * foc < MIR.cutCraftPx * Math.max(0.1, Math.sqrt(dx * dx + dy * dy + dz * dz))) out(o, 4); } return; }   // (MIRROR CUT: the aeroplane's small parts)
       const dx = x - cx, dy = y - cy, dz = z - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz), thin = K.thin;
-      if ((thin ? MIR.thinR : r) * foc < MIR.smallPx * Math.max(0.1, thin ? d - r : d)) out(o, 3); });
+      if ((thin ? MIR.thinR : r) * foc < (MIR.cut ? Math.max(MIR.smallPx, MIR.cutPx) : MIR.smallPx) * Math.max(0.1, thin ? d - r : d)) out(o, 3); };
+    MIR_FL.length = 0;
+    if (MIR.flat && MIR.matOnce) MIR.flatE = mirrorFlatList(scene, visit, mc.layers).length;   // (MIRROR FLAT LIST)
+    else scene.traverseVisible(visit);
     MIR.cullMs = performance.now() - t0;
     return R;
   }
   function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0; }
+  // MIRROR FLAT LIST (WS-575): flatWalk(o, visit, L, inE) - traverseVisible's own walk (the node, then its children, a hidden one and all under it skipped),
+  // visit() on each node as before; and the list of what three's walk would start a draw at (its projectObject): an outermost mesh / points / line / sprite on
+  // the layers L AFTER the cull had its say (a culled one is no entry: its children are walked for their own), a light, an LOD (three switches it for the mirror's
+  // eye, as before) and a group with a renderOrder of its own (three hands that to every child) - each WHOLE, three walking under it as it did
+  const MIR_FL = [];
+  function flatWalk(o, visit, L, inE) {
+    if (o.visible === false) return;
+    visit(o);
+    const e = !inE && (o.isLight || o.isLOD || (o.isGroup && o.renderOrder !== 0) || ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.layers.test(L)));
+    if (e) MIR_FL.push(o);
+    const ch = o.children; for (let i = 0; i < ch.length; i++) flatWalk(ch[i], visit, L, inE || e);
+  }
+  // mirrorFlatList(scene, visit, L): the walk from the scene (never an entry itself), the list filled anew
+  function mirrorFlatList(scene, visit, L) { MIR_FL.length = 0; if (scene.visible !== false) { visit(scene); const ch = scene.children; for (let i = 0; i < ch.length; i++) flatWalk(ch[i], visit, L, false); } return MIR_FL; }
+  // mirrorUnflat(scene, kids, n0): the scene's own children back after the capture's draw. Nothing in a draw adds to or takes from the scene (its hooks were
+  // read, 24 Dec); should one ever add (scene.add pushes on the list), its child is kept, and one taken away (parent no longer the scene) is dropped
+  function mirrorUnflat(scene, kids, n0) {
+    scene.children = kids;
+    if (MIR_FL.length !== n0) { for (const o of MIR_FL) if (o.parent === scene && kids.indexOf(o) < 0) kids.push(o); for (let i = kids.length; i--;) if (kids[i].parent !== scene) kids.splice(i, 1); }
+    MIR_FL.length = 0;
+  }
   // obliqueClip(THREE, mc, waterY, RZ): mc's near plane made the water plane y = waterY (Lengyel; three's Reflector), so
   // nothing under the water is captured. (G650) Lengyel's form is for OpenGL's [-1, 1] clip: under the reversed buffer the
   // matrix is first made the OpenGL one (the same frustum, reversedDepth false), bent, then taken to reversed [0, 1]
@@ -204919,6 +205132,7 @@ const WATER = (() => {
     if (!o) return;
     if ('tier' in o) setTier(o.tier);
     // (G2830: an unknown value is OFF - the menu offers off / auto / live ('on'); 'periodic' only when a rig names it)
+    if ('mirPlants' in o && !MIR.cutQ) MIR.cutCover = o.mirPlants !== 'on';   // MIRROR CUT: the menu's 'plants in lake reflections' (gfx_settings), live
     if ('lakeReach' in o && !MIR.lakeInQ) MIR.lakeIn = o.lakeReach === 'far' ? MIR.ringIn : Math.min(MIR.ringIn, MIR.lakeNear);   // LAKE-REACH (gfx_settings)
     if ('mirror' in o) { const m0 = MIR.mode; MIR.mode = o.mirror === 'live' || o.mirror === 'auto' || o.mirror === 'periodic' ? o.mirror : 'off';
       if (MIR.mode === 'off' || MIR.mode !== m0) mirrorOff();   // (a change of mode starts from no capture, no plane)
@@ -205053,7 +205267,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull, mirrorEveryKeep,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull, mirrorEveryKeep, mirrorFlatList, mirrorUnflat,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
@@ -214708,6 +214922,42 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // root's walk is a no-op once placed - render_premises' SKIP_UMW way. Its LOD still picks its level from the eye; nothing drawn changes
     const STONE_WALK = !(typeof location !== 'undefined' && /[?&]stonewalk=0(?:&|$)/.test(location.search || ''));
     const STONE_NO_WALK = function () {};
+    // STONE-PARK (A0 24 Dec, after STONE-WALK; ?stonepark=0 = as before): the ~0.3 ms STONE-WALK left on brutus-1's 3080 was three's LOD.update on
+    // the 574 cells round w15 (against 83 without WS-577's classes), called in its projection every render - for cells most of which stand past
+    // their cut, showing their empty level. BEFORE EACH RENDER of the scene (scene.onBeforeRender: after three's walk, before its projection; the
+    // animals' farGather way) a cell whose LEVEL ROUND ITS EYE is the empty one for THIS render's camera is parked: its update off, every level
+    // hidden (its empty level draws nothing either), so the projection steps over it. Three's own test is the 3-D distance / camera.zoom >= cut
+    // (hysteresis 0, every level before the cut nearer than it); a cell parks only when its LEVEL distance - the flat one, never more than the
+    // 3-D one - is past cut x max(1, zoom): then three's answer is the empty level for sure. Back in reach, its update is on again and three
+    // picks its level in the same projection. Nothing drawn changes, in any camera (cube faces, the mirror, a capture's own)
+    const STONE_PARK = !(typeof location !== 'undefined' && /[?&]stonepark=0(?:&|$)/.test(location.search || ''));
+    const stoneParkReg = (obj, cut) => {
+      if (!STONE_PARK || !obj.isLOD || !(obj.levels.length > 1) || !(cut > 0)) return;
+      let P = scene.userData.stonePark;
+      if (!P) {
+        P = scene.userData.stonePark = { cells: [], parked: 0, renders: 0 };
+        const prev = scene.onBeforeRender;
+        scene.onBeforeRender = function (renderer, sc, cam) { if (prev) prev.apply(this, arguments); try { stonePark(P, sc, cam); } catch (e) {} };
+      }
+      const m = obj.matrixWorld.elements; P.cells.push({ obj, x: m[12], z: m[14], c2: cut * cut, parked: false });
+    };
+    const stonePark = (P, sc, cam) => {
+      const m = cam && cam.matrixWorld && cam.matrixWorld.elements; if (!m) return;
+      const zz = cam.zoom > 1 ? cam.zoom * cam.zoom : 1, ex = m[12], ez = m[14], C = P.cells; let k = 0, n = 0;
+      for (let i = 0; i < C.length; i++) {
+        const c = C[i], o = c.obj;
+        if (o.parent !== sc) { if (c.parked) { c.parked = false; o.autoUpdate = true; } if (o.parent) C[k++] = c; continue; }   // (a repaint's cell gone: dropped)
+        C[k++] = c;
+        const dx = c.x - ex, dz = c.z - ez, out = dx * dx + dz * dz >= c.c2 * zz;
+        if (out !== c.parked) {
+          c.parked = out;
+          if (out) { o.autoUpdate = false; const lv = o.levels; for (let j = 0; j < lv.length; j++) lv[j].object.visible = false; o._currentLevel = lv.length - 1; }
+          else o.autoUpdate = true;   // (three's update, in this render's projection, shows its level)
+        }
+        if (out) n++;
+      }
+      C.length = k; P.parked = n; P.renders++;
+    };
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -214804,6 +215054,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
       obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       if (STONE_WALK) obj.updateMatrixWorld = STONE_NO_WALK;   // (STONE-WALK: placed for good - out of the frame's matrix walk)
+      stoneParkReg(obj, cut);   // (STONE-PARK: past its cut, three's projection steps over it; before the add - GATE ROCKDARK / MATLIB lift standRocks to its scene.add)
       scene.add(keep(obj));
     }
   };
@@ -216352,7 +216603,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const GV20 = { v2: 'v2s0', v2b: 'v2s1', v2c: 'v2s2' }[typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().ground : ''] || null;
       if (HOSTB) yield 'island ground: the sets';
       SPL = (typeof SPLAT_GROUND !== 'undefined' && SPLAT_GROUND) ? SPLAT_GROUND.make(gU, ISLA, { plain: GPLAIN0, lean: GLEAN0, v2: GV20, farLight: typeof window !== 'undefined' && !!window.GFX && !!window.GFX.get && window.GFX.get().ground === 'far1' }) : null;
-      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - ?v2noise=1 only, GROUND_V2.NOISE)
+      // (Plateau 30: stage 1's mask noise baked once on the GPU, before any ground program links - the vary's by default, the mask's only with ?v2notri=0, GROUND_V2.NOISE)
       if (SPL && typeof GROUND_V2 !== 'undefined' && GROUND_V2.noiseBake) GROUND_V2.noiseBake(renderer, SPL.uniforms, typeof GROUND_FIELDS !== 'undefined' ? GROUND_FIELDS : null);
       // THE FINE RING (TERRAIN FOLLOW-UP 2, 2026-09-22): `side` says what a material does at the disc
       // of fine tiles round the eye - the near ring (-1) DISCARDS its fragments inside the disc's
@@ -217844,6 +218095,60 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               'float lakeA = smoothstep(-3.0, 1.0, (texture2D(uGPackA, (vWL.xz - uGGrid.xy) / uGGrid.zw).a * 255.0 - 128.0) * 4.0); if (lakeA <= 0.0) discard;')   // G424: the lake field is the packed A's alpha
             .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ndiffuseColor.a *= lakeA;');
         };
+        // ---- LAKE-UNDER (Plateau 30, A0 24 Dec; ON by default since the 1060 A/B, ?lakeunder=0 turns it off): THE GROUND UNDER AN OPAQUE LAKE
+        // IS NOT SHADED. World-rocks' shading count (?gcount, w15 low on Retro) found every ground pixel shaded about once, but a
+        // fifth of the screen was the lakebed - shaded in full, then covered by the lake. The water never reads what is behind it
+        // (no depth or colour copy; its cover is its own: a = 1 - exp(-opa wD wPath) from the lake FIELD, wD = min(lakeK f, lakeCap),
+        // and every other term - the Fresnel, the wet bed, the foam - only adds cover), so where that cover is within 1/1024 of 1 a
+        // depth-only copy of the surface is drawn before the ground (PAVE-UNDER's rule): the bed there fails the depth test, the
+        // lake passes it (the copy pushed a few depth units back), and the lake writes its own depth over it as it always did -
+        // what follows reads the same depth. A field cell is copied when the four texel centres round it (the bytes the shader
+        // filters, lakeR = uGPackA's alpha) all hold f >= fNeed: bilinear, every point inside is then as deep. Rows of cells merge
+        // into one quad. The picture differs by at most (1 - cover) of the bed's colour, 1/1024: a few pixels may round one step.
+        // Off while the planar mirror captures, while a hull keeps the water out (WS-181) or a body lies under the surface (the
+        // window over it shows the bed), and with the water's kill switch.
+        const lakeUnder = (lakesMesh, quads) => {
+          if (typeof location !== 'undefined' && /[?&]lakeunder=0(?:&|$)/.test(location.search || '')) return null;   // (1060 Retro, w15 low: ground 7.39 / 8.02 -> 6.24 / 6.29 ms; diffs at the load floor)
+          if (typeof MATLIB === 'undefined' || !WSH.PRESETS || !WSH.PRESETS.lake || !WSH.S) return null;
+          const G = ISLA.grid, opa = WSH.PRESETS.lake.opa, K = WSH.S.lakeK, cap = WSH.S.lakeCap, eps = 1 / 1024;
+          const dNeed = Math.log(1 / eps) / opa;   // the column's metres for that cover at normal incidence (wPath >= 1)
+          if (!(opa > 0) || !(K > 0) || dNeed > cap) { console.log('lake-under: none (the column caps at ' + cap + ' m, ' + dNeed.toFixed(2) + ' m needed)'); return null; }
+          const bT = 128 + Math.ceil(dNeed / K / 4 - 1e-9);   // the field's byte: (b - 128) x 4 m >= dNeed / lakeK
+          const pos = [], idx = [], X = i => G.x0 + (i + 0.5) * G.cell, Z = j => G.z0 + (j + 0.5) * G.cell;
+          const deep = (i, j) => i >= 0 && j >= 0 && i < G.w && j < G.h && lakeR[j * G.w + i] >= bT;
+          let cells = 0;
+          for (const q of quads) {
+            // the cells whose corners (texel centres) lie inside the lake's drawn quad
+            const i0 = Math.ceil((q.x0 - G.x0) / G.cell - 0.5), i1 = Math.floor((q.x1 - G.x0) / G.cell - 0.5);
+            const j0 = Math.ceil((q.z0 - G.z0) / G.cell - 0.5), j1 = Math.floor((q.z1 - G.z0) / G.cell - 0.5);
+            for (let j = j0; j < j1; j++) {
+              let run = -1;
+              for (let i = i0; i <= i1; i++) {
+                const ok = i < i1 && deep(i, j) && deep(i + 1, j) && deep(i, j + 1) && deep(i + 1, j + 1);
+                if (ok) { cells++; if (run < 0) run = i; continue; }
+                if (run >= 0) { const v = pos.length / 3, xa = X(run), xb = X(i), za = Z(j), zb = Z(j + 1);
+                  pos.push(xa, q.y, za, xb, q.y, za, xb, q.y, zb, xa, q.y, zb); idx.push(v, v + 3, v + 2, v, v + 2, v + 1); run = -1; }   // (wound to face up)
+              }
+            }
+          }
+          if (!idx.length) { console.log('lake-under: no lake cell deep enough (' + dNeed.toFixed(2) + ' m)'); return null; }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+          g.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1)); g.computeBoundingSphere();
+          const rev = !!(renderer && renderer.capabilities && renderer.capabilities.reversedDepthBuffer);
+          // (three negates the factor under the reversed buffer, not the units: both pushed AWAY from the eye here)
+          const mat = MATLIB.make(THREE, 'basic', { colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: rev ? -4 : 4 }, 'water / lakes / depth under the opaque water');   // pre-ok: colorWrite false, depth only
+          const um = new THREE.Mesh(g, mat); um.name = 'lakes:under'; um.renderOrder = -0.9; um.castShadow = um.receiveShadow = false; um.matrixAutoUpdate = false; um.raycast = () => {};
+          const full = idx.length, LU = { on: true, mesh: um, cells, quads: idx.length / 6, dNeed, byte: bT };   // (on: the live A/B in one load - the pixel diff)
+          if (typeof window !== 'undefined') window.LAKE_UNDER = LU;
+          um.onBeforeRender = () => {
+            const U = WSH.uniforms, M = WSH.mirror;
+            const off = !LU.on || !WSH.S.on || (M && M.capturing) || !U || !(U.uWSdfOn && U.uWSdfOn.value > 0.5) || (U.uWDryG && U.uWDryG.value.z > 0.5) || (U.uWSubN && U.uWSubN.value > 0.5);   // (no field: the lake's column is its preset's 4 m, not opaque)
+            g.setDrawRange(0, off ? 0 : full);
+          };
+          lakesMesh.add(um);   // (the lakes' child: hidden with them, gone with them)
+          console.log('lake-under: ' + cells + ' cells in ' + idx.length / 6 + ' quads (column >= ' + dNeed.toFixed(2) + ' m, field byte >= ' + bT + ')');
+          return um;
+        };
         let n = 0, seaSkipped = 0;
         const lakeGeos = [];   // PERF 2026-09-23: every lake's quad, in world space, merged into ONE mesh below
         // A "LAKE" THAT IS THE SEA (G434.1, the user: "the water still shows the light blue polygons
@@ -217920,6 +218225,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           mg.setIndex(new THREE.BufferAttribute(idx, 1)); mg.computeBoundingSphere();
           const m = new THREE.Mesh(mg, lakeMat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'lakes'; scene.add(m);
           if (typeof WATER !== 'undefined' && WATER.watch) { WATER.watch(m, renderer, 'lakes'); if (WATER.setLakeMesh) WATER.setLakeMesh(m, lakeQuads); }   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
+          if (WSH && lakeR) lakeUnder(m, lakeQuads);
         }
         console.log('island lakes: ' + n + ' surfaces, one quad each in one mesh, the field cuts the edge; ' + seaSkipped + ' on the coast left to the sea, ' + filled + ' filled by the premises');
       }
@@ -218240,6 +218546,62 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // whole sheet as before
     const SHEET_RED = 64;
     let SHEET_RT = null, SHEET_Q = null;
+    // RB-POOL (PERF-LEAD 24 Dec, out of LADDER-3): THE READ-BACK'S PIXEL BUFFER IS KEPT. three's readRenderTargetPixelsAsync makes
+    // a pixel-pack buffer for every call (createBuffer + bufferData 64 KB STREAM_READ, deleted after the read: GATE FRAMECOST's
+    // 65536 bytes a sheet, first bakes and retries alike). Here the same read, step for step as three r186 does it - the target's
+    // framebuffer bound through renderer.state, readPixels(x, y, w, h, RGBA, FLOAT, 0) into the buffer, three's current target
+    // bound back, a fence flushed and polled every 4 ms (SYNC_FLUSH_COMMANDS_BIT, timeout 0), getBufferSubData into the caller's
+    // array - from a small pool: a buffer goes back once read (four kept, the rest deleted), so a retry or a later sheet allocates
+    // nothing. The bytes are three's to the byte. Three's own call whenever this is not exactly its case: ?rbpool=0, no context or
+    // a lost one, no fenceSync (WebGL1), a target other than one RGBA / FloatType colour texture, a read out of its bounds.
+    // A lost context empties the pool (its buffers die with it, the restored one is the same gl object); another gl object
+    // too; WAIT_FAILED deletes the fence and the buffer and rejects as three does. ONE pool a renderer (renderer.__rbPool),
+    // so a rebuilt world reuses it. Counters: window.FLYDIY_IMPA.rbStats() = { pool, made, reused, kept }. GATE IMPHOLD 9
+    const RB_POOL = !(typeof location !== 'undefined' && /[?&]rbpool=0(?:&|$)/.test(location.search || ''));
+    function makeReadPool(renderer, on, T) {
+      const P = { free: [], keep: 4, made: 0, reused: 0, deleted: 0, failed: 0, gl: null, gen: 0 };
+      const drop = () => { P.free = []; P.gen++; };   // never deleteBuffer here: a lost context's buffers are already gone
+      const cv = renderer.domElement;
+      if (cv && cv.addEventListener) cv.addEventListener('webglcontextlost', drop);
+      function read(rt, w, h, px) {
+        const gl = on && renderer.getContext ? renderer.getContext() : null;
+        const pr = gl && renderer.properties ? renderer.properties.get(rt) : null, fb = pr && pr.__webglFramebuffer;
+        const tx = rt && rt.texture;
+        if (!gl || !fb || typeof gl.fenceSync !== 'function' || !renderer.state || (gl.isContextLost && gl.isContextLost()) ||
+            !tx || tx.format !== T.RGBAFormat || tx.type !== T.FloatType || (rt.textures && rt.textures.length > 1) || rt.isWebGLCubeRenderTarget ||
+            !(w > 0 && h > 0 && w <= rt.width && h <= rt.height) || !px || px.byteLength < w * h * 16) {
+          if (gl && gl.isContextLost && gl.isContextLost()) drop();
+          return renderer.readRenderTargetPixelsAsync(rt, 0, 0, w, h, px);
+        }
+        if (P.gl !== gl) { P.gl = gl; drop(); }   // another context: the old buffers are not its own
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        let b = P.free.pop();
+        if (b && b.__rbBytes !== px.byteLength) { P.deleted++; gl.deleteBuffer(b); b = null; }   // another size: three's bufferData is the array's
+        if (b) { P.reused++; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); }
+        else { P.made++; b = gl.createBuffer(); b.__rbBytes = px.byteLength; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, px.byteLength, gl.STREAM_READ); }
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, 0);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        const cur = renderer.getRenderTarget(), cp = cur ? renderer.properties.get(cur) : null;
+        renderer.state.bindFramebuffer(gl.FRAMEBUFFER, cp ? cp.__webglFramebuffer : null);
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), gen = P.gen;
+        gl.flush();
+        return new Promise((res, rej) => {
+          const probe = () => {
+            const r = gl.clientWaitSync(sync, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+            if (r === gl.WAIT_FAILED) { P.failed++; P.deleted++; gl.deleteSync(sync); gl.deleteBuffer(b); rej(); return; }
+            if (r === gl.TIMEOUT_EXPIRED) { setTimeout(probe, 4); return; }
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+            gl.deleteSync(sync);
+            if (P.gl === gl && P.gen === gen && P.free.length < P.keep) P.free.push(b); else { P.deleted++; gl.deleteBuffer(b); }
+            res(px);
+          };
+          setTimeout(probe, 4);
+        });
+      }
+      return { read, P, stats: () => ({ pool: on ? 'on' : 'off', made: P.made, reused: P.reused, kept: P.free.length }) };
+    }   // end makeReadPool
+    const RBP = renderer.__rbPool || (renderer.__rbPool = makeReadPool(renderer, RB_POOL, THREE));
+    if (typeof window !== 'undefined') window.FLYDIY_IMPA = Object.assign(window.FLYDIY_IMPA || {}, { rbStats: RBP.stats });
     const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
       if (!sheetRedOk(N)) {
@@ -218272,7 +218634,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.render(SHEET_Q.sc, SHEET_Q.cam);
       renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
       const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+      return Promise.resolve(RBP.read(SHEET_RT, R, R, px)).then(() => sheetRedStat(px, R, N));
     }
     function sheetRedStat(px, R, N) {
       let n = 0, sum = 0;
@@ -221521,7 +221883,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (world.buildReads) world.buildReads(1);
         try { return edgeD.warm(w.ti, w.tj, until); } finally { if (world.buildReads) world.buildReads(-1); }
       };
+      // FILL-COST (Perf Lead 24 Dec, the HP load: TREE-FLAT made the same woods cost ~5.7x the walk and 5x the build in node -
+      // walk 290 -> 1 642 ms, build 15 -> 73 ms for 92 builds / 171 479 trees): a walk SEGMENT is one walk() call, and each call
+      // took the biomes' knobs snapshot again (28c BIO.hold: 'the walk's top cost') - 5 segments a row where a row was one call.
+      // The step holds ONE snapshot for all its walk units, taken at its first walk unit and dropped when the step ends (the
+      // editor's live knobs still reach the next step, as they reached the next row). ?fillhold=0 the per-call snapshot again
+      const FILL_HOLD = !(typeof location !== 'undefined' && /[?&]fillhold=0(?:&|$)/.test(location.search || ''));
+      const BIO_STEP = { on: false };
       const fillStep = (eye, budgetMs, cg) => {
+        try { return fillStepRun(eye, budgetMs, cg); } finally { if (BIO_STEP.on) { BIO_STEP.on = false; BIO.hold(false); } }
+      };
+      const fillStepRun = (eye, budgetMs, cg) => {
         cg = cg || eye;
         const t0 = performance.now(), end = t0 + budgetMs;
         const maint = !(tick++ % 12) || (!cur && queue.length);
@@ -221546,6 +221918,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (cur.warm) { if (edgeWarm(cur.warm, -Infinity)) cur.warm = null; }   // the cold edge tile a point met: ONE row of its cells a unit
             else {
               const gx1 = HOSTB && !SHAPE.real ? NG : Math.min(NG, cur.gx + FILL.walkSeg), ED = edgeD && edgeD.warm ? edgeD : null;   // (cones refused: the row in one call, counted once)
+              if (FILL_HOLD && !BIO_STEP.on && BIO && BIO.hold && !BIO.held) { BIO.hold(true); BIO_STEP.on = true; }   // FILL-COST: one knobs snapshot a step
               WSEG = { gx0: cur.gx, gx1, st: cur }; if (ED) ED.hold = EDGE_HOLD;
               try { walk(cur.c2.cx, cur.c2.cz, cur.recs, cur.gz, cur.gz + 1, cur.part); cur.gx = gx1; if (gx1 >= NG) { cur.gz++; cur.gx = 0; } }
               catch (e) { if (e !== EDGE_HOLD) throw e; cur.warm = { ti: e.ti, tj: e.tj }; }   // cur.gx: the point that met it (walkRows)
@@ -222567,6 +222940,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // house worker's results are kept as every rebake's sources, ~212 MB on gamer: what is never built is never held
   const PREM_BOOT = BUD && BUD.townBoot > 0 ? BUD.townBoot : 4000;
   const premRenderer = () => renderer, premCamera = () => camera;   // the far town's bake links its programs off the frame (G593)
+  // TOWN-FOLD 1 (HLOD-RT): ...keyed for the target the world draws into (app.js's aa, as worldCompile's compilePass), not the
+  // canvas bound between frames; undefined (no resolve, or ?hlodrt=0) leaves the bound target, as before
+  const HLOD_RT = !(typeof location !== 'undefined' && /[?&]hlodrt=0(?:&|$)/.test(location.search || ''));
+  const premTarget = () => { const A = HLOD_RT && typeof window !== 'undefined' ? window.FLYDIY_AA : null; return A && typeof A.target === 'function' ? A.target() : undefined; };
   if (world.premises && world.premises.rec && window.RENDER_PREMISES) {
     try {
       // the patch wears the ring it lies in, chunk by chunk (patchGrounds, G527): the inner ring's material (its
@@ -222593,7 +222970,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // camera, which is where the player actually is (the CG is the aeroplane)
         eye: () => camera.position,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)),   // a metre at a metre, in pixels (the houses' detail cull)
-        renderer: premRenderer, camera: premCamera,
+        renderer: premRenderer, camera: premCamera, target: premTarget,
         // G2063 (TOWN-GEO): with the town on, its patch and roads wait (render_premises GEO) until the eye nears it - geoTick
         defer: townGeoDefer(), geoReach: geoQ('reach'),
         tierU: TIER_U.patch,   // G2115: the patch under the contact tier sinks by it
@@ -223864,7 +224241,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     premisesStart() { if (premisesR || !world.premises || !window.RENDER_PREMISES) return premisesR;
       premisesR = window.RENDER_PREMISES.make(THREE, scene, world, world.premises.rec || null, { game: true, pool: premisesTreePool, editing: () => !!(window.PREMISES_HOST_OPEN), shedDims: () => shedDims,
         ...patchGrounds(),
-        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, tierU: TIER_U.patch,
+        site: { siteRunway, sitePattern, sitePatternIssues, patternPath }, eye: () => camera.position, renderer: premRenderer, camera: premCamera, target: premTarget, tierU: TIER_U.patch,
         focalPx: () => ((renderer && renderer.domElement && renderer.domElement.height) || 1080) / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)) });
       return premisesR; },
            setShedDims: d => setShedDims(d),
@@ -225964,13 +226341,11 @@ const AERO_WX_SURF_FS = `
     // section, exact on any shape — the one coordinate that cannot shear.
     // sC is shared by the two flanks, so the far flank reads an offset
     // region, blended over the spine and the keel where the sides meet.
-    #if AEROSKIN_SURF == 1
-    {
+    if (uSurf > 0.5) {   // (SKIN-PROGRAMS: was the AEROSKIN_SURF define)
       vec2 wxL = aeroM, wxRt = vec2(aeroM.x + 3.7, -aeroM.y + 5.1);
       wxUV = mix(wxL, wxRt, smoothstep(-0.15, 0.15, cP.x));
       wxPure = 1.0;
     }
-    #endif
     // A COWL IS A BODY OF REVOLUTION (the user, on the nose: "you need
     // another projection method"): near an engine's thrust line the read is
     // CYLINDRICAL — arc length round the line, metres along it, the seam
@@ -226002,10 +226377,10 @@ const AERO_WX_SURF_FS = `
         wxCrev = s * uWxAd[i].w * max(wxJ, wxSpl);
       }
     }
-    #if AEROSKIN_SURF == 0
-    wxUV = mix(wxUV, wxCylUV, wxCyl);
-    wxPure = max(wxPure, wxCyl);
-    #endif
+    if (uSurf < 0.5) {
+      wxUV = mix(wxUV, wxCylUV, wxCyl);
+      wxPure = max(wxPure, wxCyl);
+    }
     // ...and on a wheel or a blade, the part's own unwrap in its own frame
     wxUV = mix(mix(wxUV, wxWheelUV, wxSpin), wxPropUV, wxProp);
     float wxAlong = wxUV.x, wxAcross = wxUV.y;
@@ -226172,13 +226547,11 @@ const AERO_WX_SURF_FS = `
     // and everything goes rougher with the years
     roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.72), 0.8 * wx_rough);
     // panel-to-panel tone: one sheet is never quite its neighbour's colour
-    #if AEROSKIN_SURF == 1
-    if (uG0.z > 0.0 && uG0.w > 0.0) {
+    if (uSurf > 0.5 && uG0.z > 0.0 && uG0.w > 0.0) {
       vec2 wxCell = floor(vec2(aeroM.x / uG0.z, aeroM.y / uG0.w));
       float wxH = fract(sin(dot(wxCell, vec2(12.9898, 78.233))) * 43758.5453);
       col *= 1.0 + (wxH - 0.5) * 0.14 * wx_panel;
     }
-    #endif
     // fingerprints on what hands touch: a roughness and nothing else
     float wxHands = wx_hands * uWxSub2.w * wxIn * smoothstep(0.55, 0.75, gF.r) * (0.4 + 0.6 * gC.a);
     roughnessFactor += 0.25 * wxHands;
@@ -226490,18 +226863,20 @@ if (typeof module !== 'undefined') module.exports = AEROWX_API;
 // NEVER interpolate a per-material value into the injected GLSL. The cache
 // key is the function's SOURCE, not the generated source, so two materials
 // with different source and the same .toString() silently share the first
-// one's program. Every per-section number is a uniform; the only thing
-// allowed to vary in `defines` is AEROSKIN_SURF.
+// one's program. Every per-section number is a uniform; nothing of the skin's own varies in `defines` (SKIN-PROGRAMS,
+// 24 Dec: AEROSKIN_SURF was the last, and it split every skin program in two).
 //
-// TWO COORDINATE BRANCHES, chosen by #define, never by a runtime `if`:
-//   AEROSKIN_SURF 1  the metric surface field (G66) — aStruct.xy is metres
-//                    along and around the body, so one tile number gives
-//                    every surface the same real texel density
-//   AEROSKIN_SURF 0  object-space triplanar with a whiteout blend, for
-//                    geometry that has no lattice (rim beads, interior
-//                    liners and frames, and every layer that is not the cage)
-// A runtime mix would cost four fetches everywhere and put texture2D in
-// divergent control flow, where derivatives are undefined.
+// TWO COORDINATE BRANCHES, chosen by the UNIFORM uSurf (aeroU, per material, set from o.surf):
+//   uSurf 1  the metric surface field (G66) — aStruct.xy is metres
+//            along and around the body, so one tile number gives
+//            every surface the same real texel density
+//   uSurf 0  object-space triplanar with a whiteout blend, for
+//            geometry that has no lattice (rim beads, interior
+//            liners and frames, and every layer that is not the cage)
+// An `if` on a UNIFORM is dynamically uniform control flow: every fragment of a draw takes the same path, so a
+// texture2D or a derivative inside it is defined (GLSL ES 3.00 s8.9) and only the chosen path's fetches are made.
+// What stays forbidden is a MIX of the two (four fetches everywhere) or a branch on a per-fragment value.
+// (It was a #define until 24 Dec: the census on the 3080 read 92 skin programs, 81 with the fold.)
 //
 // THE ALBEDO IS THE PARAMETER, THE LOOK IS THE NORMAL (user's own ruling:
 // "the look of the material would essentially come from its normal and
@@ -230804,6 +231179,7 @@ uniform vec4 uG4;   // x realRise  y realHalfW(m)  z lePolish(chord frac)  w rea
 uniform vec4 uG5;   // x sparFront(chord frac)  y sparSpan  z tipStart  w class
 uniform vec2  uTileM;      // metres per repeat of the detail sheet
 uniform float uFieldM;     // metres per unit of aStruct.xy / of object space
+uniform float uSurf;       // SKIN-PROGRAMS: 1 the metric surface field, 0 the triplanar (the header; was AEROSKIN_SURF)
 uniform vec2  uDetail;     // x normal scale, y roughness gain
 uniform float uAlb;        // how much the detail modulates the albedo
 // TRANSPOSE THE TRIPLANAR DETAIL (G125.1): 1 swaps the sheet's axes, so a
@@ -231333,18 +231709,17 @@ const AERO_ALBEDO_FS = `
   float aeroDecR = 0.0;
   float aeroDecM = 0.0;      // G215: how much of the pixel a METALLIC marking covers
   float aeroD = 0.0;
-  #if AEROSKIN_SURF == 1
-    // MIXED, never branched: a branch around texture2D makes the mip level
-    // undefined, which is this file's oldest shader rule.
+  if (uSurf > 0.5) {
+    // (a branch on a UNIFORM: every fragment of the draw takes it, so the mip level stays defined - the header)
     aeroD = texture2D(tDetail, aeroDetST()).b;
-  #else
+  } else {
     vec3 aeroW0 = pow(abs(normalize(vObjNrm)), vec3(4.0));
     aeroW0 /= (aeroW0.x + aeroW0.y + aeroW0.z);
     vec3 aeroP0 = vObjPos * uFieldM;
     aeroD = texture2D(tDetail, aeroP0.zy / uTileM).b * aeroW0.x
           + texture2D(tDetail, aeroP0.xz / uTileM).b * aeroW0.y
           + texture2D(tDetail, aeroP0.xy / uTileM).b * aeroW0.z;
-  #endif
+  }
   diffuseColor.rgb *= 1.0 + uAlb * (aeroD - 0.85);
   // THE DECALS, last in the albedo stack — "base material from the
   // configurator, per section -> color picker tinting the albedo ->
@@ -231442,16 +231817,18 @@ const AERO_ALBEDO_FS = `
                         aeroA.z - uDecA[di].y);
     vec2 planC = vec2((aeroA.x - uDecA[di].x) * pmir, aeroA.y - uDecA[di].y);
     vec2 boxC = mix(sideC2, planC, step(1.5, mode));
-    #if AEROSKIN_SURF == 1
-      vec2 dd = mix(fieldC, boxC, step(0.5, mode));
-    #else
+    // (SKIN-PROGRAMS: the AEROSKIN_SURF define is the uSurf uniform now. The field/box choice stays the MIX - GATE
+    // SKINMAT's projector row: the fetch below must see one coordinate per quad - and the triplanar case is a UNIFORM
+    // branch after it, which is uniform control flow, so the derivatives stay defined.)
+    vec2 dd = mix(fieldC, boxC, step(0.5, mode));
+    if (uSurf < 0.5) {
       // no field here: a triplanar surface has no aStruct to read, so the
       // only honest coordinate is the box one. This is what lets a marking
       // reach the COWL at all — the loop used to be inside the field's own
       // #if, and every analytic surface was outside it.
-      vec2 dd = boxC;
+      dd = boxC;
       if (mode < 0.5) onMe = 0.0;
-    #endif
+    }
     // REG-TURN-MIRROR (the user 21 Nov: "For the 2 sides registration, the turn parameter should be applied the other
     // direction to the other face, otherwise they drift in orientation"): a mirrored face (the far flank, the underside)
     // lays the letters along a negated axis, so the same turn tilts them the other way in space - one rising aft, the
@@ -231522,12 +231899,10 @@ const AERO_ALBEDO_FS = `
   // fresh"). The wash is paint worn off by rain and bugs, so it rides the
   // condition dial: nothing at factory fresh, full by 'flown' (0.35). The
   // roughness polish above stays — a smooth D-skin is how it is built.
-  #if AEROSKIN_SURF == 1
-    if (uG4.z > 0.0 && uG5.w > 0.5)
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
-        (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
-        * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
-  #endif
+  if (uSurf > 0.5 && uG4.z > 0.0 && uG5.w > 0.5)
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.90),
+      (1.0 - smoothstep(0.0, uG4.z, max(vSurf.y * uFieldM, 0.0))) * 0.30
+      * clamp(uWear.x * uWearK / 0.35, 0.0, 1.0));
   // THE WEATHERING itself (G345) runs at the tail of the SURFACE pass, where
   // the grammar's cavity and the perturbed normal exist — see aeroweather.js.
 
@@ -231544,7 +231919,7 @@ const AERO_ALBEDO_FS = `
 // in three DIFFERENT frames, and whiteout is the blend that reorients each
 // into object space before mixing.
 const AERO_SURFACE_FS = `
-#if AEROSKIN_SURF == 1
+if (uSurf > 0.5) {
   vec2 aeroST = aeroDetST();
   vec4 aeroT = texture2D(tDetail, aeroST);
   vec3 aeroN = aeroUnpack(aeroT, uDetail.x);
@@ -231575,7 +231950,7 @@ const AERO_SURFACE_FS = `
       aeroFlake * 0.6);
     metalnessFactor = mix(metalnessFactor, 0.85, aeroDecM);
   }
-#else
+} else {
   vec3 aeroGN = normalize(vObjNrm) * faceDirection;
   vec3 aeroW = pow(abs(aeroGN), vec3(4.0));
   aeroW /= (aeroW.x + aeroW.y + aeroW.z);
@@ -231629,7 +232004,7 @@ const AERO_SURFACE_FS = `
     normal = normalize(aeroFT * aeroFN.x + aeroFB * aeroFN.y + normal * aeroFN.z);
     roughnessFactor += aeroFR;
   }
-#endif
+}
 
 `;
 
@@ -231642,7 +232017,7 @@ const AERO_NMAT_FS = 'uniform mat3 normalMatrix;\n';
 
 // ONE FUNCTION OBJECT, module scope. Its .toString() IS the program cache key
 // (see the header), so every AEROSKIN material shares it by REFERENCE and the
-// build compiles one program per AEROSKIN_SURF value — two, not thirty.
+// build compiles ONE program for both branches (uSurf, the header) — not two, not thirty.
 const AEROSKIN_HOOK = function (shader) {
   if (typeof ATMO !== 'undefined') ATMO.inject(shader);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
   // THE WEATHERING (G345): read here, at compile, and spliced in as text —
@@ -232463,6 +232838,9 @@ function aeroMaterial(THREE, o) {
   const U = {
     tDetail:  { value: aeroDetailTex(THREE, o.finish) },
     uFieldM:  { value: o.fieldM != null ? o.fieldM : 1 },
+    // SKIN-PROGRAMS (24 Dec): the branch, a uniform (was the AEROSKIN_SURF define: two programs for one hook). A copy
+    // that keeps userData.aeroU (aeroDupe, the twins, dmglook) keeps it by reference - a define was lost by every copy
+    uSurf:    { value: o.surf ? 1 : 0 },
     // uTileM, uDetail, uAlb, uField: aeroFinishU below, shared with the lab
     // per material, because how fast a thing ages is a property of what it
     // is made of — the dial itself is aeroplane-wide and shared by reference
@@ -232544,7 +232922,7 @@ function aeroMaterial(THREE, o) {
     opacity: op,
     depthWrite: op >= 1,
   });
-  m.defines = { AEROSKIN_SURF: o.surf ? 1 : 0 };
+  m.defines = {};      // (SKIN-PROGRAMS: no STANDARD for a plain Standard skin, as before; the branch is uSurf)
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
     m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
@@ -238269,6 +238647,7 @@ var HANGAR_VIEW = (() => {
             skyScene.add(sky); sky.position.copy(capCam.position); sky.visible = true;
             renderer.render(skyScene, capCam);
             sky.visible = vis; sky.position.set(0, 0, 0); if (par) par.add(sky); else skyScene.remove(sky);
+            // (BLACK SKY, 25 Dec: the dome comes back with its matrixWorld at capCam; safe here - this runs from the garage, where the world is not under MATONCE and its next frame walks it; water.js walks it back itself)
           }
           // THE CLOUDS: their march for this eye, composited by the scene's own cloud quad at the cloud's depth
           if (o.clouds && !o.skyLive) { try { o.clouds(renderer, capCam, T); } catch (e) {} }
@@ -248177,7 +248556,7 @@ function benchWorkerStart(onMessage, onError, opts) {
   try {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' ||
         typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return null;
-    const base = new URL('.', location.href).href;
+    const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href;   // LAB-WORKERS: the page's base (lab/index.html: <base href="../">)
     const W = (opts && opts.versioned && typeof window !== 'undefined') ? window : {};
     const url = URL.createObjectURL(new Blob([benchWorkerSource(base, W.FLYDIY_BUILD, W.FLYDIY_CORE_SHA)], { type: 'text/javascript' }));
     const w = new Worker(url, { name: 'garage / bench / checks and the performance sheet' });
@@ -254958,6 +255337,34 @@ function simOccHop(sim) {
 // changes (by reference), the rest of the pilot every snapshot
 const SIM_HOST_AP_RARE = ['legs', 'path', 'plan', 'taxiOut', 'site', 'accept'];   // (G2273: the acceptance leg's state, a new object per stage)
 const SIM_HOST_AP_SKIP = ['nav', 'sheet'];
+// PHYS2-SNAP (Perf Lead 23 Dec, the Cub's real time on the HP; node profile of the worker's frame on the test field, pl-phys2-2/3):
+// THE PILOT'S PATHS GO ONCE. ap.intent (43_pilot G710: the plan published, one object mutated in place) carries the filleted AIR
+// path L1 follows (intent.path, up to 4000 points: 78 kB serialised on the Cub's downwind, 120 kB on the DC-3's) and the taxi path
+// (intent.taxi, ap.path) - both patternPath objects, made new for a new plan and never changed in place, the rule RARE already
+// flies ap.path and ap.legs by. They were copied (simHostPlain) and structured-cloned on EVERY snapshot: in the circuit the
+// snapshot cost 0.9x the Cub's whole physics step (meta 0.46 + clone 0.71 ms against a 1.33 ms step), and on a slow processor
+// the worker publishes every step (SLOW-EVEN). Now a path the page already holds goes as SIM_HOST_SAME at its place, and the
+// page's view (sim_view.js take) puts its copy of the last one back there - view.ap.intent is the same, key for key and number
+// for number (GATE SNAPSAME: every snapshot of the Cub's and the DC-3's circuits and a taxi, against the full copy). A new pilot
+// (apNew) or a new view (resend) clears it with the rare fields. ?phys2=0 (FLYDIY_PHYS2 false, through the init): the old copy
+const SIM_HOST_SAME = 'sim:same';
+const SIM_HOST_SAME_KEYS = ['path', 'taxi'];
+// simHostPlain(o, 4) of the intent, its paths by reference (rare.ip_<key>: the object the page holds a copy of)
+function simHostIntent(o, rare) {
+  const r = {};
+  for (const k of Object.keys(o)) {
+    const d = Object.getOwnPropertyDescriptor(o, k);
+    if (!d || d.get || typeof d.value === 'function') continue;
+    const x = d.value;
+    let v;
+    if (x !== null && typeof x === 'object' && SIM_HOST_SAME_KEYS.indexOf(k) >= 0) {
+      if (rare['ip_' + k] === x) v = SIM_HOST_SAME;
+      else { v = simHostPlain(x, 3); rare['ip_' + k] = x; }
+    } else v = simHostPlain(x, 3);
+    if (v !== undefined) r[k] = v;
+  }
+  return r;
+}
 
 // ---- THE WORLD'S OPS (G815): the page world's registry and day calls, replayed on this one. The page's
 // obstacle ids map to this registry's own (a record the page's makeWorld made - the settle buildings - has
@@ -255029,6 +255436,8 @@ function makeSimHost(CORE, init, keptWorld) {
   // as the skip's does), the aerodynamics' circulation memory and the like carry over on the page, and must here
   const kept = init.keepSim || null;
   if (typeof init.damage === 'boolean') globalThis.FLYDIY_DAMAGE = init.damage;
+  if (typeof init.phys2 === 'boolean') globalThis.FLYDIY_PHYS2 = init.phys2;   // PHYS2: the page's ?phys2=0 (the A/B), before makeSim reads it
+  const snapSame = globalThis.FLYDIY_PHYS2 !== false;                          // PHYS2-SNAP: the paths sent once
   if (typeof init.aeroStep === 'number') globalThis.FLYDIY_AEROSTEP = init.aeroStep;   // AEROSTEP: the page's dev ?aerostep, before makeSim reads it   // G1898: the page's ?damage, before makeSim reads it
   const def = kept ? kept.def : CORE.buildGen(init.spec);
   const sim = kept ? kept.sim : CORE.makeSim(def, world);
@@ -255384,6 +255793,7 @@ function makeSimHost(CORE, init, keptWorld) {
         continue;
       }
       if (SIM_HOST_AP_RARE.indexOf(k) >= 0) { if (rare[k] !== v) { rare[k] = v; A[k] = simHostPlain(v, 5); } continue; }
+      if (k === 'intent' && snapSame) { A.intent = simHostIntent(v, rare); continue; }   // PHYS2-SNAP
       A[k] = simHostPlain(v, 4);
     }
     for (const k of SIM_HOST_AP_RARE) if (!(k in ap) && rare[k] !== undefined) { rare[k] = undefined; A[k] = null; }
@@ -255421,7 +255831,8 @@ function makeSimHost(CORE, init, keptWorld) {
   // the pilot's rare fields go again after a re-init of the view (a new epoch)
   H.forgetRare = () => { for (const k of Object.keys(rare)) delete rare[k]; dmgHop = simDmgHop0(); if (occHop) occHop.forget(); };   // (G1850: a new view holds nothing)
   H.ready = () => ({ kind: 'ready', n, substeps: def.params.substeps, withV, len: LEN, fuelIdx: fuelIdx.slice(),
-                     slots: SIM_SNAP, dt: SIM_HOST_DT, defSig: simHostDefSig(def), epoch: H.epoch });
+                     slots: SIM_SNAP, dt: SIM_HOST_DT, defSig: simHostDefSig(def), epoch: H.epoch,
+                     phys2: snapSame });   // PHYS2: what THIS worker flies (true = the paths sent once), for the A/B's own check
   return H;
 }
 
@@ -255692,7 +256103,7 @@ function simHostStart(onMessage, onError, opts) {
   try {
     if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' ||
         typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return null;
-    const base = new URL('.', location.href).href;
+    const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href;   // LAB-WORKERS: the page's base (lab/index.html: <base href="../">)
     const W = typeof window !== 'undefined' ? window : {};
     const url = URL.createObjectURL(new Blob([simHostSource(base, W.FLYDIY_BUILD, W.FLYDIY_CORE_SHA, opts && opts.pre)], { type: 'text/javascript' }));
     const w = new Worker(url, { name: 'aircraft / flight physics / sim host' });
@@ -255712,7 +256123,7 @@ if (typeof window !== 'undefined') {
                       dmgHop: simDmgHop, dmgHop0: simDmgHop0 };   // G1850: app.js's inline sim runs the same hop
 }
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { SIM_HOST_KEYS, SIM_HOST_CORE, SIM_HOST_DT, SIM_HOST_CATCH, SIM_HOST_STALL_MS, SIM_SNAP, simHostTrimBoot, simHostBootBytes, simHostWorldOp, simHostIsWorldOp, simHostMakeWorld, simHostProbe, simHostPlace,
+  module.exports = { SIM_HOST_SAME, SIM_HOST_SAME_KEYS, simHostIntent, SIM_HOST_KEYS, SIM_HOST_CORE, SIM_HOST_DT, SIM_HOST_CATCH, SIM_HOST_STALL_MS, SIM_SNAP, simHostTrimBoot, simHostBootBytes, simHostWorldOp, simHostIsWorldOp, simHostMakeWorld, simHostProbe, simHostPlace,
                      simHostFetchBoot, simHostFetchAgain, simHostPlain, makeSimHost, simHostDefSig, simHostBody, simHostSource, simHostStart,
                      simDmgHop, simDmgHop0, simDmgPieces, simDmgSets, simDmgScuff, SIM_DMG_SET_S, simOccHop };
 </script>
@@ -255758,6 +256169,10 @@ if (typeof module !== 'undefined' && module.exports)
 // ============================================================
 
 const SIM_VIEW_LEVERS = ['thr', 'de', 'da', 'dr', 'brake', 'flap'];
+// PHYS2-SNAP (sim_host.js SIM_HOST_SAME, the same string - GATE SNAPSAME reads both): a pilot's path the host sent before stands
+// in its place in ap.intent; the view puts its copy of the last one back (the key keeps its place)
+const SIM_VIEW_SAME = 'sim:same';
+const SIM_VIEW_SAME_KEYS = ['path', 'taxi'];
 
 function simViewDefSig(def) {
   const a = new Float64Array(def.nodes.length * 4);
@@ -255858,6 +256273,7 @@ function simViewWetCarry(W0, W1) {
 function makeSimView(def, opts) {
   const R = opts.ready, S = R.slots, n = def.nodes.length, N3 = n * 3;
   const post = opts.post || (() => false);
+  const heldPath = { path: null, taxi: null };   // PHYS2-SNAP: the last copy of each of the intent's paths the host sent
   const now = opts.now || (() => performance.timeOrigin + performance.now());
   // G1100 (POSE-SMOOTH): THE RING AND ITS DELAY. The page drew T - 1 step between the TWO newest snapshots, T mapped to
   // sim time through the moment the newest was PUBLISHED. On the box (tools/eye_judder.js, the Cub at 60 fps) the drawn
@@ -256066,6 +256482,11 @@ function makeSimView(def, opts) {
       // frames) is carried onto the newer record of the same group, so an entry's splash is never dropped
       view.wet = simViewWetCarry(view.wet, M.wet || null);
       if (M.apNew) view.ap = {};             // G820 (C1c): a new pilot (Fly on, the skip) - no field of the last one kept
+      const IT = M.ap && M.ap.intent;        // PHYS2-SNAP: the intent's paths the host sent before, put back
+      if (IT && typeof IT === 'object') for (const k of SIM_VIEW_SAME_KEYS) {
+        const x = IT[k];
+        if (x === SIM_VIEW_SAME) IT[k] = heldPath[k]; else if (x !== null && typeof x === 'object') heldPath[k] = x;
+      }
       if (M.ap) for (const k of Object.keys(M.ap)) view.ap[k] = M.ap[k];
       if (M.ctl) {
         for (const k of SIM_VIEW_LEVERS) if (!(ctlPatch && k in ctlPatch) && M.ctl[k] !== undefined) lever[k] = M.ctl[k];
@@ -256138,7 +256559,7 @@ function makeSimView(def, opts) {
 }
 
 if (typeof window !== 'undefined') window.SIM_VIEW = { make: makeSimView, defSig: simViewDefSig, dmgState: simViewDmgState, dmgApply: simViewDmgApply };
-if (typeof module !== 'undefined' && module.exports) module.exports = { makeSimView, simViewWetCarry, simViewDefSig, SIM_VIEW_LEVERS, simViewDmgState, simViewDmgApply };
+if (typeof module !== 'undefined' && module.exports) module.exports = { SIM_VIEW_SAME, SIM_VIEW_SAME_KEYS, makeSimView, simViewWetCarry, simViewDefSig, SIM_VIEW_LEVERS, simViewDmgState, simViewDmgApply };
 </script>
 <script type="text/x-flydiy">
 // ============================================================
@@ -256493,7 +256914,8 @@ const SIM_LINK = (() => {
       const m = { cmd: 'init', spec: S.genSpec ? JSON.parse(JSON.stringify(S.genSpec)) : null, place,
                   pilot: { kind: S.pilotChoice || 'auto', profile: S.pilotProfile || undefined, shakedown: shake, nav: true }, withV: true, day: world.day ? world.day.spec() : null, ground: world.groundForce || null, ladder: typeof GROUND_WX !== 'undefined' ? GROUND_WX.ladder() : null,
                   damage: typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : null,   // G1898: the page's ?damage
-                  aeroStep: typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : null };   // AEROSTEP: the page's dev ?aerostep
+                  aeroStep: typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : null,   // AEROSTEP: the page's dev ?aerostep
+                  phys2: typeof FLYDIY_PHYS2 === 'boolean' ? FLYDIY_PHYS2 : null };         // PHYS2: the page's ?phys2=0 (the A/B)
       // G2400 (FREIGHT-STRAP): the load the page's sim carries (sim.setFreight at the roll-out), flown there too; absent
       // with none (the init message as it always was)
       { const frl = typeof S.sim.freight === 'function' ? S.sim.freight() : null; if (frl) { m.freight = frl; flight.freight = frl; } }
@@ -256891,7 +257313,8 @@ const SIM_LINK = (() => {
     }
     const api = {
       frame, idle, warm, shed, prewarm, leg, dest, route, perf, card, place, accept,
-      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch } : null,
+      state: () => Object.assign({}, st, { dead, flight: flight ? { live: flight.live, inline: flight.inline, posted: flight.posted, frames: flight.frames, epoch: flight.epoch,
+                                                                   phys2: flight.ready && typeof flight.ready.phys2 === 'boolean' ? flight.ready.phys2 : null } : null,   // PHYS2: the worker's own word (the A/B's check)
                                            view: flight && flight.view ? flight.view.state() : null,
                                            ring: flight && flight.view && flight.view.delay ? flight.view.delay() : null }),   // G1100: the view's ring and delay
       live: () => !!(flight && flight.live),
@@ -257648,7 +258071,7 @@ const HOUSE_WORKER = (() => {
       if (!flag()) return off('off (?housew=0)');
       if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return off('no worker here');
       if (!o || !o.island || !o.premises) return off('no island premises');
-      const base = new URL('.', location.href).href, ver = W.FLYDIY_BUILD, core = W.FLYDIY_CORE_SHA;
+      const base = new URL('.', (typeof document !== 'undefined' && document.baseURI) || location.href).href, ver = W.FLYDIY_BUILD, core = W.FLYDIY_CORE_SHA;
       const urls = { three: urlOf(base, 'vendor/three.min.js'), core: base + 'tools/flight_core.js' + (core ? '?v=' + encodeURIComponent(core) : ''), simHost: urlOf(base, 'src/viewer/sim_host.js', ver) };
       for (const [, f] of HW_FILES.concat(HW_LAZY)) urls[f] = urlOf(base, f, ver);
       const self = urlOf(base, 'src/viewer/house_worker.js', ver);
@@ -262894,6 +263317,11 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     { k: 'lakeReach', label: 'lake reflections', free: true, def: 'near', steps: [
         { v: 'near', label: 'near', why: 'the shore and the trees reflected in a lake until 105 m from it, then the sky alone (the default: a pond far behind you costs nothing)' },
         { v: 'far',  label: 'far', why: 'until 150 m from the lake: a second, smaller picture of the world is drawn for longer as you fly away from it' } ] },
+    // MIRROR CUT (WS-575; THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI, so we can change later, but priority to
+    // smoothness. 20 fps on the water on the 3080 is unacceptable'): the cover and the grass in a lake's mirror (water.js MIR.cutCover), live; the sea's mirror never had them
+    { k: 'mirPlants', label: 'plants in lake reflections', free: true, def: 'off', steps: [
+        { v: 'off', label: 'off', why: 'the grass and the bushes along a lake\'s shore are left out of its reflection (the trees, the hills and the aeroplane stay): a lighter mirror (the default)' },
+        { v: 'on',  label: 'on', why: 'the grass and the bushes reflected in a lake too: a fuller picture, ~4 ms more on a 3080 by a grassy shore' } ] },
     // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
     //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
@@ -263187,6 +263615,14 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     // never reached the graphics menu: the GTX 660 loaded on gamer and drew nothing). The player's later choice still wins
     // G1460: the software rung starts on potato when nothing was chosen (no saved choice, no ?gfx=, no welcome pick)
     if (SOFT && !saved && !/[?&]gfx=/.test((W.location && W.location.search) || '') && !(W.WELCOME && W.WELCOME.pick)) { Object.assign(S, PRESETS.potato); S.preset = 'potato'; S.build = 'potato'; if (!S.fpsOwn) S.fps = FPS_OF('potato'); }
+    // PRESET-PICK (Perf Lead 24 Dec, the user's rule of 9 Dec: "the preset auto-picked to match the card"): nothing saved, no ?gfx=,
+    // no welcome pick, and a player's browser (not a rig, not localhost: their benches and gates start on DEFAULT as ever) -
+    // the card's own suggestion (welcome.js decide), never DEFAULT's gamer. Not saved: the next pick or the menu decides. The
+    // phone profile's preset (below) still wins; WS-455: the full game's lightest rung is 1 Laptop (potato)
+    try { const WD = W.WELCOME && W.WELCOME.decision; let sg = WD && WD.suggest;
+          if (!SOFT && !saved && sg && !W.WELCOME.RIG && !W.WELCOME.pick && !/^localhost/.test(WD.why || '') && !/[?&]gfx=/.test((W.location && W.location.search) || '')) {
+            if (sg === 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) sg = 'potato';
+            if (PRESETS[sg] && S.preset !== sg) { Object.assign(S, PRESETS[sg]); S.preset = sg; S.build = sg; if (!S.fpsOwn) S.fps = FPS_OF(sg); } } } catch (e) {}
     try { const q = /[?&]gfx=([a-z]+)/.exec((W.location && W.location.search) || ''); const want = q && q[1];
           if (want && PRESETS[want] && (S.preset !== want || S.build !== want)) { Object.assign(S, PRESETS[want]); S.preset = want; S.build = want; if (!S.fpsOwn) S.fps = FPS_OF(want); save(); } } catch (e) {}
     // G1210 (WELCOME): the welcome screen's pick (or the device gate's "try anyway": potato), taken the same way - it ran
@@ -263233,6 +263669,13 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   const MEM_OF = { potato: true, retro: true };
   const memRung = () => S.litePics === 'on' || S.litePics !== 'off' && !!(MEM_OF[S.preset] || !PRESETS[S.preset] && MEM_OF[S.build]);
   let BOOT_MEM = false;   // set right after load(), like BOOT_PAVD
+  // PAV-FAST (THE USER via A0, 24 Dec: "they all look equivalent to me, choose the fastest. Ensure all strips get these speed ups"): the
+  // presets whose pavement program takes pavement.js PAV-FAST (the 1060's X2: the loose surfaces' second ground, tufts and stones out, one
+  // tap a set, the fbm table, the strip's near pieces at 4 px). Retro alone; another preset's turn waits for the user. Fixed for this load
+  // (the program is compiled with it); a custom mix follows its build; ?pavfast=1|0 a rig over it (pavement.js)
+  const PAVFAST_OF = { retro: true };
+  const fastRung = () => !!(PAVFAST_OF[S.preset] || !PRESETS[S.preset] && PAVFAST_OF[S.build]);
+  let BOOT_PAVFAST = false;   // set right after load(), like BOOT_PAVD
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -263426,6 +263869,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
     if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
+    if (W.WATER && applied.mirPlants !== S.mirPlants) { W.WATER.set({ mirPlants: S.mirPlants }); applied.mirPlants = S.mirPlants; }   // MIRROR CUT (WS-575)
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
@@ -263538,7 +263982,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
-    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
+    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
@@ -263811,7 +264255,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
     { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
@@ -264065,6 +264509,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
   BOOT_MEM = memRung();   // MEM-PRESETS: fixed for this load
+  BOOT_PAVFAST = fastRung();   // PAV-FAST: fixed for this load
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -264074,7 +264519,8 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
-    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
+    pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),
+    pavfast: () => ({ on: BOOT_PAVFAST, of: Object.assign({}, PAVFAST_OF) }),   // PAV-FAST: this load's (pavement.js fast())   // PAVE-MIN: this load's rung (pavement.js detail())
     mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
@@ -271108,6 +271554,7 @@ function material(aspect, kind, ui) {
     S.mat.userData.aeroskin = 1;          // never the grey understudy
     S.mat.userData.panelSet = S.i ? 'gps2' : 'gps';   // the join's bucket key (G2815: the second display's own)
     S.mat.userData.inside = 1;
+    { const U = S; S.mat.onBeforeRender = function () { U.seenF = rFrame(); U.seenT = tNow(); }; }   // (TWIN-OTTER PERF: drawn - see unseen())
     sizeTo(a);
   } else if (cwFor(S.kind) !== S.cw) { S.cw = CW = cwFor(S.kind); sizeTo(a); }   // (G2815: a 10 in display's canvas)
   else if (Math.abs(a - S.aspect) / S.aspect > 0.02) sizeTo(a);
@@ -271127,6 +271574,24 @@ function sizeTo(a) {
   paintStandby();
 }
 function upload() { if (S.tex) { S.tex.needsUpdate = true; S.uploads++; } }
+// TWIN-OTTER PERF (24 Dec 2026; the user's phone, a Twin Otter with the PFD/MFD pair: +3 ms of main-thread JS a frame
+// against the same aeroplane without it): A SCREEN NO EYE DREW IS NOT REPAINTED. The PFD repaints a 768 px canvas at
+// 20 Hz (the synthetic vision with it) and the MFD at 4, whether the glass is on the screen or not - from outside (the
+// cabin's far stand-in draws no glass), on the phone's test flight (the panel is not in its flown model at all), with
+// the cockpit behind the camera. The material says when it is drawn (three's Material.onBeforeRender: the main view and
+// the mirror's alike); while the page is drawing frames and the glass has not been drawn for half a second and 10
+// renders, the repaint waits - the track, the boot, the speed's interval and the glow run on - and the first time it is
+// drawn again it repaints at once (one frame of the older picture). A page that draws nothing (a node rig ticking the
+// unit) paints as before. ?gpsunseen=0 or window.FLYDIY_GPS_UNSEEN = false: every repaint as before (the A/B arms).
+const UNSEEN_OFF = (() => { try { return /[?&]gpsunseen=0(&|$)/.test((W0 && W0.location && W0.location.search) || ''); } catch (e) { return false; } })();   // ?gpsunseen=0: the old behaviour (the A/B arm)
+function rFrame() { const R = W0 && W0.FLYDIY_RENDERER; return R && R.info && R.info.render ? R.info.render.frame : -1; }
+function tNow() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
+function unseen() {
+  if (!W0 || W0.FLYDIY_GPS_UNSEEN === false || UNSEEN_OFF) return false;
+  const f = rFrame(); if (f < 0) return false;
+  if (S.seenF == null) { if (S.f0 == null) { S.f0 = f; S.t0 = tNow(); } return f - S.f0 > 10 && tNow() - S.t0 > 500; }
+  return f - S.seenF > 10 && tNow() - S.seenT > 500;
+}
 
 // ---- THE PAGES ------------------------------------------------------------------------------------------------------
 const NAME = { portable: 'PORTABLE GPS', panel: 'GPS NAVIGATOR', glass: 'PFD · MFD', flat: 'PFD', flatPair: 'PFD' };
@@ -272061,6 +272526,7 @@ function tickOne(dt, CK) {
   const glow = CK.nightK ? CK.nightK(0.92) : 1;
   S.mat.emissiveIntensity = 0.9 * glow * (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.P ? LIGHT_RIG.P() : 1);   // G2620: x P like every lamp in the frame
   S.acc += dt; S.pT += dt;
+  if (unseen()) { S.acc = 1 / hz; S.hid = (S.hid || 0) + 1; return false; }   // (TWIN-OTTER PERF: not drawn: no repaint; the next drawn frame repaints at once)
   // (a tolerance: fifteen 1/60 s steps can sum to a hair under 1/4 s, and the cadence would slip to 3.75 Hz; the
   // remainder carries, so the repaints keep 4 Hz at any frame rate, and a long stall does not owe a burst)
   if (S.acc + 1e-6 < 1 / hz) return false;
@@ -285840,7 +286306,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
 <script type="text/x-flydiy" src="src/viewer/house_tarr.js?v=bb7bb4d7"></script>
 <script type="text/x-flydiy" src="src/viewer/town_ring.js?v=a1919302"></script>
 <script type="text/x-flydiy" src="src/viewer/walk_skip.js?v=17559cbd"></script>
-<script type="text/x-flydiy" src="src/viewer/render_premises.js?v=84c795cd"></script>
+<script type="text/x-flydiy" src="src/viewer/render_premises.js?v=f0f4383c"></script>
 <script type="text/x-flydiy">
 (() => {
   // THE LOADING SCREEN (LOADING S1, 2026-09-14): src/viewer/boot.js ran before
@@ -303281,6 +303747,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     // they fly to the strip bolted to the wing.
     rigLift = 0; clearLoadViz();
     inGarage = false; rolledOut = true;
+    try { flLayout(); } catch (e) {}   // EDIT-FAST (a): the flight screen laid out on the way out (the loop skips it in the shed)
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
@@ -303892,6 +304359,11 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
   // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
   // by itself when it is added. ?matonce=0: the renders walk as before.
+  // THE RULE (World water, 25 Dec: the black sky over water): whoever moves, re-parents or renders an object in ANOTHER scene
+  // after the walk recomputes that object's matrixWorld before the main pass. The mirror borrowed the camera's 2 m sky dome,
+  // drew it at the mirrored eye and gave it back unwalked: the dome sat 2h under the eye and the sky drew the clear colour
+  // (fixed in mirrorRender: sky.updateMatrixWorld(true) where it is handed back, the cloud quad too). Any later "walk once"
+  // change (the shadow pre-pass, flat lists, the flight skin merge) follows the same rule.
   const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
@@ -309046,7 +309518,10 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     if (bad && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw) $('flNoticeV').textContent = st.any
       ? 'the bench has not passed for this build'
       : 'nothing on the bench has been run for this build';
-    if (shakeDeferred()) flVs = 0;                                // G1302: re-read post-idle
+    // LAB-WORKERS 2 (the HP's Lab profile, 24 Dec): flVs is a FLIGHT's number (the stall warning, the IAS floor) - off a flight it
+    // is not computed. The bench's first render (benchInit, at the page's evaluation, before the boot) ran the TEMPLATE's
+    // shakedown here on a new core: 1.25 s on the HP for an aeroplane nobody sees. A flight's phase moves call this again.
+    if (shakeDeferred() || !started) flVs = 0;                    // G1302: re-read post-idle
     else try { const sh = shakeOf(); flVs = (sh && sh.Vs) || 0; } catch (e) { flVs = 0; }
     flLayout();                 // the phase name is half of the PFD's width
   }
@@ -310440,6 +310915,8 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
+  // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps
+  try { if (/[?&]phys2=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS2 = false; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
@@ -311118,7 +311595,10 @@ window.FLYDIY_WORLD_COMPOSE = function () {
       } catch (e) { console.error('wip restore:', e); }
     }
     // G999: the shakedown of the aeroplane about to be built, in this task; the build in the next
-    if (screenCan() && typeof buildGen === 'function' && typeof genShakedown === 'function') {
+    // LAB-WORKERS 2: ...but only where no sheet thread will compute it (G2920): with the thread the garage's readouts ask it
+    // and step down until it lands (G1302) - nothing in the boot reads the sheet (the HP: 1.2-1.5 s off the page, the same
+    // numbers ~15 s after the garage is up). No thread (file://, ?sheetw=0, a dead link): the warm, as before
+    if (screenCan() && (!SHEET || SHEET.dead) && typeof buildGen === 'function' && typeof genShakedown === 'function') {
       try { shakeFetch(buildGen(genSpec)); } catch (e) { console.warn('shakedown warm:', e && e.message); }
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }

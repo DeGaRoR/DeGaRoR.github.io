@@ -1125,13 +1125,11 @@ const AERO_WX_SURF_FS = `
     // section, exact on any shape — the one coordinate that cannot shear.
     // sC is shared by the two flanks, so the far flank reads an offset
     // region, blended over the spine and the keel where the sides meet.
-    #if AEROSKIN_SURF == 1
-    {
+    if (uSurf > 0.5) {   // (SKIN-PROGRAMS: was the AEROSKIN_SURF define)
       vec2 wxL = aeroM, wxRt = vec2(aeroM.x + 3.7, -aeroM.y + 5.1);
       wxUV = mix(wxL, wxRt, smoothstep(-0.15, 0.15, cP.x));
       wxPure = 1.0;
     }
-    #endif
     // A COWL IS A BODY OF REVOLUTION (the user, on the nose: "you need
     // another projection method"): near an engine's thrust line the read is
     // CYLINDRICAL — arc length round the line, metres along it, the seam
@@ -1163,10 +1161,10 @@ const AERO_WX_SURF_FS = `
         wxCrev = s * uWxAd[i].w * max(wxJ, wxSpl);
       }
     }
-    #if AEROSKIN_SURF == 0
-    wxUV = mix(wxUV, wxCylUV, wxCyl);
-    wxPure = max(wxPure, wxCyl);
-    #endif
+    if (uSurf < 0.5) {
+      wxUV = mix(wxUV, wxCylUV, wxCyl);
+      wxPure = max(wxPure, wxCyl);
+    }
     // ...and on a wheel or a blade, the part's own unwrap in its own frame
     wxUV = mix(mix(wxUV, wxWheelUV, wxSpin), wxPropUV, wxProp);
     float wxAlong = wxUV.x, wxAcross = wxUV.y;
@@ -1333,13 +1331,11 @@ const AERO_WX_SURF_FS = `
     // and everything goes rougher with the years
     roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.72), 0.8 * wx_rough);
     // panel-to-panel tone: one sheet is never quite its neighbour's colour
-    #if AEROSKIN_SURF == 1
-    if (uG0.z > 0.0 && uG0.w > 0.0) {
+    if (uSurf > 0.5 && uG0.z > 0.0 && uG0.w > 0.0) {
       vec2 wxCell = floor(vec2(aeroM.x / uG0.z, aeroM.y / uG0.w));
       float wxH = fract(sin(dot(wxCell, vec2(12.9898, 78.233))) * 43758.5453);
       col *= 1.0 + (wxH - 0.5) * 0.14 * wx_panel;
     }
-    #endif
     // fingerprints on what hands touch: a roughness and nothing else
     float wxHands = wx_hands * uWxSub2.w * wxIn * smoothstep(0.55, 0.75, gF.r) * (0.4 + 0.6 * gC.a);
     roughnessFactor += 0.25 * wxHands;
