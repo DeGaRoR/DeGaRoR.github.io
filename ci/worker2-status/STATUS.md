@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 02:30Z
+# WORKER-2 status, 2026-12-25 02:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **reds-fullph-5b**, started 02:24Z: reds-fullph-5b: line 3/11 done 02:25:34; so far: 14 PASS / 0 FAIL / 0 NO VERDICT; lines done [1, 2, 3] of 11; not run yet: MAPBAKE, GREENGRASS, NACELLE, SCENERYED, ONEWAYLAND, HOTHIGH, NEWPLANE-BUILDS, WILGAGEAR, DMGPLOUGH, CANDIDATES, DMGTYRE, DMGDAMP, PREMRASTER, ROLLSND, NIGHTEXPOSURE, PHONETAP, 
+- **reds-fullph-5b**, started 02:57Z: reds-fullph-5b: line 5/11 done 02:57:02; so far: 32 PASS / 4 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5] of 11; not run yet: DESTTO, ARCHETYPES, TUTORFLY, WS087, SKISEL, DERIVED (line 9), CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP, SOFTGPU; job: reds-fullph-5b (* A0 REDS, A0's go); ref: f1b796d93250
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1072,6 +1072,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:07 DONE gliders-sz1 (aa92119b2), 41 min: both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 6 probes, 0 breaks / 0 yields / no crash in any; LS4 winch and cartow land ON the Glider Field w23 (0.2 / 0.1 m across, gPeak 1.9, sink 0.41 / 0.38); Archaeopteryx self lands on w23, cartow and winch divert to Jolene AFB 02/20 (stopped on xw_rough), self HOME lands at Jolene 13/31. Box idle till ~05:00, then labw-gates-6's branch side
 - 02:25 NEW reds-fullph-5b (* A0 REDS, A0's go: the PHYSICS battery on claude/physics-trial-1 f1b796d93, half of list 5, same 11 lines as fullb2-5b) STARTED 02:25, own container, no helper; RUNNING pushed. labw-gates-6 (05:00) waits behind it
 - 02:30 labw-gates-5 PART (HELPER-D, d700dc481): base cbb9f096ae 9 gates 8 PASS / 1 FAIL (BOOTLIFT); base INSTANTREL running (~30 min), then DONE; labw-gates-6 will reuse base.log + base_instantrel.log
+- 02:57 reds-fullph-5b 5 of 11 lines (ab3671b9a): 32 PASS / 4 FAIL / 0 NO VERDICT. Against brutus-2 5b on the same lines: DMGTYRE 6 rows (5 + NEW 'metal Cessna parked 30 s: the CG against the old law's 3.9463 mm (<= 1)'), DMGDAMP 7 (4 + NEW metal Cessna roll/pitch/yaw 1.12e-3 to 2.69e-3), DMGSETTLE NEW FAIL (1: 'metal trunk-0: every detached piece's covering ON the ground, not over it (-29.0 cm; within +2 / -25)'), PHONETAP (no GPU, as before). Second task started 02:57
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
