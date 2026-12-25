@@ -1,1 +1,40 @@
-RUNNING tourscope-1 (WORKER-3 helper 1, 08:42Z)
+DONE tourscope-1: GATE TOUR PASS on all 4 shards (run_gates rc=0)
+HEAD 62159879304289e29911ccfe9f9874163b623bac, checked (claude/pilotreds-tour-1, fresh detached worktree; built uncommitted, never pushed)
+build rc=0 | run_gates rc=0 wall=3304s end=09:38:27Z
+
+== each shard's GATE TOUR line, in order ==
+shard 0/4 (1435.6 s): GATE TOUR: PASS
+shard 1/4 (3303.7 s): GATE TOUR: PASS
+shard 2/4 (399.0 s): GATE TOUR: PASS
+shard 3/4 (559.1 s): GATE TOUR: PASS
+
+No row on any shard starts with "ok" or "FAIL"; below, each shard's result rows word for word (the "INFO (not on this tree: ISLAND-TOUR) would FAIL ..." lines are not judged by the gate and are only counted here; all are in gates_P.log).
+
+== shard 0/4 (1435.6 s) ==
+INFO the strips' block (1-4): ISLAND-TOUR's src and fixture are not on this tree (no C.turnPadNodes, no tp_y_* / mn_y_apron surface) - computed and printed, not judged
+  INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 34 L (1403 s)
+  ([shard 0/4])
+GATE TOUR: PASS
+   (116 "INFO (not on this tree: ISLAND-TOUR) would FAIL" lines, not judged)
+
+== shard 1/4 (3303.7 s) ==
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - DONE, 4 legs, fuel left 194.7 L (3284 s)
+  ([shard 1/4])
+GATE TOUR: PASS
+
+== shard 2/4 (399.0 s) ==
+the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 15.3 L (378 s)
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.41 m/s, run 357 m; ; no break, no crash (942.5 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+
+== shard 3/4 (559.1 s) ==
+the user's Cub: HOME > nv_strip > mn_strip (552 s)
+  ([shard 3/4])
+
+GATE TOUR: PASS
+
+runner table: TOUR      PASS  3303.7 s  [4 shards]
+
+gates_P.log committed beside this file. No built files committed; no gate or baseline edited. No master side (as asked).
