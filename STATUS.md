@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T02:58:56Z
-RUNNING: reds-fullph-3b since 02:26Z (* A0 REDS, URGENT, A0's go, PHYSICS battery)
+2026-12-25T03:09:21Z
+RUNNING: reds-fullph-3b since 02:26Z, resumed at line 5 03:09Z after a container restart (* A0 REDS, URGENT, A0's go, PHYSICS battery)
 QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted twice for urgent REDS jobs, at 3 and 2 of 36; branch side done), then the RWYTREES reruns / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: slaunch-1 (Pilot: P 9bbfddf65 final vs B ba48bc7c0; TOW,GLIDE,SAILPLANE), CLAIMED 8c8336dc1, running since 02:53Z / 6 helper 26: sceditopen-1 (A e42dd6d2d) running since 02:58Z, then sceditopen-b-1 (* World, due 26 Dec)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
