@@ -5587,6 +5587,18 @@
     let mv = Math.abs(gain) * rigWF(r) * md;
     if (r.hb) for (let si = 0; si < surfaces.length; si++) { const g = r.hb.per[si]; if (!g || !g.idx.length) continue; mv += Math.abs(rigAng(surfaces[si], ctl) - (W.ang[si] || 0)) * rigArm(r, si, surfaces[si]); }
     return mv; }
+  // (A0 25 Dec: in the cockpit the 0.3 mm floor held for EVERY part, the panel at 0.5 m and the wing tip at 10 m alike) each rig's
+  // own tolerance: 1/4 px at ITS nearest point - its rest box, 0.25 m wider for the flex - to the eye, in the group's frame;
+  // never under the frame's tolerance, never over POSE_TOL_MAX. Only on the eye's frames and the cockpit's (not net/off/garage)
+  const RIG_EYE = { f: -1, v: null };
+  function rigTolOf(r, base, gain) {
+    const S = poseTolS; if (S.why !== 'eye' && S.why !== 'cockpit') return base;
+    try { if (RIG_EYE.f !== S.frames) { RIG_EYE.f = S.frames; RIG_EYE.v = RIG_EYE.v || new THREE.Vector3(); POSE_M.copy(model.grp.matrixWorld).invert(); RIG_EYE.v.copy(camera.position).applyMatrix4(POSE_M); }
+      let B = r._tolBox; if (B === undefined) { B = null; const a = r.base; if (a && a.length >= 3) { B = new THREE.Box3(); for (let i = 0; i + 2 < a.length; i += 3) { POSE_V.set(a[i], a[i + 1], a[i + 2]); B.expandByPoint(POSE_V); } B.expandByScalar(0.25); } r._tolBox = B; }
+      const h = (renderer.domElement && renderer.domElement.height) || 0; if (!B || !(h > 0)) return base;
+      const d = B.distanceToPoint(RIG_EYE.v); if (!(d > 0)) return base;
+      return Math.min(POSE_TOL_MAX, Math.max(base, POSE_TOL_PX * (camera.fov * Math.PI / 180) / h * d / (gain || 1)));
+    } catch (er) { return base; } }
   function rigWrote(r, dl, gain, surfaces, ctl) { const W = r._pw || (r._pw = { dl: null, gain: 0, P: null, N: null, ang: [] });
     W.dl = dl; W.gain = gain; for (const S of ['P', 'N']) { const a = dl[S]; if (!a) { W[S] = null; continue; } if (!W[S] || W[S].length !== a.length) W[S] = new Float64Array(a.length); W[S].set(a); }
     if (r.hb) for (let si = 0; si < surfaces.length; si++) W.ang[si] = rigAng(surfaces[si], ctl); }
@@ -5901,7 +5913,7 @@
       if (!r.hb && !r.bind.bound.length) continue;
       if (brkWhole(r)) continue;
       const dl = r.dl || model.deltas, gainR = skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0];
-      if (!rigForce && rigMove(r, dl, gainR, model.surfaces, link) <= rigTol) { poseTolS.rigS = (poseTolS.rigS || 0) + 1; continue; }   // (WS-596: under the eye's tolerance since its last write)
+      if (!rigForce && rigMove(r, dl, gainR, model.surfaces, link) <= rigTolOf(r, rigTol, gainR)) { poseTolS.rigS = (poseTolS.rigS || 0) + 1; continue; }   // (WS-596: under the eye's tolerance since its last write)
       poseTolS.rigW = (poseTolS.rigW || 0) + 1; rigWrote(r, dl, gainR, model.surfaces, link);
       if (r.hb) applyHinges(r.hb, model.surfaces, r.base, r.posAttr.array, link);
       applySkinDeform(r.bind, r.base, r.posAttr.array,
