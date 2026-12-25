@@ -18,3 +18,4 @@ G9: 2026-12-25T00:57:14Z -> 2026-12-25T01:36:44Z exit 0: cd flyDiy && node tools
 G10: 2026-12-25T01:36:52Z -> 2026-12-25T02:21:10Z exit 0: cd flyDiy && for n in 12 17 97 123 106; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 46; a row per aeroplane in summary.txt
 G11: 2026-12-25T02:21:18Z -> 2026-12-25T02:31:28Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,FLYTANK,MOUNTMATCH,EXPERIENCE   # registered since 22 Dec
 G12: 2026-12-25T02:31:36Z -> 2026-12-25T02:43:43Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,PHONEFX,DMGPAGEW,DMGOCCUPANT
+G13: 2026-12-25T02:43:51Z -> 2026-12-25T02:58:17Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
