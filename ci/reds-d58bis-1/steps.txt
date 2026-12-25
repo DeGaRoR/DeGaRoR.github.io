@@ -3,3 +3,4 @@ a6ee96595 exit 0 | 2026-12-23 hotfix-r2d (built): index.html, dev.html, sw.js, v
 8710728da exit 1 | 2026-12-23 brutus-1: merge a0-angled-leg-1 (165b22a63)
 9e1add729 exit 1 | 2026-12-23 brutus-1: merge reds-cowlframe-1 (c801f81c2)
 c7402ddf1 exit 1 | 2026-12-23 brutus-1: merge ws484-damage-rekey-2 (e1a94b552)
+fc0ddf89f exit 1 | 2026-12-23 brutus-1: merge cut 4 (claude/a0-cut4 65ce3a232: perf-mem-1, perf-transfree-1, perf-wslice-1, road-side-1, ro

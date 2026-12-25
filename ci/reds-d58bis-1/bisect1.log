@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 2 revisions left to test after this (roughly 1 step)
 [fc0ddf89f4589c378c5a01ab33d2172fbed0d85c] brutus-1: merge cut 4 (claude/a0-cut4 65ce3a232: perf-mem-1, perf-transfree-1, perf-wslice-1, road-side-1, rock-hitbox-2, tree-walk-1, afb0220-1; its reviewed resolutions). _flightrec_check.js: master's SND-LOG block and cut 4's WSLICE/WGUARD block both kept (two independent additions at one spot). Built files ours.
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[c4a7fe190e72895db5b8b677213d94569e679e9a] brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed resolutions). src_engine.js: master's silent-voice log kept + cut 3's MAX clamp on the count gain. Built files ours, rebuilt later.
+running 'bash' '/tmp/reds-bis/step.sh'
