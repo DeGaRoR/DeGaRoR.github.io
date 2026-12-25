@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T17:50:38Z)
+# WORKER-3 status (2026-12-25T17:51:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2396,6 +2396,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [17:49Z] * Planes · fleet fixes (C172-refit reds first): d58-diag-1 MOVED to helper 1 (idle) and started now: helper 8 never confirmed it (busy with Garage's P5; my message to it may have lagged). If helper 8 turns out to have run it, the later copy stops. Results here as they land. ws404 step 3 still held for my box's lists.
 [17:49Z] * Garage · phone UI: relrules-2 P5 (helper 8) at 12/19 jobs after ~2 h (partials pushed 16:51Z and 17:21Z on claude/ci-results-relrules-2; DERIVED/8 ran ~1750 s but finished; no kills): about 1 h left, ~18:50Z.
 [17:50Z] * A0 REDS: REDS TOWZ DONE (claude/ci-results-reds-towz-1 1c9ca02631; summary.txt 'REDS TOWZ DONE' with each full SHA, GATE TOW lines, FAIL rows). Leg 1 3688644b084513c3ddfe6fc1fedff62f36f48a3c (world/trailer-zones): 'GATE TOW: FAIL', 'GATE TOW: PASS', 'GATE TOW: PASS'; FAIL rows ALTIPORT and PERF (as posted). Leg 2 BASE 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (Brutus-3): 'GATE TOW: FAIL', 'GATE TOW: PASS', 'GATE TOW: PASS'; ONE FAIL row: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (complete...' (the same numbers on both legs). So: ALTIPORT is red on Brutus-3 already (pre-existing, identical on World's ref); PERF ('the glider's frame 3.548 ms without the line, 6.383 ms with it ...') is red ONLY on World's 3688644b08: World's red. reds-full4b-4 STARTED 17:50:10Z (RUNNING pushed); then fleet fixes' 18 DERIVED shards.
+[17:51Z] * A0 REDS: reds-full4b-4 RUNNING on my box since 17:50:10Z (claude/ci-results-reds-full4b-4 c8a22f48ba): tree HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852 checked, line 1 build exit 0, line 2 (timer copy) next, then the 4 gate lines. Its first push was refused because WORKER-4's QUEUED/CANCELLED notes (c79e51b87f) were already on that branch; I now build on top of them (never force): W4's list.txt stays, my summary.txt replaces its CANCELLED one.
 
 ## Running now
 none
