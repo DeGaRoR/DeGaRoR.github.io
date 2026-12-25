@@ -202,12 +202,16 @@ for (const a of W.aerodromes) {
   }
 }
 const want = arg('--site', null);
+// --dump: every measured point of the sites --site picks, in the json row (pts: [x, z, mm, the layer drawn, creased 0/1]) - the
+// cause of a p95 under the --tol line, where causeOf is not asked (REDS 25 Dec: w16's 6.3 mm)
+const DUMP = argv.includes('--dump');
 const pct = (s, p) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
 const rows = [];
 for (const S of sites) {
   if (want && S.id.indexOf(want) < 0) continue;
   const e = [], e2 = [], kinds = {}, causes = {}; let worst = null, smooth = null, unmod = 0;   // (e2, smooth: off the creases and steps)
   const E = { id: S.id + ' (edges)', kind: 'edge', e: [], worst: null };
+  const PTS = DUMP ? [] : null;
   for (const [x, z] of S.P) {
     const d = drawnUnder(x, z); if (!Number.isFinite(d.y)) { unmod++; continue; }
     // A PAVEMENT'S OWN EDGE (its side's fade outside, its lift over liftIn inside: G1001's 7 cm between the two, G1541's 2 cm)
@@ -221,12 +225,14 @@ for (const S of sites) {
     let crease = false;
     if (Math.abs(v) > TOL) { const k = causeOf(x, z, d); crease = /creased or stepped/.test(k); const q = causes[k] = causes[k] || { n: 0, worst: 0 }; q.n++; if (Math.abs(v) > Math.abs(q.worst)) q.worst = v; }
     if (!crease) { if (!smooth || Math.abs(v) > Math.abs(smooth.v)) smooth = { v, x, z, kind: d.kind }; e2.push(v); }
+    if (PTS) { if (!crease && Math.abs(v) <= TOL && groundH(x + 0.25, z) !== undefined) { const H0 = groundH(x, z); let k2 = 0; for (const h of [GT.S.patch.step / 2, GT.S.patch.step]) for (const [dx, dz] of [[h, 0], [0, h], [h, h], [h, -h]]) k2 = Math.max(k2, Math.abs(groundH(x + dx, z + dz) - 2 * H0 + groundH(x - dx, z - dz)) * (h > GT.S.patch.step / 2 ? 0.5 : 1)); crease = k2 > 0.01; }
+      PTS.push([+x.toFixed(2), +z.toFixed(2), +v.toFixed(2), d.kind, crease ? 1 : 0]); }
   }
   if (!e.length) { rows.push({ id: S.id, kind: S.kind, n: 0, unmod }); continue; }
   const a = e.map(Math.abs).sort((p, q) => p - q);
   const a2 = e2.map(Math.abs).sort((p, q) => p - q);
   rows.push({ id: S.id, kind: S.kind, n: e.length, unmod, p50: pct(a, 0.5), p95: pct(a, 0.95), worst: worst.v, at: [+worst.x.toFixed(1), +worst.z.toFixed(1)], on: worst.kind, kinds, causes,
-    p95s: a2.length ? pct(a2, 0.95) : 0, worstS: smooth ? smooth.v : 0, atS: smooth ? [+smooth.x.toFixed(1), +smooth.z.toFixed(1)] : null, onS: smooth ? smooth.kind : null, creased: e.length - e2.length });
+    p95s: a2.length ? pct(a2, 0.95) : 0, worstS: smooth ? smooth.v : 0, atS: smooth ? [+smooth.x.toFixed(1), +smooth.z.toFixed(1)] : null, onS: smooth ? smooth.kind : null, creased: e.length - e2.length, pts: PTS || undefined });
   if (E.e.length) { const b = E.e.map(Math.abs).sort((p, q) => p - q);
     rows.push({ id: E.id, kind: 'edge', n: E.e.length, unmod: 0, p50: pct(b, 0.5), p95: pct(b, 0.95), worst: E.worst.v, at: [+E.worst.x.toFixed(1), +E.worst.z.toFixed(1)], on: E.worst.kind, kinds: {}, causes: {} }); }
 }
