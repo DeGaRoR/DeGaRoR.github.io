@@ -1,16 +1,15 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T03:25:35Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T05:06:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullph-1a HERE alone
-- last progress: 03:25Z heatnet-h1f-1 combined DONE
+- running job: nothing running; helpers idle (7c done; 7f/7e idle; container cap blocks new helper containers)
+- last progress: 05:06Z reds-fullph-1a DONE 46/8/0
 - queue: 
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
-- reds-fullph-1a (* A0 REDS, A0 go; physics-trial-1 f1b796d93; 14 lines): HERE since 02:36Z (gliders-twA ran between L01 and L02, 02:37Z-02:44Z)
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -89,6 +88,7 @@
 - reds-fullb2-1a (* A0 REDS; brutus-2 3d854a84c; HERE 00:13Z-02:36Z, one lane): REDS FULL B2 1a DONE 51 PASS / 3 FAIL (BUILT pre-build as expected, FLIGHTQ (1), FRAMECOST (4)) / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE); DERIVED 5/5 PASS; no OOM; out claude/ci-results-reds-fullb2-1a
 - gliders-twA (* Game; a0-physics-1 ba48bc7c0; HERE 02:37Z-02:44Z between L01/L02 of reds-fullph-1a): DONE TAILWHEEL FAIL (1): row I down & out 'takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'; up & in / up & out PASS; out claude/ci-results-gliders-twA
 - heatnet-h1f-1 (* Engines · heat; 7c full run + WORKER-7 -b second run of 29-44): DONE 25 Dec 03:30Z combined: card-only reds SKIS, PARTS, ENGUNITS; WATERDAMP card FAIL on 7c only (frame-time row), PASS here and on master; rest known by row. Branches claude/ci-results-heatnet-h1f-1 (7c, full) + -b (combined reading on top)
+- reds-fullph-1a (* A0 REDS; physics-trial-1 f1b796d93; HERE 02:36Z-05:06Z, one lane, gliders-twA between L01/L02): REDS FULL PH 1a DONE 46 PASS / 8 FAIL (BUILT pre-build, FLIGHTQ (2), AUDIOENG (3), FRAMECOST (9), FREIGHT (1 of 2570), INSTANTREL (1 shard), ENERGYBASE, SNAPSHOTS) / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE); DERIVED 5/5 PASS; no OOM; out claude/ci-results-reds-fullph-1a
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
