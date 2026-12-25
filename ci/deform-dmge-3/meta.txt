@@ -1,0 +1,7 @@
+JOB deform-dmge-3 (* Deform, sent by * A0 REDS): ref claude/scratch-deform-dmge-3 = 32f9575ab22a9a2cdfdb90c7cc5c41d31372aa56; git rev-parse HEAD in its own worktree before the run: 32f9575ab22a9a2cdfdb90c7cc5c41d31372aa56
+cmd: bash ci_tools/deform-dmge3/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-dmge-3/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-dmge3/
+origin/master (fetched when the job started; used only if run.sh names it): 00457e2f319d5690143eb84f28a4b85997a1b7a4
+start 2026-12-25T20:30:01Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
