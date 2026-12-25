@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T06:55:14Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T07:27:01Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 06:55Z gliders-wf1 DONE
+- running job: engown-aft-on400 HERE (ENGUNITS,HEATNET)
+- last progress: 07:27Z engown-aft-on400 started
 - queue: 
 
 ## With helpers / alongside
