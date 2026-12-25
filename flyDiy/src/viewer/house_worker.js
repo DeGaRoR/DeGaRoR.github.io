@@ -108,6 +108,7 @@ function houseWorkerBody(G, port) {
   async function init(m) {
     const t0 = now();
     st.build = String(m.build || 'dev');
+    st.where = { base: m.base, island: m.island, variant: m.variant || null };   // (WS-629: the patch cook's manifest is fetched from there)
     // what the generators and the core read off `window` in a page; images are the page's (the geometry reads a
     // set's METADATA - house_tex's `ribbed`, sign_tex's aspects - never its pixels)
     G.window = G;
@@ -251,7 +252,45 @@ function houseWorkerBody(G, port) {
   // ground's build read (world.terrainHBuild), q1 - O.pavedAt(x, z, m.sideR1), q2 - O.pavedAt(x, z) when the page sinks
   // the patch under its pavements (m.sink). Answered m.batch chunks at a time: g dense (Float64), q1 / q2 SPARSE (the
   // vertex's offset in the batch + the answer's six fields). The page applies its own laws to them; nothing is decided here.
+  // WS-629 (PATCH-COOK, ?patchcook=1): THE COOKED PATCH HEIGHTS (tools/patch_cook.js; src/core/patch_packs.json names a 256 m
+  // world cell a file, its key and the variants it serves). A cell is read only if its key is the one this world gives
+  // (world.patchCookKey: an edited cell is computed, as without the cook); a chunk's vertex takes the cooked height (cm, so
+  // within 0.5 cm) unless the cook marked it exact (water within 2 m: the shore) or the pavement is within sideR1 there (the
+  // strips' and roads' edges): those, and every chunk the cook lacks, are computed here as before.
+  function patchCookLoad() {
+    const W0 = st.where || {}, gz = buf => new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(b => new Uint8Array(b));
+    const t0 = now();
+    return fetch(W0.base + 'src/core/patch_packs.json').then(r => (r.ok ? r.json() : null)).then(PP => {
+      const pi = PP && (PP.islands || []).find(w => w.id === W0.island);
+      if (!pi) return null;
+      const PC = { PCH: pi.PCH, RES: pi.RES, n: pi.n, cells: new Map(), ok: new Map(), used: 0, exact: 0, chunks: 0, refused: 0, ms: 0, bytes: 0 };
+      return Promise.all(pi.cells.filter(c => !W0.variant || !c.in || c.in.indexOf(W0.variant) >= 0).map(c => fetch(W0.base + c.src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(gz).then(u => { PC.bytes += u.length; PC.cells.set(c.c[0] + ',' + c.c[1], { key: c.key, u, at: null }); }).catch(() => {}))).then(() => { PC.ms = now() - t0; return PC; });
+    });
+  }
+  function patchCookChunk(PC, ci, cj, P, W) {
+    if (!PC || PC.PCH !== P.PCH || PC.RES !== P.RES || PC.n !== P.n) return null;
+    const wi = Math.floor(ci * P.PCH / 256), wj = Math.floor(cj * P.PCH / 256), ck = wi + ',' + wj, C = PC.cells.get(ck);
+    if (!C) return null;
+    let ok = PC.ok.get(ck);
+    if (ok === undefined) { ok = !!(W.patchCookKey && W.patchCookKey(wi, wj, P) === C.key); PC.ok.set(ck, ok); if (!ok) PC.refused++; }
+    if (!ok) return null;
+    const dv = new DataView(C.u.buffer, C.u.byteOffset, C.u.byteLength);
+    if (!C.at) { C.at = new Map(); const N = dv.getUint32(8, true); for (let t = 0; t < N; t++) { const o = 12 + t * 12; C.at.set(dv.getInt32(o, true) + ',' + dv.getInt32(o + 4, true), dv.getUint32(o + 8, true)); } }
+    const off = C.at.get(ci + ',' + cj); if (off === undefined) return null;
+    const N1 = P.n + 1, per = N1 * N1, mode = C.u[off], mb = Math.ceil(per / 8), ex = C.u.subarray(off + 1, off + 1 + mb), cm = new Int32Array(per);
+    let o = off + 1 + mb;
+    if (mode === 1) for (let k = 0; k < per; k++, o += 4) cm[k] = dv.getInt32(o, true);
+    else { cm[0] = dv.getInt32(o, true); o += 4;
+      for (let k = 1; k < per; k++, o += 2) { const d = dv.getInt16(o, true), i = k % N1; cm[k] = (i ? cm[k - 1] : cm[k - N1]) + d; } }
+    PC.chunks++;
+    return { cm, ex };
+  }
   function patch(m) {
+    if (m.cook && !st.pcookP) st.pcookP = patchCookLoad().then(PC => { st.pcook = PC; }, () => { st.pcook = null; });
+    return m.cook ? st.pcookP.then(() => patch0(m)) : patch0(m);
+  }
+  function patch0(m) {
     const W = st.world, per = (m.n + 1) * (m.n + 1);
     const B0 = []; for (let b = 0; b < m.chunks.length; b += m.batch) B0.push(b);
     const one = b0 => {
@@ -264,11 +303,13 @@ function houseWorkerBody(G, port) {
       try {
         if (m.wear && !W.setWearScales) throw new Error('no wear hook');
         if (W.setWearScales) W.setWearScales(m.wear || null);
-        for (let c = 0; c < cs.length; c++) { const cx0 = cs[c][0] * m.PCH, cz0 = cs[c][1] * m.PCH;
+        const PC = m.cook ? st.pcook : null, PP = PC ? { PCH: m.PCH, RES: m.RES, n: m.n, wear: m.wear || null } : null;
+        for (let c = 0; c < cs.length; c++) { const cx0 = cs[c][0] * m.PCH, cz0 = cs[c][1] * m.PCH, CK = PC ? patchCookChunk(PC, cs[c][0], cs[c][1], PP, W) : null;
           for (let j = 0; j <= m.n; j++) for (let i = 0; i <= m.n; i++) {
-            const k = c * per + j * (m.n + 1) + i, x = cx0 + i * m.RES, z = cz0 + j * m.RES;
-            g[k] = W.terrainHBuild ? W.terrainHBuild(x, z) : W.terrainH(x, z);
+            const kk = j * (m.n + 1) + i, k = c * per + kk, x = cx0 + i * m.RES, z = cz0 + j * m.RES;
             const a = O.pavedAt ? O.pavedAt(x, z, m.sideR1) : null; if (a) put(q1, k, a);
+            if (CK && !a && !(CK.ex[kk >> 3] & (1 << (kk & 7)))) { g[k] = CK.cm[kk] / 100; PC.used++; }
+            else { g[k] = W.terrainHBuild ? W.terrainHBuild(x, z) : W.terrainH(x, z); if (CK) PC.exact++; }
             if (q2) { const b = O.pavedAt(x, z); if (b) put(q2, k, b); }
           } }
         if (m.RES === 2) latKeep(m, cs, g, per, q1.idx);   // (WS-336: kept for the roads' borders, below)
@@ -281,7 +322,8 @@ function houseWorkerBody(G, port) {
     // (a unit a batch: the queue below picks the next by what the page reads first)
     return Promise.all(B0.map(b0 => unit(PRI.patch, () => one(b0)))).then(() => {
     port.post({ cmd: 'stats', stats: { built: st.built, hits: st.hits, misses: st.misses, genMs: Math.round(st.genMs), initMs: Math.round(st.initMs), composeMs: Math.round(st.composeMs), cache: !!st.db,
-      mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0) } });
+      mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0),
+      patchCook: st.pcook ? { cells: st.pcook.cells.size, refused: st.pcook.refused, chunks: st.pcook.chunks, used: st.pcook.used, exact: st.pcook.exact, ms: Math.round(st.pcook.ms), mb: +(st.pcook.bytes / 1048576).toFixed(1) } : null } });
     });
   }
   // PERF-WORLDBUILD (22 Nov): THE MATERIAL MAP (render_premises.js paintMaterialsSteps): the page's own raster function, by

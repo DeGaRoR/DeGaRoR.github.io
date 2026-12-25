@@ -919,7 +919,7 @@ function make(THREE, scene, world, rec0, opts) {
   // (PERF-WORLDBUILD, 23 Nov 2026: a world-build switch's word - render_world.js has the rule: the URL, a host's
   //  FLYDIY_WORLD_DEFAULTS, then on under a host's budget for the switches a gate holds to the page's own bytes)
   const wbSwitch = (name, underHost) => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false; const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(underHost && typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
-  const PATCHW = { on: wbSwitch('patchw', true), seq: 0, asked: 0, used: 0, here: 0, batches: 0, workerMs: 0, waitMs: 0, why: null };
+  const PATCHW = { on: wbSwitch('patchw', true), cook: wbSwitch('patchcook', false), seq: 0, asked: 0, used: 0, here: 0, batches: 0, workerMs: 0, waitMs: 0, why: null };   // (cook, WS-629: ?patchcook=1 - the heights cooked, house_worker.js patchCookLoad)
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_PATCHW = PATCHW;
   function patchFieldsAsk(list, RES, n, sink) {
     if (!PATCHW.on) { PATCHW.why = 'off'; return null; }
@@ -928,7 +928,7 @@ function make(THREE, scene, world, rec0, opts) {
     const seq = ++PATCHW.seq, per = (n + 1) * (n + 1), BATCH = 32, got = new Map(), wearKey = JSON.stringify(world.wearScales());
     let dead = false, cur = null;
     HWK.onPatch = m => { if (m.seq === seq) { got.set(m.b0, m); PATCHW.batches++; PATCHW.workerMs += m.ms || 0; } };
-    if (!HWK.post({ cmd: 'patch', epoch: HWQ.epoch, seq, RES, n, PCH, batch: BATCH, sideR1: PATCH_TUCK.sideR1, sink: !!sink, wear: world.wearScales(), chunks: list.map(k => k.split(',').map(Number)) })) { PATCHW.why = 'post failed'; return null; }
+    if (!HWK.post({ cmd: 'patch', epoch: HWQ.epoch, seq, RES, n, PCH, batch: BATCH, sideR1: PATCH_TUCK.sideR1, sink: !!sink, wear: world.wearScales(), cook: PATCHW.cook, chunks: list.map(k => k.split(',').map(Number)) })) { PATCHW.why = 'post failed'; return null; }
     PATCHW.asked = list.length; PATCHW.used = 0; PATCHW.here = 0; PATCHW.why = 'asked';
     // a sparse answer -> the vertex's slot (-1: no pavement there) and one object a hit, shaped as O.pavedAt's
     const open = Q => { const slot = new Int32Array(cur.n * per).fill(-1), obj = [];
@@ -5722,7 +5722,7 @@ function make(THREE, scene, world, rec0, opts) {
     animalClock: () => (ANIM ? ANIM.clock() : 0),
     obstacle: id => { const R = OBS(); return R ? R.get(id) : null; },   // (G844: one record, its shape - GATE HOUSEWORKER's digest)
     obstacles: () => { const R = OBS(); return R ? R.list().filter(r => OBST_IDS.has(r.id)).map(r => ({ id: r.id, tag: r.tag, x: r.x, z: r.z, yaw: r.yaw, y0: r.y0, top: r.shape.top, cells: r.shape.cells, cell: r.shape.cell })) : []; },
-    setRecord: r => { rec = PG.normalise(r); composedFresh = false; },
+    setRecord: r => { rec = PG.normalise(r); composedFresh = false; }, record: () => rec,   // (WS-632 (3): the proof's ground edit reads the record it edits)
     lamps: LAMPS,                                                    // G449: the pool (update / mute / gain / litNow)
     // the material map as painted (a probe for scripts and the gate's eyes): the slots, whether their textures
     // arrived, and the map's weights at a world point

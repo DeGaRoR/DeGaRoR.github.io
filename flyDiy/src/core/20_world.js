@@ -1429,6 +1429,25 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot,
                     places: (ISL.premCook && ISL.premCook.places) || null } : null,   // G841: the premises cook's places (the tallies render_premises dresses on)
     terrainH, waterH, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
+    // WS-629 (PATCH-COOK): THE KEY OF A 256 m WORLD CELL'S COOKED PATCH HEIGHTS (tools/patch_cook.js writes it, the house worker
+    // checks it before it reads one): what terrainHBuild there is made of - the patch's own rules (P: PCH, RES, n, the wear
+    // scales), the island (its id and its raw ground on the cell's 64 m lattice), and every premises raster cell the world cell
+    // touches (rasterCellSig: the modifiers, the frame, the ground under them; and whether that cell reads cooked or lazy).
+    // An edited world moves a signature, its cells' cooked heights are not read: computed, as without the cook.
+    patchCookKey: (ci, cj, P) => {
+      const S = 256, x0 = ci * S, z0 = cj * S, parts = ['PG', 1, P.PCH, P.RES, P.n, ci, cj, JSON.stringify(P.wear || null), ISL ? ISL.id : '-'];
+      for (let j = 0; j <= 4; j++) for (let i = 0; i <= 4; i++) parts.push(Math.round(baseH(x0 + i * 64, z0 + j * 64) * 1000));
+      if (PM && PM.rasterCellSig && PM.frame && PM.frame.toLocal && PM.rasterCell > 0) {
+        const F = PM.frame, C = PM.rasterCell, L = [F.toLocal(x0, z0), F.toLocal(x0 + S, z0), F.toLocal(x0, z0 + S), F.toLocal(x0 + S, z0 + S)];
+        const i0 = Math.floor(Math.min(L[0][0], L[1][0], L[2][0], L[3][0]) / C), i1 = Math.floor(Math.max(L[0][0], L[1][0], L[2][0], L[3][0]) / C);
+        const j0 = Math.floor(Math.min(L[0][1], L[1][1], L[2][1], L[3][1]) / C), j1 = Math.floor(Math.max(L[0][1], L[1][1], L[2][1], L[3][1]) / C);
+        for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const w = F.toWorld((i + 0.5) * C, (j + 0.5) * C);
+          parts.push(i + ',' + j + ':' + PM.rasterCellSig(i, j) + ':' + (PM.rasterLazyAt ? +!!PM.rasterLazyAt(w[0], w[1]) : '-')); }
+      } else parts.push(PM ? 'pm-no-raster' : 'no-pm');
+      const t = parts.join('|'); let a = 0x811c9dc5, b = 0x6c62272e;
+      for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); b ^= b >>> 15; }
+      return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0');
+    },
     // WS-140 (snow on the buildings): is the ground at a point snow - a snow surface the record laid (SNOW-MUD's
     // packed / powder / wet, the wheels' ground), or the island's own ground drawn white: its TERRAIN TYPE 9 'snow'
     // (island_prep's ttype byte, the code the splat paints and 28c_biomes names - what the user sees on Mount Ardent's
