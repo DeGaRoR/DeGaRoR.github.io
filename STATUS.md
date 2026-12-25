@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T15:19:44Z (UTC)
+- updated: 2026-12-25T15:19:46Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
-- last progress: 2026-12-25T15:19:44Z regroup-oo-b: DONE
+- running: none
+- last progress: 2026-12-25T15:19:46Z regroup-oo-b finished
 
 ## Queue (in order)
 RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped) -> probematch-fc (* Livery, Brutus-2 batch 2; 4d6481077) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
@@ -90,6 +90,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - engown-aft-6: DONE engown-aft-6 on ab7583d64: PASS 8 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 10; red: ENGCONFIG -> claude/ci-results-engown-aft-6
 - engown-aft-6-base: DONE engown-aft-6-base on e44528645: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: ENGCONFIG -> claude/ci-results-engown-aft-6
 - engown-aft-6 (* Livery, A0's ruling; ab7583d64): DONE 11:03Z 25 Dec. PASS 8 / FAIL 1 (ENGCONFIG) / NO VERDICT 0 / SKIPPED 1 (CARDS, browser); base a0-brutus-3 e44528645: ENGCONFIG FAIL, identical rows -> ADDS NO RED -> claude/ci-results-engown-aft-6 @fc38f0d
+- regroup-oo-b: DONE regroup-oo-b on e7ae60574: PASS 5 / FAIL 0 / NO VERDICT 1 of 6; red: DERIVED -> claude/ci-results-regroup-oo-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
