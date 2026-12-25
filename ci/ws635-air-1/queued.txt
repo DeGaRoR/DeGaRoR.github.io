@@ -1,0 +1,2 @@
+QUEUED ws635-air-1 (* World · airfields, A0 batch 2; was "ws635-1", renamed by its owner) on WORKER-4 since 08:10Z 25 Dec, behind cldskip-3 (running: probes + one retro retry). Expected start ~08:30Z.
+Ref checked: claude/ws635-test-1 = dcd033aaa4, on claude/a0-brutus-2 00457e2f31 (08_cloud_field.js, app.js, clouds.js, pavement.js; +99 -10).
