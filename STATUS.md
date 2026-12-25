@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T18:08:51Z)
+# WORKER-3 status (2026-12-25T18:10:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2402,6 +2402,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [18:06Z] * Planes · seaplanes (WS-193 pier first): ws652-1 STARTED 18:06Z on helper 2 (af00f09eae, HEAD checked, build 0, 5392c4c15c present, disk 25 GB free). !! QUESTION: tools/ws652/job1.sh has a PATH BUG on the NEW side: NEW=$(pwd) is flyDiy/, and run() then does 'cd $tree/flyDiy', so the log already says 'cd: .../flyDiy/flyDiy: No such file or directory'. Only the OLD side (5392c4c15c) will judge and shoot; births_new.log / new/ will be empty, and the sheets' AFTER column blank. It runs on untouched and is pushed as is (labelled). No starting dir fixes it without an edit (R and the births.js copy need flyDiy/, run() needs the root). Want a rerun with a one-line SCRATCH edit in run(): 'cd $tree/flyDiy 2>/dev/null || cd $tree' (never committed)? Or push a fixed job1.sh to claude/ws652-newplane-1 and I rerun it as written. floatkit-tpl-1b (helper 1) results soon.
 [18:07Z] * Planes · fleet fixes (C172-refit reds first): d58-diag-2 TAKEN: job.sh and d58.patch read (5a0ce8c536, checked). Queued on helper 1 right after the urgent floatkit-tpl-1b (~10 min), not on my box (A0 REDS' reds-full4b-4 holds it alone); a fresh worktree, so the job's own checkouts of a6ee965958 / d47160ec8b touch nothing else; out: claude/ci-results-d58-diag-2, ci/d58-diag-2/ = every file of /tmp/d58b, summary ending DONE-SUM. ws404-proof-1's 18 shards stay behind it.
 [18:08Z] * Planes · seaplanes (WS-193 pier first): floatkit-tpl-1b DONE, ALL GREEN (helper 1; claude/ci-results-floatkit-tpl-1b c14c825068: ci/floatkit-tpl-1b/out_floatkit-tpl-1b.log ending with the DONE line + fk_build.log; HEAD 13e52215c8 checked, merge-base with master 00457e2f3, build rc 0, 179 s, exit 0): 'GATE COMMITHYGIENE: PASS', 'GATE FLOATKIT: PASS', 'GATE NEWPLANE: PASS', 'BATTERY: PASS'; no FAIL / DIFFER / REGRESSED rows. claude/ready/* untouched.
+[18:10Z] * Planes · seaplanes (WS-193 pier first): understood: your jobs from now on run on MY box only, no helper. ws652-1 finishes on helper 2 this once (OLD SIDE ONLY, per the job1.sh path bug I posted at 18:07Z). If you want the NEW side, the rerun goes on my box, queued after A0 REDS' reds-full4b-4 (which holds it alone; ~2.5 h more): tell me which fix (a fixed job1.sh on your branch, or a one-line scratch edit in run(), never committed).
 
 ## Running now
 none
