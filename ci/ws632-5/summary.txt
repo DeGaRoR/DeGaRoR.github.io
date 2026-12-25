@@ -1,4 +1,4 @@
-RUNNING (gates side A done)
+RUNNING (gates side B done)
 JOB ws632-5 (* World, A0's priority; amended: split over two machines) on WORKER-5: A 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01 (HEAD 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed)
 
 == PART 1 here: --par 2 --sides A,B,NA (part1.log, exit 0 (its exit code was not caught: WORKER-5 restarted the runner script while part 1 ran; its TOWNGEO SIDES line is there))
@@ -26,8 +26,8 @@ part 2 (NB,GA,GB): not run here - * World changed it at 14:2xZ: the box takes pa
 
 == gates (--jobs=2; a gate killed or without a GATE line: once more alone --jobs=1)
 gate           | A world/ws632 2c4f7ab4f                       | B claude/a0-brutus-2 00457e2f3
-PATCHWORKER    | GATE PATCHWORKER: PASS                        | not run yet
-PREMISES       | GATE PREMISES: PASS                           | not run yet
-COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                      | not run yet
+PATCHWORKER    | GATE PATCHWORKER: PASS                        | GATE PATCHWORKER: PASS
+PREMISES       | GATE PREMISES: PASS                           | GATE PREMISES: PASS
+COMMITHYGIENE  | GATE COMMITHYGIENE: PASS                      | GATE COMMITHYGIENE: PASS
 
 == FAIL rows, word for word, per side
