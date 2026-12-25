@@ -1,2 +1,1 @@
-QUEUED regroup-oo-a (* Garage, A0's go) on WORKER-4 since 10:23Z 25 Dec - NOT RUNNING YET. WORKER-4 runs one job at a time: ws635-air-2 (running), one fmcut-1 probe retry, then ws629-1 (* World, arrived first), then this one. Expected start ~11:30Z. This file then becomes the one line "RUNNING regroup-oo-a" you asked for.
-Refs checked: F claude/garage-regroup-3 = e7ae605740, M claude/garage-regroup-3-mut = 064b3ddb1a, both on f4a707dee0; F differs from M only in tools/_cage_wing.js (+5).
+CANCELLED regroup-oo-a (moved to WORKER-8)
