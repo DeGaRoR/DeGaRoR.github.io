@@ -1,4 +1,4 @@
-RUNNING (partial, 2026-12-25T08:47:08Z) - steps run one at a time
+RUNNING (partial, 2026-12-25T09:10:36Z) - steps run one at a time
 JOB perf-garage-6 (from * Garage · phone UI via WORKER-9): perf-garage-5 again on the new card tip, run by WORKER-9's helper.
 CARD claude/perf-garage-2 64d001d453854394f79cb936eabb2499d377dcae (build 9312c6b1fccd), fresh worktree, HEAD checked, built there only (never committed). BASE ca43f895e6323c8bd39e0456fd24f9b6adeb0863 (build 8b838bdbeada): NOT re-run - its logs are perf-garage-4's (claude/ci-results-perf-garage-4 a7c4954fa). nproc 4, node v22.24.0.
 Run 2 used an untracked copy of run_gates.js with the 10800 s default timeout (tools/_run_gates_long.js, deleted after).
@@ -27,14 +27,14 @@ POSEHIDDEN     | PASS                                         | PASS
 ROOMMERGE      | PASS                                         | PASS                                        
 COMMITHYGIENE  | PASS                                         | PASS                                        
 FRAMECOST      | FAIL (17)                                    | FAIL (17)                                   
-ROUNDTRIP      | pending/not in log                           | FAIL (2)                                    
+ROUNDTRIP      | FAIL (2)                                     | FAIL (2)                                    
 INSTANT        | pending/not in log                           | PASS                                        
 SHEDSHADOW     | pending/not in log                           | PASS                                        
 HANGARVIEW     | pending/not in log                           | PASS                                        
 UISMOKE        | PASS                                         | PASS                                        
 UISMOKE-PHONE  | PASS                                         | PASS                                        
 PHONEBENCH     | PASS                                         | PASS                                        
-PLANETHUMB     | pending/not in log                           | PASS                                        
+PLANETHUMB     | PASS                                         | PASS                                        
 INSTANTREL     | pending/not in log                           | PASS                                        
 GARAGEBUGS-PAGE | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 GARAGETAPS     | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
@@ -59,6 +59,8 @@ PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER
   [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2183736
   [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14830
   [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16729
+  [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  [ROUNDTRIP]   FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
 
 === every FAIL/red row on base(-4 logs) (word for word; DIFFER rows with their @N short:/long: lines):
   [PROGRAMS]   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
