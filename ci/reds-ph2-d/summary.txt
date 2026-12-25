@@ -1,9 +1,9 @@
-REDS PH2 d DONE - PASS 0 / FAIL 9 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+REDS PH2 d DONE - PASS 0 / FAIL 8 / NO VERDICT 0 / SKIPPED 1 (ROCKMAP SKIPPED-TIMING, see below) (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
 INSTANT          FAIL   | GATE INSTANT: FAIL (2 row(s) differ)
-ROCKMAP          FAIL   | GATE ROCKMAP: FAIL
+ROCKMAP          SKIPPED-TIMING (a wall-clock limit; ran by mistake, NOT a cloud verdict) | its GATE line: GATE ROCKMAP: FAIL
     FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 2.00 ms (max 11.1), total 3232 ms, instances 66428]
 DMGSCAR          FAIL   | GATE DMGSCAR: FAIL (2 of 111)
     FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 20.7 m2 of hull) inside the grass's cull (82.7 m2, its 4 hull(s) with it) - 2142 points, 1 out: -116.83,-0.58
@@ -45,3 +45,5 @@ POD              FAIL   | GATE POD: FAIL
     FAIL floats: no pod - the certificate (af8aee52:546158) and 300 flown steps (b6cc1a20) are the base core's, to the bit
     FAIL twinf: no pod - the certificate (3a508d63:515621) and 300 flown steps (75894bbb) are the base core's, to the bit
     FAIL metal: no pod - the certificate (11559185:517842) and 300 flown steps (11a427d0) are the base core's, to the bit
+
+NOTE (ROCKMAP): its row 5, THE COST, times rockPlan with performance.now() against a mean of 1.5 ms (tools/_rockmap_check.js:92-95). That is a wall-clock limit, outside this cloud runner's node-only rule, and it is ROCKMAP's only FAIL row (quoted above). My pre-check missed it, so it ran. Its FAIL is not counted as a cloud verdict here: SKIPPED-TIMING. Run it on a quiet machine (a PC session or the box). The 8 other gates' FAILs are their own rows, quoted above.
