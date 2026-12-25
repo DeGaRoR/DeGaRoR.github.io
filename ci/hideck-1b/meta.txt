@@ -1,0 +1,6 @@
+start 2026-12-25T13:00:29Z HEAD 8bb629c5b7431b4ff3b876e087bc3d431e5b1c5a (want 8bb629c5b7431b4ff3b876e087bc3d431e5b1c5a) nproc 4 kills 0
+build ok, HEAD after build 8bb629c5b7431b4ff3b876e087bc3d431e5b1c5a
+cmd rc=1 end 2026-12-25T13:17:41Z kills 0
+non-PASS: PROGRAMS
+end 2026-12-25T13:17:49Z
+job: hideck-1b (* World · airfields, A0 batch 2, moved from WORKER-4)

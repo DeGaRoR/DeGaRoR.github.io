@@ -1,0 +1,15 @@
+DONE hideck-1b: 8bb629c5b 4 PASS / 1 FAIL; the only red, PROGRAMS FAIL (1), is SAME ON BASE 524d622c17 (run alone there: FAIL (1), the same row word for word) - nothing NEW
+cmd as given (from flyDiy/, built, never committed; HEAD checked after checkout -f and after the build); 0 OOM kills; WORKER-7 alone, no helper
+
+== 8bb629c5b7431b4ff3b876e087bc3d431e5b1c5a: node tools/run_gates.js --no-build --only=CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS --jobs=1
+  GATE CLOUD: PASS
+  GATE CLOUDGHOST: PASS
+  GATE FMIST: PASS
+  GATE RAIN: PASS
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+== base 524d622c17dee077e22d438d73b5a907a496a5d0 (claude/ready/cldskip-1), PROGRAMS alone:
+  GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  -> SAME on base
