@@ -1,3 +1,4 @@
+REDS FULL B3 9 DONE: PASS 63 / FAIL 1 (FLOATKIT) / NO VERDICT 0 / SKIPPED 7 (SKIPPED-BROWSER NOCONES, GARAGETAPS; SKIPPED-TIMING DUST, PREMISES, DRIVE-TRIP, BIOME, BENCHTIME) of 71, on 4ca2120cb. FLOATKIT's FAIL: row HEIGHT threw at tools/_floatkit_check.js:177: "the chooser's bake said nothing"; its node -e child died with TypeError: Cannot read properties of undefined (reading 'find') at D.ARCHETYPES.find(a => a.key === 'cub'). Not compared with master in this job. No OOM or missing-GATE gate, so no lone reruns.
 DONE reds-fullb3-9 on 4ca2120cb: PASS 63 / FAIL 1 / NO VERDICT 0 / SKIPPED 7 of 71; red: FLOATKIT
 SIMWORKER-EDGES PASS
 BOOT PASS
