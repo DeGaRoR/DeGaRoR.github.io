@@ -1,0 +1,103 @@
+round 0/5 under 691 71 s
+round 1/5 under 494 125 s
+round 2/5 under 494 181 s
+round 3/5 under 494 237 s
+round 4/5 under 494 293 s
+round 5/5 under 494 349 s
+trim 0: 184 members taken back
+  the pass from it: 691 members, +1246.12 kg, short 494, 5 rounds
+trim 1: 184 members taken back
+  the pass from it: 691 members, +1246.12 kg, short 494, 5 rounds
+trim 2: 184 members taken back
+  the pass from it: 691 members, +1246.12 kg, short 494, 5 rounds
+trim 3: 184 members taken back
+  the pass from it: 691 members, +1246.12 kg, short 494, 5 rounds
+BALANCE superpetrel_V4_2 worst corner as drawn 0.0114, with the map -0.1475 (solo · reserves): HELD - the map would make it unstable
+{
+ "card": "builds/candidates/superpetrel_V4_2.json",
+ "of": "3593f4de",
+ "rating": "normal",
+ "held": {
+  "why": "balance",
+  "at": "solo · reserves",
+  "smDrawn": 0.0114,
+  "smSized": -0.1475
+ },
+ "members": 0,
+ "short": 494,
+ "under": [
+  [
+   "WB-WB",
+   "wing",
+   33.12,
+   "dropOne"
+  ],
+  [
+   "WB-WB",
+   "wing",
+   33.12,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   31.8,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   31.8,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   28.42,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   28.42,
+   "dropOne"
+  ],
+  [
+   "WB-WR",
+   "wing",
+   26.57,
+   "dropOne"
+  ],
+  [
+   "WB-WR",
+   "wing",
+   25.55,
+   "dropOne"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 324.24,
+  "tail": 46.35,
+  "wing": 497.35,
+  "fuselage": 90.19,
+  "total": 1246.12
+ },
+ "empty": [
+  371,
+  371
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 599.4,
+   "x": 1.3911,
+   "z": 0.6046
+  },
+  "after": {
+   "m": 599.4,
+   "x": 1.3911,
+   "z": 0.6046
+  }
+ },
+ "s": 2011.276
+}

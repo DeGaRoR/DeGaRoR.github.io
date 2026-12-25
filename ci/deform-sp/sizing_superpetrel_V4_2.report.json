@@ -1,0 +1,88 @@
+{
+ "card": "builds/candidates/superpetrel_V4_2.json",
+ "of": "3593f4de",
+ "rating": "normal",
+ "held": {
+  "why": "balance",
+  "at": "solo · reserves",
+  "smDrawn": 0.0114,
+  "smSized": -0.1475
+ },
+ "members": 0,
+ "short": 494,
+ "under": [
+  [
+   "WB-WB",
+   "wing",
+   33.12,
+   "dropOne"
+  ],
+  [
+   "WB-WB",
+   "wing",
+   33.12,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   31.8,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   31.8,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   28.42,
+   "dropOne"
+  ],
+  [
+   "WR-WB",
+   "wing",
+   28.42,
+   "dropOne"
+  ],
+  [
+   "WB-WR",
+   "wing",
+   26.57,
+   "dropOne"
+  ],
+  [
+   "WB-WR",
+   "wing",
+   25.55,
+   "dropOne"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 324.24,
+  "tail": 46.35,
+  "wing": 497.35,
+  "fuselage": 90.19,
+  "total": 1246.12
+ },
+ "empty": [
+  371,
+  371
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 599.4,
+   "x": 1.3911,
+   "z": 0.6046
+  },
+  "after": {
+   "m": 599.4,
+   "x": 1.3911,
+   "z": 0.6046
+  }
+ },
+ "s": 2011.276
+}
