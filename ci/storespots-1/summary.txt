@@ -1,4 +1,4 @@
-RUNNING storespots-1: side B done
+DONE storespots-1: A (world/storespots) STORAGE PASS GAMEPREM PASS DESTTO FAIL PARKING PASS MISSIONS PASS COMMITHYGIENE PASS | B (brutus-3) STORAGE FAIL GAMEPREM PASS DESTTO FAIL PARKING PASS MISSIONS PASS COMMITHYGIENE PASS
 
 job: storespots-1 (* World, brutus-3 red)
 A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62)
@@ -7,6 +7,7 @@ A gates: 1388 s
 B: claude/a0-brutus-3, git rev-parse HEAD = e445286453fcb5d3cd34ee089a8ef2c701618eb0 (on origin now: 346b7038192ec49cc58fda128c713b487ab06505)
 B build exit 0 (4 s)
 B gates: 1482 s
+end: 2026-12-25T06:39:06Z
 
 gate          | A a0e555dcc (storespots) | B e44528645 (brutus-3)
 STORAGE       | PASS                     | FAIL
