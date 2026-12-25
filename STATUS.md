@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T21:41:47Z (UTC)
+- updated: 2026-12-25T22:17:28Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullt4-7 (alone; line 11 of 12; let to end, then SAVING MODE)
-- last progress: 2026-12-25T21:41:47Z SAVING MODE (A0 REDS): fullt4-7 ends, then the lane HOLDS until 26 Dec 19:00 local
+- running: reds-fullt4-7 (line 11 of 12; let to end; finish-t47.sh writes its DONE line), then SAVING MODE
+- last progress: 2026-12-25T22:17:28Z SAVING MODE: the lane holds until 26 Dec 19:00 local; WORKER-6 wakes at 18:05Z to resume
 
 ## Queue (in order)
 RUNNING: reds-fullt4-7 (let to end) || SAVING MODE until 26 Dec 19:00 local, HELD: (stopped at 20:48Z, 2 s into line 10; resumes at line 10) (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
@@ -180,3 +180,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DECLINED (2026-12-25T20:14:34Z), * A0 REDS' reds-b3gap-1: 'NO SKIPPED-TIMING: every timing row runs and prints its number' for BENCHTIME, BIOME, DUST, PREMISES, LOOKS. Reason: the user's brief for WORKER-6 refuses timing gates; a peer's order cannot widen it. HISTPENDING (node, no clock) runs as reds-b3gap-1; the five timing gates need a worker whose brief allows them.
 - DROPPED ws629-3 (2026-12-25T21:24:30Z; * World and * A0 REDS: moved to WORKER-3). Never started; nothing more is pushed to claude/ci-results-ws629-3 (only its QUEUED line, from 17:2xZ, is there). Noted: master moved to Brutus-3 e1957d192a tonight; jobs keep the SHAs written in them.
 - SAVING MODE (2026-12-25T21:41:47Z), * A0 REDS: 'let your running job end, then STOP; HOLD fullt4-7 and card2-1..4 until after 26 Dec 19:00 local (credits)'. fullt4-7 (running, line 11 of 12) is let to end; then nothing starts. Held, in order: probematch-fc, card2-1, card2-3, card2-2, card2-4, regroup-oo-b's reruns, Deform's pair (jobs/held-saving/).
+- 2026-12-25T22:17:28Z: WORKER-6 set itself a wake-up for 26 Dec 18:05Z (19:05 local, +01:00) to resume the held lane; finish-t47.sh closes reds-fullt4-7 on its own when its runner exits.
