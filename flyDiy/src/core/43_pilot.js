@@ -4926,7 +4926,7 @@ function makePilot(sim, def, world, opts) {
         if (thRest === null) thRest = th;
         if (rollS0 === null) {
           rollS0 = sAl; committedTO = false; humpR = humpPk = 0; humpPast = false; wrUp = false; rotPull = false; rotStuckT = 0; humpBack = true; humpThPk = null; humpEase = 0;
-          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
+          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; ap.toAgl0 = null; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
           // P1.C: THE DEPARTURE PLAN (PILOT-ROADMAP C.3-C.4), the approach
           // plan's twin: 'short' when the strip is under 2 x the sheet's
           // take-off run (an accelerate-stop wants about two runs) — the
@@ -5365,6 +5365,25 @@ function makePilot(sim, def, world, opts) {
           // (to the climb speed itself: the ground effect is where the speed is cheap - and where a rotation from 4 to 16
           // deg at the floor speed sent the Jodel back under it)
           const obstTO = Vt === K.Vx && K.Vx < K.Vy;
+          // LIFTOFF-GROUND (REDS' c172leg, physics-trial-2: the C172 off w3 for tw_ski lifted off 355 m in at 28 m/s, ran up level
+          // in ground effect at 0.5-0.9 m/s of climb - the wheels 0.1-1.1 m over ground rising 1.4 m - and 4 s later its propeller
+          // met a 2.2 m bank 120 m on, 9 g): THE RUN-UP SEES THE GROUND AHEAD. The level run to Vx is for ground it clears: where the
+          // run-up's own path (the height now, rising at its vsUp) passes under the ground of the next 5 s of flight + the wheels'
+          // height at the lift-off + 0.5 m, the run-up ends there and the climb at Vx begins - as a pilot pulls for the bank he sees.
+          // On level ground (or a slope under the run-up's climb, ~3 %) nothing changes; the valley departure keeps its own way
+          if (!toAccelDone && !valley && onG === 0) {
+            if (ap.toAgl0 == null) ap.toAgl0 = Math.max(0.3, aglL);
+            const vsR = 0.6 + (obstTO ? 0.25 : 0) + Math.max(0, (obstTO ? 0.6 : 0.5) * tClimbMax - (obstTO ? 0.25 : 0)) * clamp(V - K.Vfloor, 0, 1);
+            const ux = F.ux * ap.dirX, uz = F.uz * ap.dirX, Vg = Math.max(V, 10);
+            for (let d = 20; d <= 5 * Vg; d += 10) {
+              const gH = groundH(cg[0] + ux * d, cg[2] + uz * d);
+              if (cg[1] + vsR * d / Vg < gH + ap.toAgl0 + 0.5) {
+                toAccelDone = true; SV.Ith = Math.min(SV.Ith, 0);
+                say('rising-ground', 'rising ground ' + Math.round(d) + ' m ahead (' + (gH + ap.toAgl0 + 0.5 - cg[1]).toFixed(1) + ' m over the run-up) - climbing at once');
+                break;
+              }
+            }
+          }
           if (!toAccelDone && (V >= (obstTO ? Vt : Vt + 0.5) || aglL > A.hSafe)) {
             toAccelDone = true;
             // (the level run in ground effect wound the servo's integrator to ITS trim, +0.10 of up elevator on the Jodel;
