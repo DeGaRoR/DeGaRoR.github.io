@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: busy (FREE after fullb3-5 for a list)
-- updated: 2026-12-25T20:07:26Z (UTC)
+- updated: 2026-12-25T20:17:24Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-torun7, then wallride-u1 gates, then wallmirror-1
-- last progress: 20:07Z wallride unsized DONE (pushed); torun7 flying; wallmirror-1 armed after wallride gates
+- last progress: 20:17Z torun7 flying; wallride gates, wallmirror-1, wallguard-p1 armed in turn
 - queue: 3e. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2 - unsized part RUNNING (started before torun7 came; finishing), gates part after reds-torun7
 3f. reds-torun7 (from * A0 REDS, fin-keel decision): c172leg/torun7.sh @ claude/reds-full-jobs 5e70132fd, physics-trial-4b c7f0187a2 case (a) w3>tw_ski 8 nudges - RUNNING since 20:04Z
 3g. wallmirror-1 (from * Planes · fleet fixes): ci_input/wallmirror/job.sh on claude/ci-input-wallmirror-1 94c27222f - armed right after wallride-u1 step (2)
+3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - armed right after wallmirror-1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
