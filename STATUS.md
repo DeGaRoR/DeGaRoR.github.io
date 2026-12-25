@@ -1,14 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T02:36:48Z (UTC)
+- updated: 2026-12-25T06:05:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullph-2b (from * A0 REDS, A0's go; physics-trial-1 f1b796d93, 13 lines one at a time, one lane)
-- last progress: 02:36Z engstrip-1 FINISHED; reds-fullph-2b STARTED (RUNNING line pushed)
+- running job: skinflip-2 (from * Livery; candidate dc7a75ff0 HERE, base a3afe4d99 on a helper; 461 node core rows, --jobs=2)
+- last progress: 06:05Z reds-fullph-2b DONE (45/7/0 by gate); skinflip-2 candidate started
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
-2. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) HERE after reds-fullph-2b, + base a3afe4d99 (skinsurf-1) ALREADY RUNNING on helper session_01RorUqGAiX7Ha1ttMKWhEEU since 02:23Z -> claude/ci-results-skinflip-2-base; build each, --jobs=2, browser/timing rows SKIPPED.
-3. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -76,6 +74,7 @@
 - livery-defmap-gates (from * Livery; core node battery, 459 rows; candidate claude/defmap-on-wip 1fb6a79f6 here, base 6a2fe4595 on a helper): NO CANDIDATE-ONLY RED. Each tree 466 PASS / 44 FAIL (34 gates) / 0 NO VERDICT after INSTANT + STRIPINC retried alone (OOM in both batteries; all 4 retries PASS). Same verdict on every gate and shard; FAIL rows identical but for measured numbers in ALTIPORT, ENGUNITS (elapsed s), MEDIA (0.61 vs 0.60 MiB), TOW (PERF ms). out: claude/ci-results-livery-defmap-gates @ f8c54e3e1f79 (base folder merged in)
 - reds-fulltip-2 (from * A0 REDS with A0's go; brutus-1 tip 88761dc5a, list fulltip/reds-fulltip-2.txt @ e8c6f5ee7, no build, one lane, 19 lines): REDS FULL TIP 2 DONE - by gate 106 = 103 PASS / 3 FAIL (MISSIONFEAS 2 rows, WINGFLEX 1 'arch chinook ... 1.12 %', BOOTLIFT 1 'hard ... never lifted') / 0 NO VERDICT / 4 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST); by GATE line 109 / 3 / 0. DERIVED 10 of 10 aeroplanes PASS. out: claude/ci-results-reds-fulltip-2 @ 3d89ad4bf
 - engstrip-1 (from * Livery; ENGUNITS alone on d6389ad04): GATE ENGUNITS: FAIL (2) - 4d red (known); check 5 '50 of 53', not 53: #124 Dart 40 differs, plus the two layouts E1m explains (E1m PASS). out: claude/ci-results-engstrip-1 @ 47427073da6d
+- reds-fullph-2b (from * A0 REDS, A0's go; physics-trial-1 f1b796d93 built, list fullph/reds-fullph-2b.txt @ 28680d132, one lane, 13 lines): REDS FULL PH 2b DONE - by gate 52 = 45 PASS / 7 FAIL (DMGSKIN - a TypeError in its cub child, SKIS 6, JOINPARITY 3, MISSIONFEAS 2, BOOTLIFT 1, INSTANT 1 row (cub seatH, edLamp_beacon), DMGWALL 1) / 0 NO VERDICT / 3 SKIPPED-BROWSER (PRECISE, GARAGEBUGS-PAGE, NOCONES); DERIVED 5 of 5 PASS. out: claude/ci-results-reds-fullph-2b @ 925aa7f41
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
