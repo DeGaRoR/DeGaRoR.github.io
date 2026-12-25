@@ -1,1 +1,4 @@
-RUNNING deform-settle-2 (started 20:45:33): 3a750441a (claude/scratch-deform-settle-2, the fixed -2), bash ci_tools/deform-settle/run.sh (read first: it checks out origin/master then 9e64b7af19 IN ITS OWN TREE with -f, builds, settles every official listed card, one process each; so it runs in a separate tree /workspace/wt-job-deform-settle-2-run made at the ref, HEAD checked after checkout; its ci/deform-settle/ is copied to this branch as each card finishes)
+RUNNING deform-settle-2 (20:46:24): 1 cards settled so far
+origin/master built 00457e2f31 20:45:59
+== settle_origin_master.txt
+1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
