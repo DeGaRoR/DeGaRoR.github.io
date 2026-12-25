@@ -312,6 +312,7 @@ if (args.includes('--check')) {
     if (now !== indexOf()) { bad++; console.log('FAIL', 'src/core/sizing_index.json'.padEnd(40), now == null ? 'missing' : 'not the cards\' maps: tools/size_cards.js --index'); }
     else console.log('PASS', 'src/core/sizing_index.json'.padEnd(40), 'the cards\' maps by signature'); }
   console.log(bad ? 'SIZING FAIL ' + bad : 'SIZING PASS ' + (CARDS.length + Object.keys(UNSIZED).length));
+  console.log(bad ? 'GATE SIZING: FAIL (' + bad + ')' : 'GATE SIZING: PASS');   // (run_gates reads only a bare ^GATE SIZING: PASS$ - the count above was all it printed, so the battery read FAIL)
   process.exit(bad ? 1 : 0);
 }
 if (opt('cut')) {
