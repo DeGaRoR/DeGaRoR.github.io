@@ -1,0 +1,13 @@
+RERUN of ROUNDTRIP alone, uncapped (run_gates_long.js = run_gates.js with sed 's/1800_000/10800_000/g', deleted after)
+side=B sha=88761dc5ad6603124e130cdbaa07d5c7babbafe1 HEAD=88761dc5ad6603124e130cdbaa07d5c7babbafe1
+nproc: 4
+kills_before: 0
+start_utc: 2026-12-25T02:28:40Z
+build exit: 0
+cmd: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/B_rerun_ROUNDTRIP.log 2>&1
+exit: 0
+run_gates_long.js deleted
+end_utc: 2026-12-25T02:56:04Z
+kills_after: 0
+worktree removed
+RERUNDONE
