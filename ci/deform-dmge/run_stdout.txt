@@ -1,0 +1,30 @@
+DONE deform-dmge
+build rc 0
+dmgmembers rc 1
+Cub:
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 28.17 g)
+  FAIL  8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: NO CERTIFICATE STAMPED on a sized card
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 0 members, the lowest x- (-); capped by their physics 0, pinned 0
+  FAIL  8d NEG the strongest loaded fitting set on the sim under its ultimate (x0.99): the row counts nothing - it sees it
+  FAIL  8d NEG the strongest unpinned member beside a fitting set on the sim to its certified load (x1.0): the row counts nothing - it sees it
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows, a fitting or a seam first) the bench to destruction: first yield at 23.13 g; the first member broken at 28.17 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 28.22 g: wing0R:strut; 26 broken, groups wing0R:strut, wing0L:strut
+Jodel:
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 17.53 g)
+  FAIL  8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: NO CERTIFICATE STAMPED on a sized card
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 0 members, the lowest x- (-); capped by their physics 0, pinned 0
+  FAIL  8d NEG the strongest loaded fitting set on the sim under its ultimate (x0.99): the row counts nothing - it sees it
+  FAIL  8d NEG the strongest unpinned member beside a fitting set on the sim to its certified load (x1.0): the row counts nothing - it sees it
+  OPEN  the bench to destruction: first yield at 11.64 g; the first member broken at 17.53 g: wing wood bond (tension); no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]
+  ok    (sized) the limit g: 3.80 from genCatNz (the category)
+  ok    (sized) something breaks on the bench to 60 g (first at 9.59 g)
+  FAIL  8d. every loaded fitting breaks at >= 1.0 x its certified ultimate: NO CERTIFICATE STAMPED on a sized card
+  FAIL  8d. every member beside a loaded fitting at >= 1.15 x its own: 0 members, the lowest x- (-); capped by their physics 0, pinned 0
+  FAIL  8d NEG the strongest loaded fitting set on the sim under its ultimate (x0.99): the row counts nothing - it sees it
+  FAIL  8d NEG the strongest unpinned member beside a fitting set on the sim to its certified load (x1.0): the row counts nothing - it sees it
+  FAIL  (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows, a fitting or a seam first) the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+  REPORT  the bench's first member is not a fitting or a seam: wing alloy (no seam) (kink) WF-WF at z 2.18 / 2.52 - DUCTILE; the lattice's spar has one section root to tip (DMG-D2's per-member envelope)
+Cessna floats:
+  101/114 checks
+GATE DMGMEMBERS: FAIL
