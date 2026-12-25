@@ -1,0 +1,11 @@
+reds-trailerz-2 (WORKER-8, from * A0 REDS): world/trailer-zones full SHA 19cd3d754e19c681397bf7640d5c382c0353e5ca, built here (never committed); --jobs=1 --only=TRAILER,DRIVETRAFFIC,DRIVE-TRIP,NAMES,ZONES; alone after reds-nodummy-1 (and Deform's two, already run), before reds-fullb3-5b; RUNNING (updated 17:05Z)
+build:    gates: 
+  TRAILER: running
+  DRIVETRAFFIC: running
+  DRIVE-TRIP: running
+  NAMES: running
+  ZONES: running
+
+FAIL rows (word for word):
+
+TRAILER's PAGE row (CHOOSER):
