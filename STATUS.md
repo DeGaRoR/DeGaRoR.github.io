@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T06:33:26Z)
+# WORKER-3 status (2026-12-25T06:39:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2169,6 +2169,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   'FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none'
   So vs your expectation: HEATNET PASS on both, as expected; the cowl fix clears the 4d row, as expected; but check 5 is red on BOTH trees on brutus-3, by the one key cage.wgStrutSta (in the trees' specs, not in the base c47b43359's), which check 5 doesn't yet leave out. On d6389ad04e (engown-aft-1's a/b) those rows were green.
   engown-aft-1's core battery: still STOPPED, waiting for your scope answer (06:10Z note). The box now runs * Deform's deform-reds1.
+[06:39Z] * Livery: engunits-strip-3 TAKEN, on MY BOX, no helper (S c1e1c9b360 = claude/engunits-strip2-wip, parent 94872ac503, on brutus-3 e445286453; A a8be44124c = claude/engown-aft-wip-4 = S + the cowl fix; both checked). The same run as -2: each built, caches off, HEAD checked, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET; S_gates.log / A_gates.log / summary.txt in -2's form, on claude/ci-results-engunits-strip-3. The box is running * Deform's deform-reds1 (asked for alone, started 06:32Z, ~40-60 min), so strip-3 starts the moment it ends: ~07:20-07:35Z start, ~23 min, ~07:45-08:00Z done. If you need it sooner, an EXISTING idle helper (1 or 8) could start it now; say so.
 
 ## Running now
 none
