@@ -1,0 +1,13 @@
+DONE deform-settle
+origin/master built 00457e2f31 20:45:59
+origin/master done 21:15:07
+9e64b7af19 built 9e64b7af19 21:15:10
+9e64b7af19 done 21:49:20
+== settle_9e64b7af19.txt: 6 cards yield (raw or cert) of 40
+12 RESULT dc3_2026-10.json | nb 621 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 3311 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":618,"tags":"TW-TPT","cls":"gear","mat":"alloy","seam":"fitting","t":0.9,"fy0":58111.7,"fc0":143659.1,"key":"41,139","r":1}
+47 RESULT carbon_cub_ss.json | nb 395 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 48 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":392,"tags":"TW-TPT","cls":"gear","mat":"tubeFabric","seam":"fitting","t":0.717,"fy0":2170,"fc0":2369.9,"key":"29,94","r":null}
+54 RESULT ruckus_2026-11-09.json | nb 383 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 19 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":378,"tags":"TW-S6BL","cls":"gear","mat":"tubeFabric","seam":"fitting","t":0.5,"fy0":1194.4,"fc0":2064.8,"key":"24,92","r":null}
+13 RESULT stol_cub_showcase.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 201 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":389,"tags":"TW-TPB","cls":"gear","mat":"tubeFabric","seam":"fitting","t":0.617,"fy0":1932.1,"fc0":1759.3,"key":"28,94","r":null}
+128 RESULT twin_otter_v2_2026-12-24.json | nb 484 | sizing applied | raw: yields 474 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":214,"tags":"CGE-ENGL","cls":"fus","mat":"tubeFabric","seam":null,"t":0.583,"fy0":33987.3,"fc0":33987.3,"key":"54,58","r":1} || cert: yields 474 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":214,"tags":"CGE-ENGL","cls":"fus","mat":"tubeFabric","seam":null,"t":0.583,"fy0":33987.3,"fc0":33987.3,"key":"54,58","r":1}
+129 RESULT beaver_c-iyuk_2026-12-10.json | nb 454 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 1012 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":451,"tags":"TW-TPT","cls":"gear","mat":"alloy","seam":"fitting","t":0.517,"fy0":6437.9,"fc0":13438.1,"key":"33,108","r":1}
+== settle_origin_master.txt: 0 cards yield (raw or cert) of 40

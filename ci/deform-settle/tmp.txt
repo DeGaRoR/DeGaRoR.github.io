@@ -1,0 +1,1 @@
+RESULT race_jojo_2026-12-24.json | nb 526 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield

@@ -1,7 +1,8 @@
-RUNNING deform-settle-2 (21:48:42): 79 cards settled so far
+RUNNING deform-settle-2 (21:49:46): 80 cards settled so far
 origin/master built 00457e2f31 20:45:59
 origin/master done 21:15:07
 9e64b7af19 built 9e64b7af19 21:15:10
+9e64b7af19 done 21:49:20
 == settle_9e64b7af19.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
@@ -42,6 +43,7 @@ origin/master done 21:15:07
 126 RESULT baron_2026-12-20.json | nb 530 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 128 RESULT twin_otter_v2_2026-12-24.json | nb 484 | sizing applied | raw: yields 474 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":214,"tags":"CGE-ENGL","cls":"fus","mat":"tubeFabric","seam":null,"t":0.583,"fy0":33987.3,"fc0":33987.3,"key":"54,58","r":1} || cert: yields 474 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":214,"tags
 129 RESULT beaver_c-iyuk_2026-12-10.json | nb 454 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 1012 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | FIRST {"bi":451,"tags":"TW-TPT","cls":"gear","mat":"alloy","seam":"fitting","t":0.517,"fy0":6437.9,"fc0":13438.1,"key":"33,108","r":1}
+131 RESULT race_jojo_2026-12-24.json | nb 526 | sizing applied | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 == settle_origin_master.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
 2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
