@@ -327,18 +327,21 @@ var SHED_SHADOW = (function () {
   }
   // before the garage's render: true when the frame is the cache's (post() must follow the render)
   // room: the shed (hangar.js: { group, dims: { HW, HD, EAVE } }) - the glass pass's box (below); null: no glass skip
+  // GARAGE-BATCH 9 (SHEDSHADOW 9 + 10 red on the batch): ONE SWAP A FRAME, BEFORE pre()'S WALK. The batch swapped its merged copies
+  // in the scene's onBeforeRender, AFTER the walk: the casters were its hidden members (each bake drew them into the static
+  // depths), its copies unknown (drawn live into every lamp's map, every frame), and the glass pass met objects its walk never
+  // saw. The app hands the swap here (api.beforeWalk, one-shot): the world matrices just made, the walk then sees what is drawn
+  function beforeWalk(scene) {
+    const bw = api.beforeWalk; if (typeof bw !== 'function') return; api.beforeWalk = null;
+    try { bw(scene); } catch (e) { console.warn('shed shadow beforeWalk:', e && e.message); }
+  }
   function pre(renderer, scene, camera, room) {
     const t0 = performance.now();
     if (inFrame) post();
     if (SC && SC !== scene) release();
     R = renderer; SC = scene; CAM = camera; frame++;
     scene.updateMatrixWorld();
-    // GARAGE-BATCH 9 (SHEDSHADOW 9 + 10 red on the batch): ONE SWAP A FRAME, BEFORE THIS WALK. The batch swapped its merged copies in
-    // the scene's onBeforeRender, AFTER this walk: the casters here were its hidden members (each bake drew them into the static
-    // depths), its copies unknown (drawn live into every lamp's map, every frame), and the glass pass met objects its walk never
-    // saw. The app hands the swap here (api.beforeWalk, one-shot): the world matrices just made, the walk then sees what is drawn
-    if (typeof api.beforeWalk === 'function') { const bw = api.beforeWalk; api.beforeWalk = null; try { bw(scene); } catch (e) { console.warn('shed shadow beforeWalk:', e && e.message); } }
-    casters.length = 0; lights.length = 0; glass.length = 0; walk(scene);
+    casters.length = 0; lights.length = 0; glass.length = 0; beforeWalk(scene); walk(scene);
     const sh = preShadow(scene);
     const gl = preGlass(scene, camera, room);
     if (sh) { mwau = scene.matrixWorldAutoUpdate; scene.matrixWorldAutoUpdate = false; }   // updated above: the render need not walk it again
