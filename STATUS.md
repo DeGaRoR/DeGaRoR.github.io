@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T17:28:17Z
-RUNNING: reds-fullb3-3 (A0 REDS) since 15:26Z
+2026-12-25T17:37:38Z
+RUNNING: ws629-2 (World) resumed 17:37Z after REDS
 QUEUE PLACES: 1 WORKER-4: reds-fullb3-3 RUNNING since 15:26Z (* A0 REDS, right of way: 4ca2120cbf; cut to lines 1-9 by A0 REDS, 10-14 moved to reds-fullb3-3t on W1) / 2 WORKER-4 then: reds-b3node-1 (* A0 REDS: d99873f0c9, build + 10 node gates one by one; HARD STOP 20:00Z) / 3 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2; chained after reds-b3node-1; held if not started by 20:00Z) / 4 helper 9: deform-sz2core F: in batches of 25, b09 of b13 running (fb6f0a30d) / 5 helper 19: deform-sz2core M END (d5d776e0e): 479 gates, PASS 436 / FAIL 43 / NO VERDICT 0 with reruns; idle / 6 helper 27: idle (tmbuilt-1 DONE b44131f61) / 7 helper 26: idle and disconnected; takes no work / 8 FROM 20:00Z: WORKER-4 belongs to the reds (A0 REDS), Pilot's helper first; no job starts from then until Pilot's helper sends one; any of the above not started by 20:00Z is HELD
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
