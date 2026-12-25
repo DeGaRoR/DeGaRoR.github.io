@@ -843,7 +843,8 @@
       const c = ctl || {};
       trim = o && o.air === false ? 0 : clamp(fin(c.de, 0), -TRIM_MAX, TRIM_MAX);
       const air = !!(o && o.air);
-      trimR = air ? clamp(-fin(c.dr, 0), -TRIM_R_MAX, TRIM_R_MAX) : 0;   // (dr > 0 is nose LEFT: the pilot's right is -dr)
+      // WS-555: on the ground (or at a reset) the rudder trim starts at the card's spawn trim (o.drTrimSpawn, + nose left), 0 if none
+      trimR = air ? clamp(-fin(c.dr, 0), -TRIM_R_MAX, TRIM_R_MAX) : clamp(-fin(o && o.drTrimSpawn, 0), -TRIM_R_MAX, TRIM_R_MAX);   // (dr > 0 is nose LEFT: the pilot's right is -dr)
       trimA = air ? clamp(fin(c.da, 0), -TRIM_A_MAX, TRIM_A_MAX) : 0;
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it

@@ -3456,6 +3456,16 @@ function makeSim(def, world) {
   // per engine, refreshed by the thrust pass: the hub (mount centroid), the swirl rate, the wake radius, the sense
   const SW_HUB = new Float64Array(SENSE.length * 3), SW_W = new Float64Array(SENSE.length), SW_R = new Float64Array(SENSE.length);
   let swirlOn = false;
+  // WS-634: THE SWIRL'S BUDGET. PAR.swirlBudget { wing, tail } (absent: the old law, to the bit). The wake carries the
+  // torque's angular momentum Qs; a tractor's wing (where the wash reaches it) takes back the share 'wing' - as a roll couple
+  // against the reaction torque - and the swirl that reaches the tail is what is left, (1 - wing) omega_s; the fin and the
+  // stabs together take out of it at most the share 'tail' of what is left. Measured each pass on the tail strips (the
+  // swirl's linear lift about the engine's axis) and held by the scale of the next pass.
+  const SWB = (typeof PAR !== 'undefined' && PAR.swirlBudget) || null;
+  const SWB_WING = SWB && def.strips.some(st => st.kind === 'wing' && st.wash > 0) ? Math.max(0, Math.min(1, +SWB.wing || 0)) : 0;
+  const SWB_TAIL = SWB ? Math.max(0, Math.min(1, SWB.tail == null ? 1 : +SWB.tail)) : 1;
+  const SW_SC = new Float64Array(SENSE.length).fill(1), SW_M = new Float64Array(SENSE.length), SW_QS = new Float64Array(SENSE.length), SW_MR = new Float64Array(SENSE.length);
+  let _swK = -1;
   // ENGINE-CONFIGS-2 (G3490): A LAYOUT'S STRIPS NAME THEIR DISC (62_gen_aero genStripsLayout, `washE`: an engine, -2
   // the push-pull's centreline in series, -1 none). Their wash is that disc's own (its own thrust through momentum
   // theory, the mean disc's law), so a dead engine takes the wake off what flies behind IT; the swirl at a tail strip
@@ -3471,6 +3481,7 @@ function makeSim(def, world) {
                 tq: new Float64Array(SENSE.length * 3), gyro: new Float64Array(SENSE.length * 3), pf: new Float64Array(SENSE.length * 3),
                 swirl: SW_W, wakeR: SW_R, rate: [0, 0, 0], netF: 0, mErr: 0 };
   out.propFx = PFO;
+  if (SWB) { PFO.swSc = SW_SC; PFO.swMraw = SW_MR; PFO.swQs = SW_QS; PFO.swWing = SWB_WING; PFO.swTail = SWB_TAIL; }
   const _cm = [0, 0, 0], _wb = [0, 0, 0];
   // the airframe's angular velocity off the axes' own reference nodes: w = x . xdot + (ydot . (x X y)) x
   function bodyRate(o) {
@@ -3585,6 +3596,11 @@ function makeSim(def, world) {
       // SWIRL: the torque that goes with the model's thrust (thrust is linear in the lever, the idle's torque makes
       // none), its angular momentum carried by the contracted wake as a solid-body rotation
       SW_W[k] = 0; SW_R[k] = 0;
+      if (SWB) {   // WS-634: last pass's take-back (applied) -> the raw (full swirl) take-back -> this pass's scale
+        const sc0 = SW_SC[k], mr = sc0 > 1e-6 ? SW_M[k] / sc0 : 0; SW_MR[k] = mr;
+        const qs = SW_QS[k], tgt = (1 - SWB_WING) * (mr > SWB_TAIL * qs && mr > 0 ? SWB_TAIL * qs / mr : 1);
+        SW_SC[k] = sc0 + 0.3 * (tgt - sc0); SW_M[k] = 0; SW_QS[k] = 0;
+      }
       if (FX_SW && T > 0 && Q_R > 0) {
         const lev = Math.max(0, Math.min(1, ctl.thr * LEV(k)));
         const Qs = lev * powerK * Q_R;
@@ -3593,6 +3609,8 @@ function makeSim(def, world) {
         const Vw = Math.max(1, Vf + wsh), Rw = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
         if (Qs > 0 && Rw > 0.05) {
           SW_W[k] = sn * 2 * Qs / (rho * Vw * Math.PI * Rw * Rw * Rw * Rw); SW_R[k] = Rw; swirlOn = true;
+          if (SWB) { SW_QS[k] = Qs; SW_W[k] *= SW_SC[k];
+            if (SWB_WING > 0) { const mw = -sn * SWB_WING * Qs; applyCouple(S, mw * xAft[0], mw * xAft[1], mw * xAft[2]); } }
         }
       }
     }
@@ -3623,6 +3641,7 @@ function makeSim(def, world) {
       const d = hyp3(dx, dy, dz);
       if (d < bd) { bd = d; best = k; bdx = dx; bdy = dy; bdz = dz; }
     }
+    _swK = best;
     if (best < 0) return o;
     const Rw = SW_R[best], g = bd <= Rw ? 1 : Math.max(0, 1 - (bd - Rw) / (0.25 * Rw));
     if (!g) return o;
@@ -3902,7 +3921,8 @@ function makeSim(def, world) {
       const wsh = (WE && !probe ? (WE[stripIdx] >= 0 ? WASH_E[WE[stripIdx]] : WE[stripIdx] === -2 ? WASH_E[WASH_E.length - 1] : wash) : wash) * st.wash;
       let rx = wsh*WAX[0]+wx_-vx, ry = wsh*WAX[1]+wy_-vy, rz = wsh*WAX[2]+wz_-vz;
       // G2080: the slipstream's swirl, where the wash reaches
-      if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash; }
+      let swOn_ = false;
+      if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { _swK = WE ? 0 : -1; swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash; swOn_ = !!SWB; }
       // G185.5: ...plus the induced velocity of the other plane and, on a
       // tail flying the vortex model, of the wing. The lift vector is built
       // on the LOCAL wind below, so a downwash tilts it aft and the mutual
@@ -4018,6 +4038,12 @@ function makeSim(def, world) {
       const dx=(u*sc[0]+w_*sn[0])*iv, dy=(u*sc[1]+w_*sn[1])*iv, dz=(u*sc[2]+w_*sn[2])*iv;
       const lx=(u*sn[0]-w_*sc[0])*iv, ly=(u*sn[1]-w_*sc[1])*iv, lz=(u*sn[2]-w_*sc[2])*iv;
       const Fx = q*(Cl*lx + Cd*dx), Fy = q*(Cl*ly + Cd*dy), Fz = q*(Cl*lz + Cd*dz);
+      if (swOn_ && _swK >= 0) {   // WS-634: the swirl's own lift, linear (dAlpha = (u dw - w du) / V^2), about engine _swK's axis
+        const k = _swK, du = (_sw[0]*sc[0] + _sw[1]*sc[1] + _sw[2]*sc[2]) * st.wash, dw = (_sw[0]*sn[0] + _sw[1]*sn[1] + _sw[2]*sn[2]) * st.wash;
+        const dL = q * P.a3d * (u * dw - w_ * du) / V2, fx = dL * lx, fy = dL * ly, fz = dL * lz;
+        const ex = spx - SW_HUB[k*3], ey = spy - SW_HUB[k*3+1], ez = spz - SW_HUB[k*3+2];
+        SW_M[k] += -SENSE[k] * ((ey*fz - ez*fy) * xAft[0] + (ez*fx - ex*fz) * xAft[1] + (ex*fy - ey*fx) * xAft[2]);
+      }
       out.aeroFy += Fy;
       if (st.kind === 'wing') { out.wingFy += Fy; out.dbgAl += al; out.dbgN++;
         planeFy[st.plane | 0] = (planeFy[st.plane | 0] || 0) + Fy;   // G185: per plane

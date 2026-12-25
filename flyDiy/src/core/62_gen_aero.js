@@ -2486,6 +2486,8 @@ function genParams(S, fr, strips) {
   }
   const P0 = { polarWing, polarTail, elevTau, ailTau };
   const ap = genAP(S, Vs, mass);
+  // WS-555 (with WS-634): THE SPAWN RUDDER TRIM, the card's (cage.drTrimSpawn, dr units, + nose LEFT; absent: none)
+  if (S.cage && +S.cage.drTrimSpawn) ap.drTrimSpawn = Math.max(-0.3, Math.min(0.3, +S.cage.drTrimSpawn));
   // synthesise the attitude-loop gains from the plant this airframe actually
   // is, rather than inheriting the Cub's
   const pl = genPlant(fr.nodes, strips, P0, ap.VCruise);

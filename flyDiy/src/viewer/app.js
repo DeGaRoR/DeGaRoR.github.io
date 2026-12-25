@@ -48,6 +48,8 @@
   // door (setAircraft) is the one path a rebuilt spec comes through.
   const AIRCRAFT = { gen: () => buildGen(genSpec) };
   let def, sim, ap, nb, curKey;
+  // WS-555: the card's spawn rudder trim (def.params.ap.drTrimSpawn, dr units, + nose left; 0 if none)
+  const spawnDr = () => (def && def.params && def.params.ap && +def.params.ap.drTrimSpawn) || 0;
   // `rigLift` lives up here with groundY because applyEnv() reads it, and that
   // runs long before the load-test block further down is reached.
   let groundY = 0, rigLift = 0;
@@ -8919,7 +8921,7 @@
     if (!skipAble()) return;
     const cam0 = sim.cgPos();
     if (!placeLinedUp()) { fullReset(); return; }   // the ask threw: the aeroplane was reset under it - start again, whole
-    if (INP) INP.seed(sim.ctl);
+    if (INP) INP.seed(sim.ctl, { drTrimSpawn: spawnDr() });
     airborneSeen = wasAir = false; stillT = 0;
     lastPhase = ap.phase; railPhase = ''; setRail(null);
     // a kilometre from the stand: the town and the forest there are grown under the roll-out screen when
@@ -11209,7 +11211,7 @@
     prefSet('flydiy.flManual', on ? '1' : '0');
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
-    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; if (INP.syncSwitchesLater) INP.syncSwitchesLater(); }   // HOTAS-3: the switches where they stand
+    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover', drTrimSpawn: spawnDr() }); stillT = 0; if (INP.syncSwitchesLater) INP.syncSwitchesLater(); }   // HOTAS-3: the switches where they stand
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -19209,7 +19211,7 @@
     // autopilot (the user, 12 Oct); the hand is one toggle away, never remembered.
     // Only a rig boots in the hand (rollout_perf's afloat / latency legs)
     manual = !!INP && prefGet('flydiy.flManualRig', '0') === '1';
-    if (INP) INP.seed(sim.ctl);
+    if (INP) INP.seed(sim.ctl, { drTrimSpawn: spawnDr() });
     if (INP && INP.syncSwitchesLater) INP.syncSwitchesLater();   // HOTAS-3: a maintained switch takes the new flight to where it stands
     // G208: THE ADVISED TRIM. The bench's certificate can carry the trim the
     // test pilot held on the cruise leg, and the builder can accept it as the
