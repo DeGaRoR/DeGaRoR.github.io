@@ -1,4 +1,3 @@
-RUNNING (partial, 2026-12-25T03:37:40Z) - steps run one at a time
 JOB planes-keel-g1 (from * Planes via WORKER-9; A0's priority), run by WORKER-9's helper.
 P = claude/planes-finkeel-2 094161f00c2cdf38fd9ec035dc51b4ff71d20833 (build 561855c77b7e); B = claude/a0-physics-1 ba48bc7c08a1150ea1980c9c004dacf84d338406 (build 9d19fd1fa329). Fresh detached worktrees, HEAD checked, built there only (never committed); P then B; --write nothing; nproc 4, node v22.24.0.
 All 10 checked node (gate file + the tools it spawns). FINKEEL is not registered on B: ABSENT-ON-B; B ran the same command less FINKEEL (run_gates refuses an unknown id in --only and runs nothing, as seen on heat5-1's master).
@@ -7,19 +6,19 @@ P step k_P_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=FINKE
     2026-12-25T03:19:56Z -> 2026-12-25T03:37:17Z exit 1
 
 B step k_B_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=FIN,GEOPARITY,JOIN,STOL,CERTGATES,DMGCERT,REALBAND,SNAPSHOTS,COMMITHYGIENE (from kB/flyDiy)
-    2026-12-25T03:37:17Z -> running exit 
+    2026-12-25T03:37:17Z -> 2026-12-25T03:54:37Z exit 0
 
 gate           | P                                            | B                                           
 FINKEEL        | PASS (14 ok, 0 failed)                       | ABSENT-ON-B                                 
-FIN            | PASS                                         | pending/not in log                          
-GEOPARITY      | PASS                                         | pending/not in log                          
-JOIN           | PASS                                         | pending/not in log                          
-STOL           | FAIL                                         | pending/not in log                          
-CERTGATES      | PASS                                         | pending/not in log                          
-DMGCERT        | PASS                                         | pending/not in log                          
-REALBAND       | PASS                                         | pending/not in log                          
-SNAPSHOTS      | PASS                                         | pending/not in log                          
-COMMITHYGIENE  | PASS                                         | pending/not in log                          
+FIN            | PASS                                         | PASS                                        
+GEOPARITY      | PASS                                         | PASS                                        
+JOIN           | PASS                                         | PASS                                        
+STOL           | FAIL                                         | PASS                                        
+CERTGATES      | PASS                                         | PASS                                        
+DMGCERT        | PASS                                         | PASS                                        
+REALBAND       | PASS                                         | PASS                                        
+SNAPSHOTS      | PASS                                         | PASS                                        
+COMMITHYGIENE  | PASS                                         | PASS                                        
 
 === every FAIL/red row on P (word for word; DIFFER rows with their @N short:/long: lines):
   [STOL]   FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
@@ -31,3 +30,34 @@ COMMITHYGIENE  | PASS                                         | pending/not in l
 
 === every FAIL/red row on B (word for word; DIFFER rows with their @N short:/long: lines):
   (none)
+
+=== red rows that differ between the sides (timings stripped):
+  P only: FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  P only: FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m)
+  P only: FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  P only: FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  P only: FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  P only: FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+
+VERDICT, P vs B:
+- P-ONLY red: STOL FAIL on P (6 rows), PASS on B. Every P red line, word for word:
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+- FINKEEL: PASS (14 ok, 0 failed) on P; ABSENT-ON-B.
+- FIN, GEOPARITY, JOIN, CERTGATES, DMGCERT, REALBAND, SNAPSHOTS, COMMITHYGIENE: PASS on both.
+
+CERTIFICATE-WITHDRAWAL LIST (from STOL on P, section 1 'OFF IS THE BITS', 34 cards against fixtures/stol_baseline.json.gz; the six validated builds are the ones the gate joins to master's spec). The gate names the keys as one group per card - it does not say them one by one:
+  - cub (builds/cub_2026-09-20_corrected.json): bench, parked, certificate store, procurement - all four MOVED
+  - jodel (builds/jodel_2026-09-20_corrected.json): bench, parked, certificate store, procurement - all four MOVED
+  - metal (builds/cessna172r_2026-11-08.json): bench, parked, certificate store, procurement - all four MOVED
+  - floats (bugReports/cessnaFloatsWOrks.json): bench, parked, certificate store, procurement - all four MOVED
+  - twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): bench, parked, certificate store, procurement - all four MOVED
+  - rufus (builds/rufus_2026-10-18_certified.json): bench, parked, certificate store, procurement - all four MOVED
+  (6 cards; all four keys move on every one of them. This key check covers only these six validated builds; for all 34 cards the row "every card builds, flies 4 s and draws to the bit master 1a223f427 did" is ok.)
+- No kill, no missing GATE line, no cut. --write: nothing written.
+DONE planes-keel-g1
