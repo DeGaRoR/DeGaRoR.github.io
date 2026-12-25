@@ -1,5 +1,5 @@
 reds-fullb3-2a on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 6 of 8 lines done; updated 18:36:37Z
+RUNNING (WORKER-10, its own container, one lane): 7 of 8 lines done; updated 18:36:40Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -29,7 +29,7 @@ STORY PASS  | GATE STORY: PASS
 PLOTQUERY PASS  | GATE PLOTQUERY: PASS
 GEO PASS  | GATE GEO: PASS
 DEPOSITCOST PASS  | GATE DEPOSITCOST: PASS
-SETTLE running (line 06)
+SETTLE PASS  | GATE SETTLE: PASS
 BLDLIGHT PASS  | GATE BLDLIGHT: PASS
 WINGSMITH PASS  | GATE WINGSMITH: PASS
 WATER PASS  | GATE WATER: PASS
@@ -45,4 +45,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   SHEETWORKER SKIPPED-BROWSER
   GARAGEBUGS SKIPPED-BROWSER
 
-counts so far: PASS 21 / FAIL 3 / NO VERDICT 0 / SKIPPED 3
+counts so far: PASS 22 / FAIL 3 / NO VERDICT 0 / SKIPPED 3

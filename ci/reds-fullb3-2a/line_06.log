@@ -654,3 +654,28 @@ ok   every option of every covered table has a segment (162 options, 24 groups)
   ok   the same aeroplane without the occasion flag is not listed at segment 1
 all tech rows hold
 GATE TECH: PASS
+=== SETTLE ===
+bridges: 1
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 334 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+
+──────── summary ────────
+PLOTQUERY PASS     3.7 s
+CLOCK     PASS    14.5 s
+LEAVES    PASS    12.5 s
+ANIMOTION PASS    18.5 s
+WINGSMITH PASS     0.3 s
+GEO       PASS     1.1 s
+CGBAND    PASS     2.0 s
+BLDLIGHT  PASS     7.3 s
+WATER     PASS     8.9 s
+SNOWMUDFX PASS     0.8 s
+DEPOSITCOST PASS     5.5 s
+STORY     PASS     4.3 s
+TECH      PASS     1.8 s
+SETTLE    PASS     4.8 s
+total             86.0 s
+wall              45.0 s  (jobs 2)
+
+BATTERY: PASS
