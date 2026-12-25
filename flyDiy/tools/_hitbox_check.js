@@ -312,8 +312,16 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
         if (qb) { let r = 0; const A = qb.wp; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - yb) < 0.02) r = Math.max(r, -A[i + 2]); if (r > 1) { PK2 = qb; reach = r; dy = ty - yb; } }
       }
       if (!check(!!PK2, B.name + ' d: its wingtip node rides at ' + f3(ty) + ' m, in a parked wing\'s band', PK2 ? PK2.key + '\'s drawn wing reaches ' + f3(reach) + ' m out at that height' + (dy ? ' (that band stood ' + f3(dy) + ' m up to meet the tip: the nearest parked wing)' : '') : 'none')) continue;
+      // THE FIRST TOUCH OVER EVERY NODE (T2b HITBOX d, 25 Dec: the re-subject stood list:1's wing 0.071 m up and the '10 cm clear'
+      // track still met it, 71 node-steps): the gap was laid off the TIP node and the parked wing's reach at the tip's own height only.
+      // The nodes just inboard of the tip, a few cm lower, meet the parked wing where it reaches farther (the drawn tip is round: its
+      // widest point is below its top, and a re-subject meets the band at its top). So the track is laid off the node that touches first:
+      // for each node, its own lateral plus the parked wing's reach at that node's height in the stood frame (+-2 cm, as above)
+      let first = lat + reach;
+      { const A = PK2.wp, rAt = y => { let r = 0; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - y) < 0.02) r = Math.max(r, -A[i + 2]); return r; };
+        for (let i = 0; i < nn; i++) { const r = rAt(p[i * 3 + 1] - strip.elev - dy); if (r > 0) first = Math.max(first, p[i * 3] * rgt[0] + p[i * 3 + 2] * rgt[1] + r); } }
       const hits = (shape, gap) => {
-        const c = Math.cos(yaw), s = Math.sin(yaw), off = lat + gap + reach, rec = { x: 0, z: 0, yaw, y0: strip.elev + dy, c, s, shape }, o = [0, 0, 0];
+        const c = Math.cos(yaw), s = Math.sin(yaw), off = first + gap, rec = { x: 0, z: 0, yaw, y0: strip.elev + dy, c, s, shape }, o = [0, 0, 0];
         let n = 0;
         for (let t = -15; t <= 15; t += 0.01) {
           rec.x = rgt[0] * off + h[0] * t; rec.z = rgt[1] * off + h[1] * t;
