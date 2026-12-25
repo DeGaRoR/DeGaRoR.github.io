@@ -141,7 +141,14 @@ console.log('5. the sources');
   { const ap = /const AP_APPLY = `([\s\S]*?)`;/.exec(src);
     const body = ap ? ap[1] : '';
     const gate = body.indexOf('uAtmoAP.z > 0.5'), close = body.indexOf('}', body.indexOf('atmoAP()')), mist = body.indexOf('mistApply(');
-    yes(gate >= 0 && close > gate && mist > close, 'mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it'); }
+    yes(gate >= 0 && close > gate && mist > close, 'mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it');
+    // WS-311 (the user's dawn valley fog, a hard dark line at the horizon): a far pool gets the air in front of it - the two orders
+    // blended by where the field's mist lies (mistFarW), after mistApply, guarded so the closed form and a room are untouched
+    const blend = body.indexOf('if (mistFarW > 0.0) gl_FragColor.rgb += mistFarW * (atmoLa * (1.0 - mistT) - mistLs * (1.0 - atmoTa));');
+    yes(blend > mist && /atmoTa = ap\.a; atmoLa = ap\.rgb \* uAtmoAP\.x \* gl_FragColor\.a;/.test(body) && /float atmoTa = 1\.0; vec3 atmoLa = vec3\(0\.0\);/.test(body),
+      'WS-311: the far pool\'s mist goes under the air in front of it - the blend after mistApply, Ta 1 / La 0 without the aerial perspective, nothing unless mistFarW > 0');
+    yes(/od \+= a; mistFieldTd \+= a \* ts;/.test(src) && /mistFarW = mistFieldTd > 0\.0 \?/.test(src),
+      'WS-311: mistFarW is the march\'s own od-weighted distance (no tap, no sample added); 0 on the closed form'); }
   yes(/Object\.defineProperty\(proto, 'onBeforeCompile'/.test(src) && /inject\(sh\); return f\.call\(this, sh, r\);/.test(src), 'the prototype hook is an accessor: every material\'s own hook comes back wrapped in inject (G432.2)');
   // ...and it WORKS, on a stand-in THREE: a material with a hook of its own gets the atlas sampler and a
   // cache key that still tells its hooks apart; a hook copied from one material to another stays one hook

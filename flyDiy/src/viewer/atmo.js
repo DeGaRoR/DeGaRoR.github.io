@@ -507,6 +507,11 @@ var ATMO = (function () {
     // the layer's band, which is what keeps it affordable at 10 km.
     uniform vec4 uMist[7];
     float atmoFwdK = 1.0;   // LOOK-HALO: the mist's forward peak, x (1 - the sun hidden) in the land's splice only (the dome and the clouds keep 1)
+    // WS-311 (the user's dawn valley fog, a hard dark line at the horizon): what mistApply leaves for the land's splice - its
+    // transmittance, its in-scattered light, and how far out along the ray its mist lies (mistFarW: the march's od-weighted
+    // distance over D, 0 on the closed form) - so the splice can put the air in FRONT of a far pool (AP_APPLY)
+    float mistT = 1.0, mistFarW = 0.0, mistFieldTd = 0.0;
+    vec3 mistLs = vec3(0.0);
     float slabLen(float y0, float dy, float D, float yb, float yt) {   // the length of [0, D] along the ray inside the slab
       if (abs(dy) < 1e-5) return (y0 >= yb && y0 <= yt) ? D : 0.0;
       float ta = (yb - y0) / dy, tb = (yt - y0) / dy;
@@ -566,6 +571,7 @@ ${FM_VEIL ? FMIST.GLSL(AP_N * AP_W, AP_ATLAS_H, AP_TILE_Y) : ''}
       float N = uMist[4].w;
       float yHi = uMist[5].w;                                    // the band's ceiling, baked with the field
       float t0 = 0.0, t1 = D;
+      mistFieldTd = 0.0;
       if (abs(d.y) > 1e-5) {                                     // clip the ray to y <= yHi (below it the ground stops us)
         float tc = (yHi - o.y) / d.y;
         if (d.y > 0.0) t1 = min(t1, max(0.0, tc)); else t0 = max(t0, max(0.0, tc));
@@ -574,19 +580,22 @@ ${FM_VEIL ? FMIST.GLSL(AP_N * AP_W, AP_ATLAS_H, AP_TILE_Y) : ''}
       float od = 0.0, dt = (t1 - t0) / N;
       for (int i = 0; i < 16; i++) {
         if (float(i) >= N) break;
-        vec3 p = o + d * (t0 + (float(i) + 0.5) * dt);
+        float ts = t0 + (float(i) + 0.5) * dt;
+        vec3 p = o + d * ts;
         vec4 f = mistField(p.xz);
         float H = max(1.0, f.z), h = p.y - f.x;
         float dens = uMist[0].x * f.y * (h <= 0.0 ? 1.0 : exp(-h / H));
         // the patches cost ~3x the field's tap (measured: 6 samples = +0.8 ms without them,
         // +3.3 ms with), and on a long ray MOST samples sit above the layer where the density is
         // already nothing. Buying the noise only where it can be seen is the whole optimisation.
-        if (dens > 1e-6) od += dens * mistPatch(p.xz) * dt;
+        // (WS-311: the same sample's od weighted by its distance - no tap, no sample added)
+        if (dens > 1e-6) { float a = dens * mistPatch(p.xz) * dt; od += a; mistFieldTd += a * ts; }
       }
       return od;
     }
     // col -> col through the mist along world dir d for D metres from the eye at y0
     vec3 mistApply(vec3 col, vec3 d, float D, float y0) {
+      mistT = 1.0; mistLs = vec3(0.0); mistFarW = 0.0; mistFieldTd = 0.0;
       if (uMist[0].w < 0.5 || (uMist[0].x <= 0.0 && uMist[3].x <= 0.0${FM_ON ? ' && uMist[8].w < 0.5' : ''})) return col;
       float od = uMist[0].x <= 0.0 ? 0.0
                // the eye's XZ is a uniform (the signature carries only y0, and every caller - the
@@ -596,8 +605,10 @@ ${FM_VEIL ? FMIST.GLSL(AP_N * AP_W, AP_ATLAS_H, AP_TILE_Y) : ''}
       if (uMist[3].x > 0.0) od += uMist[3].x * slabLen(y0, d.y, D, uMist[3].y, uMist[3].z);
 ${FM_VEIL ? '      float odP = fmOD(vec3(uMist[4].x, y0, uMist[4].z), d, D);   // FOREST-MIST (?fmist): the pockets\n' : ''}      float T = exp(-od${FM_VEIL ? ' - odP' : ''});
       float fwd = 1.0 + uMist[1].w * atmoFwdK * pow(max(0.0, dot(d, uMist[2].xyz)), 8.0);
-${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1e-6, od + odP);   // two media, each its own light (the pockets: the beam, fmCol)\n      return col * T + Lin * (1.0 - T);\n' : ''}
-      return col * T + uMist[1].rgb * fwd * (1.0 - T);
+      mistT = T; mistFarW = mistFieldTd > 0.0 ? clamp(mistFieldTd / max(1e-6, D * (od${FM_VEIL ? ' + odP' : ''})), 0.0, 1.0) : 0.0;
+${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1e-6, od + odP);   // two media, each its own light (the pockets: the beam, fmCol)\n      mistLs = Lin * (1.0 - T);\n      return col * T + mistLs;\n' : ''}
+      mistLs = uMist[1].rgb * fwd * (1.0 - T);
+      return col * T + mistLs;
     }`.replace(FM_ON ? 'uniform vec4 uMist[' + '7];' : '\u0000', 'uniform vec4 uMist[' + '13];');   // FOREST-MIST's lanes, only when it is on (off: the text as it was)
   // apSample(d, distKm): the atlas at a world direction and a distance (the splice's own read, and the clouds')
   const AP_SAMPLE_GLSL = `
@@ -638,6 +649,7 @@ ${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1
   // is what retires the last legacy fog in the tree.
   const AP_APPLY = `
     #ifdef USE_FOG
+    float atmoTa = 1.0; vec3 atmoLa = vec3(0.0);   // (WS-311: the air's transmittance and in-scatter, for the blend below)
     if (uAtmoAP.z > 0.5) {
       vec4 ap = apScaled(atmoAP());
       // LOOK-HALO (the user 13 Nov on the golden lake: "the halo ... still feels like it's going through [the mountain]"): the atlas's
@@ -645,10 +657,17 @@ ${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1
       // the air that ridge shades. On the land, the sunward lobe (cos^8 round the sun) goes with the sun hidden from the eye (uApK.y, app.js);
       // the haze away from the sun, and the sky over the ridge (the dome), stay as they were
       if (uApK.y > 0.0) ap.rgb *= 1.0 - uApK.y * pow(max(0.0, dot(normalize((vec4(vAtmoV, 0.0) * viewMatrix).xyz), uMist[2].xyz)), 8.0);
+      atmoTa = ap.a; atmoLa = ap.rgb * uAtmoAP.x * gl_FragColor.a;
       gl_FragColor.rgb = gl_FragColor.rgb * ap.a + ap.rgb * uAtmoAP.x * gl_FragColor.a;
     }
     atmoFwdK = 1.0 - uApK.y;
     gl_FragColor.rgb = mistApply(gl_FragColor.rgb, normalize((vec4(vAtmoV, 0.0) * viewMatrix).xyz), length(vAtmoV), cameraPosition.y);
+    // WS-311 (the user's dawn valley fog from 321 m: a hard dark line where the far pools meet the sky): the air went on first and
+    // the mist after, so a pool 20-40 km out stood bare - no air in front of it - against a horizon sky that has 120 km of it.
+    // Where the field's mist lies far along the ray (mistFarW: its od-weighted distance over D) the order turns: mist, then the air
+    // over it. The two orders differ by La (1 - Tm) - Lm (1 - Ta); w blends them. 0 on the closed form, in a room and with the
+    // aerial perspective off (Ta 1, La 0): the picture as it was. No tap and no march sample added
+    if (mistFarW > 0.0) gl_FragColor.rgb += mistFarW * (atmoLa * (1.0 - mistT) - mistLs * (1.0 - atmoTa));
     #endif
   `;
   // THE LEGACY FOG IS GONE (F3). `Fog(0x1a1712, 40, 120)` in the shed was its last user: a
