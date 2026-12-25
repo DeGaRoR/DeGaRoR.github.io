@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T14:08:24Z (UTC)
+- updated: 2026-12-25T14:10:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-4 then -5, -6 (from * A0 REDS; brutus-3 4ca2120cb, one lane)
-- last progress: 14:08Z C172TO2 DONE pushed; reds-fullb3-4 STARTED (RUNNING pushed). SKIPPED-BROWSER (node only): list 4 DMGCERTCOST, PRECISE, GARAGEBUGS-PAGE, BETA; list 5 IMPSHARE; list 6 none
-- queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
-2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
+- last progress: 14:10Z reds-fullb3-4 running; topdir-1 closed (compare by name)
+- queue: 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -81,6 +80,7 @@
 - reds-c172leg-to (from * A0 REDS; torun.sh @ 6f0f32c32): REDS C172TO DONE - take-offs off w3, 8 nudges: live 7 strikes/6 crashes, t2 4/3, nokeel 3/1, pilotfix 0/0; then the whole leg HOME > w3 > tw_ski on pilotfix: ok, landed, 6.5 g, no damage. out: claude/ci-results-reds-c172leg (ci/reds-c172leg-to/)
 - regroup-oo-c (from * Garage on A0's go; OPENORDER): DONE - M3 (mutant 064b3ddb1) FAIL (7): the strut row bites, naming Baron, The Bee, Dart 40, Dart 20, Risen, PA-28 (strutAt absent | 0.9089/1.2292); F (e7ae60574) F0 PASS (1st run KILLED by OOM, re-run alone), F1 PASS; F3 skipped on Garage's word. out: claude/ci-results-regroup-oo-c
 - reds-c172leg-to2 (from * A0 REDS; torun2.sh @ d26c83595, physics-trial-3 51b0cbf4a): REDS C172TO2 DONE - take-off + landing, 8 nudges: t3: strikes 0, crashes 0, landed 8, offStrip 6, offStripTour 6, minClr 0.17;t3map: strikes 0, crashes 0, landed 8, offStrip 6, offStripTour 6, minClr 0.17;pf3: strikes 0, crashes 0, landed 8, offStrip 2, offStripTour 2, minClr -0.04;live: strikes 7, crashes 6, landed 2, offStrip 0, offStripTour 0, minClr -0.28; out: claude/ci-results-reds-c172leg (ci/reds-c172leg-to2/)
+- topdir-1 (from * Livery; candidate 935e36e34 on a helper, base stopped on Livery's word): 430 PASS (2 on retry) / 29 FAIL / 0 NO VERDICT, 19 SKIPPED-BROWSER + 1 SKIPPED-TIMING; by name all 29 FAIL gates are FAIL in the defmap base battery too (PATCHWORKER: a killed child, 'exit null'), no candidate-only red. compare.txt on claude/ci-results-topdir-1 @ 6b1145af5; helpers archived
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
