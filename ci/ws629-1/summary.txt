@@ -1,3 +1,1 @@
-QUEUED ws629-1 (* World) on WORKER-4 since 09:47Z 25 Dec (not running yet; own container, as asked). WORKER-4 runs one job at a time: fmcut-1 (* World · airfields, running since 09:31Z), then ws635-air-2 (* World · airfields, arrived before this one), then ws629-1. Expected start ~10:45Z; this line then reads RUNNING.
-(ws632-3 runs on helper 26, not on WORKER-4, so it doesn't hold this job back.)
-Ref checked: world/ws629 = 2bbc78a822, on claude/a0-brutus-2 00457e2f31 (house_worker.js, render_premises.js, tools/patch_cook.js new, tools/perf/patchcook_ab.js new). The cooked files will be committed at flyDiy/src/core/patch_packs.json and flyDiy/media/world/jolene/patchg/*.bin on this branch.
+RUNNING ws629-1 on WORKER-4 since 10:34Z
