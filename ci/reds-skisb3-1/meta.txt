@@ -1,2 +1,3 @@
 17:01:30 start; refs resolved after a fetch of claude/a0-brutus-3 + master; tree /workspace/wt-planes-ws332-r1-b3
 out: claude/ci-results-reds-skisb3-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+17:04:39 ref 1 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD ok build 0 run_gates exit 0 152 s
