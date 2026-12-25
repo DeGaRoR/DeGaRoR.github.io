@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T08:57:56Z (UTC)
+- updated: 2026-12-25T09:07:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: gliders-sz2 HERE
-- last progress: 08:57Z livery-diffs-6 DONE
-- queue: gliders-sz2 (* Game; physics-trial-2 ff5a4dd65; 2 scans + 6 launches + WINGFLEX ls4): RUNNING HERE since 08:36Z
+- running job: gliders-sz2 HERE (last steps); livery-engcfg-write-2 HERE
+- last progress: 09:07Z livery-engcfg-write-2 started
+- queue: 
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
