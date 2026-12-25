@@ -1,0 +1,177 @@
+=== DMGSKIN ===
+(201 s, 5 builds, damage on; TEAR 0.15)
+cub:
+  FAIL  the child ran: /tmp/claude-0/s/877877209957/scratchpad/w_c3r/flyDiy/tools/_dmg_skin_check.js:280
+    for (const r of recs) { S.removedG += r.RG.removed; S.tornG += r.RG.torn; S.removedC += r.RC.removed; S.tornC += r.RC.torn; }
+                                               ^
+
+TypeError: Cannot read properties of null (reading 'removed')
+    at Object.<anonymous> (/tmp/claude-0/s/877877209957/scratchpad/w_c3r/flyDiy/tools/_dmg_skin_check.js:280:48)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+
+Jodel:
+  the skin measured: 8 groups (genWing's and every member's tube), 12328 vertices, 22494 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 31 broken, 2 frames with a new break, the skin checked on 222 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 63 payloads over 300 snapshots, 28721 bytes (456 a payload), 11.155 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.467,"mesh":"members","cage":false,"tri":16060}); the worst stretch of an edge of 2 cm or more 1.6348; HELD by cover ties on 2 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 778 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 389 of 389 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 172002 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 205.3 ms generated (whole), 58.7 ms cage (nearest nodes; 12328 vertices); 15 events, 28.35 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 761, cage 964; torn (stretched past TEAR): generated 361, cage 575; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.440 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (624 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 2 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 300 snapshots, 5287 bytes (264 a payload), 1.393 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.17 mm from it ({"t":1.55,"mesh":"flapL","cage":true,"tri":154}); the worst stretch of an edge of 2 cm or more 1.5313; HELD by cover ties on 219 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 544 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 434 of 119940 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 19.6 ms generated (whole), 8.8 ms cage (nearest nodes; 12328 vertices); 13 events, 11.28 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 298, cage 490; torn (stretched past TEAR): generated 22, cage 214; vertices on detached pieces up to 1026; the drape's deepest sag 8.0 cm; the nodes' frames 0.406 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (648 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 22 broken, 1 frames with a new break, the skin checked on 80 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 24 payloads over 240 snapshots, 13104 bytes (546 a payload), 9.394 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.48 mm from it ({"t":2.733,"mesh":"skin","cage":false,"tri":2476}); the worst stretch of an edge of 2 cm or more 1.5430; HELD by cover ties on 5 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 512 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 256 of 256 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 40960 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 18.6 ms generated (whole), 6.7 ms cage (nearest nodes; 12328 vertices); 8 events, 4.24 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 264, cage 256; torn (stretched past TEAR): generated 8, cage 0; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.267 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (1280 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 1.140 us a snapshot
+metal Cessna:
+  the skin measured: 8 groups (genWing's and every member's tube), 11986 vertices, 21892 triangles; the wing not fabric
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 59 broken, 12 frames with a new break, the skin checked on 223 frames; pieces up to 3
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 48 payloads over 300 snapshots, 167497 bytes (3490 a payload), 10.347 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":4.55,"mesh":"members","cage":false,"tri":381}); the worst stretch of an edge of 2 cm or more 1.6493; HELD by cover ties on 223 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1432 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 798 of 798 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 566 of 341394 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 169.6 ms generated (whole), 65.8 ms cage (nearest nodes; 11986 vertices); 67 events, 7.20 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 8348, cage 5935; torn (stretched past TEAR): generated 7529, cage 5137; vertices on detached pieces up to 4887; the drape's deepest sag 0.0 cm; the nodes' frames 0.623 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (616 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 27 broken, 4 frames with a new break, the skin checked on 220 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 48 payloads over 300 snapshots, 37477 bytes (781 a payload), 3.61 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.917,"mesh":"members","cage":false,"tri":2437}); the worst stretch of an edge of 2 cm or more 1.6369; HELD by cover ties on 215 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 904 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 606 of 606 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 251564 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 19.8 ms generated (whole), 8.7 ms cage (nearest nodes; 11986 vertices); 25 events, 6.87 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 6353, cage 6256; torn (stretched past TEAR): generated 5737, cage 5650; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.377 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (640 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 14 broken, 1 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 32 payloads over 240 snapshots, 15393 bytes (481 a payload), 2.55 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.8,"mesh":"members","cage":false,"tri":1313}); the worst stretch of an edge of 2 cm or more 1.5795; HELD by cover ties on 36 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 320 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 160 of 160 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 75200 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 28.8 ms generated (whole), 8.8 ms cage (nearest nodes; 11986 vertices); 8 events, 2.55 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 4134, cage 3825; torn (stretched past TEAR): generated 3974, cage 3665; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.283 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 1.241 us a snapshot
+Cessna floats:
+  the skin measured: 9 groups (genWing's and every member's tube), 13236 vertices, 24228 triangles; the wing not fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 69 broken, 7 frames with a new break, the skin checked on 232 frames; pieces up to 5
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 16 payloads over 240 snapshots, 20642 bytes (1290 a payload), 6.429 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.867,"mesh":"skin","cage":false,"tri":3295}); the worst stretch of an edge of 2 cm or more 1.6405; HELD by cover ties on 232 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1556 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.85 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 914 of 914 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 410072 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 93.9 ms generated (whole), 43.2 ms cage (nearest nodes; 13236 vertices); 39 events, 6.73 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10917, cage 10235; torn (stretched past TEAR): generated 9957, cage 9321; vertices on detached pieces up to 4374; the drape's deepest sag 0.0 cm; the nodes' frames 0.515 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (72 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 1.149 us a snapshot
+twin floatplane:
+  the skin measured: 9 groups (genWing's and every member's tube), 12264 vertices, 22404 triangles; the wing fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 17580 bytes (879 a payload), 6.191 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":false,"tri":15508}); the worst stretch of an edge of 2 cm or more 1.6212
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 416 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 208 of 208 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 97248 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 90.5 ms generated (whole), 39.8 ms cage (nearest nodes; 12264 vertices); 25 events, 9.64 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1370, cage 1879; torn (stretched past TEAR): generated 1162, cage 1671; vertices on detached pieces up to 4572; the drape's deepest sag 11.0 cm; the nodes' frames 0.492 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (45 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.891 us a snapshot
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  117/118 checks
+GATE DMGSKIN: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGSKIN   FAIL   201.3 s
+total            201.3 s
+
+BATTERY: FAIL — never deliver red.

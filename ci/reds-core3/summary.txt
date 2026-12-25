@@ -1,4 +1,4 @@
-IN PROGRESS (5 of 7 gates done) - PASS 4 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 51b0cbf4a957, physics-trial-3, built here, never committed)
+IN PROGRESS (6 of 7 gates done) - PASS 4 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 51b0cbf4a957, physics-trial-3, built here, never committed)
 SIZECORE         PASS | GATE SIZECORE: PASS
 CERTGATES        PASS | GATE CERTGATES: PASS
 FINKEEL          PASS | GATE FINKEEL: PASS (14 ok, 0 failed)
@@ -7,5 +7,6 @@ AUDIOENG         SKIPPED-TIMING (audio/_engine_check.js:490-494: "ms per 128-fra
 DMGMEMBERS       FAIL | GATE DMGMEMBERS: FAIL
     FAIL  G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 3/6, wing0L:root 3/8, wing0L:strut 3/6, stab:attach 19/32, fin:attach 10/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 | WRONG: fin:attach kink 1 at 9 want 9
     FAIL  the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
-DMGSKIN          (not run yet)
+DMGSKIN          FAIL | GATE DMGSKIN: FAIL
+    FAIL  the child ran: /tmp/claude-0/s/877877209957/scratchpad/w_c3r/flyDiy/tools/_dmg_skin_check.js:280
 DMGINST          (not run yet)
