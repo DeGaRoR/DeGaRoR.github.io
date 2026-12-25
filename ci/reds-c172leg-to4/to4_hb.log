@@ -30,3 +30,38 @@ SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5):
    33.5 LIFTOFF 19.75 33.27 18.71 27.3 -3.47 -7.14 0.53 {"thr":1,"de":-0.01,"flap":0.25}
   nudge 0, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
   {"i":1,"along":-2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.13,"nzMaxTo":6.23,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.12,"liftD":371.03,"minClr":-0.08,"minAtS":3.87,"strike":{"what":"ground","t":29.98},"crashed":true,"gPeak":9.2,"phase":"LIFTOFF","marginCross":3,"latMaxT":null,"brakeOneMain":0,"oneMainS":0,"stopLeft":null,"apLanding":null,"td":null,"hops":0,"latMax":0,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":0,"stop":null,"says":["committed-takeoff: past the point of stopping at V=21.4 with 246 m left — Vr in 103 m, continuing","rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once"]}
+  {"i":2,"along":2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.12,"nzMaxTo":6.19,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.15,"liftD":369.88,"minClr":-0.07,"minAtS":3.75,"strike":{"what":"ground","t":29.9},"crashed":false,"gPeak":8.99,"phase":"STOPPED","marginCross":0.48,"latMaxT":392.35,"brakeOneMain":0.3,"oneMainS":0.6,"stopLeft":152,"apLanding":{"run":0,"sink":-2.31,"V":22.6,"offCentre":0.9,"pastAim":121,"k":1,"three":false,"onStrip":true,"tdIn":181,"stopLeft":152},"td":{"landB":"tw_ski","landBwid":6,"landBlen":333.7,"t":389.65,"V":23.32,"Vg":23.21,"vy":2.31,"along":14.19,"across":0.88,"hdgErrDeg":-1.52,"crabVsRwyDeg":2.09},"hops":1,"latMax":2.52,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":2.38,"stop":{"t":392.72,"along":72.86,"across":2.4},"says":["committed-takeoff: past the point of stopping at V=21.3 with 244 m left — Vr in 106 m, continuing","rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 676 m (planned 675)","slope: rolling up a 13.1 % grade - power on to the top, 60 m","slope-top: at the top of the strip"]}
+  nudge 2, 0.1 s from the touch to the peak cross (392.35 s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr
+   389.7 ROLLOUT 15.34 0.86 22.92 2.96 -1.26 11 0.3 -0.04
+   389.8 ROLLOUT 17.58 0.84 21.94 5.1 -1.4 11 0.3 0
+   389.9 ROLLOUT 19.76 0.83 21.68 4.79 -1.44 00 0.3 0.01
+   390 ROLLOUT 21.92 0.81 21.52 4.25 -1.11 00 0.3 0.03
+   390.1 ROLLOUT 24.06 0.79 21.36 3.74 -0.69 00 0.3 0.04
+   390.2 ROLLOUT 26.19 0.78 21.21 3.25 -0.35 00 0.3 0.05
+   390.3 ROLLOUT 28.3 0.76 21.06 2.76 -0.07 00 0.3 0.06
+   390.4 ROLLOUT 30.4 0.74 20.93 2.28 0.13 00 0.3 0.06
+   390.5 ROLLOUT 32.49 0.73 20.8 1.81 0.28 00 0.3 0.07
+   390.6 ROLLOUT 34.56 0.72 20.58 1.66 -0.09 01 0.3 0.07
+   390.7 ROLLOUT 36.59 0.78 20.09 2.47 0.62 01 0.3 0.08
+   390.8 ROLLOUT 38.58 0.91 19.77 2.53 1.46 01 0.3 0.09
+   390.9 ROLLOUT 40.54 1.05 19.6 2.13 2.77 01 0.3 0.1
+   391 ROLLOUT 42.49 1.19 19.47 1.7 3.79 11 0.3 0.1
+   391.1 ROLLOUT 44.42 1.34 19.23 1.88 4.07 11 0.3 0.1
+   391.2 ROLLOUT 46.32 1.49 18.98 1.92 3.36 11 0.3 0.1
+   391.3 ROLLOUT 48.2 1.63 18.72 1.9 2.35 11 0.3 0.11
+   391.4 ROLLOUT 50.06 1.78 18.57 1.53 1.73 11 0.3 0.11
+   391.5 ROLLOUT 51.91 1.92 18.41 1.24 1.39 11 0.3 0.11
+   391.6 ROLLOUT 53.73 2.05 18.14 1.47 0.7 11 0.3 0.11
+   391.7 ROLLOUT 55.53 2.17 17.98 1.24 -0.18 10 0.3 0.11
+   391.8 ROLLOUT 57.32 2.27 17.82 1.06 -1.09 11 0.3 0.1
+   391.9 ROLLOUT 59.08 2.36 17.54 1.31 -1.42 11 0.3 0.09
+   392 ROLLOUT 60.82 2.42 17.35 1.13 -1.02 11 0.3 0.08
+   392.1 ROLLOUT 62.55 2.47 17.26 0.59 -0.5 11 0.3 0.07
+   392.2 ROLLOUT 64.27 2.51 17.03 0.8 0.13 11 0.3 0.06
+   392.3 ROLLOUT 65.96 2.52 16.83 0.75 0.38 11 0.3 0.05
+   392.4 ROLLOUT 67.64 2.52 16.74 0.3 0.31 11 0.3 0.04
+   392.5 ROLLOUT 69.31 2.51 16.59 0.3 0.25 11 0.3 0.03
+   392.6 ROLLOUT 70.96 2.47 16.4 0.42 0.55 11 0.3 0.02
+   392.7 ROLLOUT 72.59 2.41 16.25 0.22 0.87 11 0.3 0
+  {"i":3,"along":-4,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.13,"nzMaxTo":6.26,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.02,"liftD":369.67,"minClr":-0.08,"minAtS":3.98,"strike":{"what":"ground","t":30},"crashed":true,"gPeak":9.24,"phase":"LIFTOFF","marginCross":3,"latMaxT":null,"brakeOneMain":0,"oneMainS":0,"stopLeft":null,"apLanding":null,"td":null,"hops":0,"latMax":0,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":0,"stop":null,"says":["committed-takeoff: past the point of stopping at V=21.5 with 247 m left — Vr in 102 m, continuing","rising-ground: rising ground 130 m ahead (4.5 m over the run-up) - climbing at once"]}
+  {"i":4,"along":4,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.12,"nzMaxTo":6.19,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.13,"liftD":369.67,"minClr":-0.07,"minAtS":3.7,"strike":{"what":"ground","t":29.83},"crashed":true,"gPeak":9.05,"phase":"LIFTOFF","marginCross":3,"latMaxT":null,"brakeOneMain":0,"oneMainS":0,"stopLeft":null,"apLanding":null,"td":null,"hops":0,"latMax":0,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":0,"stop":null,"says":["committed-takeoff: past the point of stopping at V=21.3 with 243 m left — Vr in 107 m, continuing","rising-ground: rising ground 120 m ahead (4.1 m over the run-up) - climbing at once"]}
