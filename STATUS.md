@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T19:25:37Z
+# WORKER-1 status, 2026-12-25T19:29:50Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -887,6 +887,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:18Z A0 REDS: REDS FULL B3 1 DONE (claude/ci-results-reds-fullb3-1 784f52805; 4ca2120cb built, never committed; 13:39-19:15Z, memory kills 0, retries none, run_gates.js unchanged): PASS 47 / FAIL 9 / NO VERDICT 0 / SKIPPED-BROWSER 0. FAIL: BUILT (before the build, expected), JOIN (STAB-TYPE block threw ENOENT builds/player/undefined), JOINPARITY (1: no tool flies a validated build raw: _hitbox_check.js), AUDIO (5: RADIO_BUDGET 1 failure; its self-tests: already red on pristine sources, WS-104 loading rule MISSED, 423 / 425 mutations caught), DMGCLUSTERS (the FIN pulled sideways x2; SEVERE for the twin 0.913), TAILWHEEL (1: I down and out: the roll-out 0 deg (< 20)), DESTTO (store:cub outside: took off 30 m up, t 300 s), ARCHETYPES (3: Caravan-alike the circuit completes null; full stop inside 700 s FINAL at 700 s; Archaeopteryx-alike rejected-takeoff), DERIVED list:58 PC-6 on Wiplines (14 of 15 DERIVED PASS).
 - 19:25Z A0 REDS: reds-arm1 RUNNING since 19:24:44Z (7e8de750a armfly.sh read; f024437eb; RUNNING pushed); arm_arm1.txt pushed after each step (build 0 pushed 19:25Z; the two cards next). ws6352-1 paused again; it follows, then fullt4-8.
 - 19:25Z A0 REDS: reds-archb3-1 had already ENDED when your stop came (19:21Z, 4 min): only 3 of 12 refs flew - 00457e2f3, b6e680b92, 59eff5d4a3 - ALL THREE show the count's same 3 ARCHETYPES reds (Caravan-alike circuit null + FINAL at 700 s; Archaeopteryx-alike rejected-takeoff), so 00457e2f3 is already red here; the other 9 wrote WORKTREE FAIL (the script's worktree add failed; its output goes to /dev/null; my unchecked guess: the 3 parallel adds racing on the git lock). NOTE.txt with PAUSED for arms pushed on its branch; not restarted.
+- 19:29Z A0 REDS: reds-arm1 CARDS (pushed 19:27Z on claude/ci-results-reds-arm1, arm_arm1.txt): on f024437eb the Caravan-alike is CURED (rc 0: the circuit completes ok, full stop inside 700 s ok); the Archaeopteryx-alike STILL FAILS (rc 1): the circuit completes - rejected-takeoff (full stop inside 900 s ok, no NaN). Now the listed Archaeopteryx + Beaver C-IYUK pilot_trace, then the gates.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
