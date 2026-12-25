@@ -730,7 +730,7 @@ const CAGE_PARTS = [
     place: { fore: 'wgStrutZ', out: 'wgStrutX',
              at: 'the foot, on the fuselage side' },
     groups: [
-      ['foot', ['wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil']],
+      ['foot', ['wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSta']],
       ['options', ['wgStrutSec', 'wgJury']],   // STRUT-OPTIONS (the fillet moved to the wing, 1 Dec: 'root fillet' above; STRUT-AXLE 24 Nov's row now the pillar's fifth stop, WS-129)
       // WS-129 (the user, 30 Nov: "another pillar anchor option, not a separate option"): the foot on the main axle is the
       // strut pillar's fifth stop now; the old row is carried for the builds saved with it (_cage_wing strutAxleOf)
