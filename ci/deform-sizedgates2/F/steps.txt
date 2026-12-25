@@ -22,3 +22,9 @@ note: this tail runs 21-25 only (26-32 went to roster-cards, claude/ci-results-d
 batch 22 exit 0 11:26:59Z
 batch 23 start 11:27:01Z
 batch 23 INTERRUPTED (killed by WORKER-9 11:41:55Z for a landing job, reds-core3 (A0: START NOW): one lane, nothing beside it); it re-runs whole after
+F tail (23-25, resumed after reds-core3) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 12:03:31Z; build from earlier in this worktree (F/build.log)
+batch 23 start 12:03:31Z
+batch 23 restart at 12:04:33Z stopped again after a few minutes (by WORKER-9) for reds-core3's DMGSKIN re-run alone; batch 23 re-runs whole after
+F tail (23-25, resumed after reds-core3) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 12:08:49Z; build from earlier in this worktree (F/build.log)
+batch 23 start 12:08:49Z
+batch 23 exit 1 12:32:31Z
