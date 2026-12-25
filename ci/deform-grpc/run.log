@@ -1,3 +1,12 @@
 HEADCHECK git rev-parse HEAD = 8fa922da05ac3ac9c662d2a866b0593af4657e80 = the job's ref 8fa922da05ac3ac9c662d2a866b0593af4657e80
 MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T10:01:17Z)
 === CMD 2026-12-25T10:01:17Z: W=$PWD; O=$W/ci/deform-grpc; mkdir -p $O; echo "RUNNING deform-grpc, SECOND TRY (the first stopped at my own HEAD check, which ran after my RUNNING commit: nothing ran) (started $(date -u +%T)): 8fa922da0 (claude/scratch-deform-grpc), bash ci_tools/deform-grpc/run.sh (read first: build, then DMGWALL metal as is + unsized, then DMGCLUSTERS as is + unsized, 2 at a time; the unsized preload only calls genSizeMapSet(null))" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W deform-grpc RUNNING; echo "LINE 1/1 start $(date -u +%T): bash ci_tools/deform-grpc/run.sh"; git merge-base --is-ancestor 8fa922da05ac3ac9c662d2a866b0593af4657e80 HEAD && [ -z "$(git diff --name-only 8fa922da05ac3ac9c662d2a866b0593af4657e80 HEAD -- . ':(exclude)ci')" ] && echo "HEAD checked (the ref + only my own ci/ commits)" || { echo WRONG HEAD; exit 9; }; K0=$(dmesg | grep -c 'Killed process'); bash ci_tools/deform-grpc/run.sh; e=$?; echo "run.sh exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; cat $O/table.txt
+pushed (RUNNING): 16325803dd
+LINE 1/1 start 10:01:20: bash ci_tools/deform-grpc/run.sh
+HEAD checked (the ref + only my own ci/ commits)
+run.sh exit 0 | memory kills 0
+wall_unsized rc 1
+wall rc 1
+clusters_unsized rc 1
+clusters rc 1
+=== CMD exit=0 2026-12-25T10:26:12Z

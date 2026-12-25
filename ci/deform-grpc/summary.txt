@@ -1,1 +1,33 @@
-RUNNING deform-grpc, SECOND TRY (the first stopped at my own HEAD check, which ran after my RUNNING commit: nothing ran) (started 10:01:17): 8fa922da0 (claude/scratch-deform-grpc), bash ci_tools/deform-grpc/run.sh (read first: build, then DMGWALL metal as is + unsized, then DMGCLUSTERS as is + unsized, 2 at a time; the unsized preload only calls genSizeMapSet(null))
+DONE deform-grpc
+wall_unsized rc 1
+wall rc 1
+clusters_unsized rc 1
+clusters rc 1
+
+deform-grpc (Deform, on A0's word): claude/scratch-deform-grpc 8fa922da0, bash ci_tools/deform-grpc/run.sh as written (built, never committed). Files: table.txt, build.txt, wall.txt, wall_unsized.txt, clusters.txt, clusters_unsized.txt.
+HEADCHECK git rev-parse HEAD = 8fa922da05ac3ac9c662d2a866b0593af4657e80 = the job's ref 8fa922da05ac3ac9c662d2a866b0593af4657e80
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T10:01:17Z)
+LINE 1/1 start 10:01:20: bash ci_tools/deform-grpc/run.sh
+HEAD checked (the ref + only my own ci/ commits)
+run.sh exit 0 | memory kills 0
+
+# wall.txt: GATE line(s) and every FAIL row:
+  GATE DMGWALL: FAIL
+      FAIL  metal trunk-2.5: past 1 cm, the median 0.133 % <= 0.1 % (p90 1.035 %)
+
+# wall_unsized.txt: GATE line(s) and every FAIL row:
+  GATE DMGWALL: FAIL
+      FAIL  metal trunk-2.5: past 1 cm, the median 0.184 % <= 0.1 % (p90 0.526 %)
+      FAIL  metal trunk-2.5: past 5 cm, the median 0.020 % (p90 0.138 %)
+
+# clusters.txt: GATE line(s) and every FAIL row:
+  GATE DMGCLUSTERS: FAIL
+      FAIL  FIN root: read 0.00 kN.m, the statics 0.00 (17 nodes)
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22,
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload 
+
+# clusters_unsized.txt: GATE line(s) and every FAIL row:
+  GATE DMGCLUSTERS: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22,
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22,
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload 
