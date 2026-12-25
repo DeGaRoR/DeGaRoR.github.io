@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy (FREE after fullb3-5 for a list)
-- updated: 2026-12-25T20:57:27Z (UTC)
+- state: busy: wallguard-p1 ~1.5 h (FREE after fullb3-5 for a list; a list or short REDS job goes between its steps if asked)
+- updated: 2026-12-25T20:58:49Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wallmirror-1, then wallguard-p1
-- last progress: 20:57Z wallride-u1 DONE-SUM (DMGWALL FAIL, 2 PASS); wallmirror-1 running
-- queue: 3g. wallmirror-1 (from * Planes · fleet fixes): ci_input/wallmirror/job.sh on claude/ci-input-wallmirror-1 94c27222f - armed right after wallride-u1 step (2)
-3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - armed right after wallmirror-1
+- running job: wallguard-p1 (from * Planes · fleet fixes)
+- last progress: 20:58Z wallmirror-1 DONE-SUM; wallguard-p1 RUNNING
+- queue: 3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - armed right after wallmirror-1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job)
@@ -105,6 +104,7 @@
 - premraster-1 (from * A0 REDS; claude/ready/premraster-1 2ecc7d380, HEAD checked, built): PREMRASTER PASS (1 row PARKED by the user 20 Dec; the (advisory) line: the sweep alone makes 7262 tiles, with the stand's reads 7266: 4 more), COMMITHYGIENE PASS - DONE. out: claude/ci-results-premraster-1 @ bf8fd2371
 - reds-torun7 (from * A0 REDS, fin-keel decision): torun7.sh @ 5e70132fd on physics-trial-4b c7f0187a2 (built), case (a) w3>tw_ski 8 nudges: to7 a_tb rc 0 - strikes 0, crashes 0, errors 0, landed 8, minClr 0.17, meetsBar 0, nzMaxTo 3.19 - C172TO7 DONE. out: claude/ci-results-reds-torun7 @ 3653ac2ea
 - wallride-u1 (from * Planes; claude/ci-input-wallride-1 d9c28f5b2): (1) unsized: 24+24 members all exit 0, U/summary.txt (sum.js) pushed; (2) gates: DMGWALL FAIL (the GPU mirror vs CPU rows, e.g. metal trunk-2.5 1.9673 mm, metal trunk-0 15.07 mm, cub trunk-2.5 2.35 mm; limit 0.1 mm), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM; torun7 ran between (1) and (2) on REDS' word. out: claude/ci-results-wallride-u1 @ e161aa34e
+- wallmirror-1 (from * Planes · fleet fixes; claude/ci-input-wallmirror-1 94c27222f, HEAD checked): job.sh exit 0, study exit 0 - member 0 mirrorMax 1.967 mm over 122656 (past 0.1 mm 477, past 1 mm 20), member 1 2.328 mm over 153320 (291 / 15), worst at tri [2,485,453] - DONE-SUM. out: claude/ci-results-wallmirror-1 @ d478162d7
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
