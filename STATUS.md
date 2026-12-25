@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:28:58Z (UTC)
+- updated: 2026-12-25T12:30:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-scarprobe-2 HERE (then deform-cgfix2-base)
-- last progress: 12:28Z brutus2-short DONE
-- queue: deform-scarprobe-2 (* Deform; fdba5af35; REDS 16:00): RUNNING HERE since 12:28Z (try 1 at 12:27Z was my runner's wrong script path, not the job)
-deform-cgfix2-base (* Deform; cea925408; A0 ~15:00): next, chained
+- running job: deform-cgfix2-base HERE
+- last progress: 12:30Z deform-scarprobe-2 DONE
+- queue: deform-cgfix2-base (* Deform; cea925408; A0 ~15:00): RUNNING HERE since 12:30Z
 w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z, deadline 16:00Z): after cgfix2-base
 hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after w26-a
 
@@ -110,6 +109,7 @@ hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS): after w26-
 - deform-memprobe (* Deform; f0ccee729; HERE 12:03Z-12:04Z beside brutus2-short): DONE (metal unsized/sized census); out claude/ci-results-deform-memprobe
 - deform-scarprobe (* Deform; 8f3fa6f50; HERE 12:17Z-12:20Z): DONE (cub rows; the stray point: 30 m/s 2.5 m out, 1 pt out, piece 3 of 4); out claude/ci-results-deform-scarprobe
 - brutus2-short (* Livery; PM 8fe98d82e, SF bf59108a3, base 00457e2f3; HERE 11:53Z-12:30Z): PM FRAMECOST FAIL(2) NEW, PM PROGRAMS NV (throws: location is not defined) NEW, SF SKINMAT FAIL NEW, SF PROGRAMS FAIL(1) known; out claude/ci-results-brutus2-short
+- deform-scarprobe-2 (* Deform; fdba5af35; HERE 12:28Z-12:30Z; try 1 at 12:27Z failed on my runner's wrong script path, its FAILED commit sits below the DONE one): DONE; the stray point -116.83,-0.58 INSIDE THE SWEEP: false, nearest torn grass over 3 m; out claude/ci-results-deform-scarprobe-2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
