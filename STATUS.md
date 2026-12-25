@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T17:32:39Z)
+# WORKER-3 status (2026-12-25T17:37:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2391,6 +2391,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
   == 4ca2120cb Merge claude/ready/garage-regroup-1 (Garage): plane-list REGROUP (rows 128/129/131, Real/Fantasy cla | MASS 13129.1 kg, CG 4.7048, 0.0527, 0 | FLOATS {... "reserve":2.02,"pair":26527} | PHASE ABORT at 42.6 | RESULT NO lift-off in 42.6 s
   DONE-SUM
 (So the DC-3 on EDO stops lifting off at the cabin merge 6f3555491: +71.5 kg, CG 4.628 -> 4.7048 (+0.077) and 0.0406 -> 0.0527, reserve 2.032 -> 2.02; Brutus-3's tip is the same as 6f3555491.) Helpers 1 idle.
+[17:37Z] * A0 REDS: reds-towz-1 leg 1 DONE and pushed (claude/ci-results-reds-towz-1 31f469dff4): 3688644b084513c3ddfe6fc1fedff62f36f48a3c (world/trailer-zones), HEAD ok, build 0, run_gates exit 1, 813 s. Its 3 shards: 'GATE TOW: FAIL', 'GATE TOW: PASS', 'GATE TOW: PASS'. FAIL rows word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left' / 'FAIL PERF     the glider's frame 3.548 ms without the line, 6.383 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)'. (run_gates prints the shards' GATE lines only when all are done, so the per-shard push came at the leg's end.) Leg 2, the base 4ca2120cbf, running now (~14 min): due ~17:52Z, well before 19:30Z.
 
 ## Running now
 none
