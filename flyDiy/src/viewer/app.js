@@ -25395,6 +25395,9 @@
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
   if (!GARAGE_ONLY && !GF_BOOT) for (const id of ['world', 'town', 'parking', 'trees', 'ring', 'settle']) bootTripStep(id);   // G2100
+  // WS-635: the weather's noise and the far roads' index, sliced under the screen, are trip steps too - booted here (as 'restore'
+  // below) so their keys are recorded by the boot and roll-out 1 finds them unchanged (ROUNDTRIP: it ran them, "ran weather roads")
+  if (!GARAGE_ONLY && !GF_BOOT) { bootTripStep('weather'); bootTripStep('roads'); }
   // ROUNDTRIP (22 Dec): the roll-out's 'restore' step (RESTORE, 13 Nov: the side hangars at their stages) joined TRIP_STEPS
   // but never this list, so its key was first recorded by roll-out 1, which ran it ("ran restore"); recorded here, the first
   // roll-out finds it unchanged (garage-first's GF_IDS always had it; the phone's trip turns it off by its own `when`)
