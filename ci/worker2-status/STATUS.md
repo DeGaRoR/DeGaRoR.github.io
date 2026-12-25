@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 05:10Z
+# WORKER-2 status, 2026-12-25 05:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1086,6 +1086,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:57 DONE planes-fltdrop-g1 (27abc26ff): P cde2cda99 STOL PASS / ENGCONFIG FAIL / FLOATKIT PASS / COMMITHYGIENE PASS; B 6eb230f69 STOL FAIL (all six validated builds 'joined here to master's spec - DIFFERS', on B only) / ENGCONFIG FAIL (the same rows both sides) / FLOATKIT PASS / COMMITHYGIENE PASS. The fix turns STOL green; step 2 skipped (STOL not red on P). Then reds-fullph-5b's last 2 lines (started 04:57)
 - 05:06 DONE reds-fullph-5b (ded81de1a): 40 PASS / 6 FAIL / 0 NO VERDICT + DERIVED 3 PASS / 1 FAIL (list:58 PC-6, as on brutus-2). FAIL DMGTYRE (6), DMGDAMP (7), PHONETAP (no GPU), DMGSETTLE (1), DESTTO (1 shard), ARCHETYPES (3). Against brutus-2 5b on the same list: DMGSETTLE turned red, DMGTYRE +1 row (metal Cessna parked CG 3.9463 mm vs <= 1), DMGDAMP +3 rows (metal Cessna roll/pitch/yaw); all else the same. Wall 02:24-05:05. No OOM kill. planes-keelscan-1 STARTED 05:06, then labw-gates-6
 - 05:10 DONE planes-keelscan-1 (b4e8f4c96, 214 s): 21 cards; 14 get a keel (tail.keel written), 7 none; in every card the same beams and nodes, members common, 0 gone / 0 added (node indices kept: a sizing map's '<a>,<b>' keys hold); 'moved' = sections changed in the 5th-6th digit (e.g. cub 295, Stearman 688, Jodel 0). labw-gates-6 STARTED 05:10, RUNNING pushed 0ce7be095
+- 05:18 check: labw-gates-6 branch (lab-workers-6) running since 05:10: UISMOKE PASS (it failed on -5), LABEND PASS, BOOT PASS so far. No OOM kill. Nothing else queued on this box
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
