@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T07:59:52Z
+2026-12-25T08:00:51Z
 RUNNING: cldskip-3 since 07:55Z (* World airfields)
-QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; QUEUED line 965346c73; starting) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
+QUEUE PLACES: 1 WORKER-4: cldskip-3 RUNNING since 07:55Z (* World airfields, A0 batch 2: fb5cea2fe; moved here from helper 26 when WORKER-4 freed; CLOUDGHOST PARTIAL pushed, probes running) / 2 helper 26: ws632-3 (* World: A dbf65058b towngeo_ab + 10 gates --verbose both sides vs B 00457e2f3; RUNNING since 08:00Z, 1d22a7175; towngeo on A first) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
