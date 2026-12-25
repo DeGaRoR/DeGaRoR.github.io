@@ -295,3 +295,44 @@
    390.8 ROLLOUT 69.84 3.19 16.53 0.34 0.75 11 0.3 0.05
    390.9 ROLLOUT 71.48 3.16 16.36 0.35 1.03 11 0.3 0.03
    391 ROLLOUT 73.11 3.09 16.2 0.21 1.01 11 0.3 0.01
+  {"i":7,"along":1,"across":0,"dhDeg":0.3,"bar":"FAILS","minLowNode":0.15,"nzMaxTo":2.02,"dir":{"takeoffDir":[-0.9641872104010032,0.26522259198479214],"dirX":-1,"dirWhy":null},"liftT":26.18,"liftD":371.25,"minClr":0.26,"minAtS":4.27,"strike":null,"crashed":false,"gPeak":2.8,"phase":"STOPPED","marginCross":-0.11,"latMaxT":390.43,"brakeOneMain":0.3,"oneMainS":0.63,"stopLeft":152,"apLanding":{"run":0,"sink":-2.31,"V":22.6,"offCentre":0.9,"pastAim":121,"k":1,"three":false,"onStrip":true,"tdIn":181,"stopLeft":152},"td":{"landB":"tw_ski","landBwid":6,"landBlen":333.7,"t":387.6,"V":23.31,"Vg":23.2,"vy":2.31,"along":14.2,"across":0.87,"hdgErrDeg":-1.52,"crabVsRwyDeg":2.09},"hops":1,"latMax":3.11,"halfWid":3,"offStrip":{"t":390.13,"along":63.95,"across":3.01,"Vg":17.04},"offStripTour":{"t":390.13,"ph":"ROLLOUT","along":63.95,"across":3.01,"Vg":17.04},"gLand":2.31,"stop":{"t":390.68,"along":73.07,"across":3.02},"says":["committed-takeoff: past the point of stopping at V=21.3 with 245 m left — Vr in 105 m, continuing","vx-climb: ground ahead above the aeroplane — climbing at Vx 34.6 m/s until clear","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 674 m (planned 673)","terrain-react: the ground ahead stands within 46 m of the plan on INBOUND - climbing to 664 m (planned 663)","slope: rolling up a 13.1 % grade - power on to the top, 60 m","slope-top: at the top of the strip"]}
+  nudge 7, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+   388 ROLLOUT 23.02 0.79 21.45 3.95 0.71 -0.75 0 {"dr":0.03,"da":-0.01,"brake":0.3,"thr":0}
+   388.5 ROLLOUT 33.57 0.7 20.65 1.9 3.42 -0.14 2 {"dr":0.06,"da":-0.01,"brake":0.3,"thr":0}
+   389 ROLLOUT 43.48 1.31 19.38 1.61 6.82 3.7 3 {"dr":0.13,"da":-0.19,"brake":0.3,"thr":0}
+   389.5 ROLLOUT 52.82 2.21 18.29 1.37 5.24 0.97 3 {"dr":0.15,"da":-0.01,"brake":0.3,"thr":0}
+   390 ROLLOUT 61.66 2.9 17.3 0.81 1.43 0.63 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
+   390.5 ROLLOUT 70.08 3.1 16.44 0.4 3.2 0.83 3 {"dr":0.05,"da":-0.01,"brake":0.3,"thr":0}
+  nudge 7, 0.1 s from the touch to the peak cross (390.43 s) + 1 s: t phase along across Vg vy roll mains(L R) brake dr
+   387.6 FLARE 14.2 0.87 23.2 2.31 -0.7 10 0 -0.1
+   387.7 ROLLOUT 16.5 0.85 22.41 4.24 -1.5 11 0.3 -0.01
+   387.8 ROLLOUT 18.7 0.83 21.77 5.01 -1.39 11 0.3 0.01
+   387.9 ROLLOUT 20.87 0.81 21.6 4.48 -1.14 00 0.3 0.02
+   388 ROLLOUT 23.02 0.79 21.45 3.95 -0.75 00 0.3 0.03
+   388.1 ROLLOUT 25.16 0.77 21.3 3.42 -0.43 00 0.3 0.04
+   388.2 ROLLOUT 27.28 0.75 21.16 2.9 -0.16 00 0.3 0.04
+   388.3 ROLLOUT 29.39 0.73 21.03 2.4 0.04 00 0.3 0.05
+   388.4 ROLLOUT 31.48 0.71 20.9 1.91 0.18 01 0.3 0.06
+   388.5 ROLLOUT 33.57 0.7 20.65 1.9 -0.14 01 0.3 0.06
+   388.6 ROLLOUT 35.6 0.77 20.13 2.8 0.55 01 0.3 0.08
+   388.7 ROLLOUT 37.59 0.9 19.87 2.66 1.27 01 0.3 0.1
+   388.8 ROLLOUT 39.57 1.03 19.76 2.11 2.21 01 0.3 0.11
+   388.9 ROLLOUT 41.54 1.16 19.6 1.75 2.94 11 0.3 0.12
+   389 ROLLOUT 43.48 1.31 19.38 1.61 3.7 11 0.3 0.13
+   389.1 ROLLOUT 45.39 1.48 19.04 1.99 3.83 11 0.3 0.14
+   389.2 ROLLOUT 47.27 1.66 18.79 2.01 3.19 11 0.3 0.15
+   389.3 ROLLOUT 49.14 1.85 18.67 1.54 2.44 11 0.3 0.15
+   389.4 ROLLOUT 50.99 2.03 18.49 1.39 1.9 11 0.3 0.15
+   389.5 ROLLOUT 52.82 2.21 18.29 1.37 0.97 11 0.3 0.15
+   389.6 ROLLOUT 54.63 2.37 18.03 1.4 -0.36 11 0.3 0.14
+   389.7 ROLLOUT 56.41 2.52 17.78 1.44 -1.04 11 0.3 0.14
+   389.8 ROLLOUT 58.17 2.66 17.62 1.23 -0.41 11 0.3 0.13
+   389.9 ROLLOUT 59.92 2.78 17.45 1.01 0.33 11 0.3 0.12
+   390 ROLLOUT 61.66 2.9 17.3 0.81 0.63 11 0.3 0.11
+   390.1 ROLLOUT 63.38 2.98 17.11 0.78 0.55 11 0.3 0.1
+   390.2 ROLLOUT 65.08 3.04 16.91 0.74 0.41 11 0.3 0.09
+   390.3 ROLLOUT 66.76 3.08 16.75 0.51 0.32 11 0.3 0.07
+   390.4 ROLLOUT 68.43 3.1 16.63 0.23 0.48 11 0.3 0.06
+   390.5 ROLLOUT 70.08 3.1 16.44 0.4 0.83 11 0.3 0.05
+   390.6 ROLLOUT 71.72 3.06 16.27 0.34 1.1 11 0.3 0.03
+TO {"label":"a_tb","head":"c7f0187a2332d50d4abb3b749067c5e837ca3852","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":6,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"poseHow":"file","route":"w3>tw_ski","n":8,"minClr":0.17,"medianClr":0.26,"meetsBar":0,"minLowNode":0.07,"nzMaxTo":3.19,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":5,"offStripTour":5,"stopped":8,"latMaxMax":3.2,"minMarginCross":-0.2,"brakeOneMainMax":0.3,"stopLeft":[152,152,152,152,152,152,152,152],"gLandMax":2.37}

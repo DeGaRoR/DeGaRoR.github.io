@@ -1,8 +1,13 @@
-RUNNING reds-torun7 (WORKER-8, from * A0 REDS, for the fin-keel decision): script claude/reds-full-jobs 5e70132fdf2b8bc52ece84ace1f0419a99740d43 c172leg/torun7.sh, run from this worker's clone: bash /workspace/wt-jobs7/c172leg/torun7.sh /workspace/wt-jobs7/c172leg /workspace/to7-out/ci/reds-torun7 (its tb tree under /tmp/c172leg7, built there, never committed); alone (wallride-u1's unsized part had finished, its gates wait)
+DONE reds-torun7 (WORKER-8, from * A0 REDS, for the fin-keel decision): script claude/reds-full-jobs 5e70132fdf2b8bc52ece84ace1f0419a99740d43 c172leg/torun7.sh, run from this worker's clone: bash /workspace/wt-jobs7/c172leg/torun7.sh /workspace/wt-jobs7/c172leg /workspace/to7-out/ci/reds-torun7 (its tb tree under /tmp/c172leg7, built there, never committed); alone (wallride-u1's unsized part had finished, its gates wait)
 
 to7_rc.txt:
   tb HEAD c7f0187a2332d50d4abb3b749067c5e837ca3852 (want c7f0187a2332d50d4abb3b749067c5e837ca3852)
   tb vs nk 906746f11d src: 
   build tb rc 0
+  to7 a_tb rc 0
+  a_tb TO {"label":"a_tb","head":"c7f0187a2332d50d4abb3b749067c5e837ca3852","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":6,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"poseHow":"file","route":"w3>tw_ski","n":8,"minClr":0.17,"medianClr":0.26,"meetsBar":0,"minLowNode":0.07,"nzMaxTo":3.19,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":5,"offStripTour":5,"stopped":8,"latMaxMax":3.2,"minMarginCross":-0.2,"brakeOneMainMax":0.3,"stopLeft":[152,152,152,152,152,152,152,152],"gLandMax":2.37}
+  C172TO7 DONE
 
-row files here: to7_a_tb.log to7_build_tb.log to7_rc.txt torun7_stdout.txt 
+row files here: to7_a_tb.log to7_build_tb.log to7_rc.txt to_a_tb.json torun7_stdout.txt 
+
+C172TO7 DONE
