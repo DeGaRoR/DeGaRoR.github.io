@@ -170,7 +170,8 @@ console.log('3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAP
   yes(pdBad === 0, 'the planner\'s plan distance is the nearest cell\'s, on ' + pdN + ' points (' + pdBad + ' differ)');
   console.log('  the cost: the raster ' + med(ms).toFixed(1) + ' ms a model at the median, ' + Math.max(...ms).toFixed(0) + ' at most; ' + med(kb).toFixed(0) + ' KB at the median, ' + Math.max(...kb).toFixed(0) + ' at most');
   // the page: hitAdd, the one door every placed thing goes through, gives a vehicle that cell by its model's name - the function itself, lifted
-  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'), m = /const vehCell = (.*);\n  function hitAdd\(grp, tag, cell, then\) \{\n.*\n    cell = vehCell\(grp, cell \|\| 0\.5\);\n/.exec(RP);
+  // (re-pinned 25 Dec, WS-632: hitAdd took a fifth argument, pre - shapeOf's answer made in slices; the lift and its four cases unchanged)
+  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'), m = /const vehCell = (.*);\n  function hitAdd\(grp, tag, cell, then(?:, pre)?\) \{\n.*\n    cell = vehCell\(grp, cell \|\| 0\.5\);\n/.exec(RP);
   const vc = m ? new Function('OBSTACLES', 'return ' + m[1])(OB) : () => NaN, c = OB.VEHICLE_CELL;
   yes(!!m && vc({ name: 'prop:auto_van_connect', userData: {} }, 0.5) === c && vc({ name: 'traffic:r1:0', userData: { hitShare: 'auto_bus_city' } }, 0.5) === c && vc({ name: 'prop:boat_grady', userData: {} }, 0.5) === 0.5 && vc({ name: '', userData: {} }, 1.0) === 1.0,
     'the page gives a placed car and a traffic car ' + c + ' m, a boat and a house their own cell');
@@ -352,6 +353,23 @@ console.log('6. WS-193: a seaplane at a float pier');
     yes(q.over < 0, mode + ': no hull node climbs onto the deck (the highest of ' + q.nLow + ' low nodes over the float\'s footprint ' + (isFinite(q.over) ? q.over.toFixed(2) + ' m about its top' : 'never over it') + ', < 0)');
     yes(q.tipOver < 0.25, mode + ': the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint ' + (isFinite(q.tipOver) ? q.tipOver.toFixed(2) + ' m' : 'never over it') + ', < 0.25; master 0.79 beam on)');
     yes(q.rise < 0.15, mode + ': it bumps, it does not ride up (the CG rises ' + q.rise.toFixed(2) + ' m at the most, < 0.15; back off the float ' + q.back.toFixed(2) + ' m/s, reported)');
+  }
+}
+
+// ---- WS-632 (A0 25 Dec): THE RASTER IN SLICES IS THE RASTER WHOLE. render_premises registers a big soup in flight a few
+// triangles a frame (OBSTACLES.rasterBegin / rasterTris / rasterEnd); every cell's low and high is a min / max, so any cut
+// gives the same bytes: a random soup at 0.5 m and at 7 cm, and over a base (the house worker's union), cut 1, 7 and 64 at a time
+{
+  console.log('WS-632: the sliced raster = the whole raster');
+  let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  const pos = [], idx = [];
+  for (let t = 0; t < 400; t++) { const cx = rnd() * 30 - 15, cz = rnd() * 30 - 15, cy = rnd() * 8; for (let v = 0; v < 3; v++) pos.push(cx + rnd() * 4 - 2, cy + rnd() * 3, cz + rnd() * 4 - 2); idx.push(t * 3, t * 3 + 1, t * 3 + 2); }
+  const same = (A, B) => !!A && !!B && ['cell', 'nx', 'nz', 'ox', 'oz', 'top', 'xr', 'cells'].every(k => A[k] === B[k]) && ['lo', 'hi', 'd'].every(k => A[k].length === B[k].length && A[k].every((v, i) => Object.is(v, B[k][i])));
+  const sliced = (cut, cell, opts) => { const R = OB.rasterBegin(pos, idx, cell, opts); if (!R) return null; let n = 0; while (!OB.rasterTris(R, R.t + cut)) n++; return OB.rasterEnd(R); };
+  const base = OB.box(3, 5, 6, 0.5);
+  for (const [cell, opts, what] of [[0.5, undefined, '0.5 m'], [0.07, undefined, '7 cm'], [0.5, { base }, '0.5 m over a base']]) {
+    const W = OB.rasterise(pos, idx, cell, opts);
+    yes(typeof OB.rasterBegin === 'function' && [1, 7, 64].every(cut => same(sliced(cut, cell, opts), W)), 'a 400-triangle soup at ' + what + ': cut 1, 7 and 64 at a time, the whole raster\'s bytes (' + (W ? W.cells : 0) + ' columns)');
   }
 }
 

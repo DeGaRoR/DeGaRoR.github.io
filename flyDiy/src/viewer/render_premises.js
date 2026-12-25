@@ -81,6 +81,23 @@ function farWant(eye, need, shown) {
   return true;
 }
 // ---- PATCH FAR (G3088) END --------------------------------------------------------------------------------------------
+// ---- HIT BANK (WS-632) BEGIN (GATE HITBOX lifts it by these two lines) -------------------------------------------------
+// The next pending obstacle to register in flight (make's hitBankStep). c: the pending obstacles as { i, d }, NEAREST FIRST (d:
+// metres from the aircraft); ready(i): its meshes are in (hitReady). One within `near` registers whatever the bank - a
+// building is solid before the aircraft can reach it - and the nearest goes first; one farther only on a positive bank.
+// -> { i, must } or null (nothing registers this frame)
+function hitPickNext(c, ready, near, bank) {
+  for (let q = 0; q < c.length; q++) {
+    const must = c[q].d <= near;
+    if (!must && !(bank > 0)) return null;
+    if (ready(c[q].i)) return { i: c[q].i, must };
+  }
+  return null;
+}
+// the forced radius (A0 25 Dec: reach is a matter of time, not distance): `secs` of travel at the aircraft's ground speed v
+// (m/s), never under `floor` - standing or taxiing ~120 m, at 60 m/s 600 m
+function hitNearR(v, floor, secs) { return Math.max(floor, (v > 0 ? v : 0) * secs); }
+// ---- HIT BANK (WS-632) END ---------------------------------------------------------------------------------------------
 // PERF-WORLDBUILD (22 Nov 2026): THE MATERIAL MAP'S RASTER, SELF-CONTAINED - paintMaterials' loop (the record's material
 // polygons' weights, O.materialWeight, into the N x N RGBA bytes D over the world box mb / MW / MH; slots[q]: material q's
 // channel, -1 none). The page runs it; with ?patchw=1 the house worker runs THIS SOURCE TEXT on its own composition
@@ -714,6 +731,21 @@ function make(THREE, scene, world, rec0, opts) {
   const GEO = { defer: (o.game && typeof o.defer === 'function') ? o.defer : null, split: false, pending: false, epoch: 0 };
   GEO.split = GEO.pending = !!GEO.defer;
   const isTown = e => !!(GEO.defer && e && typeof e.id === 'string' && GEO.defer(e.id));
+  // WS-632 (3) (A0 25 Dec, Perf Lead's 1060 tail profile tt1060b: the bad seconds near the town are geoLaterSteps' ROADS -
+  // buildRoadsSteps 420-560 ms a second, a road a step of 30-50 ms: roadGeometry reading the cooked raster tiles decoded on
+  // demand, sideOver, liftOf > pavedAt, stripKeep - after 19 s of its PATCH at 150-230 ms a second: terrainHBuild, patchDrop).
+  // THE TOWN'S LATER GEOMETRY FROM THE HOUSE WORKER, AS THE BOOT'S IS. The boot's roads, aprons and patch fields are the
+  // worker's (paveAsk, patchFieldsAsk); the town's, built in flight, never were: `part ? null : ...` on both, and both asks
+  // stood down without the loading host (FLYDIY_WORLD_ASYNC) whose waits they used (FLYDIY_WORLD_WAIT). Now, while
+  // render_world's geoStep drives the town in slices (GEO.wait: geoWait(true); never townGeoFinish's all-at-once, a loop
+  // that cannot wait), geoLaterSteps asks the worker for the town's roads and paved polygons (paveAskTown) and its blocks'
+  // patch fields (patchFieldsAsk, flight); a step whose answer is out yields with GEO.waiting set, and geoStep ends its
+  // slice there - the answer comes between frames. The same builders on the worker's copy of the composition (the same
+  // record, the same scales; paveTake refuses an answer whose options differ): the same bytes. An answer that never comes
+  // (no worker, a recompose, GEO.wait dropped): built here, as before. ?towngeow=0: as before. premises.townGeoW() counts
+  const TGW = { on: !(typeof location !== 'undefined' && /[?&]towngeow=0(?:&|$)/.test(location.search || '')), roads: 0, polys: 0, patch: 0, waits: 0, stale: 0, why: null,
+    lagMs: +((typeof location !== 'undefined' && /[?&]towngeolag=([0-9.]+)/.exec(location.search || '')) || [])[1] || 2000, lagged: 0 };   // (A0's condition 1: a piece the worker keeps past lagMs is built here)
+  GEO.wait = false; GEO.waiting = false;
   const geoLater = e => GEO.split && isTown(e);
   const patchKindAt = (x0, z0) => (o.patchPick && o.patchPick(x0, z0, x0 + PCH, z0 + PCH)) ? 1 : 0;   // a chunk's ground: 1 the far terrain's (G527)
   const patchBlockOf = k => { const [ci, cj] = k.split(',').map(Number); return patchKindAt(ci * PCH, cj * PCH) + '|' + Math.floor(ci / PL.block) + ',' + Math.floor(cj / PL.block); };
@@ -921,9 +953,9 @@ function make(THREE, scene, world, rec0, opts) {
   const wbSwitch = (name, underHost) => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false; const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(underHost && typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
   const PATCHW = { on: wbSwitch('patchw', true), seq: 0, asked: 0, used: 0, here: 0, batches: 0, workerMs: 0, waitMs: 0, why: null };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_PATCHW = PATCHW;
-  function patchFieldsAsk(list, RES, n, sink) {
+  function patchFieldsAsk(list, RES, n, sink, flight) {   // (flight, WS-632 (3): the town's blocks under geoStep, which waits itself)
     if (!PATCHW.on) { PATCHW.why = 'off'; return null; }
-    if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
+    if (!flight && !(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
     if (!hwOn() || !world.wearScales || !list.length) { PATCHW.why = 'no worker'; return null; }
     const seq = ++PATCHW.seq, per = (n + 1) * (n + 1), BATCH = 32, got = new Map(), wearKey = JSON.stringify(world.wearScales());
     let dead = false, cur = null;
@@ -1118,13 +1150,14 @@ function make(THREE, scene, world, rec0, opts) {
     const SK = sinkOf && PL.tolPx > 1 ? new Float32Array(list.length * per) : null;
     let Y = new Float32Array(list.length * per), Y0 = sinkOf ? new Float32Array(list.length * per) : Y, Y1 = sinkOf ? new Float32Array(list.length * per) : Y, UV = new Float32Array(list.length * per * 2), KIND = new Uint8Array(list.length);
     // (PERF-WORLDBUILD ?patchw=1) the core's answers for the whole list asked of the house worker; a chunk's are read below
-    const PWF = part ? null : patchFieldsAsk(list, RES, n, !!sinkOf);
+    const PWF = part ? (GEO.wait && TGW.on ? patchFieldsAsk(list, RES, n, !!sinkOf, true) : null) : patchFieldsAsk(list, RES, n, !!sinkOf);
+    if (part && PWF) TGW.patch += list.length;   // (WS-632 (3): the town's blocks' fields asked of the worker)
     for (let c = 0; c < list.length; c++) {
       const [ci, cj] = list[c].split(',').map(Number), cx0 = ci * PCH, cz0 = cj * PCH;
       const kc = KIND[c] = kindOf(cx0, cz0), uvOf = (kc && o.patchUV2) || o.patchUV;
       let FW = null;
-      if (PWF) { const tW = performance.now(); while (!(FW = PWF.take(c)) && PWF.alive()) { window.FLYDIY_WORLD_WAIT = PWF.wait(); yield 'patch ground: its fields'; } PATCHW.waitMs += performance.now() - tW;
-        if (FW) PATCHW.used++; else PATCHW.here++; }
+      if (PWF) { const tW = performance.now(); while (!(FW = PWF.take(c)) && PWF.alive() && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = PWF.wait(); yield 'patch ground: its fields'; } PATCHW.waitMs += performance.now() - tW;
+        if (FW) PATCHW.used++; else { PATCHW.here++; if (part) TGW.lagged++; } }
       try { for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
         const v = c * per + j * (n + 1) + i, x = cx0 + i * RES, z = cz0 + j * RES;
         if (FW) PATCHF = FW.set(j * (n + 1) + i);
@@ -1474,6 +1507,26 @@ function make(THREE, scene, world, rec0, opts) {
     refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
   const paveLift = () => !!(o.game && O.pavedAt && PAV.liftOver);
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
+  const paveIn = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+  // WS-632 (3): the town's roads and paved polygons asked of the worker as paveAsk asks the boot's (the full border: the town's
+  // roads are never SIDEL's late ones), into the same ROADW.jobs; buildRoadsSteps(part) / buildPolysSteps(part) take them
+  function paveAskTown() {
+    TGW.why = null;
+    if (!TGW.on) { TGW.why = 'off'; return; }
+    if (!PAV || !PAV.pavUnpack || !hwOn() || !world.wearScales || (o.editing && o.editing())) { TGW.why = 'no worker'; return; }
+    const jobs = [], lift = paveLift(), add = (kind, id, spec, extra) => { const seq = ++ROADW.seq;
+      ROADW.jobs.set(kind + ':' + id, { seq, key: paveKey(spec), r: null, done: false, miss: null, ep: GEO.epoch });   // (ep: A0's condition 2 - a rebuild's epoch drops it)
+      jobs.push({ seq, kind, id, lift, o: Object.assign({}, extra, spec) }); };
+    for (const rd of O.roads) { if (rd.ribbon === false || !isTown(rd)) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
+      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS, false);
+      add('road', rd.id, spec, { fadeW: Math.min(PAV.recipe.fadeW, spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }); }
+    for (const pp of O.pavePolys || []) { if (!isTown(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
+      add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
+    if (!jobs.length) { TGW.why = 'nothing to ask'; return; }
+    HWK.onPave = paveIn;
+    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc: keepSrcOf(), jobs })) { for (const J of jobs) ROADW.jobs.delete(J.kind + ':' + J.id); TGW.why = 'post failed'; return; }
+    TGW.roads += jobs.filter(J => J.kind === 'road').length; TGW.polys += jobs.filter(J => J.kind === 'poly').length; TGW.why = 'asked';
+  }
   function paveAsk() {
     if (ROADW.epoch === GEO.epoch) return;
     ROADW.epoch = GEO.epoch; ROADW.jobs.clear(); ROADW.late = false;
@@ -1492,7 +1545,7 @@ function make(THREE, scene, world, rec0, opts) {
     for (const pp of O.pavePolys || []) { if (geoLater(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
       add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
     if (!jobs.length) { ROADW.why = 'nothing to ask'; ROADW.late = false; return; }
-    HWK.onPave = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+    HWK.onPave = paveIn;
     const keepSrc = keepSrcOf();
     if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; ROADW.late = false; return; }
     ROADW.asked = jobs.length; ROADW.used = 0; ROADW.here = 0; ROADW.missed = 0; ROADW.why = 'asked';
@@ -1745,8 +1798,9 @@ function make(THREE, scene, world, rec0, opts) {
         const pr = PG.polyRoad(rd.pts, rd.w);
         // (PERF-WORLDBUILD ?roadw=1: the ribbon's geometry the house worker's when it was asked - roadSpec holds the options)
         const jk = 'road:' + rd.id, late = !!(ROADW.late && !part && ROADW.jobs.has(jk)), RSP = roadSpec(rd, RS, late);   // (WS-369: late - the border laid once the player flies)
-        if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; }
-        let geo = part ? null : paveTake(jk, RSP);
+        if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): an answer asked before an edit or a move is never taken)
+        if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
+        let geo = paveTake(jk, RSP);   // (WS-632 (3): a town road's too - asked by paveAskTown, else no job: built here)
         if (geo && late) SIDEL.ids.add(rd.id);
         if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, late ? roadSpec(rd, RS, false) : RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
           liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, rd.id) : null })); }   // G2115: no lift over another pavement
@@ -1835,8 +1889,9 @@ function make(THREE, scene, world, rec0, opts) {
       const poly = pp.poly.map(q => O.frame.toWorld(q[0], q[1]));
       // (PERF-WORLDBUILD ?roadw=1: the house worker's geometry when it was asked - polySpec holds the options)
       const PSP = polySpec(pp, RS), jk = 'poly:' + pp.id;
-      if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'paved: its geometry'; } ROADW.waitMs += performance.now() - tW; }
-      let geo = part ? null : paveTake(jk, PSP);
+      if (part) { const J = ROADW.jobs.get(jk); if (J && J.ep !== GEO.epoch) { ROADW.jobs.delete(jk); TGW.stale++; } }   // (WS-632 (3): the same for a polygon)
+      if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk) && (!part || (GEO.wait && performance.now() - tW < TGW.lagMs))) { if (part) { GEO.waiting = true; TGW.waits++; } else window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'paved: its geometry'; } ROADW.waitMs += performance.now() - tW; if (part && paveWaiting(jk)) TGW.lagged++; }
+      let geo = paveTake(jk, PSP);   // (WS-632 (3): a town polygon's too)
       if (!geo) { ROADW.here++; geo = PAV.polyGeometry(THREE, Object.assign({}, PSP, { poly, heightAt,
         liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, pp.id) : null })); }   // G2115: no lift over another pavement
       // an apron may be a PARKING AREA: its stands' lead-in lines and nose stops, in its own frame
@@ -2626,7 +2681,7 @@ function make(THREE, scene, world, rec0, opts) {
   // kept bags (walls, roof: what the second cut leaves) merged in world space with a vertex colour = the bag's
   // material colour x its map's mean (linear), one shared plain material; their plain bags hide. Glass and lit bags
   // stay the house's own. Built per cell once the cell is live (G592: it waited for the whole queue), rebuilt when its houses change.
-  const HLOD = { on: true, bake: true, tarr: true, cell: 256, near: 150, far2: 1200, dirt: 0.35, gain: 0.2, gainItem: 1, sig: '', cells: [], cellMap: new Map(), todo: [], warm: [], group: null,
+  const HLOD = { on: true, bake: true, tarr: true, cell: 256, near: 150, far2: 1200, dirt: 0.35, gain: 0.2, gainItem: 1, sig: '', cells: [], cellMap: new Map(), todo: [], warm: [], warmSlice: !(typeof location !== 'undefined' && /[?&]hlodwarmslice=0(?:&|$)/.test(location.search || '')), warmCut: 0, group: null,
                  lod1: true, outLod: 1, streamLod1: true, fadeW: 40, proj: true, swapPx: 48, detailPx: 9, hMax: 1440 };
   // LOD 1 PAST HLOD.near (G800, C0 of QUEUE-C; ARCH-2026-09-27 §1.2 / §5 interim 1 / §9 rows 2-3). The far town merged
   // each house's lod-0 kept bags (its three largest: 10x the generator's own far mesh). Now every house is ALSO built at
@@ -3141,10 +3196,21 @@ function make(THREE, scene, world, rec0, opts) {
   function hlodWarm() {
     const R = o.renderer && o.renderer(), cam = o.camera && o.camera();
     if (!HLOD.warm.length || !R || !cam || typeof R.compileAsync !== 'function') { HLOD.warm.length = 0; return; }
+    HLOD.warm = HLOD.warm.filter(ng => ng.parent);   // (WS-635 (b): a group held over a call may have been dropped with its cell)
     const T = o.target ? o.target() : undefined, bind = T !== undefined && typeof R.setRenderTarget === 'function', prev = bind ? R.getRenderTarget() : null;
     try {
       if (bind) R.setRenderTarget(T);
-      for (const ng of HLOD.warm.splice(0)) { try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+      // WS-635 (b) (A0 25 Dec, Perf Lead's HP loading profile: detailTick > hlodTick > hlodWarm, compileAsync's source and
+      // compile work done in the call, 0.45 s): UNDER THE LOADING SLICE (FLYDIY_SLICE) A GROUP'S LINK STARTS ONLY WHILE THE
+      // SLICE HAS TIME LEFT, like app.js's other heavy builders - a cell's merge that spent the slice no longer has its
+      // programs compiled in the same call; what is left waits in HLOD.warm for hlodTick's next call (and owed().hlod counts
+      // it). The same groups, the same programs. Flight has no slice: every group at once, as before. ?hlodwarmslice=0: as before
+      const SLw = HLOD.warmSlice && typeof window !== 'undefined' && window.FLYDIY_SLICE ? window.FLYDIY_SLICE : null;
+      while (HLOD.warm.length) {
+        if (SLw && performance.now() >= SLw.until) { HLOD.warmCut++; break; }
+        const ng = HLOD.warm.shift();
+        try { const p = R.compileAsync(ng, cam, scene); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+      }
     } finally { if (bind) R.setRenderTarget(prev); }
   }
   function hlodStats() {
@@ -3183,6 +3249,7 @@ function make(THREE, scene, world, rec0, opts) {
       for (const [k, cl] of HLOD.cellMap) if (!byCell.has(k)) { hlodCellDrop(cl); HLOD.cellMap.delete(k); }
       HLOD.cells = [...HLOD.cellMap.values()]; hlodRingSync(e, hw);
     }
+    if (HLOD.warm.length && !sliceSpent()) hlodWarm();   // WS-635 (b): the links a spent slice left over, first
     for (let i = 0; i < HLOD.todo.length && !sliceSpent(); i++) {   // (G1075: a cell's merge is a slice's worth)
       const [k, list] = HLOD.todo[i];
       let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
@@ -3848,7 +3915,7 @@ function make(THREE, scene, world, rec0, opts) {
   function tickPost(dt) {
     if (SIDEL.ids.size) sideTick();   // (WS-369: the roads' border laid once the player flies)
     let t = tmNow(), t1;
-    hitPendingStep();
+    HITBANK.tickAt = performance.now(); hitPendingStep(true);   // (WS-632: in flight on the stream's bank, the nearest first)
     t1 = tmNow(); TM.ms[TMI.hit] += t1 - t; t = t1;
     if (TRAMS.size) for (const [, tr] of TRAMS) { tr.run.tick(dt).apply(); if (CABIN_FAR > 0 && tr.cabs) cabinCut(tr.cabs); }
     t1 = tmNow(); TM.ms[TMI.trams] += t1 - t; t = t1;
@@ -4207,7 +4274,7 @@ function make(THREE, scene, world, rec0, opts) {
   const OBST_IDS = new Set();
   const STATS_HIT = { base: 0, walk: 0 };   // G844: registrations over a worker's shape0 / whole walks
   // (G844: a group the house worker rasterised - userData.shape0, its own bags - walks only what the page added: its props)
-  function shapeOf(grp, cell) {
+  function shapeOf(grp, cell, prep) {   // (prep, WS-632: the soup and the frame, not rasterised - hitBankStep slices the raster)
     const base = grp.userData.shape0 && grp.userData.shape0.cell === cell ? grp.userData.shape0 : null, skip = base ? grp.userData.bagMeshes : null;
     grp.updateMatrixWorld(true);
     const e = grp.matrixWorld.elements, yaw = Math.atan2(e[8], e[0]), px = e[12], py = e[13], pz = e[14];
@@ -4249,6 +4316,7 @@ function make(THREE, scene, world, rec0, opts) {
     }
     walk(grp);
     if (!idx.length && !base) return null;
+    if (prep) return { pos, idx, base, cell, px, py, pz, yaw };
     const shape = OBSTACLES.rasterise(pos, idx, cell, base ? { base } : undefined);
     if (base) STATS_HIT.base++; else STATS_HIT.walk++;
     return shape ? { x: px, z: pz, yaw, y0: py, shape } : null;
@@ -4305,8 +4373,8 @@ function make(THREE, scene, world, rec0, opts) {
   // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
   // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
   const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
-  function hitAdd(grp, tag, cell, then) {
-    const R = OBS(); if (!R || !grp) return 0;
+  function hitAdd(grp, tag, cell, then, pre) {
+    const R = OBS(); if (!R || !grp) return 0;   // (pre, WS-632: shapeOf's answer made in slices - an object, or null for none)
     cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
@@ -4318,11 +4386,87 @@ function make(THREE, scene, world, rec0, opts) {
     const sk = grp.userData && grp.userData.hitShare ? tag + '|' + grp.userData.hitShare + '|' + (cell || 0.5) : null;
     let shared = null;
     if (sk && HIT_SHARE.has(sk)) { grp.updateMatrixWorld(true); const e = grp.matrixWorld.elements; shared = { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape: HIT_SHARE.get(sk) }; }
-    try { const s = shared || air || shapeOf(grp, cell || 0.5); if (!s) return 0; if (sk && !shared) HIT_SHARE.set(sk, s.shape); s.tag = tag; const id = R.add(s); (grp.userData.obst = grp.userData.obst || []).push(id); OBST_IDS.add(id); if (then) then(id); return id; }
+    try { const s = shared || air || (pre !== undefined ? pre : shapeOf(grp, cell || 0.5)); if (!s) return 0; if (sk && !shared) HIT_SHARE.set(sk, s.shape); s.tag = tag; const id = R.add(s); (grp.userData.obst = grp.userData.obst || []).push(id); OBST_IDS.add(id); if (then) then(id); return id; }
     catch (e) { console.warn('obstacle', tag, e && e.message); return 0; }
   }
-  function hitPendingStep() {
-    if (!PENDING_HIT.length || sliceSpent()) return;   // (G1075: the settle's slice spent - the next call)
+  // WS-632 (A0 25 Dec; Perf Lead's home start: the town queue's last ~4 s ran +15 to +70 ms a frame over its 3 ms bank):
+  // IN FLIGHT, THE REGISTRATIONS ARE ON THE STREAM'S BANK. The premises' tick registered one ready obstacle EVERY frame,
+  // outside the bank - a house's raster is tens of ms, a parked aeroplane's ~0.8 s - and the late items' props land
+  // together as the queue ends: a registration a frame, back to back. Now, in flight (the tick's call, the game, no editor,
+  // no loading slice, the stream told where the aircraft is), the ready one NEAREST the aircraft goes first; within
+  // HITBANK.near m (10 s of travel at its ground speed, never under 120 m: hitNearR) it registers whatever the bank (a building is solid before the aircraft can reach it: GATE HITBOX), farther
+  // only while the stream's bank (STREAM.bank: one bank a frame for the builds and their after-work) is positive, and its
+  // cost is taken off it - the debt at most HITBANK.debt ms, so one aeroplane's raster does not hold the town for seconds.
+  // The bank is credited once a frame: by the stream when it runs (S.cf), else here. The loading (its prewarm, its settle
+  // slices), the editor, the benches and the shed (no stream yet: GATE HOUSEWORKER's ticks) keep the old walk.
+  //   ?hitbank=0   the old walk in flight too (the A/B)        ?hitnear=<m>   the near radius's floor (default 120 m)
+  const HITBANK = { on: !(typeof location !== 'undefined' && /[?&]hitbank=0(?:&|$)/.test(location.search || '')),
+    floor: (m => (m ? +m[1] : 120))(typeof location !== 'undefined' && /[?&]hitnear=([0-9.]+)/.exec(location.search || '')), secs: 10, near: 120,
+    debt: 48, must: 0, banked: 0, ms: 0, worst: 0,
+    slice: !(typeof location !== 'undefined' && /[?&]hitslice=0(?:&|$)/.test(location.search || '')), sliceMs: 4, tris: 64, job: null, sliced: 0, tickAt: -1e9 };
+  const hitFlight = () => HITBANK.on && o.game && !(o.editing && o.editing()) && !(typeof window !== 'undefined' && window.FLYDIY_SLICE) && isFinite(STREAM.ax);
+  // (the stream leaves the registration to the tick only while the tick runs: render_world ticks the premises when they have
+  //  life, traffic, trams, animals or a town - without, the stream's after-work registers as before)
+  const hitByTick = () => hitFlight() && performance.now() - HITBANK.tickAt < 500;
+  const hitDist = grp => { const e = grp.matrixWorld.elements; return Math.hypot(e[12] - STREAM.ax, e[14] - STREAM.az); };
+  // THE BIG RASTERS IN SLICES (A0: "the 0.8 s one can't be one frame anywhere, bank or not"): a walked soup (shapeOf's path -
+  // not a shared car's, an aeroplane's or an item's own pieces, which hitAdd takes whole) is prepared once (shapeOf's walk) and
+  // rasterised HITBANK.tris triangles at a time (OBSTACLES.rasterTris) until a frame's slice is spent - HITBANK.sliceMs when it
+  // is near, else what the bank holds - then handed to hitAdd as made: the shape shapeOf would have made, bit for bit.
+  function hitSliceable(q) {
+    const g = q.grp, ud = g.userData || {};
+    if (q.tag === 'aircraft' || (q.tag === 'item' && ud.hitPieces)) return false;
+    const cell = vehCell(g, q.cell || 0.5), sk = ud.hitShare ? q.tag + '|' + ud.hitShare + '|' + cell : null;
+    return !(sk && HIT_SHARE.has(sk));
+  }
+  function hitJobRun(J, budget) {
+    const t0 = performance.now(), R = J.R;
+    let done = !R;
+    while (!done) { done = OBSTACLES.rasterTris(R, R.t + HITBANK.tris); if (performance.now() - t0 >= budget) break; }
+    J.frames++;
+    if (!done) return false;
+    const P = J.P, shape = R ? OBSTACLES.rasterEnd(R) : null;
+    if (P.base) STATS_HIT.base++; else STATS_HIT.walk++;
+    hitAdd(J.q.grp, J.q.tag, J.q.cell, J.q.then, shape ? { x: P.px, z: P.pz, yaw: P.yaw, y0: P.py, shape } : null);
+    if (J.frames > 1) HITBANK.sliced++;
+    return true;
+  }
+  function hitBankStep() {
+    const S = STREAM;
+    if (S.cf !== freezeTick) { S.cf = freezeTick; S.bank = Math.min(S.cap, S.bank + S.budget); }
+    HITBANK.near = hitNearR(S.av, HITBANK.floor, HITBANK.secs);
+    const t = performance.now();
+    let J = HITBANK.job, must = false;
+    if (J && !J.q.grp.parent) J = HITBANK.job = null;   // (torn down mid-raster)
+    if (J) {
+      must = hitDist(J.q.grp) <= HITBANK.near;
+      if (!must && !(S.bank > 0)) return;
+    } else {
+      for (let i = PENDING_HIT.length - 1; i >= 0; i--) if (!PENDING_HIT[i].grp.parent) PENDING_HIT.splice(i, 1);   // torn down before it landed
+      if (!PENDING_HIT.length) return;
+      const c = [];
+      for (let i = 0; i < PENDING_HIT.length; i++) c.push({ i, d: hitDist(PENDING_HIT[i].grp) });
+      c.sort((a, b) => a.d - b.d || b.i - a.i);   // (a tie: the later first, as the old walk from the end)
+      const pick = hitPickNext(c, i => hitReady(PENDING_HIT[i].grp), HITBANK.near, S.bank);
+      if (!pick) return;
+      const q = PENDING_HIT[pick.i]; PENDING_HIT.splice(pick.i, 1); must = pick.must;
+      if (!HITBANK.slice || !hitSliceable(q)) hitAdd(q.grp, q.tag, q.cell, q.then);
+      else {
+        const P = shapeOf(q.grp, vehCell(q.grp, q.cell || 0.5), true);
+        J = HITBANK.job = { q, P, R: P ? OBSTACLES.rasterBegin(P.pos, P.idx, P.cell, P.base ? { base: P.base } : undefined) : null, frames: 0 };
+        if (!P) { HITBANK.job = null; hitAdd(q.grp, q.tag, q.cell, q.then, null); J = null; }
+      }
+      if (must) HITBANK.must++; else HITBANK.banked++;
+    }
+    if (J) { const used = performance.now() - t, budget = Math.max(0.5, (must ? HITBANK.sliceMs : Math.min(HITBANK.sliceMs, S.bank)) - used); if (hitJobRun(J, budget)) HITBANK.job = null; }
+    const ms = performance.now() - t;
+    S.bank = Math.min(S.bank, Math.max(S.bank - ms, -HITBANK.debt));
+    HITBANK.ms += ms; if (ms > HITBANK.worst) HITBANK.worst = ms;
+  }
+  function hitPendingStep(fromTick) {
+    if ((!PENDING_HIT.length && !HITBANK.job) || sliceSpent()) return;   // (G1075: the settle's slice spent - the next call)
+    if (fromTick && hitFlight()) return hitBankStep();
+    if (HITBANK.job) { PENDING_HIT.push(HITBANK.job.q); HITBANK.job = null; }   // (out of flight mid-raster: the old walk takes it whole)
     for (let i = PENDING_HIT.length - 1; i >= 0; i--) {
       const q = PENDING_HIT[i];
       if (!q.grp.parent) { PENDING_HIT.splice(i, 1); continue; }     // torn down before it landed
@@ -4954,7 +5098,14 @@ function make(THREE, scene, world, rec0, opts) {
     }
   }
   const STREAM = { reach: 6000, budget: 3, cap: 12, resort: 60, bank: 0, cx: NaN, cz: NaN, near: 0, ms: 0, built: 0, slow: [] };   // slow: the last builds over 60 ms [id, ms]
+  // (WS-632) where the aircraft is, and its ground speed (m/s, smoothed over ~half a second), for hitBankStep
+  function streamAt(cx, cz) {
+    const S = STREAM, t = performance.now();
+    if (S.at !== undefined && isFinite(S.ax)) { const dt = (t - S.at) / 1000; if (dt > 0 && dt < 1) { const v = Math.min(150, Math.hypot(cx - S.ax, cz - S.az) / dt);   /* (a jump - a respawn, a skip - is not a speed) */ S.av = S.av === undefined ? v : S.av + (v - S.av) * Math.min(1, dt * 2); } }
+    S.ax = cx; S.az = cz; S.at = t;
+  }
   function stream(cx, cz) {
+    streamAt(cx, cz);   // (WS-632: the aircraft and its ground speed, for the registrations' order and radius)
     if (ktWait()) return 0;   // (C3c: nothing of the town before the kit is known - the town step waited for it)
     ktBuild();
     if (hwOn()) return streamW(cx, cz);
@@ -4965,7 +5116,7 @@ function make(THREE, scene, world, rec0, opts) {
       sortFrom(cx, cz); S.cx = cx; S.cz = cz;
       let k = 0; while (k < queue.length && queue[k]._d <= S.reach) k++; S.near = k;
     }
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget); S.cf = freezeTick + 1;   // (WS-632: credited this frame - the tick that follows adds nothing)
     if (!(queue[0]._d <= S.reach) || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;
@@ -4974,7 +5125,7 @@ function make(THREE, scene, world, rec0, opts) {
       const h = HOUSES.get(p.id); if (h && !h.failed) { riseAdd(h.grp); for (const g of h.extra || []) riseAdd(g); }   // G673
       S.bank -= performance.now() - t;
     }
-    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n); } finally { STREAMING = false; } S.bank -= performance.now() - t1;
+    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n, hitByTick()); } finally { STREAMING = false; } S.bank -= performance.now() - t1;   // (WS-632: in flight the tick registers, on this bank)
     const t2 = performance.now(); S.ms += t2 - t0; S.built += n;
     if (t2 - t0 > (S.worst ? S.worst[0] : 0)) S.worst = [Math.round(t2 - t0), n, Math.round(t2 - t1), queue.length ? Math.round(queue[0]._d) : -1];   // the dearest frame of the stream: [ms, items, post-work ms, next item metres]
     return n;
@@ -5221,12 +5372,13 @@ function make(THREE, scene, world, rec0, opts) {
   // is placed on the stream's own bank (an upload's worth, not a generation's) and rises (G673)
   function streamW(cx, cz) {
     const S = STREAM;
+    streamAt(cx, cz);   // (WS-632)
     if (!queue.length && !HWQ.order.length) { S.near = 0; return 0; }
     if (queue.length && (!(Math.abs(cx - S.cx) + Math.abs(cz - S.cz) < S.resort) || queue[0]._d === undefined)) { sortFrom(cx, cz); S.cx = cx; S.cz = cz; }
     const take = []; while (queue.length && queue[0]._d <= S.reach) take.push(queue.shift());
     if (take.length) hwDispatch(take);
     S.near = HWQ.order.length;
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget); S.cf = freezeTick + 1;   // (WS-632)
     if (!HWQ.order.length || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;
@@ -5239,7 +5391,7 @@ function make(THREE, scene, world, rec0, opts) {
     }
     S.near = HWQ.order.length;
     if (!n) return 0;
-    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n); } finally { STREAMING = false; } S.bank -= performance.now() - t1;
+    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n, hitByTick()); } finally { STREAMING = false; } S.bank -= performance.now() - t1;   // (WS-632)
     const t2 = performance.now(); S.ms += t2 - t0; S.built += n;
     if (t2 - t0 > (S.worst ? S.worst[0] : 0)) S.worst = [Math.round(t2 - t0), n, Math.round(t2 - t1), queue.length ? Math.round(queue[0]._d) : -1];
     return n;
@@ -5450,11 +5602,14 @@ function make(THREE, scene, world, rec0, opts) {
       for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const kk = A.key(ci + di, cj + dj); if (A.act.has(kk)) blocks.add(patchBlockOf(kk)); }
     }
     GEO.split = false;   // from here every build is the whole record's
+    if (GEO.wait) paveAskTown();   // WS-632 (3): the roads and polygons on the worker while the patch is built
     if (blocks.size) { const g = buildPatchSteps({ A, blocks }); for (;;) { const r = g.next(); if (r.done) break; yield r.value; if (ep !== GEO.epoch) return null; } }
     const g2 = buildRoadsSteps(true); for (;;) { const r = g2.next(); if (r.done) break; yield r.value; if (ep !== GEO.epoch) return null; }
     yield 'town freeze';
     freezeStatic(false);   // (the new ones alone: the rest stays as frozen as it was)
-    GEO.pending = false; stats.townGeo = { blocks: blocks.size, at: Math.round(performance.now()) };
+    GEO.pending = false; stats.townGeo = { blocks: blocks.size, at: Math.round(performance.now()),
+      eyeD: (() => { const e = o.eye ? o.eye() : null, bx = geoBox(); return e && bx ? Math.round(Math.hypot(Math.max(bx.x0 - e.x, e.x - bx.x1, 0), Math.max(bx.z0 - e.z, e.z - bx.z1, 0))) : null; })(),   // (WS-632 (3), A0's condition 1: the eye's distance from the town's box when its ground and roads are in)
+      worker: Object.assign({}, TGW) };
     return isFinite(x0) ? { x0: x0 - PCH, z0: z0 - PCH, x1: x1 + PCH, z1: z1 + PCH } : null;
   }
 
@@ -5518,6 +5673,7 @@ function make(THREE, scene, world, rec0, opts) {
     // G2063: a stand within the town's reach (a place in Metlakatla, the one loading's anchor) builds the town at once
     if (GEO.split && o.anchor && o.geoReach > 0) { GEO.box = undefined; let a = null; try { a = o.anchor(); } catch (e) { a = null; }
       if (a && isFinite(a[0]) && isFinite(a[2]) && geoDist(a[0], a[2]) < o.geoReach) GEO.split = GEO.pending = false; }
+    if (!GEO.split && GEO.pending) GEO.pending = false;   // (WS-632 (3): a whole rebuild between geoLaterSteps' split and its end has the town in it - still pending, its roads were built again beside it)
     refreshBounds();
     let n = 0;
     const groundDirty = !dirty || !dirty.bbox || dirty.ground !== false;
@@ -5750,9 +5906,12 @@ function make(THREE, scene, world, rec0, opts) {
     patchBounds: () => (patch ? extentWorld() : null),
     // PERF-WORLDBUILD (22 Nov): what the premises still owe besides their queue - the far town's cells to merge, the obstacles
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
-    owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length, life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
-    geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
+    owed: () => ({ hlod: (HLOD.todo ? HLOD.todo.length : 0) + HLOD.warm.length, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
+    geoPending: () => GEO.pending, geoDist, geoLaterSteps, geoBox,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
+    geoWait: on => { GEO.wait = !!on; }, geoWaiting: () => { const w = GEO.waiting; GEO.waiting = false; return w; }, townGeoW: () => Object.assign({}, TGW),   // WS-632 (3): the town's geometry waits on the house worker under geoStep
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
+    hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)
+    hlodWarm: () => ({ on: HLOD.warmSlice, cut: HLOD.warmCut, left: HLOD.warm.length }),   // (WS-635 (b): the links a spent slice put off)
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
     // PROP-VIEW (WS-301): the town kit's props by the scenery row (gfx_settings apply): k x a kind's size is its reach; Infinity = every row to propFar
     setPropK: k => { CITY.propK = k; if (CITY.host && CITY.host.setPropK) CITY.host.setPropK(k); }, propView: () => (CITY.host && CITY.host.propView) || null, propMissing: cam => (CITY.host && CITY.host.propMissing ? CITY.host.propMissing(cam) : -1),

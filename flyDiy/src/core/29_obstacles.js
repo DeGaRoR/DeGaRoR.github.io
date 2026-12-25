@@ -56,7 +56,17 @@ const OBSTACLES = (() => {
   const VEHICLE = /^(car|auto|truck|machine|tractor)_/, VEHICLE_CELL = 0.07;
   const propCell = key => (VEHICLE.test(key || '') ? VEHICLE_CELL : 0.5);
   const lattice = (x, cell) => Math.floor(x / cell + SNAP);
+  // WS-632 (A0 25 Dec, the town's registrations in flight): THE RASTER IN SLICES. rasterise is three parts run in one go -
+  // rasterBegin (the grid, the base's columns copied in), rasterTris (triangles R.t .. t1 marked: a cell's low and high are the
+  // min and max of every mark in it, so neither the order nor the cuts move a bit) and rasterEnd (the footprint's distance, the
+  // result). A caller that must not spend one frame on a big soup runs rasterTris a batch a frame (GATE OBSTACLE: sliced = whole).
   function rasterise(pos, idx, cell, opts) {
+    const R = rasterBegin(pos, idx, cell, opts);
+    if (!R) return null;
+    rasterTris(R, R.nTri);
+    return rasterEnd(R);
+  }
+  function rasterBegin(pos, idx, cell, opts) {
     const B = opts && opts.base && opts.base.cell === cell ? opts.base : null;
     const nTri = idx ? idx.length / 3 : pos.length / 9;
     if (!nTri && !B) return null;
@@ -80,6 +90,10 @@ const OBSTACLES = (() => {
       const di = Math.round(B.ox / cell) - gx, dj = Math.round(B.oz / cell) - gz;
       for (let j = 0; j < B.nz; j++) for (let i = 0; i < B.nx; i++) { const s = j * B.nx + i, k = (j + dj) * nx + i + di; lo[k] = B.lo[s]; hi[k] = B.hi[s]; }
     }
+    return { pos, idx, cell, nTri, gx, gz, nx, nz, ox, oz, lo, hi, t: 0 };
+  }
+  function rasterTris(R, t1) {
+    const { pos, idx, cell, nTri, gx, gz, nx, nz, lo, hi } = R;
     const mark = (x, y, z) => {
       const i = lattice(x, cell) - gx, j = lattice(z, cell) - gz;
       if (i < 0 || j < 0 || i >= nx || j >= nz) return;
@@ -89,7 +103,8 @@ const OBSTACLES = (() => {
     };
     // every triangle sampled on a barycentric lattice at half a cell (its vertices always)
     const step = cell * 0.5, cap = cell < 0.5 ? 512 : 64;   // (CAR-SHAPE: 64 samples left holes in a lorry's side at 7 cm; 64 stays for the 0.5 and 1 m shapes, to the bit)
-    for (let t = 0; t < nTri; t++) {
+    const tEnd = Math.min(nTri, t1);
+    for (let t = R.t; t < tEnd; t++) {
       const a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, c = idx ? idx[t * 3 + 2] : t * 3 + 2;
       const ax = pos[a * 3], ay = pos[a * 3 + 1], az = pos[a * 3 + 2];
       const bx = pos[b * 3], by = pos[b * 3 + 1], bz = pos[b * 3 + 2];
@@ -101,6 +116,11 @@ const OBSTACLES = (() => {
         mark(ax * fw + bx * fu + cx * fv, ay * fw + by * fu + cy * fv, az * fw + bz * fu + cz * fv);
       }
     }
+    R.t = tEnd;
+    return R.t >= nTri;
+  }
+  function rasterEnd(R) {
+    const { cell, nx, nz, ox, oz, lo, hi } = R;
     // the 2-D signed distance to the footprint's edge (metres; negative inside): a 3-4 chamfer
     // transform in cells, outward from the occupied cells and inward from the free ones
     const occ = new Uint8Array(nx * nz);
@@ -651,7 +671,7 @@ const OBSTACLES = (() => {
     };
     return api;
   }
-  return { propCell, VEHICLE_CELL, rasterise, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
+  return { propCell, VEHICLE_CELL, rasterise, rasterBegin, rasterTris, rasterEnd, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
 })();
 
 // ---- TREE_HITS (G1330, TREE-HITBOX) - THE TREES YOU SEE ARE THE TREES YOU HIT ---------------------------------------
