@@ -1,0 +1,45 @@
+PHANTOM: waterHLive present, lakeAt present
+CENSUS phantom water (build-wet, dry live, 10 m cells): 1550 cells = 15.5 ha in 62 clusters of 200 m; deepest 24.82 m at 6605,-5115 (level 59.22)  [8 s]
+CENSUS depth: >= 0.3 m 14.6 ha, >= 1 m 12.2 ha, >= 2 m 10.6 ha, >= 5 m 8.0 ha, >= 10 m 3.7 ha
+CLUSTER max 24.82 m, 0.92 ha, level 59.22 at 6605,-5115, nearest w19 1084 m
+CLUSTER max 23.98 m, 1.57 ha, level 59.22 at 6595,-5115, nearest w19 1082 m
+CLUSTER max 22.00 m, 1.41 ha, level 103.14 at 3195,-18725, nearest cb_sea 1856 m
+CLUSTER max 21.94 m, 0.40 ha, level 103.14 at 3205,-18755, nearest cb_sea 1877 m
+CLUSTER max 19.04 m, 0.16 ha, level 103.14 at 3205,-18805, nearest cb_sea 1896 m
+CLUSTER max 18.83 m, 0.54 ha, level 103.14 at 3195,-18805, nearest cb_sea 1886 m
+CLUSTER max 13.53 m, 1.70 ha, level 56.72 at -495,-10695, nearest w15 2122 m
+CLUSTER max 12.32 m, 0.24 ha, level 321.10 at 9105,-7575, nearest mt_strip 1627 m
+CLUSTER max 12.04 m, 0.76 ha, level 59.22 at 6395,-5115, nearest w19 1050 m
+CLUSTER max 12.01 m, 0.04 ha, level 304.67 at 9205,-8065, nearest mt_strip 2106 m
+CLUSTER max 11.00 m, 1.46 ha, level 59.22 at 6625,-5205, nearest w19 1004 m
+CLUSTER max 8.00 m, 1.18 ha, level 56.72 at -395,-10625, nearest w15 2006 m
+CLUSTER max 7.88 m, 0.20 ha, level 24.89 at 3115,-2845, nearest w5 60 m
+CLUSTER max 7.03 m, 0.21 ha, level 59.22 at 6595,-5205, nearest w19 995 m
+CLUSTER max 6.64 m, 0.10 ha, level 56.72 at -495,-10595, nearest w15 2043 m
+STRIP land  w2           within 300 m: 0.59 m deep at 245,255, 159 m off the strip; approach: none
+STRIP land  xw_rough     within 300 m: 0.59 m deep at 245,255, 180 m off the strip; approach: 0.39 m deep 37 m past the end
+STRIP land  HOME         within 300 m: 0.36 m deep at 235,265, 296 m off the strip; approach: none
+STRIP land  w5           within 300 m: 7.88 m deep at 3115,-2845, 17 m off the strip; approach: 4.94 m deep 14 m past the end
+STRIP water w19          within 300 m: none; approach: 1.81 m deep 1681 m past the end
+CENSUS strips: 4 of 33 have phantom water within 300 m, 3 in an approach corridor  [8 s]
+LOST drawn water cells (lake field > -3 m, 10 m cells in every box): 184047 drawn, 0 where the live read differs, 0 lost  [9 s]
+WALLS before (build read): 201 clusters of 200 m, 4169 pairs >= 1 m, largest 23.99 m  [17 s]
+  WALL 23.99 m, 51 pairs at 6602,-5107, field -159 m, nearest w19 1091 m
+  WALL 23.82 m, 110 pairs at 6598,-5107, field -156 m, nearest w19 1090 m
+  WALL 22.06 m, 110 pairs at 3216,-18721, field -454 m, nearest cb_sea 1875 m
+  WALL 18.97 m, 52 pairs at 3216,-18801, field -416 m, nearest cb_sea 1904 m
+  WALL 16.20 m, 44 pairs at 3190,-18877, field -369 m, nearest w9 1881 m
+  WALL 14.57 m, 110 pairs at -506,-10693, field -200 m, nearest w15 2127 m
+  WALL 14.52 m, 58 pairs at 6398,-5107, field -37 m, nearest w19 1058 m
+  WALL 12.66 m, 21 pairs at 9206,-8067, field -48 m, nearest mt_strip 2108 m
+WALLS after (live read): 180 clusters of 200 m, 3090 pairs >= 1 m, largest 8.17 m  [25 s]
+  WALL 8.17 m, 30 pairs at -6072,-15177, field -15 m, nearest w24 1399 m
+  WALL 7.64 m, 22 pairs at -6346,-25031, field -5 m, nearest w7 3084 m
+  WALL 7.21 m, 31 pairs at 54,-21235, field -7 m, nearest cb_sea 3466 m
+  WALL 7.10 m, 13 pairs at -5754,-23211, field -12 m, nearest w6 1921 m
+  WALL 6.36 m, 4 pairs at -1198,4153, field -12 m, nearest HOME 4033 m
+  WALL 6.17 m, 16 pairs at -1204,4169, field -4 m, nearest HOME 4050 m
+  WALL 6.16 m, 9 pairs at -5584,-23171, field -12 m, nearest w6 1760 m
+  WALL 5.50 m, 6 pairs at -5914,-23211, field -8 m, nearest w6 2054 m
+HASH 3841600 points (20 m): waterH 510a3cc283a21ad08e7c0e1d2d55950f82299f3b waterHBuild 510a3cc283a21ad08e7c0e1d2d55950f82299f3b  [29 s]
+PHANTOM done 29 s

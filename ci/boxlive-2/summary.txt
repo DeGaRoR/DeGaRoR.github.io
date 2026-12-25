@@ -1,1 +1,1 @@
-RUNNING boxlive-2 (WORKER-10, 13:26:38Z)
+RUNNING boxlive-2 (WORKER-10): step 2 done 13:27:12Z, exit 0; the numbers are in phantom_after.txt
