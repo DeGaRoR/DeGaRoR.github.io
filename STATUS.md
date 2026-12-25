@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T10:23:23Z
-RUNNING: ws635-air-2 (airfields) since 10:04Z
+2026-12-25T10:25:05Z
+RUNNING: fmcut-1 cloudy retry since 10:25Z
 QUEUE PLACES: 1 WORKER-4: ws635-air-2 RUNNING since 10:04Z (* World airfields: 4e7359306) / 2 WORKER-4 next: fmcut-1 cloudy probe retry (once, alone; chained) / 3 WORKER-4 then: ws629-1 (* World, own container: world/ws629 2bbc78a82, the patch cook + its proof, cooked files committed; QUEUED line 0701df829; chained after ws635-air-2) / 4 WORKER-4 then: regroup-oo-a (* Garage, A0 go: OPENORDER F e7ae60574 shards 1+2 side by side, M 064b3ddb1 shard 3; QUEUED note fffe11f8a; chained after ws629-1) / 5 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 6 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 7 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
