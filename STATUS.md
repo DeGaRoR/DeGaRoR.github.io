@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: FREE after fullb3-5 (short REDS jobs running)
-- updated: 2026-12-25T19:35:23Z (UTC)
+- updated: 2026-12-25T19:35:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rocksgr-1 (from * A0 REDS) - FREE after fullb3-5 for the next list
-- last progress: 19:35Z rocksgr-1 (a) done, (b) running; lab-trip-1 armed after it
+- last progress: 19:35Z rocksgr-1: (a) done, (b) ROCKMAP running, then (c) TERRAINMATCH (~12 min) - it is not at (c) yet; lab-trip-1 starts the moment it ends and pushes RUNNING
 - queue: 3b. reds-rocksgr-1 (from * A0 REDS for World · rocks & ground): PROGRAMS,ROCKMAP,ROCKDARK,COMMITHYGIENE on programs-row3-1 6870c5f7b + base 4ca2120cb; TERRAINMATCH,COMMITHYGIENE on terrainmatch-green-1 9d00e2401 - armed after reds-citycook-1, before wallride-u1
 3c. lab-trip-1 (from * A0 REDS): EXPERIENCE,GFX,WINGSMITH,UISMOKE-PHONEFLY,PHONETRIP,COMMITHYGIENE on claude/lab-trip-1 ca8f13e93 (BETA: NOT RUN, browser) - armed after rocksgr-1 (it had started when lab-trip came), before wallride-u1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
