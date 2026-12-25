@@ -1,5 +1,5 @@
-IN PROGRESS (11 of 13 batches done) — gliders-gates2 part C (batches B39-B51), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
-COUNTS: 106 PASS, 1 NO VERDICT, 3 FAIL
+DONE — gliders-gates2 part C (batches B39-B51), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
+COUNTS: 115 PASS, 1 NO VERDICT, 5 FAIL
 B39 TOWNKIT PASS
 B39 KITHOST PASS
 B39 CITYHOST PASS
@@ -110,3 +110,14 @@ B49 HOTHIGH PASS
 B49 SOAR PASS
 B49 FLEX 3 shards: PASS / PASS / PASS
 B49 LOAD PASS
+B50 WINGFLEX FAIL (1)  | first failing line: FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+B50 LINKFLEX PASS
+B50 MOUNT PASS
+B50 ENGCONFIG FAIL  | first failing line: FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+B50 ENGDRAWN PASS
+B50 AUDIOENG PASS
+B50 OBSTFRAME PASS
+B50 SCENES PASS
+B50 STRIPGROUND PASS
+B50 GENPAIRS PASS
+B51 BUILT PASS
