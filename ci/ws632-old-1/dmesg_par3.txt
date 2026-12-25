@@ -1,0 +1,4 @@
+[ 5054.697226] Memory cgroup out of memory: Killed process 21909 (node) total-vm:57946292kB, anon-rss:4623856kB, file-rss:33880kB, shmem-rss
+[ 5158.667765] Memory cgroup out of memory: Killed process 21911 (node) total-vm:58938332kB, anon-rss:5608020kB, file-rss:33916kB, shmem-rss
+[ 5303.814768] Memory cgroup out of memory: Killed process 21908 (node) total-vm:58999156kB, anon-rss:5383064kB, file-rss:34064kB, shmem-rss
+[ 5303.819733] Memory cgroup out of memory: Killed process 21962 (node) total-vm:58488568kB, anon-rss:5151100kB, file-rss:34056kB, shmem-rss
