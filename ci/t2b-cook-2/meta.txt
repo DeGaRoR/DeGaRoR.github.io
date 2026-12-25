@@ -11,3 +11,4 @@ out: claude/ci-results-t2b-cook-2 (claude/ci-results/<id> cannot be pushed: clau
 00:33:04 fleet_spots (after) exit 0
 00:33:04 spots before/after diff exit 1 (0 = same)
 00:33:09 cook commit 26c2071f448f29b2d557b7f4a5d1df929209cd50; push ok=1; world/t2-archretire-b now 26c2071f448f29b2d557b7f4a5d1df929209cd50
+01:38:22 gates A exit 1 3910 s on 26c2071f448f29b2d557b7f4a5d1df929209cd50
