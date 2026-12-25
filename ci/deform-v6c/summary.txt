@@ -1,1 +1,1 @@
-CANCELLED deform-v6c before it started (* Deform at 13:50Z: A0 moves it to WORKER-2). Never run on WORKER-4.
+RUNNING deform-v6c: started 13:51 UTC (HEAD f38227c1b1fd0355506af85f01e260b4c870f5ff)
