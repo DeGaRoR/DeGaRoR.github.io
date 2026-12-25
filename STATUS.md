@@ -1,17 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T18:30:10Z (UTC)
+- updated: 2026-12-25T18:32:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-c172leg-to6 HERE
-- last progress: 18:30Z fullb3-8b DONE; to6 started
-- queue: reds-c172leg-to6 (* A0 REDS, A0 order: FIN-KEEL; jobs 2d996593e, nk = 906746f11d (27d380e001 withdrawn, never used)): RUNNING HERE since 18:28Z (~60-80 min)
-deform-sp (* Deform; f62377ad9): after to6, chained - it had started out of order at 18:21Z through my runner error (to6's script was not executable); I stopped it at 18:28Z and pushed a STOPPED line; it restarts from scratch
-livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
+- running job: reds-fullb3-6t HERE
+- last progress: 18:32Z fullb3-6t started (A0); to6 paused, deform-sp next
+- queue: reds-fullb3-6t (* A0 REDS, A0's order: Brutus-3 lists first, at once; 4ca2120cb; 7 lines): RUNNING HERE since 18:31Z
+deform-sp (* Deform; f62377ad9): after 6t, chained (REDS' order: 6t -> deform-sp -> to6); restarts from scratch (stopped 18:28Z after it began out of order by my runner error)
+reds-c172leg-to6 (* A0 REDS; jobs 2d996593e, nk = 906746f11d): after deform-sp, chained; PAUSED at 18:33Z for fullb3-6t (~5 min in), restarts from scratch
+livery-ws615-1 (* Livery; 95f9be5e8): after to6, chained
 ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after livery-ws615-1, chained
 w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
-(DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1 (* Planes · seaplanes), reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished (pushed 16:10Z). relrules-1 STOPPED on request 14:56Z, partial pushed)
+(DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished (pushed 16:10Z). relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
