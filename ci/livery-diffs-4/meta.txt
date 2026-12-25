@@ -1,0 +1,12 @@
+start 2026-12-25T06:14:12Z nproc 4 kills 0
+rc=0 end 2026-12-25T06:17:38Z kills 0
+run2 (fixed copy) start 2026-12-25T06:18:02Z kills 0
+run2 rc=0 end 2026-12-25T06:20:12Z kills 0
+clone start 2026-12-25T06:14:06Z
+clone rc=0 2026-12-25T06:14:11Z
+checkout rc=0 HEAD 0d66cb3cc8920fa9c1f873683b4e7d7aa1d16e8a shallow false 2026-12-25T06:14:12Z
+job: livery-diffs-4 (* Livery); ran on WORKER-7 alone, no helper; blobless full-history clone (not shallow, the --unshallow step did not fire)
+script: claude/livery-jobs @ 0d66cb3cc8920fa9c1f873683b4e7d7aa1d16e8a, jobs/livery_diffs_4.sh, HEAD checked
+run 1 = the script AS WRITTEN -> run1_as_written/: 'git bisect start -q' is not a bisect option (git 2.43 took -q as a rev: 'waiting for both good and bad commits'), so bisect run never ran; FIRST BAD none; only the width-1-2 A/B ran
+run 2 = livery_diffs_4_fixed.sh (copy in this folder): the ONLY change is dropping that -q (diff: line 38); its output is the top of this folder
+note: the AB lines' 'exit' is $? after $(git rev-parse) substitutions, so it always reads 0; read the PRED heads-rows lines for the A/B

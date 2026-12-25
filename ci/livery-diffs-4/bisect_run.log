@@ -1,0 +1,35 @@
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+Bisecting: 23 revisions left to test after this (roughly 5 steps)
+[e01867faf4583c248bd2af384dea46da198da413] Merge remote-tracking branch 'origin/claude/perf-litegarage-1' into claude/a0-hp-test
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+Bisecting: 12 revisions left to test after this (roughly 4 steps)
+[669ff4e6985a92f5f143e4be5f2eef5253377a19] Merge claude/ready/perf-bootbar-1 (d26b35659) into width-c7: the loading bar tells the truth on a first visit (WS-452); built files kept, rebuilt next. Its ROUNDTRIP 4 + INSTANT 4 reds = master 28eb53644's, row for row (pl-cand7-rt)
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[e72cf5f280e532f709a882690869a917e1f58043] width-c7: rebuild on the first update + width-1 (built): index.html, dev.html, sw.js, version.json (build 8c483952627d)
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[702a048c9f5dcbc01b76f5288ea7cb5ff33a2c4e] ENGINES (width-1): HANDOVER entry - the five big-bore flat engines to their makers' widths, the cylK rule
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[4ecdcd9a175eafe5677e700c36f79008d2cac132] ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths
+running '/tmp/claude-0/s/037449165271/scratchpad/ld4/repo/ci/livery-diffs-4/pred.sh'
+4ecdcd9a175eafe5677e700c36f79008d2cac132 is the first bad commit
+commit 4ecdcd9a175eafe5677e700c36f79008d2cac132
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Mon Dec 21 20:35:57 2026 +0100
+
+    ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths
+    
+    The user could not fit the Cherokee's IO-360 in its cowl blueprint: the O-320, IO-360, O-540, IO-550 and
+    IO-720 drew 4-5 in wider than Lycoming's installation manuals and the TCDS give (cylK 1.85 was set on the
+    A-65's small bore). _eng_mesh.js: the fin zone and the head are shares of the reach (cylK/1.85), identical
+    at the default, so every other engine draws as before. _eng_page.js: each of the five presets takes the
+    cylK that draws its maker's width (O-320 32.24, IO-360 33.37, O-540 33.37, IO-550 34.04, IO-720 34.25 in).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/tools/_eng_mesh.js |  9 +++++++--
+ flyDiy/tools/_eng_page.js | 14 +++++++++-----
+ 2 files changed, 16 insertions(+), 7 deletions(-)
+bisect found first bad commit

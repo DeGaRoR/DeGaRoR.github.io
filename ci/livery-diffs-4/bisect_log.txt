@@ -1,0 +1,16 @@
+# bad: [73ecdd7c523036364788ebdd3ec5930a691c31e0] GATE MEDIA + GATE LIGHT on hp-test-2's two candidate-only reds (Assist 22 Dec): MEDIA's wire budget 7.0 -> 7.5 MiB (hp-test-2 is 7.01 MiB gzipped: the Lab's test field and look, the experience menu, names, the lite garage - user-asked content; the user 14 Oct: no page-size work, raise the budget and say so). LIGHT: the studio switch's default may follow LITE_GARAGE (WS-451 d31527da1, the user's ruling on the HD 620 laptop: the Phone preset's garage on a PC is the studio); still one switch, its two writes and one build counted as before.
+# good: [8dec759d69ab53a0ca2d5745bd10ef3e4429c302] Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+git bisect start '73ecdd7c523036364788ebdd3ec5930a691c31e0' '8dec759d69ab53a0ca2d5745bd10ef3e4429c302'
+# good: [28eb53644d1633992c9a4fd50a2f758dd4221a6e] cand7: build 4d970a251712 (built)
+git bisect good 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+# bad: [e01867faf4583c248bd2af384dea46da198da413] Merge remote-tracking branch 'origin/claude/perf-litegarage-1' into claude/a0-hp-test
+git bisect bad e01867faf4583c248bd2af384dea46da198da413
+# bad: [669ff4e6985a92f5f143e4be5f2eef5253377a19] Merge claude/ready/perf-bootbar-1 (d26b35659) into width-c7: the loading bar tells the truth on a first visit (WS-452); built files kept, rebuilt next. Its ROUNDTRIP 4 + INSTANT 4 reds = master 28eb53644's, row for row (pl-cand7-rt)
+git bisect bad 669ff4e6985a92f5f143e4be5f2eef5253377a19
+# bad: [e72cf5f280e532f709a882690869a917e1f58043] width-c7: rebuild on the first update + width-1 (built): index.html, dev.html, sw.js, version.json (build 8c483952627d)
+git bisect bad e72cf5f280e532f709a882690869a917e1f58043
+# bad: [702a048c9f5dcbc01b76f5288ea7cb5ff33a2c4e] ENGINES (width-1): HANDOVER entry - the five big-bore flat engines to their makers' widths, the cylK rule
+git bisect bad 702a048c9f5dcbc01b76f5288ea7cb5ff33a2c4e
+# bad: [4ecdcd9a175eafe5677e700c36f79008d2cac132] ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths
+git bisect bad 4ecdcd9a175eafe5677e700c36f79008d2cac132
+# first bad commit: [4ecdcd9a175eafe5677e700c36f79008d2cac132] ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths

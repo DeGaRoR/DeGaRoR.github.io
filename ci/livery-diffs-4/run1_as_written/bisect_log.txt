@@ -1,0 +1,2 @@
+git bisect start '-q' '73ecdd7c523036364788ebdd3ec5930a691c31e0' '8dec759d69ab53a0ca2d5745bd10ef3e4429c302'
+# status: waiting for both good and bad commits

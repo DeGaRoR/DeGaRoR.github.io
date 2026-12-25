@@ -1,0 +1,21 @@
+livery-diffs-4: caches OFF; push-pull fixture PINNED to 88761dc5ad6603124e130cdbaa07d5c7babbafe1; bisect good 8dec759d6, bad 73ecdd7c5
+PRED 28eb53644d heads-rows 0  cand7: build 4d970a251712 (built)
+PRED e01867faf4 heads-rows 2  Merge remote-tracking branch 'origin/claude/perf-litegarage-1' into claude/a0-hp-test
+PRED 669ff4e698 heads-rows 2  Merge claude/ready/perf-bootbar-1 (d26b35659) into width-c7: the loading bar tells the truth on a first visit (WS-452); 
+PRED e72cf5f280 heads-rows 2  width-c7: rebuild on the first update + width-1 (built): index.html, dev.html, sw.js, version.json (build 8c483952627d)
+PRED 702a048c9f heads-rows 2  ENGINES (width-1): HANDOVER entry - the five big-bore flat engines to their makers' widths, the cylK rule
+PRED 4ecdcd9a17 heads-rows 2  ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths
+4ecdcd9a175eafe5677e700c36f79008d2cac132 is the first bad commit
+commit 4ecdcd9a175eafe5677e700c36f79008d2cac132
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Mon Dec 21 20:35:57 2026 +0100
+FIRST BAD: 4ecdcd9a175eafe5677e700c36f79008d2cac132
+PRED 6167a78739 heads-rows 0  rel208: rebuild on the train over master 87f68efbb (built)
+AB 4ecdcd9a17 side 6167a78739 exit 0
+PRED 4ecdcd9a17 heads-rows 2  ENGINES (width-1): the big-bore Lycomings and Continentals drawn to their makers' widths
+AB 4ecdcd9a17 side 4ecdcd9a17 exit 0
+PRED a327506af5 heads-rows 2  ENGINES (width-1) (built): index.html, dev.html, sw.js, version.json, flight_core.js (build d280854d40ab)
+AB a33c587282 side a327506af5 exit 0
+PRED a33c587282 heads-rows 2  ENGINES (width-1-2): GATE PROCURE - the procured Lycomings carry their maker-width cylK
+AB a33c587282 side a33c587282 exit 0
+livery-diffs-4 DONE
