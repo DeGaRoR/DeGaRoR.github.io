@@ -325,7 +325,15 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     ok = a3 !== 'none' && D3.phase === 'ARRIVED' && dC < 1.5 && paved;
     drive = 'HOME -> ' + ferry.name + ': setDest ' + a3 + ', ' + D3.phase + ' in ' + f(t3 / 60, 1) + ' min, parked ' + f(dC, 2) + ' m from the lot\'s middle (< 1.5), the body on its paving: ' + (paved ? 'yes' : 'NO');
   }
-  row('CARPARKS', !!ferry && ferry.name === 'P the ferry dock' && onNet.length === parks.length && parks.length >= 3 && ok,
+  // (WS-541 zones, the user 23 Dec: 'the parking areas will give the location their names' and every car_park zone is a place
+  // of its own): with zones the ferry's is named by its zone ('Ferry dock'), and the 52 zones include spots on strips no road
+  // reaches - those are reported, not required. Required on the network: every car park that was a painted parking lot before
+  // the zones (a15, the ferry's a22 + a23, a60: the areas with parking marks), as before
+  const zoneMode = VI.viZoneMode(REC, O), AR = (REC.layers && REC.layers.areas && REC.layers.areas.length) ? REC.layers.areas : (O && O.areas) || [];
+  const lotIds = new Set(AR.filter(a => a && a.props && a.props.marks && a.props.marks.kind === 'parking').map(a => a.id));
+  const must = parks.filter(p => p.lot.areas.some(id => lotIds.has(id))), mustOn = must.filter(p => G.places[p.id]);
+  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length : onNet.length === parks.length) && parks.length >= 3 && ok,
+    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; ' : '') +
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
 // ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
@@ -355,11 +363,15 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const DMsrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8'), SCs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'start_chooser.js'), 'utf8');
   const wired = /const carDest = \(G1, p\) => p\.kind === 'stop' && p\.what !== 'runway' && \(!G1\.zones \|\| p\.zone\)/.test(DMsrc) && /G = vehRoadGraph\(I\.spec\); G\.zones = !!I\.zones/.test(DMsrc)
     && /createElement\('optgroup'\)/.test(APPs) && /group: p\.cat/.test(APPs) && /const groupOf = x => x\.group \|\| GROUP\[x\.mode\]/.test(SCs);
-  const np = VI.viCarParks(REC, { O }), noZone = VI.viZoneMode(REC, O) === false && np.length >= 3 && np.every(p => /^P /.test(p.name));
+  // (zones-1 gave the shipped record its zones: 'a record without zones reads the parking marks as before' is held on a copy of
+  // it with every zone taken off, the record as it was before WS-541)
+  const AR0 = ((REC.layers && REC.layers.areas && REC.layers.areas.length) ? REC.layers.areas : (O && O.areas) || []).map(a => { const b = JSON.parse(JSON.stringify(a)); if (b.props) delete b.props.zone; return b; });
+  const REC0 = Object.assign({}, REC, { layers: Object.assign({}, REC.layers, { areas: AR0 }) });
+  const np = VI.viCarParks(REC0, { O }), noZone = VI.viZoneMode(REC0, O) === false && np.length >= 3 && np.every(p => /^P /.test(p.name));
   row('ZONES', named && Iz.zones === true && listed.length >= 5 && stands.length > 0 && wired && noZone,
     'a record with zones: ' + P.map(p => p.name + ' [' + p.cat + ']').join(', ') + ' (want ' + Object.keys(want).length + ', each named by its zone, no "P "' + (named ? '' : ' - WRONG') + '); the plane_park and the bare parking marks left out; ' +
     'its graph: zones ' + Iz.zones + ', ' + listed.length + ' zone places on the network, ' + stands.length + ' field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker\'s optgroups, the start chooser\'s headers): ' + (wired ? 'yes' : 'NO') +
-    '; this record (no zones): the parking-marks read as before: ' + (noZone ? 'yes' : 'NO'));
+    '; the record with its zones taken off: the parking-marks read as before: ' + (noZone ? 'yes' : 'NO'));
 }
 // ---- PAGE: the drive mode's wiring, by its source (the browser rig is tools/drive_shot.js) ----
 {
@@ -378,6 +390,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     return APP.slice(start, end + 4);
   };
   const pauseMenu = new Function(getFunction('gmHold') + getFunction('gmOpen') + `
+    const PREM = { open: false };   // (SCENERY-EDIT-OPEN 4d7479d49a: gmHold keeps the editor's hold when it is open - closed here, as on a drive)
     let gmPanel = { hidden: true, querySelector: () => null, classList: { remove() {} } };
     let gmHeld, gmAsk, gmPageK, gmBtn, gmOpener, inGarage = false, running = false, userPaused = false;
     const gmRender = () => {}, gmPlace = () => {}, gmPageDrop = () => {};
