@@ -1,0 +1,7 @@
+flyload2-gates addendum: FLYHAND retry (A0's rule for a timeout: retry once). In the battery FLYHAND was one process cut at 1800 s ([spawn error] ETIMEDOUT): no verdict. FLYHAND has no shards, so no split; run again ALONE, directly, as run_gates spawns it (no argv), with a 3600 s limit of mine:
+  cd flyDiy && timeout 3600 node --max-old-space-size=8192 tools/_flyhand_check.js     start 2026-12-25T01:16:08Z end 2026-12-25T02:16:15Z exit 124 (cut at 3600 s: still no verdict)
+GATE line: 
+-- FAIL rows, word for word:
+FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103})
+FAIL KBB: its flag off on the same page - the hit after the wait, as before (keyFirst false, early undefined, hit 0, census,censusNC)
+(FLYHAND is not a gate id at the base 24993ba79: no base side)
