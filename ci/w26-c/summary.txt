@@ -1,1 +1,61 @@
-RUNNING w26-c: started 2026-12-25T13:58:04Z on WORKER-7 (own container, no helper); ref 379278db89bb27004d745333b3b870ca1a457727
+DONE w26-c (the stdout ends with DONE-W26C)
+ref 379278db89bb27004d745333b3b870ca1a457727; the stdout is out_w26c.log, tools/w26/outc/ is in outc/
+start 2026-12-25T13:58:07Z HEAD 379278db89bb27004d745333b3b870ca1a457727 (want 379278db89bb27004d745333b3b870ca1a457727) nproc 4 kills 1
+cmd rc=0 end 2026-12-25T14:07:53Z HEAD 379278db89bb27004d745333b3b870ca1a457727 kills 1
+job: w26-c (* Planes · seaplanes, for A0); from flyDiy/ of a fresh worktree at the ref: bash tools/w26/jobc.sh; built there, never committed; WORKER-7 alone, no helper
+
+START 13:58:07
+== STOL DIFF old -> new
+137c137
+<      STOL kit (flown here)    48.2  -16 %   42.3  -18 %   65.9   -2 %   115  -27 %      99.6   -6 %      78.0  -16 %    flaps   [completed, 386 s, 44 s wall]
+---
+>      STOL kit (flown here)    48.2  -16 %   42.3  -18 %   65.9   -2 %   115  -27 %      99.6   -6 %      78.0  -16 %    flaps   [completed, 386 s, 46 s wall]
+177c177
+<      [section 9: 107 s wall]
+---
+>      [section 9: 108 s wall]
+== STOL NEW tail
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.1 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.3 m/s (<= 1.6) at 12 m/s; roll 29 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1.2 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.2 m/s; roll 28 m
+     [section 9: 108 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, sky
+(134 checks)
+GATE STOL: FAIL
+rc 1
+== DIFF old -> new
+== NEW tail
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (41468d8d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (aa8917a6, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1e5aa760, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (5d7cd044, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (67062b0b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a7f5228, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3f1fa99b, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (8ff5cba3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (e3020686, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (f144780f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (b479aefa, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1ffcc0d0, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1b5e670, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (1680818e, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (c35737b6, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (c4a7f791, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (24176b86, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d12d4f1, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (e0845e36, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (213b7d27, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (661e287c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 1c22d362, v5) is not this build (598291cf, v5): flown UNSIZED
+  3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+rc 0
+END 14:07:53
+DONE-W26C
