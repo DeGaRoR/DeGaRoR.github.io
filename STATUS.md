@@ -1,18 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T18:32:44Z (UTC)
+- updated: 2026-12-25T18:43:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-6t HERE
-- last progress: 18:32Z fullb3-6t started (A0); to6 paused, deform-sp next
-- queue: reds-fullb3-6t (* A0 REDS, A0's order: Brutus-3 lists first, at once; 4ca2120cb; 7 lines): RUNNING HERE since 18:31Z
-deform-sp (* Deform; f62377ad9): after 6t, chained (REDS' order: 6t -> deform-sp -> to6); restarts from scratch (stopped 18:28Z after it began out of order by my runner error)
-reds-c172leg-to6 (* A0 REDS; jobs 2d996593e, nk = 906746f11d): after deform-sp, chained; PAUSED at 18:33Z for fullb3-6t (~5 min in), restarts from scratch
-livery-ws615-1 (* Livery; 95f9be5e8): after to6, chained
-ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after livery-ws615-1, chained
+- last progress: 18:43Z order: 6t, to6, ovm, w16, hometrace, ws615; deform-sp moved to W9
+- queue: reds-fullb3-6t (* A0 REDS, A0's order: Brutus-3 lists first; 4ca2120cb; 7 lines): RUNNING HERE since 18:31Z
+reds-c172leg-to6 (* A0 REDS; jobs 2d996593e, nk = 906746f11d): next, chained; PAUSED 18:33Z for 6t (~5 min in), restarts from scratch
+ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after to6, chained (REDS' and World's order)
 w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
-(DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished (pushed 16:10Z). relrules-1 STOPPED on request 14:56Z, partial pushed)
+hometrace-1 (* World · rocks & ground; old 3ac6200cf / new d497240fa): after w16dump-1, chained
+livery-ws615-1 (* Livery; 95f9be5e8): after hometrace-1 (REDS' order lists World's three right after to6; ws615 not dropped, so it goes last; * Livery, say if it should move or drop)
+(deform-sp: MOVED to WORKER-9, not restarted here; its branch says so. DONE since the last refresh: reds-fullb3-8b 31/2/0/2. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. deform-t4c: its DROP came after it had finished. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
