@@ -1,4 +1,4 @@
-RUNNING REDS FULL PH 4b (so far: PASS 44 / FAIL 9 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL PH 4b (so far: PASS 44 / FAIL 10 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullph-4b (A0 REDS, the physics-trial full count, list 4b): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 28680d132 fullph/reds-fullph-4b.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = f1b796d932502ced5fb1470778828672a2f813b5 (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 03:25:25: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -24,6 +24,8 @@ LINE 11/14 start 05:46:43: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 4
 LINE 12/14 start 05:55:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
 LINE 12 exit 1 | memory kills 0 | GATE lines: 7
+LINE 13/14 start 07:07:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+LINE 13 exit 1 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   GROUNDLIB        PASS
@@ -308,7 +310,27 @@ LINE 12 exit 1 | memory kills 0 | GATE lines: 7
       FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
       FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
       FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-  DMGDETERMINISM   NOT RUN YET
+  DMGDETERMINISM   FAIL   GATE: FAIL
+      FAIL  the census: 622 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 6 STRAY on the builtin: 43_pilot.js:3992 hAt sin, 43_pilot.js:3992 hAt cos, 66_gen_cert.js:1334 take cos, 66_gen_cert.js:1334 take cos, 66_gen_cert.js:1334 take sin, 66_gen_cer
+      FAIL  cub/taxi/on: Chromium 158.0.8127.88 3a60c6f56857f077 (0 broken, 0.0 J) - node f3867d33cfd2081e (0)
+      FAIL  cub/noseover/on: Chromium 158.0.8127.88 94f62277547b0e87 (25 broken, 10022.1 J) - node a34dc61ee66cac88 (24)
+      FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b583c33fbc3f6287 (110 broken, 26648.5 J) - node 90d5113fc6e95e5a (110)
+      FAIL  cub/trunk25/on: Chromium 158.0.8127.88 13797dab5feba8c4 (55 broken, 13702.9 J) - node b9b061b02c007b2f (55)
+      FAIL  cub/trunk0/off: Chromium 158.0.8127.88 1b6827740691f87e (0 broken, 0.0 J) - node 636406b1452e2169 (0)
+      FAIL  cub/flight/off: Chromium 158.0.8127.88 6f6c1f7e027563d5 (0 broken, 0.0 J) - node 1cbaef1179fa4a45 (0)
+      FAIL  jodel/taxi/on: Chromium 158.0.8127.88 980ef071b3df0b74 (0 broken, 0.0 J) - node ccae87ad1c270cef (0)
+      FAIL  jodel/noseover/on: Chromium 158.0.8127.88 0e69060e408973bd (17 broken, 751.0 J) - node bd588d1b52e435b3 (17)
+      FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 89da73ec210856d1 (135 broken, 17107.2 J) - node f838d3bdebe4dd08 (135)
+      FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 c68aa24e89ce9f95 (59 broken, 3995.6 J) - node 7f1ef5be2411a6f7 (59)
+      FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 aad660aefe84859d (0 broken, 0.0 J) - node ed3d4cab125ebf89 (0)
+      FAIL  jodel/flight/off: Chromium 158.0.8127.88 63aeb9206d79b73a (0 broken, 0.0 J) - node 28ccc8aa148bdb92 (0)
+      FAIL  metal/taxi/on: Chromium 158.0.8127.88 01c325526e4dec01 (0 broken, 0.0 J) - node 74dee3bf736be35d (0)
+      FAIL  metal/noseover/on: Chromium 158.0.8127.88 67ab5b1e19ef745c (15 broken, 3810.9 J) - node f6b306bbcff3308c (16)
+      FAIL  metal/trunk0/on: Chromium 158.0.8127.88 299ec960bdeb9db4 (149 broken, 41064.8 J) - node ebc46be39ae55fe9 (150)
+      FAIL  metal/trunk25/on: Chromium 158.0.8127.88 2e2200b6ec20d79a (80 broken, 21866.9 J) - node 3ce032b2afe1eb55 (80)
+      FAIL  metal/trunk0/off: Chromium 158.0.8127.88 8f24335f87bfe576 (0 broken, 0.0 J) - node ee177976cfad8245 (0)
+      FAIL  metal/flight/off: Chromium 158.0.8127.88 0d9318905c1f7a5f (0 broken, 0.0 J) - node 907e4f36d99123e3 (0)
+      FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
   DERIVED list:53  PASS (exit 0)
   DERIVED list:22  PASS (exit 0)
   DERIVED list:104 PASS (exit 0)
