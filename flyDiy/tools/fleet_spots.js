@@ -19,7 +19,8 @@ const WI = IN.islandWorld('jolene', { premises: txt });
 const SH = L.islandObstacles(C, 'jolene', 'town').concat(L.treeTrunks(WI)).concat(L.registryObstacles(WI));
 const IX = L.index(SH);
 const VB = L.BUILDS.map(B => { const def = C.buildGen(PT.specOf(B.key).spec); return Object.assign({}, B, { def, dims: L.buildDims(C, def) }); });
-const foots = {}; for (const k in C.GP_PARKED_FOOT) { const f = C.GP_PARKED_FOOT[k]; foots[k] = { half: f[0], fwd: f[1], aft: f[2] }; }
+// the footprints the spots are cooked against (ARCHETYPES RETIRED, 24 Dec: the footprint set as it stood, frozen in 25_airfield.js FLEET_SPOT_FEET)
+const foots = {}; for (const k in C.FLEET_SPOT_FEET) { const f = C.FLEET_SPOT_FEET[k]; foots[k] = { half: f[0], fwd: f[1], aft: f[2] }; }
 foots.default = { half: C.GP_PARKED_DEFAULT[0], fwd: C.GP_PARKED_DEFAULT[1], aft: C.GP_PARKED_DEFAULT[2] };
 const t0 = Date.now(), SC = L.spotCensus(C, WI, IX, VB, foots);
 for (const p of SC.per) {

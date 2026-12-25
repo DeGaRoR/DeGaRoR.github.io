@@ -24,7 +24,7 @@ const doc = C.playerNormalise(C.playerMigrate(JSON.parse(JSON.stringify(raw))));
 const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8'));
 const world = { aerodromes: J.layers.runways.map(r => ({ id: r.id, name: r.name, kind: +r.surface === 4 ? 'water' : 'strip' })) };
 const nameOf = id => (world.aerodromes.find(a => a.id === id) || {}).name || id;
-const CUB = (d => ({ half: d[0], fwd: d[1], aft: d[2] }))(C.GP_PARKED_FOOT.cub);
+const CUB = (d => ({ half: d[0], fwd: d[1], aft: d[2] }))(C.FLEET_SPOT_FEET.cub);   // (ARCHETYPES RETIRED: the frozen set)
 
 const hangar = id => {
   const s = doc.sheds[id], res = C.playerResidents(doc, id);

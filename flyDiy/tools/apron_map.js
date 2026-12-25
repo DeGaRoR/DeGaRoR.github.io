@@ -43,7 +43,7 @@ const P = C.sitePattern(aero, site);
 const R = C.siteRunway(aero);
 
 // ---- what stands beside the way out ---------------------------------------------------------
-const ARCH = { 'arch:cub': { span: 10.7, len: 6.8 }, 'arch:c172': { span: 11.0, len: 8.3 }, 'arch:jodel': { span: 8.2, len: 6.4 } };
+const ARCH = { 'list:1': { span: 10.7, len: 6.8 }, 'list:50': { span: 11.0, len: 8.3 }, 'list:2': { span: 8.2, len: 6.4 } };   // (the parked keys, ARCHETYPES RETIRED 24 Dec)
 const parked = L.objects.filter(o => o.kind === 'aircraft').map(o => {
   const A = ARCH[o.key] || { span: 10, len: 7 };
   const nx = -Math.sin(o.yaw), nz = Math.cos(o.yaw);          // the premises' yaw: -pi/2 faces +x (east)

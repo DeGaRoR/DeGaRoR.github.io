@@ -122,8 +122,9 @@ if (!CORE && !PAGES) {   // (AFB39) the circuits' shards: their circuit in 'map'
 }
 const W0 = worlds.today, O0 = W0.premises.overlay, I = W0.island, WC = I.WC;
 const land = O0.rec.layers.runways.filter(r => +r.surface !== 4);
-const HALF = Math.max(...Object.values(C.GP_PARKED_FOOT).map(f => f[0]));   // the widest parked footprint's half-span
-const widest = Object.entries(C.GP_PARKED_FOOT).find(([, f]) => f[0] === HALF)[0];
+// (ARCHETYPES RETIRED, 24 Dec: the frozen footprint set the spots are cooked against, 25_airfield.js FLEET_SPOT_FEET)
+const HALF = Math.max(...Object.values(C.FLEET_SPOT_FEET).map(f => f[0]));   // the widest parked footprint's half-span
+const widest = Object.entries(C.FLEET_SPOT_FEET).find(([, f]) => f[0] === HALF)[0];
 const frame = r => { const E = [Math.cos(r.hdg), Math.sin(r.hdg)]; return p => { const dx = p[0] - r.c[0], dz = p[1] - r.c[1]; return [dx * E[0] + dz * E[1], -dx * E[1] + dz * E[0]]; }; };
 
 if (!CORE) {   // the pages' shard: the rows of 7 alone, on today's record and runways (nothing of 1-6, 9, 10: shard 0's)

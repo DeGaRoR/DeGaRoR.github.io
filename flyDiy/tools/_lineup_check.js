@@ -188,7 +188,7 @@ const segDist = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx
 // what stands on Jolene's club apron, off the record: the parked aircraft (fuselage + wing lines, the
 // archetype's span and length) and the fence's runs - tools/apron_map.js draws the same
 function apronFix(F) {
-  const ARCH = { 'arch:cub': { span: 10.7, len: 6.8 }, 'arch:c172': { span: 11.0, len: 8.3 }, 'arch:jodel': { span: 8.2, len: 6.4 } };
+  const ARCH = { 'list:1': { span: 10.7, len: 6.8 }, 'list:50': { span: 11.0, len: 8.3 }, 'list:2': { span: 8.2, len: 6.4 } };   // (the parked keys, ARCHETYPES RETIRED 24 Dec)
   const out = F.layers.objects.filter(o => o.kind === 'aircraft').map(o => {
     const A = ARCH[o.key] || { span: 10, len: 7 }, nx = -Math.sin(o.yaw), nz = Math.cos(o.yaw);
     const nose = [o.x + nx * A.len * 0.45, o.z + nz * A.len * 0.45], tail = [o.x - nx * A.len * 0.55, o.z - nz * A.len * 0.55];
