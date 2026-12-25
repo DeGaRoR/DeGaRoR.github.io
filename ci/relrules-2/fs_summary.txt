@@ -2,6 +2,7 @@ relrules-2 P6 on claude/fs1-on-rr2 e1956d25df8a3561313a10673704244f3d2481db
 HEAD e1956d25df8a3561313a10673704244f3d2481db ok
 build exit 0
 step1 exit 0 (67 s)
+step2 INSTANT exit 0 (1131 s)
 
 == fs_p6.log
 GATE lines:
@@ -17,4 +18,13 @@ FAIL rows:
 GARAGEFIRST, how many planes a first visit builds:
   ok     a first visit builds ONE aeroplane: the boot stands the listed Cub, nothing is loaded over it (WS-618)
 
-== fs_instant.log: still running or not started
+== fs_instant.log
+GATE lines:
+GATE INSTANT: PASS
+LENS lines:
+no LENS line on 32 rows
+DIFFER row headers:
+(none)
+FAIL rows:
+(none)
+all P6 steps finished
