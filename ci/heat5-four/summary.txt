@@ -1,0 +1,3 @@
+QUEUED - heat5-four (from * Engines · heat) at [CLOUD] WORKER-9, 2026-12-25T01:31:30Z.
+It runs on WORKER-9's live helper roster-cards, right after planes-cruci-g1 (started 01:29Z, ~1-2 h). roster-cards is an existing container, not a new one: it ran heat5-1 (DONE 01:29Z) and perf-garage-4. WORKER-9's own container is in one-lane REDS work (reds-fullb2-5a, A0's priority), and nothing may run beside it.
+Steps as asked (build; ef_before; four_old + --write with pushpull/trimotor restored; fields.txt; ef_after; ENGCONFIG,ENGUNITS,HEATNET at GATES_CORE=1 jobs=2). Results on this branch under ci/heat5-four/, summary RUNNING at start, ending "DONE heat5-four".
