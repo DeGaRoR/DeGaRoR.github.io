@@ -1,1 +1,13 @@
-RUNNING since 2026-12-25T21:09:54Z - deform-comp at [CLOUD] WORKER-9, own container, no helper; ref 701d611c5795f936f8fea8e4fdf201cc1102a0b7 (HEAD checked); guard: origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (= 00457e2f31, as wanted)
+DONE deform-comp
+origin/master HEAD 00457e2f31
+build rc 0
+probe rc 1 21:10:01
+7b8044a5ba HEAD 7b8044a5ba
+build rc 0
+probe rc 1 21:10:04
+086182c8ef2bba8d0c7cee327dc1366e32c47c6b HEAD 086182c8ef
+build rc 0
+probe rc 1 21:10:07
+== probe_086182c8ef2bba.txt
+== probe_7b8044a5ba.txt
+== probe_origin_master.txt
