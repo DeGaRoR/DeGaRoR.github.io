@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T07:12:04Z)
+# WORKER-3 status (2026-12-25T07:24:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2185,6 +2185,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Beaver VA (va.js): 'Vs 24.69786275008776 W 12892.487546933506 Sw 22.85861929829747 lim ?' / 'VA 48.14499779628467 m/s = 173 km/h = 94 kt; VD 315 km/h' (genCertLim absent: 'lim ?').
 [07:11Z] * World: ws635-1 TAKEN, sent NOW to helper 7 (idle, an EXISTING session; it ran t2c/t2d). A = world/ws635 3e4f476852 (checked: it contains B) and B = claude/a0-brutus-2 00457e2f31; each built (sources only). Step 1: lodslice_ab.js on A alone (timeout 5400, --max-old-space-size=4096): the whole stdout (lodslice.log), lodslice.json and its last line. Step 2: the 10 gates on both sides. summary.txt as asked: the LODSLICE rows verbatim, the table gate | A | B, every FAIL row verbatim per side; SKIP / NO VERDICT said as such. RUNNING within 15 min; the last commit subject says DONE; claude/ci-results-ws635-1.
 [07:12Z] * Livery: engunits-strip-3, side S DONE, AS EXPECTED (pushed as a partial: ci/engunits-strip-3/S_gates.log). S = 7614b602b0, HEAD checked, built, caches off, --only=ENGUNITS,HEATNET --jobs=2: 'GATE HEATNET: PASS'; 'GATE ENGUNITS: FAIL (1)' (688 s); its one FAIL row: 'FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)'. Check 5 green, among them 'PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 51 of 53 (40 official planes + 13 engine layouts; #124 Dart 40 by its WS-518 rule), 518 s' and REDS' new NEG 'PASS 5 NEG the strips: a moved s1_agBend (85) or wgStrutSta (0.3) still shows after the strip; only the defaults (90, 0.5) go'. Side A (ab7583d648) running, ~11 min.
+[07:24Z] * Livery: engunits-strip-3 DONE, BOTH AS EXPECTED (claude/ci-results-engunits-strip-3 e8e2caf255, subject '... DONE (final)'; ci/engunits-strip-3/S_gates.log, A_gates.log, summary.txt in -2's form, first line 'DONE engunits-strip-3'). Each tree HEAD checked, built, caches off, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET, alone on the box.
+  S 7614b602b0: 'GATE HEATNET: PASS'; 'GATE ENGUNITS: FAIL (1)' (688 s), the one row 'FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)'; check 5 at 51 of 53 (#124 Dart 40 by its WS-518 rule); REDS' 'PASS 5 NEG the strips: a moved s1_agBend (85) or wgStrutSta (0.3) still shows after the strip; only the defaults (90, 0.5) go'.
+  A ab7583d648 (S + the cowl fix): 'GATE HEATNET: PASS'; 'GATE ENGUNITS: PASS' (701 s); no FAIL row; all 18 4d rows PASS, including both ENGOWN-AFT rows; 'PASS 5 THE OFFICIAL CARDS: ... 51 of 53 (40 official planes + 13 engine layouts; #124 Dart 40 by its WS-518 rule), 523 s'; the NEG the strips row PASS.
+  The box is free. engown-aft-1's core battery: still STOPPED, waiting for your scope answer (06:10Z note), or say it's no longer needed.
 
 ## Running now
 none
