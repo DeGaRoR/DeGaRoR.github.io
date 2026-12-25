@@ -193,11 +193,13 @@ if (argv[0] === '--build') {
   { const a = typeof C.genCertLim === 'function' ? C.genCertLim(def) : null, c = typeof C.genCatNz === 'function' ? C.genCatNz(def.spec) : null;
     out.limN = a > 0 ? a : c > 0 ? c : null; out.limSrc = a > 0 ? 'genCertLim' : c > 0 ? 'genCatNz (the category)' : 'none'; }
   // 8d. the 15 % between the joint and its members, on the stamped sim (sim.cert() is the certificate certStamp used)
-  if (out.sized) { sim.reset(0); const Cc = sim.cert(), m = C.GEN_CERT.m, isEng = j => /^(ENG|CGE)/.test(def.nodes[j].tag || '');
+  // (the 8d rows on their own sim, stamped with the card's certificate as the bench's is - L.certOf, sim.certStamp; the
+  //  child's plain sim carries none: dmge's first run read "NO CERTIFICATE STAMPED" on every sized card)
+  if (out.sized) { const s8 = C.makeSim(def, null); s8.reset(0); const stamped = s8.certStamp(L.certOf(k)), Cc = stamped ? s8.cert() : null, m = C.GEN_CERT.m, isEng = j => /^(ENG|CGE)/.test(def.nodes[j].tag || '');
     const tg = i => def.nodes[def.beams[i].a].tag + '-' + def.nodes[def.beams[i].b].tag;
     const read = () => { const fit = [], mem = [], at = new Set(); if (!(Cc && Cc.Ft)) return { fit, mem };
-      sim.beams.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) { fit.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]) }); at.add(b.a); at.add(b.b); } });
-      sim.beams.forEach((b, i) => { if (b.seam || b.cls === 'gear' || (isEng(b.a) && isEng(b.b)) || !(at.has(b.a) || at.has(b.b))) return;
+      s8.beams.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) { fit.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]) }); at.add(b.a); at.add(b.b); } });
+      s8.beams.forEach((b, i) => { if (b.seam || b.cls === 'gear' || (isEng(b.a) && isEng(b.b)) || !(at.has(b.a) || at.has(b.b))) return;
         const ft = Cc.Ft[i] > 0 ? b.fu / (1.5 * m * Cc.Ft[i]) : Infinity, fc = !b.tens && Cc.Fc[i] > 0 && b.fc0 > 0 ? b.fc0 / (1.5 * m * Cc.Fc[i]) : Infinity;
         if (Math.min(ft, fc) < Infinity) mem.push({ i, f: Math.min(ft, fc), how: ft <= fc ? 'tension' : 'compression', key: C.genSizeKey(def.beams[i]) }); });
       fit.sort((x, y) => x.f - y.f); mem.sort((x, y) => x.f - y.f); return { fit, mem }; };
@@ -206,11 +208,11 @@ if (argv[0] === '--build') {
       memMin: R0.mem.length ? R0.mem[0].f : null, memMinAt: R0.mem.length ? tg(R0.mem[0].i) + ' (' + R0.mem[0].how + ')' : '-', capped: low(R0.mem).map(x => ({ key: x.key, at: tg(x.i), f: +x.f.toFixed(3), how: x.how })) };
     // its NEGs on the source: set on the sim, re-read through read(), put back, the sim reset
     out.d8neg = { fit: null, mem: null };
-    if (R0.fit.length) { const j = R0.fit[R0.fit.length - 1].i, bj = sim.beams[j], keep = bj.fu; bj.fu = 0.99 * 1.5 * m * Cc.Ft[j];
-      try { const G = read(); out.d8neg.fit = { at: tg(j), under: G.fit.filter(x => x.f < 1 - 1e-9).length, base: out.d8.fitUnder.length }; } finally { bj.fu = keep; sim.reset(0); } }
+    if (R0.fit.length) { const j = R0.fit[R0.fit.length - 1].i, bj = s8.beams[j], keep = bj.fu; bj.fu = 0.99 * 1.5 * m * Cc.Ft[j];
+      try { const G = read(); out.d8neg.fit = { at: tg(j), under: G.fit.filter(x => x.f < 1 - 1e-9).length, base: out.d8.fitUnder.length }; } finally { bj.fu = keep; s8.reset(0); } }
     const pin = new Set((PIN8D[k] || []).map(x => x.key)), free = R0.mem.filter(x => !pin.has(x.key) && x.f >= 1.15);
-    if (free.length) { const x = free[free.length - 1], bj = sim.beams[x.i], q = x.how === 'tension' ? 'fu' : 'fc0', keep = bj[q]; bj[q] = 1.5 * m * (x.how === 'tension' ? Cc.Ft[x.i] : Cc.Fc[x.i]);
-      try { const G = read(); out.d8neg.mem = { at: tg(x.i) + ' (' + x.how + ')', fresh: low(G.mem).filter(y => !pin.has(y.key)).length }; } finally { bj[q] = keep; sim.reset(0); } } }
+    if (free.length) { const x = free[free.length - 1], bj = s8.beams[x.i], q = x.how === 'tension' ? 'fu' : 'fc0', keep = bj[q]; bj[q] = 1.5 * m * (x.how === 'tension' ? Cc.Ft[x.i] : Cc.Fc[x.i]);
+      try { const G = read(); out.d8neg.mem = { at: tg(x.i) + ' (' + x.how + ')', fresh: low(G.mem).filter(y => !pin.has(y.key)).length }; } finally { bj[q] = keep; s8.reset(0); } } }
   if (out.sized && out.limN && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
   if (!/floats/i.test(k)) {
     out.trunk = [0, 2.5].map(off => { const r = L.atTrunk(k, { D: 40, agl: 4, V: 30, thr: 0, secs: 5, off }), s = L.lastRun.sim, X = s.damage(), fb = X.firstBreak, b = fb ? s.beams[fb.beam] : null;
