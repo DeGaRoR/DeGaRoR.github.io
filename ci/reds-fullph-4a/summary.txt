@@ -1,5 +1,5 @@
 reds-fullph-4a on f1b796d932502ced5fb1470778828672a2f813b5 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 13 of 14 lines done; updated 05:39:14Z
+RUNNING (WORKER-10, its own container, one lane): 14 of 14 lines done; updated 05:59:18Z
 
 line 00 (node tools/build.js   # claude/physics-t): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -67,20 +67,21 @@ DERIVED list:85 PASS  | GATE DERIVED: PASS
 DERIVED list:110 PASS  | GATE DERIVED: PASS
 DERIVED list:27 FAIL  | GATE DERIVED: FAIL
     FAIL list:27 Ultralight twin on floats
-GEARFALL pending (line 13)
-WATERRAMP pending (line 13)
-DMGSKINGPU pending (line 13)
-AIDS pending (line 13)
-WHEELSIZE pending (line 13)
-SIMWORKER pending (line 13)
-BENCH pending (line 13)
-DMGFPS pending (line 13)
-WATERDAMP pending (line 13)
-STAGES pending (line 13)
-KTX2 pending (line 13)
-BOATLAB pending (line 13)
-OBSTACLE pending (line 13)
-COOKRETRY pending (line 13)
+GEARFALL PASS  | GATE GEARFALL: PASS
+WATERRAMP PASS  | GATE WATERRAMP: PASS
+DMGSKINGPU PASS  | GATE DMGSKINGPU: PASS
+AIDS PASS  | GATE AIDS: PASS
+WHEELSIZE PASS  | GATE WHEELSIZE: PASS
+SIMWORKER PASS  | GATE SIMWORKER: PASS
+BENCH FAIL  | GATE BENCH: FAIL
+    FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 12)
+DMGFPS PASS  | GATE DMGFPS: PASS
+WATERDAMP PASS  | GATE WATERDAMP: PASS
+STAGES PASS  | GATE STAGES: PASS
+KTX2 PASS  | GATE KTX2: PASS
+BOATLAB PASS  | GATE BOATLAB: PASS
+OBSTACLE PASS  | GATE OBSTACLE: PASS
+COOKRETRY PASS  | GATE COOKRETRY: PASS
 
 SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/README.txt):
   COOKWAIT SKIPPED-BROWSER
@@ -88,4 +89,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 38 / FAIL 5 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 51 / FAIL 6 / NO VERDICT 0 / SKIPPED 4
