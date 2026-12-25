@@ -1,0 +1,6 @@
+sha: 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1 checked 00:16:54 (git rev-parse HEAD); worktree /workspace/wt-skis-2-m
+master 88761dc5a is a built commit: no build line, as asked
+job: * A0 REDS (for A0), cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+run_gates_long.js made as in reds-fullb2-3a line 2 (run_gates.js with the 1800_000 default timeout replaced by 10800_000), untracked, deleted after
+out: claude/ci-results-reds-progbase-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
