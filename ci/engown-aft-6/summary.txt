@@ -1,0 +1,29 @@
+DONE engown-aft-6 on ab7583d64: PASS 8 / FAIL 1 (ENGCONFIG) / NO VERDICT 0 / SKIPPED 1 (CARDS, browser) of 10. Base claude/a0-brutus-3 e44528645: ENGCONFIG FAIL with the same rows. engown-aft-6 ADDS NO RED.
+
+== FIX ab7583d64 (claude/engown-aft-wip-5): checkout -f, HEAD checked, built, caches off (FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1), run_gates --no-build --jobs=2 --verbose --only=<the 9 node gates>; the GATE lines (gates.log; fix/ holds G1.log, meta, summary):
+GATE REALBAND: PASS
+GATE SKINMAT: PASS
+GATE LIGHT: PASS
+GATE INSTANT: PASS
+GATE CLIP: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE ENGCONFIG: FAIL
+GATE BUILT: PASS
+CARDS: SKIPPED-BROWSER (tools/_cards_check.js:269 looks for Chrome, :344 drives it over a CDP WebSocket; node-only worker)
+
+== ENGCONFIG FAIL rows, FIX, word for word:
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+== BASE e44528645 (claude/a0-brutus-3): ENGCONFIG alone (--jobs=1), built the same way, caches off (base_gates.log; base/ holds G1-G2.log):
+GATE ENGCONFIG: FAIL
+== ENGCONFIG FAIL rows, BASE, word for word:
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+== FIX vs BASE: ENGCONFIG's ok/FAIL rows are identical on both sides (70 rows each, the same text once timings are taken out). The red is the base's (pushpull's load is not the saved aeroplane; the pushpull and trimotor cards DIFFER from their saved files).
+
+== Note: no GATES_CORE was set; this is the literal command. run_gates.js:1800-1803: --only implies the full scope.
