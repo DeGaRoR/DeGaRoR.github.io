@@ -92,3 +92,8 @@ note: the DC-3 stands 5.48 m high, 0.32 m over the book's 5.16 m (tail down; WS-
   18 planes in 173 s
 GATE REALBAND: FAIL
 (exit code 1)
+
+== A3 / B3 comparison (A3 = 88761dc5a on claude/ci-results-gliders-phA3; the same 6 gates, the same command):
+UNIFY: red on both, with the same 5 FAIL rows (all the tw_ski strip/TAIL rows). The ok/FAIL rows of both G1.logs are identical once the timings are taken out.
+REALBAND: PASS on A3, FAIL on B3. B3 adds this red: archaeo and ls4 moved (their build files changed). The rows are above, word for word.
+COCKPITCTL, PLANELISTS, BENCHTORN, REALREFS: PASS on both.
