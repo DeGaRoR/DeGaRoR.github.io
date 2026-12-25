@@ -105,6 +105,58 @@ const PAVEMENT = (() => {
     if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
     return s;
   }
+
+  // PAV-FAST (WS-579; THE USER via A0, 24 Dec, after the Plateau ground stills today / X2 / B on the 1060: "they all look equivalent to me,
+  // choose the fastest. Ensure all strips get these speed ups, not just plateau of course"): the 1060's X2 arm as ONE switch, the DEFAULT on
+  // Retro (gfx_settings PAVFAST_OF: this load's preset, read when the program is built - like the detail rung; a preset's change takes the
+  // next load). ?pavfast=1|0 a rig over it; 0 is today's text byte for byte. It is the one shared program, so every strip, apron and road of
+  // a loose class takes it at once, and a paved one the parts that reach it (the one-tap sets, the fbm table, the near pieces). Four cuts:
+  //   1. the LOOSE surfaces' layers dropped from the text (section 4b): the second ground and the coarse patches (mx, cx: two fbm, two noise
+  //      and up to two hex sets a pixel), the grass tufts' set over the worn ground, the drawn stones; the edge zone's band and creeping
+  //      grass on one octave (fbm -> noise). Paved classes never run these branches.
+  //   2. every set ONE TAP (pvTile's plain path: no hex blend of three rotated reads) - every class.
+  //   3. pvFbm ONE READ of a baked table: the same three octaves (0.5 / 0.3 / 0.2) of value noise baked once into a 2048 x 2048 R8 tile,
+  //      128 noise units across, octaves x2 / x4 so it wraps (same mean 0.500, sd 0.132 as the live fbm) - every class.
+  //   4. the strip's near pieces at 4 px of height error (STRIP-NEAR-LOD; 0.35 otherwise): a coarser lattice where its relief cannot be told.
+  // 1060 Retro, Cub, w15, GPU p50 (24 Dec): the strip view 38.4 -> 31.5 ms (steady30 96.8 %), the low pass 29.0 -> 25.8. VISUAL ONLY: the
+  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH
+  const FAST_Q = (/[?&]pavfast=([01])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
+  const fast = () => { if (FAST_Q) return FAST_Q === '1';
+    return !!(typeof window !== 'undefined' && window.GFX && window.GFX.pavfast && window.GFX.pavfast().on); };
+  const fastKey = () => (fast() ? 'fast:' : '');
+  const FAST_SUB = [
+    ['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'float mx = 0.0;   // PAV-FAST 1'],
+    ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = 0.0;   // PAV-FAST 1'],
+    ['grassK *= smoothstep(0.25, 0.85, pvNoise(uvS / 1.4 + 23.0) * 0.6 + pvNoise(uvS / 5.0 + 3.0) * 0.4) * cueK;', 'grassK = 0.0;   // PAV-FAST 1'],
+    ['if (rkK > 0.01) for (int bI = 1; bI < 2; bI++) {', 'if (false) for (int bI = 1; bI < 2; bI++) {   // PAV-FAST 1'],
+    ['float bn = pvFbm(uvS / 2.5 + 31.0);', 'float bn = pvNoise(uvS / 2.5 + 31.0);   // PAV-FAST 1'],
+    ['pvFbm(uvS / 1.7 + 77.0)', 'pvNoise(uvS / 1.7 + 77.0)'],
+    ['0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5)', '0.7 * (pvNoise(uvS / 4.0 + 23.0) - 0.5)'],
+    ['  if (uHex.y < 0.5 || gPlain > 0.999) return pvFetch(layer, st, vec2(1.0, 0.0), slot);\n', '  if (uHex.y > -1e9) return pvFetch(layer, st, vec2(1.0, 0.0), slot);   // PAV-FAST 2\n'],
+    ['float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }\n',
+     'uniform highp sampler2D uPvFbmT;\nfloat pvFbm(vec2 p) { return textureLod(uPvFbmT, p * 0.0078125, 0.0).r; }   // PAV-FAST 3 (128 units a tile)\n']];
+  const pavFast = s => { if (!fast()) return s; const miss = [];
+    for (const [x, y] of FAST_SUB) { if (s.indexOf(x) < 0) { miss.push(x.slice(0, 48)); continue; } s = s.split(x).join(y); }
+    if (miss.length) console.error('pavement PAV-FAST: not in this program: ' + miss.join(' | '));
+    return s; };
+  const stripPx = () => (fast() ? 4 : STRIPNEAR.px);
+  let FBMT_U = null;
+  const fbmTex = THREE => {   // (PAV-FAST 3) one bake a page, separable per octave: 4 M texels x 3 octaves
+    if (FBMT_U) return FBMT_U;
+    const N = 2048, B = 128, acc = new Float32Array(N * N), d = new Uint8Array(N * N), t0 = Date.now();
+    const lat = (P, seed) => { const a = new Float32Array(P * P); let s = (0x9e3779b9 ^ seed) | 0; for (let i = 0; i < a.length; i++) { s = (s + 0x6d2b79f5) | 0; let z = Math.imul(s ^ (s >>> 15), 1 | s); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; a[i] = (((z ^ (z >>> 14)) >>> 0) & 65535) / 65535; } return a; };
+    for (const [P, w, seed] of [[B, 0.5, 11], [B * 2, 0.3, 23], [B * 4, 0.2, 37]]) {
+      const a = lat(P, seed), I0 = new Int32Array(N), I1 = new Int32Array(N), F = new Float32Array(N);
+      for (let x = 0; x < N; x++) { const p = (x + 0.5) * P / N, i = Math.floor(p); let f = p - i; f = f * f * (3 - 2 * f); I0[x] = i; I1[x] = (i + 1) % P; F[x] = f; }
+      for (let y = 0; y < N; y++) { const r0 = I0[y] * P, r1 = I1[y] * P, fy = F[y], o = y * N;
+        for (let x = 0; x < N; x++) { const i0 = I0[x], i1 = I1[x], fx = F[x], h0 = a[r0 + i0] + (a[r0 + i1] - a[r0 + i0]) * fx, h1 = a[r1 + i0] + (a[r1 + i1] - a[r1 + i0]) * fx;
+          acc[o + x] += w * (h0 + (h1 - h0) * fy); } } }
+    for (let i = 0; i < d.length; i++) { const v = Math.round(acc[i] * 255); d[i] = v < 0 ? 0 : v > 255 ? 255 : v; }
+    const tx = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.generateMipmaps = false; tx.flipY = false; tx.name = 'pavement:fbm'; tx.needsUpdate = true;
+    try { if (typeof window !== 'undefined') window.FLYDIY_PAVFAST = { bakeMs: Date.now() - t0, N, B }; } catch (e) {}
+    return (FBMT_U = { value: tx });
+  };
   // PAVE-EXIT (A0 15 Dec; Perf Lead 16 Dec: at w15, a 42 m grass strip, the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen):
   // TWO CUTS OF WORK THAT SHOWS NOWHERE, both ON (CUTS_DEF; 16 Dec, RTX 3080, 5120 x 1440, w15, full detail, the pair -2.9 ms of 47). exit: a grass strip's see-through pixels leave before
   // the whole chain. lean: work whose result is thrown away is not done. Each is a CONSTANT of the program text (PV_EXIT, PV_LEAN): off, the
@@ -670,7 +722,7 @@ const PAVEMENT = (() => {
   // asked every few frames for the strip near the eye: the index composed again when a piece's grid changed (or `all`: the whole grid back)
   // (reach: STRIP-REACH's metres past the box's edge, stripReach; none: the whole width)
   function stripNearTick(L, x, y, z, ppr, whole, reach) {
-    const all = !STRIPNEAR.on || !!whole; let px = STRIPNEAR.px, ch = !L.attr && !all;
+    const all = !STRIPNEAR.on || !!whole; let px = stripPx(), ch = !L.attr && !all;
     if (all) { if (L.whole) return false; if (!L.was) { const O = new Uint32Array(L.full); for (const c of L.ch) c.l = 0; L.reach = Infinity; stripNearIndex(L, O); L.was = new L.THREE.BufferAttribute(O, 1); } L.g.setIndex(L.was); L.g.setDrawRange(0, Infinity); L.whole = true; STRIPNEAR.tris = L.full / 3; return true; }
     const to = STRIPNEAR.trim && reach > 0 ? reach : Infinity; if (to !== L.reach) { L.reach = to; ch = true; }
     ch = stripNearPick(L, x, y, z, ppr, px) || ch || L.whole; if (!ch) return false;
@@ -2895,8 +2947,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3176,8 +3229,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (o.keep) setKeep(m, o.keep);
       return tableMat(THREE);
     }
-    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
+    if (fast()) m.uniforms.uPvFbmT = fbmTex(THREE);   // (PAV-FAST 3)
+    m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); sh.fragmentShader = pavFast(sh.fragmentShader); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => fastKey() + 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3830,7 +3884,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
