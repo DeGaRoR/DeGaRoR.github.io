@@ -1,5 +1,5 @@
 reds-fullb3-2a on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 6 of 8 lines done; updated 18:35:53Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 8 lines done; updated 18:36:37Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -24,20 +24,20 @@ APSMOOTH FAIL  | GATE APSMOOTH: FAIL
     FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
     FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
-TECH pending (line 06)
-STORY pending (line 06)
-PLOTQUERY pending (line 06)
-GEO pending (line 06)
-DEPOSITCOST pending (line 06)
-SETTLE pending (line 06)
-BLDLIGHT pending (line 06)
-WINGSMITH pending (line 06)
-WATER pending (line 06)
-CLOCK pending (line 06)
-CGBAND pending (line 06)
-LEAVES pending (line 06)
-SNOWMUDFX pending (line 06)
-ANIMOTION pending (line 06)
+TECH PASS  | GATE TECH: PASS
+STORY PASS  | GATE STORY: PASS
+PLOTQUERY PASS  | GATE PLOTQUERY: PASS
+GEO PASS  | GATE GEO: PASS
+DEPOSITCOST PASS  | GATE DEPOSITCOST: PASS
+SETTLE running (line 06)
+BLDLIGHT PASS  | GATE BLDLIGHT: PASS
+WINGSMITH PASS  | GATE WINGSMITH: PASS
+WATER PASS  | GATE WATER: PASS
+CLOCK PASS  | GATE CLOCK: PASS
+CGBAND PASS  | GATE CGBAND: PASS
+LEAVES PASS  | GATE LEAVES: PASS
+SNOWMUDFX PASS  | GATE SNOWMUDFX: PASS
+ANIMOTION PASS  | GATE ANIMOTION: PASS
 ENGHEADS-PAGE pending (line 07)
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
@@ -45,4 +45,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   SHEETWORKER SKIPPED-BROWSER
   GARAGEBUGS SKIPPED-BROWSER
 
-counts so far: PASS 8 / FAIL 3 / NO VERDICT 0 / SKIPPED 3
+counts so far: PASS 21 / FAIL 3 / NO VERDICT 0 / SKIPPED 3
