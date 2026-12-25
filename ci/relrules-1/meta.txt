@@ -7,3 +7,7 @@ green start 2026-12-25T13:24:58Z HEAD 75d1cff84a2673a34fc50f0cf04cd27da3f63d94 (
 green build rc=0 HEAD after build 75d1cff84a2673a34fc50f0cf04cd27da3f63d94 2026-12-25T13:25:01Z
 green: (flyDiy/) node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff > green_c3.log  start 2026-12-25T13:25:01Z
 green: green_c3.log rc=1 end 2026-12-25T13:35:49Z OOM kills during 0
+rr start 2026-12-25T13:35:53Z HEAD cc98cd4a20f4142d3c0afaee3be854e2f5fa470f (want cc98cd4a20f4142d3c0afaee3be854e2f5fa470f) kills 0
+rr build rc=0 HEAD after build cc98cd4a20f4142d3c0afaee3be854e2f5fa470f 2026-12-25T13:35:57Z
+rr: (flyDiy/) node --max-old-space-size=8192 tools/_instant_rel_check.js > rr_instantrel.log  start 2026-12-25T13:35:57Z
+rr: rr_instantrel.log rc=137 end 2026-12-25T13:48:08Z OOM kills during 1
