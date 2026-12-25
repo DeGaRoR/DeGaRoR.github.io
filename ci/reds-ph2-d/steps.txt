@@ -5,3 +5,5 @@ line 01 start 09:07:48Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 09:07:49Z
 line 02 start 09:07:51Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 line 02 exit 1 09:39:00Z
+line 03 start 09:39:03Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+line 03 exit 1 09:48:45Z

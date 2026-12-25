@@ -1,5 +1,7 @@
-IN PROGRESS (3 of 11 lines done) - PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+IN PROGRESS (4 of 11 lines done) - PASS 0 / FAIL 2 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
 INSTANT          FAIL   | GATE INSTANT: FAIL (2 row(s) differ)
+ROCKMAP          FAIL   | GATE ROCKMAP: FAIL
+    FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 2.00 ms (max 11.1), total 3232 ms, instances 66428]
