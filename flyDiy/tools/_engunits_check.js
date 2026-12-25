@@ -341,6 +341,12 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
       "4d Propeller 2 coarse on the same disc: only its pitch is its own, and its thrust law follows it", JSON.stringify(po.engines[1].prop) + ' ' + JSON.stringify(q) + ' vs ' + JSON.stringify(dP.params.prop)); }
   const dS = C.buildGen(JSON.parse(JSON.stringify(same))), dA = C.buildGen(JSON.parse(JSON.stringify(alike))), dO = C.buildGen(JSON.parse(JSON.stringify(own)));
   check(H(dS) === H(dA) && !dS.params.props, '4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)');
+  // ENGOWN-AFT (25 Dec): "its own" still alike wears the cowl it was copied from - the aft cowl's turned scoop and its face
+  // scale kept - and the first row of its own that moves makes it its own shell (the NEG: that row is seen)
+  { const cu = s => JSON.stringify((s.cooling || {}).units || null), moved = go({ eu2_own: 1, eu2_propOwn: 1, eu2_fitNose: 0, eu2_cw_cowlLen: 0.35 });
+    const dM = C.buildGen(JSON.parse(JSON.stringify(moved))), m1 = ((moved.cooling || {}).units || [])[1] || {};
+    check(cu(alike) === cu(same) && !(((alike.cooling || {}).units || [])[1] || {}).own, '4d an engine its own but alike keeps the cowl it wears: the aft turn and the face scale (cooling.units as before)', cu(same) + ' vs ' + cu(alike));
+    check(!!m1.own && H(dM) !== H(dS), '4d ...and one row of its own moved makes it its own shell (NEG: its openings are its own, the build moves)', JSON.stringify(m1)); }
   const pp = dO.params.props || [];
   check(!pp[0] && pp[1] && pp[1].D === 2 && pp[1].Tstatic > dO.params.prop.Tstatic && pp[1].I > dO.params.prop.I,
     "4d the flight model gets Engine 2's own disc: a bigger one pulls harder standing and weighs more in the hand", JSON.stringify(pp[1]) + ' vs ' + JSON.stringify(dO.params.prop));
