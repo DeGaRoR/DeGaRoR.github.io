@@ -1,4 +1,4 @@
-reds-fullt4-3: line 7/15 done 15:50:28
+reds-fullt4-3: rerun of SIZECORE alone done 15:51:02
 so far: 27 PASS / 3 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
@@ -9,7 +9,7 @@ start: 2026-12-25T14:50:56Z
 each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
-SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
+SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || GATE SIZECORE: NO VERDICT (alone again too)
 SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
 CERTGATES        PASS       (line 3) GATE CERTGATES: PASS
 SCENERYLIGHTS    PASS       (line 4) GATE SCENERYLIGHTS: PASS
@@ -45,6 +45,20 @@ BOOTLIFT         FAIL       (line 7) GATE BOOTLIFT: FAIL (1)
 
 -- every FAIL row, word for word
 SIZECORE THROW, its run (its first 12 lines)
+    node:fs:440
+        return binding.readFileUtf8(path, stringToFlags(options.flag));
+                       ^
+    
+    Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+        at Object.readFileSync (node:fs:440:20)
+        at rawOf (/workspace/wt/flyDiy/tools/_load_build.js:87:48)
+        at Object.loadBuild (/workspace/wt/flyDiy/tools/_load_build.js:123:13)
+        at Object.<anonymous> (/workspace/wt/flyDiy/tools/_size_core_check.js:132:18)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+
+SIZECORE THROW, alone again (its first 12 lines)
     node:fs:440
         return binding.readFileUtf8(path, stringToFlags(options.flag));
                        ^
