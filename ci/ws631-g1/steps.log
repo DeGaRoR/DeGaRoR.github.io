@@ -4,3 +4,6 @@ base killed (HELD by A0) at 09:56Z after 614 s; 7 of 8 JSON lines; rule never st
 chunk 1 Twin_Otter_v2 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 1 Twin_Otter_v2 rule start 12:31:14
 chunk 1 Twin_Otter_v2 rule exit 0 wall 18 s end 12:31:32
+chunk 2 baron_2026-12-20 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 2 baron_2026-12-20 rule start 12:32:16
+chunk 2 baron_2026-12-20 rule exit 0 wall 18 s end 12:32:34
