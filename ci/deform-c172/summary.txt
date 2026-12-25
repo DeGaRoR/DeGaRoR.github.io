@@ -1,1 +1,1 @@
-RUNNING deform-c172 (WORKER-10, re-queued 16:49:19Z): after Brutus-3's lists 2a and 6t (A0's order), BEFORE reds-full4b-1 (* Deform's word on A0's).
+DROPPED deform-c172 (never started): A0 REDS moved it to W8 (16:59Z). WORKER-10
