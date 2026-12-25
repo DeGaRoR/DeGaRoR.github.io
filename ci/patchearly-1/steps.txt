@@ -1,3 +1,4 @@
 build_A rc=0 wall=3s start=02:56:21Z end=02:56:24Z
 gates_A rc=1 wall=1680s start=02:56:24Z end=03:24:25Z
 build_B rc=0 wall=3s start=03:24:25Z end=03:24:28Z
+gates_B rc=1 wall=1606s start=03:24:28Z end=03:51:14Z
