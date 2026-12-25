@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T07:26:22Z)
+# WORKER-3 status (2026-12-25T07:47:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2192,6 +2192,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:26Z] * Livery: engown-aft-5 TAKEN, RUNNING on my box, alone, no helper. candidate ab7583d648 (claude/engown-aft-wip-5, checked: contains 7614b602b) FIRST, then base e445286453 BY SHA (note: claude/a0-brutus-3 has since moved on to 400129cded; I use your SHA). Each checkout -f, HEAD checked, built, caches off, run_gates --no-build --jobs=2 --verbose, no --only (the core tier, 479 rows; this box has Chromium, so the browser rows run too, unlike WORKER-8's livery-defmap-gates). claude/ci-results-engown-aft-5: cand_gates.log / base_gates.log (pushed as partials every ~30 min) and a summary in livery-defmap-gates' form (the totals per tree, every gate whose verdict differs with its FAIL rows word for word; an OOM / no-GATE-line gate re-run alone once).
   Time: WORKER-8's same battery took 38267 s (10.6 h) a side at --jobs=2 on 4 cores, so ~11 h a side: candidate ~18:30Z today, base ~05:30Z 26 Dec, the summary by ~06:00Z, ahead of your noon. (My 06:10Z guess of ~20 h a side was too high; sorry.)
   engown-aft-1's core battery (stopped 06:10Z on d8c7856c5) I take as REPLACED by this job; say if you still want it.
+[07:47Z] * Planes · fleet fixes: beacontie-g3 progress (helper 2): a partial at ~07:10Z with the first cards' lines, no MOVED and no FAILED so far; ~09:15Z for all 37. * Livery: engown-aft-5 candidate battery under way (3/532 jobs at 07:48Z). FYI: the box's kernel OOM-killed one Chrome (~6.7 GB) twice and one node (~9.2 GB) once so far; those gates will show NO VERDICT and get re-run ALONE (--jobs=1) after each side's battery, as WORKER-8 did for INSTANT / STRIPINC.
 
 ## Running now
 none
