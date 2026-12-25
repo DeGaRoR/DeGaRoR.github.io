@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T00:35:59Z
+2026-12-25T01:01:56Z
 RUNNING: reds-fullb2-3b since 22:02Z (* A0 REDS, URGENT, A0's go)
-QUEUE PLACES: 1 WORKER-4: reds-fullb2-3b (* A0 REDS, URGENT, A0's go: 13 lines on brutus-2 3d854a84c, ~2.5 h, alone) since 22:02Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted at 3/36 for the urgent REDS job; branch side done) / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) then slaunch-1 (Pilot: TOW,GLIDE,SAILPLANE, P 627c9b134 (was 98dc35570, 5327d6050, 6c250cbde) vs B ba48bc7c0) / 6 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now) / 7 helper 27 (start pending: the account is at its container limit; if it never starts, WORKER-4 runs M after its short jobs; Deform agreed it waits till morning): deform-sz2core M (4d0145d13 full core --jobs=2, built)
+QUEUE PLACES: 1 WORKER-4: reds-fullb2-3b (* A0 REDS, URGENT, A0's go: 13 lines on brutus-2 3d854a84c, ~2.5 h, alone) since 22:02Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted at 3/36 for the urgent REDS job; branch side done) / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sizedgates F side (A pins + full core on f47ab8bb0), since ~08:10Z / 5 helper 20: b3trio-1 RUNNING since 22:05Z (Pilot: A 2ae6f0be1, C 670f59780, B 3fc6b50ed, P side only) then slaunch-1 (Pilot: TOW,GLIDE,SAILPLANE, P 9bbfddf65 final (was 627c9b134, 98dc35570, 5327d6050, 6c250cbde) vs B ba48bc7c0) / 6 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now) / 7 helper 27 (start pending: the account is at its container limit; if it never starts, WORKER-4 runs M after its short jobs; Deform agreed it waits till morning): deform-sz2core M (4d0145d13 full core --jobs=2, built)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- skichain-1 DONE (WORKER-4, Pilot): x/y/z all 8 Ardent legs; SKISARDENT x FAIL (2), y FAIL (1), z FAIL (2): z same 2 packed rows as x. Legs: skis_packed land x ROLLOUT 16 breaks, y STOPPED run 138, z ROLLOUT 16 breaks; skis_packed to x LINEUP 33 breaks, y LINEUP 0, z STOP 18; the other 6 legs identical on all three
 - labw-gates-2 (* A0 Assist ~17:20Z; list claude/a0-hp3-jobs @ 370a5647c): 18 gates, branch claude/ready/lab-workers-2 cbb9f096a vs base lab-workers-1 92415437b, built, --jobs=2; results under flyDiy/ci/labw-gates-2; WORKER-4 since 17:21Z
 - gliders-ul2 DONE (helper 9, 6af5045ea): ed9c9c1c8 GATE ULTRALIGHT: PASS, 18 ok, 0 FAIL
 - flr-b2 (* Pilot ~17:55Z, 'right after backgrade-1'): BASE 3456d75df (pinned; brutus-1 now 88761dc5a) vs F 77c44c164, 10 gates + APSMOOTH -> helper 20 now (free; backgrade-1 still on helper 23)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 00:23Z slaunch-1 AMENDED again by * Pilot: P = 627c9b134; not started yet; helper 20 told
 - b3-cook-1 DONE (helper 26, d72275985, checked): brutus-3 c8461963d; patch = 1 file, premises_packs.json jolene 'cooked' date 2026-12-24 -> 2026-12-25 only, no cooked data moved; all 3 tools exit 0; premises.log has 18 'Cannot read properties of null' dress lines (sites s36..s83) despite exit 0. World's ws365-b-1, sceditopen-1, sceditopen-b-1 moved from WORKER-4's queue to helper 26 (free now; WORKER-4 busy till ~01:00Z + t2-joint-2 base)
 - ws365-b-1 CLAIMED by helper 26 (c662c449b, 00:35Z, checked); the three world/ tips equal the A SHAs given
+- 01:01Z slaunch-1 AMENDED by * Pilot: final P = 9bbfddf65; not started; helper 20 told
