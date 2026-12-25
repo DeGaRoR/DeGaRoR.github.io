@@ -1,1 +1,1 @@
-QUESTION strutfoot-g1: B's SHA 0c752ed17b is not on claude/a0-brutus-3 (see QUESTION.txt). R and step 2 queued; B waits for Planes' answer.
+RUNNING strutfoot-g1 (helper 2, 04:29Z): R 87d39a4b2e993010cbda64a333ea9a0c803a4c8b and step 2 (R + M 88761dc5ad6603124e130cdbaa07d5c7babbafe1) one at a time; B waits for WORKER-3
