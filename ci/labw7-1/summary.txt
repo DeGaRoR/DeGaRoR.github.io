@@ -1,1 +1,21 @@
-RUNNING labw7-1 (WORKER-3 helpers 7 (A) and 8 (B), 2026-12-25T12:15:22Z)
+DONE labw7-1 (WORKER-3: A on helper 7, B on helper 8, D on the box; all three variants done 14:36Z)
+
+A = c88acaced28e4fc0e876b46de0c983c2eed04c35 (claude/labw-7-crewin; A2 = aee556b12a, the needles row only)
+  A_instant.log (c88acaced2):                 GATE INSTANT: FAIL (1 row(s) differ)       cub seed DIFFER 22 (noise 3), AEROSKIN MeshPhysicalMaterial vs MeshStandardMaterial @104/@121/@134; metal 943/943 same
+  A_instantrel.log (c88acaced2, NO --specdiff, default heap; superseded by the next line): GATE INSTANTREL: FAIL (4 row(s) differ)
+  A_instantrel_specdiff.log (c88acaced2, 8192, --specdiff): GATE INSTANTREL: FAIL (4 row(s) differ)
+      dc3 wgSpan DIFFER 371 + spec 4abacbb9bf7620bc vs 43d62274f0c1b220 -> SPEC DIFFERS at 6 path(s): spec.gear.wells.{0,1}.span.0 short 0.189 long 0.184; .span.1 short 0.225 long 0.22; .wingL short 241.123 long 256.932
+      petrel seed DIFFER 418 (noise 5); petrel wgSpan DIFFER 44 (noise 5) (edVessel_0R_dress ends/flange/straps sizes); cub seed DIFFER 22
+  A_core.log (c88acaced2):                    GATE BOOTLIFT: FAIL (1) 'FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)'; GATE UISMOKE: PASS; GATE BOOT: PASS; GATE COMMITHYGIENE: PASS
+  A2_instant.log (aee556b12a):                GATE INSTANT: FAIL (1 row(s) differ)       cub seed DIFFER 22 (unchanged); needles rows: cub 'needles same: 14 right after the seed and after the long build', metal 'needles same: 17 ...'
+B = b9a9bd173c79c488eb2662faa70644f8c5265e4d (claude/labw-7-nocut)
+  B_instant.log:                              GATE INSTANT: FAIL (1 row(s) differ)       cub wgSpan DIFFER 19 (noise 3), the same skin material swap; seed 'not armed (?relslice=0 or no seed step) - not judged'
+  B_instantrel.log (NO --specdiff, default heap; superseded): GATE INSTANTREL: FAIL (1 row(s) differ)
+  B_instantrel_specdiff.log (8192, --specdiff): GATE INSTANTREL: FAIL (1 row(s) differ)  cub wgSpan DIFFER 19; NO 'SPEC DIFFERS' block (the spec hashes are equal: a scene/material difference)
+  B_core.log:                                 GATE BOOTLIFT: FAIL (1) (the same 'FAIL hard' row as A); GATE UISMOKE: PASS; GATE BOOT: PASS; GATE COMMITHYGIENE: PASS
+D = a3965f7f41e356e024f13995e3ed46871c178071 (claude/labw-7-nocut-long2)
+  D_instantrel.log (8192, --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff): GATE INSTANTREL: FAIL (2 row(s) differ)
+      dc3 wgSpan DIFFER 371 + spec, SPEC DIFFERS at the same 6 gear.wells paths as A; petrel wgSpan DIFFER 44 (noise 5); seeds 'not armed' + '(experiment D) two long builds run'
+
+No OOM, no kill, every gate a verdict. Every DIFFER row with its @N lines word for word: A_summary.txt, B_summary.txt, D_summary.txt.
+Note: both first INSTANTREL runs lacked Garage's --specdiff / 8192 addition (the relay reached the helpers late); each was re-run with it (the *_specdiff logs).
