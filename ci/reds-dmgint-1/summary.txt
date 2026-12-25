@@ -1,0 +1,6 @@
+RUNNING since 2026-12-25T16:14:25Z
+JOB reds-dmgint-1 (* A0 REDS) on WORKER-5, between lines line 4 and the next of reds-fullt4-5; each ref: checkout -f, node tools/build.js (testing only, never committed), node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+
+51b0cbf4a9574768a69fbe7121626a27aa786ef8 (physics-trial-3): not run yet
+2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 (Brutus-3, trial-4's first parent): not run yet
+62f3d143a52b2a117ef73012fef209ad8addbca8 (trial-4): not run yet
