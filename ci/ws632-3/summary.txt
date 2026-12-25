@@ -1,3 +1,114 @@
-PARTIAL ws632-3: towngeo done on A, the gates next (helper 26)
+DONE ws632-3: TOWNGEO AB NO VERDICT; A 10/0, B 10/0
+(A and B each counted on their verdict runs: on each side one gate's first run lost its inline child to an OOM kill = NO VERDICT, and its rerun alone at --jobs=1 PASSED. TOWNGEO: timeout 7200, exit 124.)
 
-towngeo last line: A: {"side":"A","error":"Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js:35:49)"}
+A = dbf65058bd6bee1f3de9780f6bed6cc101328504 (world/ws632), B = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (claude/a0-brutus-2). Full HEAD checks OK, full clone, nproc 4.
+
+1. TOWNGEO (step 1, A only, alone): timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+   exit 124 at 10:01:06Z (started 08:01Z) = NO VERDICT. No 'TOWNGEO AB:' last line, no towngeo.json, no OOM kill during it.
+   TOWNGEO rows printed (all of towngeo.log):
+     A: {"side":"A","error":"Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js:35:49)"}
+   The A child ran ~58 min and ended in that error; the B child ran ~63 min until the timeout stopped it; NA and NB never started. RSS and CPU every 10 min: towngeo_ps.txt.
+
+2. gate | A | B   (first run; the verdict run if it differs)
+   PATCHWORKER | FAIL (OOM-killed child) -> rerun PASS   | PASS
+   COMPSTEPS   | PASS                                    | FAIL (OOM-killed child) -> rerun PASS
+   PREMISES    | PASS                                    | PASS
+   PREMCOOK    | PASS                                    | PASS
+   CITYHOST    | PASS                                    | PASS
+   SCENERYED   | PASS                                    | PASS
+   OBSTACLE    | PASS                                    | PASS
+   HITBOX      | PASS                                    | PASS
+   LIFE        | PASS                                    | PASS
+   COMMITHYGIENE| PASS                                    | PASS
+
+3. FAIL rows, word for word
+   A (A.log):
+     [PATCHWORKER]   FAIL the inline child: exit null 
+   A A_rerun_PATCHWORKER.log: 0 FAIL rows
+   B (B.log):
+     [COMPSTEPS] FAIL the inline child: exit null 
+   B B_rerun_COMPSTEPS.log: 0 FAIL rows
+   The two first-run FAILs were OOM kills:
+     [13741.954238] Memory cgroup out of memory: Killed process 11307 (node) total-vm:71618624kB, anon-rss:6940284kB, file-rss:36696kB, shmem-rss:0kB, UID:0 pgtables:42980kB oom_score_adj:0
+     [14835.272939] Memory cgroup out of memory: Killed process 11898 (node) total-vm:71599936kB, anon-rss:6935608kB, file-rss:36996kB, shmem-rss:0kB, UID:0 pgtables:42800kB oom_score_adj:0
+     (11307 = A's PATCHWORKER inline child; 11898 = B's COMPSTEPS inline child; two ~6-7 GB children side by side at --jobs=2 on this 15 GB box)
+
+4. OBSTACLE's row, both sides
+   A: ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+   B: ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+
+5. every GATE line
+   A.log:
+     GATE PATCHWORKER: FAIL
+     GATE COMPSTEPS - build c1d9c2aa9856; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+     GATE COMPSTEPS: PASS
+     GATE COMMITHYGIENE: PASS
+     GATE PREMISES: PASS
+     GATE SCENERYED: PASS
+     GATE PREMCOOK
+     GATE PREMCOOK: PASS
+     GATE CITYHOST: PASS
+     GATE OBSTACLE: PASS
+     GATE HITBOX: PASS
+     GATE LIFE: PASS
+   B.log:
+     GATE PATCHWORKER - build 816a65f3c73f; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":16044.703289999969,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":2354} | the house worker {"kept":0}
+     GATE PATCHWORKER: PASS
+     GATE COMPSTEPS: FAIL
+     GATE COMMITHYGIENE: PASS
+     GATE PREMISES: PASS
+     GATE SCENERYED: PASS
+     GATE PREMCOOK
+     GATE PREMCOOK: PASS
+     GATE CITYHOST: PASS
+     GATE OBSTACLE: PASS
+     GATE HITBOX: PASS
+     GATE LIFE: PASS
+   A_rerun_PATCHWORKER.log:
+     GATE PATCHWORKER - build c1d9c2aa9856; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":13740.55027399982,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":1837} | the house worker {"kept":0}
+     GATE PATCHWORKER: PASS
+   B_rerun_COMPSTEPS.log:
+     GATE COMPSTEPS - build 816a65f3c73f; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+     GATE COMPSTEPS: PASS
+
+timing tables:
+   A:
+     ──────── summary ────────
+     PATCHWORKER FAIL   188.0 s
+     COMPSTEPS PASS   466.1 s
+     COMMITHYGIENE PASS     1.9 s
+     PREMISES  PASS    91.6 s
+     SCENERYED PASS    54.0 s
+     PREMCOOK  PASS   617.5 s  [1 row PARKED]
+     CITYHOST  PASS    26.7 s
+     OBSTACLE  PASS   117.7 s
+     HITBOX    PASS   408.8 s
+     LIFE      PASS     0.3 s
+     total           1972.6 s
+     wall            1041.5 s  (jobs 2)
+     BATTERY: FAIL — never deliver red.
+   B:
+     ──────── summary ────────
+     PATCHWORKER PASS   499.1 s
+     COMPSTEPS FAIL   215.2 s
+     COMMITHYGIENE PASS     1.6 s
+     PREMISES  PASS    83.2 s
+     SCENERYED PASS    51.5 s
+     PREMCOOK  PASS   607.6 s  [1 row PARKED]
+     CITYHOST  PASS    25.7 s
+     OBSTACLE  PASS   107.3 s
+     HITBOX    PASS   391.8 s
+     LIFE      PASS     0.2 s
+     total           1983.2 s
+     wall            1039.0 s  (jobs 2)
+     BATTERY: FAIL — never deliver red.
+   A_rerun_PATCHWORKER:
+     ──────── summary ────────
+     PATCHWORKER PASS   446.7 s
+     total            446.7 s
+     BATTERY: PASS
+   B_rerun_COMPSTEPS:
+     ──────── summary ────────
+     COMPSTEPS PASS   468.9 s
+     total            468.9 s
+     BATTERY: PASS

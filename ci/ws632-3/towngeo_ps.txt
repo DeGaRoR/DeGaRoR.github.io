@@ -1,0 +1,48 @@
+== 2026-12-25T08:49:32Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459       48:26  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460       48:26  0.0 38104 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10468       48:26  108 5864196 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side A --dist 4000 --frames 30000 --at -1
+10712       00:00  0.0  3296 bash /tmp/claude-0/s/165745269853/scratchpad/pslog.sh /tmp/claude-0/s/165745269853/scratchpad/res_ws632-3/ci/ws632-3/towngeo_ps.txt towngeo_ab.js
+== 2026-12-25T08:49:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459       48:34  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460       48:34  0.0 38104 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10468       48:34  108 5864228 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side A --dist 4000 --frames 30000 --at -1
+== 2026-12-25T08:59:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459       58:34  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460       58:34  0.0 38104 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10468       58:34  107 5867444 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side A --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:09:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:08:34  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:08:34  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       02:34  151 4534320 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:19:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:18:34  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:18:34  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       12:34  117 5709456 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:29:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:28:34  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:28:34  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       22:34  112 5670448 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:39:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:38:35  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:38:35  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       32:34  109 5870828 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:49:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:48:35  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:48:35  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       42:34  108 5915200 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T09:59:41Z
+  PID     ELAPSED %CPU   RSS COMMAND
+10459    01:58:35  0.0  1800 timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10460    01:58:35  0.0 38692 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json
+10805       52:34  107 5918824 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/165745269853/scratchpad/wt_ws3_A/flyDiy/tools/perf/towngeo_ab.js --side B --dist 4000 --frames 30000 --at -1
+== 2026-12-25T10:09:41Z
+(no towngeo process)

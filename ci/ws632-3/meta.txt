@@ -1,0 +1,58 @@
+JOB ws632-3, helper 26 of WORKER-4. Build logs not committed. dmesg 'Killed process' count: 1 at the start (an earlier job's Chrome), 3 after step 2 (the two kills above).
+
+== meta_A ==
+side=A sha=dbf65058bd6bee1f3de9780f6bed6cc101328504
+HEAD check: git rev-parse HEAD = dbf65058bd6bee1f3de9780f6bed6cc101328504
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+kills_before: 1
+start_utc: 2026-12-25T08:01:03Z
+cmd: node tools/build.js > A_build.log 2>&1 (written to the results dir, not committed)
+  exit: 0
+cmd (step 1, alone): timeout 7200 node --max-old-space-size=6144 tools/perf/towngeo_ab.js --out ../ci/ws632-3/towngeo.json > towngeo.log 2>&1
+  exit: 124  (2026-12-25T10:01:06Z)  kills now: 1
+  (no towngeo.json written)
+cmd (step 2): timeout 5400 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,COMPSTEPS,PREMISES,PREMCOOK,CITYHOST,SCENERYED,OBSTACLE,HITBOX,LIFE,COMMITHYGIENE > A.log 2>&1
+  exit: 1  (2026-12-25T10:18:30Z)  kills now: 2
+end_utc: 2026-12-25T10:18:30Z
+kills_after: 2
+worktree removed
+
+== meta_B ==
+side=B sha=00457e2f319d5690143eb84f28a4b85997a1b7a4
+HEAD check: git rev-parse HEAD = 00457e2f319d5690143eb84f28a4b85997a1b7a4
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+kills_before: 2
+start_utc: 2026-12-25T10:18:52Z
+cmd: node tools/build.js > B_build.log 2>&1 (written to the results dir, not committed)
+  exit: 0
+cmd (step 2): timeout 5400 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,COMPSTEPS,PREMISES,PREMCOOK,CITYHOST,SCENERYED,OBSTACLE,HITBOX,LIFE,COMMITHYGIENE > B.log 2>&1
+  exit: 1  (2026-12-25T10:36:14Z)  kills now: 3
+end_utc: 2026-12-25T10:36:14Z
+kills_after: 3
+worktree removed
+
+== meta_A_rerun_PATCHWORKER ==
+RERUN PATCHWORKER on side A alone at --jobs=1 (first run: its inline child OOM-killed -> NO VERDICT)
+sha=dbf65058bd6bee1f3de9780f6bed6cc101328504 HEAD=dbf65058bd6bee1f3de9780f6bed6cc101328504
+nproc: 4
+kills_before: 3
+start_utc: 2026-12-25T10:38:02Z
+build exit: 0
+cmd: timeout 5400 node tools/run_gates.js --no-build --jobs=1 --verbose --only=PATCHWORKER > A_rerun_PATCHWORKER.log 2>&1
+exit: 0  (2026-12-25T10:45:31Z)  kills now: 3
+end_utc: 2026-12-25T10:45:31Z
+
+== meta_B_rerun_COMPSTEPS ==
+RERUN COMPSTEPS on side B alone at --jobs=1 (first run: its inline child OOM-killed -> NO VERDICT)
+sha=00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD=00457e2f319d5690143eb84f28a4b85997a1b7a4
+nproc: 4
+kills_before: 3
+start_utc: 2026-12-25T10:45:52Z
+build exit: 0
+cmd: timeout 5400 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMPSTEPS > B_rerun_COMPSTEPS.log 2>&1
+exit: 0  (2026-12-25T10:53:43Z)  kills now: 3
+end_utc: 2026-12-25T10:53:43Z
