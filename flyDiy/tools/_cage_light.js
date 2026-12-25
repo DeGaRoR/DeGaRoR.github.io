@@ -1649,6 +1649,14 @@ const level = (P, k) => {
 };
 
 const prevPost = PAGE.post;
+// LENSMATS-1 (* Garage · phone UI, 25 Dec; GATE INSTANT's LENS line on lab-workers-6/7): THE LENS AND CUP MATERIALS STAND FROM THE
+// SCRIPT'S LOAD. window.CAGE_LIGHT is published at the END of this layer's run (below), and the panel layer runs BEFORE it in the
+// chain: on the first build of a page the panel's instrument beads, post lenses, gauge cups and gear lamps found no CAGE_LIGHT and
+// fell back to the needle / amber paint (the Cub's three knob beads in 0xe8e4d8, unlit). A later partial build keeps the panel's
+// knobs; only a whole build re-dressed them. Master hid it because the panel kit landed after the first build; asking the kit
+// early (LAB-WORKERS 3) built the knobs in that first build. lensMat / cupMat are pure factories over emMats: the panel reads
+// them here when the layer has not run yet
+window.CAGE_LIGHT_MATS = { lensMat, cupMat };
 PAGE.post = (ctx) => {
   if (prevPost) prevPost(ctx);
   // G1303: a drag tick - built when the hand stops. G2782: the LAMPS hide, the real lights stay: a hidden group
