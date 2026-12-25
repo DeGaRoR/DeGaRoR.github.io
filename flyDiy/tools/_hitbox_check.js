@@ -180,7 +180,7 @@ console.log('2. every archetype from its spec');
   const RP = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
   const a = RP.indexOf('// ---- HIT BANK (WS-632) BEGIN'), b = RP.indexOf('// ---- HIT BANK (WS-632) END');
   if (check(a > 0 && b > a, 'the HIT BANK block is in render_premises.js')) {
-    const pick = new Function(RP.slice(a, b) + '\nreturn hitPickNext;')();
+    const HB = new Function(RP.slice(a, b) + '\nreturn { hitPickNext, hitNearR };')(), pick = HB.hitPickNext, nearR = HB.hitNearR;
     const all = () => true, none = () => false, C = ds => ds.map((d, i) => ({ i, d }));
     const p1 = pick(C([120, 900]), all, 600, -40);
     check(p1 && p1.i === 0 && p1.must, 'a ready obstacle 120 m off registers on a bank 40 ms in debt (must)', JSON.stringify(p1));
@@ -195,9 +195,18 @@ console.log('2. every archetype from its spec');
     const p6 = pick(C([600, 601]), all, 600, -1);
     check(p6 && p6.i === 0 && p6.must, 'the radius itself is near (600 m registers)', JSON.stringify(p6));
     check(pick([], all, 600, 5) === null && pick(C([10]), none, 600, 5) === null, 'none pending, or none ready: nothing');
-    // the wiring: the tick's call takes the bank, the near radius covers the lots' (LOT_NEAR 600), the stream credits once
-    check(/hitPendingStep\(true\);/.test(RP) && /near: \(m => \(m \? \+m\[1\] : 600\)\)/.test(RP), 'the premises\' tick asks in flight (hitPendingStep(true)), the near radius 600 m by default');
+    // the forced radius follows the aircraft (A0 25 Dec: reach is time, not distance): 10 s of travel, never under 120 m
+    check(nearR(undefined, 120, 10) === 120 && nearR(0, 120, 10) === 120 && nearR(8, 120, 10) === 120 && nearR(60, 120, 10) === 600, 'the forced radius: 120 m standing or taxiing (8 m/s), 600 m at 60 m/s', [nearR(0, 120, 10), nearR(8, 120, 10), nearR(60, 120, 10)].join(' / '));
+    // the wiring: the tick's call takes the bank, the radius from the stream's speed (floor 120 m, 10 s), the stream credits once
+    check(/hitPendingStep\(true\);/.test(RP) && /floor: \(m => \(m \? \+m\[1\] : 120\)\)/.test(RP) && /secs: 10,/.test(RP) && /HITBANK\.near = hitNearR\(S\.av, HITBANK\.floor, HITBANK\.secs\);/.test(RP), 'the premises\' tick asks in flight (hitPendingStep(true)), the radius 10 s of the aircraft\'s speed, 120 m at least');
     check((RP.match(/S\.cf = freezeTick \+ 1;/g) || []).length === 2, 'both streams (the page\'s, the worker\'s) mark the frame\'s credit');
+    // the big rasters in slices hand hitAdd what shapeOf would have made: the same soup (shapeOf's own walk, prep), the same raster
+    // call's arguments, the same frame, the same tallies (GATE OBSTACLE: the sliced raster IS the whole raster, byte for byte)
+    check(/if \(prep\) return \{ pos, idx, base, cell, px, py, pz, yaw \};\n    const shape = OBSTACLES\.rasterise\(pos, idx, cell, base \? \{ base \} : undefined\);/.test(RP)
+      && /OBSTACLES\.rasterBegin\(P\.pos, P\.idx, P\.cell, P\.base \? \{ base: P\.base \} : undefined\)/.test(RP)
+      && /shape \? \{ x: P\.px, z: P\.pz, yaw: P\.yaw, y0: P\.py, shape \} : null/.test(RP)
+      && /if \(P\.base\) STATS_HIT\.base\+\+; else STATS_HIT\.walk\+\+;/.test(RP)
+      && /\(pre !== undefined \? pre : shapeOf\(grp, cell \|\| 0\.5\)\)/.test(RP), 'a raster made in slices is handed to hitAdd as shapeOf makes it (the soup, the call, the frame, the tallies)');
   }
 }
 if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('GATE HITBOX: ' + (bad ? 'FAIL' : 'PASS')); process.exit(bad ? 1 : 0); }

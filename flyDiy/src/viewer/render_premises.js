@@ -94,6 +94,9 @@ function hitPickNext(c, ready, near, bank) {
   }
   return null;
 }
+// the forced radius (A0 25 Dec: reach is a matter of time, not distance): `secs` of travel at the aircraft's ground speed v
+// (m/s), never under `floor` - standing or taxiing ~120 m, at 60 m/s 600 m
+function hitNearR(v, floor, secs) { return Math.max(floor, (v > 0 ? v : 0) * secs); }
 // ---- HIT BANK (WS-632) END ---------------------------------------------------------------------------------------------
 // PERF-WORLDBUILD (22 Nov 2026): THE MATERIAL MAP'S RASTER, SELF-CONTAINED - paintMaterials' loop (the record's material
 // polygons' weights, O.materialWeight, into the N x N RGBA bytes D over the world box mb / MW / MH; slots[q]: material q's
@@ -3862,7 +3865,7 @@ function make(THREE, scene, world, rec0, opts) {
   function tickPost(dt) {
     if (SIDEL.ids.size) sideTick();   // (WS-369: the roads' border laid once the player flies)
     let t = tmNow(), t1;
-    hitPendingStep(true);   // (WS-632: in flight on the stream's bank, the nearest first)
+    HITBANK.tickAt = performance.now(); hitPendingStep(true);   // (WS-632: in flight on the stream's bank, the nearest first)
     t1 = tmNow(); TM.ms[TMI.hit] += t1 - t; t = t1;
     if (TRAMS.size) for (const [, tr] of TRAMS) { tr.run.tick(dt).apply(); if (CABIN_FAR > 0 && tr.cabs) cabinCut(tr.cabs); }
     t1 = tmNow(); TM.ms[TMI.trams] += t1 - t; t = t1;
@@ -4221,7 +4224,7 @@ function make(THREE, scene, world, rec0, opts) {
   const OBST_IDS = new Set();
   const STATS_HIT = { base: 0, walk: 0 };   // G844: registrations over a worker's shape0 / whole walks
   // (G844: a group the house worker rasterised - userData.shape0, its own bags - walks only what the page added: its props)
-  function shapeOf(grp, cell) {
+  function shapeOf(grp, cell, prep) {   // (prep, WS-632: the soup and the frame, not rasterised - hitBankStep slices the raster)
     const base = grp.userData.shape0 && grp.userData.shape0.cell === cell ? grp.userData.shape0 : null, skip = base ? grp.userData.bagMeshes : null;
     grp.updateMatrixWorld(true);
     const e = grp.matrixWorld.elements, yaw = Math.atan2(e[8], e[0]), px = e[12], py = e[13], pz = e[14];
@@ -4263,6 +4266,7 @@ function make(THREE, scene, world, rec0, opts) {
     }
     walk(grp);
     if (!idx.length && !base) return null;
+    if (prep) return { pos, idx, base, cell, px, py, pz, yaw };
     const shape = OBSTACLES.rasterise(pos, idx, cell, base ? { base } : undefined);
     if (base) STATS_HIT.base++; else STATS_HIT.walk++;
     return shape ? { x: px, z: pz, yaw, y0: py, shape } : null;
@@ -4319,7 +4323,7 @@ function make(THREE, scene, world, rec0, opts) {
   // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
   // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
   const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
-  function hitAdd(grp, tag, cell, then) {
+  function hitAdd(grp, tag, cell, then, pre) {   // (pre, WS-632: shapeOf's answer made in slices - an object, or null for none)
     const R = OBS(); if (!R || !grp) return 0;
     cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
@@ -4332,7 +4336,7 @@ function make(THREE, scene, world, rec0, opts) {
     const sk = grp.userData && grp.userData.hitShare ? tag + '|' + grp.userData.hitShare + '|' + (cell || 0.5) : null;
     let shared = null;
     if (sk && HIT_SHARE.has(sk)) { grp.updateMatrixWorld(true); const e = grp.matrixWorld.elements; shared = { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape: HIT_SHARE.get(sk) }; }
-    try { const s = shared || air || shapeOf(grp, cell || 0.5); if (!s) return 0; if (sk && !shared) HIT_SHARE.set(sk, s.shape); s.tag = tag; const id = R.add(s); (grp.userData.obst = grp.userData.obst || []).push(id); OBST_IDS.add(id); if (then) then(id); return id; }
+    try { const s = shared || air || (pre !== undefined ? pre : shapeOf(grp, cell || 0.5)); if (!s) return 0; if (sk && !shared) HIT_SHARE.set(sk, s.shape); s.tag = tag; const id = R.add(s); (grp.userData.obst = grp.userData.obst || []).push(id); OBST_IDS.add(id); if (then) then(id); return id; }
     catch (e) { console.warn('obstacle', tag, e && e.message); return 0; }
   }
   // WS-632 (A0 25 Dec; Perf Lead's home start: the town queue's last ~4 s ran +15 to +70 ms a frame over its 3 ms bank):
@@ -4340,34 +4344,79 @@ function make(THREE, scene, world, rec0, opts) {
   // outside the bank - a house's raster is tens of ms, a parked aeroplane's ~0.8 s - and the late items' props land
   // together as the queue ends: a registration a frame, back to back. Now, in flight (the tick's call, the game, no editor,
   // no loading slice, the stream told where the aircraft is), the ready one NEAREST the aircraft goes first; within
-  // HITBANK.near m it registers whatever the bank (a building is solid before the aircraft can reach it: GATE HITBOX), farther
+  // HITBANK.near m (10 s of travel at its ground speed, never under 120 m: hitNearR) it registers whatever the bank (a building is solid before the aircraft can reach it: GATE HITBOX), farther
   // only while the stream's bank (STREAM.bank: one bank a frame for the builds and their after-work) is positive, and its
   // cost is taken off it - the debt at most HITBANK.debt ms, so one aeroplane's raster does not hold the town for seconds.
   // The bank is credited once a frame: by the stream when it runs (S.cf), else here. The loading (its prewarm, its settle
   // slices), the editor, the benches and the shed (no stream yet: GATE HOUSEWORKER's ticks) keep the old walk.
-  //   ?hitbank=0   the old walk in flight too (the A/B)        ?hitnear=<m>   the near radius (default 600, LOT_NEAR's)
+  //   ?hitbank=0   the old walk in flight too (the A/B)        ?hitnear=<m>   the near radius's floor (default 120 m)
   const HITBANK = { on: !(typeof location !== 'undefined' && /[?&]hitbank=0(?:&|$)/.test(location.search || '')),
-    near: (m => (m ? +m[1] : 600))(typeof location !== 'undefined' && /[?&]hitnear=([0-9.]+)/.exec(location.search || '')),
-    debt: 48, must: 0, banked: 0, ms: 0, worst: 0 };
+    floor: (m => (m ? +m[1] : 120))(typeof location !== 'undefined' && /[?&]hitnear=([0-9.]+)/.exec(location.search || '')), secs: 10, near: 120,
+    debt: 48, must: 0, banked: 0, ms: 0, worst: 0,
+    slice: !(typeof location !== 'undefined' && /[?&]hitslice=0(?:&|$)/.test(location.search || '')), sliceMs: 4, tris: 64, job: null, sliced: 0, tickAt: -1e9 };
+  const hitFlight = () => HITBANK.on && o.game && !(o.editing && o.editing()) && !(typeof window !== 'undefined' && window.FLYDIY_SLICE) && isFinite(STREAM.ax);
+  // (the stream leaves the registration to the tick only while the tick runs: render_world ticks the premises when they have
+  //  life, traffic, trams, animals or a town - without, the stream's after-work registers as before)
+  const hitByTick = () => hitFlight() && performance.now() - HITBANK.tickAt < 500;
+  const hitDist = grp => { const e = grp.matrixWorld.elements; return Math.hypot(e[12] - STREAM.ax, e[14] - STREAM.az); };
+  // THE BIG RASTERS IN SLICES (A0: "the 0.8 s one can't be one frame anywhere, bank or not"): a walked soup (shapeOf's path -
+  // not a shared car's, an aeroplane's or an item's own pieces, which hitAdd takes whole) is prepared once (shapeOf's walk) and
+  // rasterised HITBANK.tris triangles at a time (OBSTACLES.rasterTris) until a frame's slice is spent - HITBANK.sliceMs when it
+  // is near, else what the bank holds - then handed to hitAdd as made: the shape shapeOf would have made, bit for bit.
+  function hitSliceable(q) {
+    const g = q.grp, ud = g.userData || {};
+    if (q.tag === 'aircraft' || (q.tag === 'item' && ud.hitPieces)) return false;
+    const cell = vehCell(g, q.cell || 0.5), sk = ud.hitShare ? q.tag + '|' + ud.hitShare + '|' + cell : null;
+    return !(sk && HIT_SHARE.has(sk));
+  }
+  function hitJobRun(J, budget) {
+    const t0 = performance.now(), R = J.R;
+    let done = !R;
+    while (!done) { done = OBSTACLES.rasterTris(R, R.t + HITBANK.tris); if (performance.now() - t0 >= budget) break; }
+    J.frames++;
+    if (!done) return false;
+    const P = J.P, shape = R ? OBSTACLES.rasterEnd(R) : null;
+    if (P.base) STATS_HIT.base++; else STATS_HIT.walk++;
+    hitAdd(J.q.grp, J.q.tag, J.q.cell, J.q.then, shape ? { x: P.px, z: P.pz, yaw: P.yaw, y0: P.py, shape } : null);
+    if (J.frames > 1) HITBANK.sliced++;
+    return true;
+  }
   function hitBankStep() {
     const S = STREAM;
     if (S.cf !== freezeTick) { S.cf = freezeTick; S.bank = Math.min(S.cap, S.bank + S.budget); }
-    for (let i = PENDING_HIT.length - 1; i >= 0; i--) if (!PENDING_HIT[i].grp.parent) PENDING_HIT.splice(i, 1);   // torn down before it landed
-    if (!PENDING_HIT.length) return;
-    const c = [];
-    for (let i = 0; i < PENDING_HIT.length; i++) { const e = PENDING_HIT[i].grp.matrixWorld.elements; c.push({ i, d: Math.hypot(e[12] - S.ax, e[14] - S.az) }); }
-    c.sort((a, b) => a.d - b.d || b.i - a.i);   // (a tie: the later first, as the old walk from the end)
-    const pick = hitPickNext(c, i => hitReady(PENDING_HIT[i].grp), HITBANK.near, S.bank);
-    if (!pick) return;
-    const q = PENDING_HIT[pick.i]; PENDING_HIT.splice(pick.i, 1);
-    const t = performance.now(); hitAdd(q.grp, q.tag, q.cell, q.then); const ms = performance.now() - t;
+    HITBANK.near = hitNearR(S.av, HITBANK.floor, HITBANK.secs);
+    const t = performance.now();
+    let J = HITBANK.job, must = false;
+    if (J && !J.q.grp.parent) J = HITBANK.job = null;   // (torn down mid-raster)
+    if (J) {
+      must = hitDist(J.q.grp) <= HITBANK.near;
+      if (!must && !(S.bank > 0)) return;
+    } else {
+      for (let i = PENDING_HIT.length - 1; i >= 0; i--) if (!PENDING_HIT[i].grp.parent) PENDING_HIT.splice(i, 1);   // torn down before it landed
+      if (!PENDING_HIT.length) return;
+      const c = [];
+      for (let i = 0; i < PENDING_HIT.length; i++) c.push({ i, d: hitDist(PENDING_HIT[i].grp) });
+      c.sort((a, b) => a.d - b.d || b.i - a.i);   // (a tie: the later first, as the old walk from the end)
+      const pick = hitPickNext(c, i => hitReady(PENDING_HIT[i].grp), HITBANK.near, S.bank);
+      if (!pick) return;
+      const q = PENDING_HIT[pick.i]; PENDING_HIT.splice(pick.i, 1); must = pick.must;
+      if (!HITBANK.slice || !hitSliceable(q)) hitAdd(q.grp, q.tag, q.cell, q.then);
+      else {
+        const P = shapeOf(q.grp, vehCell(q.grp, q.cell || 0.5), true);
+        J = HITBANK.job = { q, P, R: P ? OBSTACLES.rasterBegin(P.pos, P.idx, P.cell, P.base ? { base: P.base } : undefined) : null, frames: 0 };
+        if (!P) { HITBANK.job = null; hitAdd(q.grp, q.tag, q.cell, q.then, null); J = null; }
+      }
+      if (must) HITBANK.must++; else HITBANK.banked++;
+    }
+    if (J) { const used = performance.now() - t, budget = Math.max(0.5, (must ? HITBANK.sliceMs : Math.min(HITBANK.sliceMs, S.bank)) - used); if (hitJobRun(J, budget)) HITBANK.job = null; }
+    const ms = performance.now() - t;
     S.bank = Math.min(S.bank, Math.max(S.bank - ms, -HITBANK.debt));
-    if (pick.must) HITBANK.must++; else HITBANK.banked++;
     HITBANK.ms += ms; if (ms > HITBANK.worst) HITBANK.worst = ms;
   }
   function hitPendingStep(fromTick) {
-    if (!PENDING_HIT.length || sliceSpent()) return;   // (G1075: the settle's slice spent - the next call)
-    if (fromTick && HITBANK.on && o.game && !(o.editing && o.editing()) && !(typeof window !== 'undefined' && window.FLYDIY_SLICE) && isFinite(STREAM.ax)) return hitBankStep();
+    if ((!PENDING_HIT.length && !HITBANK.job) || sliceSpent()) return;   // (G1075: the settle's slice spent - the next call)
+    if (fromTick && hitFlight()) return hitBankStep();
+    if (HITBANK.job) { PENDING_HIT.push(HITBANK.job.q); HITBANK.job = null; }   // (out of flight mid-raster: the old walk takes it whole)
     for (let i = PENDING_HIT.length - 1; i >= 0; i--) {
       const q = PENDING_HIT[i];
       if (!q.grp.parent) { PENDING_HIT.splice(i, 1); continue; }     // torn down before it landed
@@ -4999,8 +5048,14 @@ function make(THREE, scene, world, rec0, opts) {
     }
   }
   const STREAM = { reach: 6000, budget: 3, cap: 12, resort: 60, bank: 0, cx: NaN, cz: NaN, near: 0, ms: 0, built: 0, slow: [] };   // slow: the last builds over 60 ms [id, ms]
+  // (WS-632) where the aircraft is, and its ground speed (m/s, smoothed over ~half a second), for hitBankStep
+  function streamAt(cx, cz) {
+    const S = STREAM, t = performance.now();
+    if (S.at !== undefined && isFinite(S.ax)) { const dt = (t - S.at) / 1000; if (dt > 0 && dt < 1) { const v = Math.min(150, Math.hypot(cx - S.ax, cz - S.az) / dt);   /* (a jump - a respawn, a skip - is not a speed) */ S.av = S.av === undefined ? v : S.av + (v - S.av) * Math.min(1, dt * 2); } }
+    S.ax = cx; S.az = cz; S.at = t;
+  }
   function stream(cx, cz) {
-    STREAM.ax = cx; STREAM.az = cz;   // (WS-632: the aircraft, for the registrations' order)
+    streamAt(cx, cz);   // (WS-632: the aircraft and its ground speed, for the registrations' order and radius)
     if (ktWait()) return 0;   // (C3c: nothing of the town before the kit is known - the town step waited for it)
     ktBuild();
     if (hwOn()) return streamW(cx, cz);
@@ -5020,7 +5075,7 @@ function make(THREE, scene, world, rec0, opts) {
       const h = HOUSES.get(p.id); if (h && !h.failed) { riseAdd(h.grp); for (const g of h.extra || []) riseAdd(g); }   // G673
       S.bank -= performance.now() - t;
     }
-    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n); } finally { STREAMING = false; } S.bank -= performance.now() - t1;
+    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n, hitByTick()); } finally { STREAMING = false; } S.bank -= performance.now() - t1;   // (WS-632: in flight the tick registers, on this bank)
     const t2 = performance.now(); S.ms += t2 - t0; S.built += n;
     if (t2 - t0 > (S.worst ? S.worst[0] : 0)) S.worst = [Math.round(t2 - t0), n, Math.round(t2 - t1), queue.length ? Math.round(queue[0]._d) : -1];   // the dearest frame of the stream: [ms, items, post-work ms, next item metres]
     return n;
@@ -5267,7 +5322,7 @@ function make(THREE, scene, world, rec0, opts) {
   // is placed on the stream's own bank (an upload's worth, not a generation's) and rises (G673)
   function streamW(cx, cz) {
     const S = STREAM;
-    S.ax = cx; S.az = cz;   // (WS-632)
+    streamAt(cx, cz);   // (WS-632)
     if (!queue.length && !HWQ.order.length) { S.near = 0; return 0; }
     if (queue.length && (!(Math.abs(cx - S.cx) + Math.abs(cz - S.cz) < S.resort) || queue[0]._d === undefined)) { sortFrom(cx, cz); S.cx = cx; S.cz = cz; }
     const take = []; while (queue.length && queue[0]._d <= S.reach) take.push(queue.shift());
@@ -5286,7 +5341,7 @@ function make(THREE, scene, world, rec0, opts) {
     }
     S.near = HWQ.order.length;
     if (!n) return 0;
-    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n); } finally { STREAMING = false; } S.bank -= performance.now() - t1;
+    const t1 = performance.now(); STREAMING = true; try { afterBuilt(n, hitByTick()); } finally { STREAMING = false; } S.bank -= performance.now() - t1;   // (WS-632)
     const t2 = performance.now(); S.ms += t2 - t0; S.built += n;
     if (t2 - t0 > (S.worst ? S.worst[0] : 0)) S.worst = [Math.round(t2 - t0), n, Math.round(t2 - t1), queue.length ? Math.round(queue[0]._d) : -1];
     return n;
@@ -5797,7 +5852,7 @@ function make(THREE, scene, world, rec0, opts) {
     patchBounds: () => (patch ? extentWorld() : null),
     // PERF-WORLDBUILD (22 Nov): what the premises still owe besides their queue - the far town's cells to merge, the obstacles
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
-    owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length, life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
+    owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length + (HITBANK.job && HITBANK.job.q.grp.parent ? 1 : 0), life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
     geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
     hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)

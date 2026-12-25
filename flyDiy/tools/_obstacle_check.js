@@ -355,6 +355,23 @@ console.log('6. WS-193: a seaplane at a float pier');
   }
 }
 
+// ---- WS-632 (A0 25 Dec): THE RASTER IN SLICES IS THE RASTER WHOLE. render_premises registers a big soup in flight a few
+// triangles a frame (OBSTACLES.rasterBegin / rasterTris / rasterEnd); every cell's low and high is a min / max, so any cut
+// gives the same bytes: a random soup at 0.5 m and at 7 cm, and over a base (the house worker's union), cut 1, 7 and 64 at a time
+{
+  console.log('WS-632: the sliced raster = the whole raster');
+  let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  const pos = [], idx = [];
+  for (let t = 0; t < 400; t++) { const cx = rnd() * 30 - 15, cz = rnd() * 30 - 15, cy = rnd() * 8; for (let v = 0; v < 3; v++) pos.push(cx + rnd() * 4 - 2, cy + rnd() * 3, cz + rnd() * 4 - 2); idx.push(t * 3, t * 3 + 1, t * 3 + 2); }
+  const same = (A, B) => !!A && !!B && ['cell', 'nx', 'nz', 'ox', 'oz', 'top', 'xr', 'cells'].every(k => A[k] === B[k]) && ['lo', 'hi', 'd'].every(k => A[k].length === B[k].length && A[k].every((v, i) => Object.is(v, B[k][i])));
+  const sliced = (cut, cell, opts) => { const R = OB.rasterBegin(pos, idx, cell, opts); if (!R) return null; let n = 0; while (!OB.rasterTris(R, R.t + cut)) n++; return OB.rasterEnd(R); };
+  const base = OB.box(3, 5, 6, 0.5);
+  for (const [cell, opts, what] of [[0.5, undefined, '0.5 m'], [0.07, undefined, '7 cm'], [0.5, { base }, '0.5 m over a base']]) {
+    const W = OB.rasterise(pos, idx, cell, opts);
+    yes(typeof OB.rasterBegin === 'function' && [1, 7, 64].every(cut => same(sliced(cut, cell, opts), W)), 'a 400-triangle soup at ' + what + ': cut 1, 7 and 64 at a time, the whole raster\'s bytes (' + (W ? W.cells : 0) + ' columns)');
+  }
+}
+
 console.log(checks + ' checks, ' + fails + ' failed');
 console.log('GATE OBSTACLE: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
