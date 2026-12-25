@@ -1,13 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T09:50:00Z (UTC)
+- updated: 2026-12-25T09:54:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T09:50:00Z dsk-b-fix: batch 17 starts
+- running: dsk-b-fix (deform part B FIX, resumed from batch 17 of 18)
+- last progress: 2026-12-25T09:54:57Z reds-ph2-b DONE (4/7/1, DMGCERT skipped); dsk-b-fix resumed
 
 ## Queue (in order)
-PRIORITY (A0's GO, 25 Dec ~08:5xZ): reds-ph2-b (* A0 REDS; ff5a4dd65, the 15 lines of fullph2/reds-ph2-b.txt; out claude/ci-results-reds-ph2-b) starts when dsk-b-fix finishes batch 16 (the line it is on). Line 2 is read as in fullb2 (run_gates_long.js is written; run_gates.js untouched). DMGCERT is SKIPPED-TIMING (_dmg_cert_check.js:79/:211, Date.now cacheMs < 50).
-THEN: dsk-b-fix resumes from batch 17 -> its lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: dsk-b-fix (resumed from batch 17, 09:50Z) -> its lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -86,6 +85,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - gliders-phB3 (* Game; 4d0145d13): DONE 08:09Z, PASS 4 / FAIL 2 (UNIFY the same 5 rows as A3; REALBAND: archaeo, ls4 moved, red on B3 only) / NO VERDICT 0 -> claude/ci-results-gliders-phB3 @420fc1c
 - reds-ph2-b: DONE reds-ph2-b on ff5a4dd65: PASS 4 / FAIL 7 / NO VERDICT 1 / SKIPPED 1 of 13; red: DMGWALL,ROUTE,STRUTOPT,DMGFABRIC,MISSIONFEAS,SIZING,SOFTGROUND,DMGMEMBERS -> claude/ci-results-reds-ph2-b
 - reds-ph2-b-retry: DONE reds-ph2-b-retry on ff5a4dd65: PASS 0 / FAIL 0 / NO VERDICT 1 of 1; red: SIZING -> claude/ci-results-reds-ph2-b
+- reds-ph2-b (* A0 REDS, A0's GO; ff5a4dd65, fullph2/reds-ph2-b.txt, the fixed list 52a4b63fb): DONE 09:49Z 25 Dec. REDS PH2 b DONE: PASS 4 / FAIL 7 (DMGWALL, ROUTE, STRUTOPT, DMGFABRIC, MISSIONFEAS, SOFTGROUND, DMGMEMBERS) / NO VERDICT 1 (SIZING: no GATE line, twice, size_cards.js:227 prints 'SIZING PASS 21') / SKIPPED 1 (DMGCERT, timing) -> claude/ci-results-reds-ph2-b @a3702b1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
