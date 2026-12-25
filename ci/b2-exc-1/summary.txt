@@ -1,1 +1,5 @@
-RUNNING b2-exc-1 (WORKER-3 helper 8, 01:44Z)
+PARTIAL b2-exc-1 (02:04Z): [run_gates] 9/33 jobs done · running COMPSTEPS 257 s, STAGES 24 s
+GATE WXMENU: PASS
+HEAD 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 ok
+build exit 0
+note: the kernel killed at least one process for lack of memory around 02:04Z (whose is not known yet)

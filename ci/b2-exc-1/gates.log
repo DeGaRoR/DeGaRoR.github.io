@@ -1,0 +1,47 @@
+[run_gates] 0/33 jobs done · running FLYTANK 30 s, BETA 30 s
+[run_gates] 0/33 jobs done · running FLYTANK 60 s, BETA 60 s
+[run_gates] 0/33 jobs done · running FLYTANK 90 s, BETA 90 s
+[run_gates] 0/33 jobs done · running FLYTANK 120 s, BETA 120 s
+[run_gates] 0/33 jobs done · running FLYTANK 150 s, BETA 150 s
+[run_gates] 0/33 jobs done · running FLYTANK 180 s, BETA 180 s
+[run_gates] 0/33 jobs done · running FLYTANK 210 s, BETA 210 s
+[run_gates] 0/33 jobs done · running FLYTANK 240 s, BETA 240 s
+[run_gates] 0/33 jobs done · running FLYTANK 270 s, BETA 270 s
+[run_gates] 1/33 jobs done · running FLYTANK 300 s, COCKPITCTL 27 s
+[run_gates] 1/33 jobs done · running FLYTANK 330 s, COCKPITCTL 57 s
+[run_gates] 1/33 jobs done · running FLYTANK 360 s, COCKPITCTL 87 s
+[run_gates] 1/33 jobs done · running FLYTANK 390 s, COCKPITCTL 117 s
+[run_gates] 1/33 jobs done · running FLYTANK 420 s, COCKPITCTL 147 s
+[run_gates] 2/33 jobs done · running FLYTANK 450 s, LINKFLEX 19 s
+[run_gates] 2/33 jobs done · running FLYTANK 480 s, LINKFLEX 49 s
+[run_gates] 2/33 jobs done · running FLYTANK 510 s, LINKFLEX 79 s
+[run_gates] 2/33 jobs done · running FLYTANK 540 s, LINKFLEX 109 s
+[run_gates] 3/33 jobs done · running LINKFLEX 139 s, PAVEXACT 4 s
+[run_gates] 3/33 jobs done · running LINKFLEX 169 s, PAVEXACT 34 s
+[run_gates] 3/33 jobs done · running LINKFLEX 199 s, PAVEXACT 64 s
+[run_gates] 3/33 jobs done · running LINKFLEX 229 s, PAVEXACT 94 s
+[run_gates] 3/33 jobs done · running LINKFLEX 259 s, PAVEXACT 124 s
+[run_gates] 4/33 jobs done · running PAVEXACT 154 s, STRIPINC 12 s
+[run_gates] 4/33 jobs done · running PAVEXACT 184 s, STRIPINC 42 s
+[run_gates] 4/33 jobs done · running PAVEXACT 214 s, STRIPINC 72 s
+[run_gates] 4/33 jobs done · running PAVEXACT 245 s, STRIPINC 102 s
+[run_gates] 4/33 jobs done · running PAVEXACT 275 s, STRIPINC 132 s
+[run_gates] 4/33 jobs done · running PAVEXACT 305 s, STRIPINC 162 s
+[run_gates] 4/33 jobs done · running PAVEXACT 335 s, STRIPINC 192 s
+[run_gates] 5/33 jobs done · running PAVEXACT 365 s, COMPSTEPS 17 s
+[run_gates] 5/33 jobs done · running PAVEXACT 395 s, COMPSTEPS 47 s
+[run_gates] 6/33 jobs done · running COMPSTEPS 77 s, CREWSEATS 6 s
+[run_gates] 6/33 jobs done · running COMPSTEPS 107 s, CREWSEATS 36 s
+[run_gates] 7/33 jobs done · running COMPSTEPS 137 s, WXMENU 15 s
+[run_gates] 7/33 jobs done · running COMPSTEPS 167 s, WXMENU 45 s
+[run_gates] 7/33 jobs done · running COMPSTEPS 197 s, WXMENU 75 s
+=== WXMENU ===
+TABLE: 26 presets in 5 groups, 26 rows
+PRESET / ROUND TRIP / RELOAD / JSON: 26 presets; SLIDERS: 556 rows moved
+JSON: clamps and refusals held
+STORY DAY: grey-drizzle shown, kept over a reload, taken over by a slider
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+[run_gates] 8/33 jobs done · running COMPSTEPS 227 s, MUDLADDER 21 s
+[run_gates] 9/33 jobs done · running COMPSTEPS 257 s, STAGES 24 s
