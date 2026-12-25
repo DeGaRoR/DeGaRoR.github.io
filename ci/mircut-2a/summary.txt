@@ -1,0 +1,6 @@
+DONE mircut-2a on d004384199 (WORKER-3 helper 7)
+ref d00438419930e928e79215849ecdb79ac794e21a (HEAD checked), built uncommitted; run_gates --no-build --jobs=2 --verbose --only=WATER,GFX,COMMITHYGIENE, exit 0, BATTERY: PASS
+GATE GFX: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+FAIL rows: none
