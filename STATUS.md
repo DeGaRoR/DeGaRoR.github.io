@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T02:52:04Z
+2026-12-25T02:53:24Z
 RUNNING: reds-fullph-3b since 02:26Z (* A0 REDS, URGENT, A0's go, PHYSICS battery)
-QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted twice for urgent REDS jobs, at 3 and 2 of 36; branch side done), then the RWYTREES reruns / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: slaunch-1 (Pilot: P 9bbfddf65 final vs B ba48bc7c0; TOW,GLIDE,SAILPLANE), told to start 02:52Z / 6 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now)
+QUEUE PLACES: 1 WORKER-4: reds-fullph-3b (* A0 REDS, URGENT, A0's go, PHYSICS battery: 13 lines on physics-trial-1 f1b796d93, ~2.5 h, alone) since 02:26Z / 2 WORKER-4 next: t2-joint-2 base side again (fd1af7502; aborted twice for urgent REDS jobs, at 3 and 2 of 36; branch side done), then the RWYTREES reruns / 3 helper 9: deform-sz2core F (9b2a3586f, core tier = 481 gates, 532 jobs, incl. page gates, est ~13.6 h; 10 of 532 at 21:52Z helper clock) / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 20: slaunch-1 (Pilot: P 9bbfddf65 final vs B ba48bc7c0; TOW,GLIDE,SAILPLANE), CLAIMED 8c8336dc1, running since 02:53Z / 6 helper 26: ws365-b-1, then sceditopen-1 (A e42dd6d2d), then sceditopen-b-1 (all * World, due 26 Dec; moved from WORKER-4 so they start now)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- labw-gates-2 DONE (WORKER-4): branch cbb9f096a 15/3/0 vs base 92415437b 14/4/0 of 18; LINEUP (6), TAXICLEAR (3 shards), LAZY (1) red on both with identical rows; BENCHTIME FAIL only on base (cessna bench 6265 ms > 6000, wing loading 9601 ms > 8000: timing)
 - 19:43Z helper 25's open question ('push the label and summary changes to reds-pre-1?') decided NO: reds-pre-1 is already complete on its branch (a8a4000b6, line 1 DONE, END 1, 1/5/14), the no-build DERIVED rerun is superseded (DERIVED ran built in reds-pre-1-built and fullbr-6) and A0 REDS dropped its chain. Helper 25 had no work and no unpushed work: archived
 - t2-joint-2 (* Garage with * World ~19:45Z): branch claude/garage-t2-joint-2 187143573 vs base fd1af7502 (T1); 29 gates --jobs=2 (literal, no --no-build) + UISMOKE --jobs=1; WORKER-4 since 19:47Z
 - deform-sz2core (* Deform ~19:55Z): full core tier --jobs=2 --verbose, F 9b2a3586f (deform-sizing-2) vs M 4d0145d13 (gliders-wip), built; F -> helper 9, M -> helper 23 in parallel, same branch; joint summary by WORKER-4. Named gates: BENCH/BENCHTORN/BENCHTIME/BENCHREPORT, STOL, REALBAND, SIZING, SIZECORE on F (SIZINGRULE not on F; SIZING/SIZECORE/SIZINGRULE not on M)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fullb2-3b DONE (WORKER-4, f462fd5e0 + meta 2ebdefe3a): brutus-2 3d854a84c, 13 lines, PASS 52 / FAIL 3 / NO VERDICT 0 of 55 gates; FAIL CARDS (S1 centred card), LAZY (1, route_draw), TREECRASH (2 of 3 shards: cub/trunk25, metal/trunk0, the load test); DERIVED 4 of 46 all PASS (Super Petrel LS, pusherLight, Christen Eagle, The Bee); 0 kills, no reruns needed. 02:13Z t2-joint-2 base side rerun started
 - 02:28Z reds-fullph-3b STARTED (* A0 REDS, A0's go; RUNNING pushed bd1b2de04 at 02:26Z); t2-joint-2 base side aborted again at 2/36 (9797635fe), reruns after it
 - b3trio-1 DONE (helper 20, cb8422605, checked): REF B 3fc6b50ed 3/5/0 of 8 distinct gates: PASS WS109, PILOT, STOL; FAIL PILOTMATRIX (6 regressed, same as A), UNIFY x4 (same as A, C), TAKEOFF (same East Point cub row), ALTIPORT 3 shards (same 6 rows as C); B ws109 --selftest 'GATE WS109 SELFTEST: PASS (rows 1, 3, 4, 6 caught the old pilot)'; no reruns, no kills
+- slaunch-1 CLAIMED by helper 20 (8c8336dc1, checked), P 9bbfddf65 first, then B
