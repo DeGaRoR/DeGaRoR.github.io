@@ -1,3 +1,5 @@
 job deform-dmgm2 (* Deform); WORKER-4 own container, nproc 4, alone; start 2026-12-25T13:28:19Z
 ref 30073ba2fc4fe077edf865adf90857e1e4c072bd HEAD 30073ba2fc4fe077edf865adf90857e1e4c072bd
 cmd as given, from the worktree's top: bash ci_tools/deform-dmgm/run.sh
+run.sh exit 0 start 2026-12-25T13:28:21Z end 2026-12-25T13:29:32Z
+end 2026-12-25T13:29:33Z; kernel kills 0

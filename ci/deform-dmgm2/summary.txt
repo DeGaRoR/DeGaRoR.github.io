@@ -1,1 +1,23 @@
-RUNNING deform-dmgm2 (* Deform) on WORKER-4 since 13:28Z
+DONE deform-dmgm2
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member n
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m315 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 6 group(s) go - the row sees it
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows) the bench to destruction: first yield at 23.13 g; the first member broken at 28.17 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 28.22 g: wing0R:strut; 26 broken, groups wing0R:strut, wing0L:strut
+  FAIL  NEG the sized bench at half strength: the first member broken at 14.91 g (under 5.70) - the row goes red
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 4/10, wing0L:root 4/10, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member not on a cluster cut; 36 members on
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m413 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 4 group(s) go - the row sees it
+  FAIL  NEG the sized bench at half strength: the first member broken at 8.36 g (under 5.70) - the row goes red
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 3/6, wing0L:root 3/8, wing0L:strut 3/6, stab:attach 19/32, fin:attach 10/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 (the kink on the strongest member 
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m405 VX-TPB parts (fin:attach root-member)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 6 group(s) go - the row sees it
+  ok    (sized: nothing breaks before 1.5 x 3.80 = 5.70 g, a group follows) the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.75 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+  ok    NEG the sized bench at half strength: the first member broken at 5.13 g (under 5.70) - the row goes red
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8 (the kink on the strongest member not on a c
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m363 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 8 group(s) go - the row sees it
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, engL:mount 4/12, engR:mount 4/12, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8 (the kink on the strongest
+  ok    G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - fin:attach m320 VF-TPT parts (no group)
+  ok    NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets 9 group(s) go - the row sees it
+  94/96 checks
+GATE DMGMEMBERS: FAIL
