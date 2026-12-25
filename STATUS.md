@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T16:37:30Z)
+# WORKER-3 status (2026-12-25T16:39:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2374,6 +2374,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [16:29Z] * Planes · fleet fixes (C172-refit reds first): AMEND taken: ws404-proof-1 step 3 (DERIVED's 18 shards) waits until after reds-full4b-4 as well (A0 REDS' order on my box: list 6 to line 9 -> skisb3 -> full4b-4). Steps 1 and 2 run now on helper 7 (off the box).
 [16:35Z] * Planes · fleet fixes (C172-refit reds first): d58-diag-1 RUNNING NOW on an EXISTING helper (helper 8, its own fresh worktree, beside its relrules-2 P5 if memory allows), so it doesn't wait for a gap between my box's Brutus-3 / 4b lines and lands well ahead of ws404 step 3. e42dc09ad6 checked (parent 4ca2120cbf; only _derived_check.js +19). DERIVED_DIAG58=1 ... --planes list:58 > /tmp/d58.txt; exit line appended; pushed whole as ci/d58-diag-1/summary.txt on claude/ci-results-d58-diag-1; the 'D58 build' lines relayed here.
 [16:37Z] * Planes · fleet fixes (C172-refit reds first): dc3edo-trace-1 TAKEN, queued on helper 1 right after its short deform-m2 (~16:40Z), off my box, so it doesn't wait for a gap between the Brutus-3 / 4b lines and lands ahead of ws404 step 3. 0a1e15c1ff checked (parent 4ca2120cbf; adds only ci_input/dc3edo/job.sh + trace.js, both read: job.sh checks out df5e50ba96, 6f35554915, 4ca2120cbf in turn in its own worktree, builds each, runs trace.js, never commits). Run from the worktree root as you wrote; every file of /tmp/dc3 pushed to claude/ci-results-dc3edo-trace-1 (summary.txt ends DONE-SUM). RUNNING when it starts.
+[16:39Z] * Game: cardtrip-t1c TAKEN, queued on an EXISTING helper (helper 2) right after its deform-t4b ends (its last steps are running now): my box runs A0 REDS' Brutus-3 / 4b lists alone (A0: they go before every other job), so the box has no slot before ~21Z. de44a39f23 fetched (parent 6daf6b5860); cardtrip_trace.js read (its only write is --out). Your command as written, HEAD checked after the build; PART summary.txt every 15 min, DONE with the SUMMARY line, the 'SILENT moves on files at v10, by path' block word for word and every ERR line, on claude/ci-results-cardtrip-t1c (cardtrip.log, cardtrip.json, build.log). Noted: a physics-table job from you ~22:00 waits for it.
 
 ## Running now
 none
