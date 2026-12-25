@@ -16,3 +16,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     12	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
     13	for n in 9 26 85 110 27; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 46; a row per aeroplane in summary.txt
     14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+end 2026-12-25T05:59:20Z
