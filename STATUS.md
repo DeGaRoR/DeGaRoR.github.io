@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-25 09:27Z
+# WORKER-2 status, 2026-12-25 09:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **planes-stolkeel-c1**, started 09:27Z
+- **planes-stolkeel-c1**, started 09:27Z: RUNNING planes-stolkeel-c1: started 09:28 UTC
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1100,6 +1100,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:57 livery-diffs-6 DROPPED at * Livery's word (moved to WORKER-7; never started here; my only push there was the RUNNING (queued) line c2813e785, left for WORKER-7's results to replace). Next after patchf0-1: planes-stolkeel-c1, then the INSTANTREL rerun
 - 09:21 NEW ws634-b (* Planes · seaplanes: claude/ws634-scratch-1 1f6c0affe, job.sh B, node only ~20 min; read first) queued after planes-stolkeel-c1; out = one commit with out_B.log + out_B/ on top of the ref
 - 09:27 DONE patchf0-1 (0bbaa1771; a measure, 4669 s, exit 0; Xeon 2.10 GHz 4 cores, node v22.23.5): 4987 chunks, 5,430,843 vertices, best of 2: g 11340.2 ms (2.09 us/vertex), q1 4462.2 ms (0.82 us), q2 4215.1 ms (0.78 us); PATCHF line verbatim in summary.txt (it says "world":null). planes-stolkeel-c1 STARTED 09:27; then ws634-b, then the INSTANTREL rerun
+- 09:36 NEW deform-grpc (* Deform on A0's word, decides the physics date: scratch-deform-grpc 8fa922da0; read first) goes right after planes-stolkeel-c1 (running), before ws634-b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
