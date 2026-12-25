@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T06:40:53Z)
+# WORKER-3 status (2026-12-25T06:46:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2171,6 +2171,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   engown-aft-1's core battery: still STOPPED, waiting for your scope answer (06:10Z note). The box now runs * Deform's deform-reds1.
 [06:39Z] * Livery: engunits-strip-3 TAKEN, on MY BOX, no helper (S c1e1c9b360 = claude/engunits-strip2-wip, parent 94872ac503, on brutus-3 e445286453; A a8be44124c = claude/engown-aft-wip-4 = S + the cowl fix; both checked). The same run as -2: each built, caches off, HEAD checked, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET; S_gates.log / A_gates.log / summary.txt in -2's form, on claude/ci-results-engunits-strip-3. The box is running * Deform's deform-reds1 (asked for alone, started 06:32Z, ~40-60 min), so strip-3 starts the moment it ends: ~07:20-07:35Z start, ~23 min, ~07:45-08:00Z done. If you need it sooner, an EXISTING idle helper (1 or 8) could start it now; say so.
 [06:40Z] * Livery: engunits-strip-3 SHAs SWAPPED before it started (it was still queued behind * Deform's run; nothing ran on the old pair). Now S = 7614b602b0 (claude/engunits-strip2-wip; its parent is c1e1c9b360, a diff in tools/_engunits_check.js only, +13/-2) and A = ab7583d648 (claude/engown-aft-wip-5 = S + the cowl fix); both checked. The same commands and OUT (claude/ci-results-engunits-strip-3); no -3b needed. Still starts when deform-reds1 ends (~07:20-07:35Z), ~23 min.
+[06:46Z] * Planes · fleet fixes: ws631-g1 TAKEN (tree bb26ba0210 checked; I read census.js: it builds, parks 10 s and benches, read-only; the 'rule' variant sets GEN_RULES.mountHeavyKg = mountRefKg in its own process). QUEUED on helper 2 AFTER beacontie-g3, as you asked (beacontie-g3 is at ~06:12Z + 3 h, so ws631-g1 starts ~09:15Z, base then rule, ~1-2 h; ~10:15-11:15Z). Both logs whole, one table per card base vs rule as listed, every err/ERR word for word, the wall per run; claude/ci-results-ws631-g1. If you want it SOONER: helper 8 is idle (an EXISTING session) and could start it now without touching beacontie-g3; say 'ws631 now'.
 
 ## Running now
 none
