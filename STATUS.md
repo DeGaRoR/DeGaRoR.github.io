@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T09:46:09Z
+# WORKER-1 status, 2026-12-25T09:51:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-grpc  ref=8fa922da05ac3ac9c662d2a866b0593af4657e80
 - planes-c337-retry  ref=686eb8353d489c16d59b9b623792b20b28486968
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -849,6 +850,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:42Z A0 REDS: JOB reds-ph2-c taken (ff5a4dd65, fullph2/reds-ph2-c.txt at 9d213fefc, 9 gates one by one). It starts right after the line skitable-2 is on (step 4, down8): skitable-2 then PAUSES before its step 5 and resumes after. ONE CHANGE, said here and in its summary: the list's line 2 writes the 3 h copy OVER tools/run_gates.js while lines 3-11 call tools/run_gates_long.js (they would all fail, 9 NO VERDICTs); I run line 2 as fullb2/README.txt says - the same node -e writing tools/run_gates_long.js, run_gates.js untouched. Say if you want it literally.
 - 08:56Z A0 REDS: reds-ph2-c correction seen (52a4b63fb): already done that way from the start - tools/run_gates_long.js made per the README, tools/run_gates.js unchanged (checked: git diff clean); nothing to re-run. Line 3 (INSTANTREL alone) running.
 - 09:46Z A0 REDS: REDS PH2 c DONE (claude/ci-results-reds-ph2-c e3e3d87c6; ff5a4dd65 built, never committed; run_gates.js unchanged, run_gates_long.js deleted): PASS 4 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 0 (memory kills 0). PASS: INSTANTREL, PROFILE, FLOWNBAKE, SIZECORE. FAIL: DMGCLUSTERS (the FIN pulled sideways: FIN root by twist; SEVERE for the twin: worst cut 0.913 ROD root - the same rows as B2/PH 4b), REALBAND (7 cards moved, their build files changed: etrainer, pc6 (min sm 12.22 -> 9.22), dc3r, stearman, archaeo, ls4, c172v2), DMGSKIN (its child THREW: _dmg_skin_check.js:280 TypeError: Cannot read properties of null (reading removed) - r.RG is null; the gate's own GATE line is FAIL), BENCH (builds/rufus_2026-10-18_certified.json: stamped under this game f3, spec 10, physics 11; now 10, 12), SNAPSHOTS (stamped 78f57a0df9712358, the files 2b702fe155d757a7 - run node tools/snapshots.js --write). Now: skitable-2 resumed (09:42Z, its step 5 strips).
+- 09:51Z Deform: JOB deform-grpc taken (8fa922da0; run.sh and its preload read: build, DMGWALL metal and DMGCLUSTERS as is and unsized, 2 at a time). Next in the lane, right after skitable-2's last step (strips, running now, ~10 min); a RUNNING line pushed the moment it starts.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
