@@ -1,0 +1,25 @@
+22:26:26Z line 0 start
+22:26:29Z line 0 rc 0 
+22:26:48Z line 1 start
+22:26:48Z line 1 rc 0 
+22:26:51Z line 2 start
+22:26:56Z line 2 rc 0 
+22:26:59Z line 3 start
+22:27:42Z line 3 rc 0 
+22:27:46Z line 4 start
+22:29:52Z line 4 rc 0 
+22:29:56Z line 5 start
+22:40:26Z line 5 rc 0 
+22:40:30Z line 6 start
+22:55:29Z line 6 rc 0 
+22:55:33Z line 7 start
+23:20:20Z line 7 rc 1 
+23:20:24Z line 8 start
+23:46:09Z line 8 rc 1 
+23:46:13Z line 9 start
+00:09:55Z CONTAINER RESTART ~00:08Z cut line 9 (log kept aside, not a result); node -e line run again (rc 0); build on disk kept (line 0 rc 0, same worktree, HEAD 3d854a84c); line 9 runs again from its start
+00:11:31Z line 9 start
+00:52:40Z line 9 rc 1 
+00:52:44Z line 10 start
+00:59:56Z line 10 rc 0 
+00:59:59Z line 11 start

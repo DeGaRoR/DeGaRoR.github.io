@@ -1,0 +1,4 @@
+A container restart at about 00:08Z (25 Dec, UTC) cut line 9 (WINGFLEX,UNIFY,WS109,APSMOOTH) while it ran (started 23:46:13Z).
+That cut run is not a result and is not used. Lines 0-8 were already finished and pushed.
+After the restart: the same worktree at 3d854a84c27e3d19210c3d96f2d6763cb9284177 (HEAD checked), its line-0 build kept on disk;
+the node -e line was run again (rc 0) as the README asks; line 9 was then run again from its start at 00:11:31Z (L09.log is that run).
