@@ -13,3 +13,5 @@ line 05 start 10:27:13Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 05 exit 1 10:27:14Z
 line 06 start 10:27:16Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINGFLEX
 line 06 exit 1 10:40:25Z
+line 07 start 10:40:27Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTQ
+line 07 exit 1 10:42:30Z
