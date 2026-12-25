@@ -347,70 +347,70 @@ PAVEMENT PASS
 MICRO PASS
 RWYTREES PASS [5 shards: PASS,PASS,PASS,PASS,PASS]
 COVERBOOT PASS
-ROCKDARK (not run yet)
-IMPHOLD (not run yet)
-LIFE (not run yet)
-FLOATS (not run yet)
-WIPLINE (not run yet)
-HULL (not run yet)
-FLOATSCLASSIC (not run yet)
-PETRELTRIM (not run yet)
-FLOATLETTERS (not run yet)
-PLANEFICHE (not run yet)
-WINGSTRUCT (not run yet)
-PLAYER (not run yet)
-GAMEPREM (not run yet)
-WS156 (not run yet)
-STORAGE (not run yet)
-STOREDRAW (not run yet)
-ACCEPT (not run yet)
-POD (not run yet)
-PODEDITOR (not run yet)
-DMGPOD (not run yet)
-CONTRACTS (not run yet)
-MISSIONS (not run yet)
-PERFBENCH (not run yet)
-PROJECTS (not run yet)
-STORYPACK (not run yet)
-TUTORWALK (not run yet)
-MISSIONPROPS (not run yet)
-MISSIONLIVE (not run yet)
-STAGES (not run yet)
-STORY (not run yet)
-TUTORLOCK (not run yet)
-CANDIDATES (not run yet)
-CERTGATES (not run yet)
-NAMES (not run yet)
-ROUTES (not run yet)
-TECH (not run yet)
-ECON (not run yet)
-PRICE (not run yet)
-WEARTAB (not run yet)
-WEARPRICE (not run yet)
-PROCURE (not run yet)
-SNAPSHOTS (not run yet)
-FREIGHT (not run yet)
-PILOTS (not run yet)
-NODUMMY (not run yet)
-HANGAR (not run yet)
-DERELICT (not run yet)
-ENERGYBASE (not run yet)
-ENERGY (not run yet)
-TANKTAIL (not run yet)
-TANKMOUNT (not run yet)
-TANKBAYS (not run yet)
-RPM (not run yet)
-ENGTORQUE (not run yet)
-HEADING (not run yet)
-PANEL (not run yet)
-DASH (not run yet)
-ELEC (not run yet)
-GPSFACE (not run yet)
-WORLD (not run yet)
-HYDRO (not run yet)
-SETTLE (not run yet)
-AERO (not run yet)
-FLEX (not run yet)
+ROCKDARK PASS
+IMPHOLD PASS
+LIFE PASS
+FLOATS PASS
+WIPLINE PASS
+HULL PASS
+FLOATSCLASSIC PASS
+PETRELTRIM PASS
+FLOATLETTERS PASS
+PLANEFICHE PASS
+WINGSTRUCT PASS
+PLAYER PASS
+GAMEPREM PASS
+WS156 PASS
+STORAGE PASS
+STOREDRAW PASS
+ACCEPT PASS
+POD PASS
+PODEDITOR PASS
+DMGPOD PASS
+CONTRACTS PASS
+MISSIONS PASS
+PERFBENCH PASS
+PROJECTS PASS
+STORYPACK PASS
+TUTORWALK PASS
+MISSIONPROPS PASS
+MISSIONLIVE PASS
+STAGES PASS
+STORY PASS
+TUTORLOCK PASS
+CANDIDATES PASS
+CERTGATES PASS
+NAMES PASS
+ROUTES PASS
+TECH PASS
+ECON PASS
+PRICE PASS
+WEARTAB PASS
+WEARPRICE PASS
+PROCURE PASS
+SNAPSHOTS PASS
+FREIGHT PASS
+PILOTS PASS
+NODUMMY FAIL | FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+HANGAR PASS
+DERELICT PASS
+ENERGYBASE PASS
+ENERGY PASS
+TANKTAIL PASS
+TANKMOUNT PASS
+TANKBAYS PASS
+RPM PASS
+ENGTORQUE PASS
+HEADING PASS
+PANEL PASS
+DASH PASS
+ELEC PASS
+GPSFACE PASS
+WORLD PASS
+HYDRO PASS
+SETTLE PASS
+AERO PASS
+FLEX PASS [3 shards: PASS,PASS,PASS]
 LOAD (not run yet)
 WINGFLEX (not run yet)
 LINKFLEX (not run yet)
@@ -462,7 +462,7 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 318 / FAIL 27 / NO VERDICT 3 / SKIPPED 38 / not run yet 76 of 462
+totals: PASS 381 / FAIL 28 / NO VERDICT 3 / SKIPPED 38 / not run yet 12 of 462
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -665,6 +665,9 @@ totals: PASS 318 / FAIL 27 / NO VERDICT 3 / SKIPPED 38 / not run yet 76 of 462
 --- JOINPARITY: NO VERDICT (THROW (no GATE line, (exit code 1)))
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+--- NODUMMY: FAIL
+   GATE NODUMMY: FAIL
+      FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
 
 == DMGDAMP: its last 60 lines (of 7), verbatim, from G10.log:
 
@@ -1302,6 +1305,51 @@ PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the loa
 PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
 PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
 GATE JOINPARITY: 2 FAIL
+(exit code 1)
+
+== NODUMMY: its last 60 lines (of 43), verbatim, from G17.log:
+
+ok   the scan read the code tree (2013 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: FAIL
 (exit code 1)
 
 == RADIALDIV: its last 60 lines (of 21), verbatim, from G2.log:

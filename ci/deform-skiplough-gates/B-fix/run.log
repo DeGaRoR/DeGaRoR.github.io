@@ -5367,3 +5367,402 @@ BATTERY: PASS
 HEAD f57a00a72dd39c6bc598bf44d7f41a776159ae7b, checked
 
 ##### S2-head-resume exit 0 (2026-12-25T09:49:54Z)
+
+##### G17 (2026-12-25T09:50:01Z): cd /workspace/wt-dsk-b-fix && cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ROCKDARK,IMPHOLD,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE,WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKTAIL,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,SETTLE,AERO,FLEX
+[run_gates] 0/66 jobs done · running PROCURE 30 s, ACCEPT 30 s
+[run_gates] 0/66 jobs done · running PROCURE 60 s, ACCEPT 60 s
+[run_gates] 0/66 jobs done · running PROCURE 90 s, ACCEPT 90 s
+[run_gates] 0/66 jobs done · running PROCURE 120 s, ACCEPT 120 s
+[run_gates] 0/66 jobs done · running PROCURE 150 s, ACCEPT 150 s
+[run_gates] 0/66 jobs done · running PROCURE 180 s, ACCEPT 180 s
+[run_gates] 1/66 jobs done · running ACCEPT 210 s, CANDIDATES 24 s
+[run_gates] 2/66 jobs done · running ACCEPT 240 s, FREIGHT 17 s
+[run_gates] 2/66 jobs done · running ACCEPT 270 s, FREIGHT 47 s
+[run_gates] 3/66 jobs done · running FREIGHT 77 s, FLEX/0 16 s
+[run_gates] 4/66 jobs done · running FLEX/0 46 s, FLEX/1 20 s
+[run_gates] 4/66 jobs done · running FLEX/0 76 s, FLEX/1 51 s
+[run_gates] 4/66 jobs done · running FLEX/0 106 s, FLEX/1 81 s
+[run_gates] 4/66 jobs done · running FLEX/0 136 s, FLEX/1 111 s
+[run_gates] 5/66 jobs done · running FLEX/0 166 s, FLEX/2 29 s
+[run_gates] 6/66 jobs done · running FLEX/2 59 s, TANKBAYS 28 s
+[run_gates] 8/66 jobs done · running FLEX/2 89 s, GPSFACE 4 s
+[run_gates] 8/66 jobs done · running FLEX/2 119 s, GPSFACE 34 s
+[run_gates] 8/66 jobs done · running FLEX/2 149 s, GPSFACE 64 s
+[run_gates] 9/66 jobs done · running GPSFACE 94 s, HULL 3 s
+[run_gates] 9/66 jobs done · running GPSFACE 124 s, HULL 33 s
+[run_gates] 10/66 jobs done · running GPSFACE 154 s, FLOATS 15 s
+[run_gates] 11/66 jobs done · running GPSFACE 184 s, POD 22 s
+[run_gates] 11/66 jobs done · running GPSFACE 214 s, POD 52 s
+[run_gates] 11/66 jobs done · running GPSFACE 244 s, POD 82 s
+[run_gates] 11/66 jobs done · running GPSFACE 274 s, POD 112 s
+[run_gates] 12/66 jobs done · running GPSFACE 304 s, TUTORWALK 13 s
+[run_gates] 14/66 jobs done · running CERTGATES 13 s, PETRELTRIM 4 s
+[run_gates] 15/66 jobs done · running PETRELTRIM 34 s, ENGTORQUE 24 s
+[run_gates] 17/66 jobs done · running STAGES 6 s, FLOATSCLASSIC 0 s
+[run_gates] 19/66 jobs done · running STAGES 36 s, TANKTAIL 2 s
+[run_gates] 20/66 jobs done · running STAGES 66 s, HEADING 12 s
+[run_gates] 26/66 jobs done · running STAGES 96 s, STORYPACK 1 s
+[run_gates] 28/66 jobs done · running STAGES 127 s, NAMES 16 s
+=== ROCKDARK ===
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WIPLINE ===
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+[run_gates] 35/66 jobs done · running GAMEPREM 5 s, STORAGE 1 s
+[run_gates] 44/66 jobs done · running ECON 17 s, PRICE 0 s
+[run_gates] 52/66 jobs done · running ENERGY 14 s, TANKMOUNT 10 s
+[run_gates] 54/66 jobs done · running TANKMOUNT 40 s, PANEL 0 s
+[run_gates] 55/66 jobs done · running TANKMOUNT 70 s, DASH 29 s
+[run_gates] 55/66 jobs done · running TANKMOUNT 100 s, DASH 59 s
+[run_gates] 57/66 jobs done · running TANKMOUNT 130 s, WORLD 20 s
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+[run_gates] 62/66 jobs done · running TANKMOUNT 160 s, PLANEFICHE 8 s
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+=== STOREDRAW ===
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== ACCEPT ===
+  (the flights: 251 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (128 s)
+GATE POD: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (15 s)
+GATE PODEDITOR: PASS
+[run_gates] 64/66 jobs done · running TANKMOUNT 190 s
+[run_gates] 64/66 jobs done · running TANKMOUNT 220 s
+[run_gates] 64/66 jobs done · running TANKMOUNT 250 s
+[run_gates] 64/66 jobs done · running TANKMOUNT 280 s
+[run_gates] 64/66 jobs done · running TANKMOUNT 311 s
+[run_gates] 65/66 jobs done · running DMGPOD 27 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (45 s)
+GATE DMGPOD: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== PERFBENCH ===
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== PROJECTS ===
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== STORYPACK ===
+133 checks, 0 failed
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE STORYPACK: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 147 s
+GATE STAGES: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(45.0 s)
+GATE NAMES: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (2013 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: FAIL
+(exit code 1)
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== TANKTAIL ===
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: PASS
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 15 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1043 ms (1.04 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 667 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== SETTLE ===
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 420 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== FLEX ===
+--- shard 0/3 (167.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (111.8 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (175.8 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+
+──────── summary ────────
+ROCKDARK  PASS     3.2 s
+IMPHOLD   PASS     0.0 s
+LIFE      PASS     0.2 s
+FLOATS    PASS    22.8 s
+WIPLINE   PASS     7.2 s
+HULL      PASS    48.4 s
+FLOATSCLASSIC PASS    21.1 s
+PETRELTRIM PASS    64.2 s
+FLOATLETTERS PASS     0.0 s
+PLANEFICHE PASS    16.3 s
+WINGSTRUCT PASS     7.0 s
+PLAYER    PASS     0.4 s
+GAMEPREM  PASS    14.4 s
+WS156     PASS     0.1 s
+STORAGE   PASS     1.4 s
+STOREDRAW PASS     0.4 s
+ACCEPT    PASS   284.7 s
+POD       PASS   128.6 s
+PODEDITOR PASS    15.2 s
+DMGPOD    PASS    45.6 s
+CONTRACTS PASS    29.1 s
+MISSIONS  PASS     7.0 s
+PERFBENCH PASS     0.6 s
+PROJECTS  PASS     0.4 s
+STORYPACK PASS    14.3 s  [1 row PARKED]
+TUTORWALK PASS    30.7 s
+MISSIONPROPS PASS     0.4 s
+MISSIONLIVE PASS     0.7 s
+STAGES    PASS   146.9 s
+STORY     PASS     3.3 s
+TUTORLOCK PASS     0.6 s
+CANDIDATES PASS    36.9 s
+CERTGATES PASS    18.8 s
+NAMES     PASS    45.1 s
+ROUTES    PASS     0.6 s
+TECH      PASS     1.3 s
+ECON      PASS    26.2 s
+PRICE     PASS    16.3 s
+WEARTAB   PASS     3.6 s
+WEARPRICE PASS     0.8 s
+PROCURE   PASS   186.1 s
+SNAPSHOTS PASS     0.1 s
+FREIGHT   PASS    86.7 s
+PILOTS    PASS     0.5 s
+NODUMMY   FAIL     0.5 s
+HANGAR    PASS     1.1 s
+DERELICT  PASS     4.8 s
+ENERGYBASE PASS     0.2 s
+ENERGY    PASS    31.8 s
+TANKTAIL  PASS    19.9 s
+TANKMOUNT PASS   313.6 s
+TANKBAYS  PASS    47.3 s
+RPM       PASS    11.5 s
+ENGTORQUE PASS    47.5 s
+HEADING   PASS    15.0 s
+PANEL     PASS     1.5 s
+DASH      PASS    67.0 s
+ELEC      PASS     2.3 s
+GPSFACE   PASS   329.8 s
+WORLD     PASS    23.0 s
+HYDRO     PASS     6.6 s
+SETTLE    PASS     6.1 s
+AERO      PASS     6.3 s
+FLEX      PASS   175.8 s  [3 shards]
+total           2449.8 s
+wall            1459.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+##### G17 exit 1 (2026-12-25T10:14:21Z)
