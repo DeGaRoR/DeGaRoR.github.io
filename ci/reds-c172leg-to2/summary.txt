@@ -1,5 +1,5 @@
 reds-c172leg-to2 (WORKER-8, from * A0 REDS on A0's word): torun2.sh @ claude/reds-full-jobs d26c83595 (physics-trial-3 51b0cbf4a: t3, pf3 = t3 + liftground.patch, live 00457e2f3 kept from torun; then t3map); testing only, never committed.
-STATUS: FIRST THREE DONE, t3map flying (updated 13:32Z)
+STATUS: DONE
 out dir given as the absolute /workspace/c172out/ci/reds-c172leg-to2 (torun2.sh cd's into each tree before writing).
 
 to2_rc.txt:
@@ -17,9 +17,16 @@ to2_rc.txt:
   to pf3 rc 0
   to t3 rc 0
   first three done
+  to t3map rc 0
+  TO {"label":"t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"l
+  TO {"label":"t3map","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"card forced","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"gLandMax":2.35}
+  TO {"label":"pf3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.04,"medianClr":-0.02,"strikes":0,"crashes":0,"errors":0
+  TO {"label":"live","head":"00457e2f319d5690143eb84f28a4b85997a1b7a4","nokeel":false,"map":"as the host","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.28,"medianClr":-0.22,"strikes":7,"crashes":6,"errors":0,"landed":2,"offStrip":0,"offStripTour":0,"stopped":2,"latMaxMax":0.72,"gLandMax":2.5}
+  C172TO2 DONE
 
 the TO lines:
   TO {"label":"t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"gLandMax":2.35}
+  TO {"label":"t3map","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"card forced","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"gLandMax":2.35}
   TO {"label":"pf3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.04,"medianClr":-0.02,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":2,"offStripTour":2,"stopped":8,"latMaxMax":3.15,"gLandMax":2.36}
   TO {"label":"live","head":"00457e2f319d5690143eb84f28a4b85997a1b7a4","nokeel":false,"map":"as the host","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.28,"medianClr":-0.22,"strikes":7,"crashes":6,"errors":0,"landed":2,"offStrip":0,"offStripTour":0,"stopped":2,"latMaxMax":0.72,"gLandMax":2.5}
 
@@ -104,3 +111,4 @@ to2_t3.log's windows (the take-off for nudge 0; the landing for nudge 0 and ever
      389.5 ROLLOUT 52.93 2.26 18.29 1.34 5.36 0.73 3 {"dr":0.15,"da":0,"brake":0.3,"thr":0}
      390 ROLLOUT 61.76 2.95 17.27 0.88 1.36 0.7 3 {"dr":0.11,"da":0,"brake":0.3,"thr":0}
      390.5 ROLLOUT 70.18 3.15 16.43 0.37 3.53 0.96 3 {"dr":0.04,"da":-0.01,"brake":0.3,"thr":0}
+REDS C172TO2 DONE

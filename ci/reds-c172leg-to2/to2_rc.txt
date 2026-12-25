@@ -12,3 +12,9 @@ to live rc 0
 to pf3 rc 0
 to t3 rc 0
 first three done
+to t3map rc 0
+TO {"label":"t3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"l
+TO {"label":"t3map","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"card forced","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":0.17,"medianClr":0.26,"strikes":0,"crashes":0,"errors":0,"landed":8,"offStrip":6,"offStripTour":6,"stopped":8,"latMaxMax":3.22,"gLandMax":2.35}
+TO {"label":"pf3","head":"51b0cbf4a9574768a69fbe7121626a27aa786ef8","nokeel":false,"map":"as the host","sizing":"{\"applied\":true,\"v\":5,\"n\":99,\"kg\":{\"fittings\":3.84,\"tail\":2.96,\"wing\":0,\"fuselage\":0,\"total\":6.81},\"under\":[[\"HB-HB\",\"tail\",1.29,\"elevUpD\"],[\"VX-S6TL\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.06,\"flownRud\"],[\"VX-S6TR\",\"fittings\",1.05,\"flownRud\"],[\"VX-S6TL\",\"fittings\",1.05,\"flownRud\"],[\"VX","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.04,"medianClr":-0.02,"strikes":0,"crashes":0,"errors":0
+TO {"label":"live","head":"00457e2f319d5690143eb84f28a4b85997a1b7a4","nokeel":false,"map":"as the host","sizing":"none","pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.28,"medianClr":-0.22,"strikes":7,"crashes":6,"errors":0,"landed":2,"offStrip":0,"offStripTour":0,"stopped":2,"latMaxMax":0.72,"gLandMax":2.5}
+C172TO2 DONE
