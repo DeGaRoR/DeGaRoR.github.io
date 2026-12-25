@@ -1,0 +1,27 @@
+job: deform-sz2core, M side (runner: WORKER-4 HELPER 19; claim f0f5d1591, CLAIMED M by helper 19 2026-12-25T01:06:24Z)
+M: 4d0145d131edd0d0c5a30c831283d94ec007f433 (claude/gliders-wip at the time of the job); git rev-parse HEAD in the fresh detached worktree: 4d0145d131edd0d0c5a30c831283d94ec007f433
+date: 2026-12-25 (UTC); nproc 4; node v22.24.0; 16 GB container, Chromium on SwiftShader
+steps (cmd | exit | UTC start | UTC end):
+build_M | (flyDiy/) node tools/build.js > build_M.log 2>&1 | 0 | 2026-12-25T01:06:35Z | 2026-12-25T01:06:38Z
+core_M | (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose > core_M.txt 2>&1 | 1 | 2026-12-25T01:06:38Z | 2026-12-25T15:03:14Z
+   core_M.txt: 530 jobs; the run printed 'CORE BATTERY: FAIL — never deliver red.'
+rerun STRIPINC | (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC > rerun_M_STRIPINC.txt | STRIPINC exit 0 2026-12-25T15:04:37Z -> 2026-12-25T15:14:35Z
+rerun INSTANT | (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT > rerun_M_INSTANT.txt | INSTANT exit 0 2026-12-25T15:14:35Z -> 2026-12-25T15:41:19Z
+rerun DMGGEAR | (flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR > rerun_M_DMGGEAR.txt | DMGGEAR exit 1 2026-12-25T15:41:19Z -> 2026-12-25T16:12:59Z
+   run_gates_long.js = local copy of tools/run_gates.js, one edit 'job.gate.timeout || 1800_000' -> 'job.gate.timeout || 10800_000' (none of the three rows sets its own timeout); deleted after; nothing from the checkout was committed.
+dmesg kills (memory cgroup OOM) from the start of the job (01:05Z) to the end: 1
+  ~2026-12-25T01:12:41Z (UTC from uptime, approximate) [171565.766442] Memory cgroup out of memory: Killed process 8571 (chrome) total-vm:1536688500kB, anon-rss:5890540kB, file-rss:1956kB, shmem-rss:185784kB, UID:0 pgtables:34672kB oom_score_adj:300
+  ~2026-12-25T01:22:30Z (UTC from uptime, approximate) [172155.388967] Memory cgroup out of memory: Killed process 9007 (chrome) total-vm:1534429668kB, anon-rss:5717348kB, file-rss:2056kB, shmem-rss:164712kB, UID:0 pgtables:33248kB oom_score_adj:300
+  ~2026-12-25T01:28:17Z (UTC from uptime, approximate) [172501.862181] Memory cgroup out of memory: Killed process 8874 (node) total-vm:115488460kB, anon-rss:9724392kB, file-rss:34444kB, shmem-rss:0kB, UID:0 pgtables:74284kB oom_score_adj:0
+  ~2026-12-25T01:32:27Z (UTC from uptime, approximate) [172752.096660] Memory cgroup out of memory: Killed process 9236 (chrome) total-vm:1534409640kB, anon-rss:5610012kB, file-rss:2052kB, shmem-rss:142848kB, UID:0 pgtables:30356kB oom_score_adj:300
+  ~2026-12-25T01:45:33Z (UTC from uptime, approximate) [173537.882031] Memory cgroup out of memory: Killed process 9893 (chrome) total-vm:1534385252kB, anon-rss:6043412kB, file-rss:2096kB, shmem-rss:118220kB, UID:0 pgtables:34140kB oom_score_adj:300
+  ~2026-12-25T04:30:39Z (UTC from uptime, approximate) [183443.873231] Memory cgroup out of memory: Killed process 17440 (node) total-vm:71848916kB, anon-rss:7192524kB, file-rss:37164kB, shmem-rss:0kB, UID:0 pgtables:41304kB oom_score_adj:0
+  ~2026-12-25T04:34:47Z (UTC from uptime, approximate) [183692.066462] Memory cgroup out of memory: Killed process 17487 (node) total-vm:72241788kB, anon-rss:7644928kB, file-rss:35060kB, shmem-rss:0kB, UID:0 pgtables:47520kB oom_score_adj:0
+  -> sections with '(exit code null)': STRIPINC, INSTANT (killed; which of them the 04:34Z kill hit is not identified), DMGGEAR (ETIMEDOUT after 1800000 ms). No kill during the reruns.
+
+COUNTS by distinct gate, from each gate's own 'GATE <ID>: ...' line (a sharded gate is FAIL if any shard is; JOINPARITY-style 'N FAIL' counted FAIL):
+core_M.txt alone (479 distinct gates): PASS 434 / FAIL 42 / NO VERDICT 3
+with the solo reruns: PASS 436 / FAIL 43 / NO VERDICT 0
+NO VERDICT in core_M.txt: DMGGEAR ([spawn error] ETIMEDOUT after 1800000 ms | (exit code null)) -> rerun alone: FAIL; STRIPINC ((exit code null)) -> rerun alone: PASS; INSTANT ((exit code null)) -> rerun alone: PASS
+FAIL gates in core_M.txt (42): CLOUDSOFT TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW PHONETAP TREECRASH DMGCERTCOST DMGCLUSTERS DMGDAMP DMGTYRE DMGSCAR DMGDETERMINISM PROGRAMS FRAMECOST PATCHWORKER CARDS REALBAND CONTACT TERRAINMATCH MEDIA BETA DESIGNCHECK PROPCLEAR ENGINEDIALS BENCHTIME ENGUNITS TREESHEETS IMPSHARE FREIGHT NODUMMY TANKTAIL WINGFLEX ENGCONFIG LAZY
+summary.txt is WORKER-4's (not written here).
