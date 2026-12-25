@@ -338,10 +338,13 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   // (REDS: count, don't drop) every car-park zone OFF the network must be one no road comes within its reach of (viCarParks'
   // max, 80 m: vehicle_island.js places a stop only that close) - so none falls off by a fault; the ones on a road network of
   // their own (no way from HOME by road: Copperhead's streets, the mountain strips' tracks) are counted apart
-  const offNet = parks.filter(p => !G.places[p.id]).map(p => ({ p, d: Dr.vehGraphLocate(G, p.lot.c[0], p.lot.c[1], 0).d, max: p.max != null ? p.max : 80 }));
+  // (the reach is measured on HOME's road network, as vehicle_island.js does - its report's off; a road of another network beside a
+  // zone (the mountain tracks, the town's lanes) does not bring it on: reachDrive 1 read 0 m to those and failed nine)
+  const RP = Object.fromEntries(((I.report && I.report.places) || []).map(r => [r.id, r]));
+  const offNet = parks.filter(p => !G.places[p.id]).map(p => { const r = RP[p.id]; return { p, d: r && r.off != null ? r.off : (r ? Infinity : -1), max: p.max != null ? p.max : 80 }; });
   const offBad = offNet.filter(o => !(o.d > o.max)), apart = parks.filter(p => G.places[p.id] && !isFinite(km(p.id)));
   row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length && !offBad.length : onNet.length === parks.length) && parks.length >= 3 && ok,
-    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from a road than its reach: ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on a road network of their own (no road from HOME) ' + apart.length + ' (' + apart.map(p => p.name).join(', ') + '); ' : '') +
+    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from HOME\'s road network than its reach (the island\'s report): ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on a road network of their own (no road from HOME) ' + apart.length + ' (' + apart.map(p => p.name).join(', ') + '); ' : '') +
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
 // ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
@@ -354,6 +357,8 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
 {
   const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8')), rz = RAW.rec || RAW, A = rz.layers.areas, home = (W.aerodromes || []).find(q => q.id === 'HOME');
   const fuel = (rz.layers.sites || []).find(s => s.at && Math.hypot(s.at.x - home.x, s.at.z - home.z) > 2000 && Math.hypot(s.at.x - home.x, s.at.z - home.z) < 4000) || { at: { x: home.x + 2500, z: home.z } };
+  // (zones-1 gave the fixture its 52 zones: the record of six is built on it with those taken off first)
+  for (const q of A) if (q && q.props) delete q.props.zone;
   const a22 = A.find(q => q.id === 'a22'); a22.name = 'Ferry dock'; a22.props.zone = { type: 'car_park' };
   const circ = (id, name, x, z, type, cat) => A.push({ id, name, round: { c: [x, z], r: 6 }, poly: [[x - 6, z], [x, z - 6], [x + 6, z], [x, z + 6]], props: { zone: Object.assign({ type }, cat ? { cat } : {}) } });
   circ('zt1', 'Jolene AFB 13/31', home.x + 60, home.z + 40, 'car_park');
@@ -486,7 +491,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
           'const cam = { mode: "chase", fov: 60 }, camera = { fov: 60, updateProjectionMatrix() {} }, garageFov = 50;' +
           'const shotBack = {}, pBar = { hidden: true, classList: { remove() {} } }, document = { body: { classList: { remove() {} } } }, window = {};' +
           'const photoIdleArm = () => {}, photoBuild = () => {}, flCamMode = () => {}, flSave = () => {}, flApplyFov = () => {}, clearTimeout = () => {};' +
-          'const driveOn = () => drive;' + fnSrc('gmHold') + APP.slice(i0, i1) + 'photoBegin(); const h = drive.paused; photoEnd(); return [h, drive.paused];';
+          'const driveOn = () => drive, PREM = { open: false };' + fnSrc('gmHold') + APP.slice(i0, i1) + 'photoBegin(); const h = drive.paused; photoEnd(); return [h, drive.paused];';
         return new Function('drive', '$', src)(drive, () => null);
       };
       const A = mkEnv(false), B = mkEnv(true);
