@@ -1,5 +1,77 @@
 RUNNING wallride-u1 (WORKER-8, from * Planes; A0 REDS put it after reds-rocksgr-1 and premraster-1): claude/ci-input-wallride-1 d9c28f5b248a8e78ebe86c40969e7bcd86a142f8 (HEAD checked: d9c28f5b248a8e78ebe86c40969e7bcd86a142f8); from flyDiy/: (1) bash ci_input/dmgwall_ride/job.sh /tmp/res unsized  (2) bash ci_input/dmgwall_ride/job.sh /tmp/resg gates; the tree's builds never committed; started start 2026-12-25T19:56:33Z;
 
 (1) unsized: running
+  build exit 0
+  sizing stripped (had one: false)
+  probe sizing unsized beams 495
+  chunk all start 19:56:48
+  ride 0-3 exit 0
+  ride 4-7 exit 0
+  ride 8-11 exit 0
+  noride 0-3 exit 0
+  noride 4-7 exit 0
+  noride 8-11 exit 0
+  -- U/summary.txt (sum.js; written after chunk 1 by run.sh, then again here after chunk 2):
+  wallride-1: metal Cessna trunk-2.5, the wall riding its covering (ride) vs DMGWALL_WALLRIDE=0 (noride), one tree
+  == steps
+  build exit 0
+  sizing stripped (had one: false)
+  probe sizing unsized beams 495
+  chunk all start 19:56:48
+  ride 0-3 exit 0
+  ride 4-7 exit 0
+  ride 8-11 exit 0
+  noride 0-3 exit 0
+  noride 4-7 exit 0
+  noride 8-11 exit 0
+  
+  == noride (12 members)
+    #0   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 283 removed 21810 followed 0 tns 215  by 
+    #1   broken   73  1mm   0.832 %  1cm   0.192 %  5cm   0.002 %  worst 0.0598 m  torn 10118 removed 43917 followed 11974 tns 3589  by joint 0.491%, doorPanel 0.302%, windshield 0.029%, paneEdge 0.004%
+    #2   broken   36  1mm   0.124 %  1cm   0.006 %  5cm   0.000 %  worst 0.0477 m  torn 802 removed 22222 followed 56 tns 342  by joint 0.109%, windshield 0.014%, paneEdge 0.001%
+    #3   broken   89  1mm   0.166 %  1cm   0.000 %  5cm   0.000 %  worst 0.0065 m  torn 8521 removed 44193 followed 10120 tns 3359  by joint 0.166%
+    #4   broken  135  1mm   0.221 %  1cm   0.065 %  5cm   0.002 %  worst 0.0567 m  torn 10003 removed 44503 followed 10390 tns 3534  by joint 0.136%, doorPanel 0.083%, reveal 0.001%, toele 0.001%
+    #5   broken   34  1mm   0.060 %  1cm   0.001 %  5cm   0.000 %  worst 0.0475 m  torn 365 removed 21784 followed 0 tns 257  by joint 0.058%, windshield 0.002%, paneEdge 0.000%
+    #6   broken   58  1mm   0.213 %  1cm   0.021 %  5cm   0.000 %  worst 0.0477 m  torn 6309 removed 19968 followed 2573 tns 1134  by joint 0.168%, windshield 0.027%, doorPanel 0.016%, paneEdge 0.002%
+    #7   broken   97  1mm   0.049 %  1cm   0.008 %  5cm   0.000 %  worst 0.0361 m  torn 5753 removed 40720 followed 9021 tns 1521  by joint 0.024%, windshield 0.012%, doorPanel 0.005%, drawnPane 0.004%
+    #8   broken   88  1mm   0.825 %  1cm   0.385 %  5cm   0.033 %  worst 0.0626 m  torn 9167 removed 44595 followed 10229 tns 3296  by doorPanel 0.515%, joint 0.297%, windshield 0.005%, fireProof 0.003%
+    #9   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 371 removed 25395 followed 77 tns 220  by 
+    #10  broken   50  1mm   0.088 %  1cm   0.007 %  5cm   0.000 %  worst 0.0477 m  torn 4520 removed 25844 followed 1275 tns 975  by joint 0.061%, windshield 0.013%, drawnPane 0.004%, reveal 0.004%
+    #11  broken   38  1mm   0.041 %  1cm   0.001 %  5cm   0.000 %  worst 0.0476 m  torn 1102 removed 22597 followed 17 tns 484  by joint 0.039%, windshield 0.002%, paneEdge 0.000%
+    DOOR-PAD-OUT group (past 1 cm over 0.1 %): 2/12   doorPanel leak >= 0.1 %: 2/12
+    mm     median 0.106 %  p10 0.004 %  p90 0.765 %  members over the gate limit 0/12
+    cm     median 0.006 %  p10 0.000 %  p90 0.180 %  members over the gate limit 2/12
+    cm5    median 0.000 %  p10 0.000 %  p90 0.002 %  members over the gate limit 1/12
+    broken median 54  p10 34.2  p90 96.2
+  
+  == ride (12 members)
+    #0   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 283 removed 21810 followed 0 tns 215  MIRROR worst 1.9673 mm over 122656 (ghosts 3771)  by 
+    #1   broken   73  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 10687 removed 44042 followed 11722 tns 3589  by 
+    #2   broken   36  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 957 removed 22377 followed 56 tns 342  by 
+    #3   broken   89  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 8415 removed 44189 followed 10137 tns 3359  by 
+    #4   broken  135  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 10426 removed 44579 followed 10143 tns 3534  by 
+    #5   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 389 removed 21808 followed 0 tns 257  by 
+    #6   broken   58  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 7881 removed 21108 followed 2332 tns 1134  by 
+    #7   broken   97  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 6010 removed 40718 followed 8901 tns 1521  by 
+    #8   broken   88  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 9858 removed 44594 followed 9964 tns 3296  by 
+    #9   broken   34  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 541 removed 25395 followed 77 tns 220  by 
+    #10  broken   50  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 4822 removed 26131 followed 1260 tns 975  by 
+    #11  broken   38  1mm   0.000 %  1cm   0.000 %  5cm   0.000 %  worst 0 m  torn 1125 removed 22620 followed 17 tns 484  by 
+    DOOR-PAD-OUT group (past 1 cm over 0.1 %): 0/12   doorPanel leak >= 0.1 %: 0/12
+    mm     median 0.000 %  p10 0.000 %  p90 0.000 %  members over the gate limit 0/12
+    cm     median 0.000 %  p10 0.000 %  p90 0.000 %  members over the gate limit 0/12
+    cm5    median 0.000 %  p10 0.000 %  p90 0.000 %  members over the gate limit 0/12
+    broken median 54  p10 34.2  p90 96.2
+  
+  == ride vs noride (Mann-Whitney, two-sided)
+    mm     z -3.84  p 0.000
+    cm     z -3.55  p 0.000
+    cm5    z -1.76  p 0.079
+    broken z 0.00  p 1.000
+    removed z 0.09  p 0.931
+    broken identical by seed (the drawing never moves the physics): 12 of 12
+    paired by seed: ride worse past 1 cm in 0, better in 9 of 12
+  
+  DONE-SUM members noride 12 ride 12
 
 (2) gates: not yet

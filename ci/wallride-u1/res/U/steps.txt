@@ -1,0 +1,10 @@
+build exit 0
+sizing stripped (had one: false)
+probe sizing unsized beams 495
+chunk all start 19:56:48
+ride 0-3 exit 0
+ride 4-7 exit 0
+ride 8-11 exit 0
+noride 0-3 exit 0
+noride 4-7 exit 0
+noride 8-11 exit 0
