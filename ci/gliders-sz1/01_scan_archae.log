@@ -1,0 +1,4 @@
+===== 2026-12-25T01:25:23Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=archaeopteryx_2026-11-10
+builds/archaeopteryx_2026-11-10.json                       167.9 kg  SM   21.5  cg 1.320 np 1.538  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.92 roc 3.20 Vmax 33.5 L/D 17.3 cert - / - sizing applied 3.43 kg
+1 builds in 9 s
+===== EXIT 0 2026-12-25T01:25:32Z

@@ -1,0 +1,4 @@
+===== 2026-12-25T01:25:32Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=ls4_2026-11
+builds/candidates/ls4_2026-11.json                         509.1 kg  SM   32.1  cg 1.681 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert - / - sizing applied 6.87 kg
+1 builds in 13 s
+===== EXIT 0 2026-12-25T01:25:44Z

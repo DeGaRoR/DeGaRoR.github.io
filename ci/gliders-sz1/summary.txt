@@ -1,1 +1,38 @@
-RUNNING gliders-sz1: started 01:25 UTC (build, 2 fleet_scans, 6 probes)
+PARTIAL gliders-sz1: the scans and the two archae launches; 4 probes to go
+
+job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
+git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
+start: 2026-12-25T01:25:16Z
+build exit 0 (4 s)
+01_scan_archae: 9 s, EXIT 0
+02_scan_ls4: 12 s, EXIT 0
+03_archae_cartow: 598 s, EXIT 0
+04_archae_winch: 410 s, EXIT 0
+
+-- the fleet_scan lines, whole
+## 01_scan_archae.log
+===== 2026-12-25T01:25:23Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=archaeopteryx_2026-11-10
+builds/archaeopteryx_2026-11-10.json                       167.9 kg  SM   21.5  cg 1.320 np 1.538  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.92 roc 3.20 Vmax 33.5 L/D 17.3 cert - / - sizing applied 3.43 kg
+1 builds in 9 s
+===== EXIT 0 2026-12-25T01:25:32Z
+## 02_scan_ls4.log
+===== 2026-12-25T01:25:32Z: node --max-old-space-size=4096 tools/fleet_scan.js --full-nocert --only=ls4_2026-11
+builds/candidates/ls4_2026-11.json                         509.1 kg  SM   32.1  cg 1.681 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert - / - sizing applied 6.87 kg
+1 builds in 13 s
+===== EXIT 0 2026-12-25T01:25:44Z
+
+-- the probes: END / WHERE / GLIDER / VERDICTS, then every BREAK or yield line (beam, time, force)
+## 03_archae_cartow.log  2026-12-25T01:25:44Z: node --max-old-space-size=4096 tools/glider_probe.js archae cartow --trace --dt=1 --watch=44,46,536@0
+END archae cartow: phase STOPPED, outcome completed; at xw_rough (90 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.7; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE xw_rough along -88.4 m, across 17.3 m (half-width 9.0)
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":227,"E":14.3,"Em":15.9,"stages":[{"t":79.5,"stage":"burn","h":284},{"t":251,"stage":"downwind","h":115},{"t":304.7,"stage":"base","h":67},{"t":318.1,"stage":"final","h":54}],"aim":372,"fLDG":0,"flap":false,"hOver":33,"slipMax":1}
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 02/20, 991 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":79.5,"code":"glider-circuit","note":"burn at 284 m over the aim"},{"t":251,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":304.7,"code":"glider-circuit","note":"base at 67 m over the aim"},{"t":318.1,"code":"glider-circuit","note":"final at 54 m over the aim"},{"t":318.1,"code":"slip","note":"high on the final with no airbrakes (33 m over the glide) - slipping it down"}]
+  END archae cartow: phase STOPPED, outcome completed; at xw_rough (90 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.7; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  exit 0
+## 04_archae_winch.log  2026-12-25T01:35:42Z: node --max-old-space-size=4096 tools/glider_probe.js archae winch --trace --dt=1 --watch=44,46,536@0
+END archae winch: phase STOPPED, outcome completed; at xw_rough (86 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE xw_rough along -84.7 m, across 17.3 m (half-width 9.0)
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":225,"E":14.3,"Em":15.9,"stages":[{"t":85.1,"stage":"burn","h":164},{"t":134.8,"stage":"downwind","h":116},{"t":182.1,"stage":"base","h":73},{"t":197.1,"stage":"final","h":59}],"aim":372,"fLDG":0,"flap":false,"hOver":34,"slipMax":1}
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 235 m up — gliding to Jolene AFB 02/20, 1058 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":85.1,"code":"glider-circuit","note":"burn at 164 m over the aim"},{"t":134.8,"code":"glider-circuit","note":"downwind at 116 m over the aim"},{"t":182.1,"code":"glider-circuit","note":"base at 73 m over the aim"},{"t":197.1,"code":"glider-circuit","note":"final at 59 m over the aim"},{"t":197.1,"code":"slip","note":"high on the final with no airbrakes (34 m over the glide) - slipping it down"}]
+  END archae winch: phase STOPPED, outcome completed; at xw_rough (86 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  exit 0

@@ -1,3 +1,8 @@
 job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
 git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
 start: 2026-12-25T01:25:16Z
+build exit 0 (4 s)
+01_scan_archae: 9 s, EXIT 0
+02_scan_ls4: 12 s, EXIT 0
+03_archae_cartow: 598 s, EXIT 0
+04_archae_winch: 410 s, EXIT 0
