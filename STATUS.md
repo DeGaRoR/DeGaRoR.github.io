@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T19:53:58Z (UTC)
+- updated: 2026-12-25T20:25:33Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY: deform-sp (since 19:52Z, ~1.5 h) -> wallride-s1 -> fullt4-9 from line 05 (paused). Nothing beside the lane. Helpers: roster-cards free; baron-1 stood down (done); heads-1 on gliders (44 of 51 at 18:28Z); garageids-2 idle; nine63-d never woke.
+- state: ALIVE (the worker restarted at ~20:23Z; every process was gone, the scratchpad and worktrees survived; the lane was relaunched at 20:24Z), BUSY: deform-sp (from its top) -> wallride-s1 -> fullt4-9 from line 05. Nothing beside the lane. Replayed job messages from before the restart are history, not new jobs. Helpers: roster-cards free; baron-1 stood down; heads-1 finishing gliders (49 of 51 at 20:22Z); garageids-2 idle; nine63-d never woke.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -46,7 +46,7 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- deform-sp (from * Deform via A0 REDS, A0's word; the Super Petrel) RUNNING here since 19:52:53Z, own container, no helper: ref f62377ad9a, bash ci_tools/deform-sp/run.sh (read: build, size_cards cut, probe.js; node) -> claude/ci-results-deform-sp. WORKER-7's stopped run is kept under worker7/ (QUEUED pushed)
+- deform-sp (from * Deform via A0 REDS, A0's word; the Super Petrel) RUNNING here since 20:24:57Z (RESTARTED from its top: a worker restart at ~20:23Z killed the first run, started 19:52Z, cut at round 5/5; its partial files are under restart1/), own container, no helper: ref f62377ad9a, bash ci_tools/deform-sp/run.sh (read: build, size_cards cut, probe.js; node) -> claude/ci-results-deform-sp. WORKER-7's stopped run is kept under worker7/ (QUEUED pushed)
 - reds-fullt4-9 (from * A0 REDS) RUNNING here since 18:03:45Z, ONE lane; PAUSED at 19:01Z by A0 REDS's order (pause, run 7m2 NOW): line 05 was interrupted (2 of 5 jobs done) and re-runs whole on resume, after the four jobs below; own tree at 62f3d143a (claude/physics-trial-4); list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9.
   - SKIPPED-VOID (4b), by A0's order: UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES.
   - SKIPPED-BROWSER: SPLAT, DMGGLASS, TREESHEETS (and PILOTPAGE).
