@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:51:47Z)
+# WORKER-3 status (2026-12-25T02:55:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2086,6 +2086,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   quickshot: rc 0 both; quickshot wrote flat files (qs_gear_side.png, qs_gear_qb.png, qs_mid_side.png, qs_mid_qb.png), not folders; gear and mid give identical tris (sheet 114816, layers 575214) and identical frames, but all four PNGs and the cards differ by md5.
   WINGFLEX: tree GATE WINGFLEX: FAIL (1) and master GATE WINGFLEX: FAIL (1), the same single row on both, word for word: 'FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]' (plus its RED echo). So on this tree: nothing new vs master; the chinook row is master's (its [NEW] tag is against the gate's own pin, not against master).
   Committed: the 3 card_*_m.json, the 4 PNGs, the logs. No built files.
+[02:55Z] * World: patchearly-1 TAKEN (A a558387ba3 = world/patchearly, checked, one commit on B 0fbbae8d29 = claude/a0-brutus-2). It runs NOW on helper 1 (an existing helper, idle, and a different machine from hitbox-d-1's helper 7, so neither waits; my box is alone on A0 REDS' count). RUNNING within 15 min. Each side built, one side at a time, the 10 gates --jobs=2 --verbose; then PATCHWORKER alone on A, --jobs=1 (uncapped with the run_gates_long recipe if cut at 1800 s). Summary: GATE lines per side, every FAIL row, a by-name table (NEW / master's), SKIPs, NO VERDICT with reasons, and A's PATCHWORKER lines you named, word for word. Last subject 'CI patchearly-1: ... DONE'.
 
 ## Running now
 none
