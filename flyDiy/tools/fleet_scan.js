@@ -36,7 +36,7 @@ if (opt('diff')) {
   const [a, b] = opt('diff').split(',').map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
   const tol = +opt('sm', 0.5), rows = [];
   // (--full's columns, each with its own threshold; a column absent on both sides never moves)
-  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['roc', 0.1, 'climb'], ['Vmax', 0.3, 'top speed'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing'], ['keelS', 0.005, 'fin keel']];
+  const MORE = [['Vs', 0.2, 'stall'], ['climb', 0.1, 'climb'], ['roc', 0.1, 'climb'], ['Vmax', 0.3, 'top speed'], ['LD', 0.3, 'glide'], ['lim', 0.05, 'cert'], ['ult', 0.05, 'cert'], ['sizeKg', 0.05, 'sizing'], ['keelS', 0.005, 'fin keel'], ['standY', 0.5, 'yields standing']];
   const moved = (x, y, c, t) => (typeof x[c] === 'number' || typeof y[c] === 'number') && !(Math.abs((y[c] || 0) - (x[c] || 0)) <= t);
   for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) {
     const x = a[k] || {}, y = b[k] || {};
@@ -68,13 +68,17 @@ if (opt('diff')) {
     // (A0 25 Dec: a plane the new tree flies without a map reads 'not strengthened yet'; a stale map flies unsized too)
     const unsz = o => !!o && (o.sizing === 'none' || o.sizing === 'STALE' || o.sizing === '-');
     const szCell = (x, y) => unsz(y) ? 'not strengthened yet' + (y.sizing === 'STALE' ? ' (map out of date)' : '') + (unsz(x) || typeof x.sizeKg !== 'number' ? '' : ' (was ' + f2(x.sizeKg, 2) + ')') : ba(x, y, 'sizeKg', 2);
-    console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | fin keel m2 / yaw stiffness | what changed |');
-    console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
+    const st = o => !o || !o.stand ? '-' : o.stand.err ? 'ERR' : !o.stand.yields && !o.stand.breaks ? 'none' : o.stand.yields + ' yields' + (o.stand.breaks ? ', ' + o.stand.breaks + ' breaks' : '') + (o.stand.first ? ' (first ' + o.stand.first + ')' : '');
+    const standCell = (x, y) => st(x) === st(y) ? st(y) : st(x) + ' -> ' + st(y);
+    console.log('| build | why | mass kg | margin % MAC | stall m/s | best climb m/s | top speed m/s | best glide | cert limit / ult g | sizing kg | fin keel m2 / yaw stiffness | yields standing (12 s parked) | what changed |');
+    console.log('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
     for (const [k, why, x, y] of rows) console.log('| ' + k.replace(/^builds\//, '') + ' | ' + why + ' | ' + ba(x, y, 'mass', 1) + ' | ' + ba(x, y, 'sm', 1) +
       ' | ' + ba(x, y, 'Vs', 1) + ' | ' + ba(x, y, 'roc', 2) + ' | ' + ba(x, y, 'Vmax', 1) + ' | ' + ba(x, y, 'LD', 1) + ' | ' + ba(x, y, 'lim', 2) + ' / ' + ba(x, y, 'ult', 2) +
-      ' | ' + szCell(x, y) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + String(what(k)).replace(/\|/g, '/') + ' |');
+      ' | ' + szCell(x, y) + (y.err ? ' ' + y.err : '') + ' | ' + ba(x, y, 'keelS', 3) + ' / ' + ba(x, y, 'cnB', 3) + ' | ' + standCell(x, y) + ' | ' + String(what(k)).replace(/\|/g, '/') + ' |');
     console.log('\n' + rows.length + ' of ' + Object.keys(b).length + ' builds moved');
     { const U = Object.keys(b).filter(k => unsz(b[k])).sort(); if (U.length) console.log('Not strengthened yet (' + U.length + ' of ' + Object.keys(b).length + ', flown as drawn): ' + U.map(k => k.replace(/^builds\//, '') + (b[k].sizing === 'STALE' ? ' (map out of date)' : '')).join(', ') + '.'); }
+    { const Y = Object.keys(b).filter(k => b[k] && b[k].stand && (b[k].stand.yields || b[k].stand.breaks)).sort(), N = Object.keys(b).filter(k => b[k] && b[k].stand).length;
+      if (N) console.log('Yield while standing (12 s parked, damage on; ' + Y.length + ' of ' + N + '): ' + (Y.length ? Y.map(k => k.replace(/^builds\//, '') + ' ' + st(b[k]) + (a[k] && a[k].stand ? ' [before: ' + st(a[k]) + ']' : '')).join('; ') : 'none') + '.'); }
     // (FIN-KEEL: the release either flies keel tabs or it does not - said in one line, whichever)
     { const kN = o => Object.values(o).filter(r => r && r.keelS > 0).length, kA = kN(a), kB = kN(b);
       console.log(kA || kB ? 'Fin keel (WS-448): ' + kA + ' builds fly a keel tab before, ' + kB + ' after.' : 'Fin keel (WS-448): not in this release - no build flies a keel tab, before or after.'); }
@@ -101,6 +105,19 @@ if (LISTARG) {   // (the plane list's files, this tree's own list)
   files = Object.keys(LISTOF);
 }
 if (opt('only')) files = files.filter(f => f.includes(opt('only')));
+function standOf(def0) {
+  const def = Object.assign({}, def0, { params: Object.assign({}, def0.params, { damage: true }) });
+  const W0 = C.makeWorld(0, {}), strip = W0.aerodromes.find(a => a.id === 'HOME') || W0.aerodromes[0];
+  const W = Object.assign({}, W0, { terrainH: () => 0, obstacles: C.OBSTACLES.make(), trees: [], treesNear: (x, z, q) => { q.length = 0; return q; }, treeHits: C.TREE_HITS.make() });
+  let s = C.makeSim(def, W), water = false; s.reset(0);
+  if (s.hydro) { water = true; const WS = C.makeWorld(); s = C.makeSim(def, WS); s.reset(0); C.placeAtAerodrome(s, WS.aerodromes.find(a => a.id === 'SEA')); }
+  else C.placeAtAerodrome(s, Object.assign({}, strip, { elev: 0, spawnElev: 0 }));
+  for (let f = 0; f < 120; f++) s.step(1 / 60);
+  const y2 = s.damage().yields;
+  for (let f = 0; f < 600; f++) s.step(1 / 60);
+  const X = s.damage(), fy = X.firstYield, b = fy ? s.beams[fy.beam] : null;
+  return { yields: X.yields, breaks: X.breaks, settle: y2, water, first: fy ? (fy.cls || (b && (b.tag || b.part)) || 'member') + ' at ' + (+fy.t).toFixed(2) + ' s' : null };
+}
 const out = {}, t0 = Date.now(), FULL = args.includes('--full') || args.includes('--full-nocert'), CERT = args.includes('--full');
 for (const f of files) {
   try {
@@ -113,6 +130,10 @@ for (const f of files) {
       o.keelS = (def.strips || []).filter(st => st && st.part === 'keel').reduce((p, st) => p + (+st.area || 0), 0); o.cnB = sh.cnBeta;
       if (typeof C.genPerfCharts === 'function') { try { const PM = (C.genPerfCharts(def) || {}).marks || {}; o.Vmax = PM.Vmax; o.roc = PM.Vmax != null ? PM.roc : null; /* no top speed = the thrust never meets the drag (a glider, or a dummy engine): its 'best climb' is a sink, left out */ } catch (e) { o.perfErr = String(e.message).slice(0, 80); } }
       if (CERT && typeof C.genCertAttach === 'function') { const CC = C.genCertAttach(def); if (CC) { o.lim = +CC.limit; o.ult = +CC.ult; } }
+      // (A0 25 Dec, the noon decision: DOES IT YIELD STANDING? the user's Twin Otter v2 does. Parked 12 s on flat ground (a float
+      //  plane on the sea lane), damage ON (the game's GEN_DAMAGE_DEFAULT), the certificate the game flies: _dmg_members_check's
+      //  PARKED rule (7.), the settling's first 2 s counted too - a yield there is the bug the user sees)
+      if (!args.includes('--no-stand')) { try { o.stand = standOf(def); } catch (e) { o.stand = { err: String(e.message).slice(0, 80) }; } o.standY = o.stand.yields; }
       const Z = def.parts && def.parts.sizing; if (Z) { o.sizeKg = Z.kg ? (Z.kg.total != null ? +Z.kg.total : Object.entries(Z.kg).reduce((p, [k, q]) => p + (k === 'total' ? 0 : +q || 0), 0)) : 0;   /* (gliders-sz1: the parts AND the total were summed - 3.43 kg for the Archaeopteryx's 1.72) */ o.sizing = Z.applied ? 'applied' : Z.stale ? 'STALE' : '-'; }
     }
     const o = out[f];
@@ -120,7 +141,7 @@ for (const f of files) {
     if (FULL && !o.sizing) o.sizing = 'none';
     console.log(f.padEnd(56) + ' ' + f2(o.mass, 1).padStart(7) + ' kg  SM ' + f2(o.sm, 1).padStart(6) + '  cg ' + f2(o.cgX, 3) + ' np ' + f2(o.npX, 3) +
                 '  vTaper ' + f2(o.vTaper) + ' hTaper ' + f2(o.hTaper) + ' postGap ' + f2(o.postGap) +
-                (FULL ? '  Vs ' + f2(o.Vs, 1) + ' climb ' + f2(o.climb) + ' roc ' + f2(o.roc) + ' Vmax ' + f2(o.Vmax, 1) + ' L/D ' + f2(o.LD, 1) + ' cert ' + f2(o.lim) + ' / ' + f2(o.ult) + (o.sizing ? ' sizing ' + o.sizing + ' ' + f2(o.sizeKg) + ' kg' : '') : ''));
+                (FULL ? '  Vs ' + f2(o.Vs, 1) + ' climb ' + f2(o.climb) + ' roc ' + f2(o.roc) + ' Vmax ' + f2(o.Vmax, 1) + ' L/D ' + f2(o.LD, 1) + ' cert ' + f2(o.lim) + ' / ' + f2(o.ult) + (o.sizing ? ' sizing ' + o.sizing + ' ' + f2(o.sizeKg) + ' kg' : '') + (o.stand ? ' stand ' + (o.stand.err ? 'ERR ' + o.stand.err : o.stand.yields + 'y/' + o.stand.breaks + 'b' + (o.stand.first ? ' first ' + o.stand.first : '')) : '') : ''));
   } catch (e) { out[f] = { err: String(e.message).slice(0, 120) }; console.log(f.padEnd(56) + ' ERR ' + out[f].err); }
 }
 if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify(out, null, 1));
