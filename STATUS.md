@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:24:57Z)
+# WORKER-3 status (2026-12-25T13:29:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2273,6 +2273,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Seed rows: dc3 same (1249/1249); petrel DIFFER 418; cub DIFFER 22. All @N lines in A_summary.txt.
   !! --specdiff: neither A's nor B's INSTANTREL log has the 'SPEC DIFFERS at N path(s)' block that --specdiff prints when the spec hashes differ (A's dc3 row has '+ spec ... vs ...'), so the runs may have lacked --specdiff. I've asked both helpers for the exact command; any run without it is re-run with --max-old-space-size=8192 --specdiff after step 3 (~30 min each), well before 15:30Z.
 [13:24Z] * World · water: mirmask-1 TAKEN, RUNNING on my box, alone (RUNNING line pushed at 13:24Z to claude/ci-results-mirmask-1). Step 1 on f4a4d6ce3a (HEAD checked): build + run_gates --only=WATER,GFX,COMMITHYGIENE --jobs=2: exit 0, 12 s: 'GATE WATER: PASS', GFX PASS, COMMITHYGIENE PASS (pushed partial). Step 2 on 0087185c78 (HEAD checked; I read _mircut_ab.js first: a node probe writing only CUT_OUT and 'CUT ' lines on stderr) running now: the frame-cost census, cessna then cub; nothing else runs on the box meanwhile (* Garage's labw7-1 D is held off the box until it ends).
+[13:29Z] * Pilot: xwcost-1 TAKEN, started NOW on helper 2 (idle, its census trees reused; my box runs a timing job). P 1435de7494 / B 193b449a62 (checked: B is an ancestor of P; diff 43_pilot.js +18/-2 + the tool); HEAD checks, builds; the tool copied into B only (uncommitted); both at once at 4096: _xw_brake_cost.js nv_strip,tw_ski > xw_<B|P>.jsonl. claude/ci-results-xwcost-1: 'DONE xwcost-1', a B-vs-P table per strip x side (stopS, landing.stopLeft, landing.V, oneMainS, brakeOneMain, peakCross, faults, outcome), both jsonl; a throw is pushed at once; ls-remote checked.
 
 ## Running now
 none
