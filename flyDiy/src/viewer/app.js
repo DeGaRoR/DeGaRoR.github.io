@@ -18670,18 +18670,22 @@
     // (a shadows row picked in the shed re-keys the world's lit programs: they link here, not on the first frame)
     // G1340: ...AND ON THE PREMISES LAMPS' COUNT (the day crossed dusk while the player was in the shed: the pool arms here,
     // under the screen, not in the first frame - the user's 97 s roll-out after an hour in the shed)
-    { id: 'worldCompile', part: 'world', label: 'compiling the world', w: 20, key: () => WF ? gfxKey() + (WF.lampsWant && WF.lampsWant() ? '|lamps' : '') : null, deps: ['world', 'town', 'ring', 'parking', 'settle'], fn: () => {
-      if (typeof renderer.compileAsync !== 'function' || !WF) return;
-      if (WF.lampsArm && WF.lampsWant) WF.lampsArm(WF.lampsWant());
-      return craftInWorld(() => {
+    { id: 'worldCompile', part: 'world', label: 'compiling the world', w: 20, key: () => WF ? gfxKey() + (WF.lampsWant && WF.lampsWant() ? '|lamps' : '') : null, deps: ['world', 'town', 'ring', 'parking', 'settle'],
+      // Each caller borrows the scene for its own bounded wait. Never leave it
+      // borrowed for the lifetime of a driver job that might not complete.
+      wait: (start, current) => {
+        if (typeof renderer.compileAsync !== 'function' || !WF) return;
+        if (WF.lampsArm && WF.lampsWant) WF.lampsArm(WF.lampsWant());
+        return craftInWorld(() => shaderProgress(start(), 'world', 240000, 'worldCompile', current));
+      },
+      fn: () => {
         worldSettle();   // (in the one loading: the lights as the stand will have them, before their programs are keyed)
         if (LAB.paveFirst) LAB.pave.sigCompile = lightSig(scene);
         if (LAB.groundFirst) { const B = LAB.ground; B.keysCompile = groundKeysNow(); B.same = B.keys.every(k => B.keysCompile.indexOf(k) >= 0); B.sig = B.sig || null; B.sigCompile = lightSig(scene); }   // (?groundfirst=1: the family's keys now, against the hand-overs')   // (?pavefirst=1: the light set this step keys with, against the early hand-over's)
-        const tgt = aa && aa.target ? aa.target() : null, warn = e => console.warn('world compile:', e && e.message);
-        return shaderProgress((LAB.wcSliced || gfLive())   // (?boot=garagefirst behind a live garage: the dress in every task too) (?wcsliced=1: the dress in every task, as 'frames' - craftInWorld's own hold spans tasks)
-          ? compileSliced(scene, tgt, null, false, craftInWorldNow).catch(warn).then(() => compileDepthVariants(scene, true, craftInWorldNow))
-          : compilePass(scene, tgt).catch(warn).then(() => compileDepthVariants()), 'world', 240000, 'worldCompile');
-      });
+        const tgt = aa && aa.target ? aa.target() : null;
+        return (LAB.wcSliced || gfLive())
+          ? compileSliced(scene, tgt, null, false, craftInWorldNow).then(() => compileDepthVariants(scene, true, craftInWorldNow))
+          : compilePass(scene, tgt).then(() => compileDepthVariants());
     } },
     // two frames of the world rendered under the overlay: the passes, the
     // residue of programs the compile does not reach (the shadow variants)
@@ -18727,16 +18731,63 @@
     return { need, key: k, why: k === null ? 'no key' : !(s.id in tripKeys) ? 'first' : tripKeys[s.id] !== k ? 'key' : dep ? 'dep ' + dep : 'same' };
   }
   // run step s in trip t: skipped when its inputs did not change (checked again as it comes up), logged either way
+  // The job owns the unbounded work. Each trip owns only its progress UI and
+  // stall timer. Remove stalled subscribers even when the driver never answers.
+  const tripAttempt = new Map();
   function tripRun(s, t) {
     const n = tripNeed(s, t.ran), row = { id: s.id, ran: n.need, key: n.key, why: n.why, was: tripKeys[s.id] };
     t.steps.push(row);
     if (!n.need) return;
     t.ran.add(s.id);
-    const fin = () => { try { tripKeys[s.id] = s.key(); } catch (e) { tripKeys[s.id] = null; } row.after = tripKeys[s.id]; };
-    let r;
-    try { r = s.fn(t); } catch (e) { fin(); throw e; }
-    if (r && typeof r.then === 'function') return r.then(v => { fin(); return v; }, e => { fin(); throw e; });
-    fin(); return r;
+    let job = tripAttempt.get(s.id);
+    if (s.wait && job && job.promise && n.key !== null && n.key === job.key) row.joined = true;
+    else {
+      job = { key: n.key };
+      tripAttempt.set(s.id, job);
+      // A -> B -> A must not hit the old successful A while B is pending.
+      if (s.wait) delete tripKeys[s.id];
+    }
+    const current = () => tripAttempt.get(s.id) === job;
+    let subscriber;
+    const start = () => {
+      if (!job.promise) {
+        job.listeners = new Set();
+        job.promise = Promise.resolve(s.fn(t));
+        const settle = (ok, value) => {
+          job.settled = true;
+          if (!ok && current()) { tripAttempt.delete(s.id); delete tripKeys[s.id]; }
+          for (const pair of job.listeners) (ok ? pair.resolve : pair.reject)(value);
+          job.listeners.clear();
+        };
+        job.promise.then(v => settle(true, v), e => settle(false, e));
+      }
+      // A late success is consumed by the next matching trip. A late failure
+      // has already removed the job. No old completion writes a key.
+      if (job.settled) return job.promise;
+      return new Promise((resolve, reject) => {
+        subscriber = { resolve, reject };
+        job.listeners.add(subscriber);
+      });
+    };
+    const finish = (status, value) => {
+      if (subscriber) job.listeners.delete(subscriber);
+      row.status = status;
+      if (!current()) { row.superseded = tripAttempt.has(s.id); return value; }
+      if (status === 'stall' && s.wait && job.promise) return value;
+      tripAttempt.delete(s.id);
+      if (status === 'ok') {
+        // Dynamic non-shader steps can intentionally change their own key.
+        try { tripKeys[s.id] = s.wait ? n.key : s.key(); } catch (e) { delete tripKeys[s.id]; }
+      } else delete tripKeys[s.id];
+      row.after = tripKeys[s.id];
+      return value;
+    };
+    const ok = v => finish(v === 'stall' ? 'stall' : 'ok', v);
+    const fail = e => { finish('failed'); throw e; };
+    try {
+      const r = s.wait ? s.wait(start, current) : s.fn(t);
+      return r && typeof r.then === 'function' ? Promise.resolve(r).then(ok, fail) : ok(r);
+    } catch (e) { return fail(e); }
   }
   // a phase's plan: the steps whose inputs changed (a dependency counted as run), in order
   function tripPlan(part) {
@@ -25543,7 +25594,7 @@
   // COMPLETION_STATUS, never blocks, a true is cached - the driver is asked only about the ones still pending)
   if (typeof BOOT !== 'undefined') BOOT.pendingPrograms = () => { const P = renderer.info && renderer.info.programs; if (!P) return false;
     for (const pr of P) if (pr.isReady && !pr.isReady()) return true; return false; };
-  function shaderProgress(p, site, stallMs, name) {
+  function shaderProgress(p, site, stallMs, name, current) {
     if (typeof BOOT === 'undefined' || typeof BOOT.shaders !== 'function' || !renderer.info || !renderer.info.programs) return p;
     const build = (typeof window !== 'undefined' && window.FLYDIY_BUILD) || 'dev';
     const key = SHADER_WARM + ':' + site;
@@ -25567,10 +25618,10 @@
       setTimeout(poll, 150);
     };
     poll();
-    const end = v => { live = false; BOOT.shaders(null);
-      if (v !== 'stall') { try { localStorage.setItem(key, build); } catch (e) {} shaderTotalSet(nKey, seen.size, warm); }   // WS-452: the next load's total
+    const end = (v, failed) => { live = false; BOOT.shaders(null);
+      if (!failed && v !== 'stall' && (!current || current())) { try { localStorage.setItem(key, build); } catch (e) {} shaderTotalSet(nKey, seen.size, warm); }   // WS-452: the next load's total
       if (window.FLYDIY_LOG_COMPILE) console.log('shaders (' + site + '): ' + seen.size + ' pending programs, ' + Math.round(performance.now() - t0) + ' ms' + (v === 'stall' ? ' (stalled)' : '')); };
-    return Promise.race([Promise.resolve(p), stall]).then(v => { end(v); return v; }, e => { end(); throw e; });
+    return Promise.race([Promise.resolve(p), stall]).then(v => { end(v); return v; }, e => { end(null, true); throw e; });
   }
   // one compile pass: every material of `sc`, keyed for `target` (null = the canvas);
   // `lit` is the scene whose lights, fog and environment the programs are keyed
