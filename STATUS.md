@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-25T06:20:34Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-25T06:25:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing running
-- last progress: 06:20Z livery-diffs-4 DONE
+- running job: livery-engcfg-write-1 HERE (build + fixtures write + ENGCONFIG)
+- last progress: 06:25Z livery-engcfg-write-1 started
 - queue: 
 
 ## With helpers / alongside
