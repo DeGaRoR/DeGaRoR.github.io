@@ -1,0 +1,2 @@
+RUNNING livery-ws615-1 (* Livery; jobs 95f9be5e8; cand 8741c959e, base 8c0eaed12 for non-PASS): started 2026-12-25T21:13:25Z on WORKER-7; gates (jobs=2) then partprobe, then base for any non-PASS
+start 2026-12-25T21:13:25Z HEAD 95f9be5e8a98f8e42e82a66bfb4a821adeedc985 (want 95f9be5e8a98f8e42e82a66bfb4a821adeedc985) kills 3
