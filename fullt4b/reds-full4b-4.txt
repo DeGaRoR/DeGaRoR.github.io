@@ -1,0 +1,7 @@
+# JOB reds-full4b-4: ref=c7f0187a2332d50d4abb3b749067c5e837ca3852 (physics-trial-4b) cmd= (each line is one command, run from flyDiy/, in this order)
+node tools/build.js   # physics-trial-4b is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the 3 h timer copy
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOTPAGE,DMGHULL,GEN,DMGPLOUGH,SKISFLY,APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HONESTY
