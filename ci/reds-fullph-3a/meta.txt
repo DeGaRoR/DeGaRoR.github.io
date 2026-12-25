@@ -12,3 +12,5 @@ line 4 start 02:42:35 (15076 MB free)
 line 4 exit 0 02:45:04
 line 5 start 02:45:07 (15425 MB free)
 line 5 exit 0 02:54:26
+line 6 start 02:54:28 (15543 MB free)
+line 6 exit 1 03:09:52
