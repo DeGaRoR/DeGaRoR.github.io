@@ -1,0 +1,1 @@
+RUNNING regroup-oo-c (WORKER-8, from * Garage on A0's go; 2026-12-25T11:55:37Z): trees M 064b3ddb1 and F e7ae60574 building now; the OPENORDER runs start when * A0 REDS' short take-off batch (reds-c172leg-to, already queued, 4 x 3 GB flights) frees the memory - M3 first.
