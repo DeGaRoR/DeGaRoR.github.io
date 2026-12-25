@@ -1,0 +1,7 @@
+start 2026-12-25T06:24:50Z nproc 4 kills 0
+rc=0 end 2026-12-25T06:34:27Z kills 0
+clone start 2026-12-25T06:24:46Z
+clone rc=0 2026-12-25T06:24:49Z
+checkout rc=0 HEAD 1b462f25964a134d527817c16a14a6b29a8eb182 shallow false 2026-12-25T06:24:50Z
+job: livery-engcfg-write-1 (* Livery, WS-626); ran on WORKER-7 alone, no helper; script claude/livery-jobs @ 1b462f25964a134d527817c16a14a6b29a8eb182, jobs/livery_engcfg_write_1.sh, unchanged, from the root of a blobless full-history clone (HEAD checked)
+the --write touched only ../livery-engcfgw-wt (restored by the script, then removed); new fixture files kept whole here; nothing committed or pushed but this results branch
