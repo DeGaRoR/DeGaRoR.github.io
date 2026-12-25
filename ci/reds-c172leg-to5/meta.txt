@@ -1,1 +1,3 @@
 start 2026-12-25T16:10:54Z /tmp/jobs5 HEAD 5de7334f92107d349556dfa3b77dc3484843ec49 (want 5de7334f92107d349556dfa3b77dc3484843ec49) nproc 4 kills 3
+torun5 rc=0 end 2026-12-25T17:03:33Z kills 3
+job: reds-c172leg-to5 (* A0 REDS; A0 priority: first, before Deform); run from the shared clone /workspace/DeGaRoR.github.io: bash /tmp/jobs5/c172leg/torun5.sh /tmp/jobs5/c172leg /tmp/claude-0/s/037449165271/scratchpad/to5/out/ci/reds-c172leg-to5; trees built for testing only, never committed
