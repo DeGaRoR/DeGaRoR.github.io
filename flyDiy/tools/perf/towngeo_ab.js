@@ -30,7 +30,7 @@
 const { spawn } = require('child_process');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 2), LIST = opt('list', null);   // (--list DIR: each side's mesh fingerprints, DIR/<side>.fp.json)   // (2: three 6 GB pages do not fit a 15 GB cloud box)
+const SIDE = opt('side', null), OUT = opt('out', null), PAR = +opt('par', 2), LIST = opt('list', null), TRIS = String(opt('tris', 'road:merged,pavement:under')).split(','), fs2 = require('fs');   // (--tris: the meshes whose triangles and positions --list dumps whole, for tritdiff)   // (--list DIR: each side's mesh fingerprints, DIR/<side>.fp.json)   // (2: three 6 GB pages do not fit a 15 GB cloud box)
 
 async function side(name) {
   const { openPage } = require('../_page_node.js');
@@ -85,8 +85,14 @@ async function side(name) {
     if (LIST) { let hx = 2166136261, hy = 2166136261, hi = 2166136261, ys = 0, y0 = 1e9, y1 = -1e9;
       for (let i = 0; i < p.length; i += 3) { hx = Math.imul(Math.imul(hx ^ Math.round(p[i] * 1000), 16777619) ^ Math.round(p[i + 2] * 1000), 16777619); hy = Math.imul(hy ^ Math.round(p[i + 1] * 1000), 16777619); ys += p[i + 1]; if (p[i + 1] < y0) y0 = p[i + 1]; if (p[i + 1] > y1) y1 = p[i + 1]; }
       if (ix) for (let i = 0; i < ix.length; i++) hi = Math.imul(hi ^ ix[i], 16777619);
+      // (A0 25 Dec: the order or the diagonals?) ts: an ORDER-FREE triangle-set hash - each triangle turned to start at its
+      // smallest index (the winding kept), hashed, and the hashes summed; the same triangles in any order give the same ts
+      let ts = 0, nt = 0; const tri = (a, b, c) => { const r = a <= b && a <= c ? [a, b, c] : b <= c ? [b, c, a] : [c, a, b]; return r; };
+      const TD = TRIS.includes(m.name || '') ? [] : null;
+      if (ix) for (let i = 0; i + 2 < ix.length; i += 3) { const t = tri(ix[i], ix[i + 1], ix[i + 2]); let th = 2166136261; th = Math.imul(th ^ t[0], 16777619); th = Math.imul(th ^ t[1], 16777619); th = Math.imul(th ^ t[2], 16777619); ts = (ts + (th >>> 0)) >>> 0; nt++; if (TD) TD.push(t[0], t[1], t[2]); }
+      if (TD) { const pa = require('path'), nm = name + '.' + (m.name || '').replace(/[^a-z0-9]+/gi, '_'); fs2.writeFileSync(pa.join(LIST, nm + '.tri.bin'), Buffer.from(new Uint32Array(TD).buffer)); fs2.writeFileSync(pa.join(LIST, nm + '.pos.bin'), Buffer.from(new Float32Array(p).buffer)); }
       const wp = m.getWorldPosition ? m.getWorldPosition(new W.THREE.Vector3()) : { x: 0, z: 0 };
-      FP.push({ k: (m.name || '') + '@' + Math.round(wp.x + (p[0] || 0)) + ',' + Math.round(wp.z + (p[2] || 0)) + '#' + p.length / 3, xz: (hx >>> 0).toString(16), y: (hy >>> 0).toString(16), ix: (hi >>> 0).toString(16), ym: +(ys / Math.max(1, p.length / 3)).toFixed(4), y0: +y0.toFixed(3), y1: +y1.toFixed(3) }); }
+      FP.push({ k: (m.name || '') + '@' + Math.round(wp.x + (p[0] || 0)) + ',' + Math.round(wp.z + (p[2] || 0)) + '#' + p.length / 3, xz: (hx >>> 0).toString(16), y: (hy >>> 0).toString(16), ix: (hi >>> 0).toString(16), ixLen: ix ? ix.length : 0, nt, ts: ts.toString(16), ym: +(ys / Math.max(1, p.length / 3)).toFixed(4), y0: +y0.toFixed(3), y1: +y1.toFixed(3) }); }
   });
   hashes.sort();
   let H = 2166136261; const all = hashes.join('|'); for (let i = 0; i < all.length; i++) H = Math.imul(H ^ all.charCodeAt(i), 16777619);
@@ -101,7 +107,7 @@ if (SIDE) side(SIDE).catch(e => { console.log('TOWNGEO ' + JSON.stringify({ side
 else (async () => {
   const res = {};
   const one = sd => new Promise(done => {
-    const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--side', sd].concat(LIST ? ['--list', LIST] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
+    const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--side', sd].concat(LIST ? ['--list', LIST, '--tris', TRIS.join(',')] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => so += d); c.stderr.on('data', d => { se += d; if (se.length > 200000) se = se.slice(-100000); });
     c.on('close', code => { const line = so.split('\n').find(l => l.startsWith('TOWNGEO '));
       res[sd] = line ? JSON.parse(line.slice(8)) : { side: sd, error: 'no result line', exit: code, tail: se.slice(-2000) };
