@@ -1,1 +1,27 @@
-RUNNING mirmask-1 (WORKER-3 box, alone, started 13:24Z)
+DONE mirmask-1: step 1 exit 0 (WATER, GFX, COMMITHYGIENE PASS); step 2 exit 0 / 0 (cessna, cub); WORKER-3 box, alone
+
+== step 1: f4a4d6ce3a (HEAD checked): node flyDiy/tools/build.js && run_gates --no-build --jobs=2 --verbose --only=WATER,GFX,COMMITHYGIENE: exit 0, 12 s
+GATE GFX: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+
+== step 2: 0087185c78 (HEAD checked; SCRATCH probe): build exit 0; _framecost_check.js --census <c> with FRAMECOST_PROBE=tools/_mircut_ab.js: cessna exit 0 (309 s), cub exit 0 (216 s)
+-- cessna.err.txt, the CUT { lines word for word:
+CUT {"cut":{"d":304,"t":4834786,"ms":10.32,"culled":[1039,61,0,144,235],"cullMs":0},"mask":{"d":250,"t":4371525,"ms":9.28,"culled":[1039,61,0,308,235],"cullMs":0}}
+-- cub.err.txt, the CUT { lines word for word:
+CUT {"cut":{"d":297,"t":4820331,"ms":9.77,"culled":[1031,61,0,144,234],"cullMs":0},"mask":{"d":242,"t":4352461,"ms":8.58,"culled":[1031,61,0,308,234],"cullMs":0}}
+
+(the jsonl files: cessna.jsonl, cub.jsonl, one line each; full stderr in <c>.err.txt, stdout in <c>.out.txt)
+
+== meta:
+sha: f4a4d6ce3a06b94661a1510c1a9a40fad5d89ca2
+start 2026-12-25T13:24:13Z; WORKER-3 box, alone (labw7-1 D held off the box meanwhile)
+out: claude/ci-results-mirmask-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+13:24:18 step1 tree HEAD f4a4d6ce3a06b94661a1510c1a9a40fad5d89ca2
+13:24:30 step1 exit 0 12 s
+13:24:33 step2 tree HEAD 0087185c7851ce5e53360f685dc16beb3aa41900
+13:29:45 step2 cessna exit 0 309 s
+13:33:21 step2 cub exit 0 216 s
+13:33:21 step2 build exit 0; censuses: cessna=0 cub=0; 528 s
+
+DONE
