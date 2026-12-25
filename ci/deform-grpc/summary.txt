@@ -1,14 +1,1 @@
-DONE deform-grpc
-
-deform-grpc (Deform, on A0's word): claude/scratch-deform-grpc 8fa922da0, bash ci_tools/deform-grpc/run.sh as written (built, never committed). Files: table.txt, build.txt, wall.txt, wall_unsized.txt, clusters.txt, clusters_unsized.txt.
-HEADCHECK git rev-parse HEAD = 8fa922da05ac3ac9c662d2a866b0593af4657e80 = the job's ref 8fa922da05ac3ac9c662d2a866b0593af4657e80
-MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T09:58:44Z)
-LINE 1/1 start 09:58:47: bash ci_tools/deform-grpc/run.sh
-
-# wall.txt: GATE line(s) and every FAIL row:
-
-# wall_unsized.txt: GATE line(s) and every FAIL row:
-
-# clusters.txt: GATE line(s) and every FAIL row:
-
-# clusters_unsized.txt: GATE line(s) and every FAIL row:
+RUNNING deform-grpc, SECOND TRY (the first stopped at my own HEAD check, which ran after my RUNNING commit: nothing ran) (started 10:01:17): 8fa922da0 (claude/scratch-deform-grpc), bash ci_tools/deform-grpc/run.sh (read first: build, then DMGWALL metal as is + unsized, then DMGCLUSTERS as is + unsized, 2 at a time; the unsized preload only calls genSizeMapSet(null))
