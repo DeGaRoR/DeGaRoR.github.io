@@ -1,1 +1,1 @@
-RUNNING deform-dmg8d: queued, on the swapped ref claude/scratch-deform-dmg8d-2 ce565f15f (b355ef77c was never started). It starts at reds-full4b-2's next line boundary (after line 3), then 4b goes on at line 4
+RUNNING deform-dmg8d: started 21:29 UTC (HEAD ce565f15fa129ae3042345f947198093d7946df0)
