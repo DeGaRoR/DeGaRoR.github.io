@@ -1,3 +1,6 @@
 sha: d8c7856c5701a3f3cbf4a38c2c88d961453735b4
 05:30:25 candidate tree /workspace/wt-weld-g1 HEAD d8c7856c5701a3f3cbf4a38c2c88d961453735b4 (git rev-parse HEAD)
 out: claude/ci-results-engown-aft-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+05:30:37 build C exit 0
+05:40:36 relaunched as engown2.sh (Livery's addition a/b); step 1 on d8c7856c5 kept running (node pid 5169)
+05:41:31 engunits on d8c7856c5 (caches off) ended; its GATE line: GATE ENGUNITS: FAIL (1)

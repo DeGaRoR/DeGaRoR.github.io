@@ -1,1 +1,6 @@
-RUNNING engown-aft-1 (WORKER-3 box, alone, started 05:30Z): step 1 _engunits_check on the candidate
+RUNNING engown-aft-1: step 1 done; a) and b) running, then the core battery
+
+== _engunits_check.js on d8c7856c5701a3f3cbf4a38c2c88d961453735b4 (candidate d8c7856c5), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1:
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 50 of 53 (40 official planes + 13 engine layouts), 480 s  <- #124 Dart 40
+GATE ENGUNITS: FAIL (1)
+
