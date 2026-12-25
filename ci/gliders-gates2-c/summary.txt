@@ -1,11 +1,11 @@
 DONE — gliders-gates2 part C (batches B39-B51), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c
-COUNTS: 115 PASS, 1 NO VERDICT, 5 FAIL
+COUNTS: 116 PASS, 5 FAIL
 B39 TOWNKIT PASS
 B39 KITHOST PASS
 B39 CITYHOST PASS
 B39 METKIT PASS
 B39 CITYCOOK PASS
-B39 PARKED NO VERDICT (no GATE line; exit code null)
+B39 PARKED NO VERDICT (no GATE line; exit code null) || RERUN alone --jobs=1: PASS
 B39 FLOWNBAKE PASS
 B39 OBSTACLE PASS
 B39 HITBOX PASS
@@ -121,3 +121,7 @@ B50 SCENES PASS
 B50 STRIPGROUND PASS
 B50 GENPAIRS PASS
 B51 BUILT PASS
+
+PARKED (B39) was OOM-killed beside HITBOX in the batch (exit code null, no GATE line); re-run once alone at --jobs=1 (b39_rerun_PARKED.log): GATE PARKED: PASS.
+WATERDAMP's FAIL row is a frame-time (ms) row, measured with --jobs=2.
+No gate was CUT.
