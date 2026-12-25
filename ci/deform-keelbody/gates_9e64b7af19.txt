@@ -200,3 +200,11 @@ FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f42
 GATE STOL: FAIL
 (exit code 1)
 [run_gates] 1/5 jobs done · running SIZING 270 s, FINKEEL 5 s
+[run_gates] 1/5 jobs done · running SIZING 300 s, FINKEEL 35 s
+[run_gates] 3/5 jobs done · running SIZING 330 s
+[run_gates] 3/5 jobs done · running SIZING 360 s
+[run_gates] 3/5 jobs done · running SIZING 390 s
+[run_gates] 3/5 jobs done · running SIZING 420 s
+[run_gates] 3/5 jobs done · running SIZING 450 s
+[run_gates] 3/5 jobs done · running SIZING 480 s
+[run_gates] 3/5 jobs done · running SIZING 510 s
