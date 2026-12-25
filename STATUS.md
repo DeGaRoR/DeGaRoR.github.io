@@ -1,17 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T02:45:42Z (UTC)
+- updated: 2026-12-25T03:25:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullph-1a HERE alone; heatnet-h1f-1 master on 7c
-- last progress: 02:45Z gliders-twA DONE TAILWHEEL FAIL (1) row I down&out
+- running job: reds-fullph-1a HERE alone
+- last progress: 03:25Z heatnet-h1f-1 combined DONE
 - queue: 
 
 ## With helpers / alongside
-- heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
-- heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-36 (went on past 28; asked 07:58Z to stop after B36, then run the master side of 1-28 on 30bc6dbc9); WORKER-7 batches 29-44 DONE 07:54Z + master side DONE 09:04Z (claude/ci-results-heatnet-h1f-1-b: 171 PASS / 10 FAIL; card-only PARTS, ENGUNITS)
-- heatnet-h1f-1 master side: 7c M01-M02 done, its drive7 runs M03-M06 on its own; WORKER-7 did WATERDAMP + M05 HERE (ROUNDTRIP NO VERDICT, 2 OOM kills; rerun pending), M02/M04 stopped (7c covers them). Combined summary when 7c is DONE.
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
 - reds-fullph-1a (* A0 REDS, A0 go; physics-trial-1 f1b796d93; 14 lines): HERE since 02:36Z (gliders-twA ran between L01 and L02, 02:37Z-02:44Z)
 
@@ -91,6 +88,7 @@
 - reds-fulltip-1 (* A0 REDS; brutus-1 tip 88761dc5a; HERE 16:33Z-00:13Z, one lane): REDS FULL TIP 1 DONE 104 PASS / 9 FAIL (MEDIA, NODUMMY, FLIGHTQ, FRAMECOST, FREIGHT, LINEUP, DMGSCAR, RADIALDIV, TOUR) / 0 NO VERDICT / 4 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE, GARAGEBUGS); DERIVED 10/10 PASS; no OOM; out claude/ci-results-reds-fulltip-1
 - reds-fullb2-1a (* A0 REDS; brutus-2 3d854a84c; HERE 00:13Z-02:36Z, one lane): REDS FULL B2 1a DONE 51 PASS / 3 FAIL (BUILT pre-build as expected, FLIGHTQ (1), FRAMECOST (4)) / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE); DERIVED 5/5 PASS; no OOM; out claude/ci-results-reds-fullb2-1a
 - gliders-twA (* Game; a0-physics-1 ba48bc7c0; HERE 02:37Z-02:44Z between L01/L02 of reds-fullph-1a): DONE TAILWHEEL FAIL (1): row I down & out 'takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'; up & in / up & out PASS; out claude/ci-results-gliders-twA
+- heatnet-h1f-1 (* Engines · heat; 7c full run + WORKER-7 -b second run of 29-44): DONE 25 Dec 03:30Z combined: card-only reds SKIS, PARTS, ENGUNITS; WATERDAMP card FAIL on 7c only (frame-time row), PASS here and on master; rest known by row. Branches claude/ci-results-heatnet-h1f-1 (7c, full) + -b (combined reading on top)
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
