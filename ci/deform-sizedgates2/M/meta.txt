@@ -7,3 +7,4 @@ per batch (flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no
 nproc: 4
 node: v22.24.0
 START 2026-12-24T12:43:00Z
+ALL END 2026-12-25T03:05:26Z
