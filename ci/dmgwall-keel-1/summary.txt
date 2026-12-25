@@ -1,1 +1,1 @@
-QUEUED dmgwall-keel-1 (WORKER-10, 10:40Z): starts right after regroup-s3b-1 ends (its DERIVED, ~11:20Z), alone. Not beside it: 3 node processes x 6 GB beside DERIVED's 6 GB shards would pass this machine's 15.7 GiB (no swap). A RUNNING line replaces this one when it starts.
+RUNNING dmgwall-keel-1 (WORKER-10, 11:24:15Z)

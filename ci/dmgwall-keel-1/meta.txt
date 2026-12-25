@@ -1,0 +1,6 @@
+dmgwall-keel-1 (Planes, assigned by A0), WORKER-10, its own container, alone
+SHA 3ad713a352ff4b35f55f18a0dc515b9e6dfa058e; git rev-parse HEAD: 3ad713a352ff4b35f55f18a0dc515b9e6dfa058e
+start 2026-12-25T11:24:15Z; nproc 4; node v22.24.0; mem 15 GiB, no swap
+commands, from flyDiy/:
+  bash ci_input/dmgwall_keel/run.sh /tmp/dk 1
+  bash ci_input/dmgwall_keel/run.sh /tmp/dk 2
