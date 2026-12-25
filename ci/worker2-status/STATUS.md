@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 06:01Z
+# WORKER-2 status, 2026-12-25 06:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **labw-gates-6**, started 05:10Z: RUNNING labw-gates-6: branch side (lab-workers-6 05f77b3827) started 05:10 UTC; base = labw-gates-5's base side, reused
-- **storespots-1**, started 05:50Z: RUNNING storespots-1: started 05:50 UTC (A then B)
+- **storespots-1**, started 05:50Z: RUNNING storespots-1: side A done; job: storespots-1 (* World, brutus-3 red); A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62); A build exit 0 (3 s); A gates: 1388 s; gate          | A a0e555dcc (storespots) 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1090,6 +1090,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:18 check: labw-gates-6 branch (lab-workers-6) running since 05:10: UISMOKE PASS (it failed on -5), LABEND PASS, BOOT PASS so far. No OOM kill. Nothing else queued on this box
 - 05:51 NEW storespots-1 (* World: a brutus-3 red, small and urgent; A world/storespots a0e555dcc vs B brutus-3 e44528645, 6 gates --jobs=2) STARTED 05:50, RUNNING pushed fb3abb44b. To make room I STOPPED labw-gates-6's branch run (40 min in; batch 2): its 3 verdicts are kept (UISMOKE, LABEND, BOOT PASS) and only the other 6 gates + INSTANTREL run after storespots-1 (lw6/run2.sh)
 - 06:01 NEW t2e-1 (* World: A world/t2-archretire-d 438bd7d18 vs B brutus-3 e44528645; PLANELISTS, COMMITHYGIENE --jobs=2) queued right after storespots-1 (RUNNING (queued) line pushed); then labw-gates-6 part 2
+- 06:18 NEW livery-diffs-5 (* Livery for * A0 REDS, WS-626: claude/livery-jobs 58bdd6a95 jobs/livery_diffs_5.sh, read first: 2 builds + 2 probes that only print) queued after t2e-1, before labw-gates-6 part 2. storespots-1 side A pushed (d649db634): STORAGE PASS, DESTTO 1 shard FAIL; side B running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
