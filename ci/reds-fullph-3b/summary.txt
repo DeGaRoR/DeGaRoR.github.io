@@ -1,4 +1,4 @@
-RUNNING: 3 of 13 lines done; so far PASS 14 / FAIL 0 / NO VERDICT 0
+RUNNING: 4 of 13 lines done; so far PASS 24 / FAIL 3 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -16,3 +16,47 @@ NAMES | line 3 | GATE NAMES: PASS
 WORLD | line 3 | GATE WORLD: PASS
 INTROSTATE | line 3 | GATE INTROSTATE: PASS
 EVENWAIT | line 3 | GATE EVENWAIT: PASS
+WEARPRICE | line 4 | GATE WEARPRICE: PASS
+ROUGHWHEEL | line 4 | GATE ROUGHWHEEL: PASS
+HYDROTRIM | line 4 | GATE HYDROTRIM: PASS
+DMGNOSEOVER | line 4 | GATE DMGNOSEOVER: PASS
+PHYSPAGES | line 4 | GATE PHYSPAGES: PASS
+DMGFABRIC | line 4 | GATE DMGFABRIC: FAIL
+    FAIL  cub t25: damage OFF - the base's bits (e57094b45323), no tie store
+    FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (6a92f87f026c)
+    FAIL  cub t0: damage OFF - the base's bits (cfeef7a1358c), no tie store
+    FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3082cbb80b6f)
+    FAIL  metal t25: damage OFF - the base's bits (c7f85f005c45), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ec8107c2b59d)
+    FAIL  metal t0: damage OFF - the base's bits (5cd82bed7415), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5986904f94f0)
+COVERGROW | line 4 | GATE COVERGROW: PASS
+PREMISES | line 4 | GATE PREMISES: PASS
+DESIGNSIM | line 4 | NO VERDICT (THROW)
+PILLAR | line 4 | GATE PILLAR: PASS
+POD | line 4 | GATE POD: FAIL
+    FAIL cub: pod off, the whole def is the base's bytes (e5fd486e:144529)
+    FAIL jodel: pod off, the whole def is the base's bytes (22d60dd0:171298)
+    FAIL c172: pod off, the whole def is the base's bytes (88fe9177:176550)
+    FAIL c172: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL floats: pod off, the whole def is the base's bytes (17b497c3:180994)
+    FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+    FAIL metal: pod off, the whole def is the base's bytes (88fe9177:176550)
+    FAIL metal: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL cub: no pod - the certificate (a325b0de:412096) and 300 flown steps (5949104c) are the base core's, to the bit
+    FAIL jodel: no pod - the certificate (660fa01a:513551) and 300 flown steps (183a4463) are the base core's, to the bit
+    FAIL c172: no pod - the certificate (494e83a7:517842) and 300 flown steps (11a427d0) are the base core's, to the bit
+    FAIL floats: no pod - the certificate (af8aee52:546158) and 300 flown steps (b6cc1a20) are the base core's, to the bit
+    FAIL twinf: no pod - the certificate (3a508d63:515621) and 300 flown steps (75894bbb) are the base core's, to the bit
+    FAIL metal: no pod - the certificate (494e83a7:517842) and 300 flown steps (11a427d0) are the base core's, to the bit
+DRIVE-TRIP | line 4 | GATE DRIVE-TRIP: PASS
+REALBAND | line 4 | GATE REALBAND: FAIL
+    FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+    FAIL pc6 moved, its build file changed (7fec3f5d0 -> c5b2cdb50): empty 1190.34 -> 1210.22; min mass 1358.74 -> 1378.62; min Vs 73.3613 -> 74.1936; min cgMAC 37.4249 -> 40.461; min sm 12.2225 -> 9.16738; typ mass 1467.14 -> 1487.02; typ Vs 76.2565 -> 77.0554; typ TOgrass 59 -> 64; typ cgMAC 36.9667 -> 39.7876; typ sm 12.905 -> 10.0632; mtow cgMAC 35.8518 -> 37.6544; mtow sm 19.465 -> 17.4677
+    FAIL dc3r moved, its build file changed (14fa34d9f -> 82066835d): empty 7889.45 -> 7930.77; min mass 8684.49 -> 8725.81; min cgMAC 57.223 -> 58.1193; min sm 11.0479 -> 10.1489; typ mass 9419.53 -> 9460.85; typ cgMAC 56.1048 -> 56.9364; typ sm 12.3029 -> 11.4883; mtow cgMAC 60.1865 -> 60.9173; mtow sm 6.25998 -> 5.5338
+    FAIL stearman moved, its build file changed (4a5a43859 -> 6f2057981): empty 881.988 -> 888.623; min mass 983.308 -> 989.943; min cgMAC 26.1379 -> 27.2303; min sm 7.66782 -> 6.60292; typ mass 1024.63 -> 1031.26; typ cgMAC 26.6979 -> 27.743; typ sm 7.10158 -> 6.08121; mtow cgMAC 31.1692 -> 32.1446; mtow sm 3.2519 -> 2.32583
+    FAIL camelm moved, its build file changed (f4919ced3 -> af03e4186): empty 557.178 -> 576.812; min mass 645.178 -> 664.812; min Vs 64.5303 -> 65.4892; min roc 5.29576 -> 5.06715; min TOgrass 88 -> 95; min cgMAC 28.1931 -> 28.9752; min sm 2.03722 -> 1.34726; typ mass 673.178 -> 692.812; typ Vs 65.9157 -> 66.8541; typ roc 4.97147 -> 4.75597; typ TOgrass 97 -> 104; typ cgMAC 28.0081 -> 28.7639; typ sm 2.34403 -> 1.68057; mtow mass 675.178 -> 694.812; mtow Vs 66.0136 -> 66.9505; mtow roc 4.94891 -> 4.73498; mtow TOgrass 98 -> 105; mtow cgMAC 30.2685 -> 30.9582; mtow sm 0.22225 -> -0.371923
+    FAIL archaeo moved, its build file changed (7164d86bb -> bdfd6ffed): empty 81.1626 -> 82.927; min mass 160.076 -> 161.727; min Vs 39.9428 -> 40.5223; min Vmax 123.823 -> 120.826; min roc 2.53343 -> 3.34403; min TOgrass 52 -> 38; typ mass 166.163 -> 167.927; typ Vs 40.6951 -> 41.2918; typ Vmax 124.321 -> 120.718; typ roc 2.41709 -> 3.19871; typ TOgrass 57 -> 41; mtow Vmax 123.764 -> 120.27; mtow roc 2.01257 -> 2.73249; mtow TOgrass 79 -> 56
+    FAIL ls4 moved, its build file changed (7a39b2efe -> de0da4dd9): empty 237.774 -> 259.096; min mass 477.774 -> 499.096; min Vs 76.5164 -> 78.6769; min LD 34.719 -> 49.4985; min cgMAC 29.0637 -> 30.4148; min sm 31.7607 -> 29.9828; typ mass 487.774 -> 509.096; typ Vs 77.3233 -> 79.4612; typ LD 34.719 -> 49.4985; typ cgMAC 27.1892 -> 28.5923; typ sm 33.9853 -> 32.1423; mtow LD 34.719 -> 49.4985; mtow cgMAC 23.5778 -> 27.0069; mtow sm 38.8669 -> 34.2484
+    FAIL c172v2 moved, its build file changed (9d37d4caf -> ee1f923c3): empty 716.973 -> 723.689; min mass 841.835 -> 848.534; min cgMAC 27.7199 -> 29.2863; min sm 24.8693 -> 23.3349; typ mass 886.365 -> 893.064; typ cgMAC 28.5437 -> 30.0258; typ sm 24.1555 -> 22.7086; mtow mass 1115.13 -> 1121.85; mtow cgMAC 40.5135 -> 41.6206; mtow sm 14.4033 -> 13.3479
+STICKERFIT | line 4 | GATE STICKERFIT: PASS
