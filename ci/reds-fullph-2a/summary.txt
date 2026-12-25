@@ -49,7 +49,8 @@ line 05 (rc 1): WINGFLEX UNIFY WS109 APSMOOTH
   APSMOOTH           FAIL: GATE APSMOOTH: FAIL
 line 06 (rc 0): DMGCERTCOST
   DMGCERTCOST        PASS: GATE DMGCERTCOST: PASS
-line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+line 07 (rc 0): PHONETRIP
+  PHONETRIP          PASS: GATE PHONETRIP: PASS
 line 08 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 09 NOT RUN YET: for n in 2 61 38 108 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part
 line 10 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
@@ -70,4 +71,4 @@ FAIL rows, word for word (per gate):
     FAIL c172 level         HOME,w3: completed, h rms 1.2 m (peak 4.99), hands da/dr/de 21.18/42.7/21.85 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.2 s (worst 13.4 m; closing judged), past the plan 3.86 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.87 m (peak 2.79), hands da/dr/de 153.65/58.46/13.49 /min, touch 1.29 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 37 / FAIL 3 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 38 / FAIL 3 / NO VERDICT 0
