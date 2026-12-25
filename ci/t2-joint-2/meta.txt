@@ -9,3 +9,4 @@ branch pushed 15e87b28b42d
 base sha fd1af7502cf651051f9069f0218d74db209d7205 HEAD fd1af7502cf651051f9069f0218d74db209d7205
 base build exit 0
 base side ABORTED at 2026-12-24T22:01:16Z after 3/36 jobs, to run * A0 REDS' urgent reds-fullb2-3b alone (A0's go); the whole base side runs again after it
+base side RERUN start 2026-12-25T02:12:48Z (after the urgent reds-fullb2-3b)
