@@ -97,7 +97,8 @@ line 12 (rc 1): BOOTLIFT
   BOOTLIFT           FAIL: GATE BOOTLIFT: FAIL (1)
 line 13 (rc 0): PHONETRIP
   PHONETRIP          PASS: GATE PHONETRIP: PASS
-line 14 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+line 14 (rc 0): INSTANT
+  INSTANT            PASS: GATE INSTANT: PASS
 line 15 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 16 NOT RUN YET: for n in 2 25 61 18 38 102 108 124 47 113; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit 
 line 17 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
@@ -128,4 +129,4 @@ FAIL rows, word for word (per gate):
 -- BOOTLIFT
     FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 75 / FAIL 6 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 76 / FAIL 6 / NO VERDICT 0
