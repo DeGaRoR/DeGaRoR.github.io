@@ -37,3 +37,5 @@ sized camel_2026-10                            22 members, +0.12 kg {"fittings":
       camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
 PASS camel_2026-10                            22 members, +0.12 kg, 0 short
 SIZING PASS 21
+
+NOTE ([CLOUD] WORKER-9): 'into rc 1' = size_cards --into=ci/deform-camel looks for every card's sizing_<card>.json in that folder; only the Camel's was cut here, so it printed MISSING for the other 20+ cards (into.txt) and exited 1. It DID write the Camel: 'sized camel_2026-10  22 members, +0.12 kg ... 0 short'. The card and sizing_index.json are copied under cards/. check rc 0, sizecore rc 0. Ref 36311b376ea9b752b96cd889a21940aaf052ad1e; nothing committed to any work branch.
