@@ -32,10 +32,12 @@ const body = lift('  const extentWorld = () =>', '\n') + '\n' + lift('  let patc
 // (TERRAIN-MATCH rebase, 2 Nov: render_premises' module-level far corridor the lifted body reads - G3088's FAR_SC / FAR_HYST,
 //  farMergeArrays, farWant - lifted as the page declares them, between its PATCH FAR markers, the way _patch_law.js lifts LONE_OFF)
 const MODC = RP.indexOf('// ---- PATCH FAR (G3088) BEGIN') >= 0 ? lift('// ---- PATCH FAR (G3088) BEGIN', '// ---- PATCH FAR (G3088) END') : '';
+// (WS-629, 25 Dec: the patch's chunk list is the module's - patchChunksOf between its PATCH CHUNKS markers - make's activeChunks calls it)
+const MODK = (RP.indexOf('// ---- PATCH CHUNKS (WS-629) BEGIN') >= 0 ? lift('// ---- PATCH CHUNKS (WS-629) BEGIN', '// ---- PATCH CHUNKS (WS-629) END') : '');
 const added = [];
 const G = { ground: { add: m => added.push(m), remove: () => {} } };
 const run = new Function('THREE', 'O', 'PG', 'G', 'o', 'world',
-  MODC + '\nconst NSLOT = 0; function injectMaterials() {}\nfunction groundB(x, z) { return world.terrainHBuild ? world.terrainHBuild(x, z) : world.terrainH(x, z); }\n' + body +
+  MODC + '\n' + MODK + '\nconst NSLOT = 0; function injectMaterials() {}\nfunction groundB(x, z) { return world.terrainHBuild ? world.terrainHBuild(x, z) : world.terrainH(x, z); }\n' + body +
   '\nconst g = buildPatchSteps(); while (!g.next().done);\nreturn { patch, PL };');
 const t0 = Date.now();
 const R = run(THREE, O, PG, G, { game: true, patchMat: null, patchUV: null }, W);

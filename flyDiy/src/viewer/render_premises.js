@@ -136,15 +136,63 @@ function* composeSteps(world, rec0, pool) {
   const O = (yield* world.premises.setSteps(rec, { build: buildFor, pool: list })) || PG.compose(rec, world.premises.base, { pool: pool(), globals: window, build: buildFor });
   return { rec, O, pool: list };
 }
+// ---- PATCH CHUNKS (WS-629) BEGIN ------------------------------------------------------------------------------------------
+// THE PATCH'S CHUNKS, the module's (A0 25 Dec: the early ask at Go and make() read the one function - make's activeChunks
+// calls it with its overlay - and the rigs lift this block between its markers: tools/_patch_law.js, patch_census.js,
+// patch_near_check.js). O the premises overlay, b the box (world metres), skip(entry) an entry left out (the town's, while
+// its geometry waits), lone the lone road's own band (G3013; make: not ?lonepatch=0 nor FLYDIY_LONEPATCH false), PCH 64.
+// patchExtentOf is make's extentWorld's twin (that line stays where it stands: it is in the cook's page hash, premises_cook
+// LIFTS); GATE PATCHWORKER holds the early list to the patch's own, chunk for chunk.
+function patchExtentOf(O) { const F = O.frame, e = O.extent, c = [F.toWorld(e.x0, e.z0), F.toWorld(e.x1, e.z0), F.toWorld(e.x1, e.z1), F.toWorld(e.x0, e.z1)]; return { x0: Math.min(...c.map(q => q[0])) - 40, z0: Math.min(...c.map(q => q[1])) - 40, x1: Math.max(...c.map(q => q[0])) + 40, z1: Math.max(...c.map(q => q[1])) + 40 }; }
+const PATCH_OVERRUN = { len: 100, m: 64 };
+const overrunBox = r => { const E = PG.runwayEnds(r), L = PATCH_OVERRUN.len, hw = r.wid / 2, a = [E.end0[0] - E.d[0] * L, E.end0[1] - E.d[1] * L], b = [E.end1[0] + E.d[0] * L, E.end1[1] + E.d[1] * L];
+  return [[a[0] + E.n[0] * hw, a[1] + E.n[1] * hw], [b[0] + E.n[0] * hw, b[1] + E.n[1] * hw], [b[0] - E.n[0] * hw, b[1] - E.n[1] * hw], [a[0] - E.n[0] * hw, a[1] - E.n[1] * hw]]; };
+function patchChunksOf(O, b, skip, lone, PCH) {
+  const F = O.frame, rec = O.rec, L = rec.layers, act = new Set(), key = (i, j) => i + ',' + j, sk = e => !!(skip && e && skip(e));
+  const i0 = Math.floor(b.x0 / PCH), i1 = Math.floor(b.x1 / PCH), j0 = Math.floor(b.z0 / PCH), j1 = Math.floor(b.z1 / PCH);
+  // a chunk is marked when its CENTRE lies within `m` + half the chunk's diagonal of the feature
+  // (a polygon's edge, a road's segment) - never by a bounding box: a diagonal 2 km road or strip
+  // boxes a square kilometre of muskeg it never touches
+  const HALFD = PCH * 0.7072;
+  const eachChunk = (bb, m, test) => {   // bb LOCAL; test(lx, lz) at the chunk centre in LOCAL coords
+    const c = [[bb.x0 - m, bb.z0 - m], [bb.x1 + m, bb.z0 - m], [bb.x1 + m, bb.z1 + m], [bb.x0 - m, bb.z1 + m]].map(q => F.toWorld(q[0], q[1]));
+    const x0 = Math.min(...c.map(q => q[0])), x1 = Math.max(...c.map(q => q[0])), z0 = Math.min(...c.map(q => q[1])), z1 = Math.max(...c.map(q => q[1]));
+    for (let i = Math.max(i0, Math.floor(x0 / PCH)); i <= Math.min(i1, Math.floor(x1 / PCH)); i++) for (let j = Math.max(j0, Math.floor(z0 / PCH)); j <= Math.min(j1, Math.floor(z1 / PCH)); j++) {
+      const k = key(i, j); if (act.has(k)) continue;
+      const lc = F.toLocal((i + 0.5) * PCH, (j + 0.5) * PCH);
+      if (test(lc[0], lc[1])) act.add(k);
+    }
+  };
+  const markBox = (bb, m) => eachChunk(bb, m, (lx, lz) => lx >= bb.x0 - m - HALFD && lx <= bb.x1 + m + HALFD && lz >= bb.z0 - m - HALFD && lz <= bb.z1 + m + HALFD);
+  const markPoly = (poly, m) => { if (poly && poly.length >= 3) eachChunk(PG.polyBBox(poly), m, (lx, lz) => PG.sdPoly(poly, lx, lz) <= m + HALFD); };
+  const markLine = (pts, m) => { for (let s = 1; s < pts.length; s++) { const a = pts[s - 1], b = pts[s]; eachChunk({ x0: Math.min(a[0], b[0]), z0: Math.min(a[1], b[1]), x1: Math.max(a[0], b[0]), z1: Math.max(a[1], b[1]) }, m, (lx, lz) => PG.distPtSeg(lx, lz, a, b) <= m + HALFD); } };
+  for (const t of L.terrain) { if (sk(t)) continue; if (t.poly) markPoly(t.poly, (+t.falloff || 6) + 4); else if (t.pts) markLine(t.pts, (+t.width || 4) / 2 + (+t.falloff || 6) + 4); }
+  for (const s of L.surface) if (!sk(s)) markPoly(s.poly, 4);
+  for (const m of L.material) if (!sk(m)) markPoly(m.poly, (+m.fade || 0) + 4);
+  // (G3013) the roads' chunks: PG.roadPatchChunks - a LONE stretch (nothing of the record within LONE_R) marks the chunks
+  // its band covers, not the ones it grazes; where a road meets anything, the margin as before. ?lonepatch=0 the old rule
+  if (PG.roadPatchChunks) { for (const k of PG.roadPatchChunks(rec, F, PCH, { i0, i1, j0, j1 }, { skip: sk, runways: O.runways, lone })) act.add(k); }
+  else for (const r of L.roads) if (!sk(r) && r.pts && r.pts.length >= 2) markLine(r.pts, (+r.w || 3.6) / 2 + (+r.falloff || 6) + 6);
+  for (const r of O.runways || []) { if (sk(r) || (PG.runwayIsWater && PG.runwayIsWater(r))) continue; markPoly(PG.runwayBox(r, PG.runwayShoulder(r) + 30), 4);
+    // G2115 (TERRAIN-MATCH): THE OVER-RUNS ARE THE PATCH'S - its border (the tuck, the ring's crossing dip under it) never
+    // within PATCH_OVERRUN.m of a strip's width carried PATCH_OVERRUN.len past either end
+    markPoly(overrunBox(r), PATCH_OVERRUN.m); }
+  for (const z of L.zones) if (!sk(z)) markPoly(z.poly, 40);
+  for (const st of L.sites) { if (sk(st)) continue; const a = st.at || { x: 0, z: 0 }; let r = 80; for (const it of st.items || []) r = Math.max(r, Math.hypot(it.x || 0, it.z || 0) + 40); if (st.yard) r = Math.max(r, Math.hypot(st.yard.x1 || 0, st.yard.z1 || 0) + 40, Math.hypot(st.yard.x0 || 0, st.yard.z0 || 0) + 40); markBox({ x0: a.x - r, z0: a.z - r, x1: a.x + r, z1: a.z + r }, 0); }
+  for (const ob of L.objects) if (!sk(ob)) markBox({ x0: ob.x, z0: ob.z, x1: ob.x, z1: ob.z }, 30);
+  for (const sh of O.shelves || []) if (sk(sh)) continue; else if (sh.poly) markPoly(sh.poly, (+sh.falloff || 6) + 4); else if (sh.rect && sh.c) markBox({ x0: sh.c[0] - 60, z0: sh.c[1] - 60, x1: sh.c[0] + 60, z1: sh.c[1] + 60 }, 0);
+  return { act, i0, i1, j0, j1, key };
+}
+// ---- PATCH CHUNKS (WS-629) END
 // ---- WS-629 PATCH-EARLY (25 Dec 2026, A0 on Perf Lead's HP read of a first visit) ------------------------------------------
 // THE PATCH'S QUESTIONS ASKED AT GO. The patch's fields (make's patchFieldsAsk: the ground's build read and the pavement twice,
 // at every 2 m vertex) were asked of the house worker as the patch began - the step after make() handed it the composition -
 // and the one worker answered in order while the page slept: ~41 s of the HP's 176 s world step, the other cores idle.
 // patchEarly(world, o) asks the SAME questions, of the patch's own hands (house_worker.js PATCH_HANDS: one to three workers,
 // a world each, the record composed in each), as soon as the player has pressed Go and the record's generators are in:
-//   - the chunk list from the page's standing composition (world.premises.overlay), by make's OWN activeChunks and
-//     extentWorld - cut from make's source at the first call (earlyPlan: the cut tools/_patch_law.js makes; those two stay
-//     where five tools lift them from), the town's chunks left out as make leaves them (o.defer: GEO.split from the start);
+//   - the chunk list from the page's standing composition (world.premises.overlay), by the function make's activeChunks
+//     calls (patchChunksOf, the PATCH CHUNKS block above), the town's chunks left out as make leaves them (o.defer:
+//     GEO.split from the start);
 //   - the wear scales, the pavement's sink, the side's reach, the 2 m grid and its batches, as patchFieldsAsk sends them.
 // buildPatchSteps takes the answers ONLY when its own question is the early one, field for field (earlyWhy: the same record
 // object, the same list, grid, sink, side reach and wear scales) - otherwise they are thrown away and the patch asks the house
@@ -156,19 +204,6 @@ function* composeSteps(world, rec0, pool) {
 // three, one where the build budget is a light preset's (GFX.budget().heapMB 700 or less: laptop, potato).
 const EARLY_P = { s: null, why: 'not asked', polls: 0 };
 const EARLY_G = { PCH: 64, BATCH: 32, sideR1: 3 };   // (make's PCH, patchFieldsAsk's BATCH, PATCH_TUCK.sideR1: earlyWhy holds them to make's)
-let earlyPlanner;
-function earlyPlan() {
-  if (earlyPlanner !== undefined) return earlyPlanner;
-  earlyPlanner = null;
-  try {
-    const RP = String(make), cut = (a, b) => { const i = RP.indexOf(a), j = i < 0 ? -1 : RP.indexOf(b, i); if (i < 0 || j < 0) throw new Error('the cut at ' + a.trim()); return RP.slice(i, j); };
-    const src = cut('  const LONE_OFF = ', '\n') + '\n' + cut('  const extentWorld = () =>', '\n') + '\n' + cut('  const PATCH_OVERRUN = ', '  // THE PATCH IN BLOCKS') +
-      '\nreturn skip => activeChunks(extentWorld(), skip);';
-    const mk = new Function('O', 'PG', 'PCH', src);
-    earlyPlanner = (O, skip) => mk(O, PG, EARLY_G.PCH)(skip);
-  } catch (e) { earlyPlanner = null; EARLY_P.cutErr = String(e && e.message); }
-  return earlyPlanner;
-}
 const earlySwitch = name => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false;
   const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
 function earlyHands() {
@@ -205,10 +240,10 @@ function patchEarly(world, o) {
   if (W.FLYDIY_LAZY && W.FLYDIY_LAZY.pending && W.FLYDIY_LAZY.pending()) return (EARLY_P.why = 'waiting: the generators');
   if (W.PREMISES_HOST_OPEN) return (EARLY_P.why = 'waiting: the editor');
   const k = earlyHands(); if (!(k >= 1)) return fin('no hands (?patchwn=0)');
-  const tL = performance.now(), plan = earlyPlan(); if (!plan) return fin('the cut failed: ' + EARLY_P.cutErr);
+  const tL = performance.now(), lone = !(typeof location !== 'undefined' && /[?&]lonepatch=0(&|$)/.test(location.search || '')) && W.FLYDIY_LONEPATCH !== false;   // (make's LONE_OFF and its window read)
   const O = world.premises.overlay, rec0 = world.premises.rec, defer = typeof o.defer === 'function' ? o.defer : null;
   let list;
-  try { list = [...plan(O, defer ? (e => !!(e && typeof e.id === 'string' && defer(e.id))) : null).act].sort(); } catch (e) { return fin('the list: ' + (e && e.message)); }
+  try { list = [...patchChunksOf(O, patchExtentOf(O), defer ? (e => !!(e && typeof e.id === 'string' && defer(e.id))) : null, lone, EARLY_G.PCH).act].sort(); } catch (e) { return fin('the list: ' + (e && e.message)); }
   if (!list.length) return fin('nothing to ask');
   const PAVs = typeof PAVEMENT !== 'undefined' ? PAVEMENT : null, RES = 2, n = EARLY_G.PCH / RES;
   const sink = !!(PAVs && O.pavedAt && PAVs.resolve(null, O.rec, null).recipe), wear = world.wearScales();
@@ -822,45 +857,9 @@ function make(THREE, scene, world, rec0, opts) {
   // margin `m`, every point of the over-run lies m deep in the patch (a chunk is marked when its centre is within m + HALFD
   // of the box): past the border's two laws (PATCH_TUCK.ring1, 28 m: the tuck and the ring's sink both done) by the contact
   // tier's half-diagonal (ground_tier.js S.half 20: 28.3 m) - the tier stands wherever an aeroplane stops in it
-  const PATCH_OVERRUN = { len: 100, m: 64 };
-  const overrunBox = r => { const E = PG.runwayEnds(r), L = PATCH_OVERRUN.len, hw = r.wid / 2, a = [E.end0[0] - E.d[0] * L, E.end0[1] - E.d[1] * L], b = [E.end1[0] + E.d[0] * L, E.end1[1] + E.d[1] * L];
-    return [[a[0] + E.n[0] * hw, a[1] + E.n[1] * hw], [b[0] + E.n[0] * hw, b[1] + E.n[1] * hw], [b[0] - E.n[0] * hw, b[1] - E.n[1] * hw], [a[0] - E.n[0] * hw, a[1] - E.n[1] * hw]]; };
-  function activeChunks(b, skip) {
-    const F = O.frame, rec = O.rec, L = rec.layers, act = new Set(), key = (i, j) => i + ',' + j, sk = e => !!(skip && e && skip(e));
-    const i0 = Math.floor(b.x0 / PCH), i1 = Math.floor(b.x1 / PCH), j0 = Math.floor(b.z0 / PCH), j1 = Math.floor(b.z1 / PCH);
-    // a chunk is marked when its CENTRE lies within `m` + half the chunk's diagonal of the feature
-    // (a polygon's edge, a road's segment) - never by a bounding box: a diagonal 2 km road or strip
-    // boxes a square kilometre of muskeg it never touches
-    const HALFD = PCH * 0.7072;
-    const eachChunk = (bb, m, test) => {   // bb LOCAL; test(lx, lz) at the chunk centre in LOCAL coords
-      const c = [[bb.x0 - m, bb.z0 - m], [bb.x1 + m, bb.z0 - m], [bb.x1 + m, bb.z1 + m], [bb.x0 - m, bb.z1 + m]].map(q => F.toWorld(q[0], q[1]));
-      const x0 = Math.min(...c.map(q => q[0])), x1 = Math.max(...c.map(q => q[0])), z0 = Math.min(...c.map(q => q[1])), z1 = Math.max(...c.map(q => q[1]));
-      for (let i = Math.max(i0, Math.floor(x0 / PCH)); i <= Math.min(i1, Math.floor(x1 / PCH)); i++) for (let j = Math.max(j0, Math.floor(z0 / PCH)); j <= Math.min(j1, Math.floor(z1 / PCH)); j++) {
-        const k = key(i, j); if (act.has(k)) continue;
-        const lc = F.toLocal((i + 0.5) * PCH, (j + 0.5) * PCH);
-        if (test(lc[0], lc[1])) act.add(k);
-      }
-    };
-    const markBox = (bb, m) => eachChunk(bb, m, (lx, lz) => lx >= bb.x0 - m - HALFD && lx <= bb.x1 + m + HALFD && lz >= bb.z0 - m - HALFD && lz <= bb.z1 + m + HALFD);
-    const markPoly = (poly, m) => { if (poly && poly.length >= 3) eachChunk(PG.polyBBox(poly), m, (lx, lz) => PG.sdPoly(poly, lx, lz) <= m + HALFD); };
-    const markLine = (pts, m) => { for (let s = 1; s < pts.length; s++) { const a = pts[s - 1], b = pts[s]; eachChunk({ x0: Math.min(a[0], b[0]), z0: Math.min(a[1], b[1]), x1: Math.max(a[0], b[0]), z1: Math.max(a[1], b[1]) }, m, (lx, lz) => PG.distPtSeg(lx, lz, a, b) <= m + HALFD); } };
-    for (const t of L.terrain) { if (sk(t)) continue; if (t.poly) markPoly(t.poly, (+t.falloff || 6) + 4); else if (t.pts) markLine(t.pts, (+t.width || 4) / 2 + (+t.falloff || 6) + 4); }
-    for (const s of L.surface) if (!sk(s)) markPoly(s.poly, 4);
-    for (const m of L.material) if (!sk(m)) markPoly(m.poly, (+m.fade || 0) + 4);
-    // (G3013) the roads' chunks: PG.roadPatchChunks - a LONE stretch (nothing of the record within LONE_R) marks the chunks
-    // its band covers, not the ones it grazes; where a road meets anything, the margin as before. ?lonepatch=0 the old rule
-    if (PG.roadPatchChunks) { for (const k of PG.roadPatchChunks(rec, F, PCH, { i0, i1, j0, j1 }, { skip: sk, runways: O.runways, lone: !LONE_OFF && window.FLYDIY_LONEPATCH !== false })) act.add(k); }
-    else for (const r of L.roads) if (!sk(r) && r.pts && r.pts.length >= 2) markLine(r.pts, (+r.w || 3.6) / 2 + (+r.falloff || 6) + 6);
-    for (const r of O.runways || []) { if (sk(r) || (PG.runwayIsWater && PG.runwayIsWater(r))) continue; markPoly(PG.runwayBox(r, PG.runwayShoulder(r) + 30), 4);
-      // G2115 (TERRAIN-MATCH): THE OVER-RUNS ARE THE PATCH'S - its border (the tuck, the ring's crossing dip under it) never
-      // within PATCH_OVERRUN.m of a strip's width carried PATCH_OVERRUN.len past either end
-      markPoly(overrunBox(r), PATCH_OVERRUN.m); }
-    for (const z of L.zones) if (!sk(z)) markPoly(z.poly, 40);
-    for (const st of L.sites) { if (sk(st)) continue; const a = st.at || { x: 0, z: 0 }; let r = 80; for (const it of st.items || []) r = Math.max(r, Math.hypot(it.x || 0, it.z || 0) + 40); if (st.yard) r = Math.max(r, Math.hypot(st.yard.x1 || 0, st.yard.z1 || 0) + 40, Math.hypot(st.yard.x0 || 0, st.yard.z0 || 0) + 40); markBox({ x0: a.x - r, z0: a.z - r, x1: a.x + r, z1: a.z + r }, 0); }
-    for (const ob of L.objects) if (!sk(ob)) markBox({ x0: ob.x, z0: ob.z, x1: ob.x, z1: ob.z }, 30);
-    for (const sh of O.shelves || []) if (sk(sh)) continue; else if (sh.poly) markPoly(sh.poly, (+sh.falloff || 6) + 4); else if (sh.rect && sh.c) markBox({ x0: sh.c[0] - 60, z0: sh.c[1] - 60, x1: sh.c[0] + 60, z1: sh.c[1] + 60 }, 0);
-    return { act, i0, i1, j0, j1, key };
-  }
+  // (WS-629, A0 25 Dec: the chunk list is the MODULE's - patchChunksOf, between the PATCH CHUNKS markers above make - one
+  //  function for this renderer, the patch's early ask and every tool that lifts it; the lone-road switch stays the page's word)
+  function activeChunks(b, skip) { return patchChunksOf(O, b, skip, !LONE_OFF && window.FLYDIY_LONEPATCH !== false, PCH); }
   // THE PATCH IN BLOCKS, BY DISTANCE (PERF 2026-09-23). One mesh over every active chunk was 1.5 M triangles on
   // Jolene - drawn whole every frame (one bounding sphere round three square kilometres is always in view) and at
   // 2 m however far: a 2 m quad a kilometre out is a pixel, and a pixel-sized triangle shades the ground's whole
