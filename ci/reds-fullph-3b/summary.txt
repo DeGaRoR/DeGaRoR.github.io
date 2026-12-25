@@ -1,4 +1,4 @@
-RUNNING: 6 of 13 lines done; so far PASS 28 / FAIL 7 / NO VERDICT 1
+RUNNING: 7 of 13 lines done; so far PASS 29 / FAIL 7 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -75,3 +75,4 @@ TREECRASH | line 6 | GATE TREECRASH: PASS ; GATE TREECRASH: FAIL ; GATE TREECRAS
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.004, pieces p 0.624, work MOVED p 0.000, mountOff p 0.011, cowlOff p 0.056 - broken median 111.5 -> 141 (pooled p10-p90 spread 77.0); work median 36580.55 -> 73661.04999999999 (pooled p10-p90 spread 55783.8)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.71 (wing, compression)); at 5.7 g BROKE UP, 96 members set (its first set is past the limit, by design), 226 BROKEN; the worst member at 5.7 g 1.05 (wing, compression)
     FAIL  jodel/trunk0 against the reference: broken MOVED p 0.004, pieces p 0.025, work p 0.665, mountOff MOVED p 0.008, cowlOff p 1.000 - broken median 147.5 -> 141 (pooled p10-p90 spread 15.5); mountOff median 1 -> 1 (pooled p10-p90 spread 1.0)
+SIMWORKER-FLOAT | line 7 | GATE SIMWORKER-FLOAT: PASS
