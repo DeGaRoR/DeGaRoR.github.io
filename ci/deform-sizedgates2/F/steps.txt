@@ -17,3 +17,6 @@ deform F paused after batch 20 for reds-ph2-d 09:07:40Z
 F tail (21-32, resumed after reds-ph2-d) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 10:57:58Z; build from earlier in this worktree (F/build.log)
 batch 21 start 10:57:58Z
 batch 21 exit 1 11:00:29Z
+batch 22 start 11:00:31Z
+note: this tail runs 21-25 only (26-32 went to roster-cards, claude/ci-results-deform-sizedgates2-f3); the line above says 21-32 from an older label
+batch 22 exit 0 11:26:59Z
