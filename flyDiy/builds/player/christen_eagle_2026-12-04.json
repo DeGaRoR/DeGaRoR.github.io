@@ -1747,8 +1747,8 @@
     },
     "category": "aerobatic",
     "sizing": {
-      "v": 3,
-      "of": "698a4b42",
+      "v": 4,
+      "of": "21acefaa",
       "rating": "aerobatic",
       "kg": {
         "fittings": 0.94,
@@ -1793,7 +1793,8 @@
         "117,120": 1.0414896300222483
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 698a4b42 proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   }
 }

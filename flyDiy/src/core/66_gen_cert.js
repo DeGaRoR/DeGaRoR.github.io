@@ -1655,7 +1655,7 @@ function genCertDrive(def, item) {
 // unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
 // genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
 // (the card's own again)
-const GEN_SIZE_V = 3;
+const GEN_SIZE_V = 4;   // (4: the design is the certificate's own, genSizeSpecKey - A0 25 Dec)
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
@@ -1666,14 +1666,26 @@ function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
 // heavier, its design gross moves and every member's gauge with it, so a card no longer matched its own map. It names
 // now the DESIGN (the spec the build was asked with: genSizeSpecKey) and the FRAME's topology (every member's ends,
 // class, material, seam - no section), and the rating. `spec` the caller's own spec (the raw one buildGen was handed)
+// GEN_SIZE_V 4 (A0 25 Dec, GATE AUDIOENG section 8 red on PHYSICS TRIAL 1): the key stripped its own short list, so a row
+// that is not the design still moved it - the engine's SOUND row (engines[].sound: physics-inert, AUDIOENG section 8) and,
+// with Brutus-3, the join's advisory COOLING verdicts (spec.cooling.ring / band, units[].ring / band): the card's map was
+// refused and the aeroplane flew UNSIZED, weaker, for a sound picked in the garage. The key is now THE CERTIFICATE'S OWN
+// DESIGN (66b certStrip: R1's major rows, the one list the bench, the career and the acceptance share - no cosmetics, no
+// minor rows, no bolt-on, no measured block (cooling, sizing), no wear, no cage state, the look equivalences), less the
+// build's own keepings ('_' keys) and the engines' sound. What withdraws the certificate drops the map; what does not,
+// does not. An unknown row still counts (certStrip's rule: "a change to the aeroplane until someone lists it as minor"):
+// a harmless row nobody listed costs a visible "flies unsized", never a wrong map flown silently.
+// A DECISION, not a side effect (Engines 25 Dec): certStrip also drops the MINOR blocks (systems, cargo, the fuel aboard),
+// the BOLT-ON (the belly pod), the cabin's measured keys and the floats' station. The certificate's cases read the build
+// AS LOADED (def.nodes' masses: the fuel aboard and a pod are in them, genCertPodMounts), so the map was cut for the
+// card's own loading; fitting a pod or changing the fuel keeps the map exactly as it keeps the certificate (R2: a
+// loading is an operating limit, not a withdrawal). The SEAT TYPE (outfit.seats, GEN_SEATS 3-15 kg a seat) weighs: a major row, it drops the map
 function genSizeSpecKey(spec) {
   if (!spec || typeof spec !== 'object') return '-';
-  const c = JSON.parse(JSON.stringify(spec));
-  delete c.sizing;
+  const c = typeof certStrip === 'function' ? certStrip(spec) : JSON.parse(JSON.stringify(spec));
+  delete c.sizing; delete c.cooling;                                               // (certStrip drops both: CERT_MEASURED_BLOCKS)
   for (const k of Object.keys(c)) if (k.charAt(0) === '_') delete c[k];          // (the build's own keepings: _frame, _auto)
-  if (typeof CERT_COSMETIC !== 'undefined') for (const k of CERT_COSMETIC) delete c[k];   // (the paint, the name, the version)
-  if (typeof CERT_CONDITION !== 'undefined') for (const k of CERT_CONDITION) delete c[k]; // (the wear)
-  if (c.cage && typeof c.cage === 'object' && typeof CERT_STATE_ROWS !== 'undefined') for (const k of Object.keys(c.cage)) if (CERT_STATE_ROWS.test(k)) delete c.cage[k];
+  if (Array.isArray(c.engines)) for (const e of c.engines) if (e && typeof e === 'object') delete e.sound;   // (the engine's voice)
   return typeof certCanon === 'function' ? certCanon(c) : JSON.stringify(c);
 }
 function genSizeSig(beams, spec, cat) {

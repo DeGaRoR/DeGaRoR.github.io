@@ -8,6 +8,7 @@
 //    buildGen (parts.sizing.applied); another rating makes it stale (the unsized build flies, parts.sizing.stale)
 //    and the map is mirror-symmetric (a member and its mirror take the larger r: the two wings are built alike)
 // D  the bench worker's 'size' job and the page's roll-out hold are wired (source)
+// E  the stamp is the certificate's design: sound, cooling verdicts, livery, registration, wear keep the map; a spar drops it
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -81,5 +82,26 @@ console.log('D. THE WIRING');
   ok(/SZS\.job && SZS\.job\.sig !== sig\) sizeKill\(\)/.test(app), 'D an edit kills the running job');
   ok(/sizing_index\.json/.test(app) && /sizeLow\(\)/.test(app) && /window\.SIZE_STATE = /.test(app), 'D the shipped index first; no job on the phone rung; SIZE_STATE');
 }
+// E  THE STAMP IS THE CERTIFICATE'S DESIGN (GEN_SIZE_V 4, A0 25 Dec; GATE AUDIOENG section 8 found the sound row moving it):
+//    what does not withdraw the certificate keeps the map - the engine's sound, the join's cooling verdicts (Brutus-3's
+//    ring / band, top level and per unit), the livery (paint, finish: the seat cloth's look is a finish section), the
+//    registration (meta), the wear; a design row drops it - a spar, the rating
+console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
+{ const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec;
+  const d = C.buildGen(clone(card)), sig = s => C.genSizeSig(d.beams, s, d.spec.category), s0 = sig(card);
+  ok(C.GEN_SIZE_V === 4 && card.sizing && card.sizing.v === 4 && card.sizing.of === s0 && d.parts.sizing && d.parts.sizing.applied,
+     'E the card\'s v' + (card.sizing && card.sizing.v) + ' map is this design\'s and applied (' + s0 + ')');
+  const keep = (what, f) => { const s = clone(card); f(s); ok(sig(s) === s0 && C.buildGen(s).parts.sizing.applied, 'E ' + what + ': the map stays'); };
+  keep('the engine\'s sound changed', s => { s.engines[0].sound = Object.assign({}, s.engines[0].sound, { voice: 'test-voice', gain: 0.5 }); });
+  keep('the engine\'s sound row removed', s => { delete s.engines[0].sound; });
+  keep('the cooling verdicts (ring / band, and per unit)', s => { s.cooling = Object.assign({}, s.cooling, { ring: 'red', band: 'hot', units: [{ ring: 'amber', band: 'warm' }] }); });
+  keep('a new livery (paint and finish)', s => { s.paint = Object.assign({}, s.paint, { base: '#123456', trim: '#abcdef' }); s.finish = Object.assign({}, s.finish, { sections: { seat: { tint: '#802020' } } }); });
+  keep('a new registration', s => { s.meta = Object.assign({}, s.meta, { reg: 'F-TEST', name: 'another name' }); });
+  keep('the wear', s => { s.aging = { years: 40, hours: 1500 }; });
+  const drop = (what, f) => { const s = clone(card); f(s); const b = C.buildGen(s); ok(sig(s) !== s0 && b.parts.sizing && b.parts.sizing.stale, 'E ' + what + ': the map goes (stale, the unsized build)'); };
+  drop('a spar (the root spar cap x 1.5)', s => { s.wings[0].sparCap = 1.5; });
+  drop('the rating (utility)', s => { s.cage = Object.assign({}, s.cage, { certCat: 4 }); });
+}
+
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');
 process.exit(bad ? 1 : 0);

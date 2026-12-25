@@ -1711,8 +1711,8 @@
       "headsAll": 0.0454
     },
     "sizing": {
-      "v": 3,
-      "of": "bfb50dc1",
+      "v": 4,
+      "of": "9f1d0328",
       "rating": "normal",
       "kg": {
         "fittings": 1.37,
@@ -1824,7 +1824,8 @@
         "27,71": 1.2329163648816235
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 bfb50dc1 proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   },
   "liveries": [

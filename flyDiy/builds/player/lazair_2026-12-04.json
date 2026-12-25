@@ -1724,8 +1724,8 @@
     },
     "category": "light",
     "sizing": {
-      "v": 3,
-      "of": "5c5330cf",
+      "v": 4,
+      "of": "a169802b",
       "rating": "light",
       "kg": {
         "fittings": 0.62,
@@ -1770,7 +1770,8 @@
         "31,89": 1.083774479158048
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 5c5330cf proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   },
   "liveries": [

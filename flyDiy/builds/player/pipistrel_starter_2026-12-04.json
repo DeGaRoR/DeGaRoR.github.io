@@ -1576,8 +1576,8 @@
       "headsAll": null
     },
     "sizing": {
-      "v": 3,
-      "of": "1301be3d",
+      "v": 4,
+      "of": "535454dd",
       "rating": "normal",
       "kg": {
         "fittings": 0.09,
@@ -1629,7 +1629,8 @@
         "88,89": 1.0422687014305057
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 1301be3d proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   }
 }

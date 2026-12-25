@@ -1837,8 +1837,8 @@
       "headsAll": 0.0454
     },
     "sizing": {
-      "v": 3,
-      "of": "831ba1e7",
+      "v": 4,
+      "of": "87471b15",
       "rating": "normal",
       "kg": {
         "fittings": 1.05,
@@ -1932,7 +1932,8 @@
         "63,75": 1.2631298752728983
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 831ba1e7 proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   },
   "liveries": [

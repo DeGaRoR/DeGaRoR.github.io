@@ -1682,8 +1682,8 @@
       "headsAll": 0.0454
     },
     "sizing": {
-      "v": 3,
-      "of": "1ad119cc",
+      "v": 4,
+      "of": "c765e927",
       "rating": "normal",
       "kg": {
         "fittings": 0,
@@ -1717,7 +1717,8 @@
         "0,36": 1.5520246942566813
       },
       "cut": "size_cards --cut 2026-12-25",
-      "user": "USER 23 Dec"
+      "user": "USER 23 Dec",
+      "restamp": "v3 1ad119cc proven on this design, re-signed v4 (A0 25 Dec: the certificate's design key; no re-cut)"
     }
   },
   "liveries": [
