@@ -1,0 +1,13 @@
+== 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
+build 0
+archaeopteryx_2026-11-10 rc 0
+   outcome completed t 519.9 phases ROLL@0>LIFTOFF@22.9>CLIMB@31.2>CROSSWIND@116.7>DOWNWIND@137.6>BASE@340.6>FINAL@358.8>FLARE@506.4>ROLLOUT@511.1>STOPPED@519.9 goArounds 0 takeoff {"run":121,"Vlo":12.8,"lifts":1,"qMax":14.4} landing {"sink":0.35,"V":14.4,"VoverVs":1.24,"pastAim":16,"off":0,"run":73,"three":false,"drift":0}
+beaver_c-iyuk_2026-12-10 rc 1
+   outcome undefined t undefined phases  goArounds undefined takeoff undefined landing undefined
+== 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+build 0
+archaeopteryx_2026-11-10 rc 0
+   outcome completed t 519.9 phases ROLL@0>LIFTOFF@22.9>CLIMB@31.2>CROSSWIND@116.7>DOWNWIND@137.6>BASE@340.6>FINAL@358.8>FLARE@506.4>ROLLOUT@511.1>STOPPED@519.9 goArounds 0 takeoff {"run":121,"Vlo":12.8,"lifts":1,"qMax":14.4} landing {"sink":0.35,"V":14.4,"VoverVs":1.24,"pastAim":16,"off":0,"run":73,"three":false,"drift":0}
+beaver_c-iyuk_2026-12-10 rc 0
+   outcome completed t 297.2 phases ROLL@0>LIFTOFF@15>CLIMB@22.2>CROSSWIND@41.4>DOWNWIND@81.2>BASE@160.7>FINAL@207>FLARE@265.1>ROLLOUT@271.6>STOPPED@297.2 goArounds 0 takeoff {"run":258,"Vlo":35,"lifts":2,"qMax":2.4} landing {"sink":0.68,"V":28.4,"VoverVs":1.15,"pastAim":73,"off":-2.1,"run":383,"three":true,"drift":0.31}
+REDS LISTFLY DONE
