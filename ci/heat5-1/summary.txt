@@ -1,4 +1,4 @@
-RUNNING (partial, 2026-12-25T01:09:43Z) - steps run one at a time
+DONE heat5-1
 JOB heat5-1 (from * Engines · heat, asked by A0 Assist for Brutus-3; via WORKER-9), run by WORKER-9's helper.
 P = claude/engines-heat-5-wip a1e3a8cdf88e810dba64a7c3d70f8e3c9421818d (build 5775b91571dc, built in my tree, never committed); M = master 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (build 38bb8e18b82c, as committed, no build step); fresh worktrees, HEAD checked; P then M; nproc 4, node v22.24.0.
 14 gates checked node on P (gate file + the tools it spawns; JOINPARITY names plane_shot/page_rig only in comments). HEATNET is not registered on M: ABSENT-ON-M. WATERDAMP = SKIPPED-TIMING on both sides, per WORKER-9's addendum on this branch (its row 1 rules on performance.now() medians, _waterdamp_check.js:108); my queue first had it and was restarted without it after ~1 min, before any gate ended.
@@ -6,24 +6,26 @@ P = claude/engines-heat-5-wip a1e3a8cdf88e810dba64a7c3d70f8e3c9421818d (build 57
 P step h_P_1: env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,PARTS,ENGUNITS,JOIN,JOINPARITY,ENGCONFIG,HEATNET,COOL,STOL,COWL,INTERIORCUT,BUGBATCH,ENGHEADS,ENGDRAWN (from hp/flyDiy)
     2026-12-25T00:53:18Z -> 2026-12-25T01:09:35Z exit 1
 
-M step h_M_1: env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,PARTS,ENGUNITS,JOIN,JOINPARITY,ENGCONFIG,HEATNET,COOL,STOL,COWL,INTERIORCUT,BUGBATCH,ENGHEADS,ENGDRAWN (from hm/flyDiy)
+M step h_M_0: env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,PARTS,ENGUNITS,JOIN,JOINPARITY,ENGCONFIG,HEATNET,COOL,STOL,COWL,INTERIORCUT,BUGBATCH,ENGHEADS,ENGDRAWN (from hm/flyDiy)
     2026-12-25T01:09:35Z -> 2026-12-25T01:09:35Z exit 2
+M step h_M_1: env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,PARTS,ENGUNITS,JOIN,JOINPARITY,ENGCONFIG,COOL,STOL,COWL,INTERIORCUT,BUGBATCH,ENGHEADS,ENGDRAWN (from hm/flyDiy)
+    2026-12-25T01:10:00Z -> 2026-12-25T01:28:26Z exit 1
 
 gate           | P                                            | M                                           
-SKIS           | PASS                                         | pending/not in log                          
-PARTS          | PASS                                         | pending/not in log                          
-ENGUNITS       | FAIL (3)                                     | pending/not in log                          
-JOIN           | PASS                                         | pending/not in log                          
-JOINPARITY     | PASS                                         | pending/not in log                          
-ENGCONFIG      | FAIL                                         | pending/not in log                          
+SKIS           | PASS                                         | PASS                                        
+PARTS          | PASS                                         | PASS                                        
+ENGUNITS       | FAIL (3)                                     | FAIL (3)                                    
+JOIN           | PASS                                         | PASS                                        
+JOINPARITY     | PASS                                         | PASS                                        
+ENGCONFIG      | FAIL                                         | FAIL                                        
 HEATNET        | PASS                                         | ABSENT                                      
-COOL           | PASS                                         | pending/not in log                          
-STOL           | PASS                                         | pending/not in log                          
-COWL           | PASS                                         | pending/not in log                          
-INTERIORCUT    | PASS                                         | pending/not in log                          
-BUGBATCH       | PASS                                         | pending/not in log                          
-ENGHEADS       | PASS                                         | pending/not in log                          
-ENGDRAWN       | PASS                                         | pending/not in log                          
+COOL           | PASS                                         | PASS                                        
+STOL           | PASS                                         | PASS                                        
+COWL           | PASS                                         | PASS                                        
+INTERIORCUT    | PASS                                         | PASS                                        
+BUGBATCH       | PASS                                         | PASS                                        
+ENGHEADS       | PASS                                         | PASS                                        
+ENGDRAWN       | PASS                                         | PASS                                        
 WATERDAMP      | SKIPPED-TIMING                               | SKIPPED-TIMING                              
 
 === every FAIL/red row on P (word for word; DIFFER rows with their @N short:/long: lines):
@@ -43,20 +45,32 @@ WATERDAMP      | SKIPPED-TIMING                               | SKIPPED-TIMING
   [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
 === every FAIL/red row on M (word for word; DIFFER rows with their @N short:/long: lines):
-  (none)
+  [ENGHEADS]   FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  [ENGHEADS]   FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  [ENGHEADS]   FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  [ENGHEADS]   FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  [ENGCONFIG]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
 
 === red rows that differ between the sides (timings stripped):
-  P only: FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
   P only: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
-  P only: FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
-  P only: FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
-  P only: FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
-  P only: FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  M only: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+RED ROWS, tagged (P vs M):
+- ENGUNITS FAIL (3) on BOTH: every "selftest generic cover ... 2 a sourced plate is drawn (style 0)" and "selftest off axis ... A every plate is on its cylinder's axis (1 mm)" row is the same word for word on P and M -> same.
+- ENGCONFIG FAIL on BOTH:
+  - "FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)" -> same.
+  - "FAIL  the cards: ..." -> same for pushpull and trimotor ("DIFFERS from the saved file"); for four it is NEW on P: "four: DIFFERS from the saved file (run --write after a deliberate change)", where M says "four: the saved file is the bake" (four's card matches on M, differs on P).
+- No row only on master besides that wording of four's card.
+- HEATNET: PASS on P; ABSENT-ON-M.
+- Run note: M's first run (kept as h_M_0.log) asked for the 14 ids including HEATNET and run_gates refused it at once ("run_gates: unknown gate id(s) in --only: HEATNET", exit 2, no gate run); M was then run with the same command less HEATNET (h_M_1.log).
+- No kill, no missing GATE line, no cut. WATERDAMP = SKIPPED-TIMING (WORKER-9's addendum).
+DONE heat5-1
