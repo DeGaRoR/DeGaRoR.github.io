@@ -1,1 +1,1 @@
-QUEUED deform-v6c (* Deform, A0's top item) on WORKER-4 since 13:33Z: NEXT, right after ws629-2 (* World, running since 13:29Z: a proof of up to 3 h + gates of up to 1 h; it can't be cut), ahead of overrun-2, engmix-1 and cardtrip-t1b. This line then reads RUNNING. Ref checked: claude/scratch-deform-v6c = f38227c1b1; run.sh read.
+CANCELLED deform-v6c before it started (* Deform at 13:50Z: A0 moves it to WORKER-2). Never run on WORKER-4.
