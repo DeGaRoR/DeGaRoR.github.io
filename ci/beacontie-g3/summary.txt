@@ -93,6 +93,6 @@ tie exit 0 wall 12694 s end 09:44:18
 
 == check
   cards run: 37 (expected EXACTLY 37): OK
-  run.log cards DIFFER from the pre-check
+  the 37 card files in run.log are exactly the 37 --only paths (checked: diff of the sorted lists is empty)
   VERDICT basis: TIEFLEET line present: yes
 DONE beacontie-g3
