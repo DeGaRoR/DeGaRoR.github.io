@@ -1,7 +1,48 @@
-PARTIAL ws635-air-1 (WORKER-4, 08:53Z): gates_a done, gates_b running
-GATE CLOUD: PASS
-  FAIL  6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
-GATE RAIN: FAIL (1 of 47)
-GATE ROADLOD: PASS
-GATE GARAGEFIRST: PASS
-GATE STORY: PASS
+FAILED ws635-air-1: RAIN NEW, PROGRAMS same on base, ROUNDTRIP NEW; 6 PASS / 3 FAIL of 9
+(* World · airfields, A0 batch 2; was "ws635-1", renamed by its owner.) ref dcd033aaa4a5f9fadc3a92b2cc02f0c7a95937c6 (claude/ws635-test-1), HEAD checked; base claude/a0-brutus-2 00457e2f319d5690143eb84f28a4b85997a1b7a4. WORKER-4 own container (4 CPUs), alone, 08:36-09:31Z 25 Dec. Commands as given (gates_a at --jobs=2, gates_b at --jobs=1); every gate printed its GATE line, nothing rerun; 0 kernel kills.
+
+gate | ws635-air-1 | base 00457e2f31 (run only for the reds, --jobs=1, uncapped) | verdict
+CLOUD       | PASS      | -         | 
+RAIN        | FAIL (1 of 47)| PASS      | NEW (the base 00457e2f31 passes it)
+ROADLOD     | PASS      | -         | 
+GARAGEFIRST | PASS      | -         | 
+STORY       | PASS      | -         | 
+ROUNDTRIP   | FAIL (2)  | PASS      | NEW (the base 00457e2f31 passes it)
+FRAMECOST   | PASS      | -         | 
+FLIGHTREC   | PASS      | -         | 
+PROGRAMS    | FAIL (1)  | FAIL (1)  | same on base (the same row(s) fail there)
+
+Every GATE line: gates_a.log
+  GATE CLOUD: PASS
+  GATE RAIN: FAIL (1 of 47)
+  GATE ROADLOD: PASS
+  GATE GARAGEFIRST: PASS
+  GATE STORY: PASS
+gates_b.log
+  GATE FLIGHTREC: PASS
+  GATE PROGRAMS: FAIL (1)
+  GATE FRAMECOST: PASS
+  GATE ROUNDTRIP: FAIL (2)
+base_PROGRAMS_RAIN_ROUNDTRIP.log
+  GATE RAIN: PASS
+  GATE PROGRAMS: FAIL (1)
+  GATE ROUNDTRIP: PASS
+
+Every FAIL row, whole (ws635-air-1):
+  RAIN: FAIL  6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+  STORY: BATTERY: FAIL — never deliver red.
+  PROGRAMS: FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  ROUNDTRIP: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran weather roads, links 0)
+  ROUNDTRIP: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran weather roads, links 0)
+  ROUNDTRIP: BATTERY: FAIL — never deliver red.
+
+Every FAIL row, whole (base 00457e2f31):
+  PROGRAMS: FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  ROUNDTRIP: BATTERY: FAIL — never deliver red.
+
+Notes:
+- PROGRAMS row 3 (the rock map) fails on the base too, the same row: known, as you said; no other PROGRAMS row fails.
+- ROUNDTRIP: the row fails twice on ws635-air-1 (once per roll-out check), "(ran weather roads, links 0)": the two new loading steps run again at roll-out 1 after the boot. The base passes ROUNDTRIP.
+- RAIN 6c: fails on ws635-air-1 (1 of 47), passes on the base.
+- FRAMECOST PASS (322.8 s), alone at --jobs=1.
+Timings (seconds): CLOUD     PASS   959.8 s; RAIN      FAIL     0.2 s; ROADLOD   PASS     1.2 s; GARAGEFIRST PASS     0.2 s; STORY     PASS     2.9 s; FLIGHTREC PASS     1.2 s; PROGRAMS  FAIL     3.8 s; FRAMECOST PASS   322.8 s; ROUNDTRIP FAIL   969.9 s
