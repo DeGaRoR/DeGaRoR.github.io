@@ -1,0 +1,27 @@
+RUNNING (partial, 2026-12-25T03:20:11Z) - steps run one at a time
+JOB planes-keel-g1 (from * Planes via WORKER-9; A0's priority), run by WORKER-9's helper.
+P = claude/planes-finkeel-2 094161f00c2cdf38fd9ec035dc51b4ff71d20833 (build 561855c77b7e); B = claude/a0-physics-1 ba48bc7c08a1150ea1980c9c004dacf84d338406 (build 9d19fd1fa329). Fresh detached worktrees, HEAD checked, built there only (never committed); P then B; --write nothing; nproc 4, node v22.24.0.
+All 10 checked node (gate file + the tools it spawns). FINKEEL is not registered on B: ABSENT-ON-B; B ran the same command less FINKEEL (run_gates refuses an unknown id in --only and runs nothing, as seen on heat5-1's master).
+
+P step k_P_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=FINKEEL,FIN,GEOPARITY,JOIN,STOL,CERTGATES,DMGCERT,REALBAND,SNAPSHOTS,COMMITHYGIENE (from kP/flyDiy)
+    2026-12-25T03:19:56Z -> running exit 
+
+B step k_B_1: pending
+
+gate           | P                                            | B                                           
+FINKEEL        | pending/not in log                           | ABSENT-ON-B                                 
+FIN            | pending/not in log                           | pending/not in log                          
+GEOPARITY      | pending/not in log                           | pending/not in log                          
+JOIN           | pending/not in log                           | pending/not in log                          
+STOL           | pending/not in log                           | pending/not in log                          
+CERTGATES      | pending/not in log                           | pending/not in log                          
+DMGCERT        | pending/not in log                           | pending/not in log                          
+REALBAND       | pending/not in log                           | pending/not in log                          
+SNAPSHOTS      | pending/not in log                           | pending/not in log                          
+COMMITHYGIENE  | pending/not in log                           | pending/not in log                          
+
+=== every FAIL/red row on P (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
+
+=== every FAIL/red row on B (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
