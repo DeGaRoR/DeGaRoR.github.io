@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T06:55:04Z)
+# WORKER-3 status (2026-12-25T07:00:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2178,6 +2178,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   The FAIL rows are t2c-cook-1's set exactly: A = the 8 TAXICLEAR '11a w11 ... the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off' rows + the 4 LINEUP rows (w17 0.39 m/s; HOME cub: the V's right arm for 31, stand to roll 281 s > 190, the skip's roll 94.42 m / 3.53 deg). B = the same 12 + 'FAIL 1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)', GONE on A. By name: TAXICLEAR 0 NEW, 8 master's, 1 GONE; LINEUP 4 master's; PREMCOOK 2 NEW / 2 GONE = the re-cooked placement hashes; HITBOX 42 NEW / 42 GONE = its subjects renamed (list:* vs arch:*). HITBOX d on A: stock 1 cm in 10 node-steps, 10 cm clear 0; Cub 1 cm in 8, clear 0.
   _static_trio_check.js: NO VERDICT on both sides (the same 'SyntaxError: Unexpected end of input' at line 14 as in t2c).
   Caveat (the helper's own, in meta.txt): its wrapper logged the gate and trio exit codes as 0 (a $? fault); the GATE lines and trio logs are the real results. Helper 7 is idle.
+[07:00Z] * Deform: deform-reds1 DONE (my box, alone; claude/ci-results-deform-reds1 f5cc479dd3, ci/deform-reds1/: run.sh's own summary.txt, first line 'DONE deform-reds1: 11/11 points dumped; gates + VA in table.txt', plus table.txt, diff_master_trial.txt, the 6 gate logs, beaver_va.txt, the 11 build logs; my meta.txt and run.log beside them). Root a291ad46a1 (HEAD checked, full history); run.sh exit 0, 1636 s; every build exit 0.
+  The defdump digests by point (def / sheet / steps): no change at c992e4ef79 or 4d0145d131. At 9b2a3586f1 (the WS-524 sizing merge) the def moves on cessnaMetal, cessnaFloatsWOrks, ultralight v7 and superpetrel_V4_1, and superpetrel's sheet and steps move too. At ba97f058c6 (WS-516, the nose leg) cessnaMetal's sheet and steps move. At 4117ae1b5b (THE PHYSICS MAPS) the cub and jodel go 'sized true' with new def / sheet / steps. carbon_cub_ss never moves. f1b796d932 = 4117ae1b5b on all 7.
+  diff master vs trial (defdiff): ultralight v7, cessnaFloatsWOrks and cessnaMetal differ only in spec.pplant.prop.Tstatic and .kV2 (present on master, absent on the trial); cub, jodel and superpetrel move in nodes, beams, params, spec, parts and clusters (masses, e.g. cub node 4 41.2888 -> 41.4654); carbon_cub_ss: none.
+  The DMG gates on the trial AS IS vs with every build UNSIZED (genSizeMapSet(null) via NODE_OPTIONS): DMGINST FAIL | PASS; DMGSKIN FAIL | PASS; DMGSETTLE FAIL | PASS. As-is FAIL rows: DMGINST 'every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null ...' and 'the worker host's diverged() ... false, then true on the frame the guard trips (frame -1, within 3) ...'; DMGSETTLE 'metal trunk-0: every detached piece's covering ON the ground, not over it (-29.0 cm; within +2 / -25)'; DMGSKIN 'the child ran: .../tools/_dmg_skin_check.js:280' (a child throw; the whole log is in gate__dmg_skin_check.txt). So all three reds go away when the builds fly unsized.
+  Beaver VA (va.js): 'Vs 24.69786275008776 W 12892.487546933506 Sw 22.85861929829747 lim ?' / 'VA 48.14499779628467 m/s = 173 km/h = 94 kt; VD 315 km/h' (genCertLim absent: 'lim ?').
 
 ## Running now
 none
