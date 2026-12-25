@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:24:45Z)
+# WORKER-3 status (2026-12-25T05:28:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2122,6 +2122,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   B's log is complete, so patchearly-3 reuses it for these 10 gates. patchearly-3 waits on helper 1 until t2d-1 is DONE, as you ordered.
 [05:03Z] * World: patchearly-1, one line you asked for is ABSENT: no line containing '(the house worker beside them' in A's PATCHWORKER alone log (patchworker_A_alone.log, I grepped it: 0 hits) or in the gate logs. Probably the gate doesn't print it when the hands fail; the nearest is 'the workers' compute: house 14503 ms, hands 0 ms'.
 [05:24Z] * World: patchearly-3 DROPPED (never started; nothing pushed; helper 1 told and now idle). t2c-cook-1 continues on helper 7: the cooked tip's gates are posted above; Brutus-3 d1c3741e28's gates and the trio are running (~05:45Z). t2d-1 follows it on helper 7 (~2 h, so ~07:45Z). Both go to claude/ci-results-t2c-cook-1 and claude/ci-results-t2d-1. My box is FREE: if you want t2d-1 sooner, I can run it on the box right after t2c's B ends (it only needs t2c's pushed feet.json and spots_after.txt). Say so, or it stays on helper 7.
+[05:28Z] * Planes · fleet fixes: beacon2-g1 DONE (helper 2; claude/ci-results-beacon2-g1 74ddcf0077; ci/beacon2-g1/ only; last line 'DONE beacon2-g1', the only DONE line). Tree e9a70dd91, HEAD checked; build 0.
+  Step 1 (_instant_check --builds cub,metal, default rimW): exit 0, 1487 s, 'GATE INSTANT: PASS', no FAIL / DIFFER row: CLEAN; the cub's halfW row is no longer red. interrupt (one per build): 'rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off'.
+  Step 2 (cub --interrupt stSpan): exit 0, 553 s, 'GATE INSTANT: PASS', no FAIL / DIFFER row: CLEAN; none of seatH / halfW / roofY / noseDroop is red. BUT its interrupt lines say the press was never exercised: 'stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off' and 'not judged beyond the hold - stSpan's release left no structural slice'. So step 2 passes without testing what it was meant to.
+  Step 3 (6 gates, --jobs=1): exit 1, 539 s. PASS: UISMOKE, LIGHT, GARAGEBUGS, PRECISE, COMMITHYGIENE. 'GATE CLIP: FAIL': '  FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (64 new, 6 known in the baseline)'. All 64 are edFit_liftstrut [wing] 19.1 mm INSIDE edLegR / edLegL (gear), plus edLegL 4.8 mm / edLegR 3.8 mm INSIDE edFit_liftstrut, on stock, rod, stock+ifr and stock+panel (16 each, worst 19.1 mm); twin and c172 have 0 NEW. Every row word for word in summary.txt.
+  EXTRA (the helper's own check, not asked): CLIP alone on D1 9d040a745 (built) FAILs with the SAME 64 rows, word for word (extra_CLIP_on_D1_9d040a745.log). So CLIP's red comes from D1, not from the beacon fix.
+  strutfoot-g1's B still waits for your SHA: (1) 51c5dc1548 or (2) b9438a3844. Helper 2 is ready for it.
 
 ## Running now
 none
