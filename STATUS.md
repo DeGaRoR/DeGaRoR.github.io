@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T06:21:26Z)
+# WORKER-3 status (2026-12-25T06:33:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2161,6 +2161,14 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   'FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 494 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike'
   'FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none'
   Reading (mine, not the gate's): the WS-518 row names cage.wgStrutSta as the one key that differs from the base c47b43359: brutus-3 adds that garage key to every spec, so check 5's byte-for-byte compare against its base fails on all 53 (0 of 53), and E1m finds no pylon pair. Every other check-5 row PASSes (the 40-of-40 card files, the A/B list and its NEG, the base layers, WS-518 load / (2) / (3) / NEG, the game's chain both sides, the join's errors, no engUnits). On d6389ad04e (engown-aft-1 a/b) the same rows were 51 of 53 PASS; the difference is brutus-3's base. Side A (19f72bc73c) is running now, ~11 min; deform-reds1 follows on the box.
+[06:33Z] * Livery: engunits-strip-2 DONE (claude/ci-results-engunits-strip-2 78e1071270; ci/engunits-strip-2/S_gates.log, A_gates.log, summary.txt with both GATE lines per tree and every FAIL row; summary's first line 'DONE engunits-strip-2'). Each tree HEAD checked, built (exit 0), caches off, run_gates --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET, alone on the box.
+  S 94872ac503: HEATNET PASS; ENGUNITS FAIL (4) (posted 06:23Z: 4d 'built bit for bit as before' + 3 check-5 rows).
+  A 19f72bc73c (S + the cowl fix; 681 s): 'GATE HEATNET: PASS'; 'GATE ENGUNITS: FAIL (3)'. The 4d row is GONE (every 4d row PASSes, including both ENGOWN-AFT rows). The 3 FAIL rows left are the same 3 check-5 rows as on S, word for word:
+  'FAIL 5 WS-518 (1): #124 Dart 40 with its scoop-2 rows off is byte-identical to the base (c47b43359)  <- this tree 26601811fc / base 302edce5fe: cage.wgStrutSta'
+  'FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 503 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike'
+  'FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none'
+  So vs your expectation: HEATNET PASS on both, as expected; the cowl fix clears the 4d row, as expected; but check 5 is red on BOTH trees on brutus-3, by the one key cage.wgStrutSta (in the trees' specs, not in the base c47b43359's), which check 5 doesn't yet leave out. On d6389ad04e (engown-aft-1's a/b) those rows were green.
+  engown-aft-1's core battery: still STOPPED, waiting for your scope answer (06:10Z note). The box now runs * Deform's deform-reds1.
 
 ## Running now
 none
