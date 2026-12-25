@@ -1,15 +1,15 @@
 reds-fullb3-3u on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 4 lines done; updated 19:54:57Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 4 lines done; updated 20:08:05Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
-NIGHTEXPOSURE pending (line 02)
-FMIST pending (line 02)
-LIGHT pending (line 02)
-ROLLANIM pending (line 02)
-DMGSETTLE pending (line 02)
-SHEDSHADOW pending (line 02)
-LINKFLEX pending (line 02)
+NIGHTEXPOSURE PASS  | GATE NIGHTEXPOSURE: PASS
+FMIST PASS  | GATE FMIST: PASS
+LIGHT PASS  | GATE LIGHT: PASS
+ROLLANIM PASS  | GATE ROLLANIM: PASS
+DMGSETTLE PASS  | GATE DMGSETTLE: PASS
+SHEDSHADOW PASS  | GATE SHEDSHADOW: PASS
+LINKFLEX PASS  | GATE LINKFLEX: PASS
 CARDFUZZ pending (line 03)
 FETCHQUIET pending (line 03)
 LABEND pending (line 03)
@@ -17,4 +17,4 @@ WORKSHOP pending (line 03)
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+counts so far: PASS 7 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
