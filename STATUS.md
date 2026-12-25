@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T21:09:33Z (UTC)
+- updated: 2026-12-25T21:20:03Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE (a worker restart at ~20:23Z killed every process; the lane was relaunched at 20:24Z). BUSY: wallride-s1 (RUNNING since 21:00:34Z) -> deform-comp (A0 REDS, ahead of the rest; QUEUED line pushed; master guard checked at its start) -> fullt4-9 from line 05. Nothing beside the lane. Replayed job messages from before the restart are history, not new jobs. heads-1 and roster-cards are free.
+- state: ALIVE. BUSY: deform-comp RESTARTED on c21e6d448e (-3, A0 REDS's last ref swap) at ~21:21Z; then fullt4-9 from line 05 (paused again at ~21:20Z, 10 min into line 05; it re-runs whole). Nothing beside the lane. heads-1 and roster-cards are free.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -57,11 +57,14 @@
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
+## Running
+- deform-comp (from * A0 REDS) on c21e6d448e (claude/scratch-deform-comp-3), 4 trees (00457e2f31, 7b8044a5ba, bcb69fcd17, 086182c8ef), ~50 min -> claude/ci-results-deform-comp. A first try on 701d611c57 (21:09:5xZ) had the PROBE_ROOT bug (probe rc 1 in 3 s); kept under attempt1_701d611/. -2 never run.
 ## Queue (in order)
-- deform-comp (from * A0 REDS, A0's priority: it decides item 1) ref 701d611c5 (HEAD checked in its worktree), cmd bash ci_tools/deform-comp/run.sh -> claude/ci-results-deform-comp. QUEUED behind wallride-s1 (3 x 6 GiB: nothing fits beside it), ahead of fullt4-9. GUARD at the start: origin/master must be 00457e2f31 (it is at 21:10Z), else 'MASTER MOVED to <sha>, not run'.
+- reds-fullt4-9 from line 05 (whole), right after deform-comp.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- wallride-s1 (from * Planes · fleet fixes) DONE 21:09:53Z -> claude/ci-results-wallride-s1: build 0, 12 chunks (ride/noride x 6) all exit 0, sum.js output whole + DONE-SUM, raw files under res/. Ref d9c28f5b2.
 - deform-sp (from * Deform, A0 REDS's order) DONE 21:00:32Z -> claude/ci-results-deform-sp, first line 'DONE deform-sp' (run.sh exit 0). Ref f62377ad9a. Re-run from its top after the 20:23Z restart (first-run partials under restart1/; WORKER-7's files under worker7/). Steps: build 0, probe 0 (20:37Z), cut 0 (20:58Z), probe-map 0. BALANCE superpetrel_V4_2 worst corner as drawn 0.0114, with the map -0.1475: HELD - the map would make it unstable.
 - gliders-gates2 MERGED DONE 20:58Z -> claude/ci-results-gliders-gates2 (bb614ce7b): PASS 433 / FAIL 40 / NO VERDICT 0 / SKIPPED-BROWSER 20 / SKIPPED-TIMING 8 / NOT RUN 3.
 - reds-fullb3-7m2 (from * A0 REDS) STOPPED by REDS at 19:52:57Z: ROUNDTRIP was read on the box -> claude/ci-results-reds-fullb3-7m2. Ref 4ca2120cb. PASS 4 (BENCHTORN, COCKPITCTL, PANELRULES, ENGN) / FAIL 0. ROUNDTRIP was stopped here after 36 min with no GATE line; its partial log is kept.
