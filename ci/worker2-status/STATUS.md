@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 13:08Z
+# WORKER-2 status, 2026-12-25 13:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws640-1**, started 11:03Z: RUNNING ws640-1: step 1 done (LIFEMAST AB: PASS); the gates (step 2) run after * Planes' and * Deform's jobs; job: ws640-1 (* World); A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587); A build exit 0; step 1 lifema
 - **planes-pc6cg-1**, started 12:38Z: RUNNING planes-pc6cg-1: started 12:38 UTC (7 points)
-- **deform-v6**, started 12:52Z: RUNNING deform-v6: started 12:52 UTC (HEAD a6495747481dc8a041eddfd497ea1c62fc78b533)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1118,6 +1117,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:47 deform-cgfix2-fix CANCELLED by * Deform before it started (CANCELLED line pushed); NEW deform-v6 (scratch-deform-v6 a64957474: build, re-sign 20 cards in its own worktree, SIZING, SIZECORE, 2 probes, 10 gates at --jobs=4; A0's top item, trial-4 waits; read first) goes right after planes-stolkeel-c2 (on step 4). Then ws640-1 step 2, ws641-1
 - 12:52 DONE planes-stolkeel-c2: GATE STOL: PASS after the re-pin (step 1: 4 builds cub/jodel/metal/floats + 19 cards named FAIL, all re-taken whole; NEW fixture attached). deform-v6 STARTED 12:52; planes-pc6cg-1 running beside it (1 of 7 points done: the --all probe takes ~10 min a point)
 - 13:08 ws641-1 AMENDED by * World (not started yet): world/ws641 now f3cb8c5f7; its summary will also quote finedup_ab's 'guards:' block (exit 0 PASS / 1 FAIL / 2 NO VERDICT)
+- 13:12 DONE deform-v6 (pushed; 1181 s, no OOM): restamp/index/check/keydiff/corners rc 0; SIZECORE FAIL (2: ls4 STALE at 3 fuel loadings; 'no stale map at any loading (1 new)'); gates: FLIGHTQ FAIL (2), REALBAND FAIL; FINKEEL, SPECFIX, CGBAND, FLOWNBAKE, PLANEFICHE, CERTGATES, PROCURE, AUDIOENG PASS; 21 re-signed card files in ci/deform-v6/cards/. ws640-1 step 2 (gates A, B) STARTED 13:12; planes-pc6cg-1 at 3 of 7 points; then ws641-1 (f3cb8c5f7)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1126,6 +1126,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-v6 | 13:12 | end | DONE deform-v6; FAIL G ls4_2026-11: 10 loadings - the map applied, the card's stamp, the same members and sections - fuel to 15 %: STALE; both (full cabin, 15 %): STALE; refuelled (15 % then full): STALE; FAIL G no stale map at any loading (1 new); GATE SIZECORE: FAIL (2); GATE FLIGHTQ: FAIL (2); GATE FINKEEL: PASS (14 ok, 0 failed); GATE REALBAND: FAIL; GATE SPECFIX: PASS; GATE CGBAND: PASS; GATE FLOWNBAKE: PASS; GATE PLANEFICHE: PASS; GATE CERTGATES: PASS; GATE PROCURE: PASS; GATE AUDIOENG: PASS |
 | planes-stolkeel-c2 | 12:52 | end | DONE planes-stolkeel-c2: after the re-pin GATE STOL: PASS; step 1 FAIL rows read: 5; builds replaced: cub, jodel, metal, floats; cards replaced: c172, caravan, rv, roadster, pusherPod, motorglider, etrainer, ttail, vtail, mw5, archaeopteryx, ls4, da62, twinBu; job: planes-stolkeel-c2 (* Planes, A0's priority); W /workspace/psk2_wt, git rev-parse HEAD = 437c381bccd59870d164273b7a3c1f6a2f5862c5 (claude/deform-sizing-5 on origin now: 437c381bccd59870d164273b7a3c1f6a2f5862c5; pinned); build exit 0; step 1 STOL before: 422 s; GATE STOL: FAIL; step 2 capture exit 0 (821 s): captured 34 cards + 6 bui |
 | planes-wbsweep-1 | 12:25 | end | SIZING STALE: the card's map (of 974186a6, v5) is not this build (4e90c6ff, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (37cbce49, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (e26941f9, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (85b15554, v5): flown UNSIZED; SIZING STALE: the card's map (of 974186a6, v5) is not this build (a5a96a80, v5): flown UNSIZED; -- sized: sizing applied true / xLE 0.413 cBar 1.910 / seats 8 / baggage 40 kg / fuel 492 L / as drawn: mass 1723.3 cg 4 |
 | ws634-e | 11:03 | end |  |
