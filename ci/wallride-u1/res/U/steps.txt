@@ -8,3 +8,10 @@ ride 8-11 exit 0
 noride 0-3 exit 0
 noride 4-7 exit 0
 noride 8-11 exit 0
+ride 12-15 exit 0
+ride 16-19 exit 0
+ride 20-23 exit 0
+noride 12-15 exit 0
+noride 16-19 exit 0
+noride 20-23 exit 0
+chunk all end 20:04:33

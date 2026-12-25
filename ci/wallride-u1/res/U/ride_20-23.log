@@ -1,1 +1,13 @@
 build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5#20 (24952 ms) broken 41 pieces 5 first 1
+  inh    leak 0/2518969 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 275 overStretched 452 rigid bad 0/5175000 worst 0  bayTorn 0  removed 23335 torn 983 cut 21207 followed 593  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":532}
+trunk-2.5#21 (23019 ms) broken 51 pieces 5 first 1
+  inh    leak 0/2468728 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 764 overStretched 11686 rigid bad 0/5175000 worst 0  bayTorn 0  removed 26963 torn 3657 cut 21133 followed 869  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":494}
+trunk-2.5#22 (22590 ms) broken 57 pieces 5 first 1
+  inh    leak 0/2483519 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 1456 overStretched 33667 rigid bad 0/5175000 worst 0  bayTorn 0  removed 28763 torn 7357 cut 17156 followed 2594  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":440}
+trunk-2.5#23 (22441 ms) broken 38 pieces 4 first 1
+  inh    leak 0/2554886 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 635 overStretched 898 rigid bad 0/5175000 worst 0  bayTorn 0  removed 22505 torn 1005 cut 21158 followed 38  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":502}
