@@ -1,4 +1,4 @@
-PARTIAL (2026-12-25T00:53:20Z) - steps run one at a time
+RUNNING (partial, 2026-12-25T00:53:27Z) - steps run one at a time
 JOB heat5-1 (from * Engines · heat, asked by A0 Assist for Brutus-3; via WORKER-9), run by WORKER-9's helper.
 P = claude/engines-heat-5-wip a1e3a8cdf88e810dba64a7c3d70f8e3c9421818d (build 5775b91571dc, built in my tree, never committed); M = master 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (build 38bb8e18b82c, as committed, no build step); fresh worktrees, HEAD checked; P then M; nproc 4, node v22.24.0.
 14 gates checked node on P (gate file + the tools it spawns; JOINPARITY names plane_shot/page_rig only in comments). HEATNET is not registered on M: ABSENT-ON-M. WATERDAMP = SKIPPED-TIMING on both sides, per WORKER-9's addendum on this branch (its row 1 rules on performance.now() medians, _waterdamp_check.js:108); my queue first had it and was restarted without it after ~1 min, before any gate ended.
