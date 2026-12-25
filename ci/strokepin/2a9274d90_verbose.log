@@ -1,0 +1,112 @@
+  ok   1 every older pattern keeps the index a saved layer names
+  ok   1 stroke keeps index 15 (the fifteen older patterns before it)
+  ok   1 every pattern newer than stroke is appended after it (index 16 on)
+  ok   1 stroke: metric (asp), reads a formula (fx), eleven knobs within AERO_KIT_KNOBS, two colours
+  ok   1 stroke: every knob default inside its range
+  ok   2 the parser reads "t" = 0.3 at t=0.3
+  ok   2 the parser reads "t^3" = 0.125 at t=0.5
+  ok   2 the parser reads "sqrt(t)" = 0.5 at t=0.25
+  ok   2 the parser reads "sin(pi*t)" = 1 at t=0.5
+  ok   2 the parser reads "2*t-1" = 0 at t=0.5
+  ok   2 the parser reads "-t^2" = -0.25 at t=0.5
+  ok   2 the parser reads "pow(t,2)+max(t,0.5)" = 0.75 at t=0.5
+  ok   2 the parser reads "exp(3*t)/exp(3)" = 1 at t=1
+  ok   2 the parser reads "min(1, 2*t)" = 1 at t=0.8
+  ok   2 the parser reads "abs(t-0.5)*2" = 0.8 at t=0.1
+  ok   2 the parser reads "log(1+t)/log(2)" = 1 at t=1
+  ok   2 the parser reads "cos(0)" = 1 at t=0.7
+  ok   2 the parser reads "1.5e-1+t" = 0.15 at t=0
+  ok   2 the parser reads "(t+1)*(t-1)" = -0.75 at t=0.5
+  ok   2 the parser reads "  T ^ 2 " = 0.25 at t=0.5
+  ok   2 the parser reads "t/0" = 0 at t=0.5
+  ok   2 the parser reads "e" = 2.718281828459045 at t=0
+  ok   2 the parser reads ".5" = 0.5 at t=0
+  ok   2 the parser refuses ""
+  ok   2 the parser refuses "   "
+  ok   2 the parser refuses "constructor"
+  ok   2 the parser refuses "this"
+  ok   2 the parser refuses "t.constructor"
+  ok   2 the parser refuses "alert(1)"
+  ok   2 the parser refuses "1;2"
+  ok   2 the parser refuses "a=1"
+  ok   2 the parser refuses "\"x\""
+  ok   2 the parser refuses "'x'"
+  ok   2 the parser refuses "[1]"
+  ok   2 the parser refuses "__proto__"
+  ok   2 the parser refuses "Function(\"1\")"
+  ok   2 the parser refuses "eval(t)"
+  ok   2 the parser refuses "x"
+  ok   2 the parser refuses "tt"
+  ok   2 the parser refuses "t t"
+  ok   2 the parser refuses "t+"
+  ok   2 the parser refuses "sqrt(t"
+  ok   2 the parser refuses "min(t)"
+  ok   2 the parser refuses "sqrt(t,2)"
+  ok   2 the parser refuses "()"
+  ok   2 the parser refuses "2**3"
+  ok   2 the parser refuses "t % 2"
+  ok   2 the parser refuses "`t`"
+  ok   2 the parser refuses "$"
+  ok   2 the parser refuses "t\n;1"
+  ok   2 the parser refuses "xxxxxxxxxxxxxxxxxxxxxxxx"
+  ok   2 the parser refuses "(((((((((((((t))))))))))"
+  ok   2 the parser refuses "t+t+t+t+t+t+t+t+t+t+t+t+"
+  ok   2 the parser refuses "toString"
+  ok   2 the parser refuses "valueOf"
+  ok   2 the parser refuses "hasOwnProperty"
+  ok   2 the parser's source holds no eval / Function / with / import / require / setTimeout
+  ok   2 a refused or empty formula draws the linear curve
+  ok   2 the formula t is the linear curve
+  ok   2 a stray formula on a chequer is not part of its recipe
+  ok   3 864 knob combinations: every point finite and near the page, every polygon >= 3 points
+  ok   3 a straight stroke of 3 lines is 3 strips
+  ok   3 a strip's top edge stays above its bottom edge
+  ok   3 a linear narrowing stroke never widens along
+  ok   3 the width at mid-length is the mean of start and end (linear)
+  ok   3 untapered lines stay parallel, the gap a line's width x gap
+  ok   3 the square root curve widens from start to end, start and end exact
+  ok   3 the square curve widens from start to end, start and end exact
+  ok   3 the exponential curve widens from start to end, start and end exact
+  ok   3 the smooth curve widens from start to end, start and end exact
+  ok   3 a stroke ending 3 depths wide covers the layer's end top to bottom
+  ok   4 at 60 deg both edges of the two legs meet on the bisector (the sharp mitre)
+  ok   4 at 60 deg an inner radius of 0 draws no fillet
+  ok   4 at 115 deg both edges of the two legs meet on the bisector (the sharp mitre)
+  ok   4 at 115 deg an inner radius of 0 draws no fillet
+  ok   4 at -90 deg both edges of the two legs meet on the bisector (the sharp mitre)
+  ok   4 at -90 deg an inner radius of 0 draws no fillet
+  ok   4 at 150 deg both edges of the two legs meet on the bisector (the sharp mitre)
+  ok   4 at 150 deg an inner radius of 0 draws no fillet
+  ok   4 at 115 deg an inner radius draws a fillet
+  ok   4 at 115 deg the fillet is tangent to both inner edges at its radius
+  ok   4 at 115 deg its tangent points lie on the two inner edges
+  ok   4 at 115 deg the fillet sits on the inside of the turn
+  ok   4 at -60 deg an inner radius draws a fillet
+  ok   4 at -60 deg the fillet is tangent to both inner edges at its radius
+  ok   4 at -60 deg its tangent points lie on the two inner edges
+  ok   4 at -60 deg the fillet sits on the inside of the turn
+  ok   4 a fillet never reaches the next line inward (r (1/cos - 1) < its gap / cos)
+  ok   4 a 170 deg hairpin is bevelled - no point past 6 half-widths from the corner
+  ok   5 mirror across (1 lines, 120 deg) = -angle and 1 - start height
+  ok   5 mirror across (3 lines, -70 deg) = -angle and 1 - start height
+  ok   5 mirror across (2 lines, 0 deg) = -angle and 1 - start height
+  ok   5 mirror across (3 lines, 165 deg) = -angle and 1 - start height
+  ok   5 mirror along is the layer's Flip transform, and the page signature holds Flip, the knobs past four and the formula
+  ok   5 the draw writes the mirrored stroke upside down on the page
+  ok   6 the base aeroskin (06a71cedc) loads from git - the old-save comparison needs it
+  ok   6 the repo's saved builds with kit layers are found (117 saves, 291 layers)
+  ok   6 every saved build's kit layers hold: 289 layers vs the base (byte-identical), 2 layers on newer patterns vs their pin
+  ok   6 every pin names a saved layer on a newer pattern (2 pins: the stroke (pattern 15), user-approved, the first saved build to use it came with REGROUP R1 492d56376a)
+  ok   6 self-test (a): an older-pattern layer altered fails against the base
+  ok   6 self-test (b): a stroke knob changed on a pinned layer fails against its pin
+  ok   6 self-test (c): a newer-pattern layer with no pin fails
+  ok   6 360 layers of every older pattern (old ranges) draw byte-identical to the base
+  ok   7 the chequer counts 2..64 along and 1..64 across (8 px a square on potato's 512 px page), defaults 8 and 2 unchanged
+  ok   7 the bands count to 64, default 3 unchanged
+  ok   7 a 64 x 64 chequer draws 4096 squares
+  ok   7 a kit layer's hand size reaches 12 m long and 4 m deep
+  ok   7 a pattern switch clears the knobs past four and the formula, as it clears P..S
+  ok   7 the panel has the formula row, checked by the draw's own parser
+livery stroke: 109 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+exit 0
