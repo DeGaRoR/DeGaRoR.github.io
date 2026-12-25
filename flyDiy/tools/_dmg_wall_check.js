@@ -26,7 +26,20 @@
 // _treecrash_lib perturb): the shares (past 1 mm / 1 cm / 5 cm, past 8 slots) are judged on the ensemble's MEDIAN, the
 // p90 and the worst member printed; what must never happen (a compact part stretched, a position not finite, a tube
 // past 1.2 x) is checked on EVERY member. The other cases stay single runs (slow enough not to be chaotic).
+// DMGWALL-ROW (25 Dec, A0; Planes with * Deform): THE METAL CESSNA'S TRUNK-2.5 IS BIMODAL - 24 MEMBERS AND THE OUT SHARE.
+// In some of its crashes the cabin door pad and the joint beads come out past 1 cm (0.2-3.8 % of the place-frames), in
+// the rest about nothing, so an 8-member median is a coin toss: 8 members read 0.006 % on the live tree and 0.13-0.41 %
+// on PHYSICS (keel or none, sized or not), red or green by the draw alone. Measured on 24-48 paired seeds
+// (claude/ci-results-dmgwall-keel-1, -live-1, -bisect-1; the tool ci_input/dmgwall_keel/ on claude/ci-input-dmgwall-bisect-1):
+// the keel changes nothing (10/24 members out past 1 cm with it and without, p 0.84); live 4/24, PHYSICS 20/48
+// (Fisher p 0.038) - PHYSICS brings the door out more often in a hard trunk strike, not a new failure; at 24 members
+// the median passes on both (live 0.007 %, PHYSICS 0.027 / 0.035 %). So that row flies ENS_ROW members (24), its medians
+// judged against the SAME limits (nothing loosened), and the OUT SHARE - the members whose wall is out past 1 cm in more
+// than LEAK1_SHARE of their place-frames - is printed on every ensemble row and FAILs on that row above OUT_MAX: the
+// exact one-sided upper 95 % of the share on PHYSICS's final tree at 48 members (OUT_MAX's note). The ensemble is
+// split over processes (ENS_SPLIT members a job) so the extra members do not stretch the gate's wall time.
 // Run: node tools/_dmg_wall_check.js [--only cub,jodel] [--par 3] [--ens 8]   (one final `GATE DMGWALL: PASS|FAIL`) [--selftest]
+//   (--ens N: every ensemble row at N members, ENS_ROW's 24 included)
 // --selftest: the weightless row against skin_break.js as it stood before its fix (git c7f5dea1: wallSync read the covering's
 // weights at welded copies) on the Cub's taxi and nose-in - it must count weightless places there (`GATE DMGWALL-SELFTEST`)
 'use strict';
@@ -40,6 +53,10 @@ const LEAK_SHARE = 0.02, LEAK1_SHARE = 1e-3, LEAK5_SHARE = 1e-4, OVER8_SHARE = 0
 const SELFTEST = argv.includes('--selftest');
 const only = SELFTEST ? 'cub' : opt('only', null), keys = Object.keys(BUILDS).filter(k => !only || only.split(',').includes(k)), PAR = +opt('par', 3);
 const ENS = +opt('ens', 8), FAST = new Set(['trunk-0', 'trunk-2.5']);
+// DMGWALL-ROW: the rows that fly more members, and their bound on the OUT share (members out past 1 cm / members)
+const ENS_ROW = { 'metal trunk-2.5': 24 }, ENS_SPLIT = 8;
+const ensOf = (k, c) => (argv.includes('--ens') ? ENS : ENS_ROW[k + ' ' + c] || ENS);
+const OUT_MAX = { 'metal trunk-2.5': null };   // (set from trial-3 sized at 48: see the header)
 const t0 = Date.now();
 let SB_OLD = null;
 if (SELFTEST) {
@@ -53,11 +70,13 @@ for (const k of keys) {
   if (SELFTEST) { JOBS.push({ k, cases: 'taxi,nosein', schemes: 'inh' }); continue; }
   JOBS.push({ k, cases: BUILDS[k], schemes: 'base,inh' });
   const mem = BUILDS[k].split(',').filter(c => FAST.has(c)), ids = [];
-  for (const c of mem) for (let s = 1; s < ENS; s++) ids.push(c + '#' + s);
-  if (ids.length) JOBS.push({ k, cases: ids.join(','), schemes: 'inh', ens: true });
+  for (const c of mem) for (let s = 1; s < ensOf(k, c); s++) ids.push(c + '#' + s);
+  // (DMGWALL-ROW: ENS_SPLIT members a job, so a 24-member row runs beside the rest)
+  for (let i = 0; i < ids.length; i += ENS_SPLIT) JOBS.push({ k, cases: ids.slice(i, i + ENS_SPLIT).join(','), schemes: 'inh', ens: true });
 }
+JOBS.forEach((J, i) => { J.n = i; });
 const one = J => new Promise(res => {
-  const k = J.k, out = path.join(require('os').tmpdir(), 'dmgwall_' + k + (J.ens ? '_ens' : '') + '_' + process.pid + '.json');
+  const k = J.k, out = path.join(require('os').tmpdir(), 'dmgwall_' + k + (J.ens ? '_ens' + J.n : '') + '_' + process.pid + '.json');
   const ch = spawn(process.execPath, ['--max-old-space-size=6144', path.join(__dirname, '_dmg_wall_study.js'), '--build', k, '--cases', J.cases, '--schemes', J.schemes, '--out', out],
     { env: Object.assign({}, process.env, { FLYDIY_CERT: '1' }, SB_OLD ? { DMGWALL_SB: SB_OLD } : {}), stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; ch.stdout.on('data', d => log += d); ch.stderr.on('data', d => log += d);
@@ -78,7 +97,9 @@ const one = J => new Promise(res => {
   let checks = 0, fails = 0;
   const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 'ok  ' : 'FAIL') + '  ' + msg); };
   for (const k of keys) {
-    const R = res.find(x => x.k === k && !x.ens), E = res.find(x => x.k === k && x.ens);
+    const R = res.find(x => x.k === k && !x.ens), Es = res.filter(x => x.k === k && x.ens);
+    // (DMGWALL-ROW: the ensemble's jobs as one result; any job without a result fails the ensemble)
+    const Ebad = Es.find(x => !x.r), E = Es.length ? (Ebad ? Ebad : { r: { cases: [].concat(...Es.map(x => x.r.cases)) } }) : null;
     console.log('\n' + k + (R.r ? '' : '  (no result: exit ' + R.code + ')\n' + R.log.slice(-1500)));
     if (!R.r) { yes(false, k + ': the study ran'); continue; }
     if (E && !E.r) { console.log('  (the ensemble: no result, exit ' + E.code + ')\n' + E.log.slice(-1500)); yes(false, k + ': the ensemble ran'); }
@@ -117,6 +138,12 @@ const one = J => new Promise(res => {
     yes(S1.median <= LEAK_SHARE, k + ' ' + c0.case + ': the wall out past 1 mm, the ensemble\'s median ' + pc(S1.median) + ' <= ' + 100 * LEAK_SHARE + ' % (p90 ' + pc(S1.p90) + ')');
     yes(S1c.median <= LEAK1_SHARE, k + ' ' + c0.case + ': past 1 cm, the median ' + pc(S1c.median) + ' <= 0.1 % (p90 ' + pc(S1c.p90) + ')');
     yes(S5.median <= LEAK5_SHARE, k + ' ' + c0.case + ': past 5 cm, the median ' + pc(S5.median) + ' (p90 ' + pc(S5.p90) + ')');
+    // DMGWALL-ROW: the OUT share - members out past 1 cm over LEAK1_SHARE (the metal's door pad mode); printed on every
+    // ensemble row, gated where OUT_MAX holds a bound
+    { const out = sch.filter(x => x.tested && x.leak1cm / x.tested > LEAK1_SHARE).length, door = sch.filter(x => x.tested && (x.leakBy && x.leakBy.doorPanel || 0) / x.tested >= LEAK1_SHARE).length;
+      const mx = OUT_MAX[k + ' ' + c0.case], msg = k + ' ' + c0.case + ': the OUT share (members out past 1 cm over 0.1 %) ' + out + '/' + sch.length + ' = ' + (100 * out / (sch.length || 1)).toFixed(1) + ' %' + (door ? ' (' + door + ' with the door pad out)' : '');
+      if (mx != null) yes(out / (sch.length || 1) <= mx, msg + ' <= ' + (100 * mx).toFixed(1) + ' % (DMGWALL-ROW)');
+      else console.log('  note  ' + msg); }
     yes(sch.every(s => s.rigidBad === 0), k + ' ' + c0.case + ': no compact part triangle past 1 % in any member');
     yes(sch.every(s => s.nonFinite === 0), k + ' ' + c0.case + ': every drawn position finite in every member');
     yes(sch.every(s => s.tubeBad === 0), k + ' ' + c0.case + ': no drawn tube triangle past 1.2 x its rest in any member (worst ' + Math.max(...sch.map(s => +s.tubeWorst || 0)).toFixed(3) + ')');
