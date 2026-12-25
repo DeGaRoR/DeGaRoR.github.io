@@ -51,16 +51,16 @@ PHONEFX PASS
 DMGPAGEW PASS
 DMGOCCUPANT PASS
 CABINFAR PASS
-CARDNAME (not run yet)
-FLYPOSE (not run yet)
-MATONCE (not run yet)
-WXMENU (not run yet)
+CARDNAME PASS
+FLYPOSE PASS
+MATONCE PASS
+WXMENU PASS
 SHEETWORKER SKIPPED SKIPPED-BROWSER (_sheetworker_check.js requires master_bench.js, which launches Chrome; this worker is node only)
 GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js, the real garage in Chrome; this worker is node only)
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 46 / FAIL 6 / NO VERDICT 0 / SKIPPED 4 / not run yet 4 of 60
+totals: PASS 50 / FAIL 6 / NO VERDICT 0 / SKIPPED 4 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- MEDIA: FAIL
