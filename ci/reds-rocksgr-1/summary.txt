@@ -31,5 +31,8 @@ note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the j
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
   TERRAINMATCH's parks row in full:
+      ok   tools/ground_drawn.js: its liftCut is the record's park flag, as the game's
+      ok   tools/ground_surface.js: its liftCut is the record's park flag, as the game's
+      ok   the pavements cut are exactly the ones the record's drawn plane parks lay (27_premises parkDraws -> park; the game's liftCut reads it)  (33 plane_park zones, 0 drawn, 0 pavements marked park (WS-541: the stand parks undrawn - nothing to cut))
 
 REDS ROCKSGR DONE
