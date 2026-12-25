@@ -182,13 +182,16 @@ if (argv[0] === '--build') {
   { const a = typeof C.genCertLim === 'function' ? C.genCertLim(def) : null, c = typeof C.genCatNz === 'function' ? C.genCatNz(def.spec) : null;
     out.limN = a > 0 ? a : c > 0 ? c : null; out.limSrc = a > 0 ? 'genCertLim' : c > 0 ? 'genCatNz (the category)' : 'none'; }
   // 8d. the fittings' factor over their certified load, on the stamped sim (sim.cert() is the certificate certStamp used)
-  if (out.sized) { sim.reset(0); const Cc = sim.cert(), m = C.GEN_CERT.m, F = [];
-    if (Cc && Cc.Ft) B.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) F.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]), tags: def.nodes[b.a].tag + '-' + def.nodes[b.b].tag }); });
-    F.sort((x, y) => x.f - y.f);
+  if (out.sized) { sim.reset(0); const Cc = sim.cert(), m = C.GEN_CERT.m;
+    const fits = () => { const F = []; if (Cc && Cc.Ft) sim.beams.forEach((b, i) => { if (b.seam === 'fitting' && Cc.Ft[i] > 0) F.push({ i, f: b.fu / (1.5 * m * Cc.Ft[i]), tags: def.nodes[b.a].tag + '-' + def.nodes[b.b].tag }); }); return F.sort((x, y) => x.f - y.f); };
+    const F = fits();
     const read = A => ({ n: A.length, min: A.length ? A[0].f : null, low: A.filter(x => x.f < 1.15 * (1 - 1e-9)).length, weak: A.slice(0, 3).map(x => 'm' + x.i + ' ' + x.tags + ' x' + x.f.toFixed(3)) });
     out.fit = Object.assign({ cert: !!(Cc && Cc.Ft) }, read(F));
-    // its NEG: the weakest fitting at its certified load, factor 1.0 - the same reading must count it
-    out.fitNeg = F.length ? read([Object.assign({}, F[0], { f: 1.0 })].concat(F.slice(1)).sort((x, y) => x.f - y.f)).low : null; }
+    // its NEG, on the SOURCE (REDS: the array copy was arithmetic): on the reset sim the strongest loaded fitting's own
+    // strength set to exactly its certified load, 1.5 F_l m (factor 1.0), re-read through the same path, then put back
+    out.fitNeg = null;
+    if (F.length) { const j = F[F.length - 1].i, bj = sim.beams[j], keep = bj.fu; bj.fu = 1.5 * m * Cc.Ft[j];
+      try { const G = fits(); out.fitNeg = { m: j, low: read(G).low, base: read(F).low, at: G.find(x => x.i === j).f }; } finally { bj.fu = keep; sim.reset(0); } } }
   if (out.sized && out.limN && out.bench && out.bench.nAtB > 0) { out.negW = Math.min(0.9, 0.7 * 1.5 * out.limN / out.bench.nAtB); out.benchNeg = destroy(k, out.negW); }
   if (!/floats/i.test(k)) {
     out.trunk = [0, 2.5].map(off => { const r = L.atTrunk(k, { D: 40, agl: 4, V: 30, thr: 0, secs: 5, off }), s = L.lastRun.sim, X = s.damage(), fb = X.firstBreak, b = fb ? s.beams[fb.beam] : null;
@@ -284,7 +287,8 @@ const f2 = x => (x == null ? '-' : (+x).toFixed(2)), rg = a => (a ? f2(a[0]) + '
       yes(bo.nAtB != null, '(sized) something breaks on the bench to 60 g' + (bo.nAtB != null ? ' (first at ' + f2(bo.nAtB) + ' g)' : ': NOTHING broke - the sized arm and its NEG would read nothing'));
       const fi = r.fit || {};
       yes(fi.cert && fi.n > 0 && fi.low === 0, '8d. the fittings carry 1.15 over their certified load (FAR 23.625): ' + (fi.cert ? fi.n + ' loaded fittings, the weakest x' + (fi.min != null ? fi.min.toFixed(3) : '-') + ' (' + (fi.weak || []).join(', ') + ')' + (fi.low ? ', ' + fi.low + ' UNDER 1.15' : '') : 'NO CERTIFICATE STAMPED on a sized card'));
-      yes(r.fitNeg > 0, '8d NEG the weakest fitting put at its certified load (factor 1.0): the row counts ' + r.fitNeg + ' under 1.15 - it sees it');
+      const fn = r.fitNeg;
+      yes(!!fn && fn.low > fn.base && fn.at < 1.15, '8d NEG the strongest loaded fitting' + (fn ? ' (m' + fn.m + ')' : '') + ' set on the sim to its certified load: the row reads it x' + (fn ? fn.at.toFixed(3) : '-') + ' and counts ' + (fn ? fn.low + ' under 1.15 against ' + fn.base : 'nothing') + ' - it sees it');
     }
     const benchOk = r.sized ? bo.finite && bo.nAtB != null && r.limN > 0 && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
     if (!benchOk && k === 'jodel') console.log('  OPEN  the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + '; no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]');
