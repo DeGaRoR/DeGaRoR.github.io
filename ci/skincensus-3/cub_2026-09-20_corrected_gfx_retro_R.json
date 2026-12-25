@@ -1,0 +1,82 @@
+{
+ "build": "cub_2026-09-20_corrected.json",
+ "gfx": "gfx_retro_R.json",
+ "cam": "default",
+ "t": {
+  "garage": 185326,
+  "rollout": 48693,
+  "stir": 8260,
+  "total": 245637
+ },
+ "errors": [],
+ "live": true,
+ "patched": 1,
+ "lib": "ok",
+ "flap0": 0,
+ "frames": 451,
+ "census": {
+  "meshes": 289,
+  "visible": 158,
+  "famSkin": 115,
+  "reasons": {
+   "see-through": 6,
+   "highlight": 4,
+   "moves (geometry)": 61,
+   "moves (matrix)": 44,
+   "skinned/instanced": 3,
+   "alone in its key": 40
+  },
+  "reasonsSkin": {
+   "moves (geometry)": 47,
+   "moves (matrix)": 44,
+   "alone in its key": 24
+  },
+  "moved": {
+   "geometry": 61,
+   "matrix": 44
+  },
+  "keys": 40,
+  "mergeKeys": 0,
+  "members": 0,
+  "saved": 0,
+  "savedSkin": 0,
+  "F": 0,
+  "W": 0,
+  "top": [],
+  "famOfMerged": {},
+  "famVisible": {
+   "aircraft / glass": 8,
+   "aircraft / skin": 115,
+   "aircraft / model": 5,
+   "aircraft / lights": 21,
+   "aircraft / fuel tanks and batteries": 4,
+   "aircraft / propeller": 1,
+   "aircraft / characters": 1,
+   "aircraft / shadow fold": 2,
+   "aircraft / instrument panel": 1
+  },
+  "layers": {
+   "53": 154
+  },
+  "rootLayers": 37,
+  "hiNames": [
+   "Mesh",
+   "Mesh",
+   "Mesh",
+   "Mesh"
+  ],
+  "stillSkip": [
+   {
+    "from": 3,
+    "to": 1,
+    "skip": {
+     "clear": 9,
+     "lamp": 10,
+     "moves": 16
+    }
+   }
+  ],
+  "craftChildren": 173
+ },
+ "mem": 7355
+}

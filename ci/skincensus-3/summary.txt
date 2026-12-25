@@ -7,3 +7,5 @@
 23:50:04 start cessna172r_2026-11-08_gfx_A_medium
 23:56:21 cessna172r_2026-11-08_gfx_A_medium rc=0 SKINCENSUS cessna172r_2026-11-08.json gfx_A_medium.json default: visible 163 (aircraft/skin 121) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":5,"to":2,"skip":{"clear":7,"lamp":10,"moves":17}}]
 23:56:21 start cub_2026-09-20_corrected_gfx_retro_R
+00:00:27 cub_2026-09-20_corrected_gfx_retro_R rc=0 SKINCENSUS cub_2026-09-20_corrected.json gfx_retro_R.json default: visible 158 (aircraft/skin 115) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":3,"to":1,"skip":{"clear":9,"lamp":10,"moves":16}}]
+00:00:27 start cub_2026-09-20_corrected_gfx_A_medium
