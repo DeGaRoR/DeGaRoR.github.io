@@ -1,0 +1,7 @@
+a 3 m/s taxi into a trunk | pts 0 out 0 |  | pieces 1 restArea 0
+a nose-over at 4 m/s | pts 3764 out 0 |  | pieces 1 restArea 37.23
+30 m/s into a trunk, the centreline | pts 2849 out 0 |  | pieces 14 restArea 27.55
+30 m/s into a trunk, 2.5 m out | pts 2142 out 1 | -116.83,-0.58 (over 60 cm from it; piece 3 of 4, 1 pts, hull area 0.00 m2) | pieces 4 restArea 20.69
+a drop onto the wheels at 10 ft/s (FAR 23.473 cap) | pts 0 out 0 |  | pieces 1 restArea 0
+a severe drop onto the wheels at 6 m/s | pts 1111 out 0 |  | pieces 4 restArea 10.43
+a 12 m/s taxi into a 35 cm stump, on the runway (paved) | pts 3531 out 0 |  | pieces 3 restArea 34.57
