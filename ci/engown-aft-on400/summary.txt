@@ -1,0 +1,15 @@
+DONE engown-aft-on400: 2 PASS / 0 FAIL / 0 NO VERDICT on c3a50c7d3 (HEAD checked before and after the build; caches off)
+
+GATE lines:
+  GATE HEATNET: PASS
+  GATE ENGUNITS: PASS
+
+FAIL rows: none (no FAIL line in gates.log)
+
+check 5, word for word:
+  PASS 5 WS-518: #124 Dart 40 loads with scoop 2 on and off, both sides
+  PASS 5 WS-518 (1): #124 Dart 40 with its scoop-2 rows off is byte-identical to the base (c47b43359)
+  PASS 5 WS-518 (2): scoop 2 on moves only cage.cw_scoop2On, cooling.scoop, cooling.scoopAlt, cooling.scoopN
+  PASS 5 WS-518 (3): scoop 2 on gives the card's own scoop 0.26399, scoopAlt 0.26131, 3 mouths
+  PASS 5 WS-518 NEG: scoopN +/-1 fails (3), cooling.face moved by 1e-5 fails (2)
+  PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 51 of 53 (40 official planes + 13 engine layouts; #124 Dart 40 by its WS-518 rule), 625 s

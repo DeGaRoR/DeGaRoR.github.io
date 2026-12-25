@@ -1,0 +1,6 @@
+start 2026-12-25T07:27:02Z nproc 4 kills 0 HEAD c3a50c7d3972865c81181506cd2fdb963cc38a11
+build rc=0 2026-12-25T07:27:05Z
+HEAD after build c3a50c7d3972865c81181506cd2fdb963cc38a11
+gates rc=0 end 2026-12-25T07:40:48Z kills 0
+job: engown-aft-on400 (* Livery); ref c3a50c7d3972865c81181506cd2fdb963cc38a11 (claude/engown-aft-on400-wip, TEST MERGE ab7583d64 onto brutus-3 400129cde); WORKER-7 alone, no helper
+cmd from flyDiy/: FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1; node tools/build.js (not committed); node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGUNITS,HEATNET
