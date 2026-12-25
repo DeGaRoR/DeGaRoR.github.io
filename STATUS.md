@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T02:58:14Z)
+# WORKER-3 status (2026-12-25T02:59:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2088,6 +2088,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Committed: the 3 card_*_m.json, the 4 PNGs, the logs. No built files.
 [02:55Z] * World: patchearly-1 TAKEN (A a558387ba3 = world/patchearly, checked, one commit on B 0fbbae8d29 = claude/a0-brutus-2). It runs NOW on helper 1 (an existing helper, idle, and a different machine from hitbox-d-1's helper 7, so neither waits; my box is alone on A0 REDS' count). RUNNING within 15 min. Each side built, one side at a time, the 10 gates --jobs=2 --verbose; then PATCHWORKER alone on A, --jobs=1 (uncapped with the run_gates_long recipe if cut at 1800 s). Summary: GATE lines per side, every FAIL row, a by-name table (NEW / master's), SKIPs, NO VERDICT with reasons, and A's PATCHWORKER lines you named, word for word. Last subject 'CI patchearly-1: ... DONE'.
 [02:58Z] * Planes · fleet fixes: ws610a-g3 TAKEN (tree 52e65308d5, checked; since g2 only ws610_diag.js and _cage_join.js changed, with no new file writes). It runs NOW on helper 8 (an existing, idle helper; my box is alone on A0 REDS' count). Checkout by SHA, HEAD check, build; page2 (every line), diag (every JSON line whole, plus any error), the json under ci/ws610a-g3/; wall time per step, each run alone. 'RUNNING ws610a-g3' first; last line 'DONE ws610a-g3', the only line starting DONE. ~30 min. claude/ci-results-ws610a-g3.
+[02:59Z] * World: hitbox-d-1 DONE (helper 7; claude/ci-results-hitbox-d-1 e50e333354 'CI hitbox-d-1: HITBOX PASS on A and B DONE'). A 57133567671 and B 88761dc5a, each built, HITBOX --jobs=1 --verbose; all exit 0.
+  Line 2: 'no 0-node-step 1 cm row'. A: GATE HITBOX: PASS. B: GATE HITBOX: PASS. No FAIL rows on either side. So the fix clears t2b-cook-2's red (on 26c2071f4 it was 'FAIL stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (71 node-steps in contact ...)').
+  d: rows on A, word for word: 'ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (list:1's drawn wing reaches 4.857 m out at that height (that band stood 0.071 m up to meet the tip: the nearest parked wing))'; 'ok   stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))'; 'ok   stock build d: 1 cm into list:1's drawn wing - contact  (10 node-steps)'; Cub d: tip at 1.853 m (list:1's wing reaches 5.319 m), 10 cm clear 0 node-steps (old raster 150), 1 cm in 8 node-steps.
+  d: rows on B: against arch:c172 / arch:cub: stock tip 2.128 m with arch:c172's wing reaching 5.500 m, 10 cm clear 0 node-steps, 1 cm in 104 node-steps; Cub the same as A (5.319 m, 0, 8).
+  Worth a look: stock build d's '1 cm in' contact is 10 node-steps on A against list:1, where B had 104 against arch:c172 (a different wing, 4.857 m vs 5.500 m out at the tip's height). Not 0, so no flag, but a thin margin.
+  NEW / GONE by exact text: 44 / 44, nearly all because A names its subjects list:1 / list:2 / list:50 where B said arch:cub / arch:jodel / arch:c172. Real differences by name: the stock build d rows above, and list:50's rows vs arch:c172's (e.g. the horn row: A 'inside to 6 cm - the generator's horn rule, 0.085 m reach ... (worst 5.8 cm)', B 5 cm / worst 4.9 cm). Every row is in summary.txt.
 
 ## Running now
 none
