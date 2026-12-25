@@ -9948,11 +9948,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // one slice's worth (or everything, `all`): the town's build, then the ground under it; true when nothing is left
   function geoStep(ms, all) {
     if (!premisesR) return true;
+    if (premisesR.geoWait) premisesR.geoWait(!all);   // WS-632 (3): sliced, the town's geometry may wait on the house worker; all at once, never
     const t0 = performance.now();
     while (all || performance.now() - t0 < ms) {
       if (geoRefresh) { if (geoRefresh.next().done) { geoRefresh = null; if (premisesR.geoPending && premisesR.geoPending()) continue; return true; } continue; }
       if (!geoGen) { if (!(premisesR.geoPending && premisesR.geoPending())) return true; geoGen = premisesR.geoLaterSteps(); }
       const r = geoGen.next();
+      if (!r.done && premisesR.geoWaiting && premisesR.geoWaiting()) return false;   // (WS-632 (3): the worker has it - the slice ends, the answer comes between frames)
       if (r.done) { geoGen = null; if (r.value) geoRefresh = refreshGroundSteps(r.value); else if (!(premisesR.geoPending && premisesR.geoPending())) return true; }
     }
     return false;
