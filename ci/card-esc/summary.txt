@@ -1,3 +1,17 @@
+CARD-ESC DONE: PASS 5 / FAIL 0 / NO VERDICT 0 of 5 on b7f8c3f8c (CARDESC, BENCH, WINGSMITH, COMMITHYGIENE, UISMOKE, each from its own GATE line). The command as sent; full logs in run.log / G1.log.
+
+== CARDESC's block, word for word (its selftest lines included):
+  === CARDESC ===
+  GATE CARDESC - a card’s text is text
+    ok     every page file (177): a card’s text joined to markup goes through an esc (19 of the game’s own words listed)
+    ok     markup in the logbook, the plaque, the bench (10 paths of a stored result) and the banner comes out as letters
+    selftest red (ok) the logbook’s esc taken out
+    selftest red (ok) the plaque’s esc taken out
+    selftest red (ok) the bench’s copy taken out (10 of 10 paths)
+    selftest red (ok) the bench’s header line unescaped
+    selftest red (ok) a name joined bare in a new line of the Fleet
+  GATE CARDESC: PASS
+
 DONE card-esc on b7f8c3f8c: PASS 5 / FAIL 0 / NO VERDICT 0 of 5
 CARDESC PASS
 BENCH PASS
