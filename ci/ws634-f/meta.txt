@@ -1,0 +1,10 @@
+job ws634-f
+ref 1f6c0affe6d8bb907eac6e82841f7dc89c678701 -> 1f6c0affe6d8bb907eac6e82841f7dc89c678701
+start 2026-12-25T10:26:32Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ws634-f
+cmd:
+echo "LINE 1/1 start $(date -u +%T): ws634-f (Planes seaplanes) as sent: build, bake, 6 take-offs into flyDiy/tools/ws634/out_F.log and out_F/"; cd flyDiy && node tools/build.js > /tmp/b.log 2>&1 && node tools/ws634/bake.js --tree . --out /tmp/specs.json > /tmp/bk.log 2>&1 && mkdir -p tools/ws634/out_F && for pt in cubF:-0.09 c172F:-0.11 works:-0.14 cubL:-0.12:--land c172L:-0.08:--land c172r:-0.06:--land; do IFS=: read p d l <<< "$pt"; node tools/ws634/takeoff.js --tree . --specs /tmp/specs.json --plane $p $l --mode at0 --budget 0.5,1 --exp daSign=-1,drSign=1,drFix=$d --tmax 45 --bins --out $(pwd)/tools/ws634/out_F/to_$p.json 2>&1 | grep -E "^ROW|^BIN|Error"; done > tools/ws634/out_F.log; echo DONE-F >> tools/ws634/out_F.log; tail -8 tools/ws634/out_F.log; cp /tmp/b.log /tmp/bk.log ../ci/ws634-f/ 2>/dev/null; true
+HEADCHECK git rev-parse HEAD = 1f6c0affe6d8bb907eac6e82841f7dc89c678701 = the job's ref 1f6c0affe6d8bb907eac6e82841f7dc89c678701
+end 2026-12-25T10:31:41Z

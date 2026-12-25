@@ -1,0 +1,11 @@
+ws634-f: last line of out_F.log: DONE-F
+files: flyDiy/tools/ws634/out_F.log, flyDiy/tools/ws634/out_F/ (6 json), ci/ws634-f/ (run.log, b.log, bk.log)
+
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":20,"n":46,"dr":-0.06,"da":0,"sw":5.512,"Rw":0.456,"Q":291.261,"r":6.696,"swSc":0.411,"swMr":405.783,"dHdg":-8.022,"bank":-2.243}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":30,"n":44,"dr":-0.06,"da":0,"sw":5.744,"Rw":0.526,"Q":325.5,"r":3.182,"swSc":0.419,"swMr":423.545,"dHdg":-12.523,"bank":-3.366}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":40,"n":33,"dr":-0.06,"da":0,"sw":6.916,"Rw":0.698,"Q":420,"r":-2.206,"swSc":0.417,"swMr":513.758,"dHdg":-7.639,"bank":-2.142}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":50,"n":41,"dr":-0.06,"da":0,"sw":5.455,"Rw":0.595,"Q":349.317,"r":-24.495,"swSc":0.453,"swMr":399.415,"dHdg":-6.783,"bank":-0.39}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":60,"n":42,"dr":-0.06,"da":0,"sw":5.275,"Rw":0.613,"Q":352,"r":-17.648,"swSc":0.478,"swMr":374.048,"dHdg":6.64,"bank":5.076}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":80,"n":37,"dr":-0.06,"da":0,"sw":5.48,"Rw":0.768,"Q":424.541,"r":4.67,"swSc":0.5,"swMr":401.514,"dHdg":5.665,"bank":0.438}
+BIN c172r at0 daSign=-1,drSign=1,drFix=-0.06 {"kmh":100,"n":41,"dr":-0.06,"da":0,"sw":4.73,"Rw":0.817,"Q":439.463,"r":4.602,"swSc":0.5,"swMr":406.366,"dHdg":17.746,"bank":0.363}
+DONE-F
