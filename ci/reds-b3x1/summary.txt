@@ -1,1 +1,1 @@
-RUNNING reds-b3x1: queued at 14:00 UTC; starts when deform-v6c (A0's critical path, running since 13:51) ends, about 14:20; ~40 min, well before 17:00 UTC
+RUNNING reds-b3x1: started 14:09 UTC
