@@ -1,5 +1,5 @@
 reds-ph2-a (WORKER-8): ref ff5a4dd65917dabe7637416c909072abcb68999a (claude/physics-trial-2, sources only: built by line 1, never committed), list fullph2/reds-ph2-a.txt @ 9d213fefc (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 5 of 5; updated 2026-12-25T10:28Z)
+STATUS: DONE
 SKIPPED-BROWSER: none (TOUR is node only).
 
 line 1: exit 0 | node tools/build.js   # physics-trial-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -19,3 +19,7 @@ Per gate (its own GATE line; FAIL rows word for word under it):
       FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
 
 counts so far: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 1 = PASS 0 / FAIL 1 (TOUR) / NO VERDICT 0 / SKIPPED-BROWSER 0
+note: Per REDS (fixed list at 52a4b63fb, only line 3 changed): line 3's first try is a RUNNER FAULT of the list (it called tools/run_gates_long.js, which its line 2 never made), not a gate verdict. Line 4 (TOUR, tools/run_gates.js carrying the 3 h timer, alone) is the run that counts. At 09:03Z, while line 4 ran with its runner already loaded: tools/run_gates_long.js made by the README's recipe and tools/run_gates.js put back to its committed bytes (git checkout), on REDS's word.
+TOUR's first retry (started 08:45Z with tools/run_gates.js carrying line 2's 3 h timer) was cut by a CONTAINER RESTART at about 09:28Z, with no GATE line: no verdict, not a gate result (log: line4_cut_by_container_restart.log). After the restart, per the README: built again (line 4), tools/run_gates_long.js present (README recipe) and tools/run_gates.js at its committed bytes, then TOUR alone on tools/run_gates_long.js (line 5) - that run's GATE line is TOUR's verdict.
+REDS PH2 a DONE - by gate: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 0 / FAIL 1 / NO VERDICT 0
