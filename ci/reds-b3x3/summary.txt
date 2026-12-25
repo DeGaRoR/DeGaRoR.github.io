@@ -2,5 +2,6 @@ reds-b3x3 (WORKER-8, from * A0 REDS): ref 0c84ead24 (claude/a0-brutus-3, excepti
 
 step 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE -> exit 0
   GATE COMMITHYGIENE: PASS
-step 2: not run yet
+
+step 2: node tools/build.js   # testing only, NEVER commit -> exit 0
 step 3: not run yet
