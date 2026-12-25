@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// _engmix_check.js - GATE ENGMIX (ENGINE-MIX E4-1, * Engines · heat, 25 Dec 2026; flydiy-notes plans/ENGINE-MIX-STUDY.md):
+// AN ENGINE OF ITS OWN TYPE. The user (25 Dec, via A0): "We don't need a different engine for each side, but we need
+// different engines for front and back. The full flexible model also works." So the case that counts is the PUSH-PULL with
+// its own rear engine; a wing pair stays one type. The spec's entry says `typeOwn: true` beside its own registry `type`
+// (60_gen_spec genEngOwnKeep), the resolved spec carries S.engPlants[k] (null where it is entry 0's), the frame hangs that
+// engine's installed mass at that engine's CG (61_gen_frame engMassOf / engCgOf) and bills its price, and its propeller is
+// synthesised on ITS power (S.engProps[k]). All of it behind GEN_RULES.engMix, OFF until the flight model flies each
+// engine's own law (E4-2).
+//
+//   OFF        GEN_RULES.engMix false (the shipped value): the push-pull with `typeOwn` on its rear entry and an O-540 there
+//              resolves, builds, weighs and costs exactly as the same card without either - the flag dropped by the clamp
+//   ON         the test case (A0, 25 Dec): the push-pull fixture with a BIGGER REAR ENGINE (O-540 behind the IO-360):
+//              the rear entry keeps its type, S.engPlants [null, O-540]; the aeroplane's mass moves by exactly the dry +
+//              installation difference plus the rear propeller's mass difference; the frame keeps its node count; every node
+//              whose mass moved is the rear engine's (aft of the cabin, within 1.2 m of its flange); the cost moves by the
+//              engines' price difference plus the rear propeller's; the CG moves aft; the rear propeller is synthesised on
+//              the O-540's power (its static thrust over the front one's)
+//   NO-OPS     on, and still entry 0's engine: `typeOwn` naming entry 0's own type; `typeOwn` on entry 0; a pack (EMRAX) on a
+//              petrol aeroplane (a mixed set is a hybrid, its own item); an unknown key - each reads as the plain card
+//   PAIR       on: the trimotor's port nacelle given its own type takes its starboard partner with it (a pair is one type),
+//              and the nose stays its own
+//   NEG        the OFF row's comparison catches a clamp that keeps the flag: the same comparison with the switch forced on
+//              reports a difference (so OFF is not passing for want of looking)
+//   REPORT     the push-pull, plain and with the O-540: empty mass, CG x, each engine's flange (x, y = the thrust line),
+//              each propeller's D and static thrust
+//
+//   node tools/_engmix_check.js      (two fixtures through the load door, cached after the first run)
+'use strict';
+const C = require('./flight_core.js');
+const LB = require('./_load_build.js');
+let fails = 0;
+const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok     ' : '  FAIL   ') + m); };
+const r3 = v => (v == null || !isFinite(v)) ? String(v) : String(Math.round(v * 1000) / 1000);
+const R = C.GEN_RULES, was = R.engMix;
+const PP = 'tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json';
+const TRI = 'tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json';
+const BIG = 'o540_hartzell', PACK = 'emrax268_carbon';
+const clone = o => JSON.parse(JSON.stringify(o));
+const pp = LB.loadBuild(PP).spec, tri = LB.loadBuild(TRI).spec;
+
+// one card through the core: the resolved spec, the built aeroplane, its mass, CG, cost and node masses
+function run(spec, on) {
+  R.engMix = !!on;
+  try {
+    const S = C.resolveSpec(clone(spec)), def = C.buildGen(clone(spec));
+    const m = def.nodes.reduce((a, n) => a + (n.m || 0), 0);
+    const cgx = def.nodes.reduce((a, n) => a + (n.m || 0) * n.p[0], 0) / m;
+    const L = (def.parts && def.parts.ledger) || {};
+    const cost = Object.keys(L).reduce((a, k) => a + (L[k].cost || 0), 0);
+    return { S, def, m, cgx, cost, js: JSON.stringify(S), nm: def.nodes.map(n => n.m || 0) };
+  } finally { R.engMix = was; }
+}
+const withOwn = (spec, k, type) => { const s = clone(spec); s.engines[k].type = type; s.engines[k].typeOwn = true; return s; };
+const same = (a, b) => a.js === b.js && a.m === b.m && a.cost === b.cost && a.nm.length === b.nm.length && a.nm.every((v, i) => v === b.nm[i]);
+
+ok(pp.engines && pp.engines.length === 2 && pp.engines[0].mount === 'nose' && pp.engines[1].mount === 'pusher' && pp.engines[0].type === pp.engines[1].type,
+   'the fixture: a push-pull, nose + pusher, one type (' + (pp.engines || []).map(e => e.mount + ' ' + e.type).join(', ') + ')');
+ok(R.engMix === false, 'GEN_RULES.engMix ships OFF (' + R.engMix + ')');
+
+console.log('OFF (the shipped switch: the flag is dropped, the card is the plain card)');
+const plain = run(pp, false), offOwn = run(withOwn(pp, 1, BIG), false);
+ok(same(plain, offOwn) && !plain.S.engPlants && plain.S.engines[1].typeOwn === undefined && offOwn.S.engines[1].type === pp.engines[0].type,
+   'the push-pull with typeOwn + ' + BIG + ' on its rear entry: resolved spec, ' + plain.nm.length + ' node masses, ' + r3(plain.m) + ' kg and the cost identical to the plain card; no S.engPlants');
+
+console.log('ON (the test case: a bigger rear engine)');
+const on = run(withOwn(pp, 1, BIG), true), plainOn = run(pp, true);
+ok(same(plain, plainOn), 'the plain card with the switch on is the plain card, to the bit (no flag, no change)');
+{
+  const S = on.S, E0 = C.POWERPLANTS[pp.engines[0].type].engine, E1 = C.POWERPLANTS[BIG].engine, K = R.engInstallK || {};
+  ok(S.engines[1].type === BIG && S.engines[1].typeOwn === true && S.engines[0].type === pp.engines[0].type,
+     'the rear entry keeps ' + BIG + ' (typeOwn), the nose its ' + S.engines[0].type);
+  ok(Array.isArray(S.engPlants) && S.engPlants[0] === null && S.engPlants[1] && S.engPlants[1].type === BIG,
+     'S.engPlants = [null, ' + BIG + ']');
+  const dEng = (E1.mass - E0.mass) * (1 + (K.four || 0));
+  const dProp = (S.engProps && S.engProps[1] ? S.engProps[1].mass : S.prop.mass) - S.prop.mass;
+  ok(on.nm.length === plain.nm.length, 'the frame keeps its ' + plain.nm.length + ' nodes');
+  // (the engine's own mass lands round its flange; anything the structure re-sizes for a heavier aeroplane elsewhere is
+  // the structure's own answer, reported and not asserted)
+  const xr = S.engines[1].x, moved = [];
+  on.nm.forEach((v, i) => { if (Math.abs(v - plain.nm[i]) > 1e-9) moved.push(i); });
+  const near = moved.filter(i => Math.abs(on.def.nodes[i].p[0] - xr) <= 1.2), far = moved.filter(i => !near.includes(i));
+  const dNear = near.reduce((a, i) => a + on.nm[i] - plain.nm[i], 0), dFar = far.reduce((a, i) => a + on.nm[i] - plain.nm[i], 0);
+  ok(near.length > 0 && Math.abs(dNear - dEng - dProp) < 1e-6,
+     'round the rear flange (x ' + r3(xr) + ', 1.2 m) the mass moves by the dry + installation difference ' + r3(dEng) + ' kg and the rear propeller\'s ' +
+     r3(dProp) + ' kg (' + near.length + ' nodes, ' + r3(dNear) + ' kg)');
+  console.log('  note   the rest of the frame: ' + far.length + ' nodes, ' + r3(dFar) + ' kg (' + far.slice(0, 6).map(i => on.def.nodes[i].tag).join(',') +
+              '); total ' + r3(plain.m) + ' -> ' + r3(on.m) + ' kg');
+  const dPrice = (C.POWERPLANTS[BIG].price || 0) - (C.POWERPLANTS[pp.engines[0].type].price || 0);
+  const dPropC = S.engProps && S.engProps[1] ? (S.engProps[1].price || 0) - (S.prop.price || 0) : 0;
+  ok(Math.abs(on.cost - plain.cost - dPrice - dPropC) < Math.max(1, 0.02 * Math.abs(dPrice + dPropC) + 1) && on.cost > plain.cost,
+     'the cost moves by the engines\' price difference ' + r3(dPrice) + ' and the propeller\'s ' + r3(dPropC) + ': ' + r3(plain.cost) + ' -> ' + r3(on.cost));
+  ok(on.cgx > plain.cgx, 'the CG moves aft: x ' + r3(plain.cgx) + ' -> ' + r3(on.cgx) + ' m');
+  const q1 = S.engProps && S.engProps[1];
+  ok(q1 && Math.abs(q1.powerW - E1.powerW * C.genAgingOf(S).powerK) < 1e-6 && q1.Tstatic > S.prop.Tstatic,
+     'the rear propeller is synthesised on the ' + BIG + '\'s ' + r3(E1.powerW / 1000) + ' kW: static ' + r3(q1 && q1.Tstatic) + ' N against the front\'s ' + r3(S.prop.Tstatic) + ' N');
+}
+
+console.log('NO-OPS (on, and still entry 0\'s engine)');
+{
+  const cases = [
+    ['typeOwn naming entry 0\'s own type', withOwn(pp, 1, pp.engines[0].type)],
+    ['typeOwn on entry 0', (() => { const s = clone(pp); s.engines[0].typeOwn = true; return s; })()],
+    ['a pack (' + PACK + ') behind a petrol nose', withOwn(pp, 1, PACK)],
+    ['an unknown key', withOwn(pp, 1, 'no_such_engine')],
+  ];
+  for (const [what, s] of cases) {
+    const r = run(s, true);
+    ok(same(plain, r) && !r.S.engPlants, what + ': the plain card, to the bit');
+  }
+}
+
+console.log('PAIR (a wing pair is one type)');
+{
+  ok(tri.engines && tri.engines.length === 3 && tri.engines[1].mount === 'wing' && tri.engines[2].mount === 'wing',
+     'the fixture: the trimotor, nose + a wing pair');
+  const s = withOwn(tri, 1, BIG), r = run(s, true).S;
+  ok(r.engines[1].type === BIG && r.engines[2].type === BIG && r.engines[2].typeOwn === true && r.engines[0].type === tri.engines[0].type,
+     'the port nacelle given ' + BIG + ' takes its partner with it: ' + r.engines.map(e => e.type + (e.typeOwn ? '*' : '')).join(', '));
+  const s2 = withOwn(tri, 2, BIG), r2 = run(s2, true).S;
+  ok(r2.engines[1].type === r2.engines[2].type, 'the starboard nacelle alone given its own type follows its port side: ' + r2.engines.map(e => e.type + (e.typeOwn ? '*' : '')).join(', '));
+}
+
+console.log('NEG (the OFF comparison is looking)');
+{
+  const forced = run(withOwn(pp, 1, BIG), true);
+  ok(!same(plain, forced), 'the same comparison with a clamp that keeps the flag (the switch forced on) reports a difference: ' + r3(plain.m) + ' against ' + r3(forced.m) + ' kg');
+}
+
+console.log('REPORT (the push-pull, plain and with the O-540 behind)');
+for (const [lab, r] of [['plain', plain], ['O-540 aft', on]]) {
+  const S = r.S;
+  console.log('  ' + lab.padEnd(10) + ' mass ' + r3(r.m) + ' kg  CG x ' + r3(r.cgx) + ' m  cost ' + r3(r.cost));
+  S.engines.forEach((e, k) => {
+    const q = S.engProps && S.engProps[k] ? S.engProps[k] : S.prop;
+    console.log('             engine ' + (k + 1) + ' ' + (e.mount || 'nose').padEnd(6) + ' ' + e.type.padEnd(16) + ' flange x ' + r3(e.x) + ' thrust line y ' + r3(e.y) +
+                '  prop D ' + r3(q.D) + ' m, static ' + r3(q.Tstatic) + ' N');
+  });
+}
+
+console.log(fails ? 'ENGMIX: FAIL (' + fails + ')' : 'ENGMIX: PASS');
+process.exit(fails ? 1 : 0);

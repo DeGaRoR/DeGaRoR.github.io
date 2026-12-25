@@ -1061,6 +1061,7 @@ const GATES = [
   // the fingerprint, the turned scoop. ~75 s (six cards through the load door)
   { id: 'COOL', file: '_cool_check.js', tier: 'core', wall: 420 },
   { id: 'HEATNET', file: '_heatnet_check.js', tier: 'core', wall: 90 },   // H1 (* Engines · heat, 22 Dec): the engine bay's air network, GEN_RULES.heatNet
+  { id: 'ENGMIX', file: '_engmix_check.js', tier: 'core', wall: 90 },    // ENGINE-MIX E4-1 (* Engines · heat, 25 Dec): an engine of its own type (front and back), GEN_RULES.engMix OFF
   // G810 (ARCH-2026-09-27 §2.4): the solver on its own thread - src/viewer/sim_host.js in a worker_threads Worker
   // (the core only, the trimmed boot) driven through sim_view.js flies the page's inline loop to the bit on Jolene
   // (stock + the metal Cessna, a scripted input list stamped by step), its real-time log replays inline to the bit,

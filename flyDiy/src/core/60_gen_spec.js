@@ -4648,6 +4648,10 @@ const GEN_RULES = {
   // (C.advice: margin, what limits, the hint; genCoolRows' cool.climb row carries it as row.advice) - it never moves a
   // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
   heatAdvice:  true,
+  // ENGINE-MIX E4-1 (* Engines · heat, 25 Dec 2026; plans/ENGINE-MIX-STUDY.md): an engine of its OWN TYPE (an entry's
+  // `typeOwn`, genEngOwnKeep). OFF: the flag is dropped and every entry flies entry 0's engine, as it always did; on only
+  // once the flight model flies each engine's own law (E4-2: 30_solver's ENX beside PRX)
+  engMix:      false,
 };
 
 // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
@@ -6342,6 +6346,30 @@ const GEN_ENG_LAYOUTS = {
 // wing engine its `side` (-1 port, +1 starboard; the pair's two entries next to each other, port first). No entry
 // without `unit` reads as before: the exact lists above, the pair, the single mount
 const GEN_ENG_FREE_MAX = 20;
+// ENGINE-MIX E4-1 (* Engines · heat, 25 Dec 2026; plans/ENGINE-MIX-STUDY.md): AN ENGINE OF ITS OWN TYPE. An entry after the
+// first that says `typeOwn: true` keeps its own registry `type` - only behind GEN_RULES.engMix, only a registry row (no
+// custom row of its own yet: it is dropped), only on entry 0's MEDIUM (petrol, Jet-A or the pack - a mixed set is a hybrid,
+// its own item), only when it is not entry 0's engine already. Anything else loses the flag and is entry 0's engine, as
+// every entry always was (no saved card carries the flag: 191 specs scanned, 25 Dec). A wing pair is one type (the clamp)
+const genEngMedium = (type, custom) => {
+  const en = custom && custom.family ? custom : (typeof POWERPLANTS !== 'undefined' && POWERPLANTS[type] ? POWERPLANTS[type].engine : null);
+  return !en ? null : en.aspiration === 'electric' ? 'pack' : en.family === 'turbine' ? 'jet' : 'piston';
+};
+function genEngOwnKeep(e, e0) {
+  if (!e || typeof e !== 'object') return false;
+  const m0 = e0 ? genEngMedium(e0.type, e0.custom) : null;
+  const keep = e.typeOwn === true && e !== e0 && !!(typeof GEN_RULES !== 'undefined' && GEN_RULES.engMix) && m0 !== null
+    && typeof e.type === 'string' && typeof POWERPLANTS !== 'undefined' && !!POWERPLANTS[e.type]
+    && (e.type !== e0.type || !!e0.custom) && genEngMedium(e.type, null) === m0;
+  if (keep) delete e.custom; else delete e.typeOwn;
+  return keep;
+}
+// a wing pair's starboard entry wears its port's engine (own or not) - run only when an own entry survived the clamp
+function genEngPairType(a, b) {
+  b.type = a.type;
+  if (a.typeOwn) b.typeOwn = true; else delete b.typeOwn;
+  if (a.custom) b.custom = genClone(a.custom); else delete b.custom;
+}
 const genEngIsFree = E => Array.isArray(E) && E.length > 0 && E.every(e => e && Number.isInteger(e.unit));
 function genEngLayoutOf(E) {
   if (!Array.isArray(E)) return null;
@@ -7269,14 +7297,20 @@ function clampSpec(spec) {
     if (n0 > 0) { E.unshift(E.splice(n0, 1)[0]); E[0].no = n0; }      // (the number the garage calls it by: 50_model_codec.js engNumbers)
     while (E.length > GEN_ENG_FREE_MAX) E.pop();
     if (E[E.length - 1].mount === 'wing' && E[E.length - 1].side === -1) E.pop();      // (never half a pair)
+    delete E[0].typeOwn;
     for (let i = 1; i < E.length; i++) {
+      if (genEngOwnKeep(E[i], E[0])) continue;      // (E4-1: an engine of its own type, GEN_RULES.engMix)
       E[i].type = E[0].type;
       if (E[0].custom) E[i].custom = genClone(E[0].custom); else delete E[i].custom;
     }
+    if (E.some(e => e.typeOwn)) for (let i = 1; i < E.length; i++)
+      if (E[i].mount === 'wing' && E[i].side === 1 && E[i - 1].mount === 'wing' && E[i - 1].side === -1) genEngPairType(E[i - 1], E[i]);
     S.engines = E;
   } else if (LAY) {
     const E = S.engines, e0 = E[0];
+    delete e0.typeOwn;
     for (let i = 1; i < E.length; i++) {
+      if (genEngOwnKeep(E[i], e0)) continue;        // (E4-1: an engine of its own type, GEN_RULES.engMix)
       E[i].type = e0.type;
       if (e0.custom) E[i].custom = genClone(e0.custom); else delete E[i].custom;
     }
@@ -7285,6 +7319,7 @@ function clampSpec(spec) {
       const a = W[k], b = W[k + 1];
       b.x = a.x; b.y = a.y; b.z = a.z; b.pylon = a.pylon; b.tilt = a.tilt;
       if (a.aim) b.aim = a.aim; else delete b.aim;
+      if (a.typeOwn || b.typeOwn) genEngPairType(a, b);
     }
     // the outer pair stands outboard of the inner one (a measured inner
     // nacelle past a measured outer one is the pair order swapped)
@@ -7299,6 +7334,7 @@ function clampSpec(spec) {
       if (E[0].mountX != null && E[1].pylonAt) E[1].mountX = E[0].mountX; }
   } else if (Array.isArray(S.engines) && S.engines.length) {
     const pair = S.engines[0].mount === 'wing';
+    delete S.engines[0].typeOwn;
     S.engines = S.engines.slice(0, pair ? 2 : 1);
     if (pair && S.engines.length === 1) S.engines.push(genClone(S.engines[0]));
     for (let i = 1; i < S.engines.length; i++) {
@@ -7306,7 +7342,7 @@ function clampSpec(spec) {
       // ...and its own HAND (G194): `sense` is the one field the pair may
       // disagree on — counter-rotation is the whole point of it. `aim` is
       // a pair property and follows the first entry like the rest.
-      e.mount = e0.mount; e.type = e0.type;
+      e.mount = e0.mount; e.type = e0.type; delete e.typeOwn;
       e.x = e0.x; e.y = e0.y; e.z = e0.z; e.pylon = e0.pylon;
       if (e0.aim) e.aim = e0.aim; else delete e.aim;
       if (e0.custom) e.custom = genClone(e0.custom); else delete e.custom;
@@ -8009,6 +8045,19 @@ function resolveSpec(spec) {
               : en.family === 'turbine' ? 'turbine' : en.family === 'two' ? 'two' : 'four';
     S.engInstallM = en ? (K[fam] == null ? 0 : K[fam]) * (en.mass || 0) : 0;
   }
+  // ENGINE-MIX E4-1: EACH ENGINE OF ITS OWN TYPE gets its plant - the registry row, its price and its installation by the
+  // rule just above (S.engPlants[k]; null where it is entry 0's). None: S.engPlants is absent and nothing reads it
+  delete S.engPlants;
+  if (!genUnpowered(S) && (S.engines || []).some(e => e && e.typeOwn)) {
+    const K = (typeof GEN_RULES !== 'undefined' && GEN_RULES.engInstallK) || {};
+    S.engPlants = S.engines.map(e => {
+      const R = e && e.typeOwn ? POWERPLANTS[e.type] : null;
+      if (!R) return null;
+      const en = R.engine, fam = en.aspiration === 'electric' ? 'electric' : en.family === 'turbine' ? 'turbine' : en.family === 'two' ? 'two' : 'four';
+      return { type: e.type, price: R.price, engine: en, installM: (K[fam] == null ? 0 : K[fam]) * (en.mass || 0),
+               cgAft: typeof genEngineCgAft === 'function' ? genEngineCgAft(e.type, en) : null };
+    });
+  }
   // 4a. THE PROPELLER, synthesised from the disc it actually is. The registry's
   // prop is the DEFAULT diameter and nothing more; every number below is derived,
   // so a bigger disc really does pull harder and blow harder over the tail.
@@ -8038,13 +8087,15 @@ function resolveSpec(spec) {
   // disc, blades and material laid over, on the same engine and pitch (S.engProps[k]; null where it shares). No engine
   // with its own: S.engProps is absent and nothing below reads it
   delete S.engProps;
-  if (!genUnpowered(S) && (S.engines || []).some(e => e && e.prop)) {
-    S.engProps = S.engines.map(e => {
-      if (!e || !e.prop) return null;
+  // (E4-1: an engine of its own type turns its propeller - the aeroplane's, or its own - on ITS power)
+  const ownW = k => S.engPlants && S.engPlants[k] ? S.engPlants[k].engine.powerW * genAgingOf(S).powerK : null;
+  if (!genUnpowered(S) && (S.engines || []).some((e, k) => e && (e.prop || ownW(k) !== null))) {
+    S.engProps = S.engines.map((e, k) => {
+      if (!e || !(e.prop || ownW(k) !== null)) return null;
       const pr = Object.assign(genClone({ D: S.prop.D, blades: S.prop.blades, material: S.prop.material, pitch: S.prop.pitch,
                                           governed: S.prop.governed,
-                                          chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop);
-      pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = S.prop.powerW;
+                                          chord: S.prop.chord, root: S.prop.root, spinner: S.prop.spinner }), e.prop || {});
+      pr.autoPitch = (pr.pitch === 'auto'); pr.powerW = ownW(k) !== null ? ownW(k) : S.prop.powerW;
       genPropSynth(pr, pr.autoPitch ? 'standard' : pr.pitch);
       return pr;
     });
