@@ -11,3 +11,4 @@ base build exit 0 13:13:26Z
 base core exit 1 start 2026-12-25T13:13:26Z end 2026-12-25T13:15:08Z
 base ids exit 0 start 2026-12-25T13:15:08Z end 2026-12-25T13:27:32Z
 card rerun HISTPENDING alone --jobs=1 uncapped (no GATE line) exit 1 start 2026-12-25T13:27:34Z end 2026-12-25T13:27:34Z
+end 2026-12-25T13:27:36Z; kernel kills 0
