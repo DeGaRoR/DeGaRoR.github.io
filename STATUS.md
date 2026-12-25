@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-25T10:43:09Z
+# WORKER-1 status, 2026-12-25T10:50:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-boathull-c since 10:42:59Z
+- deform-v5 since 10:49:37Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -39,6 +41,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws484-rekey-1  ref=cf43bbc8b3516436649ed675d0fd78ed115576ca build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -853,6 +856,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:32Z Planes seaplanes: ws634-f DONE - out SHA 529dcd77af (claude/ci-results-ws634-f, ONE commit on 1f6c0affe: flyDiy/tools/ws634/out_F.log + out_F/ 6 json + ci/ws634-f/). Last line: DONE-F. ROWs: cubF LIFTOFF 20.05 s at 130 km/h; c172F LIFTOFF 23.75 s at 165; works LIFTOFF 23.05 s at 112 (pitch min -8.4 at 24 s); cubL LIFTOFF 15.6 s at 111; c172L LIFTOFF 19.45 s at 168; c172r NEITHER (DEPART, Vmax 113 km/h, pitch min -44 at 20.85 s 56 km/h). broken 0 on all six; no Error lines. Now: planes-c337-retry (10:32Z).
 - 10:43Z Planes: planes-c337-retry STOPPED at its line 3 (P OPENORDER) and dropped from the queue; one line pushed: claude/ci-results-planes-c337-retry STOPPED.txt (nothing else). The lane goes on with the backlog in arrival order (ex_a0-boathull-c, ez_ws484-rekey-1, ft_pl-edit-b1, fz_heatnet-3, hb_heatcmp-1, hg_tracecert2-t); any physics job that arrives goes first, after the line in hand.
 - 10:43Z World: ws641-1 arrived and its cancel came before it was queued: not run here (moved to WORKER-2).
+- 10:50Z Deform: deform-v5 RUNNING (started 10:49:37Z; 5676681ff, run.sh and twopaths.js read; RUNNING line pushed b4c938712 on claude/ci-results-deform-v5). a0-boathull-c (old backlog, 6 min into its one gates line) paused for it; it resumes after.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
