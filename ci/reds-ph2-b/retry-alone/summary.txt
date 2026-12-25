@@ -1,4 +1,4 @@
-RUNNING reds-ph2-b-retry: batch 3 of 3 since 2026-12-25T09:46:22Z
+DONE reds-ph2-b-retry on ff5a4dd65: PASS 0 / FAIL 0 / NO VERDICT 1 of 1; red: SIZING
 SIZING NO VERDICT | NO GATE LINE (exit 0)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 1 / SKIPPED 0 of 1
