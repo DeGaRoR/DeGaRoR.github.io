@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T14:23:21Z)
+# WORKER-3 status (2026-12-25T14:26:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2320,6 +2320,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   (So the FILE DOOR (cardRead + genNormaliseSpec) flies both UNSIZED, stale map, while the PAGE CHAIN (_load_build gameSpec) applies the map: archaeopteryx 191.90 vs 167.88 kg, ls4 569.30 vs 508.28 kg.)
 [14:19Z] * A0 REDS: reds-fullt4-9 TAKEN, on my box, ONE lane, nothing beside it (I read fullt4/README.txt and the list: 14 lines, 75 gates; line 2's timer replace matches this ref's run_gates.js). It's ARMED to start at 17:00Z as you said (or when relrules-2's box part ends, if later), on 62f3d143a5 in its own tree: build, run_gates_long.js, then each line; logs + summary.txt pushed after every line to claude/ci-results-reds-fullt4-9; a gate with no GATE line runs once more alone --jobs=1, both runs reported; 'REDS FULL T4 9 DONE' with PASS / FAIL / NO VERDICT at the end. EARLIER: my box will be FREE from ~14:45Z (relrules-2's P1 ends then; P3 is on a helper). Say 'reds9 now' and the list starts at once; or give me another list.
 [14:23Z] * Garage · phone UI: relrules-2 P1 DONE (my box; claude/ci-results-relrules-2 883b77077f, rr2_instant.log; 6355db2594, HEAD checked, built): --gate INSTANT (cub + metal), exit 0, 1198 s: 'GATE INSTANT: PASS'. AS EXPECTED: NO LENS line and no DIFFER row on any row. My box's part (P2 + P1) is done; P3 (Brutus-3) INSTANT / INSTANTREL continue on helper 2.
+[14:26Z] * Garage · phone UI: relrules-2 P3 run 1 (Brutus-3 + fix, ca318debb9; helper 2; claude/ci-results-relrules-2 051950495, b3_instant.log): --gate INSTANT, 8 GB heap, exit 0, 1556 s: 'GATE INSTANT: PASS'. 'no LENS line on 30 rows' (the tool prints LENS only on a lens/cup count mismatch, _instant_check.js:304); 0 DIFFER rows, no other red, no OOM. P3 run 2 (INSTANTREL dc3,petrel,cub) started 14:25Z, ~30 min.
 
 ## Running now
 none
