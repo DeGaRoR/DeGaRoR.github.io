@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T20:25:33Z (UTC)
+- updated: 2026-12-25T20:57:14Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE (the worker restarted at ~20:23Z; every process was gone, the scratchpad and worktrees survived; the lane was relaunched at 20:24Z), BUSY: deform-sp (from its top) -> wallride-s1 -> fullt4-9 from line 05. Nothing beside the lane. Replayed job messages from before the restart are history, not new jobs. Helpers: roster-cards free; baron-1 stood down; heads-1 finishing gliders (49 of 51 at 20:22Z); garageids-2 idle; nine63-d never woke.
@@ -10,7 +10,7 @@
   - heads-1: B1-B24 -> claude/ci-results-gliders-gates2. At 18:28Z it reports 44 of 51 batches done (379 PASS / 40 FAIL / 0 NO VERDICT; PAVEXACT and COMPSTEPS OOM, to re-run alone; DONE in ~4-6 h). It has not acted on three stop notes, so B25-B51 are duplicates of parts -b/-c. In the merge, its CREWLOAD and ROCKMAP FAILs (timing gates) and any WATERDAMP wall-clock rows are marked 'not a cloud verdict'.
   - garageids-2: B25-B38 -> claude/ci-results-gliders-gates2-b: DONE 20:51Z, 123 PASS / 7 FAIL / 0 CUT / 0 NO VERDICT (FAILs: DESIGNCHECK, PROPCLEAR, JOINPARITY x3, ENGINEDIALS, ARCHETYPES shards 2-3 'Caravan-alike: the circuit completes - null', PILOTMATRIX 6 regressed 'cub:HOME:x2: verdict true -> warn', APSMOOTH 'cub level HOME,w3 ... before the capture 2.8 s (worst 8.01 m)'; all 18 DERIVED + 4 OPENORDER shards PASS). Earlier, at 18:07Z, B25-B32: 66 PASS, 4 FAIL (DESIGNCHECK '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)'; PROPCLEAR 'archaeopteryx disc 0.097 m over the ground ... needs >= 0.1'; JOINPARITY 3 rows, metal Cessna node/page mass; ENGINEDIALS 'MISSING: ruppert_e105'), 0 CUT, 0 NO VERDICT. B33 running.
   - B39-B51 -> claude/ci-results-gliders-gates2-c: run by garageids-2 (nine63-d never started them), DONE 00:13Z. 116 PASS / 5 FAIL / 0 CUT / 0 NO VERDICT. PARKED was OOM-killed beside HITBOX in B39; its one re-run alone gave PASS. FAILs: WATERDAMP 'the median frame sinking 5.65 ms within 2 x the floating ditch's 2.30 ms' (a WALL-CLOCK row, run at jobs=2: NOT a cloud verdict, see the heat5-1 note); MISSIONFEAS (2) '3d the last flight taxis in after its roll-out (TAXI-HOME)'; NODUMMY 'tools/engconfig_fixtures.js:32 DUMMY'; WINGFLEX (1) 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]'; ENGCONFIG 'pushpull ... the game's load is the saved aeroplane false'. garageids-2 is idle now (A0 Integration asked finished helpers to stop).
-  - WORKER-9 merges the three into claude/ci-results-gliders-gates2's summary.txt, first line DONE when complete. No 6th helper can be made (the user's limit of 5); if nine63-d doesn't wake, WORKER-9 runs B39-B51 here after reds-fulltip-5.
+  - MERGED by WORKER-9 at 20:58Z: claude/ci-results-gliders-gates2 bb614ce7b, summary.txt first line DONE: 504 gates, PASS 433 / FAIL 40 / NO VERDICT 0 / SKIPPED-BROWSER 20 / SKIPPED-TIMING 8 (7 of them ran in the parts: shown, not cloud verdicts) / NOT RUN 3 (UILAYER, LIVERYFRAME, GARAGEBUGS: node gates heads-1 left as browser). heads-1 summary kept as summary_heads1.txt. heads-1 is free.
  (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
 - Helper nine63-d (session_01RorUqJHPRFN5wdsLRG8ZYJ): IDLE, nothing running. Its last turn (~12:38Z) DECLINED ws554e-g1, which was sent to it directly, not via WORKER-9: browser and memory-heavy gates, sender not verified. No fleet E-gate run is in flight. DROPPED here; WORKER-10 takes E at 14:30, and WORKER-9 won't run it.
@@ -59,7 +59,7 @@
 
 ## Queue (in order)
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
-- AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge and the gliders merge.
+- AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
 - reds-fullb3-7m2 (from * A0 REDS) STOPPED by REDS at 19:52:57Z: ROUNDTRIP was read on the box -> claude/ci-results-reds-fullb3-7m2. Ref 4ca2120cb. PASS 4 (BENCHTORN, COCKPITCTL, PANELRULES, ENGN) / FAIL 0. ROUNDTRIP was stopped here after 36 min with no GATE line; its partial log is kept.
 - reds-angledpins-1 (from * A0 REDS) MOVED to W6 by A0 REDS at ~19:12Z; not run here; a MOVED line is on claude/ci-results-reds-angledpins-1.
