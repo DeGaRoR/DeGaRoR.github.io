@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T14:25:59Z
+2026-12-25T14:48:18Z
 RUNNING: ws629-2 (World) since 13:29Z
 QUEUE PLACES: 1 WORKER-4: ws629-2 RUNNING since 13:29Z (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry) / 2 WORKER-4 then: engmix-1 (* Engines heat: 61811953f2, run.sh = P vs M 8c0eaed12d A/B + ENGMIX + 19 gates both sides; chained after ws629-2) / 3 WORKER-4 then: cardtrip-t1b (* Game, WS-464, A0: de44a39f23, the card trip trace 30-90 min, PART every 15 min; chained after engmix-1) / 4 WORKER-4 then: wallride-s1 (* Planes fleet fixes, A0: d9c28f5b24, DMGWALL ride vs noride 24x2 members, 3 node at a time, 1-2 h; chained after cardtrip-t1b) / 5 helper 9: deform-sz2core F: after 2 reboots, in batches of 25; b00, b01 pushed (9ea0e3f27), b02 running / 6 helper 19: deform-sz2core M: 497/530 at 12:49Z, 1 OOM total, partial 32cd9851b / 7 helper 27: overrun-2 (* World rocks & ground: b fdc349a0d3 vs m 8c0eaed12d + census; moved from WORKER-4 at 14:27Z; starting) / 8 helper 26: idle and disconnected (on hold for the user since 11:03Z); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-fullph-3b DONE (WORKER-4, 6bd1bb3ab + meta 6a67c6af2): physics-trial-1 f1b796d93, 13 lines (container restart ~03:07Z during line 5; resumed from line 5), PASS 45 / FAIL 9 / NO VERDICT 1; FAIL DMGFABRIC (8), POD, REALBAND, CARDS, LAZY (1), ROCKMAP (mean 1.61 > 1.5 ms), TREECRASH (2 of 3 shards, + jodel/trunk0), PROFILE (1, cessnaMetal reversals), STRUTOPT (3); NV DESIGNSIM ('TypeError ... terrainH' in groundH) on both runs; DERIVED 4 of 46 PASS; 0 kills. 06:23Z ws632-1 started
 - 06:43Z retire-pair-1 received (* Garage, A0's go, own container): QUEUED meta pushed (23ca45e72), chained after ws632-1
 - 07:03Z deform-reds2 received (* Deform, own container): run.sh + kg.js read (build + read-only probes at 7 points); QUEUED note pushed, chained after retire-pair-1
 - cldskip-2 PARTIAL (helper 26, 1124e9cfc, checked): probes retro SAME, overcast SAME, gamer ERROR (Chrome OOM 6.1 GB); no wrapper needed; caveat: 'A held still: false' on both SAME probes, the verdict rests on B alone, whose means fall by run order
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 13:58Z relrules-2 (Garage phone UI, A0, due 16:30Z) given to NEW helper 27 (WORKER-4 busy with ws629-2); P3 added
 - 13:58Z relrules-2 CANCELLED (Garage/A0: moved to WORKER-3); helper 27 told to stop and push nothing more
 - 14:27Z overrun-2 moved to helper 27 (free); engmix-1 now next after ws629-2
+- 14:48Z World/A0 rule noted: REDS lists have the right of way over ws629-2 (stop at a boundary, restart after ~22:00)
