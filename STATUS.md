@@ -1,19 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T18:04:41Z (UTC)
+- updated: 2026-12-25T18:14:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-8b L06 HERE
-- last progress: 18:04Z floatkit-tpl-1 slotted between 8b L06/L07
-- queue: floatkit-tpl-1 (* Planes · seaplanes; claude/ready/floatkit-tpl-1 13e52215c; a READY = landing job): runs between 8b's L06 and L07 (8b held for it), the README way
-reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
+- last progress: 18:14Z floatkit + walls dropped; w16dump-1 queued
+- queue: reds-fullb3-8b (* A0 REDS, A0's order: Brutus-3 before everything; 4ca2120cb; 8 lines): RUNNING HERE since 17:04Z; TREESHEETS + PILOTPAGE = SKIPPED-BROWSER (node-only box)
 reds-c172leg-to6 (* A0 REDS, A0 order: FIN-KEEL; jobs 2d996593e, nk = 906746f11d (27d380e001 withdrawn, never used)): right after fullb3-8b, chained
 deform-sp (* Deform; f62377ad9, swapped from 966e94775 before start; probe.txt pushed as soon as the probe ends): after to6, chained (A0 REDS on A0's order: 8b, then to6, before Deform's slot)
 livery-ws615-1 (* Livery; 95f9be5e8): after deform-sp, chained
-planes-walls-1 (* Planes · seaplanes; a47267122; light): after livery-ws615-1, chained
-ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after planes-walls-1, chained (not an a0-/reds- job, so not between 8b's lines)
-(deform-t4c: the DROP came after it had finished - DONE 16:10Z and pushed, claude/ci-results-deform-t4c. Cancelled/dropped before start: reds-full4b-4, deform-dmgd both refs, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
+ovm-sweep-1 (* World · rocks & ground; fdc349a0d): after livery-ws615-1, chained (not an a0-/reds- job, so not between 8b's lines)
+w16dump-1 (* World · rocks & ground; 9d00e2401): after ovm-sweep-1, chained
+(floatkit-tpl-1 + planes-walls-1: DROPPED by * Planes · seaplanes before they started (W3 ran floatkit green). deform-t4c: the DROP came after it had finished - DONE 16:10Z and pushed, claude/ci-results-deform-t4c. Cancelled/dropped before start: reds-full4b-4, deform-dmgd both refs, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
