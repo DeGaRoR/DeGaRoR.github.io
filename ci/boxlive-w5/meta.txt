@@ -1,3 +1,10 @@
 sha: 18f322da6d7cd3dc52304baf2fd013b600cfa6a8
 start 2026-12-25T13:45:23Z; WORKER-3 box; base 51b0cbf4a9574768a69fbe7121626a27aa786ef8
 out: claude/ci-results-boxlive-w5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+13:45:26 new tree HEAD 18f322da6d7cd3dc52304baf2fd013b600cfa6a8
+13:45:29 new build exit 0
+13:45:35 step1 w5_new exit 0 6 s
+13:45:35 base tree HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+13:45:35 water_phantom.js copied from 18f322da6d (sha256 c350433bad8b4cfb)
+13:45:38 base build exit 0
+13:45:45 step2 w5_old exit 0 7 s
