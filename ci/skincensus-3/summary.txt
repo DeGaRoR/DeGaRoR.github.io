@@ -1,3 +1,6 @@
+skincensus-3 at c99d66b1d9e31e54275e22f65bfdfed79ca455d3 (claude/job-skincensus-3), NO build, alone on the box; cmd: cd flyDiy && bash tools/perf/skincensus/run.sh ../ci/skincensus-3   exit 0, end 2026-12-25T00:05:58Z
+6 of 6 pages rc=0; one SKINCENSUS line per page below (run.sh's own summary, word for word); each page's .json and .log beside this file
+
 23:34:09 start twin_v2_bench_gfx_retro_R
 23:38:44 twin_v2_bench_gfx_retro_R rc=0 SKINCENSUS twin_v2_bench.json gfx_retro_R.json default: visible 147 (aircraft/skin 91) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":4,"to":2,"skip":{"clear":9,"lamp":13,"crew":4,"moves":22}}]
 23:38:44 start twin_v2_bench_gfx_A_medium
@@ -9,3 +12,5 @@
 23:56:21 start cub_2026-09-20_corrected_gfx_retro_R
 00:00:27 cub_2026-09-20_corrected_gfx_retro_R rc=0 SKINCENSUS cub_2026-09-20_corrected.json gfx_retro_R.json default: visible 158 (aircraft/skin 115) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":3,"to":1,"skip":{"clear":9,"lamp":10,"moves":16}}]
 00:00:27 start cub_2026-09-20_corrected_gfx_A_medium
+00:05:39 cub_2026-09-20_corrected_gfx_A_medium rc=0 SKINCENSUS cub_2026-09-20_corrected.json gfx_A_medium.json default: visible 158 (aircraft/skin 115) | merge keys 0 members 0 | draws saved 0 (skin 0) | F 0 W 0 | patched 1 | stillSkip [{"from":3,"to":1,"skip":{"clear":9,"lamp":10,"moves":16}}]
+00:05:39 done
