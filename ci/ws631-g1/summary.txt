@@ -3,10 +3,11 @@ RESUMED on "GO ws631-g1" at 12:31Z, in chunks (rule per card, each card its own 
 CHUNK 1/8 Twin_Otter_v2 done (12:31Z)
 CHUNK 2/8 baron_2026-12-20 done (12:32Z)
 CHUNK 3/8 build_v10_engcfg_four_2026-10-22 done (12:33Z)
+CHUNK 4/8 build_v10_engcfg_trimotor_2026-10-22 done (12:33Z)
 ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1); HEAD checked at the resume and at each chunk (steps.log); build exit 0 (uncommitted)
 files: census_base.log = the base run of 09:45 (killed at 09:56 by the HOLD; 7 JSON lines, be103 missing); chunk_base_be103.log = be103's base re-run; census_rule.log = the rule chunks concatenated in order (one VARIANT line per chunk process); chunk_rule_<card>.log = each rule chunk whole
 VARIANT lines: base: VARIANT base mountHeavyKg 500 mountRefKg 59   rule: VARIANT rule mountHeavyKg 59 mountRefKg 59
-JSON lines: base 7 of 8, rule 3 of 8
+JSON lines: base 7 of 8, rule 4 of 8
 err / ERR (word for word): none
 
 == per card, base vs rule (from the JSON lines; '<> DIFFERS' marks a field that moved)
@@ -130,47 +131,48 @@ err / ERR (word for word): none
   bench.firstYield           WF-WR                              WF-WR                             
   bench.firstBreak           WF-WF how kink                     WF-WF how kink                    
 
-== build_v10_engcfg_trimotor_2026-10-22.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+== build_v10_engcfg_trimotor_2026-10-22.json   base: JSON ok   rule: JSON ok
   field                      base                               rule                              
-  mass                       814.3128                           -                                 
-  cgX                        0.83                               -                                 
-  Vs                         23.256                             -                                 
-  engLayout                  tri                                -                                 
-  engMounts                  nose,wing,wing                     -                                 
-  certKey                    5956fb54                           -                                 
-  cert.v                     7                                  -                                 
+  mass                       814.3128                           814.3128                          
+  cgX                        0.83                               0.83                              
+  Vs                         23.256                             23.256                            
+  engLayout                  tri                                tri                               
+  engMounts                  nose,wing,wing                     nose,wing,wing                    
+  certKey                    5956fb54                           5956fb54                          
+  cert.v                     7                                  7                                 
   cert.key                   5956fb54                           -                                 
-  cert.nb                    408                                -                                 
+  cert.nb                    408                                408                               
   cert.nN                    97                                 -                                 
-  cert.limit                 3.8                                -                                 
-  cert.ult                   5.7                                -                                 
-  cert.neg                   -1.52                              -                                 
-  cert.m                     1.05                               -                                 
-  cert.sink                  3.048                              -                                 
+  cert.limit                 3.8                                3.8                               
+  cert.ult                   5.7                                5.7                               
+  cert.neg                   -1.52                              -1.52                             
+  cert.m                     1.05                               1.05                              
+  cert.sink                  3.048                              3.048                             
   cert.dropNz                2.1043                             -                                 
   cert.flownNz               3.8089                             -                                 
   cert.flownReached          True                               -                                 
-  engNodes                   [{"tag": "ENGL", "m": 12.7543}, {"tag": "ENGR", "m": 12.7543}, {"tag": "ENGL", "m": 21.2622}, {"tag": "ENGR", "m": 21.2622}] -                                 
-  posts: base 6, rule 0
-  post 1                     MNTTL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
-  post 2                     MNTBL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
-  post 3                     MNTTR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
-  post 4                     MNTBR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 -                                 
-  post 5                     ENGL-MNTL L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 -                                 
-  post 6                     ENGR-MNTR L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 -                                 
+  cert.how                   -                                  disk                              
+  engNodes                   [{"tag": "ENGL", "m": 12.7543}, {"tag": "ENGR", "m": 12.7543}, {"tag": "ENGL", "m": 21.2622}, {"tag": "ENGR", "m": 21.2622}] [{"tag": "ENGL", "m": 12.7543}, {"tag": "ENGR", "m": 12.7543}, {"tag": "ENGL", "m": 21.2622}, {"tag": "ENGR", "m": 21.2622}]
+  posts: base 6, rule 6
+  post 1                     MNTTL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 MNTTL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333
+  post 2                     MNTBL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333 MNTBL-ENGL L 0.5771 A 0.0001 fc 44620 fy 28259.3333
+  post 3                     MNTTR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 MNTTR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333
+  post 4                     MNTBR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333 MNTBR-ENGR L 0.5771 A 0.0001 fc 44620 fy 28259.3333
+  post 5                     ENGL-MNTL L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 ENGL-MNTL L 0.8909 A 0.0001 fc 19880.8813 fy 18780.3063   <> DIFFERS
+  post 6                     ENGR-MNTR L 0.8909 A 0.0001 fc 16611.8235 fy 18780.3063 ENGR-MNTR L 0.8909 A 0.0001 fc 19880.8813 fy 18780.3063   <> DIFFERS
   park.firstYield            -                                  -                                 
-  park.yields                0                                  -                                 
-  park.members               0                                  -                                 
-  park.setMax                0                                  -                                 
-  park.breaks                0                                  -                                 
-  park.yielded               (none)                             -                                 
-  bench.verdict              BROKE AT 5.97 g                    -                                 
-  bench.yieldAt              5.9692                             -                                 
-  bench.breakAt              5.9692                             -                                 
-  bench.brokeAt              5.9692                             -                                 
-  bench.brokeKey             wing0R:strut                       -                                 
-  bench.firstYield           WF-WF                              -                                 
-  bench.firstBreak           S1BR-WF how tension                -                                 
+  park.yields                0                                  0                                 
+  park.members               0                                  0                                 
+  park.setMax                0                                  0                                 
+  park.breaks                0                                  0                                 
+  park.yielded               (none)                             (none)                            
+  bench.verdict              BROKE AT 5.97 g                    BROKE AT 5.97 g                   
+  bench.yieldAt              5.9692                             5.9692                            
+  bench.breakAt              5.9692                             5.9692                            
+  bench.brokeAt              5.9692                             5.9692                            
+  bench.brokeKey             wing0R:strut                       wing0R:strut                      
+  bench.firstYield           WF-WF                              WF-WF                             
+  bench.firstBreak           S1BR-WF how tension                S1BR-WF how tension               
 
 == dc3_2026-10.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
   field                      base                               rule                              
@@ -324,3 +326,6 @@ chunk 2 baron_2026-12-20 rule exit 0 wall 18 s end 12:32:34
 chunk 3 build_v10_engcfg_four_2026-10-22 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 3 build_v10_engcfg_four_2026-10-22 rule start 12:32:45
 chunk 3 build_v10_engcfg_four_2026-10-22 rule exit 0 wall 24 s end 12:33:09
+chunk 4 build_v10_engcfg_trimotor_2026-10-22 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 4 build_v10_engcfg_trimotor_2026-10-22 rule start 12:33:20
+chunk 4 build_v10_engcfg_trimotor_2026-10-22 rule exit 0 wall 11 s end 12:33:31
