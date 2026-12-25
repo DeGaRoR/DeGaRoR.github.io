@@ -1,11 +1,14 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 3 of 7 lines done; updated 18:47:04Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 7 lines done; updated 19:35:12Z
+PAUSED 19:35:12Z for reds-arm2 (A0 REDS, decides tonight's publish). TOUR so far = shards 0,1 of 4 only; shards 2 3 run after reds-arm2, then lines 04-06.
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
 line 01 (node tools/build.js   # physics-trial-4b): exit 0
 line 02 (node -e "const f=require('fs');const a=f): exit 0
-TOUR pending (line 03)
+TOUR FAIL  | GATE TOUR: PASS ; GATE TOUR: FAIL (2)
+    FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (off-strip: the landing roll left tw_ski's box)
+    FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
 DESTTO pending (line 04)
 PILOT pending (line 04)
 SIMWORKER-PAGE pending (line 04)
@@ -27,4 +30,4 @@ STRIPSURF pending (line 06)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 1
