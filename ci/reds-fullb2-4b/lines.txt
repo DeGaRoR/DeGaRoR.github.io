@@ -6,3 +6,5 @@ LINE 3/14 start 23:34:42: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 3 exit 1 | memory kills 0 | GATE lines: 14
 LINE 4/14 start 23:36:21: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEA
 LINE 4 exit 0 | memory kills 0 | GATE lines: 14
+LINE 5/14 start 23:48:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
+LINE 5 exit 0 | memory kills 0 | GATE lines: 7
