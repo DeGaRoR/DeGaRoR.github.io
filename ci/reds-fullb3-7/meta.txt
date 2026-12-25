@@ -5,3 +5,4 @@ start UTC: 2026-12-25T13:44:25Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, one lane
 commands: each non-# line of the list, with bash from flyDiy/; the ids BENCHTIME|CREWLOAD|PREMISES|FLOATDUP|GARAGETAPS|HBPHONE|NOCONES|PILOTPAGE|TREESHEETS are taken out of their --only lists (cloud node-only rule)
+end UTC (stopped, re-split): 2026-12-25T17:54:26Z

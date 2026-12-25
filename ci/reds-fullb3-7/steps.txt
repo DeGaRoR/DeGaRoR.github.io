@@ -6,3 +6,5 @@ line 02 start 13:44:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 02 exit 0 14:19:31Z
 line 03 start 14:19:33Z: for n in 8 11 41 47 7 13 21 27 57 103 106 111 124 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 14 of 44; a row per aeroplane in summary.txt
 line 03 exit 0 17:54:14Z
+line 04 start 17:54:16Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+STOPPED at 17:54:26Z by WORKER-9 after line 03 (the DERIVED loop), by A0 REDS's re-split: lines 04-08 -> reds-fullb3-7m1/7m2 (W6/W1), lines 09-13 -> reds-fullb3-7t (W2). Line 04 had started a second before; it was killed at once and its log removed.

@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (4 of 14 lines done) - PASS 14 / FAIL 1 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+REDS FULL B3 7 STOPPED after line 03 (the DERIVED loop), by A0 REDS's re-split: lines 04-08 moved to reds-fullb3-7m1/7m2 (W6/W1), lines 09-13 to reds-fullb3-7t (W2); counts so far - PASS 14 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: FLOATDUP, HBPHONE.
 
@@ -18,40 +18,40 @@ DERIVED list:106   PASS
 DERIVED list:111   PASS
 DERIVED list:124   PASS
 DERIVED list:128   PASS
-FREIGHT            not run yet
-CESSNAVREF         not run yet
-INSTANTREL         not run yet
-MONOWHEEL          not run yet
-FLOATDUP           SKIPPED-BROWSER (google-chrome --headless)
-PHONETRIP          not run yet
-BENCHTORN          not run yet
-COCKPITCTL         not run yet
-PANELRULES         not run yet
-ENGN               not run yet
-ROUNDTRIP          not run yet
-COOKWAIT           not run yet
-WORLDRAIL          not run yet
-CAGEFIT            not run yet
-SWAY               not run yet
-REFBLOCK           not run yet
-CARDDRAG           not run yet
-SCENERY            not run yet
-ROADLOD            not run yet
-WINGSPLIT          not run yet
-SURF               not run yet
-WIRES              not run yet
-UILAYER            not run yet
-FLIGHTREC          not run yet
-ANIMALS            not run yet
-PARKED             not run yet
-COVERIDLE          not run yet
-GARAGEVIEW         not run yet
-APHONEST           not run yet
-CLOCKBAKE          not run yet
-ROOMMERGE          not run yet
-COMPSTEPS          not run yet
-CARDFUTURE         not run yet
-ENGHEADS           not run yet
-HBPHONE            SKIPPED-BROWSER (page_rig.js)
-TREEWALK           not run yet
-RECDIVERGE         not run yet
+FREIGHT            MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 04)
+CESSNAVREF         MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 04)
+INSTANTREL         MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 04)
+MONOWHEEL          MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 04)
+FLOATDUP           MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 05)
+PHONETRIP          MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 06)
+BENCHTORN          MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 07)
+COCKPITCTL         MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 07)
+PANELRULES         MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 07)
+ENGN               MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 07)
+ROUNDTRIP          MOVED to reds-fullb3-7m1/7m2 (W6/W1) - not run here (list line 08)
+COOKWAIT           MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+WORLDRAIL          MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+CAGEFIT            MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+SWAY               MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+REFBLOCK           MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+CARDDRAG           MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+SCENERY            MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+ROADLOD            MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+WINGSPLIT          MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+SURF               MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+WIRES              MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+UILAYER            MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+FLIGHTREC          MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+ANIMALS            MOVED to reds-fullb3-7t (W2) - not run here (list line 09)
+PARKED             MOVED to reds-fullb3-7t (W2) - not run here (list line 10)
+COVERIDLE          MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+GARAGEVIEW         MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+APHONEST           MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+CLOCKBAKE          MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+ROOMMERGE          MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+COMPSTEPS          MOVED to reds-fullb3-7t (W2) - not run here (list line 11)
+CARDFUTURE         MOVED to reds-fullb3-7t (W2) - not run here (list line 12)
+ENGHEADS           MOVED to reds-fullb3-7t (W2) - not run here (list line 12)
+HBPHONE            MOVED to reds-fullb3-7t (W2) - not run here (list line 12)
+TREEWALK           MOVED to reds-fullb3-7t (W2) - not run here (list line 12)
+RECDIVERGE         MOVED to reds-fullb3-7t (W2) - not run here (list line 13)
