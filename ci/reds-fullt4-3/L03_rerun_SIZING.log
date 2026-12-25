@@ -1,0 +1,55 @@
+===== SIZING ALONE AGAIN 2026-12-25T15:51:05Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZING
+=== SIZING ===
+PASS cub_2026-09-20_corrected                 16 members, +0.80 kg, 0 short
+PASS jodel_2026-09-20_corrected               14 members, +0.15 kg, 0 short
+PASS cessna172r_2026-11-08                    99 members, +6.81 kg, 12 short
+PASS dc3_2026-10                              93 members, +41.31 kg, 2 short
+PASS stearman_2026-10                         79 members, +6.66 kg, 0 short
+PASS tigermoth_2026-10                        9 members, +0.32 kg, 0 short
+PASS archaeopteryx_2026-11-10                 53 members, +1.71 kg, 6 short
+FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+PASS chinook_modified_2026-12-04              41 members, +3.67 kg, 14 short
+PASS chinook_stol_2026-12-04                  23 members, +1.15 kg, 11 short
+PASS christen_eagle_2026-12-04                23 members, +1.42 kg, 0 short
+FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
+PASS lazair_2026-12-04                        10 members, +0.80 kg, 2 short
+PASS minimax_2026-12-04                       12 members, +0.00 kg, 0 short
+PASS pa28_cherokee_2026-12-04                 66 members, +3.51 kg, 0 short
+FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+PASS risen_2026-12-04                         15 members, +0.28 kg, 2 short
+PASS spitfire_wip_2026-12-04                  157 members, +33.07 kg, 1 short
+PASS ls4_2026-11                              43 members, +2.63 kg, 0 short
+      camel_2026-10                            re-cut by its recipe: the production pass +37.22 kg, trimmed +0.12 kg vs the card +0.12 (the same map, short 0)
+PASS camel_2026-10                            22 members, +0.12 kg, 0 short
+PASS pc6_drafting_2026-11-11                  unsized (held out: its balance is being checked first (A0 25 Dec))
+[stderr]
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+    at Object.readFileSync (node:fs:440:20)
+    at indexOf (/workspace/wt/flyDiy/tools/size_cards.js:284:53)
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/size_cards.js:312:17)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+}
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+SIZING    FAIL   371.1 s
+total            371.1 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-25T15:57:16Z

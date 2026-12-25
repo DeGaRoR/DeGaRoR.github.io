@@ -1,4 +1,4 @@
-reds-fullt4-3: rerun of SIZECORE alone done 15:51:02
+reds-fullt4-3: rerun of SIZING alone done 15:57:16
 so far: 27 PASS / 3 FAIL / 3 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7] of 15; not run yet: BENCHTORN, COCKPITCTL, GARAGEIDS, PANELRULES, ENGN, CARDCORPUS, DRIVETRAFFIC, HANDBOOK, TANKTAIL, SIMWORKER-FLOAT, RAYINDEX, STRUTOPT, PLAYER, ENERGY, UISMOKE-PHONE, GRASSSIDES, ASSETS, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, DRAGROWS, IMPHOLD, DMGPOD, TOW, PHONELAND, BRAKEDRAW, HONESTY, DMGSCUFF, LIVERYSET, PETRELTRIM, PILOTCANFLY, SEAPLANE, TESTFIELD, SOFTGROUND, MICRO, COOL, FENCES, ULTRALIGHT, SKISARDENT, FINALCLEAR, ALTIPORT, WS087
 
 job: reds-fullt4-3 (* A0 REDS, A0's assignment)
@@ -10,7 +10,7 @@ each line run with bash from /workspace/wt/flyDiy in order; a task runs the next
 
 -- one row per gate (its own GATE line; a rerun alone after)
 SIZECORE         NO VERDICT (line 3) GATE SIZECORE: NO VERDICT (THROW / no GATE line) || GATE SIZECORE: NO VERDICT (alone again too)
-SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || (rerun alone pending)
+SIZING           NO VERDICT (line 3) GATE SIZING: NO VERDICT (THROW / no GATE line) || GATE SIZING: NO VERDICT (alone again too)
 CERTGATES        PASS       (line 3) GATE CERTGATES: PASS
 SCENERYLIGHTS    PASS       (line 4) GATE SCENERYLIGHTS: PASS
 LIVERYREACH      PASS       (line 4) GATE LIVERYREACH: PASS
@@ -76,8 +76,25 @@ SIZING
     FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
     FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
     FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
+    FAIL beaver_2026-12-04                        ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+    FAIL garage_touring_prototype_2026-12-04      ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/garage_touring_prototype_2026-12-04.json'
+    FAIL pipistrel_starter_2026-12-04             ERR ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/pipistrel_starter_2026-12-04.json'
 
 SIZING THROW, its run (its first 12 lines)
+    node:fs:440
+        return binding.readFileUtf8(path, stringToFlags(options.flag));
+                       ^
+    
+    Error: ENOENT: no such file or directory, open '/workspace/wt/flyDiy/builds/player/beaver_2026-12-04.json'
+        at Object.readFileSync (node:fs:440:20)
+        at indexOf (/workspace/wt/flyDiy/tools/size_cards.js:284:53)
+        at Object.<anonymous> (/workspace/wt/flyDiy/tools/size_cards.js:312:17)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+        at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+SIZING THROW, alone again (its first 12 lines)
     node:fs:440
         return binding.readFileUtf8(path, stringToFlags(options.flag));
                        ^
