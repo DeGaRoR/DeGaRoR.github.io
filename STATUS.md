@@ -1,12 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T16:58:32Z (UTC)
+- updated: 2026-12-25T17:06:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-c172 then deform-dmge (from * Deform via * A0 REDS), then reds-fullb3-5b
-- last progress: 16:58Z trailerz DONE (TRAILER FAIL, PAGE row), nodummy DONE (2 PASS); deform-c172 running
-- queue: 3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after * Deform's deform-c172 + deform-dmge (REDS put them first). (lists 5 whole and 6 are NOT run here: REDS re-split)
+- running job: reds-trailerz-2 (from * A0 REDS), then strokepin (* Livery), then reds-fullb3-5b
+- last progress: 17:06Z deform-c172/dmge DONE; trailerz-2 running; strokepin, then 5b
+- queue: 1. reds-trailerz-2 (from * A0 REDS): TRAILER,DRIVETRAFFIC,DRIVE-TRIP,NAMES,ZONES on world/trailer-zones 19cd3d754 - RUNNING
+2. strokepin (from * Livery): LIVERYSTROKE(+COMMITHYGIENE) + the verbose stroke check on 5baba50d5 then 2a9274d90 - armed after trailerz-2
+3. reds-fullb3-5b (from * A0 REDS; list 5's lines 9-14, fullb3s/fullb3-5b.txt @ 6fb5c4125) - armed, after trailerz-2 and strokepin. (lists 5 whole and 6 are NOT run here: REDS re-split)
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1
 5. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2, job.sh unsized + gates - after ws6352-1 and the Brutus-3 lists, not before ~21:00 local nor before anything named 4b (QUEUED line pushed)
@@ -93,6 +95,7 @@
 - reds-audiob3-1 (from * A0 REDS): AUDIO x3 on live 00457e2f3 and Brutus-3 4ca2120cb: all 6 runs GATE AUDIO: PASS, the same report each run (radio update() under a talk: heap +7176 B / 100 000 frames, 0 GC; of TAKES +5320 B, 0 GC) - REDS AUDIOB3 DONE. out: claude/ci-results-reds-audiob3-1
 - reds-trailerz-1 (from * A0 REDS; world/trailer-zones c115a52f0d8b9d9c6aaa8465083e883fb6f95a50, built): GATE TRAILER: FAIL - the PAGE row: CHOOSER {n 43, car true, rwy false, town true, given false, loop true, loopMin 2.4}; app.js 13 of 13 - REDS TRAILERZ DONE. out: claude/ci-results-reds-trailerz-1
 - reds-nodummy-1 (from * A0 REDS; claude/ready/reds-nodummy-1 815153671): NODUMMY PASS, COMMITHYGIENE PASS - REDS NODUMMY DONE. out: claude/ci-results-reds-nodummy-1
+- deform-c172 + deform-dmge (from * Deform via * A0 REDS): both run.sh exit 0, summaries pushed (deform-c172 probe; deform-dmge GATE DMGMEMBERS: FAIL). out: claude/ci-results-deform-c172 @ d88065165, claude/ci-results-deform-dmge @ 53489b8e9 (on top of W10's DROPPED commits)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
