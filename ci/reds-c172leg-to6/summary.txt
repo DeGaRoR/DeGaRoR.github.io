@@ -1,1 +1,13 @@
-RUNNING reds-c172leg-to6: started 2026-12-25T18:28:18Z on WORKER-7 (own container, no helper); ref 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3; partial pushes every ~20 min (to6_rc.txt so far)
+PAUSED for fullb3-6t at 2026-12-25T18:30:29Z by WORKER-7 (* A0 REDS on A0's order: Brutus-3 lists first; order 6t -> deform-sp -> to6): this job's own process tree stopped ~5 min in (builds done, the three a_ flights had just begun); it restarts FROM SCRATCH after fullb3-6t and deform-sp, same jobs ref and arg 3 = 906746f11d
+== to6_rc.txt so far:
+t3 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (want 51b0cbf4a9574768a69fbe7121626a27aa786ef8)
+hr HEAD af4d876da87f4f2c1934920aca9a96330f9a4ce9 (want af4d876da87f4f2c1934920aca9a96330f9a4ce9)
+nk HEAD 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046 (want 906746f11dc0f6e14b5cbd9a04ec1851a0d9e046)
+hr vs t3 src:  1 file changed, 21 insertions(+)
+nk vs t3 src:  68 files changed, 2311 insertions(+), 1076 deletions(-)
+build t3 rc 0
+build hr rc 0
+build nk rc 0
+to6 a_nk rc 143
+to6 a_hr rc 143
+to6 a_t3 rc 143

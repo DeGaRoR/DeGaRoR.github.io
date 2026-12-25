@@ -1,0 +1,1 @@
+start 2026-12-25T18:28:20Z /tmp/jobs6 HEAD 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3 (want 2d996593e1ac6304cb219ade8afdf8be9a2c9cc3) nproc 4 kills 3
