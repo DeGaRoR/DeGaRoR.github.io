@@ -1,0 +1,3 @@
+chain started fph 2026-12-25T04:15:39Z
+line 00 start 04:15:42Z: node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 00 exit 0 04:15:46Z
