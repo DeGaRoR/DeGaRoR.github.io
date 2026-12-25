@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T09:45:38Z (UTC)
+- updated: 2026-12-25T09:45:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-25T09:45:38Z reds-ph2-b finished
+- running: reds-ph2-b-retry (alone)
+- last progress: 2026-12-25T09:45:40Z reds-ph2-b-retry starts
 
 ## Queue (in order)
 PRIORITY (A0's GO, 25 Dec ~08:5xZ): reds-ph2-b (* A0 REDS; ff5a4dd65, the 15 lines of fullph2/reds-ph2-b.txt; out claude/ci-results-reds-ph2-b) starts when dsk-b-fix finishes batch 16 (the line it is on). Line 2 is read as in fullb2 (run_gates_long.js is written; run_gates.js untouched). DMGCERT is SKIPPED-TIMING (_dmg_cert_check.js:79/:211, Date.now cacheMs < 50).
