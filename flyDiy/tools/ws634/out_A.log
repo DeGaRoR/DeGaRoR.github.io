@@ -1,0 +1,103 @@
+ROW works  at0    BUD 0.5,1 CAPSIZE t 9.15 s at 49.3 km/h (pitch 5.6, bank -83.3) | pitch min -0.4 @0.15 s 5 km/h max 9.5 | @4s bank -4.5 hdg -14.5 r -9.7 | flap0 0 mass 942.5 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN works at0 daSign=-1,drSign=1 {"kmh":10,"n":18,"dr":0,"da":0,"sw":12.607,"Rw":0.756,"Q":652,"r":-3.789,"swSc":0.468,"swMr":696.833,"dHdg":-4.178,"bank":-1.778}
+BIN works at0 daSign=-1,drSign=1 {"kmh":20,"n":32,"dr":0,"da":0,"sw":10.089,"Rw":0.78,"Q":652,"r":-1.981,"swSc":0.427,"swMr":763.5,"dHdg":-7.209,"bank":-2.934}
+BIN works at0 daSign=-1,drSign=1 {"kmh":30,"n":41,"dr":0,"da":0,"sw":8.431,"Rw":0.802,"Q":652,"r":-8.451,"swSc":0.405,"swMr":804.049,"dHdg":-15.739,"bank":-5.395}
+BIN works at0 daSign=-1,drSign=1 {"kmh":40,"n":60,"dr":0,"da":0,"sw":7.295,"Rw":0.823,"Q":652,"r":-11.942,"swSc":0.395,"swMr":825.35,"dHdg":-44.1,"bank":-18.487}
+BIN works at0 daSign=-1,drSign=1 {"kmh":50,"n":22,"dr":0,"da":0,"sw":6.153,"Rw":0.759,"Q":592.727,"r":1.277,"swSc":0.403,"swMr":754.136,"dHdg":-63.118,"bank":-60.759}
+ROW works  P      BUD 0.5,1 neither (ROLL, Vmax 129 km/h) | pitch min -0.4 @0.15 s 5 km/h max 6.3 | @4s bank -0.8 hdg -2.4 r -0.6 | flap0 0 mass 942.5 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN works P daSign=-1,drSign=1 {"kmh":10,"n":18,"dr":-0.142,"da":-0.031,"sw":12.622,"Rw":0.756,"Q":652,"r":0.711,"swSc":0.469,"swMr":696,"dHdg":-1.417,"bank":-0.306}
+BIN works P daSign=-1,drSign=1 {"kmh":20,"n":31,"dr":-0.057,"da":-0.05,"sw":10.129,"Rw":0.779,"Q":652,"r":0.381,"swSc":0.428,"swMr":762.161,"dHdg":-0.571,"bank":-0.516}
+BIN works P daSign=-1,drSign=1 {"kmh":30,"n":38,"dr":-0.145,"da":-0.054,"sw":8.478,"Rw":0.802,"Q":652,"r":-0.429,"swSc":0.407,"swMr":801.553,"dHdg":-1.461,"bank":-0.503}
+BIN works P daSign=-1,drSign=1 {"kmh":40,"n":44,"dr":-0.14,"da":0.051,"sw":7.32,"Rw":0.824,"Q":652,"r":-0.102,"swSc":0.397,"swMr":821.932,"dHdg":-1.407,"bank":0.511}
+BIN works P daSign=-1,drSign=1 {"kmh":50,"n":46,"dr":-0.142,"da":0.023,"sw":6.463,"Rw":0.843,"Q":652,"r":0,"swSc":0.393,"swMr":829.87,"dHdg":-1.42,"bank":0.23}
+BIN works P daSign=-1,drSign=1 {"kmh":60,"n":46,"dr":-0.129,"da":0.023,"sw":5.842,"Rw":0.862,"Q":652,"r":0.033,"swSc":0.397,"swMr":821.196,"dHdg":-1.293,"bank":0.228}
+BIN works P daSign=-1,drSign=1 {"kmh":80,"n":49,"dr":-0.109,"da":0.011,"sw":5.204,"Rw":0.894,"Q":652,"r":0.016,"swSc":0.432,"swMr":754.347,"dHdg":-1.092,"bank":0.114}
+BIN works P daSign=-1,drSign=1 {"kmh":100,"n":84,"dr":-0.092,"da":0.01,"sw":4.729,"Rw":0.92,"Q":652,"r":0.01,"swSc":0.468,"swMr":696.012,"dHdg":-0.915,"bank":0.1}
+ROW works  ap     BUD 0.5,1 LIFTOFF t 25.85 s at 112 km/h | pitch min -0.3 @0.05 s 2 km/h max 13.2 | @4s bank 0.1 hdg -0.6 r 1.2 | flap0 0 mass 942.5 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN works ap daSign=-1,drSign=1 {"kmh":10,"n":31,"dr":-0.122,"da":0,"sw":10.113,"Rw":0.758,"Q":467.097,"r":0.468,"swSc":0.463,"swMr":486.742,"dHdg":-1.848,"bank":-0.039}
+BIN works ap daSign=-1,drSign=1 {"kmh":20,"n":36,"dr":-0.074,"da":-0.001,"sw":10.018,"Rw":0.779,"Q":642.75,"r":1.103,"swSc":0.428,"swMr":750.944,"dHdg":-0.117,"bank":-0.225}
+BIN works ap daSign=-1,drSign=1 {"kmh":30,"n":43,"dr":-0.128,"da":-0.023,"sw":8.505,"Rw":0.801,"Q":652,"r":-0.84,"swSc":0.407,"swMr":801.326,"dHdg":-0.209,"bank":-1.195}
+BIN works ap daSign=-1,drSign=1 {"kmh":40,"n":44,"dr":-0.15,"da":0.011,"sw":7.31,"Rw":0.824,"Q":652,"r":0.614,"swSc":0.397,"swMr":821.977,"dHdg":-0.248,"bank":0.741}
+BIN works ap daSign=-1,drSign=1 {"kmh":50,"n":46,"dr":-0.144,"da":0.001,"sw":6.467,"Rw":0.843,"Q":652,"r":0.037,"swSc":0.393,"swMr":830.043,"dHdg":0.385,"bank":0.448}
+BIN works ap daSign=-1,drSign=1 {"kmh":60,"n":46,"dr":-0.128,"da":0,"sw":5.843,"Rw":0.862,"Q":652,"r":-0.054,"swSc":0.397,"swMr":821.37,"dHdg":0.354,"bank":0.639}
+BIN works ap daSign=-1,drSign=1 {"kmh":80,"n":52,"dr":-0.112,"da":0,"sw":5.204,"Rw":0.895,"Q":652,"r":-0.023,"swSc":0.433,"swMr":753.75,"dHdg":0.029,"bank":0.398}
+BIN works ap daSign=-1,drSign=1 {"kmh":100,"n":44,"dr":-0.098,"da":0.003,"sw":4.741,"Rw":0.919,"Q":652,"r":0.032,"swSc":0.466,"swMr":698.886,"dHdg":0.027,"bank":0.35}
+ROW cubF   at0    BUD 0.5,1 CAPSIZE t 20.45 s at 24.8 km/h (pitch -64, bank 16.5) | pitch min -64 @20.45 s 25 km/h max 7.8 | @4s bank -2.8 hdg -20.3 r -13.6 | flap0 0 mass 528.9 broken 34 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":10,"n":12,"dr":0,"da":0,"sw":7.788,"Rw":0.705,"Q":260,"r":-4.308,"swSc":0.5,"swMr":244.917,"dHdg":-3.083,"bank":-0.825}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":20,"n":25,"dr":0,"da":0,"sw":6.352,"Rw":0.698,"Q":249.6,"r":-2.648,"swSc":0.483,"swMr":258.84,"dHdg":-11.396,"bank":-0.744}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":30,"n":41,"dr":0,"da":0,"sw":3.727,"Rw":0.512,"Q":177.561,"r":-4.432,"swSc":0.47,"swMr":194.878,"dHdg":-51.456,"bank":4.52}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":40,"n":47,"dr":0,"da":0,"sw":3.087,"Rw":0.509,"Q":171.489,"r":-36.47,"swSc":0.463,"swMr":193.34,"dHdg":-60.302,"bank":2.381}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":50,"n":40,"dr":0,"da":0,"sw":3.932,"Rw":0.751,"Q":247,"r":-18.785,"swSc":0.444,"swMr":280.35,"dHdg":-59.828,"bank":-6.187}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":60,"n":35,"dr":0,"da":0,"sw":3.766,"Rw":0.809,"Q":260,"r":-7.174,"swSc":0.449,"swMr":290,"dHdg":-83.154,"bank":-16.211}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":80,"n":29,"dr":0,"da":0,"sw":3.3,"Rw":0.844,"Q":260,"r":3.19,"swSc":0.49,"swMr":265.207,"dHdg":-80.803,"bank":-18.348}
+BIN cubF at0 daSign=-1,drSign=1 {"kmh":100,"n":34,"dr":0,"da":0,"sw":2.793,"Rw":0.871,"Q":260,"r":1.347,"swSc":0.5,"swMr":243.176,"dHdg":-74.124,"bank":-8}
+ROW cubF   P      BUD 0.5,1 LIFTOFF t 20.05 s at 130 km/h | pitch min -3.9 @0.15 s 4 km/h max 10.7 | @4s bank 0.4 hdg -0.7 r 0.3 | flap0 0 mass 528.9 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN cubF P daSign=-1,drSign=1 {"kmh":10,"n":12,"dr":-0.098,"da":-0.004,"sw":7.786,"Rw":0.705,"Q":260,"r":0.825,"swSc":0.5,"swMr":244.583,"dHdg":-0.967,"bank":-0.033}
+BIN cubF P daSign=-1,drSign=1 {"kmh":20,"n":24,"dr":-0.05,"da":-0.01,"sw":6.62,"Rw":0.727,"Q":260,"r":0.192,"swSc":0.483,"swMr":269.5,"dHdg":-0.504,"bank":-0.108}
+BIN cubF P daSign=-1,drSign=1 {"kmh":30,"n":27,"dr":-0.089,"da":-0.024,"sw":5.471,"Rw":0.75,"Q":260,"r":-0.467,"swSc":0.457,"swMr":284.926,"dHdg":-0.896,"bank":-0.226}
+BIN cubF P daSign=-1,drSign=1 {"kmh":40,"n":28,"dr":-0.094,"da":0.021,"sw":4.696,"Rw":0.771,"Q":260,"r":-0.057,"swSc":0.445,"swMr":292.393,"dHdg":-0.946,"bank":0.207}
+BIN cubF P daSign=-1,drSign=1 {"kmh":50,"n":26,"dr":-0.087,"da":0.013,"sw":4.125,"Rw":0.792,"Q":260,"r":-0.004,"swSc":0.443,"swMr":293.808,"dHdg":-0.869,"bank":0.127}
+BIN cubF P daSign=-1,drSign=1 {"kmh":60,"n":27,"dr":-0.084,"da":0.007,"sw":3.742,"Rw":0.811,"Q":260,"r":0.048,"swSc":0.451,"swMr":288.333,"dHdg":-0.844,"bank":0.07}
+BIN cubF P daSign=-1,drSign=1 {"kmh":80,"n":29,"dr":-0.075,"da":0.004,"sw":3.299,"Rw":0.844,"Q":260,"r":0.128,"swSc":0.491,"swMr":264.483,"dHdg":-0.745,"bank":0.045}
+BIN cubF P daSign=-1,drSign=1 {"kmh":100,"n":35,"dr":-0.059,"da":0,"sw":2.798,"Rw":0.871,"Q":260,"r":-0.014,"swSc":0.5,"swMr":242.171,"dHdg":-0.594,"bank":0}
+ROW cubF   ap     BUD 0.5,1 LIFTOFF t 14.95 s at 91 km/h | pitch min -3.7 @0.05 s 2 km/h max 17.4 | @4s bank 0.1 hdg -0.1 r 0.6 | flap0 0 mass 528.9 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN cubF ap daSign=-1,drSign=1 {"kmh":10,"n":30,"dr":-0.086,"da":0,"sw":6.067,"Rw":0.707,"Q":173.1,"r":0.393,"swSc":0.5,"swMr":156.833,"dHdg":-1.07,"bank":0.107}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":20,"n":28,"dr":-0.058,"da":0,"sw":6.44,"Rw":0.728,"Q":249.071,"r":0.586,"swSc":0.484,"swMr":256.821,"dHdg":-0.132,"bank":0.036}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":30,"n":31,"dr":-0.08,"da":0,"sw":5.513,"Rw":0.749,"Q":260,"r":-0.242,"swSc":0.458,"swMr":284.226,"dHdg":-0.065,"bank":-0.032}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":40,"n":28,"dr":-0.097,"da":0,"sw":4.692,"Rw":0.771,"Q":260,"r":0.168,"swSc":0.445,"swMr":292.357,"dHdg":-0.039,"bank":0.396}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":50,"n":26,"dr":-0.09,"da":0,"sw":4.12,"Rw":0.792,"Q":260,"r":0.062,"swSc":0.443,"swMr":293.692,"dHdg":0.1,"bank":0.358}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":60,"n":26,"dr":-0.087,"da":0,"sw":3.745,"Rw":0.811,"Q":260,"r":0.046,"swSc":0.452,"swMr":288.115,"dHdg":0.181,"bank":0.3}
+BIN cubF ap daSign=-1,drSign=1 {"kmh":80,"n":28,"dr":-0.08,"da":0.001,"sw":3.299,"Rw":0.844,"Q":260,"r":0.3,"swSc":0.491,"swMr":264.786,"dHdg":0.389,"bank":0.196}
+ROW c172F  at0    BUD 0.5,1 CAPSIZE t 7.9 s at 59.1 km/h (pitch 7, bank -83) | pitch min -4.7 @0.2 s 5 km/h max 9.3 | @4s bank -4.8 hdg -20.2 r -11.9 | flap0 0 mass 775 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":10,"n":11,"dr":0,"da":0,"sw":12.075,"Rw":0.7,"Q":476,"r":-5.209,"swSc":0.5,"swMr":323.727,"dHdg":-3.636,"bank":-1.045}
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":20,"n":23,"dr":0,"da":0,"sw":10.852,"Rw":0.718,"Q":476,"r":-3.152,"swSc":0.5,"swMr":319.739,"dHdg":-6.943,"bank":-2.839}
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":30,"n":26,"dr":0,"da":0,"sw":9.687,"Rw":0.737,"Q":476,"r":-5.115,"swSc":0.5,"swMr":328.154,"dHdg":-11.242,"bank":-3.508}
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":40,"n":29,"dr":0,"da":0,"sw":8.687,"Rw":0.756,"Q":476,"r":-14.041,"swSc":0.5,"swMr":388.207,"dHdg":-24.214,"bank":-5.714}
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":50,"n":45,"dr":0,"da":0,"sw":7.936,"Rw":0.771,"Q":476,"r":-19.989,"swSc":0.5,"swMr":432.978,"dHdg":-61.411,"bank":-24.138}
+BIN c172F at0 daSign=-1,drSign=1 {"kmh":60,"n":14,"dr":0,"da":0,"sw":6.845,"Rw":0.727,"Q":442,"r":9.721,"swSc":0.5,"swMr":425.5,"dHdg":-77.85,"bank":-72.064}
+ROW c172F  P      BUD 0.5,1 LIFTOFF t 24.3 s at 165 km/h | pitch min -4.7 @0.2 s 5 km/h max 7.8 | @4s bank 0.5 hdg -0.8 r 0.1 | flap0 0 mass 775 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN c172F P daSign=-1,drSign=1 {"kmh":10,"n":11,"dr":-0.143,"da":-0.003,"sw":12.075,"Rw":0.7,"Q":476,"r":1.018,"swSc":0.5,"swMr":322.364,"dHdg":-1.409,"bank":-0.027}
+BIN c172F P daSign=-1,drSign=1 {"kmh":20,"n":23,"dr":-0.055,"da":0.033,"sw":10.845,"Rw":0.718,"Q":476,"r":0.396,"swSc":0.5,"swMr":319.261,"dHdg":-0.548,"bank":0.335}
+BIN c172F P daSign=-1,drSign=1 {"kmh":30,"n":26,"dr":-0.087,"da":-0.009,"sw":9.671,"Rw":0.738,"Q":476,"r":-0.531,"swSc":0.5,"swMr":328.538,"dHdg":-0.869,"bank":-0.081}
+BIN c172F P daSign=-1,drSign=1 {"kmh":40,"n":26,"dr":-0.098,"da":0.037,"sw":8.667,"Rw":0.756,"Q":476,"r":-0.077,"swSc":0.5,"swMr":388.077,"dHdg":-0.988,"bank":0.369}
+BIN c172F P daSign=-1,drSign=1 {"kmh":50,"n":25,"dr":-0.109,"da":0.018,"sw":7.776,"Rw":0.774,"Q":476,"r":0.18,"swSc":0.5,"swMr":439.12,"dHdg":-1.088,"bank":0.176}
+BIN c172F P daSign=-1,drSign=1 {"kmh":60,"n":23,"dr":-0.116,"da":0.012,"sw":6.997,"Rw":0.791,"Q":476,"r":-0.009,"swSc":0.498,"swMr":474.478,"dHdg":-1.165,"bank":0.117}
+BIN c172F P daSign=-1,drSign=1 {"kmh":80,"n":24,"dr":-0.095,"da":0.008,"sw":5.387,"Rw":0.821,"Q":476,"r":0.021,"swSc":0.462,"swMr":515.417,"dHdg":-0.95,"bank":0.083}
+BIN c172F P daSign=-1,drSign=1 {"kmh":100,"n":29,"dr":-0.085,"da":0.005,"sw":4.407,"Rw":0.846,"Q":476,"r":0.031,"swSc":0.446,"swMr":533.379,"dHdg":-0.852,"bank":0.048}
+ROW c172F  ap     BUD 0.5,1 LIFTOFF t 15 s at 104 km/h | pitch min -4.2 @0.05 s 2 km/h max 18.2 | @4s bank 0.6 hdg -0.2 r 0.8 | flap0 0 mass 775 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN c172F ap daSign=-1,drSign=1 {"kmh":10,"n":27,"dr":-0.106,"da":0,"sw":9.283,"Rw":0.702,"Q":308.815,"r":0.344,"swSc":0.5,"swMr":197,"dHdg":-1.537,"bank":0.196}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":20,"n":27,"dr":-0.071,"da":0,"sw":10.418,"Rw":0.719,"Q":445.519,"r":0.911,"swSc":0.5,"swMr":296.815,"dHdg":-0.359,"bank":0.552}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":30,"n":28,"dr":-0.084,"da":0,"sw":9.72,"Rw":0.737,"Q":476,"r":-0.207,"swSc":0.5,"swMr":327.071,"dHdg":0.143,"bank":0.532}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":40,"n":26,"dr":-0.106,"da":0.008,"sw":8.683,"Rw":0.756,"Q":476,"r":0.162,"swSc":0.5,"swMr":386.923,"dHdg":0.023,"bank":0.792}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":50,"n":25,"dr":-0.112,"da":0.004,"sw":7.785,"Rw":0.774,"Q":476,"r":0.008,"swSc":0.5,"swMr":438.56,"dHdg":0.1,"bank":0.7}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":60,"n":23,"dr":-0.114,"da":0,"sw":6.998,"Rw":0.791,"Q":476,"r":-0.013,"swSc":0.498,"swMr":474.043,"dHdg":0.1,"bank":0.513}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":80,"n":25,"dr":-0.098,"da":0,"sw":5.4,"Rw":0.821,"Q":476,"r":0.076,"swSc":0.463,"swMr":514.52,"dHdg":0.264,"bank":0.3}
+BIN c172F ap daSign=-1,drSign=1 {"kmh":100,"n":97,"dr":-0.094,"da":0.007,"sw":4.33,"Rw":0.849,"Q":475.629,"r":-0.21,"swSc":0.446,"swMr":533.371,"dHdg":0.419,"bank":0.158}
+ROW works  P      BUD old neither (ROLL, Vmax 130 km/h) | pitch min -0.4 @0.15 s 5 km/h max 6.3 | @4s bank -2.4 hdg -5.5 r 0.8 | flap0 0 mass 942.5 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN works P daSign=-1,drSign=1 {"kmh":10,"n":18,"dr":-0.296,"da":-0.054,"sw":26.871,"Rw":0.756,"Q":652,"r":1.45,"swSc":0,"swMr":0,"dHdg":-2.917,"bank":-0.544}
+BIN works P daSign=-1,drSign=1 {"kmh":20,"n":29,"dr":-0.131,"da":-0.158,"sw":23.632,"Rw":0.779,"Q":652,"r":0.797,"swSc":0,"swMr":0,"dHdg":-1.3,"bank":-1.621}
+BIN works P daSign=-1,drSign=1 {"kmh":30,"n":38,"dr":-0.347,"da":-0.196,"sw":20.826,"Rw":0.802,"Q":652,"r":-1.153,"swSc":0,"swMr":0,"dHdg":-3.471,"bank":-1.916}
+BIN works P daSign=-1,drSign=1 {"kmh":40,"n":42,"dr":-0.353,"da":0.085,"sw":18.447,"Rw":0.824,"Q":652,"r":-0.186,"swSc":0,"swMr":0,"dHdg":-3.533,"bank":0.857}
+BIN works P daSign=-1,drSign=1 {"kmh":50,"n":44,"dr":-0.349,"da":0.041,"sw":16.465,"Rw":0.843,"Q":652,"r":0.016,"swSc":0,"swMr":0,"dHdg":-3.489,"bank":0.409}
+BIN works P daSign=-1,drSign=1 {"kmh":60,"n":44,"dr":-0.322,"da":0.037,"sw":14.747,"Rw":0.862,"Q":652,"r":0.141,"swSc":0,"swMr":0,"dHdg":-3.218,"bank":0.361}
+BIN works P daSign=-1,drSign=1 {"kmh":80,"n":46,"dr":-0.251,"da":0.022,"sw":12.059,"Rw":0.894,"Q":652,"r":0.161,"swSc":0,"swMr":0,"dHdg":-2.504,"bank":0.215}
+BIN works P daSign=-1,drSign=1 {"kmh":100,"n":80,"dr":-0.197,"da":0.01,"sw":10.098,"Rw":0.92,"Q":652,"r":0.069,"swSc":0,"swMr":0,"dHdg":-1.971,"bank":0.102}
+ROW cubF   P      BUD old LIFTOFF t 19.9 s at 130 km/h | pitch min -3.9 @0.15 s 4 km/h max 10.7 | @4s bank 0.7 hdg -1.6 r 0 | flap0 0 mass 528.9 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN cubF P daSign=-1,drSign=1 {"kmh":10,"n":12,"dr":-0.199,"da":-0.008,"sw":15.561,"Rw":0.705,"Q":260,"r":1.592,"swSc":0,"swMr":0,"dHdg":-1.975,"bank":-0.067}
+BIN cubF P daSign=-1,drSign=1 {"kmh":20,"n":23,"dr":-0.103,"da":-0.019,"sw":13.71,"Rw":0.727,"Q":260,"r":0.417,"swSc":0,"swMr":0,"dHdg":-1.03,"bank":-0.204}
+BIN cubF P daSign=-1,drSign=1 {"kmh":30,"n":27,"dr":-0.19,"da":-0.061,"sw":11.996,"Rw":0.75,"Q":260,"r":-1.041,"swSc":0,"swMr":0,"dHdg":-1.915,"bank":-0.604}
+BIN cubF P daSign=-1,drSign=1 {"kmh":40,"n":28,"dr":-0.208,"da":0.038,"sw":10.553,"Rw":0.771,"Q":260,"r":-0.029,"swSc":0,"swMr":0,"dHdg":-2.075,"bank":0.371}
+BIN cubF P daSign=-1,drSign=1 {"kmh":50,"n":26,"dr":-0.194,"da":0.022,"sw":9.309,"Rw":0.792,"Q":260,"r":0.012,"swSc":0,"swMr":0,"dHdg":-1.942,"bank":0.219}
+BIN cubF P daSign=-1,drSign=1 {"kmh":60,"n":26,"dr":-0.182,"da":0.014,"sw":8.294,"Rw":0.811,"Q":260,"r":0.127,"swSc":0,"swMr":0,"dHdg":-1.823,"bank":0.138}
+BIN cubF P daSign=-1,drSign=1 {"kmh":80,"n":29,"dr":-0.152,"da":0.01,"sw":6.717,"Rw":0.844,"Q":260,"r":0.262,"swSc":0,"swMr":0,"dHdg":-1.521,"bank":0.1}
+BIN cubF P daSign=-1,drSign=1 {"kmh":100,"n":35,"dr":-0.119,"da":0.01,"sw":5.59,"Rw":0.871,"Q":260,"r":0.017,"swSc":0,"swMr":0,"dHdg":-1.183,"bank":0.1}
+ROW c172F  P      BUD old LIFTOFF t 24.05 s at 165 km/h | pitch min -4.7 @0.2 s 5 km/h max 7.9 | @4s bank 0.9 hdg -1.6 r 0.1 | flap0 0 mass 775 broken 0 lane Greywater Dock EXP daSign=-1,drSign=1
+BIN c172F P daSign=-1,drSign=1 {"kmh":10,"n":11,"dr":-0.289,"da":0.001,"sw":24.13,"Rw":0.7,"Q":476,"r":1.955,"swSc":0,"swMr":0,"dHdg":-2.845,"bank":0.018}
+BIN c172F P daSign=-1,drSign=1 {"kmh":20,"n":22,"dr":-0.112,"da":0.08,"sw":21.7,"Rw":0.718,"Q":476,"r":0.855,"swSc":0,"swMr":0,"dHdg":-1.1,"bank":0.818}
+BIN c172F P daSign=-1,drSign=1 {"kmh":30,"n":26,"dr":-0.168,"da":-0.013,"sw":19.345,"Rw":0.738,"Q":476,"r":-1.031,"swSc":0,"swMr":0,"dHdg":-1.712,"bank":-0.127}
+BIN c172F P daSign=-1,drSign=1 {"kmh":40,"n":25,"dr":-0.195,"da":0.073,"sw":17.336,"Rw":0.756,"Q":476,"r":-0.12,"swSc":0,"swMr":0,"dHdg":-1.944,"bank":0.728}
+BIN c172F P daSign=-1,drSign=1 {"kmh":50,"n":24,"dr":-0.215,"da":0.037,"sw":15.592,"Rw":0.774,"Q":476,"r":0.333,"swSc":0,"swMr":0,"dHdg":-2.15,"bank":0.371}
+BIN c172F P daSign=-1,drSign=1 {"kmh":60,"n":24,"dr":-0.225,"da":0.02,"sw":14.072,"Rw":0.791,"Q":476,"r":0.008,"swSc":0,"swMr":0,"dHdg":-2.246,"bank":0.196}
+BIN c172F P daSign=-1,drSign=1 {"kmh":80,"n":25,"dr":-0.206,"da":0.015,"sw":11.654,"Rw":0.821,"Q":476,"r":0.02,"swSc":0,"swMr":0,"dHdg":-2.056,"bank":0.152}
+BIN c172F P daSign=-1,drSign=1 {"kmh":100,"n":28,"dr":-0.19,"da":0.01,"sw":9.883,"Rw":0.846,"Q":476,"r":0.082,"swSc":0,"swMr":0,"dHdg":-1.896,"bank":0.1}
+DONE-A
