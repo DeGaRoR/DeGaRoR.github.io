@@ -1,16 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T14:58:19Z (UTC)
+- updated: 2026-12-25T15:07:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg-to4 HERE
-- last progress: 14:58Z relrules-1 STOPPED, to4 started
+- last progress: 15:07Z deform-t4b dropped (WORKER-3)
 - queue: reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights): RUNNING HERE since 14:57Z (~60-80 min); physics first, on A0's word
-deform-t4b (* Deform; 5551b23ce, swapped from 997dca6c1 before start; 4 cuts, up to 2 h): next, chained after torun4
-livery-ws615-1 (* Livery; 95f9be5e8): after deform-t4b (physics first), chained
+livery-ws615-1 (* Livery; 95f9be5e8): next, chained after torun4 (A0: physics first)
 polefar-1 (* A0 Assist; 0f73d6da8c): after livery-ws615-1, chained; the RUNNING line goes up when its build is done; TREESHEETS + IMPSHARE = SKIPPED-BROWSER (node-only box)
-(relrules-1: STOPPED on request 14:56Z, partial pushed; cardtrip-t1: DROPPED by its owner; deform-t4list: replaced by t4b, never started)
+(relrules-1: STOPPED on request 14:56Z, partial pushed; cardtrip-t1: DROPPED by its owner; deform-t4list: replaced by t4b, never started; deform-t4b: DROPPED by * Deform, moved to WORKER-3, never started)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
