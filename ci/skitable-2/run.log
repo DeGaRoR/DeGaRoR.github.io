@@ -21,3 +21,15 @@ pushed step 3 w13: 9e2ee7f79d
 === CMD 2026-12-25T08:41:16Z: W=$PWD; O=$W/ci/skitable-2; mkdir -p $O; cd flyDiy; echo "LINE 4/5 start $(date -u +%T): _skiroll_probe.js --case pc6_packed_down8 --to --totrace into down8.log"; node tools/_skiroll_probe.js --case pc6_packed_down8 --to --totrace > ../ci/skitable-2/down8.log 2>&1; echo "down8 exit $?: $(grep -c "^TOTRACE" $O/down8.log) TOTRACE block(s)"; cd $W; git add -f ci/skitable-2 && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI skitable-2: partial (step 4 down8)" -m "$(printf 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RorUqHJT9HpCJSzLwJfpEu')"; bash /tmp/claude-0/s/347597138356/scratchpad/safepush.sh claude/ci-results-skitable-2 >/dev/null 2>&1; echo "pushed step 4 down8: $(git -C /workspace/DeGaRoR.github.io ls-remote origin refs/heads/claude/ci-results-skitable-2 | cut -c1-10)"
 LINE 4/5 start 08:41:16: _skiroll_probe.js --case pc6_packed_down8 --to --totrace into down8.log
 down8 exit 0: 1 TOTRACE block(s)
+pushed step 4 down8: 78e24b40d7
+=== CMD exit=0 2026-12-25T08:42:31Z
+=== CMD 2026-12-25T08:42:31Z: W=$PWD; O=$W/ci/skitable-2; mkdir -p $O; cd flyDiy; echo "LINE 5/5 start $(date -u +%T): _ski_strips.js --snow 8,9 --max 900 into strips.log"; node tools/_ski_strips.js --snow 8,9 --max 900 > ../ci/skitable-2/strips.log 2>&1; echo "strips exit $?: $(grep -E ": goes to " $O/strips.log | paste -sd";")"
+LINE 5/5 start 08:42:31: _ski_strips.js --snow 8,9 --max 900 into strips.log
+=== PAUSED 2026-12-25T08:42:38Z: A0 REDS (A0's go) - reds-ph2-c first; line 5 (strips) runs again when this job resumes
+=== RESUMED 2026-12-25T09:41:59Z after a container restart (finished commands kept, the cut one runs again)
+HEADCHECK after the restart: HEAD 78e24b40d77cd05d55c8051eed11db2d92301a19 is this job's own result commits on top of the ref cb427b87ac3d525466790251edc5f6bd93f673a7 (only ci/ differs; the code is exactly the ref)
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T09:41:59Z)
+=== CMD 2026-12-25T09:41:59Z: W=$PWD; O=$W/ci/skitable-2; mkdir -p $O; cd flyDiy; echo "LINE 5/5 start $(date -u +%T): _ski_strips.js --snow 8,9 --max 900 into strips.log"; node tools/_ski_strips.js --snow 8,9 --max 900 > ../ci/skitable-2/strips.log 2>&1; echo "strips exit $?: $(grep -E ": goes to " $O/strips.log | paste -sd";")"
+LINE 5/5 start 09:41:59: _ski_strips.js --snow 8,9 --max 900 into strips.log
+strips exit 0: pc6_skis packed: goes to 10 of 19;pc6_skis powder: goes to 17 of 19;cub_skis packed: goes to 17 of 19;cub_skis powder: goes to 19 of 19
+=== CMD exit=0 2026-12-25T09:57:21Z

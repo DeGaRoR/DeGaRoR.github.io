@@ -1,1 +1,239 @@
-RUNNING skitable-2 (started 07:29:49): cb427b87a built; 5 steps
+DONE skitable-2: SKISARDENT FAIL (2) | ARDENT legs 9 | down8 TOTRACE 1 | pc6_skis packed: goes to 10 of 19;pc6_skis powder: goes to 17 of 19;cub_skis packed: goes to 17 of 19;cub_skis powder: goes to 19 of 19
+
+skitable-2 (Pilot): claude/pilot-probe-skichain5 cb427b87a (Deform 044452ac9 + ALTI-UPRUN 1-5 + SKI-HOLD 1-5 + SOFT-BACK 1-6 + probe tools + SKI-HOLD 6 and 7 (AMEND: cb427b87a, not 71f69a857); never to land), HEAD checked, build.js (never committed). From flyDiy/: 1 run_gates --no-build --jobs=1 --verbose --only=SKISARDENT (skis.log); 2 _skis_ardent.js --case skis_packed,skis_powder,cub_packed,cub_powder --trace (direct.log, tr.*); 3 _skis_ardent.js --case cub_powder --legs land --strip w13 --tmax 2400 --trace (w13.log, w13.*); 4 _skiroll_probe.js --case pc6_packed_down8 --to --totrace (down8.log); 5 _ski_strips.js --snow 8,9 --max 900 (strips.log). Nothing edited.
+HEADCHECK git rev-parse HEAD = cb427b87ac3d525466790251edc5f6bd93f673a7 = the job's ref cb427b87ac3d525466790251edc5f6bd93f673a7
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T07:29:49Z)
+LINE 1/5 start 07:29:49: claude/pilot-probe-skichain5 cb427b87a (never to land), HEAD checked, build.js (never committed); from flyDiy/ run_gates --no-build --jobs=1 --verbose --only=SKISARDENT into skis.log
+HEAD checked
+build exit 0
+SKISARDENT exit 1: GATE SKISARDENT: FAIL (2)
+pushed step 1 SKISARDENT: f543f63ce5
+LINE 2/5 start 07:42:05: _skis_ardent.js --case skis_packed,skis_powder,cub_packed,cub_powder --trace ../ci/skitable-2/tr into direct.log
+direct exit 0: 8 ARDENT lines
+pushed step 2 direct: dcf9af6702
+LINE 3/5 start 08:35:18: _skis_ardent.js --case cub_powder --legs land --strip w13 --tmax 2400 --trace ../ci/skitable-2/w13 into w13.log (w8 only if w13 is not an aerodrome id)
+w13 exit 0: 1 ARDENT lines
+w13 is an aerodrome id: no w8 run
+pushed step 3 w13: 9e2ee7f79d
+LINE 4/5 start 08:41:16: _skiroll_probe.js --case pc6_packed_down8 --to --totrace into down8.log
+down8 exit 0: 1 TOTRACE block(s)
+pushed step 4 down8: 78e24b40d7
+LINE 5/5 start 08:42:31: _ski_strips.js --snow 8,9 --max 900 into strips.log
+HEADCHECK after the restart: HEAD 78e24b40d77cd05d55c8051eed11db2d92301a19 is this job's own result commits on top of the ref cb427b87ac3d525466790251edc5f6bd93f673a7 (only ci/ differs; the code is exactly the ref)
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T09:41:59Z)
+LINE 5/5 start 09:41:59: _ski_strips.js --snow 8,9 --max 900 into strips.log
+strips exit 0: pc6_skis packed: goes to 10 of 19;pc6_skis powder: goes to 17 of 19;cub_skis packed: goes to 17 of 19;cub_skis powder: goes to 19 of 19
+
+# 1. SKISARDENT, word for word (skis.log from the gate's header to its GATE line):
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1046.7,"maxSkiSinkCm":19.4,"maxSoftZcm":19.4,"skiPos":[1,1],"landing":{"run":66,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopL
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":71.7,"maxSkiSinkCm":20.9,"maxSoftZcm":20.9,"skiPos":[0.98],"roll":81,"vLiftoff":22.7,"tRoll":36.7,"holdSlide":5.7,"to15m":290,"stripLeftAtLiftoff":101,"wallS":174}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1050.33,"ph":"ROLLOUT","V":15.48,"tail":{"s":130.9,"off":26.9,"clr":0.17,"ground":1015.9},"cg":{"s":134.1,"off":31.7},"reason":null},"damage":{"yields":5160,"breaks":34,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT"
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":102.55,"ph":"STOP","V":15.33,"tail":{"s":-134.5,"off":-1.5,"clr":0.3,"ground":1010},"cg":{"s":-140.3,"off":-1.5},"reason":null},"damage":{"yields":1354,"breaks":24,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"TAXI","t":109.8
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 66 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.4 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 81 m (101 m of the strip left), 15 m over the lift-off point at 290 m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5160 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+
+# 2. each ARDENT leg in direct.log: case / leg / final phase / t / damage / landing / take-off, then the first 10 says:
+  skis_packed / land / ROLLOUT / t 1055.1 / damage {"yields": 5160, "breaks": 34, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
+      landing: null
+      firstYield: {"t": 1050.33, "ph": "ROLLOUT", "V": 15.48, "tail": {"s": 130.9, "off": 26.9, "clr": 0.17, "ground": 1015.9}, "cg": {"s": 134.1, "off": 31.7}, "reason": null}
+      other figures: maxSkiSinkCm 0.5; maxSoftZcm 0.5; skiPos [1]; stopLeft null; wallS 652
+      says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 487.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 538.7 strip-short: 210 m of strip for a 195 m landing run — landing short-field, no margin
+      says: 932.0 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
+  skis_packed / to / TAXI / t 109.8 / damage {"yields": 1354, "breaks": 24, "over": true, "reason": "broke up: the fuselage parted (TPB off the core)"}
+      firstYield: {"t": 102.55, "ph": "STOP", "V": 15.33, "tail": {"s": -134.5, "off": -1.5, "clr": 0.3, "ground": 1010}, "cg": {"s": -140.3, "off": -1.5}, "reason": null}
+      other figures: maxSkiSinkCm 0.8; maxSoftZcm 0.8; skiPos []; roll null; vLiftoff null; tRoll null; holdSlide null; to15m null; stripLeftAtLiftoff null; wallS 238
+      says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 108.4 capsized: on its back in HOLD at 30.6 m/s (bank -91 deg)
+      says: 109.8 replan: not lined up with a run ahead (-187 m, 38.6 m off) — planning the departure again
+  skis_powder / land / STOPPED / t 1046.7 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      landing: {"run": 66, "sink": -1.36, "V": 22, "offCentre": 0, "pastAim": 15, "k": 1, "three": true, "onStrip": true, "tdIn": 27, "stopLeft": 117}
+      firstYield: null
+      other figures: maxSkiSinkCm 19.4; maxSoftZcm 19.4; skiPos [1, 1]; stopLeft 35; wallS 725
+      says: 54.0 pivot: a turn of 33 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 487.6 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 538.7 strip-short: 210 m of strip for a 195 m landing run — landing short-field, no margin
+      says: 932.0 slip: high on energy on the short final (+12.5 m at idle) — slipping it down
+      says: 1030.9 slope: rolling up a 10.7 % grade - power on to the top, 85 m
+      says: 1043.6 slope-top: at the top of the strip
+  skis_powder / to / CLIMB / t 71.7 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      firstYield: null
+      other figures: maxSkiSinkCm 20.9; maxSoftZcm 20.9; skiPos [0.98]; roll 81; vLiftoff 22.7; tRoll 36.7; holdSlide 5.7; to15m 290; stripLeftAtLiftoff 101; wallS 185
+      says: 1.4 pivot: a turn of 50 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot
+      says: 57.2 committed-takeoff: past the point of stopping at V=10.7 with 156 m left — Vr in 76 m, continuing
+  cub_packed / land / STOPPED / t 846.7 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      landing: {"run": 65, "sink": -0.74, "V": 14.9, "offCentre": -0.6, "pastAim": 67, "k": 1, "three": true, "onStrip": true, "tdIn": 80, "stopLeft": 66}
+      firstYield: null
+      other figures: maxSkiSinkCm 0.3; maxSoftZcm 0.3; skiPos [1, 1]; stopLeft 37; wallS 437
+      says: 235.5 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 838.6 slope: rolling up a 6.0 % grade - power on to the top, 30 m
+      says: 843.7 slope-top: at the top of the strip
+  cub_packed / to / LINEUP / t 150 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      firstYield: null
+      other figures: maxSkiSinkCm 0.8; maxSoftZcm 0.8; skiPos []; roll null; vLiftoff null; tRoll null; holdSlide null; to15m null; stripLeftAtLiftoff null; wallS 237
+      says: 3.9 pivot: a turn of 109 deg that the wheels (11.4 m) cannot steer on the route - turning on the spot
+      says: 19.5 backtrack: the run needs 114 m, 176 m ahead of the hold - back along the strip to its end (27 m more): the whole strip
+      says: 30.5 pivot: the taxi point is behind — turning on the spot
+      says: 139.5 backtrack: rolling on to the end of the strip (34 m from it) to turn round 7 m from it - the whole strip for the take-off
+  cub_powder / land / STOPPED / t 852.9 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      landing: {"run": 26, "sink": -0.74, "V": 14.9, "offCentre": -0.6, "pastAim": 67, "k": 1, "three": true, "onStrip": true, "tdIn": 80, "stopLeft": 104}
+      firstYield: null
+      other figures: maxSkiSinkCm 16.8; maxSoftZcm 16.8; skiPos [1, 1]; stopLeft 38; wallS 470
+      says: 235.5 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+      says: 834.5 slope: rolling up a 9.8 % grade - power on to the top, 70 m
+      says: 849.9 slope-top: at the top of the strip
+  cub_powder / to / TAXI / t 150 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      firstYield: null
+      other figures: maxSkiSinkCm 15.8; maxSoftZcm 15.8; skiPos []; roll null; vLiftoff null; tRoll null; holdSlide null; to15m null; stripLeftAtLiftoff null; wallS 240
+      says: 3.9 pivot: a turn of 110 deg that the wheels (11.4 m) cannot steer on the route - turning on the spot
+      says: 106.3 lineup-timeout: could not line up in 60 s — stopping to replan
+      says: 108.4 replan: not lined up with a run ahead (145 m, 9.9 m off) — planning the departure again
+
+# 3. each ARDENT leg in w13.log: case / leg / final phase / t / damage / landing / take-off, then the first 10 says:
+  cub_powder / land / STOPPED / t 614.7 / damage {"yields": 0, "breaks": 0, "over": false, "reason": null}
+      landing: {"run": 50, "sink": 1.19, "V": 17.2, "offCentre": -0.3, "pastAim": 93, "k": 1, "three": false, "onStrip": true, "tdIn": 113, "stopLeft": 181}
+      firstYield: null
+      other figures: maxSkiSinkCm 16.5; maxSoftZcm 16.5; skiPos [1, 1]; stopLeft 163; wallS 348
+      says: 235.5 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+
+# 4. down8.log's TOTRACE block, whole:
+TOTRACE pc6_packed_down8_to (t | phase | Vg | pitch deg | de | thr | run m | cg-ground | vy)
+0 | ROLL | 0.00 | -5.2 | 0.01 | 0.00 | 0.0 | 1.44 | -0.00
+1 | ROLL | 0.62 | -6.9 | 0.35 | 0.34 | 0.2 | 1.44 | -0.01
+2 | ROLL | 1.71 | -0.8 | 0.05 | 0.34 | 1.4 | 1.42 | -0.20
+3 | ROLL | 2.12 | 2.9 | 0.03 | 0.34 | 3.4 | 1.42 | -0.20
+4 | ROLL | 2.07 | -2.5 | 0.21 | 0.34 | 5.4 | 1.45 | -0.16
+5 | ROLL | 2.49 | -2.8 | 0.19 | 0.34 | 7.7 | 1.44 | -0.17
+6 | ROLL | 2.65 | -2.3 | 0.16 | 0.34 | 10.1 | 1.45 | -0.16
+7 | ROLL | 2.73 | -1.7 | 0.15 | 0.34 | 12.6 | 1.44 | -0.15
+8 | ROLL | 2.69 | -1.0 | 0.14 | 0.34 | 15.0 | 1.45 | -0.11
+9 | ROLL | 2.50 | -0.1 | 0.13 | 0.34 | 17.2 | 1.44 | -0.08
+10 | ROLL | 2.17 | 0.8 | 0.11 | 0.34 | 19.0 | 1.45 | -0.03
+11 | ROLL | 1.72 | 1.6 | 0.10 | 0.34 | 20.4 | 1.44 | -0.01
+12 | ROLL | 1.16 | 2.2 | 0.09 | 0.34 | 21.3 | 1.44 | 0.01
+13 | ROLL | 0.56 | 2.5 | 0.09 | 0.34 | 21.8 | 1.44 | -0.00
+14 | ROLL | 0.10 | 2.7 | 0.08 | 0.43 | 21.9 | 1.46 | 0.05
+15 | ROLL | 0.09 | 2.7 | 0.09 | 0.53 | 22.0 | 1.47 | 0.01
+16 | ROLL | 0.38 | 2.9 | 0.08 | 0.63 | 22.1 | 1.48 | 0.01
+17 | ROLL | 0.98 | 3.2 | 0.08 | 0.65 | 22.5 | 1.48 | 0.02
+18 | ROLL | 1.52 | 3.8 | 0.06 | 0.65 | 23.1 | 1.48 | 0.04
+19 | ROLL | 1.88 | 4.6 | 0.03 | 0.65 | 23.7 | 1.47 | 0.09
+20 | ROLL | 1.72 | 5.0 | 0.03 | 0.65 | 24.0 | 1.46 | 0.10
+21 | ROLL | 0.85 | 5.0 | 0.03 | 0.65 | 24.1 | 1.47 | 0.09
+22 | ROLL | 0.05 | 5.0 | 0.02 | 0.71 | 24.0 | 1.48 | 0.02
+23 | ROLL | 0.07 | 5.0 | 0.03 | 0.81 | 24.0 | 1.48 | 0.01
+24 | ROLL | 0.14 | 5.1 | 0.01 | 0.91 | 24.0 | 1.48 | -0.01
+25 | ROLL | 0.11 | 5.1 | 0.01 | 1.00 | 24.0 | 1.48 | 0.01
+26 | ROLL | 0.18 | 5.0 | 0.02 | 1.00 | 24.0 | 1.48 | 0.06
+27 | ROLL | 0.34 | 4.9 | 0.02 | 1.00 | 24.0 | 1.49 | 0.05
+28 | ROLL | 0.51 | 5.1 | -0.02 | 1.00 | 24.1 | 1.48 | -0.04
+29 | ROLL | 0.51 | 4.8 | 0.02 | 1.00 | 24.2 | 1.47 | 0.01
+30 | ROLL | 0.58 | 4.6 | 0.01 | 1.00 | 24.3 | 1.48 | 0.09
+31 | ROLL | 0.68 | 4.7 | 0.01 | 1.00 | 24.5 | 1.48 | 0.01
+32 | ROLL | 0.70 | 4.5 | 0.01 | 1.00 | 24.8 | 1.47 | 0.07
+33 | ROLL | 1.13 | 4.6 | -0.00 | 1.00 | 25.3 | 1.48 | 0.06
+34 | ROLL | 1.02 | 4.5 | 0.01 | 1.00 | 25.8 | 1.48 | 0.05
+35 | ROLL | 0.94 | 4.4 | 0.00 | 1.00 | 26.3 | 1.48 | 0.07
+36 | ROLL | 1.16 | 4.4 | -0.00 | 1.00 | 27.0 | 1.48 | 0.04
+37 | ROLL | 1.01 | 4.3 | 0.00 | 1.00 | 27.6 | 1.48 | 0.06
+38 | ROLL | 1.21 | 4.3 | -0.01 | 1.00 | 28.3 | 1.48 | 0.06
+39 | ROLL | 1.27 | 4.3 | -0.01 | 1.00 | 29.2 | 1.47 | 0.07
+40 | ROLL | 1.19 | 4.1 | 0.00 | 1.00 | 30.0 | 1.48 | 0.06
+41 | ROLL | 1.36 | 4.1 | -0.01 | 1.00 | 31.0 | 1.48 | 0.06
+42 | ROLL | 1.35 | 4.1 | -0.00 | 1.00 | 32.1 | 1.47 | 0.07
+43 | ROLL | 1.29 | 3.9 | -0.00 | 1.00 | 33.1 | 1.48 | 0.06
+44 | ROLL | 1.63 | 4.0 | -0.01 | 1.00 | 34.3 | 1.48 | 0.05
+45 | ROLL | 1.54 | 4.0 | -0.00 | 1.00 | 35.6 | 1.47 | 0.09
+46 | ROLL | 1.50 | 3.8 | -0.00 | 1.00 | 36.9 | 1.48 | 0.07
+47 | ROLL | 1.82 | 3.8 | -0.01 | 1.00 | 38.4 | 1.48 | 0.05
+48 | ROLL | 1.74 | 3.8 | -0.00 | 1.00 | 40.0 | 1.47 | 0.09
+49 | ROLL | 1.73 | 3.5 | -0.00 | 1.00 | 41.5 | 1.48 | 0.07
+50 | ROLL | 2.11 | 3.7 | -0.01 | 1.00 | 43.3 | 1.48 | 0.05
+51 | ROLL | 2.03 | 3.6 | -0.00 | 1.00 | 45.2 | 1.48 | 0.10
+52 | ROLL | 2.01 | 3.4 | -0.00 | 1.00 | 47.1 | 1.48 | 0.07
+53 | ROLL | 2.40 | 3.4 | -0.01 | 1.00 | 49.2 | 1.48 | 0.06
+54 | ROLL | 2.37 | 3.4 | -0.00 | 1.00 | 51.5 | 1.47 | 0.10
+55 | ROLL | 2.35 | 3.2 | 0.01 | 1.00 | 53.8 | 1.48 | 0.08
+56 | ROLL | 2.70 | 3.2 | -0.00 | 1.00 | 56.2 | 1.48 | 0.08
+57 | ROLL | 2.80 | 3.3 | -0.01 | 1.00 | 59.0 | 1.47 | 0.11
+58 | ROLL | 2.77 | 3.1 | 0.01 | 1.00 | 61.7 | 1.48 | 0.09
+59 | ROLL | 2.86 | 2.9 | 0.01 | 1.00 | 64.5 | 1.48 | 0.09
+60 | ROLL | 3.36 | 3.1 | -0.00 | 1.00 | 67.6 | 1.47 | 0.05
+61 | ROLL | 3.27 | 3.1 | 0.01 | 1.00 | 70.9 | 1.48 | 0.12
+62 | ROLL | 3.26 | 2.7 | 0.02 | 1.00 | 74.2 | 1.48 | 0.08
+63 | ROLL | 3.58 | 2.7 | 0.01 | 1.00 | 77.5 | 1.49 | 0.08
+64 | ROLL | 3.90 | 3.0 | -0.00 | 1.00 | 81.4 | 1.47 | 0.10
+65 | ROLL | 3.85 | 2.9 | 0.01 | 1.00 | 85.2 | 1.48 | 0.11
+66 | ROLL | 3.83 | 2.5 | 0.02 | 1.00 | 89.0 | 1.48 | 0.09
+67 | ROLL | 4.14 | 2.4 | 0.02 | 1.00 | 92.9 | 1.49 | 0.07
+68 | ROLL | 4.61 | 2.8 | 0.00 | 1.00 | 97.4 | 1.47 | 0.09
+69 | ROLL | 4.50 | 2.9 | 0.01 | 1.00 | 102.0 | 1.48 | 0.13
+70 | ROLL | 4.46 | 2.5 | 0.03 | 1.00 | 106.4 | 1.48 | 0.10
+71 | ROLL | 4.50 | 2.2 | 0.03 | 1.00 | 110.9 | 1.48 | 0.08
+72 | ROLL | 5.22 | 2.4 | 0.01 | 1.00 | 115.7 | 1.49 | 0.05
+73 | ROLL | 5.28 | 2.9 | 0.00 | 1.00 | 121.0 | 1.47 | 0.12
+74 | ROLL | 5.16 | 2.8 | 0.02 | 1.00 | 126.2 | 1.48 | 0.14
+75 | ROLL | 5.10 | 2.4 | 0.03 | 1.00 | 131.3 | 1.48 | 0.11
+76 | ROLL | 5.13 | 2.0 | 0.04 | 1.00 | 136.4 | 1.48 | 0.06
+77 | ROLL | 5.77 | 2.1 | 0.03 | 1.00 | 141.7 | 1.49 | 0.06
+78 | ROLL | 6.04 | 2.8 | 0.00 | 1.00 | 147.7 | 1.47 | 0.12
+79 | ROLL | 5.85 | 2.9 | 0.02 | 1.00 | 153.6 | 1.48 | 0.14
+80 | ROLL | 5.73 | 2.5 | 0.03 | 1.00 | 159.4 | 1.48 | 0.14
+81 | ROLL | 5.71 | 2.1 | 0.05 | 1.00 | 165.1 | 1.48 | 0.08
+82 | ROLL | 5.85 | 1.7 | 0.05 | 1.00 | 170.8 | 1.48 | 0.06
+83 | ROLL | 6.76 | 2.2 | 0.03 | 1.00 | 177.0 | 1.49 | 0.00
+84 | ROLL | 6.64 | 2.8 | 0.03 | 1.00 | 183.7 | 1.47 | 0.10
+85 | ROLL | 6.38 | 2.7 | 0.03 | 1.00 | 190.2 | 1.48 | 0.16
+86 | ROLL | 6.31 | 2.3 | 0.05 | 1.00 | 196.5 | 1.48 | 0.11
+87 | ROLL | 6.30 | 1.8 | 0.06 | 1.00 | 202.8 | 1.48 | 0.07
+88 | ROLL | 6.66 | 1.6 | 0.06 | 1.00 | 209.1 | 1.49 | 0.03
+89 | ROLL | 7.51 | 2.4 | 0.03 | 1.00 | 216.1 | 1.47 | -0.02
+
+  (down8.log's other lines:)
+SKIROLL {"case":"pc6_packed_down8","grade":-0.08,"surf":"packed","ski":1,"mass":1460,"Vs0":19.48,"V0":22.41,"run":71.2,"t":8.4,"aMean":3.528,"muEff":0.36,"bands":[{"from":22.4,"to":17.9,"a":3.462},{"from":17.9,"to":11.2,"a":3.985},{"from":11.2,"to":4.5,"a":3.2
+SKIROLL {"case":"pc6_packed_down8_to","surf":"packed","ski":1,"mass":1457,"to":{"d":null,"ph":"ROLL"},"sheetTORun":89,"muTable":[0.04,0.08],"says":[]}
+
+| case | mass kg | V0 m/s | run m | t s | mean decel m/s2 (mu eff) | table mu | bands (from->to: a) | sink cm | capsized |
+|---|---|---|---|---|---|---|---|---|---|
+| pc6_packed_down8 | 1460 | 22.41 | 71.2 | 8.4 | 3.528 (0.36) | 0.04 | 22.4->17.9: 3.462; 17.9->11.2: 3.985; 11.2->4.5: 3.265 | 0 | false |
+
+| take-off | mass kg | lift-off at m | t s | V m/s | sheet TORun (flat, firm) | table mu | says |
+|---|---|---|---|---|---|---|---|
+| pc6_packed_down8_to | 1457 | none: ROLL moved - | - | - | 89 | 0.04 |  |
+
+# 5. strips.log, goes-to lines:
+pc6_skis packed: goes to 10 of 19
+pc6_skis powder: goes to 17 of 19
+cub_skis packed: goes to 17 of 19
+cub_skis powder: goes to 19 of 19
+  every 'not going there' say:
+  none in strips.log (the tool prints its table, where a no carries the run it needs, e.g. no 342)
+
+# the strips table, word for word:
+| strip | len m | grade % | pc6_skis packed | pc6_skis powder | cub_skis packed | cub_skis powder |
+|---|---|---|---|---|---|---|
+| East Point Clearing (nv_strip) | 150 | -0.1 | no 342 | no 177 | no 204 | go |
+| Sand Bar (w18) | 151 | 0 | no 342 | no 177 | no 204 | go |
+| Top of the World Strip (w16) alti | 176 | 4.8 | no 217 | go | go | go |
+| Ardent Altiport (mt_strip) alti | 210 | 9 | go | go | go | go |
+| Mountainside Strip (w4) alti | 216 | -21.1 | go | go | go | go |
+| Barely A Strip (w17) | 217 | 19 | no 342 | go | go | go |
+| Cabin Lake Meadow (w11) alti | 235 | 5 | go | go | go | go |
+| Deer's Bar (w24) | 248 | 2.2 | no 342 | go | go | go |
+| Copperhead Mine Street (mn_strip) | 250 | 0 | no 342 | go | go | go |
+| Old Community Runway (w6) | 294 | 2.2 | no 342 | go | go | go |
+| Cannery Runway (w5) | 310 | 0 | no 342 | go | go | go |
+| The Ridge (w12) | 324 | 0.6 | no 342 | go | go | go |
+| Skyline Altiport (tw_ski) alti | 334 | 6.7 | go | go | go | go |
+| Bear Hilltop (w13) | 344 | 0 | go | go | go | go |
+| Glider Field (w23) | 378 | 2.1 | go | go | go | go |
+| Cabin Strip (w1) | 383 | 4 | go | go | go | go |
+| Hiking Strip (w8) | 390 | 0 | go | go | go | go |
+| Fishing Village Strip (w3) | 543 | 2.6 | go | go | go | go |
+| Plateau Wild Strip (w15) | 746 | 1.6 | go | go | go | go |
