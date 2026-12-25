@@ -1,0 +1,18 @@
+TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+avionics 5.200
+bracing 23.722
+cabin 80.000 (payload)
+cargo 10.000 (payload)
+elec 14.248
+engines 144.272
+fuel 65.520 (payload)
+furnish 9.935
+fuselage 42.358
+gear 40.050
+outfit 38.126
+paint 5.836
+panel 3.150
+stol 0.776
+tail 15.835
+vessel 6.740
+wings 56.317

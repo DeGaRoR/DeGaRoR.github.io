@@ -1,1 +1,4 @@
 9b66214209~1 TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+9b66214209 TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+c7f0187a23 TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+27d380e001 TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined

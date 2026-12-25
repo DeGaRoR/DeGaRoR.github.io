@@ -1,0 +1,55 @@
+DONE deform-ccub
+9b66214209~1 TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+9b66214209 TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+c7f0187a23 TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+27d380e001 TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+-- before vs on FIN-KEEL
+1c1
+< TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+---
+> TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+3c3
+< bracing 23.722
+---
+> bracing 23.716
+9,11c9,11
+< furnish 9.935
+< fuselage 42.358
+< gear 40.050
+---
+> furnish 9.926
+> fuselage 42.353
+> gear 40.043
+16c16
+< tail 15.835
+---
+> tail 15.563
+18c18
+< wings 56.317
+---
+> wings 56.309
+-- trial-4b vs no-keel
+1c1
+< TOTAL empty 406.256 kg; node mass 561.776 cg 0.6174,0.5964; 395 members, 95 nodes; tail.keel {"S":0.15174,"dy":0.1589,"dx":0.2551,"c":0.5043}
+---
+> TOTAL empty 406.563 kg; node mass 562.083 cg 0.6192,0.5970; 395 members, 95 nodes; tail.keel undefined
+3c3
+< bracing 23.716
+---
+> bracing 23.722
+9,11c9,11
+< furnish 9.926
+< fuselage 42.353
+< gear 40.043
+---
+> furnish 9.935
+> fuselage 42.358
+> gear 40.050
+16c16
+< tail 15.563
+---
+> tail 15.835
+18c18
+< wings 56.309
+---
+> wings 56.317
