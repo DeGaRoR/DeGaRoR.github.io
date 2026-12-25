@@ -1,4 +1,5 @@
-RUNNING deform-settle-2 (20:46:24): 1 cards settled so far
+RUNNING deform-settle-2 (20:46:57): 2 cards settled so far
 origin/master built 00457e2f31 20:45:59
 == settle_origin_master.txt
 1 RESULT cub_2026-09-20_corrected.json | nb 404 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
+2 RESULT jodel_2026-09-20_corrected.json | nb 502 | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 0/600 last frames | no yield
