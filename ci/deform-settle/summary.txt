@@ -1,1 +1,1 @@
-RUNNING since 2026-12-25T20:40:25Z (WORKER-5)
+STOPPED before its run.sh started (WORKER-5, 20:40:49Z): * A0 REDS replaced deform-settle with deform-settle-2 (claude/scratch-deform-settle-2 3a750441ae) - the old run.sh's checkout after the build put the stale core back. No result here; see claude/ci-results-deform-settle-2. WORKER-5's planned variant of this job is dropped too.
