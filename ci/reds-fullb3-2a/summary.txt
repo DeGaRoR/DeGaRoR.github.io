@@ -1,9 +1,9 @@
 reds-fullb3-2a on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 8 lines done; updated 16:31:49Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 8 lines done; updated 16:44:04Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
-RETRACT pending (line 02)
+RETRACT PASS  | GATE RETRACT: PASS
 RWYTREES pending (line 03)
 GFX pending (line 04)
 ATMO pending (line 04)
@@ -35,4 +35,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   SHEETWORKER SKIPPED-BROWSER
   GARAGEBUGS SKIPPED-BROWSER
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 3
+counts so far: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 3
