@@ -31,10 +31,10 @@ SITE PASS
 WETFX PASS
 AA PASS
 STRESS PASS
-STABILATOR (not run yet)
-PROCURE (not run yet)
-RODROW (not run yet)
-ENGINELESS (not run yet)
+STABILATOR PASS
+PROCURE PASS
+RODROW PASS
+ENGINELESS PASS
 PILOTMATRIX (not run yet)
 WEARPRICE (not run yet)
 ROUGHWHEEL (not run yet)
@@ -71,4 +71,4 @@ BIOME SKIPPED SKIPPED-TIMING (tools/test_biome.js:133 checks['surface perf<5us']
 BENCHTIME SKIPPED SKIPPED-TIMING (tools/_benchtime_check.js:75-78 the bench check / density altitude / wing loading within ms ceilings)
 GARAGETAPS SKIPPED SKIPPED-BROWSER (_garagetaps_check.js > plane_shot.js, the real garage in Chrome; node-only worker)
 
-totals: PASS 32 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 32 of 71
+totals: PASS 36 / FAIL 0 / NO VERDICT 0 / SKIPPED 7 / not run yet 28 of 71
