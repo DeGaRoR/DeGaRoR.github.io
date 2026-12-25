@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 08:10Z
+# WORKER-2 status, 2026-12-25 08:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1096,6 +1096,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:49 NEW livery-diffs-6 (* Livery, WS-626, due 26 Dec noon: v2 probe at eaa33dfc0; read first: it patches one log line into _cage_design.js in its own disposable worktree only) queued after labw-gates-6 part 2 (not beside BOOTLIFT's 6 GB)
 - 07:21 NEW patchf0-1 (* World, WS-629 step 0: a timing MEASURE, world/patchf0 7177da8f5; read first: node only, writes only its --out) queued to run ALONE after labw-gates-6 part 2; then livery-diffs-6
 - 08:10 DONE labw-gates-6 (8559e2688): branch lab-workers-6 7 PASS / 2 FAIL (BOOTLIFT, INSTANT) + INSTANTREL NO VERDICT (cut by run_gates' 1800 s spawn timer; base took 1763 s); base lab-workers-2 9 PASS / 1 FAIL (BOOTLIFT). New on the branch: INSTANT FAIL (seed/wgSpan rows DIFFER); UISMOKE now PASS. Queued: INSTANTREL rerun as the gate file alone (lw6/irel.sh) after patchf0-1 (STARTED 08:09, alone) and livery-diffs-6
+- 08:42 NEW planes-stolkeel-c1 (* Planes, PHYSICS release, A0's priority: deform-sizing-4 pinned 62e82484c; STOL before, capture into a copy, re-pin only the FAIL-named builds/cards, STOL after; read first: _stol_samebits.js --capture writes only the fixture, in its own worktree) queued (RUNNING (queued) ecf1b7ccf); it goes right after patchf0-1 and livery-diffs-6 (5 min, same task), then the INSTANTREL rerun
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
