@@ -1,0 +1,22 @@
+[run_gates] 0/3 jobs done · running FINALCLEAR 30 s, NEWPLANE 30 s
+[run_gates] 2/3 jobs done · running FINALCLEAR 60 s
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 77 s
+GATE FINALCLEAR: PASS
+=== NEWPLANE ===
+  ok     random 20812#4: composed and built (lsa pusher radial mid floats, empty 424 kg)
+  71 ok, 0 failed, 44.8 s
+GATE NEWPLANE: PASS
+=== BUILT ===
+  build inputs moved since 88761dc5a: 12 committed (flyDiy/src/viewer/app.js, flyDiy/src/viewer/body.html, flyDiy/src/viewer/boot_cards.js, flyDiy/src/viewer/design_flow.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+FINALCLEAR PASS    83.7 s
+NEWPLANE  PASS    44.8 s
+BUILT     PASS     2.9 s
+total            131.4 s
+wall              83.7 s  (jobs 2)
+
+BATTERY: PASS
