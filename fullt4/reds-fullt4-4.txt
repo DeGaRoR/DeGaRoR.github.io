@@ -1,0 +1,15 @@
+# JOB reds-fullt4-4: ref=62f3d143a52b2a117ef73012fef209ad8addbca8 cmd= (47 gates + DERIVED 15 of 44; each line is one command, run from flyDiy/, in this order; BUILD first: the ref is sources only)
+node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 2 10 25 54 61 6 18 23 85 97 105 109 123 126 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 15 of 44; a row per aeroplane in summary.txt
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE-PHONEFLY,UISMOKE,WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10,BENCHTIME
