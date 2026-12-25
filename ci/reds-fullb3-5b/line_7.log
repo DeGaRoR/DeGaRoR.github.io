@@ -1,0 +1,45 @@
+=== EDITFAST ===
+ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
+  ok   1b the roll-out lays the flight screen out as the garage is left
+  ok   1c the panels flLayout places sit in #ui, and the shed hides #ui (body.mode-ws #ui visibility:hidden)
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
+=== EDITFASTEQ ===
+--- shard 0/4 (566.0 s) ---
+cub     sliders moved 40 of 40 (every 9th of 356, from 0) | rays checked 212696, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (566 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (1214.4 s) ---
+dc3     sliders moved 38 of 38 (every 10th of 375, from 0) | rays checked 836200, sections checked 6600 | differing 0  SAME  (1214 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (982.8 s) ---
+cessna  sliders moved 40 of 40 (every 11th of 440, from 0) | rays checked 179832, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (983 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (790.6 s) ---
+pc6     sliders moved 38 of 38 (every 10th of 374, from 0) | rays checked 353592, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (790 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 3928 with a path: marker on 3927, 1 sent whole; bytes 35.13 MB against 540.92 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.17 MB against 38.19 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 27.53 MB against 128.55 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.44 MB against 126.44 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+
+──────── summary ────────
+EDITFAST  PASS     0.0 s
+EDITFASTEQ PASS  1214.4 s  [4 shards]
+SNAPSAME  PASS    93.8 s
+total           1308.2 s
+
+BATTERY: PASS
+exit 0
