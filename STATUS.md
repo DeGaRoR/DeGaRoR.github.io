@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 01:04Z
+# WORKER-2 status, 2026-12-25 01:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1063,6 +1063,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:49 DONE reds-fullb2-5b (fac854e1c): 41 PASS / 5 FAIL / 0 NO VERDICT over 46 run_gates gates + DERIVED 3 PASS / 1 FAIL of 4 aeroplanes; FAIL DMGTYRE (5), DMGDAMP (4), PHONETAP (2, this container has no GPU: it wants the box), DESTTO (1 shard of 3), ARCHETYPES (3), DERIVED list:58 PC-6 on Wiplines (14 of 868 stand objects differ, 5th decimal). Wall 22:31-00:48. No OOM kill. gliders-tab2 STARTED 00:49 (* Game: the user's physics_table.sh end to end)
 - 00:54 DONE flr-b3 (HELPER-A, 885cac150): P side 2cd0ca701 12/12 gates, 6 PASS / 6 FAIL / 0 NV. PILOTMATRIX PASS (no cell worse than the baseline; 10 good / 5 warn / 3 bad = stearman HOME calm/x2/x4; vs b2reds-1 BASE: cub x4 swing 27.4 -> 12.4, hamfist sink 2.04 -> 0.32). PASS PILOT, WS109, STOL, GLIDE, SAILPLANE. FAIL TAKEOFF (1: cub East Point turn-around), TAILWHEEL (1: I down & out roll-out), TOW (1 shard: ALTIPORT push-off lands off Glider Field), UNIFY and ALTIPORT (rows word for word the same as b2reds-1 BASE's), APSMOOTH (4 level cells: cub, jodel h rms 50.13 m, c172, mosquito). HELPER-A idle now
 - 01:04 NEW gliders-sz1 (* Game for A0, PHYSICS's blocker: Deform's sizing on the gliders; e46739c8e, a trial tree; 2 fleet_scan --full-nocert + 6 glider_probe runs; read first: the probe writes nothing) queued right after gliders-tab2 (running since 00:49), own container; RUNNING at its start, PARTIAL after the two archae launches
+- 01:18 NEW labw-gates-6 (* Garage · phone UI, A0's order 25 Dec, batch 2, after ~05:00): branch lab-workers-6 05f77b382 (9 gates --jobs=1, INSTANTREL alone) here after gliders-sz1; base = labw-gates-5's base side (lab-workers-2), running on HELPER-D now, reused, not run twice; lab-workers-5 dead: nothing of -5 left queued (its branch side was done and pushed, 8ce06fa19). RUNNING line at its start
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
