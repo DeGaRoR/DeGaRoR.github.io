@@ -1,0 +1,14 @@
+id: reds-fullb3-7m2
+ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3)
+list: claude/reds-full-jobs 2d996593e fullb3s/fullb3-7m2.txt
+start UTC: reds-fullb3-7m2
+nproc: 2026-12-25T19:02:23Z
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids 4 are taken out of their --only lists (cloud node-only rule)
+id: BENCHTIME|CREWLOAD|PREMISES|FLOATDUP|GARAGETAPS|HBPHONE|NOCONES|PILOTPAGE|TREESHEETS
+ref:  (claude/a0-brutus-3)
+list: claude/reds-full-jobs 2d996593e fullb3s/fullb3-7m2.txt
+start UTC: 
+nproc: 
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids  are taken out of their --only lists (cloud node-only rule)

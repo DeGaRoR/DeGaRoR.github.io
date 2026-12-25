@@ -1,1 +1,9 @@
-QUEUED at 2026-12-25T18:40:39Z at [CLOUD] WORKER-9: queued by A0 REDS's order 'at once, ahead of everything else'. The REDS lane is in reds-fullt4-9's line 05 (WINGFLEX, WS109, ... since 18:29Z); fullt4-9 is paused at that line's end. Order here: fullb3-7m2 -> angledpins-1 -> deform-sp -> wallride-s1 -> the rest of fullt4-9.
+RUNNING - IN PROGRESS (0 of 4 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, claude/a0-brutus-3, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session: .
+
+BENCHTORN          not run yet
+COCKPITCTL         not run yet
+PANELRULES         not run yet
+ENGN               not run yet
+ROUNDTRIP          not run yet
