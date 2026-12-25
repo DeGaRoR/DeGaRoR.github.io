@@ -1,3 +1,5 @@
+NO VERDICT livery-diffs-5: both builds ok (exit 0), but tailprobe.js THREW on both sides before printing a line: 'Error: CAGE2 not loaded' at _cage_design.js:3983 designFull <- designBake <- engconfig_fixtures.js:27 bake <- jobs/tailprobe.js:32 (after 'cage fin layer: _fin_gen.js not loaded', 'cage stab layer: _fin_gen.js not loaded'); so the probe JSONs are empty and the diff step's JSON.parse failed. The probe needs the cage modules (CAGE2, _fin_gen.js) loaded before EF.bake; run as given, nothing changed. Full errors: probe_P.err, probe_Q.err.
+
 livery-diffs-5: caches OFF; P = 7a4bed59873b3eb6c4947bfa9220840919db1b12 (first parent), Q = 90a50484c47f5963d3d0cb2044b0f612e5bfb580 (engrows-1's merge)
 P probe exit 1 (0 bytes)
 Q probe exit 1 (0 bytes)
