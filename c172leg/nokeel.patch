@@ -1,0 +1,21 @@
+commit 3ad713a352ff4b35f55f18a0dc515b9e6dfa058e
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Fri Dec 25 11:31:47 2026 +0100
+
+    ci input dmgwall-keel-1: GATE DMGWALL metal trunk-2.5, keel vs FLYDIY_NOKEEL=1 on Deform's 62e82484c1, both unsized, 24 members per arm, per-member leak by wall group - not for merging
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/flyDiy/src/core/60_gen_spec.js b/flyDiy/src/core/60_gen_spec.js
+index cbda2a347c..ca23cfff25 100644
+--- a/flyDiy/src/core/60_gen_spec.js
++++ b/flyDiy/src/core/60_gen_spec.js
+@@ -6913,6 +6913,8 @@ function clampSpec(spec) {
+   // FIN-KEEL (21 Dec): the keel tab's area flown where it is drawn, under the post (the join's tail.keel: S m2 of Sv,
+   // dy m its quarter chord under the post's top, dx m aft of the fin root's mid-chord, c m its chord). Absent or not a
+   // number: deleted - the whole of Sv flies on the fin's truss, as every build before it
++  // (ci input dmgwall-keel-1, not for merging: FLYDIY_NOKEEL=1 flies the old arithmetic, no keel)
++  if (typeof process !== 'undefined' && process.env && process.env.FLYDIY_NOKEEL === '1') delete S.tail.keel;
+   { const K = S.tail.keel;
+     if (K && typeof K === 'object' && [K.S, K.dy, K.dx, K.c].every(v => v != null && isFinite(+v)) && +K.S > 0 && S.tail.Sv > 0)
+       S.tail.keel = { S: genClamp(+K.S, 0, 0.5 * S.tail.Sv), dy: genClamp(+K.dy, 0, 2), dx: genClamp(+K.dx, -2, 3),
