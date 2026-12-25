@@ -1,4 +1,4 @@
-RUNNING flr-b3: P 2cd0ca701d 9/12 gates run; first runs P/F/NV 6/3/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS
+RUNNING flr-b3: P 2cd0ca701d 11/12 gates run; first runs P/F/NV 6/5/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS, UNIFY FAIL, ALTIPORT FAIL
 flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b2a19 (claude/pilot-flarerise-b3). Verdicts from each gate's own "GATE NAME: verdict" lines only; a section read whole from its === header to the next; rows below are every ok / ~ / X / FAIL row of the section word for word (timing-table rows left out); a gate with no GATE line is NO VERDICT.
 
 == meta (exit codes, HEAD check, batches, reruns)
@@ -12,6 +12,9 @@ flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b
   batch 2: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 0.93 1.37 1.80 2/163 23708
   batch 2: TAILWHEEL,TOW,GLIDE,SAILPLANE at --jobs=2
   batch 2 step gates: exit 1  (2026-12-24T23:31:28Z .. 2026-12-24T23:58:21Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TAILWHEEL,TOW,GLIDE,SAILPLANE > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/b2.log 2>&1
+  batch 3: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 0.96 1.68 2.12 2/156 24367
+  batch 3: UNIFY,ALTIPORT at --jobs=2
+  batch 3 step gates: exit 1  (2026-12-24T23:58:32Z .. 2026-12-25T00:34:37Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ALTIPORT > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/b3.log 2>&1
 
 == PILOTMATRIX
   [run in pm.log] GATE lines: PASS
@@ -464,10 +467,48 @@ flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b
     ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
 
 == UNIFY
-  not run
+  [run in b3.log] GATE lines: FAIL / FAIL / FAIL / FAIL
+  [run in b3.log] rows (30):
+    ok   TABLE   Stig (expert): STOL yes, glider yes
+    ok   TABLE   Megan (bush): STOL yes, glider yes
+    ok   TABLE   Brian (club): STOL no, glider no
+    ok   TABLE   Remy (student): STOL no, glider no
+    ok   TABLE   Bryce (hamfist): STOL no, glider no
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+    ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.3 m off, sink 1.65, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+    ok   TABLE   Stig (expert): STOL yes, glider yes
+    ok   TABLE   Megan (bush): STOL yes, glider yes
+    ok   TABLE   Brian (club): STOL no, glider no
+    ok   TABLE   Remy (student): STOL no, glider no
+    ok   TABLE   Bryce (hamfist): STOL no, glider no
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.4 m off, sink 0.48, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+    ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.0 m off, sink 0.39, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+    ok   TABLE   Stig (expert): STOL yes, glider yes
+    ok   TABLE   Megan (bush): STOL yes, glider yes
+    ok   TABLE   Brian (club): STOL no, glider no
+    ok   TABLE   Remy (student): STOL no, glider no
+    ok   TABLE   Bryce (hamfist): STOL no, glider no
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.32, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+    ok   TABLE   Stig (expert): STOL yes, glider yes
+    ok   TABLE   Megan (bush): STOL yes, glider yes
+    ok   TABLE   Brian (club): STOL no, glider no
+    ok   TABLE   Remy (student): STOL no, glider no
+    ok   TABLE   Bryce (hamfist): STOL no, glider no
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+    ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 4.5 m off, sink 1.72, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
 
 == ALTIPORT
-  not run
+  [run in b3.log] GATE lines: FAIL (1) / FAIL (2) / FAIL (3) / PASS
+  [run in b3.log] rows (6):
+    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+    FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+    FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+    FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
 
 == APSMOOTH
   not run
