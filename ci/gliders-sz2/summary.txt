@@ -1,0 +1,47 @@
+DONE gliders-sz2 on ff5a4dd65 (physics-trial-2): 6 of 6 launches landed ON, breaks 0 / yields 0 on all; both scans "sizing applied"; WINGFLEX ls4 FAIL (1) (1 g-park 6.39 %, band <= 6)
+HEAD checked after checkout -f and after the build (meta.txt); built here, never committed; every step exited 0 except WINGFLEX (rc 1, its FAIL)
+
+== fleet_scan lines, whole:
+  builds/archaeopteryx_2026-11-10.json                       167.9 kg  SM   21.6  cg 1.319 np 1.538  vTaper 0.82 hTaper 0.84 postGap 0.67  Vs 11.5 climb 2.92 roc 3.20 Vmax 33.5 L/D 17.3 cert - / - sizing applied 1.71 kg
+  builds/candidates/ls4_2026-11.json                         508.3 kg  SM   32.2  cg 1.680 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert - / - sizing applied 2.63 kg
+
+== the 6 launches (END line whole = the verdict: landed ON/OFF, where, distance from the centre, breaks/yields; then the tow line force):
+-- archae cartow  (03_archae_cartow.log)
+  TOW plan v 18.5 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+  110.2 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.11 kN
+  END archae cartow: phase STOPPED, outcome completed; at xw_rough (90 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.7; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  LINEPEAK ground 0.72 kN (0.44 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -1.5 deg to the right, -0.2 deg above the horizon
+  LINEPEAK low    0.53 kN (0.32 W) at t 14.5 s, V 19.2 m/s, h 10.0 m; the line 17.7 deg under the forward axis, 0.0 deg to the right, -1.6 deg above the horizon
+  LINEPEAK climb  1.11 kN (0.68 W) at t 56.3 s, V 22.3 m/s, h 252.1 m; the line 51.5 deg under the forward axis, 0.0 deg to the right, -39.2 deg above the horizon
+-- archae winch  (04_archae_winch.log)
+  WINCH vT 18.5 m/s, weak 1.6 kN, hook nodes 7
+  54.3 RELEASED 234 m (the top of the launch (the back-release: the line 70° up)), line max 1.04 kN
+  END archae winch: phase STOPPED, outcome completed; at xw_rough (88 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  LINEPEAK ground 0.83 kN (0.51 W) at t 1.0 s, V 0.2 m/s, h 0.5 m; the line 0.7 deg under the forward axis, -0.8 deg to the right, -0.2 deg above the horizon
+  LINEPEAK low    0.85 kN (0.52 W) at t 5.7 s, V 19.0 m/s, h 1.5 m; the line 13.2 deg under the forward axis, 0.1 deg to the right, -0.3 deg above the horizon
+  LINEPEAK climb  1.04 kN (0.63 W) at t 15.9 s, V 18.2 m/s, h 68.6 m; the line 33.5 deg under the forward axis, 0.0 deg to the right, -5.2 deg above the horizon
+-- archae self  (05_archae_self.log)
+  END archae self: phase STOPPED, outcome completed; at w23 (19 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+-- archae self HOME  (06_archae_self_HOME.log)
+  END archae self: phase STOPPED, outcome completed; at HOME (266 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.40; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+-- ls4 winch  (07_ls4_winch.log)
+  WINCH vT 34.9 m/s, weak 8.0 kN, hook nodes 1
+  31.0 RELEASED 370 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN
+  END ls4 winch: phase STOPPED, outcome completed; at w23 (0 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+  LINEPEAK low    2.42 kN (0.49 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+  LINEPEAK climb  5.45 kN (1.09 W) at t 11.1 s, V 36.2 m/s, h 50.6 m; the line 46.6 deg under the forward axis, 0.0 deg to the right, -4.0 deg above the horizon
+-- ls4 cartow  (08_ls4_cartow.log)
+  TOW plan v 33.3 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  65.7 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 4.36 kN
+  END ls4 cartow: phase STOPPED, outcome completed; at w23 (7 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field direct>downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  LINEPEAK ground 1.33 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+  LINEPEAK low    1.03 kN (0.21 W) at t 32.4 s, V 30.0 m/s, h 10.0 m; the line 14.1 deg under the forward axis, -0.0 deg to the right, -1.6 deg above the horizon
+  LINEPEAK climb  4.36 kN (0.87 W) at t 47.9 s, V 36.2 m/s, h 214.0 m; the line 61.7 deg under the forward axis, 0.0 deg to the right, -32.4 deg above the horizon
+
+== WINGFLEX ls4 (09_wingflex_ls4.log), word for word:
+  arch ls4                       sailplane  semi 7.50 m | park-jig -1.16 % | 1 g-park 47.9 cm = 6.39 % (band <= 6) | linearity 1.96 | CG 30.7 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 60.2 mm)  [baseline 0.063]
+  FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  RED arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  GATE WINGFLEX: FAIL (1)

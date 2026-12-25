@@ -1,0 +1,22 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 33520 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 168 kg, Vs 11.5 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -7.6 deg
+   0.0 PHASE ROLL agl 1 V 0.0 water 5.0 kg
+   6.5 LIFT-OFF 13.1 m/s, 41 m from the start
+   6.5 PHASE LIFTOFF agl 1 V 13.2 water 5.0 kg
+  11.9 PHASE CLIMB agl 11 V 16.3 water 5.0 kg
+  70.8 PHASE CROSSWIND agl 189 V 17.9 water 5.0 kg
+  92.7 PHASE DOWNWIND agl 255 V 16.2 water 5.0 kg
+  92.8 PHASE GLIDE agl 255 V 16.1 water 5.0 kg (dumping 1.67 kg/s)
+ 354.6 PHASE FLARE agl 3 V 14.0 water 0.5 kg
+ 358.8 PHASE ROLLOUT agl 1 V 13.4 water 0.5 kg
+ 366.4 PHASE STOPPED agl 1 V 0.3 water 0.5 kg
+END archae self: phase STOPPED, outcome completed; at HOME (266 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.40; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 265.7 m, across 0.1 m (half-width 22.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":11.9,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":92.8,"code":"motor-off","note":"motor off on the downwind, 255 m up - landing as a glider"},{"t":92.8,"code":"out-of-energy","note":"gliding (no engine running) at t=93 s, 255 m up — gliding to Jolene AFB 13/31, 318 m away - a glider's circuit, left-hand, landing heading 311 deg"},{"t":92.8,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":107.7,"code":"glider-circuit","note":"burn at 244 m over the aim"},{"t":239,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":288.9,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":306.3,"code":"glider-circuit","note":"final at 54 m over the aim"},{"t":306.3,"code":"slip","note":"high on the final with no airbrakes (36 m over the glide) - slipping it down"}]
+GLIDER {"field":"Jolene AFB 13/31","way":"heading 311 deg","side":"left","W":225,"E":14.2,"Em":15.8,"stages":[{"t":107.7,"stage":"burn","h":244},{"t":239,"stage":"downwind","h":115},{"t":288.9,"stage":"base","h":70},{"t":306.3,"stage":"final","h":54}],"aim":514,"fLDG":0,"flap":false,"hOver":36,"slipMax":1}

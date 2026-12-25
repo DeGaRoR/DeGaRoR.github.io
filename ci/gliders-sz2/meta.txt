@@ -1,0 +1,14 @@
+start 2026-12-25T08:36:14Z nproc 4 kills 0 HEAD ff5a4dd65917dabe7637416c909072abcb68999a
+00_build rc=0 2026-12-25T08:36:17Z
+HEAD after build ff5a4dd65917dabe7637416c909072abcb68999a
+01_scan_archaeo rc=0 2026-12-25T08:36:26Z
+02_scan_ls4 rc=0 2026-12-25T08:36:38Z
+03_archae_cartow rc=0 2026-12-25T08:46:51Z
+04_archae_winch rc=0 2026-12-25T08:53:14Z
+05_archae_self rc=0 2026-12-25T08:56:53Z
+06_archae_self_HOME rc=0 2026-12-25T08:59:36Z
+07_ls4_winch rc=0 2026-12-25T09:06:23Z
+08_ls4_cartow rc=0 2026-12-25T09:14:27Z
+09_wingflex_ls4 rc=1 2026-12-25T09:15:16Z
+end 2026-12-25T09:15:16Z HEAD ff5a4dd65917dabe7637416c909072abcb68999a
+job: gliders-sz2 (* Game); ref ff5a4dd65917dabe7637416c909072abcb68999a; WORKER-7, no helper (livery-diffs-6 and livery-engcfg-write-2 ran beside it on the other cores; node only); the job's cmd run step by step from flyDiy/ in the same order and with the same && / ; chaining, one log per step + run.log (all)
