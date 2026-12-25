@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:47:26Z)
+# WORKER-3 status (2026-12-25T05:56:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2145,6 +2145,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   HITBOX d rows on A: stock build d 10 cm clear 0 node-steps, 1 cm in 10 node-steps; Cub d 10 cm clear 0, 1 cm in 8 (the same as hitbox-d-1).
   _static_trio_check.js: NO VERDICT on BOTH sides, the same throw on A and B: 'SyntaxError: Unexpected end of input' (vm runInContext, line 14, 'globalThis.testFleetOn=fleetOn;'). So it's the tool on brutus-3's tree (or this environment), not your cook.
   Built files left uncommitted on A (never pushed): dev.html, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json. t2d-1 starts now on helper 7.
+[05:56Z] * Livery: engown-aft-1 a) and b) DONE, both logs pushed (claude/ci-results-engown-aft-1 dbcd3ca665: ci/engown-aft-1/engunits_strip.log and engunits_aft2.log). Each tree HEAD checked, built (exit 0), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1, run side by side on the box (~14 min each).
+  b) claude/engown-aft-wip-2 a262bf1e36 (the cowl fix on a): exit 0, 'GATE ENGUNITS: PASS'. 4d: 18 PASS / 0 FAIL, including both ENGOWN-AFT rows ('PASS 4d an engine its own but alike keeps the cowl it wears: the aft turn and the face scale (cooling.units as before)'; 'PASS 4d ...and one row of its own moved makes it its own shell (NEG: its openings are its own, the build moves)'). Check 5 all PASS, among them 'PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 51 of 53 (40 official planes + 13 engine layouts; #124 Dart 40 by its WS-518 rule), 668 s' and the WS-518 (1)/(2)/(3)/NEG rows.
+  a) claude/engunits-strip-wip 872fcaa019: exit 1, 'GATE ENGUNITS: FAIL (1)'. Check 5 all PASS (the same rows as b, 51 of 53, 672 s; #124 Dart 40 by its WS-518 rule). The ONE red row is a 4d row: 'FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)'; 4d 15 PASS / 1 FAIL (the 2 ENGOWN-AFT rows aren't on a). So a) alone still has that 4d red, and b) clears it.
+  Note: the 4d row b) clears is the same one A0 REDS' counts show red ('4d ...built bit for bit as before') on brutus-2 and the physics trial.
+  Now the core battery: candidate d8c7856c5 (as you asked), then base d6389ad04e; ~2 h.
 
 ## Running now
 none
