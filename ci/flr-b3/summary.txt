@@ -1,4 +1,4 @@
-RUNNING flr-b3: P 2cd0ca701d 11/12 gates run; first runs P/F/NV 6/5/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS, UNIFY FAIL, ALTIPORT FAIL
+RUNNING flr-b3: P 2cd0ca701d 12/12 gates run; first runs P/F/NV 6/6/0; PILOTMATRIX PASS, TAKEOFF FAIL, PILOT PASS, WS109 PASS, STOL PASS, TAILWHEEL FAIL, TOW FAIL, GLIDE PASS, SAILPLANE PASS, UNIFY FAIL, ALTIPORT FAIL, APSMOOTH FAIL
 flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b2a19 (claude/pilot-flarerise-b3). Verdicts from each gate's own "GATE NAME: verdict" lines only; a section read whole from its === header to the next; rows below are every ok / ~ / X / FAIL row of the section word for word (timing-table rows left out); a gate with no GATE line is NO VERDICT.
 
 == meta (exit codes, HEAD check, batches, reruns)
@@ -15,6 +15,8 @@ flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b
   batch 3: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 0.96 1.68 2.12 2/156 24367
   batch 3: UNIFY,ALTIPORT at --jobs=2
   batch 3 step gates: exit 1  (2026-12-24T23:58:32Z .. 2026-12-25T00:34:37Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UNIFY,ALTIPORT > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/b3.log 2>&1
+  aps: same built tree 2cd0ca701d16ff3c16e735609f790900013b2a19, loadavg 1.00 1.50 1.79 2/154 24702
+  aps step apsmooth: exit 1  (2026-12-25T00:34:49Z .. 2026-12-25T00:53:58Z)  timeout 6600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=APSMOOTH > /tmp/claude-0/s/123373875835/scratchpad/w2s/out-flr-b3/aps.log 2>&1
 
 == PILOTMATRIX
   [run in pm.log] GATE lines: PASS
@@ -511,4 +513,25 @@ flr-b3 (* Pilot via WORKER-2), P side only: 2cd0ca701d16ff3c16e735609f790900013b
     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
 
 == APSMOOTH
-  not run
+  [run in aps.log] GATE lines: FAIL
+  [run in aps.log] rows (20):
+    ok   cub expert         roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+    ok   cub club           roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.9 deg (KNOWN: the persona air weave)
+    ok   cub student        roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+    FAIL cub level          HOME,w3: completed, h rms 1.51 m (peak 4.99), hands da/dr/de 19.2/13.2/9.9 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.73 s (worst 9.68 m; closing judged), past the plan 4.96 m (<= 10)
+    ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.5 deg
+    ok   jodel club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+    ok   jodel student      roll   0.4 deg (tail-up -> lift-off) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+    FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
+    ok   c172 expert        roll   3.6 deg (whole roll) | air 15 s   1.2 deg
+    ok   c172 club          roll   3.7 deg (whole roll) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+    ok   c172 student       roll   3.8 deg (whole roll) | air 15 s   2.8 deg (KNOWN: the persona air weave)
+    FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
+    ok   rufus expert       roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.5 deg
+    ok   rufus club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   4.4 deg (KNOWN: the persona air weave)
+    ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.1 deg (KNOWN: the persona air weave)
+    ok   rufus level        HOME,w3: completed, h rms 1.35 m (peak 4.12), hands da/dr/de 14.43/4.12/0.41 /min, touch 1.21 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 4.12 m (<= 10)
+    ok   mosquito expert    roll   0.9 deg (tail-up -> lift-off) | air 15 s   2.1 deg
+    ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   2.1 deg (KNOWN: the persona air weave)
+    ok   mosquito student   roll   1.1 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+    FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
