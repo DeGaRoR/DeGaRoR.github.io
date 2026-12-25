@@ -1,533 +1,530 @@
-DONE B1-B24 (+B25-B51 duplicate)
-  B1-B24  (heads-1 share, 229 node gates): FAIL 29, PASS 200
-    FAIL: TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT GLIDE UNIFY LINEUP TAILWHEEL ULTRALIGHT FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST ROUNDTRIP REALBAND CONTACT TERRAINMATCH MEDIA
-  B25-B51 (DUPLICATE of garageids-2 parts -b/-c, same ref and build; kept for comparison, 251 node gates): FAIL 13, PASS 238
-    FAIL: DESIGNCHECK PROPCLEAR JOINPARITY CREWLOAD ENGINEDIALS ARCHETYPES PILOTMATRIX APSMOOTH ROCKMAP MISSIONFEAS NODUMMY WINGFLEX ENGCONFIG
-  not run: SKIPPED-BROWSER 23, SKIPPED-TIMING 1
-  NOTE: WORKER-9's stop-after-B24 messages reached this session only after the whole run had ended (held 8-38 h in transit).
-  NOTE: UILAYER, LIVERYFRAME and GARAGEBUGS (--only=node) were judged node by WORKER-9 but are SKIPPED-BROWSER here (the note arrived late): NOT RUN.
-  NOTE: WATERDAMP (B41, a duplicate) PASS - wall-clock row: not a cloud verdict.
-  PAVEXACT and COMPSTEPS (B21, child exit null = killed): re-run alone at --jobs=1, both PASS (card_b21_rerun_*.log).
+DONE — gliders-gates2 MERGED (WORKER-9, 2026-12-25T20:56Z): ref 90ce109ec9fab932a2d54aa3a05487f70a892e36, build 85447622418c, 504 gates: PASS 433 / FAIL 40 / NO VERDICT 0 / SKIPPED-BROWSER 20 / SKIPPED-TIMING 8 / NOT RUN 3
+Sources: B1-B24 from heads-1 (this branch, card_b01..b24 logs); B25-B38 from garageids-2 part -b (claude/ci-results-gliders-gates2-b 72b51afc2); B39-B51 from garageids-2 part -c (claude/ci-results-gliders-gates2-c ddeca9418). Same ref and build on all three. heads-1 also ran B25-B51 (a duplicate, its logs are kept here); the verdicts for B25-B51 are the -b/-c ones, since those were the assigned parts.
+Verdicts come only from each gate own GATE line (every shard). Re-runs alone at --jobs=1: PAVEXACT, COMPSTEPS (B21, heads-1: PASS) and PARKED (B39, -c: PASS); the first run of each was killed with no GATE line.
+SKIPPED-TIMING: BENCHTIME was not run. The other 7 wall-clock gates (CREWLOAD PREMISES SHEETWORKER WATERDAMP ROCKMAP AUDIOENG MUDDEPOSIT) ran anyway in the parts; their results are shown but are not cloud verdicts and are not counted as PASS or FAIL.
+NOT RUN: UILAYER, LIVERYFRAME, GARAGEBUGS are node gates (the first two only read plane_shot.js as text; GARAGEBUGS runs --only=node). heads-1 left them as SKIPPED-BROWSER, so they have no verdict on this ref. Ask if you want them run on 90ce109ec.
 
-DONE — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
-504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
+FAIL (40): TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT GLIDE UNIFY LINEUP TAILWHEEL ULTRALIGHT FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST ROUNDTRIP REALBAND CONTACT TERRAINMATCH MEDIA DESIGNCHECK PROPCLEAR JOINPARITY ENGINEDIALS ARCHETYPES PILOTMATRIX APSMOOTH MISSIONFEAS NODUMMY WINGFLEX ENGCONFIG
 
-COVERIDLE              PASS
-NIGHTVISIBILITY        PASS
-NIGHTEXPOSURE          PASS
-INTROSCENE             PASS
-INTROSTATE             PASS
-PACKINPUTS             PASS
-HULLWARM               PASS
-COOKWAIT               PASS
-FLIGHTEVIDENCE         PASS
-WINDRASTER             PASS
-SCENEDETAIL            PASS
-GROUNDQUERY            PASS
-PLOTQUERY              PASS
-PATCHBOUNDS            PASS
-PACECADENCE            PASS
-EVENWAIT               PASS
-STEADY20               PASS
-SCENERYLIGHTS          PASS
-AA                     PASS
-POSTFX                 PASS
-INPUT                  PASS
-ATMOS                  PASS
-HYPOT                  PASS
-BEAMSIMD               PASS
-SUBSTEP                PASS
-PACE                   PASS
-FLIGHTREC              PASS             PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
-RECDIVERGE             PASS
-AUDIO                  PASS
-BOOMBOX                PASS
-MIXLEAD                PASS
-DAY                    PASS
-CLOCK                  PASS
-CLOCKBAKE              PASS
-CLIMATE                PASS
-WEATHERPLAN            PASS
-SOILWET                PASS
-FOG                    PASS
-ATMO                   PASS
-FMIST                  PASS
-CLOUD                  PASS
-CLOUDSOFT              SKIPPED-BROWSER  the gate file drives a browser: const RJ = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8');
-CLOUDGHOST             PASS
-FARSLOTS               PASS
-RAIN                   PASS
-SWAY                   PASS
-GE                     PASS
-FLAPS                  PASS
-STOL                   PASS
-STRESS                 PASS
-FLIGHTSCRIPT           PASS
-GEN                    PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
-PILOT                  PASS             [0:PASS 1:PASS 2:PASS]
-PILOTCANFLY            PASS
-NAV                    PASS
-STRIPSURF              PASS
-SOFTGROUND             PASS
-TAKEOFF                FAIL             FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-RADIALDIV              FAIL             FAIL mosquito: FLIGHT airborne inside 300 s
-PILOTACT               PASS
-TAXICLEAR              FAIL             [0:FAIL 1:FAIL 2:FAIL 3:PASS] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
-TOUR                   FAIL             [0:FAIL 1:FAIL 2:PASS 3:PASS] FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
-ALTIPORT               FAIL             [0:FAIL 1:FAIL 2:FAIL 3:PASS] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
-GLIDE                  FAIL             [0:PASS 1:PASS 2:PASS 3:FAIL] FAIL ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 29: burn 335 m, downwind 147 m, base 88 m, final 73 m; landed OFF it 1118 m in (604 past the aim), 1.2 m off the centreline, sink 0.36 m/s, -295 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
-UNIFY                  FAIL             [0:FAIL 1:FAIL 2:FAIL 3:FAIL] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
-CESSNAVREF             PASS             [0:PASS 1:PASS]
-PLAN                   PASS
-LINEUP                 FAIL             FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
-SLOPE                  PASS
-SPAWNSEAT              PASS
-SIMWORKER-START        PASS
-ONEWAYLAND             PASS
-TAILWHEEL              FAIL             FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
-LEAVES                 PASS
-MONOWHEEL              PASS
-HUB                    PASS
-NACELLE                PASS
-LIGHTWING              PASS
-RODROW                 PASS
-ULTRALIGHT             FAIL             FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
-ENGINELESS             PASS
-WATERTANK              PASS
-FLIGHTQ                FAIL             FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
-SAILPLANE              PASS
-PROFILE                PASS
-DESTTO                 FAIL             [0:PASS 1:FAIL 2:PASS] FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
-FINALCLEAR             PASS
-ROUTE                  FAIL             [0:PASS 1:FAIL 2:FAIL] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
-VEHICLE                PASS
-DRIVE-TRIP             PASS
-TOW                    FAIL             [0:FAIL 1:PASS 2:PASS] FAIL WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up - the glider let go, never dragged past its link
-TRAILER                PASS
-STABILATOR             PASS
-WINCH                  PASS
-DEFAULT                PASS
-HONEST                 PASS
-WEIGHT                 PASS
-DRAG                   PASS
-BIPLANE                PASS
-MASS                   PASS
-TREE                   PASS
-SKIN                   PASS
-UISMOKE                PASS
-UISMOKE-PHONE          PASS
-UISMOKE-PHONEFLY       PASS
-CTXRESTORE             PASS
-GLLOSS                 SKIPPED-BROWSER  the gate file drives a browser: const R = msgPage({ rig: true }); R.fire('webglcontextlost'); ok(R.text() === null && !R.log.length,
-PHONEFX                PASS
-PHONEBENCH             PASS
-PHONETRIP              PASS
-GARAGERES              PASS
-PHONELAND              PASS
-PHONETAP               SKIPPED-BROWSER  the gate file drives a browser: const rig = await require('./page_rig.js').start({ name: 'PHONETAP ' + name, repo: ROOT, page: opt('
-TESTFIELD              PASS
-BOOT                   PASS
-MAPBAKE                PASS
-HWCOV                  PASS
-BOOTLIFT               PASS
-WORLDRENDER            PASS
-PROPS                  PASS
-LOADS                  PASS
-TOTEM                  PASS
-SCENERY                PASS
-CARS                   PASS
-NAVAID                 PASS
-ASSETBUDGET            PASS
-ANIMALS                PASS
-ANIMOTION              PASS
-CHARS                  PASS
-CABIN                  PASS
-SEATS                  PASS
-TREES                  PASS
-TREEHIT                PASS
-TREECRASH              FAIL             [0:PASS 1:FAIL 2:FAIL] FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
-DMGMEMBERS             PASS
-DMGCERT                PASS
-DMGGEAR                FAIL             FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
-GEARFALL               PASS
-WILGAGEAR              PASS
-SKIS                   PASS
-SKISFLY                PASS
-SKISARDENT             FAIL             FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
-BATTPLACE              PASS
-SKISEL                 PASS
-DMGCERTCOST            SKIPPED-BROWSER  the gate file drives a browser: try { ({ chromium } = require('playwright')); } catch (e) {
-WORKSHOP               PASS
-EXPERIENCE             PASS
-CERTPACE               PASS
-DMGWIND                PASS
-DMGNOSE                PASS
-DMGFALL                PASS
-DMGCLUSTERS            FAIL             FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
-DMGINST                PASS
-DMGFPS                 PASS
-DMGINTEGRITY           PASS
-DMGSKIN                PASS
-DMGUPLOAD              PASS             [0:PASS 1:PASS 2:PASS]
-DMGCRASHUI             PASS
-DMGSETTLE              FAIL             FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
-DMGDRIVE               PASS
-DMGNOSEOVER            PASS
-DMGSKINGPU             PASS
-DMGPAGEW               PASS
-DMGWRECK               PASS
-DMGWALL                FAIL             FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
-DMGLOOK                PASS
-DMGHEAL                PASS
-DMGDAMP                FAIL             FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
-DMGHULL                PASS
-DMGPLOUGH              PASS
-DMGTYRE                FAIL             FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
-DMGFLOATTO             PASS
-DMGFABRIC              PASS
-DMGCOMPOSITE           PASS
-DMGSCAR                FAIL             FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
-DMGGLASS               SKIPPED-BROWSER  the gate file drives a browser: try { return require('playwright').chromium; } catch (e) {
-DMGOCCUPANT            PASS             Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
-DMGDETERMINISM         SKIPPED-BROWSER  the gate file drives a browser: try { ({ chromium } = require('playwright')); } catch (e) {
-DMGSCUFF               PASS
-GFX                    PASS
-BACKGUARD              PASS
-PROGRAMS               PASS
-CUTFOLD                PASS
-COVER                  PASS
-COVERGROW              PASS
-COVERBLOCKS            PASS
-WORLDRAIL              PASS
-TREEPACKJS             PASS
-GRASSSIDES             PASS
-GREENGRASS             PASS
-LAWN                   PASS
-FRAMECOST              FAIL             FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-CABINFAR               PASS
-GAUGECULL              PASS
-ROUNDTRIP              FAIL             FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-HOUSEWORKER            PASS             [re-run alone --jobs=1]
-PAVEXACT               PASS             [re-run alone --jobs=1]
-STRIPWORKER            PASS             [re-run alone --jobs=1]
-ROADLOD                PASS
-SMALLFAR               PASS
-STRIPINC               PASS             [re-run alone --jobs=1]
-PATCHWORKER            PASS
-COMPSTEPS              PASS             [re-run alone --jobs=1]
-GARAGEFIRST            PASS
-STAND                  PASS
-ROLLANIM               PASS
-ROLLSND                PASS
-PWA                    PASS
-WINGSMITH              PASS
-UPDATE                 PASS
-UILAYER                SKIPPED-BROWSER  the gate file drives a browser: const PS = fs.readFileSync(path.join(T, 'plane_shot.js'), 'utf8'), PT = src('plane_thumb.js'), PF =
-CARDS                  SKIPPED-BROWSER  the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
-PLANETHUMB             PASS
-PLANELISTS             PASS
-BOATLAB                PASS
-REALREFS               PASS
-REALBAND               FAIL             FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
-CARDDRAG               PASS
-FLOATDUP               SKIPPED-BROWSER  the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
-FADES                  PASS
-CONTACT                FAIL             FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
-TERRAINMATCH           FAIL             FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
-SHADOWSKY              PASS
-LOOKS                  PASS
-RWYKIT                 PASS
-RWYLIGHTS              PASS
-LAKEBED                PASS
-MEDIA                  FAIL             FAIL index.html names career_core.18059350.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
-ASSETS                 PASS
-MATLIB                 PASS
-GEO                    PASS
-SPLAT                  SKIPPED-BROWSER  the gate file drives a browser: const CHROME = ['C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe', 'C:\\\\Progr
-GROUNDLIB              PASS
-KTX2                   PASS
-BUILD                  PASS
-SKINMAT                PASS
-TAILSKIN               PASS
-LIVERYREACH            PASS
-LIVERY                 PASS
-LIVERYFRAME            SKIPPED-BROWSER  the gate file drives a browser: const PS = fs.readFileSync(path.join(T, 'plane_shot.js'), 'utf8');
-STICKERFIT             PASS
-LIVERYSET              PASS
-LIVERYTEXT             PASS
-LIVERYSTICKERS         PASS
-LIVERYSTROKE           PASS
-LIVERY10               PASS
-WEATHER                PASS
-SURF                   PASS
-LIGHT                  PASS
-CABINLAMP              PASS
-EDBUGS                 PASS
-GARAGEBUGS             SKIPPED-BROWSER  the gate file drives a browser: const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', 'builds/cessna172r_
-GARAGEBUGS-PAGE        SKIPPED-BROWSER  the gate file drives a browser: const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', 'builds/cessna172r_
-BETA                   SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-HISTORY                PASS
-PRECISE                SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-BUGPILL                PASS
-GARAGETAPS             SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-REFLOCK                PASS
-FIT                    PASS
-HANDLE                 PASS
-PILLAR                 PASS
-FITMANUAL              PASS
-RAYINDEX               PASS
-INSTANT                PASS
-INSTANTREL             PASS             [0:PASS 1:PASS 2:PASS]
-DERIVED                PASS             [0:PASS 1:PASS 2:PASS 3:PASS 4:PASS 5:PASS 6:PASS 7:PASS 8:PASS 9:PASS 10:PASS 11:PASS 12:PASS 13:PASS 14:PASS 15:PASS 16:PASS 17:PASS]
-PANELGEAR              PASS
-SHEDSHADOW             PASS
-ROOMMERGE              PASS
-HANGARVIEW             PASS
-GARAGEVIEW             PASS
-WALKSKIP               PASS
-POSEHIDDEN             PASS
-HINGE                  PASS
-CLIP                   PASS
-WINGSPLIT              PASS
-CAGEFIT                PASS
-FRAMES                 PASS
-KNIFE                  PASS
-INTERIORCUT            PASS
-BUGBATCH               PASS
-DRAFTING               PASS
-QSPARITY               PASS
-QSCUT                  PASS
-WORKBENCH              PASS
-COMMITHYGIENE          PASS
-QUADWIN                PASS
-FIN                    PASS
-COWL                   PASS
-NACLAG                 PASS
-ENGMESH                PASS
-JOIN                   PASS
-GEOPARITY              PASS
-WINGROWS               PASS
-TIPROW                 PASS
-DESIGNCHECK            FAIL             VALIDATED - no FAIL row
-DESIGNSIM              PASS
-PROPCLEAR              FAIL             FAIL archaeopteryx  disc 0.097 m over the ground, pitch -7.1 deg; needs >= 0.1
-SPECFIX                PASS
-JOINPARITY             FAIL             (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
-OPENORDER              PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
-CREWLOAD               FAIL             FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [3513] ms, fetches at [2267,5807,9812] ms)
-CREWSEATS              PASS
-CREWSYM                PASS
-ENGINE                 PASS
-ENGID                  PASS
-ENGINEDIALS            FAIL             FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
-STARTER                PASS
-FLOATKIT               PASS
-SAVE                   PASS
-BENCH                  PASS
-BENCHTIME              SKIPPED-TIMING   a wall-clock speed gate ("AS FAST": the bench computations against a time limit)
-BENCHREPORT            PASS
-CGBAND                 PASS
-AIDS                   PASS
-COOL                   PASS
-SIMWORKER              PASS
-SHEETWORKER            PASS
-POSEBACK               PASS
-SIMDIVERGE             PASS
-SIMWORKER-PAGE         PASS
-APHONEST               PASS
-WS087                  PASS
-WS109                  PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
-PILOTPAGE              SKIPPED-BROWSER  the gate file drives a browser: const a = [path.join(T, 'tour_real.js'), '--root', ROOT, '--build', L.build, '--order', L.order, '--
-SIMWORKER-EDGES        PASS
-SIMWORKER-PLACE        PASS
-SIMWORKER-FLOAT        PASS
-SKIP-AMPHIB            PASS
-GEAR                   PASS
-BRAKEDRAW              PASS             FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
-RETRACT                PASS
-HOUSE                  PASS
-LODS                   PASS
-VILLAGE                PASS
-BAY                    PASS
-BEACON                 PASS
-PARTS                  PASS
-ENGUNITS               PASS
-SHOULDER               PASS
-DESIGN                 PASS
-SPITFIX                PASS
-NEWPLANE               PASS
-FLEET                  PASS
-STARTCHOOSER           PASS
-NEWPLANE-BUILDS        PASS
-ARCHETYPES             FAIL             [0:PASS 1:PASS 2:FAIL 3:FAIL] FAIL   Caravan-alike: the circuit completes — null
-PILOTMATRIX            FAIL             GATE PILOTMATRIX: FAIL (6 regressed)
-APSMOOTH               FAIL             FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
-VIEW                   PASS
-STRUT                  PASS
-STRUTOPT               PASS
-WIRES                  PASS
-PROPFIT                PASS
-IDLEPROP               PASS
-DRAGROWS               PASS
-REF                    PASS
-BLUEPRINT              PASS
-REFBLOCK               PASS
-SITE                   PASS
-HONESTY                PASS
-PREMISES               PASS
-BLDLIGHT               PASS
-PARKING                PASS
-FENCES                 PASS
-ROCKS                  PASS
-WATERRAMP              PASS
-PIERS                  PASS
-SCENERYED              PASS
-PATCHFAR               PASS
-GROUNDBOX              PASS
-PREMRASTER             PASS
-PREMCOOK               PASS
-COOKRETRY              PASS
-TARR                   PASS
-BC7                    PASS
-TOWNKIT                PASS
-KITHOST                PASS
-CITYHOST               PASS
-METKIT                 PASS
-CITYCOOK               PASS
-PARKED                 PASS
-FLOWNBAKE              PASS
-OBSTACLE               PASS
-HITBOX                 PASS
-HYDRODYN               PASS
-WATER                  PASS
-DRYHULL                PASS
-DUST                   PASS
-SNOWMUDFX              PASS
-SINKVIS                PASS
-MUDCOAT                PASS
-DEPOSITCOST            PASS
-MIRROWN                PASS
-HULLOVER               PASS
-MUDDEPOSIT             PASS
-GFXLOOK                PASS
-MUDFLY                 PASS
-SNOWFLY                PASS
-WHEELSIZE              PASS
-ROUGHWHEEL             PASS
-MUDLADDER              PASS
-WATERDAMP              PASS  (wall-clock row: not a cloud verdict)
-WETFX                  PASS
-WETFX-PAGE             PASS
-PAVEMENT               PASS
-MICRO                  PASS
-AFB0220                PASS
-RWYTREES               PASS             [0:PASS 1:PASS 2:PASS 3:PASS 4:PASS]
-COVERBOOT              PASS
-ROCKMAP                FAIL             FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.69 ms (max 8.4), total 2732 ms, instances 66428]
-ROCKDARK               PASS
-IMPHOLD                PASS
-NOCONES                SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js');
-TREESHEETS             SKIPPED-BROWSER  the gate file drives a browser: async function start(name, size) { const P = require('./page_rig.js');
-IMPSHARE               SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js'), T0 = Date.now(); let rig = null;
-LIFE                   PASS
-FLOATS                 PASS
-WIPLINE                PASS
-HULL                   PASS
-FLOATSCLASSIC          PASS
-PETRELTRIM             PASS
-FLOATLETTERS           PASS
-PLANEFICHE             PASS
-PHYSPAGES              PASS
-WINGSTRUCT             PASS
-FLOATSCLASSIC-WATER    PASS
-SEAPLANE               PASS
-HYDROTRIM              PASS
-PLAYER                 PASS
-GAMEPREM               PASS
-WS156                  PASS
-STORAGE                PASS
-STORESPOT              PASS
-STOREDRAW              PASS
-ACCEPT                 PASS
-POD                    PASS
-PODEDITOR              PASS
-DMGPOD                 PASS
-CONTRACTS              PASS
-MISSIONS               PASS
-PERFBENCH              PASS             FAIL 1 the game menu's row "Benchmark"
-PROJECTS               PASS
-STORYPACK              PASS
-TUTORWALK              PASS
-TUTORFLY               PASS
-MISSIONFEAS            FAIL             FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
-MISSIONPROPS           PASS
-MISSIONLIVE            PASS
-STAGES                 PASS
-STORY                  PASS
-TUTORLOCK              PASS
-CANDIDATES             PASS
-CERTGATES              PASS
-NAMES                  PASS
-ROUTES                 PASS
-TECH                   PASS
-ECON                   PASS
-PRICE                  PASS
-WEARTAB                PASS
-WEARPRICE              PASS
-PROCURE                PASS
-SNAPSHOTS              PASS
-FREIGHT                PASS
-PILOTS                 PASS
-NODUMMY                FAIL             FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
-HANGAR                 PASS
-DERELICT               PASS
-ENERGYBASE             PASS
-ENERGY                 PASS
-TANKTAIL               PASS
-TANKMOUNT              PASS
-TANKBAYS               PASS
-RPM                    PASS
-ENGTORQUE              PASS
-HEADING                PASS
-PANEL                  PASS
-DASH                   PASS
-ELEC                   PASS
-GPSFACE                PASS
-WORLD                  PASS
-HYDRO                  PASS
-BIOME                  PASS
-SETTLE                 PASS
-AERO                   PASS
-HOTHIGH                PASS
-SOAR                   PASS
-SOFTGPU                SKIPPED-BROWSER  the gate file drives a browser: try { SS = require('./soft_still.js'); require.resolve('playwright', { paths: [process.cwd(), '/opt/
-PAGERIG                SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js'), SRC = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8
-FLEX                   PASS             [0:PASS 1:PASS 2:PASS]
-LOAD                   PASS
-WINGFLEX               FAIL             FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
-LINKFLEX               PASS
-MOUNT                  PASS
-ENGCONFIG              FAIL             FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
-ENGDRAWN               PASS
-AUDIOENG               PASS
-OBSTFRAME              PASS
-SCENES                 PASS
-STRIPGROUND            PASS
-GENPAIRS               PASS
-BUILT                  PASS
-LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
+Where the heads-1 duplicate and the -b/-c part disagree on B25-B51 (for information only):
+  CREWLOAD       heads-1 duplicate FAIL, garageids-2 -b PASS (timing gate)
+  WATERDAMP      heads-1 duplicate PASS, garageids-2 -c FAIL (timing gate)
+  ROCKMAP        heads-1 duplicate FAIL, garageids-2 -c PASS (timing gate)
 
-==== totals ====
-PASS: 438, FAIL: 42, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+== TABLE (gate, source, verdict, first failing line) ==
+COVERIDLE              B1-24 heads-1  PASS
+NIGHTVISIBILITY        B1-24 heads-1  PASS
+NIGHTEXPOSURE          B1-24 heads-1  PASS
+INTROSCENE             B1-24 heads-1  PASS
+INTROSTATE             B1-24 heads-1  PASS
+PACKINPUTS             B1-24 heads-1  PASS
+HULLWARM               B1-24 heads-1  PASS
+COOKWAIT               B1-24 heads-1  PASS
+FLIGHTEVIDENCE         B1-24 heads-1  PASS
+WINDRASTER             B1-24 heads-1  PASS
+SCENEDETAIL            B1-24 heads-1  PASS
+GROUNDQUERY            B1-24 heads-1  PASS
+PLOTQUERY              B1-24 heads-1  PASS
+PATCHBOUNDS            B1-24 heads-1  PASS
+PACECADENCE            B1-24 heads-1  PASS
+EVENWAIT               B1-24 heads-1  PASS
+STEADY20               B1-24 heads-1  PASS
+SCENERYLIGHTS          B1-24 heads-1  PASS
+AA                     B1-24 heads-1  PASS
+POSTFX                 B1-24 heads-1  PASS
+INPUT                  B1-24 heads-1  PASS
+ATMOS                  B1-24 heads-1  PASS
+HYPOT                  B1-24 heads-1  PASS
+BEAMSIMD               B1-24 heads-1  PASS
+SUBSTEP                B1-24 heads-1  PASS
+PACE                   B1-24 heads-1  PASS
+FLIGHTREC              B1-24 heads-1  PASS  | PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+RECDIVERGE             B1-24 heads-1  PASS
+AUDIO                  B1-24 heads-1  PASS
+BOOMBOX                B1-24 heads-1  PASS
+MIXLEAD                B1-24 heads-1  PASS
+DAY                    B1-24 heads-1  PASS
+CLOCK                  B1-24 heads-1  PASS
+CLOCKBAKE              B1-24 heads-1  PASS
+CLIMATE                B1-24 heads-1  PASS
+WEATHERPLAN            B1-24 heads-1  PASS
+SOILWET                B1-24 heads-1  PASS
+FOG                    B1-24 heads-1  PASS
+ATMO                   B1-24 heads-1  PASS
+FMIST                  B1-24 heads-1  PASS
+CLOUD                  B1-24 heads-1  PASS
+CLOUDSOFT              B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const RJ = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8');
+CLOUDGHOST             B1-24 heads-1  PASS
+FARSLOTS               B1-24 heads-1  PASS
+RAIN                   B1-24 heads-1  PASS
+SWAY                   B1-24 heads-1  PASS
+GE                     B1-24 heads-1  PASS
+FLAPS                  B1-24 heads-1  PASS
+STOL                   B1-24 heads-1  PASS
+STRESS                 B1-24 heads-1  PASS
+FLIGHTSCRIPT           B1-24 heads-1  PASS
+GEN                    B1-24 heads-1  PASS  | [0:PASS 1:PASS 2:PASS 3:PASS]
+PILOT                  B1-24 heads-1  PASS  | [0:PASS 1:PASS 2:PASS]
+PILOTCANFLY            B1-24 heads-1  PASS
+NAV                    B1-24 heads-1  PASS
+STRIPSURF              B1-24 heads-1  PASS
+SOFTGROUND             B1-24 heads-1  PASS
+TAKEOFF                B1-24 heads-1  FAIL  | FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+RADIALDIV              B1-24 heads-1  FAIL  | FAIL mosquito: FLIGHT airborne inside 300 s
+PILOTACT               B1-24 heads-1  PASS
+TAXICLEAR              B1-24 heads-1  FAIL  | [0:FAIL 1:FAIL 2:FAIL 3:PASS] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+TOUR                   B1-24 heads-1  FAIL  | [0:FAIL 1:FAIL 2:PASS 3:PASS] FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+ALTIPORT               B1-24 heads-1  FAIL  | [0:FAIL 1:FAIL 2:FAIL 3:PASS] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+GLIDE                  B1-24 heads-1  FAIL  | [0:PASS 1:PASS 2:PASS 3:FAIL] FAIL ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 29: burn 335 m, downwind 147 m, base 88 m, final 73 m; landed OFF it 1118 m in (604 past the aim), 1.2 m off the centreline, sink 0.36 m/s, -295 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+UNIFY                  B1-24 heads-1  FAIL  | [0:FAIL 1:FAIL 2:FAIL 3:FAIL] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+CESSNAVREF             B1-24 heads-1  PASS  | [0:PASS 1:PASS]
+PLAN                   B1-24 heads-1  PASS
+LINEUP                 B1-24 heads-1  FAIL  | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+SLOPE                  B1-24 heads-1  PASS
+SPAWNSEAT              B1-24 heads-1  PASS
+SIMWORKER-START        B1-24 heads-1  PASS
+ONEWAYLAND             B1-24 heads-1  PASS
+TAILWHEEL              B1-24 heads-1  FAIL  | FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+LEAVES                 B1-24 heads-1  PASS
+MONOWHEEL              B1-24 heads-1  PASS
+HUB                    B1-24 heads-1  PASS
+NACELLE                B1-24 heads-1  PASS
+LIGHTWING              B1-24 heads-1  PASS
+RODROW                 B1-24 heads-1  PASS
+ULTRALIGHT             B1-24 heads-1  FAIL  | FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+ENGINELESS             B1-24 heads-1  PASS
+WATERTANK              B1-24 heads-1  PASS
+FLIGHTQ                B1-24 heads-1  FAIL  | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+SAILPLANE              B1-24 heads-1  PASS
+PROFILE                B1-24 heads-1  PASS
+DESTTO                 B1-24 heads-1  FAIL  | [0:PASS 1:FAIL 2:PASS] FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+FINALCLEAR             B1-24 heads-1  PASS
+ROUTE                  B1-24 heads-1  FAIL  | [0:PASS 1:FAIL 2:FAIL] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+VEHICLE                B1-24 heads-1  PASS
+DRIVE-TRIP             B1-24 heads-1  PASS
+TOW                    B1-24 heads-1  FAIL  | [0:FAIL 1:PASS 2:PASS] FAIL WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up - the glider let go, never dragged past its link
+TRAILER                B1-24 heads-1  PASS
+STABILATOR             B1-24 heads-1  PASS
+WINCH                  B1-24 heads-1  PASS
+DEFAULT                B1-24 heads-1  PASS
+HONEST                 B1-24 heads-1  PASS
+WEIGHT                 B1-24 heads-1  PASS
+DRAG                   B1-24 heads-1  PASS
+BIPLANE                B1-24 heads-1  PASS
+MASS                   B1-24 heads-1  PASS
+TREE                   B1-24 heads-1  PASS
+SKIN                   B1-24 heads-1  PASS
+UISMOKE                B1-24 heads-1  PASS
+UISMOKE-PHONE          B1-24 heads-1  PASS
+UISMOKE-PHONEFLY       B1-24 heads-1  PASS
+CTXRESTORE             B1-24 heads-1  PASS
+GLLOSS                 B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const R = msgPage({ rig: true }); R.fire('webglcontextlost'); ok(R.text() === null && !R.log.length,
+PHONEFX                B1-24 heads-1  PASS
+PHONEBENCH             B1-24 heads-1  PASS
+PHONETRIP              B1-24 heads-1  PASS
+GARAGERES              B1-24 heads-1  PASS
+PHONELAND              B1-24 heads-1  PASS
+PHONETAP               B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const rig = await require('./page_rig.js').start({ name: 'PHONETAP ' + name, repo: ROOT, page: opt('
+TESTFIELD              B1-24 heads-1  PASS
+BOOT                   B1-24 heads-1  PASS
+MAPBAKE                B1-24 heads-1  PASS
+HWCOV                  B1-24 heads-1  PASS
+BOOTLIFT               B1-24 heads-1  PASS
+WORLDRENDER            B1-24 heads-1  PASS
+PROPS                  B1-24 heads-1  PASS
+LOADS                  B1-24 heads-1  PASS
+TOTEM                  B1-24 heads-1  PASS
+SCENERY                B1-24 heads-1  PASS
+CARS                   B1-24 heads-1  PASS
+NAVAID                 B1-24 heads-1  PASS
+ASSETBUDGET            B1-24 heads-1  PASS
+ANIMALS                B1-24 heads-1  PASS
+ANIMOTION              B1-24 heads-1  PASS
+CHARS                  B1-24 heads-1  PASS
+CABIN                  B1-24 heads-1  PASS
+SEATS                  B1-24 heads-1  PASS
+TREES                  B1-24 heads-1  PASS
+TREEHIT                B1-24 heads-1  PASS
+TREECRASH              B1-24 heads-1  FAIL  | [0:PASS 1:FAIL 2:FAIL] FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+DMGMEMBERS             B1-24 heads-1  PASS
+DMGCERT                B1-24 heads-1  PASS
+DMGGEAR                B1-24 heads-1  FAIL  | FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+GEARFALL               B1-24 heads-1  PASS
+WILGAGEAR              B1-24 heads-1  PASS
+SKIS                   B1-24 heads-1  PASS
+SKISFLY                B1-24 heads-1  PASS
+SKISARDENT             B1-24 heads-1  FAIL  | FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+BATTPLACE              B1-24 heads-1  PASS
+SKISEL                 B1-24 heads-1  PASS
+DMGCERTCOST            B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: try { ({ chromium } = require('playwright')); } catch (e) {
+WORKSHOP               B1-24 heads-1  PASS
+EXPERIENCE             B1-24 heads-1  PASS
+CERTPACE               B1-24 heads-1  PASS
+DMGWIND                B1-24 heads-1  PASS
+DMGNOSE                B1-24 heads-1  PASS
+DMGFALL                B1-24 heads-1  PASS
+DMGCLUSTERS            B1-24 heads-1  FAIL  | FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+DMGINST                B1-24 heads-1  PASS
+DMGFPS                 B1-24 heads-1  PASS
+DMGINTEGRITY           B1-24 heads-1  PASS
+DMGSKIN                B1-24 heads-1  PASS
+DMGUPLOAD              B1-24 heads-1  PASS  | [0:PASS 1:PASS 2:PASS]
+DMGCRASHUI             B1-24 heads-1  PASS
+DMGSETTLE              B1-24 heads-1  FAIL  | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+DMGDRIVE               B1-24 heads-1  PASS
+DMGNOSEOVER            B1-24 heads-1  PASS
+DMGSKINGPU             B1-24 heads-1  PASS
+DMGPAGEW               B1-24 heads-1  PASS
+DMGWRECK               B1-24 heads-1  PASS
+DMGWALL                B1-24 heads-1  FAIL  | FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+DMGLOOK                B1-24 heads-1  PASS
+DMGHEAL                B1-24 heads-1  PASS
+DMGDAMP                B1-24 heads-1  FAIL  | FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+DMGHULL                B1-24 heads-1  PASS
+DMGPLOUGH              B1-24 heads-1  PASS
+DMGTYRE                B1-24 heads-1  FAIL  | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+DMGFLOATTO             B1-24 heads-1  PASS
+DMGFABRIC              B1-24 heads-1  PASS
+DMGCOMPOSITE           B1-24 heads-1  PASS
+DMGSCAR                B1-24 heads-1  FAIL  | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+DMGGLASS               B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: try { return require('playwright').chromium; } catch (e) {
+DMGOCCUPANT            B1-24 heads-1  PASS  | Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+DMGDETERMINISM         B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: try { ({ chromium } = require('playwright')); } catch (e) {
+DMGSCUFF               B1-24 heads-1  PASS
+GFX                    B1-24 heads-1  PASS
+BACKGUARD              B1-24 heads-1  PASS
+PROGRAMS               B1-24 heads-1  PASS
+CUTFOLD                B1-24 heads-1  PASS
+COVER                  B1-24 heads-1  PASS
+COVERGROW              B1-24 heads-1  PASS
+COVERBLOCKS            B1-24 heads-1  PASS
+WORLDRAIL              B1-24 heads-1  PASS
+TREEPACKJS             B1-24 heads-1  PASS
+GRASSSIDES             B1-24 heads-1  PASS
+GREENGRASS             B1-24 heads-1  PASS
+LAWN                   B1-24 heads-1  PASS
+FRAMECOST              B1-24 heads-1  FAIL  | FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+CABINFAR               B1-24 heads-1  PASS
+GAUGECULL              B1-24 heads-1  PASS
+ROUNDTRIP              B1-24 heads-1  FAIL  | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+HOUSEWORKER            B1-24 heads-1  PASS  | [re-run alone --jobs=1]
+PAVEXACT               B1-24 heads-1  PASS  | [re-run alone --jobs=1]
+STRIPWORKER            B1-24 heads-1  PASS  | [re-run alone --jobs=1]
+ROADLOD                B1-24 heads-1  PASS
+SMALLFAR               B1-24 heads-1  PASS
+STRIPINC               B1-24 heads-1  PASS  | [re-run alone --jobs=1]
+PATCHWORKER            B1-24 heads-1  PASS
+COMPSTEPS              B1-24 heads-1  PASS  | [re-run alone --jobs=1]
+GARAGEFIRST            B1-24 heads-1  PASS
+STAND                  B1-24 heads-1  PASS
+ROLLANIM               B1-24 heads-1  PASS
+ROLLSND                B1-24 heads-1  PASS
+PWA                    B1-24 heads-1  PASS
+WINGSMITH              B1-24 heads-1  PASS
+UPDATE                 B1-24 heads-1  PASS
+UILAYER                B1-24 heads-1  NOT RUN (a node gate; the helper left it as browser)
+CARDS                  B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
+PLANETHUMB             B1-24 heads-1  PASS
+PLANELISTS             B1-24 heads-1  PASS
+BOATLAB                B1-24 heads-1  PASS
+REALREFS               B1-24 heads-1  PASS
+REALBAND               B1-24 heads-1  FAIL  | FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
+CARDDRAG               B1-24 heads-1  PASS
+FLOATDUP               B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/
+FADES                  B1-24 heads-1  PASS
+CONTACT                B1-24 heads-1  FAIL  | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+TERRAINMATCH           B1-24 heads-1  FAIL  | FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+SHADOWSKY              B1-24 heads-1  PASS
+LOOKS                  B1-24 heads-1  PASS
+RWYKIT                 B1-24 heads-1  PASS
+RWYLIGHTS              B1-24 heads-1  PASS
+LAKEBED                B1-24 heads-1  PASS
+MEDIA                  B1-24 heads-1  FAIL  | FAIL index.html names career_core.18059350.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+ASSETS                 B1-24 heads-1  PASS
+MATLIB                 B1-24 heads-1  PASS
+GEO                    B1-24 heads-1  PASS
+SPLAT                  B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const CHROME = ['C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe', 'C:\\\\Progr
+GROUNDLIB              B1-24 heads-1  PASS
+KTX2                   B1-24 heads-1  PASS
+BUILD                  B1-24 heads-1  PASS
+SKINMAT                B1-24 heads-1  PASS
+TAILSKIN               B1-24 heads-1  PASS
+LIVERYREACH            B1-24 heads-1  PASS
+LIVERY                 B1-24 heads-1  PASS
+LIVERYFRAME            B1-24 heads-1  NOT RUN (a node gate; the helper left it as browser)
+STICKERFIT             B25 -b         PASS
+LIVERYSET              B25 -b         PASS
+LIVERYTEXT             B25 -b         PASS
+LIVERYSTICKERS         B25 -b         PASS
+LIVERYSTROKE           B25 -b         PASS
+LIVERY10               B25 -b         PASS
+WEATHER                B25 -b         PASS
+SURF                   B25 -b         PASS
+LIGHT                  B25 -b         PASS
+CABINLAMP              B25 -b         PASS
+EDBUGS                 B26 -b         PASS
+GARAGEBUGS             B1-24 heads-1  NOT RUN (a node gate; the helper left it as browser)
+GARAGEBUGS-PAGE        B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', 'builds/cessna172r_
+BETA                   B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
+HISTORY                B26 -b         PASS
+PRECISE                B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
+BUGPILL                B26 -b         PASS
+GARAGETAPS             B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
+REFLOCK                B26 -b         PASS
+FIT                    B26 -b         PASS
+HANDLE                 B26 -b         PASS
+PILLAR                 B26 -b         PASS
+FITMANUAL              B26 -b         PASS
+RAYINDEX               B26 -b         PASS
+INSTANT                B27 -b         PASS
+INSTANTREL             B28 -b         PASS  [3 shards: PASS / PASS / PASS]
+DERIVED                B28 -b         PASS  [18 shards: PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS]
+PANELGEAR              B28 -b         PASS
+SHEDSHADOW             B28 -b         PASS
+ROOMMERGE              B28 -b         PASS
+HANGARVIEW             B28 -b         PASS
+GARAGEVIEW             B28 -b         PASS
+WALKSKIP               B28 -b         PASS
+POSEHIDDEN             B28 -b         PASS
+HINGE                  B28 -b         PASS
+CLIP                   B29 -b         PASS
+WINGSPLIT              B29 -b         PASS
+CAGEFIT                B29 -b         PASS
+FRAMES                 B29 -b         PASS
+KNIFE                  B29 -b         PASS
+INTERIORCUT            B29 -b         PASS
+BUGBATCH               B29 -b         PASS
+DRAFTING               B29 -b         PASS
+QSPARITY               B29 -b         PASS
+QSCUT                  B29 -b         PASS
+WORKBENCH              B30 -b         PASS
+COMMITHYGIENE          B30 -b         PASS
+QUADWIN                B30 -b         PASS
+FIN                    B30 -b         PASS
+COWL                   B30 -b         PASS
+NACLAG                 B30 -b         PASS
+ENGMESH                B30 -b         PASS
+JOIN                   B30 -b         PASS
+GEOPARITY              B30 -b         PASS
+WINGROWS               B30 -b         PASS
+TIPROW                 B31 -b         PASS
+DESIGNCHECK            B31 -b         FAIL  | FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNSIM              B31 -b         PASS
+PROPCLEAR              B31 -b         FAIL  | FAIL archaeopteryx  disc 0.097 m over the ground, pitch -7.1 deg; needs >= 0.1
+SPECFIX                B31 -b         PASS
+JOINPARITY             B31 -b         FAIL  | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+OPENORDER              B31 -b         PASS  [4 shards: PASS / PASS / PASS / PASS]
+CREWLOAD               B31 -b         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+CREWSEATS              B31 -b         PASS
+CREWSYM                B31 -b         PASS
+ENGINE                 B32 -b         PASS
+ENGID                  B32 -b         PASS
+ENGINEDIALS            B32 -b         FAIL  | FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
+STARTER                B32 -b         PASS
+FLOATKIT               B32 -b         PASS
+SAVE                   B32 -b         PASS
+BENCH                  B32 -b         PASS
+BENCHTIME              B1-24 heads-1  SKIPPED-TIMING  | a wall-clock speed gate ("AS FAST": the bench computations against a time limit)
+BENCHREPORT            B32 -b         PASS
+CGBAND                 B32 -b         PASS
+AIDS                   B32 -b         PASS
+COOL                   B33 -b         PASS
+SIMWORKER              B33 -b         PASS
+SHEETWORKER            B33 -b         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+POSEBACK               B33 -b         PASS
+SIMDIVERGE             B33 -b         PASS
+SIMWORKER-PAGE         B33 -b         PASS
+APHONEST               B33 -b         PASS
+WS087                  B33 -b         PASS
+WS109                  B33 -b         PASS  [4 shards: PASS / PASS / PASS / PASS]
+PILOTPAGE              B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const a = [path.join(T, 'tour_real.js'), '--root', ROOT, '--build', L.build, '--order', L.order, '--
+SIMWORKER-EDGES        B33 -b         PASS
+SIMWORKER-PLACE        B34 -b         PASS
+SIMWORKER-FLOAT        B34 -b         PASS
+SKIP-AMPHIB            B34 -b         PASS
+GEAR                   B34 -b         PASS
+BRAKEDRAW              B34 -b         PASS
+RETRACT                B34 -b         PASS
+HOUSE                  B34 -b         PASS
+LODS                   B34 -b         PASS
+VILLAGE                B34 -b         PASS
+BAY                    B34 -b         PASS
+BEACON                 B35 -b         PASS
+PARTS                  B35 -b         PASS
+ENGUNITS               B35 -b         PASS
+SHOULDER               B35 -b         PASS
+DESIGN                 B35 -b         PASS
+SPITFIX                B35 -b         PASS
+NEWPLANE               B35 -b         PASS
+FLEET                  B35 -b         PASS
+STARTCHOOSER           B35 -b         PASS
+NEWPLANE-BUILDS        B35 -b         PASS
+ARCHETYPES             B36 -b         FAIL  [4 shards: PASS / PASS / FAIL (3) / FAIL (1)  | first failing line: FAIL   Caravan-alike: the circuit completes — null]  | FAIL   Caravan-alike: the circuit completes — null
+PILOTMATRIX            B36 -b         FAIL  | REGRESSED cub:HOME:x2: verdict true -> warn
+APSMOOTH               B36 -b         FAIL  | FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+VIEW                   B36 -b         PASS
+STRUT                  B36 -b         PASS
+STRUTOPT               B36 -b         PASS
+WIRES                  B36 -b         PASS
+PROPFIT                B36 -b         PASS
+IDLEPROP               B36 -b         PASS
+DRAGROWS               B36 -b         PASS
+REF                    B37 -b         PASS
+BLUEPRINT              B37 -b         PASS
+REFBLOCK               B37 -b         PASS
+SITE                   B37 -b         PASS
+HONESTY                B37 -b         PASS
+PREMISES               B37 -b         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+BLDLIGHT               B37 -b         PASS
+PARKING                B37 -b         PASS
+FENCES                 B37 -b         PASS
+ROCKS                  B37 -b         PASS
+WATERRAMP              B38 -b         PASS
+PIERS                  B38 -b         PASS
+SCENERYED              B38 -b         PASS
+PATCHFAR               B38 -b         PASS
+GROUNDBOX              B38 -b         PASS
+PREMRASTER             B38 -b         PASS
+PREMCOOK               B38 -b         PASS
+COOKRETRY              B38 -b         PASS
+TARR                   B38 -b         PASS
+BC7                    B38 -b         PASS
+TOWNKIT                B39 -c         PASS
+KITHOST                B39 -c         PASS
+CITYHOST               B39 -c         PASS
+METKIT                 B39 -c         PASS
+CITYCOOK               B39 -c         PASS
+PARKED                 B39 -c         PASS  [NO VERDICT (no GATE line; exit code null) || RERUN alone --jobs=1: PASS]
+FLOWNBAKE              B39 -c         PASS
+OBSTACLE               B39 -c         PASS
+HITBOX                 B39 -c         PASS
+HYDRODYN               B39 -c         PASS
+WATER                  B40 -c         PASS
+DRYHULL                B40 -c         PASS
+DUST                   B40 -c         PASS
+SNOWMUDFX              B40 -c         PASS
+SINKVIS                B40 -c         PASS
+MUDCOAT                B40 -c         PASS
+DEPOSITCOST            B40 -c         PASS
+MIRROWN                B40 -c         PASS
+HULLOVER               B40 -c         PASS
+MUDDEPOSIT             B40 -c         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+GFXLOOK                B41 -c         PASS
+MUDFLY                 B41 -c         PASS
+SNOWFLY                B41 -c         PASS
+WHEELSIZE              B41 -c         PASS
+ROUGHWHEEL             B41 -c         PASS
+MUDLADDER              B41 -c         PASS
+WATERDAMP              B41 -c         SKIPPED-TIMING (ran anyway: FAIL; a wall-clock gate, not a cloud verdict)
+WETFX                  B41 -c         PASS
+WETFX-PAGE             B41 -c         PASS
+PAVEMENT               B41 -c         PASS
+MICRO                  B42 -c         PASS
+AFB0220                B42 -c         PASS
+RWYTREES               B42 -c         PASS  [5 shards: PASS / PASS / PASS / PASS / PASS]
+COVERBOOT              B42 -c         PASS
+ROCKMAP                B42 -c         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+ROCKDARK               B42 -c         PASS
+IMPHOLD                B42 -c         PASS
+NOCONES                B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const P = require('./page_rig.js');
+TREESHEETS             B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: async function start(name, size) { const P = require('./page_rig.js');
+IMPSHARE               B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const P = require('./page_rig.js'), T0 = Date.now(); let rig = null;
+LIFE                   B42 -c         PASS
+FLOATS                 B42 -c         PASS
+WIPLINE                B42 -c         PASS
+HULL                   B43 -c         PASS
+FLOATSCLASSIC          B43 -c         PASS
+PETRELTRIM             B43 -c         PASS
+FLOATLETTERS           B43 -c         PASS
+PLANEFICHE             B43 -c         PASS
+PHYSPAGES              B43 -c         PASS
+WINGSTRUCT             B43 -c         PASS
+FLOATSCLASSIC-WATER    B43 -c         PASS
+SEAPLANE               B43 -c         PASS
+HYDROTRIM              B43 -c         PASS
+PLAYER                 B44 -c         PASS
+GAMEPREM               B44 -c         PASS
+WS156                  B44 -c         PASS
+STORAGE                B44 -c         PASS
+STORESPOT              B44 -c         PASS
+STOREDRAW              B44 -c         PASS
+ACCEPT                 B44 -c         PASS
+POD                    B44 -c         PASS
+PODEDITOR              B44 -c         PASS
+DMGPOD                 B44 -c         PASS
+CONTRACTS              B45 -c         PASS
+MISSIONS               B45 -c         PASS
+PERFBENCH              B45 -c         PASS
+PROJECTS               B45 -c         PASS
+STORYPACK              B45 -c         PASS
+TUTORWALK              B45 -c         PASS
+TUTORFLY               B45 -c         PASS
+MISSIONFEAS            B45 -c         FAIL  | FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+MISSIONPROPS           B45 -c         PASS
+MISSIONLIVE            B45 -c         PASS
+STAGES                 B46 -c         PASS
+STORY                  B46 -c         PASS
+TUTORLOCK              B46 -c         PASS
+CANDIDATES             B46 -c         PASS
+CERTGATES              B46 -c         PASS
+NAMES                  B46 -c         PASS
+ROUTES                 B46 -c         PASS
+TECH                   B46 -c         PASS
+ECON                   B46 -c         PASS
+PRICE                  B46 -c         PASS
+WEARTAB                B47 -c         PASS
+WEARPRICE              B47 -c         PASS
+PROCURE                B47 -c         PASS
+SNAPSHOTS              B47 -c         PASS
+FREIGHT                B47 -c         PASS
+PILOTS                 B47 -c         PASS
+NODUMMY                B47 -c         FAIL  | FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+HANGAR                 B47 -c         PASS
+DERELICT               B47 -c         PASS
+ENERGYBASE             B47 -c         PASS
+ENERGY                 B48 -c         PASS
+TANKTAIL               B48 -c         PASS
+TANKMOUNT              B48 -c         PASS
+TANKBAYS               B48 -c         PASS
+RPM                    B48 -c         PASS
+ENGTORQUE              B48 -c         PASS
+HEADING                B48 -c         PASS
+PANEL                  B48 -c         PASS
+DASH                   B48 -c         PASS
+ELEC                   B48 -c         PASS
+GPSFACE                B49 -c         PASS
+WORLD                  B49 -c         PASS
+HYDRO                  B49 -c         PASS
+BIOME                  B49 -c         PASS
+SETTLE                 B49 -c         PASS
+AERO                   B49 -c         PASS
+HOTHIGH                B49 -c         PASS
+SOAR                   B49 -c         PASS
+SOFTGPU                B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: try { SS = require('./soft_still.js'); require.resolve('playwright', { paths: [process.cwd(), '/opt/
+PAGERIG                B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: const P = require('./page_rig.js'), SRC = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8
+FLEX                   B49 -c         PASS  [3 shards: PASS / PASS / PASS]
+LOAD                   B49 -c         PASS
+WINGFLEX               B50 -c         FAIL  | FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+LINKFLEX               B50 -c         PASS
+MOUNT                  B50 -c         PASS
+ENGCONFIG              B50 -c         FAIL  | FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+ENGDRAWN               B50 -c         PASS
+AUDIOENG               B50 -c         SKIPPED-TIMING (ran anyway: PASS; a wall-clock gate, not a cloud verdict)
+OBSTFRAME              B50 -c         PASS
+SCENES                 B50 -c         PASS
+STRIPGROUND            B50 -c         PASS
+GENPAIRS               B50 -c         PASS
+BUILT                  B51 -c         PASS
+LAZY                   B1-24 heads-1  SKIPPED-BROWSER  | the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
-==== FAIL rows, word for word, per gate ====
--- TAKEOFF --
+== FAIL ROWS, word for word ==
+-- TAKEOFF (B1-24 heads-1) --
   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
--- RADIALDIV --
+-- RADIALDIV (B1-24 heads-1) --
 FAIL mosquito: FLIGHT airborne inside 300 s
   FAIL mosquito_1: FLIGHT airborne inside 300 s
   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
--- TAXICLEAR --
+-- TAXICLEAR (B1-24 heads-1) --
   [TAXICLEAR/0 of 4]
 FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
@@ -542,14 +539,14 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
   [TAXICLEAR/2 of 4]
   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
--- TOUR --
+-- TOUR (B1-24 heads-1) --
   [TOUR/0 of 4]
   FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
   [TOUR/1 of 4]
   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
   FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
--- ALTIPORT --
+-- ALTIPORT (B1-24 heads-1) --
   [ALTIPORT/0 of 4]
   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
   [ALTIPORT/1 of 4]
@@ -561,10 +558,10 @@ the metal Cessna: FAIL HOME > tw_ski         1137 s | dep: turned 294.2 deg (U-t
   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1099,"breaks":49,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1099 member(s) yielded (first: {"beam":120,"cls":"fus","t":1137.0624998102314}); break: 49 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 3 steps (max 6 nodes))
   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
--- GLIDE --
+-- GLIDE (B1-24 heads-1) --
   [GLIDE/3 of 4]
 FAIL ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 29: burn 335 m, downwind 147 m, base 88 m, final 73 m; landed OFF it 1118 m in (604 past the aim), 1.2 m off the centreline, sink 0.36 m/s, -295 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
--- UNIFY --
+-- UNIFY (B1-24 heads-1) --
   [UNIFY/0 of 4]
 FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
 FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
@@ -574,73 +571,73 @@ FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (aske
 FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
   [UNIFY/3 of 4]
 FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
--- LINEUP --
+-- LINEUP (B1-24 heads-1) --
 FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
--- TAILWHEEL --
+-- TAILWHEEL (B1-24 heads-1) --
   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
--- ULTRALIGHT --
+-- ULTRALIGHT (B1-24 heads-1) --
   FAIL G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
--- FLIGHTQ --
+-- FLIGHTQ (B1-24 heads-1) --
   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
--- DESTTO --
+-- DESTTO (B1-24 heads-1) --
   [DESTTO/1 of 3]
   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
--- ROUTE --
+-- ROUTE (B1-24 heads-1) --
   [ROUTE/1 of 3]
   FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
   [ROUTE/2 of 3]
   FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
   FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
--- TOW --
+-- TOW (B1-24 heads-1) --
   [TOW/0 of 3]
 FAIL WEAK     a 1.2 kN weak link: the weak link broke (1.2 kN) at 31.6 s, 27.3 m up - the glider let go, never dragged past its link
 FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 15.8 m/s, 250 m down the slope; to Glider Field (divert Glider Field 599 m, burn 434 m, downwind 194 m, base 105 m, final 69 m); landed OFF it 327 m in, 1.9 m off the centreline, -132 m left (completed)
 FAIL PERF     the glider's frame 6.226 ms without the line, 11.252 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
--- TREECRASH --
+-- TREECRASH (B1-24 heads-1) --
   [TREECRASH/1 of 3]
   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
   FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
   [TREECRASH/2 of 3]
   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
--- DMGGEAR --
+-- DMGGEAR (B1-24 heads-1) --
   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
   FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
   FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
--- SKISARDENT --
+-- SKISARDENT (B1-24 heads-1) --
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
--- DMGCLUSTERS --
+-- DMGCLUSTERS (B1-24 heads-1) --
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
--- DMGSETTLE --
+-- DMGSETTLE (B1-24 heads-1) --
   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
--- DMGWALL --
+-- DMGWALL (B1-24 heads-1) --
   FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
   FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
--- DMGDAMP --
+-- DMGDAMP (B1-24 heads-1) --
 FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
 FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
 FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
 FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
--- DMGTYRE --
+-- DMGTYRE (B1-24 heads-1) --
 FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
 FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
 FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
 FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
 FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
--- DMGSCAR --
+-- DMGSCAR (B1-24 heads-1) --
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
--- FRAMECOST --
+-- FRAMECOST (B1-24 heads-1) --
   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
@@ -656,12 +653,12 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
--- ROUNDTRIP --
+-- ROUNDTRIP (B1-24 heads-1) --
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
--- REALBAND --
+-- REALBAND (B1-24 heads-1) --
   FAIL archaeo moved, its build file changed (7164d86bb -> d9fa19b63): min Vmax 123.823 -> 120.83; min roc 2.53343 -> 3.39071; min TOgrass 52 -> 37; typ Vmax 124.321 -> 120.725; typ roc 2.41709 -> 3.24428; typ TOgrass 57 -> 40; mtow Vmax 123.764 -> 120.244; mtow roc 2.01257 -> 2.73242; mtow TOgrass 79 -> 56
   FAIL ls4 moved, its build file changed (7a39b2efe -> 93dcb6396): empty 237.774 -> 274.567; min mass 477.774 -> 514.567; min Vs 76.5164 -> 79.8626; min LD 34.719 -> 49.5751; min TOgrass 1957 -> 2101; min cgMAC 29.0637 -> 30.9307; min sm 31.7607 -> 29.2761; typ mass 487.774 -> 524.567; typ Vs 77.3233 -> 80.6349; typ LD 34.719 -> 49.5751; typ TOgrass 1999 -> 2142; typ cgMAC 27.1892 -> 29.1521; typ sm 33.9853 -> 31.3792; mtow LD 34.719 -> 49.5751; mtow cgMAC 23.5778 -> 29.1521; mtow sm 38.8669 -> 31.3792
--- CONTACT --
+-- CONTACT (B1-24 heads-1) --
   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
@@ -669,7 +666,7 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
--- TERRAINMATCH --
+-- TERRAINMATCH (B1-24 heads-1) --
   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
@@ -685,49 +682,45 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
--- MEDIA --
+-- MEDIA (B1-24 heads-1) --
   FAIL index.html names career_core.18059350.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
--- DESIGNCHECK --
-VALIDATED - no FAIL row
+-- DESIGNCHECK (B31 -b) --
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
-DESIGNCHECK: 31/32 ok, 1 FAIL
--- PROPCLEAR --
+-- PROPCLEAR (B31 -b) --
 FAIL archaeopteryx  disc 0.097 m over the ground, pitch -7.1 deg; needs >= 0.1
--- JOINPARITY --
-     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+-- JOINPARITY (B31 -b) --
 FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
--- CREWLOAD --
-  FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [3513] ms, fetches at [2267,5807,9812] ms)
-  FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
--- ENGINEDIALS --
+-- ENGINEDIALS (B32 -b) --
   FAIL   a point for each of the 76 registry engines - MISSING: ruppert_e105
--- ARCHETYPES --
-  [ARCHETYPES/2 of 4]
+-- ARCHETYPES (B36 -b) --
   FAIL   Caravan-alike: the circuit completes — null
   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-  [ARCHETYPES/3 of 4]
   FAIL   LS4-alike: the circuit completes — capsized
--- PILOTMATRIX --
-  (no FAIL row printed; verdict from the GATE line)
--- APSMOOTH --
+-- PILOTMATRIX (B36 -b) --
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+-- APSMOOTH (B36 -b) --
   FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
   FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
   FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
   FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
   FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
--- ROCKMAP --
-FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.69 ms (max 8.4), total 2732 ms, instances 66428]
--- MISSIONFEAS --
+-- MISSIONFEAS (B45 -c) --
 FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
   FAIL 3d ...and stops on the stand  (913.4 m)
--- NODUMMY --
+-- NODUMMY (B47 -c) --
   FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
--- WINGFLEX --
+-- WINGFLEX (B50 -c) --
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
--- ENGCONFIG --
+-- ENGCONFIG (B50 -c) --
   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
-FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+DONE
