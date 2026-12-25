@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T00:02:25Z (UTC)
+- updated: 2026-12-25T01:10:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fulltip-2 (from * A0 REDS; ref 88761dc5a, 19 lines one at a time, one lane, push after every line)
-- last progress: 00:02Z livery-defmap-gates compared and pushed (retries on the helper); reds-fulltip-2 line 13/19
-- queue: 1. livery-defmap-gates: both sides DONE and compared, pushed to claude/ci-results-livery-defmap-gates @ fecc5315d (no candidate-only red; 464 PASS / 44 FAIL / 2 NO VERDICT each). Remaining: INSTANT + STRIPINC retries alone on both trees, run by the helper session_01RorUqFQHKrf9DZvTuAGaJj (this machine is one lane for reds-fulltip-2).
-2. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
-3. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
-4. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
+- last progress: 01:10Z livery-defmap-gates FINISHED; reds-fulltip-2 line 14/19
+- queue: 1. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
+2. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
+3. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -74,6 +73,7 @@
 - reds-fcwbis-1 (from * A0 REDS, brutus-1 BLOCKER; be8b84636 bis.sh, p_fcw.sh, df5e50ba9..c6ff5cd98): END 0, 11 steps, none skipped, no kills. stage 1 first bad 6f3555491 'brutus-1: merge planes-cabin-1-2'; stage 2 first bad 8b03a3c53 'CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip' - itself a merge whose two parents are on the good side (16bd96f0b probed good; b1bf1f6a8 an ancestor of the good end). DC-3 lifts off 40.9-54.1 s when good, 'NO lift-off in 75 s' when bad. Stage-1 push made at once. out: claude/ci-results-reds-fcwbis-1 @ 4033829c64a4
 - cubflash-1 (from * Livery; card claude/cubflash-wip 274518b01 vs base 88761dc5a, 12 node gates): card 11 PASS / 1 FAIL, base 12 PASS. SKINMAT card-only: 'FAIL kit: a pattern does not name its colour slots ... — Cub flash'. out: claude/ci-results-cubflash-1 @ 776cd2e61574
 - cubflash-2 (from * Livery; claude/cubflash-wip ffd706396, 12 node gates): 12 PASS / 0 FAIL (SKINMAT's cubflash-1 row gone). out: claude/ci-results-cubflash-2 @ a34697400751
+- livery-defmap-gates (from * Livery; core node battery, 459 rows; candidate claude/defmap-on-wip 1fb6a79f6 here, base 6a2fe4595 on a helper): NO CANDIDATE-ONLY RED. Each tree 466 PASS / 44 FAIL (34 gates) / 0 NO VERDICT after INSTANT + STRIPINC retried alone (OOM in both batteries; all 4 retries PASS). Same verdict on every gate and shard; FAIL rows identical but for measured numbers in ALTIPORT, ENGUNITS (elapsed s), MEDIA (0.61 vs 0.60 MiB), TOW (PERF ms). out: claude/ci-results-livery-defmap-gates @ f8c54e3e1f79 (base folder merged in)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
