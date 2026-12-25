@@ -8,3 +8,8 @@
 HEAD e445286453fcb5d3cd34ee089a8ef2c701618eb0, checked
 
 ##### S2-head exit 0 (2026-12-25T10:58:43Z)
+
+##### G1 (2026-12-25T10:58:50Z): cd /workspace/wt-engown-aft-6-base && cd flyDiy && export FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 && node tools/build.js
+tools/flight_core.js (5409.3 KB), index.html (22145.2 KB), dev.html (156.9 KB), career_core.eb215d47.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 4fe8a15cac98 (513 named inputs), 2685 ms
+
+##### G1 exit 0 (2026-12-25T10:58:53Z)
