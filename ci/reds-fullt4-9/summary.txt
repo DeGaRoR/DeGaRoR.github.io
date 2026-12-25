@@ -1,4 +1,4 @@
-PAUSED (by A0 REDS's order, at line 05, re-runs whole on resume) - IN PROGRESS (5 of 14 lines done) - PASS 29 / FAIL 1 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (6 of 14 lines done) - PASS 29 / FAIL 3 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
@@ -35,9 +35,12 @@ HANGAR             PASS
 OBSTFRAME          PASS
 MEDIA              FAIL   | GATE MEDIA: FAIL
     FAIL index.html names career_core.1aebdacc.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
-WINGFLEX           not run yet
+WINGFLEX           FAIL   | GATE WINGFLEX: FAIL (2)
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
 UNIFY              SKIPPED-VOID (4b)
-WS109              not run yet
+WS109              FAIL   | GATE WS109: PASS; GATE WS109: FAIL (1); GATE WS109: PASS; GATE WS109: PASS
+    FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
 APSMOOTH           SKIPPED-VOID (4b)
 DMGUPLOAD          not run yet
 MUDLADDER          not run yet

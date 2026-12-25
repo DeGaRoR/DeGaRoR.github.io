@@ -10,3 +10,9 @@ line 04 start 18:27:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 04 exit 1 18:29:21Z
 line 05 start 18:29:24Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,WS109
 line 05 INTERRUPTED at 18:59:54Z by WORKER-9, by A0 REDS's order (pause the running job, run reds-fullb3-7m2 NOW, then angledpins-1, deform-sp; then resume); 2 of its 5 jobs had ended, WS109 shards were at ~20 min; line 05 re-runs whole on resume
+container restarted ~20:23Z; rebuilt (exit 0) and resumed at 21:10:16Z from line 05, whole
+line 05 start 21:10:16Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,WS109
+line 05 INTERRUPTED (2nd) at 21:19:09Z by WORKER-9: A0 REDS put deform-comp (ref swap to -3) ahead; line 05 re-runs whole after it
+rebuilt (exit 0) and resumed at 22:24:05Z from line 05, whole
+line 05 start 22:24:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,WS109
+line 05 exit 1 22:45:33Z
