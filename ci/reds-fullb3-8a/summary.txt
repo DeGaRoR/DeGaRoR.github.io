@@ -21,11 +21,25 @@ line 03 (rc 0): SCENERYLIGHTS LIVERYREACH BENCHREPORT GARAGEFIRST ENERGYBASE FLI
   GENPAIRS           PASS: GATE GENPAIRS: PASS
   ATMOS              PASS: GATE ATMOS: PASS
   SNAPSHOTS          PASS: GATE SNAPSHOTS: PASS
-line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+line 04 (rc 1): LINEUP DMGSCAR RADIALDIV TOUR
+  LINEUP             FAIL: GATE LINEUP: FAIL (3)
+  DMGSCAR            FAIL: GATE DMGSCAR: FAIL (2 of 111)
+  RADIALDIV          FAIL: GATE RADIALDIV: FAIL (2)
+  TOUR               PASS: GATE TOUR: PASS | GATE TOUR: PASS | GATE TOUR: PASS | GATE TOUR: PASS
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
 line 06 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
 
 FAIL rows, word for word (per gate):
+-- LINEUP
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+-- DMGSCAR
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+-- RADIALDIV
+  FAIL mosquito: FLIGHT airborne inside 300 s
+    FAIL mosquito_1: FLIGHT airborne inside 300 s
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 15 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 16 / FAIL 3 / NO VERDICT 0
