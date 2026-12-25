@@ -19,3 +19,16 @@ A build exit 0
 HEADCHECK after the restart: HEAD 829441045493d45ba0da8a8f6db59a402ccb3209 is this job's own result commits on top of the ref 7a589c777b411d70fc87854e7e8f72f16603e5a7 (only ci/ differs; the code is exactly the ref)
 MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T19:49:35Z)
 === CMD 2026-12-25T19:49:35Z: W=$PWD; O=$W/ci/ws6352-1; mkdir -p $O; echo "RUNNING ws6352-1 (started $(date -u +%T)): side A 7a589c777b411d70fc87854e7e8f72f16603e5a7 (world/ws635-2) then side B e072acca1b05173b51fa2cd84a5e3294e394c72a (claude/ready/ws635-1), each built from sources (never committed), run_gates --only=WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE --jobs=1" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W ws6352-1 RUNNING; echo "LINE A start $(date -u +%T)"; git merge-base --is-ancestor 7a589c777b411d70fc87854e7e8f72f16603e5a7 HEAD && [ -z "$(git diff --name-only 7a589c777b411d70fc87854e7e8f72f16603e5a7 HEAD -- . ':(exclude)ci')" ] && echo "A HEAD checked: $(git rev-parse HEAD) = 7a589c777b411d70fc87854e7e8f72f16603e5a7 + only my own ci/ commits" | tee $O/A_head.txt || { echo "A WRONG HEAD $(git rev-parse HEAD)" | tee $O/A_head.txt; exit 9; }; cd flyDiy && node tools/build.js > $O/A_build.txt 2>&1; echo "A build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE --jobs=1 > $O/A.log 2>&1; e=$?; echo "A rc $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 )) | GATE lines $(grep -c '^GATE ' $O/A.log)" | tee $O/A_rc.txt
+pushed (RUNNING): f120f3f42e
+LINE A start 19:49:37
+A HEAD checked: f120f3f42edfad4fa26366096e69c295c2a2ade1 = 7a589c777b411d70fc87854e7e8f72f16603e5a7 + only my own ci/ commits
+A build exit 0
+A rc 0 | memory kills 0 | GATE lines 11
+=== CMD exit=0 2026-12-25T20:15:04Z
+=== CMD 2026-12-25T20:15:04Z: W=$PWD; O=$W/ci/ws6352-1; BW=/workspace/wt-job-ws6352b; echo "LINE B start $(date -u +%T)"; git -C /workspace/DeGaRoR.github.io worktree remove --force $BW 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $BW e072acca1b05173b51fa2cd84a5e3294e394c72a || exit 8; cd $BW && git checkout -q -f e072acca1b05173b51fa2cd84a5e3294e394c72a && [ "$(git rev-parse HEAD)" = "e072acca1b05173b51fa2cd84a5e3294e394c72a" ] && echo "B HEAD checked: $(git rev-parse HEAD)" | tee $O/B_head.txt || { echo "B WRONG HEAD"; exit 9; }; cd flyDiy && node tools/build.js > $O/B_build.txt 2>&1; echo "B build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE --jobs=1 > $O/B.log 2>&1; e=$?; echo "B rc $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 )) | GATE lines $(grep -c '^GATE ' $O/B.log)" | tee $O/B_rc.txt; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force $BW; echo "B worktree removed"
+LINE B start 20:15:04
+B HEAD checked: e072acca1b05173b51fa2cd84a5e3294e394c72a
+B build exit 0
+B rc 0 | memory kills 0 | GATE lines 11
+B worktree removed
+=== CMD exit=0 2026-12-25T20:40:36Z

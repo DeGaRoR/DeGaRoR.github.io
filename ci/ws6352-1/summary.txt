@@ -1,1 +1,49 @@
-RUNNING ws6352-1 (started 19:49:35): side A 7a589c777b411d70fc87854e7e8f72f16603e5a7 (world/ws635-2) then side B e072acca1b05173b51fa2cd84a5e3294e394c72a (claude/ready/ws635-1), each built from sources (never committed), run_gates --only=WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE --jobs=1
+DONE ws6352-1: A 12 PASS / 0 not PASS | B 12 PASS / 0 not PASS
+ws6352-1 (World, booked by A0): A = world/ws635-2 7a589c777, B = claude/ready/ws635-1 e072acca1, each checkout -f + build.js from flyDiy/ (never committed), then node tools/run_gates.js --only=WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE --jobs=1 (--jobs=1 = one page at a time; no --par flag passed: this runner passes run_gates no flag but --only/--jobs/--verbose/--no-build/--all). Logs A.log, B.log.
+
+# side A: A HEAD checked: f120f3f42edfad4fa26366096e69c295c2a2ade1 = 7a589c777b411d70fc87854e7e8f72f16603e5a7 + only my own ci/ commits | A rc 0 | memory kills 0 | GATE lines 11
+  GATE WORLDRENDER: PASS
+  GATE TREEHIT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PREMISES: PASS
+  GATE SCENERYED: PASS
+  GATE PREMCOOK: PASS
+  GATE CITYHOST: PASS
+  GATE OBSTACLE: PASS
+  GATE HITBOX: PASS
+  GATE LIFE: PASS
+  GATE SCENES: PASS
+  every FAIL row, word for word:
+  SKIP lines:
+
+# side B: B HEAD checked: e072acca1b05173b51fa2cd84a5e3294e394c72a | B rc 0 | memory kills 0 | GATE lines 11
+  GATE WORLDRENDER: PASS
+  GATE TREEHIT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PREMISES: PASS
+  GATE SCENERYED: PASS
+  GATE PREMCOOK: PASS
+  GATE CITYHOST: PASS
+  GATE OBSTACLE: PASS
+  GATE HITBOX: PASS
+  GATE LIFE: PASS
+  GATE SCENES: PASS
+  every FAIL row, word for word:
+  SKIP lines:
+
+# gate | A | B
+  WORLDRENDER | PASS | PASS
+  PREMISES | PASS | PASS
+  PREMCOOK | PASS | PASS
+  HITBOX | PASS | PASS
+  LIFE | PASS | PASS
+  SCENES | PASS | PASS
+  CITYHOST | PASS | PASS
+  SCENERYED | PASS | PASS
+  TREEHIT | PASS | PASS
+  OBSTACLE | PASS | PASS
+  COMMITHYGIENE | PASS | PASS
+
+# PREMISES 15t rows:
+  A:
+  B:
