@@ -1,0 +1,154 @@
+PASS dry parity, still sea independent of bed depth, elevated water, legacy control, a surface above the wing ignored [ 178.1691608815943, 2664.0843330415614, -1.199040866595169e-14 ]
+[run_gates] 0/4 jobs done · running FLOATS 30 s, FLOATSCLASSIC 30 s
+[run_gates] 2/4 jobs done · running GE 10 s, FLOATKIT 5 s
+[run_gates] 2/4 jobs done · running GE 40 s, FLOATKIT 35 s
+[run_gates] 3/4 jobs done · running GE 70 s
+[run_gates] 3/4 jobs done · running GE 100 s
+[run_gates] 3/4 jobs done · running GE 130 s
+[run_gates] 3/4 jobs done · running GE 160 s
+[run_gates] 3/4 jobs done · running GE 190 s
+=== GE ===
+h/b= 0.05  L= 2994 N ( 20.0%)  D= 287.2 N (-10.8%)
+h/b= 0.10  L= 2752 N ( 10.3%)  D= 310.1 N ( -3.7%)
+h/b= 0.25  L= 2569 N (  2.9%)  D= 321.0 N ( -0.3%)
+h/b= 0.50  L= 2515 N (  0.8%)  D= 321.9 N ( -0.0%)
+h/b= 1.00  L= 2500 N (  0.2%)  D= 322.0 N ( -0.0%)
+h/b= 5.00  L= 2496 N (  0.0%)  D= 322.0 N ( -0.0%)
+h/b=20.00  L= 2496 N (  0.0%)  D= 322.1 N (  0.0%)
+drag cut @h/b=0.05: 10.8%  lift gain: 20.0%  far-field converged: true
+pad identity: 59704 points, 0 mismatches, 0 negative zeros
+slope: measured 4.44 at the steepest 0.25 m probe, declared bound 12
+cone A/B 40 s: identical | CLIMB, 1494 airborne frames, 99.3 % of airborne samples skipped
+negative control: a lying slope bound DIVERGED at frame 95
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: the propeller unchanged (floats, D 1.905)
+  ok     the 2100 (no certified propeller listed): unchanged
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row: the old propeller back exactly (D 1.905, pitch standard)
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+[stderr]
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3c081853, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3a121d3, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (d268f73c, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (a2da88e8, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (3f527b98, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (463a1dc9, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (61b60b1d, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (64a86d51, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (348c8cc4, v5): flown UNSIZED
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (5d7d7524, v5): flown UNSIZED
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.155 at 11.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 8.6 s, 26.8 m/s; max roll 2.25 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.155 at 11.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.161 at most (at 14.8 m/s; bound 0.35), the trim between 2.3 and 4.1 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (8.6 s)
+PASS roll under 5 deg through the run (2.25)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.94 m/s down
+   touch at 5.23 s, sinking 1.41 m/s; the water's lift frame by frame: 0.20 0.77 1.07 1.29 1.44 1.55 1.52 1.45 1.30 1.20 ... first peak 1.550 W after 6 frames; largest one-frame change 0.572 W; peak 1.550 W (the first contact); 20 s on: V 3.0 m/s; the aileron held wings level (|da| <= 0.088)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 4
+     re-touch 1 at 9.42 s: 20.0 m/s, sinking 2.35 m/s, trim -0.3 deg; one-frame 1.475 W, peak 2.723 W
+     re-touch 2 at 11.97 s: 17.5 m/s, sinking 3.05 m/s, trim -2.5 deg; one-frame 2.278 W, peak 3.735 W
+     re-touch 3 at 13.45 s: 14.5 m/s, sinking 1.73 m/s, trim 5.8 deg; one-frame 0.834 W, peak 2.142 W
+     re-touch 4 at 14.52 s: 12.9 m/s, sinking 0.43 m/s, trim 18.1 deg; one-frame 0.130 W, peak 0.997 W
+OWED the hands-off arrival skips 4 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 2.278 W in a frame, 3.735 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.41 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 6 frames to its first peak (bound 3)
+FAIL no frame adds more than 0.572 W (bound 0.35)
+PASS the touchdown peaks at 1.550 W (bound 2)
+PASS an idle taxi 20 s after the touch: 3.0 m/s (bound 5)
+
+GATE FLOATS: FAIL (1)
+(exit code 1)
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,639 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+
+──────── summary ────────
+GE        PASS   197.4 s
+FLOATKIT  PASS    43.1 s
+FLOATS    FAIL    50.0 s
+FLOATSCLASSIC PASS    55.0 s
+total            345.5 s
+wall             247.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+DONE-W26F
