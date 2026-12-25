@@ -1,0 +1,440 @@
+[run_gates] 0/10 jobs done · running HOUSEWORKER 30 s, STRIPWORKER 30 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 60 s, STRIPWORKER 60 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 90 s, STRIPWORKER 90 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 120 s, STRIPWORKER 120 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 150 s, STRIPWORKER 150 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 180 s, STRIPWORKER 180 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 210 s, STRIPWORKER 210 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 240 s, STRIPWORKER 240 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 270 s, STRIPWORKER 270 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 300 s, STRIPWORKER 300 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 330 s, STRIPWORKER 330 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 360 s, STRIPWORKER 360 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 390 s, STRIPWORKER 390 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 420 s, STRIPWORKER 420 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 450 s, STRIPWORKER 450 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 480 s, STRIPWORKER 480 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 510 s, STRIPWORKER 510 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 540 s, STRIPWORKER 540 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 571 s, STRIPWORKER 571 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 601 s, STRIPWORKER 601 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 631 s, STRIPWORKER 631 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 661 s, STRIPWORKER 661 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 691 s, STRIPWORKER 691 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 721 s, STRIPWORKER 721 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 751 s, PATCHWORKER 22 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 781 s, PATCHWORKER 52 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 811 s, PATCHWORKER 82 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 841 s, PATCHWORKER 112 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 871 s, PATCHWORKER 142 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 901 s, PATCHWORKER 172 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 931 s, PATCHWORKER 202 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 232 s, COMPSTEPS 29 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 262 s, COMPSTEPS 59 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 293 s, COMPSTEPS 89 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 323 s, COMPSTEPS 119 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 353 s, COMPSTEPS 149 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 383 s, COMPSTEPS 179 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 413 s, COMPSTEPS 209 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 443 s, COMPSTEPS 239 s
+[run_gates] 2/10 jobs done · running PATCHWORKER 473 s, COMPSTEPS 269 s
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  ok: a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: dense forest; AA-AUTO, the user 15 Dec: gamer auto AA)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade and world shadows on, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows): retro uses soft AA (4x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none
+  ok   TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (2000000/3000000/2000000)
+  ok   one option changed under a preset makes it custom (near shadows on retro: the sun casts again)
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   TREE-CAP (A0 15 Dec, the user's 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (1000000/3000000/2000000)
+  ok   TREE-CAP (A0 15 Dec): the tree budget row off draws the bands row as set (no budget), a free row: the preset stays ultra
+  ok   TREE-CAP: the tree budget row back on auto gives the far row its budget again
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":21,"fps":"auto","fpsOwn":false,"steady":"on","ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"hwPending":null,"evenwait":"off","fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","pavdetail":"auto","bumps":"auto","treecap":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"fieldSparse":0.1,"fieldClumps":3,"fieldWide":0.35,"rockLook":"new","rockTex":"cliff","planeMat":"auto","cabinOut":"simple","farTrees":"auto","litePics":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on","lessons":"on","lakeReach":"near","mirPlants":"off"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 59)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: no page over nine rows (Display 9, Ground & runways 5, Trees 6, Grass 5, Plants & rocks 9, Sky & light 6, Water 5, Effects 5, Towns 4, Colour 4, Interface 2)
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   the strip bump detail: a free reload row, auto by default, fine / medium / light all selectable, set by no preset, in the terrain fold (WS-298)
+  ok   auto picks the rung by the preset (gamer x1, ultra x1, current x2, retro x4, laptop x4, potato x4); a player's pick stays (gamer + light: x4); ?bumps= rigs over the row (x2)
+  ok   the road and runway detail: a free reload row, auto by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)
+  ok   the road and runway detail by preset: min on every preset but ultra, full on ultra (the user, 16 Dec): {"laptop":"min","potato":"min","retro":"min","current":"min","gamer":"min","ultra":"full"}
+  ok   ...a custom mix takes its build preset's (full from ultra, min from gamer)
+  ok   ...a pick stays (full); ?pavdetail= rigs over it (low); a new rung reloads once (1), the same one never (0)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 87 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   WS-574: the Macs below the minimum take the HP's path (decide's below, laptop suggested): base M1-M3, Safari's "Apple GPU", Firefox's "Apple M1, or similar", Intel Iris / UHD; an M1 Pro, an M4 and a Radeon Pro 5500M do not
+  ok   WS-574 selftest: cleanGpu cleans the 66 other sample names exactly as before; the old rule turned a Metal name into 'ANGLE'
+  ok   WS-574b: every phone and tablet (14: iPhone Safari / Chrome, iPad as a Mac, Adreno, Mali, PowerVR, Xclipse, Immortalis, big Android tablets) ends on the Lab's path (mobile or below); the beta menu hides Story alone and warns
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   FIREFOX-NAME: a card hidden behind 'or similar' is the middle and says so; who was given the old answer is asked once more, then never; a real GTX 980 is read as before
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   GRASS-TRIO: a tenth of the tufts, three clumps a card for a new player and an old save (its other rows kept); a player's own full carpet or seven clumps stays
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   PRESET-PICK: the card -> preset table, as the welcome suggests it (1060 3GB, 1660 Ti, HD 620, Iris Xe, GTX 970, RTX 3060, RTX 3080)
+  ok   PRESET-PICK: a pre-welcome save of gamer on a 1060 shows the welcome once (retro suggested, gamer kept a click away); retro, potato, a custom mix, a 3080 on gamer and a card already seen are adopted / kept as before
+  ok   PRESET-PICK: no choice anywhere starts on the card's suggestion (retro; laptop -> 1 Laptop); a rig and localhost keep the default (gamer); ?gfx= and a pick win
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:497, render_world.js:1654, hangar.js:866, app.js:328, aa_resolve.js:419)
+  ok   DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 34 rows, 23 rows of the player’s own)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)
+  ok   DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays; Gamer on medium (the user 23 Dec)
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   USER 14 Dec ("new hangar windows look ok"): retro and current build the plain shed glass (no transmission); gamer and ultra keep it
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa auto); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: 1/1 1/1 2/2 2/2 2/2 3/3)
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   MEM-PRESETS: lighter pictures by the preset (false,true,true,false,false,false), a pick wins (false,true), a custom mix follows its build (true,false); the same choice never reloads (0), a new one once (1), under ?mem= never (0)
+  ok   VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: 1, 1024: 1), not the same (auto: 0)
+  ok   VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)
+  ok   VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (retro 64/2048, current 64/2048, gamer 64/2048, ultra 64/2048)
+  ok   VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset's levers; ?vram=3 forces the small card (a test)
+  ok   VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)
+  ok   VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (128), 512 picked on a 3080 the 512 (64), 1024 on potato the 1024
+  ok   FAR-TREES-2K: 1024 / 1536 / 2048 picked build their own sheet on gamer and on retro ([[128,128],[192,192],[256,256]]); auto is 2048 from current up, 1024 on retro
+  ok   VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB
+  ok   VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold 197 MB (<= 200; were 1301 MB at 122 layers of a 1024 sheet)
+  ok   VRAM-3: the count's own controls - each wrong count is seen (14 is right): nothing counted 10, one a series 17, a baked one again 15
+  ok   VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer): 10 held, 8 series of 4 lists, 14 wanted, 13 with the sheets shared ([[[14,true]],[[13,true]]])
+  ok   VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken
+  ok   AA-AUTO: gamer at 5120 x 1440 (and 4K) draws 4x (msaa4, msaa4)
+  ok   AA-AUTO: gamer at 2560 x 1440 and 1920 x 1080 keeps 8x (msaa, msaa)
+  ok   AA-AUTO: 'smooth' picked at 5K is 8x, a custom mix, and kept at the next load (msaa, custom, reload msaa)
+  ok   AA-AUTO (pv 15): a gamer saved with gamer's old smooth takes auto (auto, 4x at 5K: msaa4); a custom mix's smooth stays 8x (msaa, msaa)
+  ok   AA-AUTO: the line is 2560 x 1440 drawing-buffer pixels (aa_resolve's canvasPx), the menu's help says it, and only gamer is auto
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   LAB-MENU: the rows are Lab, Sandbox, Story (LIVE, G2740), Settings naming the preset - no Garage only, no Mission editor, the careers inside Story; a 3080: nothing greyed, no warning
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmy2f5hl7 named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmy2f5hlc), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: Story's screen again (LAB-MENU), nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   LAB-MENU: the Lab row - the menu gone, FLYDIY_MODE garage (the phone garage)
+  ok   LAB-MENU: Story's back - the main menu again, nothing chosen
+  ok   LAB-MENU: an HD 620 - Story and Sandbox greyed but still buttons, the Lab and Settings not; one warning line naming the minimum
+  ok   LAB-MENU: the greyed Sandbox pressed - a warning card first (proceed / back), nothing chosen yet
+  ok   LAB-MENU: ...back - the menu again
+  ok   LAB-MENU: ...proceed - the sandbox, as asked
+  ok   LAB-MENU: the greyed Story, proceeded - Story's own screen (New career, no tutorial ...)
+  ok   LAB-MENU: the 0 rung chosen (a 3080) - Story and Sandbox greyed
+  ok   LAB-MENU: the 1 Laptop rung - a warning line, nothing greyed
+  ok   LAB-MENU: Settings carries the developer line - the Mission editor, opening tools/mission_editor.html
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 252 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  FAIL cold: the child failed (null)
+  FAIL warm: the child failed (null)
+  FAIL partial: the child failed (null)
+  ok   local: no script, timer or frame of the page threw
+  ok   local: the day's hand set to the one fixed state before the digest (WS-549: every child read at one light)
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 312 s (build 779a33a8e614)
+1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 42496 ms; strips of the island 27
+2. compared 27 strips, 5363400 vertices: 27 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 45 meshes on its material: 45 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:gs-v2s2:norock:v2s2] text cac0a3737681 (49990 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:gs-v2s2:norock:v2s2] text f9e33085dcef (50229 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:gs-v2s2:norock:v2s2] text 8bc03cf87350 (31383 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:gs-v2s2:norock:v2s2] text 08f31d5cd79b (29042 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 27 strips asked again, 5 differ from the boot's rung
+CHILD load ended: exit code null, signal SIGKILL
+NEAR FIRST (?nearfirst=1, held) - the page booted in 279 s (build 779a33a8e614)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5363400 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 1305 ms in all, the longest 265.1 ms (w2) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: FAIL
+(exit code 1)
+[run_gates] 5/10 jobs done · running PATCHWORKER 503 s, PREMISES 23 s
+[run_gates] 5/10 jobs done · running PATCHWORKER 533 s, PREMISES 53 s
+[run_gates] 5/10 jobs done · running PATCHWORKER 563 s, PREMISES 83 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 593 s, PREMRASTER 12 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 623 s, PREMRASTER 42 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 653 s, PREMRASTER 72 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 683 s, PREMRASTER 102 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 713 s, PREMRASTER 132 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 743 s, PREMRASTER 162 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 773 s, PREMRASTER 192 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 803 s, PREMRASTER 222 s
+[run_gates] 6/10 jobs done · running PATCHWORKER 833 s, PREMRASTER 252 s
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build 779a33a8e614; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":17020.603631000078,"waitMs":48.84999999995557,"why":"asked","early":{"why":"off","polls":17,"askedAt":null,"ms":0},"matmap":"worker","matMs":2796} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":141,"epoch":1,"asked":141,"used":141,"here":0,"missed":0,"workerMs":23133.991963000066,"waitMs":0,"why":"asked","late":false} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 2796 ms in the worker)
+  the early child (?patchearly=1&patchwn=2): {"on":true,"seq":1,"asked":4510,"used":0,"here":4510,"batches":2,"workerMs":0,"waitMs":45.369999999958736,"why":"miss: error: Cannot read properties of null (reading 'setWearScales')","early":{"why":"taken","polls":17,"askedAt":207,"ms":0,"k":2,"hands":{"on":false,"why":"stopped: read","k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310},"hands":[{"initMs":17435,"composeMs":4788,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"},{"initMs":17129,"composeMs":4641,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"}]}},"matmap":"worker","matMs":2248} | the ask {"why":"taken","polls":17,"at":207,"ms":0}
+  the hands: {"k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310}}
+    hand 1: init 17435 ms, compose 4788 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+    hand 2: init 17129 ms, compose 4641 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+  NEG (earlyWhy, the patch's own test): {"same":null,"wear":"the wear","record":"the record","chunks":"the chunks","fewer":"the chunks","grid":"the grid","sink":"the sink","reach":"the side reach","none":"none asked"}
+  family           meshes    vertices   triangles   digest inline      digest worker      digest early
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65   3140db90799fdc65
+  pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4   d11bf3697e8347b4
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8   f8edfc4f01370cc8
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+  the world step by family, the page's thread, node ms (inline -> worker -> early): patch 30198 -> 9882 -> 28682, strips 44792 -> 44306 -> 40492, roads 28363 -> 9786 -> 9515, paved 6511 -> 51 -> 69, other 22885 -> 25851 -> 27512
+  the patch's wait on its answers (waitMs): worker 49 ms, early 45 ms; the workers' compute: house 17021 ms, hands 0 ms
+  FAIL the early child's patch did not take the early answers (miss: error: Cannot read properties of null (reading 'setWearScales'), the ask: taken)
+  FAIL not every chunk was read from the hands (0 of 4510, 4510 sampled on the page)
+  FAIL the two hands did not share the patch (0 + 0 of 4510 chunks)
+GATE PATCHWORKER: FAIL
+(exit code 1)
+=== COMPSTEPS ===
+FAIL the inline child: exit null 
+GATE COMPSTEPS: FAIL
+(exit code 1)
+[run_gates] 7/10 jobs done · running PREMRASTER 282 s, WORLD 20 s
+=== COMMITHYGIENE ===
+FAIL no merge-base between origin/master and HEAD
+GATE COMMITHYGIENE: FAIL
+(exit code 1)
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+[run_gates] 9/10 jobs done · running PREMRASTER 312 s
+[run_gates] 9/10 jobs done · running PREMRASTER 342 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+PASS the raster and the analytic ground both answer, a number at every one of 175941 points
+PARKED (the user, 20 Dec) the raster against the analytic ground (limits 2 / 10 / 60 mm), 175941 points: p50 0.000 mm, p99 2.35 mm, p99.9 9.4 mm, worst 134.7 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 18859 tiles baked (0.25 m 4712, 1 m 9437, 0.5 m 1652, 0.2222222222222222 m 2586, 0.8888888888888888 m 420, 0.4444444444444444 m 52), 80853 tiles the ground itself, 50.3 MB, 16412 evicted, 2.98 ms a tile
+PASS the ceiling bounds the raster's ground: 284 rectangles, 472608 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 64152 reads, 0 differ (24676 evicted, 2.05 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (7029 evictions), is made 0 time(s) - the sweep alone makes 7120 tiles, with the stand's reads 7120
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 181 -> 37 ms, excludeAt 612 -> 25 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 958 ms (0.96 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+BOOT      PASS     0.1 s
+GFX       PASS     1.1 s
+HOUSEWORKER FAIL   932.0 s
+STRIPWORKER FAIL   728.4 s
+PATCHWORKER FAIL   843.5 s
+COMPSTEPS FAIL   274.9 s
+COMMITHYGIENE FAIL     0.1 s
+PREMISES  PASS   101.5 s
+PREMRASTER PASS   370.8 s  [1 row PARKED]
+WORLD     PASS    19.6 s
+total           3272.0 s
+wall            1680.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
