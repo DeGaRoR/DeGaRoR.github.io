@@ -42,6 +42,11 @@ const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts
 const WS482_AG = { agIn: 0.4, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0 };
 // (WS-610a's strut-foot station at its default, 58942f5c1 via planes-strutfoot-1: the same strip, one key, no per-station copy)
 const WS610A_DEF = { wgStrutSta: 0.5 };
+// (the two strips as ONE function, used by the worker and by the NEG rows in 5: a key goes only while it holds its default)
+const stripDefaults = sp => { if (!sp) return sp;
+  for (const k in WS482_AG) for (const p of ['', 's1_', 's2_']) if (sp[p + k] === WS482_AG[k]) delete sp[p + k];
+  for (const k in WS610A_DEF) if (sp[k] === WS610A_DEF[k]) delete sp[k];
+  return sp; };
 // WS-518 (A0's ruling 25 Dec, via * A0 REDS): #124 Dart 40 is scoop 2's demo plane (c47b43359, 22 Dec: a mirrored pair of
 // the scoop turned to the flanks), a row the base's layers cannot draw. It stays in check 5's count by an EXACT rule:
 //  (1) its scoop-2 rows off (cw_scoop2On 0), this tree's spec is byte-identical to the base's of the same card;
@@ -72,10 +77,9 @@ if (process.argv.includes('--worker')) {
     // defaults leaked into its cage. They are taken off BOTH sides, and only while they hold that default - a moved value
     // still shows. The BASE stays c1d0e0def: a new base would re-zero every other layer difference since then.
     const sp = r.spec && r.spec.cage;
-    if (sp) for (const k in WS482_AG) for (const p of ['', 's1_', 's2_']) if (sp[p + k] === WS482_AG[k]) delete sp[p + k];
+    stripDefaults(sp);
     // WS-610a STRIP (25 Dec, brutus-3): the lift strut foot's station (58942f5c1) joined the same default-strip table, so its
     // default leaks from the base's layers the same way - off both sides, only while it holds that default
-    if (sp) for (const k in WS610A_DEF) if (sp[k] === WS610A_DEF[k]) delete sp[k];
     // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys this tree's cowl measures for the advisory air
     // model alone (ring, band, gill plate) cannot come out of the BASE's cowl layer, which has no such measure - they leave
     // both sides through the core's own genHeatAdviceOff, the function the certificate store's key drops them with (a no-op
@@ -593,6 +597,13 @@ else {
         if (di >= 0 && w518ok) diff.splice(di, 1);
       }
     }
+    // NEG for the strips (* A0 REDS 25 Dec): a MOVED value is never stripped - two cages that differ only by one stripped key
+    // away from its default still hash apart after the strip (WS-482's s1_agBend 85, WS-610a's wgStrutSta 0.3); at the default, they hash alike
+    { const Hc = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), base0 = { cowlOn: 1, wgStruts: 1, gearKind: 0 };
+      const pair = (k, v) => Hc(stripDefaults(Object.assign({}, base0, { [k]: v }))) !== Hc(stripDefaults(Object.assign({}, base0)));
+      const alike = (k, v) => Hc(stripDefaults(Object.assign({}, base0, { [k]: v }))) === Hc(stripDefaults(Object.assign({}, base0)));
+      check(pair('s1_agBend', 85) && pair('wgStrutSta', 0.3) && alike('s1_agBend', 90) && alike('wgStrutSta', 0.5),
+        '5 NEG the strips: a moved s1_agBend (85) or wgStrutSta (0.3) still shows after the strip; only the defaults (90, 0.5) go'); }
     const n = cards.length + LAYOUTS.length;
     check(!broke.length, '5 every card and layout loads through the game\'s chain, both sides', broke.slice(0, 3).join(' | '));
     check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - e1m.length - broke.length) + ' of ' + n +
