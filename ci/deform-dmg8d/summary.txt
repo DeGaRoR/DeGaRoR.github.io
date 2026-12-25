@@ -1,0 +1,1 @@
+RUNNING deform-dmg8d: queued 20:53 UTC, read. reds-full4b-2 had already resumed (line 3 running), so dmg8d starts at its next line boundary (after line 3), then 4b goes on at line 4
