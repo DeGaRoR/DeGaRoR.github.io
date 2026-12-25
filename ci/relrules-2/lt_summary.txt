@@ -1,0 +1,10 @@
+relrules-2 P7 (LENSTRAP), WORKER-3 helper 1
+tree 5ce91b73601f1f22eb7086fd74f72ba5878556a2 (claude/lenstrap-1), HEAD checked, fresh detached worktree, built uncommitted
+cmd (in flyDiy): LENSTRAP=1 node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANT --builds cub --only wgSpan > lenstrap.log 2>&1  -> exit 1, 295 s
+
+GATE INSTANT: FAIL (1 row(s) differ)
+  wgSpan       LENS: 23 mesh(es) wear a lamp's lens or cup after the release, 41 after the plain build
+  wgSpan       previews 4/4 (deformed 0)  objects 686/686  DIFFER 19  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.3 s)
+  wgSpan       LENSTRAP 0 set(s) on bead-sized meshes in the drag + release:
+
+"   LT " lines: 0
