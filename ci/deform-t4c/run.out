@@ -1,0 +1,57 @@
+DONE deform-t4c
+== build rc 0 15:49:07
+== sizecore-before rc 1 15:55:16
+== resign rc 0 15:55:19
+== index rc 0 15:55:20
+== build2 rc 0 15:55:23
+== check rc 1 16:01:43
+== sizecore rc 1 16:04:19
+== list rc 0 16:10:31
+I. A MERGE NEVER SILENTLY UNSIZES A PLANE (every listed aeroplane: map stamp vs build stamp)
+      1 Piper Cub                  map aa05f3a6 build aa05f3a6  MATCH
+      2 Jodel D112                 map 122c380f build 122c380f  MATCH
+      8 Chinook                    map f071f9dc build f071f9dc  MATCH
+      9 Stearman-alike             map c9e00f55 build c9e00f55  MATCH
+     10 Tiger Moth-alike           map dc79c4c6 build dc79c4c6  MATCH
+     12 DC-3-alike                 map fe6fd683 build fe6fd683  MATCH
+     50 Cessna 172                 map ca78a533 build ca78a533  MATCH
+     85 Archaeopteryx-alike        map 438b8e6a build 438b8e6a  MATCH
+     97 LS4-alike                  map 9116ac6f build 9116ac6f  MATCH
+    103 Christen Eagle             map 9ea1b9a0 build 9ea1b9a0  MATCH
+    104 Lazair                     map 99dd27cb build 99dd27cb  MATCH
+    105 Mini-Max                   map 7da91d25 build 7da91d25  MATCH
+    106 Spitfire (WIP)             map f0494420 build f0494420  MATCH
+    107 Chinook STOL               map b1b67de5 build b1b67de5  MATCH
+    109 PA-28 Cherokee             map 3d95848a build 3d95848a  MATCH
+    111 Risen                      map 21c6ebad build 21c6ebad  MATCH
+GATE SIZECORE: FAIL (2)
+-- resign
+matches   cub_2026-09-20_corrected                 aa05f3a6
+matches   jodel_2026-09-20_corrected               122c380f
+matches   cessna172r_2026-11-08                    ca78a533
+matches   dc3_2026-10                              fe6fd683
+matches   stearman_2026-10                         c9e00f55
+matches   tigermoth_2026-10                        dc79c4c6
+matches   archaeopteryx_2026-11-10                 438b8e6a
+matches   chinook_modified_2026-12-04              f071f9dc
+matches   chinook_stol_2026-12-04                  b1b67de5
+matches   christen_eagle_2026-12-04                9ea1b9a0
+matches   lazair_2026-12-04                        99dd27cb
+matches   minimax_2026-12-04                       7da91d25
+matches   pa28_cherokee_2026-12-04                 3d95848a
+matches   risen_2026-12-04                         21c6ebad
+matches   spitfire_wip_2026-12-04                  f0494420
+matches   ls4_2026-11                              9116ac6f
+matches   camel_2026-10                            94387f85
+no map    twin_otter_v2_2026-12-24
+no map    beaver_c-iyuk_2026-12-10
+no map    race_jojo_2026-12-24
+no map    pc6_drafting_2026-11-11
+RESIGN 0 re-signed, 0 refused
+-- cards
+flyDiy/src/core/sizing_index.json
+/tmp/claude-0/s/037449165271/scratchpad/deform-t4c/wt/ci/deform-t4c/check.txt:GATE SIZING: FAIL (4)
+/tmp/claude-0/s/037449165271/scratchpad/deform-t4c/wt/ci/deform-t4c/sizecore.txt:GATE SIZECORE: FAIL (2)
+FAIL F every sized card read (17)
+FAIL G every sized card read (17): a passenger x17, fuel to 15 % x17, both (full cabin, 15 %) x17, baggage +20 kg x17, a seat toggled in the garage x17, refuelled (15 % then full) x17, the balance pan
+GATE SIZECORE: FAIL (2)

@@ -106,3 +106,28 @@ SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6):
 ok   G (strict) the LS4's water tank bigger (x 1.2): the stamp moves, the map goes
 H. STRENGTHENING NEVER MAKES A PLANE UNSTABLE
 ok   H the PC-6 with its fleet-cut map (149 members, +19.71 kg): worst corner 0.0065 as drawn -> -0.0139 with the map (full cabin · reserves): held
+ok   H the pass itself (genSize from that map) answers HELD, no map ({"why":"balance","at":"full cabin · reserves","smDrawn":0.0065,"smSized":-0.0139})
+ok   H the held design builds as drawn (every section the unsized one) and reads held
+ok   H the fiche reads held (null)
+ok   H the garage starts no job on a held design (app.js sizeSigNow: applied or held -> no signature, no job)
+ok   H the structure line says why (fiche_physics sizingRow)
+ok   H the Cub's map keeps it stable (0.0292 -> 0.0285): sized as before
+I. A MERGE NEVER SILENTLY UNSIZES A PLANE (every listed aeroplane: map stamp vs build stamp)
+      1 Piper Cub                  map aa05f3a6 build aa05f3a6  MATCH
+      2 Jodel D112                 map 122c380f build 122c380f  MATCH
+      8 Chinook                    map f071f9dc build f071f9dc  MATCH
+      9 Stearman-alike             map c9e00f55 build c9e00f55  MATCH
+     10 Tiger Moth-alike           map dc79c4c6 build dc79c4c6  MATCH
+     12 DC-3-alike                 map fe6fd683 build fe6fd683  MATCH
+     50 Cessna 172                 map ca78a533 build ca78a533  MATCH
+     85 Archaeopteryx-alike        map 438b8e6a build 438b8e6a  MATCH
+     97 LS4-alike                  map 9116ac6f build 9116ac6f  MATCH
+    103 Christen Eagle             map 9ea1b9a0 build 9ea1b9a0  MATCH
+    104 Lazair                     map 99dd27cb build 99dd27cb  MATCH
+    105 Mini-Max                   map 7da91d25 build 7da91d25  MATCH
+    106 Spitfire (WIP)             map f0494420 build f0494420  MATCH
+    107 Chinook STOL               map b1b67de5 build b1b67de5  MATCH
+    109 PA-28 Cherokee             map 3d95848a build 3d95848a  MATCH
+    111 Risen                      map 21c6ebad build 21c6ebad  MATCH
+ok   I every listed aeroplane that carries a map flies it: {"match":16,"held":0,"none":24,"stale":0}
+GATE SIZECORE: FAIL (2)

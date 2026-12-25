@@ -1,1 +1,3 @@
 start 2026-12-25T15:49:04Z HEAD 11bb3c027c7ea85c5b163d637bd5e70f422e48a6 (want 11bb3c027c7ea85c5b163d637bd5e70f422e48a6) nproc 4 kills 3
+run.sh rc=0 end 2026-12-25T16:10:31Z HEAD 11bb3c027c7ea85c5b163d637bd5e70f422e48a6 kills 3
+job: deform-t4c (* Deform, on A0's word: t4b's overflow, after torun4); from the repo root of a fresh worktree at the ref: bash ci_tools/deform-t4c/run.sh; built and cards re-signed there for testing only, never committed; WORKER-7 alone, no helper

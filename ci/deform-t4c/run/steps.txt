@@ -4,3 +4,5 @@
 == index rc 0 15:55:20
 == build2 rc 0 15:55:23
 == check rc 1 16:01:43
+== sizecore rc 1 16:04:19
+== list rc 0 16:10:31

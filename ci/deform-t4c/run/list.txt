@@ -1,0 +1,44 @@
+  1 Piper Cub                      SIZED (its map)                            | builds/cub_2026-09-20_corrected.json | normal, 404 members, empty 355.4 kg | BALANCE worst corner 0.0292 as drawn -> 0.0285 sized (full cabin · reserves), card map v6 of aa05f3a6, in CARDS
+  2 Jodel D112                     SIZED (its map)                            | builds/jodel_2026-09-20_corrected.json | normal, 502 members, empty 343.6 kg | BALANCE worst corner 0.0331 as drawn -> 0.0324 sized (solo · reserves), card map v6 of 122c380f, in CARDS
+  8 Chinook                        SIZED (its map)                            | builds/player/chinook_modified_2026-12-04.json | normal, 422 members, empty 192.0 kg | BALANCE worst corner 0.0268 as drawn -> 0.0151 sized (solo · reserves), card map v6 of f071f9dc, in CARDS
+  9 Stearman-alike                 SIZED (its map)                            | builds/candidates/stearman_2026-10.json | normal, 711 members, empty 888.2 kg | BALANCE worst corner 0.0182 as drawn -> 0.0091 sized (full cabin · reserves), card map v6 of c9e00f55, in CARDS
+ 10 Tiger Moth-alike               SIZED (its map)                            | builds/candidates/tigermoth_2026-10.json | normal, 685 members, empty 525.0 kg | BALANCE worst corner 0.0048 as drawn -> 0.0047 sized (solo · reserves), card map v6 of dc79c4c6, in CARDS
+ 12 DC-3-alike                     SIZED (its map)                            | builds/candidates/dc3_2026-10.json | normal, 621 members, empty 7930.8 kg | BALANCE worst corner 0.0473 as drawn -> 0.0401 sized (full cabin · reserves), card map v6 of fe6fd683, in CARDS
+ 25 PA-18 on floats                background only (no map, no index entry)   | builds/pa18_floats_2026-10-23.json | normal, 486 members, empty 546.6 kg
+ 41 Super Petrel LS                background only (no map, no index entry)   | builds/candidates/superpetrel_V4_2.json | normal, 845 members, empty 371.0 kg
+ 47 Carbon Cub SS                  background only (no map, no index entry)   | builds/candidates/carbon_cub_ss.json | normal, 395 members, empty 406.3 kg
+ 50 Cessna 172                     SIZED (its map)                            | builds/cessna172r_2026-11-08.json | normal, 495 members, empty 723.5 kg | BALANCE worst corner 0.1435 as drawn -> 0.1326 sized (full cabin · reserves), card map v6 of ca78a533, in CARDS
+ 53 Ruckus Solo 103                background only (no map, no index entry)   | builds/candidates/ruckus_std_2026-11-09.json | normal, 383 members, empty 156.1 kg
+ 54 Ruckus Back-Country            background only (no map, no index entry)   | builds/candidates/ruckus_2026-11-09.json | normal, 383 members, empty 201.9 kg
+ 61 Electric trainer               background only (no map, no index entry)   | builds/candidates/electric_trainer.json | normal, 508 members, empty 411.0 kg
+ 85 Archaeopteryx-alike            SIZED (its map)                            | builds/archaeopteryx_2026-11-10.json | normal, 705 members, empty 82.9 kg | BALANCE worst corner 0.2136 as drawn -> 0.216 sized (solo · full fuel), card map v6 of 438b8e6a, in CARDS
+ 97 LS4-alike                      SIZED (its map)                            | builds/candidates/ls4_2026-11.json | sailplane, 500 members, empty 258.3 kg | BALANCE worst corner 0.3271 as drawn -> 0.3218 sized (solo · full fuel), card map v6 of 9116ac6f, in CARDS
+  6 Twin busher floats 4b          background only (no map, no index entry)   | builds/candidates/Twin_busher_floats_4b.json | normal, 649 members, empty 572.7 kg
+ 13 STOL Cub                       background only (no map, no index entry)   | builds/candidates/stol_cub_showcase.json | normal, 404 members, empty 392.2 kg
+ 17 ugly bi                        background only (no map, no index entry)   | builds/candidates/ugly_bi.json | normal, 730 members, empty 493.8 kg
+ 18 mosquito                       background only (no map, no index entry)   | builds/candidates/mosquito.json | normal, 481 members, empty 497.1 kg
+ 21 pusherLight                    background only (no map, no index entry)   | builds/candidates/build_v8_pusher_2026-09-11.json | normal, 400 members, empty 237.4 kg
+ 22 twinBoomFail                   background only (no map, no index entry)   | builds/candidates/flydiy-build (4).json | normal, 650 members, empty 339.7 kg
+ 23 B-ITES                         background only (no map, no index entry)   | builds/candidates/B-ITES.json | normal, 470 members, empty 435.6 kg
+ 27 Ultralight twin on floats      background only (no map, no index entry)   | builds/candidates/build_v7_ultralight_2026-09-05_floats.json | normal, 500 members, empty 388.8 kg
+ 26 Client Cub                     SIZED from the index                       | builds/cub_2026-09-20.json | normal, 404 members, empty 354.6 kg
+ 57 PC-6 Turbo Porter              background only (no map, no index entry)   | builds/candidates/pc6_drafting_2026-11-11.json | normal, 517 members, empty 1190.0 kg, in CARDS
+ 58 PC-6 on Wiplines               background only (no map, no index entry)   | builds/candidates/pc6_floats_2026-11-13.json | normal, 617 members, empty 1602.7 kg
+103 Christen Eagle                 SIZED (its map)                            | builds/player/christen_eagle_2026-12-04.json | aerobatic, 646 members, empty 553.2 kg | BALANCE worst corner 0.0146 as drawn -> 0.0129 sized (solo · reserves), card map v6 of 9ea1b9a0, in CARDS
+104 Lazair                         SIZED (its map)                            | builds/player/lazair_2026-12-04.json | light, 456 members, empty 182.2 kg | BALANCE worst corner 0.1344 as drawn -> 0.1323 sized (solo · full fuel), card map v6 of 99dd27cb, in CARDS
+105 Mini-Max                       SIZED (its map)                            | builds/player/minimax_2026-12-04.json | normal, 371 members, empty 188.5 kg | BALANCE worst corner 0.1039 as drawn -> 0.1039 sized (solo · reserves), card map v6 of 7da91d25, in CARDS
+106 Spitfire (WIP)                 SIZED (its map)                            | builds/player/spitfire_wip_2026-12-04.json | aerobatic, 490 members, empty 1859.2 kg | BALANCE worst corner 0.096 as drawn -> 0.084 sized (solo · reserves), card map v6 of f0494420, in CARDS
+107 Chinook STOL                   SIZED (its map)                            | builds/player/chinook_stol_2026-12-04.json | normal, 422 members, empty 222.0 kg | BALANCE worst corner 0.1928 as drawn -> 0.184 sized (solo · reserves), card map v6 of b1b67de5, in CARDS
+109 PA-28 Cherokee                 SIZED (its map)                            | builds/player/pa28_cherokee_2026-12-04.json | normal, 502 members, empty 615.1 kg | BALANCE worst corner 0.0713 as drawn -> 0.0675 sized (full cabin · reserves), card map v6 of 3d95848a, in CARDS
+111 Risen                          SIZED (its map)                            | builds/player/risen_2026-12-04.json | normal, 345 members, empty 287.6 kg | BALANCE worst corner 0.1248 as drawn -> 0.1258 sized (solo · reserves), card map v6 of 21c6ebad, in CARDS
+123 Dart 20                        background only (no map, no index entry)   | builds/player/blue_plane_2026-12-20.json | normal, 630 members, empty 502.0 kg
+124 Dart 40                        background only (no map, no index entry)   | builds/player/blue_plane_4_2026-12-20.json | normal, 630 members, empty 749.9 kg
+125 The Bee                        background only (no map, no index entry)   | builds/player/the_bee_2026-12-21.json | normal, 485 members, empty 301.4 kg
+126 Baron                          background only (no map, no index entry)   | builds/player/baron_2026-12-20.json | sailplane, 530 members, empty 798.1 kg
+128 Twin Otter v2                  background only (no map, no index entry)   | builds/player/twin_otter_v2_2026-12-24.json | normal, 484 members, empty 2690.7 kg, in CARDS
+129 Beaver C-IYUK                  background only (no map, no index entry)   | builds/player/beaver_c-iyuk_2026-12-10.json | normal, 454 members, empty 1308.4 kg, in CARDS
+131 race Jojo                      background only (no map, no index entry)   | builds/player/race_jojo_2026-12-24.json | normal, 526 members, empty 393.5 kg, in CARDS
+
+40 rows: {"own":16,"index":1,"held":0,"bg":23,"nofile":0,"err":0}
+CARDS card not on the list (sized, not pickable): builds/candidates/camel_2026-10.json
+DC-3 balance slices (ms): 9926, 7419 (one buildGen alone 69 ms); result {"ok":true,"smDrawn":0.0473,"smSized":0.0401,"at":"full cabin · reserves"}
