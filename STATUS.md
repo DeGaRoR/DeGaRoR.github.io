@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T14:54:35Z (UTC)
+- updated: 2026-12-25T14:56:23Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (* Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time); ref e7ae60574)
-- last progress: 2026-12-25T14:54:35Z regroup-oo-b: batch 3 starts
+- running: regroup-oo-b (step 3 of 4: UISMOKE)
+- last progress: 2026-12-25T14:56:23Z reordered by A0 (via A0 REDS): reds-fullb3-9, reds-fullt4-7 next; t4-8 to WORKER-1; 7 skips in b3-9 noted
 
 ## Queue (in order)
-RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> probematch-fc (* Livery, Brutus-2 batch 2; 4d6481077, FRAMECOST,PROGRAMS,BUILT,COMMITHYGIENE; out claude/ci-results-probematch-fc) -> reds-fullt4-7 -> reds-fullt4-8 (* A0 REDS, A0's assignment: Brutus-3's full count on physics-trial-4 62f3d143a; 7 + 4 skipped, browser/timing) -> then Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
+RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped) -> probematch-fc (* Livery, Brutus-2 batch 2; 4d6481077) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -156,3 +156,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DROPPED 25 Dec ~12:1xZ: reds-tour3-b (* A0 REDS) before it started (WORKER-1 runs all 4 TOUR shards); DROPPED line on its branch. * A0 REDS: from ~17:30 (read as 16:30Z at the latest) WORKER-6 carries 3 halves of Brutus-3's full count, so nothing long starts after ~15:30Z. dsk-b-fix's lone reruns (~1.5 h) and A-fix2 (~1 h) are HELD and start only if they can end by then.
 - DROPPED 25 Dec ~12:3xZ: deform-camel (* Deform) before it started (A0 moved it to WORKER-9); DROPPED line on its branch.
 - SKIPPED-BROWSER / SKIPPED-TIMING in reds-fullt4-7/8 (* A0 REDS; WORKER-6 is node-only, no browser): list 7: SHEETWORKER, GARAGEBUGS, DMGCERTCOST, BETA (browser); HYDRODYN, CLIMATE, LOOKS (timing). List 8: PHONETAP (browser); PREMISES, DRIVE-TRIP, PILOT (timing). The reasons with file:line are in each list's summary.txt. These need the box.
+- 25 Dec ~15:0xZ, A0's order via * A0 REDS: the Brutus-3 / physics-trial-4 lists go before every other job. reds-fullt4-8 moved to WORKER-1 (dropped here, not started). Order now: regroup-oo-b (steps 3-4) -> reds-fullb3-9 -> reds-fullt4-7 -> probematch-fc (* Livery, Brutus-2 batch 2: moved behind the lists by that order) -> regroup-oo-b's lone reruns (OPENORDER 3/4, DERIVED shards 5, 6, 8 CUT at 1800 s) -> Deform's held pair. SKIPPED in reds-fullb3-9: NOCONES, GARAGETAPS (browser); DUST, PREMISES, DRIVE-TRIP, BIOME, BENCHTIME (timing); reasons with file:line in its summary.
