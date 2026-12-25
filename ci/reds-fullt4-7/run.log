@@ -185,3 +185,5 @@ wall            1195.9 s  (jobs 2)
 BATTERY: PASS
 
 ##### G3 exit 0 (2026-12-25T19:39:54Z)
+
+##### G4 (2026-12-25T19:40:02Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,NODUMMY,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
