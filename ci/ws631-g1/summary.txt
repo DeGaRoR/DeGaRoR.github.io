@@ -5,10 +5,11 @@ CHUNK 2/8 baron_2026-12-20 done (12:32Z)
 CHUNK 3/8 build_v10_engcfg_four_2026-10-22 done (12:33Z)
 CHUNK 4/8 build_v10_engcfg_trimotor_2026-10-22 done (12:33Z)
 CHUNK 5/8 dc3_2026-10 done (12:34Z)
+CHUNK 6/8 build_v7_twin_2026-09-04 done (12:35Z)
 ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1); HEAD checked at the resume and at each chunk (steps.log); build exit 0 (uncommitted)
 files: census_base.log = the base run of 09:45 (killed at 09:56 by the HOLD; 7 JSON lines, be103 missing); chunk_base_be103.log = be103's base re-run; census_rule.log = the rule chunks concatenated in order (one VARIANT line per chunk process); chunk_rule_<card>.log = each rule chunk whole
 VARIANT lines: base: VARIANT base mountHeavyKg 500 mountRefKg 59   rule: VARIANT rule mountHeavyKg 59 mountRefKg 59
-JSON lines: base 7 of 8, rule 5 of 8
+JSON lines: base 7 of 8, rule 6 of 8
 err / ERR (word for word): none
 
 == per card, base vs rule (from the JSON lines; '<> DIFFERS' marks a field that moved)
@@ -214,43 +215,44 @@ err / ERR (word for word): none
   bench.firstYield           WB-WB                              WB-WB                             
   bench.firstBreak           WF-S3BR how tension                WF-S3BR how tension               
 
-== build_v7_twin_2026-09-04.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+== build_v7_twin_2026-09-04.json   base: JSON ok   rule: JSON ok
   field                      base                               rule                              
-  mass                       403.1279                           -                                 
-  cgX                        0.7962                             -                                 
-  Vs                         17.4774                            -                                 
-  engLayout                  pair                               -                                 
-  engMounts                  wing,wing                          -                                 
-  certKey                    7e7ed824                           -                                 
-  cert.v                     7                                  -                                 
+  mass                       403.1279                           403.1279                          
+  cgX                        0.7962                             0.7962                            
+  Vs                         17.4774                            17.4774                           
+  engLayout                  pair                               pair                              
+  engMounts                  wing,wing                          wing,wing                         
+  certKey                    7e7ed824                           7e7ed824                          
+  cert.v                     7                                  7                                 
   cert.key                   7e7ed824                           -                                 
-  cert.nb                    409                                -                                 
+  cert.nb                    409                                409                               
   cert.nN                    96                                 -                                 
-  cert.limit                 3.8                                -                                 
-  cert.ult                   5.7                                -                                 
-  cert.neg                   -1.52                              -                                 
-  cert.m                     1.05                               -                                 
-  cert.sink                  3.048                              -                                 
+  cert.limit                 3.8                                3.8                               
+  cert.ult                   5.7                                5.7                               
+  cert.neg                   -1.52                              -1.52                             
+  cert.m                     1.05                               1.05                              
+  cert.sink                  3.048                              3.048                             
   cert.dropNz                1.7071                             -                                 
   cert.flownNz               3.7588                             -                                 
   cert.flownReached          False                              -                                 
-  engNodes                   [{"tag": "ENGL", "m": 14.7965}, {"tag": "ENGR", "m": 14.7965}] -                                 
-  posts: base 2, rule 0
-  post 1                     ENGL-MNTL L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 -                                 
-  post 2                     ENGR-MNTR L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 -                                 
+  cert.how                   -                                  disk                              
+  engNodes                   [{"tag": "ENGL", "m": 14.7965}, {"tag": "ENGR", "m": 14.7965}] [{"tag": "ENGL", "m": 14.7965}, {"tag": "ENGR", "m": 14.7965}]
+  posts: base 2, rule 2
+  post 1                     ENGL-MNTL L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 ENGL-MNTL L 0.853 A 0.0001 fc 18117.961 fy 16993.6306
+  post 2                     ENGR-MNTR L 0.853 A 0.0001 fc 18117.961 fy 16993.6306 ENGR-MNTR L 0.853 A 0.0001 fc 18117.961 fy 16993.6306
   park.firstYield            -                                  -                                 
-  park.yields                0                                  -                                 
-  park.members               0                                  -                                 
-  park.setMax                0                                  -                                 
-  park.breaks                0                                  -                                 
-  park.yielded               (none)                             -                                 
-  bench.verdict              BROKE UP                           -                                 
-  bench.yieldAt              6.8242                             -                                 
-  bench.breakAt              7.3546                             -                                 
+  park.yields                0                                  0                                 
+  park.members               0                                  0                                 
+  park.setMax                0                                  0                                 
+  park.breaks                0                                  0                                 
+  park.yielded               (none)                             (none)                            
+  bench.verdict              BROKE UP                           BROKE UP                          
+  bench.yieldAt              6.8242                             6.8242                            
+  bench.breakAt              7.3546                             7.3546                            
   bench.brokeAt              -                                  -                                 
   bench.brokeKey             -                                  -                                 
-  bench.firstYield           WF-WF                              -                                 
-  bench.firstBreak           WF-WF how kink                     -                                 
+  bench.firstYield           WF-WF                              WF-WF                             
+  bench.firstBreak           WF-WF how kink                     WF-WF how kink                    
 
 == lazair_2026-12-04.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
   field                      base                               rule                              
@@ -334,3 +336,6 @@ chunk 4 build_v10_engcfg_trimotor_2026-10-22 rule exit 0 wall 11 s end 12:33:31
 chunk 5 dc3_2026-10 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 5 dc3_2026-10 rule start 12:33:43
 chunk 5 dc3_2026-10 rule exit 0 wall 47 s end 12:34:30
+chunk 6 build_v7_twin_2026-09-04 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 6 build_v7_twin_2026-09-04 rule start 12:34:43
+chunk 6 build_v7_twin_2026-09-04 rule exit 0 wall 19 s end 12:35:02
