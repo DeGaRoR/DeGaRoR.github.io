@@ -1,1 +1,7 @@
 trim 0: 88 members taken back
+trim0 round 0 under 41 kg 29.03 74 s
+trim0 round 1 under 9 kg 29.99 104 s
+trim0 round 2 under 3 kg 30.10 133 s
+trim0 round 3 under 3 kg 30.17 162 s
+trim0 round 4 under 3 kg 30.21 192 s
+trim0 round 5 under 1 kg 30.23 221 s

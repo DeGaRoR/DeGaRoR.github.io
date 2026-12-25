@@ -1,2 +1,3 @@
 camel_2026-10_fromold rc 0
 camel_2026-10_fresh rc 0
+camel_2026-10_trim rc 0

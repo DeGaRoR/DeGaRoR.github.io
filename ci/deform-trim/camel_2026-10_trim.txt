@@ -3,3 +3,11 @@ trim0 round 0 under 6 kg 5.22 82 s
 trim0 round 1 under 0 kg 5.30 108 s
 trim 1: 35 members taken back
 trim1 round 0 under 51 kg 0.27 160 s
+trim1 round 1 under 0 kg 17.64 185 s
+trim 2: 51 members taken back
+trim2 round 0 under 8 kg 2.41 236 s
+trim2 round 1 under 2 kg 2.41 260 s
+trim2 round 2 under 0 kg 2.46 285 s
+trim 3: 10 members taken back
+trim3 round 0 under 0 kg 0.12 335 s
+RESULT {"card":"camel_2026-10.json","mode":"trim","kg":0.12,"short":0,"members":22,"byClass":{"fuselage":8,"fittings":10,"tail":4},"s":334.932}
