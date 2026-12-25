@@ -1067,6 +1067,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:18 NEW labw-gates-6 (* Garage · phone UI, A0's order 25 Dec, batch 2, after ~05:00): branch lab-workers-6 05f77b382 (9 gates --jobs=1, INSTANTREL alone) here after gliders-sz1; base = labw-gates-5's base side (lab-workers-2), running on HELPER-D now, reused, not run twice; lab-workers-5 dead: nothing of -5 left queued (its branch side was done and pushed, 8ce06fa19). RUNNING line at its start
 - 01:24 HELPER-D's container restarted ~01:23 and cut labw-gates-5's base run near its end (kept as base_restart_cut.log, no verdicts read from it); the base side (cbb9f096ae) runs again whole: base.log ~02:20, base_instantrel.log ~02:50; labw-gates-6 reuses them; labw-bootlift-1 after
 - 01:26 gliders-tab2 STOPPED here (bo1gpj5c4, at * Game's word: the job was already DONE at 00:09 on claude/ci-results-gliders-tab2 from another worker, so mine only repeated it). My mistake: my RUNNING push e68b237f1 had replaced that branch's ci/gliders-tab2/ (table.md, scans, logs) - put back byte for byte by a new commit on top, 711041e37 (tree = 4e949455d's, no force-push). My stopped run's worktrees under /workspace/tab2_out removed. gliders-sz1 STARTED 01:26 (A0's PHYSICS blocker)
+- 01:26 guard added to my push scripts: a results branch whose summary already says DONE, written by another session, is never overwritten (the push is refused and said so)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
