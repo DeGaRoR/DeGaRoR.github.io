@@ -1,2 +1,4 @@
 HEAD 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 ok
 build exit 0
+gates exit 1 (1603 s)
+STRIPINC alone (--jobs=1, rerun after the OOM kill) exit 0 (347 s)

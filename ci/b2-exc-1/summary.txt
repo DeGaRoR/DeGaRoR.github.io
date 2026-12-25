@@ -1,5 +1,47 @@
-PARTIAL b2-exc-1 (02:04Z): [run_gates] 9/33 jobs done · running COMPSTEPS 257 s, STAGES 24 s
-GATE WXMENU: PASS
-HEAD 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 ok
-build exit 0
-note: the kernel killed at least one process for lack of memory around 02:04Z (whose is not known yet)
+DONE
+b2-exc-1 on 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 (HEAD check ok, build exit 0); run_gates --no-build --jobs=2 --verbose --only=<the 33>
+
+gate | verdict | GATE line
+WXMENU | PASS | GATE WXMENU: PASS
+STRIPSURF | PASS | GATE STRIPSURF: PASS
+GFX | PASS | GATE GFX: PASS
+PROGRAMS | FAIL | GATE PROGRAMS: FAIL (1)
+PAVEXACT | PASS | GATE PAVEXACT: PASS
+ROADLOD | PASS | GATE ROADLOD: PASS
+STRIPINC | PASS (alone --jobs=1; the --jobs=2 run was killed for lack of memory: 'exit code null', no GATE line) | GATE STRIPINC: PASS
+COMPSTEPS | PASS | GATE COMPSTEPS: PASS
+FLYTANK | PASS | GATE FLYTANK: PASS
+ASSETS | PASS | GATE ASSETS: PASS
+BETA | PASS | GATE BETA: PASS
+COCKPITCTL | PASS | GATE COCKPITCTL: PASS
+COMMITHYGIENE | PASS | GATE COMMITHYGIENE: PASS
+JOINPARITY | FAIL | GATE JOINPARITY: 1 FAIL
+CREWSEATS | PASS | GATE CREWSEATS: PASS
+LODS | PASS | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+PARTS | PASS | GATE PARTS: PASS
+PREMISES | PASS | GATE PREMISES: PASS
+PIERS | PASS | GATE PIERS: PASS
+TARR | PASS | GATE TARR: PASS
+WATER | PASS | GATE WATER: PASS
+SNOWMUDFX | PASS | GATE SNOWMUDFX: PASS
+GFXLOOK | PASS | GATE GFXLOOK: PASS
+MUDLADDER | PASS | GATE MUDLADDER: PASS
+PAVEMENT | PASS | GATE PAVEMENT: PASS
+MICRO | PASS | GATE MICRO: PASS
+GAMEPREM | PASS | GATE GAMEPREM: PASS
+CONTRACTS | PASS | GATE CONTRACTS: PASS
+STAGES | PASS | GATE STAGES: PASS
+ENERGY | PASS | GATE ENERGY: PASS
+TANKTAIL | PASS | GATE TANKTAIL: PASS
+LINKFLEX | PASS | GATE LINKFLEX: PASS
+STRIPGROUND | PASS | GATE STRIPGROUND: PASS
+
+FAIL rows (word for word):
+PROGRAMS:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+JOINPARITY:
+FAIL no tool flies a validated build raw: _editfast_eq_check.js
+
+counts: 33 gates; 31 PASS, 2 FAIL (PROGRAMS, JOINPARITY), 0 NO VERDICT. No 'not on a real GPU' throw. PAVEXACT and GFXLOOK both gave a GATE line under --jobs=2, so neither was rerun. GFXLOOK passed in 11 ms (its own GATE line).
+wall: run_gates exit 1 (1603 s) (total 3201.4 s over jobs 2); STRIPINC alone 347 s
+note: during the --jobs=2 run the kernel killed at least one process for lack of memory (this container's 16 GB limit). STRIPINC is the gate that lost its run.
