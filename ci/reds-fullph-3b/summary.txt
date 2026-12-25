@@ -1,4 +1,4 @@
-RUNNING: 12 of 13 lines done; so far PASS 32 / FAIL 8 / NO VERDICT 1
+RUNNING: 13 of 13 lines done; so far PASS 45 / FAIL 9 / NO VERDICT 1
 ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built here, never committed); WORKER-4, run alone
 
 gate | line | GATE line(s), then FAIL rows word for word
@@ -85,3 +85,20 @@ DERIVED list:41 (Super Petrel LS) | line 12 | exit 0 | GATE DERIVED: PASS
 DERIVED list:21 (pusherLight) | line 12 | exit 0 | GATE DERIVED: PASS
 DERIVED list:103 (Christen Eagle) | line 12 | exit 0 | GATE DERIVED: PASS
 DERIVED list:125 (The Bee) | line 12 | exit 0 | GATE DERIVED: PASS
+RAYINDEX | line 13 | GATE RAYINDEX: PASS
+STRUTOPT | line 13 | GATE STRUTOPT: FAIL (3)
+    FAIL cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+    FAIL cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+    FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
+PLAYER | line 13 | GATE PLAYER: PASS
+ENERGY | line 13 | GATE ENERGY: PASS
+UISMOKE-PHONE | line 13 | GATE UISMOKE-PHONE: PASS
+GRASSSIDES | line 13 | GATE GRASSSIDES: PASS
+ASSETS | line 13 | GATE ASSETS: PASS
+ENGMESH | line 13 | GATE ENGMESH: PASS
+CREWSEATS | line 13 | GATE CREWSEATS: PASS
+SUBSTEP | line 13 | GATE SUBSTEP: PASS
+ROCKS | line 13 | GATE ROCKS: PASS
+DRAGROWS | line 13 | GATE DRAGROWS: PASS
+IMPHOLD | line 13 | GATE IMPHOLD: PASS
+DMGPOD | line 13 | GATE DMGPOD: PASS
