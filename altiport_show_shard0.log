@@ -1,0 +1,20 @@
+  the user's Cub: ok   HOME > tw_ski          715 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 1404.5 m / 742.5 m, clear 21.5 m (ground) | td sink -0.53 m/s, 15.6 m/s, run 0 m, off -0.1 m | fuel 26.7 L (485 s)
+    verdicts pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | slope: rolling up a 5.8 % grade - power on to the top, 125 m | slope-top: at the top of the strip
+    flares [{"low":701.7,"over":15,"d":20.4,"t":696.2}]
+    final {"h":823.2,"d":1404.5,"hC":305,"plan":{"join":"straight","hC":305,"hIaf":122.13564112578422,"bowl":false,"altRef":700.8593496793014}}
+  ok   2 the user's Cub HOME > tw_ski: the game's flight (the game's own day, the page's pilot, the damage on)  ({"wind":{"kts":0,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  ok   2 the user's Cub HOME > tw_skia: stopped at Skyline Altiport (what the page saw)  (FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   2 the user's Cub HOME > tw_skia: no fault - no member yielded or broken, no prop strike, no dent, no crash (the roll-out's own two printed below)  (td {"run":0,"sink":-0.53,"V":15.6,"offCentre":-0.1,"pastAim":57,"k":1,"three":true,"onStrip":true,"tdIn":117,"stopLeft":216})
+  ok   2 the user's Cub HOME > tw_skia: landed on Skyline Altiport  (on tw_ski)
+  ok   2 the user's Cub HOME > tw_skib: the final begun at the plan's own height (>= 763 m), over the strip's highest ground and 3 deg of slope (>= 783 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the plan straight 122.1 m over the field))
+  ok   2 the user's Cub HOME > tw_skic: every flare armed over the strip, at most 25 m above it  (15 m over the strip's lowest ground 20.4 m out at 696.2 s)
+  ok   2 the user's Cub HOME > tw_skid: the final's lowest node 3 m over the ground and the forest  (21.5 m (ground, 41 m out))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1081 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 338.6 m / 410.3 m, clear 44.4 m (ground) | td sink -0.09 m/s, 15.7 m/s, run 0 m, off -0.5 m | fuel 25.9 L (459 s)
+    verdicts pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | bowl: hills stand across the final to Barely A Strip - crossing them at 260 m, circling down inside (120 m round) to a 475 m final | terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 740 m (planned 739) | terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 644 m (planned 643) | bowl-final: 517 m out, 78 m over Barely A Strip - the short final, committed | slope: rolling up a 7.6 % grade - power on to the top, 82 m | slope-top: at the top of the strip
+    flares [{"low":211.6,"over":26.3,"d":6.1,"t":1066.7}]
+  ok   6 the user's Cub HOME > w17a: landed and stopped on it  (on w17, FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   6 the user's Cub HOME > w17a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (none)
+  ok   6 the user's Cub HOME > w17b: the sink across the slope at the touch at most 2.5 m/s  (0.62 m/s on 4.5 %)
+  ([shard 0/4])
+GATE ALTIPORT: PASS
+SHARD 0/4: 2 of 6 heavy jobs

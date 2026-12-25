@@ -1,0 +1,27 @@
+DONE altiport-contract
+
+ref e8983573185d86dac78e056c20db2cf4231ee8ee (claude/pilotreds-altiport-contract-1 on d99873f0c), built from its own sources, one cloud container.
+COMMITHYGIENE: PASS. run_gates --only=ALTIPORT --no-build --jobs 2: FAIL (4 rows, below), each named.
+
+ROW b and the mutant (from altiport_show_shard0-2.log, --show, the same file):
+  ok   2 the user's Cub HOME > tw_skib: the final begun at the plan's own height (>= 763 m), over the strip's highest ground and 3 deg of slope (>= 783 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the plan straight 122.1 m over the field))
+  ok   3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: row b's contract judges this doctored final LOW (the contract's mutant)  (FINAL at 756.2 m MSL, 1199 m out (47.3 m over the strip's highest ground; the plan straight 305 m over the field) UNDER the plan UNDER 3 deg)
+  ok   4 the metal Cessna HOME > tw_skib: the final begun at the plan's own height (>= 794 m), over the strip's highest ground and 3 deg of slope (>= 795 m)  (FINAL at 850.8 m MSL, 1641.6 m out (141.9 m over the strip's highest ground; the plan straight 153.5 m over the field))
+
+UNCHANGED rows 2a/2c/2d, 4c/4d (ok):
+  ok   2 the user's Cub HOME > tw_skia: stopped at Skyline Altiport (what the page saw)  (FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   2 the user's Cub HOME > tw_skia: no fault - no member yielded or broken, no prop strike, no dent, no crash (the roll-out's own two printed below)  (td {"run":0,"sink":-0.53,"V":15.6,"offCentre"
+  ok   2 the user's Cub HOME > tw_skia: landed on Skyline Altiport  (on tw_ski)
+  ok   2 the user's Cub HOME > tw_skic: every flare armed over the strip, at most 25 m above it  (15 m over the strip's lowest ground 20.4 m out at 696.2 s)
+  ok   2 the user's Cub HOME > tw_skid: the final's lowest node 3 m over the ground and the forest  (21.5 m (ground, 41 m out))
+  ok   4 the metal Cessna HOME > tw_skic: every flare armed over the strip, at most 25 m above it  (9.3 m over the strip's lowest ground -1.6 m out at 752.3 s)
+  ok   4 the metal Cessna HOME > tw_skid: the final's lowest node 3 m over the ground and the forest  (18 m (ground, 41.4 m out))
+
+STILL RED, named (none is row b):
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FIN
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the lan
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stop
+  - 3 calibration: A3 (i), a known untestable backstop (REDS 25 Dec); (iii) after the release.
+  - 4 / 4a: the metal Cessna's bounce at 34 m/s onto the slope (A2, flare-arm-1).
+  - 6 w11a: master's own (obstacle: a node inside an obstacle on 8 steps), the same on d99873f0c's battery.

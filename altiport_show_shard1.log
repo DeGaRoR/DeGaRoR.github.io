@@ -1,0 +1,17 @@
+  doctored: ok   HOME > tw_ski          709 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 1199 m / 624.6 m, clear 21.2 m (ground) | td sink -0.43 m/s, 15.7 m/s, run 0 m, off 0 m | fuel 26.7 L (480 s)
+    verdicts pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it | slope: rolling up a 5.5 % grade - power on to the top, 130 m | slope-top: at the top of the strip
+    flares [{"low":701.6,"over":14.9,"d":20.2,"t":689.2}]
+    final {"h":756.2,"d":1199,"hC":305,"plan":{"join":"straight","hC":305,"hIaf":305,"bowl":false,"altRef":450.85934967930143}}
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+  ok   3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: row b's contract judges this doctored final LOW (the contract's mutant)  (FINAL at 756.2 m MSL, 1199 m out (47.3 m over the strip's highest ground; the plan straight 305 m over the field) UNDER the plan UNDER 3 deg)
+  ok   3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: no flare armed under the strip or over 25 m above it  (14.9 m over the strip 20.2 m out at 689.2 s)
+  ok   3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the airframe whole (no crash, no member broken)  ({"yields":0,"breaks":0,"over":false,"reason":null})
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1138 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (498 s)
+    verdicts pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | bowl: hills stand across the final to Cabin Lake Meadow - crossing them at 356 m, circling down inside (120 m round) to a 700 m final | terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 508 m (planned 226) | terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 324 m (planned 323) | bowl-final: 742 m out, 105 m over Cabin Lake Meadow - the short final, committed | slope: rolling up a 5.1 % grade - power on to the top, 73 m | slope-top: at the top of the strip
+    flares [{"low":153,"over":6.2,"d":25.2,"t":1115}]
+  ok   6 the user's Cub HOME > w11a: landed and stopped on it  (on w11, FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+  ok   6 the user's Cub HOME > w11b: the sink across the slope at the touch at most 2.5 m/s  (1.25 m/s on 4.9 %)
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+SHARD 1/4: 2 of 6 heavy jobs
