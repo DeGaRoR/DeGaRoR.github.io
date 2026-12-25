@@ -1,3 +1,4 @@
 step 1 build exit 0 13:26:43
 step 2 phantom exit 0 13:27:12
 step 3 takeoff exit 0 14:07:43
+step 4 STOPPED 14:48:23 on * World · water's change (A0's order): TOUR, TAKEOFF, SEAPLANE dropped; gates_after.txt holds what had finished

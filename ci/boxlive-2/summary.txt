@@ -1,1 +1,5 @@
-RUNNING boxlive-2 (WORKER-10): step 2 done 13:27:12Z, exit 0; the numbers are in phantom_after.txt
+RUNNING boxlive-2 (WORKER-10): step 4 stopped 14:48:23Z on the change; base side next (hash, then take-offs), then HYDRODYN, WATER, LAKEBED
+step 1 build exit 0 13:26:43
+step 2 phantom exit 0 13:27:12
+step 3 takeoff exit 0 14:07:43
+step 4 STOPPED 14:48:23 on * World · water's change (A0's order): TOUR, TAKEOFF, SEAPLANE dropped; gates_after.txt holds what had finished
