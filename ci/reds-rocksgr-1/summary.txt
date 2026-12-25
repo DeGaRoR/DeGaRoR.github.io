@@ -1,0 +1,8 @@
+reds-rocksgr-1 (WORKER-8, from * A0 REDS for World · rocks & ground): one fresh worktree, git checkout -f per ref; from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=<set>; alone after reds-fullb3-5b; RUNNING
+note: claude/terrainmatch-green-1 now points at d497240fa; (c) ran the SHA the job names, 9d00e2401d (the literal text).
+
+== (a): not run yet
+
+== (b): not run yet
+
+== (c): not run yet
