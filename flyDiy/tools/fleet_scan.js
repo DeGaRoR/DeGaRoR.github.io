@@ -18,9 +18,11 @@
 //   --diff=... --md   the diff as a markdown table, one row per build that moved on ANY column (mass over 0.5 kg, margin
 //     over --sm, the stall over 0.2 m/s, the climb over 0.1 m/s, the glide over 0.3, either load factor over 0.05 g,
 //     the sizing's kg over 0.05), before -> after in every cell
-//   --list[=<lists>] (A0 25 Dec: the table's fleet is the PLANE LIST, not the folders - an archived plane or a test copy is no
-//     player's): the files of builds/lists/plane_lists.json's rows on those lists (default the player's four: reproduction,
-//     original, story, wip), each tree its own list; every scanned row carries its list. In --md a plane the new tree flies
+//   --list[=<sel>] (A0 25 Dec: the table's fleet is the PLANE LIST, not the folders - an archived plane or a test copy is no
+//     player's): the files of builds/lists/plane_lists.json's rows, each tree its own list. <sel> is a comma list: 'cls' = every
+//     row that carries a cls (the Fleet's Real / Fantasy since the regroup, GATE PLANELISTS' CLS table: what a player sees -
+//     the DEFAULT), a list's name = its rows, '!<list>' leaves that list's rows out (e.g. cls,!boatlab). Every scanned row
+//     carries its cls / list. In --md a plane the new tree flies
 //     with no sizing map reads 'not strengthened yet' (a stale map: 'not strengthened yet (map out of date)'), and the footer
 //     names every such plane, moved or not
 // A base tree: a clean worktree at the base commit (`git worktree add <dir> <commit>`), built (node tools/build.js), and
@@ -91,9 +93,11 @@ let files = [...new Set([...Object.values(LB.VALIDATED || {}).map(v => v.build).
 const LISTARG = args.find(x => x === '--list' || x.startsWith('--list='));
 const LISTOF = {};
 if (LISTARG) {   // (the plane list's files, this tree's own list)
-  const want = (LISTARG.includes('=') ? LISTARG.split('=')[1] : 'reproduction,original,story,wip').split(',');
+  const sel = (LISTARG.includes('=') ? LISTARG.split('=')[1] : 'cls').split(','), want = sel.filter(w => w[0] !== '!'), not = sel.filter(w => w[0] === '!').map(w => w.slice(1));
   const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8'));
-  for (const r of (PL.planes || [])) if (r && r.file && want.includes(r.list) && !(r.file in LISTOF)) LISTOF[r.file] = r.list;
+  for (const r of (PL.planes || [])) if (r && r.file && !r.deleted && ((want.includes('cls') && r.cls) || want.includes(r.list)) && !not.includes(r.list) && !(r.file in LISTOF))
+    LISTOF[r.file] = (r.cls ? r.cls + ' / ' : '') + r.list;
+  console.log('fleet: the plane list, ' + sel.join(',') + ': ' + Object.keys(LISTOF).length + ' files (' + ['real', 'fantasy'].map(c => c + ' ' + Object.values(LISTOF).filter(v => v.startsWith(c + ' ')).length).join(', ') + ')');
   files = Object.keys(LISTOF);
 }
 if (opt('only')) files = files.filter(f => f.includes(opt('only')));
