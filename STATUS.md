@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T09:30:03Z
-RUNNING: ws635-air-1 (airfields) since 08:36Z
+2026-12-25T09:31:11Z
+RUNNING: fmcut-1 since 09:31Z (* World airfields)
 QUEUE PLACES: 1 WORKER-4: ws635-air-1 RUNNING since 08:37Z (* World airfields, A0 batch 2: dcd033aaa) / 2 WORKER-4 next: fmcut-1 (* World airfields, A0 batch 2: c360bd27e; moved from helper 19 when deform-trim was cancelled; QUEUED line b2061f164; chained after ws635-air-1) / 3 helper 26: ws632-3 (* World: towngeo STOPPED on World's word 09:2xZ (superseded by ws632-4 on WORKER-5); step 2: the 10 gates both sides, starting)  / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
