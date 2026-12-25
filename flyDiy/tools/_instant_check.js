@@ -166,7 +166,10 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // spec the boot left against the same parameters built the long way twice (a line that differs between the two long
     // builds is the page's own noise, as on every row). An armed seed that sliced nothing is red too (the row saw nothing).
     { const si = U.seedCutInfo ? U.seedCutInfo() : null;
-      if (!si || !si.armed) log('seed         not armed (' + (si ? '?relslice=0 or no seed step' : 'no CAGE_UI.seedCutInfo') + ') - not judged');
+      if (!si || !si.armed) { log('seed         not armed (' + (si ? '?relslice=0 or no seed step' : 'no CAGE_UI.seedCutInfo') + ') - not judged');
+        // (EXPERIMENT labw-7 D: the seed row's two long builds anyway - does a release right after them end elsewhere, with no seed cut?)
+        await noseSettled(); for (let i = 0; i < 2; i++) { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } await noseSettled(); }
+        log('seed         (experiment D) two long builds run, as the seed row does'); }
       else if (!si.sliced || !si.done) { bad++; log('seed         ARMED BUT ' + (!si.sliced ? 'NOTHING SLICED' : 'ITS SLICES NEVER FINISHED (' + si.sliced + ')')); }
       else {
         await noseSettled();
