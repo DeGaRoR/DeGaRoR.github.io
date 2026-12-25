@@ -1,0 +1,43 @@
+[run_gates] 0/4 jobs done · running PREMISES 30 s, SCENERYED 30 s
+=== COMMITHYGIENE ===
+note: 480 commit(s) since origin/master (merge-base 9bc7a13a5)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 3/4 jobs done · running PREMISES 60 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 61 ms; 25000 cover / surface / tree samples 71 ms (the walk 7794 ms); the drag's edit 46 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 42 ms, traffic changed 25 ms, a point dragged 19 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.2 ms (editor) vs 19 ms (editor + the composition a rebuild runs); road keys 25 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 2270 ms, the old limit 2500 ms (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 104 ms, with the town 2270 ms; load 112, select 8, roadDrag 86, areaDrag 110, siteDrag 110, objectDrag 0, traffic 84, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (3.8 s)
+  318 checks
+GATE SCENERYED: PASS
+=== BUILT ===
+fresh build 50094c2686e6 (513 named inputs) in /tmp/flydiy-built-5FrBvS
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 0f73d6da8c's committed index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js differ from the fresh build
+  the outputs were last committed in 80cca2961 "brutus-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, chunks"
+  build inputs moved since 80cca2961: 7 committed (flyDiy/media/geo/pier_lod/pole_a_l2.a07ca41e.gz.bin, flyDiy/media/geo/pier_lod/pole_a_l2.e3986fa0.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.0fa2ce4f.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.33f4405b.gz.bin, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     6.9 s
+PREMISES  PASS    61.6 s
+SCENERYED PASS    39.4 s
+BUILT     PASS     2.4 s
+total            110.3 s
+wall              61.6 s  (jobs 2)
+
+BATTERY: PASS
+exit 0
