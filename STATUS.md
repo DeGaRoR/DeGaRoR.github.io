@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T20:28:01Z (UTC)
+- updated: 2026-12-25T20:28:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-fullt4-7 (* A0 REDS (A0's assignment, 25 Dec ~14:3xZ): Brutus-3's full count on physics-trial-4, lists 7-8 of 9; ref 62f3d143a)
-- last progress: 2026-12-25T20:28:01Z reds-fullt4-7: batch 6 done
+- last progress: 2026-12-25T20:28:05Z reds-fullt4-7: batch 7 starts
 
 ## Queue (in order)
 RUNNING: reds-fullt4-7 (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> ws629-3 (* World; world/ws629 90988c9d1; PREMISES SKIPPED-TIMING; by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of ws629-3: WORKER-6 never received that job.)
