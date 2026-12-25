@@ -25,13 +25,13 @@ CLIP PASS
 WEIGHT PASS
 MATLIB PASS
 ENGDRAWN PASS
-GE (not run yet)
-AUDIO (not run yet)
-DMGHULL (not run yet)
-PILOTACT (not run yet)
-WIPLINE (not run yet)
-FLEX (not run yet)
-DMGINST (not run yet)
+GE PASS
+AUDIO PASS
+DMGHULL PASS
+PILOTACT PASS
+WIPLINE PASS
+FLEX PASS [3 shards: PASS,PASS,PASS]
+DMGINST FAIL | FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s) (+1 more FAIL rows in G5.log)
 LINEUP (not run yet)
 DMGSCAR (not run yet)
 RADIALDIV (not run yet)
@@ -60,7 +60,7 @@ GARAGEBUGS SKIPPED SKIPPED-BROWSER (_garagebugs_check.js requires plane_shot.js,
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step, :216)
 CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 yes(R.ms < 6000) and :287 yes(us < 60), measured times)
 
-totals: PASS 23 / FAIL 3 / NO VERDICT 0 / SKIPPED 4 / not run yet 30 of 60
+totals: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED 4 / not run yet 23 of 60
 
 == every FAIL / NO VERDICT row, word for word:
 --- ENGINEDIALS: FAIL
@@ -72,6 +72,10 @@ totals: PASS 23 / FAIL 3 / NO VERDICT 0 / SKIPPED 4 / not run yet 30 of 60
 --- NODUMMY: FAIL
    GATE NODUMMY: FAIL
       FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY | tools/fleet_scan.js:93 dummy]
+--- DMGINST: FAIL
+   GATE DMGINST: FAIL
+      FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+      FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
 
 == ENGINEDIALS: its last 60 lines (of 128), verbatim, from G3.log:
   ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
@@ -240,4 +244,66 @@ ok   the scan read the code tree (2090 files)
   ok   a re-saved file reloads the same (the alias does not apply twice)
   ok   a new file carries no fpLegacy
 GATE NODUMMY: FAIL
+(exit code 1)
+
+== DMGINST: its last 60 lines (of 71), verbatim, from G5.log:
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.83 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.16 m/s off the CG
+  FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 9.99 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.93 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.23 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.38 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 19.34 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.37 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.65 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.33 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 13.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.27 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 19.83 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 36.57 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 24.21 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 78.26 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.22 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 78.26 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (61193.930 J against 61193.930 J)
+  ok    153 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 34.9 kJ, engines 8.1 kJ, wings 6.8 kJ, gear 4.9 kJ, tail 3.3 kJ, vessel 3.2 kJ
+  ok    the metal Cessna's: 70483.058 J against 70483.058 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":213,"stress":0,"set":22,"broken":169} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  32/34 checks
+GATE DMGINST: FAIL
 (exit code 1)
