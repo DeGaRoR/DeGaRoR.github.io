@@ -118,3 +118,87 @@
 [run_gates] 16/373 jobs done · running PARKED 114 s, WINGFLEX 59 s
 [run_gates] 16/373 jobs done · running PARKED 144 s, WINGFLEX 89 s
 [run_gates] 16/373 jobs done · running PARKED 174 s, WINGFLEX 119 s
+[run_gates] 16/373 jobs done · running PARKED 204 s, WINGFLEX 149 s
+[run_gates] 16/373 jobs done · running PARKED 234 s, WINGFLEX 179 s
+[run_gates] 16/373 jobs done · running PARKED 264 s, WINGFLEX 209 s
+[run_gates] 16/373 jobs done · running PARKED 294 s, WINGFLEX 239 s
+[run_gates] 16/373 jobs done · running PARKED 324 s, WINGFLEX 269 s
+[run_gates] 16/373 jobs done · running PARKED 355 s, WINGFLEX 299 s
+[run_gates] 16/373 jobs done · running PARKED 385 s, WINGFLEX 329 s
+[run_gates] 17/373 jobs done · running PARKED 415 s, HOUSEWORKER 19 s
+[run_gates] 17/373 jobs done · running PARKED 445 s, HOUSEWORKER 49 s
+[run_gates] 17/373 jobs done · running PARKED 475 s, HOUSEWORKER 79 s
+[run_gates] 17/373 jobs done · running PARKED 505 s, HOUSEWORKER 109 s
+[run_gates] 17/373 jobs done · running PARKED 535 s, HOUSEWORKER 139 s
+[run_gates] 17/373 jobs done · running PARKED 565 s, HOUSEWORKER 169 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 199 s, STRIPWORKER 6 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 229 s, STRIPWORKER 36 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 259 s, STRIPWORKER 66 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 289 s, STRIPWORKER 96 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 319 s, STRIPWORKER 126 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 349 s, STRIPWORKER 156 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 379 s, STRIPWORKER 186 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 409 s, STRIPWORKER 216 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 439 s, STRIPWORKER 246 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 470 s, STRIPWORKER 276 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 500 s, STRIPWORKER 306 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 530 s, STRIPWORKER 336 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 560 s, STRIPWORKER 367 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 590 s, STRIPWORKER 397 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 620 s, STRIPWORKER 427 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 650 s, STRIPWORKER 457 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 680 s, STRIPWORKER 487 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 710 s, STRIPWORKER 517 s
+[run_gates] 18/373 jobs done · running HOUSEWORKER 740 s, STRIPWORKER 547 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 770 s, AFB0220 9 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 800 s, AFB0220 39 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 830 s, AFB0220 69 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 860 s, AFB0220 99 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 890 s, AFB0220 129 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 920 s, AFB0220 159 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 950 s, AFB0220 189 s
+[run_gates] 19/373 jobs done · running HOUSEWORKER 980 s, AFB0220 219 s
+[run_gates] 20/373 jobs done · running AFB0220 249 s, COOL 2 s
+[run_gates] 22/373 jobs done · running HANDLE 26 s, PROCURE 1 s
+[run_gates] 23/373 jobs done · running HANDLE 56 s, LINKFLEX 28 s
+[run_gates] 23/373 jobs done · running HANDLE 86 s, LINKFLEX 58 s
+[run_gates] 24/373 jobs done · running LINKFLEX 88 s, LAZY 9 s
+[run_gates] 24/373 jobs done · running LINKFLEX 118 s, LAZY 39 s
+[run_gates] 24/373 jobs done · running LINKFLEX 148 s, LAZY 69 s
+[run_gates] 25/373 jobs done · running LINKFLEX 178 s, AUDIOENG 1 s
+[run_gates] 25/373 jobs done · running LINKFLEX 208 s, AUDIOENG 31 s
+[run_gates] 25/373 jobs done · running LINKFLEX 238 s, AUDIOENG 61 s
+[run_gates] 25/373 jobs done · running LINKFLEX 268 s, AUDIOENG 91 s
+[run_gates] 25/373 jobs done · running LINKFLEX 298 s, AUDIOENG 122 s
+=== SIZING ===
+FAIL cub_2026-09-20_corrected                 no spec.sizing (tools/size_cards.js --from)
+FAIL jodel_2026-09-20_corrected               no spec.sizing (tools/size_cards.js --from)
+FAIL cessna172r_2026-11-08                    no spec.sizing (tools/size_cards.js --from)
+FAIL dc3_2026-10                              no spec.sizing (tools/size_cards.js --from)
+FAIL stearman_2026-10                         no spec.sizing (tools/size_cards.js --from)
+FAIL camel_2026-10                            no spec.sizing (tools/size_cards.js --from)
+FAIL tigermoth_2026-10                        no spec.sizing (tools/size_cards.js --from)
+FAIL archaeopteryx_2026-11-10                 no spec.sizing (tools/size_cards.js --from)
+FAIL pc6_drafting_2026-11-11                  no spec.sizing (tools/size_cards.js --from)
+FAIL beaver_2026-12-04                        no spec.sizing (tools/size_cards.js --from)
+FAIL chinook_modified_2026-12-04              no spec.sizing (tools/size_cards.js --from)
+FAIL chinook_stol_2026-12-04                  no spec.sizing (tools/size_cards.js --from)
+FAIL christen_eagle_2026-12-04                no spec.sizing (tools/size_cards.js --from)
+FAIL garage_touring_prototype_2026-12-04      no spec.sizing (tools/size_cards.js --from)
+FAIL lazair_2026-12-04                        no spec.sizing (tools/size_cards.js --from)
+FAIL minimax_2026-12-04                       no spec.sizing (tools/size_cards.js --from)
+FAIL pa28_cherokee_2026-12-04                 no spec.sizing (tools/size_cards.js --from)
+FAIL pipistrel_starter_2026-12-04             no spec.sizing (tools/size_cards.js --from)
+FAIL risen_2026-12-04                         no spec.sizing (tools/size_cards.js --from)
+FAIL spitfire_wip_2026-12-04                  no spec.sizing (tools/size_cards.js --from)
+PASS ls4_2026-11                              unsized (USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu))
+SIZING FAIL 20
+(exit code 1)
+[run_gates] 28/373 jobs done · running DMGNOSEOVER 30 s, PAVEXACT 4 s
+[run_gates] 29/373 jobs done · running PAVEXACT 34 s, STRIPINC 11 s
+[run_gates] 29/373 jobs done · running PAVEXACT 64 s, STRIPINC 41 s
+[run_gates] 29/373 jobs done · running PAVEXACT 94 s, STRIPINC 71 s
+[run_gates] 29/373 jobs done · running PAVEXACT 124 s, STRIPINC 101 s
+[run_gates] 29/373 jobs done · running PAVEXACT 154 s, STRIPINC 131 s
+[run_gates] 29/373 jobs done · running PAVEXACT 184 s, STRIPINC 161 s
+[run_gates] 29/373 jobs done · running PAVEXACT 214 s, STRIPINC 191 s
