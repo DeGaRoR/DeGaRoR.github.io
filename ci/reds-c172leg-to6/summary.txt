@@ -22,3 +22,13 @@ nk   FAIL  metal trunk-2.5: past 1 cm, the median 0.237 % <= 0.1 % (p90 0.681 %)
 nk GATE DMGWALL: FAIL
 C172TO6 DONE
 REDS C172TO6 DONE
+
+== nk gates (906746f11d), every FAIL row word for word:
+SIZECORE PASS; DMGINTEGRITY PASS
+SIZING FAIL (2):
+  FAIL camel_2026-10                            TRIM re-cut by its recipe: the production pass +19.65 kg, trimmed +24.08 kg vs the card +0.12 (another map, short 0)
+  FAIL twin_otter_v2_2026-12-24                 kg: the card says +112.51, the build adds +112.62
+DMGWALL FAIL:
+  FAIL  metal trunk-2.5: past 1 cm, the median 0.237 % <= 0.1 % (p90 0.681 %)
+== flights: a_hr, a_nk, a_t3 rc 0, one TO line each (to6_rc.txt; the 0.1 s rows in to6_a_*.log); 0 OOM kills in the run
+REDS C172TO6 DONE
