@@ -3780,22 +3780,18 @@ if (!window.CAGE_IN_GAME) {
     localStorage.setItem(LSKEY, JSON.stringify(all));
     fillPresetSel();
   };
-  // JSON export/import: THE GAME'S OWN BUILD FILE (garage.js `envelope`), whose
-  // spec carries the fuselage in `spec.cage` — so what the bench writes is not a
-  // bench format the garage would have to learn, it is a build. `v` is read off
-  // the core spec IF the page has loaded it and is null otherwise, which is the
-  // guarded form garage.js itself uses rather than a second copy of the number.
+  // JSON export/import: THE GAME'S OWN BUILD FILE (66d_card.js `cardWrite`, the
+  // one writer - the bench pages load it beside the generator), whose spec
+  // carries the fuselage in `spec.cage` — so what the bench writes is not a
+  // bench format the garage would have to learn, it is a build.
   //
   // The cage fragment is DEVIATIONS from the template (cageToSpec), so a file
   // means the same thing on every page: importing resolves through
   // cageFromSpec, which starts from the template rather than from whatever this
   // page's PAGE.defaults happen to be, and a build therefore fully determines
   // the aeroplane instead of inheriting the sliders it did not mention.
-  const buildFile = () => JSON.stringify({
-    what: 'flydiy-build',
-    v: (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null),
-    name: 'cage', spec: { cage: G.cageToSpec(P), finish: finishToSpec() },
-  }, null, 1);
+  const buildFile = () => JSON.stringify(cardWrite(
+    { name: 'cage', spec: { cage: G.cageToSpec(P), finish: finishToSpec() } }), null, 1);
   // Accepts a build envelope, a bare spec, the legacy {P:{...}} config, or a
   // bare parameter object — a spec pasted out of a console is a good thing to
   // want to load, and the old files stay loadable.

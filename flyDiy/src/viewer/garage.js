@@ -610,9 +610,8 @@ function garageInit(api) {
   // measures its footprint), `info.repainted` says its finish changed (Paint resets the outside wear). Optional:
   // the gates boot this file with no such door.
   const slotsChanged = info => { try { if (api.slotsChanged) api.slotsChanged(slotNames(), info || {}); } catch (e) {} };
-  // The envelope carries the spec version so a future migration has something
-  // to branch on. Nothing reads it today — genNormaliseSpec does the work — and
-  // that is deliberate; see the note on GEN_SPEC_V in 60_gen_spec.js.
+  // The envelope is written by ONE writer, 66d_card.js cardWrite (WS-464): the tag, the version (the spec's own), the
+  // sections in their order. A migration reads the spec's v, else the envelope's (cardSpecOf).
   //
   // `plaque` and `log` ride BESIDE the spec, never inside it (G63): a test
   // result is not a design decision, and putting one in the spec would make it
@@ -633,26 +632,32 @@ function garageInit(api) {
   let wipImages = null;
   // G2630 (RADIAL-DIVERGE): through jsonFinite (70_player.js) - null, and the slot keeps what it had, when any number in
   // the build, its plaque or its logbook is not finite (JSON would write it as a null where a number stood)
-  // (`loose`: the export and json() - a file the user takes away is written whatever it holds, as before)
-  const envJSON = (v, what, loose) => (!loose && typeof jsonFinite === 'function' ? jsonFinite(v, what) : JSON.stringify(v));
+  // (a file the user takes away is written whatever it holds: takeAway below, 66d_card.js cardText - a number that is not
+  // finite is left out and named, never written as null)
+  const envJSON = (v, what) => (typeof jsonFinite === 'function' ? jsonFinite(v, what) : JSON.stringify(v));
   // LIVERY-MANAGER (the user 13 Nov): THE LIVERIES RIDE THE ENVELOPE TOO, beside the spec as the plaque and the log
   // (G63) - `liveries` (the plane's saved liveries, 66c_livery.js) and `livery` (the id it wears; spec.paint /
   // spec.finish ARE that livery). Absent unless the plane has some: a build with only its own livery writes today's bytes.
   // REF-WIZARD (WS-101): THE REFERENCE RIDES THE ENVELOPE TOO (`ref`, the drafting table's block: the real aeroplane's
   // figures, its blueprint and the projection - src/viewer/ref_block.js), beside the spec like the plaque: the join never
   // reads it. Absent unless the build has one: every build without a reference writes today's bytes.
-  const envelope = (name, s, pq, lg, loose, lv = livs, rf = refB) => envJSON({
-    what: 'flydiy-build', v: (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null),
+  const envelope = (name, s, pq, lg, lv = livs, rf = refB) => envJSON(cardWrite({
     // NULL when the build has no slot yet, never a placeholder: the working
     // build used to be written under the literal name 'working', so a user
     // who saved a build actually called `working` had every later unnamed
     // session silently adopt it as its slot.
     name: name || null, spec: s,
-    plaque: pq || null, log: lg || newLog(),
+    plaque: pq || null, log: lg || newLog(), carry: cardB,
     // LIVERY-5 (4 Nov): no `images` any more - a livery is recipes, never pixels (the user: "nothing rasterized")
     ...(lv ? { liveries: lv.liveries, livery: lv.livery } : {}),
     ...(rf ? { ref: rf } : {}),
-  }, name ? 'the build ' + name : 'the working build', loose);
+  }), name ? 'the build ' + name : 'the working build');
+  // THE TWO FILES A PLAYER TAKES AWAY (WS-464, 66d_card.js cardExport): 'share' - the design and its liveries, for somebody
+  // else - and 'backup' - everything. -> { text, lost }. The provenance: this game (the Lab is the phone profile, profile.js),
+  // its build, the day; nothing about the player or the machine
+  const takeAway = (name, kind) => cardText(cardExport({ name, spec, plaque, log, ...(livs || {}), ref: refB, carry: cardB,
+    game: typeof window !== 'undefined' && window.PROFILE && window.PROFILE.name === 'phone' ? 'lab' : 'wingsmith',
+    build: typeof window !== 'undefined' ? window.FLYDIY_BUILD : null, made: new Date().toISOString().slice(0, 10) }, kind));
   // Accepts an envelope OR a bare spec, because a spec pasted out of a console
   // is a perfectly good thing to want to load.
   const unwrap = txt => {
@@ -664,6 +669,7 @@ function garageInit(api) {
                log: o.log || newLog(),
                liveries: o.liveries || null, livery: o.livery || null,   // LIVERY-MANAGER
                ref: (o.ref && typeof o.ref === 'object') ? o.ref : null,   // REF-WIZARD: the reference block (a drafting file's too)
+               card: typeof cardCarry === 'function' ? cardCarry(o) : null,   // WS-464: where it came from, what an older game kept
                images: null };   // LIVERY-5: an old save's image pages are read and dropped
     if (o && (o.wings || o.fuselage || o.cabin || o.cage))
       return { name: null, spec: o, plaque: null, log: newLog(), images: null };
@@ -876,14 +882,21 @@ function garageInit(api) {
   let livs = null;
   // REF-WIZARD: the build's reference block (ref_block.js), or null - never the previous plane's
   let refB = null;
+  // WS-464: what rides beside the spec of a plane that came from a file (66d_card.js cardCarry: the card it came from, the keys
+  // and parts this game does not know) or null - never the previous plane's
+  let cardB = null;
   // CARD CONTRACT (phase 1, C5): the import's note - the report of the file just read (66d_card.js cardRead), shown on the
   // stand until the next load or its x; impAsk: Save asks once first (a newer file, a part shown as another)
-  let impAsk = null, impEl = null;
+  let impAsk = null, impEl = null, noted = null;
   function importNote(rep, asked, nm) {
+    noted = rep ? [rep, asked, nm] : null;
     impAsk = rep && typeof cardNeedsAsk === 'function' && cardNeedsAsk(rep) ? rep : null;
     const L = rep && typeof cardNote === 'function' ? cardNote(rep).slice() : [];
     if (rep && asked != null && nm != null && String(asked).trim() !== nm)
       L.push('Imported as \u201c' + nm + '\u201d' + (/ @/.test(String(asked)) ? ' (a career\u2019s airframe name is not taken over by a file).' : ': a plane of that name is already saved here.'));
+    noteShow(L);
+  }
+  function noteShow(L) {
     if (!L.length) { if (impEl) impEl.hidden = true; return; }
     if (typeof document === 'undefined' || !document.createElement || !document.body) return;
     if (!impEl) {
@@ -912,7 +925,7 @@ function garageInit(api) {
     const wip = lsGet(WIP);
     if (wip) try {
       const got = unwrap(wip);
-      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got); refB = got.ref || null;
+      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got); refB = got.ref || null; cardB = got.card || null;
       wipImages = null;                    // LIVERY-5: an old save's image pages are dropped
       try { if (typeof genNormaliseSpec === 'function') spec = genNormaliseSpec(spec); }
       catch (e) {}
@@ -1200,7 +1213,7 @@ function garageInit(api) {
   // (LOAD-WAIT 2: the same card for the doors outside this file that load through GARAGE_SPEC.set - app.js's sandbox
   // picker; GARAGE_SPEC.set itself stays synchronous)
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
-  function loadSpec(s, name, pq, lg, im, lv, rf) {
+  function loadSpec(s, name, pq, lg, im, lv, rf, cd) {
     importNote(null);                // CARD CONTRACT: a previous import's note goes with its plane
     const reopenable = !name && pq == null && lg == null;   // (WS-550: a list / candidate / stock / generated open - above)
     spec = whole(s);
@@ -1210,6 +1223,7 @@ function garageInit(api) {
     log = lg || newLog();
     livs = lv || null;               // LIVERY-MANAGER: this build's liveries, or none (never the previous plane's)
     refB = rf || null;               // REF-WIZARD: this build's reference, or none (the blueprint desk and view follow it)
+    cardB = cd || null;              // WS-464: what came with its file (cardCarry), or nothing
     try { if (window.REF_BLOCK) window.REF_BLOCK.loaded(); } catch (e) {}
     // the image pages this build was saved with, or none: a load that only
     // brought pixels in when the file had some would leave the previous
@@ -1298,7 +1312,9 @@ function garageInit(api) {
       if (!sec || !meta || !rows) return;
       const fl = (log && log.flights) || [];
       const built = log && log.built;
-      if (!fl.length && !built) { sec.hidden = true; return; }
+      // WS-464 (C7): the logbook that came with a file is the sender's - one line, never in this aeroplane's flights or hours
+      const snd = (log && log.sender) || null, sf = snd && Array.isArray(snd.flights) ? snd.flights : [];
+      if (!fl.length && !built && !snd) { sec.hidden = true; return; }
       sec.hidden = false;
       // G152: THE HOURS. Summed over the rows that HAVE a time — a row from
       // before G152 has none, and counting it as zero would quietly claim the
@@ -1309,13 +1325,15 @@ function garageInit(api) {
         (hoursOf(fl) >= 0.005 ? ' · ' + hoursOf(fl).toFixed(2) + ' h' : '');
       // WS-232 (the user 6 Dec: "none should remain unnamed"): the row keeps its ids (the log's format), the line shows
       // the fields' names (placeWord, 01_names.js): "Jolene AFB 13/31 → Forest Air Club", not "HOME → w14"
-      const pw = id => (typeof placeWord === 'function' ? placeWord(id) : (id || '?'));
+      // (a row is text, whoever wrote it: escaped before it is markup)
+      const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const pw = id => esc(typeof placeWord === 'function' ? placeWord(id) : (id || '?'));
       const row = f => {
         const leg = pw(f.from) + ' → ' +
                     (f.to === 'CIRCUIT' ? 'circuit' : pw(f.to));
-        const what = f.outcome
+        const what = esc(f.outcome
           ? String(f.outcome).replace(/-/g, ' ')
-          : 'sink ' + f.sink + ' m/s · ' + f.V + ' km/h';
+          : 'sink ' + f.sink + ' m/s · ' + f.V + ' km/h');
         // the row's own clock, and the detail that would crowd it on hover
         const tip = [f.on || null,
                      f.t != null ? clock(f.t) : null,
@@ -1323,11 +1341,13 @@ function garageInit(api) {
                      f.off != null ? 'off centre ' + f.off + ' m' : null]
                     .filter(Boolean).join(' · ');
         return '<div class="lgR' + (f.outcome ? ' bad' : '') + '"' +
-               (tip ? ' title="' + tip + '"' : '') + '><span>' +
+               (tip ? ' title="' + esc(tip) + '"' : '') + '><span>' +
                leg + '</span><i>' + (f.t != null ? clock(f.t) : '') +
                '</i><b>' + what + '</b></div>';
       };
-      rows.innerHTML = fl.slice(-6).reverse().map(row).join('');
+      rows.innerHTML = fl.slice(-6).reverse().map(row).join('') +
+        (snd ? '<div class="lgR lgSnd"><span>from the sender, not checked here</span><b>' + sf.length + ' flight' + (sf.length === 1 ? '' : 's') +
+          (hoursOf(sf) >= 0.005 ? ' · ' + hoursOf(sf).toFixed(2) + ' h' : '') + '</b></div>' : '');
     } catch (e) {}
   }
   // ---- THE FLEET POPUP (2026-09-01) -------------------------------------
@@ -1350,7 +1370,7 @@ function garageInit(api) {
       const e2 = JSON.parse(lsGet(SLOT + n) || 'null');
       if (!e2) return '';
       const bits = [];
-      if (e2.plaque) bits.push('tested');
+      if (cardOwnTests(e2.plaque)) bits.push('tested');   // (WS-464: not the sender's own tests)
       const fl = (e2.log && e2.log.flights) || [];
       if (fl.length) bits.push(fl.length + (fl.length === 1 ? ' flight' : ' flights'));
       // G152: the hours on the rack, so the fleet reads as a fleet and not as
@@ -1369,7 +1389,7 @@ function garageInit(api) {
     try { const g = unwrap(txt); let sp = g.spec;
           const now = window.FLYDIY_CAREER && window.FLYDIY_CAREER.agingOf ? window.FLYDIY_CAREER.agingOf(n) : null;
           if (now && typeof econAgingSpec === 'function') sp = econAgingSpec(sp, now);
-          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g), g.ref); }
+          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g), g.ref, g.card); }
     catch (e) { alert('That saved build could not be read: ' + e.message); return; }
     // G3800: a save from before the cards had pictures gets its side profile the first time it stands (nothing when the
     // stored picture is this build's)
@@ -1394,7 +1414,7 @@ function garageInit(api) {
   const slotCert = pq => {
     if (!pq) return 'none';
     if (pq.grounded) return 'grounded';
-    const R = pq.results || {}, ids = Object.keys(R);
+    const R = pq.results || {}, ids = Object.keys(R).filter(id => !(R[id] && R[id].claimed));   // (WS-464: a file's tests are the sender's word)
     const moved = ids.some(id => R[id] && (R[id].stale || R[id].suspended));
     if (pq.masterShown) return moved ? 'changed' : 'certified';
     return ids.length ? 'tested' : 'none';
@@ -1552,19 +1572,42 @@ function garageInit(api) {
   // aeroplane you are looking at. (The user, on finding it in the popup: "the
   // export is really buried (under load), and it's not real clear what it
   // exports.") It is a ribbon verb now; the popup keeps the NOUNS.
+  // WS-464 (C9): TWO EXPORTS. `export` is the file to SHARE: the design and its liveries (no test results, no flight log, no
+  // blueprint file name). `backup` is everything, for yourself: opened again on this device it comes back with its own tests
+  // and logbook (ownFile below); anywhere else they are the sender's word, like any file's
   function exportFile() {
     settleFloatCg();                // WS-552: an export in the CG handshake's window takes the settled station
     commit();
+    fileOut('share');
+  }
+  function backupFile() {
+    settleFloatCg();
+    commit();
+    fileOut('backup');
+  }
+  function fileOut(kind) {
     stampKind(spec);
-    const name = slotName || 'flydiy-build';
-    const blob = new Blob([envelope(name, spec, plaque, log, true)],
-                          { type: 'application/json' });
+    const name = cardNoTag(slotName) || 'flydiy-build', out = takeAway(name, kind);
+    if (kind === 'backup') ownFile(out.text, true);
+    const blob = new Blob([out.text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = name.replace(/[^\w.-]+/g, '_') + '.json';
+    a.href = url; a.download = name.replace(/[^\w.-]+/g, '_') + (kind === 'backup' ? '_backup' : '') + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+    if (out.lost.length) noteShow(['The file was written without ' + out.lost.length + (out.lost.length === 1 ? ' value that was' : ' values that were') +
+      ' not a number (' + out.lost.slice(0, 3).join(', ') + (out.lost.length > 3 ? ' ...' : '') + '): opened again, the default stands there.']);
   }
+  // THIS DEVICE'S OWN BACKUPS, by the fingerprint of the whole file (the last 100; kept here, never in the file): one byte
+  // changed and it is a file like any other. ownFile(text) -> is it one; ownFile(text, true) -> it is, from now on
+  const OWN = 'flydiy.card.own';
+  const ownFile = (text, add) => {
+    let L = []; try { L = JSON.parse(lsGet(OWN) || '[]'); } catch (e) {}
+    if (!Array.isArray(L)) L = [];
+    const h = cardHash(text);
+    if (add) lsSet(OWN, JSON.stringify(L.filter(x => x !== h).concat([h]).slice(-100)));
+    return L.indexOf(h) >= 0;
+  };
   // EXPORT ALL (CANDIDATE OFFICIAL, the user 2 Nov: "all my planes available in one place, not depending on the local
   // storage of the machine"): every saved build in this browser - the sandbox's and every career's - in ONE file, each as
   // its slot holds it (spec, plaque, logbook, pictures). Hand it over and tools/candidates_add.js files it into the pool.
@@ -1572,7 +1615,7 @@ function garageInit(api) {
   function exportAllFile() {
     const builds = [];
     for (const n of slotNames()) {
-      try { const o = JSON.parse(lsGet(SLOT + n) || 'null'); if (o && o.spec) builds.push(Object.assign({ slot: n }, o)); } catch (e) {}
+      try { const o = JSON.parse(lsGet(SLOT + n) || 'null'); if (o && o.spec) { delete o.meta; builds.push(Object.assign({ slot: n }, o)); } } catch (e) {}   // (WS-464: a career's slot record stays in the career)
     }
     if (!builds.length) return void alert('No saved aeroplanes in this browser yet - Save one first.');
     const day = new Date().toISOString().slice(0, 10);
@@ -1608,20 +1651,50 @@ function garageInit(api) {
         // its depth, the prototype keys dropped, every value usable, the parts this game lacks named, a trial build - and a
         // file refused there touches nothing (the stand, the slots, the autosave). The plane takes a slot name of its own:
         // never a career's tag, never a name already saved (" (2)"), so Save cannot write over another plane unasked.
-        const R = (typeof cardRead === 'function') ? cardRead(String(r.result), { source: 'file', build: true }) : null;
+        const R = (typeof cardRead === 'function') ? cardRead(String(r.result), { source: 'file', build: true, cage: cageRows() }) : null;
         if (R && !R.ok) return void alert('That file was not opened: ' + R.report.refused + '.');
         const got = R ? R.card : unwrap(String(r.result));
         const asked = got.name || String(f.name || 'pasted').replace(/\.json$/i, '');
         const nm = (typeof cardImportName === 'function')
           ? cardImportName(asked, n => !!lsGet(SLOT + (api.slotKey ? api.slotKey(n) : n)))
           : asked;
-        loadSpec(got.spec, nm, got.plaque, got.log, null, lvOf(got), got.ref);
+        // WS-464 (C7): the file's tests and logbook are the sender's word - withdrawn on the bench, beside the player's own
+        // logbook - unless the file is this device's own backup, byte for byte
+        const own = !R || ownFile(String(r.result));
+        const file = R ? JSON.parse(JSON.stringify(got.spec)) : null;
+        loadSpec(got.spec, nm, own ? got.plaque : cardClaimPlaque(got.plaque), own ? (R ? cardOwnLog(got.log) : got.log) : cardClaimLog(got.log),
+          null, lvOf(got), got.ref, R ? got.carry : null);
+        if (R) opened(file, R.report);
         importNote(R ? R.report : null, asked, nm);
         slotsChanged({ imported: nm });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
     });
     r.readAsText(f);
   };
+  // the editor's own cage defaults (every row it declares, its type with it), or null before it is up: 66d_card.js cardClean
+  const cageRows = () => { try { return window.CAGE2 && window.CAGE2.cageFromSpec ? window.CAGE2.cageFromSpec({ cage: {} }) : null; } catch (e) { return null; } };
+  // a garage row as its own panel names it: { name, dim, opts } (the banner's words), or null
+  const rowWords = key => {
+    let hit = null;
+    const walk = L => { for (const r of L || []) { if (hit || !Array.isArray(r)) continue;
+      if (r[0] === key && typeof r[1] === 'string') { const o = r.find((x, i) => i > 4 && x && typeof x === 'object' && !Array.isArray(x)); hit = { name: r[1], opts: r.find((x, i) => i > 4 && Array.isArray(x)) || null, dim: (o && typeof o.dim === 'string' && o.dim) || '' }; }
+      else if (Array.isArray(r[1])) walk(r[1]); } };
+    try { const PG = window.CAGE_PAGE || {}; walk(PG.groupsOverride); walk(PG.groups); } catch (e) {}
+    return hit;
+  };
+  // WS-464 (C4, C5b): A FILE JUST OPENED, against the aeroplane the garage now holds: the player's own rows the load moved are
+  // named on the banner (cardDrift; nothing is changed here), and what this game could not hold is kept for the next write.
+  // The tanks are fitted a moment later (_cage_energy.js commitLater): the fuel is asked again then, on the same plane
+  function opened(file, rep) {
+    const kept = cardKeep(file, spec, rep, cardB && cardB.kept);
+    if (kept || (cardB && cardB.kept)) { cardB = Object.assign({ from: null, extra: null }, cardB, { kept }); writeWip(); }
+    if (!ed() || !join()) return;
+    rep.adjusted.push(...cardDrift(file, spec, { cage: window.CAGE2, label: rowWords, unknown: rep.unknown }));
+    if (!rep.adjusted.some(a => a.path === 'fuel.litres' || (a.moved && a.text))) setTimeout(() => {
+      const f = noted && noted[0] === rep ? cardDriftFuel(file, spec) : null;   // (still the plane this file put on the stand)
+      if (f) { rep.adjusted.push(f); importNote(...noted); }
+    }, 900);
+  }
   if (fileIn)
     fileIn.addEventListener('change', () => readFile(fileIn.files && fileIn.files[0]));
   // THE JSON DOORS, ON THE RIBBON beside the other four verbs
@@ -1642,6 +1715,7 @@ function garageInit(api) {
       () => { b.disabled = false; say('the picture could not be taken', 4000); });
   });
   if ($('gExport')) $('gExport').addEventListener('click', exportFile);
+  if ($('gBackup')) $('gBackup').addEventListener('click', backupFile);
   // (EXPORT ALL PARKED, WS-551, the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all":
   // body.html has no #gExportAll any more, so this binds nothing; exportAllFile stays, GARAGE_SPEC.exportAll with it)
   if ($('gExportAll')) $('gExportAll').addEventListener('click', exportAllFile);
@@ -1686,7 +1760,7 @@ function garageInit(api) {
     const name = slotName, row = listedRow && listedRow.spec === spec ? listedRow.row : null;
     let passed = false;
     try { const st = typeof window.BENCH_STATE === 'function' ? window.BENCH_STATE() : null; passed = !!(st && st.passed); } catch (e) {}
-    const base = { door: !!(FB && typeof FB.drawOpen === 'function'), slot: name, passed, stored: false, plaque: !!plaque, baked: null };
+    const base = { door: !!(FB && typeof FB.drawOpen === 'function'), slot: name, passed, stored: false, plaque: cardOwnTests(plaque), baked: null };
     const put = o => { const r = ficheMenu(Object.assign({}, base, o)); ficheAt = r; b.disabled = !r.open; b.title = r.open ? r.title : r.off; };
     put({});
     if (!base.door || passed) return;
@@ -1909,7 +1983,7 @@ function garageInit(api) {
       // a PERSIST door like the other two: the fleet rack and the gates read
       // it, and a stale answer here is the same lie in a smaller room
       json: () => { settleFloatCg(); commit();   // (WS-552: the settled float station)
-                    return envelope(slotName || 'build', spec, plaque, log, true); },
+                    return takeAway(slotName || 'build', 'backup').text; },
       list: slotNames,
       // G2316 (GARAGE-RESIDENTS' swap): a saved build onto the stand - the fleet rack's own door (loadSlot)
       open: n => loadSlot(n),
@@ -1975,7 +2049,7 @@ function garageInit(api) {
       // the editor's own doors into the shelf (2026-09-03): `touch` is the
       // debounced autosave a slider fires, `commit` the immediate one every
       // persist takes. See the note on `commit` above.
-      touch, commit, onCommit, exportFile,
+      touch, commit, onCommit, exportFile, backupFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
       planeLists, openListed, officialPool, isBeta, isDev, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
@@ -1986,7 +2060,7 @@ function garageInit(api) {
       vehicleLists: vehicleList,
       candidates, openCandidate: loadCandidate, exportAll: exportAllFile,
       load: n => { const t = lsGet(SLOT + n); if (!t) return;
-                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g), g.ref); },
+                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g), g.ref, g.card); },
     };
   } catch (e) {}
 

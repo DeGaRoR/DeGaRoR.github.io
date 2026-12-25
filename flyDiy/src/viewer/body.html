@@ -628,9 +628,14 @@
              hangar placement (the core's playerMove) is untouched -->
         <button id="gImport"
                 title="Open an aeroplane from a .json file"><span class="gIco" aria-hidden="true">↥</span>import</button>
+        <!-- WS-464 (the user 25 Dec: "start and finish the import export stuff please"; the plan's C9): export is the file to SHARE,
+             backup is everything - each says what is in it, under its word -->
         <button id="gExport"
-                title="Download the aeroplane on the stand as a .json file"
-                ><span class="gIco" aria-hidden="true">↧</span>export</button>
+                title="A file to share: the aeroplane on the stand and its liveries. No test results, no flight log"
+                ><span class="gIco" aria-hidden="true">↧</span>export<small>to share</small></button>
+        <button id="gBackup"
+                title="A file to keep for yourself: the aeroplane with its test results, its flight log and its blueprint notes"
+                ><span class="gIco" aria-hidden="true">⤓</span>backup<small>with its tests and flight log</small></button>
         <!-- EXPORT ALL: PARKED (WS-551, the same words): the button (#gExportAll, CANDIDATE OFFICIAL 2 Nov) is gone;
              garage.js keeps exportAllFile -->
         <!-- FICHE (WS-551): the fiche of the aeroplane on the stand, full screen (fiche_board.js FICHE_BOARD.drawOpen, WS-550); greyed,

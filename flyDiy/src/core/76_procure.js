@@ -597,10 +597,9 @@ function procureAirframeSlots(doc, slotNames) {
   const af = doc.career.airframes || {};
   return names.filter(n => !!af[n]);
 }
-// the slot envelope (garage.js `envelope`'s shape) a purchase writes; the log carries the factory record
+// the slot envelope a purchase writes (66d_card.js cardWrite, the one writer); the log carries the factory record
 function procureEnvelope(name, spec, factory) {
-  return { what: 'flydiy-build', v: (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null), name, spec,
-           plaque: null, log: { built: null, tests: [], flights: [], factory: factory || null } };
+  return cardWrite({ name, spec, log: { built: null, tests: [], flights: [], factory: factory || null } });
 }
 
 // ---- BUYING FROM A MAKER ------------------------------------------------------------------------------------
