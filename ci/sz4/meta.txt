@@ -1,3 +1,6 @@
 sha: 62f3d143a52b2a117ef73012fef209ad8addbca8
 start 2026-12-25T14:18:09Z; WORKER-3 box (beside relrules-2 P1)
 out: claude/ci-results-sz4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+build exit 0
+HEAD after build: 62f3d143a52b2a117ef73012fef209ad8addbca8
+node exit 0

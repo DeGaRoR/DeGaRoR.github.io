@@ -1,1 +1,16 @@
-RUNNING sz4 (WORKER-3 box, 14:18Z)
+DONE sz4: 62f3d143a5 (HEAD checked after the build), build exit 0, node exit 0; WORKER-3 box
+
+== sz4.log, in full:
+SIZING STALE: the card's map (of 438b8e6a, v6) is not this build (c9f7c91c, v6): flown UNSIZED
+builds/archaeopteryx_2026-11-10.json | file door: {"stale":true,"of":"438b8e6a","sig":"c9f7c91c","kg":1.71} mass 191.9000668145181 | page chain: {"applied":true,"v":6,"n":53,"kg":1.71,"short":6} mass 167.88497445116744
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (87800229, v6): flown UNSIZED
+builds/candidates/ls4_2026-11.json | file door: {"stale":true,"of":"9116ac6f","sig":"87800229","kg":2.63} mass 569.3013204984882 | page chain: {"applied":true,"v":6,"n":43,"kg":2.63,"short":0} mass 508.27714906180086
+GEN_SIZE_STALE n 2
+
+== meta:
+sha: 62f3d143a52b2a117ef73012fef209ad8addbca8
+start 2026-12-25T14:18:09Z; WORKER-3 box (beside relrules-2 P1)
+out: claude/ci-results-sz4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+build exit 0
+HEAD after build: 62f3d143a52b2a117ef73012fef209ad8addbca8
+node exit 0
