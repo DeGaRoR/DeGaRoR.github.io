@@ -1,1 +1,15 @@
-RUNNING cherokee-cowl-1: started 21:31 UTC
+HEAD 2b64f0eabb1b78eaf197609faf569b6119467966 (claude/cherokee-cowl-onb3-wip on origin now: 2b64f0eabb1b78eaf197609faf569b6119467966); build exit 0
+GATE CARDS: FAIL
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE COWLCLIP: FAIL (2)
+GATE DESIGNCHECK: FAIL
+GATE ANGLEDLEG: PASS
+GATE BUILT: PASS
+FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+  FAIL the PA-28 Cherokee (IO-360, the cheeks gone): 0 engine vertices outside the cowl  (} /  / Node.js v22.23.5 / )
+  FAIL the PA-28 Cherokee (IO-360, the cheeks gone): selftest - the cowl 25 % narrower at the firewall shows the engine outside  (outside null)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+(caches off: build.js has no cache switch; this was a fresh worktree with no earlier build, gate_wall or media state)
+
+DONE cherokee-cowl-1: GATE CARDS: FAIL GATE COMMITHYGIENE: PASS GATE COWL: PASS GATE COWLCLIP: FAIL (2) GATE DESIGNCHECK: FAIL GATE ANGLEDLEG: PASS GATE BUILT: PASS 
