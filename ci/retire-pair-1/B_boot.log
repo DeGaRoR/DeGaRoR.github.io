@@ -1,0 +1,10 @@
+=== BOOT ===
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+
+──────── summary ────────
+BOOT      PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
