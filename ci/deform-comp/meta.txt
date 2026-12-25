@@ -1,0 +1,6 @@
+job deform-comp (from * A0 REDS, A0 priority)
+ref 701d611c5795f936f8fea8e4fdf201cc1102a0b7 claude/scratch-deform-comp
+origin/master at start 00457e2f319d5690143eb84f28a4b85997a1b7a4
+start 2026-12-25T21:09:54Z
+nproc 4
+cmd: bash ci_tools/deform-comp/run.sh (from the repo root of a detached worktree; the script checks out origin/master, 7b8044a5ba, 086182c8ef in turn and builds each, never committed)

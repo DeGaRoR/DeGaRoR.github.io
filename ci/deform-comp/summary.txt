@@ -1,1 +1,1 @@
-QUEUED 2026-12-25T21:09:05Z - deform-comp at [CLOUD] WORKER-9: starts the moment wallride-s1 (running since 21:00Z, 3 x 6 GiB, nothing fits beside it) ends, ahead of fullt4-9; the master guard is checked at the start.
+RUNNING since 2026-12-25T21:09:54Z - deform-comp at [CLOUD] WORKER-9, own container, no helper; ref 701d611c5795f936f8fea8e4fdf201cc1102a0b7 (HEAD checked); guard: origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (= 00457e2f31, as wanted)
