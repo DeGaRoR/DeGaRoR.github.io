@@ -1,0 +1,1 @@
+QUEUED cardtrip-t1b (* Game, WS-464, A0 assigned) on WORKER-4 since 13:32Z, in order of arrival: after ws629-2 (running since 13:29Z, up to ~4 h), overrun-2 and engmix-1. This line then reads RUNNING. Ref checked: de44a39f23 (claude/cardtrip-1); cardtrip_trace.js read (read-only, writes only --out).
