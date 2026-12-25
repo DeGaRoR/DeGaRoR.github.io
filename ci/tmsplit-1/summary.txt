@@ -1,1 +1,121 @@
-RUNNING tmsplit-1 on WORKER-4 helper 27 since 2026-12-25T18:05:17Z
+DONE tmsplit-1: TERRAINMATCH V0 FAIL / V1 FAIL; only V1: '...but a grass one's cells round a strip split...' row; w18 strip p95s 9.43->8.66, worstS -9.99->9.99, creased 130->51; w16/w17 unchanged; HOME budget rows identical
+
+tmsplit-1 (* World · rocks & ground) — tree b = eb445714d82fd2aef93afde1adccd841b62830e2 (claude/terrainmatch-green-1); V0 as is, V1 with the two edits below; nproc 4
+== V0
+sha eb445714d82fd2aef93afde1adccd841b62830e2
+HEAD eb445714d82fd2aef93afde1adccd841b62830e2 MATCH
+nproc 4
+dmesg Killed before: 0
+build: (cwd V0 worktree top) node flyDiy/tools/build.js > V0_build.log 2>&1 | start 2026-12-25T18:05:28Z end 2026-12-25T18:05:30Z exit 0
+terrainmatch: (cwd V0 worktree top) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > V0_terrainmatch.log 2>&1 | start 2026-12-25T18:05:30Z end 2026-12-25T18:20:15Z exit 1
+tmjson: (cwd V0 worktree top) node flyDiy/tools/terrain_match.js --preset gamer --site w1 --json /workspace/ts1/tm_V0.json > V0_tmjson.log 2>&1 | start 2026-12-25T18:20:15Z end 2026-12-25T18:32:06Z exit 0
+dmesg Killed after: 
+== V1
+sha eb445714d82fd2aef93afde1adccd841b62830e2
+HEAD eb445714d82fd2aef93afde1adccd841b62830e2 MATCH
+nproc 4
+dmesg Killed before: 0
+build: (cwd V1 worktree top) node flyDiy/tools/build.js > V1_build.log 2>&1 | start 2026-12-25T18:32:17Z end 2026-12-25T18:32:20Z exit 0
+terrainmatch: (cwd V1 worktree top) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > V1_terrainmatch.log 2>&1 | start 2026-12-25T18:32:20Z end 2026-12-25T18:48:15Z exit 1
+tmjson: (cwd V1 worktree top) node flyDiy/tools/terrain_match.js --preset gamer --site w1 --json /workspace/ts1/tm_V1.json > V1_tmjson.log 2>&1 | start 2026-12-25T18:48:15Z end 2026-12-25T18:59:19Z exit 0
+dmesg Killed after: 
+(no OOM, no cut on either side: GATE lines printed; no rerun. --site w1 accepted, no flag refused)
+
+V1 git diff:
+diff --git a/flyDiy/src/viewer/pavement.js b/flyDiy/src/viewer/pavement.js
+index 1f2e439c..d7e11fa4 100644
+--- a/flyDiy/src/viewer/pavement.js
++++ b/flyDiy/src/viewer/pavement.js
+@@ -929,7 +929,7 @@ const PAVEMENT = (() => {
+   // carry them). A cell that touches one, and whose surface strays more than LOCAL.tol from its own law (the ground + the lift)
+   // between its corners, is cut in four. A middle on a side whose other cell is whole stays ON that side's chord: no gap opens.
+   // No box, or no cell over the bound: the arrays are the ones built before, byte for byte
+-  const LOCAL = { tol: 0.01 };
++  const LOCAL = { tol: 0.004 };
+   function localSplit(o, X, Z, D, quad, sd, law, n) {
+     const nx = X.length - 1, nz = Z.length - 1, tol = o.localTol > 0 ? o.localTol : LOCAL.tol, split = new Map(), verts = [], mid = new Map();
+     const touches = (x, z, r) => o.local.some(b => { const dx = x - b[0], dz = z - b[1]; return Math.abs(dx * b[2] + dz * b[3]) <= b[4] + r && Math.abs(-dx * b[3] + dz * b[2]) <= b[5] + r; });
+diff --git a/flyDiy/src/viewer/render_premises.js b/flyDiy/src/viewer/render_premises.js
+index 28c50403..6f980766 100644
+--- a/flyDiy/src/viewer/render_premises.js
++++ b/flyDiy/src/viewer/render_premises.js
+@@ -1400,7 +1400,7 @@ function make(THREE, scene, world, rec0, opts) {
+   // over-runs (100 m: PATCH_OVERRUN's) and 6 m beside it - where wheels roll and GATE TERRAINMATCH measures. null: none near
+   const STRIP_LOCAL = { over: 100, side: 6 };
+   const stripBoxes = (poly, cls) => {
+-    if (cls !== 'grass' || !poly || !poly.length) return null;
++    if ((cls !== 'grass' && cls !== 'sand') || !poly || !poly.length) return null;
+     const B = [];
+     for (const r of O.runways || []) {
+       if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
+
+TERRAINMATCH: V0 GATE TERRAINMATCH: FAIL | V1 GATE TERRAINMATCH: FAIL
+by name (the row's name = its text before the |drawn - terrainH| figures / the bracketed values):
+ failing on both:
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL gamer w16 strip
+  FAIL gamer w17 strip
+  FAIL gamer w18 strip
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL potato w16 strip
+  FAIL potato w17 strip
+  FAIL potato w18 strip
+ only V0:
+  (none)
+ only V1:
+  FAIL ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+
+every FAIL row of V0, whole:
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+
+every FAIL row of V1, whole:
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 8.7 mm (<= 5), worst 10.0 (<= 30) off 51 creased / stepped points  (worst at 8065,201.1 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 8.7 mm (<= 5), worst 10.0 (<= 30) off 51 creased / stepped points  (worst at 8065,201.1 on apron:sand)
+  FAIL ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+
+HOME budget rows V0:
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+HOME budget rows V1:
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+
+tm_V0.json (terrain_match.js --preset gamer --site w1 --json), rows w16/w17/w18 strip:
+ w16 strip: p95s 6.280345196842063, worstS 9.160380466710194, atS [-607.5,-17215.7], onS strip:grass, creased 5
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":5,"worst":-14.566239565510841}}
+ w17 strip: p95s 9.742332429397038, worstS -19.39736997249497, atS [10787.2,-5755.2], onS apron:grass, creased 252
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":252,"worst":62.14391635211314},"pavement lattice":{"n":4,"worst":-19.39736997249497}}
+ w18 strip: p95s 9.43088795377367, worstS -9.988376318054382, atS [8070.7,193.5], onS apron:sand, creased 130
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":130,"worst":49.74422886494878}}
+
+tm_V1.json (terrain_match.js --preset gamer --site w1 --json), rows w16/w17/w18 strip:
+ w16 strip: p95s 6.280345196842063, worstS 9.160380466710194, atS [-607.5,-17215.7], onS strip:grass, creased 5
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":5,"worst":-14.566239565510841}}
+ w17 strip: p95s 9.742332429397038, worstS -19.39736997249497, atS [10787.2,-5755.2], onS apron:grass, creased 252
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":252,"worst":62.14391635211314},"pavement lattice":{"n":4,"worst":-19.39736997249497}}
+ w18 strip: p95s 8.662361623219539, worstS 9.991394870648485, atS [8065,201.1], onS apron:sand, creased 51
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":51,"worst":31.48326388920486}}
+

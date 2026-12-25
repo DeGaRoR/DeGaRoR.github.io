@@ -7,3 +7,12 @@ build: (cwd V0 worktree top) node flyDiy/tools/build.js > V0_build.log 2>&1 | st
 terrainmatch: (cwd V0 worktree top) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > V0_terrainmatch.log 2>&1 | start 2026-12-25T18:05:30Z end 2026-12-25T18:20:15Z exit 1
 tmjson: (cwd V0 worktree top) node flyDiy/tools/terrain_match.js --preset gamer --site w1 --json /workspace/ts1/tm_V0.json > V0_tmjson.log 2>&1 | start 2026-12-25T18:20:15Z end 2026-12-25T18:32:06Z exit 0
 dmesg Killed after: 
+== V1
+sha eb445714d82fd2aef93afde1adccd841b62830e2
+HEAD eb445714d82fd2aef93afde1adccd841b62830e2 MATCH
+nproc 4
+dmesg Killed before: 0
+build: (cwd V1 worktree top) node flyDiy/tools/build.js > V1_build.log 2>&1 | start 2026-12-25T18:32:17Z end 2026-12-25T18:32:20Z exit 0
+terrainmatch: (cwd V1 worktree top) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > V1_terrainmatch.log 2>&1 | start 2026-12-25T18:32:20Z end 2026-12-25T18:48:15Z exit 1
+tmjson: (cwd V1 worktree top) node flyDiy/tools/terrain_match.js --preset gamer --site w1 --json /workspace/ts1/tm_V1.json > V1_tmjson.log 2>&1 | start 2026-12-25T18:48:15Z end 2026-12-25T18:59:19Z exit 0
+dmesg Killed after: 
