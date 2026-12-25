@@ -1,0 +1,58 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=COVERIDLE,EDITFAST,NIGHTVISIBILITY,NIGHTEXPOSURE,INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,COOKWAIT,FLIGHTEVIDENCE,WINDRASTER,SCENEDETAIL
+# as listed: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=COVERIDLE,EDITFAST,NIGHTVISIBILITY,NIGHTEXPOSURE,INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,COOKWAIT,FLIGHTEVIDENCE,WINDRASTER,SCENEDETAIL
+# HEAD c68a92c9b5b8e87d4c645f4795adff1e32e76ed1 checked; UTC start 2026-12-25T09:34:43Z
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== EDITFAST ===
+ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
+  ok   1b the roll-out lays the flight screen out as the garage is left
+  ok   1c the panels flLayout places sit in #ui, and the shed hides #ui (body.mode-ws #ui visibility:hidden)
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.8679554999999998,"onUs":0.8436438666666656,"deltaUs":-0.024311633333334193,"off":[0.6396911666666673,0.6626253999999998,0.8679554999999998,0.9211591666666663,1.0826246666666672],"on":[0.7225162666666657,0.8133960333333333,0.8436438666666656,0.8709380666666661,1.5939313000000008]}
+GATE SCENEDETAIL: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+EDITFAST  PASS     0.0 s
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.1 s
+INTROSCENE PASS     0.0 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+FLIGHTEVIDENCE PASS     0.1 s
+WINDRASTER PASS     0.0 s
+SCENEDETAIL PASS     0.5 s
+total              0.8 s
+wall               0.7 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-25T09:34:44Z; OOM kills during: 0
