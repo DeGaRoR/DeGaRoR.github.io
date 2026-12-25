@@ -1,8 +1,8 @@
 RUNNING reds-fullb3-2b: batch 3 of 7 since 2026-12-25T18:12:31Z
-CARDCORPUS (not run yet)
-DRIVETRAFFIC (not run yet)
-HANDBOOK (not run yet)
-TANKTAIL (not run yet)
+CARDCORPUS PASS
+DRIVETRAFFIC PASS
+HANDBOOK PASS
+TANKTAIL PASS
 GARAGERES (not run yet)
 TREEHIT (not run yet)
 CTXRESTORE (not run yet)
@@ -31,4 +31,4 @@ ROCKMAP SKIPPED SKIPPED-TIMING (tools/_rockmap_check.js:92-95 row 5: the mean pl
 CLOUDSOFT SKIPPED SKIPPED-BROWSER (opens Chrome / Playwright / page_rig / the real garage via plane_shot; node-only worker)
 LOOKS SKIPPED SKIPPED-TIMING (_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 25 of 31
+totals: PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 21 of 31
