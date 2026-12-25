@@ -1,4 +1,4 @@
-reds-fullb3-3t: line 5/7 done 19:22:32
+reds-fullb3-3t: lines 1-5 done here; 3t lines 6-7 moved to W10 (as reds-fullb3-3u, A0 REDS 19:52 UTC); this worker will not run them
 so far: 25 PASS / 4 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 7; not run yet: NIGHTEXPOSURE, PHONETAP, FMIST, LIGHT, ROLLANIM, DMGSETTLE, SHEDSHADOW, LINKFLEX, CARDFUZZ, FETCHQUIET, LABEND, WORKSHOP
 
 job: reds-fullb3-3t (* A0 REDS, A0's assignment)

@@ -4,3 +4,4 @@ git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 list: fullb3s/fullb3-3t.txt from claude/reds-full-jobs 2d996593e (7 lines); README.txt (fullb3/) beside it
 start: 2026-12-25T18:34:18Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+3t lines 6-7 moved to W10 (reds-fullb3-3u), A0 REDS 2026-12-25T19:52:20Z; not run here
