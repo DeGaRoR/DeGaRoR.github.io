@@ -1,4 +1,4 @@
-PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 14/14 done)
+DONE (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 14/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -84,3 +84,6 @@ PILOTMATRIX FAIL (GATE PILOTMATRIX: FAIL (6 regressed))
   ## DERIVED list:109 -> ## exit 0
     GATE DERIVED: PASS
   ## DERIVED list:13 -> ## exit 0
+
+first run: 43 PASS / 7 FAIL / 0 NO VERDICT (gates), DERIVED 5 PASS / 0 FAIL / 0 NO VERDICT of 5 aeroplanes
+REDS FULL PH 3a DONE: 48 PASS / 7 FAIL / 0 NO VERDICT (after retries; DERIVED a row per aeroplane)
