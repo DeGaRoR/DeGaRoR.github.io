@@ -1,4 +1,5 @@
 DONE ws629-2 (superseded by ws629-3, * World): proof exit 2 = NO VERDICT, its last line: PATCHCOOK AB: NO VERDICT (a guard is off); the 3 gates NOT RUN (superseded before they started).
+ws629-2/ws629-3 withdrawn by World (A0)
 WORKER-4 paused it at the proof/gates boundary for REDS (A0's rule: World's message ~14:35Z); its proof ran to its end untouched and ended at 15:22:35Z (real end; the meta line's 17:13Z end is when the script was resumed to read the exit code).
 ref cb75104780 (HEAD in meta.txt); build exit 0; proof timeout 10800 node tools/perf/patchcook_ab.js --out ../ci/ws629-2/pcab.json; nproc 4, alone (REDS ran only after the proof had ended).
 
