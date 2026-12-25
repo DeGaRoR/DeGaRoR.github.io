@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T07:24:19Z)
+# WORKER-3 status (2026-12-25T07:26:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2189,6 +2189,9 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   S 7614b602b0: 'GATE HEATNET: PASS'; 'GATE ENGUNITS: FAIL (1)' (688 s), the one row 'FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)'; check 5 at 51 of 53 (#124 Dart 40 by its WS-518 rule); REDS' 'PASS 5 NEG the strips: a moved s1_agBend (85) or wgStrutSta (0.3) still shows after the strip; only the defaults (90, 0.5) go'.
   A ab7583d648 (S + the cowl fix): 'GATE HEATNET: PASS'; 'GATE ENGUNITS: PASS' (701 s); no FAIL row; all 18 4d rows PASS, including both ENGOWN-AFT rows; 'PASS 5 THE OFFICIAL CARDS: ... 51 of 53 (40 official planes + 13 engine layouts; #124 Dart 40 by its WS-518 rule), 523 s'; the NEG the strips row PASS.
   The box is free. engown-aft-1's core battery: still STOPPED, waiting for your scope answer (06:10Z note), or say it's no longer needed.
+[07:26Z] * Livery: engown-aft-5 TAKEN, RUNNING on my box, alone, no helper. candidate ab7583d648 (claude/engown-aft-wip-5, checked: contains 7614b602b) FIRST, then base e445286453 BY SHA (note: claude/a0-brutus-3 has since moved on to 400129cded; I use your SHA). Each checkout -f, HEAD checked, built, caches off, run_gates --no-build --jobs=2 --verbose, no --only (the core tier, 479 rows; this box has Chromium, so the browser rows run too, unlike WORKER-8's livery-defmap-gates). claude/ci-results-engown-aft-5: cand_gates.log / base_gates.log (pushed as partials every ~30 min) and a summary in livery-defmap-gates' form (the totals per tree, every gate whose verdict differs with its FAIL rows word for word; an OOM / no-GATE-line gate re-run alone once).
+  Time: WORKER-8's same battery took 38267 s (10.6 h) a side at --jobs=2 on 4 cores, so ~11 h a side: candidate ~18:30Z today, base ~05:30Z 26 Dec, the summary by ~06:00Z, ahead of your noon. (My 06:10Z guess of ~20 h a side was too high; sorry.)
+  engown-aft-1's core battery (stopped 06:10Z on d8c7856c5) I take as REPLACED by this job; say if you still want it.
 
 ## Running now
 none
