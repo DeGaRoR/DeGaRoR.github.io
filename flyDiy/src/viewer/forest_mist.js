@@ -162,7 +162,12 @@ var FMIST = (function () {
       const w = Math.min(1, Math.max(0, (sl - 0.03) / 0.12));
       px2[k * 4] = Math.cos(2 * a) * w; px2[k * 4 + 1] = Math.sin(2 * a) * w; px2[k * 4 + 2] = sl; px2[k * 4 + 3] = 1;
     } }
-    return { N, x0: b.x0, z0: b.z0, inv: 1 / size, size, px, px2, ms, poolMean: pool / (N * N), wispMean: wisp / (N * N) };
+    // FM-CUT (WS-636): the map's maxima per 16x16 texels (the canopy top m.x, the floor m.w, the pool weight m.y), so the
+    // cloud pass's march can bound the highest point any pocket can reach within its reach of the eye (ceilY)
+    const cC = 16, cG = Math.ceil(N / cC), cTop = new Float32Array(cG * cG).fill(-1e9), cW = new Float32Array(cG * cG).fill(-1e9), cY = new Float32Array(cG * cG);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, c = ((j / cC) | 0) * cG + ((i / cC) | 0);
+      if (px[k * 4] > cTop[c]) cTop[c] = px[k * 4]; if (px[k * 4 + 3] > cW[c]) cW[c] = px[k * 4 + 3]; if (px[k * 4 + 1] > cY[c]) cY[c] = px[k * 4 + 1]; }
+    return { N, x0: b.x0, z0: b.z0, inv: 1 / size, size, px, px2, ms, poolMean: pool / (N * N), wispMean: wisp / (N * N), ceil: { c: cC, G: cG, top: cTop, w: cW, y: cY } };
   }
   // ---- WHEN: the weather's law (CPU, per frame; pure in the day + the soil) ----------------------------------------
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -212,6 +217,7 @@ var FMIST = (function () {
     const m = yield* bakeMapSteps(world, S.N, due);
     st.map = { N: m.N, x0: m.x0, z0: m.z0, inv: m.inv, poolMean: m.poolMean, wispMean: m.wispMean };
     st.bakeMs = m.ms;
+    st.ceil = m.ceil ? Object.assign({ N: m.N, x0: m.x0, z0: m.z0, size: m.size }, m.ceil) : null;   // FM-CUT
     AT.blit(renderer, m.px, m.N, S.X, AT.AP.TILE_Y);
     if (noiseAtlas && S.elong <= 1 && S.N === 512) {
       // The selected round-wisp recipe does not sample the contour tile. Reuse that
@@ -402,7 +408,11 @@ var FMIST = (function () {
   // uMist[7] = (pool k, wisp k, oro k, cloud base m) | [8] = (drift x, z, rho, on) | [9] = (map x0, z0, 1/size, 1/period)
   // | [10] = (surface taps, eye taps, surface metres, eye metres) | [11] = (the veil's nearest distance: the march's reach under ?fmist=ac, the forward lobe's gain, 0, 0)
   // | [12] = (the key's beam at the pockets rgb, 0). The value noise is mistVN (MIST_GLSL's own).
-  const GLSL = (AP_N_W, ATLAS_H, TILE_Y) => `
+  // FM-CUT: the reject's band constants exactly as the GLSL text below writes them (toFixed(1)), kept by each call so ceilY
+  // bounds what was compiled, not a knob turned since
+  let glslK = null;
+  const GLSL = (AP_N_W, ATLAS_H, TILE_Y) => { glslK = { lidM: +S.lidM.toFixed(1), lidK: +S.lidK.toFixed(1), wispTop: +(S.wispHi + 30).toFixed(1), oroTop: +(S.oroHi + 30).toFixed(1) }; return GLSL_TEXT(AP_N_W, ATLAS_H, TILE_Y); };
+  const GLSL_TEXT = (AP_N_W, ATLAS_H, TILE_Y) => `
     // THE POCKETS' OWN VALUE NOISE, sin-free (Hoskins' hash12): the F2 layer's mistVN hashes with fract(sin(x) * 43758),
     // which fp32 cannot carry past a few thousand - the finer noise (110 m cells, a ~2 m octave) put its arguments at
     // 1e4-3e6 and the "random" lattice went smooth: big blobs where finer wisps were asked for (the sheet of 10 Nov).
@@ -522,6 +532,27 @@ ${compactLoop ? `      int surfN = int(ceil(clamp(uMist[10].x, 0.0, 8.0)));
       return od / (1.0 + od / ${S.odCap.toFixed(2)});
     }`;
   const driftNow = () => st.drift;   // (WS-056: the clouds' history reprojects the mist by its own drift; no copy, read every frame)
-  return { ON, A, B, C, automatic, methodForClouds, CLOUDLESS, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, driftNow, GLSL };
+  // ceilY(x, z, R, kPool, kWisp, kOro, base) (FM-CUT, WS-636): a height (m) over which fmDens is 0 everywhere within R metres
+  // (horizontally) of (x, z), for the weather's strengths and cloud base as the shader gets them (uMist[7]). It bounds the
+  // reject at the top of fmDens, band by band: the pool needs p.y < lid + 30 (lid = m.w + lidM + lidK m.y), the wisp
+  // hc < wispHi + 30 (hc = p.y - m.x), the slope band yb < oroHi + 30 and hc < 190 - with the maxima of the map's texels
+  // the lookup can blend there (the box + 2 texels; bilinear is a convex mix, so it never exceeds a texel's value), and a
+  // margin for the atlas's half floats (~2^-11 relative). +Infinity: unknown (no cut); -Infinity: no band is on.
+  function ceilY(x, z, R, kP, kW, kO, base) {
+    const C = st.ceil; if (!C || !glslK || !(R >= 0) || !isFinite(x) || !isFinite(z)) return Infinity;
+    const on = [kP > 0.002, kW > 0.002, kO > 0.002]; if (!on[0] && !on[1] && !on[2]) return -Infinity;
+    const N = C.N, f = (N - 1) / C.size, cl = v => Math.min(N - 1, Math.max(0, v));
+    const i0 = cl(Math.floor((x - R - C.x0) * f) - 2), i1 = cl(Math.ceil((x + R - C.x0) * f) + 2), j0 = cl(Math.floor((z - R - C.z0) * f) - 2), j1 = cl(Math.ceil((z + R - C.z0) * f) + 2);
+    let top = -1e9, w = -1e9, y = 0;
+    for (let cj = (j0 / C.c) | 0; cj <= ((j1 / C.c) | 0); cj++) for (let ci = (i0 / C.c) | 0; ci <= ((i1 / C.c) | 0); ci++) { const c = cj * C.G + ci;
+      if (C.top[c] > top) top = C.top[c]; if (C.w[c] > w) w = C.w[c]; if (C.y[c] > y) y = C.y[c]; }
+    let h = -Infinity; const K = glslK;
+    if (on[0]) h = Math.max(h, w + K.lidM + K.lidK * y + 30);
+    if (on[1]) h = Math.max(h, top + K.wispTop);
+    if (on[2]) h = Math.max(h, Math.min(base + K.oroTop, top + 190));
+    if (!isFinite(h)) return isNaN(h) ? Infinity : h;
+    return h + 2 + Math.abs(h) * 0.002 + (Math.abs(top) + Math.abs(w)) * 0.002;
+  }
+  return { ON, A, B, C, automatic, ceilY, methodForClouds, CLOUDLESS, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, driftNow, GLSL };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FMIST;

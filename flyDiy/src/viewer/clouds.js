@@ -184,14 +184,21 @@ var CLOUDS = (function () {
   // or the scene, lit by this pass's own sun and sky with a two-tap shadow toward the key. The density is the veil's
   // (forest_mist.js fmDens, inside ATMO's MIST_GLSL). Off, the march's text is exactly what it was.
   const FM_A = typeof FMIST !== 'undefined' && FMIST.A;
+  // FM-CUT (WS-636): the pockets' march stops where no pocket can be. FMIST.ceilY bounds the highest point fmDens can be
+  // non-zero within the march's reach of the eye (the map's maxima + the reject's own bands, per frame), so a sample above
+  // it is a zero the loop no longer pays a map tap for: a ray climbing past it ends, a ray from above it starts where it
+  // comes down through it, a ray that never does is not marched. Every sample that can count is taken at the same place,
+  // so the picture is the same by construction. ?fmcut=0: the march's text exactly as it was
+  const FM_CUT = typeof FMIST !== 'undefined' && !!FMIST.A && !(typeof location !== 'undefined' && /[?&]fmcut=0/.test(location.search || ''));
   const FM_MARCH = FM_A ? `
       float tE = min(min(tMax, tScene), uMist[11].x);
-      if (uMist[8].w > 0.5 && tE > 1.0) {
+${FM_CUT ? `      float fcIn = d.y < 0.0 ? max(0.0, (uFmCeil - o.y) / d.y) : 0.0, fcOut = d.y > 0.0 ? (uFmCeil - o.y) / d.y : (o.y > uFmCeil ? -1.0 : 1e30);   // FM-CUT: the ray's span under the pockets' ceiling
+` : ''}      if (uMist[8].w > 0.5 && tE > 1.0${FM_CUT ? ' && fcOut >= 0.0' : ''}) {
         float Np = ${FMIST.S.marchN}.0;
         for (int i = 0; i < 64; i++) {
           if (float(i) >= Np || T < 0.01) break;
           float u0 = (float(i) + j) / Np, tp = tE * u0 * u0, dtp = tE * (2.0 * u0 + 1.0 / Np) / Np;
-          vec3 p = o + d * tp;
+${FM_CUT ? '          if (tp > fcOut) break;\n          if (tp < fcIn) continue;\n' : ''}          vec3 p = o + d * tp;
           float rho = fmDens(p);
           if (rho <= 1e-6) continue;
           float odl = (fmDens(p + L * 12.0) * 24.0 + fmDens(p + L * 48.0) * 48.0) * step(-0.1, L.y);
@@ -210,6 +217,7 @@ var CLOUDS = (function () {
     uniform float uScale, uFrame; uniform vec2 uSteps; uniform vec4 uDials, uDials2;   // dials: powder, g, ms decay, maxKm | jitter, the upper decks' shadow softness, the ambient's depth fall-off, 0
     // set by the screen march's main() only: the angle of a march texel (rad, 0 = the dome and the sky fit: level 0, as they were)
     float gPix = 0.0, gFullJ = 0.0, gTm = 0.0;   // gFullJ: the history is on: a whole step's jitter, per frame, at every distance; gTm: out: the cloud's mean distance (m)
+    ${FM_CUT ? 'uniform float uFmCeil;   // FM-CUT: the height (m) over which no pocket can be, within the march\'s reach of this eye (1e9: no cut)' : ''}
     ${FM_A ? 'float gFm = 0.0;   // FOREST-MIST A (WS-056): out: the opacity the forest\'s pockets laid on this ray (they are marched first), for the history\'s reprojection' : ''}
     ${DENSITY_GLSL}
     ${ATMO_GLSL()}
@@ -564,7 +572,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // skyFraction(r): the solid-angle-weighted share of the four hemispheres with alpha over a half
   function skyMats() {
     if (skyMat) return;
-    const uni = Object.assign({}, U, { uSkyEye: { value: new THREE.Vector4(40000, 0, 0, 0) } });
+    const uni = Object.assign({}, U, { uSkyEye: { value: new THREE.Vector4(40000, 0, 0, 0) }, uFmCeil: FMC_OFF });
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
     skyMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'shader', { uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: skyFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false }, 'sky / clouds / sky map');
@@ -814,7 +822,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // opaque). The world's probe keeps no test (its sphere is 20 m round the eye).
   function domeMat(frameYaw, steps, opts) {
     if (!ready) return null;
-    const uni = Object.assign({}, U, { uSteps: { value: new THREE.Vector2(steps || 24, 3) }, uFrame: { value: frameYaw || 0 }, uEye: U.uEye });
+    const uni = Object.assign({}, U, { uSteps: { value: new THREE.Vector2(steps || 24, 3) }, uFrame: { value: frameYaw || 0 }, uEye: U.uEye, uFmCeil: FMC_OFF });
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
     const m = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / dome' }, uniforms: uni, vertexShader: DOME_VERT, fragmentShader: domeFrag(), glslVersion: THREE.GLSL3, side: THREE.BackSide,
@@ -860,6 +868,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     const uni = Object.assign({}, U);
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
+    uni.uFmCeil = uFmCeil;   // FM-CUT: the main march's, set per draw (the sky's and the probe's marches keep FMC_OFF: their eyes are not this one)
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD; uni.uRPNear = uRPNear;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     // one site for the three composites (GATE ASSETS, MATS): the cloud layer itself, FOG-UNDER behind what stands before it, FOG-OVER on top
@@ -894,6 +903,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     timer.pending = keep.length > 8 ? keep.slice(-8) : keep;
   }
+  const uFmCeil = { value: 1e9 }, FMC_OFF = { value: 1e9 };   // FM-CUT
+  const fmCeil = (e) => { try { const L = ATMO.apUniforms.uMist.value, h = FMIST.ceilY(e.x, e.z, L[44] + 50, L[28], L[29], L[30], L[31]);
+    return h === -Infinity ? -1e9 : (h < 1e9 ? h : 1e9); } catch (er) { return 1e9; } };
   const uMT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null }, uMJ = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null };
   // WS-149 (RP_GLSL): the main eye's last frame - its view-projection relative to its eye, the eye, the target it drew - for
   // the depth's read. rpN 0 (the first frame, a pause of the pass, a new target size): the plain read. ?cldrp=0: off, for an A/B
@@ -921,6 +933,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // CLOUD-SKIP: the composites' block mask - one texel per 8x8 march texels, 1 where any of them holds alpha >= 0.002 (the composite's own
   // discard), read exactly (texelFetch, no filtering). Drawn after the history, from the very texture the composite reads. ?cldskip=0: off
   S.skip = 1; try { if (new URLSearchParams(location.search).get('cldskip') === '0') S.skip = 0; } catch (e) {}
+  S.fmCut = FM_CUT ? 1 : 0;   // FM-CUT: 0 puts the ceiling at 1e9 (no cut) without a recompile - the probe's still A/B
   let skipMat = null; const skipPool = new Map();   // one mask per march size (the mirror and the captures march at their own)
   function cloudSkipMask(r, src, w, h) {
     const mw = Math.ceil(w / 8), mh = Math.ceil(h / 8);
@@ -1365,6 +1378,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     U.uInvProj.value.copy(camera.projectionMatrixInverse);
     U.uCamMat.value.copy(camera.matrixWorld);
     U.uCamPos.value.setFromMatrixPosition(camera.matrixWorld);
+    if (FM_CUT) uFmCeil.value = S.fmCut ? fmCeil(U.uCamPos.value) : 1e9;   // FM-CUT: this eye's ceiling, from the lanes this draw uploads
     // WS-149: the depth the march and this frame's composite read is the main eye's last frame: its matrix and eye, then this
     // frame's kept for the next (the composite draws after this, inside the scene pass, so the swap happens here)
     if (main) {
