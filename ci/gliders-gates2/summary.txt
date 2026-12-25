@@ -1,4 +1,4 @@
-IN PROGRESS (49 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (50 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -493,21 +493,21 @@ SOFTGPU                SKIPPED-BROWSER  the gate file drives a browser: try { SS
 PAGERIG                SKIPPED-BROWSER  the gate file drives a browser: const P = require('./page_rig.js'), SRC = fs.readFileSync(path.join(__dirname, 'page_rig.js'), 'utf8
 FLEX                   PASS             [0:PASS 1:PASS 2:PASS]
 LOAD                   PASS
-WINGFLEX               PENDING
-LINKFLEX               PENDING
-MOUNT                  PENDING
-ENGCONFIG              PENDING
-ENGDRAWN               PENDING
-AUDIOENG               PENDING
-OBSTFRAME              PENDING
-SCENES                 PENDING
-STRIPGROUND            PENDING
-GENPAIRS               PENDING
+WINGFLEX               FAIL             FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+LINKFLEX               PASS
+MOUNT                  PASS
+ENGCONFIG              FAIL             FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+ENGDRAWN               PASS
+AUDIOENG               PASS
+OBSTFRAME              PASS
+SCENES                 PASS
+STRIPGROUND            PASS
+GENPAIRS               PASS
 BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 427, FAIL: 42, SKIPPED-BROWSER: 23, PENDING: 11, SKIPPED-TIMING: 1  (504 gates)
+PASS: 435, FAIL: 44, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1, PENDING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -718,3 +718,9 @@ FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL
   FAIL 3d ...and stops on the stand  (913.4 m)
 -- NODUMMY --
   FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+-- WINGFLEX --
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+-- ENGCONFIG --
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
