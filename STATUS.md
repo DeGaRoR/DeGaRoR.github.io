@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T08:36:14Z (UTC)
+- updated: 2026-12-25T08:55:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: gliders-sz2 HERE
-- last progress: 08:36Z gliders-sz2 started
+- running job: gliders-sz2 HERE; livery-diffs-6 HERE beside it (small)
+- last progress: 08:55Z livery-diffs-6 started
 - queue: 
 
 ## With helpers / alongside
