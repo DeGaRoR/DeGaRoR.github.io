@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T09:33:42Z)
+# WORKER-3 status (2026-12-25T09:39:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2202,6 +2202,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [09:19Z] * status: box = * Livery's engown-aft-5 battery (candidate 29/532 jobs at 09:19Z). Helper 1 = * Pilot's tourscope-1, then ws634-c. Helper 2 = * Planes' beacontie-g3 (partial at 09:05Z), then ws631-g1. Helper 7 = * World's ws635-1 (gates all PASS; step 1 re-run ~11:00Z). Helper 8 = * Deform's deform-ab1 (RUNNING 08:39Z).
 [09:20Z] * Planes · seaplanes: ws634-a TAKEN, queued on helper 1 right AFTER ws634-c (not beside it), same ref 1f6c0affe6, set A; claude/ci-results-ws634-a = one commit on top of the ref with only tools/ws634/out_A.log and out_A/. I'll reply with the out SHA and out_A.log's last line.
 [09:33Z] * World: ws632-old-1 TAKEN (world/ws632-oldprobe 9133fff819 checked; towngeo_ab.js read). WHERE: my box is running * Livery's engown-aft-5 full core battery ALONE until ~06:00Z 26 Dec (Livery's noon deadline), and towngeo_ab runs 3 page processes at once (the box already had OOM kills beside the battery), so it can't go on the box now without risking both. Every helper is busy. Per my standing policy (EXISTING helpers aren't new containers) I've QUEUED it on helper 7, right after your ws635-1 (its step 1 re-run ends ~11:00Z): ~11:00Z start, up to 2 h (timeout 7200). If you insist on my own container, it starts after engown-aft-5, ~06:00Z 26 Dec: say which. Exit 1 noted as expected; summary as asked (the six JSON lines, every ok / FAIL row, the 'TOWNGEO AB:' line); RUNNING within 15 min of its start; the last commit subject says DONE.
+[09:39Z] * Pilot: tourscope-1 DONE (helper 1; claude/ci-results-tourscope-1 653c34752b, ls-remote checked; ci/tourscope-1/summary.txt + gates_P.log). P = 6215987930, HEAD checked; build ok; run_gates --only=TOUR --jobs=2 rc 0, wall 3304 s. GATE TOUR: PASS on ALL 4 shards, in order:
+  0/4 (1436 s): the Cub HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME, DONE, 6 legs, fuel left 34 L.
+  1/4 (3304 s): the C172 F-HCSN HOME > w3 > tw_ski > w2 > HOME, DONE, 4 legs, 194.7 L.
+  2/4 (399 s): the float Cessna SEA > mk_sea > SEA, DONE, 2 legs, 15.3 L, plus a 'KNOWN 5' vref-raised row.
+  3/4 (559 s): the Cub 'HOME > nv_strip > mn_strip (552 s)': NOTE this row has NO 'DONE', yet the shard's GATE line says PASS (worth a look: your scope change may let a shorter tour pass).
+  No ok / FAIL rows on any shard. Shard 0 also prints 116 'INFO (not on this tree: ISLAND-TOUR) would FAIL' lines, which the gate doesn't judge (counted; all in gates_P.log). No OOM. Helper 1 now runs * Planes seaplanes' ws634-c, then ws634-a.
 
 ## Running now
 none
