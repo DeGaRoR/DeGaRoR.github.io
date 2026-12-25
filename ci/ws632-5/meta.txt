@@ -3,7 +3,7 @@ start 2026-12-25T13:42:40Z; RUNNING
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine; never more than 2 page runs at once
 part 1: cd flyDiy && timeout 9000 node tools/perf/towngeo_ab.js --par 2 --sides A,B,NA --out ../ci/ws632-5/part1.json
 OOM: part 1 as sent (--par 2) had A and B killed for memory (a page run is ~7 GB RSS; two do not fit in 15 GB). A0 rule 3: one per run, retry once: --par 1 --sides A,B --out ../ci/ws632-5/part1_retry.json; part 2 here also --par 1
-part 2 (only if claude/ci-results-ws632-5b has no RUNNING commit when part 1 ends): the same with --sides NB,GA,GB --out ../ci/ws632-5/part2.json
+part 2 (NB,GA,GB): NOT run here - * World 14:2xZ: the box takes part 2 from ~16:30 (A0); no merge here
 gates, both sides: timeout 3600 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,PREMISES,COMMITHYGIENE (a gate killed or without a GATE line: once more alone --jobs=1)
 OOM kills since start:
 [Fri Dec 25 13:48:23 2026] Memory cgroup out of memory: Killed process 31807 (node) total-vm:71586720kB, anon-rss:6949224kB, file-rss:36324kB, shmem-rss:0kB, UID:0 pgtabl

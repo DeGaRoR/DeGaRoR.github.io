@@ -1,16 +1,26 @@
-RUNNING (part 1 done; A and B killed for memory with two at once - retrying them one at a time)
+RUNNING (A,B done one at a time; gates next)
 JOB ws632-5 (* World, A0's priority; amended: split over two machines) on WORKER-5: A 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01 (HEAD 2c4f7ab4fa006a3a8a57393c90fa102dad1bbb01), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed)
 
 == PART 1 here: --par 2 --sides A,B,NA (part1.log, exit 0 (its exit code was not caught: WORKER-5 restarted the runner script while part 1 ran; its TOWNGEO SIDES line is there))
 B: {"side":"B","error":"no result line","exit":null,"tail":""}
 A: {"side":"A","error":"no result line","exit":null,"tail":""}
 NA: {"side":"NA","looks":18209,"started":true,"done":true,"meshes":1597,"sig":"240d113d","rebuilt":true,"outAtRebuild":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":1,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}},"edit":null,"townGeoW":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":2,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}},"townGeo":null}
+  B townGeoW: (none in its line)
+  A townGeoW: (none in its line)
+  NA townGeoW (verbatim): "townGeoW":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":2,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}}
 TOWNGEO SIDES A,B,NA written (no verdict: --merge gives it)
   killed for memory while it ran (dmesg): 
     [Fri Dec 25 13:48:23 2026] Memory cgroup out of memory: Killed process 31807 (node) total-vm:71586720kB, anon-rss:6949224kB, file-rss:36324kB, shmem-rss:0kB, UID:0 pgtabl
     [Fri Dec 25 13:52:37 2026] Memory cgroup out of memory: Killed process 31806 (node) total-vm:72079740kB, anon-rss:7281544kB, file-rss:36264kB, shmem-rss:0kB, UID:0 pgtabl
 
-part 2: not here yet
+== PART 1 RETRY here (A0 rule 3 after the OOM: A and B one at a time): --par 1 --sides A,B (part1_retry.log, exit 0 (exit code not caught: runner script replaced while it ran; its TOWNGEO SIDES line is there))
+A: {"side":"A","looks":18221,"started":true,"done":true,"meshes":1600,"sig":"b6a33f41","rebuilt":false,"outAtRebuild":null,"edit":null,"townGeoW":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":1,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}},"townGeo":{"blocks":17,"at":250185,"eyeD":6996,"worker":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0}}}
+B: {"side":"B","looks":18275,"started":true,"done":true,"meshes":1600,"sig":"9560dd81","rebuilt":false,"outAtRebuild":null,"edit":null,"townGeoW":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":1,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}},"townGeo":{"blocks":17,"at":251018,"eyeD":6978,"worker":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0}}}
+  A townGeoW (verbatim): "townGeoW":{"on":true,"roads":60,"polys":4,"patch":644,"waits":1,"stale":0,"why":"asked","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":1,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}}
+  B townGeoW (verbatim): "townGeoW":{"on":false,"roads":0,"polys":0,"patch":0,"waits":0,"stale":0,"why":"off","lagMs":2000,"lagged":0,"held":[],"hw":{"hwk":true,"dead":false,"epoch":1,"ok":true,"composeDue":0,"errors":0,"pav":true,"wear":true}}
+TOWNGEO SIDES A,B written (no verdict: --merge gives it)
+
+part 2 (NB,GA,GB): not run here - * World changed it at 14:2xZ: the box takes part 2 from ~16:30 (A0). claude/ci-results-ws632-5b did not exist at part 1's end (14:12:50Z). No merge here: * World merges.
 
 == VERDICT: no merge yet (part 2 not available here); * World merges
 
