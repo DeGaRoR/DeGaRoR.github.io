@@ -1,0 +1,28 @@
+[run_gates] 0/4 jobs done · running LIVERYSET 30 s, WEARPRICE 30 s
+[run_gates] 0/4 jobs done · running LIVERYSET 60 s, WEARPRICE 60 s
+[run_gates] 0/4 jobs done · running LIVERYSET 90 s, WEARPRICE 90 s
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== CLIP ===
+  wall 27468 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+[run_gates] 3/4 jobs done · running FIN 12 s
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+LIVERYSET PASS   108.5 s
+CLIP      PASS    28.9 s
+FIN       PASS    16.6 s
+WEARPRICE PASS    90.3 s
+total            244.3 s
+wall             125.1 s  (jobs 2)
+
+BATTERY: PASS
