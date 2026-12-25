@@ -1,0 +1,418 @@
+[run_gates] 0/10 jobs done · running PREMCOOK 30 s, HITBOX 30 s
+[run_gates] 0/10 jobs done · running PREMCOOK 60 s, HITBOX 60 s
+[run_gates] 0/10 jobs done · running PREMCOOK 90 s, HITBOX 90 s
+[run_gates] 0/10 jobs done · running PREMCOOK 120 s, HITBOX 120 s
+[run_gates] 0/10 jobs done · running PREMCOOK 150 s, HITBOX 150 s
+[run_gates] 0/10 jobs done · running PREMCOOK 180 s, HITBOX 180 s
+[run_gates] 0/10 jobs done · running PREMCOOK 210 s, HITBOX 210 s
+[run_gates] 0/10 jobs done · running PREMCOOK 240 s, HITBOX 240 s
+[run_gates] 0/10 jobs done · running PREMCOOK 270 s, HITBOX 270 s
+[run_gates] 0/10 jobs done · running PREMCOOK 300 s, HITBOX 300 s
+[run_gates] 1/10 jobs done · running PREMCOOK 330 s, WORLDRENDER 3 s
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 135 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 165 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 12 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3359 m (dense band 2500 m), near parts' worst wait 8 frames / 40 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S6a the default flat (one line); ?treepace= words: no location->flat, (none)->flat, ?treepace=0->flat, ?a=1&treepace=0&b=2->flat, ?treepace=flat->flat, ?treepace=pace->pace, ?x=2&treepace=1->pace, ?treepace=spare->flat, ?treepace=00->flat, ?mytreepace=pace->flat; the line flipped to pace: true
+S6b the allowance standing / taxiing (budget 4, paceMaxMs 10): flat 16 ms 4/4, flat 20 ms 4/4, flat 25 ms 4/4, flat 33 ms 4/4, flat 42 ms 4/4, flat 60 ms 4/4, flat 77 ms 4/4, flat 300 ms 4/4, pace 16 ms 4/4, pace 20 ms 4.8/4, pace 25 ms 6/4, pace 33 ms 7.92/4, pace 42 ms 10/4, pace 60 ms 10/4, pace 77 ms 10/4, pace 300 ms 10/4
+S6c the fake clock (walk 0.012 + tree 0.012 ms a point, 0.002 ms a tree written, 0.0003 ms a mesh slot): flat 598 steps (559 at the grant), most past the grant 1.539 ms, largest unit 2.563; pace 248 steps (234 at the grant), most past 1.192, largest unit 2.563 | the cap 3.319 ms (a 32-point segment 1.536, a mesh of 5945 + 256 trees 3.319)
+S6d the woods after a whole-ring replant: 60 fill impostors, 5015197 bytes; flat on the fake clock the same, pace the same
+S6e FOREST-EDGE in slices: 4104 reads, 25 cold tiles thrown, 1200 warm calls of 48-48 cells (a row: 48); the same distances true, the same 57600 ground reads in order true; a half-warmed tile finished by a plain read: 2304 reads (a tile 2304), the same distance true
+
+GATE WORLDRENDER: PASS
+[run_gates] 2/10 jobs done · running PREMCOOK 360 s, TREEHIT 25 s
+[run_gates] 2/10 jobs done · running PREMCOOK 390 s, TREEHIT 55 s
+[run_gates] 2/10 jobs done · running PREMCOOK 420 s, TREEHIT 85 s
+[run_gates] 2/10 jobs done · running PREMCOOK 450 s, TREEHIT 115 s
+[run_gates] 3/10 jobs done · running TREEHIT 145 s, PREMISES 9 s
+[run_gates] 3/10 jobs done · running TREEHIT 175 s, PREMISES 39 s
+[run_gates] 4/10 jobs done · running TREEHIT 205 s, SCENERYED 2 s
+[run_gates] 4/10 jobs done · running TREEHIT 235 s, SCENERYED 32 s
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (209 s)
+       kind       drawn   collidable now   before
+       fill       44403            44403        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44403 of 44403; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 163565 trunks in 376 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== COMMITHYGIENE ===
+note: 51 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 68 ms; 25000 cover / surface / tree samples 74 ms (the walk 8750 ms); the drag's edit 56 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 47 ms, traffic changed 26 ms, a point dragged 16 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.2 ms (editor) vs 17 ms (editor + the composition a rebuild runs); road keys 24 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 2252 ms, the old limit 2500 ms (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 103 ms, with the town 2252 ms; load 117, select 8, roadDrag 92, areaDrag 99, siteDrag 87, objectDrag 0, traffic 82, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (3.7 s)
+  318 checks
+GATE SCENERYED: PASS
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.29 MB; places default 78 cells 299.3 KB, town 107 cells 1067.9 KB (total 135806 KB)
+2. the cook is fresh
+     re-cooked in memory in 303.5 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (a163270837a91f9c / a163270837a91f9c)
+  ok   default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 68874e9d5e5172fe
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 92d45387ca57dc33)
+  ok   town: the record is the one cooked (615752c0429b9a86 / 615752c0429b9a86)
+  ok   town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 6329ac294ab9bf36
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, 8cc51d809b689d42)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3279 ms with the cook, 2843 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 113 refused; 776 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 1888 ms, 0.038 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 66833 ms (1.349 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 68874e9d5e5172fe / 68874e9d5e5172fe, 0 cells differ; 17.4 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+[run_gates] 9/10 jobs done · running CITYHOST 21 s
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.8 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 396 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 457 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (11.8 s)
+GATE CITYHOST: PASS
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 55 ms)
+  ok   pietenpol stands a shape  (68 pieces, 51 ms)
+  ok   tigermoth stands a shape  (84 pieces, 51 ms)
+  ok   stearman stands a shape  (102 pieces, 90 ms)
+  ok   camel stands a shape  (112 pieces, 107 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 58 ms)
+  ok   sesqui stands a shape  (104 pieces, 85 ms)
+  ok   jodel stands a shape  (44 pieces, 21 ms)
+  ok   c172 stands a shape  (45 pieces, 22 ms)
+  ok   chinook stands a shape  (61 pieces, 26 ms)
+  ok   caravan stands a shape  (50 pieces, 27 ms)
+  ok   rv stands a shape  (43 pieces, 28 ms)
+  ok   savannah stands a shape  (44 pieces, 18 ms)
+  ok   ul1 stands a shape  (48 pieces, 26 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 41 ms)
+  ok   motorglider stands a shape  (52 pieces, 45 ms)
+  ok   radial stands a shape  (52 pieces, 57 ms)
+  ok   etrainer stands a shape  (57 pieces, 50 ms)
+  ok   ttail stands a shape  (43 pieces, 24 ms)
+  ok   vtail stands a shape  (53 pieces, 48 ms)
+  ok   mw5 stands a shape  (49 pieces, 20 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 20 ms)
+  ok   ls4 stands a shape  (53 pieces, 57 ms)
+  ok   da62 stands a shape  (48 pieces, 26 ms)
+  ok   twinBush stands a shape  (51 pieces, 21 ms)
+  ok   skymaster stands a shape  (54 pieces, 28 ms)
+  ok   p38 stands a shape  (60 pieces, 36 ms)
+  ok   pushPull stands a shape  (56 pieces, 26 ms)
+  ok   trimotor stands a shape  (49 pieces, 24 ms)
+  ok   fourEngine stands a shape  (51 pieces, 42 ms)
+  ok   beaver stands a shape  (45 pieces, 23 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  time each in a fraction of a second  (slowest 107 ms, first calls pay the JIT; 400 ms was the limit)
+3. the captures (the page in node)
+  ok   arch:cub captured
+  ok   arch:cub stands its spec shape  (63 pieces)
+  --   arch:cub: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  time arch:cub e: the spec shape against the raster it replaces  (92 ms against 98 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+  ok   arch:c172 captured
+  ok   arch:c172 stands its spec shape  (46 pieces)
+  --   arch:c172: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.966,2.122,5.461)
+  ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.121,2.556,-0.000)
+  ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 10.4 cm at 2.382,1.842,-0.000)
+  ok   arch:c172 c: hardware within 45.0 cm of the shape  (137568 vertices, worst 17.9 cm at 2.323,1.712,1.918)
+  ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.113,0.226,1.359)
+  ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.709,0.191,1.270)
+  ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.321,1.733,-2.460)
+  ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+  time arch:c172 e: the spec shape against the raster it replaces  (24 ms against 126 ms (walk + 0.5 m raster, 179272 tris); 21.0 KB against 7.2 KB)
+  ok   arch:jodel captured
+  ok   arch:jodel stands its spec shape  (45 pieces)
+  --   arch:jodel: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  time arch:jodel e: the spec shape against the raster it replaces  (105 ms against 101 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== SCENES ===
+1. the float is the fixture's
+  ok   app.js declares SCENE_DOCK (site, L, W, freeboard, fingers, berth, clear, cargo, luggage)
+  ok   the site: mk_mf_air at (-3351, -9114, -2.3213) = the scene's (-3351, -9114, -2.3213)
+  ok   the drawn turn: placeSite stands a site item at at.yaw + PI + item.yaw (read off its source); the scene's frame + PI, the colliders' fixture + PI
+  ok   the item is a seaplane float (marine/seaplane float)
+  ok   its float: L 26 W 3.2 freeboard 0.42 = the scene's 26 / 3.2 / 0.42
+  ok   its fingers: [{"x":-5,"z0":1.6,"z1":14.6,"w":1.6},{"x":11,"z0":-14.6,"z1":-1.6,"w":1.6}] = the scene's
+2. the mooring
+  ok   SCENE_DOCK has a berth with unit, square u and n ({"o":[-4.2,1.6],"u":[0,1],"n":[1,0]})
+  ok   the berth runs along a deck edge, deck inboard, water out, s 0 .. 13
+  ok   the station 9 m has 4 m of the edge each way at least (0 .. 13)
+  ok   the hull stands 0.76 m off the edge (0.2 .. 0.8: touching the fenders, not out at sea)
+  ok   the float's and the trestle's colliders load (_pier_fixture.js on src/core/29_obstacles.js)
+  ok   the hull's side at the station (d 0.76) is clear of the float's collider (it starts at d 0.07)
+  ok   the aeroplane's room at the berth (s 3 .. 15, d -7 .. 10, y 1.5 .. 3.5) is clear of the float and the trestle
+3. the cargo
+  ok   every cargo piece stands on the main float's deck, 0.3 m in (all 9)
+  ok   the passengers' path has head room: no pile of the float nor the trestle in it to 1.8 m over the deck
+  ok   the passengers' path (via [[2.5,0.6],[-5.4,0.6]], the berth's lane d -1.2, the edge) is on the deck and clear of the cargo
+  ok   every cargo and luggage key is in a prop pack the page carries (11 keys)
+4. the placement: a pose for the mooring (the turn kept for the rigs)
+  ok   simHostPlace turns about the CG in placeAtAerodrome's sense (the CG kept to 1e-9; node 0 at 0.3354, -0.4874)
+  ok   the velocities turn with it
+  ok   with no turn it moves as before (the CG to (5, ., 5))
+  ok   the worker's link passes `turn` on
+  ok   simHostPlace { pose } resets the sim and places it by the core's placeAtAerodrome (hdg, spawn x z, elev y): {"hdg":0.4,"spawn":[7,-3],"elev":0.25}
+  ok   the worker hands its CORE to the placement
+  ok   the worker's link passes `pose` on
+  ok   the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane
+  ok   the worker's placed reply carries the nodes as placed when asked (withP)
+  ok   the link asks for them and hands them to the caller with the CG
+  ok   the reach and the CG are read from the placement's reply, never from the page's mirror a few frames on
+  ok   the put-back before the walk is made by the owning sim on its own CG, not on a test of the mirror
+5. the page
+  ok   the roll-out starts the scene, the crowd only without one
+  ok   the frame ticks the scene, the walkers on its clock (&freeze)
+  ok   the garage clears the scene's cargo (in the head of enterGarage, every entry)
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 0 failed
+GATE SCENES: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     8.7 s
+TREEHIT   PASS   260.4 s
+COMMITHYGIENE PASS     1.7 s
+PREMISES  PASS    67.1 s
+SCENERYED PASS    41.4 s
+PREMCOOK  PASS   471.0 s  [1 row PARKED]
+CITYHOST  PASS    21.9 s
+HITBOX    PASS   327.1 s
+LIFE      PASS     0.2 s
+SCENES    PASS     0.2 s
+total           1199.7 s
+wall             601.3 s  (jobs 2)
+
+BATTERY: PASS

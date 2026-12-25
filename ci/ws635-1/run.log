@@ -1,0 +1,7 @@
+07:13:10 build A exit 0
+07:13:13 build B exit 0
+08:43:13 lodslice A exit 124 5400 s
+08:53:06 gates A exit 0 593 s
+09:03:08 gates B exit 0 602 s
+09:03:08 ALLDONE
+09:03:25 lodslice RERUN started (timeout 10800)
