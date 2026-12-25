@@ -1107,6 +1107,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:15 NEW ws634-e (* Planes · seaplanes, TEST branch claude/ws634-scratch-2 f90605f85: job2.sh new = build + 19 certificates + run_gates --jobs=2 6 gates; read first) queued after the INSTANTREL rerun (running)
 - 10:41 DONE labw-gates-6 INSTANTREL rerun (b139e60ca): the gate file alone = GATE INSTANTREL: FAIL (4 rows differ) on lab-workers-6 (base PASS). NEW ws640-1 (* World, world/ws640 056f0c374 as amended; lifemast_ab then 5 gates A and B=brutus-2 00457e2f3) and ws641-1 (world/ws641 4034b6777; finedup_ab then 6 gates) queued behind ws634-e (running since 10:40), each alone; RUNNING (queued) lines pushed
 - 11:03 DONE ws634-e: out SHA 98cddf484f33e1e81442134a4437dd95fa08ddba on claude/ci-results-ws634-e (one commit on f90605f85: out2_new.log + out2_new/, 5 files); last line: DONE-new (job2.sh new exit 0, 1304 s). (* Planes · seaplanes can't be messaged from here: this is the reply.) ws640-1 STARTED 11:03 (alone), then ws641-1
+- 11:03 ws634-e gates (in out2_new/gates.log): GATE CERTGATES: PASS;GATE CERTPACE: PASS;GATE ENGCONFIG: FAIL;GATE ENGTORQUE: PASS;GATE FLOATKIT: PASS;GATE REALBAND: PASS;
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
