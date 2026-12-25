@@ -1,5 +1,5 @@
 reds-fullb3-5b (WORKER-8): ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip, sources only: built by line 1, never committed), list fullb3s/fullb3-5b.txt @ 6fb5c4125 (claude/reds-full-jobs; list 5's lines 9-14, the re-split). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 5 of 8; updated 2026-12-25T18:02Z)
+STATUS: RUNNING (lines done: 6 of 8; updated 2026-12-25T18:11Z)
 SKIPPED-BROWSER: none.
 
 line 1: exit 0 | node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -7,7 +7,7 @@ line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/ru
 line 3: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 line 4: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 line 5: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
-line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+line 6: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME   # registered on brutus-2 (editfast-3, flybench-1 / SNAPSAME)
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 
@@ -52,5 +52,10 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE CITYCOOK: FAIL
       FAIL the manifest entry as committed (inputs fixture 82caf064, record 538f07f3, places 96799798, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
   GATE FLOATSCLASSIC: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE DMGCOMPOSITE: PASS
+  GATE ENGCONFIG: PASS
 
-counts so far: PASS 17 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 22 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
