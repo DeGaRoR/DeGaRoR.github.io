@@ -8,3 +8,8 @@
 HEAD ff5a4dd65917dabe7637416c909072abcb68999a, checked
 
 ##### S2-head exit 0 (2026-12-25T09:46:00Z)
+
+##### G1 (2026-12-25T09:46:08Z): cd /workspace/wt-reds-ph2-b-retry && cd flyDiy && node tools/build.js   # physics-trial-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
+tools/flight_core.js (5408.1 KB), index.html (22116.9 KB), dev.html (156.3 KB), career_core.654cdfda.js (689.0 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 9681a0cc3984 (514 named inputs), 2636 ms
+
+##### G1 exit 0 (2026-12-25T09:46:11Z)
