@@ -1,0 +1,1 @@
+R=$(pwd); O=$R/ci/deform-v5d; mkdir -p $O; cd flyDiy && node tools/build.js > $O/build.txt 2>&1; node $R/ci_tools/deform-v5d/diff.js > $O/diff.txt 2>&1; { echo "DONE deform-v5d"; cat $O/diff.txt; } > $O/summary.txt
