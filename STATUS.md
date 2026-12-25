@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T15:28:25Z (UTC)
+- updated: 2026-12-25T15:41:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fullb3-4 then -5 (from * A0 REDS; brutus-3 4ca2120cb, one lane; -6 moved to WORKER-3; then FREE for REDS' next list - Brutus-3 and physics-trial-4 lists go before every other job)
-- last progress: 15:28Z hblb-1 side A done (3 PASS), side B running; then b3x3, b3x4; polefar-1a after line 5
-- queue: 0. in the gap after list-4 line 4, one after another: hblb-1 (World) -> reds-b3x3 -> reds-b3x4 (REDS); in the gap after line 5: polefar-1a (A0 Assist; IMPSHARE SKIPPED-BROWSER)
+- last progress: 15:41Z gap jobs done (hblb-1, reds-b3x3, reds-b3x4); list 4 line 5 running
+- queue: 0. polefar-1a (from * A0 Assist; IMPSHARE SKIPPED-BROWSER) - alone in the gap after reds-fullb3-4 line 5 (line 6 waits for it)
 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 2. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1, --jobs=1 - ONLY after 'FREE after fullb3-5' is up (REDS' trial-4 lists still go first)
 
@@ -83,6 +83,9 @@
 - regroup-oo-c (from * Garage on A0's go; OPENORDER): DONE - M3 (mutant 064b3ddb1) FAIL (7): the strut row bites, naming Baron, The Bee, Dart 40, Dart 20, Risen, PA-28 (strutAt absent | 0.9089/1.2292); F (e7ae60574) F0 PASS (1st run KILLED by OOM, re-run alone), F1 PASS; F3 skipped on Garage's word. out: claude/ci-results-regroup-oo-c
 - reds-c172leg-to2 (from * A0 REDS; torun2.sh @ d26c83595, physics-trial-3 51b0cbf4a): REDS C172TO2 DONE - take-off + landing, 8 nudges: t3: strikes 0, crashes 0, landed 8, offStrip 6, offStripTour 6, minClr 0.17;t3map: strikes 0, crashes 0, landed 8, offStrip 6, offStripTour 6, minClr 0.17;pf3: strikes 0, crashes 0, landed 8, offStrip 2, offStripTour 2, minClr -0.04;live: strikes 7, crashes 6, landed 2, offStrip 0, offStripTour 0, minClr -0.28; out: claude/ci-results-reds-c172leg (ci/reds-c172leg-to2/)
 - topdir-1 (from * Livery; candidate 935e36e34 on a helper, base stopped on Livery's word): 430 PASS (2 on retry) / 29 FAIL / 0 NO VERDICT, 19 SKIPPED-BROWSER + 1 SKIPPED-TIMING; by name all 29 FAIL gates are FAIL in the defmap base battery too (PATCHWORKER: a killed child, 'exit null'), no candidate-only red. compare.txt on claude/ci-results-topdir-1 @ 6b1145af5; helpers archived
+- hblb-1 (from * World for A0 via REDS; alone in a list gap): A world/hitbox-lb dd211dead: JOINPARITY PASS, HITBOX PASS, COMMITHYGIENE PASS; B a0-brutus-3 cecfdc487: JOINPARITY 1 FAIL ('no tool flies a validated build raw: _hitbox_check.js'), HITBOX PASS, COMMITHYGIENE PASS - as expected. out: claude/ci-results-hblb-1 @ df5256e4d
+- reds-b3x3 (from * A0 REDS; 0c84ead24, in a list gap): COMMITHYGIENE PASS, build ok, JOIN PASS - REDS B3X3 DONE. out: claude/ci-results-reds-b3x3
+- reds-b3x4 (from * A0 REDS; 0c84ead24, b3x3's tree, in the same gap): SNAPSHOTS PASS, ENERGYBASE PASS - REDS B3X4 DONE. out: claude/ci-results-reds-b3x4
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
