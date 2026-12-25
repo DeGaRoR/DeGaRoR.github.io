@@ -144,6 +144,25 @@ function sizeSigV3(beams, spec, cat) {
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }
+// GEN_SIZE_V 5 (A0 25 Dec, DMGCERT / TOUR / STOL: one stamp for every way the same aeroplane is written down - the key
+// read on what the builder reads, 66_gen_cert genSizeCanon). No load moved again: each card's v4 stamp is proven on this
+// spec and frame with the v4 key as it shipped (62e82484c1, frozen here: certStrip of the spec as handed in, less sizing,
+// cooling, the top '_' keys and engines[].sound), and only then re-signed
+function sizeKeyV4(spec) {
+  const c = C.certStrip(spec);
+  delete c.sizing; delete c.cooling;
+  for (const k of Object.keys(c)) if (k.charAt(0) === '_') delete c[k];
+  if (Array.isArray(c.engines)) for (const e of c.engines) if (e && typeof e === 'object') delete e.sound;
+  return C.certCanon(c);
+}
+function sizeSigV4(beams, spec, cat) {
+  let h = 0x811c9dc5;
+  const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
+  mix('size4:' + beams.length + ':' + (cat || 'normal') + ':' + sizeKeyV4(spec));
+  mix(':cert' + C.GEN_CERT_V + JSON.stringify(C.GEN_CERT) + ':phys' + C.PHYSICS_V);
+  for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
+  return h.toString(16);
+}
 if (args.includes('--restamp')) {
   let bad = 0;
   const refuse = (f, why) => { bad++; console.log('REFUSED', base(f).padEnd(40), why); };
@@ -152,12 +171,13 @@ if (args.includes('--restamp')) {
       const txt = fs.readFileSync(path.join(ROOT, f), 'utf8'), j = JSON.parse(txt), Z = j.spec && j.spec.sizing;
       if (!Z || !Z.map) { refuse(f, 'no spec.sizing'); continue; }
       if (Z.v === C.GEN_SIZE_V) { console.log('already', base(f).padEnd(40), 'v' + Z.v + ' of ' + Z.of); continue; }
-      if (Z.v !== 3) { refuse(f, 'v' + Z.v + ': only a v3 stamp is re-signed'); continue; }
+      if (Z.v !== 3 && Z.v !== 4) { refuse(f, 'v' + Z.v + ': only a v3 or v4 stamp is re-signed'); continue; }
       const spec = gameSpec(f), d0 = build(spec, null), cat = d0.spec.category;
-      const v3 = sizeSigV3(d0.beams, spec, cat);
-      if (v3 !== Z.of) { refuse(f, 'the v3 stamp ' + Z.of + ' is not this design (v3 key ' + v3 + '): cut it again'); continue; }
+      const vOld = (Z.v === 3 ? sizeSigV3 : sizeSigV4)(d0.beams, spec, cat);
+      if (vOld !== Z.of) { refuse(f, 'the v' + Z.v + ' stamp ' + Z.of + ' is not this design (v' + Z.v + ' key ' + vOld + '): cut it again'); continue; }
       const Z4 = Object.assign({}, Z, { v: C.GEN_SIZE_V, of: C.genSizeSig(d0.beams, spec, cat) });
-      Z4.restamp = 'v3 ' + Z.of + ' proven on this design, re-signed v' + C.GEN_SIZE_V + ' (A0 25 Dec: the certificate\'s design key; no re-cut)';
+      Z4.restamp = 'v' + Z.v + ' ' + Z.of + ' proven on this design, re-signed v' + C.GEN_SIZE_V + ' (A0 25 Dec: ' +
+        (C.GEN_SIZE_V >= 5 ? 'the key read on what the builder reads' : 'the certificate\'s design key') + '; no re-cut)';
       const inline = JSON.stringify(Z);
       let out;
       if (txt.split(inline).length === 2) out = txt.replace(inline, () => JSON.stringify(Z4));   // (a hand-formatted card: the one key, in place)
@@ -168,10 +188,10 @@ if (args.includes('--restamp')) {
       const rest = o => { const c = JSON.parse(JSON.stringify(o)); delete c.spec.sizing; return JSON.stringify(c); };
       const same = k => JSON.stringify(B[k]) === JSON.stringify(Z[k]);
       if (rest(back) !== rest(j)) { refuse(f, 'the rest of the card moved'); continue; }
-      const moved = Object.keys(Z).filter(k => k !== 'v' && k !== 'of' && !same(k));
+      const moved = Object.keys(Z).filter(k => k !== 'v' && k !== 'of' && k !== 'restamp' && !same(k));   // (restamp: the note of the re-signing, rewritten)
       if (moved.length || B.v !== C.GEN_SIZE_V || B.of !== Z4.of) { refuse(f, 'did not read back (' + moved.join(',') + ')'); continue; }
       fs.writeFileSync(path.join(ROOT, f), out);
-      console.log('restamped', base(f).padEnd(40), 'v3 ' + Z.of + ' -> v' + C.GEN_SIZE_V + ' ' + Z4.of + ', ' + Object.keys(Z.map).length + ' members byte for byte');
+      console.log('restamped', base(f).padEnd(40), 'v' + Z.v + ' ' + Z.of + ' -> v' + C.GEN_SIZE_V + ' ' + Z4.of + ', ' + Object.keys(Z.map).length + ' members byte for byte');
     } catch (e) { refuse(f, 'ERR ' + e.message.slice(0, 160)); }
   }
   process.exit(bad ? 1 : 0);

@@ -9,6 +9,7 @@
 //    and the map is mirror-symmetric (a member and its mirror take the larger r: the two wings are built alike)
 // D  the bench worker's 'size' job and the page's roll-out hold are wired (source)
 // E  the stamp is the certificate's design: sound, cooling verdicts, livery, registration, wear keep the map; a spar drops it
+// F  one stamp on every path (GEN_SIZE_V 5): joined, def.spec, migrated, preStol, a JSON round trip - and strict (span, chord, strut, engine, material)
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -90,7 +91,7 @@ console.log('D. THE WIRING');
 console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
 { const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec;
   const d = C.buildGen(clone(card)), sig = s => C.genSizeSig(d.beams, s, d.spec.category), s0 = sig(card);
-  ok(C.GEN_SIZE_V === 4 && card.sizing && card.sizing.v === 4 && card.sizing.of === s0 && d.parts.sizing && d.parts.sizing.applied,
+  ok(C.GEN_SIZE_V === 5 && card.sizing && card.sizing.v === 5 && card.sizing.of === s0 && d.parts.sizing && d.parts.sizing.applied,
      'E the card\'s v' + (card.sizing && card.sizing.v) + ' map is this design\'s and applied (' + s0 + ')');
   const keep = (what, f) => { const s = clone(card); f(s); ok(sig(s) === s0 && C.buildGen(s).parts.sizing.applied, 'E ' + what + ': the map stays'); };
   keep('the engine\'s sound changed', s => { s.engines[0].sound = Object.assign({}, s.engines[0].sound, { voice: 'test-voice', gain: 0.5 }); });
@@ -110,6 +111,48 @@ console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
   const drop = (what, f) => { const s = clone(card); f(s); const b = C.buildGen(s); ok(sig(s) !== s0 && b.parts.sizing && b.parts.sizing.stale, 'E ' + what + ': the map goes (stale, the unsized build)'); };
   drop('a spar (the root spar cap x 1.5)', s => { s.wings[0].sparCap = 1.5; });
   drop('the rating (utility)', s => { s.cage = Object.assign({}, s.cage, { certCat: 4 }); });
+}
+
+// F  ONE STAMP ON EVERY PATH (GEN_SIZE_V 5, A0 25 Dec: DMGCERT's page bench thread, TOUR r5 and Planes' STOL proof flew
+//    the map STALE - the same aeroplane written down another way): every sized card, built from the joined spec (the
+//    game), from its own def.spec (the page's bench thread), migrated, with the tail's nulls taken off (STOL's preStol)
+//    and through a JSON round trip of def.spec (the Lab's save, a worker's copy): the same stamp, the map applied, the
+//    same node masses to the last digit; no stale map counted on the list planes. And strict the other way: on the Cub,
+//    one negative per family the builder reads (span, chord, strut, engine, material) moves the stamp and drops the map
+console.log('F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)');
+{ const src = fs.readFileSync(path.join(T, 'size_cards.js'), 'utf8'), blk = src.slice(src.indexOf('const CARDS = ['), src.indexOf('];', src.indexOf('const CARDS = [')));
+  const cards = (blk.match(/'builds\/[^']+\.json'/g) || []).map(s => s.slice(1, -1));
+  const stale0 = C.GEN_SIZE_STALE.n;
+  const nodeM = d => d.nodes.map(n => n.m).join(',');
+  const stamp = d => C.genSizeSig(d.beams, d.spec, d.spec.category);
+  let n = 0;
+  for (const f of cards) {
+    const J = LB.loadBuild(path.join(ROOT, f)).spec;
+    if (!J.sizing || !J.sizing.map) continue;
+    n++;
+    const dJ = C.buildGen(clone(J)), D = dJ.spec;
+    const P = clone(J); if (P.tail) for (const q of ['ctl', 'stabUp', 'stabDn']) if (P.tail[q] == null) delete P.tail[q];
+    const paths = { 'def.spec': clone(D), migrated: C.genMigrateSpec(clone(D)), preStol: P, 'JSON round trip': JSON.parse(JSON.stringify(D)) };
+    const bad0 = [];
+    if (!(dJ.parts.sizing && dJ.parts.sizing.applied)) bad0.push('joined: not applied');
+    for (const k in paths) {
+      const d = C.buildGen(paths[k]);
+      if (!(d.parts.sizing && d.parts.sizing.applied)) bad0.push(k + ': ' + (d.parts.sizing && d.parts.sizing.stale ? 'STALE' : 'none'));
+      else if (nodeM(d) !== nodeM(dJ)) bad0.push(k + ': node masses differ');
+      else if (stamp(d) !== stamp(dJ)) bad0.push(k + ': stamp differs');
+    }
+    ok(!bad0.length, 'F ' + path.basename(f, '.json') + ': the map applied, one stamp, the same masses on the joined spec, def.spec, migrated, preStol, a JSON round trip' + (bad0.length ? ' - ' + bad0.join('; ') : ''));
+  }
+  ok(n >= 19, 'F every sized card read (' + n + ')');
+  ok(C.GEN_SIZE_STALE.n === stale0, 'F no stale map on any list plane\'s path (' + (C.GEN_SIZE_STALE.n - stale0) + ' new)');
+  const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec, s0 = C.genSizeSpecKey(card);
+  const neg = (what, f) => { const s = clone(card); f(s); const b = C.buildGen(s); ok(C.genSizeSpecKey(s) !== s0 && b.parts.sizing && b.parts.sizing.stale, 'F (strict) ' + what + ': the stamp moves, the map goes'); };
+  neg('the span (x 1.05)', s => { s.wings[0].span = +(s.wings[0].span * 1.05).toFixed(3); });
+  neg('the chord (x 1.05)', s => { s.wings[0].chord = +(s.wings[0].chord * 1.05).toFixed(3); });
+  neg('the struts (2 -> 1)', s => { s.bracing = Object.assign({}, s.bracing, { struts: s.bracing && s.bracing.struts === 1 ? 2 : 1 }); });
+  // (the engine: 00_registry names - an unknown type resolves to the default, as the builder reads it)
+  neg('the engine (another type)', s => { s.engines[0].type = s.engines[0].type === 'o200_eprops' ? 'a65_sensenich74' : 'o200_eprops'; });
+  neg('the fuselage material', s => { s.fuselage = Object.assign({}, s.fuselage, { material: s.fuselage && s.fuselage.material === 'wood' ? 'aluminium' : 'wood' }); });
 }
 
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');
