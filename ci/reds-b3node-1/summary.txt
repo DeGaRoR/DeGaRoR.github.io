@@ -21,3 +21,4 @@ PILOTPAGE (PILOTPAGE.log):
    FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.3 s] *** Error: no page target |     at /workspace/wt-reds-b3node-1/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
 
 rows that ask for a browser/GPU (if any):
+   PILOTPAGE asks for a page: all 9 of its legs (4 FAIL, 5 INFO) end "no leg recorded ([ 24.x s] *** Error: no page target | at .../tools/tour_real.js:187:19 ...)", and cabin_expert "no report read (at .../tools/rollout_perf.js:418:19 ...)". tour_real.js drives a real browser page; this container has Chromium but no GPU. So PILOTPAGE's FAIL (4) here is a page that never came up, not a flight result. The 9 other gates ran in node.
