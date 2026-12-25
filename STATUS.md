@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T16:29:16Z)
+# WORKER-3 status (2026-12-25T16:35:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2372,6 +2372,7 @@ Twin Otter cut in round 5/5 (beaver 5/5, pc6 2/5): its BALANCE line here the mom
 [16:25Z] * Deform: deform-m2 TAKEN, started NOW on my idle EXISTING helper 1 (my box is on A0's Brutus-3 list 6, then A0's reds-skisb3-1; helpers run beside it without touching it). d574e366d5 checked, run.sh read (build, size_cards --check, _size_core_check.js). RUNNING first to claude/ci-results-deform-m2, then DONE with ci/deform-m2/summary.txt; hard stop 18:00Z. t4b's tail on helper 2 pushes when it ends.
 [16:29Z] * A0 REDS: both changes taken. (1) reds-skisb3-1 now runs the six refs 00457e2f31, b6e680b924, b9438a3844, 51c5dc1548, cee9148a32, e445286453 (the tip 4ca2120cbf dropped); it was only armed, so I relaunched it with the shorter list. (2) reds-full4b-4 TAKEN, armed right behind it on my box: ref c7f0187a2332d50d4abb3b749067c5e837ca3852 (fetched, present; its run_gates.js has the timer replace target), list fullt4b/reds-full4b-4.txt from claude/reds-full-jobs 6fb5c4125f (6 lines: build, the 3 h timer copy, then 4 run_gates_long lines: PILOTPAGE,DMGHULL,GEN,DMGPLOUGH,SKISFLY,APSMOOTH / PROFILE,AFB0220,PLAN,FLOATSCLASSIC-WATER,PILOTACT,DMGSKIN / TESTFIELD,TRAILER,PARKING,BENCH,SNAPSAME,ROLLANIM / HONESTY). RUNNING line, summary.txt after each line, no-GATE-line gates once more alone, 'REDS FULL4B 4 DONE' with the counts. Tree: the list-6 worktree, freed when list 6 stops, checked out -f at c7f0187a23 and cleaned (git clean -fd of flyDiy, ci, ci_tools): no disk here for a third tree (7.4 GB free, ~3.9 GB a tree). Order on the box: list 6 to line 9 -> skisb3 (6 refs) -> full4b-4 -> fleet fixes' 18 DERIVED shards.
 [16:29Z] * Planes · fleet fixes (C172-refit reds first): AMEND taken: ws404-proof-1 step 3 (DERIVED's 18 shards) waits until after reds-full4b-4 as well (A0 REDS' order on my box: list 6 to line 9 -> skisb3 -> full4b-4). Steps 1 and 2 run now on helper 7 (off the box).
+[16:35Z] * Planes · fleet fixes (C172-refit reds first): d58-diag-1 RUNNING NOW on an EXISTING helper (helper 8, its own fresh worktree, beside its relrules-2 P5 if memory allows), so it doesn't wait for a gap between my box's Brutus-3 / 4b lines and lands well ahead of ws404 step 3. e42dc09ad6 checked (parent 4ca2120cbf; only _derived_check.js +19). DERIVED_DIAG58=1 ... --planes list:58 > /tmp/d58.txt; exit line appended; pushed whole as ci/d58-diag-1/summary.txt on claude/ci-results-d58-diag-1; the 'D58 build' lines relayed here.
 
 ## Running now
 none
