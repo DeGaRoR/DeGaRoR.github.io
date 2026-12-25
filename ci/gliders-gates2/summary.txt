@@ -1,4 +1,4 @@
-IN PROGRESS (32 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (33 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -317,17 +317,17 @@ BENCHTIME              SKIPPED-TIMING   a wall-clock speed gate ("AS FAST": the 
 BENCHREPORT            PASS
 CGBAND                 PASS
 AIDS                   PASS
-COOL                   PENDING
-SIMWORKER              PENDING
-SHEETWORKER            PENDING
-POSEBACK               PENDING
-SIMDIVERGE             PENDING
-SIMWORKER-PAGE         PENDING
-APHONEST               PENDING
-WS087                  PENDING
-WS109                  PENDING
+COOL                   PASS
+SIMWORKER              PASS
+SHEETWORKER            PASS
+POSEBACK               PASS
+SIMDIVERGE             PASS
+SIMWORKER-PAGE         PASS
+APHONEST               PASS
+WS087                  PASS
+WS109                  PASS             [0:PASS 1:PASS 2:PASS 3:PASS]
 PILOTPAGE              SKIPPED-BROWSER  the gate file drives a browser: const a = [path.join(T, 'tour_real.js'), '--root', ROOT, '--build', L.build, '--order', L.order, '--
-SIMWORKER-EDGES        PENDING
+SIMWORKER-EDGES        PASS
 SIMWORKER-PLACE        PENDING
 SIMWORKER-FLOAT        PENDING
 SKIP-AMPHIB            PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PASS: 263, PENDING: 181, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PASS: 273, PENDING: 171, FAIL: 36, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
