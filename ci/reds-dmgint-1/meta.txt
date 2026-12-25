@@ -1,5 +1,5 @@
 JOB reds-dmgint-1; refs 51b0cbf4a9574768a69fbe7121626a27aa786ef8 2da4199fd9c1b2d0ed7ff8e19609f84f60ec9ab2 62f3d143a52b2a117ef73012fef209ad8addbca8
-start 2026-12-25T16:14:25Z; RUNNING
+start 2026-12-25T16:14:25Z; end 2026-12-25T16:24:47Z
 per ref: git checkout -f <ref> (own worktree /tmp/claude-0/s/667929134728/scratchpad/dmgw); cd flyDiy; node tools/build.js; node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (reds-fullt4-5 paused between two lines)
 OOM kills since start: none
