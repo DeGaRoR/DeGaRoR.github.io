@@ -2,3 +2,4 @@
 out: claude/ci-results-reds-towz-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 17:23:11 WORKER-3: the 19cd3d754e leg STOPPED unfinished (A0 REDS: World's ref moved to 3688644b08; no GATE line yet); legs now 3688644b084513c3ddfe6fc1fedff62f36f48a3c then 4ca2120cbf (base)
 17:23:11 start; refs resolved after a fetch of world/trailer-zones + claude/a0-brutus-3; tree /workspace/wt-planes-ws332-r1-b3
+17:36:51 ref 1 3688644b084513c3ddfe6fc1fedff62f36f48a3c HEAD ok build 0 run_gates exit 1 813 s
