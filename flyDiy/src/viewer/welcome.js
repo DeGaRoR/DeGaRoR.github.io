@@ -586,6 +586,8 @@
     if (force('welcome', q) || force('devgate', q)) return { mode: null, why: 'forced (?welcome=1 / ?devgate=1)', asked };
     if (isRig(nav)) return { mode: 'sandbox', why: 'a rig (implicitly the sandbox)', asked };
     if (isLocal(host)) return { mode: 'sandbox', why: 'localhost (a rig or a dev server; implicitly the sandbox)', asked };
+    // LAB-TRIP (the user 25 Dec): the Lab's test flight, out and back, is one visit - its page loads show no menu (profile.js inTrip)
+    if (W.PROFILE && W.PROFILE.inTrip) return { mode: 'garage', why: 'the Lab\'s test flight, there and back', asked };
     return { mode: null, why: 'the menu, at every load', asked };
   };
   // the preset the page will load on, for the Settings row: the link's ?gfx=, the pick made on this screen, the saved one
