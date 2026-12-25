@@ -6,10 +6,11 @@ CHUNK 3/8 build_v10_engcfg_four_2026-10-22 done (12:33Z)
 CHUNK 4/8 build_v10_engcfg_trimotor_2026-10-22 done (12:33Z)
 CHUNK 5/8 dc3_2026-10 done (12:34Z)
 CHUNK 6/8 build_v7_twin_2026-09-04 done (12:35Z)
+CHUNK 7/8 lazair_2026-12-04 done (12:35Z)
 ws631-g1: tree bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb (claude/ci-input-ws631-g1); HEAD checked at the resume and at each chunk (steps.log); build exit 0 (uncommitted)
 files: census_base.log = the base run of 09:45 (killed at 09:56 by the HOLD; 7 JSON lines, be103 missing); chunk_base_be103.log = be103's base re-run; census_rule.log = the rule chunks concatenated in order (one VARIANT line per chunk process); chunk_rule_<card>.log = each rule chunk whole
 VARIANT lines: base: VARIANT base mountHeavyKg 500 mountRefKg 59   rule: VARIANT rule mountHeavyKg 59 mountRefKg 59
-JSON lines: base 7 of 8, rule 6 of 8
+JSON lines: base 7 of 8, rule 7 of 8
 err / ERR (word for word): none
 
 == per card, base vs rule (from the JSON lines; '<> DIFFERS' marks a field that moved)
@@ -254,43 +255,44 @@ err / ERR (word for word): none
   bench.firstYield           WF-WF                              WF-WF                             
   bench.firstBreak           WF-WF how kink                     WF-WF how kink                    
 
-== lazair_2026-12-04.json   base: JSON ok   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
+== lazair_2026-12-04.json   base: JSON ok   rule: JSON ok
   field                      base                               rule                              
-  mass                       275.8349                           -                                 
-  cgX                        0.8198                             -                                 
-  Vs                         15.3919                            -                                 
-  engLayout                  pair                               -                                 
-  engMounts                  wing,wing                          -                                 
-  certKey                    cfe1d1f2                           -                                 
-  cert.v                     7                                  -                                 
+  mass                       275.8349                           275.8349                          
+  cgX                        0.8198                             0.8198                            
+  Vs                         15.3919                            15.3919                           
+  engLayout                  pair                               pair                              
+  engMounts                  wing,wing                          wing,wing                         
+  certKey                    cfe1d1f2                           cfe1d1f2                          
+  cert.v                     7                                  7                                 
   cert.key                   cfe1d1f2                           -                                 
-  cert.nb                    456                                -                                 
+  cert.nb                    456                                456                               
   cert.nN                    97                                 -                                 
-  cert.limit                 3                                  -                                 
-  cert.ult                   4.5                                -                                 
-  cert.neg                   -1.2                               -                                 
-  cert.m                     1.05                               -                                 
-  cert.sink                  3.048                              -                                 
+  cert.limit                 3                                  3                                 
+  cert.ult                   4.5                                4.5                               
+  cert.neg                   -1.2                               -1.2                              
+  cert.m                     1.05                               1.05                              
+  cert.sink                  3.048                              3.048                             
   cert.dropNz                1.9854                             -                                 
   cert.flownNz               3.1896                             -                                 
   cert.flownReached          True                               -                                 
-  engNodes                   [{"tag": "ENGL", "m": 4.7946}, {"tag": "ENGR", "m": 4.7946}] -                                 
-  posts: base 2, rule 0
-  post 1                     ENGL-MNTL L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 -                                 
-  post 2                     ENGR-MNTR L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 -                                 
+  cert.how                   -                                  disk                              
+  engNodes                   [{"tag": "ENGL", "m": 4.7946}, {"tag": "ENGR", "m": 4.7946}] [{"tag": "ENGL", "m": 4.7946}, {"tag": "ENGR", "m": 4.7946}]
+  posts: base 2, rule 2
+  post 1                     ENGL-MNTL L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 ENGL-MNTL L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306
+  post 2                     ENGR-MNTR L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306 ENGR-MNTR L 0.4274 A 0.0001 fc 26526.7594 fy 16993.6306
   park.firstYield            -                                  -                                 
-  park.yields                0                                  -                                 
-  park.members               0                                  -                                 
-  park.setMax                0                                  -                                 
-  park.breaks                0                                  -                                 
-  park.yielded               (none)                             -                                 
-  bench.verdict              BROKE AT 9.73 g                    -                                 
-  bench.yieldAt              4.2987                             -                                 
-  bench.breakAt              5.1537                             -                                 
-  bench.brokeAt              9.7296                             -                                 
-  bench.brokeKey             wing0R:strut                       -                                 
-  bench.firstYield           WB-WB                              -                                 
-  bench.firstBreak           S1BR-WB how tension                -                                 
+  park.yields                0                                  0                                 
+  park.members               0                                  0                                 
+  park.setMax                0                                  0                                 
+  park.breaks                0                                  0                                 
+  park.yielded               (none)                             (none)                            
+  bench.verdict              BROKE AT 9.73 g                    BROKE AT 9.73 g                   
+  bench.yieldAt              4.2987                             4.2987                            
+  bench.breakAt              5.1537                             5.1537                            
+  bench.brokeAt              9.7296                             9.7296                            
+  bench.brokeKey             wing0R:strut                       wing0R:strut                      
+  bench.firstYield           WB-WB                              WB-WB                             
+  bench.firstBreak           S1BR-WB how tension                S1BR-WB how tension               
 
 == be103.json   base: NO JSON LINE -> NO VERDICT (not run / incomplete)   rule: NO JSON LINE -> NO VERDICT (not run / incomplete)
   field                      base                               rule                              
@@ -339,3 +341,6 @@ chunk 5 dc3_2026-10 rule exit 0 wall 47 s end 12:34:30
 chunk 6 build_v7_twin_2026-09-04 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
 chunk 6 build_v7_twin_2026-09-04 rule start 12:34:43
 chunk 6 build_v7_twin_2026-09-04 rule exit 0 wall 19 s end 12:35:02
+chunk 7 lazair_2026-12-04 HEAD bb26ba0210a9bc6d3f4936b539b5549efa1d9ddb
+chunk 7 lazair_2026-12-04 rule start 12:35:12
+chunk 7 lazair_2026-12-04 rule exit 0 wall 25 s end 12:35:37
