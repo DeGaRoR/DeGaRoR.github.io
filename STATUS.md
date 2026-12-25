@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T01:10:50Z (UTC)
+- updated: 2026-12-25T01:13:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-fulltip-2 (from * A0 REDS; ref 88761dc5a, 19 lines one at a time, one lane, push after every line)
-- last progress: 01:10Z livery-defmap-gates FINISHED; reds-fulltip-2 line 14/19
-- queue: 1. topdir-1 (from * Livery; not a ready candidate, so FIFO after reds-fulltip-2, which came first; the sender asked 'after cubflash-2 and skinflip-1'): core node battery on claude/topdir-wip 935e36e34 + base 88761dc5a (no full battery of 88761dc5a held here: reds-fulltip-2 runs only a fifth of it, so the base is run too), build each, --jobs=2, browser/timing rows SKIPPED.
+- last progress: 01:13Z topdir-1 started on two helpers; reds-fulltip-2 line 14/19
+- queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. skinflip-2 (from * Livery, REPLACES skinflip-1; not called a ready candidate, and the sender orders it after topdir-1): core node battery on claude/skinflip-wip dc7a75ff0 (the flip ON by default) + base a3afe4d99 (skinsurf-1), build each, --jobs=2, browser/timing rows SKIPPED.
 3. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
