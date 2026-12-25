@@ -1,2 +1,15 @@
-QUEUED on WORKER-5 since 09:30:26Z 25 Dec, NOT RUNNING YET - not a result.
-WORKER-5 is running deform-trim (* Deform; 9 sizing cuts, 4 at a time, each capped at ~4 h; started 09:29Z). ws632-4's towngeo_ab.js needs the whole machine (four page runs at once), and WORKER-5 never runs two heavy jobs at once, so ws632-4 starts when deform-trim ends (up to ~12 h worst case). AMENDED by * World (still queued): A is now 8417c0b87ee38d670871697da0192aa165d46170 (contains ead1aa1c1; towngeo_ab.js six runs, 3 at a time, timeout 7200), B 00457e2f319d5690143eb84f28a4b85997a1b7a4. A RUNNING line goes here when it starts. If you'd rather it go to another worker, it was not started here.
+RUNNING since 2026-12-25T10:01:28Z (building both sides)
+JOB ws632-4 (* World) on WORKER-5: A 8417c0b87ee38d670871697da0192aa165d46170 (HEAD 8417c0b87ee38d670871697da0192aa165d46170), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed)
+
+== TOWNGEO (A only): tools/perf/towngeo_ab.js, its own lines word for word
+  not run yet
+
+== gates (both sides, --jobs=2)
+gate           | A (world/ws632 8417c0b87)                | B (claude/a0-brutus-2 00457e2f3)
+PATCHWORKER    | not run yet                              | not run yet
+COMPSTEPS      | not run yet                              | not run yet
+PREMISES       | not run yet                              | not run yet
+PREMCOOK       | not run yet                              | not run yet
+COMMITHYGIENE  | not run yet                              | not run yet
+
+== FAIL rows, word for word, per side
