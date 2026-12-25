@@ -1,13 +1,2 @@
-DONE deform-comp
-origin/master HEAD 00457e2f31
-build rc 0
-probe rc 1 21:10:01
-7b8044a5ba HEAD 7b8044a5ba
-build rc 0
-probe rc 1 21:10:04
-086182c8ef2bba8d0c7cee327dc1366e32c47c6b HEAD 086182c8ef
-build rc 0
-probe rc 1 21:10:07
-== probe_086182c8ef2bba.txt
-== probe_7b8044a5ba.txt
-== probe_origin_master.txt
+RUNNING since 2026-12-25T21:19:25Z - RESTART on c21e6d448e (claude/scratch-deform-comp-3, A0 REDS's last ref swap; HEAD checked) at [CLOUD] WORKER-9, own container, no helper. No master guard (live pinned by SHA).
+The first try, on 701d611c57 at 21:09:5xZ, had the PROBE_ROOT bug (probe rc 1 in 3 s on every tree); its files are under attempt1_701d611/. -2 (806b1d647d) was never run.
