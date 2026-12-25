@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T12:56:27Z
+2026-12-25T12:57:17Z
 RUNNING: deform-dmgm (Deform) since 12:56Z
-QUEUE PLACES: 1 WORKER-4: ws629-1 RUNNING since 10:34Z (* World, own container: the patch cook + proof) / 2 WORKER-4 then: deform-dmgm (* Deform, A0: a538d3b76b, run.sh = build + DMGMEMBERS; chained after ws629-1, ahead of undo26-1) / 3 WORKER-4 then: undo26-1 (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9; chained after deform-dmgm) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: deform-dmgm RUNNING since 12:56Z (* Deform, A0: a538d3b76b, run.sh = build + DMGMEMBERS) / 2 WORKER-4 then: undo26-1 (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9; chained after deform-dmgm) / 3 WORKER-4 then: ws629-1 proof retry (* World, A0 default 3: uncapped to 10800 s, cooked files copied in; chained after undo26-1) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 04:43Z cldskip-1 received (* World airfields, A0 batch 2): queued on helper 26 after its RWYTREES rerun (WORKER-4 holds REDS, helpers 9/19/20 busy)
 - t2-joint-2 branch RWYTREES rerun DONE (helper 26, 0c5534951, checked): 187143573 alone --jobs=1 uncapped, unsharded: GATE RWYTREES: PASS, 3409 s (beyond the 1800 s cap: the cause of the shard timeout); helper 26 now on cldskip-1
 - cldskip-1 CLAIMED by helper 26 (82e79b1e6, checked)
 - cldskip-1 PARTIAL (helper 26): both probes crashed 'Chrome never opened its debugging port' (root, no --no-sandbox); told to rerun with the same --no-sandbox wrapper WORKER-4 uses (/usr/bin/google-chrome), both tries kept
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 11:04Z helper 26 on hold (its permission check blocks resuming on another session's word after my interrupt); ws635-air-3 back on WORKER-4 after regroup-oo-a
 - 11:52Z CANCELLED before start: regroup-oo-a (Garage/A0: moved to WORKER-8; CANCELLED line pushed); ws635-air-3 and hideck-1 (World airfields/A0: moved as ws635-air-3b/hideck-1b; nothing pushed)
 - 12:40Z deform-keydiff CANCELLED before start (Deform: superseded by deform-v6 on W2); deform-dmgm moved next, ahead of undo26-1
+- ws629-1 DONE (WORKER-4, World): cook exit 0, 789 cells/789 files (4120037 B) committed; proof NO VERDICT (timeout 5400; A: TypeError PR.record is not a function; B cut); one uncapped retry queued after undo26-1
