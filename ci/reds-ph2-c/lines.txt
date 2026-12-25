@@ -6,3 +6,5 @@ LINE 3/12 start 08:43:05: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 3 exit 0 | memory kills 0 | GATE lines: 1
 LINE 4/12 start 09:11:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
 LINE 4 exit 1 | memory kills 0 | GATE lines: 1
+LINE 5/12 start 09:23:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+LINE 5 exit 0 | memory kills 0 | GATE lines: 1
