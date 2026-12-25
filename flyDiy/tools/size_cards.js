@@ -37,15 +37,19 @@ const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
 const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const CUT = 'W10 deform-table 23 Dec (b94549179b): tol 1.02, 5 rounds, cap 8';
-// the sized cards (the validated set, the LS4 and the Camel, the 11 player builds; the PC-6 held out, see UNSIZED)
+// the sized cards (the validated set, the LS4 and the Camel, the player builds; the PC-6 held out, see UNSIZED). BRUTUS-3's
+// list (the user's own choice, 25 Dec) archived the touring prototype and made the 4 Dec Beaver F-PGAR and the Pipistrel
+// test copies (tools/fixtures/test_copies/, not pickable: out of the cut and the index); it brought the Twin Otter v2, the
+// Beaver C-IYUK and the race Jojo, cut here by the final recipe (--trim=4, A0 25 Dec)
 const CARDS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-20_corrected.json', 'builds/cessna172r_2026-11-08.json',
   'builds/candidates/dc3_2026-10.json', 'builds/candidates/stearman_2026-10.json',
   'builds/candidates/tigermoth_2026-10.json', 'builds/archaeopteryx_2026-11-10.json',
-  'builds/player/beaver_2026-12-04.json', 'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
-  'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
-  'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json', 'builds/player/pipistrel_starter_2026-12-04.json',
+  'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
+  'builds/player/christen_eagle_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
+  'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json',
   'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json',
-  'builds/candidates/camel_2026-10.json'];   // (the Camel back 25 Dec, its OWN commit: the TRIMMED map, --trim=4, A0's yes)
+  'builds/candidates/camel_2026-10.json',
+  'builds/player/twin_otter_v2_2026-12-24.json', 'builds/player/beaver_c-iyuk_2026-12-10.json', 'builds/player/race_jojo_2026-12-24.json'];   // (the Camel back 25 Dec, its OWN commit: the TRIMMED map, --trim=4, A0's yes)
 const UNSIZED = {
   // (the Camel was held out and came back the same day with the TRIMMED map, 25 Dec: deform-trim +0.12 kg, short 0, every
   //  case held; the recipe on its card, GATE SIZING re-cuts it within 1 kg)
