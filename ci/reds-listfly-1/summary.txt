@@ -1,4 +1,5 @@
 REDS LISTFLY DONE (2026-12-25T19:55:54Z, WORKER-6; script exit 0)
+NOTE (WORKER-6): on live 00457e2f3 the Beaver did not fly: builds/player/beaver_c-iyuk_2026-12-10.json is not in that tree, and pilot_trace.js printed {"error":"ENOENT: no such file or directory, open 'builds/player/beaver_c-iyuk_2026-12-10.json'"} (rc 1). So the live side has the Archaeopteryx only; 4ca2120cb has both: both completed, 0 go-arounds.
 
 == summary_listfly.txt, whole:
 == 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
