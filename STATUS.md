@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-25 01:50Z
+# WORKER-2 status, 2026-12-25 02:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **gliders-sz1**, started 01:25Z: PARTIAL gliders-sz1: 2 probes to go; job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders); git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318; start: 2026-12-25T01:25:16Z; build exit 0 (4 s); 01_scan_archae: 9 s, EXIT 0; 02_scan_ls4: 12 s, EXIT 0; 03_archae_cart
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1069,6 +1068,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:26 gliders-tab2 STOPPED here (bo1gpj5c4, at * Game's word: the job was already DONE at 00:09 on claude/ci-results-gliders-tab2 from another worker, so mine only repeated it). My mistake: my RUNNING push e68b237f1 had replaced that branch's ci/gliders-tab2/ (table.md, scans, logs) - put back byte for byte by a new commit on top, 711041e37 (tree = 4e949455d's, no force-push). My stopped run's worktrees under /workspace/tab2_out removed. gliders-sz1 STARTED 01:26 (A0's PHYSICS blocker)
 - 01:26 guard added to my push scripts: a results branch whose summary already says DONE, written by another session, is never overwritten (the push is refused and said so)
 - 01:50 check: gliders-sz1 PARTIAL (2cf40160c): both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 4 Archaeopteryx probes done, 0 breaks / 0 yields / no crash in each: cartow and winch land at Jolene AFB 02/20 (glider-divert, stopped on xw_rough 17.3 m off the centre line), self lands on the Glider Field w23 (0.1 m across), self HOME at Jolene AFB 13/31. LS4 winch running, then LS4 cartow. No OOM kill
+- 02:07 DONE gliders-sz1 (aa92119b2), 41 min: both scans 'sizing applied' (Archaeopteryx +3.43 kg, LS4 +6.87 kg), no STALE; 6 probes, 0 breaks / 0 yields / no crash in any; LS4 winch and cartow land ON the Glider Field w23 (0.2 / 0.1 m across, gPeak 1.9, sink 0.41 / 0.38); Archaeopteryx self lands on w23, cartow and winch divert to Jolene AFB 02/20 (stopped on xw_rough), self HOME lands at Jolene 13/31. Box idle till ~05:00, then labw-gates-6's branch side
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1077,6 +1077,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| gliders-sz1 | 02:07 | end | DONE gliders-sz1: 2 fleet_scans, 6 probes; no STALE; both scans say "sizing applied"; job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders); git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318; start: 2026-12-25T01:25:16Z; build exit 0 (4 s); 01_scan_archae: 9 s, EXIT 0; 02_scan_ls4: 12 s, EXIT 0; 03_archae_cartow: 598 s, EXIT 0; 04_archae_winch: 410 s, EXIT 0; 05_archae_self: 243 s, EXIT 0; 06_archae_self_HOME: 198 s, EXIT 0; 07_ls4_winch: 491 s, EXIT 0; 08_ls4_cartow: 524 s, EXIT 0; end: 2026-12-25T02:07:03Z |
 | reds-fullb2-5b | 00:48 | end | REDS FULL B2 5b DONE: 41 PASS / 5 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below); DERIVED (4 of 46 aeroplanes, a process each): 3 PASS / 1 FAIL / 0 NO VERDICT (FAIL list:58 PC-6 on Wiplines; PASS list:54, list:23, list:105); so far: 41 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -; job: reds-fullb2-5b (* A0 REDS, A0's go); ref: 3d854a84c27e3d19210c3d96f2d6763cb9284177 (claude/a0-brutus-2, sources only: line 1 builds, never committed) in /workspace/wt; git rev-parse HEAD: 3d854a84c27e3d19210c3d96f2d6763cb9284177; list: fullb2/reds- |
 | labw-gates-1/BR-line2 | 22:31 | end |  |
 | labw-gates-1/BR-line | 20:59 | stopped |  |
