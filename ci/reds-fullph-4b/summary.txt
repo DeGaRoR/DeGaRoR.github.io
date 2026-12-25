@@ -1,4 +1,4 @@
-RUNNING REDS FULL PH 4b (so far: PASS 43 / FAIL 6 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS FULL PH 4b (so far: PASS 44 / FAIL 9 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-fullph-4b (A0 REDS, the physics-trial full count, list 4b): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs 28680d132 fullph/reds-fullph-4b.txt (rules: fullb2/README.txt), every line from flyDiy/ in order, one lane, nothing beside it; git rev-parse HEAD = f1b796d932502ced5fb1470778828672a2f813b5 (also in meta.txt); a push after every line; OOM or no verdict: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 03:25:25: node tools/build.js
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -22,6 +22,8 @@ LINE 10/14 start 05:19:34: for n in 53 22 104 126; do echo '## DERIVED list:$n';
 LINE 10 exit 0 | memory kills 0 | GATE lines: 4
 LINE 11/14 start 05:46:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,HBPHONE,TREEWALK
 LINE 11 exit 0 | memory kills 0 | GATE lines: 4
+LINE 12/14 start 05:55:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+LINE 12 exit 1 | memory kills 0 | GATE lines: 7
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   GROUNDLIB        PASS
@@ -280,10 +282,32 @@ LINE 11 exit 0 | memory kills 0 | GATE lines: 4
       FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
   HBPHONE          PASS
   TREEWALK         PASS
-  STOL             NOT RUN YET
-  DMGDRIVE         NOT RUN YET
-  DMGGEAR          NOT RUN YET
-  TAXICLEAR        NOT RUN YET
+  STOL             FAIL   GATE: FAIL
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, skymaster fly
+      FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, T
+      FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.7
+      FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78
+      FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, sky
+  DMGDRIVE         PASS
+  DMGGEAR          FAIL   GATE: FAIL
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.74 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.75 (tail VF-S4TL, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.67 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.26 m/s (the gear's own limit case): the airframe 0.84 (VF-S4TL), the gear 0.73 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.2 km/h, 4.12 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group wing1L:root (WF-WB, tension); then wing0R:root, tw:gear, wing1R:root, wing0L:root, fin:attach, gearL:gear, gearR:gear, stab:attach, wing1R:strut, wing1L:strut, wing1R:interplane, wing
+  TAXICLEAR        FAIL   GATE: FAIL (9) + FAIL (1) + FAIL (1) + PASS
+      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+      FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+      FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
   DMGDETERMINISM   NOT RUN YET
   DERIVED list:53  PASS (exit 0)
   DERIVED list:22  PASS (exit 0)
