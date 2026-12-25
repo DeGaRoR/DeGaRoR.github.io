@@ -121,35 +121,43 @@ if (has('takeoff')) {
   }
 }
 if (has('w5')) {
-  // THE FLOWN CASE (A0 25 Dec): w5, a landing long that rolls past the end over the phantom pool (4.9 m deep 14 m past one end on the build read).
-  // The metal C172 (the tour's) on the centreline 25 m short of that end, idle, pushed along at a speed that carries it 30 m past the end (8, 11, 14,
-  // 17 m/s tried in turn), stepped at 1/60 s until 30 m past the end, stopped, or 30 s. Wet = a node under the water the SOLVER reads
-  // (waterHLive where the world has it, else waterH - the base tree's); the old tree should be wet, the new one dry.
+  // THE FLOWN CASE (A0 25 Dec): w5 (the Cannery Runway, 310 x 17 m). The phantom pool on the build read lies BESIDE the runway (its lake box's corner,
+  // z <= -2836, cuts the strip's south side): 7.9 m deep 17 m off the edge, and past the east end only 54 m and more off the extended centreline. So:
+  //   OVERRUN   the straight case asked for - the metal C172 25 m short of each end, idle, pushed so it rolls 30 m past the end (8 .. 17 m/s in turn)
+  //   EXCURSION a wheel off the south edge - from the centreline 60 m short of the pool's station, 25 deg off the runway toward it, until 15 m past it
+  // stepped at 1/60 s. Wet = a node under the water the SOLVER reads (waterHLive where the world has it, else waterH - the base tree's)
   const a = W.aerodromes.find(q => q.id === 'w5'), F = TR.stripFrame(a), L = (a.len || 600) / 2;
+  const at = (s, cc) => [a.x + F.ux * s - F.uz * cc, a.z + F.uz * s + F.ux * cc];
   let best = null;
-  for (let s = -L - 60; s <= L + 60; s += 2) for (let cc = -20; cc <= 20; cc += 2) { if (Math.abs(s) < L) continue;
-    const x = a.x + F.ux * s - F.uz * cc, z = a.z + F.uz * s + F.ux * cc, t = W.terrainH(x, z), b = W.waterH(x, z);
+  for (let s = -L - 60; s <= L + 60; s += 2) for (let cc = -60; cc <= 60; cc += 2) { const [x, z] = at(s, cc), t = W.terrainH(x, z), b = W.waterH(x, z);
     if (b > t + 0.3 && lakeField(x, z) < -30 && (!best || b - t > best.d)) best = { s, c: cc, x, z, d: b - t, lvl: b }; }
-  console.log('W5 the phantom pool on the build read past an end: ' + (best ? JSON.stringify({ s: best.s, c: best.c, depth: +best.d.toFixed(2), level: +best.lvl.toFixed(2), pastEnd: Math.abs(best.s) - L }) : 'none'));
-  if (best) {
-    const sg = Math.sign(best.s), PT = require(path.join(T, 'pilot_trace.js')), def = TR.defOf(C, PT, TR.BUILDS.c172.key);
-    const wl = W.waterHLive || W.waterH, hdg = sg > 0 ? a.hdg : a.hdg + Math.PI;
-    for (const v0 of [8, 11, 14, 17]) {
-      const sim = C.makeSim(def, W); sim.reset(0);
-      const s0 = sg * (L - 25), x0 = a.x + F.ux * s0, z0 = a.z + F.uz * s0;
-      C.placeAtLineup(sim, a, { hdg, x: x0, z: z0 }, W, def.refs);
-      for (let i = 0; i < 60; i++) sim.step(1 / 60);
-      const ux = Math.cos(hdg), uz = Math.sin(hdg); for (let i = 0; i < sim.n; i++) { sim.v[i * 3] += ux * v0; sim.v[i * 3 + 2] += uz * v0; }
-      let wet = null, maxIn = 0, t = 0, past = -1e9, stop = false; const p = sim.p, r = sim.r;
-      for (; t < 30; t += 1 / 60) { sim.step(1 / 60);
-        for (let i = 0; i < sim.n; i++) { const x = p[i * 3], z = p[i * 3 + 2], w = wl(x, z), g = W.terrainH(x, z); if (!(w > g)) continue; const imm = w - (p[i * 3 + 1] - (r[i] || 0));
-          if (imm > 0) { if (imm > maxIn) maxIn = imm; if (!wet) wet = { t: +t.toFixed(2), node: i, pastEnd: +(sg * F.s(x, z) - L).toFixed(1), depth: +(w - g).toFixed(2) }; } }
-        const cg = sim.cgPos(); past = sg * F.s(cg[0], cg[2]) - L; const sp = Math.hypot(sim.v[0], sim.v[2]);
-        if (past >= 30) break; if (t > 2 && sp < 0.3) { stop = true; break; } }
-      const cg = sim.cgPos(), gH = W.terrainH(cg[0], cg[2]);
-      console.log(`W5 roll v0 ${v0} m/s: ${past >= 30 ? 'reached 30 m past the end' : stop ? 'stopped ' + past.toFixed(1) + ' m past the end' : 'timed out at ' + past.toFixed(1) + ' m'} in ${t.toFixed(1)} s; ${wet ? 'WET at ' + JSON.stringify(wet) + ', deepest immersion ' + maxIn.toFixed(2) + ' m' : 'DRY (no node under the water the solver reads)'}; CG ${(cg[1] - gH).toFixed(2)} m over the ground, hydro ${!!sim.hydro}`);
-      if (past >= 14 || wet) break;
-    }
+  console.log('W5 the deepest phantom water within 60 m of the strip (build read): ' + (best ? JSON.stringify({ s: best.s, c: best.c, x: best.x, z: best.z, depth: +best.d.toFixed(2), level: +best.lvl.toFixed(2) }) : 'none'));
+  const PT = require(path.join(T, 'pilot_trace.js')), def = TR.defOf(C, PT, TR.BUILDS.c172.key), wl = W.waterHLive || W.waterH;
+  const roll = (tag, s0, c0, hdg, v0, doneAt) => {
+    const sim = C.makeSim(def, W); sim.reset(0); const [x0, z0] = at(s0, c0);
+    C.placeAtLineup(sim, a, { hdg, x: x0, z: z0 }, W, def.refs);
+    for (let i = 0; i < 60; i++) sim.step(1 / 60);
+    const ux = Math.cos(hdg), uz = Math.sin(hdg); for (let i = 0; i < sim.n; i++) { sim.v[i * 3] += ux * v0; sim.v[i * 3 + 2] += uz * v0; }
+    let wet = null, maxIn = 0, t = 0, end = '', cg = null; const p = sim.p, r = sim.r;
+    for (; t < 30; t += 1 / 60) { sim.step(1 / 60);
+      for (let i = 0; i < sim.n; i++) { const x = p[i * 3], z = p[i * 3 + 2], w = wl(x, z), g = W.terrainH(x, z); if (!(w > g)) continue; const imm = w - (p[i * 3 + 1] - (r[i] || 0));
+        if (imm > 0) { if (imm > maxIn) maxIn = imm; if (!wet) wet = { t: +t.toFixed(2), s: +F.s(x, z).toFixed(1), c: +F.c(x, z).toFixed(1), depth: +(w - g).toFixed(2) }; } }
+      cg = sim.cgPos(); const d = doneAt(cg); if (d) { end = d; break; } if (t > 2 && Math.hypot(sim.v[0], sim.v[2]) < 0.3) { end = 'stopped'; break; } }
+    const gH = W.terrainH(cg[0], cg[2]);
+    console.log(`W5 ${tag} v0 ${v0} m/s: ${end || 'timed out'} at s ${F.s(cg[0], cg[2]).toFixed(1)} c ${F.c(cg[0], cg[2]).toFixed(1)} in ${t.toFixed(1)} s; ${wet ? 'WET first at ' + JSON.stringify(wet) + ', deepest immersion ' + maxIn.toFixed(2) + ' m' : 'DRY (no node under the water the solver reads)'}; CG ${(cg[1] - gH).toFixed(2)} m over the ground`);
+    return { end, wet };
+  };
+  for (const sg of [1, -1]) {   // OVERRUN at each end
+    const hdg = sg > 0 ? a.hdg : a.hdg + Math.PI;
+    for (const v0 of [8, 11, 14, 17]) { const r = roll('overrun ' + (sg > 0 ? '+s end' : '-s end'), sg * (L - 25), 0, hdg, v0, cg => (sg * F.s(cg[0], cg[2]) - L >= 30 ? '30 m past the end' : ''));
+      if (r.end !== 'stopped' || r.wet) break; }
+  }
+  if (best) {   // EXCURSION toward the pool
+    const sg = Math.sign(best.c) || 1, dir = best.s >= 0 ? 1 : -1, ang = 25 * Math.PI / 180;
+    const hdgRun = dir > 0 ? a.hdg : a.hdg + Math.PI, hdg = hdgRun + (dir > 0 ? sg : -sg) * ang;   // (+c is to the left of +s: a turn toward +c from +s is +angle)
+    const s0 = best.s - dir * Math.abs(best.c) / Math.tan(ang);
+    for (const v0 of [8, 11, 14]) { const r = roll('excursion toward the pool', s0, 0, hdg, v0, cg => (dir * (F.s(cg[0], cg[2]) - best.s) >= 15 ? '15 m past the pool\'s station' : ''));
+      if (r.end !== 'stopped' || r.wet) break; }
   }
 }
 console.log('PHANTOM done ' + el());
