@@ -1,4 +1,4 @@
-RUNNING reds-fullph-1b: batch 1 of 14 since 2026-12-25T03:01:07Z
+RUNNING reds-fullph-1b: batch 2 of 14 since 2026-12-25T03:01:17Z
 BOOT (not run yet)
 STAND (not run yet)
 BEACON (not run yet)
