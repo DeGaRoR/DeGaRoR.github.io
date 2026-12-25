@@ -1,0 +1,31 @@
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build 779a33a8e614; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":14502.733976999967,"waitMs":48.84999999995557,"why":"asked","early":{"why":"off","polls":17,"askedAt":null,"ms":0},"matmap":"worker","matMs":1684} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":141,"epoch":1,"asked":141,"used":141,"here":0,"missed":0,"workerMs":21289.890471000064,"waitMs":0,"why":"asked","late":false} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1684 ms in the worker)
+  the early child (?patchearly=1&patchwn=2): {"on":true,"seq":1,"asked":4510,"used":0,"here":4510,"batches":2,"workerMs":0,"waitMs":45.369999999958736,"why":"miss: error: Cannot read properties of null (reading 'setWearScales')","early":{"why":"taken","polls":17,"askedAt":207,"ms":0,"k":2,"hands":{"on":false,"why":"stopped: read","k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310},"hands":[{"initMs":13821,"composeMs":4006,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"},{"initMs":14157,"composeMs":3893,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"}]}},"matmap":"worker","matMs":2414} | the ask {"why":"taken","polls":17,"at":207,"ms":0}
+  the hands: {"k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310}}
+    hand 1: init 13821 ms, compose 4006 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+    hand 2: init 14157 ms, compose 3893 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+  NEG (earlyWhy, the patch's own test): {"same":null,"wear":"the wear","record":"the record","chunks":"the chunks","fewer":"the chunks","grid":"the grid","sink":"the sink","reach":"the side reach","none":"none asked"}
+  family           meshes    vertices   triangles   digest inline      digest worker      digest early
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      535330     1045596   3140db90799fdc65   3140db90799fdc65   3140db90799fdc65
+  pavement             56     1972037     2419148   d11bf3697e8347b4   d11bf3697e8347b4   d11bf3697e8347b4
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   f8edfc4f01370cc8   f8edfc4f01370cc8   f8edfc4f01370cc8
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965652     3930296   e7c4bdca9bab38dc   e7c4bdca9bab38dc   e7c4bdca9bab38dc
+  the world step by family, the page's thread, node ms (inline -> worker -> early): patch 25714 -> 8871 -> 28796, strips 34374 -> 38608 -> 40831, roads 26554 -> 7041 -> 8334, paved 6262 -> 40 -> 37, other 18253 -> 19888 -> 23478
+  the patch's wait on its answers (waitMs): worker 49 ms, early 45 ms; the workers' compute: house 14503 ms, hands 0 ms
+  FAIL the early child's patch did not take the early answers (miss: error: Cannot read properties of null (reading 'setWearScales'), the ask: taken)
+  FAIL not every chunk was read from the hands (0 of 4510, 4510 sampled on the page)
+  FAIL the two hands did not share the patch (0 + 0 of 4510 chunks)
+GATE PATCHWORKER: FAIL
+(exit code 1)
+
+──────── summary ────────
+PATCHWORKER FAIL   723.1 s
+total            723.1 s
+
+BATTERY: FAIL — never deliver red.

@@ -1,1 +1,138 @@
-RUNNING patchearly-1 (WORKER-3 helper 1, 02:56Z)
+DONE patchearly-1
+A a558387ba358b3e8912dd21f0721c881b3673c8d (world/patchearly), B 0fbbae8d29cf327e2532e366f0a7fa01504bf4a6 (claude/a0-brutus-2); both HEAD checked, fresh detached worktrees, built uncommitted; one side at a time, never overlapped.
+OOM: at --jobs=2 the container (15 GB) killed gate children several times (HOUSEWORKER and STRIPWORKER spawn ~6-8 GB children each, and they ran together). Every verdict that came from a killed child is NO VERDICT and was rerun alone at --jobs=1 (A0 rule 3); the final verdict is the rerun's GATE line.
+
+== by name: gate | A (final) | B (final) | rows only on A = NEW | rows on both = master's ==
+PATCHWORKER | A: FAIL | B: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: child killed ("the worker child: exit null")) | NEW on A: 3 | on both: 0
+PREMISES | A: PASS | B: PASS | NEW on A: 0 | on both: 0
+PREMRASTER | A: PASS | B: PASS | NEW on A: 0 | on both: 0
+WORLD | A: PASS | B: PASS | NEW on A: 0 | on both: 0
+BOOT | A: PASS | B: PASS | NEW on A: 0 | on both: 0
+HOUSEWORKER | A: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: children killed by the memory limit ("the child failed (null)" x3)) | B: PASS | NEW on A: 0 | on both: 0
+STRIPWORKER | A: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: child killed ("exit code null, signal SIGKILL")) | B: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: child killed ("exit code null, signal SIGKILL")) | NEW on A: 0 | on both: 0
+COMPSTEPS | A: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: child killed ("the inline child: exit null")) | B: PASS | NEW on A: 0 | on both: 0
+GFX | A: PASS | B: PASS | NEW on A: 0 | on both: 0
+COMMITHYGIENE | A: PASS (rerun alone --jobs=1; the --jobs=2 run was NO VERDICT: ENV: "no merge-base" from this container's shallow history (deepened later; merge-base 88761dc)) | B: PASS | NEW on A: 0 | on both: 0
+
+== side A, --jobs=2 run: runner table ==
+BOOT      PASS     0.1 s
+GFX       PASS     1.1 s
+HOUSEWORKER FAIL   932.0 s
+STRIPWORKER FAIL   728.4 s
+PATCHWORKER FAIL   843.5 s
+COMPSTEPS FAIL   274.9 s
+COMMITHYGIENE FAIL     0.1 s
+PREMISES  PASS   101.5 s
+PREMRASTER PASS   370.8 s  [1 row PARKED]
+WORLD     PASS    19.6 s
+-- A PATCHWORKER
+GATE PATCHWORKER: FAIL
+  FAIL the early child's patch did not take the early answers (miss: error: Cannot read properties of null (reading 'setWearScales'), the ask: taken)
+  FAIL not every chunk was read from the hands (0 of 4510, 4510 sampled on the page)
+  FAIL the two hands did not share the patch (0 + 0 of 4510 chunks)
+-- A PREMISES
+GATE PREMISES: PASS
+-- A PREMRASTER
+GATE PREMRASTER: PASS
+-- A WORLD
+GATE WORLD: PASS
+-- A BOOT
+GATE BOOT: PASS
+-- A HOUSEWORKER
+GATE HOUSEWORKER: FAIL (3)
+  FAIL cold: the child failed (null)
+  FAIL warm: the child failed (null)
+  FAIL partial: the child failed (null)
+-- A STRIPWORKER
+GATE STRIPWORKER: FAIL
+-- A COMPSTEPS
+GATE COMPSTEPS: FAIL
+FAIL the inline child: exit null 
+-- A GFX
+GATE GFX: PASS
+-- A COMMITHYGIENE
+GATE COMMITHYGIENE: FAIL
+FAIL no merge-base between origin/master and HEAD
+
+== side B, --jobs=2 run: runner table ==
+BOOT      PASS     0.1 s
+GFX       PASS     1.0 s
+HOUSEWORKER PASS  1022.2 s
+STRIPWORKER FAIL   697.2 s
+PATCHWORKER FAIL   505.6 s
+COMPSTEPS PASS   497.6 s
+COMMITHYGIENE PASS     1.5 s
+PREMISES  PASS    98.6 s
+PREMRASTER PASS   304.0 s  [1 row PARKED]
+WORLD     PASS    16.5 s
+-- B PATCHWORKER
+GATE PATCHWORKER: FAIL
+  FAIL the worker child: exit null 
+-- B PREMISES
+GATE PREMISES: PASS
+-- B PREMRASTER
+GATE PREMRASTER: PASS
+-- B WORLD
+GATE WORLD: PASS
+-- B BOOT
+GATE BOOT: PASS
+-- B HOUSEWORKER
+GATE HOUSEWORKER: PASS
+-- B STRIPWORKER
+GATE STRIPWORKER: FAIL
+-- B COMPSTEPS
+GATE COMPSTEPS: PASS
+-- B GFX
+GATE GFX: PASS
+-- B COMMITHYGIENE
+GATE COMMITHYGIENE: PASS
+
+== rerun alone (--jobs=1): COMMITHYGIENE on A ==
+GATE COMMITHYGIENE: PASS
+
+== rerun alone (--jobs=1): COMPSTEPS on A ==
+GATE COMPSTEPS: PASS
+
+== rerun alone (--jobs=1): HOUSEWORKER on A ==
+GATE HOUSEWORKER: PASS
+
+== rerun alone (--jobs=1): PATCHWORKER on B ==
+GATE PATCHWORKER: PASS
+
+== rerun alone (--jobs=1): STRIPWORKER on A ==
+GATE STRIPWORKER: PASS
+
+== rerun alone (--jobs=1): STRIPWORKER on B ==
+GATE STRIPWORKER: PASS
+
+== NEW on A / on both, row by row (red rows, final runs; times masked for matching) ==
+PATCHWORKER NEW:   FAIL the early child's patch did not take the early answers (miss: error: Cannot read properties of null (reading 'setWearScales'), the ask: taken)
+PATCHWORKER NEW:   FAIL not every chunk was read from the hands (0 of 4510, 4510 sampled on the page)
+PATCHWORKER NEW:   FAIL the two hands did not share the patch (0 + 0 of 4510 chunks)
+
+== A's PATCHWORKER alone (--jobs=1): GATE line and the asked lines, word for word ==
+  the early child (?patchearly=1&patchwn=2): {"on":true,"seq":1,"asked":4510,"used":0,"here":4510,"batches":2,"workerMs":0,"waitMs":45.369999999958736,"why":"miss: error: Cannot read properties of null (reading 'setWearScales')","early":{"why":"taken","polls":17,"askedAt":207,"ms":0,"k":2,"hands":{"on":false,"why":"stopped: read","k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310},"hands":[{"initMs":13821,"composeMs":4006,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"},{"initMs":14157,"composeMs":3893,"patchMs":0,"chunks":0,"mem":null,"why":"the worker: Cannot read properties of null (reading 'setWearScales')"}]}},"matmap":"worker","matMs":2414} | the ask {"why":"taken","polls":17,"at":207,"ms":0}
+  the hands: {"k":2,"ready":2,"composed":2,"fails":2,"ended":{"why":"read","at":1310}}
+    hand 1: init 13821 ms, compose 4006 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+    hand 2: init 14157 ms, compose 3893 ms, patch 0 ms over 0 chunks, memory not told - the worker: Cannot read properties of null (reading 'setWearScales')
+  NEG (earlyWhy, the patch's own test): {"same":null,"wear":"the wear","record":"the record","chunks":"the chunks","fewer":"the chunks","grid":"the grid","sink":"the sink","reach":"the side reach","none":"none asked"}
+  the world step by family, the page's thread, node ms (inline -> worker -> early): patch 25714 -> 8871 -> 28796, strips 34374 -> 38608 -> 40831, roads 26554 -> 7041 -> 8334, paved 6262 -> 40 -> 37, other 18253 -> 19888 -> 23478
+  the patch's wait on its answers (waitMs): worker 49 ms, early 45 ms; the workers' compute: house 14503 ms, hands 0 ms
+  FAIL the early child's patch did not take the early answers (miss: error: Cannot read properties of null (reading 'setWearScales'), the ask: taken)
+GATE PATCHWORKER: FAIL
+not cut (723 s < 1800 s): no uncapped run_gates_long.js rerun was needed or made.
+
+== wall time per run ==
+build_A rc=0 wall=3s start=02:56:21Z end=02:56:24Z
+gates_A rc=1 wall=1680s start=02:56:24Z end=03:24:25Z
+build_B rc=0 wall=3s start=03:24:25Z end=03:24:28Z
+gates_B rc=1 wall=1606s start=03:24:28Z end=03:51:14Z
+patchworker_A_alone rc=1 wall=723s start=03:51:14Z end=04:03:17Z
+rerun_COMMITHYGIENE_A rc=0 wall=2s start=04:03:22Z end=04:03:24Z
+rerun_HOUSEWORKER_A rc=0 wall=1043s start=04:03:24Z end=04:20:47Z
+rerun_STRIPWORKER_A rc=0 wall=702s start=04:20:47Z end=04:32:29Z
+rerun_COMPSTEPS_A rc=0 wall=515s start=04:32:29Z end=04:41:04Z
+rerun_STRIPWORKER_B rc=0 wall=790s start=04:41:04Z end=04:54:14Z
+rerun_PATCHWORKER_B rc=0 wall=456s start=04:54:40Z end=05:02:16Z
+
+Logs committed: gates_A/B, build_A/B, patchworker_A_alone, rerun_*; meta.txt. No built files committed; no gate or baseline edited.

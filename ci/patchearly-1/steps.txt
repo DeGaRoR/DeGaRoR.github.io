@@ -2,3 +2,10 @@ build_A rc=0 wall=3s start=02:56:21Z end=02:56:24Z
 gates_A rc=1 wall=1680s start=02:56:24Z end=03:24:25Z
 build_B rc=0 wall=3s start=03:24:25Z end=03:24:28Z
 gates_B rc=1 wall=1606s start=03:24:28Z end=03:51:14Z
+patchworker_A_alone rc=1 wall=723s start=03:51:14Z end=04:03:17Z
+rerun_COMMITHYGIENE_A rc=0 wall=2s start=04:03:22Z end=04:03:24Z
+rerun_HOUSEWORKER_A rc=0 wall=1043s start=04:03:24Z end=04:20:47Z
+rerun_STRIPWORKER_A rc=0 wall=702s start=04:20:47Z end=04:32:29Z
+rerun_COMPSTEPS_A rc=0 wall=515s start=04:32:29Z end=04:41:04Z
+rerun_STRIPWORKER_B rc=0 wall=790s start=04:41:04Z end=04:54:14Z
+rerun_PATCHWORKER_B rc=0 wall=456s start=04:54:40Z end=05:02:16Z
