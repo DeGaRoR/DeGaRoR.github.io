@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T08:44:04Z (UTC)
+- updated: 2026-12-25T09:30:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-ph2-a (from * A0 REDS, A0's GO; physics-trial-2 ff5a4dd65, 3 lines: build, timer, TOUR alone) - skinflip-2's candidate battery FROZEN (SIGSTOP) meanwhile, resumed after
-- last progress: 08:44Z reds-ph2-a STARTED (RUNNING pushed); skinflip-2 frozen
+- last progress: 09:30Z CONTAINER RESTART ~09:28Z: reds-ph2-a resumed (rebuild + TOUR again); the frozen skinflip-2 battery was lost and restarts after
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
-3. skinflip-2 candidate dc7a75ff0 (from * Livery): FROZEN at 08:43Z with SIGSTOP at 46/513 jobs so reds-ph2-a runs alone (A0's GO: start now); resumed when reds-ph2-a is DONE. The two gates running at the freeze (TAKEOFF, UNIFY shard 0) may be cut by the runner's wall clock on resume; any such gate is retried alone at the end. Base a3afe4d99 keeps running on its helper.
+3. skinflip-2 candidate dc7a75ff0 (from * Livery): its battery (frozen at 46/513 for reds-ph2-a) was LOST in a container restart at ~09:28Z; it starts again FROM THE BEGINNING here when reds-ph2-a is DONE (~1.5 h). Base a3afe4d99 keeps running on its helper.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
