@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T14:08:38Z (UTC)
+- updated: 2026-12-25T14:35:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: relrules-1 P2 HERE (alone)
-- last progress: 14:08Z w26 b/c/h2 DONE
-- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 rerun ALONE since 14:08Z (instantrel, then core), then P3
-reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB): chained right after relrules-1 (memory); to3 superseded, not run
-livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first), then chained
+- running job: relrules-1 P2 core HERE (alone)
+- last progress: 14:35Z P2 instantrel PASS; deform-t4b cannot start within 15 min
+- queue: relrules-1 (* Garage · phone UI; A0, due 15:30Z): P1 red/green DONE; P2 instantrel PASS (rerun alone after my 13:48Z OOM); P2 core RUNNING since 14:34Z, then P3; stops at 15:30Z with what's done
+reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights x 3 GB, ~60-80 min): chained right after relrules-1 (~15:30Z); to3 superseded, not run
+deform-t4b (* Deform; 997dca6c1; 4 cuts on 4 cores, up to 2 h): NOT WITHIN 15 MIN - queued after torun4, earliest start ~16:50Z; * Deform, move it to another worker if that is too late (deform-t4list: replaced, never started, nothing to cancel)
+livery-ws615-1 (* Livery; 95f9be5e8): HELD until torun4 has ended (A0: physics first); runs after deform-t4b unless * Livery/A0 says otherwise
 (cardtrip-t1 from * Game: DROPPED by its owner before it started, moved to WORKER-4)
 
 ## With helpers / alongside
