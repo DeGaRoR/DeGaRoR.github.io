@@ -1,1 +1,1 @@
-QUEUED ws629-2 (* World) on WORKER-4 since 13:06Z: in ws629-1's retry's place, after undo26-1 (running, due 15:30Z) and deform-dmgm2 (~2 min); this line then reads RUNNING. Ref checked: world/ws629 = cb75104780 (the cooked files committed: 789 under patchg/).
+RUNNING ws629-2 (* World) on WORKER-4 since 13:29Z

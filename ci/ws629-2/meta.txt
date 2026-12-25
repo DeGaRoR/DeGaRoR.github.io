@@ -1,0 +1,3 @@
+job ws629-2 (* World); WORKER-4 own container, nproc 4, alone; start 2026-12-25T13:30:06Z
+ref cb75104780b4a43d1f91c1eb8379a76ecf053dc0 HEAD cb75104780b4a43d1f91c1eb8379a76ecf053dc0; patchg files in the tree: 789
+cmds as given, from the worktree's top, in steps: cd flyDiy && node tools/build.js; cd flyDiy && timeout 10800 node tools/perf/patchcook_ab.js --out ../ci/ws629-2/pcab.json > ../ci/ws629-2/pcab.log 2>&1; cd flyDiy && timeout 3600 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,PREMISES,COMMITHYGIENE (> gates.log)
