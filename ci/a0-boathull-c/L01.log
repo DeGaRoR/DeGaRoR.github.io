@@ -1,13 +1,13 @@
-[run_gates] 1/16 jobs done · running SEAPLANE 30 s, FLOATS 3 s
-[run_gates] 2/16 jobs done · running SEAPLANE 60 s, WATERRAMP 4 s
-[run_gates] 2/16 jobs done · running SEAPLANE 90 s, WATERRAMP 34 s
-[run_gates] 3/16 jobs done · running SEAPLANE 120 s, BOATLAB 22 s
-[run_gates] 4/16 jobs done · running BOATLAB 52 s, FLOATSCLASSIC 1 s
+[run_gates] 1/16 jobs done · running SEAPLANE 30 s, FLOATS 5 s
+[run_gates] 2/16 jobs done · running SEAPLANE 60 s, WATERRAMP 7 s
+[run_gates] 2/16 jobs done · running SEAPLANE 90 s, WATERRAMP 37 s
+[run_gates] 3/16 jobs done · running SEAPLANE 120 s, BOATLAB 25 s
+[run_gates] 3/16 jobs done · running SEAPLANE 150 s, BOATLAB 55 s
 === CARDS ===
 56 ok, 0 red
 GATE CARDS: PASS
-[run_gates] 8/16 jobs done · running BOATLAB 82 s, HYDRODYN 6 s
-[run_gates] 9/16 jobs done · running HYDRODYN 36 s, WATER 6 s
+[run_gates] 7/16 jobs done · running BOATLAB 85 s, PIERS 5 s
+[run_gates] 9/16 jobs done · running HYDRODYN 30 s, WATER 6 s
 === PLANELISTS ===
 GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
   NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
@@ -428,9 +428,8 @@ GATE WATERRAMP: PASS
   ok   a float wears the library's sets (deck, beam, pile, steel, body)
   ok   a wharf keeps its flat look
 GATE PIERS: PASS
-[run_gates] 14/16 jobs done · running HYDRODYN 66 s
-[run_gates] 14/16 jobs done · running HYDRODYN 96 s
-[run_gates] 14/16 jobs done · running HYDRODYN 126 s
+[run_gates] 14/16 jobs done · running HYDRODYN 60 s
+[run_gates] 14/16 jobs done · running HYDRODYN 90 s
 === HYDRODYN ===
 float: L 4.6 m, beam 0.57 m, deadrise 22 deg, step 2.55 m aft of the bow / 0.075 m deep; 388 panels; mass 282 kg (W 2766 N), CG [-0.254, 1.054, 0.000], displacement to the deck 643 kg
 PASS hull closed: sum n*A = [-0.000000, 0.000000, 0.000000]
@@ -537,8 +536,8 @@ Savitsky buoyant term vs the transom fade (flat plate; ratio = model/Savitsky, A
    tau 2 lambda 3 Cv 4: CL_sav 0.0115 model 0.0107 (0.93)  bare Archimedes 0.0196 (1.71)
 
 THE COST (the 172 on Wipline 2350s, sim.step(1/60), best of 12 windows of 10 steps)
-   water 6.25 ms/step (hydro every 20 of 24 substeps)  dry 4.04 ms/step  ratio 1.55 x  L/W at rest 0.9974 (every substep: 0.9978)
-PASS the water costs 1.55 x the dry step (bound 2.5)
+   water 6.21 ms/step (hydro every 20 of 24 substeps)  dry 3.96 ms/step  ratio 1.57 x  L/W at rest 0.9974 (every substep: 0.9978)
+PASS the water costs 1.57 x the dry step (bound 2.5)
 PASS the sub-rated pass carries the weight as the full-rate one does (L/W 0.9974 vs 0.9978)
 
 6. THE LAKE'S SURFACE IS THE DATA'S (a stub island: a bowl with no outlet)
@@ -717,7 +716,7 @@ PASS the join lists floatStrut among the truss kinds (its members exported for a
 7. THE BAYS
 PASS the analytic world has no shelter (calmField null, calmAt 1): its sea is as it was
 PASS Jolene composes in node (the shelter is read on the shipped island)
-PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 70 ms
+PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 68 ms
 PASS the open sea untouched: 96.2 % of the sea's cells at calm 1 exactly
 PASS the south fjord, its head (-500, -5800): calm 0.000 (sheltered: under 0.05)
 PASS the south fjord, mid (300, -3600): calm 0.000 (sheltered: under 0.05)
@@ -737,5 +736,229 @@ PASS render_world hands the world's own field to the water (no second shelter)
 PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
 
 GATE WATER: PASS
-[run_gates] 15/16 jobs done · running WATERDAMP 17 s
-[run_gates] 15/16 jobs done · running WATERDAMP 47 s
+[run_gates] 15/16 jobs done · running WATERDAMP 21 s
+[run_gates] 15/16 jobs done · running WATERDAMP 51 s
+[run_gates] 15/16 jobs done · running WATERDAMP 81 s
+[run_gates] 15/16 jobs done · running WATERDAMP 111 s
+[run_gates] 15/16 jobs done · running WATERDAMP 141 s
+=== WATERDAMP ===
+1 THE DECAY (ditched at 22 m/s, sinking 1 m/s, throttle closed; 1 s windows, the line out)
+PASS the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'
+   the user's Cub, the floating ditch (damage off): per second 140 311 92 150 121 50 94 31 14 9 12 9 ... mm; under 1 cm p-p from 11 s; 10-30 s at most 12.0 mm (information, WS-174)
+PASS the user's Cub's floating ditch stays finite over 30 s
+   the metal Cessna, the floating ditch (damage off): per second 149 751 334 51 7 4 11 7 7 3 1 2 ... mm; under 1 cm p-p from 18 s; 10-30 s at most 18.5 mm (information, WS-174)
+PASS the metal Cessna's floating ditch stays finite over 30 s
+   the user's Cub: crashed true (an impact of 9 g), over at 1.30 s, sinking from 1.30 s, out of sight at 30.77 s; the solver's median frame 3.72 ms sinking against 1.76 ms floating; the ditch that is no crash: crashed false, its CG -0.68 m over the water at 90 s
+PASS the user's Cub crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the user's Cub's wreck goes below the surface and out of view 29.5 s after the over (bound 45 s; the user 6 Dec, WS-174)
+FAIL the user's Cub: no runaway cost - the median frame sinking 3.72 ms within 2 x the floating ditch's 1.76 ms
+PASS the user's Cub's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.68 m)
+   the metal Cessna: crashed true (an impact of 9 g), over at 1.42 s, sinking from 1.42 s, out of sight at 21.20 s; the solver's median frame 6.69 ms sinking against 3.95 ms floating; the ditch that is no crash: crashed false, its CG -0.49 m over the water at 90 s
+PASS the metal Cessna crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the metal Cessna's wreck goes below the surface and out of view 19.8 s after the over (bound 45 s; the user 6 Dec, WS-174)
+PASS the metal Cessna: no runaway cost - the median frame sinking 6.69 ms within 2 x the floating ditch's 3.95 ms
+PASS the metal Cessna's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.49 m)
+
+2 THE CONTROL (the old law: 32_hydro.js WB_OPT all 0)
+PASS the old law's Cub never settles under 1 cm by 30 s (never; 20-30 s at least 21.5 mm every second - the limit cycle)
+
+3 THE HELD RATE (radiation off: the held compute against the force computed every substep)
+   held, the fixes            10 s windows: 1925.2 / 106.3 / 27.6 mm
+   every substep (old law)    10 s windows: 1928.6 / 95.8 / 28.1 mm
+   held, the old law          10 s windows: 1929.8 / 105.4 / 37.8 mm
+OPEN the held force is the force: the 10-20 / 20-30 s oscillation 106.3 mm / 27.6 mm held against 95.8 mm / 28.1 mm every substep (bound 2 mm) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+OPEN ...and the old law held is not (37.8 mm at 20-30 s: the cap on the buoyancy, the last compute's air share, the held pose) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+
+4 THE PROP (the Cub ditched, the throttle left at 0.6)
+   damage off: the disc wet at 0.40 s, thrust after 0 N, seized false, drowned true; damage on: wet at 0.40 s, {"eng":0,"what":"water","t":0.38333333333334724}
+PASS damage OFF: the disc meets the water at 0.40 s (bound 1 s), the engine stalls - no thrust after it, the starter cannot catch with the disc under, nothing seized, no strike
+PASS damage ON: a prop strike (water at 0.38 s), the engine seized, no thrust after it
+PASS dry on its strip the engine runs (729 N) and `out` never carries propWet
+
+5 THE FLOATS
+PASS the Cessna on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (749 N)
+PASS the twin on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (599 N)
+
+6 THE CRASH ENDING CLOSES THE THROTTLE
+PASS the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (0.6 -> 0)
+PASS app.js script() (the inline path) closes the throttle on the same condition
+PASS sim_host.js's crash verdict carries the wreck's sinking and sunk (the worker's page sees them)
+PASS app.js's crash watch holds a sinking wreck until it is out of sight (WATCH_SINK at most), hides it sunk and ends the flight
+
+(wall 156 s)
+
+GATE WATERDAMP: FAIL (1)
+(exit code 1)
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.16 0.36 0.56 0.76 0.88 0.97 1.01 1.02 1.00 ... first peak 1.023 W after 9 frames; largest one-frame change 0.203 W; peak 1.023 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.110)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.046 W, peak 2.221 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.925 W, peak 3.264 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.48 m/s, trim 23.7 deg; one-frame 0.494 W, peak 1.991 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.925 W in a frame, 3.264 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.203 W (bound 0.35)
+PASS the touchdown peaks at 1.023 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+CAGE
+PASS hull off: 195 cage meshes (65 hull-off builds x 3 steps) identical to the rows' absence (0 differ)
+PASS hull off: no hull row reaches spec.cage (0 builds leak one)
+PASS hull on: every hull-on build (10) keeps hullOn and its rows in spec.cage (0 lose them)
+   default + hull: 14 stations, step at cage z 1.523 (fore keel -0.876, aft -0.800); mesh 164 -> 192 vertices
+PASS the step is a ring pair 0.0420 apart (0.6 x its depth, HULL-B6: room for its loops)
+PASS the afterbody keel is the step depth higher (0.0763 vs 0.0700)
+PASS the chine at the step stands on the deadrise: 22.00 deg (row 22.00)
+PASS every ring: keel <= chine <= gunwale
+PASS the cabin frame's lowest point is the same in both modes (-0.9213 / -0.9213)
+
+BUILD (the Cessna-on-floats build made a boat in the editor - the engine "Over the wing", the nose a bow - and the Hull tile picked, through the game's load chain)
+   the tile's fit: {"hullStepZ":0.741,"aftKeelY":-0.908,"hullTipKg":83.5,"hullTipY":0.542}; the table's rest {"trim":-0.85,"draft":0.422,"bowDeck":0.321}
+   133 nodes, gross 908.0 kg; the hull: 20 measured stations, L 6.84 m, beam 1.20 m, deadrise 22.0 / 18.0 deg, step 0.052 m at x 1.58 aft of the firewall; displaces 3056 kg to the gunwale (3.37 x gross)
+PASS the join measured the hull (gear.type hull, 20 stations)
+PASS the join files no error (none)
+PASS one centreline hull record and two strut tip floats (3 water records, 3 rigid clusters)
+PASS the water flies the measured rows (worst section difference 0.000000000000 m)
+PASS the hull is closed (|sum n A| 0.000000000)
+PASS the hull displaces 3.37 x the gross to the gunwale (bound 1.5)
+PASS no wheels: no tailwheel, no wheel node
+PASS the tip floats are drawn where they fly: worst station 0.0000 m, length 0.000000 m apart (2 drawn)
+PASS the step stands 12.0 deg aft of the CG (the seaplane's 10-15)
+
+SETTLE (dropped from 0.2 m, throttle 0)
+   at rest: L/W 1.004, draft at the step 0.421 m, trim -2.45 deg, roll 2.39 deg (max 3.18), max beam strain 0.0017
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.004 (bound +-3 %)
+PASS the step keel under the water: draft 0.421 m (bound 0.05-0.60)
+PASS trim -2.45 deg at rest on the fuselage datum (bound -6..8)
+PASS the bow's deck 0.330 m over the water at rest (bound 0.15: the bow is not awash)
+PASS upright: 2.39 deg at rest (a boat rests on one tip float), 3.18 max
+PASS the frame's max strain 0.0017 (bound 0.06)
+
+TAKEOFF (the pilot, the SEA lane, calm air)
+   hump R/W 0.262 at 8.4 m/s; the step ventilated to 1.00; airborne at 26.6 s, 27.9 m/s; on the run: heading swing 0.8 deg, roll 11.0 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.262 at 8.4 m/s (bound 0.05-0.45)
+PASS the step ventilates before lift-off (1.00)
+PASS airborne for real inside 60 s (26.6 s)
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.1 s at (0, 1446), water 33.5 m deep; stopped 354.7 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.7 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== HYDRO ===
+bank slope max 1.371 (bound 2.0)
+wet fraction 53.8%
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 448 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+CARDS     PASS     2.1 s
+PLANELISTS PASS     7.6 s
+BOATLAB   FAIL   109.0 s
+COMMITHYGIENE PASS     0.7 s
+FLOATKIT  PASS    15.1 s
+WATERRAMP PASS    42.3 s
+PIERS     PASS     5.7 s
+HYDRODYN  PASS    98.4 s
+WATER     PASS     7.3 s
+WATERDAMP FAIL   156.4 s
+FLOATS    PASS    28.0 s
+HULL      PASS    24.7 s
+FLOATSCLASSIC PASS     2.2 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   155.3 s
+HYDRO     PASS     4.3 s
+total            659.1 s
+wall             435.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

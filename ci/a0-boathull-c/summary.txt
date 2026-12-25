@@ -1,35 +1,39 @@
-DONE a0-boathull-c: PASS 0 / FAIL 0 / NO VERDICT 0
+DONE a0-boathull-c: PASS 14 / FAIL 2 / NO VERDICT 0
 
 a0-boathull-c (A0-BOAT, the boat-hull fix, card side): on 9d9311c70 (claude/a0-boathull), clean worktree, HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). node flyDiy/tools/build.js first (not committed). LINE 01 from flyDiy/: node tools/run_gates.js --no-build --verbose --jobs=2 --only=<your 16> (--no-build: built just before; --verbose added for every FAIL row; L01.log whole). A gate with no GATE line or a killed page would run once more alone with the uncommitted 3 h copy (L01_<GATE>_alone.log). One row per gate from its own GATE line, every FAIL row word for word; then BOATLAB's whole output (the B4 rows) and the run_gates table.
 HEADCHECK git rev-parse HEAD = 9d9311c7004c4da7ccbfe8e25af47e8c75da203c = the job's ref 9d9311c7004c4da7ccbfe8e25af47e8c75da203c
-MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T10:43:32Z)
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:13:55Z)
 === build exit=0
-LINE 01/1 start 10:43:35, from flyDiy/ (built above): node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE
+LINE 01/1 start 11:13:58, from flyDiy/ (built above): node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE
 HEADCHECK after the restart: git rev-parse HEAD = 9d9311c7004c4da7ccbfe8e25af47e8c75da203c = the job's ref
-MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:02:48Z)
-LINE 01/1 start 11:02:48, from flyDiy/ (built above): node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:36:15Z)
+LINE 01/1 start 11:36:15, from flyDiy/ (built above): node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE
 HEADCHECK after the restart: git rev-parse HEAD = 9d9311c7004c4da7ccbfe8e25af47e8c75da203c = the job's ref
-MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T11:10:04Z)
+MASTERFETCH origin/master = 00457e2f319d5690143eb84f28a4b85997a1b7a4 (2026-12-25T13:22:04Z)
+LINE 01/1 start 13:22:04, from flyDiy/ (built above): node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE
+LINE 01 exit 1, 435 s | 16 GATE lines, 2 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  BOATLAB          RUNNING    (line 01)
-  HULL             RUNNING    (line 01)
-  FLOATS           RUNNING    (line 01)
-  FLOATSCLASSIC    RUNNING    (line 01)
-  FLOATKIT         RUNNING    (line 01)
-  FLOATLETTERS     RUNNING    (line 01)
-  HYDRODYN         RUNNING    (line 01)
-  HYDRO            RUNNING    (line 01)
-  SEAPLANE         RUNNING    (line 01)
-  WATER            RUNNING    (line 01)
-  WATERDAMP        RUNNING    (line 01)
-  WATERRAMP        RUNNING    (line 01)
-  PIERS            RUNNING    (line 01)
-  PLANELISTS       RUNNING    (line 01)
-  CARDS            RUNNING    (line 01)
-  COMMITHYGIENE    RUNNING    (line 01)
+  BOATLAB          FAIL       line 01: GATE BOATLAB: FAIL
+        FAIL seawind: B4 the drawn keel at the step -6.3 cm from the flown keel (HLK, 3008 drawn points; within 3 cm)
+  HULL             PASS       line 01: GATE HULL: PASS
+  FLOATS           PASS       line 01: GATE FLOATS: PASS
+  FLOATSCLASSIC    PASS       line 01: GATE FLOATSCLASSIC: PASS
+  FLOATKIT         PASS       line 01: GATE FLOATKIT: PASS
+  FLOATLETTERS     PASS       line 01: GATE FLOATLETTERS: PASS
+  HYDRODYN         PASS       line 01: GATE HYDRODYN: PASS
+  HYDRO            PASS       line 01: GATE HYDRO: PASS
+  SEAPLANE         PASS       line 01: GATE SEAPLANE: PASS
+  WATER            PASS       line 01: GATE WATER: PASS
+  WATERDAMP        FAIL       line 01: GATE WATERDAMP: FAIL (1)
+        FAIL the user's Cub: no runaway cost - the median frame sinking 3.72 ms within 2 x the floating ditch's 1.76 ms
+  WATERRAMP        PASS       line 01: GATE WATERRAMP: PASS
+  PIERS            PASS       line 01: GATE PIERS: PASS
+  PLANELISTS       PASS       line 01: GATE PLANELISTS: PASS
+  CARDS            PASS       line 01: GATE CARDS: PASS
+  COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
 
-DONE a0-boathull-c: PASS 0 / FAIL 0 / NO VERDICT 0
+DONE a0-boathull-c: PASS 14 / FAIL 2 / NO VERDICT 0
 
 # BOATLAB, its whole output (L01.log):
 === BOATLAB ===
@@ -137,3 +141,23 @@ GATE BOATLAB: FAIL
 (exit code 1)
 
 # the run_gates table (end of L01.log):
+CARDS     PASS     2.1 s
+PLANELISTS PASS     7.6 s
+BOATLAB   FAIL   109.0 s
+COMMITHYGIENE PASS     0.7 s
+FLOATKIT  PASS    15.1 s
+WATERRAMP PASS    42.3 s
+PIERS     PASS     5.7 s
+HYDRODYN  PASS    98.4 s
+WATER     PASS     7.3 s
+WATERDAMP FAIL   156.4 s
+FLOATS    PASS    28.0 s
+HULL      PASS    24.7 s
+FLOATSCLASSIC PASS     2.2 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   155.3 s
+HYDRO     PASS     4.3 s
+total            659.1 s
+wall             435.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
