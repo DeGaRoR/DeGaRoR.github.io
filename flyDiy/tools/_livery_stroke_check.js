@@ -332,7 +332,8 @@ if (check(!!B, '6 the base aeroskin (' + BASE + ') loads from git - the old-save
       dec2[q + 'K6'] = +(k6 + (k6 + 0.05 <= 0.95 ? 0.05 : -0.05)).toFixed(3);
       const ln2 = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: dec2 } }));
       b = ln2[p.i] ? cmpLayer(p.key, ln2[p.i], null, PIN_NEW) : ' (no layer)'; }
-    check(!!p && b !== '', '6 self-test (b): a stroke knob changed on a pinned layer fails against its pin', p ? p.key + (b || ' held') : 'no pinned layer found');
+    // (only 'moved from its pin' proves it: a dropped or re-slotted layer (' (no layer)') fails the row)
+    check(!!p && /moved from its pin/.test(b), '6 self-test (b): a stroke knob changed on a pinned layer fails against its pin', p ? p.key + (b || ' held') : 'no pinned layer found');
     // (c) a newer-pattern layer with no pin fails
     let c = '';
     if (p) { const ln3 = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: p.dec } })); c = cmpLayer('selftest/unpinned.json layer ' + p.i, ln3[p.i], null, PIN_NEW); }
