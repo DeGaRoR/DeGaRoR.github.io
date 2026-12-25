@@ -11,13 +11,14 @@
 //   --hash      sha1 of waterH(x, z) and waterHBuild(x, z) on a 20 m grid over the island: equal on both refs = the builds
 //               read the same water (split A changes no plant, no cook)
 //   --w5        the flown case: a C172 rolling 30 m past w5's end over the phantom pool (old wet, new dry)
+//   --crashtrace the arrivals that crashed (SEA->w22, w19->w22, w22->w19): first touch, the crash, the 4 s before (place, sink, speed, attitude)
 //   --takeoff   one take-off per water lane: the float Cessna (the tour's), a leg to the nearest other water lane, its
 //               departure verdict, the lift-off, the faults
-//   node tools/water_phantom.js [--census] [--lost] [--walls] [--hash] [--takeoff] [--w5]
+//   node tools/water_phantom.js [--census] [--lost] [--walls] [--hash] [--takeoff] [--w5] [--crashtrace [--legs=SEA:w22,...]]
 'use strict';
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const argv = process.argv.slice(2), has = k => argv.includes('--' + k);
-const ALL = !['census', 'lost', 'walls', 'hash', 'takeoff', 'w5'].some(has);
+const ALL = !['census', 'lost', 'walls', 'hash', 'takeoff', 'w5', 'crashtrace'].some(has);
 const T = __dirname; process.chdir(T);
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), TR = require(path.join(T, '_tour_lib.js'));
 const t00 = Date.now(), el = () => ((Date.now() - t00) / 1000).toFixed(0) + ' s';
@@ -158,6 +159,40 @@ if (has('w5')) {
     const s0 = best.s - dir * Math.abs(best.c) / Math.tan(ang);
     for (const v0 of [8, 11, 14]) { const r = roll('excursion toward the pool', s0, 0, hdg, v0, cg => (dir * (F.s(cg[0], cg[2]) - best.s) >= 15 ? '15 m past the pool\'s station' : ''));
       if (r.end !== 'stopped' || r.wet) break; }
+  }
+}
+if (has('crashtrace')) {
+  // THE ARRIVAL TRACES (A0 25 Dec): the three water-lane legs whose arrival crashed in boxlive-2 (SEA->w22, w19->w22, w22->w19), flown again with a recorder
+  // on the sim (C.makeSim wrapped: flyTour builds its sim there). Printed: the FIRST TOUCH (the first step, after flying 20 m up, a node reaches the surface the
+  // solver reads - max(ground, waterHLive || waterH)) and the CRASH (damage crashed, or the g peak past 8): the place (the To strip's s / c, ground, water,
+  // the signed lake field), the sink, the speed, pitch, roll, the heading off the strip's; and the 4 s before the crash every 0.5 s
+  const PT = require(path.join(T, 'pilot_trace.js')), wl = W.waterHLive || W.waterH, deg = v => +(v * 57.2958).toFixed(1);
+  const legs = (argv.find(s => s.startsWith('--legs=')) || '--legs=SEA:w22,w19:w22,w22:w19').slice(7).split(',').map(s => s.split(':'));
+  const mk0 = C.makeSim;
+  for (const [from, to] of legs) {
+    const b = W.aerodromes.find(q => q.id === to), FB = TR.stripFrame(b); let rec = null;
+    C.makeSim = (d, w) => { const sim = mk0(d, w), st = sim.step.bind(sim); let t = 0, up = false;
+      const R = rec = { ring: [], touch: null, crash: null };
+      const snap = () => { const cg = sim.cgPos(), v = sim.cgVel ? sim.cgVel() : [0, 0, 0], g = W.terrainH(cg[0], cg[2]), ww = wl(cg[0], cg[2]), o = sim.out || {};
+        return { t: +t.toFixed(2), s: +FB.s(cg[0], cg[2]).toFixed(1), c: +FB.c(cg[0], cg[2]).toFixed(1), x: +cg[0].toFixed(1), z: +cg[2].toFixed(1), hOver: +(cg[1] - Math.max(g, ww)).toFixed(2),
+          ground: +g.toFixed(2), water: ww > -1e9 ? +ww.toFixed(2) : null, lake: +lakeField(cg[0], cg[2]).toFixed(1), sink: +(-v[1]).toFixed(2), speed: +Math.hypot(v[0], v[2]).toFixed(2),
+          pitch: deg(o.pitch || 0), roll: deg(o.roll || 0), hdgOff: deg(Math.atan2(Math.sin((o.hdg || 0) - b.hdg), Math.cos((o.hdg || 0) - b.hdg))) }; };
+      sim.step = dt => { st(dt); t += dt;
+        const cg = sim.cgPos(), sf = Math.max(W.terrainH(cg[0], cg[2]), wl(cg[0], cg[2]));
+        if (!up && cg[1] - sf > 20) up = true;
+        if (up && !R.touch && cg[1] - sf < 6) { const p = sim.p, r = sim.r; for (let i = 0; i < sim.n; i++) { const x = p[i * 3], z = p[i * 3 + 2];
+          if (p[i * 3 + 1] - (r[i] || 0) <= Math.max(W.terrainH(x, z), wl(x, z))) { R.touch = Object.assign(snap(), { node: i }); break; } } }
+        if (!R.crash && (Math.round(t * 60) % 3 === 0)) { R.ring.push(snap()); if (R.ring.length > 40) R.ring.shift();
+          const D = sim.damage ? sim.damage() : null; if (D && (D.crashed || (D.gPeak || 0) > 8)) R.crash = Object.assign(snap(), { gPeak: +(D.gPeak || 0).toFixed(1), before: R.ring.filter((q, k) => k % 10 === 0 || k === R.ring.length - 1) }); }
+      }; return sim; };
+    let Rr = null, err = null; const t0 = Date.now();
+    try { Rr = TR.flyTour(C, W, TR.defOf(C, PT, TR.BUILDS.floats.key), [from, to], {}); } catch (e) { err = String(e && e.message || e).slice(0, 160); }
+    C.makeSim = mk0;
+    const L = Rr && Rr.legs[0];
+    console.log(`CRASH ${from} -> ${to}: ${err ? 'THREW ' + err : (L.ok ? 'ok' : 'NOT ok') + ', outcome ' + L.outcome + ', landed on ' + L.landedOn + ', phases ' + (L.phases || []).join('>') + ', arr ' + JSON.stringify(L.arr) + ', damage ' + JSON.stringify(L.damage)} [${((Date.now() - t0) / 1000).toFixed(0)} s]`);
+    console.log(`CRASH ${from} -> ${to} FIRST TOUCH ${JSON.stringify(rec && rec.touch)}`);
+    console.log(`CRASH ${from} -> ${to} AT THE CRASH ${JSON.stringify(rec && rec.crash && Object.assign({}, rec.crash, { before: undefined }))}`);
+    if (rec && rec.crash) for (const q of rec.crash.before) console.log(`CRASH ${from} -> ${to}   before ${JSON.stringify(q)}`);
   }
 }
 console.log('PHANTOM done ' + el());
