@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T01:31:34Z (UTC)
+- updated: 2026-12-25T01:42:00Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -53,7 +53,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- heat5-four (from * Engines · heat, for Brutus-3; a1e3a8cdf; re-bake the four's engconfig test copy only, fields diff, ENGCONFIG/ENGUNITS/HEATNET): handed to roster-cards, next after planes-cruci-g1 (asked for 'own container', but here it would sit behind A0's one-lane REDS work; QUEUED note pushed) -> claude/ci-results-heat5-four
+- heat5-four (from * Engines · heat, for Brutus-3; ref CHANGED to f59322da7 (heat-5 + brutus-3 8508ba202); re-bake the four's engconfig test copy only, fields diff, ENGCONFIG/ENGUNITS/HEATNET): handed to roster-cards, next after planes-cruci-g1 (asked for 'own container', but here it would sit behind A0's one-lane REDS work; QUEUED note pushed) -> claude/ci-results-heat5-four
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
 - planes-keel-g1 (from * Planes, A0's priority among the Planes jobs; P 094161f00 vs B ba48bc7c0, each built; 10 node gates; FINKEEL ABSENT-ON-B; STOL's key-moving card list from P; no --write): handed to roster-cards, after planes-cruci-g1 and heat5-four -> claude/ci-results-planes-keel-g1
