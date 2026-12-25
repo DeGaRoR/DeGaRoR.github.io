@@ -4,3 +4,4 @@ line 03 exit 0 start 2026-12-25T15:26:41Z end 2026-12-25T15:42:06Z; kills during
 line 04 exit 1 start 2026-12-25T15:42:08Z end 2026-12-25T15:52:42Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,
 line 05 exit 1 start 2026-12-25T15:52:45Z end 2026-12-25T16:18:47Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
 line 06 exit 0 start 2026-12-25T16:18:52Z end 2026-12-25T16:24:35Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+line 07 exit 1 start 2026-12-25T16:24:38Z end 2026-12-25T16:36:58Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
