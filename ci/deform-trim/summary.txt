@@ -1,0 +1,2 @@
+QUEUED deform-trim on WORKER-4 since 08:36Z 25 Dec (not running yet): behind cldskip-3's retro retry (running, ~08:35Z end) and ws635-air-1 (* World · airfields, ~30-60 min). Expected start ~09:30Z; up to ~4 h per cut, 9 cuts 4 at a time. This line then reads RUNNING.
+Ref checked: claude/scratch-deform-ab1 = ddab5f48c3; run.sh and trim.js read (build, then node trim.js per card writing only ci/deform-trim/).
