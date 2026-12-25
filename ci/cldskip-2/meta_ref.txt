@@ -1,0 +1,16 @@
+ref=13aedabb74f3e95deefcc42f8dac9c78965e79db (claude/cldskip-test-2)
+HEAD check: git rev-parse HEAD = 13aedabb74f3e95deefcc42f8dac9c78965e79db
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium (plain, no wrapper)
+kills_before: 0
+start_utc: 2026-12-25T06:35:06Z
+note: a first start at 06:20Z was stopped during its build: the clone was shallow after the worker restart; unshallowed, then restarted
+cmd: node tools/build.js > /tmp/claude-0/s/165745269853/scratchpad/cld3_build.log 2>&1
+  exit: 0  (2026-12-25T06:35:09Z)  kills now: 0
+cmd: node tools/_cldskip_probe.js --q 'gfx=retro&cloud=0.5' > ../ci/cldskip-2/probe_retro.txt 2>&1
+  exit: 0  (2026-12-25T06:49:57Z)  kills now: 0
+cmd: node tools/_cldskip_probe.js --q 'gfx=gamer&cloud=0.5' > ../ci/cldskip-2/probe_gamer.txt 2>&1
+  exit: 1  (2026-12-25T06:57:16Z)  kills now: 1
+cmd: node tools/_cldskip_probe.js --q 'gfx=retro&cloud=0.95,st' > ../ci/cldskip-2/probe_overcast.txt 2>&1
+  exit: 0  (2026-12-25T07:12:11Z)  kills now: 1

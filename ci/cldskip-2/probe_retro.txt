@@ -1,0 +1,26 @@
+[06:35:10] cldskip: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[06:35:10] cldskip: load http://localhost:38259/flyDiy/index.html?gfx=retro&cloud=0.5
+[06:36:24] cldskip: boot gone after 74 s
+[06:36:26] cldskip: PAGE_RIG ok
+[06:36:36] cldskip: Go pressed (1 of 8)
+[06:36:42] cldskip: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[06:36:58] cldskip: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[06:37:45] cldskip: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+[06:38:06] cldskip: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+[06:39:39] cldskip: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield Gravel"}
+[06:40:18] cldskip: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 118"}
+[06:41:02] cldskip: the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 4 / 330"}
+[06:41:26] cldskip: the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"the world's pictures"}
+[06:43:49] cldskip: fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+[06:43:52] cldskip: Go pressed (2 of 8), the cover up 128 s so far
+[06:44:05] cldskip: fly check after press 2: sim t 0.06666666666666639 -> 0.11666666666666609, body fl2 mode-fly
+[06:45:04] cldskip: flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0259,"front":true,"dist":19.31}
+  gl: "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  hook: hooked
+  clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.5}
+  A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":228137,"share":0.99018,"max":247,"mean":11.98},"off2-on1":{"pixels":227491,"share":0.98737,"max":244,"mean":11.27},"on1-on2":{"pixels":226973,"share":0.98513,"max":239,"mean":10.79},"on2-off3":{"pixels":224301,"share":0.97353,"max":251,"mean":10.23}}
+  B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":225155,"share":0.97724,"max":245,"mean":12.11},"off2-on1":{"pixels":215338,"share":0.93463,"max":237,"mean":9.64},"on1-on2":{"pixels":200226,"share":0.86904,"max":249,"mean":7.8},"on2-off3":{"pixels":182296,"share":0.79122,"max":248,"mean":6.31}}
+  A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 12.11): true
+  NOTE: the scene did not hold still with no history (something else moves): A cannot prove equality, B decides
+  after: {"skip":0,"errs":0}, page errors: []
+PROBE CLDSKIP: SAME

@@ -1,1 +1,18 @@
-RUNNING cldskip-2 (helper 26)
+PARTIAL cldskip-2: the 3 probes are done, the gates are running (helper 26)
+
+== probe_gamer.txt ==
+PROBE CLDSKIP: ERROR
+
+== probe_overcast.txt ==
+  clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.95}
+  A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":225358,"share":0.97812,"max":244,"mean":11.74},"off2-on1":{"pixels":223587,"share":0.97043,"max":243,"mean":11.02},"on1-on2":{"pixels":223139,"share":0.96849,"max":239,"mean":10.41},"on2-off3":{"pixels":222698,"share":0.96657,"max":252,"mean":9.79}}
+  B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":222654,"share":0.96638,"max":239,"mean":11.52},"off2-on1":{"pixels":212396,"share":0.92186,"max":228,"mean":9.14},"on1-on2":{"pixels":199612,"share":0.86637,"max":246,"mean":7.28},"on2-off3":{"pixels":183089,"share":0.79466,"max":244,"mean":5.85}}
+  A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 11.52): true
+PROBE CLDSKIP: SAME
+
+== probe_retro.txt ==
+  clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.5}
+  A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":228137,"share":0.99018,"max":247,"mean":11.98},"off2-on1":{"pixels":227491,"share":0.98737,"max":244,"mean":11.27},"on1-on2":{"pixels":226973,"share":0.98513,"max":239,"mean":10.79},"on2-off3":{"pixels":224301,"share":0.97353,"max":251,"mean":10.23}}
+  B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":225155,"share":0.97724,"max":245,"mean":12.11},"off2-on1":{"pixels":215338,"share":0.93463,"max":237,"mean":9.64},"on1-on2":{"pixels":200226,"share":0.86904,"max":249,"mean":7.8},"on2-off3":{"pixels":182296,"share":0.79122,"max":248,"mean":6.31}}
+  A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 12.11): true
+PROBE CLDSKIP: SAME
