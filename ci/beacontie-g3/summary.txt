@@ -1,1 +1,66 @@
-RUNNING beacontie-g3 (WORKER-3 helper 2, 06:12Z)
+RUNNING beacontie-g3 (WORKER-3 helper 2, partial at 07:10Z): 11 of 37 cards done
+beacontie-g3: tree 5bbb02dbb21c79c60a3848526d58e58d4d189477; HEAD 5bbb02dbb21c79c60a3848526d58e58d4d189477 checked (= the tree); alone; build exit 0 (uncommitted)
+
+== pre-check (before the run): all 37 --only paths exist in the tree (test -f each: 0 missing).
+== fragment -> card (the tool's own card-list rule replayed read-only, 'file or name CONTAINS the fragment', out of 106 cards):
+  builds/candidates/electric_trainer.json -> list:61 Electric trainer (builds/candidates/electric_trainer.json)
+  bugReports/cessnaFloatsWOrks.json -> list:4 Cessna 172 floats (career) (bugReports/cessnaFloatsWOrks.json)
+  builds/rufus_2026-10-18_certified.json -> list:7 Rufus (builds/rufus_2026-10-18_certified.json)
+  builds/cub_2026-09-20.json -> list:26 Client Cub (builds/cub_2026-09-20.json)
+  builds/candidates/stol_cub_showcase.json -> list:13 STOL Cub (builds/candidates/stol_cub_showcase.json)
+  builds/candidates/ugly_bi.json -> list:17 ugly bi (builds/candidates/ugly_bi.json)
+  builds/candidates/build_v8_pusher_2026-09-11.json -> list:21 pusherLight (builds/candidates/build_v8_pusher_2026-09-11.json)
+  builds/candidates/flydiy-build (4).json -> list:22 twinBoomFail (builds/candidates/flydiy-build (4).json)
+  builds/candidates/B-ITES.json -> list:23 B-ITES (builds/candidates/B-ITES.json)
+  builds/candidates/build_v7_ultralight_2026-09-05_floats.json -> list:27 Ultralight twin on floats (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)
+  builds/candidates/pawnee (1).json -> list:24 Pawnee (builds/candidates/pawnee (1).json)
+  builds/candidates/pc6_floats_2026-11-13.json -> list:58 PC-6 on Wiplines (builds/candidates/pc6_floats_2026-11-13.json)
+  builds/candidates/ls4_2026-11.json -> list:97 LS4-alike (builds/candidates/ls4_2026-11.json)
+  builds/player/beaver_2026-12-04.json -> list:102 Beaver (builds/player/beaver_2026-12-04.json)
+  builds/player/christen_eagle_2026-12-04.json -> list:103 Christen Eagle (builds/player/christen_eagle_2026-12-04.json)
+  builds/player/lazair_2026-12-04.json -> list:104 Lazair (builds/player/lazair_2026-12-04.json)
+  builds/player/minimax_2026-12-04.json -> list:105 Mini-Max (builds/player/minimax_2026-12-04.json)
+  builds/player/spitfire_wip_2026-12-04.json -> list:106 Spitfire (WIP) (builds/player/spitfire_wip_2026-12-04.json)
+  builds/player/chinook_stol_2026-12-04.json -> list:107 Chinook STOL (builds/player/chinook_stol_2026-12-04.json)
+  builds/player/garage_touring_prototype_2026-12-04.json -> list:108 Garage Touring Prototype (builds/player/garage_touring_prototype_2026-12-04.json)
+  builds/player/pa28_cherokee_2026-12-04.json -> list:109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  builds/player/pipistrel_starter_2026-12-04.json -> list:110 Pipistrel Starter (builds/player/pipistrel_starter_2026-12-04.json)
+  builds/player/risen_2026-12-04.json -> list:111 Risen (builds/player/risen_2026-12-04.json)
+  builds/cessna_stol_2026-12-07.json -> list:113 Cessna STOL (builds/cessna_stol_2026-12-07.json)
+  builds/player/blue_plane_2026-12-20.json -> list:123 Dart 20 (builds/player/blue_plane_2026-12-20.json)
+  builds/player/blue_plane_4_2026-12-20.json -> list:124 Dart 40 (builds/player/blue_plane_4_2026-12-20.json)
+  builds/player/the_bee_2026-12-21.json -> list:125 The Bee (builds/player/the_bee_2026-12-21.json)
+  builds/player/baron_2026-12-20.json -> list:126 Baron (builds/player/baron_2026-12-20.json)
+  builds/boatlab/aftBlade.json -> list:114 Boat lab: Aft blade pusher (builds/boatlab/aftBlade.json)
+  builds/boatlab/seawind.json -> list:115 Boat lab: Fin tractor on tip floats (builds/boatlab/seawind.json)
+  builds/boatlab/pylonTractor.json -> list:116 Boat lab: Pylon tractor (builds/boatlab/pylonTractor.json)
+  builds/boatlab/be103.json -> list:117 Boat lab: Twin on the hull (builds/boatlab/be103.json)
+  builds/boatlab/tandem.json -> list:118 Boat lab: Tandem pylon push-pull (builds/boatlab/tandem.json)
+  builds/boatlab/rodBoat.json -> list:119 Boat lab: Rod boat (builds/boatlab/rodBoat.json)
+  builds/boatlab/twoStep.json -> list:120 Boat lab: Two-step hull (builds/boatlab/twoStep.json)
+  builds/boatlab/fourBare.json -> list:121 Boat lab: Four bare engines (builds/boatlab/fourBare.json)
+  builds/boatlab/pushAft.json -> list:122 Boat lab: Twin-boom pusher (builds/boatlab/pushAft.json)
+  every fragment matched exactly one card; none matched several, none matched none; 37 cards to run
+
+== card lines (word for word, run.log)
+same   list:61 Electric trainer  (builds/candidates/electric_trainer.json)  slices 0  lamps 0  293 s
+same   list:4 Cessna 172 floats (career)  (bugReports/cessnaFloatsWOrks.json)  slices 3  lamps 35  347 s
+same   list:7 Rufus  (builds/rufus_2026-10-18_certified.json)  slices 3  lamps 23  261 s
+same   list:26 Client Cub  (builds/cub_2026-09-20.json)  slices 3  lamps 27  279 s
+same   list:13 STOL Cub  (builds/candidates/stol_cub_showcase.json)  slices 0  lamps 0  265 s
+same   list:17 ugly bi  (builds/candidates/ugly_bi.json)  slices 3  lamps 27  322 s
+same   list:21 pusherLight  (builds/candidates/build_v8_pusher_2026-09-11.json)  slices 3  lamps 23  301 s
+same   list:22 twinBoomFail  (builds/candidates/flydiy-build (4).json)  slices 6  lamps 25  264 s
+same   list:23 B-ITES  (builds/candidates/B-ITES.json)  slices 3  lamps 27  300 s
+same   list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)  slices 3  lamps 23  323 s
+same   list:24 Pawnee  (builds/candidates/pawnee (1).json)  slices 3  lamps 19  301 s
+
+== TIEFLEET
+(no TIEFLEET line yet)
+
+== MOVED lines (whole)
+(none)
+
+== steps
+build exit 0
+tie start 06:12:44

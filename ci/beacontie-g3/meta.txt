@@ -1,0 +1,1 @@
+tree 5bbb02dbb21c79c60a3848526d58e58d4d189477 (claude/ci-input-beacontie-g3), HEAD 5bbb02dbb21c79c60a3848526d58e58d4d189477 checked; fresh detached worktree; alone; setsid/nohup, no time limit

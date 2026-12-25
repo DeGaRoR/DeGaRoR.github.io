@@ -1,0 +1,12 @@
+cards 106
+same   list:61 Electric trainer  (builds/candidates/electric_trainer.json)  slices 0  lamps 0  293 s
+same   list:4 Cessna 172 floats (career)  (bugReports/cessnaFloatsWOrks.json)  slices 3  lamps 35  347 s
+same   list:7 Rufus  (builds/rufus_2026-10-18_certified.json)  slices 3  lamps 23  261 s
+same   list:26 Client Cub  (builds/cub_2026-09-20.json)  slices 3  lamps 27  279 s
+same   list:13 STOL Cub  (builds/candidates/stol_cub_showcase.json)  slices 0  lamps 0  265 s
+same   list:17 ugly bi  (builds/candidates/ugly_bi.json)  slices 3  lamps 27  322 s
+same   list:21 pusherLight  (builds/candidates/build_v8_pusher_2026-09-11.json)  slices 3  lamps 23  301 s
+same   list:22 twinBoomFail  (builds/candidates/flydiy-build (4).json)  slices 6  lamps 25  264 s
+same   list:23 B-ITES  (builds/candidates/B-ITES.json)  slices 3  lamps 27  300 s
+same   list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)  slices 3  lamps 23  323 s
+same   list:24 Pawnee  (builds/candidates/pawnee (1).json)  slices 3  lamps 19  301 s
