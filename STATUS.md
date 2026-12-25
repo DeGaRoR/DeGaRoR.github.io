@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T12:28:13Z (UTC)
+- updated: 2026-12-25T13:27:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: regroup-oo-b (step 2 of 4: DERIVED)
-- last progress: 2026-12-25T12:28:13Z deform-camel dropped (moved to WORKER-9)
+- running: regroup-oo-b (step 2 of 4: DERIVED, 9/21)
+- last progress: 2026-12-25T13:27:25Z check-in pushed to claude/ci-results-reds-w6-ping for * A0 REDS
 
 ## Queue (in order)
 RUNNING: regroup-oo-b (* Garage, A0's go; e7ae60574: OPENORDER 3/4+4/4 side by side, JOIN,PILLAR,JOINPARITY,DERIVED, UISMOKE; out claude/ci-results-regroup-oo-b; + step 4 GARAGEIDS; then OPENORDER 3/4 once more alone, OOM-killed beside 2/4) -> HELD (start only if they end before ~15:30Z; Brutus-3's full count from ~17:30 A0 REDS' time): dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
