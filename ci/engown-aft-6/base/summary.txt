@@ -1,4 +1,4 @@
-RUNNING engown-aft-6-base
+RUNNING engown-aft-6-base: batch 1 of 2 since 2026-12-25T10:58:46Z
 ENGCONFIG (not run yet)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
