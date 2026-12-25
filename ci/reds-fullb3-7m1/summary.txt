@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-7m1: batch 3 of 4 since 2026-12-25T17:35:09Z
+RUNNING reds-fullb3-7m1: batch 4 of 4 since 2026-12-25T18:06:00Z
 FREIGHT PASS
 CESSNAVREF PASS [2 shards: PASS,PASS]
 INSTANTREL PASS [3 shards: PASS,PASS,PASS]
