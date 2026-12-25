@@ -1046,6 +1046,7 @@
    "fltKitPrevN": 0,
    "fltKitPrevMat": 0,
    "fltKitPrevPitch": -1,
+   "fltKitPrevDrop": 0,
    "acc_fuelCap_sL": 0,
    "acc_fuelCap_lv": 0,
    "acc_fuelCapWing_sL": 0,
@@ -1090,6 +1091,8 @@
    "acc_grabHandle_lv": 0,
    "acc_tieDownTail_sL": 0,
    "acc_tieDownTail_lv": 0,
+   "eng_cylK": 1.352,
+   "eng_coverStyle": 1,
    "cw_scoopFollow": 1,
    "cw_scoopAft": 1,
    "cw_scoopHold": 0.33
@@ -1427,16 +1430,22 @@
     {
      "aft": 0,
      "k": 1,
-     "turned": 0
+     "turned": 0,
+     "ring": 0.00767,
+     "band": 0
     },
     {
      "aft": 1,
      "k": 2.124932444288054,
-     "turned": 1
+     "turned": 1,
+     "ring": 0.0163,
+     "band": 0
     }
    ],
-   "headsOut": 0.01672,
-   "headsAll": 0.26756
+   "headsOut": 0,
+   "headsAll": 0.21828,
+   "ring": 0.00767,
+   "band": 0
   },
   "v": 10,
   "meta": {
