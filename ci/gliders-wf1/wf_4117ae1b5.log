@@ -1,0 +1,17 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch ls4                       sailplane  semi 7.50 m | park-jig -1.16 % | 1 g-park 47.9 cm = 6.39 % (band <= 6) | linearity 1.96 | CG 30.7 cm ahead of the front spar: rear spar 20 %
+  ok   deterministic: the metal Cessna twice, to the bit
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 60.2 mm)  [baseline 0.063]
+  FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  1 wings measured, 2 findings: 1 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.44 % | 1 g-park 91.5 cm = 16.65 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+  238.9 kg on the nose node (ENGL): the CG from x 1.108 to 0.797, the front spar's foremost station 0.847
+  T-RUEX, offset CG, no floor    braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.0 cm = 1.08 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 0 %
+  T-RUEX, offset CG              braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.0 cm = 1.08 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 20 %
+  ok   SELFTEST: the offset CG is red on the split without the floor and holds with it (linearity 1.79 without, 1.79 with)
+  RED arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+GATE WINGFLEX: FAIL (1)

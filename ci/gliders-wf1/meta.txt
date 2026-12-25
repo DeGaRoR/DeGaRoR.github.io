@@ -1,0 +1,7 @@
+start 2026-12-25T06:50:23Z nproc 4 kills 0
+88761dc5ad6603124e130cdbaa07d5c7babbafe1 rc=0 HEAD after build 88761dc5ad6603124e130cdbaa07d5c7babbafe1 2026-12-25T06:51:16Z kills 0
+ba48bc7c08a1150ea1980c9c004dacf84d338406 rc=0 HEAD after build ba48bc7c08a1150ea1980c9c004dacf84d338406 2026-12-25T06:52:07Z kills 0
+44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce rc=0 HEAD after build 44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce 2026-12-25T06:52:59Z kills 0
+4117ae1b5b0dd095fc8c51c2ad4f2a9d01489696 rc=1 HEAD after build 4117ae1b5b0dd095fc8c51c2ad4f2a9d01489696 2026-12-25T06:53:51Z kills 0
+f1b796d932502ced5fb1470778828672a2f813b5 rc=1 HEAD after build f1b796d932502ced5fb1470778828672a2f813b5 2026-12-25T06:54:42Z kills 0
+cmd (per ref, from the worktree root): git fetch origin $r; git checkout -f $r; HEAD check; (cd flyDiy && node tools/build.js > /dev/null 2>&1; node tools/_wingflex_check.js --only=ls4 --verbose) > wf_${r:0:9}.log 2>&1; run on WORKER-7 alone, no helper; nothing committed

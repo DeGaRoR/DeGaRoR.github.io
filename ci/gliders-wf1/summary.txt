@@ -1,0 +1,34 @@
+DONE gliders-wf1: WINGFLEX ls4 on 5 refs: PASS on 88761dc5a, ba48bc7c0, 44f6632a3; FAIL (1) on 4117ae1b5, f1b796d93 (the 1 g-park row 6.00 % -> 6.39 %, band <= 6). Each ref: git checkout -f, HEAD checked before and after the build, built, then node tools/_wingflex_check.js --only=ls4 --verbose (from flyDiy/)
+
+88761dc5ad6603124e130cdbaa07d5c7babbafe1 (brutus-1 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, c)
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 1.85 | CG 29.5 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  GATE WINGFLEX: PASS
+
+ba48bc7c08a1150ea1980c9c004dacf84d338406 (physics-1: merge deform-stabtie-1 (96e30dbcf, Deform, WS-557: the stab tip ties' stiffness)
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 1.85 | CG 29.5 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  GATE WINGFLEX: PASS
+
+44f6632a374f3bf88b8b0e7191d2d87f2ccb9fce (GLIDERS (WS-524) GATE ENGINEDIALS: the Ruppert row's point (* A0 REDS 25 Dec: red on claud)
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.87 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 2.00 | CG 29.4 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.4 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  GATE WINGFLEX: PASS
+
+4117ae1b5b0dd095fc8c51c2ad4f2a9d01489696 (WS-524 THE PHYSICS MAPS: spec.sizing on the 21 cards, cut on the PHYSICS physics (PHYSICS_)
+  arch ls4                       sailplane  semi 7.50 m | park-jig -1.16 % | 1 g-park 47.9 cm = 6.39 % (band <= 6) | linearity 1.96 | CG 30.7 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 60.2 mm)  [baseline 0.063]
+  FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  RED arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  GATE WINGFLEX: FAIL (1)
+
+f1b796d932502ced5fb1470778828672a2f813b5 (PHYSICS TRIAL 1 (test branch, no ready, never lands as is; A0 25 Dec): * Deform maps head )
+  arch ls4                       sailplane  semi 7.50 m | park-jig -1.16 % | 1 g-park 47.9 cm = 6.39 % (band <= 6) | linearity 1.96 | CG 30.7 cm ahead of the front spar: rear spar 20 %
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 60.2 mm)  [baseline 0.063]
+  FAIL arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  RED arch ls4: 1 g - park 6.39 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  GATE WINGFLEX: FAIL (1)
+
