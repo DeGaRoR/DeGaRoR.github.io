@@ -81,6 +81,20 @@ function farWant(eye, need, shown) {
   return true;
 }
 // ---- PATCH FAR (G3088) END --------------------------------------------------------------------------------------------
+// ---- HIT BANK (WS-632) BEGIN (GATE HITBOX lifts it by these two lines) -------------------------------------------------
+// The next pending obstacle to register in flight (make's hitBankStep). c: the pending obstacles as { i, d }, NEAREST FIRST (d:
+// metres from the aircraft); ready(i): its meshes are in (hitReady). One within `near` registers whatever the bank - a
+// building is solid before the aircraft can reach it - and the nearest goes first; one farther only on a positive bank.
+// -> { i, must } or null (nothing registers this frame)
+function hitPickNext(c, ready, near, bank) {
+  for (let q = 0; q < c.length; q++) {
+    const must = c[q].d <= near;
+    if (!must && !(bank > 0)) return null;
+    if (ready(c[q].i)) return { i: c[q].i, must };
+  }
+  return null;
+}
+// ---- HIT BANK (WS-632) END ---------------------------------------------------------------------------------------------
 // PERF-WORLDBUILD (22 Nov 2026): THE MATERIAL MAP'S RASTER, SELF-CONTAINED - paintMaterials' loop (the record's material
 // polygons' weights, O.materialWeight, into the N x N RGBA bytes D over the world box mb / MW / MH; slots[q]: material q's
 // channel, -1 none). The page runs it; with ?patchw=1 the house worker runs THIS SOURCE TEXT on its own composition
@@ -3848,7 +3862,7 @@ function make(THREE, scene, world, rec0, opts) {
   function tickPost(dt) {
     if (SIDEL.ids.size) sideTick();   // (WS-369: the roads' border laid once the player flies)
     let t = tmNow(), t1;
-    hitPendingStep();
+    hitPendingStep(true);   // (WS-632: in flight on the stream's bank, the nearest first)
     t1 = tmNow(); TM.ms[TMI.hit] += t1 - t; t = t1;
     if (TRAMS.size) for (const [, tr] of TRAMS) { tr.run.tick(dt).apply(); if (CABIN_FAR > 0 && tr.cabs) cabinCut(tr.cabs); }
     t1 = tmNow(); TM.ms[TMI.trams] += t1 - t; t = t1;
@@ -4321,8 +4335,39 @@ function make(THREE, scene, world, rec0, opts) {
     try { const s = shared || air || shapeOf(grp, cell || 0.5); if (!s) return 0; if (sk && !shared) HIT_SHARE.set(sk, s.shape); s.tag = tag; const id = R.add(s); (grp.userData.obst = grp.userData.obst || []).push(id); OBST_IDS.add(id); if (then) then(id); return id; }
     catch (e) { console.warn('obstacle', tag, e && e.message); return 0; }
   }
-  function hitPendingStep() {
+  // WS-632 (A0 25 Dec; Perf Lead's home start: the town queue's last ~4 s ran +15 to +70 ms a frame over its 3 ms bank):
+  // IN FLIGHT, THE REGISTRATIONS ARE ON THE STREAM'S BANK. The premises' tick registered one ready obstacle EVERY frame,
+  // outside the bank - a house's raster is tens of ms, a parked aeroplane's ~0.8 s - and the late items' props land
+  // together as the queue ends: a registration a frame, back to back. Now, in flight (the tick's call, the game, no editor,
+  // no loading slice, the stream told where the aircraft is), the ready one NEAREST the aircraft goes first; within
+  // HITBANK.near m it registers whatever the bank (a building is solid before the aircraft can reach it: GATE HITBOX), farther
+  // only while the stream's bank (STREAM.bank: one bank a frame for the builds and their after-work) is positive, and its
+  // cost is taken off it - the debt at most HITBANK.debt ms, so one aeroplane's raster does not hold the town for seconds.
+  // The bank is credited once a frame: by the stream when it runs (S.cf), else here. The loading (its prewarm, its settle
+  // slices), the editor, the benches and the shed (no stream yet: GATE HOUSEWORKER's ticks) keep the old walk.
+  //   ?hitbank=0   the old walk in flight too (the A/B)        ?hitnear=<m>   the near radius (default 600, LOT_NEAR's)
+  const HITBANK = { on: !(typeof location !== 'undefined' && /[?&]hitbank=0(?:&|$)/.test(location.search || '')),
+    near: (m => (m ? +m[1] : 600))(typeof location !== 'undefined' && /[?&]hitnear=([0-9.]+)/.exec(location.search || '')),
+    debt: 48, must: 0, banked: 0, ms: 0, worst: 0 };
+  function hitBankStep() {
+    const S = STREAM;
+    if (S.cf !== freezeTick) { S.cf = freezeTick; S.bank = Math.min(S.cap, S.bank + S.budget); }
+    for (let i = PENDING_HIT.length - 1; i >= 0; i--) if (!PENDING_HIT[i].grp.parent) PENDING_HIT.splice(i, 1);   // torn down before it landed
+    if (!PENDING_HIT.length) return;
+    const c = [];
+    for (let i = 0; i < PENDING_HIT.length; i++) { const e = PENDING_HIT[i].grp.matrixWorld.elements; c.push({ i, d: Math.hypot(e[12] - S.ax, e[14] - S.az) }); }
+    c.sort((a, b) => a.d - b.d || b.i - a.i);   // (a tie: the later first, as the old walk from the end)
+    const pick = hitPickNext(c, i => hitReady(PENDING_HIT[i].grp), HITBANK.near, S.bank);
+    if (!pick) return;
+    const q = PENDING_HIT[pick.i]; PENDING_HIT.splice(pick.i, 1);
+    const t = performance.now(); hitAdd(q.grp, q.tag, q.cell, q.then); const ms = performance.now() - t;
+    S.bank = Math.min(S.bank, Math.max(S.bank - ms, -HITBANK.debt));
+    if (pick.must) HITBANK.must++; else HITBANK.banked++;
+    HITBANK.ms += ms; if (ms > HITBANK.worst) HITBANK.worst = ms;
+  }
+  function hitPendingStep(fromTick) {
     if (!PENDING_HIT.length || sliceSpent()) return;   // (G1075: the settle's slice spent - the next call)
+    if (fromTick && HITBANK.on && o.game && !(o.editing && o.editing()) && !(typeof window !== 'undefined' && window.FLYDIY_SLICE) && isFinite(STREAM.ax)) return hitBankStep();
     for (let i = PENDING_HIT.length - 1; i >= 0; i--) {
       const q = PENDING_HIT[i];
       if (!q.grp.parent) { PENDING_HIT.splice(i, 1); continue; }     // torn down before it landed
@@ -4955,6 +5000,7 @@ function make(THREE, scene, world, rec0, opts) {
   }
   const STREAM = { reach: 6000, budget: 3, cap: 12, resort: 60, bank: 0, cx: NaN, cz: NaN, near: 0, ms: 0, built: 0, slow: [] };   // slow: the last builds over 60 ms [id, ms]
   function stream(cx, cz) {
+    STREAM.ax = cx; STREAM.az = cz;   // (WS-632: the aircraft, for the registrations' order)
     if (ktWait()) return 0;   // (C3c: nothing of the town before the kit is known - the town step waited for it)
     ktBuild();
     if (hwOn()) return streamW(cx, cz);
@@ -4965,7 +5011,7 @@ function make(THREE, scene, world, rec0, opts) {
       sortFrom(cx, cz); S.cx = cx; S.cz = cz;
       let k = 0; while (k < queue.length && queue[k]._d <= S.reach) k++; S.near = k;
     }
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget); S.cf = freezeTick + 1;   // (WS-632: credited this frame - the tick that follows adds nothing)
     if (!(queue[0]._d <= S.reach) || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;
@@ -5221,12 +5267,13 @@ function make(THREE, scene, world, rec0, opts) {
   // is placed on the stream's own bank (an upload's worth, not a generation's) and rises (G673)
   function streamW(cx, cz) {
     const S = STREAM;
+    S.ax = cx; S.az = cz;   // (WS-632)
     if (!queue.length && !HWQ.order.length) { S.near = 0; return 0; }
     if (queue.length && (!(Math.abs(cx - S.cx) + Math.abs(cz - S.cz) < S.resort) || queue[0]._d === undefined)) { sortFrom(cx, cz); S.cx = cx; S.cz = cz; }
     const take = []; while (queue.length && queue[0]._d <= S.reach) take.push(queue.shift());
     if (take.length) hwDispatch(take);
     S.near = HWQ.order.length;
-    S.bank = Math.min(S.cap, S.bank + S.budget);
+    S.bank = Math.min(S.cap, S.bank + S.budget); S.cf = freezeTick + 1;   // (WS-632)
     if (!HWQ.order.length || S.bank <= 0) return 0;
     const t0 = performance.now();
     let n = 0;
@@ -5753,6 +5800,7 @@ function make(THREE, scene, world, rec0, opts) {
     owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length, life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
     geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
+    hitBank: HITBANK,   // (WS-632: the registrations in flight - must / banked counts, ms, worst)
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
     // PROP-VIEW (WS-301): the town kit's props by the scenery row (gfx_settings apply): k x a kind's size is its reach; Infinity = every row to propFar
     setPropK: k => { CITY.propK = k; if (CITY.host && CITY.host.setPropK) CITY.host.setPropK(k); }, propView: () => (CITY.host && CITY.host.propView) || null, propMissing: cam => (CITY.host && CITY.host.propMissing ? CITY.host.propMissing(cam) : -1),

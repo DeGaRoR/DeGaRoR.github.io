@@ -171,6 +171,35 @@ console.log('2. every archetype from its spec');
   // (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing. THIS row was passing that day: it stops counting by the same rule, A0 tells the user)
   console.log('  time each in a fraction of a second  (slowest ' + tMax.toFixed(0) + ' ms, first calls pay the JIT; 400 ms was the limit)');
 }
+// ---- 2b WS-632 (A0 25 Dec): IN FLIGHT THE REGISTRATIONS GO ON THE STREAM'S BANK - and a building is solid before the
+// aircraft can reach it: within the near radius one registers whatever the bank, the nearest ready first; farther ones wait
+// for a positive bank. The page's own hitPickNext (render_premises.js HIT BANK block, lifted as text), and the page's wiring.
+{
+  console.log('2b. WS-632: the registrations in flight, near first (render_premises hitPickNext)');
+  const fs = require('fs');
+  const RP = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+  const a = RP.indexOf('// ---- HIT BANK (WS-632) BEGIN'), b = RP.indexOf('// ---- HIT BANK (WS-632) END');
+  if (check(a > 0 && b > a, 'the HIT BANK block is in render_premises.js')) {
+    const pick = new Function(RP.slice(a, b) + '\nreturn hitPickNext;')();
+    const all = () => true, none = () => false, C = ds => ds.map((d, i) => ({ i, d }));
+    const p1 = pick(C([120, 900]), all, 600, -40);
+    check(p1 && p1.i === 0 && p1.must, 'a ready obstacle 120 m off registers on a bank 40 ms in debt (must)', JSON.stringify(p1));
+    const p2 = pick(C([700, 900]), all, 600, -0.1);
+    check(p2 === null, 'nothing within 600 m and the bank spent: nothing registers this frame', JSON.stringify(p2));
+    const p3 = pick(C([700, 900]), all, 600, 2);
+    check(p3 && p3.i === 0 && !p3.must, 'the bank positive: the nearest far one registers (banked)', JSON.stringify(p3));
+    const p4 = pick(C([50, 300, 900]), i => i !== 0, 600, -10);
+    check(p4 && p4.i === 1 && p4.must, 'a nearer one whose meshes are not in does not hold the next near one', JSON.stringify(p4));
+    const p5 = pick(C([50, 900]), i => i !== 0, 600, -10);
+    check(p5 === null, '...and a far one still waits for the bank', JSON.stringify(p5));
+    const p6 = pick(C([600, 601]), all, 600, -1);
+    check(p6 && p6.i === 0 && p6.must, 'the radius itself is near (600 m registers)', JSON.stringify(p6));
+    check(pick([], all, 600, 5) === null && pick(C([10]), none, 600, 5) === null, 'none pending, or none ready: nothing');
+    // the wiring: the tick's call takes the bank, the near radius covers the lots' (LOT_NEAR 600), the stream credits once
+    check(/hitPendingStep\(true\);/.test(RP) && /near: \(m => \(m \? \+m\[1\] : 600\)\)/.test(RP), 'the premises\' tick asks in flight (hitPendingStep(true)), the near radius 600 m by default');
+    check((RP.match(/S\.cf = freezeTick \+ 1;/g) || []).length === 2, 'both streams (the page\'s, the worker\'s) mark the frame\'s credit');
+  }
+}
 if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('GATE HITBOX: ' + (bad ? 'FAIL' : 'PASS')); process.exit(bad ? 1 : 0); }
 
 // ---- 3 the captures, the page in node ------------------------------------------------------------------------------

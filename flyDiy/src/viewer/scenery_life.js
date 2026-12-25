@@ -792,6 +792,8 @@ function make(THREE, host) {
   // is stood again only by a full stand (a record or a life change, dirty()). Stood whole or a house at a time, the
   // houses in the same order give the same items (GATE LIFE).
   let BASE = { list: [], occ: [] }, PARTS = new Map(), PEND = [], SEED = 0, ADD = false, ADDED = false;
+  let PACKN = 0, PACK_FULL = true;   // (WS-632: the parts in the last pack; a part taken away since: the next pack whole)
+  const PACK_ADD = !(typeof location !== 'undefined' && /[?&]lifeappend=0(?:&|$)/.test(location.search || ''));
   const LIFE_SLICE_MS = 4;   // a frame's share of the houses' parts (a house over it finishes; the next waits a frame)
   function place() {
     const t0 = performance.now();
@@ -860,7 +862,7 @@ function make(THREE, host) {
       ADD = false;
       let gone = false;
       for (const id of Array.from(PARTS.keys())) if (!houses || houses.get(id) !== PARTS.get(id).h) { PARTS.delete(id); gone = true; ADDED = true; }
-      if (gone) { OCCG = new Map(); for (const q of BASE.occ) occupy(q[0], q[1], q[2]); for (const P of PARTS.values()) for (const q of P.occ) occupy(q[0], q[1], q[2]); }
+      if (gone) { OCCG = new Map(); for (const q of BASE.occ) occupy(q[0], q[1], q[2]); for (const P of PARTS.values()) for (const q of P.occ) occupy(q[0], q[1], q[2]); PACK_FULL = true; }
       PEND.length = 0;
       if (houses) for (const [id] of houses) if (!PARTS.has(id)) PEND.push(id);
     }
@@ -870,14 +872,57 @@ function make(THREE, host) {
       const id = PEND.shift(), h = houses && houses.get(id);
       if (h) { standHouse(id, h); ADDED = true; stats.adds++; }
     }
-    if (!PEND.length && ADDED) { ADDED = false; packAll(); }
+    if (!PEND.length && ADDED) { ADDED = false; if (PACK_ADD && !PACK_FULL) packAppend(); else packAll(); }
     stats.addMs = performance.now() - t0;
   }
+  // WS-632 (A0 25 Dec, Perf Lead's home start: the town queue's last ~4 s over its bank): THE RE-PACK OF WHAT LANDED ONLY.
+  // Every house that landed re-packed EVERY item of the life (packAll: the whole list copied, every matrix, every cell) and
+  // the next draw re-made the whole near ring - O(town) a landing, dearer with every house built. A landing ADDS parts at
+  // the end of PARTS (standHouse: a house stood again goes last; a part taken away is the `gone` above, a full pack), so the
+  // whole pack's list is the last pack's with the new parts' items after it: appended here, in the same order, to the same
+  // cells (an item's index only grows, so a cell's list is the whole pack's), a new cell after the others (its first item
+  // is new), the ring told of the cells that came or reach farther. items(), the cells and the draw's lists are the whole
+  // pack's (GATE LIFE 2c). ?lifeappend=0: the whole re-pack at every landing, as before (the A/B).
   function packAll() {
     const t0 = performance.now();
     LIST = BASE.list.slice();
     for (const P of PARTS.values()) for (const it of P.list) LIST.push(it);
     pack();
+    PACKN = PARTS.size; PACK_FULL = false;
+    stats.packMs = performance.now() - t0;
+  }
+  function packAppend() {
+    const t0 = performance.now();
+    const add = []; let k = 0;
+    for (const P of PARTS.values()) { if (k++ >= PACKN) for (const it of P.list) add.push(it); }
+    PACKN = PARTS.size;
+    if (add.length) {
+      const n0 = IT.n, n = n0 + add.length;
+      if (n * 16 > IT.M.length) {   // (room for twice as many: a landing does not re-allocate)
+        const cap = Math.max(n, 2 * n0, 64), grow = (A, T, w) => { const B = new T(cap * w); B.set(A.subarray(0, n0 * w)); return B; };
+        IT.M = grow(IT.M, Float32Array, 16); IT.kind = grow(IT.kind, Uint16Array, 1); IT.tint = grow(IT.tint, Float32Array, 3);
+      }
+      const byCat = Object.assign({}, stats.byCat || {}), fresh = new Map(), wider = new Set();
+      for (let q = 0; q < add.length; q++) {
+        const it = add[q], i = n0 + q;
+        IT.M.set(it.m, i * 16); IT.kind[i] = it.k; IT.cat[i] = it.cat;
+        const t = it.t || [1, 1, 1]; IT.tint[i * 3] = t[0]; IT.tint[i * 3 + 1] = t[1]; IT.tint[i * 3 + 2] = t[2];
+        byCat[it.cat] = (byCat[it.cat] || 0) + 1;
+        const key = Math.floor(it.m[12] / CELL) + ',' + Math.floor(it.m[14] / CELL);
+        let c = IT.cells.get(key); if (!c) IT.cells.set(key, c = { x: (Math.floor(it.m[12] / CELL) + 0.5) * CELL, z: (Math.floor(it.m[14] / CELL) + 0.5) * CELL, far: 0, list: new Int32Array(0) });
+        let L = fresh.get(c); if (!L) fresh.set(c, L = []); L.push(i);
+        const K = KINDS[it.k], far = K.levels[K.levels.length - 1].to; if (far > c.far) { c.far = far; wider.add(c); }
+      }
+      for (const [c, L] of fresh) { const A = new Int32Array(c.list.length + L.length); A.set(c.list); A.set(L, c.list.length); if (!c.list.length) wider.add(c); c.list = A; }
+      IT.n = n; IT.cellList = Array.from(IT.cells.values());
+      stats.items = n; stats.byCat = byCat;
+      if (RING && RING.cellsOf === IT.cells) { const cr = CELL * 0.71; for (const c of wider) RING.add(c, c.x, c.z, c.far * RING_K + cr); }
+      const want = new Set();
+      for (const K of KINDS) for (const l of K.levels) if (l.prop) want.add(l.prop); else if (l.mean) want.add(l.mean);
+      for (const w of want) if (typeof propReady === 'function' && !propReady(w) && typeof propWarm === 'function') propWarm(w).then(() => { dirtyDraw = true; }).catch(() => {});
+      dirtyDraw = true;
+    }
+    stats.packAppends = (stats.packAppends || 0) + 1;
     stats.packMs = performance.now() - t0;
   }
   function pack() {
@@ -1121,6 +1166,8 @@ function make(THREE, host) {
   // the stand NOW (the gate, a script): what tick does once the build queue is empty
   function standNow() { owed = false; place(); beaconSync(); return stats.items; }
   return { root, stats, set, dirty, built, tick, standNow, owedN: () => (owed ? 1 : 0) + PEND.length + (ADD || ADDED ? 1 : 0), draw: e => draw(e), trafficOf, dispose, items,
+    // (WS-632, GATE LIFE 2c: the packed cells - key, far, item indices - an appended pack held to the whole pack's)
+    packCells: () => [...IT.cells].map(([k, c]) => [k, c.far, Array.from(c.list)]),
     // (owedN, PERF-WORLDBUILD: the stand and the parts still owed - the settle gate's ledger. REDS 8 Dec, * Perf Lead's
     // 555f8d9b3 on master's line: this note sat mid-line and hid get cfg and masts behind its // - GATE LIFE threw
     // 'L.masts is not a function' since af0b361cf; on its own lines now, the two exports back)
