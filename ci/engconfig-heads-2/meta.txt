@@ -1,0 +1,10 @@
+job: engconfig-heads-2 (* Livery, on A0's ruling, in place of engconfig-heads-1); WORKER-7 alone, no helper
+candidate c68a92c9b5b8e87d4c645f4795adff1e32e76ed1 (claude/engconfig-heads-wip), base 400129cdedf87ce6f6f40ac0b70271c247a3253c (claude/a0-brutus-3); each: git checkout -f, git clean -fd, HEAD checked, node tools/build.js (never committed), FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1
+/tmp/claude-0/s/037449165271/scratchpad/eh2/gates.log:# HEAD c68a92c9b5b8e87d4c645f4795adff1e32e76ed1 (want c68a92c9b5b8e87d4c645f4795adff1e32e76ed1) 2026-12-25T10:26:31Z; worktree cleaned (git clean -fd); caches off
+/tmp/claude-0/s/037449165271/scratchpad/eh2/gates.log:# build rc=0 HEAD after build c68a92c9b5b8e87d4c645f4795adff1e32e76ed1; git status --short: 7 entries
+/tmp/claude-0/s/037449165271/scratchpad/eh2/gates.log:# rc=1 end 2026-12-25T10:43:15Z; OOM kills during: 0
+/tmp/claude-0/s/037449165271/scratchpad/eh2/base_gates.log:# base HEAD 400129cdedf87ce6f6f40ac0b70271c247a3253c (want 400129cdedf87ce6f6f40ac0b70271c247a3253c) 2026-12-25T10:43:31Z; worktree cleaned; caches off
+/tmp/claude-0/s/037449165271/scratchpad/eh2/base_gates.log:# build rc=0 HEAD after build 400129cdedf87ce6f6f40ac0b70271c247a3253c
+/tmp/claude-0/s/037449165271/scratchpad/eh2/base_gates.log:# TAILWHEEL rc=1 end 2026-12-25T10:49:09Z; OOM kills during: 0
+/tmp/claude-0/s/037449165271/scratchpad/eh2/base_gates.log:# ENGUNITS rc=1 end 2026-12-25T10:59:19Z; OOM kills during: 0
+nproc 4

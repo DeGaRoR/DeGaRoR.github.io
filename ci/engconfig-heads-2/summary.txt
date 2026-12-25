@@ -1,0 +1,40 @@
+DONE engconfig-heads-2: candidate c68a92c9b 8 PASS / 2 FAIL / 0 NO VERDICT (ENGCONFIG PASS; TAILWHEEL FAIL (1), ENGUNITS FAIL (3)); base 400129cde, each red alone: TAILWHEEL FAIL (1), ENGUNITS FAIL (3), the SAME FAIL rows word for word (only check 5's run time differs) = both reds are base reds, not the candidate's
+HEAD checked after checkout -f (worktree cleaned) and after each build; caches off; built, never committed; no OOM kill; WORKER-7 alone, no helper
+
+== candidate c68a92c9b5b8e87d4c645f4795adff1e32e76ed1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGCONFIG,ENGUNITS,ENGHEADS,FLEET,BUILT,COMMITHYGIENE,TAILWHEEL,CARDCORPUS,CARDFUTURE,FRAMES
+  GATE ENGCONFIG: PASS
+  GATE ENGUNITS: FAIL (3)
+      FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+      FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 446 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+      FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+  GATE ENGHEADS: PASS
+      FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+      FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+      FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+      FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+      FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  GATE FLEET: PASS
+  GATE BUILT: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  GATE CARDCORPUS: PASS
+  GATE CARDFUTURE: PASS
+  GATE FRAMES: PASS
+
+== base 400129cdedf87ce6f6f40ac0b70271c247a3253c, each non-PASS gate alone (--jobs=1):
+  GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  GATE ENGUNITS: FAIL (3)
+      FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+      FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 461 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+      FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+
+note: the "FAIL selftest ..." rows inside ENGHEADS (and any other PASS gate) are its self-test's expected catches; the gate's own line is PASS

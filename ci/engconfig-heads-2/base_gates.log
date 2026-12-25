@@ -1,0 +1,243 @@
+# base HEAD 400129cdedf87ce6f6f40ac0b70271c247a3253c (want 400129cdedf87ce6f6f40ac0b70271c247a3253c) 2026-12-25T10:43:31Z; worktree cleaned; caches off
+# build rc=0 HEAD after build 400129cdedf87ce6f6f40ac0b70271c247a3253c
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=TAILWHEEL   # alone
+=== TAILWHEEL ===
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.66 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.65 deg, the touchdown 1 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.71 deg, the touchdown 1.5 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.75 deg, the roll-out 0.99 deg, the touchdown 0.37 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.24 deg / 0.28 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 16.13 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.52 s within 0.25 spans
+  ok   D it flies HOME's circuit and lands (1.43 m/s), the roll-out 0.55 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.24 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.15 m/s), the roll-out 0.56 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.25 s within 0.24 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 15.63 s within 0.37 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.11 m/s), the roll-out 0.42 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.67 s within 0.26 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (1.77 m/s), the roll-out 0.33 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.33 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.33 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.84 m/s), the roll-out 0.54 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 2x (1.18 s), re-engaged 2x (4.59 s), -182 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.053899999999999997 mm), the stroke 189.56 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7127000000000001 deg worst, 1.7127000000000001 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - 1a37876491928fa9 = 1a37876491928fa9
+(335 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+TAILWHEEL FAIL   335.0 s
+total            335.0 s
+
+BATTERY: FAIL — never deliver red.
+# TAILWHEEL rc=1 end 2026-12-25T10:49:09Z; OOM kills during: 0
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=ENGUNITS   # alone
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a nested list in a cage is not read: the list is flat rows
+PASS 1 the engines of every preset, one entry each, and who each is identical to
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the cascade: the Powerplant holds Engine 1, Engine 1 its Cowl 1 and its Propeller 1
+PASS 3 the mount presets are the Powerplant's, not an engine's
+PASS 3 the tree: one part per further engine, named by its number, after Engine 1's and before the fuel, claiming no row; its cowl and propeller under it once it is not identical to another
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second engine stands elsewhere: drawn again
+PASS 3b Cowl 2 selected and Engine 2 identical again: Engine 2 is selected
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine: drawn again when its mounting point is another, and only then
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b the powerplant holds this plane's engines, Engine 1 its own cowl and propeller
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 4b a unit's look is the cowl part's rows, not the engine's nor the propeller's (217 rows)
+PASS 4b with no own look a unit reads P itself
+PASS 4b "its own" starts at what Engine 1 wears, row for row
+PASS 4b its rows move alone, and stay when Engine 1's move (a row Engine 1 did not state too)
+PASS 4b saved and loaded: the same rows (the absent ones absent)
+PASS 4b what it wears: every choice reads back as itself, from every other
+PASS 4b a nacelle starts from the pod shape, and opening it keeps the shape the player gave it
+PASS 4b on the body there is a cowl or none
+PASS 4b "the same as Engine 1" leaves no key behind
+PASS 4b a build whose units share the cowl saves no unit key
+PASS 4c every one of them has both its engines drawn
+PASS 4c one cowl for both engines: two shells, neither its own
+PASS 4c Engine 2 in its own cowl: its shell changes, Engine 1's does not move, its openings are its own
+PASS 4c Engine 2 bare beside a cowled Engine 1
+PASS 4c Engine 2 cowled beside a bare Engine 1
+PASS 4c neither: no shell
+PASS 4c the core says which way an engine is cooled (genCoolOpen)
+PASS 4c ...and cools the cowled one through its own openings
+PASS 7 the pair has both its engines drawn, whatever the rear one wears
+PASS 7 one cowl for the pair: two shells, neither its own
+PASS 7 the rear engine in its own cowl: its shell changes, the front one's does not move, its openings are its own
+PASS 7 a bare rear engine behind a cowled one
+PASS 7 a cowled rear engine behind a bare one
+PASS 7 joined in one nacelle, the rear end its own shape, no new complaint
+PASS 7 a push-pull each side on the wing's pylons, Engine 3 its own: Engine 4 behind the other side is identical to it
+PASS 7 a wing pair, Engine 2 (the right one) its own: its shell changes, the left one's does not move
+PASS 7 four on the wings, Engine 3 its own: Engine 4 is identical to it, 1 and 2 share Engine 1's
+PASS 7 a nose engine identical to a wing engine wears its cowl fitted to the body, no longer than the nacelle
+PASS 7 a heavy nose engine beside others stands on tubes that hold it at their length (mm2)
+PASS 7 ...and a lone one keeps the mount it had
+PASS 4d a propeller's own rows: the propeller part's (disc, blades, material, pitch, cone, design point), not 'fitted', none of the cowl's
+PASS 4d an engine identical to Engine 1 has no propeller of its own (no key written)
+PASS 4d "its own" starts at the propeller it wears, row for row
+PASS 4d Propeller 2's rows move alone, and stay when Propeller 1's move
+PASS 4d saved and loaded: the same propeller
+PASS 4d the list written out (an engine added or moved) keeps it
+PASS 4d the tree's signature says which propellers are their own
+PASS 4d "identical to Propeller 1" again: its rows go, its cowl stays its own, it wears Propeller 1
+PASS 4d "identical to Engine 1" takes the propeller with it
+PASS 4d Propeller 2's part shows its own rows, scoped to it (25)
+PASS 4d a propeller its own but alike, or none of its own: no key on the spec
+PASS 4d its own: the spec's Engine 2 carries what differs (its disc, blades, material and its own pitch, fine)
+PASS 4d Propeller 2 coarse on the same disc: only its pitch is its own, and its thrust law follows it
+FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+PASS 4d the flight model gets Engine 2's own disc: a bigger one pulls harder standing and weighs more in the hand
+PASS 4d its blades are weighed and its thrust is flown (static thrust, both engines: one 2.0 m disc for a 1.6 adds about 4 %)
+PASS 6 every preset turned into a list holds the same engines at the same stations, and stays a list
+PASS 6 "Add an engine" on a push-pull: a wing pair, Engine 3 in a nacelle of its own, Engine 4 identical to it
+PASS 6 ...its blades clear of the body
+PASS 6 another pair
+PASS 6 two per wing: their discs apart
+PASS 6 no room for another pair: refused, nothing changed
+PASS 6 Remove on the right engine of a pair: the pair goes
+PASS 6 one engine per end of the body; none on a fin that is not there
+PASS 6 the rear engine moves up and down by itself
+PASS 6 an engine put on an aerodynamic nose gives it the flat front the presets give it; one put elsewhere leaves the nose alone
+PASS 6 a pair added to a wing twin starts identical to Engine 1
+PASS 6 twenty engines at most: a pair that would make twenty-one is refused
+PASS 6 no function of the parts file is defined again in the built page (the later one would win without a word)
+PASS 6 a pylon pusher moved to the wing starts as the wing does, pulling, one each side
+PASS 6 a push-pull moved to the wing stands outboard of the booms
+PASS 7 one behind it, pushing: the front one pulls, the new one is identical to it
+PASS 7 ...and wears what it wears
+PASS 7 its own cowl starts from the front engine's, on the same mount
+PASS 7 each of the three engines reads its own row
+PASS 7 saved and loaded: every one of its rows, the absent ones too
+PASS 7 one on each side: the other side is identical to this one, front and behind
+PASS 7 ...and back
+PASS 7 the engine before them removed: both keep the cowls they wore
+PASS 7 the one behind removed: it goes alone, no row left
+PASS 7 the switch off: no row left
+PASS 7 ...and none in the tree
+PASS 6 saved and loaded: the same engines
+PASS 6 each engine reads its own mount, the body keeps both its ends
+PASS 6 Remove: the ones after it move up with their own rows, no key left
+PASS 6 Engine 1 removed: the next is Engine 1 and keeps the cowl it wore
+PASS 6 the last mounting point cannot be removed
+PASS 6 an engine tile picked: the list gives way, no key left
+PASS 6 the core flies a nose, a wing pair and a pylon, each on its own nodes; a second nose engine is dropped
+PASS 6 a nose engine added after the wing engines: the levers count as the list does, loaded again too
+PASS 6 twenty engines at most, never half a pair
+PASS 6 port is +z, as the red light says: no place names side -1 port
+PASS 6 an engine lever under a hand makes the levers; Engines is a page of the flight menu
+PASS 7 a lever an engine on the flight screen, the same one as the menu's
+PASS 6 a placed wing engine's bearer is as strong as its engine is heavy; the fixed layouts keep theirs
+PASS 6 a list with no unit in it is clamped as it always was
+PASS 5 every official row has its card file (40 of 40)
+PASS 5 the A/B leaves out only the advisory air model's measured keys (band, gillsPlate, ring), on the cowl and each unit - the core's list is exactly these
+PASS 5 NEG: the face added to the core's list turns the row above red (and would have hidden a real inlet change from the A/B); restored
+PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _eng_mesh.js, _cage_parts.js, _cage_gen.js, _cowl_gen.js) load from git
+PASS 5 every card and layout loads through the game's chain, both sides
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 461 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+ENGUNITS  FAIL   609.7 s
+total            609.7 s
+
+BATTERY: FAIL — never deliver red.
+# ENGUNITS rc=1 end 2026-12-25T10:59:19Z; OOM kills during: 0
