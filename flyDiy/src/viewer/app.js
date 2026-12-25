@@ -17424,7 +17424,7 @@
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
-    sizeKill();                                      // SIZE-BG (A0 25 Dec): the roll-out never waits; a sizing job in its thread dies here (after the CERT-GATES line: GATE CERTGATES reads it right under the route refusal)
+    sizeKill();   // SIZE-BG: the roll-out never waits (rollOut's head is read by gates)
     // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
     // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)
     { const GS = window.GARAGE_SPEC; if (sync && inGarage && GS && GS.settleFloats) GS.settleFloats(); }
