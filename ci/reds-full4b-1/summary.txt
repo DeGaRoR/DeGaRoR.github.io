@@ -1,8 +1,8 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 0 of 7 lines done; updated 18:46:38Z
+RUNNING (WORKER-10, its own container, one lane): 1 of 7 lines done; updated 18:46:58Z
 
-BUILT pending (line 00)
-COMMITHYGIENE pending (line 00)
+BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
+COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
 line 01 (node tools/build.js   # physics-trial-4b): pending
 line 02 (node -e "const f=require('fs');const a=f): pending
 TOUR pending (line 03)
@@ -27,4 +27,4 @@ STRIPSURF pending (line 06)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 1
