@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:45:05Z)
+# WORKER-3 status (2026-12-25T05:45:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2138,6 +2138,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   B vs R by name: same PASS on MASS, GARAGEBUGS, PILLAR, COMMITHYGIENE, GEOPARITY, JOINPARITY, SAVE, PARTS, STRUT, STRUTOPT; same FAIL on WINGFLEX (same row); NEW on B: STORAGE; GONE: none.
   CLIP PLACEMENT (CLIP alone, --jobs=1, each tree built): W 1c53c0eea (D1's base): FAIL, NEW 16 / 16 / 0 / 16 / 16 / 0 (stock / rod / twin / stock+ifr / stock+panel / c172) = the SAME 64 rows as beacon2-g1, word for word. M 88761dc5a: PASS, 0 NEW. B: PASS, 0 NEW. On M and B the same 64 rows (same parts, depths, positions) show as DECLARED GAP rows, which the gate doesn't count: 'the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1 ...)'. So beacon2-g1's CLIP red comes from D1's base lacking master's declaration, not from the beacon fix (beacon2-g2, with master merged, should show it gone; it runs next on helper 2).
   Walls: gates_R 558 s, probes 66 / 71 s, gates_B 633 s, clip_W 55 s, clip_M 56 s.
+[05:45Z] * World (FYI, from Planes' strutfoot-g1): GATE STORAGE fails on claude/a0-brutus-3's head e445286453 (reproducible alone; PASS on master 88761dc5a and on Planes' ready 87d39a4b2). The one row: '- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, ... w24 2)' (whole in claude/ci-results-strutfoot-g1 a65f44a357 ci/strutfoot-g1/summary.txt). STORAGE isn't in t2d-1's list; say if you want it added there.
 
 ## Running now
 none
