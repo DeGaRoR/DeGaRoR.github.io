@@ -1,4 +1,4 @@
-PART physics-table-prelim: 2026-12-25T23:11:25Z, 40 min in
+PART physics-table-prelim: 2026-12-25T23:31:27Z, 60 min in
 job physics-table-prelim (* Game, A0 25 Dec: PRELIMINARY release table); run tree c7f0187a2332d50d4abb3b749067c5e837ca3852 (want c7f0187a2332d50d4abb3b749067c5e837ca3852); nproc 4; UTC start 2026-12-25T22:31:21Z; kills before 0
 tools (fleet_scan.js, physics_table.sh, physics_table_notes.json) from 05fcdc3b201fd5b7997c7c74f184a2502d88965f; physics_table.sh makes its own worktrees ptab/base (2da4199fd9) and ptab/new (c7f0187a23), copies fleet_scan.js into each, builds each for testing (never committed), then fleet_scan --full --list='cls,!boatlab'; worktrees removed at the end by the script
 == ptab.log so far:
@@ -10,6 +10,6 @@ builds/player/beaver_c-iyuk_2026-12-10.json               1657.4 kg  SM   22.1  
 builds/player/race_jojo_2026-12-24.json                    648.8 kg  SM    7.4  cg 0.538 np 0.661  vTaper 0.74 hTaper 0.97 postGap 0.13  Vs 22.3 climb 4.30 roc 4.85 Vmax 62.1 L/D 9.9 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
 44 builds in 1992 s
 == new.log tail:
-builds/candidates/camel_2026-10.json                       728.7 kg  SM    2.1  cg 0.398 np 0.426  vTaper 0.63 hTaper 1.00 postGap 0.13  Vs 19.0 climb 3.97 roc 4.39 Vmax 50.3 L/D 8.7 cert 3.80 / 5.70 sizing applied 0.12 kg stand 0y/0b
-builds/candidates/dc3_2026-10.json                       11030.9 kg  SM   11.7  cg 4.741 np 5.170  vTaper 0.71 hTaper 0.64 postGap 0.48  Vs 34.0 climb 7.46 roc 6.32 Vmax 90.2 L/D 13.2 cert 3.80 / 5.70 sizing applied 41.31 kg stand 3311y/0b first gear at 0.90 s
-builds/pa18_floats_2026-10-23.json                         734.5 kg  SM   16.8  cg 0.686 np 0.971  vTaper 0.59 hTaper 0.55 postGap 0.12  Vs 19.9 climb 4.26 roc 3.73 Vmax 48.6 L/D 8.3 cert 3.80 / 5.70 sizing none - kg stand 0y/0b
+builds/candidates/ls4_2026-11.json                         508.3 kg  SM   32.2  cg 1.680 np 1.917  vTaper 0.60 hTaper 0.86 postGap 0.30  Vs 21.8 climb 0.12 roc - Vmax - L/D 29.8 cert 5.30 / 7.95 sizing applied 2.63 kg stand 0y/0b
+builds/player/christen_eagle_2026-12-04.json               718.0 kg  SM    4.7  cg 0.092 np 0.137  vTaper 0.66 hTaper 0.66 postGap 0.07  Vs 26.4 climb 6.20 roc 6.22 Vmax 56.4 L/D 6.7 cert 6.00 / 9.00 sizing applied 1.42 kg stand 0y/0b
+builds/player/lazair_2026-12-04.json                       276.6 kg  SM   13.2  cg 0.823 np 0.980  vTaper 0.50 hTaper 0.55 postGap 0.67  Vs 15.4 climb 4.89 roc 5.41 Vmax 25.4 L/D 7.8 cert 3.00 / 4.50 sizing applied 0.80 kg stand 0y/10b
