@@ -1,0 +1,71 @@
+  ok   a record normalises: junk points dropped, the end and the margin sound  ({"v":1,"id":"rmy3hdrsl1","name":"my route","end":"hold","margin":60,"pts":[{"x":1,"z":2,"alt":300,"ref":"msl","V":null},{"x":5,"z":6,"alt":200,"ref":"agl","V":40}]})
+  ok   the record round-trips through JSON (the save, the library, the career map)
+  ok   a non-record is none
+  ok   G3611: the end "on to the destination" is a record's end (a contract's stop: the 24 Oct playtest, item 14)
+  ok   a new point defaults to 150 m over the highest ground about it  (380 m over 223)
+  ok   an AGL point is the same default over the ground  (244 agl)
+  ok   AGL -> MSL keeps the altitude  (380 vs 380.2)
+  ok   PILOT-PROFILE's planner (VPROFILE.plan, drawn) flies the gate route as drawn  (168->168 320->319 260->260 215->215 170->170)
+  ok   the gate route from the field is clean (the climb-out not a conflict)  (min clearance 66 m)
+  ok   a point drawn under a hill is red, and said  (TERRAIN: the drawn profile clears what stands under it by -396 m (margin 60) - the pilot flies it higher; WP1 flown at 522 m: the leg's minimum en-route altitude 127 m; WP2 flown at 873 m: the leg's minimum en-route altitude 125 m; WP3 flown at 876 m: the leg's minimum en-route altitude 878 m; WP4 flown at 827 m: the leg's minimum en-route altitude 830 m; WP5 flown at 585 m: the leg's minimum en-route altitude 93 m; WP6 flown at 393 m: the leg's minimum en-route altitude 103 m)
+  ok   a drawing under a leg's minimum en-route altitude is flown higher, and flagged  (WP1 WP2 WP3 WP4 WP5 WP6)
+  ok   a point too steep for the aeroplane is flagged at drawing time  (climbs 4.3 m/s, plan limit +2.1)
+  ok   the plan limits sit inside the law's  ({"climb":2.0633389490660345,"vsUp":2.9476270700943354,"sink":2.4000000000000004,"vsDn":-3})
+  ok   a point's speed is the aeroplane's (clamped), none = the cruise
+  ok   the legs carry the drawn altitudes, WP1..WP5
+  ok   ROUTE-172R (a): the flown route (WP1 1727 / -2563 / 168 m) is clean for the real 172R inside its own plan limit  (WP1 asks 2.355 m/s of the limit +2.549 (7.6 % under); no warning)
+  ok   ROUTE-172R (b): the 175 m drawing (G2125's, for the old 888 kg metal) WARNS on the real 172R at drawing time  (WP1 asks 2.625 m/s against the limit +2.549: climbs 2.6 m/s, plan limit +2.5)
+  ok   ROUTE-172R (c): the mutants turn their rows red - the law removed: (b) red; WP1 back at 175 m: (a) red
+  ROUTE-172R: the 172R 1069.5 kg, best climb 3.641, limit 2.549; WP1 1727 / -2563 / 168 asks 2.355, 175 m asks 2.625
+  model: safe 380 m; gate route min clearance 66 m; hill -396 m; steep climbs 4.3 m/s, plan limit +2.1
+  ok   one route_draw.<h8>.js beside the page (node tools/build.js)  (route_draw.551be74d.js)
+  ok   the page boots without the drawing: nothing fetched, nothing drawn, nothing armed
+  ok   the draw mode asked: route_draw.551be74d.js fetched once, run, the mode on, the rail rebuilt  (route_draw.551be74d.js rails 1)
+  ok   the drawing declares no global of its own (it registers window.ROUTE_DRAW_UI; bound to the page's door)
+  ok   asked again: not fetched again
+  ok   the drawing starts empty, nothing armed
+  ok   five points added, each at its safe default  (180 170 150 150 190)
+  ok   every edit is remembered with the flight (flydiy.routeDraw) and redrawn
+  ok   a point inserted into a leg lands between its ends
+  ok   FLY THIS ROUTE arms the flying pilot  (armed)
+  ok   armed, remembered
+  ok   a new flight's pilot is handed the armed route  (armed)
+  ok   the boot's rule (index.html FLYDIY_ROUTE_WANT) wants the file: an armed route is stored
+  ok   reloaded armed: the drawing ran at boot, the drawn route and its arming are back
+  ok   reloaded armed: the first flight's pilot is handed it
+  ok   the file refused: the stored armed route still reaches the pilot (the door hands the record)
+  ok   the file refused: said, the drawing not there (the next demand tries again)
+  ok   a stored route NOT armed: the boot wants nothing (fetched on demand)
+  ok   leaving it disarms, remembered
+  ok   the panel's profile is routeProfile's, clean for the gate route
+  model: ok
+  ok   fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make)  (min clearance 66 m, vs 2.4 1.5 -1.0 -0.8 -1.0 (WP1 asks 2.36 m/s of the plan limit +2.55))
+  ok   fly:metal: drawn on the ground, the route is armed  (armed)
+  ok   fly:metal: the climb-out hands over to the drawn route  (HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   fly:metal: WP1 captured inside 174 m  (103 m at t=188)
+  ok   fly:metal: WP1 at 168 m +-15  (+4.9 m)
+  fly:metal: WP1 103 m of 174, +4.9 m
+  ok   fly:metal: WP2 captured inside 414 m  (307 m at t=283)
+  ok   fly:metal: WP2 at 320 m +-15  (-9.3 m)
+  fly:metal: WP2 307 m of 414, -9.3 m
+  ok   fly:metal: WP3 captured inside 150 m  (63 m at t=341)
+  ok   fly:metal: WP3 at 260 m +-15  (-1.2 m)
+  fly:metal: WP3 63 m of 150, -1.2 m
+  ok   fly:metal: WP4 captured inside 150 m  (38 m at t=399)
+  ok   fly:metal: WP4 at 215 m +-15  (-1.4 m)
+  fly:metal: WP4 38 m of 150, -1.4 m
+  ok   fly:metal: WP5 captured inside 150 m  (0 m at t=446)
+  ok   fly:metal: WP5 at 170 m +-15  (+1.9 m)
+  fly:metal: WP5 0 m of 150, +1.9 m
+  ok   fly:metal: the vertical speed asked stays inside the published limits  (0 of 21686 steps outside)
+  ok   fly:metal: the vertical speed flown stays inside them (1 s mean, +-0.5 m/s)  (0.0 s outside (0 steps), worst 0.00 m/s past)
+  ok   fly:metal: no terrain conflict on the route (>= 40 m over the ground, no floor flown)  (min 151 m over the ground)
+  ok   fly:metal: the hands: reversals on the route under PILOTACT's 12/min  (da 2.2 dr 3.5 /min over 361 s)
+  ok   fly:metal: the plan published: the route state, the active point, the height asked  (0 of 21686 steps wrong)
+  ok   fly:metal: the pilot's own captures agree with the trace  (103 307 63 38 0)
+  ok   fly:metal: the end (land): landed and stopped on HOME  (completed STOPPED runway HOME after 728 s: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED | 0 route: the drawn route gate: 5 points, then land / 84.3 route-start: flying the drawn route gate from here: WP1 169 m, WP2 319 m, WP3 260 m, WP4 215 m, WP5 170 m / 445.7 route-done: the drawn route flown - to the nearest strip / 445.7 route-arrival: arriving at Jolene AFB 13/31)
+  ok   fly:metal: the nearest strip it lands on  (HOME vs HOME)
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 728 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.58 m/s past); route 84-446 s, min 151 m agl, reversals 2.2/3.5
+  fly:metal: ok (161 s)
+ROUTE: 0 failure(s), 173 s
+GATE ROUTE: PASS
