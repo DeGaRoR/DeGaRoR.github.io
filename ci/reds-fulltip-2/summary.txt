@@ -19,7 +19,7 @@ line 15: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
 line 16: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
 line 17: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
 line 18: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
-line 19: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
+line 19: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE   # registered since 22 Dec, a page gate
 
 Per gate (its own GATE line; FAIL rows word for word under it):
   GATE NIGHTVISIBILITY: PASS
@@ -137,5 +137,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE PATCHWORKER: PASS
   GATE DMGWALL: PASS
   GATE CLOUD: PASS
+  GATE ENGHEADS-PAGE: PASS
 
-counts so far: PASS 108 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
+counts so far: PASS 109 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 4  (DERIVED counts one per aeroplane)
