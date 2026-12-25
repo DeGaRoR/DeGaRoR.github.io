@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T15:07:52Z (UTC)
+- updated: 2026-12-25T15:17:56Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-c172leg-to4 HERE
-- last progress: 15:07Z deform-t4b dropped (WORKER-3)
+- last progress: 15:17Z planes-walls-1 queued
 - queue: reds-c172leg-to4 (* A0 REDS; 932b18515; 3 flights): RUNNING HERE since 14:57Z (~60-80 min); physics first, on A0's word
 livery-ws615-1 (* Livery; 95f9be5e8): next, chained after torun4 (A0: physics first)
 polefar-1 (* A0 Assist; 0f73d6da8c): after livery-ws615-1, chained; the RUNNING line goes up when its build is done; TREESHEETS + IMPSHARE = SKIPPED-BROWSER (node-only box)
+planes-walls-1 (* Planes · seaplanes; a47267122; light): after polefar-1, chained (w26-b/c and w26-h2 were already DONE)
 (relrules-1: STOPPED on request 14:56Z, partial pushed; cardtrip-t1: DROPPED by its owner; deform-t4list: replaced by t4b, never started; deform-t4b: DROPPED by * Deform, moved to WORKER-3, never started)
 
 ## With helpers / alongside
