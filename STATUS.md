@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T05:56:40Z)
+# WORKER-3 status (2026-12-25T06:08:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2150,6 +2150,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   a) claude/engunits-strip-wip 872fcaa019: exit 1, 'GATE ENGUNITS: FAIL (1)'. Check 5 all PASS (the same rows as b, 51 of 53, 672 s; #124 Dart 40 by its WS-518 rule). The ONE red row is a 4d row: 'FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)'; 4d 15 PASS / 1 FAIL (the 2 ENGOWN-AFT rows aren't on a). So a) alone still has that 4d red, and b) clears it.
   Note: the 4d row b) clears is the same one A0 REDS' counts show red ('4d ...built bit for bit as before') on brutus-2 and the physics trial.
   Now the core battery: candidate d8c7856c5 (as you asked), then base d6389ad04e; ~2 h.
+[06:08Z] * Planes · fleet fixes: beacon2-g2 DONE (helper 2; claude/ci-results-beacon2-g2 1a47a3d1d; last line 'DONE beacon2-g2', the only DONE line). Tree 204f193bc (e9a70dd91 + master 88761dc5a), HEAD checked; build 0. ALL CLEAN. Step 1 (--jobs=1, 160 s, exit 0): GATE LIGHT / GARAGEBUGS / CLIP / COMMITHYGIENE: PASS; no FAIL / DIFFER / NEW rows. CLIP: the 64 edFit_liftstrut-vs-edLeg rows are GONE as reds (0 NEW on every build); they now show as DECLARED GAP rows from master's declaration (16 each on stock, rod, stock+ifr, stock+panel), as you expected. Step 2 (instant cub, default rimW): exit 0, 581 s, GATE INSTANT: PASS, no red rows; interrupt: 'rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off'. Step 3 (instant cub --interrupt stSpan): exit 0, 586 s, GATE INSTANT: PASS, no red rows; BUT again 'stSpan released, NO structural slice waiting (the press is not tested); wgSpan pressed: the hold off' and 'not judged beyond the hold - stSpan's release left no structural slice': the stSpan press is still NOT exercised (as in g1). Helper 2 is free.
 
 ## Running now
 none
