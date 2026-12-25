@@ -36,8 +36,8 @@ const CARDS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-20_
   'builds/player/beaver_2026-12-04.json', 'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
   'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
   'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json', 'builds/player/pipistrel_starter_2026-12-04.json',
-  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json'];
-const UNSIZED = { 'builds/candidates/ls4_2026-11.json': 'USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu)' };
+  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json'];
+const UNSIZED = {};   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
 const base = f => path.basename(f, '.json');
 const classOf = b => b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
   : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage';
