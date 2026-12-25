@@ -112,7 +112,12 @@ line 16 (rc 0) DERIVED, an aeroplane a process:
   DERIVED list:124       PASS - GATE DERIVED: PASS (exit 0)
   DERIVED list:47        PASS - GATE DERIVED: PASS (exit 0)
   DERIVED list:113       PASS - GATE DERIVED: PASS (exit 0)
-line 17 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,GARAGEIDS,PANELRULES,ENGN   # registered since 22 Dec
+line 17 (rc 0): BENCHTORN COCKPITCTL GARAGEIDS PANELRULES ENGN
+  BENCHTORN          PASS: GATE BENCHTORN: PASS
+  COCKPITCTL         PASS: GATE COCKPITCTL: PASS
+  GARAGEIDS          PASS: GATE GARAGEIDS: PASS | GATE GARAGEIDS: PASS
+  PANELRULES         PASS: GATE PANELRULES: PASS
+  ENGN               PASS: GATE ENGN: PASS
 line 18 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA
 line 19 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
 line 20 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
@@ -140,4 +145,4 @@ FAIL rows, word for word (per gate):
 -- BOOTLIFT
     FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 87 / FAIL 6 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 92 / FAIL 6 / NO VERDICT 0
