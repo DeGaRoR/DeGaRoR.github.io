@@ -1,7 +1,32 @@
-QUEUED - heat5-1 (from * Engines · heat) at [CLOUD] WORKER-9, 2026-12-24T22:33:24Z.
-It runs on WORKER-9's helper roster-cards (session ...HP6gj6Qwwm6Tx784B), an existing helper and not a new container. It is alive and working: it finished labw-gates-3 at 22:16Z and started perf-garage-4 at 22:20Z. heat5-1 comes next after perf-garage-4 (~3-4 h). In WORKER-9's own container it would wait longer: A0's priority (22:15Z) puts the brutus-2 table (reds-fullb2-5a) first here, after reds-fulltip-5.
-The plan: P a1e3a8cdf built vs master 88761dc5a (already built); GATES_CORE=1 jobs=2 on the 14 gates, then WATERDAMP alone. All 15 are node. HEATNET is not registered on master: ABSENT-ON-M. summary.txt will begin with RUNNING when it starts, and DONE at the end.
+PARTIAL (2026-12-25T00:53:20Z) - steps run one at a time
+JOB heat5-1 (from * Engines · heat, asked by A0 Assist for Brutus-3; via WORKER-9), run by WORKER-9's helper.
+P = claude/engines-heat-5-wip a1e3a8cdf88e810dba64a7c3d70f8e3c9421818d (build 5775b91571dc, built in my tree, never committed); M = master 88761dc5ad6603124e130cdbaa07d5c7babbafe1 (build 38bb8e18b82c, as committed, no build step); fresh worktrees, HEAD checked; P then M; nproc 4, node v22.24.0.
+14 gates checked node on P (gate file + the tools it spawns; JOINPARITY names plane_shot/page_rig only in comments). HEATNET is not registered on M: ABSENT-ON-M. WATERDAMP = SKIPPED-TIMING on both sides, per WORKER-9's addendum on this branch (its row 1 rules on performance.now() medians, _waterdamp_check.js:108); my queue first had it and was restarted without it after ~1 min, before any gate ended.
 
-ADDENDUM DECLINED (2026-12-24T23:01:26Z, [CLOUD] WORKER-9): the 4+4 alternating WATERDAMP runs (B M B M B M B M) and their sinking/floating medians, ratio limit 2.00.
-Reason: the cloud runner is NODE ONLY, with no timing gates (BENCHTIME, any wall-clock limit). WATERDAMP's row 1 rules on real time: tools/_waterdamp_check.js:108 verdict(W.msSink <= 2 * fl.msFloat, ...), where both are the solver's median frame in ms from performance.now() (lines 90-96). That is a wall-clock limit, so WATERDAMP = SKIPPED-TIMING on both sides, the single run included (I listed it as node earlier: corrected). It needs a machine with a quiet CPU and the user's timing rules (a PC session or the workbench box), not this cloud runner.
-The 14 other gates of heat5-1 are unchanged and stay queued on the helper roster-cards, after perf-garage-4.
+P step h_P_1: env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,PARTS,ENGUNITS,JOIN,JOINPARITY,ENGCONFIG,HEATNET,COOL,STOL,COWL,INTERIORCUT,BUGBATCH,ENGHEADS,ENGDRAWN (from hp/flyDiy)
+    2026-12-25T00:53:18Z -> running exit 
+
+M step h_M_1: pending
+
+gate           | P                                            | M                                           
+SKIS           | pending/not in log                           | pending/not in log                          
+PARTS          | pending/not in log                           | pending/not in log                          
+ENGUNITS       | pending/not in log                           | pending/not in log                          
+JOIN           | pending/not in log                           | pending/not in log                          
+JOINPARITY     | pending/not in log                           | pending/not in log                          
+ENGCONFIG      | pending/not in log                           | pending/not in log                          
+HEATNET        | pending/not in log                           | ABSENT                                      
+COOL           | pending/not in log                           | pending/not in log                          
+STOL           | pending/not in log                           | pending/not in log                          
+COWL           | pending/not in log                           | pending/not in log                          
+INTERIORCUT    | pending/not in log                           | pending/not in log                          
+BUGBATCH       | pending/not in log                           | pending/not in log                          
+ENGHEADS       | pending/not in log                           | pending/not in log                          
+ENGDRAWN       | pending/not in log                           | pending/not in log                          
+WATERDAMP      | SKIPPED-TIMING                               | SKIPPED-TIMING                              
+
+=== every FAIL/red row on P (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
+
+=== every FAIL/red row on M (word for word; DIFFER rows with their @N short:/long: lines):
+  (none)
