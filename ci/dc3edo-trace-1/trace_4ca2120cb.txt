@@ -1,0 +1,50 @@
+node keys: p,m,r,tag,plane
+MASS 13129.1 kg, CG 4.7048, 0.0527, 0
+FLOATS {"L":12.8,"B":1.73,"H":1.2588504115915247,"xs":7.3344,"reserve":2.02,"pair":26527}
+spec.tail {"Sh":18.662,"Sv":9.4146,"hSpan":8.0175,"hChord":2.3276,"hX":15.8838,"hTaper":0.6359,"vSweep":21.9496,"stabH":0.0106,"vHeight":4.0194,"vChord":2.3423,"vX":14.8734,"vTaper":0.7083,"vRootDrop":0,"hInc":0}
+spec.engines {}
+t 1 ROLL V 0.25 vy 0.17 pitch 3.29 wet 60.879 ctl {"thr":0.25,"de":0.45,"da":0,"dr":0.005,"brake":0,"flap":0.2,"brakeD":0,"twLock":1} out {"alpha":-0.548,"thrust":8237.96,"pitch":0.057,"thrustK":1,"hydroWet":60.879,"propWet":0}
+t 2 ROLL V 1.09 vy -0.51 pitch 2.2 wet 48.24 ctl {"thr":0.5,"de":0.45,"da":0,"dr":0.008,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.481,"thrust":16475.618,"pitch":0.038,"thrustK":1,"hydroWet":48.24,"propWet":0}
+t 3 ROLL V 2.48 vy 0.01 pitch 3.03 wet 41.979 ctl {"thr":0.75,"de":0.45,"da":0,"dr":0.01,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.051,"thrust":24713.054,"pitch":0.053,"thrustK":1,"hydroWet":41.979,"propWet":0}
+t 4 ROLL V 4.35 vy 0.19 pitch 3.18 wet 44.469 ctl {"thr":1,"de":0.45,"da":0,"dr":0.008,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.013,"thrust":32951.685,"pitch":0.055,"thrustK":1,"hydroWet":44.469,"propWet":0}
+t 5 ROLL V 6.11 vy 0 pitch 6.07 wet 45.95 ctl {"thr":1,"de":0.45,"da":0,"dr":0.007,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.107,"thrust":32951.822,"pitch":0.106,"thrustK":1,"hydroWet":45.95,"propWet":0}
+t 6 ROLL V 7.5 vy -0.06 pitch 7.59 wet 40.442 ctl {"thr":1,"de":0.45,"da":0,"dr":0.004,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.142,"thrust":32951.829,"pitch":0.132,"thrustK":1,"hydroWet":40.442,"propWet":0}
+t 7 ROLL V 8.6 vy 0.03 pitch 9.86 wet 37.072 ctl {"thr":1,"de":0.45,"da":0.001,"dr":0.009,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.169,"thrust":32951.846,"pitch":0.172,"thrustK":1,"hydroWet":37.072,"propWet":0}
+t 8 ROLL V 9.48 vy 0.02 pitch 10.62 wet 32.146 ctl {"thr":1,"de":0.45,"da":0.005,"dr":0.005,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.184,"thrust":32951.799,"pitch":0.185,"thrustK":1,"hydroWet":32.146,"propWet":0}
+t 9 ROLL V 10.25 vy 0.03 pitch 10.64 wet 29.352 ctl {"thr":1,"de":0.45,"da":0.003,"dr":-0.004,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.184,"thrust":32951.787,"pitch":0.186,"thrustK":1,"hydroWet":29.352,"propWet":0}
+t 10 ROLL V 10.92 vy 0.04 pitch 11.02 wet 25.671 ctl {"thr":1,"de":0.45,"da":0.007,"dr":-0.009,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.189,"thrust":32951.737,"pitch":0.192,"thrustK":1,"hydroWet":25.671,"propWet":0}
+t 11 ROLL V 11.53 vy 0.02 pitch 10.87 wet 23.388 ctl {"thr":1,"de":0.45,"da":0.015,"dr":-0.019,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.189,"thrust":32951.712,"pitch":0.19,"thrustK":1,"hydroWet":23.388,"propWet":0}
+t 12 ROLL V 12.08 vy 0.05 pitch 11.19 wet 20.464 ctl {"thr":1,"de":0.45,"da":0.007,"dr":-0.034,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.192,"thrust":32951.664,"pitch":0.195,"thrustK":1,"hydroWet":20.464,"propWet":0}
+t 13 ROLL V 12.61 vy 0.01 pitch 10.85 wet 18.703 ctl {"thr":1,"de":0.45,"da":0.001,"dr":-0.05,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.19,"thrust":32951.642,"pitch":0.189,"thrustK":1,"hydroWet":18.703,"propWet":0}
+t 14 ROLL V 13.1 vy 0.07 pitch 11.12 wet 16.602 ctl {"thr":1,"de":0.45,"da":0.001,"dr":-0.07,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.19,"thrust":32951.611,"pitch":0.194,"thrustK":1,"hydroWet":16.602,"propWet":0}
+t 15 ROLL V 13.58 vy 0 pitch 11.05 wet 14.224 ctl {"thr":1,"de":0.45,"da":0.013,"dr":-0.082,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.194,"thrust":32951.568,"pitch":0.193,"thrustK":1,"hydroWet":14.224,"propWet":0}
+t 16 ROLL V 14.04 vy 0.05 pitch 11.23 wet 12.903 ctl {"thr":1,"de":0.45,"da":0.012,"dr":-0.104,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.193,"thrust":32951.555,"pitch":0.196,"thrustK":1,"hydroWet":12.903,"propWet":0}
+t 17 ROLL V 14.45 vy 0 pitch 11.75 wet 9.948 ctl {"thr":1,"de":0.45,"da":0,"dr":-0.12,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.206,"thrust":32951.494,"pitch":0.205,"thrustK":1,"hydroWet":9.948,"propWet":0}
+t 18 ROLL V 14.83 vy 0.03 pitch 11.91 wet 9.223 ctl {"thr":1,"de":0.45,"da":0,"dr":-0.126,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.207,"thrust":32951.489,"pitch":0.208,"thrustK":1,"hydroWet":9.223,"propWet":0}
+t 19 ROLL V 15.11 vy 0.06 pitch 13.43 wet 5.99 ctl {"thr":1,"de":0.45,"da":0,"dr":-0.063,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.231,"thrust":32951.411,"pitch":0.234,"thrustK":1,"hydroWet":5.99,"propWet":0}
+t 20 ROLL V 15.2 vy 0.02 pitch 15.14 wet 4.779 ctl {"thr":1,"de":0.45,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.264,"thrust":32951.372,"pitch":0.264,"thrustK":1,"hydroWet":4.779,"propWet":0}
+t 21 ROLL V 15.25 vy -0.03 pitch 14.19 wet 5.265 ctl {"thr":1,"de":0.394,"da":0,"dr":-0.048,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.251,"thrust":32951.386,"pitch":0.248,"thrustK":1,"hydroWet":5.265,"propWet":0}
+t 22 ROLL V 15.44 vy 0.01 pitch 13.25 wet 5.723 ctl {"thr":1,"de":0.169,"da":0,"dr":-0.028,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.232,"thrust":32951.405,"pitch":0.231,"thrustK":1,"hydroWet":5.723,"propWet":0}
+t 23 ROLL V 15.62 vy 0.03 pitch 14.18 wet 4.767 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.017,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.247,"thrust":32951.374,"pitch":0.248,"thrustK":1,"hydroWet":4.767,"propWet":0}
+t 24 ROLL V 15.73 vy 0 pitch 14.41 wet 4.538 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.021,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.253,"thrust":32951.366,"pitch":0.251,"thrustK":1,"hydroWet":4.538,"propWet":0}
+t 25 ROLL V 15.87 vy 0 pitch 13.84 wet 4.764 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.026,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.243,"thrust":32951.371,"pitch":0.242,"thrustK":1,"hydroWet":4.764,"propWet":0}
+t 26 ROLL V 16.05 vy 0.01 pitch 13.84 wet 4.636 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.031,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.242,"thrust":32951.363,"pitch":0.242,"thrustK":1,"hydroWet":4.636,"propWet":0}
+t 27 ROLL V 16.19 vy 0.1 pitch 14.06 wet 4.072 ctl {"thr":1,"de":0.02,"da":0.003,"dr":-0.046,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.24,"thrust":32951.333,"pitch":0.245,"thrustK":1,"hydroWet":4.072,"propWet":0}
+t 28 ROLL V 16.41 vy 0.02 pitch 13.51 wet 4.233 ctl {"thr":1,"de":0.02,"da":0.015,"dr":-0.037,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.236,"thrust":32951.333,"pitch":0.236,"thrustK":1,"hydroWet":4.233,"propWet":0}
+t 29 ROLL V 16.69 vy 0.01 pitch 12.87 wet 4.302 ctl {"thr":1,"de":0.02,"da":0.016,"dr":-0.039,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.225,"thrust":32951.326,"pitch":0.225,"thrustK":1,"hydroWet":4.302,"propWet":0}
+t 30 ROLL V 17.01 vy 0.01 pitch 12.96 wet 4.112 ctl {"thr":1,"de":0.02,"da":0.012,"dr":-0.051,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.227,"thrust":32951.316,"pitch":0.226,"thrustK":1,"hydroWet":4.112,"propWet":0}
+t 31 ROLL V 17.31 vy 0.01 pitch 13.11 wet 3.891 ctl {"thr":1,"de":0.02,"da":0.005,"dr":-0.071,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.23,"thrust":32951.305,"pitch":0.229,"thrustK":1,"hydroWet":3.891,"propWet":0}
+t 32 ROLL V 17.64 vy 0.01 pitch 12.73 wet 3.895 ctl {"thr":1,"de":0.02,"da":0.004,"dr":-0.075,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.223,"thrust":32951.299,"pitch":0.222,"thrustK":1,"hydroWet":3.895,"propWet":0}
+t 33 ROLL V 18.04 vy 0.01 pitch 12.33 wet 3.901 ctl {"thr":1,"de":0.02,"da":0.004,"dr":-0.079,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.216,"thrust":32951.293,"pitch":0.215,"thrustK":1,"hydroWet":3.901,"propWet":0}
+t 34 ROLL V 18.45 vy 0.05 pitch 12.23 wet 3.608 ctl {"thr":1,"de":0.02,"da":0.006,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.212,"thrust":32951.274,"pitch":0.214,"thrustK":1,"hydroWet":3.608,"propWet":0}
+t 35 ROLL V 18.93 vy -0.03 pitch 11.9 wet 3.378 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.085,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.211,"thrust":32951.256,"pitch":0.208,"thrustK":1,"hydroWet":3.378,"propWet":0}
+t 36 ROLL V 19.46 vy -0.01 pitch 11.35 wet 3.375 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.058,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.2,"thrust":32951.247,"pitch":0.198,"thrustK":1,"hydroWet":3.375,"propWet":0}
+t 37 ROLL V 20.04 vy 0.01 pitch 11.17 wet 3.256 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.061,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.196,"thrust":32951.237,"pitch":0.195,"thrustK":1,"hydroWet":3.256,"propWet":0}
+t 38 ROLL V 20.63 vy 0.03 pitch 11.16 wet 2.69 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.074,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.195,"thrust":32951.202,"pitch":0.195,"thrustK":1,"hydroWet":2.69,"propWet":0}
+t 39 ROLL V 21.29 vy 0.02 pitch 10.7 wet 2.785 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.06,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.187,"thrust":32951.202,"pitch":0.187,"thrustK":1,"hydroWet":2.785,"propWet":0}
+t 40 ROLL V 22.01 vy 0.01 pitch 10.18 wet 2.772 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.052,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.178,"thrust":32951.195,"pitch":0.178,"thrustK":1,"hydroWet":2.772,"propWet":0}
+t 41 ROLL V 22.77 vy 0.01 pitch 9.97 wet 2.572 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.046,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.175,"thrust":32951.18,"pitch":0.174,"thrustK":1,"hydroWet":2.572,"propWet":0}
+t 42 ROLL V 23.58 vy 0.01 pitch 9.85 wet 2.325 ctl {"thr":1,"de":0.02,"da":0,"dr":-0.044,"brake":0,"flap":0.25,"brakeD":0,"twLock":1} out {"alpha":0.172,"thrust":32951.162,"pitch":0.172,"thrustK":1,"hydroWet":2.325,"propWet":0}
+PHASE ABORT at 42.6
+RESULT NO lift-off in 42.6 s
+exit 0

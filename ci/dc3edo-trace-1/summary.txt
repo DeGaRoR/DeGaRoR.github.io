@@ -1,1 +1,16 @@
-RUNNING dc3edo-trace-1 (WORKER-3 helper 1, 17:28Z)
+== df5e50ba9 brutus-1: merge stone-lod-1 (14d3da637)
+MASS 13057.6 kg, CG 4.628, 0.0406, 0
+FLOATS {"L":12.8,"B":1.73,"H":1.2588504115915247,"xs":7.3344,"reserve":2.032,"pair":26527}
+LIFT-OFF 54.08 s at 39.23 m/s
+RESULT lift-off 54.1 s
+== 6f3555491 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm;
+MASS 13129.1 kg, CG 4.7048, 0.0527, 0
+FLOATS {"L":12.8,"B":1.73,"H":1.2588504115915247,"xs":7.3344,"reserve":2.02,"pair":26527}
+PHASE ABORT at 42.6
+RESULT NO lift-off in 42.6 s
+== 4ca2120cb Merge claude/ready/garage-regroup-1 (Garage): plane-list REGROUP (rows 128/129/131, Real/Fantasy cla
+MASS 13129.1 kg, CG 4.7048, 0.0527, 0
+FLOATS {"L":12.8,"B":1.73,"H":1.2588504115915247,"xs":7.3344,"reserve":2.02,"pair":26527}
+PHASE ABORT at 42.6
+RESULT NO lift-off in 42.6 s
+DONE-SUM
