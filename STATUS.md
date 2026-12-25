@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 14:18Z
+# WORKER-2 status, 2026-12-25 14:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1126,6 +1126,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:09 DONE deform-v6c: 6 gates PASS (SIZECORE, DMGMEMBERS, FINKEEL, SPECFIX, FLOWNBAKE, CERTGATES); SIZING says 'SIZING PASS 21' with exit 0, but run_gates marks it FAIL because size_cards.js --check prints no 'GATE SIZING: PASS' line (run_gates line 1917). Trees: builds 4262db4f3, core 90cb8b2a2; 21 cards in cards/. reds-b3x1 STARTED 14:08 (must end by 17:00 UTC); then ws641-1
 - 14:09 reds-b3x1 STARTED 14:09:41 (RUNNING pushed). Note: it waited 1 min on the lane lock, held by a 'sleep 600' left by deform-v6c's snapshot loop (my own; stopped); the loop now closes the lock fds
 - 14:18 NEW deform-v6d (* Deform: SIZING alone through run_gates on sizing-6), planes-stolkeel-c3 (the FINAL STOL re-take on deform-sizing-6 c50cf8d9c + FINKEEL/COMMITHYGIENE) and planes-wbstudy-1 (study e74331019 on c50cf8d9c), all read first; queued in that order after reds-b3x1 (line 4 running); then ws641-1
+- 14:26 NEW reds-fullt4-3 and reds-fullt4-4 (* A0 REDS, A0's assignment: physics-trial-4 62f3d143a; lists from claude/reds-full-jobs b7b11c322 fullt4/, README read first). Queued after deform-v6d and * Planes' stolkeel-c3 + wbstudy-1 (queued earlier, ~40 min together, on the physics release path). List 3 should start about 15:40 UTC; A0 REDS can move it ahead of Planes' two jobs by saying so. Then ws641-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
