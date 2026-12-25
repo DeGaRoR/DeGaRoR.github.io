@@ -1,5 +1,5 @@
 reds-fullph-4a on f1b796d932502ced5fb1470778828672a2f813b5 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 8 of 14 lines done; updated 03:55:47Z
+RUNNING (WORKER-10, its own container, one lane): 9 of 14 lines done; updated 04:05:30Z
 
 line 00 (node tools/build.js   # claude/physics-t): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -56,7 +56,7 @@ ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.5 /min over 345 s
 POSEHIDDEN PASS  | GATE POSEHIDDEN: PASS
-PARKED pending (line 08)
+PARKED PASS  | GATE PARKED: PASS
 HOUSEWORKER pending (line 09)
 SIMWORKER-PLACE pending (line 10)
 TOW pending (line 11)
@@ -82,4 +82,4 @@ SKIPPED (not run, by this worker's node-only brief; written as told in fullbr/RE
   FLIGHTREC SKIPPED-BROWSER
   TUTORWALK SKIPPED-BROWSER
 
-counts so far: PASS 31 / FAIL 3 / NO VERDICT 0 / SKIPPED 4
+counts so far: PASS 32 / FAIL 3 / NO VERDICT 0 / SKIPPED 4
