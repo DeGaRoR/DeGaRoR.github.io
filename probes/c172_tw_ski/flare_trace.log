@@ -1,0 +1,38 @@
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FL 319.0 FINAL agl 5.60 aglG 57.01 V 28.8 vy -2.70 left 497 c -5.3 onG 0 thr 0.20 de -0.05 br 0.00
+FL 319.5 FINAL agl 4.25 aglG 49.98 V 28.8 vy -2.71 left 480 c -4.8 onG 0 thr 0.20 de -0.05 br 0.00
+FL 320.0 FINAL agl 2.89 aglG 44.10 V 28.8 vy -2.72 left 462 c -4.3 onG 0 thr 0.20 de -0.05 br 0.00
+FL 320.5 FINAL agl 1.52 aglG 38.32 V 28.8 vy -2.76 left 445 c -3.7 onG 0 thr 0.21 de -0.05 br 0.00
+FL 321.0 FINAL agl 0.14 aglG 32.97 V 28.7 vy -2.78 left 427 c -3.1 onG 0 thr 0.21 de -0.05 br 0.00
+FL 321.5 FINAL agl -1.26 aglG 27.92 V 28.8 vy -2.79 left 410 c -2.5 onG 0 thr 0.21 de -0.04 br 0.00
+FL 322.0 FLARE agl -2.64 aglG 23.30 V 28.8 vy -2.74 left 393 c -1.8 onG 0 thr 0.30 de -0.06 br 0.00
+FL 322.5 FLARE agl -4.00 aglG 19.52 V 28.9 vy -2.71 left 376 c -1.1 onG 0 thr 0.28 de -0.05 br 0.00
+FL 323.0 FLARE agl -5.37 aglG 14.84 V 28.9 vy -2.74 left 358 c -0.5 onG 0 thr 0.26 de -0.06 br 0.00
+FL 323.5 FLARE agl -6.72 aglG 12.17 V 28.9 vy -2.52 left 341 c 0.1 onG 0 thr 0.26 de 0.30 br 0.00
+FL 324.0 FLARE agl -7.46 aglG 10.17 V 28.3 vy -0.29 left 324 c 0.7 onG 0 thr 0.35 de 0.18 br 0.00
+FL 324.5 FLARE agl -7.14 aglG 8.04 V 27.6 vy 1.40 left 308 c 1.2 onG 0 thr 0.45 de -0.13 br 0.00
+FL 325.0 FLARE agl -6.50 aglG 6.50 V 27.2 vy 0.74 left 291 c 1.7 onG 0 thr 0.48 de -0.03 br 0.00
+FL 325.5 FLARE agl -6.47 aglG 5.28 V 27.2 vy -0.52 left 275 c 2.2 onG 0 thr 0.45 de -0.12 br 0.00
+FL 326.0 FLARE agl -6.95 aglG 4.36 V 27.2 vy -1.37 left 259 c 2.6 onG 0 thr 0.42 de 0.09 br 0.00
+FL 326.5 FLARE agl -7.74 aglG 3.39 V 27.2 vy -1.36 left 243 c 3.0 onG 0 thr 0.40 de 0.14 br 0.00
+FL 327.0 FLARE agl -7.97 aglG 2.79 V 26.7 vy 0.33 left 227 c 3.3 onG 0 thr 0.47 de 0.22 br 0.00
+FL 327.5 FLARE agl -7.52 aglG 2.44 V 26.1 vy 1.44 left 212 c 3.6 onG 0 thr 0.55 de 0.18 br 0.00
+FL 328.0 FLARE agl -6.59 aglG 2.20 V 25.4 vy 2.21 left 197 c 3.8 onG 0 thr 0.63 de 0.17 br 0.00
+FL 328.5 FLARE agl -5.36 aglG 1.96 V 24.7 vy 2.68 left 182 c 4.0 onG 0 thr 0.71 de 0.16 br 0.00
+FL 329.0 FLARE agl -3.96 aglG 1.63 V 24.1 vy 2.89 left 168 c 4.1 onG 0 thr 0.77 de 0.16 br 0.00
+FL 329.5 FLARE agl -2.50 aglG 0.75 V 23.6 vy 2.92 left 154 c 4.2 onG 0 thr 0.82 de 0.01 br 0.00
+FL 330.0 ROLLOUT agl -1.00 aglG 0.00 V 22.8 vy 4.44 left 140 c 4.2 onG 3 thr 0.00 de 0.04 br 0.30
+FL 330.5 ROLLOUT agl 0.82 aglG 0.19 V 21.5 vy 2.89 left 128 c 4.2 onG 0 thr 0.00 de 0.07 br 0.30
+FL 331.0 ROLLOUT agl 1.95 aglG 0.01 V 20.5 vy 2.52 left 115 c 4.2 onG 2 thr 0.00 de 0.30 br 0.30
+FL 331.5 ROLLOUT agl 2.74 aglG -0.00 V 19.7 vy 1.09 left 103 c 4.0 onG 3 thr 0.00 de 0.22 br 0.30
+FL 332.0 ROLLOUT agl 3.02 aglG -0.00 V 19.1 vy 0.24 left 92 c 3.6 onG 3 thr 0.00 de 0.14 br 0.30
+APPR {"technique":"normal","stol":false,"feel":false,"held":{"Vtd":28.5,"tail":4.3,"need":287,"needShort":241,"room":175,"grade":0.067}}
+VERD 329.8 slope: rolling up a 12.9 % grade - power on to the top, 55 m
+     332 slope-top: at the top of the strip
+PH DEPART@0 HOLD@0 ROLL@2 LIFTOFF@19.5 CLIMB@34.5 INBOUND@85 FINAL@279.3 FLARE@321.6 ROLLOUT@329.8 STOPPED@332
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":287,"needShort":241,"room":175,"grade":0.067}
+GATE UNIFY: FAIL

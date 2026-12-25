@@ -1,0 +1,20 @@
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+JH t 279.3 dAim 1600 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 284.3 dAim 1450 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 289.4 dAim 1275 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 294.4 dAim 1102 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 299.4 dAim 927 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 304.4 dAim 747 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 309.4 dAim 566 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 314.4 dAim 386 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+JH t 319.5 dAim 208 shortFld false up true room0 175 need 287 needS 241 Vg 32.7 saidSS undefined tech normal committed false RC true stopK 0.84
+APPR {"technique":"normal","stol":false,"feel":false,"held":{"Vtd":28.5,"tail":4.3,"need":287,"needShort":241,"room":175,"grade":0.067}}
+VERD 329.8 slope: rolling up a 12.9 % grade - power on to the top, 55 m
+     332 slope-top: at the top of the strip
+PH DEPART@0 HOLD@0 ROLL@2 LIFTOFF@19.5 CLIMB@34.5 INBOUND@85 FINAL@279.3 FLARE@321.6 ROLLOUT@329.8 STOPPED@332
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":287,"needShort":241,"room":175,"grade":0.067}
+GATE UNIFY: FAIL
