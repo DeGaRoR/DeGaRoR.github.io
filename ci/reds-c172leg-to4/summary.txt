@@ -1,4 +1,4 @@
-RUNNING reds-c172leg-to4: 40 min in, 15:37:13Z
+RUNNING reds-c172leg-to4: 50 min in, 15:47:15Z
 hb: hopbrake.patch applied
 hb HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8 src diff:  1 file changed, 46 insertions(+), 5 deletions(-)
 t3 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8 src diff: 
