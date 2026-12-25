@@ -1,0 +1,103 @@
+DONE phys-stabtie-1: branch 12/3/0 vs base 12/3/0 (of 15)
+
+P/F/NV = gates PASS / FAIL / NO VERDICT; branch = ba48bc7c08 (claude/a0-physics-1), base = 88761dc5ad (master)
+
+gate          | branch                                  | base
+----------------------------------------------------------------------------------------------------
+GEN           | s0:PASS / s1:PASS / s2:PASS / s3:PASS   | s0:PASS / s1:PASS / s2:PASS / s3:PASS
+GENPAIRS      | PASS                                    | PASS
+JOIN          | PASS                                    | PASS
+JOINPARITY    | PASS                                    | PASS
+PARTS         | PASS                                    | PASS
+ARCHETYPES    | s0:PASS / s1:PASS / s2:FAIL (3) / s3:PASS| s0:PASS / s1:PASS / s2:FAIL (3) / s3:PASS
+CARDS         | FAIL                                    | FAIL
+DESIGNCHECK   | FAIL                                    | FAIL
+CAGEFIT       | PASS                                    | PASS
+SPECFIX       | PASS                                    | PASS
+STABILATOR    | PASS                                    | PASS
+TAILSKIN      | PASS                                    | PASS
+CERTGATES     | PASS                                    | PASS
+ENERGY        | PASS                                    | PASS
+COMMITHYGIENE | PASS                                    | PASS
+
+== FAIL rows, word for word, by gate ==
+-- branch --
+[ARCHETYPES]
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+[CARDS]
+  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+             src/viewer/handbook/handbook.css:26 .hb-fly (top 28% + left 50%)
+[DESIGNCHECK]
+    FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+-- base --
+[ARCHETYPES]
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+[CARDS]
+  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+             src/viewer/handbook/handbook.css:26 .hb-fly (top 28% + left 50%)
+[DESIGNCHECK]
+    FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+== rows that differ between the sides (whole gate sections compared line by line, run_gates progress lines dropped; paired by name with numbers masked) ==
+[PARTS]
+  CHANGED  branch: 9 assemblies, 52 parts, 1785 rows, 88 sections over 18 shapes
+           base:   9 assemblies, 52 parts, 1784 rows, 88 sections over 18 shapes
+[COMMITHYGIENE]
+  CHANGED  branch: note: 1 commit(s) since origin/master (merge-base 88761dc5a)
+           base:   note: 0 commit(s) since origin/master (merge-base 88761dc5a)
+
+-- rows that differ only in a time ('N s' / 'N ms'), set aside as timings: 10 --
+  [GEN] --- shard 0/4 (510.5 s) ---  |  base: --- shard 0/4 (466.5 s) ---
+  [GEN] --- shard 1/4 (545.8 s) ---  |  base: --- shard 1/4 (550.0 s) ---
+  [GEN] --- shard 2/4 (524.9 s) ---  |  base: --- shard 2/4 (545.9 s) ---
+  [GEN] --- shard 3/4 (556.9 s) ---  |  base: --- shard 3/4 (530.3 s) ---
+  [ARCHETYPES] --- shard 0/4 (1155.1 s) ---  |  base: --- shard 0/4 (1093.9 s) ---
+  [ARCHETYPES] --- shard 1/4 (1003.0 s) ---  |  base: --- shard 1/4 (925.1 s) ---
+  [ARCHETYPES] --- shard 2/4 (1440.5 s) ---  |  base: --- shard 2/4 (1195.7 s) ---
+  [ARCHETYPES] --- shard 3/4 (1598.6 s) ---  |  base: --- shard 3/4 (1317.2 s) ---
+  [SPECFIX] (joins: 168.1 s)  |  base: (joins: 176.7 s)
+  [SPECFIX] (tail guard: 76.7 s)  |  base: (tail guard: 72.6 s)
+
+== run_gates timing table: branch ==
+GEN       PASS   556.9 s  [4 shards]
+STABILATOR PASS    29.7 s
+CARDS     FAIL     3.4 s
+TAILSKIN  PASS   366.8 s
+CAGEFIT   PASS     0.1 s
+COMMITHYGIENE PASS     1.1 s
+JOIN      PASS   591.0 s
+DESIGNCHECK FAIL   282.0 s
+SPECFIX   PASS   264.7 s
+JOINPARITY PASS   361.2 s
+PARTS     PASS    12.8 s
+ARCHETYPES FAIL  1598.6 s  [4 shards]
+CERTGATES PASS    35.7 s
+ENERGY    PASS    44.7 s
+GENPAIRS  PASS     2.0 s
+total           4150.7 s
+wall            4789.7 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
+
+== run_gates timing table: base ==
+GEN       PASS   550.0 s  [4 shards]
+STABILATOR PASS    27.6 s
+CARDS     FAIL     4.4 s
+TAILSKIN  PASS   374.0 s
+CAGEFIT   PASS     0.1 s
+COMMITHYGIENE PASS     0.9 s
+JOIN      PASS   677.9 s
+DESIGNCHECK FAIL   257.0 s
+SPECFIX   PASS   267.1 s
+JOINPARITY PASS   404.2 s
+PARTS     PASS    16.4 s
+ARCHETYPES FAIL  1317.2 s  [4 shards]
+CERTGATES PASS    36.9 s
+ENERGY    PASS    57.0 s
+GENPAIRS  PASS     2.4 s
+total           3993.1 s
+wall            4513.6 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
