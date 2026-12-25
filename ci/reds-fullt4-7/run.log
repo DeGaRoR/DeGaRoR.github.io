@@ -1823,3 +1823,5 @@ total            650.5 s
 BATTERY: PASS
 
 ##### G9 exit 0 (2026-12-25T20:48:29Z)
+
+##### G10 (2026-12-25T20:48:37Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKMOUNT
