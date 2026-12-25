@@ -1,0 +1,27 @@
+START 18:06:01
+tools/ws652/job1.sh: line 7: cd: /tmp/claude-0/s/571582303081/scratchpad/w652/flyDiy/flyDiy: No such file or directory
+sheets 0
+== old
+BIRTH {"id":"ul1","ok":true,"fails":[],"cowl":"inline","model":"rotax 582","gear":"taildragger","deck":11.86,"sm":0.2,"empty":249.13,"Vs":59.09,"hop":"ok 26.3 s","fit":{"s1Z":1.968,"s1Drop":0.562,"passes":2,"s2_twLegDrop":0.415},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.968,"s2Drop":0.22,"s1Drop":0.562}}
+BIRTH {"id":"ulm","ok":true,"fails":[],"cowl":"flat","model":"jabiru 2200","gear":"taildragger","deck":12.07,"sm":0.19,"empty":329.08,"Vs":68.49,"hop":"ok 30.58 s","fit":{"s1Z":2.043,"s1Drop":0.368,"passes":1},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":2.043,"s2Drop":0.22,"s1Drop":0.368}}
+BIRTH {"id":"lsa","ok":true,"fails":[],"cowl":"flat","model":"rotax 912 (flat)","gear":"tricycle","deck":1.21,"noseShare":0.38,"tipBack":15.18,"sm":0.29,"empty":254.65,"Vs":70.45,"hop":"ok 28.67 s","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.723,"s2Drop":0.518,"s1Drop":0.457}}
+BIRTH {"id":"eab","ok":true,"fails":[],"cowl":"flat","model":"continental O-200","gear":"taildragger","deck":11.87,"sm":0.28,"empty":360.21,"Vs":76.25,"hop":"ok 31.73 s","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":2.092,"s2Drop":0.22,"s1Drop":0.368}}
+BIRTH {"id":"n23","ok":true,"fails":[],"cowl":"flat~tour","model":"lycoming IO-360","gear":"tricycle","deck":1.17,"noseShare":0.35,"tipBack":15.34,"sm":0.28,"empty":573.41,"Vs":78.7,"hop":"ok 24.68 s","fit":{"wgDx":-0.08,"s1Z":1.469,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"rows":{"noseH":1,"noseW":1,"s1Z":1.469,"s2Drop":0.6,"s1Drop":0.54}}
+BIRTH {"id":"sail","ok":false,"fails":["design: yaw.dutch=-0.114"],"cowl":"electric","model":"FES sustainer","gear":"taildragger","deck":12.94,"sm":0.22,"empty":149.5,"Vs":49.21,"hop":"ok 27.4 s","fit":{"wgDx":-0.3,"s1Z":1.404,"s1Drop":0.544,"passes":2},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.404,"s2Drop":0.22,"s1Drop":0.544}}
+BIRTH {"id":"lsa-tail","ok":true,"fails":[],"cowl":"flat","model":"rotax 912 (flat)","gear":"taildragger","deck":11.84,"sm":0.27,"empty":249.72,"Vs":70.01,"hop":"ok 30.58 s","fit":{"s1Z":2.126,"s1Drop":0.361,"passes":2},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":2.126,"s2Drop":0.22,"s1Drop":0.361}}
+BIRTH {"id":"ulm-trike","ok":true,"fails":[],"cowl":"flat","model":"jabiru 2200","gear":"tricycle","deck":1.18,"noseShare":0.37,"tipBack":15.1,"sm":0.21,"empty":336.66,"Vs":69.06,"hop":"ok 31.1 s","fit":{"s1Z":1.592,"s1Drop":0.472,"s2Drop":0.526,"passes":3},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.592,"s2Drop":0.526,"s1Drop":0.472}}
+BIRTH {"id":"eab-inline","ok":false,"fails":["design: pitch.sm=-0.005"],"cowl":"inline","model":"rotax 503","gear":"taildragger","deck":11.88,"sm":0.15,"empty":294.09,"Vs":71.29,"hop":"ok 56.27 s","fit":{"s1Z":1.924,"s1Drop":0.562,"passes":2,"s2_twLegDrop":0.412},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.924,"s2Drop":0.22,"s1Drop":0.562}}
+BIRTH {"id":"eab-vee","ok":true,"fails":[],"cowl":"flat","model":"continental O-200","gear":"taildragger","deck":11.87,"sm":0.28,"empty":360.21,"Vs":76.25,"hop":"ok 31.73 s","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":2.092,"s2Drop":0.22,"s1Drop":0.368}}
+BIRTH {"id":"eab-electric","ok":true,"fails":[],"cowl":"electric","model":"EMRAX 268","gear":"taildragger","deck":12,"sm":0.17,"empty":267.42,"Vs":69.16,"hop":"ok 26.58 s","fit":{"wgDx":-0.13,"s1Z":1.806,"s1Drop":0.562,"passes":2,"s2_twLegDrop":0.434},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.806,"s2Drop":0.22,"s1Drop":0.562}}
+BIRTH {"id":"n23-radial","ok":true,"fails":[],"cowl":"radial","model":"Warner Super Scarab 165","gear":"tricycle","deck":1.29,"noseShare":0.36,"tipBack":15.42,"sm":0.27,"empty":617.18,"Vs":80.93,"hop":"ok 27.05 s","fit":{"s1Z":1.57,"s1Drop":0.54,"s2Drop":0.601,"passes":2},"rows":{"noseH":1,"noseW":1,"s1Z":1.57,"s2Drop":0.601,"s1Drop":0.54}}
+BIRTH {"id":"n23-turbine","ok":false,"fails":["design: ctl.flare=1.4","stance: nose wheel carries 45 % (5-40)"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.36,"noseShare":0.45,"tipBack":15.65,"sm":0.37,"empty":601.79,"Vs":80.51,"hop":"ok 10.37 s","fit":{"s1Z":1.733,"s1Drop":0.54,"s2Drop":0.596,"passes":2},"rows":{"noseH":1,"noseW":1,"s1Z":1.733,"s2Drop":0.596,"s1Drop":0.54}}
+BIRTH {"id":"n23-twin","ok":true,"fails":[],"cowl":"flat~tour","model":"lycoming O-320","gear":"tricycle","deck":1.12,"noseShare":0.3,"tipBack":14,"sm":0.21,"empty":707.87,"Vs":85.44,"hop":"ok 27.45 s","fit":{"wgDx":-0.12,"s1Z":1.373,"s2Drop":0.391,"passes":1},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.373,"s2Drop":0.391,"s1Drop":0.33}}
+BIRTH {"id":"eab-trike-low","ok":true,"fails":[],"cowl":"flat","model":"continental O-200","gear":"tricycle","deck":1.21,"noseShare":0.39,"tipBack":15.4,"sm":0.32,"empty":369.07,"Vs":76.89,"hop":"ok 34.15 s","fit":{"s1Z":1.699,"s1Drop":0.472,"s2Drop":0.527,"passes":3},"rows":{"noseH":1.07,"noseW":0.97,"s1Z":1.699,"s2Drop":0.527,"s1Drop":0.472}}
+BIRTHS DONE
+== new
+cut: /tmp/claude-0/s/571582303081/scratchpad/w652/flyDiy/tools/ws652/out1/births_new.log: No such file or directory
+
+Node.js v22.24.0
+QS-FAIL *
+END 18:17:13
+DONE-WS652-1
