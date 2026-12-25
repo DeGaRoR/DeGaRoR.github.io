@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T07:32:14Z (UTC)
+- updated: 2026-12-25T07:32:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: gliders-phA3 (* Game (A0's spread for PHYSICS, second priority after Brutus-2; 24 Dec ~23:2xZ); ref 88761dc5a)
-- last progress: 2026-12-25T07:32:14Z gliders-phA3: started
+- last progress: 2026-12-25T07:32:50Z gliders-phA3: ready, gates next
 
 ## Queue (in order)
 RUNNING then NEXT, one at a time: reds-fullph-1b (* A0 REDS, A0's go; f1b796d93, the same 14 lines; out claude/ci-results-reds-fullph-1b) and its lone reruns -> gliders-phA3 (88761dc5a) -> gliders-phB3 (4d0145d13) (* Game) -> from 06:00Z the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
