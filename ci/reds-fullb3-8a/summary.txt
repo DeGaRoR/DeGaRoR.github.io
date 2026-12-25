@@ -4,7 +4,8 @@ One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDIC
 
 line 00 rc 0: node tools/build.js
 line 01 rc 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout |
-line 02 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+line 02 (rc 0): PAVEXACT
+  PAVEXACT           PASS: GATE PAVEXACT: PASS
 line 03 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,P
 line 04 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 line 05 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSUR
@@ -13,4 +14,4 @@ line 07 NOT RUN YET: node tools/run_gates_long.js --no-build --jobs=1 --verbose 
 
 FAIL rows, word for word (per gate):
 
-counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far (a gate = all its shards; DERIVED = a row per aeroplane): PASS 1 / FAIL 0 / NO VERDICT 0
