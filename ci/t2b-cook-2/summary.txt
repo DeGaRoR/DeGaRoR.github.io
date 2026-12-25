@@ -1,4 +1,236 @@
-STEP 1 done (cooked=yes, A=26c2071f448f29b2d557b7f4a5d1df929209cd50); step 2 gates running
+DONE t2b-cook-2: A = 26c2071f448f29b2d557b7f4a5d1df929209cd50 (cooked=yes), B = 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+
+== GATE lines, A:
+GATE TAXICLEAR: FAIL (8)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (6)
+GATE DESIGN: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+GATE HITBOX: FAIL
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+GATE RWYTREES - the trees by the runways (the pages)
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE GAMEPREM: PASS
+GATE STAGES
+GATE STAGES: PASS
+== GATE lines, B:
+GATE TAXICLEAR: FAIL (9)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (6)
+GATE DESIGN: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+GATE HITBOX: PASS
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+GATE RWYTREES - the trees by the runways (the pages)
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE GAMEPREM: PASS
+GATE STAGES
+GATE STAGES: PASS
+
+== by name (cmp2: A vs B; rows only on A = NEW, on both = master's):
+--- DESIGN: A PASS | B PASS  [SAME]
+    rows on both: 0
+--- GAMEPREM: A PASS | B PASS  [SAME]
+    rows on both: 0
+--- HITBOX: A FAIL | B PASS  [DIFFERS]
+    A only: FAIL stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (71 node-steps in contact; the old raster: 100 (the user's bug))
+    rows on both: 0
+--- LINEUP: A FAIL (6) | B FAIL (6)  [SAME]
+    rows on both: 6
+--- PARKED: A PASS | B PASS  [SAME]
+    rows on both: 0
+--- PREMCOOK: A PASS | B PASS  [SAME]
+    rows on both: 0
+--- RWYTREES: A PASS / PASS / PASS / PASS / PASS | B PASS / PASS / PASS / PASS / PASS  [SAME]
+    rows on both: 0
+--- STAGES: A PASS | B PASS  [SAME]
+    rows on both: 0
+--- TAXICLEAR: A FAIL (8) / FAIL (1) / FAIL (1) / PASS | B FAIL (9) / FAIL (1) / FAIL (1) / PASS  [DIFFERS]
+    B only: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    rows on both: 10
+
+== every FAIL row on A, word for word:
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  FAIL stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (71 node-steps in contact; the old raster: 100 (the user's bug))
+
+== SKIP lines:
+/tmp/claude-0/s/289104190658/scratchpad/ci/t2b-cook-2/gates_A.log:  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+/tmp/claude-0/s/289104190658/scratchpad/ci/t2b-cook-2/gates_A.log:  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+/tmp/claude-0/s/289104190658/scratchpad/ci/t2b-cook-2/gates_B.log:  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+/tmp/claude-0/s/289104190658/scratchpad/ci/t2b-cook-2/gates_B.log:  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+
+== HITBOX 'a: the ailerons'' rows (list:1/50/2), A then B:
+  ok   list:1 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   list:50 a: the ailerons' and flaps' parts inside to 6 cm (their horns hang off the skin) - the generator's horn rule, 0.085 m reach, on its section: true to type, validated card, not edited  (worst 5.8 cm)
+  ok   list:2 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+--
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+
+== HITBOX 'd:' rows in full, A then B:
+--
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+
+== parked_feet (step 1):
+list:1	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Piper Cub
+list:2	[4.2,1.3,4.4]	(4.150 / 1.286 / 4.346)	Jodel D112
+list:8	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook
+list:9	[4.9,1.3,6.3]	(4.900 / 1.201 / 6.273)	Stearman-alike
+list:10	[4.5,1.4,5.7]	(4.470 / 1.362 / 5.654)	Tiger Moth-alike
+list:11	[4.3,1,4.7]	(4.265 / 0.909 / 4.621)	Camel-alike
+list:12	[14.5,0.3,17.2]	(14.500 / 0.300 / 17.176)	DC-3-alike
+list:25	[5.4,2.1,5.4]	(5.350 / 2.072 / 5.363)	PA-18 on floats
+list:41	[4.5,1.1,5.3]	(4.440 / 1.007 / 5.249)	Super Petrel LS
+list:53	[4.4,1.2,4.5]	(4.330 / 1.138 / 4.437)	Ruckus Solo 103
+list:54	[4.4,1.3,4.5]	(4.330 / 1.238 / 4.437)	Ruckus Back-Country
+list:47	[5.3,1.3,5.5]	(5.220 / 1.281 / 5.488)	Carbon Cub SS
+list:50	[5.5,1,6.4]	(5.500 / 0.904 / 6.353)	Cessna 172
+list:61	[5.4,1.2,5]	(5.350 / 1.143 / 4.950)	Electric trainer
+list:4	[5.5,2.5,6.3]	(5.500 / 2.497 / 6.245)	Cessna 172 floats (career)
+list:7	[4.9,1.1,5.3]	(4.900 / 1.081 / 5.207)	Rufus
+list:26	[5.4,1.2,5.5]	(5.350 / 1.192 / 5.488)	Client Cub
+list:6	[5.4,0.8,6.4]	(5.350 / 0.760 / 6.341)	Twin busher floats 4b
+list:13	[5.4,1.2,5.5]	(5.350 / 1.183 / 5.488)	STOL Cub
+list:17	[4,1.4,4.5]	(4.000 / 1.392 / 4.413)	ugly bi
+list:18	[4.7,1.1,5.1]	(4.650 / 1.081 / 5.035)	mosquito
+list:21	[4.6,0.6,5.5]	(4.600 / 0.512 / 5.460)	pusherLight
+list:22	[4.5,1.1,5]	(4.500 / 1.048 / 4.958)	twinBoomFail
+list:23	[4.9,1.3,4.7]	(4.900 / 1.285 / 4.659)	B-ITES
+list:27	[5.9,1.5,5.3]	(5.900 / 1.452 / 5.207)	Ultralight twin on floats
+list:24	[4.9,2.3,3.4]	(4.900 / 2.284 / 3.346)	Pawnee
+list:38	[5,1.4,4.9]	(5.000 / 1.399 / 4.807)	sailPlane
+list:56	[5.5,1.3,5.6]	(5.500 / 1.285 / 5.518)	Skymaster
+list:85	[6.5,0.4,5.8]	(6.500 / 0.360 / 5.785)	Archaeopteryx-alike
+list:57	[8,3,7.5]	(7.935 / 2.905 / 7.491)	PC-6 Turbo Porter
+list:58	[8,3.7,7.5]	(7.935 / 3.685 / 7.457)	PC-6 on Wiplines
+list:97	[7.5,0.8,6.1]	(7.500 / 0.786 / 6.054)	LS4-alike
+list:102	[7.4,1.2,7.6]	(7.315 / 1.128 / 7.576)	Beaver
+list:103	[3.3,1.7,3.1]	(3.250 / 1.613 / 3.023)	Christen Eagle
+list:104	[5.6,0.3,4]	(5.600 / 0.300 / 3.963)	Lazair
+list:105	[3.9,0.9,4]	(3.810 / 0.817 / 3.973)	Mini-Max
+list:106	[5.7,2.8,5.6]	(5.615 / 2.763 / 5.543)	Spitfire (WIP)
+list:107	[5.3,0.3,5.5]	(5.300 / 0.300 / 5.460)	Chinook STOL
+list:108	[5.5,1.4,5.4]	(5.500 / 1.308 / 5.370)	Garage Touring Prototype
+list:109	[4.5,1.7,5.3]	(4.450 / 1.656 / 5.297)	PA-28 Cherokee
+list:110	[4.5,1.1,4.6]	(4.500 / 1.047 / 4.567)	Pipistrel Starter
+list:111	[4.5,1.2,6.3]	(4.500 / 1.123 / 6.235)	Risen
+list:113	[5.5,1.1,6.3]	(5.500 / 1.073 / 6.290)	Cessna STOL
+list:114	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.384)	Boat lab: Aft blade pusher
+list:115	[5.5,1,6.5]	(5.500 / 0.965 / 6.434)	Boat lab: Fin tractor on tip floats
+list:116	[5.5,1.6,6.4]	(5.500 / 1.565 / 6.371)	Boat lab: Pylon tractor
+list:117	[5.5,1.1,6.4]	(5.500 / 1.002 / 6.385)	Boat lab: Twin on the hull
+list:118	[5.5,1.1,6.4]	(5.500 / 1.081 / 6.380)	Boat lab: Tandem pylon push-pull
+list:119	[5.5,1.1,7.1]	(5.500 / 1.026 / 7.092)	Boat lab: Rod boat
+list:120	[5.5,1.1,6.4]	(5.500 / 1.011 / 6.371)	Boat lab: Two-step hull
+list:121	[5.5,1.6,6.4]	(5.500 / 1.526 / 6.371)	Boat lab: Four bare engines
+list:122	[5.5,0.8,5.8]	(5.500 / 0.776 / 5.742)	Boat lab: Twin-boom pusher
+list:123	[4.7,0.5,6]	(4.650 / 0.478 / 5.939)	Dart 20
+list:124	[5,0.5,6.2]	(4.950 / 0.478 / 6.177)	Dart 40
+list:125	[3.3,1.2,3.3]	(3.250 / 1.185 / 3.253)	The Bee
+list:126	[4.5,1.2,6.1]	(4.450 / 1.138 / 6.079)	Baron
+cards 56 of 56; envelope [14.5,3.7,17.2]
+
+== spots moved (fleet_spots before vs after the cook):
+256c256
+< 51211 census rows, 0 failing, 3.5 s
+---
+> 51211 census rows, 0 failing, 3.0 s
+
+== cook status:
+ D media/world/jolene/premises/p_2_0.7d26f0e3.bin
+ D media/world/jolene/premises/p_31_0.7f1e2a7c.bin
+ D media/world/jolene/premises/p_4_m36.2c8753ff.bin
+ D media/world/jolene/premises/p_m16_m93.e0657ad2.bin
+ D media/world/jolene/premises/p_m1_2.4329d9a2.bin
+ D media/world/jolene/premises/p_m20_m53.9cf509c1.bin
+ D media/world/jolene/premises/p_m34_m76.4cb03eb4.bin
+ D media/world/jolene/premises/p_m3_m68.a2d47283.bin
+ D media/world/jolene/premises/p_m6_m69.691e0f9d.bin
+ D media/world/jolene/premises/p_m7_m31.f61b14e2.bin
+ D media/world/jolene/premises/t_default.0d296fa2.bin
+ D media/world/jolene/premises/t_town.a84905f5.bin
+ M src/core/premises_packs.json
+ M src/viewer/fleet_spots_pack.js
+?? media/world/jolene/premises/p_2_0.5666c523.bin
+?? media/world/jolene/premises/p_31_0.b21e8e8f.bin
+?? media/world/jolene/premises/p_4_m36.561970a2.bin
+?? media/world/jolene/premises/p_m16_m93.d1ef663c.bin
+?? media/world/jolene/premises/p_m1_2.a66bb2fc.bin
+?? media/world/jolene/premises/p_m20_m53.21b7e647.bin
+?? media/world/jolene/premises/p_m34_m76.584a8d77.bin
+?? media/world/jolene/premises/p_m3_m68.5dc13d9e.bin
+?? media/world/jolene/premises/p_m6_m69.44cff578.bin
+?? media/world/jolene/premises/p_m7_m31.adf2c386.bin
+?? media/world/jolene/premises/t_default.7a5a50d5.bin
+?? media/world/jolene/premises/t_town.db243e1a.bin
+26c2071f448f29b2d557b7f4a5d1df929209cd50 t2b-cook-2 cook (WORKER-3)
+
+ .../media/world/jolene/premises/p_2_0.5666c523.bin | Bin 0 -> 198 bytes
+ .../media/world/jolene/premises/p_2_0.7d26f0e3.bin | Bin 201 -> 0 bytes
+ .../world/jolene/premises/p_31_0.7f1e2a7c.bin      | Bin 572 -> 0 bytes
+ .../world/jolene/premises/p_31_0.b21e8e8f.bin      | Bin 0 -> 572 bytes
+ .../world/jolene/premises/p_4_m36.2c8753ff.bin     | Bin 379 -> 0 bytes
+ .../world/jolene/premises/p_4_m36.561970a2.bin     | Bin 0 -> 378 bytes
+ .../world/jolene/premises/p_m16_m93.d1ef663c.bin   | Bin 0 -> 5301 bytes
+ .../world/jolene/premises/p_m16_m93.e0657ad2.bin   | Bin 5302 -> 0 bytes
+ .../world/jolene/premises/p_m1_2.4329d9a2.bin      | Bin 8642 -> 0 bytes
+ .../world/jolene/premises/p_m1_2.a66bb2fc.bin      | Bin 0 -> 8638 bytes
+ .../world/jolene/premises/p_m20_m53.21b7e647.bin   | Bin 0 -> 3967 bytes
+ .../world/jolene/premises/p_m20_m53.9cf509c1.bin   | Bin 3969 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.4cb03eb4.bin   | Bin 5635 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.584a8d77.bin   | Bin 0 -> 5633 bytes
+ .../world/jolene/premises/p_m3_m68.5dc13d9e.bin    | Bin 0 -> 531 bytes
+ .../world/jolene/premises/p_m3_m68.a2d47283.bin    | Bin 533 -> 0 bytes
+ .../world/jolene/premises/p_m6_m69.44cff578.bin    | Bin 0 -> 577 bytes
+ .../world/jolene/premises/p_m6_m69.691e0f9d.bin    | Bin 583 -> 0 bytes
+ .../world/jolene/premises/p_m7_m31.adf2c386.bin    | Bin 0 -> 279 bytes
+ .../world/jolene/premises/p_m7_m31.f61b14e2.bin    | Bin 280 -> 0 bytes
+ .../world/jolene/premises/t_default.0d296fa2.bin   | Bin 10459 -> 0 bytes
+ .../world/jolene/premises/t_default.7a5a50d5.bin   | Bin 0 -> 10464 bytes
+ .../world/jolene/premises/t_town.a84905f5.bin      | Bin 37379 -> 0 bytes
+ .../world/jolene/premises/t_town.db243e1a.bin      | Bin 0 -> 37386 bytes
+ flyDiy/src/core/premises_packs.json                | 150 ++++++++++-----------
+ flyDiy/src/viewer/fleet_spots_pack.js              |   2 +-
+ 26 files changed, 76 insertions(+), 76 deletions(-)
+
+== meta:
 sha: 9df41c97719360b37224ff4a29dd031ec3ea8e66
 job: * World t2b-cook-2 (moved from WORKER-1); ref world/t2-archretire-b; queued 00:13:39 on the box after reds-fullb2-3a and reds-progbase-1 (box alone by A0's order)
 out: claude/ci-results-t2b-cook-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -12,3 +244,7 @@ out: claude/ci-results-t2b-cook-2 (claude/ci-results/<id> cannot be pushed: clau
 00:33:04 fleet_spots (after) exit 0
 00:33:04 spots before/after diff exit 1 (0 = same)
 00:33:09 cook commit 26c2071f448f29b2d557b7f4a5d1df929209cd50; push ok=1; world/t2-archretire-b now 26c2071f448f29b2d557b7f4a5d1df929209cd50
+01:38:22 gates A exit 1 3910 s on 26c2071f448f29b2d557b7f4a5d1df929209cd50
+01:38:25 B tree /workspace/wt-skis-2-m HEAD 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+01:38:29 build B exit 0
+02:41:54 gates B exit 1 3805 s
