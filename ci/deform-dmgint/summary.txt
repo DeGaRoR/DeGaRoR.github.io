@@ -1,1 +1,1 @@
-RUNNING deform-dmgint (WORKER-10, queued 16:39:29Z): right after deform-dmge (between reds-full4b-1's TOUR line and its line 04), in a worktree of its own.
+DROPPED deform-dmgint (never started): * Deform's word on A0's (17:00Z), it goes to another worker. WORKER-10
