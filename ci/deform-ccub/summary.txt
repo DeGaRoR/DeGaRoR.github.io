@@ -13,3 +13,5 @@ c7f0187a23 /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/_c
 < Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
 ---
 > Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/w_deform-ccub/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now f6ef929624f7ce0a) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+
+NOTE (WORKER-5): NO VERDICT at all 4 points: no ledger was read. Every ledger_*.txt is the error 'STALE CORE: .../tools/flight_core.js was built from other sources (body-sha256 c3718a886a104c59, its src/core now <the point's own>)' from tools/_core_fresh.js:26. run.sh runs 'git checkout -q -f $c' AFTER its build, which puts the committed tools/flight_core.js back over the fresh build (the same happened in deform-dmgint). Run as sent, not fixed here: the script is * Deform's to change.

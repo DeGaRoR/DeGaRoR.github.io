@@ -5,3 +5,4 @@ origin/master (fetched when the job started; used only if run.sh names it): 0045
 start 2026-12-25T20:25:39Z; end 2026-12-25T20:27:03Z; run.sh exit 0
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
+NOTE (WORKER-5): NO VERDICT at all 4 points: no ledger was read. Every ledger_*.txt is the error 'STALE CORE: .../tools/flight_core.js was built from other sources (body-sha256 c3718a886a104c59, its src/core now <the point's own>)' from tools/_core_fresh.js:26. run.sh runs 'git checkout -q -f $c' AFTER its build, which puts the committed tools/flight_core.js back over the fresh build (the same happened in deform-dmgint). Run as sent, not fixed here: the script is * Deform's to change.
