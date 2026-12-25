@@ -1,0 +1,1 @@
+RUNNING tourscope-1 (WORKER-3 helper 1, 08:42Z)
