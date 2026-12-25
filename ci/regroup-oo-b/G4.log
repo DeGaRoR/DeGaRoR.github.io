@@ -1,0 +1,79 @@
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 30 s, GARAGEIDS/1 30 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 60 s, GARAGEIDS/1 60 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 90 s, GARAGEIDS/1 90 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 120 s, GARAGEIDS/1 120 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 150 s, GARAGEIDS/1 150 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 180 s, GARAGEIDS/1 180 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 210 s, GARAGEIDS/1 210 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 240 s, GARAGEIDS/1 240 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 270 s, GARAGEIDS/1 270 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 300 s, GARAGEIDS/1 300 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 330 s, GARAGEIDS/1 330 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 360 s, GARAGEIDS/1 360 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 390 s, GARAGEIDS/1 390 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 420 s, GARAGEIDS/1 420 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 450 s, GARAGEIDS/1 450 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 480 s, GARAGEIDS/1 480 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 511 s, GARAGEIDS/1 511 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 541 s, GARAGEIDS/1 541 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 571 s, GARAGEIDS/1 571 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 601 s, GARAGEIDS/1 601 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 631 s, GARAGEIDS/1 631 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 661 s, GARAGEIDS/1 661 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 691 s, GARAGEIDS/1 691 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 721 s, GARAGEIDS/1 721 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 751 s, GARAGEIDS/1 751 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 781 s, GARAGEIDS/1 781 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 811 s, GARAGEIDS/1 811 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 841 s, GARAGEIDS/1 841 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 871 s, GARAGEIDS/1 871 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 901 s, GARAGEIDS/1 901 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 931 s, GARAGEIDS/1 931 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 961 s, GARAGEIDS/1 961 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 991 s, GARAGEIDS/1 991 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 1021 s, GARAGEIDS/1 1021 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 1051 s, GARAGEIDS/1 1051 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 1081 s, GARAGEIDS/1 1081 s
+[run_gates] 0/2 jobs done · running GARAGEIDS/0 1111 s, GARAGEIDS/1 1111 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1141 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1171 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1201 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1231 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1261 s
+[run_gates] 1/2 jobs done · running GARAGEIDS/0 1291 s
+=== GARAGEIDS ===
+--- shard 0/2 (1305.1 s) ---
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 287 section headings folds its own section only
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (1123.9 s) ---
+PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages
+  PASS electric (the Pipistrel starter): 2 no two shared sections on screen share a fold key, on any page
+  PASS electric (the Pipistrel starter): 3 at the root, each of 270 section headings folds its own section only
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+
+──────── summary ────────
+GARAGEIDS PASS  1305.1 s  [2 shards]
+total           1305.1 s
+wall            1305.1 s  (jobs 2)
+
+BATTERY: PASS

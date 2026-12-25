@@ -4,9 +4,9 @@ PILLAR PASS
 JOINPARITY PASS
 DERIVED NO VERDICT [18 shards: PASS,PASS,PASS,PASS,FAIL,none,none,PASS,none,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS] | CUT (runner timeout); CUT (runner timeout); CUT (runner timeout)
 UISMOKE PASS
-GARAGEIDS (not run yet)
+GARAGEIDS PASS [2 shards: PASS,PASS]
 
-totals: PASS 4 / FAIL 0 / NO VERDICT 1 / SKIPPED 0 / not run yet 1 of 6
+totals: PASS 5 / FAIL 0 / NO VERDICT 1 / SKIPPED 0 of 6
 
 == every FAIL / NO VERDICT row, word for word:
 --- DERIVED: NO VERDICT (CUT (runner timeout); CUT (runner timeout); CUT (runner timeout))
