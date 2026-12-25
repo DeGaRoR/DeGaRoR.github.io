@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-25T12:04:23Z (UTC)
+- updated: 2026-12-25T12:17:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: brutus2-short HERE
-- last progress: 12:04Z deform-memprobe DONE
+- running job: brutus2-short base reruns + deform-scarprobe HERE
+- last progress: 12:17Z deform-scarprobe started
 - queue: brutus2-short (* Livery; PM 8fe98d82e + SF bf59108a3, base master 00457e2f3): RUNNING HERE since 11:53Z
-deform-scarprobe (* Deform; 8f3fa6f50; REDS 16:00): next (by deadline)
+deform-scarprobe (* Deform; 8f3fa6f50; REDS 16:00): RUNNING HERE beside the base reruns since 12:17Z
 w26-a (* Planes · seaplanes; ac248de72; A0 first word 14:30Z, deadline 16:00Z; ~6 node processes, runs alone): after scarprobe (by deadline)
 hideck-1b (* World; 8bb629c5b; CLOUD,CLOUDGHOST,FMIST,RAIN,PROGRAMS; no deadline given): after w26-a (moved behind the two deadline jobs)
 
