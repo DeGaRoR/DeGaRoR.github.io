@@ -14,6 +14,8 @@
 //    strict: a tank's design capacity or station still moves the stamp
 // H  strengthening never makes a plane unstable (A0 25 Dec): the PC-6's map is HELD by the pass, the build flies it as drawn,
 //    the garage never starts a job on a held design - and a card whose map keeps it stable is sized as before
+// I  a merge never silently unsizes a plane (A0 25 Dec): every listed aeroplane's map stamp against its build's, through the
+//    page chain - a card that carries a map must match (or read HELD); a stale one says: node tools/size_cards.js --resign
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -235,6 +237,29 @@ console.log('H. STRENGTHENING NEVER MAKES A PLANE UNSTABLE');
   ok(/strengthening would make it unstable/.test(fp), 'H the structure line says why (fiche_physics sizingRow)');
   const cub = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec, BC = C.genSizeBalance(clone(cub), cub.sizing && cub.sizing.map);
   ok(BC.ok && cub.sizing && cub.sizing.map, 'H the Cub\'s map keeps it stable (' + BC.smDrawn + ' -> ' + BC.smSized + '): sized as before');
+}
+
+// I  A MERGE NEVER SILENTLY UNSIZES A PLANE (A0 25 Dec: trial-4 merged Brutus-3's list and REDS asked whether any listed plane
+//    lost its map). One line per listed aeroplane (official_planes.json's rows, each to its plane_lists file): the card's map
+//    stamp, the build's stamp through the page chain, match / HELD / no map / STALE - no STALE allowed: the cure is
+//    node tools/size_cards.js --resign (it proves the map still holds on the new frame), then --index
+console.log('I. A MERGE NEVER SILENTLY UNSIZES A PLANE (every listed aeroplane: map stamp vs build stamp)');
+{ const LS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes || [], byN = {}, seen = new Set(), st = { match: 0, held: 0, none: 0, stale: 0 };
+  for (const p of LS) byN[p.n] = p;
+  for (const row of JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'official_planes.json'), 'utf8')).rows || []) {   // (the official list: what a player can pick)
+    const p = byN[row] || {};
+    const f = p.file; if (!f || seen.has(f) || !fs.existsSync(path.join(ROOT, f))) continue; seen.add(f);
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), Z = (raw.spec || raw).sizing;
+    if (!Z || !(Z.map || Z.held)) { st.none++; continue; }
+    let line, okk;
+    try { const spec = LB.loadBuild(path.join(ROOT, f)).spec, d = C.buildGen(clone(spec)), P = d.parts.sizing || {}, sig = C.genSizeSig(d.beams, spec, d.spec.category);
+      const k = P.applied ? 'match' : P.held ? 'held' : 'stale'; st[k]++; okk = k !== 'stale';
+      line = String(p.n).padStart(3) + ' ' + String(p.name || '').slice(0, 26).padEnd(26) + ' map ' + Z.of + ' build ' + sig + '  ' + k.toUpperCase();
+    } catch (e) { st.stale++; okk = false; line = String(p.n).padStart(3) + ' ' + f + ' ERR ' + e.message.slice(0, 100); }
+    console.log('    ' + line);
+    if (!okk) ok(false, 'I row ' + p.n + ' (' + f + '): its map does not match its build - node tools/size_cards.js --resign, then --index');
+  }
+  ok(st.stale === 0 && st.match > 0, 'I every listed aeroplane that carries a map flies it: ' + JSON.stringify(st));
 }
 
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');

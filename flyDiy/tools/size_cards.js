@@ -13,6 +13,13 @@
 //   node tools/size_cards.js --index           src/core/sizing_index.json: the cards' maps by signature (the page's)
 //   node tools/size_cards.js --into=<dir>      the cuts --cut wrote (sizing_<card>.json) written into the cards, each
 //                                              refused unless its 'of' is the card's signature now (the fleet cut)
+//   node tools/size_cards.js --resign          AFTER A MERGE (A0 25 Dec: trial-4 merged Brutus-3, the same tomorrow on its
+//                                              published commit): every card whose map no longer matches its build (same
+//                                              GEN_SIZE_V, the stamp moved by a change that is not this card's design) is
+//                                              re-signed ONLY if the map still holds on the new frame: every mapped member
+//                                              is there, and the certificate flown with the map leaves no more members short
+//                                              than the card says; its kg re-read. Else refused: cut it again (--cut). Then
+//                                              --index. The cards already matching are left byte for byte
 //   node tools/size_cards.js --restamp         an old stamp (v3, v4, v5) -> the core's GEN_SIZE_V (A0 25 Dec): each card's
 //                                              stamp PROVEN on its own design and frame (that version's key, frozen
 //                                              below), then 'of' re-signed with the core's key and version - the map, kg, under and short byte for byte (no
@@ -231,6 +238,31 @@ function sizeSigV5(beams, spec, cat) {
   mix(':cert' + C.GEN_CERT_V + JSON.stringify(C.GEN_CERT) + ':phys' + C.PHYSICS_V);
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
+}
+if (args.includes('--resign')) {
+  let bad = 0, n = 0;
+  for (const f of CARDS) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).spec || {}, Z = raw.sizing;
+      if (!Z) { console.log('no map   ', base(f)); continue; }
+      const spec = gameSpec(f), d0 = build(spec, null), sig = C.genSizeSig(d0.beams, spec, d0.spec.category);
+      if (Z.of === sig && Z.v === C.GEN_SIZE_V) { console.log('matches  ', base(f).padEnd(40), Z.of); continue; }
+      if (Z.v !== C.GEN_SIZE_V) { bad++; console.log('REFUSED  ', base(f).padEnd(40), 'v' + Z.v + ': an old version is --restamp\'s (it proves the old key)'); continue; }
+      if (Z.held && !Z.map) {   // (a held answer: re-judged on the new frame - the pass's own balance, no map to prove)
+        bad++; console.log('REFUSED  ', base(f).padEnd(40), 'HELD on ' + Z.of + ', the build is ' + sig + ': cut it again (--cut), the balance is re-judged'); continue; }
+      const keys = new Set(d0.beams.map(b => C.genSizeKey(b))), miss = Object.keys(Z.map).filter(k => !keys.has(k));
+      if (miss.length) { bad++; console.log('REFUSED  ', base(f).padEnd(40), miss.length + ' mapped members are not on the new frame (' + miss.slice(0, 4).join(' ') + '): cut it again'); continue; }
+      const d1 = build(spec, Z.map), world = d1.parts && d1.parts.floats ? C.makeWorld() : null;
+      const over = C.genSizeRatios(d1, C.genCertify(d1, { world })).filter(x => x.r > ((Z.pass && Z.pass.tol) || 1.02));
+      if (over.length > (Z.short | 0)) { bad++; console.log('REFUSED  ', base(f).padEnd(40), 'the map no longer holds: ' + over.length + ' short on the new frame vs ' + (Z.short | 0) + ' on the card: cut it again'); continue; }
+      const kg = +(emptyOf(d1) - emptyOf(d0)).toFixed(2), old = Z.of;
+      const Z2 = Object.assign({}, Z, { of: sig, kg: Object.assign({}, Z.kg, { total: kg }), resigned: (Z.resigned || []).concat([{ from: old, at: new Date().toISOString().slice(0, 10), short: over.length }]) });
+      fs.writeFileSync(path.join(ROOT, f), withSizing(f, Z2)); n++;
+      console.log('re-signed', base(f).padEnd(40), old + ' -> ' + sig + ', ' + Object.keys(Z.map).length + ' members all present, ' + over.length + ' short (card ' + (Z.short | 0) + '), +' + kg + ' kg (card +' + Z.kg.total + ')');
+    } catch (e) { bad++; console.log('ERR      ', base(f).padEnd(40), e.message.slice(0, 160)); }
+  }
+  console.log('RESIGN ' + n + ' re-signed, ' + bad + ' refused' + (n ? ' - now: node tools/size_cards.js --index' : ''));
+  process.exit(bad ? 1 : 0);
 }
 if (args.includes('--restamp')) {
   let bad = 0;
