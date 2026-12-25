@@ -1655,7 +1655,7 @@ function genCertDrive(def, item) {
 // unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
 // genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
 // (the card's own again)
-const GEN_SIZE_V = 5;   // (4: the design is the certificate's own, genSizeSpecKey - A0 25 Dec; 5: read on what the builder reads, genSizeCanon - A0 25 Dec)
+const GEN_SIZE_V = 6;   // (4: the design is the certificate's own, genSizeSpecKey - A0 25 Dec; 5: read on what the builder reads, genSizeCanon - A0 25 Dec; 6: the player's loading out of the key, genSizeLoadOut - A0 25 Dec)
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
@@ -1699,9 +1699,31 @@ const GEN_SIZE_LOADING = ['fuel', 'cargo', 'systems', 'pod', 'sizing', 'cooling'
 //  'auto' pitch the builder replaced by its choice (autoPitch kept true) is read back as 'auto' BEFORE the resolve - the
 //  DC-3, the Archaeopteryx, the PC-6 and the Minimax went STALE on def.spec without them, GATE SIZECORE F 25 Dec)
 const GEN_SIZE_WRITEBACK = { prop: ['Vtop', 'Vd', 'etaD', 'V1', 'cs', 'maker', 'Pcap', 'pitchAuto', 'pitchAutoV'] };
+// GEN_SIZE_V 6 (A0 25 Dec, Planes' W&B sweep, Game's lead): THE PLAYER'S LOADING NEVER MOVES THE STAMP. V5 took the fuel block
+// off but not what the loading writes elsewhere: genSpecAtFuel - the balance panel, the envelope's corners, the editor's fuel
+// slider - scales every energy vessel's capacity and adds its designCap, and the panel writes the cabin's baggage, so a
+// sized card boarded with a passenger or at half fuel was refused and flew UNSIZED (the PC-6's envelope read +0.6 % where
+// the map gives -1.4). The canon now reads every tank at its DESIGN capacity (designCap where the loading kept it) and takes
+// the cabin's load (pilots, pax, occupied, baggage, the top mirrors) and the water ballast's fill off, before the resolve and
+// after it. Strict the other way: a tank's design capacity or its station is structure and mass - it still moves the stamp
+// (GATE SIZECORE G: one row per player path, every sized card; the tank negatives)
+const GEN_SIZE_CABIN_LOAD = ['pilots', 'pax', 'occupied', 'baggage'], GEN_SIZE_TOP_LOAD = ['pilots', 'baggage', 'occupants'];
+function genSizeLoadOut(o) {
+  if (!o || typeof o !== 'object') return o;
+  if (o.cabin && typeof o.cabin === 'object') for (const k of GEN_SIZE_CABIN_LOAD) delete o.cabin[k];
+  for (const k of GEN_SIZE_TOP_LOAD) delete o[k];
+  if (o.energy && typeof o.energy === 'object' && Array.isArray(o.energy.vessels))
+    for (const v of o.energy.vessels) if (v && typeof v === 'object') { if (v.designCap > 0) v.capacity = v.designCap; delete v.designCap; }
+  if (o.water && typeof o.water === 'object' && Array.isArray(o.water.vessels))
+    for (const v of o.water.vessels) if (v && typeof v === 'object') delete v.fill;
+  return o;
+}
 function genSizeCanon(spec) {
   const c0 = JSON.parse(JSON.stringify(spec));
+  // (V6: a fuel-only card's tank is its design litres - fuel.designL where the loading kept it: structure, kept in the key)
+  const fuelCap = c0.fuel && typeof c0.fuel === 'object' ? (c0.fuel.designL > 0 ? c0.fuel.designL : c0.fuel.litres) : null;
   for (const k of GEN_SIZE_LOADING) delete c0[k];
+  genSizeLoadOut(c0);
   // ('auto' read back: the builder's choice under autoPitch, and a rebuilt spec's - resolveSpec re-derives autoPitch from the
   //  class the builder wrote, so a build of def.spec flies it fixed (a resolve bug, filed for after the release: A0 25 Dec, a
   //  hand-picked class must stay fixed); a pitch equal to its own pitchAuto is the same thrust that day, one design)
@@ -1709,6 +1731,9 @@ function genSizeCanon(spec) {
   if (typeof resolveSpec !== 'function') return c0;
   const S = resolveSpec(c0).spec, F = S._frame && typeof S._frame === 'object' ? S._frame.gearIn : null;
   if (F && typeof F === 'object' && S.gear) for (const q of ['x', 'track', 'twX', 'twY']) if (q in F) S.gear[q] = F[q];
+  genSizeLoadOut(S);
+  if (S.fuel && typeof S.fuel === 'object') delete S.fuel;   // (the resolve writes a default fuel block back: the loading, off again)
+  if (fuelCap != null && !(S.energy && Array.isArray(S.energy.vessels) && S.energy.vessels.length)) S.fuelCapL = fuelCap;
   return S;
 }
 function genSizeTidy(v) {
