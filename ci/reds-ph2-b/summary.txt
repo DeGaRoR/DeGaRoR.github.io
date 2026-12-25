@@ -5,7 +5,7 @@ ENGINEDIALS PASS
 DMGWALL FAIL | FAIL  metal trunk-2.5: past 1 cm, the median 0.332 % <= 0.1 % (p90 0.752 %) (+1 more FAIL rows in G6.log)
 ROUTE FAIL | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G7.log)
 STRUTOPT FAIL | FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
-DMGFABRIC (not run yet)
+DMGFABRIC FAIL | FAIL  cub trunk0: the covering is tied across the parting (0 ties) (+8 more FAIL rows in G9.log)
 MISSIONFEAS (not run yet)
 DMGSETTLE (not run yet)
 SIZING (not run yet)
@@ -13,7 +13,7 @@ SOFTGROUND (not run yet)
 DMGMEMBERS (not run yet)
 DMGCERT SKIPPED SKIPPED-TIMING (a wall-clock limit: tools/_dmg_cert_check.js:79 times the cache's second call with Date.now and :211 requires cacheMs < 50 ms; node-only worker, no timing gates)
 
-totals: PASS 3 / FAIL 3 / NO VERDICT 0 / SKIPPED 1 / not run yet 6 of 13
+totals: PASS 3 / FAIL 4 / NO VERDICT 0 / SKIPPED 1 / not run yet 5 of 13
 
 == every FAIL / NO VERDICT row, word for word:
 --- DMGWALL: FAIL
@@ -28,6 +28,17 @@ totals: PASS 3 / FAIL 3 / NO VERDICT 0 / SKIPPED 1 / not run yet 6 of 13
 --- STRUTOPT: FAIL
    GATE STRUTOPT: FAIL (1)
       FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
+--- DMGFABRIC: FAIL
+   GATE DMGFABRIC: FAIL
+      FAIL  cub trunk0: the covering is tied across the parting (0 ties)
+      FAIL  cub t25: damage OFF - the base's bits (c1bce04d4009), no tie store
+      FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3f28e015a241)
+      FAIL  cub t0: damage OFF - the base's bits (23dc815c498d), no tie store
+      FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5402fdd1f0d0)
+      FAIL  metal t25: damage OFF - the base's bits (08bad3cd2fee), no tie store
+      FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7373ed3a8987)
+      FAIL  metal t0: damage OFF - the base's bits (6e39377b229c), no tie store
+      FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ee09c4b9530f)
 
 == DMGWALL: its last 60 lines (of 151), verbatim, from G6.log:
   ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
@@ -213,4 +224,66 @@ GATE ROUTE: FAIL
   ok   genStolCageOff drops the strut rows at 0
   ok   ...and keeps them when set
 GATE STRUTOPT: FAIL (1)
+(exit code 1)
+
+== DMGFABRIC: its last 60 lines (of 69), verbatim, from G9.log:
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 2 ties made (fabric), 0 torn (0 at birth), first 0.0598 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 3/4; the covering took 0.43 kJ
+  ok    cub trunk25: the covering is tied across the parting (2 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (23410 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 5.59 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (c127c0e0e0ba c127c0e0e0ba c127c0e0e0ba c127c0e0e0ba)
+  cub trunk0: 0 ties made (fabric), 0 torn (0 at birth), first null s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 8/8 10/10 14/14 14/14; the covering took 0.00 kJ
+  FAIL  cub trunk0: the covering is tied across the parting (0 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (0 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 8 ties made (fabric), 6 torn (6 at birth), first 0.1087 s after contact, the tears at [0.1087,0.1087,0.1087,0.1566,0.1566,0.1566]; held / pieces at 0.5 / 1 / 2 / 4 s: 2/3 4/5 4/5 4/5; the covering took 1.27 kJ
+  ok    jodel trunk25: the covering is tied across the parting (8 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33761 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 13.86 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 23.98 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 9 torn (7 at birth), first 0.0468 s after contact, the tears at [0.2282,0.2284,0.2284,0.2503,0.2926,0.2926,0.8786,0.8786,0.8786]; held / pieces at 0.5 / 1 / 2 / 4 s: 9/11 9/13 9/13 9/13; the covering took 4.35 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (56438 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.97 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.03 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  FAIL  cub t25: damage OFF - the base's bits (c1bce04d4009), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3f28e015a241)
+  ok    cub t25: damage OFF - the ties on or disabled fly the same bits on this core (c1bce04d4009 / c1bce04d4009)
+    cub t25, damage ON: 2 ties made - the run is its own (f0e5ac4a3a8a, the base 6bac9423cb69)
+  FAIL  cub t0: damage OFF - the base's bits (23dc815c498d), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5402fdd1f0d0)
+  ok    cub t0: damage OFF - the ties on or disabled fly the same bits on this core (23dc815c498d / 23dc815c498d)
+    cub t0, damage ON: 9 ties made - the run is its own (dcb948fac423, the base 5e2498b7046e)
+  FAIL  metal t25: damage OFF - the base's bits (08bad3cd2fee), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7373ed3a8987)
+  ok    metal t25: damage OFF - the ties on or disabled fly the same bits on this core (08bad3cd2fee / 08bad3cd2fee)
+    metal t25, damage ON: 4 ties made - the run is its own (6941921ac52f, the base 7d416245bada)
+  FAIL  metal t0: damage OFF - the base's bits (6e39377b229c), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ee09c4b9530f)
+  ok    metal t0: damage OFF - the ties on or disabled fly the same bits on this core (6e39377b229c / 6e39377b229c)
+    metal t0, damage ON: 4 ties made - the run is its own (4e21bb846a93, the base b094394c649b)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (66 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (64 payloads, 0 off)
+  ok    a tear is a payload of its own (4)
+  42/51 checks
+GATE DMGFABRIC: FAIL
 (exit code 1)

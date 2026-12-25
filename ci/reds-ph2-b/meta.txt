@@ -14,3 +14,4 @@ G5: 2026-12-25T08:59:33Z -> 2026-12-25T08:59:34Z exit 0: cd flyDiy && node tools
 G6: 2026-12-25T08:59:42Z -> 2026-12-25T09:09:42Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
 G7: 2026-12-25T09:09:51Z -> 2026-12-25T09:30:11Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
 G8: 2026-12-25T09:30:19Z -> 2026-12-25T09:30:27Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRUTOPT
+G9: 2026-12-25T09:30:34Z -> 2026-12-25T09:32:10Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
