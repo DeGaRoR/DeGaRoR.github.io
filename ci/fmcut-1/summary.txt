@@ -1,5 +1,51 @@
-PARTIAL fmcut-1 (WORKER-4, 09:48Z): gates + ceil done, probes running
-GATE FMIST: PASS
-GATE CLOUD: PASS
-GATE CLOUDGHOST: PASS
-CEIL SAME
+DONE fmcut-1: FMIST PASS, CLOUD PASS, CLOUDGHOST PASS; CEIL SAME; probes retro DIFFERENT, cloudy DIFFERENT (on its one retry; the first try ERROR after a Chrome OOM kill)
+ref c360bd27e7ac5269626d6004686d301a29ca37a4 (claude/fmcut-test-1), HEAD checked; WORKER-4 own container (4 CPUs, 15 GiB), alone; 25 Dec 09:31-10:34Z. Commands as given, in steps, same order.
+
+1. GATE lines and FAIL rows (gates.log; no FAIL row):
+   37 of 37 checks
+   GATE FMIST: PASS
+   257 checks, 0 failed
+   GATE CLOUD: PASS
+   37/37 checks
+   GATE CLOUDGHOST: PASS
+
+2. CEIL (ceil.txt):
+   CEIL SAME
+
+3. Probes. In both, the DIFFERENT comes only from "forced +1200 m": day and forced (lift 0) are byte-equal off vs on; at +1200 m about 2,400-2,760 pixels differ (max step 157-168), off vs off 0 (STILL held).
+
+ retro (gfx=retro), probe_retro.txt:
+   clouds: {"active":true,"fmCut":1,"temporal":1,"mode":"half","fmA":true,"ceilY":true} | mist lanes: {"on":0,"k":[0,0,0],"base":1125,"rho":0.000750000006519258,"reach":3500,"fmCut":1}
+   still day 0: {"force":false,"lift":0,"eyeY":33.7,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still day 1: {"force":false,"lift":0,"eyeY":33.6,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still day 2: {"force":false,"lift":0,"eyeY":33.6,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 0: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 1: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 2: {"force":true,"lift":0,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced +1200 m 0: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2738,"max":160},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2738,"max":160}}
+   still forced +1200 m 1: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2529,"max":166},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2529,"max":166}}
+   still forced +1200 m 2: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2375,"max":168},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2375,"max":168}}
+   STILL held: true | off vs on equal, byte for byte: false (lit pixels 230400, 230400, 230400, 230400, 230400, 230400, 230400, 230400, 230400)
+   PROBE FMCUT: DIFFERENT
+
+ cloudy (gfx=retro&cloud=0.6), FIRST TRY, probe_cloudy.txt - ERROR, no verdict: Chrome OOM-killed while the cover read "uploading the textures 119 / 407", then the page-call time-out line:
+   ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+   PROBE FMCUT: ERROR
+   kernel: [ 6098.001225] Memory cgroup out of memory: Killed process 7011 (chrome) total-vm:1536981044kB, anon-rss:7475900kB, file-rss:2120kB, shmem-rss:223832kB, UID:0 pgtables:38800kB oom_score_adj:300
+
+ cloudy, the ONE RETRY (your rule: a page-call time-out gets one retry, alone), probe_cloudy_retry.txt - no kill:
+   clouds: {"active":true,"fmCut":1,"temporal":1,"mode":"half","fmA":true,"ceilY":true} | mist lanes: {"on":0,"k":[0,0,0],"base":1125,"rho":0.000750000006519258,"reach":3500,"fmCut":1}
+   still day 0: {"force":false,"lift":0,"eyeY":33.7,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still day 1: {"force":false,"lift":0,"eyeY":33.7,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still day 2: {"force":false,"lift":0,"eyeY":33.6,"ceil":null,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 0: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 1: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced 2: {"force":true,"lift":0,"eyeY":33.5,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":0,"max":0},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":0,"max":0}}
+   still forced +1200 m 0: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230400,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2758,"max":157},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2758,"max":157}}
+   still forced +1200 m 1: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230389,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2728,"max":161},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2728,"max":161}}
+   still forced +1200 m 2: {"force":true,"lift":1200,"eyeY":33.4,"ceil":555.157962070465,"w":640,"h":360,"lit":230379,"offOff":{"pixels":0,"max":0},"offOn":{"pixels":2547,"max":168},"onOn":{"pixels":0,"max":0},"onOff":{"pixels":2547,"max":168}}
+   STILL held: true | off vs on equal, byte for byte: false (lit pixels 230400, 230400, 230400, 230400, 230400, 230400, 230400, 230389, 230379)
+   PROBE FMCUT: DIFFERENT
+
+Note: the "clouds:" line reads the same on retro and cloudy (it shows no cover field); quoted as printed.
+Logs: gates.log, ceil.txt, probe_retro.txt, probe_cloudy.txt, probe_cloudy_retry.txt, build.log; meta.txt (times, exit codes, the kill).
