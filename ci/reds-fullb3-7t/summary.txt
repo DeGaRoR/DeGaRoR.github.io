@@ -1,5 +1,5 @@
-reds-fullb3-7t: line 6/7 done 18:10:10
-so far: 25 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 7; not run yet: RECDIVERGE
+reds-fullb3-7t: line 7/7 done 18:15:16
+so far: 26 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -
 
 job: reds-fullb3-7t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -34,6 +34,7 @@ CARDFUTURE       PASS       (line 6) GATE CARDFUTURE: PASS
 ENGHEADS         PASS       (line 6) GATE ENGHEADS: PASS
 HBPHONE          PASS       (line 6) GATE HBPHONE: PASS
 TREEWALK         PASS       (line 6) GATE TREEWALK: PASS
+RECDIVERGE       PASS       (line 7) GATE RECDIVERGE: PASS
 
 -- every FAIL row, word for word
 ENGHEADS

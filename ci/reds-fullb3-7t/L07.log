@@ -1,0 +1,14 @@
+===== LINE 7/7 2026-12-25T18:10:13Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+=== RECDIVERGE ===
+kicked node {"node":28,"tag":"TPB","t":0}; the recorder on; events flight, diverged
+PASS 1 ENDING: the flight ended "sim-diverged" (sim-diverged)
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"33c112ce","chars":23422,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":539.3330829227698,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+
+──────── summary ────────
+RECDIVERGE PASS   302.1 s
+total            302.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-25T18:15:16Z
