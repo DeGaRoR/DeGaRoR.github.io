@@ -1,7 +1,60 @@
-RUNNING heat5-four (started 2026-12-25T03:02:00Z) on claude/engines-heat-5-wip f59322da7ac202098dcee929ec607f9442b10bdf (the new ref, not a1e3a8cdf), by WORKER-9's helper; FLYDIY_FREIGHT_NOCACHE=1; steps 1-6 as asked.
+DONE heat5-four
+Ran on claude/engines-heat-5-wip f59322da7ac202098dcee929ec607f9442b10bdf (the new ref; NOT a1e3a8cdf), fresh worktree, git checkout -f, HEAD checked, FLYDIY_FREIGHT_NOCACHE=1 for every step, by WORKER-9's helper (2026-12-25T03:18:47Z). Nothing was committed to the work branch; the worktree is removed.
 
+STEPS (exit codes):
+1 node tools/build.js
+  exit 0
+2 node tools/engconfig_fixtures.js > ef_before.txt
+  exit 1
+3 cp four -> four_old.json; engconfig_fixtures.js --write; restore pushpull + trimotor
+  --write exit 0
+  git status --short tools/fixtures:
+     M tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+4 field diff -> fields.txt
+  exit 0
+5 node tools/engconfig_fixtures.js > ef_after.txt
+  exit 1
+6 env GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGCONFIG,ENGUNITS,HEATNET
+  exit 1
+
+2 ef_before.txt (the card lines):
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+
+4 fields.txt (whole) - NOTE: more than the expected spec.cooling.ring/band: each of the 4 cooling units gains ring/band too:
+.spec.cooling.units.0.ring undefined -> 0
+.spec.cooling.units.0.band undefined -> 0
+.spec.cooling.units.1.ring undefined -> 0
+.spec.cooling.units.1.band undefined -> 0
+.spec.cooling.units.2.ring undefined -> 0
+.spec.cooling.units.2.band undefined -> 0
+.spec.cooling.units.3.ring undefined -> 0
+.spec.cooling.units.3.band undefined -> 0
+.spec.cooling.ring undefined -> 0
+.spec.cooling.band undefined -> 0
+
+5 ef_after.txt (the card lines): four = the saved file is the bake (as expected); pushpull and trimotor still DIFFER (restored, not rewritten), hence exit 1:
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: the saved file is the bake
+
+6 gates (new four file in place), GATE lines:
+GATE HEATNET: PASS
+GATE ENGUNITS: FAIL (3)
+GATE ENGCONFIG: FAIL
+
+every red row, word for word:
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+Files here: build_v10_engcfg_four_2026-10-22.json (the new four file, whole), four_old.json, fields.txt, ef_before.txt, ef_after.txt, gates.log.
+
+--- earlier notes on this branch ---
 QUEUED - heat5-four (from * Engines · heat) at [CLOUD] WORKER-9, 2026-12-25T01:31:30Z.
 It runs on WORKER-9's live helper roster-cards, right after planes-cruci-g1 (started 01:29Z, ~1-2 h). roster-cards is an existing container, not a new one: it ran heat5-1 (DONE 01:29Z) and perf-garage-4. WORKER-9's own container is in one-lane REDS work (reds-fullb2-5a, A0's priority), and nothing may run beside it.
 Steps as asked (build; ef_before; four_old + --write with pushpull/trimotor restored; fields.txt; ef_after; ENGCONFIG,ENGUNITS,HEATNET at GATES_CORE=1 jobs=2). Results on this branch under ci/heat5-four/, summary RUNNING at start, ending "DONE heat5-four".
 
 REF CHANGED (2026-12-25T01:41:57Z): run on claude/engines-heat-5-wip f59322da7ac202098dcee929ec607f9442b10bdf (engines-heat-5 + a0-brutus-3 8508ba202), not a1e3a8cdf. Helper roster-cards told; still next after planes-cruci-g1.
+
+DONE heat5-four
