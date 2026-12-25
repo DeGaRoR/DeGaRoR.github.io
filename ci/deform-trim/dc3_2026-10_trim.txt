@@ -15,3 +15,15 @@ trim1 round 5 under 4 kg 38.48 454 s
 trim 2: 10 members taken back
 trim2 round 0 under 12 kg 38.37 515 s
 trim2 round 1 under 4 kg 38.51 545 s
+trim2 round 2 under 4 kg 38.51 576 s
+trim2 round 3 under 4 kg 38.51 606 s
+trim2 round 4 under 4 kg 38.51 635 s
+trim2 round 5 under 4 kg 38.51 665 s
+trim 3: 6 members taken back
+trim3 round 0 under 4 kg 38.44 725 s
+trim3 round 1 under 4 kg 38.44 755 s
+trim3 round 2 under 4 kg 38.44 785 s
+trim3 round 3 under 4 kg 38.44 815 s
+trim3 round 4 under 4 kg 38.44 846 s
+trim3 round 5 under 4 kg 38.44 876 s
+RESULT {"card":"dc3_2026-10.json","mode":"trim","kg":38.44,"short":4,"members":73,"byClass":{"wing":14,"fuselage":2,"fittings":28,"tail":29},"s":875.654}

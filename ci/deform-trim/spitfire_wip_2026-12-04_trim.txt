@@ -13,3 +13,17 @@ trim1 round 3 under 1 kg 29.82 366 s
 trim1 round 4 under 1 kg 29.82 395 s
 trim1 round 5 under 1 kg 29.82 424 s
 trim 2: 27 members taken back
+trim2 round 0 under 20 kg 29.34 482 s
+trim2 round 1 under 5 kg 29.73 511 s
+trim2 round 2 under 1 kg 29.75 539 s
+trim2 round 3 under 1 kg 29.75 568 s
+trim2 round 4 under 1 kg 29.75 597 s
+trim2 round 5 under 1 kg 29.75 626 s
+trim 3: 17 members taken back
+trim3 round 0 under 13 kg 29.37 683 s
+trim3 round 1 under 7 kg 29.65 712 s
+trim3 round 2 under 3 kg 29.78 741 s
+trim3 round 3 under 3 kg 29.83 771 s
+trim3 round 4 under 1 kg 29.86 800 s
+trim3 round 5 under 1 kg 29.86 830 s
+RESULT {"card":"spitfire_wip_2026-12-04.json","mode":"trim","kg":29.86,"short":1,"members":129,"byClass":{"fuselage":16,"fittings":30,"wing":26,"tail":57},"s":830.325}

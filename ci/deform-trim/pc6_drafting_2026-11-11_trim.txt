@@ -6,3 +6,9 @@ trim0 round 3 under 7 kg 17.37 354 s
 trim0 round 4 under 5 kg 17.38 420 s
 trim0 round 5 under 5 kg 17.38 484 s
 trim 1: 36 members taken back
+trim1 round 0 under 21 kg 16.93 612 s
+trim1 round 1 under 5 kg 17.02 673 s
+trim1 round 2 under 5 kg 17.02 737 s
+trim1 round 3 under 5 kg 17.02 799 s
+trim1 round 4 under 5 kg 17.02 862 s
+trim1 round 5 under 5 kg 17.02 924 s
