@@ -1,11 +1,11 @@
 reds-fullph-2b (WORKER-8): ref f1b796d932502ced5fb1470778828672a2f813b5 (claude/physics-trial-1, sources only: built by line 1, never committed), list fullph/reds-fullph-2b.txt @ 28680d132 (claude/reds-full-jobs). One lane, nothing beside it.
-STATUS: RUNNING (lines done: 3 of 13; updated 2026-12-25T02:38Z)
+STATUS: RUNNING (lines done: 4 of 13; updated 2026-12-25T02:49Z)
 SKIPPED-BROWSER (WORKER-8 is node only): PRECISE, GARAGEBUGS-PAGE, NOCONES (plane_shot.js / page_rig.js / own Chrome).
 
 line 1: exit 0 | node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION
-line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,IN
+line 4: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,PHONEBENCH,BUGBATCH,MUDDEPOSIT,POSEBACK,CABINLAMP,SPECFIX,SLOPE,DMGSKIN,INPUT,SKIS,ENGTORQUE,HANDLE
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG,DMGHEAL,SIMDIVERGE,JOINPARITY
 line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
@@ -31,5 +31,26 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE LEAVES: PASS
   GATE SNOWMUDFX: PASS
   GATE ANIMOTION: PASS
+  GATE MUDLADDER: PASS
+  GATE CONTRACTS: PASS
+  GATE PHONEBENCH: PASS
+  GATE BUGBATCH: PASS
+  GATE MUDDEPOSIT: PASS
+  GATE POSEBACK: PASS
+  GATE CABINLAMP: PASS
+  GATE SPECFIX: PASS
+  GATE SLOPE: PASS
+  GATE DMGSKIN: FAIL
+      FAIL  the child ran: /workspace/wt-reds-fullph-2b/flyDiy/tools/_dmg_skin_check.js:280
+  GATE INPUT: PASS
+  GATE SKIS: FAIL (6)
+      FAIL builds/cub_2026-09-20_corrected.json: def ab6bdf6b21ce, sheet 133666ac0a35, 300 steps 2c0a390fcfa0 (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def 7e42202fe371, sheet 53be7f42dab7, 300 steps 1c447ef60219 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 2ab1d4e3da6a, sheet 25998ce54224, 300 steps 51a7f8a44ccc (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+      FAIL bugReports/cessnaFloatsWOrks.json: def ff2602b36d71, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 8418154da5a4, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def ef15cada6520, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+  GATE ENGTORQUE: PASS
+  GATE HANDLE: PASS
 
-counts so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+counts so far: PASS 26 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
