@@ -1,0 +1,2 @@
+QUEUED ws635-air-3 (* World · airfields, A0 batch 2) on WORKER-4 since 10:28Z 25 Dec, behind the fmcut-1 retry (running), ws629-1 (* World) and regroup-oo-a (* Garage, A0 go), which arrived first. Expected start ~12:30Z. If a helper frees up first it moves there, and this line says so.
+Ref checked: claude/ws635-test-4 = 749cad5b2e, on ws635-air-2's 4e73593064 and base 00457e2f31; it changes app.js only (+7 -5).
