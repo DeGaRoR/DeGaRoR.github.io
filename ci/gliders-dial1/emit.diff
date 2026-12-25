@@ -1,0 +1,21 @@
+diff --git a/flyDiy/tools/engine_dial_points.json b/flyDiy/tools/engine_dial_points.json
+index 8a2ec4a1..e8043c75 100644
+--- a/flyDiy/tools/engine_dial_points.json
++++ b/flyDiy/tools/engine_dial_points.json
+@@ -634,6 +634,16 @@
+    "massK": 0.98692216634587
+   }
+  },
++ "ruppert_e105": {
++  "base": "Ruppert 10.5 kW",
++  "dials": {
++   "rpm": 3800,
++   "geared": 0,
++   "liquid": 0,
++   "bmepK": 0.608626760592281,
++   "massK": 1.0049879117740894
++  }
++ },
+  "jobyjm1_direct": {
+   "base": "Joby JM1",
+   "dials": {

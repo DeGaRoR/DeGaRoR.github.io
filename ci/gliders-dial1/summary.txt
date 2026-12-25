@@ -1,1 +1,28 @@
-RUNNING gliders-dial1 (helper 8, 03:36Z)
+HEAD a63012d62b85971efe4930ae0491c452cb9e7b16 ok
+build exit 0
+git diff --stat:
+ flyDiy/tools/engine_dial_points.json | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+ruppert_e105 BEFORE: (absent - no such point in the tracked file)
+ruppert_e105 AFTER (emit.diff, word for word):
++ "ruppert_e105": {
++  "base": "Ruppert 10.5 kW",
++  "dials": {
++   "rpm": 3800,
++   "geared": 0,
++   "liquid": 0,
++   "bmepK": 0.608626760592281,
++   "massK": 1.0049879117740894
++  }
++ },
+other points: no other point moved (the diff is one hunk, 10 added lines, 0 removed)
+
+gate.log GATE line: GATE ENGINEDIALS: PASS
+gate.log last 3 lines:
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+emit.log last line: wrote tools/engine_dial_points.json: 76 points
+wall: 4 s (build + emit + diff + gate)
+DONE gliders-dial1
