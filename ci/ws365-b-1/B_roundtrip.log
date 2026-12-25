@@ -1,0 +1,10 @@
+=== ROUNDTRIP ===
+GATE ROUNDTRIP
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+ROUNDTRIP FAIL  1800.0 s
+total           1800.0 s
+
+BATTERY: FAIL — never deliver red.

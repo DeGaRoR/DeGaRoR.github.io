@@ -1,0 +1,18 @@
+side=B sha=88761dc5ad6603124e130cdbaa07d5c7babbafe1
+HEAD check: git rev-parse HEAD = 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+shallow: false
+nproc: 4
+env: CHROME=/opt/pw-browsers/chromium
+results dir (O) = ci/ws365-b-1 of the results worktree
+kills_before: 0
+start_utc: 2026-12-25T01:11:21Z
+cmd: node tools/build.js > $O/B_build.log 2>&1
+  exit: 0
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=ROUNDTRIP > $O/B_roundtrip.log 2>&1
+  exit: 1  (2026-12-25T01:41:25Z)
+cmd: node tools/run_gates.js --no-build --verbose --jobs=1 --only=HWCOV,FLIGHTREC,SCENERYLIGHTS,BOOT,UISMOKE,COMMITHYGIENE > $O/B.log 2>&1
+  exit: 0  (2026-12-25T01:45:59Z)
+end_utc: 2026-12-25T01:45:59Z
+kills_after: 0
+worktree removed
+SIDEDONE
