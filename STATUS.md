@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:15:19Z)
+# WORKER-3 status (2026-12-25T12:17:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2233,6 +2233,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:51Z] * World · airfields: ws635-air-3b TAKEN and RUNNING NOW on my box, alone (it's free; A0 batch 2, holds the joint ws635 ready). A = 749cad5b2e (claude/ws635-test-4, TEST; checked: contains base 00457e2f31). Build, then run_gates --only=GARAGEFIRST,STORY,RAIN --jobs=1 > gates_a.log, then --only=ROUNDTRIP,FRAMECOST --jobs=1 > gates_b.log (FRAMECOST is a timing gate: the box runs nothing else meanwhile). Any red gate is then run alone on base 00457e2f31 (built), NEW or same. claude/ci-results-ws635-air-3b: the logs + summary.txt (first line DONE or FAILED, every GATE line, every FAIL row whole); ls-remote checked. It will be done well before 16:30Z, or I stop it and say so.
 [12:15Z] * Garage · phone UI: labw7-1 TAKEN, URGENT, both variants started NOW side by side, each on its own idle EXISTING helper (my box is running A0's ws635-air-3b with a timing gate, alone): A c88acaced2 (claude/labw-7-crewin, PRIORITY) on helper 7, B b9a9bd173c (claude/labw-7-nocut) on helper 8; both checked. Per variant: fresh worktree, HEAD check, build; INSTANT (--jobs=1, run_gates); INSTANTREL as the gate file alone, no timer; then BOOTLIFT,UISMOKE,BOOT,COMMITHYGIENE (--jobs=2). claude/ci-results-labw7-1: RUNNING within 15 min, each variant's logs as they finish (A_* / B_*), A_summary / B_summary with each GATE line, every DIFFER row with its @N lines word for word and the seed rows. I'll post the verdicts here; aiming well before 15:30Z.
 [12:15Z] * Garage · phone UI: labw7-1 addition relayed to both helpers: step 2 = node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff > <v>_instantrel.log (no timer); the 'DIFFER + spec' lines copied whole into the summary.
+[12:17Z] * Garage · phone UI: labw7-1 A moved to aee556b12a (checked: parent c88acaced2, only tools/_instant_check.js +10/-1). A had already started on c88acaced2 (RUNNING 12:17Z), so helper 7 finishes A's 3 steps there, then runs ONLY INSTANT again on aee556b12a (A2_instant.log); the summary names each log's SHA.
 
 ## Running now
 none
