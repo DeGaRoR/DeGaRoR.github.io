@@ -223,9 +223,12 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const DMs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), RPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'), 'utf8');
   const shared = /makeDriver\(car, G, \{[^}]*lane: window\.PREMISES_GEN/.test(DMs) && /off = PG\.laneOff\(t\.w\)/.test(RPs);
   const Pl = G.places.mk_hall, dLane = D.stopAt ? Math.hypot(D.stopAt[0] - Pl.x, D.stopAt[1] - Pl.z) : 0;
+  // (the stop's neighbourhood, printed: the final leg's last 3 points and the places within 20 m of the town hall's)
+  const near20 = Object.values(G.places).filter(q => q.id !== 'mk_hall' && Math.hypot(q.x - Pl.x, q.z - Pl.z) < 20).map(q => q.id + ' ' + f(Math.hypot(q.x - Pl.x, q.z - Pl.z), 2) + ' m');
+  const tail3 = D.leg && D.leg.poly ? D.leg.poly.slice(-3).map(p => f(Math.hypot(p[0] - Pl.x, p[1] - Pl.z), 2)).join(' / ') : 'none';
   row('LANE', shared && laneS.two.length > 200 && Math.abs(m2) < 0.15 && s2 >= 0.9 && (laneS.one.length < 20 || (m1 < 0.15 && s1 >= 0.9)) && D.stopAt && Math.abs(dLane - (LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0)) < 0.3,
     'on the two-way roads (' + laneS.two.length + ' samples) the body ' + f(m2, 2) + ' m off its lane (the traffic\'s quarter-width, 0.9-1.6 m right of the centreline) at the median, ' + f(s2 * 100, 0) + ' % within 0.3 m (>= 90 %); ' +
-    'on the single-track roads (' + laneS.one.length + ') ' + f(m1, 2) + ' m off the middle at the median, ' + f(s1 * 100, 0) + ' % within 0.3 m; the stop in the lane ' + f(dLane, 2) + ' m right of ' + TOWN.name + '\'s place (its road ' + Pl.w + ' m: ' + f(LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0, 2) + '); one rule: the drive mode passes it, the AI traffic reads it: ' + (shared ? 'yes' : 'NO'));
+    'on the single-track roads (' + laneS.one.length + ') ' + f(m1, 2) + ' m off the middle at the median, ' + f(s1 * 100, 0) + ' % within 0.3 m; the stop in the lane ' + f(dLane, 2) + ' m right of ' + TOWN.name + '\'s place (its road ' + Pl.w + ' m: ' + f(LANE.laneFits(Pl.w, def.foot.half) ? LANE.laneOff(Pl.w) : 0, 2) + '; the leg\'s last 3 points from the town hall\'s place ' + tail3 + ' m; places within 20 m: ' + (near20.join(', ') || 'none') + '); one rule: the drive mode passes it, the AI traffic reads it: ' + (shared ? 'yes' : 'NO'));
 }
 // ---- PERF ----
 {
@@ -325,7 +328,33 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     ok = a3 !== 'none' && D3.phase === 'ARRIVED' && dC < 1.5 && paved;
     drive = 'HOME -> ' + ferry.name + ': setDest ' + a3 + ', ' + D3.phase + ' in ' + f(t3 / 60, 1) + ' min, parked ' + f(dC, 2) + ' m from the lot\'s middle (< 1.5), the body on its paving: ' + (paved ? 'yes' : 'NO');
   }
-  row('CARPARKS', !!ferry && ferry.name === 'P the ferry dock' && onNet.length === parks.length && parks.length >= 3 && ok,
+  // (WS-541 zones, the user 23 Dec: 'the parking areas will give the location their names' and every car_park zone is a place
+  // of its own): with zones the ferry's is named by its zone ('Ferry dock'), and the 52 zones include spots on strips no road
+  // reaches - those are reported, not required. Required on the network: every car park that was a painted parking lot before
+  // the zones (a15, the ferry's a22 + a23, a60: the areas with parking marks), as before
+  const zoneMode = VI.viZoneMode(REC, O), AR = (REC.layers && REC.layers.areas && REC.layers.areas.length) ? REC.layers.areas : (O && O.areas) || [];
+  const lotIds = new Set(AR.filter(a => a && a.props && a.props.marks && a.props.marks.kind === 'parking').map(a => a.id));
+  const must = parks.filter(p => p.lot.areas.some(id => lotIds.has(id))), mustOn = must.filter(p => G.places[p.id]);
+  // (REDS: count, don't drop) every car-park zone OFF the network must be one no road comes within its reach of (viCarParks'
+  // max, 80 m: vehicle_island.js places a stop only that close) - so none falls off by a fault; the ones on a road network of
+  // their own (no way from HOME by road: Copperhead's streets, the mountain strips' tracks) are counted apart
+  // (the reach is measured on HOME's road network, as vehicle_island.js does - its report's off; a road of another network beside a
+  // zone (the mountain tracks, the town's lanes) does not bring it on: reachDrive 1 read 0 m to those and failed nine)
+  const RP = Object.fromEntries(((I.report && I.report.places) || []).map(r => [r.id, r]));
+  const offNet = parks.filter(p => !G.places[p.id]).map(p => { const r = RP[p.id]; return { p, d: r && r.off != null ? r.off : (r ? Infinity : -1), max: p.max != null ? p.max : 80 }; });
+  const offBad = offNet.filter(o => !(o.d > o.max));
+  // (A0 25 Dec: a car park beside a road of the car's network that the car cannot reach goes red) - vehicle_island.js counts a
+  // network through its closed steep stretches (> 45 % over 6 m, TOW-LAUNCH), the router does not: a car park on HOME's network
+  // the car cannot reach must be cut off by those stretches ALONE (reachable with them opened) and greyed in the To menu (' - no
+  // drivable road there', the user 13 Nov); cut off for any other reason, it fails by name
+  const unreach = parks.filter(p => G.places[p.id] && !isFinite(km(p.id)));
+  const Gop = Object.assign({}, G, { edges: G.edges.map(E => E.closed ? Object.assign({}, E, { closed: false }) : E) });
+  const DAo = Dr.vehDijkstra(Gop, L0.ahead, null), DBo = Dr.vehDijkstra(Gop, L0.behind, null);
+  const kmOpen = id => Math.min(DAo.dist[G.places[id].node], DBo.dist[G.places[id].node]) / 1000;
+  const unBad = unreach.filter(p => !isFinite(kmOpen(p.id)));
+  const greys = /label: p\.name \+ ' - no drivable road there', ok: false/.test(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'));
+  row('CARPARKS', !!ferry && ferry.name === (zoneMode ? 'Ferry dock' : 'P the ferry dock') && (zoneMode ? must.length >= 3 && mustOn.length === must.length && !offBad.length && !unBad.length && (!unreach.length || greys) : onNet.length === parks.length) && parks.length >= 3 && ok,
+    (zoneMode ? 'zones: the painted lots on the network ' + mustOn.length + ' of ' + must.length + ' (' + must.map(p => p.lot.areas.join('+')).join(', ') + '), all the car parks ' + onNet.length + ' of ' + parks.length + ' on it; off it ' + offNet.length + ', each farther from HOME\'s road network than its reach (the island\'s report): ' + (offBad.length ? 'NO - ' + offBad.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') : 'yes') + ' (' + offNet.map(o => o.p.name + ' ' + f(o.d, 0) + ' m').join(', ') + '); on HOME\'s network but not reachable by car ' + unreach.length + ', each cut off only by a closed steep stretch: ' + (unBad.length ? 'NO - ' + unBad.map(p => p.name).join(', ') : 'yes') + ' (' + unreach.map(p => p.name + (isFinite(kmOpen(p.id)) ? ' ' + f(kmOpen(p.id), 1) + ' km with the slopes opened' : ' NOT even then')).join(', ') + '), greyed in the To menu: ' + (greys ? 'yes' : 'NO') + '; ' : '') +
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
 // ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
@@ -338,6 +367,8 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
 {
   const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8')), rz = RAW.rec || RAW, A = rz.layers.areas, home = (W.aerodromes || []).find(q => q.id === 'HOME');
   const fuel = (rz.layers.sites || []).find(s => s.at && Math.hypot(s.at.x - home.x, s.at.z - home.z) > 2000 && Math.hypot(s.at.x - home.x, s.at.z - home.z) < 4000) || { at: { x: home.x + 2500, z: home.z } };
+  // (zones-1 gave the fixture its 52 zones: the record of six is built on it with those taken off first)
+  for (const q of A) if (q && q.props) delete q.props.zone;
   const a22 = A.find(q => q.id === 'a22'); a22.name = 'Ferry dock'; a22.props.zone = { type: 'car_park' };
   const circ = (id, name, x, z, type, cat) => A.push({ id, name, round: { c: [x, z], r: 6 }, poly: [[x - 6, z], [x, z - 6], [x + 6, z], [x, z + 6]], props: { zone: Object.assign({ type }, cat ? { cat } : {}) } });
   circ('zt1', 'Jolene AFB 13/31', home.x + 60, home.z + 40, 'car_park');
@@ -355,11 +386,15 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const DMsrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8'), SCs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'start_chooser.js'), 'utf8');
   const wired = /const carDest = \(G1, p\) => p\.kind === 'stop' && p\.what !== 'runway' && \(!G1\.zones \|\| p\.zone\)/.test(DMsrc) && /G = vehRoadGraph\(I\.spec\); G\.zones = !!I\.zones/.test(DMsrc)
     && /createElement\('optgroup'\)/.test(APPs) && /group: p\.cat/.test(APPs) && /const groupOf = x => x\.group \|\| GROUP\[x\.mode\]/.test(SCs);
-  const np = VI.viCarParks(REC, { O }), noZone = VI.viZoneMode(REC, O) === false && np.length >= 3 && np.every(p => /^P /.test(p.name));
+  // (zones-1 gave the shipped record its zones: 'a record without zones reads the parking marks as before' is held on a copy of
+  // it with every zone taken off, the record as it was before WS-541)
+  const AR0 = ((REC.layers && REC.layers.areas && REC.layers.areas.length) ? REC.layers.areas : (O && O.areas) || []).map(a => { const b = JSON.parse(JSON.stringify(a)); if (b.props) delete b.props.zone; return b; });
+  const REC0 = Object.assign({}, REC, { layers: Object.assign({}, REC.layers, { areas: AR0 }) });
+  const np = VI.viCarParks(REC0, { O }), noZone = VI.viZoneMode(REC0, O) === false && np.length >= 3 && np.every(p => /^P /.test(p.name));
   row('ZONES', named && Iz.zones === true && listed.length >= 5 && stands.length > 0 && wired && noZone,
     'a record with zones: ' + P.map(p => p.name + ' [' + p.cat + ']').join(', ') + ' (want ' + Object.keys(want).length + ', each named by its zone, no "P "' + (named ? '' : ' - WRONG') + '); the plane_park and the bare parking marks left out; ' +
     'its graph: zones ' + Iz.zones + ', ' + listed.length + ' zone places on the network, ' + stands.length + ' field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker\'s optgroups, the start chooser\'s headers): ' + (wired ? 'yes' : 'NO') +
-    '; this record (no zones): the parking-marks read as before: ' + (noZone ? 'yes' : 'NO'));
+    '; the record with its zones taken off: the parking-marks read as before: ' + (noZone ? 'yes' : 'NO'));
 }
 // ---- PAGE: the drive mode's wiring, by its source (the browser rig is tools/drive_shot.js) ----
 {
@@ -378,6 +413,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     return APP.slice(start, end + 4);
   };
   const pauseMenu = new Function(getFunction('gmHold') + getFunction('gmOpen') + `
+    const PREM = { open: false };   // (SCENERY-EDIT-OPEN 4d7479d49a: gmHold keeps the editor's hold when it is open - closed here, as on a drive)
     let gmPanel = { hidden: true, querySelector: () => null, classList: { remove() {} } };
     let gmHeld, gmAsk, gmPageK, gmBtn, gmOpener, inGarage = false, running = false, userPaused = false;
     const gmRender = () => {}, gmPlace = () => {}, gmPageDrop = () => {};
@@ -465,7 +501,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
           'const cam = { mode: "chase", fov: 60 }, camera = { fov: 60, updateProjectionMatrix() {} }, garageFov = 50;' +
           'const shotBack = {}, pBar = { hidden: true, classList: { remove() {} } }, document = { body: { classList: { remove() {} } } }, window = {};' +
           'const photoIdleArm = () => {}, photoBuild = () => {}, flCamMode = () => {}, flSave = () => {}, flApplyFov = () => {}, clearTimeout = () => {};' +
-          'const driveOn = () => drive;' + fnSrc('gmHold') + APP.slice(i0, i1) + 'photoBegin(); const h = drive.paused; photoEnd(); return [h, drive.paused];';
+          'const driveOn = () => drive, PREM = { open: false };' + fnSrc('gmHold') + APP.slice(i0, i1) + 'photoBegin(); const h = drive.paused; photoEnd(); return [h, drive.paused];';
         return new Function('drive', '$', src)(drive, () => null);
       };
       const A = mkEnv(false), B = mkEnv(true);
