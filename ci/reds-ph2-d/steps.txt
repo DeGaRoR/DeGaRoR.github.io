@@ -7,3 +7,5 @@ line 02 start 09:07:51Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 02 exit 1 09:39:00Z
 line 03 start 09:39:03Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
 line 03 exit 1 09:48:45Z
+line 04 start 09:48:47Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+line 04 exit 1 10:27:11Z

@@ -1,7 +1,10 @@
-IN PROGRESS (4 of 11 lines done) - PASS 0 / FAIL 2 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
+IN PROGRESS (5 of 11 lines done) - PASS 0 / FAIL 3 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref ff5a4dd65917dabe7637416c909072abcb68999a, built by line 00 of the list, never committed)
 
 One row per gate: its own GATE line; every FAIL row word for word below it. Skipped by this runner's node-only rule: BENCHTIME (timing), PHONETAP, GARAGETAPS, PILOTPAGE, SOFTGPU (browser) - taken out of their lines; they need a PC session.
 
 INSTANT          FAIL   | GATE INSTANT: FAIL (2 row(s) differ)
 ROCKMAP          FAIL   | GATE ROCKMAP: FAIL
     FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 2.00 ms (max 11.1), total 3232 ms, instances 66428]
+DMGSCAR          FAIL   | GATE DMGSCAR: FAIL (2 of 111)
+    FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 20.7 m2 of hull) inside the grass's cull (82.7 m2, its 4 hull(s) with it) - 2142 points, 1 out: -116.83,-0.58
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar

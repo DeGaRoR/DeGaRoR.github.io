@@ -1,0 +1,179 @@
+=== DMGSCAR ===
+GATE DMGSCAR (1083 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (4563f1390f0f)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (3e48b5f827f1)
+  ok    2 30 m/s into a trunk, the centreline: a scar (1 craters, 3 gouges, 0 sweep; 55.3 m2 torn, 55.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (5cbb4999dba7)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (1 craters, 8 gouges, 1 sweep; 82.7 m2 torn, 245.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (d95ae823ea93)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (8300b4a49a7e)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (f8f1098b7617)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (76404fdc4c82)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 3787 B of scar in 106 damage payloads (93025 B in all)
+  ok    4L the live trail: strokes on the page from 2.399999999999949 s to 4.933333333330978 s, the first seal at 4.73333333333116 s of 2 (the first contact 2.3833333333332973 s); 147 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.62 m2 (113.36 with the sweep), 401 B; 100 % of 3902 contact samples in it; record 307300 contacts, 715 frames, 2 seal(s), 5.632 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 18 primitives (1 craters, 3 gouges, 0 sweep), 55.29 m2 (55.29 with the sweep), 1091 B; 100 % of 14978 contact samples in it; record 1255705 contacts, 590 frames, 3 seal(s), 2.907 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v2, 14 primitives (1 craters, 8 gouges incl. 1 prop slot, 1 sweep), 82.68 m2 (245.35 with the sweep), 1911 B; 100 % of 5873 contact samples in it; record 477667 contacts, 578 frames, 2 seal(s), 3.127 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 25.39 m2 (25.39 with the sweep), 281 B; 100 % of 1465 contact samples in it; record 114494 contacts, 475 frames, 2 seal(s), 2.453 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 10 primitives (0 craters, 6 gouges, 1 sweep), 59.97 m2 (153.33 with the sweep), 793 B; 100 % of 1960 contact samples in it; record 156533 contacts, 639 frames, 2 seal(s), 1.465 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 20.747 / 18.556 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.6 m2, its 1 hull(s) with it) - 3764 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (14 piece(s), 27.6 m2 of hull) inside the grass's cull (55.3 m2, its 14 hull(s) with it) - 2849 points, none out
+  FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 20.7 m2 of hull) inside the grass's cull (82.7 m2, its 4 hull(s) with it) - 2142 points, 1 out: -116.83,-0.58
+  ok    2J 30 m/s into a trunk, 2.5 m out: 9 skipping run(s) the reader saw (3, 3, 3, 6, 4, 4, 8, 4, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 92 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 10.4 m2 of hull) inside the grass's cull (25.4 m2, its 4 hull(s) with it) - 1111 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 34.6 m2 of hull) inside the grass's cull (60.0 m2, its 3 hull(s) with it) - 3531 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 6 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 20 slides in 12 chains (16 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 51 slides in 30 chains (24 joined), 4 blows over eBlow (1 stopped: craters; 3 on the way: the furrow's), 3 gouges, 14 hulls (the last seal); the wreck 14 piece(s), 27.6 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 37 slides in 20 chains (24 joined), 4 blows over eBlow (1 stopped: craters; 3 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 20.7 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 30 chains (12 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 10.4 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 13 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 3 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 34.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (6e3cd8162aca)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (8 primitives)
+  ok    2 a nose-over at 4 m/s: 8 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (860fe26c4da6)
+  ok    2 30 m/s into a trunk, the centreline: a scar (0 craters, 9 gouges, 1 sweep; 50.0 m2 torn, 134.7 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (3027cad18ede)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 10 gouges, 1 sweep; 146.6 m2 torn, 829.6 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 16 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (ae0172ddd95e)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (8884d07498c8)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (865d53c0775f)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (277026432089)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6966 B of scar in 167 damage payloads (101763 B in all)
+  ok    4L the live trail: strokes on the page from 1.5666666666662992 s to 5.316666666670372 s, the first seal at 5.200000000003556 s of 3 (the first contact 1.4333333333330143 s); 447 strokes, at most 9 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 8 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.08 m2 (74.53 with the sweep), 584 B; 100 % of 8579 contact samples in it; record 531385 contacts, 715 frames, 3 seal(s), 6.77 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 18 primitives (0 craters, 9 gouges, 1 sweep), 49.97 m2 (134.73 with the sweep), 1686 B; 100 % of 17960 contact samples in it; record 1331451 contacts, 631 frames, 3 seal(s), 3.608 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 16 primitives (0 craters, 10 gouges incl. 1 prop slot, 1 sweep), 146.58 m2 (829.56 with the sweep), 2322 B; 100 % of 12541 contact samples in it; record 1129172 contacts, 635 frames, 3 seal(s), 5.336 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.14 m2 (121.64 with the sweep), 871 B; 100 % of 9416 contact samples in it; record 601388 contacts, 656 frames, 3 seal(s), 6.909 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 22.353 / 23.113 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (4 piece(s), 29.2 m2 of hull) inside the grass's cull (47.1 m2, its 4 hull(s) with it) - 3035 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (8 piece(s), 19.0 m2 of hull) inside the grass's cull (50.0 m2, its 8 hull(s) with it) - 2007 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 2 skipping run(s) the reader saw (8, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 24.1 m2 of hull) inside the grass's cull (146.6 m2, its 5 hull(s) with it) - 2515 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 17 skipping run(s) the reader saw (4, 4, 7, 3, 4, 8, 3, 3, 16, 5, 11, 4, 5, 7, 3, 16, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 97 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 2997 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 6, 7, 7, 5, 5, 7, 5, 7, 8 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 47 slides in 27 chains (34 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 73 slides in 41 chains (46 joined), 3 blows over eBlow (0 stopped: craters; 3 on the way: the furrow's), 4 gouges, 8 hulls (the last seal); the wreck 8 piece(s), 19.0 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 53 slides in 17 chains (43 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 24.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 39 slides in 16 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (75117283b2b0)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (f62d375eb714)
+  ok    2 30 m/s into a trunk, the centreline: a scar (6 craters, 9 gouges, 1 sweep; 71.2 m2 torn, 740.4 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 29 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (773fc770b423)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (3 craters, 8 gouges, 2 sweep; 170.5 m2 torn, 1104.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 19 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (7653cfb73226)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (b155f0440c80)
+  ok    2 a severe drop onto the wheels at 6 m/s: 1 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (b85f14a0d038)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (f9a490e7e626)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 3139 B of scar in 137 damage payloads (150870 B in all)
+  ok    4L the live trail: strokes on the page from 1.266666666666899 s to 5.366666666671909 s, the first seal at 1.3833333333337083 s of 2 (the first contact 1.3333333333336472 s); 199 strokes, at most 5 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.37 m2 (13.37 with the sweep), 422 B; 100 % of 1337 contact samples in it; record 266375 contacts, 716 frames, 1 seal(s), 2.38 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 29 primitives (6 craters, 9 gouges, 1 sweep), 71.23 m2 (740.37 with the sweep), 2387 B; 100 % of 27667 contact samples in it; record 4384714 contacts, 642 frames, 3 seal(s), 7.243 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v2, 19 primitives (3 craters, 8 gouges incl. 1 prop slot, 2 sweep), 170.49 m2 (1104.35 with the sweep), 2352 B; 100 % of 8612 contact samples in it; record 1666391 contacts, 645 frames, 2 seal(s), 2.706 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.45 m2 (29.45 with the sweep), 150 B; 100 % of 11 contact samples in it; record 1592 contacts, 69 frames, 1 seal(s), 0.41 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.90 m2 (169.47 with the sweep), 461 B; 100 % of 2511 contact samples in it; record 311203 contacts, 660 frames, 2 seal(s), 2.25 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 37.851 / 37.363 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.4 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (13 piece(s), 26.6 m2 of hull) inside the grass's cull (71.2 m2, its 13 hull(s) with it) - 2764 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (6 piece(s), 24.0 m2 of hull) inside the grass's cull (170.5 m2, its 6 hull(s) with it) - 2488 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 9 skipping run(s) the reader saw (3, 3, 7, 4, 10, 3, 5, 6, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (1 piece(s), 15.1 m2 of hull) inside the grass's cull (29.4 m2, its 1 hull(s) with it) - 1566 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.9 m2, its 3 hull(s) with it) - 2840 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 1 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (2.09)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 124 slides in 73 chains (75 joined), 10 blows over eBlow (7 stopped: craters; 3 on the way: the furrow's), 9 gouges, 13 hulls (the last seal); the wreck 13 piece(s), 26.6 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 74 slides in 46 chains (42 joined), 8 blows over eBlow (3 stopped: craters; 5 on the way: the furrow's), 7 gouges, 6 hulls (the last seal); the wreck 6 piece(s), 24.0 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 1 slides in 1 chains (0 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 8 slides in 5 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+  ok    6 the grass cull is exactly the footprint: 93 tufts gone of 188736, 42 shrubs and 13 debris (the sweep too); none outside, none left inside, the rocks all kept (3 cells, 5.3 ms)
+  ok    6 cells planted after the event plant none in it: the same instances as the cull left
+  ok    7 no program links in a crash: the decal parked and compiled with the scene, the scar laid and drawn, the cull done - links 7 -> 7, program keys 7 -> 7 (the same)
+  ok    7 every decal vertex on the ground (terrainH + 0.03 m on a hilly ground, worst 0.001 mm) and inside the footprint
+  REPORT  the decal: 9 primitives -> 5080 triangles, 3004 vertices, 170.6 KB of buffers, built in 20.02 ms; the first frame after the event uploads 97 buffers / textures (the decal's and the rebuilt blocks'), the next 13 (a steady frame before the crash: 13)
+  ok    7 a frame after the event uploads nothing more than a frame before the crash (13: the batches' own) - the decal's buffers and the rebuilt blocks went once (84)
+  ok    7L the live trail: 43 strokes laid over 1 frames on the decal's own program - links 7 -> 7, program keys the same; each frame uploads only its new strokes (at most 1161 floats of position); every vertex on the ground (0 off)
+  ok    7L the seal (or a reset) clears the trail: hidden, nothing drawn, no link
+  ok    5 reset restores: the decal's buffers freed and the mesh parked; the ring's cells under the scar planted again - the very instances before the crash (251712); no link
+  REPORT  the user's Cub, a nose-over at 4 m/s: culls 43 tufts, 16 shrubs, 2 debris (1 cells, 1.4 ms); the decal 472 triangles, 15.6 KB, 3.94 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, the centreline: culls 57 tufts, 10 shrubs, 3 debris (2 cells, 1.7 ms); the decal 640 triangles, 21.5 KB, 3.1 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, 2.5 m out: culls 93 tufts, 42 shrubs, 13 debris (3 cells, 3.54 ms); the decal 5080 triangles, 170.6 KB, 22.73 ms
+  REPORT  the user's Cub, a severe drop onto the wheels at 6 m/s: culls 22 tufts, 0 shrubs, 1 debris (1 cells, 0.71 ms); the decal 60 triangles, 2.3 KB, 0.33 ms
+  REPORT  the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 63 tufts, 24 shrubs, 6 debris (2 cells, 14.05 ms); the decal 800 triangles, 32.7 KB, 6.7 ms
+  REPORT  the Jodel, a nose-over at 4 m/s: culls 40 tufts, 6 shrubs, 2 debris (1 cells, 0.89 ms); the decal 460 triangles, 15.2 KB, 1.51 ms
+  REPORT  the Jodel, 30 m/s into a trunk, the centreline: culls 44 tufts, 10 shrubs, 5 debris (3 cells, 4.61 ms); the decal 1656 triangles, 57.9 KB, 6.37 ms
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 122 tufts, 188 shrubs, 42 debris (5 cells, 19.78 ms); the decal 12228 triangles, 409.3 KB, 37.34 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 48 tufts, 8 shrubs, 4 debris (2 cells, 1.96 ms); the decal 2464 triangles, 95.3 KB, 13.45 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.78 ms); the decal 1152 triangles, 36.4 KB, 4.03 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 58 tufts, 124 shrubs, 32 debris (5 cells, 26.01 ms); the decal 3096 triangles, 101.4 KB, 8.75 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 159 tufts, 286 shrubs, 47 debris (3 cells, 27.55 ms); the decal 6096 triangles, 202.9 KB, 16.01 ms
+  REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 26 tufts, 0 shrubs, 1 debris (1 cells, 0.72 ms); the decal 0 triangles, 0 KB, 0.02 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 49 tufts, 30 shrubs, 6 debris (2 cells, 1.54 ms); the decal 1050 triangles, 40.2 KB, 8.38 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 47 %, worn asphalt (asphaltW) 47 %, the apron (concreteD) 51 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 51 %, worn asphalt (asphaltW) 50 %, the apron (concreteD) 55 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 57 %, worn asphalt (asphaltW) 57 %, the apron (concreteD) 62 % (alpha-weighted; 30 % or more), 2.09 m wide = 182.6 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+  ok    2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (1) and ONE crater where it stopped (1, r 0.56 m at x 36.75)
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  109/111 checks
+GATE DMGSCAR: FAIL (2 of 111)
+(exit code 1)
+
+──────── summary ────────
+DMGSCAR   FAIL  2303.4 s
+total           2303.4 s
+
+BATTERY: FAIL — never deliver red.
