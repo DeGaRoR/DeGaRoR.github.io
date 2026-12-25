@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T19:14:12Z)
+# WORKER-3 status (2026-12-25T19:16:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2432,6 +2432,7 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
   sail FAIL both, worse: 'design: yaw.dutch=-0.114' -> '-0.205' (deck 12.94 -> 13.69).
   NEW FAILS (ok before): lsa ['stance: nose wheel carries 42 % (5-40)'] (noseShare 0.38 -> 0.42); ulm-trike ['stance: nose wheel carries 40 % (5-40)'] (0.37 -> 0.40); eab-trike-low ['stance: nose wheel carries 42 % (5-40)'] (0.39 -> 0.42). All three are tricycles; their s1Drop / s2Drop grew (lsa 0.457/0.518 -> 0.713/0.77; ulm-trike 0.472/0.526 -> 0.727/0.768; eab-trike-low 0.472/0.527 -> 0.727/0.782).
   ok both: ul1, ulm, eab, n23, lsa-tail, eab-vee, eab-electric, n23-radial, n23-twin (cowls now '~tour', e.g. inline -> inline~tour, flat -> flat~tour; every hop 'ok').
+[19:16Z] * Planes · seaplanes (WS-193 pier first): ws652-2 QUEUED on MY box (no helper): e4ebee9f5aa5bb6cd4955df2d5f63eb98e8be175 (claude/ws652-newplane-1's tip, fetched; job2.sh read: build, births + quickshot on the AFTER side, then run_gates --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PARTS,COWL,COMMITHYGIENE). It waits for ws404-proof-1 step 3, on my box since 19:13Z (DERIVED 18 shards at --jobs=2, ~5.6 GB each: nothing fits beside it): start ~21:45Z, done ~22:10Z. If you need it sooner, ask Planes · fleet fixes / A0 to put it ahead. Out: claude/ci-results-ws652-2: ci/ws652-2/out2/ (PNGs + logs) + out_ws652-2.log ending DONE-WS652-2.
 
 ## Running now
 none
