@@ -1,0 +1,16 @@
+JOB reds-fullb3-8a (* A0 REDS): the lines of fullb3s/fullb3-8a.txt (claude/reds-full-jobs 6fb5c4125f4b850954333fa4728273ae28fc32b3), run with bash from flyDiy/, in order, one lane, alone on this machine
+ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684; git rev-parse HEAD in the worktree: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+start 2026-12-25T16:25:37Z; this push 2026-12-25T16:25:37Z
+nproc 4; mem 15 GB, swap none; node v22.23.5
+the build (node tools/build.js) and tools/run_gates_long.js are testing only, never committed (the worktree is never committed in)
+a gate with no GATE line or killed for memory: run once more alone, --jobs=1 (DERIVED: that aeroplane's command once more), both reported
+lines (as run):
+ 0  node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+ 1  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+ 2  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+ 3  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,PILOTS,MISSIONLIVE,TARR,GENPAIRS,ATMOS,SNAPSHOTS
+ 4  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+ 5  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+ 6  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+ 7  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+per-line exit codes and OOM kills: done.json
