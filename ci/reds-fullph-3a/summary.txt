@@ -1,4 +1,4 @@
-PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 12/14 done)
+PARTIAL (reds-fullph-3a on f1b796d932502ced5fb1470778828672a2f813b5; line 13/14 done)
 
 CUTFOLD PASS
 REFLOCK PASS
@@ -59,10 +59,12 @@ TANKTAIL FAIL (GATE TANKTAIL: FAIL)
     FAIL 2 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 4 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
     FAIL 5 threw: ReferenceError: document is not defined |     at balanceApply (_cage_energy.js:3935:55) |     at balanceAnswer (_cage_energy.js:3985:30)
-SNOWFLY PENDING (not run yet)
-LOAD PENDING (not run yet)
-TAKEOFF PENDING (not run yet)
-FLOATSCLASSIC-WATER PENDING (not run yet)
+SNOWFLY PASS
+LOAD PASS
+TAKEOFF FAIL (GATE TAKEOFF: FAIL)
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+FLOATSCLASSIC-WATER FAIL (GATE FLOATSCLASSIC-WATER: FAIL)
+    FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 PILOTMATRIX PENDING (not run yet)
 
 == DERIVED (5 of 46, an aeroplane a process)
