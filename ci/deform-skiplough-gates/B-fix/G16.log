@@ -1,0 +1,137 @@
+[run_gates] 0/23 jobs done · running COVERBOOT 30 s
+[run_gates] 0/23 jobs done · running COVERBOOT 60 s
+[run_gates] 0/23 jobs done · running COVERBOOT 90 s
+[run_gates] 0/23 jobs done · running COVERBOOT 120 s
+[run_gates] 0/23 jobs done · running COVERBOOT 150 s
+[run_gates] 0/23 jobs done · running COVERBOOT 180 s
+[run_gates] 0/23 jobs done · running COVERBOOT 210 s
+[run_gates] 0/23 jobs done · running COVERBOOT 240 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 6 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 36 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 66 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 96 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 126 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 156 s
+[run_gates] 1/23 jobs done · running RWYTREES/0 186 s
+[run_gates] 6/23 jobs done · running HITBOX 25 s, ROUGHWHEEL 25 s
+[run_gates] 6/23 jobs done · running HITBOX 55 s, ROUGHWHEEL 55 s
+[run_gates] 7/23 jobs done · running HITBOX 85 s, MUDLADDER 5 s
+[run_gates] 7/23 jobs done · running HITBOX 115 s, MUDLADDER 35 s
+[run_gates] 8/23 jobs done · running HITBOX 145 s, WHEELSIZE 26 s
+[run_gates] 9/23 jobs done · running HITBOX 175 s, MICRO 24 s
+[run_gates] 9/23 jobs done · running HITBOX 205 s, MICRO 54 s
+[run_gates] 9/23 jobs done · running HITBOX 235 s, MICRO 84 s
+[run_gates] 9/23 jobs done · running HITBOX 265 s, MICRO 114 s
+[run_gates] 10/23 jobs done · running HITBOX 295 s, MUDDEPOSIT 9 s
+[run_gates] 10/23 jobs done · running HITBOX 325 s, MUDDEPOSIT 39 s
+[run_gates] 15/23 jobs done · running HITBOX 355 s, DEPOSITCOST 1 s
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+[run_gates] 18/23 jobs done · running HITBOX 385 s, OBSTACLE 26 s
+[run_gates] 20/23 jobs done · running OBSTACLE 56 s, WETFX 8 s
+[run_gates] 21/23 jobs done · running OBSTACLE 86 s, PAVEMENT 13 s
+=== OBSTACLE ===
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.37 m/s, reported)
+51 checks, 0 failed
+GATE OBSTACLE: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== DRYHULL ===
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+=== MUDCOAT ===
+(4 s)
+GATE MUDCOAT: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== MIRROWN ===
+PASS and in parts again
+PASS a capture's frames by the eye's step: 0.01 m: 5, 0.1 m: 5, 0.5 m: 5, 0.9 m: 3, 1.2 m: 2 (5 at the most)
+GATE MIRROWN: PASS
+=== HULLOVER ===
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 185 ms, 20 s run 320 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 266 ms, 20 s run 325 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== GFXLOOK ===
+(16 ms)
+GATE GFXLOOK: PASS
+=== WHEELSIZE ===
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (32 s)
+GATE WHEELSIZE: PASS
+=== ROUGHWHEEL ===
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 10209 us a frame
+  (80 s)
+GATE ROUGHWHEEL: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (38 s, 57 checks)
+GATE MUDLADDER: PASS
+=== WETFX ===
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== PAVEMENT ===
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+=== MICRO ===
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: PASS
+=== RWYTREES ===
+--- shard 0/5 (190.8 s) ---
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 2/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 3/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 4/5 (0.2 s) ---
+GATE RWYTREES: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 24673 inst, 201 live cells; rocks' ring 1149 inst, 577 live cells; stand cards none
+GATE COVERBOOT: PASS
+
+──────── summary ────────
+FLOWNBAKE PASS     0.2 s
+OBSTACLE  PASS    93.9 s
+HITBOX    PASS   398.6 s
+WATER     PASS     7.9 s
+DRYHULL   PASS    10.6 s
+MUDCOAT   PASS     4.6 s
+DEPOSITCOST PASS     4.8 s
+MIRROWN   PASS    11.4 s
+HULLOVER  PASS     1.1 s
+MUDDEPOSIT PASS    40.1 s
+GFXLOOK   PASS     0.0 s
+WHEELSIZE PASS    31.9 s
+ROUGHWHEEL PASS    80.0 s
+MUDLADDER PASS    38.4 s
+WETFX     PASS    25.2 s
+PAVEMENT  PASS    28.8 s
+MICRO     PASS   135.4 s
+RWYTREES  PASS   190.8 s  [5 shards]
+COVERBOOT PASS   264.4 s
+total           1368.1 s
+wall             916.4 s  (jobs 2)
+
+BATTERY: PASS

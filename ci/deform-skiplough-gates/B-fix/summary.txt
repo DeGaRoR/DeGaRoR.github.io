@@ -328,25 +328,25 @@ CITYHOST PASS
 METKIT PASS
 CITYCOOK PASS
 PARKED PASS
-FLOWNBAKE (not run yet)
-OBSTACLE (not run yet)
-HITBOX (not run yet)
-WATER (not run yet)
-DRYHULL (not run yet)
-MUDCOAT (not run yet)
-DEPOSITCOST (not run yet)
-MIRROWN (not run yet)
-HULLOVER (not run yet)
-MUDDEPOSIT (not run yet)
-GFXLOOK (not run yet)
-WHEELSIZE (not run yet)
-ROUGHWHEEL (not run yet)
-MUDLADDER (not run yet)
-WETFX (not run yet)
-PAVEMENT (not run yet)
-MICRO (not run yet)
-RWYTREES (not run yet)
-COVERBOOT (not run yet)
+FLOWNBAKE PASS
+OBSTACLE PASS
+HITBOX PASS
+WATER PASS
+DRYHULL PASS
+MUDCOAT PASS
+DEPOSITCOST PASS
+MIRROWN PASS
+HULLOVER PASS
+MUDDEPOSIT PASS
+GFXLOOK PASS
+WHEELSIZE PASS
+ROUGHWHEEL PASS
+MUDLADDER PASS
+WETFX PASS
+PAVEMENT PASS
+MICRO PASS
+RWYTREES PASS [5 shards: PASS,PASS,PASS,PASS,PASS]
+COVERBOOT PASS
 ROCKDARK (not run yet)
 IMPHOLD (not run yet)
 LIFE (not run yet)
@@ -462,7 +462,7 @@ AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (mea
 SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 299 / FAIL 27 / NO VERDICT 3 / SKIPPED 38 / not run yet 95 of 462
+totals: PASS 318 / FAIL 27 / NO VERDICT 3 / SKIPPED 38 / not run yet 76 of 462
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
