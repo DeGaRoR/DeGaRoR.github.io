@@ -8,3 +8,8 @@
 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked
 
 ##### S2-head exit 0 (2026-12-25T18:12:08Z)
+
+##### G1 (2026-12-25T18:12:16Z): cd /workspace/wt-reds-fullb3-2b && cd flyDiy && node tools/build.js   # brutus-3 is SOURCES ONLY: build here, testing only, NEVER commit the build
+tools/flight_core.js (5415.4 KB), index.html (22076.6 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build f1fcadf1834e (512 named inputs), 3561 ms
+
+##### G1 exit 0 (2026-12-25T18:12:20Z)
