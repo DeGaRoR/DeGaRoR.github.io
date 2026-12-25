@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-9: batch 7 of 13 since 2026-12-25T16:03:33Z
+RUNNING reds-fullb3-9: batch 8 of 13 since 2026-12-25T16:11:16Z
 SIMWORKER-EDGES PASS
 BOOT PASS
 STAND PASS
