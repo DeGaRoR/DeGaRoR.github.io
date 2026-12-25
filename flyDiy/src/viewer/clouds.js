@@ -1307,7 +1307,10 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
     if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
-    if (!marchReady) { warmAsync(r); if (main) { rpN = 0; hN = 0; } return; }   // WS-637: the march program not linked yet - no clouds this frame
+    // WS-637: the garage boot's first link of the march still running - no clouds this frame. Only that first link: marchReady starts
+    // true, only warmDraw's async start clears it, it is set again for good (linked, failed, or past WARM_MAX: then the old link, at once)
+    // (nothing was marched yet - warmAsync refuses once one was - so the history and the reprojection have nothing to drop)
+    if (!marchReady) { if (perfNow0() - warmT0 > WARM_MAX) marchReady = true; else return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1439,10 +1442,17 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // draw() skips the march - no clouds that frame, the way a missing depth copy does - until it is ready: the garage's loading goes
   // on instead of waiting for the link. ?cloudwarm=sync: the old synchronous first draw (and draw() never waits)
   const WARM_ASYNC = (() => { try { return new URLSearchParams(location.search).get('cloudwarm') !== 'sync'; } catch (e) { return true; } })();
-  let marchReady = !WARM_ASYNC, marchAsync = null;
+  // (A0's conditions: the skip is for the garage boot's FIRST link only - once true marchReady never goes back, a later variant links
+  // the old way; and a way out - not linked after WARM_MAX ms (?cloudwarmmax=, default 8000), or compileAsync throws or is missing:
+  // the next draw links it the old way, never a garage without clouds for good)
+  const WARM_MAX = (() => { try { const v = +new URLSearchParams(location.search).get('cloudwarmmax'); return v > 0 ? v : 8000; } catch (e) { return 8000; } })();
+  const perfNow0 = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  let marchReady = true, marchAsync = null, warmStarted = false, warmT0 = 0;
   function warmAsync(r) {
-    if (marchReady || marchAsync) return marchAsync;
-    if (!marchMat || !quad || !r || typeof r.compileAsync !== 'function') { marchReady = true; return null; }
+    if (warmStarted) return marchAsync;
+    warmStarted = true;
+    if (marched || !marchMat || !quad || !r || typeof r.compileAsync !== 'function') return null;   // (already drawn once: linked, nothing to wait for)
+    marchReady = false; warmT0 = perfNow0();
     const t = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false });
     const prev = r.getRenderTarget();
     try { r.setRenderTarget(t); quad.material = marchMat; marchAsync = r.compileAsync(fsScene, fsCam); }
