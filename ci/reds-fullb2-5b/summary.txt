@@ -1,4 +1,4 @@
-reds-fullb2-5b: line 11/11 done 00:48:42
+REDS FULL B2 5b DONE: 41 PASS / 5 FAIL / 0 NO VERDICT (run_gates gates; DERIVED rows below)
 so far: 41 PASS / 5 FAIL / 0 NO VERDICT; lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -
 
 job: reds-fullb2-5b (* A0 REDS, A0's go)
@@ -7,6 +7,7 @@ git rev-parse HEAD: 3d854a84c27e3d19210c3d96f2d6763cb9284177
 list: fullb2/reds-fullb2-5b.txt from claude/reds-full-jobs 832337700 (11 lines); README.txt beside it
 start: 2026-12-24T22:31:36Z
 each line run with bash from /workspace/wt/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+end: 2026-12-25T00:48:45Z
 
 -- one row per gate (its own GATE line; a rerun alone after)
 FLOATLETTERS     PASS       (line 3) GATE FLOATLETTERS: PASS
@@ -89,3 +90,5 @@ ARCHETYPES
 DERIVED list:58
     FAIL list:58 PC-6 on Wiplines
 
+
+REDS FULL B2 5b DONE: 41 PASS / 5 FAIL / 0 NO VERDICT
