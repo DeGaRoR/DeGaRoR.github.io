@@ -1,0 +1,14 @@
+job: slaunch-1
+P: 9bbfddf65235af53f61f5ee08855deba459c6252 (claude/pilot-selflaunch-ph; its tip checked at start: 9bbfddf65235af53f61f5ee08855deba459c6252, not moved)
+B: ba48bc7c08a1150ea1980c9c004dacf84d338406 (claude/a0-physics-1)
+HEAD checks (fresh detached worktree; rev-parse HEAD, is-shallow):
+  P 9bbfddf65235af53f61f5ee08855deba459c6252 shallow=false
+  B ba48bc7c08a1150ea1980c9c004dacf84d338406 shallow=false
+nproc: 4; memory: 15 GB
+UTC: P 2026-12-25T02:52:55Z -> 2026-12-25T03:12:20Z, build exit=0, run_gates exit=1
+     B 2026-12-25T03:12:35Z -> 2026-12-25T03:28:12Z, build exit=0, run_gates exit=1
+commands, from flyDiy/:
+  node tools/build.js > ../ci/slaunch-1/<X>_build.log 2>&1   (never committed)
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=TOW,GLIDE,SAILPLANE > ../ci/slaunch-1/<X>.log 2>&1
+Every gate and shard printed its GATE line, so nothing was rerun. Each worktree was removed after its run.
+dmesg OOM kills during the job: none (0 kill lines since boot)
