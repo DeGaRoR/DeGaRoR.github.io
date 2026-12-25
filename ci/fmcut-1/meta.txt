@@ -1,3 +1,6 @@
 job fmcut-1 (* World airfields, A0 batch 2); WORKER-4 own container, nproc 4, alone; start 2026-12-25T09:31:27Z
 ref c360bd27e7ac5269626d6004686d301a29ca37a4 HEAD c360bd27e7ac5269626d6004686d301a29ca37a4
 cmd as given, in steps, same order, from the worktree's top: cd flyDiy && node tools/build.js && mkdir -p ../ci/fmcut-1 && node tools/run_gates.js --no-build --only=FMIST,CLOUD,CLOUDGHOST --jobs=1 > ../ci/fmcut-1/gates.log 2>&1; node tools/_fmcut_ceil_test.js > ../ci/fmcut-1/ceil.txt 2>&1; node tools/_fmcut_probe.js --q 'gfx=retro' > ../ci/fmcut-1/probe_retro.txt 2>&1; node tools/_fmcut_probe.js --q 'gfx=retro&cloud=0.6' > ../ci/fmcut-1/probe_cloudy.txt 2>&1
+build exit 0 09:31:33Z
+gates exit 0 09:31:33-09:47:37Z
+ceil exit 0 09:47:37-09:48:10Z

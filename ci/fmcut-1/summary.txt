@@ -1,1 +1,5 @@
-RUNNING fmcut-1 on WORKER-4 since 09:31Z (moved from helper 19 when WORKER-4 freed)
+PARTIAL fmcut-1 (WORKER-4, 09:48Z): gates + ceil done, probes running
+GATE FMIST: PASS
+GATE CLOUD: PASS
+GATE CLOUDGHOST: PASS
+CEIL SAME

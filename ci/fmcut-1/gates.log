@@ -1,0 +1,20 @@
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+
+──────── summary ────────
+FMIST     PASS     2.5 s
+CLOUD     PASS   961.2 s
+CLOUDGHOST PASS     0.2 s
+total            963.9 s
+
+BATTERY: PASS

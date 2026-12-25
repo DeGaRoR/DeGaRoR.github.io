@@ -1,0 +1,3 @@
+forest mist: map 512^2 in 16319 ms (pool mean 0.114, wisp mean 0.190)
+tests 1200000, violations 0 | eyes with a band under the ceiling found 1154/3000 | ceiling over the eye, mean -246 m | eyes already above it 1727/3000
+CEIL SAME
