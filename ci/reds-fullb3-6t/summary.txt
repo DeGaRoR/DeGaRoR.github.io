@@ -1,5 +1,5 @@
-reds-fullb3-6t: line 5/7 done 19:59:29
-so far: 16 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 7; not run yet: COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, SKISEL
+reds-fullb3-6t: line 6/7 done 20:25:14
+so far: 20 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 7; not run yet: -
 
 job: reds-fullb3-6t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -7,6 +7,7 @@ git rev-parse HEAD: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 list: fullb3s/fullb3-6t.txt from claude/reds-full-jobs 7e8de750a (7 lines); README.txt (fullb3/) beside it
 start: 2026-12-25T19:27:58Z
 each line run with bash from /workspace/wtb3/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+line 7 (SKISEL) moved to W10 (A0 REDS 2026-12-25T20:23:07Z), not run here. FLIGHTSCRIPT finished in line 6 (GATE FLIGHTSCRIPT: PASS at ~9.5 min) before the order to stop it came, so nothing was stopped
 
 -- one row per gate (its own GATE line; a rerun alone after)
 PROFILE          PASS       (line 3) GATE PROFILE: PASS
@@ -25,6 +26,11 @@ MICRO            PASS       (line 4) GATE MICRO: PASS
 COOL             PASS       (line 4) GATE COOL: PASS
 FENCES           PASS       (line 4) GATE FENCES: PASS
 SKIP-AMPHIB      PASS       (line 5) GATE SKIP-AMPHIB: PASS
+COVERBLOCKS      PASS       (line 6) GATE COVERBLOCKS: PASS
+ACCEPT           PASS       (line 6) GATE ACCEPT: PASS
+DMGCERT          PASS       (line 6) GATE DMGCERT: PASS
+FLIGHTSCRIPT     PASS       (line 6) GATE FLIGHTSCRIPT: PASS
+SKISEL           MOVED      (line 7) line 7 moved to W10 (A0 REDS 25 Dec), not run here
 
 -- every FAIL row, word for word
 BRAKEDRAW
