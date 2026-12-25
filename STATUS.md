@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T13:28:12Z
+2026-12-25T13:29:36Z
 RUNNING: deform-dmgm2 (Deform) since 13:27Z
 QUEUE PLACES: 1 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 2 WORKER-4 then: ws629-2 (* World: world/ws629 cb75104780, proof uncapped to 10800 s + 3 gates; replaces ws629-1's retry; chained after deform-dmgm2) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
