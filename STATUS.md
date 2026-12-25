@@ -1,5 +1,5 @@
-2026-12-25T10:02:00Z
-RUNNING: ws632-4 since 10:01Z (* World, amended: A world/ws632 8417c0b87, B claude/a0-brutus-2 00457e2f3, both built here; towngeo_ab.js alone on A (6 page runs, 3 at a time, timeout 7200), then 5 gates on each side; RUNNING pushed f8650bf95) | DONE since: deform-trim f1bf5729f (* Deform; 9 of 9 cuts rc 0, 09:29-10:00Z, no OOM; run.sh exit 2 is its own last grep reading summary.txt - noted in meta.txt), reds-d58bis-1 8a973e31d (END 0), reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6, gliders-tab1 (f0aa2c0f1, another session, verified) | DROPPED at the owner's word, never started: pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
+2026-12-25T10:12:24Z
+RUNNING: ws632-4 since 10:01Z (* World, amended: A 8417c0b87, B 00457e2f3, both built). towngeo run 1 as sent (--par 3): page runs OOM-killed (each ~5.5 GB, three at once on 15 GB); it is left to finish, then towngeo runs ONCE MORE with --par 1 (one page run at a time), then the 5 gates on each side; both towngeo runs go in the summary | DONE since: deform-trim f1bf5729f (9 of 9 cuts rc 0; run.sh exit 2 is its own last grep - see meta.txt), reds-d58bis-1 8a973e31d, reds-fullph-2a 132a0c0aa, reds-fullb2-2 d22f927b6, gliders-tab1 (verified) | DROPPED at the owner's word, never started: pilotreds-lineup-1 and -1-m, flyprof-1, reds-fullbr-4b | no helpers running
 QUEUE PLACES: 1 ws632-4 (here, alone)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
