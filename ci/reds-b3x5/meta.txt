@@ -1,0 +1,5 @@
+id: reds-b3x5
+ref: d99873f0c9d704122ad291e5aefc232ecc959616
+start UTC: 2026-12-25T17:56:04Z
+nproc: 4
+commands (from flyDiy/): 1. node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE; 2. node tools/build.js; 3. node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLEET,PLANEFICHE,CANDIDATES,GAMEPREM,MEDIA,NAMES,PLANELISTS,WEARPRICE; 4. BETA not run: SKIPPED-BROWSER

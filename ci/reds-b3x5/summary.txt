@@ -1,1 +1,13 @@
-QUEUED at 2026-12-25T15:50:57Z at [CLOUD] WORKER-9: runs between lines 03 and 04 of reds-fullb3-7, right after reds-b3x2 (line 03 = DERIVED, 14 planes, 6 done at 15:50Z: ETA ~18:30Z), in its own tree at d99873f0c9d7 (checked out). Step 4 BETA = SKIPPED-BROWSER: it boots the real garage in Chrome via plane_shot.js, and this cloud runner is node only.
+RUNNING - PASS 0 / FAIL 0 / NO VERDICT 0 (by [CLOUD] WORKER-9, own container, its own tree, after reds-fullb3-7 stopped at its line 9 and after reds-b3x2 (A0 REDS re-split order); ref d99873f0c9d7, claude/a0-brutus-3 garage-boatlab-pics-1; built here after step 1, never committed) / SKIPPED 1
+BUILT          not run yet
+COMMITHYGIENE  not run yet
+FLEET          not run yet
+PLANEFICHE     not run yet
+CANDIDATES     not run yet
+GAMEPREM       not run yet
+MEDIA          not run yet
+NAMES          not run yet
+PLANELISTS     not run yet
+WEARPRICE      not run yet
+BETA           SKIPPED-BROWSER (step 4 not run: _beta_check.js boots the real garage in Chrome, via plane_shot.js; this cloud runner is node only)
+(BUILT is expected red before the build: the ref is sources only.)
