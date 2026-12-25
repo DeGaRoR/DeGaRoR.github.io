@@ -18,7 +18,11 @@
 //   8. THE BREAK ORDER (G1816, §7.2): the bench to destruction (the garage's rig, damage on, the bags ramped to 60 g),
 //      and TREECRASH's wing / centreline trunk flights at 30 m/s: the FIRST GROUP to break is a fitting's; the first
 //      MEMBER to break is a fitting, a seam, or one folded round the trunk - never a ductile member broken by load
-//      (anything else is printed REPORT, with where it is)
+//      (anything else is printed REPORT, with where it is). A SIZED card's bench (25 Dec, A0 through REDS: its fittings
+//      carry FAR 23's 1.15, the member fails first): nothing breaks before 1.5 x the category's limit g and a group
+//      follows - its NEG the same bench at half strength; the first break and group are reported, never pinned
+//   2b. G1894's kink row kinks the strongest member NOT on a cluster cut (a cut member parts its cut by G1840: its own row,
+//      the excluded case still held); its NEG the fraction cut to 0.02
 // Run: node tools/_dmg_members_check.js   (one final `GATE DMGMEMBERS: PASS|FAIL`; the builds in parallel children)
 'use strict';
 const path = require('path');
@@ -28,7 +32,14 @@ const L = require('./_treecrash_lib.js');
 const SEAMS = [null, 'fitting', 'rivet', 'bond', 'opening'];
 // the bench to destruction: the garage's rig, the bags ramped at twice its own rate to `ult`; stops 0.5 s after the
 // first group has let go
-function destroy(k) {
+function destroy(k, weak) {
+  // (the sized arm's NEG: every material at `weak` of its strength - the solver derives each member's yield, ultimate and
+  //  crush from GEN_CRASH at its build and again on a reset, so the table is scaled for the whole run, then put back)
+  const C0 = L.core(), keep = [];
+  if (weak) for (const m in C0.GEN_CRASH) { const R = C0.GEN_CRASH[m]; for (const q of ['ty', 'tu', 'cy']) if (R && R[q] > 0) { keep.push([R, q, R[q]]); R[q] *= weak; } }
+  try { return destroyRun(k); } finally { for (const [R, q, v] of keep) R[q] = v; }
+}
+function destroyRun(k) {
   const C = L.core(), def = L.defOf(k), spec = def.spec, sim = C.makeSim(def, null); sim.reset(0);
   const ULT = 60;
   const rig = C.makeLoadTest(sim, def, { material: spec.fuselage && spec.fuselage.material, wingMaterial: C.genSurfKey(spec, 'wing', 0), surface: 'wing', ult: ULT, rampS: ULT / 5.7 * 2 });
@@ -71,7 +82,16 @@ if (argv[0] === '--build') {
   out.links = links.map(bi => { sim.reset(0); sim.damageBreak(bi); const X = sim.damage(); return X.broken.length === 1 && X.groups.length === 0; });
   // 2b. G1894 (DMG-TUNE): THE RELEASE RULE (GEN_DMG_GROUP) - one member kinked: a group of several does not let go; its
   // members severed one by one (the weakest first): it lets go exactly when the severed carry `rel` of its capacity
-  out.release = D.groups.map(G => {
+  // (DMGMEMBERS 25 Dec, A0 through REDS: a member of a cluster's root / station cut (the solver's cutOf, G1840) parts that
+  // cut when it breaks - the part comes off by design, whatever G1894's fraction says. On a sized card the map grows such
+  // a member past its group's others (the metal Cessna's fin post VX-TPB, 50.8 kN against 11.2) and the kink row, which
+  // took the group's strongest, tested G1840 instead of G1894. The kink row takes the strongest member NOT on a cut; the
+  // cut's strongest member is its own row (it DOES part the cut); a NEG runs the row with the fraction cut to 0.02.)
+  const CC = sim.clusterCuts ? sim.clusterCuts() : { cuts: [], clusters: [] }, onCut = new Set();
+  for (const c of CC.cuts) { if (c.kind === 'bay') continue; const cn = new Set((CC.clusters[c.cl] || {}).nodes || []);
+    for (const x of c.X) if (cn.has(def.beams[x].a) && cn.has(def.beams[x].b)) onCut.add(x); }
+  out.onCut = onCut.size;
+  const releaseOf = neg => D.groups.map(G => {
     // GEAR-FALLS (the user's ruling, 4 Nov: "the plane has to behave like it loses a connection, a wheel, a leg"): a wheel's
     // gear joint is not G1894's rule - its first LOAD member severed or kinked lets it go, its wires alone never
     if (/:gear$/.test(G.key)) {
@@ -81,9 +101,14 @@ if (argv[0] === '--build') {
       for (let q = 0; q < ord.length; q++) { sim.damageBreak(ord[q], 'tension'); if (sim.damage().groups.length) { at = q; break; } }
       return { key: G.key, n0: G.t0.length, kinkRel, at, want, ok: kinkRel === 1 && at === want };
     }
-    sim.reset(0); const cap0 = G.t0.reduce((a, j) => a + sim.beams[j].fu, 0), strongest = G.t0.reduce((a, j) => sim.beams[j].fu > sim.beams[a].fu ? j : a, G.t0[0]);
-    sim.damageBreak(G.t0.length > 1 && sim.beams[strongest].fu < C.GEN_DMG_GROUP.rel * cap0 ? strongest : -1, 'kink');
+    sim.reset(0); const cap0 = G.t0.reduce((a, j) => a + sim.beams[j].fu, 0), free = G.t0.filter(j => !onCut.has(j)), cut = G.t0.filter(j => onCut.has(j));
+    const top = A => A.length ? A.reduce((a, j) => sim.beams[j].fu > sim.beams[a].fu ? j : a, A[0]) : -1, strongest = top(free), cutTop = top(cut);
+    sim.damageBreak(G.t0.length > 1 && strongest >= 0 && (neg || sim.beams[strongest].fu < C.GEN_DMG_GROUP.rel * cap0) ? strongest : -1, 'kink');
     const kinkRel = sim.damage().groups.length;
+    let cutRow = null;
+    if (cutTop >= 0 && !neg) { sim.reset(0); sim.damageBreak(cutTop, 'kink'); const X = sim.damage(), cs = sim.clusterCuts().cuts;
+      cutRow = { m: cutTop, tags: def.nodes[def.beams[cutTop].a].tag + '-' + def.nodes[def.beams[cutTop].b].tag, parts: cs.some(c => c.done && c.X.includes(cutTop)), groups: X.groups.map(g => g.key + ' ' + g.how) }; }
+    if (neg) return { key: G.key, n0: G.t0.length, kinkRel };
     sim.reset(0);
     const fu = j => sim.beams[j].fu, cap = G.t0.reduce((a, j) => a + fu(j), 0), ord = G.t0.slice().sort((x, y) => fu(x) - fu(y));
     let lost = 0, at = -1, early = false;
@@ -95,8 +120,10 @@ if (argv[0] === '--build') {
       if (now > before) { at = q; early = lost < C.GEN_DMG_GROUP.rel * cap * (1 - 1e-9); break; }
     }
     const want = ord.reduce((a, j, q) => (a.q < 0 && (a.s += fu(j)) >= C.GEN_DMG_GROUP.rel * cap * (1 - 1e-9) ? { s: a.s, q } : a), { s: 0, q: -1 }).q;
-    return { key: G.key, n0: G.t0.length, kinkRel, at, want, ok: kinkRel === 0 && at === want && !early };
+    return { key: G.key, n0: G.t0.length, kinkRel, at, want, cutRow, ok: kinkRel === 0 && at === want && !early };
   });
+  out.release = releaseOf(false);
+  { const r0 = C.GEN_DMG_GROUP.rel; C.GEN_DMG_GROUP.rel = 0.02; try { out.releaseNeg = releaseOf(true).filter(x => !/:gear$/.test(x.key) && x.n0 > 1 && x.kinkRel > 0).length; } finally { C.GEN_DMG_GROUP.rel = r0; } }
   sim.reset(0);
   // 3. Euler: the table by class, and which members it caps
   const eu = {}; let capOff = 0;
@@ -140,6 +167,12 @@ if (argv[0] === '--build') {
   }
   // 8. the break order: the bench to destruction, and the trunk flights (the land builds)
   out.bench = destroy(k);
+  // (DMGMEMBERS 25 Dec, A0 through REDS: a SIZED card's fittings carry FAR 23's 1.15 fitting factor (K.uFit), so the
+  // member fails before its joint - the order of a correctly designed airframe; its arm: nothing breaks before 1.5 x the
+  // category's limit g, a group follows; the NEG flies the same bench with every member at half strength)
+  out.sized = !!(def.parts.sizing && def.parts.sizing.applied);
+  out.limN = (typeof C.genCertLim === 'function' && C.genCertLim(def)) || (typeof C.genCatNz === 'function' && C.genCatNz(def.spec)) || 3.8;
+  if (out.sized) out.benchNeg = destroy(k, 0.5);
   if (!/floats/i.test(k)) {
     out.trunk = [0, 2.5].map(off => { const r = L.atTrunk(k, { D: 40, agl: 4, V: 30, thr: 0, secs: 5, off }), s = L.lastRun.sim, X = s.damage(), fb = X.firstBreak, b = fb ? s.beams[fb.beam] : null;
       // 6. the kink floors: how close each kinked member's ends came, from its crushed length on
@@ -192,7 +225,10 @@ const f2 = x => (x == null ? '-' : (+x).toFixed(2)), rg = a => (a ? f2(a[0]) + '
     yes(r.links.every(Boolean), 'a pair\'s own link broken alone breaks nothing else (' + r.links.length + ' links)');
     { const bad = r.release.filter(x => !x.ok);
       yes(bad.length === 0, 'G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past ' + (1 / 3).toFixed(2) + ' of its capacity - '
-        + r.release.map(x => x.key + ' ' + (x.at + 1) + '/' + x.n0).join(', ') + (bad.length ? ' | WRONG: ' + bad.map(x => x.key + ' kink ' + x.kinkRel + ' at ' + x.at + ' want ' + x.want).join(', ') : '')); }
+        + r.release.map(x => x.key + ' ' + (x.at + 1) + '/' + x.n0).join(', ') + (bad.length ? ' | WRONG: ' + bad.map(x => x.key + ' kink ' + x.kinkRel + ' at ' + x.at + ' want ' + x.want).join(', ') : '') + ' (the kink on the strongest member not on a cluster cut; ' + r.onCut + ' members on cuts)');
+      const cr = r.release.filter(x => x.cutRow);
+      if (cr.length) yes(cr.every(x => x.cutRow.parts), 'G1840 the excluded case still holds: the strongest cut member of a group, kinked, parts its cut - ' + cr.map(x => x.key + ' m' + x.cutRow.m + ' ' + x.cutRow.tags + (x.cutRow.parts ? ' parts' : ' DOES NOT PART') + ' (' + (x.cutRow.groups.join(', ') || 'no group') + ')').join('; '));
+      yes(r.releaseNeg > 0, 'NEG the narrowed kink row: with the fraction cut to 0.02, one non-cut member kinked lets ' + r.releaseNeg + ' group(s) go - the row sees it'); }
     console.log('3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)');
     for (const [kk, e] of Object.entries(r.euler.tab)) console.log('        ' + kk.padEnd(28) + String(e.n).padStart(4) + '  L ' + f2(e.Lmin) + '-' + f2(e.Lmax) + ' m  ' + f2(e.rmin) + ' / ' + f2(e.rmed) + '  capped ' + e.capped);
     yes(r.euler.capOff === 0, 'Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)');
@@ -226,10 +262,11 @@ const f2 = x => (x == null ? '-' : (+x).toFixed(2)), rg = a => (a ? f2(a[0]) + '
     // first and no group parts (the box shreds inside, never separates), an interaction of train 39 (TUNE) x DMG-BUNDLE-GREEN
     // (each green alone; their merge 8b9d055d0 red; not the joined spec). Damage on only. Owner Deform, G2399, opened
     // 2026-10-10: printed, never counted, until the next damage session lands; any other build's failure counts as ever
-    const benchOk = bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
+    const benchOk = r.sized ? bo.finite && bo.nAtB != null && bo.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bo.g0 : bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb);
     if (!benchOk && k === 'jodel') console.log('  OPEN  the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + '; no group [owner Deform G2399: the wing box shreds without separating, opened 2026-10-10]');
-    else yes(bo.finite && ((bo.g0 && bo.g0.seam === 'fitting') || linkFirst) && fbOk(bo.fb),
-      (linkFirst ? '(no group let go: the wing parted at its root\'s own link, brittle) ' : '') + 'the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + ' ' + (bo.fb ? bo.fb.tags : '') + '; the first GROUP at ' + f2(bo.nAtG) + ' g: ' + (bo.g0 ? bo.g0.key : 'none') + '; ' + bo.breaks + ' broken, groups ' + bo.groups.join(', '));
+    else yes(benchOk,
+      (r.sized ? '(sized: nothing breaks before 1.5 x ' + f2(r.limN) + ' = ' + f2(1.5 * r.limN) + ' g, a group follows) ' : '') + (linkFirst ? '(no group let go: the wing parted at its root\'s own link, brittle) ' : '') + 'the bench to destruction: first yield at ' + f2(bo.yAt) + ' g; the first member broken at ' + f2(bo.nAtB) + ' g: ' + fbTxt(bo.fb) + ' ' + (bo.fb ? bo.fb.tags : '') + '; the first GROUP at ' + f2(bo.nAtG) + ' g: ' + (bo.g0 ? bo.g0.key : 'none') + '; ' + bo.breaks + ' broken, groups ' + bo.groups.join(', '));
+    if (r.sized && r.benchNeg) { const bn = r.benchNeg; yes(!(bn.finite && bn.nAtB != null && bn.nAtB >= 1.5 * r.limN * (1 - 1e-9) && !!bn.g0), 'NEG the sized bench at half strength: the first member broken at ' + f2(bn.nAtB) + ' g (under ' + f2(1.5 * r.limN) + ') - the row goes red'); }
     if (bo.fb && !bo.fb.seam) console.log('  REPORT  the bench\'s first member is not a fitting or a seam: ' + fbTxt(bo.fb) + ' ' + bo.fb.tags + ' at z ' + bo.fb.z.map(f2).join(' / ') + (bo.fb.t1 ? ' (a pair\'s own link: the carry-through)' : '') + ' - ' + (bo.fb.ductile ? 'DUCTILE' : 'brittle') + '; the lattice\'s spar has one section root to tip (DMG-D2\'s per-member envelope)');
     for (const t of r.trunk || []) {
       yes(t.finite && t.crashed && (!t.g0 || t.g0.seam === 'fitting') && fbOk(t.fb),
