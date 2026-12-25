@@ -42,18 +42,18 @@ POSEHIDDEN PASS
 TANKMOUNT PASS
 EDITFAST PASS
 EDITFASTEQ PASS [4 shards: PASS,PASS,PASS,PASS]
-FLOATLETTERS (not run yet)
-HYDRO (not run yet)
-PIERS (not run yet)
-PWA (not run yet)
-LAKEBED (not run yet)
-FRAMES (not run yet)
-DRAG (not run yet)
-STARTCHOOSER (not run yet)
-PLANELISTS (not run yet)
-HULLWARM (not run yet)
-POSTFX (not run yet)
-CHARS (not run yet)
+FLOATLETTERS PASS
+HYDRO PASS
+PIERS PASS
+PWA PASS
+LAKEBED PASS
+FRAMES PASS
+DRAG PASS
+STARTCHOOSER PASS
+PLANELISTS PASS
+HULLWARM PASS
+POSTFX PASS
+CHARS PASS
 CESSNAVREF SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, the replacing list: on physics-trial-4 these gates are void and run on trial-4b instead)
 HYDRODYN SKIPPED SKIPPED-TIMING (tools/_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms per step)
 CLIMATE SKIPPED SKIPPED-TIMING (tools/test_climate.js:150 R.ms < 6000 and :287 us < 60, measured)
@@ -70,7 +70,7 @@ SNAPSAME SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, th
 LOOKS SKIPPED SKIPPED-TIMING (tools/_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 GAMEPREM SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, the replacing list: on physics-trial-4 these gates are void and run on trial-4b instead)
 
-totals: PASS 41 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 / not run yet 12 of 70
+totals: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70
 
 == every FAIL / NO VERDICT row, word for word:
 --- NODUMMY: FAIL
