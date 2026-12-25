@@ -1,5 +1,4 @@
 reds-fullb3-3u on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 4 lines done; updated 20:10:35Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -18,3 +17,4 @@ WORKSHOP PASS  | GATE WORKSHOP: PASS
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
 
 counts so far: PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+REDS FULL B3 3u DONE: PASS 11 / FAIL 0 / NO VERDICT 0 (SKIPPED 0)
