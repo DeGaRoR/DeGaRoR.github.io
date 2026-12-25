@@ -384,6 +384,18 @@ console.log('\n3. THE LAWS');
           && /mask: maskKind\(o\), cut: MIR_CUT\.test/.test(cu) && cu.indexOf('if (MIR.cut && K.cut) return out(o, 4);') < cu.indexOf('if (MIR.mask && K.mask)')
           && /if \(dx \* dx \+ dz \* dz > \(D \+ r\) \* \(D \+ r\)\) \{ MIR\.maskN\+\+; return out\(o, 3\); \}/.test(cu),
           'mirror mask: off by default (?mirmask=1 on); the houses\' walls, guard rails, power lines and the prop library past 600 m, the forest\'s impostor cards past 1500 m, whole spheres, after the cut; terrain, runways, aircraft, cover, grass and water never named'); }
+      // THE MIRROR CUTS, batch 2 (A0 25 Dec): three switches, all OFF until the user has seen their stills - ?mircuttrees=1 (the near trees' 3D rungs out of the
+      // capture, their inner collapse WORLD.treeLod.near lowered for the capture alone and put back in its finally: the impostor cards to the eye), ?mircraftpx=N
+      // (the aeroplane's parts' size floor, 2 by default), ?mirres=X (the capture's scale of the view, 0.8 by default; 0.5 = the half-res option)
+      { const M = W.mirror, mp8 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
+        verdict(M.cutTrees === false && M.cutTreeNear === 0 && M.cutCraftPx === 2 && M.res === 0.8
+          && /\{ const c = \(\/\[\?&\]mircuttrees=\(\[01\]\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; if \(c != null\) MIR\.cutTrees = c === '1'; \}/.test(w)
+          && /\{ const c = \(\/\[\?&\]mircraftpx=\(\[0-9\.\]\+\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; if \(c != null && \+c > 0\) MIR\.cutCraftPx = Math\.min\(20, \+c\); \}/.test(w)
+          && /\{ const c = \(\/\[\?&\]mirres=\(\[0-9\.\]\+\)\(\?:&\|\$\)\/\.exec\(S\) \|\| \[\]\)\[1\]; if \(c != null && \+c > 0\) MIR\.res = Math\.max\(0\.2, Math\.min\(1, \+c\)\); \}/.test(w)
+          && /const TL = MIR\.cut && MIR\.cutTrees && [^;]*window\.WORLD\.treeLod; if \(TL && TL\.near\) \{ treeNear = TL\.near\.value; TL\.near\.value = MIR\.cutTreeNear;/.test(mp8)
+          && /o\.name === 'treeRungs'\) \{ o\.visible = false; skipped\.push\(o\); \}/.test(mp8)
+          && mp8.indexOf('if (treeNear !== null) TL.near.value = treeNear;') > mp8.indexOf('renderer.render(scene, mc)'),
+          'mirror cuts, batch 2: off by default - ?mircuttrees=1 (the near trees as impostor cards in the capture, put back after it), ?mircraftpx=N (the craft\'s parts\' floor, 2 px), ?mirres=X (the capture\'s scale, 0.8; 0.5 = half-res)'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
