@@ -1,1 +1,1 @@
-RUNNING w26-a: started 2026-12-25T12:39:21Z on WORKER-7 (own container, no helper); ref ac248de72e4d0e5c2922c80c32185ac3b5682a10; partial pushes every ~10 min
+RUNNING w26-a: 10 min in, 12:49:25Z; last line: c172L gear tricycle fltKit 0 pitch standard fltDrop 0.55 fits [{"s1Z":1.4,"s1Drop":0.462,"s2Drop":0.522},{"s1Z":1.554}]

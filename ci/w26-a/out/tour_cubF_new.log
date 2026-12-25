@@ -1,0 +1,6 @@
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG new cubF FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.4 m in, lift-off - | final -, clear - | td - | fuel 21 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS new cubF 
+TOUR new cubF NOT DONE 1 legs, fuel 21 L, 26 s wall

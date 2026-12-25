@@ -1,0 +1,19 @@
+bounds {"x0":-13824,"z0":-29591,"x1":25371,"z1":9604} -> -13824 25371 -29591 9604
+edge cells 26374 of 3837681 in 5 s
+fine-scanned 26374 cells, 10 s
+STEPS (2 m neighbours, reference jump not made by the ground): >= 0.1 m: 1024902, >= 0.25 m: 772199, >= 0.5 m: 360156, >= 1 m: 137960, >= 2 m: 130065, >= 5 m: 73743
+TOP {"j":23.99,"x":6602,"z":-5107,"ground":35.23,"groundJump":0.31,"level":59.22} near w19 1091 m
+TOP {"j":23.95,"x":6600,"z":-5107,"ground":35.27,"groundJump":0.28,"level":59.22} near w19 1091 m
+TOP {"j":23.87,"x":6604,"z":-5107,"ground":35.35,"groundJump":0.35,"level":59.22} near w19 1092 m
+TOP {"j":23.82,"x":6598,"z":-5107,"ground":35.4,"groundJump":0.25,"level":59.22} near w19 1090 m
+TOP {"j":23.75,"x":6606,"z":-5107,"ground":35.47,"groundJump":0.38,"level":59.22} near w19 1092 m
+TOP {"j":23.65,"x":6596,"z":-5107,"ground":35.57,"groundJump":0.22,"level":59.22} near w19 1090 m
+TOP {"j":23.65,"x":6596,"z":-5107,"ground":35.57,"groundJump":0.22,"level":59.22} near w19 1090 m
+TOP {"j":23.38,"x":6594,"z":-5107,"ground":35.84,"groundJump":0.19,"level":59.22} near w19 1089 m
+TOP {"j":23.37,"x":6608,"z":-5107,"ground":35.85,"groundJump":0.39,"level":59.22} near w19 1093 m
+TOP {"j":23.1,"x":6592,"z":-5107,"ground":36.12,"groundJump":0.15,"level":59.22} near w19 1089 m
+TOP {"j":23,"x":6610,"z":-5107,"ground":36.22,"groundJump":0.4,"level":59.22} near w19 1093 m
+TOP {"j":22.83,"x":6590,"z":-5107,"ground":36.39,"groundJump":0.1,"level":59.22} near w19 1088 m
+TOP {"j":22.58,"x":6612,"z":-5107,"ground":36.64,"groundJump":0.37,"level":59.22} near w19 1094 m
+TOP {"j":22.56,"x":6588,"z":-5107,"ground":36.66,"groundJump":0.05,"level":59.22} near w19 1088 m
+TOP {"j":22.34,"x":6586,"z":-5107,"ground":36.88,"groundJump":0.01,"level":59.22} near w19 1087 m

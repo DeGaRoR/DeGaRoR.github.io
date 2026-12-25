@@ -1,0 +1,7 @@
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG old works ok   SEA > mk_sea           435 s | dep: turned 0 deg, roll 34.3 m in, lift-off 334.2 m | final 1717.6 m / 148.3 m, clear 21.5 m (ground) | td sink 0.39 m/s, 36.2 m/s, run 358 m, off 0.9 m | fuel 20.7 L
+LEG old works ok   mk_sea > SEA           543 s | dep: turned 4.5 deg, roll 692.4 m in, lift-off 333.1 m | final 1717 m / 140.4 m, clear 21.1 m (ground) | td sink 0.48 m/s, 35 m/s, run 343 m, off -0.5 m | fuel 15.3 L
+EVENTS old works LO t 22.92 V 101.2 km/h | TD t 363.42 V 130.4 km/h, float from 3 m: 2.6 s 94 m | LO t 475.52 V 101.4 km/h | TD t 907.42 V 126.2 km/h, float from 3 m: 2.2 s 77 m
+TOUR old works DONE 2 legs, fuel 15.3 L, 239 s wall

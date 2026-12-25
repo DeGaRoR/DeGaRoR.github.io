@@ -1,0 +1,6 @@
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LEG new c172F FAIL SEA > mk_sea            40 s | dep: turned 0 deg, roll 34.3 m in, lift-off - | final -, clear - | td - | fuel 45 L | FAULTS abort (the take-off was rejected); prop-strike (the propeller struck (water, t 0.2)) | phases ROLL>ABORT
+EVENTS new c172F 
+TOUR new c172F NOT DONE 1 legs, fuel 45 L, 26 s wall

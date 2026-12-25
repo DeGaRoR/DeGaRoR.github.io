@@ -1,0 +1,25 @@
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+LANE mk_sea bed -14.00 water 0.00 aeroRef 0.00
+LANE SEA bed -13.84 water 0.00 aeroRef 0.00
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+    at Object.readFileSync (node:fs:440:20)
+    at Object.defOf (/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/tools/_tour_lib.js:347:123)
+    at defOf (/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/tools/w26/tour.js:19:56)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/tools/w26/tour.js:29:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/w26a/wt/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+}
+
+Node.js v22.24.0

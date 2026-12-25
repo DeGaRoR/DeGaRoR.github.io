@@ -1,0 +1,8 @@
+CALL land HOME        terrainH 0.486 us, terrainH + aeroSurfaceH 0.600 us, the reference alone 0.114 us 
+CALL lake cb_sea      terrainH 0.309 us, terrainH + aeroSurfaceH 0.297 us, the reference alone -0.012 us 
+CALL sea SEA          terrainH 0.226 us, terrainH + aeroSurfaceH 0.236 us, the reference alone 0.010 us  
+SIZING STALE: the card's map (of cddc2708, v5) is not this build (27aff68, v5): flown UNSIZED
+CALLS dc3 146.00 reference calls a frame (V 28.7 m/s at the end)
+FRAME dc3 median ms a frame: old 17.165, new 15.506 (-9.7 %); rounds old 17.214/15.461/17.165 new 15.506/13.156/16.930
+CALLS works 120.00 reference calls a frame (V 2.6 m/s at the end)
+FRAME works median ms a frame: old 14.084, new 13.731 (-2.5 %); rounds old 14.084/13.742/14.381 new 13.620/14.938/13.731
