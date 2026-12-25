@@ -1,2 +1,4 @@
 job: storespots-1 (* World, brutus-3 red)
 A: world/storespots, git rev-parse HEAD = a0e555dcc5c0f9547f4d880161e3ff8b052f9d62 (on origin now: a0e555dcc5c0f9547f4d880161e3ff8b052f9d62)
+A build exit 0 (3 s)
+A gates: 1388 s
