@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T05:50:27Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T06:10:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-diffs-3 HERE (walk 10 + bisect ~7)
-- last progress: 05:50Z livery-diffs-3 started
+- running job: nothing running
+- last progress: 06:10Z livery-diffs-3 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -91,6 +91,7 @@
 - reds-fullph-1a (* A0 REDS; physics-trial-1 f1b796d93; HERE 02:36Z-05:06Z, one lane, gliders-twA between L01/L02): REDS FULL PH 1a DONE 46 PASS / 8 FAIL (BUILT pre-build, FLIGHTQ (2), AUDIOENG (3), FRAMECOST (9), FREIGHT (1 of 2570), INSTANTREL (1 shard), ENERGYBASE, SNAPSHOTS) / 0 NO VERDICT / 3 SKIPPED-BROWSER (DMGGLASS, FLOATDUP, IMPSHARE); DERIVED 5/5 PASS; no OOM; out claude/ci-results-reds-fullph-1a
 - livery-diffs-1 (* Livery; livery-jobs 003fa9a9a; HERE 05:27Z-05:29Z): DONE, 3 builds clean, A/B/C exit 0; out claude/ci-results-livery-diffs-1
 - livery-diffs-2 (* Livery; livery-jobs 88bbb43df; HERE 05:33Z-05:43Z): DONE, 10 builds clean; heads fields first differ at a6ee965958 (before it, 90a50484c4 and older, 113 different rows but no heads rows); out claude/ci-results-livery-diffs-2
+- livery-diffs-3 (* Livery; livery-jobs c6341600f; HERE 05:50Z-06:10Z, blobless full-history clone): DONE, 16 builds clean; first moving c3c35c5d26 (hp-test-3: merge the hp-test gate tree 73ecdd7c5), 1st parent 8dec759d6; trimotor digits first at 90a50484c4 (walk); out claude/ci-results-livery-diffs-3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
