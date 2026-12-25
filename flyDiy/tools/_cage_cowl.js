@@ -1825,6 +1825,11 @@ function cowlPlace(ctx, again) {
     if (!i || i in ownShells || !PTU.unitOwns(P, i)) continue;
     const PU = PTU.unitP(P, i, over);
     if (!+PU.cowlOn) { ownShells[i] = null; continue; }      // (its own look, and no cowl in it)
+    // ENGOWN-AFT (25 Dec, GATE ENGUNITS 4d): "its own" switched on starts from the cowl it wears, row for row. Until a row of
+    // its own moves it IS that cowl, so it wears it as before: the clone, with an aft unit's turned scoop (scoopAft) and the
+    // face scale of another kind of face. Built as its own shell instead, it lost both (the push-pull's rear cowl flew
+    // 0.0399 cooling drag for 0.0675). The first row that moves makes it its own.
+    if (PTU.unitLook().every(row => (PU[row] == null && P[row] == null) || PU[row] === P[row])) continue;
     // the cowl module's set is one object for every build: put back after, so Engine 1's rows land on what they always did
     const was = Object.assign({}, CW.P), read = {};
     for (const row of PTU.unitLook()) read[row] = PU[row];
@@ -1882,6 +1887,7 @@ function cowlPlace(ctx, again) {
     if (own === null || (lone && !own)) { unitK.push({ aft: !!u.aft, k: 1, bare: 1 }); return; }
     const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
     if (own) { own.used = 1; if (lk) c.name = 'edCowlU' + lk; }      // (named: a click on it, and its highlight, are that engine's)
+    else if (k > 0 && lk && PTU.unitOwns(P, lk) && +P.cowlOn) c.name = 'edCowlU' + lk;   // (its own, still alike: the clone, still its click)
     c.userData.engLook = lk && own ? 0 : u.look || 0;                // (a shared shell: the engine it stands on, from 0)
     shells.push(c); unitK.push(Object.assign({ aft: !!u.aft, k: 1 }, own && own.open ? { own: own.open } : {}));
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
