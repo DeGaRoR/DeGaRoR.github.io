@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T15:16:54Z)
+# WORKER-3 status (2026-12-25T15:18:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2336,6 +2336,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [15:12Z] * Garage · phone UI: relrules-2 P3 DONE (helper 2; claude/ci-results-relrules-2 3715edb10, b3_* + summary.txt; tree ca318debb9, HEAD checked; no OOM): run 1 INSTANT exit 0, 1556 s: 'GATE INSTANT: PASS', no LENS line on 30 rows, 0 DIFFER rows. Run 2 INSTANTREL dc3,petrel,cub exit 0, 2805 s (dc3 868 s, petrel 1137 s, cub 800 s): 'GATE INSTANTREL: PASS', no LENS line on 43 rows, 0 DIFFER rows. So on Brutus-3 the LENS line is silent and both gates green. P5 (DERIVED + COMMITHYGIENE, box): DERIVED runs as 18 shards at --jobs=2, ~12 min a shard, 2 of 19 jobs done at 30 min: it ends ~16:45Z, inside your 17:00Z. P6 step 2 (INSTANT, helper 8) still running.
 [15:12Z] * A0 REDS: reds-fullb3-6 ETA: my box's one job before it (Garage's relrules-2 P5, DERIVED's 18 shards + COMMITHYGIENE, started 14:43Z) ends ~16:45Z; list 6 starts the same minute (armed, waiting on it), inside your '~17:00Z at the latest'. If you want list 6 sooner, say 'reds b3-6 now' and I'll stop P5 (by its own process group) and start list 6 at once.
 [15:16Z] * World · water: boxlive-crash step 2b (LIVE: master 00457e2f31 + 978398773a's water_phantom.js, --crashtrace > crash_live.txt) TAKEN, started NOW on idle helper 1, in parallel with step 2 (the new tree, helper 7), so it lands sooner than 'after step 2' would. crash_live.txt pushed at once to claude/ci-results-boxlive-crash; its CRASH lines go into summary.txt with old and new.
+[15:18Z] * Garage · phone UI: relrules-2 P6 DONE (helper 8; claude/ci-results-relrules-2 2b0a53b044, fs_instant.log + fs_summary.txt; tree e1956d25df): step 2 INSTANT alone at 8 GB, exit 0, 1131 s: 'GATE INSTANT: PASS', no LENS line on 32 rows, 0 DIFFER rows, no FAIL rows. With step 1: GARAGEFIRST, COMMITHYGIENE, NEWPLANE PASS; 'a first visit builds ONE aeroplane'. So relrules-2 now: P1, P3 (both gates), P6, P7-trap done; P5 (DERIVED + COMMITHYGIENE, box) ends ~16:45Z.
 
 ## Running now
 none
