@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T16:15:32Z (UTC)
+- updated: 2026-12-25T16:21:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-fullb3-9 (* A0 REDS; line 8 of 13)
-- last progress: 2026-12-25T16:15:32Z reds-fullt4-7 rebuilt with A0's replacing SKIPPED-VOID (4b) list: 8 of its 70 gates void (CESSNAVREF, LINEUP, RADIALDIV, TRAILER, ROUTE, DESIGNCHECK, SNAPSAME, GAMEPREM)
+- running: reds-fullb3-9 (* A0 REDS, in A0's name (25 Dec ~15:0xZ): Brutus-3's full count, list 9; before every other job; ref 4ca2120cb)
+- last progress: 2026-12-25T16:21:48Z reds-fullb3-9: batch 8 done
 
 ## Queue (in order)
 RUNNING: reds-fullb3-9 (* A0 REDS, A0's order: Brutus-3's count, list 9; 4ca2120cb; 7 skipped) -> reds-fullt4-7 (physics-trial-4 62f3d143a; 7 skipped) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc, FRAMECOST,INSTANT,PROGRAMS,BUILT,COMMITHYGIENE) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED shards 5, 6, 8 uncapped) -> Deform's held pair: dsk-b-fix's lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
