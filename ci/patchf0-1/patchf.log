@@ -1,0 +1,7 @@
+PATCHF {"world":null,"chunks":4987,"vertices":5430843,"sideR1":3,"reps":2,"ms":{"g":11340.2,"q1":4462.2,"q2":4215.1},"msPerVertexUs":{"g":2.09,"q1":0.82,"q2":0.78},"sizes":{"g":{"raw":43446744,"gz":34016072},"g32":{"raw":21723372,"gz":16632176},"gCmDelta":{"raw":21723372,"gz":4516807},"q1":{"hits":593627,"share":0.1093,"raw":30661650,"gz":10458595},"q2":{"hits":377206,"share":0.0695,"raw":19550706,"gz":6558640}}}
+patch fields over 4987 chunks, 5430843 vertices (best of 2):
+  g: 11340.2 ms (2.09 us a vertex)
+  q1: 4462.2 ms (0.82 us a vertex)
+  q2: 4215.1 ms (0.78 us a vertex)
+  sizes: g 41.43 MB -> gz 32.44 MB | g as Float32 gz 15.86 MB | g cm deltas gz 4.31 MB
+         q1 593627 hits (10.9 %) 29.24 MB -> gz 9.97 MB | q2 377206 hits 18.65 MB -> gz 6.25 MB

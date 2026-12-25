@@ -1,4 +1,6 @@
 job: patchf0-1 (* World, WS-629 step 0): a measure, no pass/fail
 world/patchf0, git rev-parse HEAD = 7177da8f51bfd25d4b3e973bffe550cde0ff1bb4 (on origin now: 7177da8f51bfd25d4b3e973bffe550cde0ff1bb4)
-machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, 15 GB RAM, no GPU; node v22.23.5; this cloud container alone on its box for the run (no other job of mine beside it)
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, 15 GB RAM, no GPU; node v22.23.5; a cloud container (shared host; other tenants unknown), with no other job of mine running in it during the measure
 start: 2026-12-25T08:09:34Z
+build exit 0 (5 s)
+patchf_measure.js exit 0 (4669 s; 124 = cut at 5400 s); end 2026-12-25T09:27:31Z
