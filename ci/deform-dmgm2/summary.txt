@@ -1,1 +1,1 @@
-QUEUED deform-dmgm2 (* Deform) on WORKER-4 since 13:05Z: right after undo26-1 (running, due 15:30Z), ahead of ws629-1's long proof retry; this line then reads RUNNING. Ref checked: claude/scratch-deform-dmgm2 = 30073ba2fc; run.sh read (build, then node tools/_dmg_members_check.js, into ci/deform-dmgm2).
+RUNNING deform-dmgm2 (* Deform) on WORKER-4 since 13:28Z
