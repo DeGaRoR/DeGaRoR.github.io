@@ -192,7 +192,22 @@ function run(P, caseId) {
       for (let j = 0; j < pl.length; j += 3) { if (r.wtx[j * 3] < 0) continue; const v = pl[j];
         SB.rideMirror(D.cpu, ND, r.p0 + j, 0, 0, 0, U, out, null, 0, Math.fround);
         const d = Math.hypot(out[0] - (W[v * 3] - cg[0]), out[1] - (W[v * 3 + 1] - cg[1]), out[2] - (W[v * 3 + 2] - cg[2]));
-        m.mirrorN = (m.mirrorN | 0) + 1; if (!(d <= (m.mirrorMax || 0))) m.mirrorMax = Number.isFinite(d) ? d : Infinity; } }
+        m.mirrorN = (m.mirrorN | 0) + 1; if (!(d <= (m.mirrorMax || 0))) m.mirrorMax = Number.isFinite(d) ? d : Infinity;
+        // (ci input wallmirror-1, not for merging: where the float32 mirror parts from the CPU - the covering triangle's live
+        // and rest edges, its sine, the wall offset; a histogram past 0.1 mm / 1 mm)
+        if (process.env.DMGWALL_MDIAG === '1' && d > 1e-4) {
+          m.mh = m.mh || { o01: 0, o1: 0, worst: [] }; m.mh.o01++; if (d > 1e-3) m.mh.o1++;
+          const tri = R.wtri, o = v * 3, C = R.wcov[R.won[v * 2]], B = C.g.pos, CW = C.w, E = R.wre;
+          const ed = (X, i, j) => Math.hypot(X[j*3] - X[i*3], X[j*3+1] - X[i*3+1], X[j*3+2] - X[i*3+2]);
+          const sn = (X, a2, b2, c2) => { const ux = X[b2*3]-X[a2*3], uy = X[b2*3+1]-X[a2*3+1], uz = X[b2*3+2]-X[a2*3+2], wx = X[c2*3]-X[a2*3], wy = X[c2*3+1]-X[a2*3+1], wz = X[c2*3+2]-X[a2*3+2];
+            const nl = Math.hypot(uy*wz-uz*wy, uz*wx-ux*wz, ux*wy-uy*wx); return nl / (Math.hypot(ux,uy,uz) * Math.hypot(wx,wy,wz) || 1); };
+          const info = { d: +(d * 1000).toFixed(3) + ' mm', t: sim.t != null ? +sim.t.toFixed(2) : null, tri: tri ? [tri[o], tri[o+1], tri[o+2]] : null };
+          if (tri && tri[o] >= 0) { const [ta, tb, tc] = [tri[o], tri[o+1], tri[o+2]];
+            info.rest = [ed(B, ta, tb), ed(B, ta, tc), ed(B, tb, tc)].map(x => +(x * 1000).toFixed(2)); info.restSin = +sn(B, ta, tb, tc).toFixed(5);
+            if (CW) { info.live = [ed(CW, ta, tb), ed(CW, ta, tc), ed(CW, tb, tc)].map(x => +(x * 1000).toFixed(2)); info.liveSin = +sn(CW, ta, tb, tc).toFixed(5); }
+            info.off = [E[o], E[o+1], E[o+2]].map(x => +(x * 1000).toFixed(2)); info.cut = !!(C.cut2); info.recCage = !!C.cage; }
+          m.mh.worst.push(info); m.mh.worst.sort((x, y) => parseFloat(y.d) - parseFloat(x.d)); if (m.mh.worst.length > 12) m.mh.worst.length = 12; }
+        } }
     m.mirrorGhosts = D.gh.length;
   }
   function measure(sc, Dd) {
