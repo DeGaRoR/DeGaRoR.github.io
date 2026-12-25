@@ -62,3 +62,5 @@ probe rc 0 22:24:00
 111 Risen                  [carbon] | unsized | first break 6.03 g vs ultimate 5.70 (holds, +5.8 %) | wing carbon member kink WF-WF | first group wing0R:root at 6.03 g
 111 Risen                  [its map] | SIZED   | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WB-WB | first group wing0R:root at 19.66 g
   - superpetrel_V4_1.json  [carbon] | unsized | first break 5.46 g vs ultimate 5.70 (UNDER, -4.2 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.51 g
+
+(WORKER-9) Ref c21e6d448e, HEAD checked; run.sh exit 0, 21:21Z-22:24Z. Tree 1 (00457e2f31) has no C.genSizeMapSet, so its probe gives ERR on every row (exit 0). The first try on 701d611c57 (PROBE_ROOT bug) is under attempt1_701d611/; partial/ holds the per-tree copies pushed during the run.
