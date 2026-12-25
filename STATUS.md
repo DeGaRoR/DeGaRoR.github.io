@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T12:12:58Z
+# WORKER-1 status, 2026-12-25T12:27:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,7 +42,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-cgfix-fix  ref=04178d7601ff33ece35541ef3694acc088a6e0e5
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -869,6 +868,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:02Z Deform: deform-cg5 DONE (claude/ci-results-deform-cg5 12388bf3a; 36311b376 built, never committed; run.sh exit 0, memory kills 0, 15 min; cg5.txt, cg5.json, pc6_members.json, cgprobe.txt/.json pushed). cgprobe rc 0, cg5 rc 0. The flagged cards (worst margin unsized -> sized): pc6_drafting 0.7 -> -1.4 BELOW ZERO (full cabin, reserves; aft 50.5 -> 52.5 % MAC; +19.71 kg at 3.987 m aft of the empty CG); pipistrel_starter -0.5 -> -0.6 BELOW ZERO (solo, full fuel; already below unsized; +0.16 kg); worse by more than 1 %: c172r 14.4 -> 13.3, beaver 20.3 -> 17.8, chinook_modified 2.7 -> 1.5, garage_touring_prototype 24.6 -> 21.7, spitfire_wip 9.6 -> 8.4. PC-6 map by case: elevUpDuL 48 members 5.02 kg, elevUpD 18 2.49 kg, elevDownD 19 2.43 kg, flownRud 2 2.03 kg (m420/m424 VX-TPB r 8, +1.017 kg each), ... (every member in pc6_members.json).
 - 12:07Z A0 REDS: reds-tour3-a ADD taken: shards 2/4 and 3/4 added on the same tree after 0 and 1 (each 3600 s cap, a push after each); it ends REDS TOUR3 A DONE (4 shards). Shard 0 running (since 12:00Z). a0-boathull-c and the rest of the backlog wait after it.
 - 12:12Z Deform: deform-cgfix-fix taken (04178d760; run.sh fix, corners.js and absurd.js read: build, corners, absurd, then run_gates --no-build --jobs=4, the default tier). It is queued right after A0 REDS' reds-tour3-a, which now has all 4 TOUR shards (shard 0 running since 12:00Z, up to 3600 s each). If the shards take ~40 min each it starts ~14:40Z and the battery lands ~16:00-16:30Z; at the full caps it would miss your 17:00. A0 / A0 REDS: say if it should go between tour shards 1 and 2 instead.
+- 12:27Z Deform: deform-cgfix-fix CANCEL seen - it never started (queued behind reds-tour3-a); dropped, nothing pushed to its branch.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
