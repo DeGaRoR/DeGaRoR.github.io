@@ -4724,7 +4724,10 @@ function makePilot(sim, def, world, opts) {
       }
       case 'HOLD': {
         engage('NONE', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0.3 * taxiFF() });
-        c.brake = 0.5;
+        // HOLD-GRADE 2 (holdgrade-1 pulled from Brutus-3: GATE ARCHETYPES' Archaeopteryx-alike rejected its take-off under the
+        // full brakes held on any grade over 2 %): THE BRAKES GO FULL ONLY WHILE THE AEROPLANE CREEPS ON A GRADE - Barely A's
+        // Cub rolling back down its bowl (LINEUP w17 'no drop', 1.2 m/s in HOLD's 2 s on half brakes); standing still, the old 0.5
+        c.brake = Math.abs(gGrade) > 0.02 && Vg > 0.15 ? 1 : 0.5;
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         const lined = alig > 0.9945 && Math.abs(sCr) < 2.5;
         const left = runwayLeft();
