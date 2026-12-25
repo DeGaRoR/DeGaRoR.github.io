@@ -1,4 +1,5 @@
 DONE figures-1 2
+NOTE (WORKER-10): exit 2 = 5 of 52 fiches got no figures, every one ENOENT: its card file is NOT in commit 1ecb1ae9b (checked with git cat-file; not an artefact of my sparse tree, cone flyDiy holds all of builds/): builds/candidates/pawnee (1).json, builds/candidates/sailPlane.json, builds/player/beaver_2026-12-04.json, builds/player/garage_touring_prototype_2026-12-04.json, builds/player/pipistrel_starter_2026-12-04.json. media/fiches/index.json still lists them. The other 47 baked.
 fiche_bake: design:cub                           Vmax 39.404 m/s, range 374.5 km, price 51100
 fiche_bake: design:jodel                         Vmax 44.106 m/s, range 466.6 km, price 52900
 fiche_bake: cand:Twin_busher_floats_4b.json      Vmax 52.169 m/s, range 570.4 km, price 154700
