@@ -408,6 +408,11 @@
     { k: 'lakeReach', label: 'lake reflections', free: true, def: 'near', steps: [
         { v: 'near', label: 'near', why: 'the shore and the trees reflected in a lake until 105 m from it, then the sky alone (the default: a pond far behind you costs nothing)' },
         { v: 'far',  label: 'far', why: 'until 150 m from the lake: a second, smaller picture of the world is drawn for longer as you fly away from it' } ] },
+    // MIRROR CUT (WS-575; THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI, so we can change later, but priority to
+    // smoothness. 20 fps on the water on the 3080 is unacceptable'): the cover and the grass in a lake's mirror (water.js MIR.cutCover), live; the sea's mirror never had them
+    { k: 'mirPlants', label: 'plants in lake reflections', free: true, def: 'off', steps: [
+        { v: 'off', label: 'off', why: 'the grass and the bushes along a lake\'s shore are left out of its reflection (the trees, the hills and the aeroplane stay): a lighter mirror (the default)' },
+        { v: 'on',  label: 'on', why: 'the grass and the bushes reflected in a lake too: a fuller picture, ~4 ms more on a 3080 by a grassy shore' } ] },
     // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
     //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
@@ -948,6 +953,7 @@
     if (W.WATER && applied.mirror !== S.mirror) { W.WATER.set({ mirror: S.mirror }); applied.mirror = S.mirror; }
     if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
+    if (W.WATER && applied.mirPlants !== S.mirPlants) { W.WATER.set({ mirPlants: S.mirPlants }); applied.mirPlants = S.mirPlants; }   // MIRROR CUT (WS-575)
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
@@ -1060,7 +1066,7 @@
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
-    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
+    { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
@@ -1333,7 +1339,7 @@
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
     { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
