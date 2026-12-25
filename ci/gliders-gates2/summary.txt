@@ -1,3 +1,14 @@
+DONE B1-B24 (+B25-B51 duplicate)
+  B1-B24  (heads-1 share, 229 node gates): FAIL 29, PASS 200
+    FAIL: TAKEOFF RADIALDIV TAXICLEAR TOUR ALTIPORT GLIDE UNIFY LINEUP TAILWHEEL ULTRALIGHT FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGGEAR SKISARDENT DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST ROUNDTRIP REALBAND CONTACT TERRAINMATCH MEDIA
+  B25-B51 (DUPLICATE of garageids-2 parts -b/-c, same ref and build; kept for comparison, 251 node gates): FAIL 13, PASS 238
+    FAIL: DESIGNCHECK PROPCLEAR JOINPARITY CREWLOAD ENGINEDIALS ARCHETYPES PILOTMATRIX APSMOOTH ROCKMAP MISSIONFEAS NODUMMY WINGFLEX ENGCONFIG
+  not run: SKIPPED-BROWSER 23, SKIPPED-TIMING 1
+  NOTE: WORKER-9's stop-after-B24 messages reached this session only after the whole run had ended (held 8-38 h in transit).
+  NOTE: UILAYER, LIVERYFRAME and GARAGEBUGS (--only=node) were judged node by WORKER-9 but are SKIPPED-BROWSER here (the note arrived late): NOT RUN.
+  NOTE: WATERDAMP (B41, a duplicate) PASS - wall-clock row: not a cloud verdict.
+  PAVEXACT and COMPSTEPS (B21, child exit null = killed): re-run alone at --jobs=1, both PASS (card_b21_rerun_*.log).
+
 DONE — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
@@ -404,7 +415,7 @@ SNOWFLY                PASS
 WHEELSIZE              PASS
 ROUGHWHEEL             PASS
 MUDLADDER              PASS
-WATERDAMP              PASS
+WATERDAMP              PASS  (wall-clock row: not a cloud verdict)
 WETFX                  PASS
 WETFX-PAGE             PASS
 PAVEMENT               PASS
