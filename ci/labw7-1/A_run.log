@@ -1,0 +1,5 @@
+12:17:00 build exit 0
+12:38:01 step1 INSTANT exit 1 1261 s
+13:09:14 step2 INSTANTREL exit 1 1873 s
+13:45:02 step3 core exit 1 2148 s
+13:45:02 ALLDONE

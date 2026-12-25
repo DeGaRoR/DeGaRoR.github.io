@@ -58,4 +58,26 @@ seed rows:
   seed         sliced [access light energy hinge]  objects 1019/1019  DIFFER 418  (noise 5)
   seed         sliced [access light energy hinge]  objects 686/686  DIFFER 22  (noise 3)
 
-step 3 (core) running
+
+== step 3 core (run_gates --jobs=2): exit 1, 2148 s
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE BOOTLIFT: FAIL (1)
+GATE COMMITHYGIENE: PASS
+
+FAIL rows:
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+COMMITHYGIENE: PASS (merge-base 2e09b516a found; no deepen needed)
+no OOM / kill in dmesg; every gate printed its GATE line (no NO VERDICT)
+
+== all GATE lines, variant A:
+GATE INSTANT: FAIL (1 row(s) differ)
+GATE INSTANTREL: FAIL (4 row(s) differ)
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE BOOTLIFT: FAIL (1)
+GATE COMMITHYGIENE: PASS
+
+== wall times: build 12:17:00; INSTANT 1261 s; INSTANTREL 1873 s; core 2148 s; total 12:16 -> 13:45:02Z
+
+A DONE (helper 7)
