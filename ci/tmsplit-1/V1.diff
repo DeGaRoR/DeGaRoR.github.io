@@ -1,0 +1,26 @@
+diff --git a/flyDiy/src/viewer/pavement.js b/flyDiy/src/viewer/pavement.js
+index 1f2e439c..d7e11fa4 100644
+--- a/flyDiy/src/viewer/pavement.js
++++ b/flyDiy/src/viewer/pavement.js
+@@ -929,7 +929,7 @@ const PAVEMENT = (() => {
+   // carry them). A cell that touches one, and whose surface strays more than LOCAL.tol from its own law (the ground + the lift)
+   // between its corners, is cut in four. A middle on a side whose other cell is whole stays ON that side's chord: no gap opens.
+   // No box, or no cell over the bound: the arrays are the ones built before, byte for byte
+-  const LOCAL = { tol: 0.01 };
++  const LOCAL = { tol: 0.004 };
+   function localSplit(o, X, Z, D, quad, sd, law, n) {
+     const nx = X.length - 1, nz = Z.length - 1, tol = o.localTol > 0 ? o.localTol : LOCAL.tol, split = new Map(), verts = [], mid = new Map();
+     const touches = (x, z, r) => o.local.some(b => { const dx = x - b[0], dz = z - b[1]; return Math.abs(dx * b[2] + dz * b[3]) <= b[4] + r && Math.abs(-dx * b[3] + dz * b[2]) <= b[5] + r; });
+diff --git a/flyDiy/src/viewer/render_premises.js b/flyDiy/src/viewer/render_premises.js
+index 28c50403..6f980766 100644
+--- a/flyDiy/src/viewer/render_premises.js
++++ b/flyDiy/src/viewer/render_premises.js
+@@ -1400,7 +1400,7 @@ function make(THREE, scene, world, rec0, opts) {
+   // over-runs (100 m: PATCH_OVERRUN's) and 6 m beside it - where wheels roll and GATE TERRAINMATCH measures. null: none near
+   const STRIP_LOCAL = { over: 100, side: 6 };
+   const stripBoxes = (poly, cls) => {
+-    if (cls !== 'grass' || !poly || !poly.length) return null;
++    if ((cls !== 'grass' && cls !== 'sand') || !poly || !poly.length) return null;
+     const B = [];
+     for (const r of O.runways || []) {
+       if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
