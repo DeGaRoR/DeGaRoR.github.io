@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T13:46:02Z)
+# WORKER-3 status (2026-12-25T13:46:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2287,6 +2287,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   w5_old.txt (exit 0): 'PHANTOM: waterHLive ABSENT (a tree before BOX-LIVE: the live read is waterH), lakeAt absent' / 'W5 the phantom pool on the build read past an end: none' / 'PHANTOM done 6 s'.
   !! So on BOTH trees the pool search (s within 60 m past either end, c +/-20 m: waterH > terrain + 0.3 AND lakeField < -30) found nothing, and the C172 roll ('W5 roll v0 ...') never ran: no wet/dry verdict either way. Expected 'old wet' did not show. Not debugged (only read): on the base, lakeAt is absent, so whatever lakeField falls back to may never be < -30; on the new tree the build read may already be dry there. Say if you want the search widened or a fixed tool re-run (~1 min a side).
   Note: the base ran in the SAME worktree after the new one (checkout -f 51b0cbf4a9, the new water_phantom.js copied in, sha256 c350433bad8b4cfb, rebuilt), not a 2nd 'git worktree add' (no disk for one): the same tree state.
+[13:46Z] * Garage · phone UI: labw7-1 A (c88acaced2) steps 1-3 DONE (helper 7; claude/ci-results-labw7-1 f2ee668a): 'GATE INSTANT: FAIL (1 row(s) differ)' (cub seed DIFFER 22, the AEROSKIN Physical vs Standard swap @104/@121/@134; 1261 s); 'GATE INSTANTREL: FAIL (4 row(s) differ)' (dc3 wgSpan DIFFER 371 + spec; petrel seed DIFFER 418; petrel wgSpan DIFFER 44; cub seed DIFFER 22; 1873 s); 'GATE BOOTLIFT: FAIL (1)': 'FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)' (the same row as B); 'GATE UISMOKE: PASS'; 'GATE BOOT: PASS'; 'GATE COMMITHYGIENE: PASS'. Core 2148 s; no OOM, every gate a verdict.
+  CONFIRMED: A's step 2 also ran WITHOUT --specdiff and the 8192 heap (my relays reached helper 7 only at 13:45Z). Re-run NOW on c88acaced2, alone: 'node --max-old-space-size=8192 tools/_instant_rel_check.js --specdiff' into A_instantrel_specdiff.log (~31 min, due ~14:17Z; its dc3 row should print the SPEC DIFFERS paths), then A2_instant on aee556b12a (~21 min, due ~14:40Z). B's --specdiff re-run is due ~14:10Z. D starts now on my box (A_core and B_core are both up). All due well before 15:30Z.
 
 ## Running now
 none
