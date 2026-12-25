@@ -1,12 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T08:39:16Z (UTC)
+- updated: 2026-12-25T08:48:51Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dsk-b-fix (* Deform (re-queued from W10, silent since 12:13Z 24 Dec); ref f57a00a72)
-- last progress: 2026-12-25T08:39:16Z dsk-b-fix: batch 16 starts
+- running: dsk-b-fix (batch 16 of 18; pauses at 16|17 for reds-ph2-b)
+- last progress: 2026-12-25T08:48:51Z reds-ph2-b (A0 REDS, A0's GO) queued to start at the end of dsk-b-fix's batch 16
 
 ## Queue (in order)
-RUNNING then NEXT: the deform jobs (dsk-b-fix from batch 15, its lone reruns, A-fix2 on 044452ac9).
+PRIORITY (A0's GO, 25 Dec ~08:5xZ): reds-ph2-b (* A0 REDS; ff5a4dd65, the 15 lines of fullph2/reds-ph2-b.txt; out claude/ci-results-reds-ph2-b) starts when dsk-b-fix finishes batch 16 (the line it is on). Line 2 is read as in fullb2 (run_gates_long.js is written; run_gates.js untouched). DMGCERT is SKIPPED-TIMING (_dmg_cert_check.js:79/:211, Date.now cacheMs < 50).
+THEN: dsk-b-fix resumes from batch 17 -> its lone reruns -> A-fix2 on 044452ac9 -> the deform comparison (B-base is in, from 6d).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -140,3 +141,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 03:58Z openfus1-gates-b batch 12: STRIPWORKER's two page children were SIGKILLed by the kernel for lack of memory (spawnSync has no timeout in _stripworker_check.js:310; the gate kills nothing), next to STRIPINC (5 GB) and PATCHWORKER (4.3 GB) at --jobs=2. Its 'GATE STRIPWORKER: FAIL' comes from 'CHILD load/near ended: exit code null, signal SIGKILL', not from any check row. RETRY once, alone, --jobs=1, after openfus ends (A0's default 3), with any other gate hit the same way.
 - 12:24Z note: kit commit f38b12b carries a wrong Claude-Session line (the helper's session id, not this one). It is not rewritten, since force-push is forbidden.
 - 18:45Z retire-b-1, retire-a-1, beta-bake-1 (Garage's jobs, sent to helper 6d): DROPPED by Garage on A0's order (18:38Z), moved to WORKER-2. Not run here or by 6d/6e. The re-route to 6e is called off.
+- NOTE 25 Dec: DMGCERT holds one wall-clock row (tools/_dmg_cert_check.js:79/:211: the cache's second call timed by Date.now, cacheMs < 50 ms). My scan missed it before: it was run in openfus1-gates-b and in deform-skiplough-gates part B (FIX and BASE, PASS both). It is skipped as SKIPPED-TIMING from reds-ph2-b on; the earlier verdicts stand as the gate printed them.
