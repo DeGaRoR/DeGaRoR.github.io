@@ -187,3 +187,8 @@ BATTERY: PASS
 ##### G3 exit 0 (2026-12-25T19:39:54Z)
 
 ##### G4 (2026-12-25T19:40:02Z): cd /workspace/wt-reds-fullt4-7 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,NODUMMY,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
+
+##### S2-head-resume (2026-12-25T19:56:23Z): cd /workspace/wt-reds-fullt4-7 && test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
+
+##### S2-head-resume exit 0 (2026-12-25T19:56:23Z)
