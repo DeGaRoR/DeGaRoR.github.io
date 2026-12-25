@@ -5,3 +5,23 @@ GATE OPENORDER [shard 1/4]: 40 rows
      61 Electric trainer after Ruckus Back-Country: 40 s, 0 errors, 11 layers drawn
      85 Archaeopteryx-alike after Electric trainer: 45 s, 0 errors, 12 layers drawn
      97 LS4-alike after Archaeopteryx-alike: 34 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 82 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 28 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 40 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 34 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 18 s, 0 errors, 11 layers drawn
+  PASS 21 pusherLight: the same after mosquito and after pusherLight
+  PASS 18 mosquito: the same after ugly bi and after pusherLight
+  PASS 17 ugly bi: the same after STOL Cub and after mosquito
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (20 visits)
+  957 s
+GATE OPENORDER: PASS
+SHARD 1/4: 1 of 4 heavy jobs
+exit 0
