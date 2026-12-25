@@ -3,3 +3,6 @@ ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (4ca2120cb (claude/a0-brutus-3, the
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-25T17:34:15Z
 NOTE: List: fullb3s/fullb3-7m1.txt at claude/reds-full-jobs 2902b88401 (build, the timer copy, 2 gate lines), each line from flyDiy/; list 7's FREIGHT and PHONETRIP lines. All 5 gates node, none skipped. End: REDS FULL B3 7M1 DONE with counts.
+S1-fetch: 2026-12-25T17:34:19Z -> 2026-12-25T17:34:46Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 && (git worktree remove --force /workspace/wt-reds-fullb3-7m1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-fullb3-7m1 4ca2120cbf4b71b94dc0e3b45f92245196ed9684)
+S2-head: 2026-12-25T17:34:46Z -> 2026-12-25T17:34:46Z exit 0: test "$(git rev-parse HEAD)" = "4ca2120cbf4b71b94dc0e3b45f92245196ed9684" && echo "HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684, checked
