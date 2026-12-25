@@ -38,6 +38,8 @@ const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0d
 // (E1 added the last two: it changed the sheet's spec door and the cowl's generator as well. The join and the core are not
 // read through the override: their A/B is two whole trees, ENGUNITS E1 in HANDOVER.md)
 const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
+// (WS-482's angled-leg rows at their default: the A/B strip below; agSusp has no per-station copy on the gear page)
+const WS482_AG = { agIn: 0.4, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0 };
 // --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
 if (process.argv.includes('--worker')) {
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -45,6 +47,12 @@ if (process.argv.includes('--worker')) {
   let out;
   try {
     const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
+    // WS-482 STRIP (25 Dec, * Livery for * A0 REDS): the angled leg's rows (2d5e65238, mains leg 5) are ABSENT at their
+    // default on this tree (_cage_gen.js drops them); the BASE's layers predate that table entry, so the current gear page's
+    // defaults leaked into its cage. They are taken off BOTH sides, and only while they hold that default - a moved value
+    // still shows. The BASE stays c1d0e0def: a new base would re-zero every other layer difference since then.
+    const sp = r.spec && r.spec.cage;
+    if (sp) for (const k in WS482_AG) for (const p of ['', 's1_', 's2_']) if (sp[p + k] === WS482_AG[k]) delete sp[p + k];
     const H = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), bare = JSON.parse(JSON.stringify(r.spec));
     for (const e of bare.engines || []) delete e.mountX;                    // (h2: the spec but for E1m's one key)
     out = { h: H(r.spec), h2: H(bare), errors: r.errors || [],
