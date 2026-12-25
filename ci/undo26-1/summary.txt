@@ -1,1 +1,37 @@
-PARTIAL undo26-1 (WORKER-4, 13:27Z): base done
+DONE undo26-1: card = base on every gate both run (HISTORY, WEARTAB, UISMOKE, BUILT, COMMITHYGIENE, GARAGEIDS PASS; PHONETAP FAIL (2) on both, the same 2 rows: no GPU here); HISTPENDING (card only) NO VERDICT: the check prints PASS and exits 0, but no "GATE HISTPENDING:" line, so run_gates scores it FAIL (twice: the first run and the rerun alone)
+card 4ab742e16aa93de1dc23c70dd5f8166a516e5017 (claude/undo-26-port), base ebe73204f9d9fe3eb3278945325fd47d3ba2594a (as named; claude/a0-brutus-3 has since moved on), both HEADs checked, each built in its own worktree (not committed). WORKER-4 own container, nproc 4, alone; 12:58-13:27Z; kernel kills 0. Commands as given (meta.txt).
+
+gate          | card            | base
+HISTORY       | PASS            | PASS
+WEARTAB       | PASS            | PASS
+UISMOKE       | PASS            | PASS
+BUILT         | PASS            | PASS
+COMMITHYGIENE | PASS            | PASS
+PHONETAP      | FAIL (2)        | FAIL (2)   (not SKIPPED-BROWSER: the page tool refuses the software renderer)
+GARAGEIDS     | PASS            | PASS       (the log prints its GATE line twice on each side)
+HISTPENDING   | NO VERDICT (*)  | -          (absent on the base)
+
+FAIL rows, word for word (no DIFFER row on either side):
+ card (card_core.log):
+   [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+   [1.1s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+ base (base_core.log):
+   [0.9s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+   [1.4s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+(*) HISTPENDING, card only. card_histpending.log, all of it:
+   === HISTPENDING ===
+   PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback
+   (exit code 0)
+   
+   ──────── summary ────────
+   HISTPENDING FAIL     0.0 s
+   total              0.0 s
+   
+   BATTERY: FAIL — never deliver red.
+ The rerun alone, --jobs=1, uncapped (card_rerun_HISTPENDING.log) is the same: the PASS line, "(exit code 0)", "HISTPENDING FAIL 0.0 s", and no GATE line.
+ The raw check, node tools/_history_pending_check.js (card_pending_raw.log), exit 0:
+   PASS immediate Undo, QUICK state, merge, redo branch, cap, slot and delayed callback
+ So the check itself passes; the new gate row lacks the "GATE HISTPENDING: PASS" line run_gates scores on. By the runner's rule that is NO VERDICT, not PASS.
+
+Logs: card_core.log, base_core.log, card_ids.log, base_ids.log, card_histpending.log, card_rerun_HISTPENDING.log, card_pending_raw.log, the two build logs; meta.txt (times, exit codes).
