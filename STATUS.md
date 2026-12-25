@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T07:16:27Z
-RUNNING: ws632-1 since 06:23Z (* World, A0 WS-632 batch 2, own container)
+2026-12-25T07:32:41Z
+RUNNING: retire-pair-1 since 07:32Z (* Garage, A0's go)
 QUEUE PLACES: 1 WORKER-4: ws632-1 RUNNING since 06:23Z (* World, A0 WS-632 batch 2, own container: A a4e323487 then B 0fbbae8d2; 14 gates --jobs=2 + HOUSEWORKER --jobs=1) / 2 WORKER-4 next: retire-pair-1 (* Garage, A0 go: T 8dce16395 / B 23bfe0771 / A 580ae4425, built; QUEUED meta pushed 23ca45e72; chained after ws632-1) / 3 WORKER-4 then: deform-reds2 (* Deform, own container: 9b6ff2caa run.sh, 7 points, ~35 min; script read; QUEUED note pushed ab6961a75; chained after retire-pair-1) / 4 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z) / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
