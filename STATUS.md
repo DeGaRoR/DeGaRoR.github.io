@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-25T11:20:56Z
+2026-12-25T11:51:13Z
 RUNNING: ws629-1 since 10:34Z (* World, own container)
-QUEUE PLACES: 1 WORKER-4: ws629-1 RUNNING since 10:34Z (* World, own container: the patch cook + proof) / 2 WORKER-4 then: regroup-oo-a (* Garage, A0 go: OPENORDER F e7ae60574 shards 1+2 side by side, M 064b3ddb1 shard 3; QUEUED note fffe11f8a; chained after ws629-1) / 3 WORKER-4 then: ws635-air-3 (* World airfields, A0 batch 2: 749cad5b2; back from helper 26, which is on hold for the user; chained after regroup-oo-a) / 4 WORKER-4 then: hideck-1 (* World airfields, A0 batch 2: 8bb629c5b7, base 524d622c17; chained after ws635-air-3) / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 7 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: ws629-1 RUNNING since 10:34Z (* World, own container: the patch cook + proof) / 2 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 3 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 4 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- t2-joint-2 base side CLAIMED by helper 20 (cf9dd5cd7, checked)
 - sceditopen-b-1 DONE (helper 26, 97132b19e): A 1aa29c724 4/4 PASS = B e42dd6d2d 4/4 PASS; no FAIL/'!'/SKIP; nothing NEW/GONE; report-only timings A slower (SCENERYED '20b with Metlakatla put back' 4601 vs 3647 ms; PLACER-FAST rebuild 144 vs 54 ms). helper 26 free
 - 04:43Z cldskip-1 received (* World airfields, A0 batch 2): queued on helper 26 after its RWYTREES rerun (WORKER-4 holds REDS, helpers 9/19/20 busy)
 - t2-joint-2 branch RWYTREES rerun DONE (helper 26, 0c5534951, checked): 187143573 alone --jobs=1 uncapped, unsharded: GATE RWYTREES: PASS, 3409 s (beyond the 1800 s cap: the cause of the shard timeout); helper 26 now on cldskip-1
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws632-3 DONE (helper 26; summary fixed by WORKER-4, 11788872d): towngeo stopped on World's word (superseded by ws632-4; had timed out, exit 124, A's ERROR only; a 43 s retry was stopped, nothing committed); A 10/0, B 10/0 (PATCHWORKER on A, COMPSTEPS on B OOM-killed at --jobs=2, PASS on reruns alone); OBSTACLE 'placed car' ok both sides
 - 11:03Z ws635-air-3 moved to helper 26 (free); WORKER-4 keeps ws629-1, then regroup-oo-a
 - 11:04Z helper 26 on hold (its permission check blocks resuming on another session's word after my interrupt); ws635-air-3 back on WORKER-4 after regroup-oo-a
+- 11:52Z CANCELLED before start: regroup-oo-a (Garage/A0: moved to WORKER-8; CANCELLED line pushed); ws635-air-3 and hideck-1 (World airfields/A0: moved as ws635-air-3b/hideck-1b; nothing pushed)
