@@ -1,1 +1,1 @@
-RUNNING ws637-gates since 2026-12-25T09:25:00Z UTC at d98b6fbe89790d89af18d513eed5dea558b0bc7f: node flyDiy/tools/run_gates.js --only=CLOUD,GARAGEFIRST --jobs=1 > gates.out 2>&1
+ws637-gates at d98b6fbe89790d89af18d513eed5dea558b0bc7f: CLOUD FAIL (1 of 260: "FAIL no wall clock: the drift is the day's seconds"), GARAGEFIRST PASS, rc 1
