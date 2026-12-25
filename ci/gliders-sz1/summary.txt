@@ -1,4 +1,4 @@
-PARTIAL gliders-sz1: 2 probes to go
+PARTIAL gliders-sz1: 1 probe to go
 
 job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
 git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
@@ -10,6 +10,7 @@ build exit 0 (4 s)
 04_archae_winch: 410 s, EXIT 0
 05_archae_self: 243 s, EXIT 0
 06_archae_self_HOME: 198 s, EXIT 0
+07_ls4_winch: 491 s, EXIT 0
 
 -- the fleet_scan lines, whole
 ## 01_scan_archae.log
@@ -51,4 +52,11 @@ WHERE HOME along 265.5 m, across 0.1 m (half-width 22.5)
 GLIDER {"field":"Jolene AFB 13/31","way":"heading 311 deg","side":"left","W":225,"E":14.2,"Em":15.8,"stages":[{"t":107.7,"stage":"burn","h":244},{"t":239.1,"stage":"downwind","h":115},{"t":289,"stage":"base","h":70},{"t":306.4,"stage":"final","h":54}],"aim":514,"fLDG":0,"flap":false,"hOver":36,"slipMax":1}
 VERDICTS [{"t":12,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":93,"code":"motor-off","note":"motor off on the downwind, 254 m up - landing as a glider"},{"t":93.1,"code":"out-of-energy","note":"gliding (no engine running) at t=93 s, 254 m up — gliding to Jolene AFB 13/31, 320 m away - a glider's circuit, left-hand, landing heading 311 deg"},{"t":93.1,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":107.7,"code":"glider-circuit","note":"burn at 244 m over the aim"},{"t":239.1,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":289,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":306.4,"code":"glider-circuit","note":"final at 54 m over the aim"},{"t":306.4,"code":"slip","note":"high on the final with no airbrakes (36 m over the glide) - slipping it down"}]
   END archae self: phase STOPPED, outcome completed; at HOME (266 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 13/31 burn>downwind>base>final; landing ON  sink 0.40; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+  exit 0
+## 07_ls4_winch.log  2026-12-25T01:50:04Z: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
+END ls4 winch: phase STOPPED, outcome completed; at w23 (13 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 12.6 m, across 0.2 m (half-width 2.5)
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":402,"E":10.1,"Em":11.2,"stages":[{"t":330.1,"stage":"downwind","h":106},{"t":374.5,"stage":"base","h":70},{"t":392,"stage":"final","h":55}],"aim":19,"abMax":1}
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 378 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":330.1,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":374.5,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":392,"code":"glider-circuit","note":"final at 55 m over the aim"}]
+  END ls4 winch: phase STOPPED, outcome completed; at w23 (13 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
   exit 0

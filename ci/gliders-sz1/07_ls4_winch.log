@@ -1,0 +1,25 @@
+===== 2026-12-25T01:50:04Z: node --max-old-space-size=4096 tools/glider_probe.js ls4 winch
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 34718 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 21.8 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 509 kg, Vs 21.8 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 34.9 m/s, weak 8.0 kN, hook nodes 1
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch 3.9 deg
+   5.2 LIFT-OFF 29.5 m/s, 58 m from the start
+  31.0 RELEASED 368 m (the top of the launch (the back-release: the line 70° up)), line max 5.57 kN
+  33.0 PHASE GLIDE agl 378 V 28.6 water 170.0 kg (dumping 0.83 kg/s)
+ 452.1 PHASE FLARE agl 5 V 22.9 water 0.5 kg
+ 453.9 PHASE ROLLOUT agl 1 V 22.8 water 0.5 kg
+ 470.6 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+AOA PEAK on the line: 74% of the stall AoA at t 9.9 s, agl 29 m, V 33.7 m/s (1.54 Vs), pitch 31 deg, line 3.90 kN
+END ls4 winch: phase STOPPED, outcome completed; at w23 (13 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.41; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 12.6 m, across 0.2 m (half-width 2.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.40 kN (0.48 W) at t 5.2 s, V 29.5 m/s, h 0.9 m; the line 10.4 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.41 kN (1.08 W) at t 11.2 s, V 36.3 m/s, h 50.8 m; the line 46.7 deg under the forward axis, 0.0 deg to the right, -4.0 deg above the horizon
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 378 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":330.1,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":374.5,"code":"glider-circuit","note":"base at 70 m over the aim"},{"t":392,"code":"glider-circuit","note":"final at 55 m over the aim"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":402,"E":10.1,"Em":11.2,"stages":[{"t":330.1,"stage":"downwind","h":106},{"t":374.5,"stage":"base","h":70},{"t":392,"stage":"final","h":55}],"aim":19,"abMax":1}
+===== EXIT 0 2026-12-25T01:58:15Z

@@ -8,3 +8,4 @@ build exit 0 (4 s)
 04_archae_winch: 410 s, EXIT 0
 05_archae_self: 243 s, EXIT 0
 06_archae_self_HOME: 198 s, EXIT 0
+07_ls4_winch: 491 s, EXIT 0
