@@ -1,0 +1,1 @@
+RUNNING deform-sp: started 2026-12-25T18:20:56Z on WORKER-7 (own container, no helper); ref f62377ad9a322cf74dacd89cb7be6bc8d8443fda; the script's ci/deform-sp/ is mirrored to run/ at every push (probe.txt as soon as the probe ends, then every 15 min)
