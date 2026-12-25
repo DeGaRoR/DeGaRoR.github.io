@@ -1,1 +1,67 @@
-RUNNING w26-d2: started 2026-12-25T12:59:03Z on WORKER-7 (own container, no helper); ref d402d5a192da8688e042c8cbdab45e08d1514f5c; partial pushes every ~10 min
+DONE w26-d2 (the job's stdout ends with DONE-W26D)
+ref d402d5a192da8688e042c8cbdab45e08d1514f5c, run from flyDiy/: bash tools/w26/jobd.sh (built there, never committed); everything under flyDiy/tools/w26/outd/ is in outd/, the job's stdout in out_w26d2.log
+start 2026-12-25T12:59:06Z HEAD d402d5a192da8688e042c8cbdab45e08d1514f5c (want d402d5a192da8688e042c8cbdab45e08d1514f5c) nproc 4 kills 0
+jobd.sh rc=0 end 2026-12-25T12:59:18Z HEAD d402d5a192da8688e042c8cbdab45e08d1514f5c kills 0
+
+START 12:59:06
+WALLS >= 1 m (ground step under half the jump), 200 m clusters: {"lake/river":{"clusters":201,"pairs":4169,"max":23.99}} 4 s
+WALL lake/river max 23.99 m, 51 pairs, level 59.22 at 6602,-5107, nearest w19 1091 m
+WALL lake/river max 23.82 m, 110 pairs, level 59.22 at 6598,-5107, nearest w19 1090 m
+WALL lake/river max 22.06 m, 110 pairs, level 103.14 at 3216,-18721, nearest cb_sea 1875 m
+WALL lake/river max 18.97 m, 52 pairs, level 103.14 at 3216,-18801, nearest cb_sea 1904 m
+WALL lake/river max 16.2 m, 44 pairs, level 103.14 at 3190,-18877, nearest w9 1881 m
+WALL lake/river max 14.57 m, 110 pairs, level 56.72 at -506,-10693, nearest w15 2127 m
+WALL lake/river max 14.52 m, 58 pairs, level 59.22 at 6398,-5107, nearest w19 1058 m
+WALL lake/river max 12.66 m, 21 pairs, level 304.67 at 9206,-8065, nearest mt_strip 2106 m
+WALL lake/river max 12.36 m, 66 pairs, level 321.1 at 9104,-7577, nearest mt_strip 1629 m
+WALL lake/river max 12.14 m, 40 pairs, level 166.48 at 1926,-18177, nearest cb_sea 480 m
+WALL lake/river max 8.99 m, 69 pairs, level 24.89 at 3106,-2837, nearest w5 51 m
+WALL lake/river max 8.55 m, 33 pairs, level 24.89 at 3204,-2837, nearest w5 149 m
+WALL lake/river max 8.17 m, 30 pairs, level 9.02 at -6072,-15177, nearest w24 1399 m
+WALL lake/river max 7.83 m, 10 pairs, level 304.67 at 9198,-8067, nearest mt_strip 2108 m
+WALL lake/river max 7.64 m, 22 pairs, level 7.74 at -6346,-25031, nearest w7 3084 m
+WALL lake/river max 7.31 m, 66 pairs, level 56.72 at -506,-10599, nearest w15 2053 m
+WALL lake/river max 7.21 m, 31 pairs, level 7.99 at 56,-21235, nearest cb_sea 3465 m
+WALL lake/river max 7.1 m, 13 pairs, level 7.16 at -5754,-23211, nearest w6 1921 m
+WALL lake/river max 6.37 m, 18 pairs, level 103.14 at 3216,-18599, nearest cb_sea 1836 m
+WALL lake/river max 6.36 m, 4 pairs, level 6.41 at -1198,4153, nearest HOME 4033 m
+WALL lake/river max 6.28 m, 10 pairs, level 56.72 at -506,-10801, nearest w15 2214 m
+WALL lake/river max 6.17 m, 16 pairs, level 6.41 at -1204,4169, nearest HOME 4050 m
+WALL lake/river max 6.16 m, 9 pairs, level 8.24 at -5584,-23171, nearest w6 1760 m
+WALL lake/river max 5.5 m, 6 pairs, level 10.02 at -5914,-23211, nearest w6 2054 m
+WALL lake/river max 5.41 m, 55 pairs, level 5.47 at -3340,-721, nearest w3 3034 m
+STRIP land  w2           nearest wall 218 m; inside its 500 m corridors: none
+STRIP land  xw_rough     nearest wall 247 m; inside its 500 m corridors: none
+STRIP land  HOME         nearest wall 482 m; inside its 500 m corridors: none
+STRIP land  w3           nearest wall 1041 m; inside its 500 m corridors: none
+STRIP water SEA          nearest wall 1311 m; inside its 3 km corridors: none
+STRIP water mk_sea       nearest wall 938 m; inside its 3 km corridors: none
+STRIP land  mn_strip     nearest wall 195 m; inside its 500 m corridors: none
+STRIP land  nv_strip     nearest wall 898 m; inside its 500 m corridors: none
+STRIP land  tw_ski       nearest wall 1549 m; inside its 500 m corridors: none
+STRIP land  w5           nearest wall 15 m; inside its 500 m corridors: YES lake/river 8.99 m at 3106,-2837, 15 m off the strip
+STRIP land  w6           nearest wall 952 m; inside its 500 m corridors: none
+STRIP land  w7           nearest wall 244 m; inside its 500 m corridors: none
+STRIP land  w4           nearest wall 3306 m; inside its 500 m corridors: none
+STRIP land  w8           nearest wall 2430 m; inside its 500 m corridors: none
+STRIP land  w1           nearest wall 2042 m; inside its 500 m corridors: none
+STRIP water cb_sea       nearest wall 478 m; inside its 3 km corridors: YES lake/river 2.16 m at 276,-21185, 2644 m off the strip
+STRIP land  mt_strip     nearest wall 1619 m; inside its 500 m corridors: none
+STRIP land  w9           nearest wall 714 m; inside its 500 m corridors: none
+STRIP water w10          nearest wall 207 m; inside its 3 km corridors: none
+STRIP land  w11          nearest wall 2751 m; inside its 500 m corridors: none
+STRIP land  w12          nearest wall 1783 m; inside its 500 m corridors: none
+STRIP land  w13          nearest wall 2514 m; inside its 500 m corridors: none
+STRIP land  w14          nearest wall 407 m; inside its 500 m corridors: none
+STRIP land  w15          nearest wall 639 m; inside its 500 m corridors: none
+STRIP land  w16          nearest wall 2704 m; inside its 500 m corridors: none
+STRIP land  w17          nearest wall 1933 m; inside its 500 m corridors: none
+STRIP land  w18          nearest wall 364 m; inside its 500 m corridors: YES lake/river 1.77 m at 7894,535, 364 m off the strip
+STRIP water w19          nearest wall 468 m; inside its 3 km corridors: YES lake/river 3.09 m at 5016,-4357, 1713 m off the strip
+STRIP land  w20          nearest wall 1252 m; inside its 500 m corridors: none
+STRIP land  w21          nearest wall 1338 m; inside its 500 m corridors: none
+STRIP water w22          nearest wall 2029 m; inside its 3 km corridors: YES lake/river 1.47 m at 6784,-8559, 2029 m off the strip
+STRIP land  w23          nearest wall 537 m; inside its 500 m corridors: none
+STRIP land  w24          nearest wall 1280 m; inside its 500 m corridors: none
+END 12:59:18
+DONE-W26D

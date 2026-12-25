@@ -1,0 +1,3 @@
+start 2026-12-25T12:59:06Z HEAD d402d5a192da8688e042c8cbdab45e08d1514f5c (want d402d5a192da8688e042c8cbdab45e08d1514f5c) nproc 4 kills 0
+jobd.sh rc=0 end 2026-12-25T12:59:18Z HEAD d402d5a192da8688e042c8cbdab45e08d1514f5c kills 0
+job: w26-d2 (* Planes · seaplanes, for A0); WORKER-7 alone, no helper; the job's named SHA d402d5a19 was run
