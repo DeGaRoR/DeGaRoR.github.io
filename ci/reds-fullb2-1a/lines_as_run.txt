@@ -8,3 +8,4 @@ L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CE
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
 L09 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L10 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+L11 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
