@@ -1,0 +1,5 @@
+job reds-b3gap-1 from * A0 REDS (25 Dec ~20:1xZ: for tonight's Brutus-3 count, 'these node gates were in no list')
+ref d99873f0c9d704122ad291e5aefc232ecc959616 (d99873f0c (Brutus-3's frozen tip; built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T20:14:34Z
+NOTE: The sender's line 1 less the 5 timing gates (declined, see skipped). Line 2 (--no-timing-skip) is not run: this run_gates.js has no such flag (0 hits), and LOOKS is declined anyway. Run beside reds-fullt4-7 (13 GB free; HISTPENDING has no clock and takes ~2 s, so the shared box cannot touch its verdict).
