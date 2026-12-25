@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T07:27:01Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T07:41:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: engown-aft-on400 HERE (ENGUNITS,HEATNET)
-- last progress: 07:27Z engown-aft-on400 started
+- running job: nothing running
+- last progress: 07:41Z engown-aft-on400 DONE 2 PASS
 - queue: 
 
 ## With helpers / alongside
@@ -95,6 +95,7 @@
 - livery-diffs-4 (* Livery; livery-jobs 0d66cb3cc; HERE 06:14Z-06:20Z): as written bisect never started (bisect start -q); fixed copy (only -q dropped): first bad 4ecdcd9a17 (ENGINES width-1, big-bore makers' widths), A/B 0 -> 2 heads rows; width-1-2 not the cause (2 rows on both sides); out claude/ci-results-livery-diffs-4
 - livery-engcfg-write-1 (* Livery WS-626; livery-jobs 1b462f259 on brutus-3 e44528645; HERE 06:25Z-06:34Z): DONE; before: pushpull 11 / trimotor 13 / four 0 differences; --write changed pushpull + trimotor (four byte-same); GATE ENGCONFIG: PASS after; out claude/ci-results-livery-engcfg-write-1
 - gliders-wf1 (* Game; WINGFLEX ls4 x5; HERE 06:50Z-06:55Z): PASS 88761dc5a/ba48bc7c0/44f6632a3, FAIL (1) 4117ae1b5/f1b796d93 (1 g-park 6.00 -> 6.39 %); out claude/ci-results-gliders-wf1
+- engown-aft-on400 (* Livery; c3a50c7d3 test merge; HERE 07:27Z-07:41Z): ENGUNITS PASS, HEATNET PASS; check 5: 51 of 53 (#124 Dart 40 by its WS-518 rule); out claude/ci-results-engown-aft-on400
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
