@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-3 on WORKER-4: line 05 of 9 done; so far PASS 17 / FAIL 2 / NO VERDICT 0
+RUNNING reds-fullb3-3 on WORKER-4: line 06 of 9 done; so far PASS 18 / FAIL 2 / NO VERDICT 0
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip), list fullb3/reds-fullb3-3.txt @ b7b11c3226; WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -21,7 +21,7 @@ GLIDE                    GATE GLIDE: PASS   [line05.log]
 GEN                      GATE GEN: PASS   [line05.log]
 MISSIONFEAS              GATE MISSIONFEAS: FAIL (2)   [line05.log]
 STORESPOT                GATE STORESPOT: PASS   [line05.log]
-STRIPINC                 (not run yet)
+STRIPINC                 GATE STRIPINC: PASS   [line06.log]
 SNOWFLY                  (not run yet)
 LOAD                     (not run yet)
 TAKEOFF                  (not run yet)
