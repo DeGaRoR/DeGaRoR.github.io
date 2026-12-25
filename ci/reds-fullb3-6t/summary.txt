@@ -1,5 +1,5 @@
-reds-fullb3-6t: line 4/7 done 19:45:56
-so far: 15 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 7; not run yet: SKIP-AMPHIB, COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, SKISEL
+reds-fullb3-6t: line 5/7 done 19:59:29
+so far: 16 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 7; not run yet: COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, SKISEL
 
 job: reds-fullb3-6t (* A0 REDS, A0's assignment)
 ref: 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3, the count ref, sources only: line 1 builds, never committed) in /workspace/wtb3
@@ -24,6 +24,7 @@ SOFTGROUND       PASS       (line 4) GATE SOFTGROUND: PASS
 MICRO            PASS       (line 4) GATE MICRO: PASS
 COOL             PASS       (line 4) GATE COOL: PASS
 FENCES           PASS       (line 4) GATE FENCES: PASS
+SKIP-AMPHIB      PASS       (line 5) GATE SKIP-AMPHIB: PASS
 
 -- every FAIL row, word for word
 BRAKEDRAW
