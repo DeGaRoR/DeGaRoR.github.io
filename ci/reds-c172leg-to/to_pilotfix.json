@@ -1,0 +1,180 @@
+{
+ "sum": {
+  "label": "pilotfix",
+  "head": "ff5a4dd65917dabe7637416c909072abcb68999a",
+  "nokeel": false,
+  "pose": {
+   "x": -654.345,
+   "z": -2439.005,
+   "hdg": 2.8679218911710107
+  },
+  "n": 8,
+  "minClr": -0.02,
+  "medianClr": -0.01,
+  "strikes": 0,
+  "crashes": 0,
+  "errors": 0
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 140 m ahead (4.7 m over the run-up) - climbing at once"
+   ],
+   "liftT": 25.57,
+   "liftD": 356.9,
+   "minClr": -0.01,
+   "minAtS": 4.15,
+   "rollMinClr": 0.23,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 6.71,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.51
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 140 m ahead (4.6 m over the run-up) - climbing at once"
+   ],
+   "liftT": 25.5,
+   "liftD": 356.35,
+   "minClr": -0.02,
+   "minAtS": 4.23,
+   "rollMinClr": 0.23,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 6.59,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.51
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 120 m ahead (3.8 m over the run-up) - climbing at once"
+   ],
+   "liftT": 26.02,
+   "liftD": 368.73,
+   "minClr": -0.01,
+   "minAtS": 3.68,
+   "rollMinClr": 0.25,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 7.1,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.5
+  },
+  {
+   "i": 3,
+   "along": -4,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 140 m ahead (4.6 m over the run-up) - climbing at once"
+   ],
+   "liftT": 25.55,
+   "liftD": 359.24,
+   "minClr": -0.02,
+   "minAtS": 4.2,
+   "rollMinClr": 0.24,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 6.44,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.51
+  },
+  {
+   "i": 4,
+   "along": 4,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 120 m ahead (4.1 m over the run-up) - climbing at once"
+   ],
+   "liftT": 26.03,
+   "liftD": 369.42,
+   "minClr": -0.01,
+   "minAtS": 3.58,
+   "rollMinClr": 0.25,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 7.29,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.5
+  },
+  {
+   "i": 5,
+   "along": 0,
+   "across": -0.5,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 140 m ahead (4.7 m over the run-up) - climbing at once"
+   ],
+   "liftT": 25.53,
+   "liftD": 356.7,
+   "minClr": -0.01,
+   "minAtS": 4.15,
+   "rollMinClr": 0.23,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 6.59,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.51
+  },
+  {
+   "i": 6,
+   "along": 0,
+   "across": 0.5,
+   "dhDeg": 0,
+   "says": [
+    "rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once"
+   ],
+   "liftT": 26,
+   "liftD": 368.94,
+   "minClr": -0.02,
+   "minAtS": 3.73,
+   "rollMinClr": 0.26,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 7.4,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.5
+  },
+  {
+   "i": 7,
+   "along": 1,
+   "across": 0,
+   "dhDeg": 0.3,
+   "says": [
+    "rising-ground: rising ground 140 m ahead (5.0 m over the run-up) - climbing at once"
+   ],
+   "liftT": 25.67,
+   "liftD": 359.15,
+   "minClr": -0.01,
+   "minAtS": 4.03,
+   "rollMinClr": 0.23,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 6.89,
+   "phase": "LIFTOFF",
+   "mass": 1070.14,
+   "fuel": 211.51
+  }
+ ]
+}

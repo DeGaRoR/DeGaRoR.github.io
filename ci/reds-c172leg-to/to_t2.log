@@ -1,0 +1,38 @@
+  nudge 0, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
+   20 ROLL 1.15 25.17 0.29 22.65 0.83 2.66 1.02 {"thr":1,"de":0.02,"flap":0.25}
+   20.5 ROLL 1.16 25.57 0.31 23.15 0.64 2.79 0.85 {"thr":1,"de":0.02,"flap":0.25}
+   21 ROLL 1.15 25.97 0.3 23.64 0.97 2.94 1.1 {"thr":1,"de":0.02,"flap":0.25}
+   21.5 ROLL 1.15 26.43 0.29 24.11 0.92 2.77 0.99 {"thr":1,"de":0.02,"flap":0.25}
+   22 ROLL 1.16 26.82 0.3 24.61 0.78 2.63 0.96 {"thr":1,"de":0.02,"flap":0.25}
+   22.5 ROLL 1.15 27.2 0.29 25.11 0.86 2.27 1.05 {"thr":1,"de":0.02,"flap":0.25}
+   23 ROLL 1.17 27.58 0.28 25.61 0.61 1.32 0.88 {"thr":1,"de":0.02,"flap":0.25}
+   23.5 ROLL 1.17 27.88 0.31 26.13 0.58 1.68 0.98 {"thr":1,"de":0.02,"flap":0.25}
+   24 ROLL 1.18 28.19 0.34 26.64 0.7 2.56 1.01 {"thr":1,"de":0.18,"flap":0.25}
+   24.5 ROLL 1.19 28.49 0.4 27.13 0.46 4.33 0.91 {"thr":1,"de":0.21,"flap":0.25}
+   25 ROLL 1.17 28.77 0.44 27.56 0.69 6.11 1.08 {"thr":1,"de":0.24,"flap":0.25}
+   25.5 ROLL 1.22 29.04 0.54 27.94 0.58 7.8 0.96 {"thr":1,"de":0.26,"flap":0.25}
+   26 LIFTOFF 1.28 29.3 0.6 28.28 0.68 7.58 0.97 {"thr":1,"de":0.26,"flap":0.25}
+   26.5 LIFTOFF 1.32 29.6 0.64 28.61 0.75 7.49 0.98 {"thr":1,"de":0.23,"flap":0.25}
+   27 LIFTOFF 1.45 29.85 0.74 28.95 0.71 6.53 0.95 {"thr":1,"de":0.2,"flap":0.25}
+   27.5 LIFTOFF 1.51 30.12 0.76 29.34 0.54 5.87 0.94 {"thr":1,"de":0.19,"flap":0.25}
+   28 LIFTOFF 1.41 30.45 0.67 29.74 0.44 5.56 0.96 {"thr":1,"de":0.19,"flap":0.25}
+   28.5 LIFTOFF 1.56 30.48 0.85 30.14 0.41 5.46 0.97 {"thr":1,"de":0.19,"flap":0.25}
+   29 LIFTOFF 1.79 30.48 1.08 30.52 0.51 5.69 1 {"thr":1,"de":0.18,"flap":0.25}
+   29.5 LIFTOFF 2.08 30.48 1.39 30.87 0.71 6.08 1.02 {"thr":1,"de":0.17,"flap":0.25}
+   30 LIFTOFF 0.99 33.24 0.17 29.29 11.69 21.3 6.21 {"thr":1,"de":-0.06,"flap":0.25}
+   30.5 LIFTOFF 5.53 34.65 5.43 26.99 12.62 30.67 1.15 {"thr":1,"de":-0.13,"flap":0.25}
+   31 LIFTOFF 10.85 34.87 10.57 25.26 9.62 21.69 0.33 {"thr":1,"de":-0.03,"flap":0.25}
+   31.5 LIFTOFF 15.27 34.58 14.92 23.98 6.92 18.14 0.36 {"thr":1,"de":-0.01,"flap":0.25}
+   32 LIFTOFF 18.51 34.22 18.05 23.14 4.45 14.17 0.39 {"thr":1,"de":0.02,"flap":0.25}
+   32.5 LIFTOFF 20.57 33.88 20 22.73 2.24 10.35 0.45 {"thr":1,"de":0.06,"flap":0.25}
+   33 LIFTOFF 21.54 33.59 20.86 22.73 0.28 6.71 0.51 {"thr":1,"de":0.12,"flap":0.25}
+   33.5 LIFTOFF 21.63 33.25 20.92 23.06 -1.32 5.27 0.61 {"thr":1,"de":0.2,"flap":0.25}
+  {"i":0,"along":0,"across":0,"dhDeg":0,"says":[],"liftT":25.57,"liftD":356.9,"minClr":-0.1,"minAtS":4.37,"rollMinClr":0.23,"strike":{"what":"ground","t":29.92},"crashed":true,"gPeak":9.19,"phase":"LIFTOFF","mass":1070.18,"fuel":211.56}
+  {"i":1,"along":-2,"across":0,"dhDeg":0,"says":[],"liftT":25.5,"liftD":356.35,"minClr":-0.09,"minAtS":4.47,"rollMinClr":0.23,"strike":{"what":"ground","t":29.95},"crashed":true,"gPeak":9.15,"phase":"LIFTOFF","mass":1070.18,"fuel":211.56}
+  {"i":2,"along":2,"across":0,"dhDeg":0,"says":[],"liftT":26.02,"liftD":368.73,"minClr":0.27,"minAtS":4.32,"rollMinClr":0.25,"strike":null,"crashed":false,"gPeak":1.92,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":3,"along":-4,"across":0,"dhDeg":0,"says":[],"liftT":25.55,"liftD":359.24,"minClr":-0.03,"minAtS":4.5,"rollMinClr":0.24,"strike":null,"crashed":false,"gPeak":7.9,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+  {"i":4,"along":4,"across":0,"dhDeg":0,"says":[],"liftT":26.03,"liftD":369.42,"minClr":0.27,"minAtS":4.25,"rollMinClr":0.25,"strike":null,"crashed":false,"gPeak":1.64,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":5,"along":0,"across":-0.5,"dhDeg":0,"says":[],"liftT":25.53,"liftD":356.7,"minClr":-0.1,"minAtS":4.37,"rollMinClr":0.23,"strike":{"what":"ground","t":29.88},"crashed":true,"gPeak":9.25,"phase":"LIFTOFF","mass":1070.18,"fuel":211.56}
+  {"i":6,"along":0,"across":0.5,"dhDeg":0,"says":[],"liftT":26,"liftD":368.94,"minClr":0.26,"minAtS":4.25,"rollMinClr":0.26,"strike":null,"crashed":false,"gPeak":2.1,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":7,"along":1,"across":0,"dhDeg":0.3,"says":[],"liftT":25.67,"liftD":359.15,"minClr":-0.08,"minAtS":4.3,"rollMinClr":0.23,"strike":{"what":"ground","t":29.95},"crashed":false,"gPeak":8.86,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+TO {"label":"t2","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.1,"medianClr":-0.05,"strikes":4,"crashes":3,"errors":0}

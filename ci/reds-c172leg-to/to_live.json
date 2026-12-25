@@ -1,0 +1,185 @@
+{
+ "sum": {
+  "label": "live",
+  "head": "00457e2f319d5690143eb84f28a4b85997a1b7a4",
+  "nokeel": false,
+  "pose": {
+   "x": -654.345,
+   "z": -2439.005,
+   "hdg": 2.8679218911710107
+  },
+  "n": 8,
+  "minClr": -0.28,
+  "medianClr": -0.22,
+  "strikes": 7,
+  "crashes": 6,
+  "errors": 0
+ },
+ "rows": [
+  {
+   "i": 0,
+   "along": 0,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.53,
+   "liftD": 356.06,
+   "minClr": -0.26,
+   "minAtS": 4.43,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 29.95
+   },
+   "crashed": true,
+   "gPeak": 10.88,
+   "phase": "GLIDE",
+   "mass": 1069.2,
+   "fuel": 211.61
+  },
+  {
+   "i": 1,
+   "along": -2,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.53,
+   "liftD": 357.31,
+   "minClr": -0.13,
+   "minAtS": 4.5,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 30.02
+   },
+   "crashed": true,
+   "gPeak": 9.33,
+   "phase": "LIFTOFF",
+   "mass": 1069.16,
+   "fuel": 211.56
+  },
+  {
+   "i": 2,
+   "along": 2,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.67,
+   "liftD": 358.89,
+   "minClr": -0.08,
+   "minAtS": 4.33,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 30
+   },
+   "crashed": false,
+   "gPeak": 8.77,
+   "phase": "LIFTOFF",
+   "mass": 1069.12,
+   "fuel": 211.51
+  },
+  {
+   "i": 3,
+   "along": -4,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.43,
+   "liftD": 356.04,
+   "minClr": -0.22,
+   "minAtS": 4.58,
+   "rollMinClr": 0.25,
+   "strike": {
+    "what": "ground",
+    "t": 30
+   },
+   "crashed": true,
+   "gPeak": 10.44,
+   "phase": "GLIDE",
+   "mass": 1069.2,
+   "fuel": 211.61
+  },
+  {
+   "i": 4,
+   "along": 4,
+   "across": 0,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.93,
+   "liftD": 366.47,
+   "minClr": 0.25,
+   "minAtS": 4.3,
+   "rollMinClr": 0.25,
+   "strike": null,
+   "crashed": false,
+   "gPeak": 2.26,
+   "phase": "LIFTOFF",
+   "mass": 1069.12,
+   "fuel": 211.5
+  },
+  {
+   "i": 5,
+   "along": 0,
+   "across": -0.5,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.37,
+   "liftD": 351.86,
+   "minClr": -0.22,
+   "minAtS": 4.52,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 29.83
+   },
+   "crashed": true,
+   "gPeak": 10.74,
+   "phase": "GLIDE",
+   "mass": 1069.2,
+   "fuel": 211.61
+  },
+  {
+   "i": 6,
+   "along": 0,
+   "across": 0.5,
+   "dhDeg": 0,
+   "says": [],
+   "liftT": 25.4,
+   "liftD": 352.07,
+   "minClr": -0.25,
+   "minAtS": 4.48,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 29.87
+   },
+   "crashed": true,
+   "gPeak": 10.92,
+   "phase": "GLIDE",
+   "mass": 1069.2,
+   "fuel": 211.61
+  },
+  {
+   "i": 7,
+   "along": 1,
+   "across": 0,
+   "dhDeg": 0.3,
+   "says": [],
+   "liftT": 25.55,
+   "liftD": 355.94,
+   "minClr": -0.28,
+   "minAtS": 4.4,
+   "rollMinClr": 0.26,
+   "strike": {
+    "what": "ground",
+    "t": 29.92
+   },
+   "crashed": true,
+   "gPeak": 10.95,
+   "phase": "GLIDE",
+   "mass": 1069.2,
+   "fuel": 211.61
+  }
+ ]
+}

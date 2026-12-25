@@ -1,0 +1,23 @@
+tree live 00457e2f319d5690143eb84f28a4b85997a1b7a4
+tree t2 ff5a4dd65917dabe7637416c909072abcb68999a
+tree nk ff5a4dd65917dabe7637416c909072abcb68999a
+tree pf ff5a4dd65917dabe7637416c909072abcb68999a
+nk: nokeel.patch already in
+pf: liftground.patch applied
+live src diff: 
+t2 src diff: 
+nk src diff:  1 file changed, 2 insertions(+)
+pf src diff:  1 file changed, 20 insertions(+), 1 deletion(-)
+build live rc 0
+build nk rc 0
+build pf rc 0
+build t2 rc 0
+to t2 rc 0
+to pilotfix rc 0
+to live rc 0
+to nokeel rc 0
+TO {"label":"live","head":"00457e2f319d5690143eb84f28a4b85997a1b7a4","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.28,"medianClr":-0.22,"strikes":7,"crashes":6,"errors":0}
+TO {"label":"t2","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.1,"medianClr":-0.05,"strikes":4,"crashes":3,"errors":0}
+TO {"label":"nokeel","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":true,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.14,"medianClr":-0.04,"strikes":3,"crashes":1,"errors":0}
+TO {"label":"pilotfix","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.02,"medianClr":-0.01,"strikes":0,"crashes":0,"errors":0}
+C172TO DONE (the take-offs)

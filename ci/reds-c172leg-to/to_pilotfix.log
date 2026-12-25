@@ -1,0 +1,46 @@
+  nudge 0, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
+   20 ROLL 1.15 25.17 0.29 22.65 0.83 2.66 1.02 {"thr":1,"de":0.02,"flap":0.25}
+   20.5 ROLL 1.16 25.57 0.31 23.15 0.64 2.79 0.85 {"thr":1,"de":0.02,"flap":0.25}
+   21 ROLL 1.15 25.97 0.3 23.64 0.97 2.94 1.1 {"thr":1,"de":0.02,"flap":0.25}
+   21.5 ROLL 1.15 26.43 0.29 24.11 0.92 2.77 0.99 {"thr":1,"de":0.02,"flap":0.25}
+   22 ROLL 1.16 26.82 0.3 24.61 0.78 2.63 0.96 {"thr":1,"de":0.02,"flap":0.25}
+   22.5 ROLL 1.15 27.2 0.29 25.11 0.86 2.27 1.05 {"thr":1,"de":0.02,"flap":0.25}
+   23 ROLL 1.17 27.58 0.28 25.61 0.61 1.32 0.88 {"thr":1,"de":0.02,"flap":0.25}
+   23.5 ROLL 1.17 27.88 0.31 26.13 0.58 1.68 0.98 {"thr":1,"de":0.02,"flap":0.25}
+   24 ROLL 1.18 28.19 0.34 26.64 0.7 2.56 1.01 {"thr":1,"de":0.18,"flap":0.25}
+   24.5 ROLL 1.19 28.49 0.4 27.13 0.46 4.33 0.91 {"thr":1,"de":0.21,"flap":0.25}
+   25 ROLL 1.17 28.77 0.44 27.56 0.69 6.11 1.08 {"thr":1,"de":0.24,"flap":0.25}
+   25.5 ROLL 1.22 29.04 0.54 27.94 0.58 7.8 0.96 {"thr":1,"de":0.26,"flap":0.25}
+   26 LIFTOFF 1.27 29.3 0.41 28.34 0.32 1.48 0.8 {"thr":1,"de":0.05,"flap":0.25}
+   26.5 LIFTOFF 1.17 29.6 0.31 28.81 0.7 1.2 0.99 {"thr":1,"de":-0.22,"flap":0.25}
+   27 LIFTOFF 1.17 29.86 0.27 29.33 0.44 -0.55 0.99 {"thr":1,"de":-0.16,"flap":0.25}
+   27.5 LIFTOFF 1.18 30.13 0.25 29.83 0.58 -0.53 1.03 {"thr":1,"de":-0.13,"flap":0.25}
+   28 LIFTOFF 1.19 30.47 0.27 30.29 0.66 -0.09 0.97 {"thr":1,"de":-0.13,"flap":0.25}
+   28.5 LIFTOFF 1.2 30.48 0.23 30.88 -0.42 -3.44 0.86 {"thr":1,"de":-0.04,"flap":0.25}
+   29 LIFTOFF 1.21 30.48 0.26 31.42 -0.06 -2.37 0.93 {"thr":1,"de":-0.1,"flap":0.25}
+   29.5 LIFTOFF 1.2 30.48 0.27 31.98 -0.01 -2.14 0.98 {"thr":1,"de":-0.1,"flap":0.25}
+   30 LIFTOFF 1.5 33.45 1.14 30.5 11.16 29.24 2.55 {"thr":1,"de":-0.3,"flap":0.25}
+   30.5 LIFTOFF 6.1 34.39 5.63 28.93 10.97 15.53 0.66 {"thr":1,"de":-0.26,"flap":0.25}
+   31 LIFTOFF 10.17 34.35 9.36 28.28 5.38 0.62 -0.14 {"thr":1,"de":-0.16,"flap":0.25}
+   31.5 LIFTOFF 11.99 33.99 10.99 28.57 0.62 -5.87 0.06 {"thr":1,"de":-0.12,"flap":0.25}
+   32 LIFTOFF 11.69 33.58 10.57 29.59 -3.23 -9.99 0.29 {"thr":1,"de":-0.08,"flap":0.25}
+   32.5 LIFTOFF 9.82 33.07 8.64 31.06 -6.05 -12.72 0.49 {"thr":1,"de":-0.04,"flap":0.25}
+   33 LIFTOFF 6.86 32.54 5.57 32.78 -8.11 -14.2 0.65 {"thr":1,"de":0.11,"flap":0.25}
+   33.5 LIFTOFF 2.55 32.64 1.45 34.41 -8.13 -7.09 1.22 {"thr":1,"de":0.17,"flap":0.25}
+   34 LIFTOFF 1.62 32.2 0.93 34.28 2.34 4.49 2.26 {"thr":1,"de":-0.3,"flap":0.25}
+   34.5 LIFTOFF 2.23 32.33 1.19 34.71 -0.38 -4.82 0.36 {"thr":1,"de":-0.01,"flap":0.25}
+   35 LIFTOFF 1.43 32.42 0.42 35.49 -2.13 -4.53 0.7 {"thr":1,"de":0.04,"flap":0.25}
+   35.5 LIFTOFF 1.58 32.14 0.62 35.83 0.18 -4.3 0.86 {"thr":1,"de":0,"flap":0.25}
+   36 LIFTOFF 1.61 31.44 0.69 36.58 -2.09 -4.41 0.71 {"thr":1,"de":0.01,"flap":0.25}
+   36.5 LIFTOFF 1.17 30.77 0.21 37.23 -0.88 -4.11 1.87 {"thr":1,"de":-0.01,"flap":0.25}
+   37 LIFTOFF 1.21 30.57 0.23 37.71 0.07 -3.54 1.42 {"thr":1,"de":-0.03,"flap":0.25}
+   37.5 LIFTOFF 1.21 30.76 0.25 38.05 1.36 -1.25 1.62 {"thr":1,"de":-0.16,"flap":0.25}
+  {"i":0,"along":0,"across":0,"dhDeg":0,"says":["rising-ground: rising ground 140 m ahead (4.7 m over the run-up) - climbing at once"],"liftT":25.57,"liftD":356.9,"minClr":-0.01,"minAtS":4.15,"rollMinClr":0.23,"strike":null,"crashed":false,"gPeak":6.71,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+  {"i":1,"along":-2,"across":0,"dhDeg":0,"says":["rising-ground: rising ground 140 m ahead (4.6 m over the run-up) - climbing at once"],"liftT":25.5,"liftD":356.35,"minClr":-0.02,"minAtS":4.23,"rollMinClr":0.23,"strike":null,"crashed":false,"gPeak":6.59,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+  {"i":2,"along":2,"across":0,"dhDeg":0,"says":["rising-ground: rising ground 120 m ahead (3.8 m over the run-up) - climbing at once"],"liftT":26.02,"liftD":368.73,"minClr":-0.01,"minAtS":3.68,"rollMinClr":0.25,"strike":null,"crashed":false,"gPeak":7.1,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":3,"along":-4,"across":0,"dhDeg":0,"says":["rising-ground: rising ground 140 m ahead (4.6 m over the run-up) - climbing at once"],"liftT":25.55,"liftD":359.24,"minClr":-0.02,"minAtS":4.2,"rollMinClr":0.24,"strike":null,"crashed":false,"gPeak":6.44,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+  {"i":4,"along":4,"across":0,"dhDeg":0,"says":["rising-ground: rising ground 120 m ahead (4.1 m over the run-up) - climbing at once"],"liftT":26.03,"liftD":369.42,"minClr":-0.01,"minAtS":3.58,"rollMinClr":0.25,"strike":null,"crashed":false,"gPeak":7.29,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":5,"along":0,"across":-0.5,"dhDeg":0,"says":["rising-ground: rising ground 140 m ahead (4.7 m over the run-up) - climbing at once"],"liftT":25.53,"liftD":356.7,"minClr":-0.01,"minAtS":4.15,"rollMinClr":0.23,"strike":null,"crashed":false,"gPeak":6.59,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+  {"i":6,"along":0,"across":0.5,"dhDeg":0,"says":["rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once"],"liftT":26,"liftD":368.94,"minClr":-0.02,"minAtS":3.73,"rollMinClr":0.26,"strike":null,"crashed":false,"gPeak":7.4,"phase":"LIFTOFF","mass":1070.14,"fuel":211.5}
+  {"i":7,"along":1,"across":0,"dhDeg":0.3,"says":["rising-ground: rising ground 140 m ahead (5.0 m over the run-up) - climbing at once"],"liftT":25.67,"liftD":359.15,"minClr":-0.01,"minAtS":4.03,"rollMinClr":0.23,"strike":null,"crashed":false,"gPeak":6.89,"phase":"LIFTOFF","mass":1070.14,"fuel":211.51}
+TO {"label":"pilotfix","head":"ff5a4dd65917dabe7637416c909072abcb68999a","nokeel":false,"pose":{"x":-654.345,"z":-2439.005,"hdg":2.8679218911710107},"n":8,"minClr":-0.02,"medianClr":-0.01,"strikes":0,"crashes":0,"errors":0}
