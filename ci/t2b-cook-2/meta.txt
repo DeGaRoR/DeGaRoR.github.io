@@ -1,3 +1,5 @@
 sha: 9df41c97719360b37224ff4a29dd031ec3ea8e66
 job: * World t2b-cook-2 (moved from WORKER-1); ref world/t2-archretire-b; queued 00:13:39 on the box after reds-fullb2-3a and reds-progbase-1 (box alone by A0's order)
 out: claude/ci-results-t2b-cook-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+00:17:23 ls-remote world/t2-archretire-b = 9df41c97719360b37224ff4a29dd031ec3ea8e66 (checked at start)
+00:17:23 A tree /workspace/wt-weld-g1 HEAD 9df41c97719360b37224ff4a29dd031ec3ea8e66 (git rev-parse HEAD); untracked cleaned (no -x)

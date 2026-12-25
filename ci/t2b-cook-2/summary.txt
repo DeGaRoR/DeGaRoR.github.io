@@ -1,1 +1,1 @@
-RUNNING t2b-cook-2: TAKEN by WORKER-3 at 00:13Z, ref checked (ls-remote = 9df41c9771). Queued on the box; starts by itself when the box's current A0 jobs end (~00:40Z).
+RUNNING t2b-cook-2 (WORKER-3 box, alone, step 1 cook started 00:17Z)
