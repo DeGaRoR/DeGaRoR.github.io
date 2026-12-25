@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T20:15:12Z (UTC)
+- updated: 2026-12-25T20:15:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-b3gap-1 (* A0 REDS (25 Dec ~20:1xZ: for tonight's Brutus-3 count, 'these node gates were in no list'); ref d99873f0c)
-- last progress: 2026-12-25T20:15:12Z reds-b3gap-1: DONE
+- running: none
+- last progress: 2026-12-25T20:15:14Z reds-b3gap-1 finished
 
 ## Queue (in order)
 RUNNING: reds-fullt4-7 (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> ws629-3 (* World; world/ws629 90988c9d1; PREMISES SKIPPED-TIMING; by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of ws629-3: WORKER-6 never received that job.)
@@ -103,6 +103,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullb3-2b: DONE line pushed @f16041b
 - card-esc (* A0 REDS, b7f8c3f8c): DONE 19:2xZ 25 Dec, PASS 5 / FAIL 0 / NV 0; CARDESC selftest 5 reds (ok) -> claude/ci-results-card-esc @df1e8de
 - reds-listfly-1 (* A0 REDS; listfly.sh): REDS LISTFLY DONE 19:56Z 25 Dec. Archaeopteryx completed on both (t 519.9, 0 go-arounds); Beaver C-IYUK completed on 4ca2120cb (t 297.2, 0 go-arounds), absent from live 00457e2f3 (ENOENT) -> claude/ci-results-reds-listfly-1 @d6b5546
+- reds-b3gap-1: DONE reds-b3gap-1 on d99873f0c: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 of 6 -> claude/ci-results-reds-b3gap-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
