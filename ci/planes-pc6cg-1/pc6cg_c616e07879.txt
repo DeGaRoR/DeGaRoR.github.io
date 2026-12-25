@@ -1,0 +1,17 @@
+builds/candidates/pc6_drafting_2026-11-11.json                 L1 | empty 1249.4 kg 35.4 % | drawn 1692.0 kg 37.8 % SM 12.5 | most aft 49.5 % | worst full cabin · reserves SM 1.5
+    ledger fuel 393.6 kg (payload)
+    ledger wings 308.6 kg
+    ledger engines 200.5 kg
+    ledger fuselage 198.6 kg
+    ledger furnish 113.6 kg
+    ledger outfit 87.9 kg
+    ledger gear 86.0 kg
+    ledger cabin 80.0 kg (payload)
+    ledger tail 61.4 kg
+    ledger bracing 60.8 kg
+    ledger cargo 40.0 kg (payload)
+    ledger elec 22.8 kg
+    ledger vessel 16.2 kg
+    ledger paint 12.4 kg
+    ledger panel 6.4 kg
+    ledger avionics 3.3 kg

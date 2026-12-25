@@ -1,1 +1,8 @@
 job: planes-pc6cg-1 (* Planes, A0); probe: git show e9a02fc089f2851a2365e9edd684fd30939d42a7:flyDiy/tools/_pc6_cgprobe.js
+77f32de9ea: HEAD 77f32de9ea04c0f50d62c893732f788797208089; build exit 0; probe (all) exit 0 (631 s)
+1b9c6913e0: HEAD 1b9c6913e04e613f9c04b07826baf5f06607a526; build exit 0; probe (all) exit 0 (611 s)
+00457e2f319: HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4; build exit 0; probe (all) exit 0 (683 s)
+437c381bcc: HEAD 437c381bccd59870d164273b7a3c1f6a2f5862c5; build exit 0; probe (all) exit 0 (658 s)
+47a39888bd: HEAD 47a39888bd3532c3abd1c47eb838573285d6942a; build exit 0; probe (pc6) exit 0 (19 s)
+c616e07879: HEAD c616e07879417e4f4b504fd348cb959946bd1c4a; build exit 0; probe (pc6) exit 0 (20 s)
+8c0eaed12d: HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462; build exit 0; probe (pc6) exit 0 (17 s)
