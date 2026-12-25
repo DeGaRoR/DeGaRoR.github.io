@@ -18,3 +18,5 @@ line 08 start 2026-12-24T23:33:53Z: node tools/run_gates_long.js --no-build --jo
 line 08 exit 0 end 2026-12-24T23:42:06Z kills so far 0
 line 09 start 2026-12-24T23:42:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
 line 09 exit 0 end 2026-12-25T00:16:12Z kills so far 0
+line 10 start 2026-12-25T00:16:15Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+line 10 exit 0 end 2026-12-25T00:23:22Z kills so far 0
