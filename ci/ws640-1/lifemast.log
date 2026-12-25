@@ -1,0 +1,8 @@
+A: {"side":"A","runs":[{"ms":2359.1,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":34.35000003199093},{"ms":2549.3,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.470000026514754},{"ms":2664.5,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.590000026626512}],"idx":{"built":1100,"cells":448,"spots":14300,"edgeSpots":6600,"mismatches":0}}
+B: {"side":"B","runs":[{"ms":2847,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":34.35000003199093},{"ms":2759.4,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.470000026514754},{"ms":2979.8,"masts":27,"sig":"4e41552f","items":1586,"byCat":{"rubbish":773,"small":304,"cars":121,"people":98,"clutter":198,"antennas":92},"placeMs":28.590000026626512}],"idx":null}
+  ok   stand 1: the same masts (27, 4e41552f / 4e41552f) and items (1586 / 1586)
+  ok   stand 2: the same masts (27, 4e41552f / 4e41552f) and items (1586 / 1586)
+  ok   stand 3: the same masts (27, 4e41552f / 4e41552f) and items (1586 / 1586)
+  ok   the 64 m index against the scan (A0): 14300 spots (6600 on cell edges, the rest 40 m round every plot, item and object; a plot of any size is its centroid) over 1100 built points in 448 cells - mismatches 0
+  ok   a full stand, median of 3 (node, wall): A 2549.3 ms / B 2847 ms
+LIFEMAST AB: PASS

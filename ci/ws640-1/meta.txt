@@ -1,2 +1,5 @@
 job: ws640-1 (* World)
 A: world/ws640, git rev-parse HEAD = 056f0c374623e5505039a620d8f1dbac0c2e9587 (on origin now: 056f0c374623e5505039a620d8f1dbac0c2e9587)
+A build exit 0
+step 1 lifemast_ab exit 0 (4745 s); OOM kills so far: 0
+step 1's task stopped by me at 12:22:50 (its A gates had just begun; their log dropped) so * Planes' PHYSICS jobs go first; step 2 runs in its own task later
