@@ -1,6 +1,6 @@
-2026-12-25T01:41:23Z
-RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; at line 14 of 23; a container restart ~00:08Z cut line 9, rerun from its start (RESTART.txt in the results)) | DONE since: gliders-tab1 (* Game) - the result on claude/ci-results-gliders-tab1 f0aa2c0f1 was pushed by another session (session_01RorUqGN5dus4afKezCeetL), verified here: DONE, both scans exit 0, 59/59 builds each, 2 of 59 moved (archaeopteryx climb, ls4 margin); WORKER-5's own helper's duplicate run (same 2 builds, by its record) was not pushed | labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0) | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
-QUEUE PLACES: 1 reds-fullb2-2 (here, one lane, line 14 of 23) / 2 reds-d58bis-1 (here, after fullb2-2)
+2026-12-25T02:30:33Z
+RUNNING: reds-fullb2-2 since 22:26Z (* A0 REDS full count on brutus-2 3d854a84c, built for testing; at line 16 of 23; a container restart ~00:08Z cut line 9, rerun from its start (RESTART.txt in the results)) | DONE since: gliders-tab1 (* Game; result f0aa2c0f1 pushed by another session, verified here: 59/59 builds each side, 2 moved), labw-gates-4 340077073, reds-fulltip-3 3bb6ee2e9 (PASS 104 / FAIL 10 / NO VERDICT 0) | DROPPED at the owner's word: flyprof-1, reds-fullbr-4b; STOPPED: reds-fullbr-3b after line 11 | no helpers running
+QUEUE PLACES: 1 reds-fullb2-2 (here, one lane, line 16 of 23) / 2 reds-fullph-2a (here, right after fullb2-2; f1b796d93 physics-trial-1, its build line first; RUNNING summary pushed the moment it starts) / 3 reds-d58bis-1 (here, after fullph-2a)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
