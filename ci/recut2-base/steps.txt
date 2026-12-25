@@ -1,1 +1,2 @@
 build exit 0 start 2026-12-25T19:13:59Z end 2026-12-25T19:14:02Z
+gates30.log exit 1 start 2026-12-25T19:14:02Z end 2026-12-25T22:04:35Z; kills during it 0
