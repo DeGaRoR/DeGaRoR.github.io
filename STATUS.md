@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-25 10:00Z
+# WORKER-2 status, 2026-12-25 10:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **b2reds-1/BASE**, started 14:23Z
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
-- **ws634-b**, started 09:50Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1103,6 +1102,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:36 NEW deform-grpc (* Deform on A0's word, decides the physics date: scratch-deform-grpc 8fa922da0; read first) goes right after planes-stolkeel-c1 (running), before ws634-b
 - 09:51 DONE planes-stolkeel-c1 (see its summary): step 1 FAIL = 4 builds (cub, jodel, metal, floats: keys MOVED only) + 19 cards (section 1); re-pinned all 23 by the job's rule; after: STOL still FAIL - cub, jodel, metal now keys the same but def/4 s/drawing/check DIFFER (the capture's hashes are not the gate's on this tree); floats and the cards pass. deform-grpc CANCELLED by * Deform (moved to WORKER-1; never started here, nothing pushed). ws634-b STARTED 09:51
 - 10:00 DONE planes-stolkeel-d1 (e69c8ac20, run beside ws634-b, 32 s): for cub, jodel, metal, preStol drops tail.ctl/stabUp/stabDn + 22 neutral cage rows; J's genSizeSig equals J.sizing.of but P's does not (cub c93afd8a vs c5210461; jodel 32a7d96e vs 911316c3; metal d84d17a8 vs 9df70dcb), empty mass J vs P cub 355.36/354.56, jodel 343.62/343.47, metal 723.53/716.72 kg; genSizeSpecKey(J) != (P) for all three; no applied/stale flag found in d.spec.sizing (keys v, of, rating, kg, short, under, rounds, pass, map, cut, user)
+- 10:07 DONE ws634-b: out SHA c72aab5068e3b7422c122a6c1968b3d489dba616 on claude/ci-results-ws634-b (one commit on 1f6c0affe: out_B.log + out_B/, 10 files, nothing else); last line of out_B.log: DONE-B (job.sh B exit 0, 959 s). Note: split.js also wrote tools/ws634/split_{works,cubF,c172F,c172r}.json beside out_B (not asked for, not committed). (* Planes · seaplanes can't be messaged from here: this is the reply.) labw-gates-6 INSTANTREL rerun (gate file alone) STARTED 10:07
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1112,6 +1112,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | planes-stolkeel-d1 | 10:00 | end | (1) keys present in J and absent in P:; (2) J.sizing.of = "c93afd8a"; (3) J: genSizeSig "c93afd8a" / equals J.sizing.of: true / empty mass 355.3569746257256 kg / flags: none / d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] / d.sizing keys: undefined; (3) P: genSizeSig "c5210461" / equals J.sizing.of: false / empty mass 354.55930393873757 kg / flags: none / d.spec.sizing keys: ["v","of","rating","kg","short","under","rounds","pass","map","cut","user"] / d.sizing keys: undefined; (4) genSizeSpecKey(J) === genSizeSpecKey(P): false (J "{\"bracing\": |
+| ws634-b | 10:07 | end |  |
 | planes-stolkeel-c1 | 09:50 | end | WORKER-2 reading (for * Planes): step 1 was not as expected. 4 builds FAIL (cub, jodel, metal, floats: each only "keys MOVED", with def =, 4 s =, drawing =, check + sheet =); twinFloats and rufus PASS. Section 1 also FAILS for 19 cards (the "every card builds, flies 4 s and draws to the bit master 1a223f427 did" row: c172 fly ... fourEngine fly). The job's rule (re-pin every build and card step 1 named) was applied to all 23, so NEW re-takes 4 builds and 19 cards whole from the capture. After: section 1 and floats PASS, but cub, jodel and metal FAIL the other way. Their keys now match ("keys t |
 | patchf0-1 | 09:27 | end | DONE patchf0-1 (a measure: no pass/fail); PATCHF {"world":null,"chunks":4987,"vertices":5430843,"sideR1":3,"reps":2,"ms":{"g":11340.2,"q1":4462.2,"q2":4215.1},"msPerVertexUs":{"g":2.09,"q1":0.82,"q2":0.78},"sizes":{"g":{"raw":43446744,"gz":34016072},"g32":{"raw":21723372,"gz":16632176},"gCmDelta":{"raw":21723372,"gz":4516807},"q1":{"hits":593627,"share":0.1093,"raw":30661650,"gz":10458595},"q2":{"hits":377206,"share":0.0695,"raw":19550706,"gz":6558640}}}; patch fields over 4987 chunks, 5430843 vertices (best of 2):; job: patchf0-1 (* World, WS-629 step 0): a measure, no pass/fail; world/patchf |
 | livery-diffs-5 | 06:40 | end | NO VERDICT livery-diffs-5: both builds ok (exit 0), but tailprobe.js THREW on both sides before printing a line: 'Error: CAGE2 not loaded' at _cage_design.js:3983 designFull <- designBake <- engconfig_fixtures.js:27 bake <- jobs/tailprobe.js:32 (after 'cage fin layer: _fin_gen.js not loaded', 'cage stab layer: _fin_gen.js not loaded'); so the probe JSONs are empty and the diff step's JSON.parse failed. The probe needs the cage modules (CAGE2, _fin_gen.js) loaded before EF.bake; run as given, nothing changed. Full errors: probe_P.err, probe_Q.err.; livery-diffs-5: caches OFF; P = 7a4bed59873b3e |
