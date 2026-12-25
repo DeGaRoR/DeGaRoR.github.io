@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-25T21:23:29Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-25T21:42:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: livery-ws615-1 HERE
-- last progress: 21:23Z patchtrace-1 queued after livery
-- queue: livery-ws615-1 (* Livery; 95f9be5e8): RUNNING HERE since ~21:14Z (summary written by hand at the end)
-patchtrace-1 (* World · rocks & ground; old 3ac6200cf / new 4ef580dfe): after livery-ws615-1, chained (~6 min)
+- running job: none
+- last progress: 21:42Z livery-ws615-1 and patchtrace-1 DONE; queue empty
+- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
@@ -134,6 +133,8 @@ patchtrace-1 (* World · rocks & ground; old 3ac6200cf / new 4ef580dfe): after l
 - ovm-sweep-1 (* World · rocks & ground; fdc349a0d): DONE 21:15Z. The first pass (21:09Z) had only m 64 right: my runner lost its directory after its first push. The rerun has all of m 64/56/52/51 and the 8c0eaed12 tree, each at default tolpx and at 6 (World's STOP came after it had finished). HOME stand tris: m64 1250672, m56 1239280, m52 1234352, m51 1234240, tree 1250512. out claude/ci-results-ovm-sweep-1
 - w16dump-1 (* World · rocks & ground; 9d00e2401): DONE 21:11Z; terrain_match rc 0, "0 of 1 sites within 10 mm"; w16.json 75 KB whole + out.txt; out claude/ci-results-w16dump-1
 - hometrace-1 (* World · rocks & ground; old 3ac6200cf, new d497240fa): DONE 21:13Z; both runs rc 0; HOME stand 3127970 tris (was 3157300: -29330), strip:w2 +208744 the largest; out claude/ci-results-hometrace-1
+- livery-ws615-1 (* Livery; jobs 95f9be5e8; cand 8741c959e): DONE 21:34Z; 16 PASS / 2 FAIL / 0 NV of 18; PROGRAMS FAIL (1) row 3 = base 8c0eaed12's (known); SKINMAT FAIL NEW (base PASS): "projector: the three projection modes are not declared" + "a turned registration ... mirror sign"; partprobe probed nothing ("no aeroPartBake in this tree", kitErr AERO_DEC_DEF); out claude/ci-results-livery-ws615-1
+- patchtrace-1 (* World · rocks & ground; old 3ac6200cf + copied tool, new 4ef580dfe): DONE 21:36Z; all four runs rc 0 (no lift error on OLD); OLD 231 blocks / 3203 chunks, NEW 349 / 4991; 4 json + out.txt; out claude/ci-results-patchtrace-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
