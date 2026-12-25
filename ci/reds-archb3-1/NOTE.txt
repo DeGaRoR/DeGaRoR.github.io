@@ -1,0 +1,3 @@
+PAUSED for arms (2026-12-25T19:24:24Z): your stop came after this job had already ENDED (19:21Z, 4 min): nothing was cut, and it is not restarted unless you say.
+What it holds: only 3 of the 12 refs flew - 00457e2f3, b6e680b92, 59eff5d4a3 - and all three show the SAME three reds as the count (Caravan-alike the circuit completes null; full stop inside 700 s FINAL at 700 s; Archaeopteryx-alike rejected-takeoff), so 00457e2f3 is already red here.
+The other 9 refs wrote "WORKTREE FAIL": the script's own git worktree add failed for them (its output goes to /dev/null, so the reason is not kept; my guess, not checked: the 3-at-a-time worktree adds racing on the repo's git lock). A re-run would need the adds made one at a time first.
