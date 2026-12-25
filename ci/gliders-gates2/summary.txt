@@ -1,4 +1,4 @@
-IN PROGRESS (20 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (21 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -196,16 +196,16 @@ FRAMECOST              FAIL             FAIL cub boot/garage:firstFrame/draws.to
 CABINFAR               PASS
 GAUGECULL              PASS
 ROUNDTRIP              FAIL             FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
-HOUSEWORKER            PENDING
-PAVEXACT               PENDING
-STRIPWORKER            PENDING
-ROADLOD                PENDING
-SMALLFAR               PENDING
-STRIPINC               PENDING
-PATCHWORKER            PENDING
-COMPSTEPS              PENDING
-GARAGEFIRST            PENDING
-STAND                  PENDING
+HOUSEWORKER            PASS             [re-run alone --jobs=1]
+PAVEXACT               FAIL             FAIL the old child: exit null
+STRIPWORKER            PASS             [re-run alone --jobs=1]
+ROADLOD                PASS
+SMALLFAR               PASS
+STRIPINC               PASS             [re-run alone --jobs=1]
+PATCHWORKER            PASS
+COMPSTEPS              FAIL             FAIL the inline child: exit null
+GARAGEFIRST            PASS
+STAND                  PASS
 ROLLANIM               PENDING
 ROLLSND                PENDING
 PWA                    PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 291, PASS: 164, FAIL: 25, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 281, PASS: 172, FAIL: 27, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
@@ -647,3 +647,7 @@ FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's larg
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 -- ROUNDTRIP --
   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+-- PAVEXACT --
+FAIL the old child: exit null 
+-- COMPSTEPS --
+FAIL the inline child: exit null 

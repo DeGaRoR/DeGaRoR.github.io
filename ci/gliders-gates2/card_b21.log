@@ -1,0 +1,334 @@
+[run_gates] 0/10 jobs done · running HOUSEWORKER 30 s, STRIPWORKER 30 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 60 s, STRIPWORKER 60 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 90 s, STRIPWORKER 90 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 120 s, STRIPWORKER 120 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 150 s, STRIPWORKER 150 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 180 s, STRIPWORKER 180 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 210 s, STRIPWORKER 210 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 240 s, STRIPWORKER 240 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 270 s, STRIPWORKER 270 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 300 s, STRIPWORKER 300 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 330 s, STRIPWORKER 330 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 360 s, STRIPWORKER 360 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 390 s, STRIPWORKER 390 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 420 s, STRIPWORKER 420 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 450 s, STRIPWORKER 450 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 480 s, STRIPWORKER 480 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 511 s, STRIPWORKER 511 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 541 s, STRIPWORKER 541 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 571 s, STRIPWORKER 571 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 601 s, STRIPWORKER 601 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 631 s, STRIPWORKER 631 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 661 s, STRIPWORKER 661 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 691 s, STRIPWORKER 691 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 721 s, STRIPWORKER 721 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 751 s, STRIPWORKER 751 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 781 s, STRIPWORKER 781 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 811 s, STRIPWORKER 811 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 841 s, STRIPWORKER 841 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 871 s, STRIPWORKER 871 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 901 s, STRIPWORKER 901 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 931 s, STRIPWORKER 931 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 961 s, STRIPWORKER 961 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 991 s, STRIPWORKER 991 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1021 s, STRIPWORKER 1021 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1051 s, STRIPWORKER 1051 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1081 s, STRIPWORKER 1081 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1111 s, STRIPWORKER 1111 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1141 s, STRIPWORKER 1141 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1171 s, STRIPWORKER 1171 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1201 s, STRIPWORKER 1201 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1231 s, STRIPWORKER 1231 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1261 s, STRIPWORKER 1261 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1291 s, STRIPWORKER 1291 s
+[run_gates] 0/10 jobs done · running HOUSEWORKER 1321 s, STRIPWORKER 1321 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1351 s, PAVEXACT 23 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1381 s, PAVEXACT 53 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1411 s, PAVEXACT 83 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1441 s, PAVEXACT 113 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1471 s, PAVEXACT 143 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1501 s, PAVEXACT 173 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1531 s, PAVEXACT 203 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1561 s, PAVEXACT 233 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1592 s, PAVEXACT 263 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1622 s, PAVEXACT 293 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1652 s, PAVEXACT 323 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1682 s, PAVEXACT 353 s
+[run_gates] 1/10 jobs done · running HOUSEWORKER 1712 s, PAVEXACT 383 s
+[run_gates] 2/10 jobs done · running HOUSEWORKER 1742 s, STRIPINC 2 s
+[run_gates] 2/10 jobs done · running HOUSEWORKER 1772 s, STRIPINC 32 s
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 475 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 482 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":26650,"composeMs":12908,"built":49,"hits":0,"misses":0,"genMs":11353,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 442 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":24570,"composeMs":14486,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 402 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":19255,"composeMs":11692,"built":16,"hits":33,"misses":0,"genMs":4566,"cache":true,"mb":155.3,"moved":4697,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  ok   cold: every entry bit-identical to the page's own build (508 / 508)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold ","warm ","partial "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 11425 ms wall here, 2 ms of it waiting on the worker (local: 27717 ms)
+  cold: garage:settle 85076 ms wall here, 4 ms of it waiting on the worker (local: 91086 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (508 / 508)
+  ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  warm: garage:town 12339 ms wall here, 4 ms of it waiting on the worker (local: 27717 ms)
+  warm: garage:settle 71913 ms wall here, 14 ms of it waiting on the worker (local: 91086 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (508 / 508)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 10310 ms wall here, 1 ms of it waiting on the worker (local: 27717 ms)
+  partial: garage:settle 72578 ms wall here, 11 ms of it waiting on the worker (local: 91086 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: PASS
+=== PAVEXACT ===
+FAIL the old child: exit null 
+GATE PAVEXACT: FAIL
+(exit code 1)
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 577 s (build 85447622418c)
+1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 70537 ms; strips of the island 27
+2. compared 27 strips, 5363400 vertices: 27 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 45 meshes on its material: 45 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:gs-v2s2:norock:v2s2] text 81f29fa3c5df (48449 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:gs-v2s2:norock:v2s2] text cae7196db6a3 (48688 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:gs-v2s2:norock:v2s2] text 3b5ec35c6fbc (29842 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:gs-v2s2:norock:v2s2] text 9ecdc3c65c2f (27501 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 27 strips asked again, 5 differ from the boot's rung
+CHILD load ended: exit code null, signal SIGKILL
+NEAR FIRST (?nearfirst=1, held) - the page booted in 471 s (build 85447622418c)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5363400 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 2091 ms in all, the longest 502.9 ms (w2) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: FAIL
+(exit code 1)
+[run_gates] 3/10 jobs done · running STRIPINC 62 s, PATCHWORKER 1 s
+[run_gates] 3/10 jobs done · running STRIPINC 92 s, PATCHWORKER 31 s
+[run_gates] 3/10 jobs done · running STRIPINC 122 s, PATCHWORKER 61 s
+[run_gates] 3/10 jobs done · running STRIPINC 152 s, PATCHWORKER 91 s
+[run_gates] 3/10 jobs done · running STRIPINC 183 s, PATCHWORKER 121 s
+[run_gates] 3/10 jobs done · running STRIPINC 213 s, PATCHWORKER 151 s
+[run_gates] 3/10 jobs done · running STRIPINC 243 s, PATCHWORKER 181 s
+[run_gates] 3/10 jobs done · running STRIPINC 273 s, PATCHWORKER 211 s
+[run_gates] 3/10 jobs done · running STRIPINC 303 s, PATCHWORKER 241 s
+[run_gates] 3/10 jobs done · running STRIPINC 333 s, PATCHWORKER 271 s
+[run_gates] 3/10 jobs done · running STRIPINC 363 s, PATCHWORKER 301 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 331 s, COMPSTEPS 17 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 361 s, COMPSTEPS 47 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 391 s, COMPSTEPS 77 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 421 s, COMPSTEPS 107 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 451 s, COMPSTEPS 137 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 481 s, COMPSTEPS 167 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 511 s, COMPSTEPS 197 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 541 s, COMPSTEPS 228 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 571 s, COMPSTEPS 258 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 601 s, COMPSTEPS 288 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 631 s, COMPSTEPS 318 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 661 s, COMPSTEPS 348 s
+[run_gates] 4/10 jobs done · running PATCHWORKER 691 s, COMPSTEPS 378 s
+=== ROADLOD ===
+GATE ROADLOD
+PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+PASS the two roads merge into one mesh (1 meshes)
+PASS the merged mesh carries its two parts' grids (2)
+PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+PASS 5. full again: the mesh's own index and draw range
+PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)
+PASS 6b. ...from dayApply, before the strips' apply
+PASS 6c. the row reads 'far strips and roads', auto by default
+PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+PASS 7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin 35 deg, a turn past 10 deg composes at once: inside the margin)
+PASS 7a [compact]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (40 of 104) - 24304 triangles, exactly those (450 m layout: 40624), 16320 far triangles cut
+PASS 7b [compact]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (36 far chunks), the near ones whole
+PASS 7c [compact]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 23296 among them
+PASS 7f [compact]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [compact]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [compact]. no camera (a node rig, the old callers): the layout as before
+PASS 7a [zero]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (40 of 104) - 24304 triangles, exactly those (450 m layout: 40624), 16320 far triangles cut
+PASS 7b [zero]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (36 far chunks), the near ones whole
+PASS 7c [zero]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 23296 among them
+PASS 7f [zero]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [zero]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [zero]. no camera (a node rig, the old callers): the layout as before
+PASS 7g [zero]. a 12 deg turn sends only the chunks that changed state: 28992 indices, under half of what compact sends for it (81936)
+GATE ROADLOD: PASS
+=== SMALLFAR ===
+GATE SMALLFAR
+  ok   the block stands in render_premises.js
+  ok   1. the rail is drawn near, to 1512 m, and gone past it (its whole run would still be 112 px)
+  ok   1. each run of a rail as guardrail.js builds it carries its beam (0.312, 0.312 m)
+  ok   2. a 1 m box is drawn to 734 m; a 10 cm one to 600 m, never less
+  ok   3. an eye trembling at the limit changes nothing (0 changes in 60); the box is back at 612 m
+  ok   5. the layer is emptied and comes back as it was (5 -> 0 -> 5), visible untouched
+  ok   4. a view eight times narrower has the four groups back in one tick; the animals are never asked
+  ok   5. an instanced mesh (its things stand anywhere) is left alone
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== STRIPINC ===
+
+(exit code null)
+[run_gates] 9/10 jobs done · running PATCHWORKER 721 s
+[run_gates] 9/10 jobs done · running PATCHWORKER 751 s
+[run_gates] 9/10 jobs done · running PATCHWORKER 781 s
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build 85447622418c; the worker child: {"on":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":25903.01922599996,"waitMs":49.74999999995475,"why":"asked","matmap":"worker","matMs":3273} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":271,"epoch":1,"asked":271,"used":271,"here":0,"missed":0,"workerMs":37490.24465800027,"waitMs":0,"why":"asked"} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 3273 ms in the worker)
+  family           meshes    vertices   triangles   digest inline      digest worker
+  far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+  pave                 16      697569     1352440   335f5fc6fdba6e0e   335f5fc6fdba6e0e
+  pavement             56     2004425     2142351   7fb7234a9934aa35   7fb7234a9934aa35
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7236397    13212208   a5649bfb9e1b0eb1   a5649bfb9e1b0eb1
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+  road                 45     2965201     2159100   016abc343149a5dd   016abc343149a5dd
+  the world step by family, the page's thread, node ms (inline -> worker): patch 43424 -> 12262, strips 66823 -> 61901, roads 39535 -> 11807, paved 10447 -> 82, other 32483 -> 39520
+GATE PATCHWORKER: PASS
+=== COMPSTEPS ===
+FAIL the inline child: exit null 
+GATE COMPSTEPS: FAIL
+(exit code 1)
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the side hangars
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+
+──────── summary ────────
+HOUSEWORKER PASS  1800.9 s
+PAVEXACT  FAIL   411.1 s
+STRIPWORKER FAIL  1328.1 s
+ROADLOD   PASS     1.3 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   375.4 s
+PATCHWORKER PASS   783.5 s
+COMPSTEPS FAIL   397.9 s
+GARAGEFIRST PASS     0.2 s
+STAND     PASS     0.1 s
+total           5098.6 s
+wall            2584.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
