@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
-- state: SAVING MODE (A0 REDS, until 26 Dec 19:00 local): deform-kbsize running, then STOP
-- updated: 2026-12-25T22:29:48Z (UTC)
+- state: STOPPED - saving mode (A0 REDS) until 26 Dec 19:00 local (18:00Z); no new jobs unless A0 REDS sends one
+- updated: 2026-12-25T23:10:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-kbsize (from * A0 REDS for * Deform; no wall), then STOP until 26 Dec 19:00 local
-- last progress: 22:29Z keelbody + scar2h3 DONE; kbsize (size_cards --check on 817d16905, no wall) running
-- queue: 3j2. deform-kbsize (from * A0 REDS for * Deform, in deform-ccub3's place): ci_tools/deform-kbsize/run.sh @ 1f2ebd519 (size_cards --check on the keel cure 817d16905, no wall) - RUNNING since 22:29Z; then STOP until 26 Dec 19:00 local
-3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+- running job: none - STOPPED (saving mode until 26 Dec 19:00 local = 18:00Z)
+- last progress: 23:10Z deform-kbsize DONE (SIZING PASS); worker stopped
+- queue: 3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
@@ -110,6 +109,7 @@
 - wallguard-p1 (from * Planes · fleet fixes; claude/ci-input-wallguard-1 c527c402f): job.sh exit 0 - unsized exit 0, wallmirror exit 0 (member 0 mirrorMax 0.215 mm, past 1 mm 0), gates: DMGWALL FAIL (12 FAIL rows; metal trunk-2.5 0.2150 mm, metal trunk-0 1.1308 mm, limit 0.1), DMGSKINGPU PASS, DMGSKIN PASS - DONE-SUM. out: claude/ci-results-wallguard-p1 @ 5fa0c82a9
 - deform-keelbody (from * A0 REDS for * Deform; claude/scratch-deform-keelbody a462e81d2): HEADS OK ('817d169052 HEAD 817d16905', '9e64b7af19 HEAD 9e64b7af1'). cure 817d16905: DMGINTEGRITY PASS, FINKEEL PASS, COMMITHYGIENE PASS, STOL FAIL (the cards-draw-to-master row and the joined-spec DIFFERS rows), SIZING NO VERDICT (CUT: run_gates' 1800 s wall, exit code null). base 9e64b7af1: DMGINTEGRITY FAIL, STOL FAIL, FINKEEL PASS, COMMITHYGIENE PASS, SIZING NO VERDICT (CUT, the same). Gate logs pushed whole. out: claude/ci-results-deform-keelbody @ 09975047b
 - deform-scar2h3 (from * A0 REDS for * Deform; claude/scratch-deform-scar2h3 60f3bb3ec): HEAD lines added by W8 (817d16905, 9e64b7af1); cure: cub/jodel/metal RESULT 2H in; base: cub RESULT 2H OUT 1, jodel and metal 2H in; run.sh exit 0 - DONE. out: claude/ci-results-deform-scar2h3 @ 3ef2ae260
+- deform-kbsize (from * A0 REDS for * Deform; claude/scratch-deform-kbsize 1f2ebd519 = the keel cure 817d16905 + the script): size_cards --check with no wall, 22:29-23:02Z: GATE SIZING: PASS (SIZING PASS 21; Beaver, race Jojo, Twin Otter re-cut by recipe and PASS; the PC-6 HELD, flies as drawn, PASS) - DONE. out: claude/ci-results-deform-kbsize @ 036420e3a
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
