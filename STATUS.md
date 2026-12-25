@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-25T13:22:47Z
+# WORKER-1 status, 2026-12-25T13:32:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-boathull-c since 13:22:03Z
+- pl-edit-b1 since 13:29:26Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -870,6 +869,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:27Z Deform: deform-cgfix-fix CANCEL seen - it never started (queued behind reds-tour3-a); dropped, nothing pushed to its branch.
 - 13:07Z A0 REDS: reds-tour3-a shards 0 and 1 pushed. Shard 0/4 GATE TOUR: PASS (12:00-12:28Z, 42 rows). Shard 1/4 GATE TOUR: FAIL (2) (12:28-13:05Z, memory kills 0): FAIL w3 > tw_ski 589 s - lift-off 370.7 m, td sink -2.34 m/s at 22.5 m/s, run 0 m, FAULTS off-strip (the landing roll left tw_ski's box); FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault (off-strip); FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME (2 of 4 legs). Shard 2/4 running since 13:05:53Z, then 3/4.
 - 13:22Z A0 REDS: REDS TOUR3 A DONE (4 shards) (claude/ci-results-reds-tour3-a edd9b3441; 51b0cbf4a + the tour files from 621598793, built, never committed; memory kills 0 on all): shard 0/4 PASS (28 min), shard 1/4 FAIL (2) (37 min: the Cessna 172 F-HCSN w3 > tw_ski, off-strip, the landing roll left tw_ski's box, td sink -2.34 m/s at 22.5 m/s, run 0 m; so the tour is 2 of 4 legs), shard 2/4 PASS (7 min), shard 3/4 PASS (9 min). One red in the whole TOUR. Now: the backlog (a0-boathull-c from 13:22Z), ready for Brutus-3's halves at ~17:30Z.
+- 13:32Z A0 (A0-BOAT): a0-boathull-c DONE (claude/ci-results-a0-boathull-c 5eab0da56, over its earlier skipped push 3ec9577c5; 9d9311c70 built, never committed; run 13:22-13:29Z, --jobs=2 as asked): PASS 14 / FAIL 2 / NO VERDICT 0. FAIL BOATLAB: seawind: B4 the drawn keel at the step -6.3 cm from the flown keel (HLK, 3008 drawn points; within 3 cm). FAIL WATERDAMP (1): the user's Cub: no runaway cost - the median frame sinking 3.72 ms within 2 x the floating ditch's 1.76 ms (a timing row, --jobs=2). PASS: HULL, FLOATS, FLOATSCLASSIC, FLOATKIT, FLOATLETTERS, HYDRODYN, HYDRO, SEAPLANE, WATER, WATERRAMP, PIERS, PLANELISTS, CARDS, COMMITHYGIENE. Now: pl-edit-b1 (13:29Z).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
