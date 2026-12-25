@@ -1,0 +1,32 @@
+SIZING STALE: the card's map (of 97b075e4, v5) is not this build (65381d7f, v5): flown UNSIZED
+  {"i":0,"along":0,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.13,"nzMaxTo":6.25,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.2,"liftD":372.15,"minClr":-0.07,"minAtS":3.75,"strike":{"what":"ground","t":29.95},"crashed":true,"gPeak":9.12,"phase":"LIFTOFF","marginCross":3,"latMaxT":null,"brakeOneMain":0,"oneMainS":0,"stopLeft":null,"apLanding":null,"td":null,"hops":0,"latMax":0,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":0,"stop":null,"says":["committed-takeoff: past the point of stopping at V=21.4 with 245 m left — Vr in 104 m, continuing","rising-ground: rising ground 120 m ahead (4.0 m over the run-up) - climbing at once"]}
+  nudge 0, the take-off, lift-off -6 .. +12 s at 0.5 s: t phase cgAGL groundUnderHub propClr V vs pitch nz ctl
+   20.5 ROLL 1.14 25.51 0.32 22.98 0.86 3.19 0.98 {"thr":1,"de":0.02,"flap":0.25}
+   21 ROLL 1.15 25.9 0.29 23.48 0.77 2.7 1.01 {"thr":1,"de":0.02,"flap":0.25}
+   21.5 ROLL 1.16 26.35 0.3 23.95 0.85 2.83 0.94 {"thr":1,"de":0.02,"flap":0.25}
+   22 ROLL 1.16 26.75 0.31 24.44 0.79 2.71 0.95 {"thr":1,"de":0.02,"flap":0.25}
+   22.5 ROLL 1.15 27.13 0.28 24.94 0.74 1.85 1 {"thr":1,"de":0.02,"flap":0.25}
+   23 ROLL 1.16 27.51 0.29 25.42 0.77 1.71 0.95 {"thr":1,"de":0.02,"flap":0.25}
+   23.5 ROLL 1.16 27.83 0.31 25.95 0.52 1.95 0.92 {"thr":1,"de":0.02,"flap":0.25}
+   24 ROLL 1.17 28.14 0.32 26.46 0.62 2 0.99 {"thr":1,"de":0.14,"flap":0.25}
+   24.5 ROLL 1.19 28.43 0.37 26.96 0.51 3.04 0.92 {"thr":1,"de":0.21,"flap":0.25}
+   25 ROLL 1.17 28.71 0.41 27.42 0.49 5.26 0.98 {"thr":1,"de":0.22,"flap":0.25}
+   25.5 ROLL 1.19 28.99 0.5 27.83 0.49 7.15 0.92 {"thr":1,"de":0.24,"flap":0.25}
+   26 ROLL 1.21 29.25 0.54 28.17 0.64 8.25 1 {"thr":1,"de":0.29,"flap":0.25}
+   26.5 LIFTOFF 1.32 29.56 0.59 28.45 0.97 6.11 1 {"thr":1,"de":0.12,"flap":0.25}
+   27 LIFTOFF 1.26 29.81 0.44 28.98 -0.14 2.87 0.78 {"thr":1,"de":0.13,"flap":0.25}
+   27.5 LIFTOFF 1.2 30.07 0.36 29.43 0.46 2.34 0.86 {"thr":1,"de":0.15,"flap":0.25}
+   28 LIFTOFF 1.18 30.37 0.35 29.89 0.46 2.69 0.88 {"thr":1,"de":0.17,"flap":0.25}
+   28.5 LIFTOFF 1.35 30.48 0.59 30.33 0.38 4.01 0.87 {"thr":1,"de":0.15,"flap":0.25}
+   29 LIFTOFF 1.5 30.48 0.77 30.76 0.29 4.9 0.97 {"thr":1,"de":0.19,"flap":0.25}
+   29.5 LIFTOFF 1.69 30.48 0.99 31.13 0.53 5.86 1.03 {"thr":1,"de":0.2,"flap":0.25}
+   30 LIFTOFF 0.94 32.63 0.05 29.71 10.27 17.48 6.07 {"thr":1,"de":0.03,"flap":0.25}
+   30.5 LIFTOFF 5.1 34.63 5.03 27.78 13.57 33.48 1.4 {"thr":1,"de":-0.3,"flap":0.25}
+   31 LIFTOFF 10.76 34.96 10.38 26.3 10.26 16.93 0.15 {"thr":1,"de":0.01,"flap":0.25}
+   31.5 LIFTOFF 15.25 34.69 14.81 25.49 6.97 13.19 0.32 {"thr":1,"de":-0.08,"flap":0.25}
+   32 LIFTOFF 18.37 34.31 17.8 25.21 4.08 8.31 0.4 {"thr":1,"de":-0.06,"flap":0.25}
+   32.5 LIFTOFF 20.12 33.96 19.37 25.44 1.46 2.84 0.45 {"thr":1,"de":-0.04,"flap":0.25}
+   33 LIFTOFF 20.51 33.65 19.61 26.15 -1.08 -2.57 0.48 {"thr":1,"de":-0.03,"flap":0.25}
+   33.5 LIFTOFF 19.75 33.27 18.71 27.3 -3.47 -7.14 0.53 {"thr":1,"de":-0.01,"flap":0.25}
+  nudge 0, the landing from 5 s before the touch to the stop at 0.5 s: t phase along across Vg vy noseVsRwyDeg roll wheels ctl
+  {"i":1,"along":-2,"across":0,"dhDeg":0,"bar":"FAILS","minLowNode":-0.13,"nzMaxTo":6.23,"dir":{"takeoffDir":[-0.9627852976744072,0.2702674056966602],"dirX":-1,"dirWhy":null},"liftT":26.12,"liftD":371.03,"minClr":-0.08,"minAtS":3.87,"strike":{"what":"ground","t":29.98},"crashed":true,"gPeak":9.2,"phase":"LIFTOFF","marginCross":3,"latMaxT":null,"brakeOneMain":0,"oneMainS":0,"stopLeft":null,"apLanding":null,"td":null,"hops":0,"latMax":0,"halfWid":3,"offStrip":null,"offStripTour":null,"gLand":0,"stop":null,"says":["committed-takeoff: past the point of stopping at V=21.4 with 246 m left — Vr in 103 m, continuing","rising-ground: rising ground 130 m ahead (4.7 m over the run-up) - climbing at once"]}
