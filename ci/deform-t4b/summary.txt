@@ -1,1 +1,75 @@
-RUNNING deform-t4b (WORKER-3 helper 2, 15:14Z)
+DONE deform-t4b
+== build rc 0 15:14:51
+== twin-otter-drawn rc 0 15:15:28
+== list-before rc 1 15:15:28
+== cut race_jojo_2026-12-24 rc 0 15:20:02
+== cut beaver_c-iyuk_2026-12-10 rc 0 15:39:09
+== cut twin_otter_v2_2026-12-24 rc 0 15:40:39
+== cut pc6_drafting_2026-11-11 rc 0 16:03:40
+== into rc 1 16:03:42
+== index rc 0 16:03:42
+== build2 rc 0 16:03:45
+== check rc 0 16:54:08
+== sizecore rc 0 16:57:28
+== corners rc 0 17:00:06
+== list-after rc 0 17:04:56
+TWIN OTTER v2 as drawn: worst corner 0.19 (full cabin · reserves), aft CG 36.2 % MAC; corners: solo · full fuel 0.21 / 33.1 %, solo · reserves 0.21 / 32.8 %, full cabin · full fuel 0.20 / 36.0 %, full cabin · reserves 0.19 / 36.2 %; 484 members, normal
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/tmp/claude-0/s/571582303081/scratchpad/t4b/ci_tools/deform-t4b/list.js:6:11)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/tmp/claude-0/s/571582303081/scratchpad/t4b/ci_tools/deform-t4b/list.js'
+  ]
+}
+
+Node.js v22.24.0
+twin_otter: trim 3: 18 members taken back
+twin_otter:   the pass from it: 101 members, +112.51 kg, short 8, 5 rounds
+twin_otter: BALANCE twin_otter_v2_2026-12-24 worst corner as drawn 0.1904, with the map 0.1895 (full cabin · reserves): ok
+beaver_c-iyuk: trim 3: 20 members taken back
+beaver_c-iyuk:   the pass from it: 107 members, +9.29 kg, short 1, 5 rounds
+beaver_c-iyuk: BALANCE beaver_c-iyuk_2026-12-10 worst corner as drawn 0.1995, with the map 0.1848 (full cabin · full fuel): ok
+race_jojo: trim 0: 0 members taken back
+race_jojo:   the pass from it: 17 members, +0.06 kg, short 0, 0 rounds
+race_jojo: BALANCE race_jojo_2026-12-24 worst corner as drawn 0.0601, with the map 0.0599 (solo · full fuel): ok
+pc6: trim 3: 2 members taken back
+pc6:   the pass from it: 119 members, +16.99 kg, short 5, 5 rounds
+pc6: BALANCE pc6_drafting_2026-11-11 worst corner as drawn 0.0065, with the map -0.011 (full cabin · reserves): HELD - the map would make it unstable
+sized twin_otter_v2_2026-12-24                 101 members, +112.51 kg {"fittings":82.58,"tail":5.35,"wing":6.52,"fuselage":17.97,"total":112.51} 8 short, of b9ce9b6c
+sized beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg {"fittings":4.67,"tail":4.61,"wing":0,"fuselage":0,"total":9.29} 1 short, of 24edfb0d
+sized race_jojo_2026-12-24                     17 members, +0.06 kg {"fittings":0,"tail":0.06,"wing":0,"fuselage":0,"total":0.06} 0 short, of d2e0d220
+HELD  pc6_drafting_2026-11-11                  0 members, +16.99 kg {"fittings":9.79,"tail":6.75,"wing":0.42,"fuselage":0,"total":16.99} 5 short, of ac8ed471
+      twin_otter_v2_2026-12-24                 re-cut by its recipe: the production pass +135.88 kg, trimmed +112.51 kg vs the card +112.51 (the same map, short 8)
+PASS twin_otter_v2_2026-12-24                 101 members, +112.51 kg, 8 short
+      beaver_c-iyuk_2026-12-10                 re-cut by its recipe: the production pass +10.53 kg, trimmed +9.29 kg vs the card +9.29 (the same map, short 1)
+PASS beaver_c-iyuk_2026-12-10                 107 members, +9.29 kg, 1 short
+      race_jojo_2026-12-24                     re-cut by its recipe: the production pass +0.06 kg, trimmed +0.06 kg vs the card +0.06 (the same map, short 0)
+PASS race_jojo_2026-12-24                     17 members, +0.06 kg, 0 short
+PASS pc6_drafting_2026-11-11                  HELD: strengthening would make it unstable (full cabin · reserves: 0.0065 -> -0.011), flies as drawn
+SIZING PASS 21
+GATE SIZING: PASS
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (69b8c0ab, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (25b621ea, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (bb2b76a2, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (dbf428be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (f3da0f06, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (269651f1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (7c14dfd1, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (eb504fe4, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (26d9e13, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (9ea161be, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (1bad180f, v6): flown UNSIZED
+SIZING STALE: the card's map (of 9116ac6f, v6) is not this build (739e0bad, v6): flown UNSIZED
+GATE SIZECORE: PASS
+twin_otter_v2_2026-12-24               applied true | sm 19.68 | worst 18.95 (full cabin · reserves) | aft 36.48 % MAC | solo · full fuel 20.27, solo · reserves 20.65, full cabin · full fuel 20.14, full cabin · reserves 18.95 | same members (484)
+beaver_c-iyuk_2026-12-10               applied true | sm 20.22 | worst 18.48 (full cabin · full fuel) | aft 50.19 % MAC | solo · full fuel 20.22, solo · reserves 23.25, full cabin · full fuel 18.48, full cabin · reserves 19.88 | same members (454)
+race_jojo_2026-12-24                   applied true | sm 7.42 | worst 5.99 (solo · full fuel) | aft 25.09 % MAC | solo · full fuel 5.99, solo · reserves 6.22, full cabin · full fuel 7.42, full cabin · reserves 7.79 | same members (526)
+129 Beaver C-IYUK                  SIZED (its map)                            | builds/player/beaver_c-iyuk_2026-12-10.json | normal, 454 members, empty 1317.7 kg | BALANCE worst corner 0.1995 as draw
+131 race Jojo                      SIZED (its map)                            | builds/player/race_jojo_2026-12-24.json | normal, 526 members, empty 393.6 kg | BALANCE worst corner 0.0601 as drawn -> 
+
+40 rows: {"own":19,"index":2,"held":0,"bg":19,"nofile":0,"err":0}
+CARDS card not on the list (sized, not pickable): builds/candidates/camel_2026-10.json
+DC-3 balance slices (ms): 8584, 8910 (one buildGen alone 86 ms); result {"ok":true,"smDrawn":0.0473,"smSized":0.0401,"at":"full cabin · reserves"}

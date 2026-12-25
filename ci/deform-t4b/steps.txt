@@ -8,3 +8,7 @@
 == into rc 1 16:03:42
 == index rc 0 16:03:42
 == build2 rc 0 16:03:45
+== check rc 0 16:54:08
+== sizecore rc 0 16:57:28
+== corners rc 0 17:00:06
+== list-after rc 0 17:04:56

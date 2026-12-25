@@ -1,0 +1,34 @@
+{
+ "card": "builds/player/race_jojo_2026-12-24.json",
+ "of": "d2e0d220",
+ "rating": "normal",
+ "held": null,
+ "members": 17,
+ "short": 0,
+ "under": [],
+ "rounds": 0,
+ "kg": {
+  "fittings": 0,
+  "tail": 0.06,
+  "wing": 0,
+  "fuselage": 0,
+  "total": 0.06
+ },
+ "empty": [
+  393.55,
+  393.61
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 648.51,
+   "x": 0.5366,
+   "z": 0.2458
+  },
+  "after": {
+   "m": 648.57,
+   "x": 0.5369,
+   "z": 0.2459
+  }
+ },
+ "s": 247.458
+}
