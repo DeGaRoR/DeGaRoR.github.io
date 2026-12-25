@@ -1,2 +1,6 @@
 == 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
 build 0
+archaeopteryx_2026-11-10 rc 0
+   outcome completed t 519.9 phases ROLL@0>LIFTOFF@22.9>CLIMB@31.2>CROSSWIND@116.7>DOWNWIND@137.6>BASE@340.6>FINAL@358.8>FLARE@506.4>ROLLOUT@511.1>STOPPED@519.9 goArounds 0 takeoff {"run":121,"Vlo":12.8,"lifts":1,"qMax":14.4} landing {"sink":0.35,"V":14.4,"VoverVs":1.24,"pastAim":16,"off":0,"run":73,"three":false,"drift":0}
+beaver_c-iyuk_2026-12-10 rc 1
+   outcome undefined t undefined phases  goArounds undefined takeoff undefined landing undefined
