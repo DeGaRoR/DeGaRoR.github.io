@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T02:19:27Z (UTC)
+- updated: 2026-12-25T02:31:26Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (reds-fulltip-5 here, ONE lane; deform-sizedgates2 F paused); gliders-gates2 on heads-1 (~20-30 h). Helpers heads-1, roster-cards free; baron-1 often doesn't wake. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -46,12 +46,13 @@
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
 ## Running
-- reds-fullb2-5a (from * A0 REDS, A0's priority) RUNNING here since 23:36:02Z, one lane, own container; ref 3d854a84c (built by line 00, never committed); 14 lines; RUNNING summary pushed at start; at 02:08Z 11 of 14 lines done: PASS 40 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 -> claude/ci-results-reds-fullb2-5a
+- reds-fullb2-5a (from * A0 REDS, A0's priority) RUNNING here since 23:36:02Z, one lane, own container; ref 3d854a84c (built by line 00, never committed); 14 lines; RUNNING summary pushed at start; at 02:22Z 12 of 14 lines done: PASS 42 / FAIL 4 / NO VERDICT 0 / SKIPPED 3 -> claude/ci-results-reds-fullb2-5a
 - deform-sizedgates2 (from * Deform; F f47ab8bb0a = claude/deform-sizing-wip, M master 9bc7a13a5, each built; the CORE battery as 442 node gates in 32 batches, 17 SKIPPED-BROWSER + 2 SKIPPED-TIMING; ~30 h a side at --jobs=2): F: batches 01-03 done; batch 04 INTERRUPTED 16:39Z (killed) for reds-fulltip-5 (one lane); resumes at batch 04 after it; first started 12:31Z; M on baron-1 since 12:41Z -> claude/ci-results-deform-sizedgates2-m: at 18:40Z batches 01-09 done, master build 9a046efa875a, ABSENT-ON-M: SIZECORE, SIZING; ~20 h more. out: claude/ci-results-deform-sizedgates2
 - gliders-gates2 (from * Game, GLIDERS WS-524, on A0's word; 90ce109ec = claude/gliders-wip, built; the asked '--all --jobs=2' run as every node gate, browser/timing gates SKIPPED, in pushed batches; ~20-30 h): STARTED on heads-1 06:26Z; 12:28Z: 8/51 batches, 70 PASS / 10 FAIL (TAKEOFF, RADIALDIV, TAXICLEAR, TOUR, ALTIPORT, GLIDE, UNIFY, LINEUP, TAILWHEEL, ULTRALIGHT); being split three ways (heads-1 batches 1-24 -> claude/ci-results-gliders-gates2; garageids-2 25-38 -> ...-gates2-b; nine63-d 39-51 -> ...-gates2-c; WORKER-9 merges) to cut ~30 h (504 gates: 483 node in ~51 batches; SKIPPED-TIMING BENCHTIME; SKIPPED-BROWSER 20); sent at 06:23Z. out: claude/ci-results-gliders-gates2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- reds-fullph-5a (from * A0 REDS, A0's go): HERE, starts by itself the moment reds-fullb2-5a ends (chained), own container, one lane; ref f1b796d93 (physics-trial-1, sources only, built by line 00); list fullph/reds-fullph-5a.txt @ 28680d132; EDITFAST/EDITFASTEQ/SNAPSAME are not in this ref = ABSENT ON THIS REF; QUEUED note pushed -> claude/ci-results-reds-fullph-5a
 - heat5-four (from * Engines · heat, for Brutus-3; ref CHANGED to f59322da7 (heat-5 + brutus-3 8508ba202); re-bake the four's engconfig test copy only, fields diff, ENGCONFIG/ENGUNITS/HEATNET): handed to roster-cards, next after planes-cruci-g1 (asked for 'own container', but here it would sit behind A0's one-lane REDS work; QUEUED note pushed) -> claude/ci-results-heat5-four
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 - deform-sizedgates2 F side: resumes at batch 04 after reds-fulltip-5
