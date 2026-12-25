@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy (FREE after fullb3-5 for a list)
-- updated: 2026-12-25T20:17:24Z (UTC)
+- updated: 2026-12-25T20:45:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-torun7, then wallride-u1 gates, then wallmirror-1
-- last progress: 20:17Z torun7 flying; wallride gates, wallmirror-1, wallguard-p1 armed in turn
+- running job: wallride-u1 gates, then wallmirror-1, then wallguard-p1
+- last progress: 20:45Z torun7 DONE (8 landed, 0 strikes); wallride-u1 gates running
 - queue: 3e. wallride-u1 (from * Planes): claude/ci-input-wallride-1 d9c28f5b2 - unsized part RUNNING (started before torun7 came; finishing), gates part after reds-torun7
-3f. reds-torun7 (from * A0 REDS, fin-keel decision): c172leg/torun7.sh @ claude/reds-full-jobs 5e70132fd, physics-trial-4b c7f0187a2 case (a) w3>tw_ski 8 nudges - RUNNING since 20:04Z
 3g. wallmirror-1 (from * Planes · fleet fixes): ci_input/wallmirror/job.sh on claude/ci-input-wallmirror-1 94c27222f - armed right after wallride-u1 step (2)
 3h. wallguard-p1 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-1 c527c402f (~1.5 h, 3 processes) - armed right after wallmirror-1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up)
@@ -105,6 +104,7 @@
 - reds-citycook-1 (from * A0 REDS; world/citycook d9c25b384e20bfa67f5451ee5bddb9300e4c0007, built): CITYHOST, CITYCOOK, PREMCOOK, COMMITHYGIENE all PASS (CITYHOST node-only) - REDS CITYCOOK DONE. out: claude/ci-results-reds-citycook-1 @ 0e7677cd3
 - reds-rocksgr-1 (from * A0 REDS for World · rocks & ground): (a) programs-row3-1 6870c5f7b PROGRAMS, ROCKMAP, ROCKDARK, COMMITHYGIENE all PASS; (b) base 4ca2120cb PROGRAMS FAIL (1) ('3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'), ROCKMAP, ROCKDARK, COMMITHYGIENE PASS; (c) terrainmatch-green-1 9d00e2401 (the branch is now at d497240fa) TERRAINMATCH FAIL (w16/w17/w18 strip p95 + HOME stand/taxi patch budget, gamer and potato), COMMITHYGIENE PASS; the parks rows ok - REDS ROCKSGR DONE. out: claude/ci-results-reds-rocksgr-1 @ dbdc2189f
 - premraster-1 (from * A0 REDS; claude/ready/premraster-1 2ecc7d380, HEAD checked, built): PREMRASTER PASS (1 row PARKED by the user 20 Dec; the (advisory) line: the sweep alone makes 7262 tiles, with the stand's reads 7266: 4 more), COMMITHYGIENE PASS - DONE. out: claude/ci-results-premraster-1 @ bf8fd2371
+- reds-torun7 (from * A0 REDS, fin-keel decision): torun7.sh @ 5e70132fd on physics-trial-4b c7f0187a2 (built), case (a) w3>tw_ski 8 nudges: to7 a_tb rc 0 - strikes 0, crashes 0, errors 0, landed 8, minClr 0.17, meetsBar 0, nzMaxTo 3.19 - C172TO7 DONE. out: claude/ci-results-reds-torun7 @ 3653ac2ea
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
