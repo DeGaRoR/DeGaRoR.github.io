@@ -13,4 +13,4 @@ ref 2bbc78a822027931ca37847a002d2baecc212323, HEAD checked; WORKER-4 own contain
    No B: line, no edges: line, no ok/FAIL rows, no last "PATCHCOOK AB:" line, no pcab.json.
    From ps: side A's child ran ~53 min (11:26-~12:19Z) and ended in that error; side B's child (~6.0 GB) then ran ~37 min until the timeout stopped it.
 
-3. Retry: A0's default (a timeout gets one retry, uncapped) - queued on WORKER-4 after undo26-1 (due 15:30Z): the same proof, timeout 10800, in a fresh worktree at the same SHA, built, with the cooked files above copied in. Note: A's error is a TypeError in the tool (PR.record is not a function), so A will likely print the same error again; B gets its full run. Push "drop" through A0/World if you'd rather skip it.
+3. Retry: DROPPED before it started (* World, ~13:10Z): a retry at 2bbc78a822 would throw again (the TypeError was a tool fault, and the page lacked the house worker). Replaced by ws629-2 on world/ws629 cb75104780 (claude/ci-results-ws629-2).
