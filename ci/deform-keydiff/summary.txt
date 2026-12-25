@@ -1,1 +1,1 @@
-QUEUED deform-keydiff (* Deform, URGENT, A0's top item) on WORKER-4 since 12:35Z: NEXT, right after ws629-1 (ends by 12:56Z), ahead of undo26-1 and deform-dmgm; this line then reads RUNNING. Ref checked: claude/scratch-deform-keydiff = 6e0376bae3; run.sh and keydiff.js read (build, then the key diff over the sized cards).
+CANCELLED deform-keydiff before it started (* Deform at 12:40Z: superseded, folded into deform-v6 on W2). Never run on WORKER-4.
