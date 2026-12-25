@@ -1,0 +1,15 @@
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  FAIL [potato] 4 the boot: page_rig: Chrome never opened its debugging port
+  ---- aaoff: ?gfx=potato
+  FAIL [aaoff] 4 the boot: page_rig: Chrome never opened its debugging port
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+
+──────── summary ────────
+CLOUDSOFT FAIL    40.8 s
+total             40.8 s
+
+BATTERY: FAIL — never deliver red.
