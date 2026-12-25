@@ -1,0 +1,5 @@
+job reds-fullph-1b from * A0 REDS, with A0's go (25 Dec ~02:2xZ): right after reds-fullb2-1b
+ref f1b796d932502ced5fb1470778828672a2f813b5 (f1b796d93 (claude/physics-trial-1; SOURCES ONLY: the list's first line builds, testing only, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T03:00:32Z
+NOTE: The lines of fullph/reds-fullph-1b.txt (claude/reds-full-jobs 28680d132) in order, each run from flyDiy/ (one command per line, as written). Node-only worker: SHEETWORKER and GARAGEBUGS taken out of their line as SKIPPED-BROWSER, HYDRODYN and CLIMATE as SKIPPED-TIMING (file:line in 'skipped'); nothing else changed. One lane, nothing beside it, in WORKER-6's own container (after reds-fullb2-1b; skips re-checked on this ref: the same 4 files, the same reasons). A gate killed or with no GATE line is rerun once alone with --jobs=1, both runs reported. The DERIVED line (5 of 46 aeroplanes, a process each) is reported a row per aeroplane.
