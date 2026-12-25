@@ -1,0 +1,4 @@
+$ (flyDiy/) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOUD
+# as listed: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOUD
+# HEAD c68a92c9b5b8e87d4c645f4795adff1e32e76ed1 checked; UTC start 2026-12-25T10:15:50Z
+# heavy line: holds the shared heavy lock (the other lane runs no heavy line meanwhile)

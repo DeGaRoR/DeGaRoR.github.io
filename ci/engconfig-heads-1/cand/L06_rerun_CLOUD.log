@@ -1,0 +1,1 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD   # rerun alone (no GATE line or OOM in L06)
