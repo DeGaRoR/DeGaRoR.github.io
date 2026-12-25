@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-25T12:58:35Z
+2026-12-25T13:05:20Z
 RUNNING: undo26-1 (Garage phone UI) since 12:58Z
-QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: ws629-1 proof retry (* World, A0 default 3: uncapped to 10800 s, cooked files copied in; chained after undo26-1) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 5 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
+QUEUE PLACES: 1 WORKER-4: undo26-1 RUNNING since 12:58Z (* Garage phone UI, A0, due 15:30Z: card 4ab742e16a vs base ebe73204f9) / 2 WORKER-4 then: deform-dmgm2 (* Deform: 30073ba2fc, DMGMEMBERS again with the NEG fixed, ~2 min; chained after undo26-1) / 3 WORKER-4 then: ws629-1 proof retry (* World, A0 default 3: uncapped to 10800 s, cooked files copied in; chained after deform-dmgm2) / 4 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 5 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight) / 6 helper 26: IDLE, on hold (its own permission check wants the user's word to resume after my interrupt); takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
