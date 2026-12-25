@@ -1,0 +1,19 @@
+== a6ee96595 hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+== d47160ec8 ENGINES (engunits-6): every engine its own unit - its height, mount, cowl and Propeller n 
+       spec.gear.floats.x: 0.8260298701338535 -> 0.8258985213671775 (-1.31e-4)
+       spec.gear.floats.x: 0.8258985213671775 -> 0.8258750033506796 (-2.35e-5)
+       spec.gear.floats.x: 0.8258750033506796 -> 0.8258707924338338 (-4.21e-6)
+       spec.gear.floats.x: 0.8258707924338338 -> 0.8258700384659101 (-7.54e-7)
+       spec.gear.floats.x: 0.8258700384659101 -> 0.8258699034673551 (-1.35e-7)
+       spec.gear.floats.x: 0.8258699034673551 -> 0.8258698792957566 (-2.42e-8)
+       spec.gear.floats.x: 0.8258698792957566 -> 0.8258698749678137 (-4.33e-9)
+       spec.gear.floats.x: 0.8258698749678137 -> 0.8258698741928927 (-7.75e-10)
+       spec.gear.floats.x: 0.8258698741928927 -> 0.8258698740541424 (-1.39e-10)
+       spec.gear.floats.x: 0.8258698740541424 -> 0.8258698740292973 (-2.48e-11)
+     (settled: NOT the same after 6 builds)
+     the stand   objects 878/878  same  (noise 2)  layers that read every row: on [], off []
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+DONE-SUM
