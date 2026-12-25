@@ -1,0 +1,5 @@
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences

@@ -1,0 +1,281 @@
+livery-diffs-3: caches OFF; saved fixtures PINNED to 88761dc5ad6603124e130cdbaa07d5c7babbafe1
+=== WALK (the same 10 points as -2)
+== w_8dec759d6 8dec759d6 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 0 differences
+-- bake vs saved(pinned):
+pushpull: 0 differences
+trimotor: 0 differences
+WALK 8dec759d6 heads-rows 0
+== w_13096de6a0 13096de6a0 hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+WALK 13096de6a0 heads-rows 2
+== w_6121924252 6121924252 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+WALK 6121924252 heads-rows 2
+== w_7a4bed5987 7a4bed5987 hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+WALK 7a4bed5987 heads-rows 2
+== w_90a50484c4 90a50484c4 hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supersedes width-1-3's)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+WALK 90a50484c4 heads-rows 2
+== w_a6ee965958 a6ee965958 hotfix-r2d (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+WALK a6ee965958 heads-rows 2
+== w_c4a7fe190e c4a7fe190e brutus-1: merge cut 3 (claude/a0-cut3 bc6551fe3: perf-garage-layout-1, openfus-1, engunits-6, sharkmouth-1, house-bc7-race-1; its reviewed r
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+WALK c4a7fe190e heads-rows 2
+== w_a08c64eaf9 a08c64eaf9 brutus-1: merge origin/claude/ready/enggarage-3 (903fb0e19, rebased on brutus-1 by its owner)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 13 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.fuel.litres: bake 90  saved 46
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+  pushpull.spec.energy.vessels.0.capacity: bake 90  saved 46
+  pushpull.spec.energy.vessels.0.along: bake -0.1508714159885665  saved -0.1976
+  pushpull.spec.energy.vessels.0.lv: bake 1  saved 0.5732
+  pushpull.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  pushpull.spec.energy.vessels.0.dims.L: bake 0.261  saved 0.205
+  pushpull.spec.energy.vessels.0.dims.W: bake 0.961  saved 1.06
+  pushpull.spec.energy.vessels.0.dims.H: bake 0.422  saved 0.282
+  pushpull.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.989,0.978,0.954,0.922,0.878,0.818,0.738,0.63]
+  pushpull.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+trimotor: 13 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+  trimotor.spec.fuel.litres: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.capacity: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.along: bake -0.15104165931092153  saved -0.1975
+  trimotor.spec.energy.vessels.0.lv: bake 1  saved 0.5208
+  trimotor.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  trimotor.spec.energy.vessels.0.dims.L: bake 0.262  saved 0.205
+  trimotor.spec.energy.vessels.0.dims.W: bake 0.864  saved 1.043
+  trimotor.spec.energy.vessels.0.dims.H: bake 0.468  saved 0.326
+  trimotor.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.99,0.981,0.962,0.934,0.898,0.847,0.783,0.688]
+  trimotor.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+WALK a08c64eaf9 heads-rows 2
+== w_50c9b395a7 50c9b395a7 brutus-1: merge origin/claude/ready/ws522-2 (830ae0d80, rebased on brutus-1 by its owner)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 13 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.fuel.litres: bake 90  saved 46
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+  pushpull.spec.energy.vessels.0.capacity: bake 90  saved 46
+  pushpull.spec.energy.vessels.0.along: bake -0.1508714159885665  saved -0.1976
+  pushpull.spec.energy.vessels.0.lv: bake 1  saved 0.5732
+  pushpull.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  pushpull.spec.energy.vessels.0.dims.L: bake 0.261  saved 0.205
+  pushpull.spec.energy.vessels.0.dims.W: bake 0.961  saved 1.06
+  pushpull.spec.energy.vessels.0.dims.H: bake 0.422  saved 0.282
+  pushpull.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.989,0.978,0.954,0.922,0.878,0.818,0.738,0.63]
+  pushpull.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+trimotor: 13 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+  trimotor.spec.fuel.litres: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.capacity: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.along: bake -0.15104165931092153  saved -0.1975
+  trimotor.spec.energy.vessels.0.lv: bake 1  saved 0.5208
+  trimotor.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  trimotor.spec.energy.vessels.0.dims.L: bake 0.262  saved 0.205
+  trimotor.spec.energy.vessels.0.dims.W: bake 0.864  saved 1.043
+  trimotor.spec.energy.vessels.0.dims.H: bake 0.468  saved 0.326
+  trimotor.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.99,0.981,0.962,0.934,0.898,0.847,0.783,0.688]
+  trimotor.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+WALK 50c9b395a7 heads-rows 2
+== w_6f35554915 6f35554915 brutus-1: merge planes-cabin-1-2 (1efeefb5e, Planes CABIN-1 LIMITS-1a: the drawn cabin and tail arm; STOL + REALBAND re-taken on the batch t
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 13 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.fuel.litres: bake 90  saved 46
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+  pushpull.spec.energy.vessels.0.capacity: bake 90  saved 46
+  pushpull.spec.energy.vessels.0.along: bake -0.1508714159885665  saved -0.1976
+  pushpull.spec.energy.vessels.0.lv: bake 1  saved 0.5732
+  pushpull.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  pushpull.spec.energy.vessels.0.dims.L: bake 0.261  saved 0.205
+  pushpull.spec.energy.vessels.0.dims.W: bake 0.961  saved 1.06
+  pushpull.spec.energy.vessels.0.dims.H: bake 0.422  saved 0.282
+  pushpull.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.989,0.978,0.954,0.922,0.878,0.818,0.738,0.63]
+  pushpull.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+trimotor: 13 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+  trimotor.spec.fuel.litres: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.capacity: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.along: bake -0.15104165931092153  saved -0.1975
+  trimotor.spec.energy.vessels.0.lv: bake 1  saved 0.5208
+  trimotor.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  trimotor.spec.energy.vessels.0.dims.L: bake 0.262  saved 0.205
+  trimotor.spec.energy.vessels.0.dims.W: bake 0.864  saved 1.043
+  trimotor.spec.energy.vessels.0.dims.H: bake 0.468  saved 0.326
+  trimotor.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.99,0.981,0.962,0.934,0.898,0.847,0.783,0.688]
+  trimotor.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+WALK 6f35554915 heads-rows 2
+=== BISECT (first-parent, 8dec759d6 .. 6f35554915, on 'heads rows > 0')
+== b_790154f72e 790154f72e85d7fe1420a704dd7f0cf6c40cad35 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+BISECT 790154f72e (index 47 of 96) heads-rows 2
+== b_55b941c153 55b941c153a8104c298f472ed7ebcbfd2de4dc59 GARAGETAPS: the phone's tabs row reads the Workshop's own table - a tab PROFILE.WORKSHOP.dom hides on the phone (WS-458, the user 22 Dec: 'W
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+BISECT 55b941c153 (index 23 of 96) heads-rows 2
+== b_97f1489264 97f148926494bbe82ea8be3914c5ea0d6c5954fb WIP hp3-skis: SKIS base for cessnaMetal (1) / cessnaFloatsWOrks blessed on the hp-test-3 cut 579fb232f
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 3 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+BISECT 97f1489264 (index 11 of 96) heads-rows 2
+== b_6121924252 6121924252186d0451882c5f52e631ddc191ba47 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+BISECT 6121924252 (index 5 of 96) heads-rows 2
+== b_653ea66fcf 653ea66fcfcbdf2562591af2d3167c2f4d4661d7 hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+BISECT 653ea66fcf (index 2 of 96) heads-rows 2
+== b_c3c35c5d26 c3c35c5d26f62899a82f821d7125f88d09131275 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+-- saved(pinned) vs load:
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json: 2 differences
+  spec.cooling.headsOut: load 0  saved 0.01672
+  spec.cooling.headsAll: load 0.21828  saved 0.26756
+-- bake vs saved(pinned):
+pushpull: 3 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+trimotor: 0 differences
+BISECT c3c35c5d26 (index 0 of 96) heads-rows 2
+FIRST MOVING (first-parent): c3c35c5d26f62899a82f821d7125f88d09131275 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+  its first parent: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  parents: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 73ecdd7c523036364788ebdd3ec5930a691c31e0
+livery-diffs-3 DONE

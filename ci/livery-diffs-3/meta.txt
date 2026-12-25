@@ -1,0 +1,9 @@
+start 2026-12-25T05:50:26Z nproc 4 kills 0
+rc=0 end 2026-12-25T06:09:51Z kills 0
+clone start 2026-12-25T05:49:12Z
+clone rc=0 2026-12-25T05:49:15Z
+checkout rc=0 HEAD c6341600fca9c6f038af0f7e9c03155eddb68dc5 shallow false 2026-12-25T05:49:16Z
+job: livery-diffs-3 (* Livery); ran on WORKER-7 alone, no helper
+script: claude/livery-jobs @ c6341600fca9c6f038af0f7e9c03155eddb68dc5, jobs/livery_diffs_3.sh, unchanged, from the root of the checkout (HEAD checked)
+clone: a BLOBLESS FULL-HISTORY clone (git clone --filter=blob:none; not shallow, so the script's --unshallow step did not fire; every commit and tree present, file contents fetched at checkout). Chosen instead of unshallowing this runner's 13 GB shared clone. First-parent 8dec759d6..6f35554915 = 96 commits, as the script expects
+cmd: bash jobs/livery_diffs_3.sh; trees built in ../livery-diffs3-wt (removed after), nothing committed

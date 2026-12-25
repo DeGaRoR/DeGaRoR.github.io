@@ -1,0 +1,28 @@
+pushpull: 13 differences
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.fuel.litres: bake 90  saved 46
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+  pushpull.spec.energy.vessels.0.capacity: bake 90  saved 46
+  pushpull.spec.energy.vessels.0.along: bake -0.1508714159885665  saved -0.1976
+  pushpull.spec.energy.vessels.0.lv: bake 1  saved 0.5732
+  pushpull.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  pushpull.spec.energy.vessels.0.dims.L: bake 0.261  saved 0.205
+  pushpull.spec.energy.vessels.0.dims.W: bake 0.961  saved 1.06
+  pushpull.spec.energy.vessels.0.dims.H: bake 0.422  saved 0.282
+  pushpull.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.989,0.978,0.954,0.922,0.878,0.818,0.738,0.63]
+  pushpull.spec.energy.vessels.0.fit: bake undefined  saved "auto"
+trimotor: 13 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+  trimotor.spec.fuel.litres: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.capacity: bake 90  saved 54
+  trimotor.spec.energy.vessels.0.along: bake -0.15104165931092153  saved -0.1975
+  trimotor.spec.energy.vessels.0.lv: bake 1  saved 0.5208
+  trimotor.spec.energy.vessels.0.form: bake "box"  saved "deck"
+  trimotor.spec.energy.vessels.0.dims.L: bake 0.262  saved 0.205
+  trimotor.spec.energy.vessels.0.dims.W: bake 0.864  saved 1.043
+  trimotor.spec.energy.vessels.0.dims.H: bake 0.468  saved 0.326
+  trimotor.spec.energy.vessels.0.dims.profile: bake undefined  saved [1,0.99,0.981,0.962,0.934,0.898,0.847,0.783,0.688]
+  trimotor.spec.energy.vessels.0.fit: bake undefined  saved "auto"
