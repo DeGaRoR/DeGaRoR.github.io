@@ -1,4 +1,4 @@
-RUNNING step 3 ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
+RUNNING step 3 (main run done) ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
 derived126 (list:126) PASS (exit 0)
 LIVERY PASS
 LIVERY10 PASS
@@ -41,3 +41,5 @@ out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: c
 22:50:22 red or no-verdict shards on FIX: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 22:50:22 base tree HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 22:50:26 base build exit 0
+22:51:10 tree /workspace/wt-weld-g1 HEAD aed5799b48f2ab9f9942de30d49d939a41581f0d
+22:51:13 step 3 main run already done (kept; FIX rebuilt exit 0; the parser fixed: verdicts are 'GATE DERIVED: X', not the shard's header line)
