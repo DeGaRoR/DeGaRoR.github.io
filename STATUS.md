@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-25 05:51Z
+# WORKER-2 status, 2026-12-25 06:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1089,6 +1089,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:10 DONE planes-keelscan-1 (b4e8f4c96, 214 s): 21 cards; 14 get a keel (tail.keel written), 7 none; in every card the same beams and nodes, members common, 0 gone / 0 added (node indices kept: a sizing map's '<a>,<b>' keys hold); 'moved' = sections changed in the 5th-6th digit (e.g. cub 295, Stearman 688, Jodel 0). labw-gates-6 STARTED 05:10, RUNNING pushed 0ce7be095
 - 05:18 check: labw-gates-6 branch (lab-workers-6) running since 05:10: UISMOKE PASS (it failed on -5), LABEND PASS, BOOT PASS so far. No OOM kill. Nothing else queued on this box
 - 05:51 NEW storespots-1 (* World: a brutus-3 red, small and urgent; A world/storespots a0e555dcc vs B brutus-3 e44528645, 6 gates --jobs=2) STARTED 05:50, RUNNING pushed fb3abb44b. To make room I STOPPED labw-gates-6's branch run (40 min in; batch 2): its 3 verdicts are kept (UISMOKE, LABEND, BOOT PASS) and only the other 6 gates + INSTANTREL run after storespots-1 (lw6/run2.sh)
+- 06:01 NEW t2e-1 (* World: A world/t2-archretire-d 438bd7d18 vs B brutus-3 e44528645; PLANELISTS, COMMITHYGIENE --jobs=2) queued right after storespots-1 (RUNNING (queued) line pushed); then labw-gates-6 part 2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
