@@ -1,4 +1,4 @@
-PARTIAL gliders-sz1: the scans and the two archae launches; 4 probes to go
+PARTIAL gliders-sz1: 3 probes to go
 
 job: gliders-sz1 (* Game for A0; Deform's sizing on the gliders)
 git rev-parse HEAD (/workspace/wt): e46739c8e9009d7c13f3263030937b139a25f318
@@ -8,6 +8,7 @@ build exit 0 (4 s)
 02_scan_ls4: 12 s, EXIT 0
 03_archae_cartow: 598 s, EXIT 0
 04_archae_winch: 410 s, EXIT 0
+05_archae_self: 243 s, EXIT 0
 
 -- the fleet_scan lines, whole
 ## 01_scan_archae.log
@@ -35,4 +36,11 @@ WHERE xw_rough along -84.7 m, across 17.3 m (half-width 9.0)
 GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":225,"E":14.3,"Em":15.9,"stages":[{"t":85.1,"stage":"burn","h":164},{"t":134.8,"stage":"downwind","h":116},{"t":182.1,"stage":"base","h":73},{"t":197.1,"stage":"final","h":59}],"aim":372,"fLDG":0,"flap":false,"hOver":34,"slipMax":1}
 VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 235 m up — gliding to Jolene AFB 02/20, 1058 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":85.1,"code":"glider-circuit","note":"burn at 164 m over the aim"},{"t":134.8,"code":"glider-circuit","note":"downwind at 116 m over the aim"},{"t":182.1,"code":"glider-circuit","note":"base at 73 m over the aim"},{"t":197.1,"code":"glider-circuit","note":"final at 59 m over the aim"},{"t":197.1,"code":"slip","note":"high on the final with no airbrakes (34 m over the glide) - slipping it down"}]
   END archae winch: phase STOPPED, outcome completed; at xw_rough (86 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+  exit 0
+## 05_archae_self.log  2026-12-25T01:42:36Z: node --max-old-space-size=4096 tools/glider_probe.js archae self
+END archae self: phase STOPPED, outcome completed; at w23 (16 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.41; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -15.9 m, across 0.1 m (half-width 2.5)
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"left","W":225,"E":14.1,"Em":15.7,"stages":[{"t":156.3,"stage":"burn","h":196},{"t":247.8,"stage":"downwind","h":106},{"t":303,"stage":"base","h":56},{"t":316.3,"stage":"final","h":44}],"aim":23,"fLDG":0,"flap":false,"hOver":17,"slipMax":1}
+VERDICTS [{"t":16.9,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":96.8,"code":"motor-off","note":"motor off on the downwind, 194 m up - landing as a glider"},{"t":96.8,"code":"out-of-energy","note":"gliding (no engine running) at t=97 s, 194 m up — gliding to Glider Field, 1094 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":96.8,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 168 kg aboard"},{"t":156.3,"code":"glider-circuit","note":"burn at 196 m over the aim"},{"t":247.8,"code":"glider-circuit","note":"downwind at 106 m over the aim"},{"t":303,"code":"glider-circuit","note":"base at 56 m over the aim"},{"t":316.3,"code":"glider-circuit","note":"final at 44 m over the aim"},{"t":316.3,"code":"slip","note":"high on the final with no airbrakes (17 m over the glide) - slipping it down"}]
+  END archae self: phase STOPPED, outcome completed; at w23 (16 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Glider Field burn>downwind>base>final; landing ON  sink 0.41; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>GLIDE>FLARE>ROLLOUT>STOPPED
   exit 0
