@@ -16,3 +16,5 @@ line 05 INTERRUPTED (2nd) at 21:19:09Z by WORKER-9: A0 REDS put deform-comp (ref
 rebuilt (exit 0) and resumed at 22:24:05Z from line 05, whole
 line 05 start 22:24:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,WS109
 line 05 exit 1 22:45:33Z
+line 06 start 22:45:35Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+line 06 exit 0 23:22:04Z
