@@ -1,0 +1,19 @@
+cage fin layer: _fin_gen.js not loaded
+cage stab layer: _fin_gen.js not loaded
+/workspace/livery-diffs5-wt/flyDiy/tools/_cage_design.js:3983
+  if (!C2 || !C2.cageToSpec) throw new Error('CAGE2 not loaded');
+                             ^
+
+Error: CAGE2 not loaded
+    at designFull (/workspace/livery-diffs5-wt/flyDiy/tools/_cage_design.js:3983:36)
+    at Object.designBake (/workspace/livery-diffs5-wt/flyDiy/tools/_cage_design.js:4151:33)
+    at Object.bake (/workspace/livery-diffs5-wt/flyDiy/tools/engconfig_fixtures.js:27:29)
+    at Object.<anonymous> (/workspace/lvj/jobs/tailprobe.js:32:14)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.23.5
