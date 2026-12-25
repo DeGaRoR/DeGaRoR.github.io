@@ -1,1 +1,105 @@
-RUNNING tmbuilt-1 on WORKER-4 helper 27 since 2026-12-25T16:32:52Z
+DONE tmbuilt-1: TERRAINMATCH b FAIL / m FAIL; w16/w17/w18 strip identical b vs m (p95s 6.28/9.74/9.43, worstS 9.16/-19.40/-9.99); only on m: 5 w17 over-run rows; json has no 15-worst point list
+
+tmbuilt-1 (* World · rocks & ground) — b = fdc349a0d33621bb5a512cf23bc7c5343e8c2422, m = 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
+== side b
+sha fdc349a0d33621bb5a512cf23bc7c5343e8c2422
+HEAD fdc349a0d33621bb5a512cf23bc7c5343e8c2422 MATCH
+nproc 4
+dmesg Killed before: 0
+build: (cwd /workspace/tm1/b) node flyDiy/tools/build.js > b_build.log 2>&1 | start 2026-12-25T16:33:15Z end 2026-12-25T16:33:17Z exit 0
+terrainmatch: (cwd /workspace/tm1/b) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > b_terrainmatch.log 2>&1 | start 2026-12-25T16:33:17Z end 2026-12-25T16:48:40Z exit 1
+tmjson: (cwd /workspace/tm1/b) node flyDiy/tools/terrain_match.js --preset gamer --json /workspace/tm1/tm_b.json > b_tmjson.log 2>&1 | start 2026-12-25T16:48:40Z end 2026-12-25T17:00:10Z exit 0
+dmesg Killed after: 
+== side m
+sha 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
+HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 MATCH
+nproc 4
+dmesg Killed before: 0
+build: (cwd /workspace/tm1/m) node flyDiy/tools/build.js > m_build.log 2>&1 | start 2026-12-25T17:00:37Z end 2026-12-25T17:00:39Z exit 0
+terrainmatch: (cwd /workspace/tm1/m) node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH > m_terrainmatch.log 2>&1 | start 2026-12-25T17:00:39Z end 2026-12-25T17:15:59Z exit 1
+tmjson: (cwd /workspace/tm1/m) node flyDiy/tools/terrain_match.js --preset gamer --json /workspace/tm1/tm_m.json > m_tmjson.log 2>&1 | start 2026-12-25T17:15:59Z end 2026-12-25T17:27:25Z exit 0
+dmesg Killed after: 
+(no OOM, no cut: both TERRAINMATCH runs printed their GATE line within 1800 s; no rerun needed)
+
+TERRAINMATCH b vs m:
+ b: GATE TERRAINMATCH: FAIL
+ m: GATE TERRAINMATCH: FAIL
+ failing on both (by name):
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those
+ only on b:
+  (none)
+ only on m:
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points
+
+every FAIL row of b, whole (b_terrainmatch.log):
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+
+every FAIL row of m, whole (m_terrainmatch.log):
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+
+tm_b.json (node flyDiy/tools/terrain_match.js --preset gamer --json), rows w16/w17/w18 strip:
+ w16 strip: p95s 6.280345196842063, worstS 9.160380466710194, atS [-607.5,-17215.7], onS strip:grass, creased 5
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":5,"worst":-14.566239565510841}}
+   (also p95 7.065256655437224, worst -14.566239565510841, at [-631,-17268], on strip:grass)
+ w17 strip: p95s 9.742332429397038, worstS -19.39736997249497, atS [10787.2,-5755.2], onS apron:grass, creased 252
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":252,"worst":62.14391635211314},"pavement lattice":{"n":4,"worst":-19.39736997249497}}
+   (also p95 39.49526530783487, worst 62.14391635211314, at [10795.5,-5749.3], on apron:grass)
+ w18 strip: p95s 9.43088795377367, worstS -9.988376318054382, atS [8070.7,193.5], onS apron:sand, creased 130
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":130,"worst":49.74422886494878}}
+   (also p95 29.362332130907554, worst 49.74422886494878, at [8080.6,180.6], on apron:sand)
+
+tm_m.json (node flyDiy/tools/terrain_match.js --preset gamer --json), rows w16/w17/w18 strip:
+ w16 strip: p95s 6.280345196842063, worstS 9.160380466710194, atS [-607.5,-17215.7], onS strip:grass, creased 5
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":5,"worst":-14.566239565510841}}
+   (also p95 7.065256655437224, worst -14.566239565510841, at [-631,-17268], on strip:grass)
+ w17 strip: p95s 9.742332429397038, worstS -19.39736997249497, atS [10787.2,-5755.2], onS apron:grass, creased 252
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":252,"worst":62.14391635211314},"pavement lattice":{"n":4,"worst":-19.39736997249497}}
+   (also p95 39.49526530783487, worst 62.14391635211314, at [10795.5,-5749.3], on apron:grass)
+ w18 strip: p95s 9.43088795377367, worstS -9.988376318054382, atS [8070.7,193.5], onS apron:sand, creased 130
+   causes {"terrainH creased or stepped within the tier's cell (a cut's bank, a DEM seam, the coast)":{"n":130,"worst":49.74422886494878}}
+   (also p95 29.362332130907554, worst 49.74422886494878, at [8080.6,180.6], on apron:sand)
+
+15 worst points per row: NOT in the json. For each of these rows it holds only the keys
+  id, kind, n, unmod, p50, p95, worst, at, on, kinds, causes, p95s, worstS, atS, onS, creased
+  (the same keys on all three rows, both sides): the single worst point (at/on, and atS/onS for the S figures), no point list. The json's top-level keys are: preset, tolPx, rows, wheels.
+
+the three rows are identical in tm_b.json and tm_m.json (every field above).
