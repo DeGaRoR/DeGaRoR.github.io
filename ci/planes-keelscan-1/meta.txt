@@ -1,0 +1,3 @@
+job: planes-keelscan-1 (* Planes for Deform)
+worktree /workspace/pks_wt, git rev-parse HEAD = fecf841325e8e5cf14ed87882622f8800c66a732 (claude/scratch-keelscan on origin: fecf841325e8e5cf14ed87882622f8800c66a732)
+start: 2026-12-25T05:06:15Z
