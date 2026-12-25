@@ -1,0 +1,20 @@
+  == dc3  boot spec 871f95618a54ea66  chain ok, 17 layers
+  pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+  seed         sliced [crew access light energy hinge]  objects 1249/1249  same  (noise 3)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  wgSpan       previews 4/4 (deformed 0)  objects 1249/1249  same  (noise 3)  release: whole (the wing moved under its engines)  (22.4 s)
+  wall dc3: 261 s (boot 227 s; slowest rows wgSpan 22 s)
+  == petrel  boot spec f575c0b847c17d80  chain ok, 17 layers
+  pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+  seed         sliced [crew access light energy hinge]  objects 1019/1019  DIFFER 418  (noise 5)
+     @1 seed: Mesh #  # true # 0 # 0,0,0.745,0,0.00245,0.745,0,0,-0.745,0.00245,0,0,0,0.68782,0,1 # 43921:132960:82748.4563:330985.52618:297508397:aCav,aStruct,normal,position:0/15108/0;15108/768/1;15876/6558/2;22434/2880/3;25314/768/4;26082/576/5;26658/
+     long: Mesh #  # true # 0 # 0,0,0.745,0,0.00245,0.745,0,0,-0.745,0.00245,0,0,0,0.68782,0,1 # 43921:132960:82748.4563:330985.52618:297508397:aCav,aStruct,normal,position:0/15108/0;15108/768/1;15876/6558/2;22434/2880/3;25314/768/4;26082/576/5;26658/
+     @8 seed: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.00328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 1886:10620:3205.31019:12805.06641:66752809:aCav,normal,position: # MeshPhysicalMaterial||eeeee9|000000|1|false|2|true|true|false|0|true|0|0.16|0
+     long: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.00328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 1886:10620:3205.31019:12805.06641:66752809:aCav,normal,position: # MeshPhysicalMaterial||eeeee9|000000|1|false|2|true|true|false|0|true|0|0.16|0
+     @9 seed: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.00328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 744:4440:1248.21833:4992.67423:11558086:aCav,normal,position: # MeshPhysicalMaterial||3b4a5c|000000|1|false|2|true|true|false|0|true|0|0.88|0|{"
+     long: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.00328,0.99999,0,0,-0.99999,0.00328,0,0,0,0.68782,0,1 # 744:4440:1248.21833:4992.67423:11558086:aCav,normal,position: # MeshPhysicalMaterial||3b4a5c|000000|1|false|2|true|true|false|0|true|0|0.88|0|{"
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  wgSpan       previews 4/4 (deformed 0)  objects 1019/1019  same  (noise 5)  release: whole (the wing moved under its engines)  (51.2 s)
+  wall petrel: 387 s (boot 320 s; slowest rows wgSpan 51 s)
+  1 row(s) differ
+GATE INSTANTREL: FAIL (1 row(s) differ)
