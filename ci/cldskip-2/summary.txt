@@ -1,18 +1,50 @@
-PARTIAL cldskip-2: the 3 probes are done, the gates are running (helper 26)
+FAILED cldskip-2: CLOUDGHOST still FAIL (3 rows, all 3 among cldskip-1's 5; 2 of cldskip-1's rows now pass); CLOUD PASS; probes: retro SAME, overcast SAME, gamer ERROR (Chrome OOM-killed)
 
-== probe_gamer.txt ==
-PROBE CLDSKIP: ERROR
+ref = 13aedabb74f3e95deefcc42f8dac9c78965e79db (claude/cldskip-test-2, tip unchanged), HEAD check OK, full clone (unshallowed after the worker restart), nproc 4
+No wrapper was used: every probe started Chrome itself (CHROME=/opt/pw-browsers/chromium; the probe adds --no-sandbox as root). No '_wrapper' tries exist.
 
-== probe_overcast.txt ==
-  clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.95}
-  A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":225358,"share":0.97812,"max":244,"mean":11.74},"off2-on1":{"pixels":223587,"share":0.97043,"max":243,"mean":11.02},"on1-on2":{"pixels":223139,"share":0.96849,"max":239,"mean":10.41},"on2-off3":{"pixels":222698,"share":0.96657,"max":252,"mean":9.79}}
-  B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":222654,"share":0.96638,"max":239,"mean":11.52},"off2-on1":{"pixels":212396,"share":0.92186,"max":228,"mean":9.14},"on1-on2":{"pixels":199612,"share":0.86637,"max":246,"mean":7.28},"on2-off3":{"pixels":183089,"share":0.79466,"max":244,"mean":5.85}}
-  A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 11.52): true
-PROBE CLDSKIP: SAME
-
-== probe_retro.txt ==
+== PROBES ==
+-- probe_retro.txt (exit 0) --
   clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.5}
   A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":228137,"share":0.99018,"max":247,"mean":11.98},"off2-on1":{"pixels":227491,"share":0.98737,"max":244,"mean":11.27},"on1-on2":{"pixels":226973,"share":0.98513,"max":239,"mean":10.79},"on2-off3":{"pixels":224301,"share":0.97353,"max":251,"mean":10.23}}
   B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":225155,"share":0.97724,"max":245,"mean":12.11},"off2-on1":{"pixels":215338,"share":0.93463,"max":237,"mean":9.64},"on1-on2":{"pixels":200226,"share":0.86904,"max":249,"mean":7.8},"on2-off3":{"pixels":182296,"share":0.79122,"max":248,"mean":6.31}}
   A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 12.11): true
-PROBE CLDSKIP: SAME
+  NOTE: the scene did not hold still with no history (something else moves): A cannot prove equality, B decides
+  PROBE CLDSKIP: SAME
+-- probe_gamer.txt (exit 1) --
+  ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  PROBE CLDSKIP: ERROR
+-- probe_overcast.txt (exit 0) --
+  clouds: {"active":true,"skip":1,"temporal":1,"mode":"half","driftK":1,"cover":0.95}
+  A_ (temporal 0, 4 frames each): {"off1-off2":{"pixels":225358,"share":0.97812,"max":244,"mean":11.74},"off2-on1":{"pixels":223587,"share":0.97043,"max":243,"mean":11.02},"on1-on2":{"pixels":223139,"share":0.96849,"max":239,"mean":10.41},"on2-off3":{"pixels":222698,"share":0.96657,"max":252,"mean":9.79}}
+  B_ (temporal 1, 24 frames each): {"off1-off2":{"pixels":222654,"share":0.96638,"max":239,"mean":11.52},"off2-on1":{"pixels":212396,"share":0.92186,"max":228,"mean":9.14},"on1-on2":{"pixels":199612,"share":0.86637,"max":246,"mean":7.28},"on2-off3":{"pixels":183089,"share":0.79466,"max":244,"mean":5.85}}
+  A held still: false | A off vs on equal: false | B off vs on within the jitter (base mean 11.52): true
+  NOTE: the scene did not hold still with no history (something else moves): A cannot prove equality, B decides
+  PROBE CLDSKIP: SAME
+  gamer: the kernel OOM-killed Chrome during the boot: dmesg 'Memory cgroup out of memory: Killed process 7588 (chrome) total-vm:1536643332kB, anon-rss:6074096kB, file-rss:2196kB, shmem-rss:140144kB, UID:0 pgtables:33368kB oom_score_adj:300'. Not retried. It is the job's only kill (0 -> 1).
+  CAVEAT on both SAME verdicts: 'A held still: false'. With no history, 97-99 % of pixels differ between two skip-off frames (mean ~12), so A cannot prove equality and B alone decides.
+     B's means fall steadily through the run order (retro 12.11, 9.64, 7.80, 6.31; overcast 11.52, 9.14, 7.28, 5.85), and the skip-on comparisons come later, so they pass B's 'no larger than off vs off' test partly by their position.
+
+== every GATE line ==
+  GATE CLOUD: PASS
+  GATE CLOUDGHOST: FAIL
+
+== every FAIL row, whole (CLOUDGHOST) ==
+    FAIL the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+    FAIL the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+    FAIL 19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+
+== against cldskip-1 (ref f5192af126; CLOUDGHOST passed on base 80cca29619) ==
+  the same, still failing: the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+  the same, still failing: the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+  the same, still failing: 19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+  fixed (now ok): the march and the composite share the uniforms
+  fixed (now ok): the march and the three composites share uRPNear
+
+== timing table ==
+  ──────── summary ────────
+  CLOUD     PASS  1193.6 s
+  CLOUDGHOST FAIL     0.3 s
+  total           1193.9 s
+  wall            1193.6 s  (jobs 2)
+  BATTERY: FAIL — never deliver red.
