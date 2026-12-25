@@ -25,3 +25,4 @@ RESUME 2026-12-25T21:05:33Z: stopped by WORKER-6 at 20:48Z, 2 s into line 10, fo
 S2-head-resume: 2026-12-25T21:05:37Z -> 2026-12-25T21:05:37Z exit 0: test "$(git rev-parse HEAD)" = "62f3d143a52b2a117ef73012fef209ad8addbca8" && echo "HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 62f3d143a52b2a117ef73012fef209ad8addbca8, checked
 G10: 2026-12-25T21:05:45Z -> 2026-12-25T21:10:46Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKMOUNT
+G11: 2026-12-25T21:10:55Z -> 2026-12-25T22:19:23Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ   # registered on brutus-2 (editfast-3, flybench-1 / SNAPSAME)

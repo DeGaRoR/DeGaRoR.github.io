@@ -40,8 +40,8 @@ BEAMSIMD PASS
 LIGHTWING PASS
 POSEHIDDEN PASS
 TANKMOUNT PASS
-EDITFAST (not run yet)
-EDITFASTEQ (not run yet)
+EDITFAST PASS
+EDITFASTEQ PASS [4 shards: PASS,PASS,PASS,PASS]
 FLOATLETTERS (not run yet)
 HYDRO (not run yet)
 PIERS (not run yet)
@@ -70,7 +70,7 @@ SNAPSAME SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, th
 LOOKS SKIPPED SKIPPED-TIMING (tools/_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
 GAMEPREM SKIPPED SKIPPED-VOID (4b) (A0's order via * A0 REDS, 25 Dec ~16:2xZ, the replacing list: on physics-trial-4 these gates are void and run on trial-4b instead)
 
-totals: PASS 39 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 / not run yet 14 of 70
+totals: PASS 41 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 / not run yet 12 of 70
 
 == every FAIL / NO VERDICT row, word for word:
 --- NODUMMY: FAIL
