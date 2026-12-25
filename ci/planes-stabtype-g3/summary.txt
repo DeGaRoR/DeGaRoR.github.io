@@ -1,4 +1,3 @@
-RUNNING (partial, 2026-12-25T02:38:02Z) - steps run one at a time
 JOB planes-stabtype-g3 (from * Planes via WORKER-9; replaces g1/g2, never run), run by WORKER-9's helper.
 P = claude/planes-stabtype-1 8f3bbfa53bfe353b78a7318e09e795ecda60b0b1 (build 06558d761534); B = claude/a0-brutus-3 at the asked 1540cf487b37dde5f868c53bbe738e30af601c21 (build 0ad05774c26b; the branch head has since moved to 88fda5ec4, not used). Fresh detached worktrees, HEAD checked, built there only (never committed); P then B; nproc 4, node v22.24.0.
 CARDS, PHONETAP = SKIPPED-BROWSER; SHEETWORKER = SKIPPED-TIMING (line 441 waits up to 20 s of real time). GARAGEBUGS runs as --only=node. The 15 run gates and config_matrix.js checked node (gate file + the tools it spawns).
@@ -12,26 +11,28 @@ P step s_P_3: node tools/config_matrix.js (from sP/flyDiy)
     2026-12-25T02:37:42Z -> 2026-12-25T02:37:45Z exit 0
 
 B step s_B_1: node tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGN,NEWPLANE,TECH,ENGCONFIG,MONOWHEEL,STOL,JOIN,GEOPARITY,GARAGEBUGS,RETRACT,CANDIDATES,STORAGE,STORY,COMMITHYGIENE (from sB/flyDiy)
-    2026-12-25T02:37:45Z -> running exit 
-B step s_B_2: pending
-B step s_B_3: pending
+    2026-12-25T02:37:45Z -> 2026-12-25T02:59:07Z exit 1
+B step s_B_2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=NACLAG (from sB/flyDiy)
+    2026-12-25T02:59:07Z -> 2026-12-25T03:00:30Z exit 0
+B step s_B_3: node tools/config_matrix.js (from sB/flyDiy)
+    2026-12-25T03:00:30Z -> 2026-12-25T03:00:34Z exit 0
 
 gate           | P                                            | B                                           
-DESIGN         | PASS                                         | pending/not in log                          
-NEWPLANE       | PASS                                         | pending/not in log                          
-TECH           | PASS                                         | pending/not in log                          
-ENGCONFIG      | FAIL                                         | pending/not in log                          
-MONOWHEEL      | PASS                                         | pending/not in log                          
-STOL           | FAIL                                         | pending/not in log                          
-JOIN           | PASS                                         | pending/not in log                          
-GEOPARITY      | PASS                                         | pending/not in log                          
-GARAGEBUGS     | PASS                                         | pending/not in log                          
-RETRACT        | PASS                                         | pending/not in log                          
-CANDIDATES     | PASS                                         | pending/not in log                          
-STORAGE        | PASS                                         | pending/not in log                          
-STORY          | PASS                                         | pending/not in log                          
-COMMITHYGIENE  | PASS                                         | pending/not in log                          
-NACLAG         | PASS                                         | pending/not in log                          
+DESIGN         | PASS                                         | PASS                                        
+NEWPLANE       | PASS                                         | PASS                                        
+TECH           | PASS                                         | PASS                                        
+ENGCONFIG      | FAIL                                         | FAIL                                        
+MONOWHEEL      | PASS                                         | PASS                                        
+STOL           | FAIL                                         | FAIL                                        
+JOIN           | PASS                                         | PASS                                        
+GEOPARITY      | PASS                                         | PASS                                        
+GARAGEBUGS     | PASS                                         | PASS                                        
+RETRACT        | PASS                                         | PASS                                        
+CANDIDATES     | PASS                                         | PASS                                        
+STORAGE        | PASS                                         | PASS                                        
+STORY          | PASS                                         | PASS                                        
+COMMITHYGIENE  | PASS                                         | PASS                                        
+NACLAG         | PASS                                         | PASS                                        
 CARDS          | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 PHONETAP       | SKIPPED-BROWSER                              | SKIPPED-BROWSER                             
 SHEETWORKER    | SKIPPED-TIMING                               | SKIPPED-TIMING                              
@@ -47,4 +48,24 @@ SHEETWORKER    | SKIPPED-TIMING                               | SKIPPED-TIMING
   [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
 
 === every FAIL/red row on B (word for word; DIFFER rows with their @N short:/long: lines):
+  [STOL]   FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  [STOL]   FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  [STOL]   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  [STOL]   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.45 km/h, Vs0 87.27, TO 206 m)
+  [STOL]   FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  [STOL]   FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  [ENGCONFIG]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+=== red rows that differ between the sides (timings stripped):
   (none)
+
+VERDICT, P vs B:
+- STOL FAIL and ENGCONFIG FAIL on BOTH sides, every FAIL line identical (the same rows as on cruci-g1) -> NO P-only red.
+- DESIGN, NEWPLANE, TECH, MONOWHEEL, JOIN, GEOPARITY, GARAGEBUGS (node), RETRACT, CANDIDATES, STORAGE, STORY, COMMITHYGIENE, NACLAG: PASS on both.
+- JOIN's new STAB-TYPE row on P, whole (B's _join_check.js has no STAB-TYPE row):
+  ok     STAB-TYPE: the garage tag's type off the join's measured stabH, as loaded, and off the stored card: the Super Petrel (test copy) cruci (stabH stored 0.2981, joined 0.2978, delta 3.6e-4); a Cub conv (stabH stored 0.0000, joined -0.0394, delta 3.9e-2); a T-tail on the fin-tip seat t (stabH stored 0.9874, joined 0.9874, delta 0.0e+0)
+- node tools/config_matrix.js (exit 0 on both; its whole output is one line, the same on P and B):
+  base                                           | units nose           | flown nose@-1.20             | ok | booms - aper 0 rod - dorsal Y dA 0.246 tail conventional boom loft | cowl,eng,fin,gear,stab | NOTICE cowl: face 1.05×0.79 at z 4.03 · 580 mm long · seat +1.4 mm  ·  engine: Flat (boxer) 4 · 2.80 L · 53 kW · 75 kg  ·  strut: snap 192 mm · 3.68 m · 4/4 on wing · off 3 mm · on the centre (B) pillar  ·  wing: span 10.0 · high/strut  ·  gear: track 1.60 · wb 6.69 · CG ang 41.4! · deck 8.9 · prop clr 0.642  ·  fin: 29 v → L2 329 v · root on skin (5.4 mm cured) · cut: fin 480 q / rudder 352 q · solid 60 mm  ·  stab: L2 221 v x2 · elevator cut (288/288 q)  ·  fittings: 14 (7778 t) · off the doors onto the pillars: staticPort>off, venturi>door, baggageDoor>door, step>A  ·  lights: 2 fitted, all off  ·  hinges: 21 on 7 surfaces (40244 t)
+- CARDS, PHONETAP = SKIPPED-BROWSER; SHEETWORKER = SKIPPED-TIMING. No kill, no missing GATE line, no cut.
+DONE planes-stabtype-g3
