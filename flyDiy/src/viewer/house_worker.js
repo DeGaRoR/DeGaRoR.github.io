@@ -489,7 +489,9 @@ const HOUSE_WORKER = (() => {
     if (!m) return;
     if (m.cmd === 'ready') { S.ready = true; S.initMs = m.ms; S.fetched = m.fetched || null; S.why = 'on'; }
     else if (m.cmd === 'composed') { S.composed = m.epoch; S.composeMs = m.ms; }
-    else if (m.cmd === 'stats') S.stats = m.stats;
+    // (WS-629: a stage posts its own keys - the patch's patchCook, the roads' paves - and a later stage's post no longer drops
+    // an earlier one's: the last value of every key is kept)
+    else if (m.cmd === 'stats') S.stats = Object.assign({}, S.stats, m.stats);
     else if (m.cmd === 'fail') { fail('the worker: ' + m.why); return; }
     else if (m.cmd === 'result') { S.got++; if (onResult) onResult(m); }
     else if (m.cmd === 'strip') { if (onStrip) onStrip(m); }   // (PERF-WORLDBUILD: a strip's geometry, render_world's)

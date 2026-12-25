@@ -30,9 +30,13 @@ async function side(name) {
   const P = await openPage({ quiet: true, query: '?patchw=1&roadw=1' + (name === 'A' ? '&patchcook=1' : ''), workers: /house_worker\.js/,
     idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pc-idb-')), workerWaitMs: 900000 });
   const W = P.win;
-  await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
+  // (ws629-2's NO VERDICT: the worker posts its stats after each stage and the page keeps only the LAST post - a later
+  // stage's (the roads') has no patchCook, so the end read null. The cook's stats are caught as they pass, from the first frame)
+  const seen = { pc: null, posts: 0 };
+  const watch = () => { const s = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null; if (s && s.patchCook) { seen.pc = s.patchCook; seen.posts++; } return true; };
+  await P.until(() => watch() && W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
-  await P.until(() => W.BOOT.state === 'gone' && W.BOOT.set === 'rollout', 900000);
+  await P.until(() => watch() && W.BOOT.state === 'gone' && W.BOOT.set === 'rollout', 900000);
   const bP = W.document.getElementById('bPause'); if (bP) bP.click();
   await P.frames(30);
   const PR = W.WORLD.premises, world = W.FLIGHT_PROBE.world();
@@ -46,8 +50,8 @@ async function side(name) {
       f[i] = e[0] * x + e[4] * y + e[8] * z + e[12]; f[i + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; f[i + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
     pos.push(Array.from(f));
   });
-  const hw = (W.HOUSE_WORKER && W.HOUSE_WORKER.stats()) || {};   // (house_worker.js: the worker's last stats, patchCook among them)
-  const out = { side: name, meshes: pos.length, verts: pos.reduce((s, p) => s + p.length / 3, 0), patchCook: hw.patchCook || null, patchw: W.FLYDIY_PATCHW ? Object.assign({}, W.FLYDIY_PATCHW) : null };
+  watch(); const hw = (W.HOUSE_WORKER && W.HOUSE_WORKER.stats()) || {};   // (house_worker.js: the worker's last stats; patchCook as caught by watch)
+  const out = { side: name, meshes: pos.length, verts: pos.reduce((s, p) => s + p.length / 3, 0), patchCook: hw.patchCook || seen.pc || null, pcSeen: seen.posts, patchw: W.FLYDIY_PATCHW ? Object.assign({}, W.FLYDIY_PATCHW) : null };
   if (name === 'A') {
     const M = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'core', 'patch_packs.json'), 'utf8'));
     const pi = M.islands.find(w => w.id === ((world.island && world.island.id) || 'jolene'));
