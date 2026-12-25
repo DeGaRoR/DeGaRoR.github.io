@@ -18,7 +18,7 @@ ENGUNITS       | FAIL (3)                                     | FAIL (3)
 JOIN           | PASS                                         | PASS                                        
 JOINPARITY     | PASS                                         | PASS                                        
 ENGCONFIG      | FAIL                                         | FAIL                                        
-HEATNET        | PASS                                         | ABSENT                                      
+HEATNET        | PASS                                         | ABSENT-ON-M                                 
 COOL           | PASS                                         | PASS                                        
 STOL           | PASS                                         | PASS                                        
 COWL           | PASS                                         | PASS                                        
