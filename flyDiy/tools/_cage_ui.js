@@ -3070,8 +3070,11 @@ function* buildSteps() {
   if (!defer && DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
   // LAB-WORKERS 4: the seed's whole build leaves the detail layers stale, to the slices that follow it (seedCutRun)
   const seedPlan = seedCut && !DRAG_TICK && CH && CH.on && CH.only && CH.DEFERS && PAGE.post
-    ? CH.only(CH.layers.filter(l => !CH.DEFERS.has(l.name) && l.name !== 'crew').map(l => l.name)) : null;
-  // (the crew too - ~1 s on the HP, the chain's heaviest: only the light and the tanks read it (FEEDS), and they come after it)
+    ? CH.only(CH.layers.filter(l => !CH.DEFERS.has(l.name)).map(l => l.name)) : null;
+  // (LAB-WORKERS 7, labw-gates-6 red on -6: NOT the crew. Sliced after the build's tail, the crew's panel came out of it with the
+  // skin's material on its needles (GATE INSTANT's Cub seed row: 22 objects, MeshPhysical e8e4d8 where the long build has the
+  // warm needle material) and the Petrel's seats likewise (418). The crew builds inside the seed's task again; its four
+  // detail layers still leave it)
   const seedLeft = seedPlan ? CH.layers.filter((l, i) => !seedPlan.run[i]).map(l => l.name) : null;
   if (PAGE.post) try {
     const ctx = { scene, spec, mesh: sFix, P, stat: $('stat'), defer };
