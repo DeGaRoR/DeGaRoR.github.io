@@ -1,4 +1,4 @@
-IN PROGRESS (25 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
+IN PROGRESS (26 of 51 batches done) — JOB gliders-gates2 (GLIDERS WS-524, the card side of gliders-2), ref 90ce109ec9fab932a2d54aa3a05487f70a892e36 (claude/gliders-wip), built here.
 504 gates in the registry (all tiers, deduped); asked: run_gates.js --all --jobs=2, run node-only. Verdict = each gate's own GATE line (every shard); no GATE line / ETIMEDOUT = NO VERDICT (CUT) after one re-run alone.
 
 COVERIDLE              PASS
@@ -251,20 +251,20 @@ WEATHER                PASS
 SURF                   PASS
 LIGHT                  PASS
 CABINLAMP              PASS
-EDBUGS                 PENDING
+EDBUGS                 PASS
 GARAGEBUGS             SKIPPED-BROWSER  the gate file drives a browser: const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', 'builds/cessna172r_
 GARAGEBUGS-PAGE        SKIPPED-BROWSER  the gate file drives a browser: const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', 'builds/cessna172r_
 BETA                   SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-HISTORY                PENDING
+HISTORY                PASS
 PRECISE                SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-BUGPILL                PENDING
+BUGPILL                PASS
 GARAGETAPS             SKIPPED-BROWSER  the gate file drives a browser: const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--o
-REFLOCK                PENDING
-FIT                    PENDING
-HANDLE                 PENDING
-PILLAR                 PENDING
-FITMANUAL              PENDING
-RAYINDEX               PENDING
+REFLOCK                PASS
+FIT                    PASS
+HANDLE                 PASS
+PILLAR                 PASS
+FITMANUAL              PASS
+RAYINDEX               PASS
 INSTANT                PENDING
 INSTANTREL             PENDING
 DERIVED                PENDING
@@ -507,7 +507,7 @@ BUILT                  PENDING
 LAZY                   SKIPPED-BROWSER  the gate file drives a browser: browser = await PW.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 ==== totals ====
-PENDING: 241, PASS: 208, FAIL: 31, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
+PENDING: 232, PASS: 217, FAIL: 31, SKIPPED-BROWSER: 23, SKIPPED-TIMING: 1  (504 gates)
 
 ==== FAIL rows, word for word, per gate ====
 -- TAKEOFF --
