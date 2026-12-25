@@ -1,4 +1,4 @@
-INTERIM (A and B final; C running): A fix 9 PASS / 2 FAIL, base 8 PASS / 3 FAIL | B up8-minus-flat decel fix +3.00 (bands 2-3: +0.77 / +0.78) vs base +0.28; parked slide fix 796.76 m vs base 0 m | C pending
+INTERIM (C re-run of the killed gates still running): A fix 9 PASS / 2 FAIL, base 8 PASS / 3 FAIL | B up8-minus-flat decel fix +3.00 (bands 2-3: +0.77 / +0.78) vs base +0.28; parked slide fix 796.76 m vs base 0 m | C FIX-only red rows: 2
 
 A) The 11 ski / ground gates: FIX 9 PASS, 2 FAIL (TOW (shard 0), SKISARDENT (2)) ; BASE 8 PASS, 3 FAIL (TOW (shard 0), SKISARDENT (1), SNOWMUDFX (1)).
    Exact per gate (fix | base): SKIS PASS|PASS; SKISFLY PASS|PASS; SKISEL PASS|PASS (*); SKISARDENT FAIL (2)|FAIL (1); SNOWFLY PASS|PASS; SOFTGROUND PASS|PASS;
@@ -27,3 +27,929 @@ B) _skiroll_probe.js (a691b56ee, untracked copy): --case pc6_packed,pc6_packed_u
    - FIX parked slides: HOLDS (796.76 m in 60 s).
    - BASE up8 about the same as flat: ROUGHLY. +0.275 on the mean (bands +0.589 / +0.339 / +0.114). Not equal: the slope still changes the roll on BASE.
    - BASE parked doesn't move: HOLDS (0 m).
+
+C) THE CORE BATTERY, FIX vs BASE (node only). The node list is classify.js's (a static read of each core gate's require/spawn chain): 423 NODE run;
+   NOT RUN: 28 SKIPPED-BROWSER (COOKWAIT FLIGHTREC CLOUD CLOUDSOFT FLIGHTSCRIPT PHONETAP ASSETBUDGET DMGCERTCOST DMGGLASS DMGDETERMINISM UILAYER CARDS ASSETS SPLAT LIVERYFRAME GARAGEBUGS BETA PRECISE GARAGETAPS SHEETWORKER CITYHOST NOCONES TREESHEETS IMPSHARE TUTORWALK TUTORLOCK PAGERIG LAZY )
+   and 6 SKIPPED-TIMING (ROLLANIM LOOKS BENCHTIME PREMISES ROCKMAP ACCEPT ): the verdict compares a real clock to a ceiling.
+   Run: 10 chunks of ~45 gates (C_chunk_*), both trees at once, --jobs=2 each; INSTANT alone --jobs=1, one side at a time (PASS on both: 981 s / ~16 min);
+   the gates whose child was OOM-killed or CUT in the chunks re-run --jobs=1 (R_*.log), and that verdict replaces the chunk's.
+
+C: 423 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 55; NO VERDICT: 19
+gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT TERRAINMATCH DERIVED DESIGNCHECK CREWLOAD NODUMMY BIOME SETTLE WINGFLEX ENGCONFIG
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT DERIVED DESIGNCHECK CREWLOAD SNOWMUDFX NODUMMY GPSFACE BIOME SETTLE WINGFLEX ENGCONFIG
+NO VERDICT: DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); FRAMECOST (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); TERRAINMATCH (fix FAIL, base KILLED-CHILD (re-run)); DERIVED (fix KILLED-CHILD (re-run), base FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / PASS); SHEDSHADOW (fix PASS, base KILLED-CHILD (re-run)); ROOMMERGE (fix PASS, base KILLED-CHILD (re-run)); APHONEST (fix KILLED-CHILD (re-run), base PASS); PREMCOOK (fix PASS, base KILLED-CHILD (re-run)); COOKRETRY (fix KILLED-CHILD (re-run), base PASS); PARKED (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
+
+FIX-ONLY RED ROWS (word for word):
+  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+
+DIFFERING LINES (base -, fix +; timings masked):
+  == SCENEDETAIL (1)
+    -{"sampled":4,"offUs":1.250425766666666,"onUs":1.3935548000000002,"deltaUs":0.14312903333333415,"off":[0.7741664000000014,0.7793668666666652,1.250425766666666,2.169661133333334,2.186234666666667],"on":[0.8702282333333339,1.366411233333334,1.3935548000000002,2.2074012,2.5666636333333335]}
+    +{"sampled":4,"offUs":2.2131125666666662,"onUs":1.4506544666666685,"deltaUs":-0.7624580999999977,"off":[1.2635756333333348,1.370821433333333,2.2131125666666662,2.7262008999999994,4.00931613333333],"on":[1.2210616333333368,1.252056666666666,1.4506544666666685,2.486151300000002,3.475125333333335]}
+  == POSTFX (1)
+    -catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":57}
+    +catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":45}
+  == AUDIO (5)
+    -  info the INLINE solver (the Cub): 1110.5 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+    +  info the INLINE solver (the Cub): 1112.9 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+    -  info airframe process(): every layer on <t> per 128-frame block (1.67 % of real time), heap 0.02 B a block, 0 GC
+    +  info airframe process(): every layer on <t> per 128-frame block (1.32 % of real time), heap 0.02 B a block, 0 GC
+    -  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +5208 B over 10 000 frames (0.52 B a frame), 0 GC, <t> a frame (with the test's own node shift), 7.9 params scheduled a frame
+    -  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process
+    +  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +6856 B over 10 000 frames (0.69 B a frame), 0 GC, <t> a frame (with the test's own node shift), 7.9 params scheduled a frame
+    +  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process
+    -  info the animals: the reader <t> for 47 rows, 0.00 B a read over a loop doing nothing; the model with them <t> a frame vs <t> without (+<t>), -0.16 B a frame over the twin, 2 calls
+    +  info the animals: the reader <t> for 47 rows, 0.00 B a read over a loop doing nothing; the model with them <t> a frame vs <t> without (+<t>), 0.37 B a frame over the twin, 2 calls
+  == MIXLEAD (1)
+    -  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.2 | master peak -23.4 dBFS, GR max 0 dB
+    +  info idleChase       e+p -38.6 LUFS (<t>), airframe null (<t>) / null (<t>), ambience -47.8 | master peak -23.5 dBFS, GR max 0 dB
+  == PILOTACT (1)
+    -PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798126161413.js
+    +PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798126215788.js
+  == VEHICLE (1)
+    -ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (296e0f0e76d814d3) - the aeroplane's core is not touched
+    +ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (fb98199f4d82a98f) - the aeroplane's core is not touched
+  == TOW (1)
+    -FAIL PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
+    +ok   PERF     the glider's frame <t> without the line, <t> with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car <t> (GATE DRIVE-TRIP)
+  == BIPLANE (1)
+    -  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.74x)
+    +  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.14x)
+  == TESTFIELD (1)
+    -  ok   the test field is made in < <t> (12)
+    +  ok   the test field is made in < <t> (4)
+  == HWCOV (2)
+    -   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-24T17:29:01.072Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandCol
+    -   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-24T17:29:01.071Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5
+    +   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-24T17:29:28.068Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandCol
+    +   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-24T17:29:28.067Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5
+  == WORLDRENDER (4)
+    -the ring planted: 163 frames, 58 fill chunks entered the scene, 0 of them not whole
+    +the ring planted: 166 frames, 58 fill chunks entered the scene, 0 of them not whole
+    -S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 200 frames to rebuild, swaps 104 of 104 parts
+    -S3 the eye 6 km from the aircraft: its cell ready after 9 frames
+    +S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 180 frames to rebuild, swaps 104 of 104 parts
+    +S3 the eye 6 km from the aircraft: its cell ready after 14 frames
+    -S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 12 frames / <t>, parts 60, urgent false
+    +S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 10 frames / <t>, parts 60, urgent false
+  == DMGCERT (6)
+    -  ok    computed once per build (<t> in node: flight cases 1626.56, bench 7.50, the dynamic ones 10747.22); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1775.60, bench 5.31, the dynamic ones 12816.59); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 2415.72, bench 26.80, the dynamic ones 17154.96); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 2163.89, bench 37.13, the dynamic ones 22446.56); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 1943.99, bench 19.80, the dynamic ones 21730.49); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1929.97, bench 28.05, the dynamic ones 26999.69); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 1954.02, bench 32.82, the dynamic ones 44120.88); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 1816.17, bench 27.17, the dynamic ones 43401.41); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 3850.44, bench 45.73, the dynamic ones 25876.21); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 4392.15, bench 50.16, the dynamic ones 24253.58); a second build of the same spec takes it from the cache in <t>
+    -  ok    computed once per build (<t> in node: flight cases 11664.88, bench 87.74, the dynamic ones 71095.78); a second build of the same spec takes it from the cache in <t>
+    +  ok    computed once per build (<t> in node: flight cases 11782.97, bench 84.57, the dynamic ones 62019.52); a second build of the same spec takes it from the cache in <t>
+  == DMGWALL (1)
+    -  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5283432 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
+    +  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5280619 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
+  == DMGLOOK (4)
+    -PASS cub trunk-2.5 (<t>, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 7 events (measure <t> once); stations {"whole":2,"unparted":2,"station":6}
+    +PASS cub trunk-2.5 (<t>, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 7 events (measure <t> once); stations {"whole":2,"unparted":2,"station":6}
+    -PASS cub noseover (<t>, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 7 events (measure <t> once); stations {"whole":9,"unparted":0,"station":9}
+    +PASS cub noseover (<t>, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 7 events (measure <t> once); stations {"whole":9,"unparted":0,"station":9}
+    -PASS jodel trunk-0 (<t>, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 4 events (measure <t> once); stations {"whole":16,"unparted":6,"station":4}
+    +PASS jodel trunk-0 (<t>, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 4 events (measure <t> once); stations {"whole":16,"unparted":6,"station":4}
+    -PASS metal trunk-0 (<t>, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> [over <t>, printed only] over 19 events (measure <t> once); stations {"whole":34,"unparted":18,"station":39}
+    +PASS metal trunk-0 (<t>, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan <t> over 19 events (measure <t> once); stations {"whole":34,"unparted":18,"station":39}
+  == DMGSCAR (3)
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 13.663 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 11.791 / <t> a frame
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 18.822 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.661 / <t> a frame
+    -  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 19.022 / <t> a frame
+    +  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.266 / <t> a frame
+  == DMGOCCUPANT (1)
+    -  live true, the mirror's occView true; the bands reached the page at <t>; the card at <t> (over true); verdict "a fus member broke"; 7509 MB
+    +  live true, the mirror's occView true; the bands reached the page at <t>; the card at <t> (over true); verdict "a fus member broke"; 7474 MB
+  == DMGSCUFF (3)
+    -  ok    the pass cut by the frame's time (<t> a tick: 51 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 42 ticks) makes the same bytes
+    -  ok    the pass cut by the frame's time (<t> a tick: 40 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 54 ticks) makes the same bytes
+    -  ok    the pass cut by the frame's time (<t> a tick: 47 ticks) makes the same bytes
+    +  ok    the pass cut by the frame's time (<t> a tick: 46 ticks) makes the same bytes
+  == GFX (2)
+    -  ok   New career (none saved): FLYDIY_MODE career, a new id cmy1z4b2g named "your career", listed and the last; no fresh flag
+    +  ok   New career (none saved): FLYDIY_MODE career, a new id cmy1yrmhd named "your career", listed and the last; no fresh flag
+    -  ok   New career over a saved one: a NEW id (cmy1z4b2n), "your career 2", the old document byte for byte (app.js writes the new one)
+    +  ok   New career over a saved one: a NEW id (cmy1yrmhj), "your career 2", the old document byte for byte (app.js writes the new one)
+  == PROGRAMS (1)
+    -  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (<t> a program (62 KB of GLSL, 1.3 ns a char); 2 owner look-ups; warm + 200 frames: on <t>, off <t>, lite <t>)
+    +  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (<t> a program (62 KB of GLSL, 1.7 ns a char); 2 owner look-ups; warm + 200 frames: on <t>, off <t>, lite <t>)
+  == COVER (3)
+    -  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (3 in <t>, {"c":44,"m":44,"l":0,"d":8,"v":9.8,"h":2,"k":1,"w":1,"r":60})
+    +  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in <t>, {"c":44,"m":44,"l":0,"d":8,"v":35.4,"h":2,"k":1,"w":1,"r":60})
+    -  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a <t> budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1293 updates)
+    +  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a <t> budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1319 updates)
+    -  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.7918459999928018})
+    +  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.8695210000005318})
+  == COVERBLOCKS (2)
+    -  ok   2 the memory is steady on the budgets of the game at 40 m/s  (162 MB at first, at most 120)
+    +  ok   2 the memory is steady on the budgets of the game at 40 m/s  (165 MB at first, at most 143)
+    -  ok   5 a block let go frees its own buffers alone  (995 wrappers, 0 with the prototype's)
+    +  ok   5 a block let go frees its own buffers alone  (1010 wrappers, 0 with the prototype's)
+  == LAWN (1)
+    -  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 2.84, the lawn 13.03))
+    +  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 1.58, the lawn 6.81))
+  == FRAMECOST (1)
+    -       memory after the roll-out (MiB, reported): {"heapUsed":977.9,"arrayBuffers":3394.9,"external":3462.3,"rss":4959.1}; at the end {"heapUsed":978.6,"arrayBuffers":3401.3,"external":3468.6,"rss":4948.6}
+    +       memory after the roll-out (MiB, reported): {"heapUsed":978,"arrayBuffers":3394.9,"external":3462.3,"rss":5036.5}; at the end {"heapUsed":979,"arrayBuffers":3401.3,"external":3468.6,"rss":5032.8}
+  == GAUGECULL (8)
+    -ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 271 / 271
+    -ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+    -ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 958 / 958 draws; hidden on it 0 (were 30); 5 frames main 981 / 981
+    -ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+    -ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.4178506526946362e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uC | OFF point 2700 the same block
+    -ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+    -   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_t
+    +FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null 
+    -GATE GAUGECULL: FAIL (1)
+    +GATE GAUGECULL: FAIL (2)
+  == ROUNDTRIP (18)
+    -  ok   setup: the page booted touched and lifted on Fly
+    -  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+    -  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen night weather sound; 98 rows, 70 pills)
+    -  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+    -  ok   GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+    -  ok   nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 16 reloading choices, live none)
+    -  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["night","weather"]},{"k":"graphi
+    -  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+    -  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"
+    -  ok   a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+    -  ok   LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+    -  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+    -  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+    -  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft worldCompile frames shedCompile; links 142, gl.calls 114710, draws.total 7444, bytes.bufferData 1467316, bytes.bufferSubData 5367220, world.terrainH 411, three.updateMatrixWorld 1123
+    -  ok   after the lift, nothing links (30 frames)  (gl.calls 235915, draws.total 25640, bytes.bufferData 262144, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 82440)
+    -  ok   the setup screen goes with the loading screen
+    -  ok   setup: no script, timer or frame of the page threw
+    +  FAIL setup: the page booted touched and lifted on Fly  (exit null: )
+    +  FAIL G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on undefined)
+    -GATE ROUNDTRIP: FAIL (2)
+    +GATE ROUNDTRIP: FAIL (4)
+  == COMPSTEPS (1)
+    -FAIL the steps child: exit null 
+    +FAIL the inline child: exit null 
+  == GARAGEFIRST (2)
+    -  ok   5 the join fell mid-run, at or after settle  (images upload worldCompile frames craft)
+    +  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+    -  ok   5b it names exactly the steps left, in order  (images upload worldCompile frames craft)
+    +  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  == TERRAINMATCH (5)
+    +  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+    +  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+    +  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+    +GATE TERRAINMATCH: FAIL
+    -(exit code null)
+    +(exit code 1)
+  == MEDIA (2)
+    -  4872 references from 112 manifests, 4872 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +24.0 KB over 251fcfdb (budget 307.2 KB), data: 118 KB (budget 400)
+    -  index.html 21944247 B (21429.9 KB, 7224.8 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
+    +  4872 references from 112 manifests, 4872 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +2.6 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+    +  index.html 21946892 B (21432.5 KB, 7225.9 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
+  == INSTANT (2)
+    -  wall cub: <t> (boot <t>; slowest rows dashBack <t>, halfW <t>, seatH <t>)
+    +  wall cub: <t> (boot <t>; slowest rows dashBack <t>, noseDroop <t>, halfW <t>)
+    -  wall metal: <t> (boot <t>; slowest rows dashBack <t>, rimW <t>, halfW <t>)
+    +  wall metal: <t> (boot <t>; slowest rows dashBack <t>, paxLen <t>, wgSpan <t>)
+  == DERIVED (27)
+    -  FAIL list:2 Jodel D112: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:2 Jodel D112  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:2 Jodel D112: ok
+    -  == list:108 Garage Touring Prototype  derived reads on: none
+    -     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    -  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    -  list:108 Garage Touring Prototype: ok
+    -  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:2 list:17)
+    +  FAIL list:108 Garage Touring Prototype: NO VERDICT, its process ended first (signal SIGKILL)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:17 list:108)
+    -  FAIL list:21 pusherLight: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:21 pusherLight  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:21 pusherLight: ok
+    -  3 aeroplanes here: 0 the same in both modes, 0 differ, 3 without a verdict (list:9 list:21 list:110)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:9 list:110)
+    -  FAIL list:11 Camel-alike: NO VERDICT, its process ended first (signal SIGKILL)
+    +  == list:11 Camel-alike  derived reads on: none
+    +     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    +  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    +  list:11 Camel-alike: ok
+    -  3 aeroplanes here: 0 the same in both modes, 0 differ, 3 without a verdict (list:11 list:23 list:113)
+    +  3 aeroplanes here: 1 the same in both modes, 0 differ, 2 without a verdict (list:23 list:113)
+    -  == list:97 LS4-alike  derived reads on: s1X
+    -     called in one plain build: derived 2, over 0
+    -  == list:105 Mini-Max  derived reads on: none
+    -     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (<t>)
+    -  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+    -  list:105 Mini-Max: ok
+    -  2 aeroplanes here: 1 the same in both modes, 0 differ, 1 without a verdict (list:26)
+    +  FAIL list:105 Mini-Max: NO VERDICT, its process ended first (signal SIGKILL)
+    +  2 aeroplanes here: 0 the same in both modes, 0 differ, 2 without a verdict (list:26 list:105)
+    -     (settled: NOT the same after 6 builds)
+    -     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+    -     s1X        -> 0        objects 750/750  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    -     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    -     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    ... 9 more
+  == SHEDSHADOW (40)
+    -
+    -(exit code null)
+    +PASS the page has SHED_SHADOW
+    +  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+    +  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+    +  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+    +  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+    +  PASS 2 release frees depth references while keeping copy shader materials
+    +  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+    +  PASS 2 the cache on again bakes within 60 frames
+    +  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 2 returning to the cache reuses every copy material instead of relinking
+    +  PASS 3 a shed prop to move  [prop:jerrycan]
+    +  PASS 3 before: the prop is in the static depth
+    +  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+    +  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+    +  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 3 still again, the prop is in the static depth (joined)
+    +  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+    +  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+    +  PASS 4 the hidden prop is drawn into no map  [0 draws]
+    +  PASS 4 shown again: it draws live at once  [6 live draws]
+    +  PASS 4 ...and joins the static depth
+    +  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+    +  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+    +  PASS 5 the shed's lamps cast  [5 spot lights]
+    +  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+    +  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+    +  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+    +  PASS 6 the day moved <t>: the key's pose and static depth kept  [light bakes 1 -> 1]
+    +  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+    +  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+    +  PASS 9 the shed hands its room (its group)
+    +  PASS 9 the shed hands its window glass
+    +  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+    +  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+    +  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+    +  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+    +  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+    +  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+    ... 2 more
+  == ROOMMERGE (8)
+    -(exit code null)
+    +  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+    +  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1108 -> 781]
+    +  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1343 -> 644, live 3 -> 3]
+    +  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+    +  PASS 5 off and on again: the same soup  [0 unmatched]
+    +  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+    +  PASS 5 opts.merge false: the room built unmerged  [null]
+    +GATE ROOMMERGE: PASS
+  == CLIP (6)
+    -  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298062 queries — <t> (build 4238, trees 188)
+    -  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356550 queries — <t> (build 2879, trees 71)
+    -  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — <t> (build 3044, trees 132)
+    -  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299248 queries — <t> (build 3369, trees 80)
+    -  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322949 queries — <t> (build 2811, trees 92)
+    -  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — <t> (build 4146, trees 102)
+    +  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298016 queries — <t> (build 4250, trees 205)
+    +  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356500 queries — <t> (build 2964, trees 73)
+    +  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — <t> (build 3043, trees 164)
+    +  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299398 queries — <t> (build 2556, trees 91)
+    +  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322794 queries — <t> (build 3394, trees 88)
+    +  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — <t> (build 3858, trees 125)
+  == QSCUT (3)
+    -  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107528 kept of 206702 clipped, 4550 section edges
+    +  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107554 kept of 206702 clipped, 4556 section edges
+    -  ok   the rest clipped on the plane: 107528 kept of 206702
+    -  ok   the section line: 4550 edges
+    +  ok   the rest clipped on the plane: 107554 kept of 206702
+    +  ok   the section line: 4556 edges
+  == COMMITHYGIENE (1)
+    -note: 0 commit(s) since origin/master (merge-base 9bc7a13a5)
+    +note: 1 commit(s) since origin/master (merge-base 9bc7a13a5)
+  == COWL (1)
+    -ok   the original tool is available to compare against  /workspace/wt/fc/flyDiy/tools/_cowl_orig.html
+    +ok   the original tool is available to compare against  /workspace/wt/tk/flyDiy/tools/_cowl_orig.html
+  == CREWLOAD (3)
+    -  ok   A: a key that never comes rebuilds ONCE over <t> (G1985's settle), not on every build  (builds at [2067] ms, fetches at [1105,4006,8007] ms)
+    -  ok   A: it is retried on the clock (0, +2, +<t> from the first fetch)  (builds at [2067] ms, fetches at [1105,4006,8007] ms)
+    +  ok   A: a key that never comes rebuilds ONCE over <t> (G1985's settle), not on every build  (builds at [2113] ms, fetches at [1228,4058,8059] ms)
+    +  ok   A: it is retried on the clock (0, +2, +<t> from the first fetch)  (builds at [2113] ms, fetches at [1228,4058,8059] ms)
+    -  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [2130,4152] ms, fetches at [1175,4070] ms)
+    +  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [2411,4421] ms, fetches at [1387,4347] ms)
+  == CREWSEATS (2)
+    -  ok   9a a body that lands in <t>: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":410,"timedOut":false},"ph":8,"ms":410})
+    -  ok   9b a body that never lands: the copy goes at the <t> cap, no hang  ({"r":{"waited":3048,"timedOut":true},"ph":60,"ms":3048})
+    +  ok   9a a body that lands in <t>: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":416,"timedOut":false},"ph":8,"ms":416})
+    +  ok   9b a body that never lands: the copy goes at the <t> cap, no hang  ({"r":{"waited":3047,"timedOut":true},"ph":60,"ms":3047})
+  == SIMWORKER (10)
+    -  the page frozen <t>: 14 steps while it was (held), 30 in the half second after; 1 stall, <t> let go
+    -  ok   the worker thread holds through a <t> page freeze (14 steps, <= 21) and goes on after it (30 steps in <t>, <t> let go)
+    -  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.014 / p99 <t>
+    -  a snapshot's one-way latency (published -> taken; the render loop is busy <t> of each frame) p50 2.722 / p90 10.610 / max <t>
+    -  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 32.970 / p90 <t>
+    -  the render thread's physics: take 0.039 / max <t> a snapshot, frame 0.050 / max <t> a frame
+    -  the host: 254 steps in <t> + the freeze, step <t> (eased), dilation 0.994, dropped <t> (0 turns), 255 snapshots, buffers allocated 1 (0 after the first second), 232 frames drawn
+    -  ok   the host's clock ran (254 steps, 255 snapshots)
+    -  ok   every action applied once and logged with its step (start@18, impulse@60, manual@91, hand@91, manual@138, setDay@168)
+    +  the page frozen <t>: 14 steps while it was (held), 29 in the half second after; 1 stall, <t> let go
+    +  ok   the worker thread holds through a <t> page freeze (14 steps, <= 21) and goes on after it (29 steps in <t>, <t> let go)
+    +  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.012 / p99 <t>
+    +  a snapshot's one-way latency (published -> taken; the render loop is busy <t> of each frame) p50 2.810 / p90 9.685 / max <t>
+    +  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 39.860 / p90 <t>
+    +  the render thread's physics: take 0.037 / max <t> a snapshot, frame 0.051 / max <t> a frame
+    +  the host: 254 steps in <t> + the freeze, step <t> (eased), dilation 0.996, dropped <t> (0 turns), 252 snapshots, buffers allocated 1 (1 after the first second), 232 frames drawn
+    +  ok   the host's clock ran (254 steps, 252 snapshots)
+    +  ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+    -  ok   the host's log replayed inline reproduces all 255 published snapshots to the bit
+    +  ok   the host's log replayed inline reproduces all 252 published snapshots to the bit
+  == APHONEST (9)
+    -  start: {"from":"HOME","to":"HOME"} in TAXI, plan CIRCUIT by boot; T1 Jolene AFB 02/20, T2 Jolene AFB 02R/20L
+    -  A route after the worker's To: {"from":"HOME","to":"w2"} (copies 1), rows ["New destination: Jolene AFB 02/20"]
+    -  B manual on true, off true; plan {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}} -> {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}}; rows ["Autopilot on: flying to Jolene AFB 02/20, as planned"]
+    -  C go-around rows ["Going around at Jolene AFB 02/20: too high on the approach"]
+    -  C divert rows ["Diverting to Jolene AFB 02R/20L: Jolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left"]; route {"from":"w2","to":"xw_rough"}; trip "Jolene AFB 13/31 → Jolene AFB 02R/20L · diverted"
+    -  C #apWhy {"hidden":false,"text":"Diverting to Jolene AFB 02R/20LJolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are leftGoing around at Jolene AFB 02/20too high on the approachAutopilot onflying to Jolene AFB 02/20, as planned","inTop":true,"fl2":true,"fold
+    -  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+    -  (<t>, 7492 MB)
+    -GATE APHONEST: PASS
+    +  FAIL child exit null SIGKILL
+    +GATE APHONEST: FAIL (1)
+    +(exit code 1)
+  == SCENERYED (1)
+    -     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose <t>, with the town <t>; load 226, select 11, roadDrag 184, areaDrag 201, siteDrag 137, objectDrag 0, traffic 125, rotate 0, deleteUndo 0, undo 0, redo <t> (headless)
+    +     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose <t>, with the town <t>; load 144, select 7, roadDrag 176, areaDrag 121, siteDrag 121, objectDrag 0, traffic 113, rotate 0, deleteUndo 0, undo 0, redo <t> (headless)
+  == PREMRASTER (1)
+    -  surfaceAt 132 -> <t>, excludeAt 460 -> <t> (90 k points, 4 m round the stand)
+    +  surfaceAt 160 -> <t>, excludeAt 586 -> <t> (90 k points, 4 m round the stand)
+  == PREMCOOK (56)
+    +     re-cooked in memory in <t>
+    +  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+    +  ok   default: the record is the one cooked (f76d6c91f19f5f77 / f76d6c91f19f5f77)
+    +  ok   default: the placements hash as cooked - 568 things, 0c758236f5f9b028 / 0c758236f5f9b028
+    +  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+    +  ok   default: the tallies as cooked, byte for byte (568 entries, e52df381892e8e1c)
+    +  ok   town: the record is the one cooked (53a4dad4762c267e / 53a4dad4762c267e)
+    +  ok   town: the placements hash as cooked - 1052 things, 2cbbf5fe89cbd716 / 2cbbf5fe89cbd716
+    +  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+    +  ok   town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
+    +  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+    +3. the raster, loaded
+    +     compose + load: <t> with the cook, <t> without (the difference: the cells' signatures and indexes)
+    +  ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
+    +  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+    +  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+    +  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+    +  ok   nothing baked under the cook, only decoded (49561 tiles decoded in <t>, <t> a tile; 0 baked)
+    +     the lazy raster on the same points: 49561 tiles baked in <t> (<t> a tile)
+    +  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+    +  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+    +4. a stale cook is detected
+    +  ok   a flatten under a cooked cell (t_pad)
+    +  ok   the edited cells are refused, the rest load (769 taken, 122 refused)
+    +  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+    +  ok   a fixture edit (the record's seed) changes the places' hash
+    +  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+    +  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+    +  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+    +5. the flag
+    +  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+    +  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+    +6. the cook's tallies (G841)
+    +  ok   default: the tallies read back (568 entries)
+    +  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; <t>)
+    +  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+    +PARKED ROWS: 1 (the user, 20 Dec 2026)
+    +GATE PREMCOOK: PASS
+    -(exit code null)
+    +premises dress site:s36/i1 Cannot read properties of null (reading '0')
+    ... 17 more
+  == COOKRETRY (2)
+    -  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+    -GATE COOKRETRY: PASS
+    +(exit code null)
+  == PARKED (4)
+    -the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (9a046efa875a): the page captures live until tools/parked_cook.js runs
+    +the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (26621020c019): the page captures live until tools/parked_cook.js runs
+    +  11 mine:parkC172: 322798 tris under the Cub, 322798 under the metal Cessna; geometry 1c026859c638ee5d / 1c026859c638ee5d, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (<t>)
+    +  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (<t>)
+    +  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  == OBSTACLE (1)
+    -  the cost: the raster <t> a model at the median, 51 at most; 27 KB at the median, 149 at most
+    +  the cost: the raster <t> a model at the median, 41 at most; 27 KB at the median, 149 at most
+  == HYDRODYN (2)
+    -   water <t>/step (hydro every 20 of 24 substeps)  dry <t>/step  ratio 1.10 x  L/W at rest 0.9973 (every substep: 0.9977)
+    -PASS the water costs 1.10 x the dry step (bound 2.5)
+    +   water <t>/step (hydro every 20 of 24 substeps)  dry <t>/step  ratio 2.25 x  L/W at rest 0.9973 (every substep: 0.9977)
+    +PASS the water costs 2.25 x the dry step (bound 2.5)
+  == DUST (21)
+    -  ok   a dry take-off raises a cloud that outlives <t> (459 puffs emitted, 43 alive at <t>)
+    -  ok   it HANGS: visible <t> after the lift-off, optical depth 0.40 at <t> > 0.05 (a low layer thins as 1/r)
+    -  ok   then it GOES: thinning (0.21 at <t>), nothing left 2.5 x linger (<t>) after the roll
+    +  ok   a dry take-off raises a cloud that outlives <t> (458 puffs emitted, 46 alive at <t>)
+    +  ok   it HANGS: visible <t> after the lift-off, optical depth 0.27 at <t> > 0.05 (a low layer thins as 1/r)
+    +  ok   then it GOES: thinning (0.14 at <t>), nothing left 2.5 x linger (<t>) after the roll
+    -  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.7 vs 1076.9 optical m^2 at <t>)
+    -  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11377 mud particle-frames)
+    +  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.8 vs 1074.9 optical m^2 at <t>)
+    +  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11457 mud particle-frames)
+    -  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (98 puffs)
+    -  ok   a landing raises less than a take-off (110.9 vs 1073.1)
+    -  ok   paved: next to none (0.82)
+    -  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (47123 mud particle-frames)
+    +  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (95 puffs)
+    +  ok   a landing raises less than a take-off (111.1 vs 1085.6)
+    +  ok   paved: next to none (0.51)
+    +  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (47059 mud particle-frames)
+    -  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 67 vs the 20 m/s roll: 768 over <t>
+    +  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 67 vs the 20 m/s roll: 767 over <t>
+    -  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.00 vs 1085.1, touch-down 0.00 vs 110.9, prop wash 0.00 vs 920.5 optical m^2
+    +  ok   and next to no dust (under 5 % of a dirt strip's): take-off 0.52 vs 1083.3, touch-down 0.00 vs 110.6, prop wash 0.00 vs 919.6 optical m^2
+    -  ok   phone: never past the pools (64/64 puffs, 54/160 grit)
+    -  ok   potato: never past the pools (80/80 puffs, 55/240 grit)
+    -  ok   retro: never past the pools (160/160 puffs, 48/400 grit)
+    -  ok   gamer: never past the pools (180/256 puffs, 57/700 grit)
+    -  ok   old puffs merge: a <t> take-off peaks at 178 live puffs (277 merges)
+    +  ok   phone: never past the pools (64/64 puffs, 55/160 grit)
+    +  ok   potato: never past the pools (80/80 puffs, 54/240 grit)
+    +  ok   retro: never past the pools (160/160 puffs, 59/400 grit)
+    +  ok   gamer: never past the pools (175/256 puffs, 60/700 grit)
+    +  ok   old puffs merge: a <t> take-off peaks at 179 live puffs (275 merges)
+    -  ok   a full pool tops up the nearest puff, never deletes one (phone: 618 absorbed, the cloud alive at <t>)
+    +  ok   a full pool tops up the nearest puff, never deletes one (phone: 655 absorbed, the cloud alive at <t>)
+    -  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 62/64, potato 91/96, retro 154/160, gamer 276/280)
+    -  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 53 % of the drops)
+    +  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 63/64, potato 92/96, retro 153/160, gamer 277/280)
+    +  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 51 % of the drops)
+    -  ok   one batch: every live particle drawn (49)
+    +  ok   one batch: every live particle drawn (45)
+    ... 2 more
+  == SNOWMUDFX (4)
+    -FAIL E the cost on powder: the frame's simulation p99 under <t> (node), the batch within the pools - median <t>, p99 <t>, 315 instances
+    -  (<t>)
+    -GATE SNOWMUDFX: FAIL (1)
+    -(exit code 1)
+    +(<t>)
+    +GATE SNOWMUDFX: PASS
+  == DEPOSITCOST (1)
+    -PASS the same work timed in turn: <t> against 75.3 (under half)
+    +PASS the same work timed in turn: <t> against 84.1 (under half)
+  == PAVEMENT (1)
+    -PASS and is no dearer a call (best of 5 interleaved: <t> against 38, within 10 %) - the tree fill runs it on every lattice point
+    +PASS and is no dearer a call (best of 5 interleaved: <t> against 55, within 10 %) - the tree fill runs it on every lattice point
+  == GPSFACE (6)
+    -E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+    -  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 32.31, nav 0.31), a key 0.08
+    +E G2813 bytes a call: the PFD 1.45 (plain 1.13), a PFD key 0.50, a tap 0.83; G2815 the pair 1.13
+    +  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.12, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+    -  FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 32.31 / 0.31 bytes
+    -  443 checks, 1 failed
+    -GATE GPSFACE: FAIL
+    -(exit code 1)
+    +  443 checks, 0 failed
+    +GATE GPSFACE: PASS
+  == AUDIOENG (1)
+    -  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5966.7 kB (0 GCs, < 64 kB)
+    +  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5967.0 kB (0 GCs, < 64 kB)
+  == BUILT (5)
+    -fresh build 9a046efa875a (496 named inputs) in /tmp/flydiy-built-bBdZ6j
+    +fresh build 26621020c019 (496 named inputs) in /tmp/flydiy-built-QgA6TS
+    -  HEAD 9bc7a13a5c's committed outputs = the fresh build
+    +  HEAD 6292b0b9f8's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js differ from the fresh build
+    +  the outputs were last committed in 9bc7a13a5 "floats (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/"
+    +  build inputs moved since 9bc7a13a5: 1 committed (flyDiy/src/core/30_solver.js)
+    +  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+
+PER GATE:
+COVERIDLE          fix PASS                         base PASS                         differ 0
+NIGHTVISIBILITY    fix PASS                         base PASS                         differ 0
+NIGHTEXPOSURE      fix PASS                         base PASS                         differ 0
+INTROSCENE         fix PASS                         base PASS                         differ 0
+INTROSTATE         fix PASS                         base PASS                         differ 0
+PACKINPUTS         fix PASS                         base PASS                         differ 0
+HULLWARM           fix PASS                         base PASS                         differ 0
+FLIGHTEVIDENCE     fix PASS                         base PASS                         differ 0
+WINDRASTER         fix PASS                         base PASS                         differ 0
+SCENEDETAIL        fix PASS                         base PASS                         differ 1
+GROUNDQUERY        fix PASS                         base PASS                         differ 0
+PLOTQUERY          fix PASS                         base PASS                         differ 0
+PATCHBOUNDS        fix PASS                         base PASS                         differ 0
+PACECADENCE        fix PASS                         base PASS                         differ 0
+EVENWAIT           fix PASS                         base PASS                         differ 0
+STEADY20           fix PASS                         base PASS                         differ 0
+SCENERYLIGHTS      fix PASS                         base PASS                         differ 0
+AA                 fix PASS                         base PASS                         differ 0
+POSTFX             fix PASS                         base PASS                         differ 1
+INPUT              fix PASS                         base PASS                         differ 0
+ATMOS              fix PASS                         base PASS                         differ 0
+HYPOT              fix PASS                         base PASS                         differ 0
+BEAMSIMD           fix PASS                         base PASS                         differ 0
+SUBSTEP            fix PASS                         base PASS                         differ 0
+PACE               fix PASS                         base PASS                         differ 0
+AUDIO              fix PASS                         base PASS                         differ 5
+BOOMBOX            fix PASS                         base PASS                         differ 0
+MIXLEAD            fix PASS                         base PASS                         differ 1
+DAY                fix PASS                         base PASS                         differ 0
+CLOCK              fix PASS                         base PASS                         differ 0
+CLOCKBAKE          fix PASS                         base PASS                         differ 0
+CLIMATE            fix PASS                         base PASS                         differ 0
+WEATHERPLAN        fix PASS                         base PASS                         differ 0
+SOILWET            fix PASS                         base PASS                         differ 0
+FOG                fix PASS                         base PASS                         differ 0
+ATMO               fix PASS                         base PASS                         differ 0
+FMIST              fix PASS                         base PASS                         differ 0
+CLOUDGHOST         fix PASS                         base PASS                         differ 0
+FARSLOTS           fix PASS                         base PASS                         differ 0
+RAIN               fix PASS                         base PASS                         differ 0
+SWAY               fix PASS                         base PASS                         differ 0
+GE                 fix PASS                         base PASS                         differ 0
+FLAPS              fix PASS                         base PASS                         differ 0
+STOL               fix PASS                         base PASS                         differ 0
+STRESS             fix PASS                         base PASS                         differ 0
+GEN                fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+PILOT              fix PASS / PASS / PASS           base PASS / PASS / PASS           differ 0
+PILOTCANFLY        fix PASS                         base PASS                         differ 0
+NAV                fix PASS                         base PASS                         differ 0
+STRIPSURF          fix PASS                         base PASS                         differ 0
+SOFTGROUND         fix PASS                         base PASS                         differ 0
+TAKEOFF            fix FAIL                         base FAIL                         differ 0
+RADIALDIV          fix FAIL (3)                     base FAIL (3)                     differ 0
+PILOTACT           fix PASS                         base PASS                         differ 1
+TAXICLEAR          fix FAIL (9) / FAIL (1) / FAIL ( base FAIL (9) / FAIL (1) / FAIL ( differ 0
+ALTIPORT           fix FAIL (1) / FAIL (2) / FAIL ( base FAIL (1) / FAIL (2) / FAIL ( differ 0
+GLIDE              fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+UNIFY              fix FAIL / FAIL / FAIL / FAIL    base FAIL / FAIL / FAIL / FAIL    differ 0
+PLAN               fix PASS                         base PASS                         differ 0
+LINEUP             fix FAIL (6)                     base FAIL (6)                     differ 0
+SLOPE              fix PASS                         base PASS                         differ 0
+SPAWNSEAT          fix PASS                         base PASS                         differ 0
+ONEWAYLAND         fix PASS                         base PASS                         differ 0
+TAILWHEEL          fix FAIL (1)                     base FAIL (1)                     differ 0
+LEAVES             fix PASS                         base PASS                         differ 0
+MONOWHEEL          fix PASS                         base PASS                         differ 0
+HUB                fix PASS                         base PASS                         differ 0
+NACELLE            fix PASS                         base PASS                         differ 0
+LIGHTWING          fix PASS                         base PASS                         differ 0
+RODROW             fix PASS                         base PASS                         differ 0
+ULTRALIGHT         fix PASS                         base PASS                         differ 0
+ENGINELESS         fix PASS                         base PASS                         differ 0
+WATERTANK          fix PASS                         base PASS                         differ 0
+FLIGHTQ            fix FAIL (1)                     base FAIL (1)                     differ 0
+SAILPLANE          fix PASS                         base PASS                         differ 0
+PROFILE            fix PASS                         base PASS                         differ 0
+DESTTO             fix PASS / FAIL / PASS           base PASS / FAIL / PASS           differ 0
+FINALCLEAR         fix PASS                         base PASS                         differ 0
+ROUTE              fix PASS / FAIL / FAIL           base PASS / FAIL / FAIL           differ 0
+VEHICLE            fix PASS                         base PASS                         differ 1
+TOW                fix FAIL / PASS / PASS           base FAIL / PASS / PASS           differ 1
+TRAILER            fix PASS                         base PASS                         differ 0
+STABILATOR         fix PASS                         base PASS                         differ 0
+WINCH              fix PASS                         base PASS                         differ 0
+DEFAULT            fix PASS                         base PASS                         differ 0
+HONEST             fix PASS                         base PASS                         differ 0
+WEIGHT             fix PASS                         base PASS                         differ 0
+DRAG               fix PASS                         base PASS                         differ 0
+BIPLANE            fix PASS                         base PASS                         differ 1
+MASS               fix PASS                         base PASS                         differ 0
+TREE               fix PASS                         base PASS                         differ 0
+SKIN               fix PASS                         base PASS                         differ 0
+UISMOKE            fix PASS                         base PASS                         differ 0
+CTXRESTORE         fix PASS                         base PASS                         differ 0
+GLLOSS             fix PASS                         base PASS                         differ 0
+PHONEFX            fix PASS                         base PASS                         differ 0
+PHONEBENCH         fix PASS                         base PASS                         differ 0
+PHONETRIP          fix PASS                         base PASS                         differ 0
+PHONELAND          fix PASS                         base PASS                         differ 0
+TESTFIELD          fix PASS                         base PASS                         differ 1
+BOOT               fix PASS                         base PASS                         differ 0
+MAPBAKE            fix PASS                         base PASS                         differ 0
+HWCOV              fix PASS                         base PASS                         differ 2
+WORLDRENDER        fix PASS                         base PASS                         differ 4
+PROPS              fix PASS                         base PASS                         differ 0
+LOADS              fix PASS                         base PASS                         differ 0
+TOTEM              fix PASS                         base PASS                         differ 0
+SCENERY            fix PASS                         base PASS                         differ 0
+CARS               fix PASS                         base PASS                         differ 0
+NAVAID             fix PASS                         base PASS                         differ 0
+ANIMALS            fix PASS                         base PASS                         differ 0
+ANIMOTION          fix PASS                         base PASS                         differ 0
+CHARS              fix PASS                         base PASS                         differ 0
+CABIN              fix PASS                         base PASS                         differ 0
+SEATS              fix PASS                         base PASS                         differ 0
+TREES              fix PASS                         base PASS                         differ 0
+TREEHIT            fix PASS                         base PASS                         differ 0
+TREECRASH          fix PASS / FAIL / FAIL           base PASS / FAIL / FAIL           differ 0
+DMGMEMBERS         fix PASS                         base PASS                         differ 0
+DMGCERT            fix PASS                         base PASS                         differ 6
+DMGGEAR            fix CUT (1800 s)                 base CUT (1800 s)                 differ 0
+GEARFALL           fix PASS                         base PASS                         differ 0
+WILGAGEAR          fix PASS                         base PASS                         differ 0
+SKIS               fix PASS                         base PASS                         differ 0
+WORKSHOP           fix PASS                         base PASS                         differ 0
+EXPERIENCE         fix PASS                         base PASS                         differ 0
+CERTPACE           fix PASS                         base PASS                         differ 0
+DMGWIND            fix PASS                         base PASS                         differ 0
+DMGNOSE            fix PASS                         base PASS                         differ 0
+DMGFALL            fix PASS                         base PASS                         differ 0
+DMGCLUSTERS        fix FAIL                         base FAIL                         differ 0
+DMGINST            fix PASS                         base PASS                         differ 0
+DMGFPS             fix PASS                         base PASS                         differ 0
+DMGINTEGRITY       fix PASS                         base PASS                         differ 0
+DMGSKIN            fix PASS                         base PASS                         differ 0
+DMGSETTLE          fix FAIL                         base FAIL                         differ 0
+DMGDRIVE           fix PASS                         base PASS                         differ 0
+DMGNOSEOVER        fix PASS                         base PASS                         differ 0
+DMGSKINGPU         fix PASS                         base PASS                         differ 0
+DMGPAGEW           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+DMGWRECK           fix PASS                         base PASS                         differ 0
+DMGWALL            fix FAIL                         base FAIL                         differ 1
+DMGLOOK            fix PASS                         base PASS                         differ 4
+DMGHEAL            fix PASS                         base PASS                         differ 0
+DMGDAMP            fix FAIL (4)                     base FAIL (4)                     differ 0
+DMGTYRE            fix FAIL (5)                     base FAIL (5)                     differ 0
+DMGFABRIC          fix PASS                         base PASS                         differ 0
+DMGCOMPOSITE       fix PASS                         base PASS                         differ 0
+DMGSCAR            fix FAIL (2 of 111)              base FAIL (2 of 111)              differ 3
+DMGOCCUPANT        fix PASS                         base PASS                         differ 1
+DMGSCUFF           fix PASS                         base PASS                         differ 3
+GFX                fix PASS                         base PASS                         differ 2
+BACKGUARD          fix PASS                         base PASS                         differ 0
+PROGRAMS           fix FAIL (1)                     base FAIL (1)                     differ 1
+CUTFOLD            fix PASS                         base PASS                         differ 0
+COVER              fix PASS                         base PASS                         differ 3
+COVERGROW          fix PASS                         base PASS                         differ 0
+COVERBLOCKS        fix PASS                         base PASS                         differ 2
+WORLDRAIL          fix PASS                         base PASS                         differ 0
+TREEPACKJS         fix PASS                         base PASS                         differ 0
+GRASSSIDES         fix PASS                         base PASS                         differ 0
+GREENGRASS         fix PASS                         base PASS                         differ 0
+LAWN               fix PASS                         base PASS                         differ 1
+FRAMECOST          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 1
+CABINFAR           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+GAUGECULL          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 8
+ROUNDTRIP          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 18
+HOUSEWORKER        fix FAIL (4)                     base FAIL (4)                     differ 0
+PAVEXACT           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+STRIPWORKER        fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+ROADLOD            fix PASS                         base PASS                         differ 0
+MATONCE            fix PASS                         base PASS                         differ 0
+SMALLFAR           fix PASS                         base PASS                         differ 0
+STRIPINC           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+PATCHWORKER        fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
+COMPSTEPS          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 1
+GARAGEFIRST        fix PASS                         base PASS                         differ 2
+FLYPOSE            fix PASS                         base PASS                         differ 0
+STAND              fix PASS                         base PASS                         differ 0
+ROLLSND            fix PASS                         base PASS                         differ 0
+PWA                fix PASS                         base PASS                         differ 0
+WINGSMITH          fix PASS                         base PASS                         differ 0
+UPDATE             fix PASS                         base PASS                         differ 0
+PLANETHUMB         fix PASS                         base PASS                         differ 0
+PLANELISTS         fix PASS                         base PASS                         differ 0
+BOATLAB            fix PASS                         base PASS                         differ 0
+REALREFS           fix PASS                         base PASS                         differ 0
+REALBAND           fix PASS                         base PASS                         differ 0
+CARDDRAG           fix PASS                         base PASS                         differ 0
+FADES              fix PASS                         base PASS                         differ 0
+CONTACT            fix FAIL                         base FAIL                         differ 0
+TERRAINMATCH       fix FAIL                         base KILLED-CHILD (re-run)        differ 5
+SHADOWSKY          fix PASS                         base PASS                         differ 0
+RWYKIT             fix PASS                         base PASS                         differ 0
+RWYLIGHTS          fix PASS                         base PASS                         differ 0
+LAKEBED            fix PASS                         base PASS                         differ 0
+MEDIA              fix PASS                         base PASS                         differ 2
+MATLIB             fix PASS                         base PASS                         differ 0
+GEO                fix PASS                         base PASS                         differ 0
+GROUNDLIB          fix PASS                         base PASS                         differ 0
+KTX2               fix PASS                         base PASS                         differ 0
+BUILD              fix PASS                         base PASS                         differ 0
+SKINMAT            fix PASS                         base PASS                         differ 0
+TAILSKIN           fix PASS                         base PASS                         differ 0
+LIVERYREACH        fix PASS                         base PASS                         differ 0
+LIVERY             fix PASS                         base PASS                         differ 0
+STICKERFIT         fix PASS                         base PASS                         differ 0
+LIVERYSET          fix PASS                         base PASS                         differ 0
+LIVERYTEXT         fix PASS                         base PASS                         differ 0
+LIVERYSTICKERS     fix PASS                         base PASS                         differ 0
+LIVERYSTROKE       fix PASS                         base PASS                         differ 0
+LIVERY10           fix PASS                         base PASS                         differ 0
+WEATHER            fix PASS                         base PASS                         differ 0
+SURF               fix PASS                         base PASS                         differ 0
+LIGHT              fix PASS                         base PASS                         differ 0
+CABINLAMP          fix PASS                         base PASS                         differ 0
+EDBUGS             fix 40 rows, 0 red / PASS        base 40 rows, 0 red / PASS        differ 0
+HISTORY            fix PASS                         base PASS                         differ 0
+BUGPILL            fix PASS                         base PASS                         differ 0
+REFLOCK            fix PASS                         base PASS                         differ 0
+FIT                fix PASS                         base PASS                         differ 0
+HANDLE             fix PASS                         base PASS                         differ 0
+PILLAR             fix PASS                         base PASS                         differ 0
+FITMANUAL          fix PASS                         base PASS                         differ 0
+RAYINDEX           fix PASS                         base PASS                         differ 0
+INSTANT            fix PASS                         base PASS                         differ 2
+DERIVED            fix KILLED-CHILD (re-run)        base FAIL / FAIL / FAIL / FAIL /  differ 27
+PANELGEAR          fix PASS                         base PASS                         differ 0
+SHEDSHADOW         fix PASS                         base KILLED-CHILD (re-run)        differ 40
+ROOMMERGE          fix PASS                         base KILLED-CHILD (re-run)        differ 8
+HANGARVIEW         fix PASS                         base PASS                         differ 0
+GARAGEVIEW         fix 2 packs (jolene_cabin, jolen base 2 packs (jolene_cabin, jolen differ 0
+HINGE              fix PASS                         base PASS                         differ 0
+CLIP               fix PASS                         base PASS                         differ 6
+WINGSPLIT          fix PASS                         base PASS                         differ 0
+CAGEFIT            fix PASS                         base PASS                         differ 0
+FRAMES             fix PASS                         base PASS                         differ 0
+KNIFE              fix PASS                         base PASS                         differ 0
+INTERIORCUT        fix PASS                         base PASS                         differ 0
+BUGBATCH           fix PASS                         base PASS                         differ 0
+DRAFTING           fix PASS                         base PASS                         differ 0
+QSPARITY           fix PASS                         base PASS                         differ 0
+QSCUT              fix PASS                         base PASS                         differ 3
+WORKBENCH          fix PASS                         base PASS                         differ 0
+COMMITHYGIENE      fix PASS                         base PASS                         differ 1
+QUADWIN            fix PASS                         base PASS                         differ 0
+FIN                fix PASS                         base PASS                         differ 0
+COWL               fix PASS                         base PASS                         differ 1
+NACLAG             fix PASS                         base PASS                         differ 0
+ENGMESH            fix PASS                         base PASS                         differ 0
+JOIN               fix PASS                         base PASS                         differ 0
+GEOPARITY          fix PASS                         base PASS                         differ 0
+WINGROWS           fix PASS                         base PASS                         differ 0
+TIPROW             fix PASS                         base PASS                         differ 0
+DESIGNCHECK        fix FAIL                         base FAIL                         differ 0
+PROPCLEAR          fix 38 cards, each disc >= 0.1 m base 38 cards, each disc >= 0.1 m differ 0
+SPECFIX            fix PASS                         base PASS                         differ 0
+JOINPARITY         fix 2 FAIL                       base 2 FAIL                       differ 0
+CREWLOAD           fix FAIL (1)                     base FAIL (1)                     differ 3
+CREWSEATS          fix PASS                         base PASS                         differ 2
+CREWSYM            fix PASS                         base PASS                         differ 0
+ENGINE             fix PASS                         base PASS                         differ 0
+ENGID              fix PASS                         base PASS                         differ 0
+ENGINEDIALS        fix PASS                         base PASS                         differ 0
+STARTER            fix PASS                         base PASS                         differ 0
+FLOATKIT           fix PASS                         base PASS                         differ 0
+SAVE               fix PASS                         base PASS                         differ 0
+BENCH              fix PASS                         base PASS                         differ 0
+BENCHREPORT        fix PASS                         base PASS                         differ 0
+CGBAND             fix PASS                         base PASS                         differ 0
+AIDS               fix PASS                         base PASS                         differ 0
+COOL               fix PASS                         base PASS                         differ 0
+SIMWORKER          fix PASS                         base PASS                         differ 10
+POSEBACK           fix the drawn pose through a tak base the drawn pose through a tak differ 0
+APHONEST           fix KILLED-CHILD (re-run)        base PASS                         differ 9
+WS087              fix PASS                         base PASS                         differ 0
+WS109              fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+GEAR               fix PASS                         base PASS                         differ 0
+BRAKEDRAW          fix PASS                         base PASS                         differ 0
+RETRACT            fix PASS                         base PASS                         differ 0
+HOUSE              fix PASS                         base PASS                         differ 0
+LODS               fix 842 rows over 142 buildings; base 842 rows over 142 buildings; differ 0
+VILLAGE            fix PASS                         base PASS                         differ 0
+BAY                fix PASS                         base PASS                         differ 0
+BEACON             fix PASS                         base PASS                         differ 0
+PARTS              fix PASS                         base PASS                         differ 0
+ENGUNITS           fix PASS                         base PASS                         differ 0
+SHOULDER           fix PASS                         base PASS                         differ 0
+DESIGN             fix PASS                         base PASS                         differ 0
+SPITFIX            fix PASS                         base PASS                         differ 0
+NEWPLANE           fix PASS                         base PASS                         differ 0
+FLEET              fix PASS                         base PASS                         differ 0
+STARTCHOOSER       fix PASS                         base PASS                         differ 0
+VIEW               fix PASS                         base PASS                         differ 0
+STRUT              fix PASS                         base PASS                         differ 0
+STRUTOPT           fix PASS                         base PASS                         differ 0
+WIRES              fix PASS                         base PASS                         differ 0
+PROPFIT            fix PASS                         base PASS                         differ 0
+IDLEPROP           fix PASS                         base PASS                         differ 0
+DRAGROWS           fix PASS                         base PASS                         differ 0
+REF                fix PASS                         base PASS                         differ 0
+BLUEPRINT          fix PASS                         base PASS                         differ 0
+REFBLOCK           fix PASS                         base PASS                         differ 0
+SITE               fix PASS                         base PASS                         differ 0
+HONESTY            fix PASS                         base PASS                         differ 0
+BLDLIGHT           fix PASS                         base PASS                         differ 0
+PARKING            fix PASS                         base PASS                         differ 0
+FENCES             fix PASS                         base PASS                         differ 0
+ROCKS              fix PASS                         base PASS                         differ 0
+WATERRAMP          fix PASS                         base PASS                         differ 0
+PIERS              fix PASS                         base PASS                         differ 0
+SCENERYED          fix PASS                         base PASS                         differ 1
+PATCHFAR           fix PASS                         base PASS                         differ 0
+GROUNDBOX          fix PASS                         base PASS                         differ 0
+PREMRASTER         fix PASS                         base PASS                         differ 1
+PREMCOOK           fix PASS                         base KILLED-CHILD (re-run)        differ 56
+COOKRETRY          fix KILLED-CHILD (re-run)        base PASS                         differ 2
+TARR               fix PASS                         base PASS                         differ 0
+BC7                fix PASS                         base PASS                         differ 0
+TOWNKIT            fix PASS                         base PASS                         differ 0
+KITHOST            fix PASS                         base PASS                         differ 0
+METKIT             fix PASS                         base PASS                         differ 0
+CITYCOOK           fix PASS                         base PASS                         differ 0
+PARKED             fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 4
+FLOWNBAKE          fix PASS                         base PASS                         differ 0
+OBSTACLE           fix PASS                         base PASS                         differ 1
+HITBOX             fix PASS                         base PASS                         differ 0
+HYDRODYN           fix PASS                         base PASS                         differ 2
+WATER              fix PASS                         base PASS                         differ 0
+DRYHULL            fix PASS                         base PASS                         differ 0
+DUST               fix PASS                         base PASS                         differ 21
+SNOWMUDFX          fix PASS                         base FAIL (1)                     differ 4
+SINKVIS            fix PASS                         base PASS                         differ 0
+MUDCOAT            fix PASS                         base PASS                         differ 0
+DEPOSITCOST        fix PASS                         base PASS                         differ 1
+MIRROWN            fix PASS                         base PASS                         differ 0
+HULLOVER           fix PASS                         base PASS                         differ 0
+MUDDEPOSIT         fix PASS                         base PASS                         differ 0
+GFXLOOK            fix PASS                         base PASS                         differ 0
+WHEELSIZE          fix PASS                         base PASS                         differ 0
+ROUGHWHEEL         fix PASS                         base PASS                         differ 0
+MUDLADDER          fix PASS                         base PASS                         differ 0
+WATERDAMP          fix PASS                         base PASS                         differ 0
+WETFX              fix PASS                         base PASS                         differ 0
+PAVEMENT           fix PASS                         base PASS                         differ 1
+MICRO              fix PASS                         base PASS                         differ 0
+AFB0220            fix PASS                         base PASS                         differ 0
+RWYTREES           fix PASS / PASS / PASS / PASS    base PASS / PASS / PASS / PASS    differ 0
+COVERBOOT          fix PASS                         base PASS                         differ 0
+ROCKDARK           fix PASS                         base PASS                         differ 0
+IMPHOLD            fix PASS                         base PASS                         differ 0
+LIFE               fix PASS                         base PASS                         differ 0
+FLOATS             fix PASS                         base PASS                         differ 0
+WIPLINE            fix PASS                         base PASS                         differ 0
+HULL               fix PASS                         base PASS                         differ 0
+FLOATSCLASSIC      fix PASS                         base PASS                         differ 0
+PETRELTRIM         fix PASS                         base PASS                         differ 0
+FLOATLETTERS       fix PASS                         base PASS                         differ 0
+PLANEFICHE         fix PASS                         base PASS                         differ 0
+WINGSTRUCT         fix PASS                         base PASS                         differ 0
+PLAYER             fix PASS                         base PASS                         differ 0
+GAMEPREM           fix PASS                         base PASS                         differ 0
+WS156              fix PASS                         base PASS                         differ 0
+STORAGE            fix PASS                         base PASS                         differ 0
+STOREDRAW          fix PASS                         base PASS                         differ 0
+POD                fix PASS                         base PASS                         differ 0
+PODEDITOR          fix PASS                         base PASS                         differ 0
+DMGPOD             fix PASS                         base PASS                         differ 0
+CONTRACTS          fix PASS                         base PASS                         differ 0
+MISSIONS           fix PASS                         base PASS                         differ 0
+PERFBENCH          fix PASS                         base PASS                         differ 0
+PROJECTS           fix PASS                         base PASS                         differ 0
+STORYPACK          fix PASS                         base PASS                         differ 0
+MISSIONPROPS       fix PASS                         base PASS                         differ 0
+MISSIONLIVE        fix PASS                         base PASS                         differ 0
+STAGES             fix PASS                         base PASS                         differ 0
+STORY              fix PASS                         base PASS                         differ 0
+CANDIDATES         fix PASS                         base PASS                         differ 0
+CERTGATES          fix PASS                         base PASS                         differ 0
+NAMES              fix PASS                         base PASS                         differ 0
+ROUTES             fix PASS                         base PASS                         differ 0
+TECH               fix PASS                         base PASS                         differ 0
+ECON               fix PASS                         base PASS                         differ 0
+PRICE              fix PASS                         base PASS                         differ 0
+WEARTAB            fix PASS                         base PASS                         differ 0
+WEARPRICE          fix PASS                         base PASS                         differ 0
+PROCURE            fix PASS                         base PASS                         differ 0
+SNAPSHOTS          fix PASS                         base PASS                         differ 0
+FREIGHT            fix PASS                         base PASS                         differ 0
+PILOTS             fix PASS                         base PASS                         differ 0
+NODUMMY            fix FAIL                         base FAIL                         differ 0
+HANGAR             fix PASS                         base PASS                         differ 0
+DERELICT           fix PASS                         base PASS                         differ 0
+ENERGYBASE         fix PASS                         base PASS                         differ 0
+ENERGY             fix PASS                         base PASS                         differ 0
+TANKTAIL           fix PASS                         base PASS                         differ 0
+TANKMOUNT          fix PASS                         base PASS                         differ 0
+TANKBAYS           fix PASS                         base PASS                         differ 0
+RPM                fix PASS                         base PASS                         differ 0
+ENGTORQUE          fix PASS                         base PASS                         differ 0
+HEADING            fix PASS                         base PASS                         differ 0
+PANEL              fix PASS                         base PASS                         differ 0
+DASH               fix PASS                         base PASS                         differ 0
+ELEC               fix PASS                         base PASS                         differ 0
+GPSFACE            fix PASS                         base FAIL                         differ 6
+WORLD              fix PASS                         base PASS                         differ 0
+HYDRO              fix PASS                         base PASS                         differ 0
+BIOME              fix FAIL                         base FAIL                         differ 0
+SETTLE             fix FAIL                         base FAIL                         differ 0
+AERO               fix PASS                         base PASS                         differ 0
+FLEX               fix PASS / PASS / PASS           base PASS / PASS / PASS           differ 0
+LOAD               fix PASS                         base PASS                         differ 0
+WINGFLEX           fix FAIL (1)                     base FAIL (1)                     differ 0
+LINKFLEX           fix PASS                         base PASS                         differ 0
+MOUNT              fix PASS                         base PASS                         differ 0
+ENGCONFIG          fix FAIL                         base FAIL                         differ 0
+ENGDRAWN           fix PASS                         base PASS                         differ 0
+AUDIOENG           fix PASS                         base PASS                         differ 1
+OBSTFRAME          fix PASS                         base PASS                         differ 0
+SCENES             fix PASS                         base PASS                         differ 0
+STRIPGROUND        fix PASS                         base PASS                         differ 0
+GENPAIRS           fix PASS                         base PASS                         differ 0
+BUILT              fix PASS                         base PASS                         differ 5

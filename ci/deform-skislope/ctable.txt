@@ -1,7 +1,7 @@
-C: 422 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 57; NO VERDICT: 21
+C: 423 of 423 core NODE gates run on both sides; FIX-only red rows: 2 (in 1 gates); gates with differing lines: 55; NO VERDICT: 19
 gates red on FIX: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT TERRAINMATCH DERIVED DESIGNCHECK CREWLOAD NODUMMY BIOME SETTLE WINGFLEX ENGCONFIG
-gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS FRAMECOST HOUSEWORKER CONTACT DERIVED DESIGNCHECK CREWLOAD SNOWMUDFX NODUMMY GPSFACE BIOME SETTLE WINGFLEX ENGCONFIG
-NO VERDICT: PHONETRIP (fix PASS, base KILLED-CHILD (re-run)); DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGWIND (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base PASS); FRAMECOST (fix KILLED-CHILD (re-run), base FAIL (15)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); TERRAINMATCH (fix FAIL, base KILLED-CHILD (re-run)); DERIVED (fix KILLED-CHILD (re-run), base FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / PASS); SHEDSHADOW (fix PASS, base KILLED-CHILD (re-run)); ROOMMERGE (fix PASS, base KILLED-CHILD (re-run)); APHONEST (fix KILLED-CHILD (re-run), base PASS); PREMCOOK (fix PASS, base KILLED-CHILD (re-run)); COOKRETRY (fix KILLED-CHILD (re-run), base PASS); PARKED (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
+gates red on BASE: TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR PROGRAMS HOUSEWORKER CONTACT DERIVED DESIGNCHECK CREWLOAD SNOWMUDFX NODUMMY GPSFACE BIOME SETTLE WINGFLEX ENGCONFIG
+NO VERDICT: DMGGEAR (fix CUT (1800 s), base CUT (1800 s)); DMGPAGEW (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); FRAMECOST (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); CABINFAR (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); GAUGECULL (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); ROUNDTRIP (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PAVEXACT (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); STRIPINC (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); PATCHWORKER (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); COMPSTEPS (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run)); TERRAINMATCH (fix FAIL, base KILLED-CHILD (re-run)); DERIVED (fix KILLED-CHILD (re-run), base FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / FAIL / PASS); SHEDSHADOW (fix PASS, base KILLED-CHILD (re-run)); ROOMMERGE (fix PASS, base KILLED-CHILD (re-run)); APHONEST (fix KILLED-CHILD (re-run), base PASS); PREMCOOK (fix PASS, base KILLED-CHILD (re-run)); COOKRETRY (fix KILLED-CHILD (re-run), base PASS); PARKED (fix KILLED-CHILD (re-run), base KILLED-CHILD (re-run))
 
 FIX-ONLY RED ROWS (word for word):
   TERRAINMATCH: FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
@@ -40,10 +40,6 @@ DIFFERING LINES (base -, fix +; timings masked):
   == BIPLANE (1)
     -  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.74x)
     +  ok   a biplane builds in under 3x the stock (floored at <t>)  (2.14x)
-  == PHONETRIP (2)
-    -(exit code null)
-    +PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
-    +GATE PHONETRIP: PASS
   == TESTFIELD (1)
     -  ok   the test field is made in < <t> (12)
     +  ok   the test field is made in < <t> (4)
@@ -74,17 +70,6 @@ DIFFERING LINES (base -, fix +; timings masked):
     +  ok    computed once per build (<t> in node: flight cases 4392.15, bench 50.16, the dynamic ones 24253.58); a second build of the same spec takes it from the cache in <t>
     -  ok    computed once per build (<t> in node: flight cases 11664.88, bench 87.74, the dynamic ones 71095.78); a second build of the same spec takes it from the cache in <t>
     +  ok    computed once per build (<t> in node: flight cases 11782.97, bench 84.57, the dynamic ones 62019.52); a second build of the same spec takes it from the cache in <t>
-  == DMGPAGEW (7)
-    -  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, <t> of sim time; the worker's verdict {"reason":"a fus member broke"}; wall <t>, 7617 MB
-    -  the page: {"br":107,"firstT":1.367,"recs":127,"riding":744264,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
-    -  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":1594},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tub
-    -  the cut-through at the end: {"recs":50,"copies":11556,"clipped":9954,"meshes":51,"bad":0,"built":59,"refills":613}
-    -  the wreck lying, the last <t> of <t> more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
-    -  ok    the worker's breaks on the page, the skin break and the debris ran there
-    -GATE DMGPAGEW: PASS
-    +  FAIL  child exit null SIGKILL
-    +GATE DMGPAGEW: FAIL
-    +(exit code 1)
   == DMGWALL (1)
     -  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5283432 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
     +  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5280619 -> 0; torn w/o damage base 0 -> 0, w/o strain 1839 -> 976; bind <t>, over 8 0/38050
@@ -137,53 +122,9 @@ DIFFERING LINES (base -, fix +; timings masked):
   == LAWN (1)
     -  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 2.84, the lawn 13.03))
     +  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, <t> (the near grass 1.58, the lawn 6.81))
-  == FRAMECOST (229)
-    -  ok   cub: the page booted, rolled out and rendered its views  (garage <t>, roll-out <t>, total <t> wall; 490 programs; page errors 180)
-    -       memory after the roll-out (MiB, reported): {"heapUsed":902.3,"arrayBuffers":3378.5,"external":3445.9,"rss":4814}; at the end {"heapUsed":902.1,"arrayBuffers":3384.8,"external":3452.1,"rss":4912.7}
-    -  ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":41,"hidden":1,"alone":1}})
-    -       reads (reported): garage 1664 fetches 244.6 MiB, 260 images 55.5 MiB, canvas drawImage 701 / getImageData 645 (663.0 MiB); roll-out 0 fetches 0.0 MiB, 0 images 0.0 MiB, canvas drawImage 7 / getImageData 6 (7.6 MiB)
-    -       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 892 worker messages
-    -       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
-    -  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
-    -  info cub stand: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
-    -  info cub taxi: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
-    -  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
-    -  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
-    -  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
-    -  ok   cub: no script, timer or frame of the page threw
-    -  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
-    +  FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
-    -       memory after the roll-out (MiB, reported): {"heapUsed":978.2,"arrayBuffers":3394.9,"external":3462.3,"rss":5055.6}; at the end {"heapUsed":979.1,"arrayBuffers":3401.3,"external":3468.6,"rss":5048.5}
-    +       memory after the roll-out (MiB, reported): {"heapUsed":977.6,"arrayBuffers":3394.9,"external":3462.3,"rss":4928.9}; at the end {"heapUsed":978.6,"arrayBuffers":3401.3,"external":3468.6,"rss":4932.7}
-    -  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (1 counters: cb.onBeforeRender 4 -> 104)
-    -  ok   SELF-TEST b_uniformPerFrame_x1092 turns the gate red  (3 counters: gl.uniform1f 421 -> 436; gl.uniform3f 225.5 -> 257; gl.uniform4fv 1690 -> 1770)
-    -  ok   SELF-TEST c_matrixAutoUpdate_x15893 turns the gate red  (2 counters: three.updateMatrix 4010 -> 4881)
-    -  ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 90 -> 202; draws.own 86 -> 202)
-    -  cub · stand · per frame: counter, baseline, now
-    -    stand/bytes.bufferSubData                         19072      15296  down
-    -    stand/bytes.texSubImage2D                        124992      72828  down
-    -    stand/bytes.uniforms                             414928     316766  down
-    -    stand/cb.onAfterRender                                2          2  
-    -    stand/cb.onBeforeRender                               4          4  
-    -    stand/draws.main                                   1034        844  down
-    -    stand/draws.other                                    17         17  
-    -    stand/draws.total                                  1097        884  down
-    -    stand/gl.bindTexture                                745        651  down
-    -    stand/gl.bindVertexArray                           1079        869  down
-    -    stand/gl.bufferSubData                               13         13  
-    -    stand/gl.calls                                   9033.5     7373.5  down
-    -    stand/gl.texSubImage2D                               71         48  down
-    -    stand/gl.uniform1f                                  498        421  down
-    -    stand/gl.uniform1fv                                  24          6  down
-    -    stand/gl.uniform1i                                    2          2  
-    -    stand/gl.uniform2f                                  130        100  down
-    -    stand/gl.uniform3f                                  128      225.5  ALLOW
-    ... 195 more
-  == CABINFAR (2)
-    -FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit null 
-    -FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit null 
-    +FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0 
-    +FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+  == FRAMECOST (1)
+    -       memory after the roll-out (MiB, reported): {"heapUsed":977.9,"arrayBuffers":3394.9,"external":3462.3,"rss":4959.1}; at the end {"heapUsed":978.6,"arrayBuffers":3401.3,"external":3468.6,"rss":4948.6}
+    +       memory after the roll-out (MiB, reported): {"heapUsed":978,"arrayBuffers":3394.9,"external":3462.3,"rss":5036.5}; at the end {"heapUsed":979,"arrayBuffers":3401.3,"external":3468.6,"rss":5032.8}
   == GAUGECULL (8)
     -ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 271 / 271
     -ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
@@ -237,6 +178,11 @@ DIFFERING LINES (base -, fix +; timings masked):
     -  index.html 21944247 B (21429.9 KB, 7224.8 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
     +  4872 references from 112 manifests, 4872 files in media/ · index.html 20.93 MiB, 7.06 MiB gzipped (budget 7.5), +2.6 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
     +  index.html 21946892 B (21432.5 KB, 7225.9 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the dra
+  == INSTANT (2)
+    -  wall cub: <t> (boot <t>; slowest rows dashBack <t>, halfW <t>, seatH <t>)
+    +  wall cub: <t> (boot <t>; slowest rows dashBack <t>, noseDroop <t>, halfW <t>)
+    -  wall metal: <t> (boot <t>; slowest rows dashBack <t>, rimW <t>, halfW <t>)
+    +  wall metal: <t> (boot <t>; slowest rows dashBack <t>, paxLen <t>, wgSpan <t>)
   == DERIVED (27)
     -  FAIL list:2 Jodel D112: NO VERDICT, its process ended first (signal SIGKILL)
     +  == list:2 Jodel D112  derived reads on: none
@@ -645,7 +591,7 @@ CTXRESTORE         fix PASS                         base PASS                   
 GLLOSS             fix PASS                         base PASS                         differ 0
 PHONEFX            fix PASS                         base PASS                         differ 0
 PHONEBENCH         fix PASS                         base PASS                         differ 0
-PHONETRIP          fix PASS                         base KILLED-CHILD (re-run)        differ 2
+PHONETRIP          fix PASS                         base PASS                         differ 0
 PHONELAND          fix PASS                         base PASS                         differ 0
 TESTFIELD          fix PASS                         base PASS                         differ 1
 BOOT               fix PASS                         base PASS                         differ 0
@@ -675,7 +621,7 @@ SKIS               fix PASS                         base PASS                   
 WORKSHOP           fix PASS                         base PASS                         differ 0
 EXPERIENCE         fix PASS                         base PASS                         differ 0
 CERTPACE           fix PASS                         base PASS                         differ 0
-DMGWIND            fix CUT (1800 s)                 base CUT (1800 s)                 differ 0
+DMGWIND            fix PASS                         base PASS                         differ 0
 DMGNOSE            fix PASS                         base PASS                         differ 0
 DMGFALL            fix PASS                         base PASS                         differ 0
 DMGCLUSTERS        fix FAIL                         base FAIL                         differ 0
@@ -687,7 +633,7 @@ DMGSETTLE          fix FAIL                         base FAIL                   
 DMGDRIVE           fix PASS                         base PASS                         differ 0
 DMGNOSEOVER        fix PASS                         base PASS                         differ 0
 DMGSKINGPU         fix PASS                         base PASS                         differ 0
-DMGPAGEW           fix KILLED-CHILD (re-run)        base PASS                         differ 7
+DMGPAGEW           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
 DMGWRECK           fix PASS                         base PASS                         differ 0
 DMGWALL            fix FAIL                         base FAIL                         differ 1
 DMGLOOK            fix PASS                         base PASS                         differ 4
@@ -711,8 +657,8 @@ TREEPACKJS         fix PASS                         base PASS                   
 GRASSSIDES         fix PASS                         base PASS                         differ 0
 GREENGRASS         fix PASS                         base PASS                         differ 0
 LAWN               fix PASS                         base PASS                         differ 1
-FRAMECOST          fix KILLED-CHILD (re-run)        base FAIL (15)                    differ 229
-CABINFAR           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 2
+FRAMECOST          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 1
+CABINFAR           fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 0
 GAUGECULL          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 8
 ROUNDTRIP          fix KILLED-CHILD (re-run)        base KILLED-CHILD (re-run)        differ 18
 HOUSEWORKER        fix FAIL (4)                     base FAIL (4)                     differ 0
@@ -773,7 +719,7 @@ HANDLE             fix PASS                         base PASS                   
 PILLAR             fix PASS                         base PASS                         differ 0
 FITMANUAL          fix PASS                         base PASS                         differ 0
 RAYINDEX           fix PASS                         base PASS                         differ 0
-INSTANT            NOT RUN YET
+INSTANT            fix PASS                         base PASS                         differ 2
 DERIVED            fix KILLED-CHILD (re-run)        base FAIL / FAIL / FAIL / FAIL /  differ 27
 PANELGEAR          fix PASS                         base PASS                         differ 0
 SHEDSHADOW         fix PASS                         base KILLED-CHILD (re-run)        differ 40
