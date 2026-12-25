@@ -38,6 +38,33 @@ const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0d
 // (E1 added the last two: it changed the sheet's spec door and the cowl's generator as well. The join and the core are not
 // read through the override: their A/B is two whole trees, ENGUNITS E1 in HANDOVER.md)
 const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
+// (WS-482's angled-leg rows at their default: the A/B strip below; agSusp has no per-station copy on the gear page)
+const WS482_AG = { agIn: 0.4, agOut: 0.45, agBend: 90, agTilt: 0, agSusp: 0 };
+// (WS-610a's strut-foot station at its default, 58942f5c1 via planes-strutfoot-1: the same strip, one key, no per-station copy)
+const WS610A_DEF = { wgStrutSta: 0.5 };
+// (the two strips as ONE function, used by the worker and by the NEG rows in 5: a key goes only while it holds its default)
+const stripDefaults = sp => { if (!sp) return sp;
+  for (const k in WS482_AG) for (const p of ['', 's1_', 's2_']) if (sp[p + k] === WS482_AG[k]) delete sp[p + k];
+  for (const k in WS610A_DEF) if (sp[k] === WS610A_DEF[k]) delete sp[k];
+  return sp; };
+// WS-518 (A0's ruling 25 Dec, via * A0 REDS): #124 Dart 40 is scoop 2's demo plane (c47b43359, 22 Dec: a mirrored pair of
+// the scoop turned to the flanks), a row the base's layers cannot draw. It stays in check 5's count by an EXACT rule:
+//  (1) its scoop-2 rows off (cw_scoop2On 0), this tree's spec is byte-identical to the base's of the same card;
+//  (2) scoop 2 on moves only the fields below (the switch itself, the scoop's mouths and their count);
+//  (3) with scoop 2 on, those fields hold the card's own values at today's rows.
+const WS518 = { file: 'builds/player/blue_plane_4_2026-12-20.json', commit: 'c47b43359',
+  moves: ['cage.cw_scoop2On', 'cooling.scoop', 'cooling.scoopAlt', 'cooling.scoopN'],
+  pin: { scoop: 0.26399, scoopAlt: 0.26131, scoopN: 3 } };
+// (the spec fields that differ between two specs, by path)
+const specDiff = (a, b, p = '', out = []) => {
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) specDiff(a[k], b[k], p ? p + '.' + k : k, out);
+  } else out.push(p);
+  return out;
+};
+const ws518Moves = (on, off) => { const d = specDiff(on, off); return { d, ok: d.includes('cooling.scoop') && d.every(f => WS518.moves.includes(f)) }; };
+const ws518Pin = on => { const c = (on && on.cooling) || {}; return Object.keys(WS518.pin).every(k => c[k] === WS518.pin[k]); };
 // --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
 if (process.argv.includes('--worker')) {
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -45,6 +72,14 @@ if (process.argv.includes('--worker')) {
   let out;
   try {
     const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
+    // WS-482 STRIP (25 Dec, * Livery for * A0 REDS): the angled leg's rows (2d5e65238, mains leg 5) are ABSENT at their
+    // default on this tree (_cage_gen.js drops them); the BASE's layers predate that table entry, so the current gear page's
+    // defaults leaked into its cage. They are taken off BOTH sides, and only while they hold that default - a moved value
+    // still shows. The BASE stays c1d0e0def: a new base would re-zero every other layer difference since then.
+    const sp = r.spec && r.spec.cage;
+    stripDefaults(sp);
+    // WS-610a STRIP (25 Dec, brutus-3): the lift strut foot's station (58942f5c1) joined the same default-strip table, so its
+    // default leaks from the base's layers the same way - off both sides, only while it holds that default
     // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys this tree's cowl measures for the advisory air
     // model alone (ring, band, gill plate) cannot come out of the BASE's cowl layer, which has no such measure - they leave
     // both sides through the core's own genHeatAdviceOff, the function the certificate store's key drops them with (a no-op
@@ -55,7 +90,7 @@ if (process.argv.includes('--worker')) {
     const H = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), bare = JSON.parse(JSON.stringify(spec));
     for (const e of bare.engines || []) delete e.mountX;                    // (h2: the spec but for E1m's one key)
     out = { h: H(spec), h2: H(bare), errors: r.errors || [],
-            carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
+            carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null), ...(job.spec ? { spec } : {}) };
   } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
   process.stdout.write('\u0001' + JSON.stringify(out));
   process.exit(0);
@@ -340,6 +375,12 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
       "4d Propeller 2 coarse on the same disc: only its pitch is its own, and its thrust law follows it", JSON.stringify(po.engines[1].prop) + ' ' + JSON.stringify(q) + ' vs ' + JSON.stringify(dP.params.prop)); }
   const dS = C.buildGen(JSON.parse(JSON.stringify(same))), dA = C.buildGen(JSON.parse(JSON.stringify(alike))), dO = C.buildGen(JSON.parse(JSON.stringify(own)));
   check(H(dS) === H(dA) && !dS.params.props, '4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)');
+  // ENGOWN-AFT (25 Dec): "its own" still alike wears the cowl it was copied from - the aft cowl's turned scoop and its face
+  // scale kept - and the first row of its own that moves makes it its own shell (the NEG: that row is seen)
+  { const cu = s => JSON.stringify((s.cooling || {}).units || null), moved = go({ eu2_own: 1, eu2_propOwn: 1, eu2_fitNose: 0, eu2_cw_cowlLen: 0.35 });
+    const dM = C.buildGen(JSON.parse(JSON.stringify(moved))), m1 = ((moved.cooling || {}).units || [])[1] || {};
+    check(cu(alike) === cu(same) && !(((alike.cooling || {}).units || [])[1] || {}).own, '4d an engine its own but alike keeps the cowl it wears: the aft turn and the face scale (cooling.units as before)', cu(same) + ' vs ' + cu(alike));
+    check(!!m1.own && H(dM) !== H(dS), '4d ...and one row of its own moved makes it its own shell (NEG: its openings are its own, the build moves)', JSON.stringify(m1)); }
   const pp = dO.params.props || [];
   check(!pp[0] && pp[1] && pp[1].D === 2 && pp[1].Tstatic > dO.params.prop.Tstatic && pp[1].I > dO.params.prop.I,
     "4d the flight model gets Engine 2's own disc: a bigger one pulls harder standing and weighs more in the hand", JSON.stringify(pp[1]) + ' vs ' + JSON.stringify(dO.params.prop));
@@ -514,6 +555,13 @@ else {
     });
     const all = cards.concat(LAYOUTS), jobs = [];
     for (const c of all) for (const ov of [null, dir]) jobs.push({ c, job: { raw: c.raw, file: c.file, ov } });
+    // WS-518: the Dart 40 again, this tree with its spec back, and both sides with its scoop-2 rows off (after the pairs)
+    const w518 = all.find(c => c.file === WS518.file), w518at = jobs.length;
+    if (w518) {
+      const off = JSON.parse(fs.readFileSync(path.join(ROOT, WS518.file), 'utf8')), osp = off.spec || off;
+      osp.cage = Object.assign({}, osp.cage, { cw_scoop2On: 0 });
+      jobs.push({ c: w518, job: { file: WS518.file, ov: null, spec: 1 } }, { c: w518, job: { raw: off, ov: null, spec: 1 } }, { c: w518, job: { raw: off, ov: dir, spec: 1 } });
+    }
     const t0 = Date.now(), res = new Array(jobs.length);
     let next = 0;
     await Promise.all(Array.from({ length: Math.min(JOBS, jobs.length) }, async () => {
@@ -533,10 +581,39 @@ else {
       if (ea !== eb && !(A.errors.filter(e => !FIXED.test(e)).join('\n') === B.errors.filter(e => !FIXED.test(e)).join('\n'))) errd.push(c.label);
       if (VERBOSE) console.log('     ' + c.label + ': ' + A.h.slice(0, 10) + (A.h === B.h ? ' = ' : ' != ') + B.h.slice(0, 10) + (ea !== eb ? '  (errors: ' + A.errors.join(' | ') + ' / base ' + B.errors.join(' | ') + ')' : ''));
     }
+    // WS-518: the Dart 40 is counted by its exact rule, not by its whole-spec hash (named; the rule's three rows below)
+    let w518ok = false;
+    if (w518) {
+      const ON = res[w518at], OFF = res[w518at + 1], OFFB = res[w518at + 2], bad = [ON, OFF, OFFB].find(r => !r || r.err);
+      if (check(!bad, '5 WS-518: #124 Dart 40 loads with scoop 2 on and off, both sides', bad && (bad.err || 'no result'))) {
+        const r1 = check(OFF.h === OFFB.h, '5 WS-518 (1): #124 Dart 40 with its scoop-2 rows off is byte-identical to the base (' + WS518.commit + ')',
+          'this tree ' + OFF.h.slice(0, 10) + ' / base ' + OFFB.h.slice(0, 10) + ': ' + specDiff(OFF.spec, OFFB.spec).slice(0, 6).join(', '));
+        const mv = ws518Moves(ON.spec, OFF.spec);
+        const r2 = check(mv.ok, '5 WS-518 (2): scoop 2 on moves only ' + WS518.moves.join(', '), 'moved: ' + mv.d.join(', '));
+        const c = ON.spec.cooling || {};
+        const r3 = check(ws518Pin(ON.spec), '5 WS-518 (3): scoop 2 on gives the card\'s own scoop ' + WS518.pin.scoop + ', scoopAlt ' + WS518.pin.scoopAlt + ', ' + WS518.pin.scoopN + ' mouths',
+          'scoop ' + c.scoop + ', scoopAlt ' + c.scoopAlt + ', scoopN ' + c.scoopN);
+        // NEG (the rule's teeth, on the spec just loaded): one mouth more or fewer breaks (3); any other field moved breaks (2)
+        const neg = d => { const s = JSON.parse(JSON.stringify(ON.spec)); s.cooling = Object.assign({}, s.cooling); return Object.assign(s.cooling, { scoopN: 3 + d, scoop: +(WS518.pin.scoop / 3 * (3 + d)).toFixed(5) }) && s; };
+        const other = JSON.parse(JSON.stringify(ON.spec)); other.cooling = Object.assign({}, other.cooling, { face: (+other.cooling.face || 0) + 1e-5 });
+        check(!ws518Pin(neg(1)) && !ws518Pin(neg(-1)) && !ws518Moves(other, OFF.spec).ok && ws518Moves(neg(1), OFF.spec).ok,
+          '5 WS-518 NEG: scoopN +/-1 fails (3), cooling.face moved by 1e-5 fails (2)');
+        w518ok = r1 && r2 && r3;
+        const di = diff.indexOf(w518.label);
+        if (di >= 0 && w518ok) diff.splice(di, 1);
+      }
+    }
+    // NEG for the strips (* A0 REDS 25 Dec): a MOVED value is never stripped - two cages that differ only by one stripped key
+    // away from its default still hash apart after the strip (WS-482's s1_agBend 85, WS-610a's wgStrutSta 0.3); at the default, they hash alike
+    { const Hc = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex'), base0 = { cowlOn: 1, wgStruts: 1, gearKind: 0 };
+      const pair = (k, v) => Hc(stripDefaults(Object.assign({}, base0, { [k]: v }))) !== Hc(stripDefaults(Object.assign({}, base0)));
+      const alike = (k, v) => Hc(stripDefaults(Object.assign({}, base0, { [k]: v }))) === Hc(stripDefaults(Object.assign({}, base0)));
+      check(pair('s1_agBend', 85) && pair('wgStrutSta', 0.3) && alike('s1_agBend', 90) && alike('wgStrutSta', 0.5),
+        '5 NEG the strips: a moved s1_agBend (85) or wgStrutSta (0.3) still shows after the strip; only the defaults (90, 0.5) go'); }
     const n = cards.length + LAYOUTS.length;
     check(!broke.length, '5 every card and layout loads through the game\'s chain, both sides', broke.slice(0, 3).join(' | '));
     check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - e1m.length - broke.length) + ' of ' + n +
-      ' (' + cards.length + ' official planes + ' + LAYOUTS.length + ' engine layouts), ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s', diff.slice(0, 6).join(', '));
+      ' (' + cards.length + ' official planes + ' + LAYOUTS.length + ' engine layouts' + (w518ok ? '; #124 Dart 40 by its WS-518 rule' : '') + '), ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s', diff.slice(0, 6).join(', '));
     check(E1M.every(l => e1m.includes(l)), '5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else', 'found: ' + (e1m.join(', ') || 'none'));
     check(!errd.length, '5 the join\'s errors are the base\'s, but for the lost-engine reasons E0 fixed', errd.slice(0, 4).join(', '));
     check(!carried.length, '5 no card\'s spec carries a cage engUnits', carried.join(', '));
