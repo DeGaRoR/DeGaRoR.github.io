@@ -703,8 +703,9 @@ const GATES = [
   { id: 'SMALLFAR', file: '_smallfar_check.js', tier: 'core' },   // SMALL-FAR (20 Dec): a guard rail, a house's trim, a yard's prop too small to be seen is not drawn (its layer, never visible); node only
   { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
-  // byte for byte, every chunk read from the worker; the other families untouched. Two page processes one after the other
-  { id: 'PATCHWORKER', file: '_patchworker_check.js', tier: 'core', wall: 300 },
+  // byte for byte, every chunk read from the worker; the other families untouched. Three page processes one after the other
+  // (WS-629 PATCH-EARLY, 25 Dec: the third asks the patch's questions at Go of two patch hands; NEG rows on its match test)
+  { id: 'PATCHWORKER', file: '_patchworker_check.js', tier: 'core', wall: 450 },
   // GATE COMPSTEPS (PERF-WORLDBUILD, 22 Nov): the premises composed in steps (?compsteps=1) are the premises composed in one
   // task - the overlay's records, the world's aerodromes and every family built from them, byte for byte; the standing
   // premises in force until the swap. Two page processes in node, ~4 min.

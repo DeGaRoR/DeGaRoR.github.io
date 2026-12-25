@@ -88,6 +88,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // G1230 (MEM-BUDGET): the build budget of the player's preset (gfx_settings.js BUDGETS) - what this build makes and
   // holds; null (a gate's stub, no GFX): everything at full
   const BUD = (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function') ? window.GFX.budget() : null;
+  // WS-629 PATCH-EARLY (25 Dec, A0): the premises patch's questions asked of its own hands (render_premises patchEarly) as soon
+  // as the player has pressed Go - asked at each stage below until asked (or never to be): not while the garage is on screen
+  // (garage first: the world builds behind it until Go, gfS.fast), nor before the record's generators are in. The patch
+  // takes the answers at its own step only if they answer its very question; else they are thrown away (GATE PATCHWORKER)
+  const premGarageHeld = () => { const L = typeof window !== 'undefined' ? window.FLYDIY_LAB : null; return !!(L && L.gf && L.gfS && L.gfS.running && !L.gfS.fast); };
+  const premEarly = () => { try { if (world.premises && world.premises.rec && typeof window !== 'undefined' && window.RENDER_PREMISES && window.RENDER_PREMISES.patchEarly) window.RENDER_PREMISES.patchEarly(world, { defer: townGeoDefer(), held: premGarageHeld }); } catch (e) { console.warn('premises: the early patch ask', e); } };
   const BUILT = { done: false, q: [], errs: [] };   // errs (WS-152): what a held callback threw - the warn alone hid the cover block's rockSync for two weeks
   // ROCK-STUDY R1: the rock's terrain bias, in a worker from here (the 'island ground' step waits for it): null = made on the
   // main thread there (no Worker), or not at all (?rocks=0, no island, no hydrology)
@@ -1594,7 +1600,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const groundUnder = () => ({ cls: GU.pin ? 'PIN' : GU.cls, alb: capOf().slice(), target: GU.target.slice(), r: GU.r, mix: Object.assign({}, GU.mix), table: GROUND_ALBEDO });
   let envMap = null, probe = null;
   let envIn = null, probeIn = null, interiorView = false;   // A6: the cabin's own probe (a neutral cap), swapped in for the cockpit view
-  yield 'sky';
+  premEarly(); yield 'sky';
   // PERF-WORLDBUILD (23 Nov 2026): HOSTB - A HOST'S BUDGET IS ARMED (window.FLYDIY_WORLD_BUDGET = { left: () => ms }: the world
   // built behind a live garage). Read once, here. The steps only such a host needs hang on it - the sky in five, the ground
   // colour's rows, the albedo, the island ground's parts, the far terrain's first cut, the water's tile; with none the
@@ -1668,7 +1674,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       decorate: typeof CLOUDS !== 'undefined' && CLOUDS.domeMesh ? es => { const m = CLOUDS.domeMesh(0, 20, 24); if (m) es.add(m); } : null });
     if (probeIn) probeIn.bake(world.day);
   } else {
-  yield 'probe';
+  premEarly(); yield 'probe';
   if (THREE.PMREMGenerator && renderer && renderer.setRenderTarget) {
     const es = new THREE.Scene();
     const domeG = new THREE.SphereGeometry(20, 32, 20);
@@ -1996,7 +2002,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     FAR.on.value = 1;
     coverRender(eye);
   };
-  yield 'light';
+  premEarly(); yield 'light';
   const hemiLight = () => {
     const h = new THREE.HemisphereLight(C(RIG.skyCol), C(RIG.gndCol), RIG.hemi * LIGHT_UNIT);  // pre-ok: applyDay drives it x P
     h.groundColor.multiplyScalar(gb);      // occluded, like every bounce here
@@ -2525,7 +2531,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // baked by island_prep (unlit), one texture over the whole grid, mapped by
     // world position on both rings. The analytic bake still runs for the
     // forest mask and the minimap; its colours are not drawn on an island.
-    yield 'ground';
+    premEarly(); yield 'ground';
     const ISLA = world.island && world.island.albedo && world.island.grid ? world.island : null;
     // THE DRAWN LAKES' FIELD (G751/G753). The ground shader DISCARDS every fragment more than a metre inside the lake
     // field (the lake's quad covers it), so wherever no quad is drawn over a field lake the eye sees through the island
@@ -2764,7 +2770,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       return { name: e.name, key: e.mesh.material.customProgramCacheKey(), material: e.mesh.material, mesh: e.mesh };
     });
-    yield 'island ground';
+    premEarly(); yield 'island ground';
     if (ISLA && ISLA.tint && ISLA.ori1) {
       const G = ISLA.grid, n = G.w * G.h;
       // THE LAYERS PACKED (G424): the six single-channel fields ride two RGBA textures - A = (ori, canopy,
@@ -3215,7 +3221,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const outerTex = islandTex || outerBake;
     outerTexShared = outerTex;
 
-    yield 'ring';
+    premEarly(); yield 'ring';
     const geo = new THREE.PlaneGeometry(2 * INNER, 2 * INNER, 512, 512);
     if (HOSTB) yield 'ring: its plane';
     geo.rotateX(-Math.PI / 2);
@@ -3704,7 +3710,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       groundTier = TIER;
     }
 
-    yield 'far terrain';
+    premEarly(); yield 'far terrain';
     if (world.island && world.island.farRoot) {
       // THE FAR TERRAIN IS THE ASSET (G400, the user: "don't hide terrain
       // geometry in a flight game ... some trees are not on the ground"): the
@@ -4126,7 +4132,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // WORLDRENDER stub, an old page) the stock material stands as it did.
     // ?water=0: the stock material, for an A/B (the perf rig's, the eye's)
     const WSH = (typeof WATER !== 'undefined' && THREE.MeshPhysicalMaterial && !(typeof location !== 'undefined' && /[?&]water=0/.test(location.search))) ? WATER : null;
-    yield 'water';
+    premEarly(); yield 'water';
     if (HOSTB && WSH && WSH.makeTileSteps) yield* WSH.makeTileSteps(THREE);   // (PERF-WORLDBUILD: the detail tile's bake by rows under a host's budget - make() finds it made)
     const waterMat = WSH ? WSH.make(THREE) : new THREE.MeshStandardMaterial({ userData: { progOwner: 'water / sea / plain surface (water shader off)' },
       color: C(0x3a7e96), roughness: 0.16, metalness: 0.0, side: THREE.DoubleSide });
@@ -4282,7 +4288,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       seaNear.visible = true;
     }
 
-    yield 'rivers';
+    premEarly(); yield 'rivers';
     { // stage-1 water: river ribbons + per-cell lake quads at their baked
       // surface heights, one merged mesh, same material as the sea.
       // Edges are trimmed by terrain intersection — ribbons overshoot into
@@ -4559,7 +4565,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }
   }
 
-  yield 'woodland';
+  premEarly(); yield 'woodland';
   { // woodland: the hand-placed trees (TREE_PLACE) on the full ladder - the forest itself is the FILL's (G1481)
     const hsh = (a, b) => { let h = (a * 374761393 + b * 668265263 + 1013904223) | 0;
       h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -6347,7 +6353,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // THE BIOMES (G454.12, BIOMES-IN-GAME-2026-09-20.md): the terrain-type code names a bench
     // mix; the fill draws its species from THAT mix's pool. BIO.map / BIO.mixes are the
     // payload's (tree_prep.py bakes the bench's tuning); F8 edits BIO.map and exports it.
-    yield 'biomes';
+    premEarly(); yield 'biomes';
     const BIO = (typeof BIOMES !== 'undefined' && typeof TREE_PACK !== 'undefined') ? BIOMES.make(TREE_PACK) : null;
     // THE COVER POLYGONS' OWN VEGETATION (G1385 EDITOR-VEG): the premises' vegAt answers first at a point (none, a
     // biome by name, or the polygon's own '@id' mix), BIO.mixHere asks it; the '@' mixes are copied into BIO.mixes
@@ -6894,7 +6900,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       }
     };
-    yield 'trees';
+    premEarly(); yield 'trees';
     // PERF-WORLDBUILD (24 Nov 2026): UNDER A HOST'S BUDGET THE TREE PACKS MEET THE GPU BEFORE THE PLANTING THAT BAKES THEM.
     // plantWoodland bakes the impostors' atlases, and the bake's draws were the tree models' FIRST: three uploaded their maps
     // (377 ms) and their buffers (115-142 ms) at those draws - a 650-750 ms task of the live garage, the worst left (PERF-LEAD's
@@ -6977,7 +6983,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the spacing at a constant chunk size would have quadrupled the per-chunk
     // hitch (~3 -> 12 ms); at 2x it lands near 6 ms, which the burst budget
     // below still hides.
-    yield 'fill';
+    premEarly(); yield 'fill';
     {
       // DENSITY IS A DIAL. NG is the fill grid per 1024 m chunk: 112 is the
       // W17 number (9.1 m spacing, ~11 000/km² before dropout), and a closed
@@ -7667,7 +7673,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       treeSettle().then(() => { TREE_STATE.v = 'ready'; }).catch(() => { TREE_STATE.v = 'fallback'; });
       // THE COVER RING (G454.13): the grass, flowers, rocks and bushes of the biome around the
       // eye, once the payload is in (its materials are the trees' loader's)
-      yield 'cover';
+      premEarly(); yield 'cover';
       if (ISLC && BIO && typeof COVER_RING !== 'undefined' && !/[?&]cover=0/.test(location.search))   // ?cover=0: the ring off (an A/B, and the rigs' control)
         treeSettle().then(() => afterBuild(() => {   // G680: held until the build is whole (its body reads the rest)
           // THE POOLS ARE THE SHADER'S (2026-09-22, the user: "are we sure vegetation does not render on top of
@@ -8370,7 +8376,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // composed ground, the building the aeroplane rolls out of; the apron, the fence, the windsock,
   // the paving and the strip's paint are the premises record's own (materials, surfaces, sites,
   // the strip's look), drawn by render_premises and standStrip below. Nothing analytic is invented.
-  yield 'airfield';
+  premEarly(); yield 'airfield';
   const ISLAND_SITE = !!world.island;
   if (!(world.island && !(siteOf('HOME') && siteOf('HOME').hangar))) { // THE BASE AERODROME, from the ONE declaration (G123)
     // Every number in this block used to be a literal: a 1100 x 30 strip at
@@ -9095,7 +9101,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }   // !ISLAND_SITE
   }
 
-  yield 'settlements';
+  premEarly(); yield 'settlements';
   { // stage-3 settlements: instanced houses/barns + bridge decks
     const BL = world.roadNet.buildings;
     if (BL.length) {
@@ -9211,7 +9217,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // painted with every other below. The build queue drains here at the boot, whole (36 houses,
   // 3 s on an RTX 3080 - a worker or a ladder is owed); after a live edit worldUpdate drains it.
   // the props that come by the hundred (poles, fence stretches) drawn instanced from here on (props.js G515)
-  yield 'props';
+  premEarly(); yield 'props';
   if (typeof propInstAttach === 'function') propInstAttach(THREE, scene);
   let premisesR = null;
   const COMPSTEPS = wbSwitch('compsteps', true);   // (PERF-WORLDBUILD: the composition in steps, below)
@@ -9253,7 +9259,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     try {
       // the patch wears the ring it lies in, chunk by chunk (patchGrounds, G527): the inner ring's material (its
       // baked map, its detail grain) and uv law inside ±INNER, the outer ring's beyond
-      yield 'premises';
+      premEarly(); yield 'premises';
       // G909: a generator the record names may still be loading (build.js MANIFEST.lazy, asked for by world_boot.js)
       for (let n = 0; window.FLYDIY_LAZY && window.FLYDIY_LAZY.pending && window.FLYDIY_LAZY.pending() && n < 2000; n++) yield 'premises: the generators';
       // PERF-WORLDBUILD (22 Nov, ?compsteps=1, opt-in): the renderer's composition - one task of 2.6-2.9 s inside make() -

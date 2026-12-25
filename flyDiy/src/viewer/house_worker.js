@@ -253,7 +253,8 @@ function houseWorkerBody(G, port) {
   // vertex's offset in the batch + the answer's six fields). The page applies its own laws to them; nothing is decided here.
   function patch(m) {
     const W = st.world, per = (m.n + 1) * (m.n + 1);
-    const B0 = []; for (let b = 0; b < m.chunks.length; b += m.batch) B0.push(b);
+    // (WS-629 PATCH-EARLY: m.b0s - the batches this worker answers, the page's patch hands sharing one list; every batch else)
+    const B0 = []; if (Array.isArray(m.b0s)) for (const b of m.b0s) B0.push(b); else for (let b = 0; b < m.chunks.length; b += m.batch) B0.push(b);
     const one = b0 => {
       if (m.epoch !== st.epoch || !st.O) { port.post({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, miss: 'stale' }); return; }
       const t0 = now(), O = st.O, cs = m.chunks.slice(b0, b0 + m.batch), g = new Float64Array(cs.length * per);
@@ -271,19 +272,24 @@ function houseWorkerBody(G, port) {
             const a = O.pavedAt ? O.pavedAt(x, z, m.sideR1) : null; if (a) put(q1, k, a);
             if (q2) { const b = O.pavedAt(x, z); if (b) put(q2, k, b); }
           } }
-        if (m.RES === 2) latKeep(m, cs, g, per, q1.idx);   // (WS-336: kept for the roads' borders, below)
+        if (m.RES === 2 && !m.noLat) latKeep(m, cs, g, per, q1.idx);   // (WS-336: kept for the roads' borders, below; not in a patch hand: it builds no road)
         const P1 = pack(q1), P2 = q2 ? pack(q2) : null, tr = [g.buffer, P1.idx.buffer, P1.d.buffer, P1.dPre.buffer, P1.halfW.buffer].concat(P2 ? [P2.idx.buffer, P2.d.buffer, P2.dPre.buffer, P2.halfW.buffer] : []);
         const ms = now() - t0; st.patchMs = (st.patchMs || 0) + ms; st.patchChunks = (st.patchChunks || 0) + cs.length; st.bytes += sizeOf(tr);
-        send({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, n: cs.length, g, q1: P1, q2: P2, ms }, tr);
+        send({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, n: cs.length, g, q1: P1, q2: P2, ms, mem: m.b0s ? memNow() : undefined }, tr);   // (WS-629: a patch hand tells its memory)
       } catch (e) { port.post({ cmd: 'patchf', epoch: m.epoch, seq: m.seq, b0, miss: 'error: ' + (e && e.message) }); }
       finally { if (W.setWearScales) W.setWearScales(null); }
     };
     // (a unit a batch: the queue below picks the next by what the page reads first)
     return Promise.all(B0.map(b0 => unit(PRI.patch, () => one(b0)))).then(() => {
     port.post({ cmd: 'stats', stats: { built: st.built, hits: st.hits, misses: st.misses, genMs: Math.round(st.genMs), initMs: Math.round(st.initMs), composeMs: Math.round(st.composeMs), cache: !!st.db,
-      mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0) } });
+      mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0),
+      mem: memNow() } });
     });
   }
+  // (WS-629) THE THREAD'S OWN MEMORY, where the thread can tell (node's worker threads: this isolate's heap and its array
+  // buffers, MB; a browser's worker has no such read - null): what a second or third patch hand costs, for the report
+  function memNow() { try { const p = G.process; if (!p || typeof p.memoryUsage !== 'function') return null; const u = p.memoryUsage(), M = v => Math.round((v || 0) / 1048576);
+    return { heapMB: M(u.heapUsed), heapTotalMB: M(u.heapTotal), externalMB: M(u.external), buffersMB: M(u.arrayBuffers) }; } catch (e) { return null; } }
   // PERF-WORLDBUILD (22 Nov): THE MATERIAL MAP (render_premises.js paintMaterialsSteps): the page's own raster function, by
   // its source text (m.src: self-contained, it reads its arguments only), run on this composition; the bytes transferred
   function matmap(m) {
@@ -429,9 +435,10 @@ const HOUSE_WORKER = (() => {
       w.onmessage = e => { try { msg(e.data); } catch (err) { console.warn('house worker message:', err); } };
       w.onerror = err => fail('the worker failed: ' + (err && err.message || err));
       const lazy = HW_LAZY.filter(([g]) => /sport\//.test(o.premises) && g === 'SPORT_GEN' || /marine\//.test(o.premises) && g === 'MARINE_GEN' || /(navaid|utility)\//.test(o.premises) && g === 'NAVAID_GEN' || /meteo\//.test(o.premises) && g === 'METEO_GEN').map(([g]) => g);
-      w.postMessage({ cmd: 'init', fifo: /[?&]hworder=fifo(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''), base, urls, island: o.island, hydro: o.hydro || null, premises: o.premises, raster: !!W.FLYDIY_GROUND_RASTER, variant: W.FLYDIY_TOWN ? (W.FLYDIY_TOWN.all ? 'town' : 'default') : W.FLYDIY_TOWN_VARIANT, lazy, build: ver || 'dev',
-                      flags: { FLYDIY_GROUND_RASTER: W.FLYDIY_GROUND_RASTER } });
-      S.urls = urls;
+      const init = { cmd: 'init', fifo: /[?&]hworder=fifo(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''), base, urls, island: o.island, hydro: o.hydro || null, premises: o.premises, raster: !!W.FLYDIY_GROUND_RASTER, variant: W.FLYDIY_TOWN ? (W.FLYDIY_TOWN.all ? 'town' : 'default') : W.FLYDIY_TOWN_VARIANT, lazy, build: ver || 'dev',
+                      flags: { FLYDIY_GROUND_RASTER: W.FLYDIY_GROUND_RASTER } };
+      w.postMessage(init);
+      S.urls = urls; S.blob = url; S.init = init;   // (WS-629: the patch hands start from the same source and the same init)
       return api;
     } catch (e) { return off('no worker (' + (e && e.message) + ')'); }
   }
@@ -467,6 +474,8 @@ const HOUSE_WORKER = (() => {
   const api = {
     start, compose, post,
     ok: () => S.on && !S.failed,
+    // (WS-629) what a patch hand starts from: the Blob and the init the house worker had (null before it started, or off)
+    source: () => (S.on && !S.failed && S.blob && S.init ? { blob: S.blob, init: S.init } : null),
     set onResult(f) { onResult = f; }, set onFail(f) { onFail = f; }, set onStrip(f) { onStrip = f; }, set onPatch(f) { onPatch = f; }, set onMatmap(f) { onMatmap = f; }, set onPave(f) { onPave = f; },
     // a promise that settles on the worker's next message (the town step waits on it instead of spinning)
     next: () => new Promise(res => { if (!S.on) res(); else waiters.push(res); }),
@@ -476,4 +485,80 @@ const HOUSE_WORKER = (() => {
 })();
 
 if (typeof window !== 'undefined') window.HOUSE_WORKER = HOUSE_WORKER;
-if (typeof module !== 'undefined' && module.exports) module.exports = { HW_V, HW_FILES, HW_LAZY, houseWorkerBody, houseWorkerSource, HOUSE_WORKER };
+
+// ---- WS-629 PATCH-EARLY: THE PATCH'S HANDS ------------------------------------------------------------------------------
+// (A0 25 Dec, on Perf Lead's HP read of a first visit: the world step slept ~41 s on 'patch ground: its fields' - the one house
+// worker answering the patch 32 chunks at a time, in order, while the other cores idled.) Up to three more workers of THIS
+// file's body, each with a world of its own (the house worker's init: the same island boot, the same premises text) and the
+// record composed in it for the patch alone - the pool empty: the planter's pool plants trees, it moves no ground (GATE
+// PATCHWORKER holds the patch to the page's own, byte for byte). They answer the patch's one ask, its batches dealt round the
+// hands (m.b0s: the page reads them in order, so each hand has the next batch but one in hand); nothing else is asked of them
+// - no house, no road, no cache, no lattice kept (m.noLat). render_premises.js patchEarly starts them at Go (never under the
+// garage's own boot; never in the Lab: no island premises there, no house worker - nothing starts) and STOPS them the moment
+// the patch has read its answers or thrown them away: their memory is the world step's alone. Every answer carries the
+// thread's own memory where the thread can tell (memNow: the node gate's report, MB a hand).
+const PATCH_HANDS = (() => {
+  const P = { on: false, why: 'not started', k: 0, ws: [], seq: 0, t0: 0, ready: 0, composed: 0, fails: 0, ended: null, kept: null };
+  let onPatch = null, waiters = [];
+  const W = typeof window !== 'undefined' ? window : {};
+  const now = () => (W.performance || Date).now();
+  const wake = () => { const w = waiters; waiters = []; for (const f of w) f(); };
+  // k hands; rec the record as the page composed it (the hands compose it again, pool empty); lazy the generators it names
+  function start(k, rec, lazy) {
+    if (P.ws.length) return P.on;
+    const src = HOUSE_WORKER.source ? HOUSE_WORKER.source() : null;
+    if (!src) { P.why = 'no house worker'; return false; }
+    if (!(k >= 1)) { P.why = 'no hands'; return false; }
+    P.t0 = now(); P.k = k; P.on = true; P.why = 'starting'; P.ended = null; P.kept = null; P.ready = 0; P.composed = 0; P.fails = 0;
+    for (let i = 0; i < k; i++) {
+      const H = { i, w: null, dead: false, why: null, ready: false, composed: false, initMs: 0, composeMs: 0, patchMs: 0, chunks: 0, mem: null };
+      P.ws.push(H);
+      try { H.w = new Worker(src.blob, { name: 'world / premises patch / hand ' + (i + 1) }); }
+      catch (e) { H.dead = true; H.why = 'no worker (' + (e && e.message) + ')'; P.fails++; continue; }
+      H.w.onmessage = e => { try { msg(H, e.data); } catch (err) { console.warn('patch hand message:', err); } };
+      H.w.onerror = err => die(H, 'the worker failed: ' + (err && err.message || err));
+      H.w.postMessage(Object.assign({}, src.init, { fifo: false }));
+      H.w.postMessage({ cmd: 'compose', epoch: 1, rec, pool: [], lazy: lazy || [], urls: src.init.urls, tallies: null });
+    }
+    if (P.ws.every(H => H.dead)) { stop('no worker'); return false; }
+    P.why = 'started';
+    return true;
+  }
+  function msg(H, m) {
+    if (!m || H.dead) return;
+    if (m.cmd === 'ready') { H.ready = true; H.initMs = m.ms; P.ready++; }
+    else if (m.cmd === 'composed') { H.composed = true; H.composeMs = m.ms; P.composed++; }
+    else if (m.cmd === 'fail') { die(H, 'the worker: ' + m.why); return; }
+    else if (m.cmd === 'patchf') { H.patchMs += m.ms || 0; H.chunks += m.n || 0; if (m.mem) H.mem = m.mem; if (onPatch) onPatch(m); }
+    wake();
+  }
+  function die(H, why) { if (H.dead) return; H.dead = true; H.why = why; P.fails++; try { H.w && H.w.terminate(); } catch (e) {} wake(); }
+  // the patch's ask (render_premises.js patchFieldsAsk's message, the page's own fields): every hand the whole list and its
+  // batches - the r-th hand of n answers b0 = r * batch, (r + n) * batch, ... ; { seq, own: b0 -> its hand } or null
+  function ask(m) {
+    if (!P.on) return null;
+    const live = P.ws.filter(H => !H.dead); if (!live.length) return null;
+    const seq = ++P.seq, own = new Map();
+    live.forEach((H, r) => { const b0s = []; for (let b = r * m.batch; b < m.chunks.length; b += live.length * m.batch) { b0s.push(b); own.set(b, H); }
+      H.w.postMessage(Object.assign({}, m, { cmd: 'patch', epoch: 1, seq, b0s, noLat: true })); });
+    return { seq, own, alive: b0 => { const H = own.get(b0); return !!(H && !H.dead && P.on); } };
+  }
+  // every hand gone - its world with it (kept: what each did, for the report)
+  function stop(why) {
+    P.kept = P.ws.map(H => ({ initMs: Math.round(H.initMs), composeMs: Math.round(H.composeMs), patchMs: Math.round(H.patchMs), chunks: H.chunks, mem: H.mem, why: H.why }));
+    for (const H of P.ws) { try { H.w && H.w.terminate(); } catch (e) {} H.dead = true; }
+    P.ended = { why, at: Math.round(now() - P.t0) }; P.on = false; P.why = 'stopped: ' + why; P.ws = []; onPatch = null; wake();
+  }
+  return {
+    start, ask, stop,
+    on: () => P.on,
+    set onPatch(f) { onPatch = f; },
+    // a promise that settles on any hand's next message (the patch's wait, through the host's sleep)
+    next: () => new Promise(res => { if (!P.on) res(); else waiters.push(res); }),
+    stats: () => ({ on: P.on, why: P.why, k: P.k, ready: P.ready, composed: P.composed, fails: P.fails, ended: P.ended,
+      hands: P.kept || P.ws.map(H => ({ initMs: Math.round(H.initMs), composeMs: Math.round(H.composeMs), patchMs: Math.round(H.patchMs), chunks: H.chunks, mem: H.mem, why: H.why })) }),
+  };
+})();
+
+if (typeof window !== 'undefined') window.PATCH_HANDS = PATCH_HANDS;
+if (typeof module !== 'undefined' && module.exports) module.exports = { HW_V, HW_FILES, HW_LAZY, houseWorkerBody, houseWorkerSource, HOUSE_WORKER, PATCH_HANDS };

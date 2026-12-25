@@ -7,13 +7,19 @@
 // its own laws to the answers (patchFieldsAsk / PATCHF). Two page processes in node (tools/_page_node.js, the house worker
 // on a thread), each booted through the ONE LOADING to the garage with the geometry's arrays kept:
 //   inline   the default: the page asks the core
-//   worker   ?patchw=1
+//   worker   ?patchw=1 (&patchearly=0: the house worker asked as the patch begins)
+//   early    ?patchw=1&patchearly=1&patchwn=2 (WS-629 PATCH-EARLY, 25 Dec: the same questions asked at Go of two patch hands -
+//            house_worker.js PATCH_HANDS - and taken by the patch only when they answer its very question)
 // CHECKS: the worker child read EVERY chunk of the patch from the worker (none sampled on the page, no miss); for each
 // family the world step builds - the patch (every level of every block), the strips, the roads, the paved polygons, the
 // guardrails, the poles, the far terrain - the same meshes, vertices, triangles and DIGEST (every attribute's and index's
-// bytes). REPORT (never ratcheted): the world step's main-thread seconds by family on both sides, the worker's own ms.
+// bytes). The early child: every chunk read from the hands (none from the house worker, none on the page), both hands
+// answering, gone once read; the same digests. NEG (render_premises earlyWhy, the very test earlyTake applies): the early
+// answers refused for a moved wear, another record object, another chunk list, another grid, another sink, another reach.
+// REPORT: the hands' memory, MB a hand (the thread's heap and its array buffers, node's worker threads), their init,
+// composition and patch ms. REPORT (never ratcheted): the world step's main-thread seconds by family on both sides, the worker's own ms.
 //   node tools/_patchworker_check.js                      the two children, the verdict (~4 min)
-//   node tools/_patchworker_check.js --child inline|worker <out.json>
+//   node tools/_patchworker_check.js --child inline|worker|early <out.json>
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const { spawnSync } = require('child_process');
@@ -35,7 +41,7 @@ async function child(side, out) {
           if (!r.done && r.value !== undefined) label = r.value; return r; },
         return(v) { return g.return ? g.return(v) : { done: true, value: v }; }, throw(e) { return g.throw(e); }, [Symbol.iterator]() { return this; } }; };
     wrapped.__px = true; W.buildWorldSceneSteps = wrapped; } };
-  const P = await openPage({ quiet: true, hooks, query: side === 'worker' ? 'patchw=1&roadw=1' : '', workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pw-idb-')), workerWaitMs: 900000 });
+  const P = await openPage({ quiet: true, hooks, query: side === 'worker' ? 'patchw=1&roadw=1&patchearly=0' : side === 'early' ? 'patchw=1&roadw=1&patchearly=1&patchwn=2' : '', workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pw-idb-')), workerWaitMs: 900000 });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 3600000);
   const census = {}, seen = new Set();
@@ -51,7 +57,13 @@ async function child(side, out) {
   let stats = null; try { const w = W.FLIGHT_PROBE.world(), O = w.premises && w.premises.overlay; stats = O && O.pavePolyStats ? O.pavePolyStats() : null; } catch (e) { stats = null; }
   const MB = v => Math.round(v / 1048576);
   const MM = (() => { try { const m = W.WORLD.premises.materialMap(); return { sum: m.sum(), on: m.on, n: m.n, slots: m.slots, bounds: m.bounds }; } catch (e) { return { err: String(e && e.message) }; } })();
-  fs.writeFileSync(out, JSON.stringify({ side, build: W.FLYDIY_BUILD, matmap: MM, patchw: W.FLYDIY_PATCHW ? Object.assign({}, W.FLYDIY_PATCHW) : null, roadw: W.FLYDIY_ROADW ? Object.assign({}, W.FLYDIY_ROADW, { jobs: undefined }) : null, hw: W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null, warns: (P.logs || []).filter(l => /house worker|patch/i.test(String(l)) && /^warn/.test(String(l))).slice(0, 6), reuse: !!(W.PAVEMENT && W.PAVEMENT.REFINE && W.PAVEMENT.REFINE.reuseHeight), poly: stats, census,
+  // (WS-629) the early ask's own record, the hands', and the NEG: earlyWhy - the test the patch applies - on moved questions
+  const RPm = W.RENDER_PREMISES, early = RPm && RPm.earlyState ? RPm.earlyState() : null, hands = W.PATCH_HANDS ? W.PATCH_HANDS.stats() : null;
+  let neg = null;
+  if (RPm && RPm.earlyWhy) { const r0 = {}, E = { rec0: r0, list: ['0,0', '1,0'], RES: 2, n: 32, sink: true, sideR1: 3, wearKey: '{"a":1}' }, Q = o => Object.assign({}, E, o);
+    neg = { same: RPm.earlyWhy(E, Q({})), wear: RPm.earlyWhy(E, Q({ wearKey: '{"a":2}' })), record: RPm.earlyWhy(E, Q({ rec0: {} })), chunks: RPm.earlyWhy(E, Q({ list: ['0,0', '2,0'] })),
+      fewer: RPm.earlyWhy(E, Q({ list: ['0,0'] })), grid: RPm.earlyWhy(E, Q({ RES: 4, n: 16 })), sink: RPm.earlyWhy(E, Q({ sink: false })), reach: RPm.earlyWhy(E, Q({ sideR1: 2 })), none: RPm.earlyWhy(null, E) }; }
+  fs.writeFileSync(out, JSON.stringify({ side, early, hands, neg, build: W.FLYDIY_BUILD, matmap: MM, patchw: W.FLYDIY_PATCHW ? Object.assign({}, W.FLYDIY_PATCHW) : null, roadw: W.FLYDIY_ROADW ? Object.assign({}, W.FLYDIY_ROADW, { jobs: undefined }) : null, hw: W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null, warns: (P.logs || []).filter(l => /house worker|patch/i.test(String(l)) && /^warn/.test(String(l))).slice(0, 6), reuse: !!(W.PAVEMENT && W.PAVEMENT.REFINE && W.PAVEMENT.REFINE.reuseHeight), poly: stats, census,
     ms: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Math.round(v)])), mem: { heapPeakMB: MB(MEM.heap), heapPeakStripsMB: MB(MEM.strips), buffersPeakMB: MB(MEM.buffers) } }));
   process.exit(0);
 }
@@ -77,7 +89,7 @@ async function child(side, out) {
     console.log('0. the worker\'s queue, four asks posted at once: ' + out.join(', '));
     if (out.join(',') !== want) bad.push('the worker\'s queue ran its units in another order than the page reads them (' + out.join(',') + ' for ' + want + ')');
   }
-  for (const side of ['inline', 'worker']) {
+  for (const side of ['inline', 'worker', 'early']) {
     const f = path.join(dir, side + '.json');
     const r = spawnSync(process.execPath, ['--max-old-space-size=6144', __filename, '--child', side, f], { stdio: ['ignore', 'inherit', 'pipe'], maxBuffer: 1 << 28 });
     if (r.status || !fs.existsSync(f)) { console.log('  FAIL the ' + side + ' child: exit ' + r.status + ' ' + String(r.stderr).slice(-1200)); console.log('GATE PATCHWORKER: FAIL'); process.exit(1); }
@@ -100,14 +112,38 @@ async function child(side, out) {
   if (PWs.matmap !== 'worker') bad.push('the material map was not rastered in the worker (' + PWs.matmap + ')');
   if (A.patchw && A.patchw.matmap !== 'here') bad.push('the inline child did not raster its map on the page (' + (A.patchw && A.patchw.matmap) + ')');
   if (B.warns && B.warns.length) bad.push('the page warned: ' + B.warns.join(' | '));
-  console.log('  family           meshes    vertices   triangles   digest inline      digest worker');
+  // ---- WS-629 PATCH-EARLY: the early child
+  const C = R.early, PWe = C.patchw || {}, EH = C.hands || {}, EE = PWe.early || {};
+  console.log('  the early child (?patchearly=1&patchwn=2): ' + JSON.stringify(PWe) + ' | the ask ' + JSON.stringify(C.early ? { why: C.early.why, polls: C.early.polls, at: C.early.at, ms: C.early.ms } : null));
+  console.log('  the hands: ' + JSON.stringify({ k: EH.k, ready: EH.ready, composed: EH.composed, fails: EH.fails, ended: EH.ended }));
+  (EH.hands || []).forEach((h, i) => console.log('    hand ' + (i + 1) + ': init ' + h.initMs + ' ms, compose ' + h.composeMs + ' ms, patch ' + h.patchMs + ' ms over ' + h.chunks + ' chunks, memory ' + (h.mem ? h.mem.heapMB + ' MB heap (' + h.mem.heapTotalMB + ' MB held) + ' + h.mem.buffersMB + ' MB array buffers, ' + h.mem.externalMB + ' MB external' : 'not told') + (h.why ? ' - ' + h.why : '')));
+  if (B.hw && B.hw.mem) console.log('    (the house worker beside them, the worker child: ' + JSON.stringify(B.hw.mem) + ')');
+  if (!(PWe.on === true && PWe.why === 'early' && EE.why === 'taken')) bad.push('the early child\'s patch did not take the early answers (' + PWe.why + ', the ask: ' + EE.why + ')');
+  if (!(PWe.asked > 0 && PWe.used === PWe.asked && PWe.here === 0)) bad.push('not every chunk was read from the hands (' + PWe.used + ' of ' + PWe.asked + ', ' + PWe.here + ' sampled on the page)');
+  if (PWe.asked !== PWs.asked) bad.push('the early list is not the patch\'s own (' + PWe.asked + ' chunks early, ' + PWs.asked + ' asked of the house worker)');
+  const hs = EH.hands || [], sum = hs.reduce((a, h) => a + (h.chunks || 0), 0);
+  if (!(EH.k === 2 && hs.length === 2 && hs.every(h => h.chunks > 0) && sum === PWe.asked)) bad.push('the two hands did not share the patch (' + hs.map(h => h.chunks).join(' + ') + ' of ' + PWe.asked + ' chunks)');
+  if (!(EH.on === false && EH.ended && EH.ended.why === 'read')) bad.push('the hands were not stopped once the patch had read them (' + JSON.stringify(EH.ended) + ')');
+  if (C.hw && C.hw.patchChunks) bad.push('the early child asked the house worker for ' + C.hw.patchChunks + ' patch chunks too');
+  const RWe = C.roadw || {};
+  if (!(RWe.used === RWe.asked && RWe.asked > 0 && RWe.here === 0 && RWe.missed === 0)) bad.push('the early child\'s roads did not all stand from the house worker (' + RWe.used + ' of ' + RWe.asked + ')');
+  if (C.warns && C.warns.length) bad.push('the early page warned: ' + C.warns.join(' | '));
+  const N = C.neg || {};
+  console.log('  NEG (earlyWhy, the patch\'s own test): ' + JSON.stringify(N));
+  if (N.same !== null) bad.push('NEG: the early answers refused for the very question (' + N.same + ')');
+  for (const [k, want] of [['wear', 'the wear'], ['record', 'the record'], ['chunks', 'the chunks'], ['fewer', 'the chunks'], ['grid', 'the grid'], ['sink', 'the sink'], ['reach', 'the side reach'], ['none', 'none asked']])
+    if (N[k] !== want) bad.push('NEG: a moved ' + k + ' was not refused as ' + want + ' (' + N[k] + ')');
+  console.log('  family           meshes    vertices   triangles   digest inline      digest worker      digest early');
   for (const k of [...new Set([...Object.keys(A.census), ...Object.keys(B.census)])].sort()) {
-    const a = A.census[k] || {}, b = B.census[k] || {}, same = a.digest === b.digest && a.meshes === b.meshes && a.verts === b.verts && a.tris === b.tris;
-    console.log('  ' + k.padEnd(16) + String(b.meshes).padStart(7) + String(b.verts).padStart(12) + String(b.tris).padStart(12) + '   ' + a.digest + '   ' + b.digest + (same ? '' : '   DIFFER'));
+    const a = A.census[k] || {}, b = B.census[k] || {}, c = C.census[k] || {}, same = a.digest === b.digest && a.meshes === b.meshes && a.verts === b.verts && a.tris === b.tris;
+    const sameE = a.digest === c.digest && a.meshes === c.meshes && a.verts === c.verts && a.tris === c.tris;
+    console.log('  ' + k.padEnd(16) + String(b.meshes).padStart(7) + String(b.verts).padStart(12) + String(b.tris).padStart(12) + '   ' + a.digest + '   ' + b.digest + '   ' + c.digest + (same && sameE ? '' : '   DIFFER'));
     if (!same) bad.push(k + ': the two builds differ (' + a.meshes + ' / ' + b.meshes + ' meshes, ' + a.verts + ' / ' + b.verts + ' vertices, ' + a.digest + ' / ' + b.digest + ')');
+    if (!sameE) bad.push(k + ': the early build differs from the inline one (' + a.meshes + ' / ' + c.meshes + ' meshes, ' + a.verts + ' / ' + c.verts + ' vertices, ' + a.digest + ' / ' + c.digest + ')');
   }
   for (const k of ['premises:patch', 'pavement', 'road', 'pave']) if (!B.census[k] || !(B.census[k].verts > 0)) bad.push('no ' + k + ' geometry was built: the gate compared nothing');
-  console.log('  the world step by family, the page\'s thread, node ms (inline -> worker): ' + ['patch', 'strips', 'roads', 'paved', 'other'].map(k => k + ' ' + (A.ms[k] || 0) + ' -> ' + (B.ms[k] || 0)).join(', '));
+  console.log('  the world step by family, the page\'s thread, node ms (inline -> worker -> early): ' + ['patch', 'strips', 'roads', 'paved', 'other'].map(k => k + ' ' + (A.ms[k] || 0) + ' -> ' + (B.ms[k] || 0) + ' -> ' + (C.ms[k] || 0)).join(', '));
+  console.log('  the patch\'s wait on its answers (waitMs): worker ' + Math.round(PWs.waitMs || 0) + ' ms, early ' + Math.round(PWe.waitMs || 0) + ' ms; the workers\' compute: house ' + Math.round(PWs.workerMs || 0) + ' ms, hands ' + Math.round(PWe.workerMs || 0) + ' ms');
   for (const b of bad) console.log('  FAIL ' + b);
   console.log('GATE PATCHWORKER: ' + (bad.length ? 'FAIL' : 'PASS'));
   process.exit(bad.length ? 1 : 0);

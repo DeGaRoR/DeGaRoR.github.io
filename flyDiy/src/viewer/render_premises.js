@@ -136,6 +136,102 @@ function* composeSteps(world, rec0, pool) {
   const O = (yield* world.premises.setSteps(rec, { build: buildFor, pool: list })) || PG.compose(rec, world.premises.base, { pool: pool(), globals: window, build: buildFor });
   return { rec, O, pool: list };
 }
+// ---- WS-629 PATCH-EARLY (25 Dec 2026, A0 on Perf Lead's HP read of a first visit) ------------------------------------------
+// THE PATCH'S QUESTIONS ASKED AT GO. The patch's fields (make's patchFieldsAsk: the ground's build read and the pavement twice,
+// at every 2 m vertex) were asked of the house worker as the patch began - the step after make() handed it the composition -
+// and the one worker answered in order while the page slept: ~41 s of the HP's 176 s world step, the other cores idle.
+// patchEarly(world, o) asks the SAME questions, of the patch's own hands (house_worker.js PATCH_HANDS: one to three workers,
+// a world each, the record composed in each), as soon as the player has pressed Go and the record's generators are in:
+//   - the chunk list from the page's standing composition (world.premises.overlay), by make's OWN activeChunks and
+//     extentWorld - cut from make's source at the first call (earlyPlan: the cut tools/_patch_law.js makes; those two stay
+//     where five tools lift them from), the town's chunks left out as make leaves them (o.defer: GEO.split from the start);
+//   - the wear scales, the pavement's sink, the side's reach, the 2 m grid and its batches, as patchFieldsAsk sends them.
+// buildPatchSteps takes the answers ONLY when its own question is the early one, field for field (earlyWhy: the same record
+// object, the same list, grid, sink, side reach and wear scales) - otherwise they are thrown away and the patch asks the house
+// worker as before; a batch read later checks the wear again (a stale batch: the rest sampled on the page, as patchFieldsAsk's).
+// The hands go the moment the patch has read every answer, or thrown them away. GATE PATCHWORKER: the early child's patch the
+// inline child's byte for byte, every chunk from the hands, and the NEG rows (a wear, a record, a list, a grid moved: refused).
+// THE SWITCH: ?patchearly=0 off (=1 on), else FLYDIY_WORLD_DEFAULTS.patchearly, else on under a host's budget (render_world's
+// rule for the world-build switches); ?patchwn=N the hands (1..3; 0 asks nothing early). Default: the cores less two, at most
+// three, one where the build budget is a light preset's (GFX.budget().heapMB 700 or less: laptop, potato).
+const EARLY_P = { s: null, why: 'not asked', polls: 0 };
+const EARLY_G = { PCH: 64, BATCH: 32, sideR1: 3 };   // (make's PCH, patchFieldsAsk's BATCH, PATCH_TUCK.sideR1: earlyWhy holds them to make's)
+let earlyPlanner;
+function earlyPlan() {
+  if (earlyPlanner !== undefined) return earlyPlanner;
+  earlyPlanner = null;
+  try {
+    const RP = String(make), cut = (a, b) => { const i = RP.indexOf(a), j = i < 0 ? -1 : RP.indexOf(b, i); if (i < 0 || j < 0) throw new Error('the cut at ' + a.trim()); return RP.slice(i, j); };
+    const src = cut('  const LONE_OFF = ', '\n') + '\n' + cut('  const extentWorld = () =>', '\n') + '\n' + cut('  const PATCH_OVERRUN = ', '  // THE PATCH IN BLOCKS') +
+      '\nreturn skip => activeChunks(extentWorld(), skip);';
+    const mk = new Function('O', 'PG', 'PCH', src);
+    earlyPlanner = (O, skip) => mk(O, PG, EARLY_G.PCH)(skip);
+  } catch (e) { earlyPlanner = null; EARLY_P.cutErr = String(e && e.message); }
+  return earlyPlanner;
+}
+const earlySwitch = name => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false;
+  const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
+function earlyHands() {
+  const m = typeof location !== 'undefined' && /[?&]patchwn=(\d)(?:&|$)/.exec(location.search || ''); if (m) return Math.min(3, +m[1]);
+  const B = typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function' ? window.GFX.budget() : null;
+  if (B && B.heapMB > 0 && B.heapMB <= 700) return 1;   // (a light preset's budget: one hand, its world held for the patch alone)
+  return Math.max(1, Math.min(3, ((typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4) - 2));
+}
+// the question as the patch asks it: { rec0, list, RES, n, sink, sideR1, wearKey } -> null (the early answers serve it) or why not
+function earlyWhy(E, Q) {
+  if (!E) return 'none asked';
+  if (Q.rec0 !== E.rec0) return 'the record';
+  if (Q.RES !== E.RES || Q.n !== E.n) return 'the grid';
+  if (Q.sink !== E.sink) return 'the sink';
+  if (Q.sideR1 !== E.sideR1) return 'the side reach';
+  if (Q.wearKey !== E.wearKey) return 'the wear';
+  if (Q.list.length !== E.list.length || Q.list.some((k, i) => k !== E.list[i])) return 'the chunks';
+  return null;
+}
+// called by render_world at every stage of the world step until it has asked (or never will): 'asked' once, then the same
+function patchEarly(world, o) {
+  o = o || {}; EARLY_P.polls++;
+  if (EARLY_P.s || EARLY_P.final) return EARLY_P.why;
+  const fin = why => { EARLY_P.final = true; return (EARLY_P.why = why); };
+  const W = typeof window !== 'undefined' ? window : null;
+  if (!earlySwitch('patchearly') || !earlySwitch('patchw')) return fin('off');
+  if (!(W && W.FLYDIY_WORLD_ASYNC === true)) return fin('no host to wait');
+  const PH = W.PATCH_HANDS, HW = W.HOUSE_WORKER;
+  if (!PH || !HW || !HW.ok() || !HW.source || !HW.source()) return fin('no worker');
+  if (!world || !world.premises || !world.premises.overlay || !world.premises.rec || !world.wearScales) return fin('no premises');
+  // (not yet: the garage still on screen - never during its boot nor while the player stays in it, the hands start at Go;
+  //  a generator the record names still loading; the editor open)
+  if (o.held && o.held()) return (EARLY_P.why = 'waiting: the garage');
+  if (W.FLYDIY_LAZY && W.FLYDIY_LAZY.pending && W.FLYDIY_LAZY.pending()) return (EARLY_P.why = 'waiting: the generators');
+  if (W.PREMISES_HOST_OPEN) return (EARLY_P.why = 'waiting: the editor');
+  const k = earlyHands(); if (!(k >= 1)) return fin('no hands (?patchwn=0)');
+  const tL = performance.now(), plan = earlyPlan(); if (!plan) return fin('the cut failed: ' + EARLY_P.cutErr);
+  const O = world.premises.overlay, rec0 = world.premises.rec, defer = typeof o.defer === 'function' ? o.defer : null;
+  let list;
+  try { list = [...plan(O, defer ? (e => !!(e && typeof e.id === 'string' && defer(e.id))) : null).act].sort(); } catch (e) { return fin('the list: ' + (e && e.message)); }
+  if (!list.length) return fin('nothing to ask');
+  const PAVs = typeof PAVEMENT !== 'undefined' ? PAVEMENT : null, RES = 2, n = EARLY_G.PCH / RES;
+  const sink = !!(PAVs && O.pavedAt && PAVs.resolve(null, O.rec, null).recipe), wear = world.wearScales();
+  const lazy = ['SPORT_GEN', 'MARINE_GEN', 'NAVAID_GEN', 'METEO_GEN'].filter(g => !!W[g]);   // (hwComposeNow's)
+  if (!PH.start(k, PG.normalise(rec0), lazy)) return fin('no hands: ' + PH.stats().why);
+  const S = { rec0, list, RES, n, sink, sideR1: EARLY_G.sideR1, wearKey: JSON.stringify(wear), got: new Map(), seq: -1, alive: null, k, t0: performance.now(), batches: 0, workerMs: 0 };
+  PH.onPatch = m => { if (m.seq === S.seq) { S.got.set(m.b0, m); S.batches++; S.workerMs += m.ms || 0; } };
+  const a = PH.ask({ RES, n, PCH: EARLY_G.PCH, batch: EARLY_G.BATCH, sideR1: S.sideR1, sink, wear, chunks: list.map(c => c.split(',').map(Number)) });
+  if (!a) { PH.stop('the ask failed'); return fin('the ask failed'); }
+  S.seq = a.seq; S.alive = a.alive; EARLY_P.s = S; EARLY_P.at = Math.round(S.t0); EARLY_P.ms = Math.round(performance.now() - tL);   // (ms: the page's own cost of the ask - the cut, the list, the hands' start)
+  // (a world step that never reaches its patch - a failure, a record swapped - never keeps the hands: ten minutes, then they go)
+  setTimeout(() => { if (EARLY_P.s === S) { EARLY_P.s = null; EARLY_P.final = true; EARLY_P.why = 'never taken'; PH.stop('never taken'); } }, 600000);
+  return (EARLY_P.why = 'asked');
+}
+// the patch's side: the early answers if they serve this question (EARLY_P.s handed over, once), else null - thrown away, why
+function earlyTake(Q) {
+  const E = EARLY_P.s; if (!E) return null;
+  EARLY_P.s = null;
+  const why = earlyWhy(E, Q);
+  if (why) { EARLY_P.why = 'thrown away: ' + why; EARLY_P.final = true; if (typeof window !== 'undefined' && window.PATCH_HANDS) window.PATCH_HANDS.stop('thrown away: ' + why); return null; }
+  EARLY_P.why = 'taken'; EARLY_P.final = true;
+  return E;
+}
 function make(THREE, scene, world, rec0, opts) {
   const o = Object.assign({ cell: 1, water: true, grass: null, pool: () => [], onBuilt: null, game: false, editing: () => true, patchMat: null, patchUV: null }, opts || {});
   let PRE = o.precomposed && o.precomposed.O && o.game && world.premises ? o.precomposed : null;   // (PERF-WORLDBUILD ?compsteps=1: composed in steps before this call - composeSteps above)
@@ -921,25 +1017,22 @@ function make(THREE, scene, world, rec0, opts) {
   const wbSwitch = (name, underHost) => { const q = typeof location !== 'undefined' ? (location.search || '') : ''; if (new RegExp('[?&]' + name + '=1(?:&|$)').test(q)) return true; if (new RegExp('[?&]' + name + '=0(?:&|$)').test(q)) return false; const D = typeof window !== 'undefined' ? window.FLYDIY_WORLD_DEFAULTS : null; if (D && D[name] !== undefined) return !!D[name]; return !!(underHost && typeof window !== 'undefined' && window.FLYDIY_WORLD_BUDGET); };
   const PATCHW = { on: wbSwitch('patchw', true), seq: 0, asked: 0, used: 0, here: 0, batches: 0, workerMs: 0, waitMs: 0, why: null };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_PATCHW = PATCHW;
-  function patchFieldsAsk(list, RES, n, sink) {
-    if (!PATCHW.on) { PATCHW.why = 'off'; return null; }
-    if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
-    if (!hwOn() || !world.wearScales || !list.length) { PATCHW.why = 'no worker'; return null; }
-    const seq = ++PATCHW.seq, per = (n + 1) * (n + 1), BATCH = 32, got = new Map(), wearKey = JSON.stringify(world.wearScales());
-    let dead = false, cur = null;
-    HWK.onPatch = m => { if (m.seq === seq) { got.set(m.b0, m); PATCHW.batches++; PATCHW.workerMs += m.ms || 0; } };
-    if (!HWK.post({ cmd: 'patch', epoch: HWQ.epoch, seq, RES, n, PCH, batch: BATCH, sideR1: PATCH_TUCK.sideR1, sink: !!sink, wear: world.wearScales(), chunks: list.map(k => k.split(',').map(Number)) })) { PATCHW.why = 'post failed'; return null; }
-    PATCHW.asked = list.length; PATCHW.used = 0; PATCHW.here = 0; PATCHW.why = 'asked';
+  // (WS-629) the early answers serve this renderer's first full build of the record it was made with (rec0), once
+  const EARLY_USED = { done: !o.game, rec0: typeof rec0 !== 'undefined' ? rec0 : null };   // (typeof: the rigs that lift this block run it without make's arguments)
+  // the reader of a patch's answers - the house worker's (patchFieldsAsk) or the early hands' (patchEarlyFor): got, b0 -> a
+  // batch's message; take(c) chunk c's reader, its set(k) filling the holder for vertex k (j * (n + 1) + i); null - not in yet
+  // (alive: the batch can still come), or never (a miss, a stale answer: the soil's scales moved since the ask)
+  function fieldsReader(got, per, BATCH, wearKey, liveFor, wait, end) {
+    let dead = false, cur = null, want = 0;
     // a sparse answer -> the vertex's slot (-1: no pavement there) and one object a hit, shaped as O.pavedAt's
     const open = Q => { const slot = new Int32Array(cur.n * per).fill(-1), obj = [];
       if (Q) for (let t = 0; t < Q.idx.length; t++) { slot[Q.idx[t]] = t; obj.push({ d: Q.d[t], cls: Q.cls[t], halfW: Q.halfW[t], kind: Q.kind[t], id: Q.id[t], dPre: Q.dPre[t] }); }
       return { slot, obj }; };
     const H = { g: 0, q1: null, q2: null };   // (one holder, re-filled a vertex: 3 M objects would be the collector's)
     return {
-      // chunk c's reader: set(k) fills the holder for its vertex k (j * (n + 1) + i); null - not in yet, or never
       take(c) {
         if (dead) return null;
-        const b0 = c - (c % BATCH);
+        const b0 = want = c - (c % BATCH);
         if (!cur || cur.b0 !== b0) {
           const m = got.get(b0); if (!m) return null;
           got.delete(b0);
@@ -949,9 +1042,34 @@ function make(THREE, scene, world, rec0, opts) {
         const base = (c - b0) * per, C = cur;
         return { set(k) { const v = base + k, s1 = C.a.slot[v], s2 = C.b.slot[v]; H.g = C.g[v]; H.q1 = s1 < 0 ? null : C.a.obj[s1]; H.q2 = s2 < 0 ? null : C.b.obj[s2]; return H; } };
       },
-      alive: () => !dead && hwOn(),
-      wait: () => HWK.next(),
+      alive: () => !dead && liveFor(want),
+      wait,
+      end: () => { if (end) end(); },
     };
+  }
+  function patchFieldsAsk(list, RES, n, sink) {
+    if (!PATCHW.on) { PATCHW.why = 'off'; return null; }
+    if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { PATCHW.why = 'no host to wait'; return null; }
+    if (!hwOn() || !world.wearScales || !list.length) { PATCHW.why = 'no worker'; return null; }
+    const seq = ++PATCHW.seq, per = (n + 1) * (n + 1), BATCH = 32, got = new Map(), wearKey = JSON.stringify(world.wearScales());
+    HWK.onPatch = m => { if (m.seq === seq) { got.set(m.b0, m); PATCHW.batches++; PATCHW.workerMs += m.ms || 0; } };
+    if (!HWK.post({ cmd: 'patch', epoch: HWQ.epoch, seq, RES, n, PCH, batch: BATCH, sideR1: PATCH_TUCK.sideR1, sink: !!sink, wear: world.wearScales(), chunks: list.map(k => k.split(',').map(Number)) })) { PATCHW.why = 'post failed'; return null; }
+    PATCHW.asked = list.length; PATCHW.used = 0; PATCHW.here = 0; PATCHW.why = 'asked';
+    return fieldsReader(got, per, BATCH, wearKey, () => hwOn(), () => HWK.next(), null);
+  }
+  // (WS-629 PATCH-EARLY) the answers the patch's hands were asked at Go (patchEarly, above make) - when this question is
+  // theirs, field for field (earlyWhy); null otherwise (thrown away: the house worker is asked, patchFieldsAsk). The first
+  // full build of the record make was handed, never an edit's, a part's or a later record's
+  function patchEarlyFor(list, RES, n, sink) {
+    if (!PATCHW.on || typeof earlyTake !== 'function' || EARLY_USED.done) return null;
+    EARLY_USED.done = true;
+    const E = earlyTake({ rec0: EARLY_USED.rec0, list, RES, n, sink: !!sink, sideR1: PATCH_TUCK.sideR1, wearKey: world.wearScales ? JSON.stringify(world.wearScales()) : null });
+    PATCHW.early = { why: EARLY_P.why, polls: EARLY_P.polls, askedAt: EARLY_P.at || null, ms: EARLY_P.ms || 0 };
+    if (!E) return null;
+    const PH = window.PATCH_HANDS, per = (n + 1) * (n + 1);
+    PATCHW.asked = list.length; PATCHW.used = 0; PATCHW.here = 0; PATCHW.why = 'early'; PATCHW.early.k = E.k;
+    return fieldsReader(E.got, per, EARLY_G.BATCH, E.wearKey, b0 => E.alive(b0), () => PH.next(), () => {
+      PATCHW.batches += E.batches; PATCHW.workerMs += E.workerMs; PH.stop('read'); PATCHW.early.hands = PH.stats(); });
   }
   // part (G2063, TOWN-GEO): { A, blocks } - the blocks named made again on the active set A (the town's chunks joining the
   // patch, geoLaterSteps), each in place of the one standing; without, the whole patch (the town's left out while GEO.split)
@@ -1118,7 +1236,8 @@ function make(THREE, scene, world, rec0, opts) {
     const SK = sinkOf && PL.tolPx > 1 ? new Float32Array(list.length * per) : null;
     let Y = new Float32Array(list.length * per), Y0 = sinkOf ? new Float32Array(list.length * per) : Y, Y1 = sinkOf ? new Float32Array(list.length * per) : Y, UV = new Float32Array(list.length * per * 2), KIND = new Uint8Array(list.length);
     // (PERF-WORLDBUILD ?patchw=1) the core's answers for the whole list asked of the house worker; a chunk's are read below
-    const PWF = part ? null : patchFieldsAsk(list, RES, n, !!sinkOf);
+    // (WS-629 PATCH-EARLY: the answers asked of the patch's hands at Go when they serve this very question, else as before)
+    const PWF = part ? null : (patchEarlyFor(list, RES, n, !!sinkOf) || patchFieldsAsk(list, RES, n, !!sinkOf));
     for (let c = 0; c < list.length; c++) {
       const [ci, cj] = list[c].split(',').map(Number), cx0 = ci * PCH, cz0 = cj * PCH;
       const kc = KIND[c] = kindOf(cx0, cz0), uvOf = (kc && o.patchUV2) || o.patchUV;
@@ -1141,6 +1260,7 @@ function make(THREE, scene, world, rec0, opts) {
       } } finally { PATCHF = null; }
       if (part || (c & 7) === 7 || patchDue()) yield 'patch ground';   // (G2063: a chunk a slice in flight; PERF-WORLDBUILD: a chunk a check under a host's budget - eight were 87-109 ms)
     }
+    if (PWF) PWF.end();   // (WS-629: the early hands go - their worlds with them - once every answer is read)
     // the fine normals: each chunk's own grid, as computeVertexNormals made them on the one mesh
     let NRM = new Float32Array(list.length * per * 3);
     for (let c = 0; c < list.length; c++) { if (c && !(c & 15) && patchDue()) yield 'patch ground'; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
@@ -5722,7 +5842,7 @@ function make(THREE, scene, world, rec0, opts) {
     animalClock: () => (ANIM ? ANIM.clock() : 0),
     obstacle: id => { const R = OBS(); return R ? R.get(id) : null; },   // (G844: one record, its shape - GATE HOUSEWORKER's digest)
     obstacles: () => { const R = OBS(); return R ? R.list().filter(r => OBST_IDS.has(r.id)).map(r => ({ id: r.id, tag: r.tag, x: r.x, z: r.z, yaw: r.yaw, y0: r.y0, top: r.shape.top, cells: r.shape.cells, cell: r.shape.cell })) : []; },
-    setRecord: r => { rec = PG.normalise(r); composedFresh = false; },
+    setRecord: r => { rec = PG.normalise(r); composedFresh = false; EARLY_USED.done = true; },
     lamps: LAMPS,                                                    // G449: the pool (update / mute / gain / litNow)
     // the material map as painted (a probe for scripts and the gate's eyes): the slots, whether their textures
     // arrived, and the map's weights at a world point
@@ -5790,7 +5910,7 @@ function make(THREE, scene, world, rec0, opts) {
   return R;
 }
 
-const API = { make, composeSteps, CHUNK, LAYER_COL, ZONE_COL };
+const API = { make, composeSteps, patchEarly, earlyWhy, earlyState: () => Object.assign({}, EARLY_P, { s: EARLY_P.s ? { k: EARLY_P.s.k, chunks: EARLY_P.s.list.length, batches: EARLY_P.s.batches } : null }), CHUNK, LAYER_COL, ZONE_COL };
 if (typeof window !== 'undefined') window.RENDER_PREMISES = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })();
