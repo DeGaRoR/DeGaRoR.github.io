@@ -201,6 +201,7 @@ var HANGAR_VIEW = (() => {
             skyScene.add(sky); sky.position.copy(capCam.position); sky.visible = true;
             renderer.render(skyScene, capCam);
             sky.visible = vis; sky.position.set(0, 0, 0); if (par) par.add(sky); else skyScene.remove(sky);
+            // (BLACK SKY, 25 Dec: the dome comes back with its matrixWorld at capCam; safe here - this runs from the garage, where the world is not under MATONCE and its next frame walks it; water.js walks it back itself)
           }
           // THE CLOUDS: their march for this eye, composited by the scene's own cloud quad at the cloud's depth
           if (o.clouds && !o.skyLive) { try { o.clouds(renderer, capCam, T); } catch (e) {} }

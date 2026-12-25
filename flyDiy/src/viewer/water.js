@@ -1724,8 +1724,11 @@ const WATER = (() => {
     // and a pond showed white where the forest stood. The depth is cleared after it: nothing of it stands before the scene
     const cq = typeof CLOUDS !== 'undefined' && CLOUDS.compositeMesh ? CLOUDS.compositeMesh() : null;
     if (opts.clouds && (!RG || MIR.ringSky)) { try { opts.clouds(renderer, mc, MIR.rt); } catch (e) {}
-      if (cq && cq.visible && cq.parent && MIR.cloudsFirst !== false) { const par = cq.parent, cs = MIR.cloudScene || (MIR.cloudScene = new THREE.Scene()); cs.add(cq); renderer.autoClear = false; renderer.setRenderTarget(MIR.rt); renderer.render(cs, mc); par.add(cq); renderer.clear(false, true, true); cq.visible = false; } }
-    if (skyPar) { const sky = opts.sky; sky.position.set(0, 0, 0); skyPar.add(sky); }
+      if (cq && cq.visible && cq.parent && MIR.cloudsFirst !== false) { const par = cq.parent, cs = MIR.cloudScene || (MIR.cloudScene = new THREE.Scene()); cs.add(cq); renderer.autoClear = false; renderer.setRenderTarget(MIR.rt); renderer.render(cs, mc); par.add(cq); cq.updateMatrixWorld(true); renderer.clear(false, true, true); cq.visible = false; } }
+    // BLACK SKY (25 Dec): the sky's draw above left the dome's matrixWorld at the MIRRORED eye (its own scene walked it there); under MATONCE (app.js) the main
+    // pass does not walk the scene again, so a frame with a capture drew the camera's 2 m dome round a point 2h under the eye - the eye outside it, the sky the
+    // clear colour (black). The dome and the cloud quad are walked back under their own parents here, before anything else draws them
+    if (skyPar) { const sky = opts.sky; sky.position.set(0, 0, 0); skyPar.add(sky); sky.updateMatrixWorld(true); }
     // the scene's own far CAPPED (the capture's cost is its draw calls; the decor past it is the sky's in the reflection)
     mc.far = Math.min(camera.far, RG ? MIR.ringFar : MIR.far); mc.updateProjectionMatrix();
     // (round 2) THE FRUSTUM OFFSET: only the rows under the water's horizon (+ the walk's margin) are read - the camera's frustum is
