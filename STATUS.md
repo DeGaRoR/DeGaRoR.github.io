@@ -1,15 +1,16 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T12:15:37Z (UTC)
+- updated: 2026-12-25T12:43:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-c172leg-to (take-offs) + regroup-oo-c M3 beside it (memory watched)
-- last progress: 12:15Z M3 started
+- running job: reds-c172leg-to (pilotfix leg) + regroup-oo-c F1 (F0 killed by OOM, re-run alone after)
+- last progress: 12:43Z torun take-offs pushed; M3 FAIL(7) pushed
 - queue: 1. topdir-1 (from * Livery): RUNNING ON TWO HELPERS since 01:13Z (this machine is one lane for reds-fulltip-2): candidate 935e36e34 on session_01RorUqJBQFchUF6tsvTiVF8 -> claude/ci-results-topdir-1; base 88761dc5a on session_01RorUqFQWxECi5ZBowi64Q8 -> claude/ci-results-topdir-1-base (merged into the main branch at the end). 459 node core rows each, build each, --jobs=2; the 20 browser/timing rows SKIPPED.
 2. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 5. regroup-oo-c (from * Garage): RUNNING beside REDS' flights - M3 started 12:2xZ; F3, then F0+F1 after
 6. reds-c172leg-to2 (from * A0 REDS on A0's word): torun2.sh @ d26c83595 (physics-trial-3), after torun's final C172TO DONE
+7. reds-c172leg-to3 (from * A0 REDS): torun3.sh @ b90d1da4b after torun2's C172TO2 DONE; must end before 16:30 local
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
