@@ -1,0 +1,12 @@
+# JOB reds-ph2-c: ref=ff5a4dd65917dabe7637416c909072abcb68999a (physics-trial-2; PHYSICS touched gates re-run, 9 gates, ~96 min of walls; one line one command, from flyDiy/, in order; BUILD first, testing only, NEVER committed)
+node tools/build.js   # physics-trial-2 is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates.js',b)"   # the runner's per-gate timeout 3 h (testing only, never committed)
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANTREL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOWNBAKE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SNAPSHOTS
