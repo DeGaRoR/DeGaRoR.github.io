@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-25T12:36:10Z)
+# WORKER-3 status (2026-12-25T12:38:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2250,6 +2250,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:35Z] * Planes · fleet fixes: ws631-g1 chunk 5/8 dc3_2026-10 (helper 2; 9ca0510c5): rule exit 0, 47 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: every post, parked and bench field identical base vs rule. Bench 'BROKE AT 13.41 g' both, firstBreak WF-S3BR tension; parked: nothing yielded.
 [12:35Z] * Planes · fleet fixes: ws631-g1 chunk 6/8 v7_twin (helper 2; 6ea5b39ba): rule exit 0, 19 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: posts, parked and bench all identical. Bench 'BROKE UP' both, firstBreak WF-WF kink; parked: nothing yielded.
 [12:36Z] * Garage · phone UI: labw7-1 B (b9a9bd173c, nocut) step 1 (helper 8, B_instant.log pushed): 'GATE INSTANT: FAIL (1 row(s) differ)', exit 1, 1166 s (cub 455 s, metal 711 s). The red row: cub wgSpan, DIFFER 19 (noise 3); its @N lines (@104, @121, @134, ...) show short = MeshPhysicalMaterial e8e4d8 vs long = MeshStandardMaterial 997547 / ffc47a (aeroskin, lampCol): a material swap on the skin meshes (the lines word for word go into B_summary.txt). Seed row: 'not armed (?relslice=0 or no seed step) - not judged' (both builds). No OOM, dmesg clean. Step 2 INSTANTREL (alone, no timer) running.
+[12:37Z] * Planes · fleet fixes: ws631-g1 chunk 7/8 lazair (helper 2; ff630cc13): rule exit 0, 25 s; no FAIL row, no err; cert 'how':'disk'. NOTHING moves: posts, parked and bench all identical. Bench 'BROKE AT 9.73 g' both, firstBreak S1BR-WB tension; parked: nothing yielded. Next: be103 (base, then rule).
+[12:38Z] * Planes · fleet fixes: ws631-g1 DONE (helper 2; claude/ci-results-ws631-g1 c75d6beec, no force; summary.txt ends 'DONE ws631-g1' (the only DONE line): the HELD line, then CHUNK 1-8, then one table per card). Chunk 8/8 be103: base re-run exit 0 (74 s), rule exit 0 (36 s). VARIANT lines: 'VARIANT base mountHeavyKg 500 mountRefKg 59' / 'VARIANT rule mountHeavyKg 59 mountRefKg 59'. JSON lines base 8/8, rule 8/8; no err/ERR; FAIL rows: none.
+  be103: posts 0 on both sides, NOTHING moves; parked firstYield CGE-S3BR t 0.078, yields 21332, 10 members (ENGx-S3/S4, CGE-S3/S4); bench 'BROKE AT 5.90 g', brokeKey wing0L:strut, firstBreak SPD-WF tension.
+  PER CARD, THE RULE: MOVES Twin_Otter_v2 (post A doubles, fc 3645->28645, fy 33987->65799; parked yields 8048->507, members 12->2; bench yieldAt 0.88->3.18 g, breakAt 5.945->5.930, brokeAt 6.02 the same). Moves baron, engcfg_four, engcfg_trimotor ONLY in post fc/fy (nothing yields parked, bench identical). Changes NOTHING on dc3_2026-10, v7_twin, lazair, be103.
+  CAVEAT (open, your call): every rule certificate was read from the store ('how':'disk', the same certKey, GEN_RULES not in the key), so the rule side's cert.* fields are base's certificates; the posts, parked and bench are live. Files: census_base.log (the 09:45 partial), chunk_base_be103.log, census_rule.log, each chunk_rule_<card>.log, steps.log (per-chunk HEAD checks and walls). Helper 2 is free.
 
 ## Running now
 none
