@@ -1,3 +1,7 @@
 s1: HEAD e8a37d976ab271f36f4ba03f912349c94c5ddc6c (short=10 e8a37d976a checked; claude/ready/lab-workers-3's tip on origin is e8a37d976ab271f36f4ba03f912349c94c5ddc6c: the same)
 s1: build exit 0 2026-12-25T02:59:59Z
 s1 bootlift end 2026-12-25T03:06:01Z
+s1 bootlift pushed: 2aef670ad2 CI labw-bootlift-1: s1 exit 0, s1_seedwarm0 exit 0, s2 - 03:06:04
+s2: HEAD cbb9f096ae8fd752621a4c036185bdca8b1e5bf9 (short=10 cbb9f096ae checked; claude/ready/lab-workers-2's tip on origin is cbb9f096ae8fd752621a4c036185bdca8b1e5bf9: the same)
+s2: build exit 0 2026-12-25T03:06:17Z
+s2 bootlift end 2026-12-25T03:09:18Z

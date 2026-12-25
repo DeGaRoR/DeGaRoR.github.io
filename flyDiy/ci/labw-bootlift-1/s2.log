@@ -1,0 +1,3 @@
+===== labw-bootlift-1 s2 2026-12-25T03:06:17Z: node tools/_bootlift_check.js --child hard
+{"which":"hard","errors":[],"looks":3,"end":{"state":"gone","ready":false,"fails":["hard timeout"],"steps":["treeBins","aircraft","garage","editor","seed","world","town","parking","trees","ring","settle"],"vS":8},"renders":{"world":0,"shed":7,"other":1486}}
+===== EXIT 0 2026-12-25T03:09:18Z
