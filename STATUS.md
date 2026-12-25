@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-25T14:29:30Z (UTC)
+- updated: 2026-12-25T14:56:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-fullb3-4 then -5, -6 (from * A0 REDS; brutus-3 4ca2120cb, one lane)
-- last progress: 14:29Z list 4 line 4 (DERIVED, 15 aeroplanes); hblb-1 armed for the gap after it. Disk filled by old C172 trees at ~14:3xZ, freed (no write failed)
-- queue: 0. hblb-1 (from * World for A0 via REDS): JOINPARITY,HITBOX,COMMITHYGIENE on A dd211dead and B cecfdc487, ALONE in the gap after reds-fullb3-4 line 4 (line 5 waits for it)
+- running job: reds-fullb3-4 then -5 (from * A0 REDS; brutus-3 4ca2120cb, one lane; -6 moved to WORKER-3; then FREE for REDS' next list - Brutus-3 and physics-trial-4 lists go before every other job)
+- last progress: 14:56Z list 4 line 4 DERIVED 9/15; hblb-1 + reds-b3x3 armed for the gap after it; list 6 moved to WORKER-3
+- queue: 0. hblb-1 (from * World for A0 via REDS): JOINPARITY,HITBOX,COMMITHYGIENE on A dd211dead and B cecfdc487, ALONE in the gap after reds-fullb3-4 line 4 (line 5 waits for it); then reds-b3x3 (from * A0 REDS: COMMITHYGIENE, build, JOIN on 0c84ead24) in the same gap
 1. probematch-1 (from * Livery; after skinflip-2 as asked): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 (no full battery of it held here), build each, --jobs=2, browser/timing rows SKIPPED.
 
 ## Finished jobs
@@ -94,3 +94,4 @@
 - skinflip-2 (from * Livery): STOPPED on Livery's word (A0's ruling) at 11:46Z - candidate run stopped, base helper archived, no verdicts; 'stopped' line on claude/ci-results-skinflip-2
 - reds-c172leg-to3: DROPPED by * A0 REDS (moved to another worker) before it started
 - ws632-5b (from * World): CANCELLED by its sender before it started (never run here, nothing written)
+- reds-fullb3-6: MOVED to WORKER-3 by * A0 REDS before it started (nothing run or pushed here)
