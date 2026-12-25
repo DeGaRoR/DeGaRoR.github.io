@@ -1,0 +1,13 @@
+RUNNING wallguard-p1 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallguard-1, HEAD c527c402fbfd8dacda5d0275d13297d73ac7b214 (want c527c402fbfd8dacda5d0275d13297d73ac7b214); from flyDiy/: bash ci_input/wallguard/job.sh /tmp/wg; every file of /tmp/wg beside this (w8_meta.txt: times, any file left out)
+
+== steps.txt
+(not yet)
+
+== res/U/summary.txt
+(not yet)
+
+== wm/summary.txt
+(not yet)
+
+== res/gates/verdicts.txt
+(not yet)
