@@ -1,0 +1,72 @@
+{
+ "res": {
+  "B": {
+   "side": "B",
+   "error": "no result line",
+   "exit": null,
+   "tail": ""
+  },
+  "A": {
+   "side": "A",
+   "error": "no result line",
+   "exit": null,
+   "tail": ""
+  },
+  "NA": {
+   "side": "NA",
+   "looks": 18209,
+   "started": true,
+   "done": true,
+   "meshes": 1597,
+   "sig": "240d113d",
+   "rebuilt": true,
+   "outAtRebuild": {
+    "on": true,
+    "roads": 60,
+    "polys": 4,
+    "patch": 644,
+    "waits": 1,
+    "stale": 0,
+    "why": "asked",
+    "lagMs": 2000,
+    "lagged": 0,
+    "held": [],
+    "hw": {
+     "hwk": true,
+     "dead": false,
+     "epoch": 1,
+     "ok": true,
+     "composeDue": 0,
+     "errors": 0,
+     "pav": true,
+     "wear": true
+    }
+   },
+   "edit": null,
+   "townGeoW": {
+    "on": true,
+    "roads": 60,
+    "polys": 4,
+    "patch": 644,
+    "waits": 1,
+    "stale": 0,
+    "why": "asked",
+    "lagMs": 2000,
+    "lagged": 0,
+    "held": [],
+    "hw": {
+     "hwk": true,
+     "dead": false,
+     "epoch": 2,
+     "ok": true,
+     "composeDue": 0,
+     "errors": 0,
+     "pav": true,
+     "wear": true
+    }
+   },
+   "townGeo": null
+  }
+ },
+ "sides": "A,B,NA"
+}
