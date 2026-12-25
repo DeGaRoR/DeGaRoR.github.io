@@ -1,7 +1,18 @@
-RUNNING since 2026-12-25T10:01:28Z (building both sides)
-JOB ws632-4 (* World) on WORKER-5: A 8417c0b87ee38d670871697da0192aa165d46170 (HEAD 8417c0b87ee38d670871697da0192aa165d46170), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed)
+RUNNING (towngeo run 1 ended with OOM kills; run 2 with --par 1 now)
+JOB ws632-4 (* World) on WORKER-5: A 8417c0b87ee38d670871697da0192aa165d46170 (HEAD 8417c0b87ee38d670871697da0192aa165d46170), B 00457e2f319d5690143eb84f28a4b85997a1b7a4 (HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4); both built here (testing only, never committed); build exits A 0 B 0
+towngeo RUN 1 (as sent) had page runs killed for memory (each ~5.5 GB, three at once on a 15 GB box): A0's rule, one more run split: --par 1
 
-== TOWNGEO (A only): tools/perf/towngeo_ab.js, its own lines word for word
+== TOWNGEO (A only) RUN 1, as sent (--par 3 default: 3 page runs at once): tools/perf/towngeo_ab.js, its own lines word for word
+  B: {"side":"B","error":"no result line","exit":null,"tail":""}
+  NA: {"side":"NA","error":"no result line","exit":null,"tail":""}
+  A: {"side":"A","error":"no result line","exit":null,"tail":""}
+  NB: {"side":"NB","error":"no result line","exit":null,"tail":""}
+  GA: {"side":"GA","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:26\n    at Object.until (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/_page_node.js:546:15)\n    at async side (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:5)"}
+  GB: {"side":"GB","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:26\n    at Object.until (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/_page_node.js:546:15)\n    at async side (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:5)"}
+    FAIL a run did not finish: no result line
+  TOWNGEO AB: FAIL
+
+== TOWNGEO (A only) RUN 2, once more after the OOM kills of run 1: --par 1 (one page run at a time), same timeout 7200: tools/perf/towngeo_ab.js, its own lines word for word
   not run yet
 
 == gates (both sides, --jobs=2)

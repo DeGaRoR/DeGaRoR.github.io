@@ -1,5 +1,7 @@
 JOB ws632-4; A 8417c0b87ee38d670871697da0192aa165d46170 HEAD 8417c0b87ee38d670871697da0192aa165d46170; B 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f319d5690143eb84f28a4b85997a1b7a4
-start 2026-12-25T10:01:28Z; RUNNING
-nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (towngeo_ab.js given the whole machine; the gates after it)
-commands: cd flyDiy && node tools/build.js (each side); A: timeout 7200 node --max-old-space-size=4096 tools/perf/towngeo_ab.js --out ../ci/ws632-4/towngeo.json; each side: timeout 3600 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,COMPSTEPS,PREMISES,PREMCOOK,COMMITHYGIENE
-OOM kills since start: none
+start 2026-12-25T10:01Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+commands: cd flyDiy && node tools/build.js (each side); A: timeout 7200 node --max-old-space-size=4096 tools/perf/towngeo_ab.js --out ../ci/ws632-4/towngeo.json (RUN 1 as sent; RUN 2 the same with --par 1); each side: timeout 3600 node tools/run_gates.js --no-build --jobs=2 --verbose --only=PATCHWORKER,COMPSTEPS,PREMISES,PREMCOOK,COMMITHYGIENE
+OOM kills since start:
+[Fri Dec 25 10:09:19 2026] Memory cgroup out of memory: Killed process 25372 (node) total-vm:58958856kB, anon-rss:5391656kB, file-rss:33720kB, shmem-rss:0kB, UID:0 pgtabl
+[Fri Dec 25 10:11:27 2026] Memory cgroup out of memory: Killed process 26555 (node) total-vm:58867532kB, anon-rss:5533164kB, file-rss:33528kB, shmem-rss:0kB, UID:0 pgtabl

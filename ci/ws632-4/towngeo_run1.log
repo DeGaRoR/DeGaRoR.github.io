@@ -1,0 +1,8 @@
+B: {"side":"B","error":"no result line","exit":null,"tail":""}
+NA: {"side":"NA","error":"no result line","exit":null,"tail":""}
+A: {"side":"A","error":"no result line","exit":null,"tail":""}
+NB: {"side":"NB","error":"no result line","exit":null,"tail":""}
+GA: {"side":"GA","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:26\n    at Object.until (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/_page_node.js:546:15)\n    at async side (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:5)"}
+GB: {"side":"GB","error":"TypeError: PR.record is not a function\n    at groundEdit (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:37:19)\n    at watch (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:53:27)\n    at /tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:26\n    at Object.until (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/_page_node.js:546:15)\n    at async side (/tmp/claude-0/s/667929134728/scratchpad/w632A/flyDiy/tools/perf/towngeo_ab.js:61:5)"}
+  FAIL a run did not finish: no result line
+TOWNGEO AB: FAIL
