@@ -1,5 +1,5 @@
 reds-fullb3-2a on 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 7 of 8 lines done; updated 18:36:40Z
+RUNNING (WORKER-10, its own container, one lane): 8 of 8 lines done; updated 18:46:30Z
 
 line 00 (node tools/build.js   # brutus-3 is SOUR): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -38,11 +38,11 @@ CGBAND PASS  | GATE CGBAND: PASS
 LEAVES PASS  | GATE LEAVES: PASS
 SNOWMUDFX PASS  | GATE SNOWMUDFX: PASS
 ANIMOTION PASS  | GATE ANIMOTION: PASS
-ENGHEADS-PAGE pending (line 07)
+ENGHEADS-PAGE PASS  | GATE ENGHEADS-PAGE: PASS
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   GLLOSS SKIPPED-BROWSER
   SHEETWORKER SKIPPED-BROWSER
   GARAGEBUGS SKIPPED-BROWSER
 
-counts so far: PASS 22 / FAIL 3 / NO VERDICT 0 / SKIPPED 3
+counts so far: PASS 23 / FAIL 3 / NO VERDICT 0 / SKIPPED 3
