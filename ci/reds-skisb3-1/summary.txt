@@ -3,7 +3,15 @@ RUNNING reds-skisb3-1 (WORKER-3 box, own worktree, one lane): GATE SKIS per ref,
 == 1 00457e2f319d5690143eb84f28a4b85997a1b7a4  [build 0, exit 0 152 s]
   GATE SKIS: PASS
 
-== 2 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d  [not run yet]
+== 2 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d  [build 0, exit 1 163 s]
+  GATE SKIS: FAIL (7)
+      FAIL builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+      FAIL bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+      FAIL builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
 
 == 3 b9438a38449c3167ee4fe3ccd3031996d4a2720a  [not run yet]
 
@@ -17,4 +25,6 @@ RUNNING reds-skisb3-1 (WORKER-3 box, own worktree, one lane): GATE SKIS per ref,
 17:01:30 start; refs resolved after a fetch of claude/a0-brutus-3 + master; tree /workspace/wt-planes-ws332-r1-b3
 out: claude/ci-results-reds-skisb3-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 17:04:39 ref 1 00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD ok build 0 run_gates exit 0 152 s
-17:07:29 ref 7 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD ok build 0 run_gates exit 1 163 s
+17:07:29 ref 2 b6e680b924652c02ba51e8eb3eebc2f98ab0c19d HEAD ok build 0 run_gates exit 1 163 s
+17:07:50 WORKER-3: relaunched (a summary counter bug renamed ref 2's files as 7; renamed back); ref 3 restarted
+17:07:54 start; refs resolved after a fetch of claude/a0-brutus-3 + master; tree /workspace/wt-planes-ws332-r1-b3
