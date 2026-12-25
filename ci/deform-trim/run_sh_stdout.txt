@@ -1,0 +1,1 @@
+grep: /tmp/claude-0/s/667929134728/scratchpad/dtw/ci/deform-trim/summary.txt: input file is also the output

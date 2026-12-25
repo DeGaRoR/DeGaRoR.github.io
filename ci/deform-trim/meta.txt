@@ -3,3 +3,4 @@ cmd: bash ci_tools/deform-trim/run.sh (from the worktree root; its build is test
 start 2026-12-25T09:29:45Z; end 2026-12-25T10:00:36Z; run.sh exit 2
 nproc 4; mem 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
+NOTE (WORKER-5): run.sh's exit 2 comes from its last line only: grep -h "^RESULT" $O/*.txt also matches summary.txt, the file it writes to, so grep printed 'grep: .../ci/deform-trim/summary.txt: input file is also the output' and exited 2. All 9 cuts returned rc 0 (table.txt) and all 9 RESULT lines are in summary.txt. No timeout, no OOM.
