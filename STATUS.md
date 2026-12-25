@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T19:19:28Z (UTC)
+- updated: 2026-12-25T19:19:30Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: card-esc (* A0 REDS (A0's helper, for 26 Dec's reds release; ~19:3xZ: right after reds-angledpins-1, before fullt4-7); ref b7f8c3f8c)
-- last progress: 2026-12-25T19:19:28Z card-esc: DONE
+- running: none
+- last progress: 2026-12-25T19:19:30Z card-esc finished
 
 ## Queue (in order)
 RUNNING: reds-angledpins-1 (* A0 REDS, A0's order 'now, before everything'; 5 refs, _angledleg_check.js --pins; WORKER-9 had posted QUEUED at 18:40Z and not started: WORKER-6 runs it, RUNNING line on the same branch) -> card-esc (* A0 REDS, for 26 Dec's reds release; b7f8c3f8c; CARDESC,BENCH,WINGSMITH,COMMITHYGIENE,UISMOKE) -> reds-fullt4-7 (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> ws629-3 (* World; world/ws629 90988c9d1; PREMISES SKIPPED-TIMING; by 26 Dec noon). (World named a 'Planes · fleet fixes' wallride arm' ahead of ws629-3: WORKER-6 never received that job.)
@@ -98,6 +98,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullb3-7m1 (* A0 REDS, Brutus-3 list 7's FREIGHT/PHONETRIP lines; 4ca2120cb): REDS FULL B3 7M1 DONE 18:11Z 25 Dec, PASS 5 / FAIL 0 / NV 0 -> claude/ci-results-reds-fullb3-7m1 @1d8fb34
 - reds-fullb3-2b: DONE reds-fullb3-2b on 4ca2120cb: PASS 23 / FAIL 2 / NO VERDICT 0 / SKIPPED 6 of 31; red: SKISARDENT,ALTIPORT -> claude/ci-results-reds-fullb3-2b
 - reds-fullb3-2b (* A0 REDS, Brutus-3 list 2 second half; 4ca2120cb): REDS FULL B3 2b DONE 19:02Z 25 Dec, PASS 23 / FAIL 2 (SKISARDENT, ALTIPORT 3 of 4 shards) / NV 0 / SKIPPED 6 -> claude/ci-results-reds-fullb3-2b (its DONE line follows)
+- card-esc: DONE card-esc on b7f8c3f8c: PASS 5 / FAIL 0 / NO VERDICT 0 of 5 -> claude/ci-results-card-esc
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
