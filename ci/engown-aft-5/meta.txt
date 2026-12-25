@@ -3,3 +3,5 @@ start 2026-12-25T07:26:02Z; nproc 4; node v22.23.5; WORKER-3 box, alone
 out: claude/ci-results-engown-aft-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 07:26:06 cand tree /workspace/wt-weld-g1 HEAD ab7583d6489b9d93839c43da64331c8d535d211e (git rev-parse HEAD)
 07:26:09 build cand exit 0
+10:21:43 cand FULL battery STOPPED by WORKER-3 at 55/532 jobs done (* Livery's split: WORKER-6 runs from DMGDETERMINISM on as engown-aft-5b). run_gates runs longest first and prints a gate only when every earlier row is done, so nothing had printed yet: no verdict kept from this run (its progress lines are in cand_gates_full_stopped.log)
+10:21:54 job STOPPED whole on A0's ruling (via * Livery): no part-1 log, no base side

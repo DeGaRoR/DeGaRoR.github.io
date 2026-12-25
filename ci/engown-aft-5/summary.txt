@@ -1,1 +1,1 @@
-RUNNING engown-aft-5 (WORKER-3 box, alone, started 07:26Z): candidate first, then base; ~11 h a side
+STOPPED engown-aft-5 at 10:21Z on A0's ruling (via * Livery): the whole job, by its own pid tree, during the candidate's core battery at 55/532 jobs (started 07:26Z). No verdict kept (run_gates prints a gate only when every earlier row is done; nothing had printed). No base side run.
