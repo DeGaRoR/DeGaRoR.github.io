@@ -25,7 +25,10 @@ const SIDE = opt('side', null), OUT = opt('out', null);
 
 async function side(name) {
   const { openPage } = require('../_page_node.js');
-  const P = await openPage({ quiet: true, query: name === 'A' ? '?patchcook=1' : '' });
+  // the house worker on both sides (GATE PATCHWORKER's door): the patch is the worker's on A and B, the cook read only on A
+  const os = require('os');
+  const P = await openPage({ quiet: true, query: '?patchw=1&roadw=1' + (name === 'A' ? '&patchcook=1' : ''), workers: /house_worker\.js/,
+    idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pc-idb-')), workerWaitMs: 900000 });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
@@ -98,6 +101,15 @@ else (async () => {
   console.log('B: ' + JSON.stringify(B)); console.log('edges: ' + JSON.stringify(E));
   const rows = [], row = (ok, t) => { rows.push((ok ? '  ok   ' : '  FAIL ') + t); return !!ok; };
   let pass = !A.error && !B.error && !!E;
+  // A0's GUARDS: the worker made the patch on both sides and A read the cook - else the rows compare nothing: NO VERDICT
+  const guards = [], guard = (ok, t) => { guards.push((ok ? '  ok   ' : '  OFF  ') + t); return !!ok; };
+  let valid = pass;
+  if (pass) {
+    for (const r of [A, B]) { const w = r.patchw || {}; valid = guard(w.on === true && w.why === 'asked' && w.used > 0, r.side + ': the patch from the worker (on ' + w.on + ', why ' + w.why + ', asked ' + w.asked + ', used ' + w.used + ')') && valid; }
+    const PA = A.patchCook || {}; valid = guard(PA.cells > 0 && PA.used > 0, 'A read cooked heights (cells ' + PA.cells + ', used ' + PA.used + ', exact ' + PA.exact + ')') && valid;
+    valid = guard(!B.patchCook || !B.patchCook.cells, 'B read none (' + JSON.stringify(B.patchCook) + ')') && valid;
+  }
+  console.log('guards:\n' + guards.join('\n'));
   if (pass) {
     const PA = A.patchCook || {};
     pass = row(PA.cells > 0 && PA.refused === 0 && PA.used > 0 && !B.patchCook, 'A read the cook (' + JSON.stringify(PA) + '); B did not') && pass;
@@ -107,8 +119,9 @@ else (async () => {
     pass = row(A.keysMatch === A.keysN && A.neg && A.neg.moved && A.neg.farSame === true, 'NEG: every cooked cell\'s key is its world\'s (' + A.keysMatch + '/' + A.keysN + '); a 3 m raise under cell ' + JSON.stringify(A.neg && A.neg.cell) + ' moves its key, cell ' + JSON.stringify(A.neg && A.neg.far) + ' 1 km off keeps its own') && pass;
   } else rows.push('  FAIL a run did not finish: ' + (A.error || B.error || 'no edge line') + ' ' + (A.tail || B.tail || ''));
   console.log(rows.join('\n'));
-  console.log('PATCHCOOK AB: ' + (pass ? 'PASS' : 'FAIL'));
-  if (OUT) fs.writeFileSync(OUT, JSON.stringify({ A, B, E, rows, pass }, null, 1));
+  const verdict = !valid ? 'NO VERDICT (a guard is off)' : pass ? 'PASS' : 'FAIL';
+  console.log('PATCHCOOK AB: ' + verdict);
+  if (OUT) fs.writeFileSync(OUT, JSON.stringify({ A, B, E, guards, rows, pass: valid && pass, verdict }, null, 1));
   try { if (A.file) fs.unlinkSync(A.file); if (B.file) fs.unlinkSync(B.file); } catch (e) {}
-  process.exit(pass ? 0 : 1);
+  process.exit(!valid ? 2 : pass ? 0 : 1);
 })();
