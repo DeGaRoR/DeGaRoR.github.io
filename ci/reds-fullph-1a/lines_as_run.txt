@@ -1,1 +1,2 @@
 L01 node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds at merge)
+L02 node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build

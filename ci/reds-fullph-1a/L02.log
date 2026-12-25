@@ -1,0 +1,5 @@
+$ (flyDiy/) node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
+# as listed: node tools/build.js   # claude/physics-trial-1 is SOURCES ONLY: build here, testing only, NEVER commit the build
+# HEAD f1b796d932502ced5fb1470778828672a2f813b5 checked; UTC start 2026-12-25T02:44:01Z
+tools/flight_core.js (5402.1 KB), index.html (22108.0 KB), dev.html (156.3 KB), career_core.a60e2ca9.js (688.7 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 6f1d65116df2 (514 named inputs), 3544 ms
+# rc=0 end 2026-12-25T02:44:05Z; OOM kills during: 0
