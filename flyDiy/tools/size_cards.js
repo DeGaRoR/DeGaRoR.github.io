@@ -13,9 +13,9 @@
 //   node tools/size_cards.js --index           src/core/sizing_index.json: the cards' maps by signature (the page's)
 //   node tools/size_cards.js --into=<dir>      the cuts --cut wrote (sizing_<card>.json) written into the cards, each
 //                                              refused unless its 'of' is the card's signature now (the fleet cut)
-//   node tools/size_cards.js --restamp         GEN_SIZE_V 3 -> 4 (A0 25 Dec): each card's v3 stamp PROVEN on its own
-//                                              design and frame (the v3 key, frozen below), then 'of' re-signed with
-//                                              the core's key and v 4 - the map, kg, under and short byte for byte (no
+//   node tools/size_cards.js --restamp         an old stamp (v3, v4, v5) -> the core's GEN_SIZE_V (A0 25 Dec): each card's
+//                                              stamp PROVEN on its own design and frame (that version's key, frozen
+//                                              below), then 'of' re-signed with the core's key and version - the map, kg, under and short byte for byte (no
 //                                              re-cut: the key's change moves no load); refused on any mismatch
 //   node tools/size_cards.js --cut=<card> --out=<file.json> [--rule=k=v ...] [--rounds=5] [--cap=8] [--capfit=N]
 //                                              ONE card cut by the core's own pass (66_gen_cert genSize) on the game's
@@ -23,6 +23,10 @@
 //                                              and a report: empty kg and the empty CG (x, z) before/after, kg by class.
 //                                              --rule sets C.GEN_RULES[k] (e.g. tailRootFrame=1) for the cut AND
 //                                              the signature, so fly it with the same rule
+//   ... --cut=<card> --out=<f> --trim=N         then N TRIMS (THE TRIM below: the Camel, A0 25 Dec), the recipe written
+//                                              on the sizing (recipe), so a re-cut lands on the same map
+//   node tools/size_cards.js --recheck=<card>   a trimmed card re-cut by its recipe: PASS within 1 kg of its map (--check
+//                                              runs it on every card that carries a recipe)
 //
 // THE LS4 IS NOT SIZED (USER 23 Dec): its tail fittings are short at the x8 cap under the elevator case; it stays unsized
 // until they are redesigned (the board's row). The kg by part are the probe's split (fittings = a seam 'fitting'; tail;
@@ -33,17 +37,22 @@ const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
 const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const CUT = 'W10 deform-table 23 Dec (b94549179b): tol 1.02, 5 rounds, cap 8';
-// the 20 sized cards (the 10 validated without the LS4, and the 11 player builds)
+// the sized cards (the validated set, the LS4 and the Camel, the 11 player builds; the PC-6 held out, see UNSIZED)
 const CARDS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-20_corrected.json', 'builds/cessna172r_2026-11-08.json',
   'builds/candidates/dc3_2026-10.json', 'builds/candidates/stearman_2026-10.json',
-  'builds/candidates/tigermoth_2026-10.json', 'builds/archaeopteryx_2026-11-10.json', 'builds/candidates/pc6_drafting_2026-11-11.json',
+  'builds/candidates/tigermoth_2026-10.json', 'builds/archaeopteryx_2026-11-10.json',
   'builds/player/beaver_2026-12-04.json', 'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
   'builds/player/christen_eagle_2026-12-04.json', 'builds/player/garage_touring_prototype_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
   'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json', 'builds/player/pipistrel_starter_2026-12-04.json',
-  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json'];
-const UNSIZED = {   // (the Camel HELD OUT, A0 25 Dec: its FIN-KEEL re-cut landed on a heavier fixpoint, +37.2 kg vs +19.6 - the pass
-  // is path-dependent at the tolerance; a cloud job cuts it both ways and trims; the light map goes in if it holds every case)
-  'builds/candidates/camel_2026-10.json': 'held out: the keel re-cut found a heavier fixpoint (+37.2 vs +19.6 kg), under review (A0 25 Dec)' };   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
+  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json',
+  'builds/candidates/camel_2026-10.json'];   // (the Camel back 25 Dec, its OWN commit: the TRIMMED map, --trim=4, A0's yes)
+const UNSIZED = {
+  // (the Camel was held out and came back the same day with the TRIMMED map, 25 Dec: deform-trim +0.12 kg, short 0, every
+  //  case held; the recipe on its card, GATE SIZING re-cuts it within 1 kg)
+  // (the PC-6 HELD OUT, A0 25 Dec: with its map the aft-most loading reads below zero margin; its balance is checked first,
+  //  Planes suspecting a regression since 17 Nov - it flies unsized, its map comes back when the card's balance is settled)
+  'builds/candidates/pc6_drafting_2026-11-11.json': 'held out: its balance is being checked first (A0 25 Dec)',
+};   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
 const base = f => path.basename(f, '.json');
 const classOf = b => b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
   : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage';
@@ -96,6 +105,38 @@ function withSizing(f, Z) {
   const strip = o => { const c = JSON.parse(JSON.stringify(o)); delete c.spec.sizing; return JSON.stringify(c); };
   if (strip(back) !== strip(j)) throw new Error(f + ': the rest of the card moved: not written');
   return out;
+}
+// THE TRIM (A0 25 Dec, the Camel: the production pass landed on +37.22 kg and the trimmed map +0.12 kg holds every case
+// - the pass is path-dependent on a wire-braced frame, a stiffer member draws load off its neighbours). The recipe, so a
+// re-cut lands on the same map: the production pass (genSize); then N times: every mapped member its worst case asks
+// less of (r < 0.98, the core's genSizeRatios with the slack members) is taken back to r x its factor (at most halved a
+// step), a member back at 1 leaves the map, the mirror pairs take the larger, and the production pass grows again FROM
+// that map (genSizeSteps start); stop after the pass of a trim that took no member back, or after N (4: deform-trim's run). Deterministic: --recheck re-cuts it
+const TRIM_BELOW = 0.98, TRIM_FLOOR = 0.5;
+function trimCut(spec, Z0, iters, log) {
+  const d0 = build(spec, null), mirK = C.genCertMirrorAll(d0).map(([i, j]) => [C.genSizeKey(d0.beams[i]), C.genSizeKey(d0.beams[j])]);
+  let Z = Z0;
+  for (let it = 0; it < iters; it++) {
+    const map = Object.assign({}, Z.map), d = build(spec, map), world = d.parts && d.parts.floats ? C.makeWorld() : null;
+    const R = {}; for (const x of C.genSizeRatios(d, C.genCertify(d, { world }), true)) R[x.key] = x.r;
+    let cut = 0;
+    for (const k of Object.keys(map)) if (R[k] != null && R[k] < TRIM_BELOW) { map[k] = Math.max(1, map[k] * Math.max(TRIM_FLOOR, R[k])); cut++; }
+    for (const k of Object.keys(map)) if (!(map[k] > 1.0001)) delete map[k];
+    for (const [a, b] of mirK) { const r = Math.max(map[a] || 1, map[b] || 1); if (r > 1) { map[a] = r; map[b] = r; } }
+    log.push('trim ' + it + ': ' + cut + ' members taken back');
+    Z = C.genSize(spec, { start: map });
+    log.push('  the pass from it: ' + Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg, short ' + Z.short + ', ' + Z.rounds + ' rounds');
+    if (!cut) break;
+  }
+  return Z;
+}
+// a trimmed card re-cut by its own recipe (the production pass, then its trims): the same map within 1 kg (A0 25 Dec)
+function recheckOf(f) {
+  const spec = gameSpec(f), Zc = spec.sizing;
+  if (!Zc || !Zc.recipe || !Zc.recipe.trim) return { ok: false, line: 'carries no trim recipe' };
+  const log = [], Z0 = C.genSize(JSON.parse(JSON.stringify(spec))), Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z0, Zc.recipe.trim.n, log);
+  const dk = Math.abs(Zt.kg.total - Zc.kg.total), same = JSON.stringify(Zt.map) === JSON.stringify(Zc.map);
+  return { ok: dk <= 1, log, line: 're-cut by its recipe: the production pass +' + Z0.kg.total + ' kg, trimmed +' + Zt.kg.total + ' kg vs the card +' + Zc.kg.total + ' (' + (same ? 'the same map' : 'another map') + ', short ' + Zt.short + ')' };
 }
 if (args.includes('--list')) {
   for (const f of CARDS.concat(Object.keys(UNSIZED))) {
@@ -163,6 +204,31 @@ function sizeSigV4(beams, spec, cat) {
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }
+// GEN_SIZE_V 6 (A0 25 Dec, Planes' W&B sweep): the player's loading out of the key (66_gen_cert genSizeLoadOut). No load
+// moved: each card's v5 stamp is proven on this spec and frame with the v5 key as it shipped (437c381bcc, frozen here: the
+// canon - the loading list, the 'auto' pitch read back, the resolve, the gear's inputs - then certStrip, less sizing,
+// cooling, the engines' sound, the propeller's write-backs, tidied), and only then re-signed
+const SIZE_V5_LOADING = ['fuel', 'cargo', 'systems', 'pod', 'sizing', 'cooling', 'paint', 'finish', 'meta', 'aging'];
+const SIZE_V5_WRITEBACK = ['Vtop', 'Vd', 'etaD', 'V1', 'cs', 'maker', 'Pcap', 'pitchAuto', 'pitchAutoV'];
+function sizeKeyV5(spec) {
+  const c0 = JSON.parse(JSON.stringify(spec));
+  for (const k of SIZE_V5_LOADING) delete c0[k];
+  if (c0.prop && typeof c0.prop === 'object' && (c0.prop.autoPitch === true || (c0.prop.pitchAuto != null && c0.prop.pitch === c0.prop.pitchAuto))) c0.prop.pitch = 'auto';
+  const S = C.resolveSpec(c0).spec, F = S._frame && typeof S._frame === 'object' ? S._frame.gearIn : null;
+  if (F && typeof F === 'object' && S.gear) for (const q of ['x', 'track', 'twX', 'twY']) if (q in F) S.gear[q] = F[q];
+  const c = C.certStrip(S); delete c.sizing; delete c.cooling;
+  if (Array.isArray(c.engines)) for (const e of c.engines) if (e && typeof e === 'object') delete e.sound;
+  if (c.prop && typeof c.prop === 'object') for (const k of SIZE_V5_WRITEBACK) delete c.prop[k];
+  return C.certCanon(C.genSizeTidy(c));
+}
+function sizeSigV5(beams, spec, cat) {
+  let h = 0x811c9dc5;
+  const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
+  mix('size5:' + beams.length + ':' + (cat || 'normal') + ':' + sizeKeyV5(spec));
+  mix(':cert' + C.GEN_CERT_V + JSON.stringify(C.GEN_CERT) + ':phys' + C.PHYSICS_V);
+  for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
+  return h.toString(16);
+}
 if (args.includes('--restamp')) {
   let bad = 0;
   const refuse = (f, why) => { bad++; console.log('REFUSED', base(f).padEnd(40), why); };
@@ -171,13 +237,13 @@ if (args.includes('--restamp')) {
       const txt = fs.readFileSync(path.join(ROOT, f), 'utf8'), j = JSON.parse(txt), Z = j.spec && j.spec.sizing;
       if (!Z || !Z.map) { refuse(f, 'no spec.sizing'); continue; }
       if (Z.v === C.GEN_SIZE_V) { console.log('already', base(f).padEnd(40), 'v' + Z.v + ' of ' + Z.of); continue; }
-      if (Z.v !== 3 && Z.v !== 4) { refuse(f, 'v' + Z.v + ': only a v3 or v4 stamp is re-signed'); continue; }
+      if (Z.v !== 3 && Z.v !== 4 && Z.v !== 5) { refuse(f, 'v' + Z.v + ': only a v3, v4 or v5 stamp is re-signed'); continue; }
       const spec = gameSpec(f), d0 = build(spec, null), cat = d0.spec.category;
-      const vOld = (Z.v === 3 ? sizeSigV3 : sizeSigV4)(d0.beams, spec, cat);
+      const vOld = (Z.v === 3 ? sizeSigV3 : Z.v === 4 ? sizeSigV4 : sizeSigV5)(d0.beams, spec, cat);
       if (vOld !== Z.of) { refuse(f, 'the v' + Z.v + ' stamp ' + Z.of + ' is not this design (v' + Z.v + ' key ' + vOld + '): cut it again'); continue; }
       const Z4 = Object.assign({}, Z, { v: C.GEN_SIZE_V, of: C.genSizeSig(d0.beams, spec, cat) });
       Z4.restamp = 'v' + Z.v + ' ' + Z.of + ' proven on this design, re-signed v' + C.GEN_SIZE_V + ' (A0 25 Dec: ' +
-        (C.GEN_SIZE_V >= 5 ? 'the key read on what the builder reads' : 'the certificate\'s design key') + '; no re-cut)';
+        (C.GEN_SIZE_V >= 6 ? 'the player\'s loading out of the key' : C.GEN_SIZE_V >= 5 ? 'the key read on what the builder reads' : 'the certificate\'s design key') + '; no re-cut)';
       const inline = JSON.stringify(Z);
       let out;
       if (txt.split(inline).length === 2) out = txt.replace(inline, () => JSON.stringify(Z4));   // (a hand-formatted card: the one key, in place)
@@ -234,6 +300,7 @@ if (args.includes('--check')) {
       if (Math.abs(dkg - Z.kg.total) > 0.01) { fail(f, 'kg: the card says +' + Z.kg.total + ', the build adds +' + dkg.toFixed(2)); continue; }
       const hit = d1.beams.filter(b => Z.map[C.genSizeKey(b)] > 1).length;
       if (hit < Object.keys(Z.map).length) { fail(f, 'only ' + hit + ' of ' + Object.keys(Z.map).length + ' mapped members found'); continue; }
+      if (Z.recipe && Z.recipe.trim) { const q = recheckOf(f); if (!q.ok) { fail(f, 'TRIM ' + q.line); continue; } console.log('     ', base(f).padEnd(40), q.line); }
       console.log('PASS', base(f).padEnd(40), hit + ' members, +' + dkg.toFixed(2) + ' kg, ' + (Z.short | 0) + ' short');
     } catch (e) { fail(f, 'ERR ' + e.message.slice(0, 160)); }
   }
@@ -245,6 +312,7 @@ if (args.includes('--check')) {
     if (now !== indexOf()) { bad++; console.log('FAIL', 'src/core/sizing_index.json'.padEnd(40), now == null ? 'missing' : 'not the cards\' maps: tools/size_cards.js --index'); }
     else console.log('PASS', 'src/core/sizing_index.json'.padEnd(40), 'the cards\' maps by signature'); }
   console.log(bad ? 'SIZING FAIL ' + bad : 'SIZING PASS ' + (CARDS.length + Object.keys(UNSIZED).length));
+  console.log(bad ? 'GATE SIZING: FAIL (' + bad + ')' : 'GATE SIZING: PASS');   // (run_gates reads only a bare ^GATE SIZING: PASS$ - the count above was all it printed, so the battery read FAIL)
   process.exit(bad ? 1 : 0);
 }
 if (opt('cut')) {
@@ -256,7 +324,12 @@ if (opt('cut')) {
   const g = C.genSizeSteps(JSON.parse(JSON.stringify(spec)), o);
   let r = g.next();
   while (!r.done) { if (r.value && r.value.round != null) console.log('round', r.value.round + '/' + r.value.of, 'under', r.value.under, ((Date.now() - t0) / 1000).toFixed(0) + ' s'); r = g.next(); }
-  const Z = Object.assign(r.value, { cut: 'size_cards --cut ' + new Date().toISOString().slice(0, 10) + (args.filter(x => x.startsWith('--rule=')).map(x => ' ' + x.slice(2)).join('')), user: 'USER 23 Dec' });
+  let Z = Object.assign(r.value, { cut: 'size_cards --cut ' + new Date().toISOString().slice(0, 10) + (args.filter(x => x.startsWith('--rule=')).map(x => ' ' + x.slice(2)).join('')), user: 'USER 23 Dec' });
+  if (opt('trim')) {   // (the trim's recipe rides on the card: --recheck re-cuts it)
+    const n = +opt('trim'), log = [], Zt = trimCut(JSON.parse(JSON.stringify(spec)), Z, n, log);
+    for (const l of log) console.log(l);
+    Z = Object.assign(Zt, { cut: Z.cut + ' --trim=' + n, user: Z.user, recipe: { start: 'the production pass (genSize)', trim: { n, below: TRIM_BELOW, floor: TRIM_FLOOR }, then: 'the production pass from the trimmed map (genSizeSteps start)', from: Z.kg.total, log } });
+  }
   // the empty CG: every node's mass, the payload's ledger rows taken off where the ledger says (else the node masses as built)
   const cg = d => { let m = 0, x = 0, z = 0; for (const n of d.nodes) { m += n.m; x += n.m * n.p[0]; z += n.m * n.p[1]; } return { m: +m.toFixed(2), x: +(x / m).toFixed(4), z: +(z / m).toFixed(4) }; };
   const d0 = build(spec, null), d1 = build(spec, Z.map);
@@ -266,6 +339,12 @@ if (opt('cut')) {
   fs.writeFileSync(out.replace(/\.json$/, '') + '.report.json', JSON.stringify(rep, null, 1));
   console.log(JSON.stringify(rep, null, 1));
   process.exit(0);
+}
+if (opt('recheck')) {   // a trimmed card re-cut by its own recipe: the same map within 1 kg (A0 25 Dec)
+  const f = opt('recheck'), q = recheckOf(f);
+  for (const l of q.log || []) console.log(l);
+  console.log((q.ok ? 'RECHECK PASS ' : 'RECHECK FAIL ') + base(f) + ': ' + q.line);
+  process.exit(q.ok ? 0 : 1);
 }
 console.log('usage: node tools/size_cards.js --from=<dir> | --into=<dir> | --check | --list | --cut=<card> --out=<f>');
 process.exit(2);

@@ -10,6 +10,8 @@
 // D  the bench worker's 'size' job and the page's roll-out hold are wired (source)
 // E  the stamp is the certificate's design: sound, cooling verdicts, livery, registration, wear keep the map; a spar drops it
 // F  one stamp on every path (GEN_SIZE_V 5): joined, def.spec, migrated, preStol, a JSON round trip - and strict (span, chord, strut, engine, material)
+// G  the player's loading never drops the map (GEN_SIZE_V 6): every sized card, every path that rebuilds at a loading - and
+//    strict: a tank's design capacity or station still moves the stamp
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -91,7 +93,7 @@ console.log('D. THE WIRING');
 console.log('E. THE STAMP IS THE CERTIFICATE\'S DESIGN (the shipped Cub card)');
 { const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec;
   const d = C.buildGen(clone(card)), sig = s => C.genSizeSig(d.beams, s, d.spec.category), s0 = sig(card);
-  ok(C.GEN_SIZE_V === 5 && card.sizing && card.sizing.v === 5 && card.sizing.of === s0 && d.parts.sizing && d.parts.sizing.applied,
+  ok(C.GEN_SIZE_V === 6 && card.sizing && card.sizing.v === 6 && card.sizing.of === s0 && d.parts.sizing && d.parts.sizing.applied,
      'E the card\'s v' + (card.sizing && card.sizing.v) + ' map is this design\'s and applied (' + s0 + ')');
   const keep = (what, f) => { const s = clone(card); f(s); ok(sig(s) === s0 && C.buildGen(s).parts.sizing.applied, 'E ' + what + ': the map stays'); };
   keep('the engine\'s sound changed', s => { s.engines[0].sound = Object.assign({}, s.engines[0].sound, { voice: 'test-voice', gain: 0.5 }); });
@@ -153,6 +155,61 @@ console.log('F. ONE STAMP ON EVERY PATH (GEN_SIZE_V 5)');
   // (the engine: 00_registry names - an unknown type resolves to the default, as the builder reads it)
   neg('the engine (another type)', s => { s.engines[0].type = s.engines[0].type === 'o200_eprops' ? 'a65_sensenich74' : 'o200_eprops'; });
   neg('the fuselage material', s => { s.fuselage = Object.assign({}, s.fuselage, { material: s.fuselage && s.fuselage.material === 'wood' ? 'aluminium' : 'wood' }); });
+}
+
+// G  THE PLAYER'S LOADING NEVER DROPS THE MAP (GEN_SIZE_V 6, A0 25 Dec: Planes' W&B sweep - every build at another loading
+//    printed SIZING STALE, the envelope's corners and the balance panel read the unsized aeroplane). Every path that REBUILDS
+//    at a loading (Game's sweep, 25 Dec: in flight nothing rebuilds - freight, mission passengers and stops, baggage at the
+//    roll-out go through sim.setFreight, the burn and the water dump through setNodeMass, and there is no refuel or partial
+//    fuel start; what rebuilds is the garage's edit and roll-out (buildGen of the spec), and every chart or corner built
+//    through genSpecAtFuel), on every sized card: the map applied, the stamp the card's, the same members with the same
+//    sections - only the loading differs. Strict the other way: a tank's design capacity, its station, a water tank's size
+//    are structure and mass - the stamp moves and the map goes
+console.log('G. THE PLAYER\'S LOADING NEVER DROPS THE MAP (GEN_SIZE_V 6)');
+{ const src = fs.readFileSync(path.join(T, 'size_cards.js'), 'utf8'), blk = src.slice(src.indexOf('const CARDS = ['), src.indexOf('];', src.indexOf('const CARDS = [')));
+  const cards = (blk.match(/'builds\/[^']+\.json'/g) || []).map(s => s.slice(1, -1)), stale0 = C.GEN_SIZE_STALE.n;
+  const topo = d => d.beams.map(b => C.genSizeKey(b) + (b.cls || '') + (b.mat || '') + (b.seam || '')).join('|');
+  const sect = d => d.beams.map(b => (+b.A || 0).toPrecision(9)).join(',');
+  const stamp = d => C.genSizeSig(d.beams, d.spec, d.spec.category);
+  const ROWS = {}; let n = 0;
+  for (const f of cards) {
+    const J = LB.loadBuild(path.join(ROOT, f)).spec; if (!J.sizing || !J.sizing.map) continue; n++;
+    const dJ = C.buildGen(clone(J)), D = dJ.spec, seats = Math.max(1, D.seats | 0), Lf = (D.fuel && D.fuel.litres) || 0, Lres = Lf > 10 ? Math.max(4, 0.15 * Lf) : Lf;   // (the reserves as the game's corners and balance panel take them: a glider's 0 l stays 0)
+    const crew = (c, k) => { c.cabin = c.cabin || {}; c.cabin.pilots = 1; c.cabin.pax = Math.max(0, k - 1); c.cabin.occupied = null; return c; };
+    const V = {
+      'a passenger': () => crew(C.genSpecAtFuel(D, Lf), Math.min(seats, 2)),
+      'fuel to 15 %': () => C.genSpecAtFuel(D, Lres),
+      'both (full cabin, 15 %)': () => crew(C.genSpecAtFuel(D, Lres), seats),
+      'baggage +20 kg': () => { const c = clone(D); c.cabin = Object.assign({}, c.cabin, { baggage: ((D.cabin && D.cabin.baggage) || 0) + 20 }); return c; },
+      'a seat toggled in the garage': () => { const c = clone(D); c.cabin = Object.assign({}, c.cabin, { occupied: Array.from({ length: seats }, (x, i) => i !== 1) }); return c; },
+      'refuelled (15 % then full)': () => C.genSpecAtFuel(C.genSpecAtFuel(D, Lres), Lf),
+      'the balance panel (half fuel, full cabin, +10 kg)': () => { const c = crew(C.genSpecAtFuel(D, 0.5 * Lf), seats); c.cabin.baggage = ((D.cabin && D.cabin.baggage) || 0) + 10; return c; },
+      'cargo aboard (+15 kg)': () => { const c = clone(D); c.cargo = Object.assign({}, c.cargo, { kg: ((D.cargo && D.cargo.kg) || 0) + 15 }); return c; },
+    };
+    if (D.water && Array.isArray(D.water.vessels) && D.water.vessels.length) {
+      V['water ballast half'] = () => { const c = clone(D); for (const v of c.water.vessels) v.fill = 0.5; return c; };
+      V['water ballast dumped'] = () => { const c = clone(D); for (const v of c.water.vessels) v.fill = 0; return c; };
+    }
+    const bad0 = [];
+    for (const [nm, mk] of Object.entries(V)) {
+      const d = C.buildGen(mk()); ROWS[nm] = (ROWS[nm] || 0) + 1;
+      if (!(d.parts.sizing && d.parts.sizing.applied)) bad0.push(nm + ': ' + (d.parts.sizing && d.parts.sizing.stale ? 'STALE' : 'none'));
+      else if (stamp(d) !== stamp(dJ)) bad0.push(nm + ': stamp differs');
+      else if (topo(d) !== topo(dJ)) bad0.push(nm + ': members differ');
+      else if (sect(d) !== sect(dJ)) bad0.push(nm + ': sections differ');
+    }
+    ok(!bad0.length, 'G ' + path.basename(f, '.json') + ': ' + Object.keys(V).length + ' loadings - the map applied, the card\'s stamp, the same members and sections' + (bad0.length ? ' - ' + bad0.join('; ') : ''));
+  }
+  ok(n >= 19, 'G every sized card read (' + n + '): ' + Object.entries(ROWS).map(([k, v]) => k + ' x' + v).join(', '));
+  ok(C.GEN_SIZE_STALE.n === stale0, 'G no stale map at any loading (' + (C.GEN_SIZE_STALE.n - stale0) + ' new)');
+  // strict: the tank is structure
+  const card = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json')).spec, s0 = C.genSizeSpecKey(card);
+  const neg = (what, base, f) => { const s = clone(base), k0 = C.genSizeSpecKey(base); f(s); const b = C.buildGen(s); ok(C.genSizeSpecKey(s) !== k0 && b.parts.sizing && b.parts.sizing.stale, 'G (strict) ' + what + ': the stamp moves, the map goes'); };
+  neg('the tank bigger (45 -> 54 l design)', card, s => { s.energy.vessels[0].capacity = 54; s.fuel = Object.assign({}, s.fuel, { litres: 54 }); });
+  neg('the tank bigger, its design capacity kept beside a drained one (designCap 45 -> 54)', card, s => { const v = s.energy.vessels[0]; v.designCap = 54; v.capacity = 20; });
+  neg('the tank moved (nose -> wing root)', card, s => { s.energy.vessels[0].bay = 'wingRoot'; s.fuel = Object.assign({}, s.fuel, { tank: 'wing' }); });
+  const ls4 = cards.find(x => /ls4/.test(x));
+  if (ls4) { const L4 = LB.loadBuild(path.join(ROOT, ls4)).spec; if (L4.water && L4.water.vessels && L4.water.vessels.length) neg('the LS4\'s water tank bigger (x 1.2)', L4, s => { s.water.vessels[0].capacity = +(s.water.vessels[0].capacity * 1.2).toFixed(1); }); }
 }
 
 console.log(bad ? `GATE SIZECORE: FAIL (${bad})` : 'GATE SIZECORE: PASS');
