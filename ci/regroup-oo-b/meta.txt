@@ -1,1 +1,5 @@
-QUEUED regroup-oo-b (2026-12-25T10:32:13Z): received; WORKER-6 runs it alone after engown-aft-6 (* Livery, A0's ruling, ~1 h, starting now). Ahead of it: dsk-b-fix's last batch (ending), then engown-aft-6. This line becomes RUNNING when it starts. Expected start about 11:45Z.
+job regroup-oo-b from * Garage, on A0's go (A0 Integration, 25 Dec ~11:45 their time)
+ref e7ae6057407af4c514c80a472bc183a3608ed822 (e7ae60574 (claude/garage-regroup-3, on f4a707dee, on brutus-1 88761dc5a)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-25T11:03:32Z
+NOTE: RUNNING regroup-oo-b. A fresh detached worktree, HEAD checked (S2-head.log), node flyDiy/tools/build.js from its top (never committed). Step 1: OPENORDER shards 3/4 and 4/4 as two processes side by side, each to its own GATE line, no cap (S3.log, S4.log). Step 2: JOIN,PILLAR,JOINPARITY,DERIVED --jobs=2. Step 3: UISMOKE --jobs=1. Step 4 (* Garage, A0's go 11:55): GARAGEIDS --jobs=2, after step 3, in the same worktree, built. --verbose is added to steps 2, 3 and 4, for the printing only (DERIVED's per-plane lines and every FAIL row): it changes no verdict. Nothing is committed back.
