@@ -1,4 +1,4 @@
-RUNNING reds-fullb3-3 on WORKER-4: line 07 of 9 done; so far PASS 20 / FAIL 4 / NO VERDICT 0
+RUNNING reds-fullb3-3 on WORKER-4: line 07 of 9 done; so far PASS 20 / FAIL 4 / NO VERDICT 1
 ref 4ca2120cbf4b71b94dc0e3b45f92245196ed9684 (claude/a0-brutus-3 wave-1 tip), list fullb3/reds-fullb3-3.txt @ b7b11c3226; WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -26,7 +26,7 @@ SNOWFLY                  GATE SNOWFLY: PASS   [line07.log]
 LOAD                     GATE LOAD: PASS   [line07.log]
 TAKEOFF                  GATE TAKEOFF: FAIL   [line07.log]
 FLOATSCLASSIC-WATER      GATE FLOATSCLASSIC-WATER: FAIL   [line07.log]
-TREECRASH                (not run yet)
+TREECRASH                NO VERDICT (no GATE line)
 OPENORDER                (not run yet)
 
 FAIL rows, word for word:
@@ -43,7 +43,5 @@ MISSIONFEAS (line05.log):
      FAIL 3d ...and stops on the stand  (923.8 m)
 TAKEOFF (line07.log):
      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 FLOATSCLASSIC-WATER (line07.log):
-     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
