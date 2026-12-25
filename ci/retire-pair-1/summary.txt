@@ -1,0 +1,40 @@
+DONE retire-pair-1: T 15/0, B 14/0, A 3/0
+(pass/fail per side; T = a0-claudemd-1 8dce163953 on retire-a on retire-b on brutus-1 88761dc5ad; B = retire-b 23bfe07716 alone; A = retire-a 580ae4425f)
+WORKER-4 own container (4 CPUs), alone, 07:32-07:5xZ 25 Dec; each side a fresh detached worktree, HEAD checked, node flyDiy/tools/build.js (never committed, no cook), then the runs as given (--only= with the equals sign), each its own log <side>_<run>.log. No gate passed 1800 s; nothing rerun. kernel kills during this job: 0; end 2026-12-25T07:50:15Z
+
+side | gate | verdict | GATE line(s)
+T 8dce163953 | REFBLOCK       | PASS | PASS
+T 8dce163953 | BLUEPRINT      | PASS | PASS
+T 8dce163953 | REF            | PASS | PASS
+T 8dce163953 | MEDIA          | PASS | PASS
+T 8dce163953 | BUILT          | PASS | PASS
+T 8dce163953 | COMMITHYGIENE  | PASS | PASS
+T 8dce163953 | DESIGN         | PASS | PASS
+T 8dce163953 | NAMES          | PASS | PASS
+T 8dce163953 | GFX            | PASS | PASS
+T 8dce163953 | DRAFTING       | PASS | PASS
+T 8dce163953 | CANDIDATES     | PASS | PASS
+T 8dce163953 | PLANELISTS     | PASS | PASS
+T 8dce163953 | HANDBOOK       | PASS | PASS
+T 8dce163953 | UISMOKE        | PASS | PASS
+T 8dce163953 | BOOT           | PASS | PASS
+B 23bfe07716 | REFBLOCK       | PASS | PASS
+B 23bfe07716 | BLUEPRINT      | PASS | PASS
+B 23bfe07716 | REF            | PASS | PASS
+B 23bfe07716 | MEDIA          | PASS | PASS
+B 23bfe07716 | BUILT          | PASS | PASS
+B 23bfe07716 | COMMITHYGIENE  | PASS | PASS
+B 23bfe07716 | DESIGN         | PASS | PASS
+B 23bfe07716 | NAMES          | PASS | PASS
+B 23bfe07716 | GFX            | PASS | PASS
+B 23bfe07716 | DRAFTING       | PASS | PASS
+B 23bfe07716 | CANDIDATES     | PASS | PASS
+B 23bfe07716 | PLANELISTS     | PASS | PASS
+B 23bfe07716 | UISMOKE        | PASS | PASS
+B 23bfe07716 | BOOT           | PASS | PASS
+A 580ae4425f | DRAFTING       | PASS | PASS
+A 580ae4425f | COMMITHYGIENE  | PASS | PASS
+A 580ae4425f | HANDBOOK       | PASS | PASS
+
+FAIL rows word for word, per side and gate:
+  (none: no FAIL row in any log)
