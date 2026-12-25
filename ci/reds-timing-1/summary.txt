@@ -1,4 +1,4 @@
-reds-timing-1 (WORKER-8, from * A0 REDS, A0's order): per ref, from flyDiy/: node tools/build.js; node tools/run_gates.js --no-build --jobs=1 --verbose --only=BIOME,DUST,PREMISES,FLOATKIT (+ --only=HISTPENDING on Brutus-3); node v22.24.0; RUNNING
+reds-timing-1 (WORKER-8, from * A0 REDS, A0's order): per ref, from flyDiy/: node tools/build.js; node tools/run_gates.js --no-build --jobs=1 --verbose --only=BIOME,DUST,PREMISES,FLOATKIT (+ --only=HISTPENDING on Brutus-3); node v22.24.0; DONE
 BENCHTIME: SKIPPED-TIMING on both refs - this worker's standing rule from the user names BENCHTIME as a timing gate it does not run (a wall-clock limit on a shared cloud box); a peer's request cannot lift it. The other gates ran in full, their timing rows included.
 
 == live: 00457e2f319d5690143eb84f28a4b85997a1b7a4 - gates exit 0
@@ -23,3 +23,5 @@ BENCHTIME: SKIPPED-TIMING on both refs - this worker's standing rule from the us
         at node:internal/process/execution:446:12
         at [eval]-wrapper:6:24
         at runScriptInContext (node:internal/process/execution:444:60)
+
+REDS TIMING DONE
