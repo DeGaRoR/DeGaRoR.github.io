@@ -1,0 +1,37 @@
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.24 Vs (22.6 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.43 Vs (26.9 m/s, CLIMB 40.9 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.1 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.3 s), Vs 16, Vy 22.6
+  PASS  1 cub: the attitude never over the type's cap - max 6.2 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.2 deg at 24.8 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.9 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.2 m/s, CLIMB 44.4 s), Vs 25.9, Vy 36.6
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.7
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 6.8 deg at 40.2 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 775 m, top of climb 8169 m, top of descent 15043 m of 18330 m, plan clears -15 m, climb-limited at 5878 m
+  FAIL  2 cessnaMetal: altitude reversals in the cruise near zero - 3 in 493 s (0.36 / min); the reactive guard fired 2x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 619 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - null m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 684 m, top of climb 7075 m, top of descent 15845 m of 17340 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 165 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 255 s, highest 282.2 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.5 m (611 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(632 s)
+GATE PROFILE: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+PROFILE   FAIL   632.2 s
+total            632.2 s
+
+BATTERY: FAIL — never deliver red.
