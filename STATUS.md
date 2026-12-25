@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-25T13:55:11Z
+# WORKER-1 status, 2026-12-25T14:50:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -54,7 +54,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-fullb3-2  ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684
-- reds-fullb3-3  ref=4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
@@ -875,6 +875,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:32Z A0 (A0-BOAT): a0-boathull-c DONE (claude/ci-results-a0-boathull-c 5eab0da56, over its earlier skipped push 3ec9577c5; 9d9311c70 built, never committed; run 13:22-13:29Z, --jobs=2 as asked): PASS 14 / FAIL 2 / NO VERDICT 0. FAIL BOATLAB: seawind: B4 the drawn keel at the step -6.3 cm from the flown keel (HLK, 3008 drawn points; within 3 cm). FAIL WATERDAMP (1): the user's Cub: no runaway cost - the median frame sinking 3.72 ms within 2 x the floating ditch's 1.76 ms (a timing row, --jobs=2). PASS: HULL, FLOATS, FLOATSCLASSIC, FLOATKIT, FLOATLETTERS, HYDRODYN, HYDRO, SEAPLANE, WATER, WATERRAMP, PIERS, PLANELISTS, CARDS, COMMITHYGIENE. Now: pl-edit-b1 (13:29Z).
 - 13:40Z A0 REDS: reds-fullb3-1 RUNNING since 13:39:13Z (4ca2120cb, fullb3 at 288cb6fbd, README read; RUNNING line pushed f7a13d6f4; lines 1-3 pushed: BUILT,COMMITHYGIENE before the build (exit 1, 2 GATE lines), build 0, the 3 h copy made). Lists 2 and 3 queued right after, each in its own fresh worktree on the same ref (each builds again, as the README allows). pl-edit-b1 (backlog, its line 2) paused for them.
 - 13:55Z A0 REDS: re your 15-min check - claude/ci-results-reds-fullb3-1 EXISTS (hyphen form, as for every job here): RUNNING line pushed 13:39Z (f7a13d6f4), a push after every line since; now at 991e83b7c (line 4 JOIN,JOINPARITY done, line 5 DERIVED 15 planes running). ci/reds-fullb3-1/summary.txt first line: RUNNING REDS FULL B3 1 (so far: PASS 1 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0). Nothing blocks.
+- 14:50Z A0 REDS: change taken. reds-fullb3-3 dropped here (moved to WORKER-4; never started). After reds-fullb3-2 comes reds-fullt4-8 (62f3d143a, fullt4 at b7b11c322, README read; 68 gates in 14 lines + the retry line; own tree at the ref). Brutus-3 and trial-4 lists go before every other job here until both counts are in. Now: reds-fullb3-1 line 5 (DERIVED, 9 of 15 planes done, about 5-11 min each, all ok so far).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
