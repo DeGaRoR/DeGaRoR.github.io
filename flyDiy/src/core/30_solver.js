@@ -4942,13 +4942,24 @@ function makeSim(def, world) {
   // stays on the ground is K 1 to the bit (a taxi, a take-off roll up to the lift-off, a landing from its touchdown frame on).
   const AERO_VLOW = 15;   // m/s, the out.V the last pass wrote (under any of our aeroplanes' stall)
   let gTouch = true, kF = AERO_K;
+  // PHYS2 (Perf Lead 23 Dec): the step's sweeps that change no number (substep below); FLYDIY_PHYS2 false (the page's ?phys2=0,
+  // the worker's through its init) flies the old sweeps - the HP's A/B on one page
+  const PHYS2_ON = !(typeof FLYDIY_PHYS2 === 'boolean' && FLYDIY_PHYS2 === false);
   function substep(dt) {
+    // PHYS2 (Perf Lead 23 Dec, the Cub's real time on the HP): A HELD SUBSTEP SETS ITS FORCES IN ONE SWEEP - the weight and the
+    // held air, the same two operations on each number as the zeroing sweep and the add sweep did ((0 + a), (G m + a), (0 + a);
+    // `0 + a` written out: it is +0 for a = -0, as the old add made it), so every bit is the old two sweeps'
+    if (kF !== 1 && aeroPh !== 0 && PHYS2_ON) {
+      for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] = 0 + fAero[i3]; f[i3+1] = G*m[i] + fAero[i3+1]; f[i3+2] = 0 + fAero[i3+2]; }
+      if (++aeroPh === AERO_K) aeroPh = 0;
+    } else {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
     if (kF === 1) aeroPass(false);
     else {
       if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAero[i3+1] = f[i3+1] - G*m[i]; fAero[i3+2] = f[i3+2]; } }
-      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }   // (PHYS2 off: the old add sweep)
       if (++aeroPh === AERO_K) aeroPh = 0;
+    }
     }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
@@ -5308,9 +5319,13 @@ function makeSim(def, world) {
     for (const C of clusters) { if (C.off) continue; shapeMatch(C, dt); twistHold(C, dt); }
     if (clDirty) { for (const C of clusters) if (C.dirty) { C.dirty = false; clusterRest(C); twistRest(C); } clDirty = false; }
     // altitude of CG (wheel-corrected later by caller if needed)
+    // PHYS2: a readout nothing in a substep reads (the solver only writes it; a per-substep hook's frame has subOut on every
+    // substep) - written on the substeps that write the readouts (subOut: every one but on a BEAM-FLAT frame, its last)
+    if (subOut || !PHYS2_ON) {
     let cy = 0;
     for (let i = 0; i < n; i++) cy += p[i*3+1]*m[i];
     out.alt = cy/totalM;
+    }
   }
 
   // THE ACTUAL WING (G610): this sim flies the true box until its next reset() - every softened beam back

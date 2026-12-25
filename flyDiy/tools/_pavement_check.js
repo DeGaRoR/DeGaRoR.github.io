@@ -318,6 +318,24 @@ console.log('4. THE HOOK RULES - one program for every pavement');
   verdict(m1.customProgramCacheKey() === m2.customProgramCacheKey() && m1.customProgramCacheKey().startsWith('pavement:'), 'the program key is the hook\'s, the same for a concrete strip and a gravel road');
   verdict(m1.uniforms.uMarkN.value === 1 && m2.uniforms.uMarkN.value === 0 && m1.uniforms.uLane.value.x === 1 && m2.uniforms.uLane.value.x === 0 && m2.uniforms.uRut2.value.z === 1, 'the per-material rows: the marks, the lanes (concrete), the ruts (gravel)');
   verdict(m1.transparent === true && m1.depthWrite === false, 'the material is transparent (the fade) and does not write depth');
+  // PAV-FAST (WS-579; THE USER via A0, 24 Dec: "choose the fastest" - the 1060's X2 the default on Retro, every strip): its text is today's
+  // with each of its cuts made - every one found in today's text and gone from the fast one, nothing reported missing, the vertex text the
+  // same, the sampler budget kept, the fbm table a material uniform, a program key of its own. (Under node there is no GFX: the fast text is
+  // asked for by a stand-in GFX.pavfast for this one material.)
+  {
+    const comp = m => { const sh = { vertexShader: vs, fragmentShader: fsrc, uniforms: {} }; m.onBeforeCompile(sh); return sh; };
+    const F = P.PAVFAST, off = comp(m2), W0 = global.window, errs = [], CE = console.error;
+    global.window = Object.assign({}, W0 || {}, { GFX: Object.assign({}, (W0 && W0.GFX) || {}, { pavfast: () => ({ on: true }) }) });
+    console.error = (...x) => errs.push(x.join(' ')); let m3 = null, on = null, k3 = '';
+    try { m3 = P.make(THREE, { lib, cls: 'gravel' }); on = comp(m3); k3 = m3.customProgramCacheKey(); } finally { console.error = CE; if (W0 === undefined) delete global.window; else global.window = W0; }
+    const found = F.FAST_SUB.filter(([x]) => off.fragmentShader.indexOf(x) >= 0).length, left = F.FAST_SUB.filter(([x]) => on.fragmentShader.indexOf(x) >= 0).length;
+    verdict(F.FAST_SUB.length >= 9 && found === F.FAST_SUB.length && left === 0 && errs.length === 0, `PAV-FAST: every one of its ${F.FAST_SUB.length} cuts is in today's text (${found}) and gone from the fast one (${left} left)` + (errs.length ? ': ' + errs.join(' | ') : ''));
+    const sam = t => (t.match(/sampler2D(?:Array)?\s+[^;]+;/g) || []).reduce((n, d) => n + d.split(',').length, 0);
+    verdict(on.vertexShader === off.vertexShader && sam(on.fragmentShader) <= 8 && 'uPvFbmT' in m3.uniforms && !('uPvFbmT' in m2.uniforms) && m3.uniforms.uPvFbmT.value.image.width === 2048,
+      `PAV-FAST: the vertex text the same, ${sam(on.fragmentShader)} samplers (the budget is 8), the fbm table (2048 x 2048) on the fast material alone`);
+    verdict(k3 === 'fast:' + m2.customProgramCacheKey() && F.stripPx() === P.STRIPNEAR.px, 'PAV-FAST: its own program key (' + k3.slice(0, 24) + '...: fast: + today\'s); off, the strip\'s near pieces at STRIPNEAR.px');
+    P.dispose(m3);
+  }
   P.dispose(m1); P.dispose(m2);
 }
 
