@@ -40980,15 +40980,22 @@
     "name": "Jolene AFB 02/20",
     "round": {
      "c": [
-      211.13,
-      643.24
+      222.4,
+      625.3
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 222.4,
+        "z": 625.3,
+        "yaw": 0.4203
+       }
+      ]
      }
     }
    },
@@ -41014,15 +41021,22 @@
     "name": "Jolene AFB 02R/20L",
     "round": {
      "c": [
-      467.61,
-      267.43
+      444.4,
+      319.5
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 444.4,
+        "z": 319.5,
+        "yaw": -2.7213
+       }
+      ]
      }
     }
    },
@@ -41048,15 +41062,37 @@
     "name": "Jolene AFB 13/31",
     "round": {
      "c": [
-      -152.07,
-      617.56
+      -145.55,
+      619.23
      ],
-     "r": 15
+     "r": 17
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -146.5,
+        "z": 610.4,
+        "yaw": -0.8554
+       },
+       {
+        "x": -136.7,
+        "z": 619,
+        "yaw": -0.8554
+       },
+       {
+        "x": -154.4,
+        "z": 619.5,
+        "yaw": -0.8554
+       },
+       {
+        "x": -144.6,
+        "z": 628,
+        "yaw": -0.8554
+       }
+      ]
      }
     }
    },
@@ -41082,15 +41118,27 @@
     "name": "Fishing Village Strip",
     "round": {
      "c": [
-      -681.07,
-      -2381.14
+      -684.35,
+      -2358.5
      ],
-     "r": 15
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -678.1,
+        "z": -2360.2,
+        "yaw": -1.8328
+       },
+       {
+        "x": -690.6,
+        "z": -2356.8,
+        "yaw": -1.8328
+       }
+      ]
      }
     }
    },
@@ -41150,15 +41198,27 @@
     "name": "Copperhead Mine Street",
     "round": {
      "c": [
-      7278,
-      -15318
+      7286.7,
+      -15321.75
      ],
-     "r": 15
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 7287.3,
+        "z": -15315.3,
+        "yaw": 3.0545
+       },
+       {
+        "x": 7286.1,
+        "z": -15328.2,
+        "yaw": 3.0545
+       }
+      ]
      }
     }
    },
@@ -41184,15 +41244,22 @@
     "name": "East Point Clearing",
     "round": {
      "c": [
-      10062.86,
-      -11719.75
+      10052.6,
+      -11669.7
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 10052.6,
+        "z": -11669.7,
+        "yaw": -2.8796
+       }
+      ]
      }
     }
    },
@@ -41226,7 +41293,19 @@
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 309.7,
+        "z": -7841.4,
+        "yaw": 0.5397
+       },
+       {
+        "x": 316.3,
+        "z": -7852.6,
+        "yaw": 0.5397
+       }
+      ]
      }
     }
    },
@@ -41252,15 +41331,32 @@
     "name": "Cannery Runway",
     "round": {
      "c": [
-      2948.6,
-      -2897.76
+      2956.6,
+      -2844.7
      ],
-     "r": 10
+     "r": 21
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 2969,
+        "z": -2840.7,
+        "yaw": 1.885
+       },
+       {
+        "x": 2956.6,
+        "z": -2844.7,
+        "yaw": 1.885
+       },
+       {
+        "x": 2944.2,
+        "z": -2848.7,
+        "yaw": 1.885
+       }
+      ]
      }
     }
    },
@@ -41286,15 +41382,27 @@
     "name": "Old Community Runway",
     "round": {
      "c": [
-      -4122.52,
-      -22132.23
+      -4153.3,
+      -22087.7
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -4146.8,
+        "z": -22087.6,
+        "yaw": 1.5878
+       },
+       {
+        "x": -4159.8,
+        "z": -22087.8,
+        "yaw": 1.5878
+       }
+      ]
      }
     }
    },
@@ -41320,15 +41428,22 @@
     "name": "New Community Runway",
     "round": {
      "c": [
-      -3085.11,
-      -23801.87
+      -3085.1,
+      -23801.9
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -3085.1,
+        "z": -23801.9,
+        "yaw": -1.7804
+       }
+      ]
      }
     }
    },
@@ -41354,15 +41469,22 @@
     "name": "Mountainside Strip",
     "round": {
      "c": [
-      -1316.49,
-      -17598.73
+      -1340.5,
+      -17589.7
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -1340.5,
+        "z": -17589.7,
+        "yaw": -0.7182
+       }
+      ]
      }
     }
    },
@@ -41388,15 +41510,27 @@
     "name": "Hiking Strip",
     "round": {
      "c": [
-      4449.33,
-      -16189.23
+      4451.45,
+      -16187.05
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 4446.9,
+        "z": -16191.7,
+        "yaw": 2.3689
+       },
+       {
+        "x": 4456,
+        "z": -16182.4,
+        "yaw": 2.3689
+       }
+      ]
      }
     }
    },
@@ -41422,15 +41556,27 @@
     "name": "Cabin Strip",
     "round": {
      "c": [
-      2669.99,
-      -15908.29
+      2669.95,
+      -15908.3
      ],
-     "r": 15
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 2667.3,
+        "z": -15914.2,
+        "yaw": -0.418
+       },
+       {
+        "x": 2672.6,
+        "z": -15902.4,
+        "yaw": -0.418
+       }
+      ]
      }
     }
    },
@@ -41474,14 +41620,21 @@
     "round": {
      "c": [
       9230.2,
-      -5950.4
+      -5920.4
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 9230.2,
+        "z": -5920.4,
+        "yaw": -1.5708
+       }
+      ]
      }
     }
    },
@@ -41490,15 +41643,27 @@
     "name": "Cove Land",
     "round": {
      "c": [
-      4736.43,
+      4736.4,
       -20269.85
      ],
-     "r": 10
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 4742.3,
+        "z": -20267.2,
+        "yaw": 1.9978
+       },
+       {
+        "x": 4730.5,
+        "z": -20272.5,
+        "yaw": 1.9978
+       }
+      ]
      }
     }
    },
@@ -41541,15 +41706,27 @@
     "name": "Cabin Lake Meadow",
     "round": {
      "c": [
-      216.77,
-      -15935.2
+      217.15,
+      -15932.25
      ],
      "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 216.3,
+        "z": -15938.7,
+        "yaw": 3.0082
+       },
+       {
+        "x": 218,
+        "z": -15925.8,
+        "yaw": 3.0082
+       }
+      ]
      }
     }
    },
@@ -41575,15 +41752,27 @@
     "name": "The Ridge",
     "round": {
      "c": [
-      -3891.68,
-      -15742.84
+      -3891.55,
+      -15769.8
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -3891.6,
+        "z": -15763.3,
+        "yaw": 0.006
+       },
+       {
+        "x": -3891.5,
+        "z": -15776.3,
+        "yaw": 0.006
+       }
+      ]
      }
     }
    },
@@ -41609,15 +41798,27 @@
     "name": "Bear Hilltop",
     "round": {
      "c": [
-      3201.51,
-      -6056.42
+      3203.7,
+      -6054.35
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 3199.2,
+        "z": -6049.6,
+        "yaw": -2.3802
+       },
+       {
+        "x": 3208.2,
+        "z": -6059.1,
+        "yaw": -2.3802
+       }
+      ]
      }
     }
    },
@@ -41626,15 +41827,27 @@
     "name": "Forest Air Club",
     "round": {
      "c": [
-      -4803.38,
-      -13485.77
+      -4858.55,
+      -13471.45
      ],
-     "r": 10
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -4864.8,
+        "z": -13469.8,
+        "yaw": 1.3161
+       },
+       {
+        "x": -4852.3,
+        "z": -13473.1,
+        "yaw": 1.3161
+       }
+      ]
      }
     }
    },
@@ -41660,15 +41873,32 @@
     "name": "Plateau Wild Strip",
     "round": {
      "c": [
-      1107.18,
+      1107.2,
       -9098.9
      ],
-     "r": 10
+     "r": 21
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 1094.4,
+        "z": -9096.5,
+        "yaw": 1.3867
+       },
+       {
+        "x": 1107.2,
+        "z": -9098.9,
+        "yaw": 1.3867
+       },
+       {
+        "x": 1120,
+        "z": -9101.3,
+        "yaw": 1.3867
+       }
+      ]
      }
     }
    },
@@ -41694,15 +41924,22 @@
     "name": "Top of the World Strip",
     "round": {
      "c": [
-      -611.03,
-      -17182.33
+      -611,
+      -17182.3
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -611,
+        "z": -17182.3,
+        "yaw": -0.4458
+       }
+      ]
      }
     }
    },
@@ -41728,15 +41965,22 @@
     "name": "Barely A Strip",
     "round": {
      "c": [
-      10780.47,
-      -5782.05
+      10835.1,
+      -5766.2
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 10835.1,
+        "z": -5766.2,
+        "yaw": 2.1749
+       }
+      ]
      }
     }
    },
@@ -41745,15 +41989,22 @@
     "name": "Sand Bar",
     "round": {
      "c": [
-      8063.97,
-      170.89
+      8064,
+      170.9
      ],
      "r": 10
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": 8064,
+        "z": 170.9,
+        "yaw": 0.6285
+       }
+      ]
      }
     }
    },
@@ -41779,15 +42030,32 @@
     "name": "Pacific Airfield",
     "round": {
      "c": [
-      -8438.95,
+      -8438.97,
       -19265.4
      ],
-     "r": 15
+     "r": 21
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -8432.4,
+        "z": -19254.2,
+        "yaw": 2.6099
+       },
+       {
+        "x": -8439,
+        "z": -19265.4,
+        "yaw": 2.6099
+       },
+       {
+        "x": -8445.5,
+        "z": -19276.6,
+        "yaw": 2.6099
+       }
+      ]
      }
     }
    },
@@ -41796,15 +42064,27 @@
     "name": "Pacific Airfield Gravel",
     "round": {
      "c": [
-      -8556.17,
-      -19196.29
+      -8556.2,
+      -19196.3
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -8552.9,
+        "z": -19190.7,
+        "yaw": -0.533
+       },
+       {
+        "x": -8559.5,
+        "z": -19201.9,
+        "yaw": -0.533
+       }
+      ]
      }
     }
    },
@@ -41847,15 +42127,27 @@
     "name": "Glider Field",
     "round": {
      "c": [
-      -1568.79,
-      -8144.71
+      -1568.75,
+      -8144.75
      ],
-     "r": 10
+     "r": 14
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -1568,
+        "z": -8151.2,
+        "yaw": -3.0273
+       },
+       {
+        "x": -1569.5,
+        "z": -8138.3,
+        "yaw": -3.0273
+       }
+      ]
      }
     }
    },
@@ -41881,15 +42173,27 @@
     "name": "Deer's Bar",
     "round": {
      "c": [
-      -4685.63,
-      -15553.95
+      -4712.6,
+      -15553.5
      ],
-     "r": 10
+     "r": 15
     },
     "props": {
      "zone": {
       "type": "plane_park",
-      "cat": "airfield"
+      "cat": "airfield",
+      "spots": [
+       {
+        "x": -4719.1,
+        "z": -15553.4,
+        "yaw": 1.5538
+       },
+       {
+        "x": -4706.1,
+        "z": -15553.6,
+        "yaw": 1.5538
+       }
+      ]
      }
     }
    },
